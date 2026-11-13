@@ -250,6 +250,15 @@ def cmd_check(args):
         sys.exit(1)
 
 
+def cmd_targets(args):
+    from . import targets as targets_mod
+    folder = Path(args.run)
+    if not folder.exists():
+        folder = paths.RUNS / args.run
+    state, months, year = targets_mod.load_run(folder)
+    print(targets_mod.table(targets_mod.measures(state, months), year))
+
+
 def cmd_approve(args):
     steer = steer_mod.load(args.year)
     dst = steer_mod.approve(steer, run_id=args.run, write=args.write)
@@ -388,6 +397,9 @@ def main(argv=None):
     p_check.add_argument("--coupling", action="store_true", help="Compare the interaction matrix with the engines of a saved World")
     p_check.add_argument("--out", type=str, default=None, help="Output path for check.md")
 
+    p_tg = sub.add_parser("targets", help="Print the sim beside each band of params/targets_1950s.yaml for a run (D16 phase 7 A)")
+    p_tg.add_argument("run", help="Run id or path")
+
     args = parser.parse_args(argv)
     if args.subcommand == "list":
         cmd_list(args)
@@ -403,6 +415,8 @@ def main(argv=None):
         cmd_impact(args)
     elif args.subcommand == "check":
         cmd_check(args)
+    elif args.subcommand == "targets":
+        cmd_targets(args)
     elif args.subcommand == "approve":
         cmd_approve(args)
     elif args.subcommand == "kickoff":

@@ -1,0 +1,82 @@
+{
+ "seeds": 30,
+ "executive_per_year_overall": 10.8,
+ "bills_per_year_overall": 0.36,
+ "forks": {
+  "education.education_act_state_control": {
+   "seeds_flagged": 1,
+   "share_of_seeds": 0.033,
+   "mean_prob": 0.498,
+   "share_chosen": 0.067,
+   "modal_share": 0.933
+  },
+  "food.concessional_grain_imports_pl480": {
+   "seeds_flagged": 6,
+   "share_of_seeds": 0.2,
+   "mean_prob": 0.516,
+   "share_chosen": 0.733,
+   "modal_share": 0.733
+  },
+  "food.universal_ration_cards": {
+   "seeds_flagged": 8,
+   "share_of_seeds": 0.267,
+   "mean_prob": 0.269,
+   "share_chosen": 0.267,
+   "modal_share": 0.733
+  }
+ },
+ "election_1956": {
+  "held_in_seeds": 30,
+  "gov_parties": {
+   "community_lists+kerala_state_congress": 15,
+   "kerala_state_congress": 13,
+   "community_lists+kerala_state_congress+ttnc": 1,
+   "community_lists+ttnc": 1
+  },
+  "gov_type": {
+   "coalition": 17,
+   "majority": 13
+  },
+  "seats_mean": {
+   "kerala_state_congress": [
+    76.9,
+    17,
+    116
+   ],
+   "communist_party": [
+    43.4,
+    22,
+    67
+   ],
+   "community_lists": [
+    25.6,
+    4,
+    73
+   ],
+   "loyalist": [
+    0.0,
+    0,
+    0
+   ],
+   "muslim_league": [
+    4.4,
+    3,
+    8
+   ],
+   "independents": [
+    0.0,
+    0,
+    0
+   ],
+   "ttnc": [
+    9.7,
+    6,
+    11
+   ]
+  }
+ },
+ "halts": {
+  "general election held in 1956-02: results are proposals for the user": 30
+ }
+}
+PREVIEW_DONE 0

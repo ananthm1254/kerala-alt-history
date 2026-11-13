@@ -1,0 +1,123 @@
+{
+ "seeds": 30,
+ "executive_per_year_overall": 8.89,
+ "bills_per_year_overall": 2.67,
+ "forks": {
+  "community.reservation_quota_in_posts": {
+   "seeds_flagged": 9,
+   "share_of_seeds": 0.3,
+   "mean_prob": 0.384,
+   "share_chosen": 0.367,
+   "modal_share": 0.633
+  },
+  "food.concessional_grain_imports_pl480": {
+   "seeds_flagged": 29,
+   "share_of_seeds": 0.967,
+   "mean_prob": 0.314,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "food.paddy_levy_graduated": {
+   "seeds_flagged": 30,
+   "share_of_seeds": 1.0,
+   "mean_prob": 0.123,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "food.universal_ration_cards": {
+   "seeds_flagged": 1,
+   "share_of_seeds": 0.033,
+   "mean_prob": 0.003,
+   "share_chosen": 0.033,
+   "modal_share": 0.967
+  },
+  "industry.indo_norwegian_fisheries_project": {
+   "seeds_flagged": 30,
+   "share_of_seeds": 1.0,
+   "mean_prob": 0.219,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "labour.agricultural_workers_act_1974": {
+   "seeds_flagged": 23,
+   "share_of_seeds": 0.767,
+   "mean_prob": 0.3,
+   "share_chosen": 0.867,
+   "modal_share": 0.867
+  },
+  "labour.coir_defibring_machine_ban": {
+   "seeds_flagged": 30,
+   "share_of_seeds": 1.0,
+   "mean_prob": 0.106,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "power.state_electricity_board": {
+   "seeds_flagged": 23,
+   "share_of_seeds": 0.767,
+   "mean_prob": 0.057,
+   "share_chosen": 0.767,
+   "modal_share": 0.767
+  },
+  "tax.general_sales_tax_act_1963": {
+   "seeds_flagged": 4,
+   "share_of_seeds": 0.133,
+   "mean_prob": 0.684,
+   "share_chosen": 1.0,
+   "modal_share": 1.0
+  },
+  "transport.state_road_transport_corporation": {
+   "seeds_flagged": 24,
+   "share_of_seeds": 0.8,
+   "mean_prob": 0.059,
+   "share_chosen": 0.8,
+   "modal_share": 0.8
+  }
+ },
+ "election_1956": {
+  "held_in_seeds": 30,
+  "gov_parties": {
+   "kerala_state_congress": 22,
+   "community_lists+kerala_state_congress": 8
+  },
+  "gov_type": {
+   "majority": 22,
+   "coalition": 8
+  },
+  "seats_mean": {
+   "kerala_state_congress": [
+    95.1,
+    50,
+    125
+   ],
+   "communist_party": [
+    37.4,
+    19,
+    54
+   ],
+   "community_lists": [
+    23.6,
+    4,
+    59
+   ],
+   "loyalist": [
+    0.0,
+    0,
+    0
+   ],
+   "muslim_league": [
+    3.9,
+    2,
+    8
+   ],
+   "independents": [
+    0.0,
+    0,
+    0
+   ]
+  }
+ },
+ "halts": {
+  "general election held in 1956-02: results are proposals for the user": 30
+ }
+}

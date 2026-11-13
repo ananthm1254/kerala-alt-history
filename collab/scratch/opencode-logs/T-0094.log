@@ -1,0 +1,1446 @@
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the rules and the task file.
+[0m→ [0mRead AGENTS.md 
+[0m→ [0mRead collab/tasks/T-0094-national-accounts.md 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead collab/PROTOCOL.md 
+[0m→ [0mRead sim/kerala_sim/world/engines/rbk.py 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/kerala_sim/world/contract.py 
+[0m→ [0mRead sim/kerala_sim/world/engines/ledger.py 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/params/world_modes.yaml 
+[0m→ [0mRead sim/params/ledger_legs.yaml 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/params/engines.yaml 
+[0m✱ [0mGrep "rbk\.sheet" [90min sim/params/schema.yaml · 1 match[0m
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/design/D14-econ-integration.md 
+[0m→ [0mRead sim/params/schema.yaml 
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit collab/tasks/T-0094-national-accounts.md
+Index: collab/tasks/T-0094-national-accounts.md
+===================================================================
+--- collab/tasks/T-0094-national-accounts.md
++++ collab/tasks/T-0094-national-accounts.md
+@@ -1,5 +1,5 @@
+-status: open
++status: claimed
+ runner: cli
+ model: opencode/deepseek-v4.1-flash-free
+ created: 2026-11-10 by Claude
+ 
+
+[0m$ [0mls -la sim/runs/world-1955-01_1955-12-steer-s1955/ && ls sim/tests | head -60
+total 566
+drwxr-xr-x 1 anant 197609      0 Nov 10 14:02 .
+drwxr-xr-x 1 anant 197609      0 Nov 10 14:02 ..
+-rw-r--r-- 1 anant 197609    191 Nov 10 14:02 check.md
+-rw-r--r-- 1 anant 197609  12719 Nov 10 14:02 indicators.csv
+-rw-r--r-- 1 anant 197609   4803 Nov 10 14:02 inputs.yaml
+-rw-r--r-- 1 anant 197609 440818 Nov 10 14:02 months.json
+-rw-r--r-- 1 anant 197609   6816 Nov 10 14:02 proposals.json
+-rw-r--r-- 1 anant 197609    157 Nov 10 14:02 summary.md
+drwxr-xr-x 1 anant 197609      0 Nov 10 14:02 world
+drwxr-xr-x 1 anant 197609      0 Nov 10 14:02 world_approved
+channels
+conftest.py
+fixtures
+test_1954_review.py
+test_agenda_c3.py
+test_agriculture_v2.py
+test_banking_kit.py
+test_bridge.py
+test_calendar.py
+test_canon_parity_B.py
+test_capacity.py
+test_catalogue.py
+test_catalogue_mirrors.py
+test_channels.py
+test_cohort.py
+test_crops_kit.py
+test_deficit_kit.py
+test_demography_level.py
+test_development_finance.py
+test_development_fundfirst.py
+test_development_kit.py
+test_disasters.py
+test_disease_kit.py
+test_econ.py
+test_econ_e1.py
+test_econ_m_native.py
+test_econ_plan_close.py
+test_econ_world_prices.py
+test_engines.py
+test_force_directive.py
+test_gbt.py
+test_government.py
+test_government_b.py
+test_government_c.py
+test_hazard.py
+test_health.py
+test_households.py
+test_io_expectations.py
+test_j1_leaders.py
+test_j2_covert.py
+test_j3_j4.py
+test_k6_roster.py
+test_labour.py
+test_ledger_legs.py
+test_legislature.py
+test_me_calendar.py
+test_menus_1952.py
+test_migration.py
+test_mmp_trigger.py
+test_money_v2.py
+test_negotiate.py
+test_params_tree.py
+test_parity_1951.py
+test_phaseA_1949_51.py
+test_phasec_engines.py
+test_plantations.py
+test_policy_ledger.py
+test_politics.py
+test_politics_channels.py
+test_ration.py
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -c "
+import json,sys
+d=json.load(open('runs/world-1955-01_1955-12-steer-s1955/months.json'))
+print(type(d), len(d), sorted(d)[:2], sorted(d)[-2:])
+rec=d['1955-01']
+print('keys', list(rec.keys()))
+print('nposts', len(rec['posts']))
+print('post0', rec['posts'][0])
+print('ind keys sample', [k for k in rec['indicators'] if 'ledger' in k])
+print('ledger_gov', rec['indicators'].get('ledger_gov_net_lending_lakh'), rec['indicators'].get('ledger_rbk_reserves_lakh'))
+"
+
+<class 'dict'> 12 ['1955-01', '1955-02'] ['1955-11', '1955-12']
+keys ['events', 'draws', 'indicators', 'proposals', 'registry', 'by_engine', 'posts', 'handled']
+nposts 58
+post0 {'kind': 'interest:market_loans', 'frm': 'gov', 'to': 'bank', 'amount_lakh': 3.761024, 'engine': 'government'}
+ind keys sample ['ledger_gov_net_lending_lakh', 'ledger_rbk_reserves_lakh', 'ledger_fund_lakh']
+ledger_gov -305.3 5128.67
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -c "
+import json
+d=json.load(open('runs/world-1955-01_1955-12-steer-s1955/months.json'))
+def cur(p): return ('instrument' not in p) and (not p.get('capital'))
+kinds=set(); maxg=0; maxb=0; prev=None
+tot={'export':0,'import':0,'transfer:remittance':0}
+for lab in sorted(d):
+    rec=d[lab]; posts=rec['posts']; ind=rec['indicators']
+    for p in posts:
+        kinds.add(p['kind'])
+        if p['kind'] in tot: tot[p['kind']]+=p['amount_lakh']
+    g=sum(p['amount_lakh'] for p in posts if cur(p) and p['to']=='gov') - sum(p['amount_lakh'] for p in posts if cur(p) and p['frm']=='gov')
+    dg=abs(g-ind['ledger_gov_net_lending_lakh']); maxg=max(maxg,dg)
+    if prev is not None:
+        b=sum(p['amount_lakh'] for p in posts if p['frm']=='row') - sum(p['amount_lakh'] for p in posts if p['to']=='row')
+        db=abs(b-(ind['ledger_rbk_reserves_lakh']-prev)); maxb=max(maxb,db)
+        if db>0.005: print('BAD B',lab,b,ind['ledger_rbk_reserves_lakh']-prev)
+    if dg>0.005: print('BAD G',lab,g,ind['ledger_gov_net_lending_lakh'])
+    prev=ind['ledger_rbk_reserves_lakh']
+print('max gov diff',maxg,'max bop diff',maxb)
+print('totals',tot)
+print('kinds',len(kinds))
+for k in sorted(kinds): print(k)
+"
+
+BAD B 1955-11 10.75366367560082 10.760000000000218
+max gov diff 0.004997503212109677 max bop diff 0.006336324399399018
+totals {'export': 7372.722399833258, 'import': 8307.666944944112, 'transfer:remittance': 999.7293942943169}
+kinds 39
+bank_credit
+bank_failure_loss
+bank_repay
+currency
+default:private_credit
+dev_deposit:credit
+dev_deposit:overdraft
+dev_deposit:private_lend
+dev_deposit:private_receipts
+dev_deposit:recap
+dev_deposit:spend
+export
+fund
+fund_release
+gov_purchase:budget
+gov_purchase:development
+import
+interest:bank_deposits
+interest:bank_loans
+interest:external_debt
+interest:market_loans
+interest:overdraft
+interest:private_credit
+interest:ways_means
+loan
+loan:private_credit
+repay
+repay:private_credit
+sales:firms_agent
+tax:direct
+tax:export_duty
+tax:indirect
+transfer:fund_release
+transfer:other
+transfer:relief
+transfer:remittance
+wage:firms_agent
+wage:private
+wage:public
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/tests/test_government_b.py [90m[limit=120][0m
+[0m$ [0mcd sim && grep -rln "rbk" tests/*.py
+tests/test_deficit_kit.py
+tests/test_econ.py
+tests/test_econ_m_native.py
+tests/test_government_b.py
+tests/test_ledger_legs.py
+tests/test_money_v2.py
+tests/test_params_tree.py
+tests/test_t0081_equalisation.py
+tests/test_transplants_b2.py
+tests/test_world_fx.py
+tests/test_world_ledger.py
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && grep -rn "month_record" tests/*.py | head -20 && echo --- && grep -rn "class Modes" -A 40 kerala_sim/world/modes.py 2>/dev/null | head -60 && echo --- && ls kerala_sim/world/
+---
+25:class Modes:
+26-    def __init__(self, rules: list[dict], default: str = "off"):
+27-        if default not in VALID:
+28-            raise ModeError(f"Invalid default mode: {default}")
+29-        for r in rules:
+30-            if "mode" not in r or r["mode"] not in VALID:
+31-                raise ModeError(f"Invalid mode in rule: {r.get('mode')}")
+32-            if "condition" in r and not isinstance(r["condition"], bool):
+33-                raise ModeError(f"Rule 'condition' must be true or false: {r}")
+34-        self.rules = list(rules)
+35-        self.default = default
+36-
+37-    @classmethod
+38-    def from_yaml(cls, path: Path) -> Modes:
+39-        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+40-        rules = data.get("rules", [])
+41-        default = data.get("default", "off")
+42-        return cls(rules, default=default)
+43-
+44-    def _rule(self, key: str, year: int) -> dict | None:
+45-        """The first rule whose years contain `year` and whose engines is \"*\" or a list containing `key`."""
+46-        for r in self.rules:
+47-            y1, y2 = parse_years(r["years"])
+48-            if y1 <= year <= y2:
+49-                engs = r.get("engines")
+50-                if engs == "*" or (isinstance(engs, (list, tuple, set)) and key in engs):
+51-                    return r
+52-        return None
+53-
+54-    def resolve(self, key: str, year: int) -> str:
+55-        """First rule whose years contain `year` and whose engines is \"*\" or a list containing `key` wins;
+56-        else the default. Validate modes on construction (ModeError for an unknown mode)."""
+57-        r = self._rule(key, year)
+58-        return r["mode"] if r is not None else self.default
+59-
+60-    def conditioned(self, key: str, year: int) -> bool:
+61-        """True if the rule that `resolve` picks for (key, year) carries `condition: true` (D11 R2, D7 section 3)."""
+62-        r = self._rule(key, year)
+63-        return bool(r.get("condition", False)) if r is not None else False
+64-
+65-    def with_override(self, keys: list[str], years: str, mode: str) -> Modes:
+---
+README.md
+__init__.py
+__main__.py
+amendments.py
+bridge.py
+canon.py
+catalogue.py
+check.py
+contract.py
+crosswalk.py
+diff.py
+drivers.py
+effects.py
+engines
+ensemble.py
+errors.py
+events.py
+fx.py
+gate_c.py
+india_calendar.py
+kits
+ledger.py
+modes.py
+news.py
+order.py
+params_tree.py
+phasec_smoke.py
+propose.py
+registry.py
+rng.py
+runner.py
+schema.py
+state.py
+steer.py
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && grep -rn "month_record" kerala_sim/world/*.py kerala_sim/world/engines/*.py | head -30 && echo --- && grep -n "rbk" -B3 -A40 tests/test_world_fx.py | head -120
+kerala_sim/world/runner.py:191:    While the month runs, world.month_record is the record being built (the ledger engine reads its "posts").
+kerala_sim/world/runner.py:214:    world.month_record = record          # the month so far, for close-phase readers such as the ledger (not saved)
+kerala_sim/world/engines/econ_m.py:293:        rice_lakh = sum(float(p["amount_lakh"]) for p in getattr(world, "month_record", {}).get("posts", [])
+kerala_sim/world/engines/households.py:214:        posts = getattr(world, "month_record", {}).get("posts", [])
+kerala_sim/world/engines/labour.py:231:        month = self._month_record(world, tick, view, cpi_rel, struck_now, sectors)
+kerala_sim/world/engines/labour.py:278:    def _month_record(self, world, tick, view, cpi_rel: float, struck_now: bool, sectors: list[str]) -> dict:
+kerala_sim/world/engines/ledger.py:66:    Reads world.month_record['posts'], posts physical accounts, checks invariants,
+kerala_sim/world/engines/ledger.py:160:        posts = getattr(world, "month_record", {}).get("posts", [])
+kerala_sim/world/engines/rbk.py:43:        posts = getattr(world, "month_record", {}).get("posts", [])
+---
+87-
+88-
+89-def test_money_month_default():
+90:    ms1 = eco.MoneyState(cpi=350.0, wpi_prev=390.0, premium_prev=0.05, rbk_open=True)
+91-    ms2 = copy.deepcopy(ms1)
+92-
+93-    res1 = eco.money_month(ms1, 1950, 1, 0.05)
+94-    res2 = eco.money_month(ms2, 1950, 1, 0.05, inr_per_krs=1.0)
+95-
+96-    assert res1 == res2
+97-    assert ms1 == ms2
+98-
+99-
+100-def test_world_1950(run):
+101-    canon = CanonSource()
+102-    # 1947-08..1949-12 history equals canon
+103-    for lbl in labels("1947-08", "1949-12"):
+104-        c_month = canon.month(lbl)
+105-        hist = run.history[lbl]
+106-        assert hist["events"] == c_month.record["events"]
+107-        assert hist["draws"] == c_month.record["draws"]
+108-        assert hist["indicators"] == c_month.record["indicators"]
+109-
+110-    # from 1950-08 krs_par_usd_cents == 21.0, inr_per_krs == 1.0, usd_per_krs == 0.21
+111-    for lbl in labels("1950-08", "1950-12"):
+112-        ind = run.history[lbl]["indicators"]
+113-        assert ind["krs_par_usd_cents"] == 21.0
+114-        assert ind["inr_per_krs"] == 1.0
+115-        assert ind["usd_per_krs"] == 0.21
+116-
+117-    # INR share falls each month from 1950-08
+118-    inr_shares = [
+119:        run.history[lbl]["indicators"]["rbk_reserves_inr_share"]
+120-        for lbl in labels("1950-08", "1950-12")
+121-    ]
+122-    for i in range(len(inr_shares) - 1):
+123-        assert inr_shares[i] > inr_shares[i + 1]
+124-
+125-    # before 1950-08 none of the new columns
+126-    new_cols = {
+127-        "krs_par_usd_cents",
+128:        "rbk_reserves_inr_share",
+129:        "rbk_reserves_gbp_share",
+130:        "rbk_reserves_usd_share",
+131:        "rbk_fx_valuation_crore",
+132-    }
+133-    for lbl in labels("1947-08", "1950-07"):
+134-        ind = run.history[lbl]["indicators"]
+135-        for col in new_cols:
+136-            assert col not in ind
+137-
+138-
+139-def test_basket_rule_event(tmp_path, monkeypatch):
+140-    cfg = yaml.safe_load((paths.SIM / "params" / "fx.yaml").read_text(encoding="utf-8"))
+141-    cfg["anchors"]["INR"].append(
+142-        {"from": "1950-10", "usd": 0.13335, "source": "TEST ONLY: not a real event"}
+143-    )
+144-    tmp_fx = tmp_path / "fx.yaml"
+145-    tmp_fx.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+146-
+147-    monkeypatch.setattr(Money, "FX_PATH", tmp_fx)
+148-
+149-    canon = CanonSource()
+150-    w_event = runner.make_world(seed=1950)
+151-    runner.run(w_event, "1947-08", "1950-12", canon_source=canon, calendar_fn=None)
+152-
+153-    # in 1950-10 krs_par_usd_cents == round(100 * 0.21 * (0.13335/0.21)**0.5, 3)
+154-    ind_10 = w_event.history["1950-10"]["indicators"]
+155-    expected_par_cents = round(100 * 0.21 * (0.13335 / 0.21) ** 0.5, 3)
+156-    assert ind_10["krs_par_usd_cents"] == expected_par_cents
+157-
+158-    # inr_per_krs > 1.2
+159-    assert ind_10["inr_per_krs"] > 1.2
+160-
+161-    # one parity event in 1950-10's events
+162-    events_10 = [
+163-        e for e in w_event.history["1950-10"]["events"]
+164-        if "basket rule" in e.get("text", "")
+165-    ]
+166-    assert len(events_10) == 1
+167-    assert events_10[0]["section"] == "economy"
+168-    assert events_10[0]["marker"] == "S"
+169-    assert events_10[0]["importance"] == "high"
+170-
+171-    # cpi_1939_100 in 1950-12 is lower than in the run without the TEST anchor
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/kerala_sim/world/state.py 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -c "
+import json
+from collections import defaultdict
+d=json.load(open('runs/world-1955-01_1955-12-steer-s1955/months.json'))
+seen=defaultdict(list)
+for lab in sorted(d):
+    for p in d[lab]['posts']:
+        k=p['kind']
+        sig=(tuple(sorted(p.keys())), p.get('instrument'), bool(p.get('capital')))
+        if sig not in [s[0] for s in seen[k]]:
+            seen[k].append((sig,p))
+for k in sorted(seen):
+    print('==',k)
+    for sig,p in seen[k]:
+        print('   ',p)
+"
+
+== bank_credit
+    {'kind': 'bank_credit', 'frm': 'bank', 'to': 'firm', 'amount_lakh': 14.088583250565534, 'instrument': 'loans', 'direction': 'increase', 'engine': 'money'}
+== bank_failure_loss
+    {'kind': 'bank_failure_loss', 'frm': 'bank', 'to': 'hh', 'amount_lakh': 2.0457357226701167, 'instrument': 'deposits', 'direction': 'decrease', 'engine': 'money'}
+    {'kind': 'bank_failure_loss', 'frm': 'hh', 'to': 'bank', 'amount_lakh': 2.0457357226701167, 'capital': True, 'engine': 'money'}
+== bank_repay
+    {'kind': 'bank_repay', 'frm': 'bank', 'to': 'firm', 'amount_lakh': 31.45125389339819, 'instrument': 'loans', 'direction': 'decrease', 'engine': 'money'}
+== currency
+    {'kind': 'currency', 'frm': 'rbk', 'to': 'hh', 'amount_lakh': 73.99836920141851, 'instrument': 'currency', 'direction': 'increase', 'engine': 'money'}
+== default:private_credit
+    {'kind': 'default:private_credit', 'frm': 'gov', 'to': 'firm', 'amount_lakh': 0.1946493571144642, 'instrument': 'loans', 'direction': 'decrease', 'sub': {'frm_sub': 'private_credit', 'to_sub': 'main'}, 'engine': 'development'}
+    {'kind': 'default:private_credit', 'frm': 'gov', 'to': 'firm', 'amount_lakh': 0.1946493571144642, 'capital': True, 'engine': 'development'}
+== dev_deposit:credit
+    {'kind': 'dev_deposit:credit', 'frm': 'bank', 'to': 'gov', 'amount_lakh': 8.680529791581764, 'instrument': 'deposits', 'direction': 'increase', 'sub': {'frm_sub': 'development_fund', 'to_sub': 'edu_health'}, 'engine': 'development'}
+== dev_deposit:overdraft
+    {'kind': 'dev_deposit:overdraft', 'frm': 'bank', 'to': 'gov', 'amount_lakh': 0.10014153157026963, 'instrument': 'deposits', 'direction': 'decrease', 'sub': {'frm_sub': 'development_fund', 'to_sub': 'industry_jv'}, 'engine': 'development'}
+== dev_deposit:private_lend
+    {'kind': 'dev_deposit:private_lend', 'frm': 'gov', 'to': 'firm', 'amount_lakh': 2.5, 'instrument': 'deposits', 'direction': 'transfer', 'sub': {'frm_sub': 'private_credit', 'to_sub': 'main'}, 'engine': 'development'}
+== dev_deposit:private_receipts
+    {'kind': 'dev_deposit:private_receipts', 'frm': 'firm', 'to': 'gov', 'amount_lakh': 1.248189002496502, 'instrument': 'deposits', 'direction': 'transfer', 'sub': {'frm_sub': 'main', 'to_sub': 'private_credit'}, 'engine': 'development'}
+== dev_deposit:recap
+    {'kind': 'dev_deposit:recap', 'frm': 'gov', 'to': 'gov', 'amount_lakh': 100.0, 'instrument': 'deposits', 'direction': 'transfer', 'sub': {'frm_sub': 'treasury', 'to_sub': 'industry_jv'}, 'engine': 'development'}
+== dev_deposit:spend
+    {'kind': 'dev_deposit:spend', 'frm': 'gov', 'to': 'firm', 'amount_lakh': 9.313008323956922, 'instrument': 'deposits', 'direction': 'transfer', 'sub': {'frm_sub': 'edu_health', 'to_sub': 'main'}, 'engine': 'development'}
+== export
+    {'kind': 'export', 'frm': 'row', 'to': 'firm', 'amount_lakh': 289.1913623887086, 'sector': 'plantations', 'engine': 'econ_m'}
+== fund
+    {'kind': 'fund', 'frm': 'gov', 'to': 'rbk', 'amount_lakh': 28.935099305272548, 'sub': {'frm_sub': 'stabilisation_fund', 'to_sub': 'stabilisation_fund'}, 'instrument': 'fund', 'direction': 'increase', 'engine': 'commodities'}
+    {'kind': 'fund', 'frm': 'rbk', 'to': 'gov', 'amount_lakh': 8.680529791581764, 'sub': {'frm_sub': 'stabilisation_fund', 'to_sub': 'stabilisation_fund'}, 'instrument': 'fund', 'direction': 'decrease', 'ref': 'edu_health', 'engine': 'development'}
+== fund_release
+    {'kind': 'fund_release', 'frm': 'rbk', 'to': 'gov', 'amount_lakh': 22.276735527128967, 'sub': {'frm_sub': 'stabilisation_fund', 'to_sub': 'stabilisation_fund'}, 'instrument': 'fund', 'direction': 'decrease', 'engine': 'commodities'}
+== gov_purchase:budget
+    {'kind': 'gov_purchase:budget', 'frm': 'gov', 'to': 'firm', 'amount_lakh': 88.62033748544339, 'engine': 'econ_m'}
+== gov_purchase:development
+    {'kind': 'gov_purchase:development', 'frm': 'gov', 'to': 'firm', 'amount_lakh': 30.51875780056504, 'engine': 'development'}
+== import
+    {'kind': 'import', 'frm': 'hh', 'to': 'row', 'amount_lakh': 12.48579, 'ref': 'financing:monetary_leak', 'engine': 'government'}
+    {'kind': 'import', 'frm': 'gov', 'to': 'row', 'amount_lakh': 307.31707317073165, 'engine': 'agriculture'}
+== interest:bank_deposits
+    {'kind': 'interest:bank_deposits', 'frm': 'bank', 'to': 'hh', 'amount_lakh': 7.983739754864742, 'engine': 'money'}
+== interest:bank_loans
+    {'kind': 'interest:bank_loans', 'frm': 'firm', 'to': 'bank', 'amount_lakh': 11.163485276841863, 'engine': 'money'}
+== interest:external_debt
+    {'kind': 'interest:external_debt', 'frm': 'gov', 'to': 'row', 'amount_lakh': 8.188343223434664, 'engine': 'development'}
+== interest:market_loans
+    {'kind': 'interest:market_loans', 'frm': 'gov', 'to': 'bank', 'amount_lakh': 3.761024, 'engine': 'government'}
+== interest:overdraft
+    {'kind': 'interest:overdraft', 'frm': 'gov', 'to': 'bank', 'amount_lakh': 0.10014153157026963, 'engine': 'development'}
+== interest:private_credit
+    {'kind': 'interest:private_credit', 'frm': 'firm', 'to': 'gov', 'amount_lakh': 0.3236045562027968, 'engine': 'development'}
+== interest:ways_means
+    {'kind': 'interest:ways_means', 'frm': 'gov', 'to': 'rbk', 'amount_lakh': 0.781667, 'engine': 'government'}
+== loan
+    {'kind': 'loan', 'frm': 'bank', 'to': 'gov', 'amount_lakh': 30.448558, 'instrument': 'gov_debt_dom', 'direction': 'increase', 'ref': 'financing:market', 'engine': 'government'}
+== loan:private_credit
+    {'kind': 'loan:private_credit', 'frm': 'gov', 'to': 'firm', 'amount_lakh': 2.5, 'instrument': 'loans', 'direction': 'increase', 'sub': {'frm_sub': 'private_credit', 'to_sub': 'main'}, 'engine': 'development'}
+== repay
+    {'kind': 'repay', 'frm': 'gov', 'to': 'bank', 'amount_lakh': 9.40256, 'instrument': 'gov_debt_dom', 'direction': 'decrease', 'ref': 'financing:market_amortisation', 'engine': 'government'}
+    {'kind': 'repay', 'frm': 'rbk', 'to': 'hh', 'amount_lakh': 55.62216409584977, 'instrument': 'currency', 'direction': 'decrease', 'engine': 'money'}
+    {'kind': 'repay', 'frm': 'gov', 'to': 'row', 'amount_lakh': 5.3704493192738525, 'instrument': 'gov_debt_ext', 'direction': 'decrease', 'engine': 'development'}
+== repay:private_credit
+    {'kind': 'repay:private_credit', 'frm': 'gov', 'to': 'firm', 'amount_lakh': 0.9245844462937052, 'instrument': 'loans', 'direction': 'decrease', 'sub': {'frm_sub': 'private_credit', 'to_sub': 'main'}, 'engine': 'development'}
+== sales:firms_agent
+    {'kind': 'sales:firms_agent', 'frm': 'hh', 'to': 'firm', 'amount_lakh': 0.399984, 'engine': 'firms_agent'}
+== tax:direct
+    {'kind': 'tax:direct', 'frm': 'hh', 'to': 'gov', 'amount_lakh': 29.485224831047606, 'engine': 'econ_m'}
+== tax:export_duty
+    {'kind': 'tax:export_duty', 'frm': 'firm', 'to': 'gov', 'amount_lakh': 28.935099305272548, 'engine': 'commodities'}
+== tax:indirect
+    {'kind': 'tax:indirect', 'frm': 'firm', 'to': 'gov', 'amount_lakh': 214.7902791524386, 'engine': 'econ_m'}
+== transfer:fund_release
+    {'kind': 'transfer:fund_release', 'frm': 'gov', 'to': 'hh', 'amount_lakh': 22.276735527128967, 'engine': 'commodities'}
+== transfer:other
+    {'kind': 'transfer:other', 'frm': 'gov', 'to': 'hh', 'amount_lakh': 14.608333333333274, 'engine': 'econ_m'}
+== transfer:relief
+    {'kind': 'transfer:relief', 'frm': 'gov', 'to': 'hh', 'amount_lakh': 0.7355382408515381, 'why': 'flood relief: camps and cash (A-DS-7)', 'engine': 'disasters'}
+== transfer:remittance
+    {'kind': 'transfer:remittance', 'frm': 'row', 'to': 'hh', 'amount_lakh': 83.31078285785973, 'engine': 'econ_m'}
+== wage:firms_agent
+    {'kind': 'wage:firms_agent', 'frm': 'firm', 'to': 'hh', 'amount_lakh': 0.49998, 'engine': 'firms_agent'}
+== wage:private
+    {'kind': 'wage:private', 'frm': 'firm', 'to': 'hh', 'amount_lakh': 691.5065063131552, 'sector': 'rice_food', 'engine': 'econ_m'}
+== wage:public
+    {'kind': 'wage:public', 'frm': 'gov', 'to': 'hh', 'amount_lakh': 132.9305062281651, 'engine': 'econ_m'}
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && grep -rn "sector_month" kerala_sim/world/engines/econ_m.py | head -20 && grep -rn "sectors" kerala_sim/world/engines/econ_m.py | grep -n "put\|sector_month" | head
+66:    writes = ("econ_m.month", "econ_m.sector_month", "econ_m.inputs_applied")
+295:        base = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows)
+298:        mo = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, overrides=overrides)
+303:        sector_month = {}
+307:            sector_month[s] = {
+314:        world.put("econ_m.sector_month", {"label": tick.label, "sectors": sector_month}, self.key)
+5:314:        world.put("econ_m.sector_month", {"label": tick.label, "sectors": sector_month}, self.key)
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/kerala_sim/world/engines/econ_m.py [90m[offset=285, limit=40][0m
+[0m$ [0mcd sim && grep -rn "deprived_pct\|poverty\|gini" kerala_sim/world/engines/households.py | head -20 && echo --- && grep -rn "unemployment" kerala_sim/world/engines/labour.py | head -20
+168:    def _poverty_line(self, world, year: int, idx: float):
+179:            self.refs["line0"] = eh.poverty_line(model.lpar) * float(model.survey) * cpi_e * float(self.cfg["poverty_line_scale"]) / 12.0
+339:        # ---- aggregates: deprived, poverty, Gini, food share, the 15-cell view
+345:        z = self._poverty_line(world, year, idx)
+350:        gini = les.gini_mixture(Pf[live], np.maximum(Chead[live], 1e-9), sgc[live])
+379:            "unmet_need_lakh": float(unmet.sum()), "poverty_pct": None if pov is None else 100 * pov, "gini": gini, "food_share_pct": 100 * food_share,
+394:        ind = {"hh_check_1": round(abs(hh1), 9), "hh_check_2": round(abs(hh2), 9), "hh_check_3": round(abs(hh3), 9), "hh_deprivation_wl": round(dep_wl, 5), "hh_deprived_k": round(deprived / 1000, 2), "hh_deprived_pct": round(100 * deprived / Pf.sum(), 3), "hh_unmet_lakh": round(float(unmet.sum()), 3),
+395:               "hh_gini": round(gini, 4), "hh_food_share_pct": round(100 * food_share, 2), "hh_kappa": round(kappa, 4),
+398:            ind["hh_poverty_pct"] = round(100 * pov, 3)
+---
+7:~econ.year (unemployment at the last close). Writes labour.month, labour.offsets. Bus: `strike` (size persons, days; fields unit, sector, demand, offer, gap,
+234:        ind = {"labour_unemployment_pct": round(100 * month["unemployment_rate"], 3), "agri_wage_index": round(month["agri_wage_index"], 4)}
+304:        U, lf, emp = self._unemployment(world, view, tick.label)
+305:        return {"label": tick.label, "active": True, "unemployment_rate": U, "labour_force_k": lf, "employed_k": emp,
+317:    def _unemployment(self, world, view, label: str = "") -> tuple[float, float, float]:
+332:                u0 = float((world.get("~econ.year", self.key) or {}).get("unemployment_pct") or 0.0) / 100.0
+339:        return bg.unemployment_rate(lf, emp), lf, emp
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/kerala_sim/world/engines/households.py [90m[limit=45, offset=336][0m
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && grep -n "def to_plain" -A 30 kerala_sim/world/ledger.py && echo --- && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -c "
+import json
+d=json.load(open('runs/world-1955-01_1955-12-steer-s1955/months.json'))
+ind=d['1955-01']['indicators']
+print([k for k in ind if 'demog' in k or 'pop' in k])
+print('demog_pop_m', ind.get('demog_pop_m'))
+"
+488:    def to_plain(self) -> dict:
+489-        return {
+490-            "balances": copy.deepcopy(self._balances),
+491-            "sides": {f"{k[0]}|{k[1]}|{k[2]}": v for k, v in self._sides.items()},
+492-            "net_lending": copy.deepcopy(self._net_lending),
+493-            "capital": copy.deepcopy(self._capital),
+494-            "physical": copy.deepcopy(self._physical),
+495-            "year_posts": copy.deepcopy(self._year_posts),
+496-        }
+497-
+498-    @classmethod
+499-    def from_plain(cls, d: dict) -> Ledger:
+500-        ledger = cls(opening={})
+501-        ledger._balances = copy.deepcopy(d.get("balances", {}))
+502-        sides_raw = d.get("sides", {})
+503-        ledger._sides = {}
+504-        for k_str, v in sides_raw.items():
+505-            parts = k_str.split("|")
+506-            if len(parts) == 3:
+507-                ledger._sides[(parts[0], parts[1], parts[2])] = v
+508-        ledger._net_lending = copy.deepcopy(d.get("net_lending", {}))
+509-        ledger._capital = copy.deepcopy(d.get("capital", {}))
+510-        ledger._physical = copy.deepcopy(d.get("physical", {}))
+511-        ledger._year_posts = copy.deepcopy(d.get("year_posts", {}))
+512-        return ledger
+513-
+514-
+515-# ------------------------------------------------------------------------------------------------------ I-5 and I-6
+516-I6_KEYS = {"wage:private": "wage", "wage:public": "wage_public", "tax:direct": "tax_direct",
+517-           "tax:indirect": "tax_indirect", "gov_purchase:budget": "gov_purchase", "transfer:other": "transfer"}
+518-
+---
+['population_m', 'demog_pop_m', 'demog_cbr_ann', 'demog_cdr_ann']
+demog_pop_m 19.4985
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && ls "runs/world-1955-01_1955-12-steer-s1955/world" && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -c "
+import json
+d=json.load(open('runs/world-1955-01_1955-12-steer-s1955/world/ledger/ledger.json'))
+b=d['balances']
+print(list(b.keys()))
+print(json.dumps(b['gov'], indent=1)[:800])
+print(json.dumps(b['bank'], indent=1)[:500])
+"
+agriculture
+arrays.npz
+builds
+capacity
+capacity_state
+commodities
+community
+demography
+development
+disasters
+econ_m
+effects
+exchanges
+firms_agent
+flows
+foreign
+government
+hazards
+health
+households
+identity
+labour
+ledger
+legislature
+migration
+money
+negotiations
+params
+people
+plantations
+politics
+population
+rbk
+society
+sport
+world.json
+['hh', 'firm', 'se', 'coop', 'bank', 'rbk', 'gov', 'row']
+{
+ "stabilisation_fund": {
+  "fund": 270.3252854237436
+ },
+ "edu_health": {
+  "deposits": 113.7903257533636
+ },
+ "industry_jv": {
+  "deposits": -115.79815662957013
+ },
+ "private_credit": {
+  "deposits": 110.96800034307519,
+  "loans": 93.17972187662787
+ },
+ "main": {
+  "gov_debt_ext": 155.5639532596591,
+  "gov_debt_dom": 2418.458113000001,
+  "currency": -4600.5998675719175
+ },
+ "treasury": {
+  "deposits": -330.19516275516054
+ }
+}
+{
+ "development_fund": {
+  "deposits": 1387.7947897183135
+ },
+ "main": {
+  "gov_debt_dom": 1919.0265370000013,
+  "deposits": 6524.053473859683,
+  "loans": 2231.0321667476474
+ },
+ "at_rbk": {
+  "reserves": 1543.8867596774942
+ }
+}
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && grep -rn "engines.yaml" tests/*.py kerala_sim/**/*.py | head -20 && echo --- && grep -rn "writes" kerala_sim/world/schema.py kerala_sim/world/registry.py tests/test_catalogue_mirrors.py 2>/dev/null | head -30
+tests/test_world.py:290:    eng_yaml = paths.SIM / "params" / "engines.yaml"
+tests/test_world_development.py:71:    eng_yaml = yaml.safe_load((paths.SIM / "params" / "engines.yaml").read_text(encoding="utf-8"))
+tests/test_world_monthly.py:165:    eng_p = paths.SIM / "params" / "engines.yaml"
+kerala_sim/world/__main__.py:42:    engines_yaml = paths.SIM / "params" / "engines.yaml"
+kerala_sim/world/__main__.py:43:    engines = load_engines(engines_yaml, include_disabled=False)
+kerala_sim/world/__main__.py:72:        engines = load_engines(paths.SIM / "params" / "engines.yaml", only=only)
+kerala_sim/world/contract.py:92:    phase: str = ""                # empty means "as listed in engines.yaml"
+kerala_sim/world/runner.py:162:    """Load engines (registry.load_engines; default path = paths.SIM / "params" / "engines.yaml"), sort them
+kerala_sim/world/runner.py:165:    eng_p = engines_path or (paths.SIM / "params" / "engines.yaml")
+---
+kerala_sim/world/schema.py:168:            for p in getattr(eng, "writes", ()):
+kerala_sim/world/registry.py:24:        for p in getattr(e, "writes", ()):
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/kerala_sim/world/registry.py [90m[limit=40, offset=1][0m
+[0m→ [0mRead sim/kerala_sim/world/schema.py [90m[limit=40, offset=150][0m
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && grep -rn "check_engines" . --include=*.py | head
+./kerala_sim/world/runner.py:169:    problems = sch.check_engines(sorted_engines)
+./kerala_sim/world/schema.py:160:    def check_engines(self, engines) -> list[str]:
+./tests/test_world_schema.py:20:    assert sch.check_engines(w.engines) == []
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && sed -n 280,310p tests/test_world.py && echo --- && sed -n 155,185p tests/test_world_monthly.py && echo --- && sed -n 60,85p tests/test_world_development.py
+assert (out_dir / "months.json").exists()
+    df = pd.read_csv(out_dir / "indicators.csv")
+    assert df.columns[0] == "period"
+    assert (out_dir / "proposals.json").exists()
+    assert (out_dir / "summary.md").exists()
+    assert (out_dir / "world" / "world.json").exists()
+    assert (out_dir / "shadow" / "toyclock" / "months.json").exists()
+
+
+def test_registry_yaml_loads():
+    eng_yaml = paths.SIM / "params" / "engines.yaml"
+    engs = [e for e in registry.load_engines(eng_yaml, include_disabled=True) if e.key.startswith("toy")]
+    assert [e.key for e in engs] == [
+        "toyclock",
+        "toyreader",
+        "toyrandom",
+        "toylag",
+        "toyannual",
+        "toycanon",
+    ]
+
+
+def test_due_routing():
+    from kerala_sim.calendar import Due
+
+    stepped_dues = []
+
+    class DueEngine(BaseEngine):
+        key = "story_opinion"
+        cadence = frozenset({"L"})
+        calendar_keys = ("opinion",)
+---
+
+def test_save_load_agriculture_money(tmp_path):
+    modes = Modes([], default="native")
+    world1 = make_world(seed=1, only=["population", "agriculture", "money"], modes=modes)
+    for lbl in labels("1947-08", "1948-03"):
+        y, m = parse_label(lbl)
+        runner.step_month(world1, Tick(y, m), dues=[])
+
+    world1.save(tmp_path / "world_save")
+
+    eng_p = paths.SIM / "params" / "engines.yaml"
+    new_engines = registry.load_engines(eng_p, only=["population", "agriculture", "money"])
+    sorted_new = order.sort(new_engines)
+    world2 = World.load(tmp_path / "world_save", engines=sorted_new, modes=modes)
+
+    runner.step_month(world1, Tick(1948, 4), dues=[])
+    runner.step_month(world2, Tick(1948, 4), dues=[])
+
+    assert world1.state["agriculture"]["food"] == world2.state["agriculture"]["food"]
+    assert world1.state["money"]["month"] == world2.state["money"]["month"]
+
+
+def test_wpi_restored():
+    assert set(eco.WPI_ANCHORS.keys()) == set(ORIGINAL_WPI_ANCHORS.keys())
+    m = Money()
+    m.init(None, Tick(1947, 8))
+    assert "1949-03" in eco.WPI_ANCHORS
+---
+        proj_fixture = paths.SIM / "tests" / "fixtures" / "projects_test.yaml"
+        mp.setattr(devkit, "PATH", dev_fixture)
+        mp.setattr(devkit, "PROJECTS_PATH", proj_fixture)
+        w = runner.make_world(seed=1950)
+        canon = CanonSource()
+        halts = _run_through(w, "1947-08", "1952-12", canon)
+        w._test_halts = halts
+    return w
+
+
+def test_unchanged_before_act(real_world):
+    eng_yaml = yaml.safe_load((paths.SIM / "params" / "engines.yaml").read_text(encoding="utf-8"))
+    only_keys = [e["key"] for e in eng_yaml if e.get("enabled") and e["key"] != "development"]
+    w3 = runner.make_world(seed=1950, only=only_keys)
+    canon = CanonSource()
+    _run_through(w3, "1947-08", "1951-07", canon)
+    for lbl in labels("1947-08", "1951-07"):
+        assert w3.history[lbl]["indicators"] == real_world.history[lbl]["indicators"]
+        assert w3.history[lbl]["events"] == real_world.history[lbl]["events"]
+        assert w3.history[lbl]["draws"] == real_world.history[lbl]["draws"]
+
+
+def test_no_dev_indicators_before_act(real_world):
+    for lbl in labels("1947-08", "1951-07"):
+        inds = real_world.history[lbl]["indicators"]
+        for k in inds:
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && sed -n 180,260p kerala_sim/world/runner.py
+def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = None) -> dict:
+    """One month. Steps, in phase order:
+    1. world.tick = tick; world.snapshot_lag()
+    2. dues = calendar.due(tick.year, tick.month) if dues is None; group by d.engine
+    3. for each phase in PHASES:
+         non-iterating engines step, handle events, dispatch events
+         iterating engines step, handle events, fixed-point loop
+    4. record["indicators"] = {"period": tick.label, **indicators}  (period first)
+    5. world.history[tick.label] = record; return record
+    While the month runs, world.month_record is the record being built (the ledger engine reads its "posts").
+    Record keys, always present: events, draws, indicators, proposals, registry, by_engine, shadow, posts, handled."""
+    world.tick = tick
+    world.snapshot_lag()
+    reset_counters(tick.label)
+    if not hasattr(world, "queue"):
+        world.queue = []
+
+    if dues is None:
+        dues = calendar.due(tick.year, tick.month)
+
+    record = {
+        "events": [],
+        "draws": [],
+        "indicators": {},
+        "proposals": [],
+        "registry": [],
+        "by_engine": {},
+        "shadow": {},
+        "posts": [],
+        "handled": [],
+    }
+    top_indicators = {}
+    world.month_record = record          # the month so far, for close-phase readers such as the ledger (not saved)
+
+    incoming_queue = list(world.queue)
+    world.queue = []
+    same_month_events: dict[str, list[dict]] = {e.key: [] for e in world.engines}
+    taxonomy = load_taxonomy()
+
+    all_phases = list(PHASES) + [""]
+    for phase_name in all_phases:
+        phase_engines = [e for e in world.engines if getattr(e, "phase", "") == phase_name]
+        if not phase_engines:
+            continue
+
+        non_iterating = [e for e in phase_engines if not getattr(e, "iterate", False)]
+        iterating = [e for e in phase_engines if getattr(e, "iterate", False)]
+
+        for engine in non_iterating:
+            mode = world.mode_of(engine.key, tick.year)
+            if mode == "off":
+                record["by_engine"][engine.key] = {
+                    "mode": "off",
+                    "stepped": False,
+                    "assumptions": [],
+                    "due": [],
+                }
+                continue
+
+            if engine.key not in world._initialised:
+                engine.init(world, tick)
+                world._initialised.add(engine.key)
+
+            # 1. Event handling before step
+            q_events = [ev for ev in incoming_queue
+                        if ev.get("kind") in getattr(engine, "handles", ()) and engine.key not in ev.get("_served", ())]
+            s_events = same_month_events[engine.key]
+            rng_h = world.streams.get(engine.key + ":handle", tick.year)
+            for ev in q_events + s_events:
+                record["handled"].append({"event": ev["id"], "engine": engine.key})
+                res_h = engine.handle(world, tick, ev, rng_h)
+                _check_and_record_posts(engine, res_h, record, mode)
+                _check_bus(engine, res_h)
+                _merge_result_into_record(res_h, record, top_indicators, mode, engine.key)
+
+            # 2. Engine step
+            rng = world.streams.get(engine.key, tick.year)
+            due_e = [
+                d for d in dues
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && grep -rn "by_engine" tests/*.py | head -20 && echo --- && grep -rn "def test" tests/test_canon_parity_B.py | head
+tests/test_econ_m_native.py:68:    assert rec["by_engine"]["econ_plan"]["stepped"] and rec["by_engine"]["econ_plan"]["mode"] == "native"
+tests/test_econ_m_native.py:69:    assert rec["by_engine"]["econ_m"]["mode"] == "native"
+tests/test_econ_plan_close.py:140:    rec["by_engine"] = {k: v for k, v in rec["by_engine"].items() if k != "econ_m"}
+tests/test_households.py:85:        r["by_engine"].pop("households", None)
+tests/test_households.py:87:        r["by_engine"].pop("households", None)
+tests/test_parity_1951.py:63:    """Engines added after the approved run (here `params`) add rows to each record's "by_engine". Drop every
+tests/test_parity_1951.py:64:    by_engine key that is not in the approved record of the same month; drop posts, handled and bus when approved lacks
+tests/test_parity_1951.py:71:            if "by_engine" in rec and "by_engine" in app_rec:
+tests/test_parity_1951.py:72:                rec["by_engine"] = {
+tests/test_parity_1951.py:73:                    k: v for k, v in rec["by_engine"].items()
+tests/test_parity_1951.py:74:                    if k in app_rec["by_engine"]
+tests/test_world.py:338:    assert w.history["1947-08"]["by_engine"]["story_opinion"]["stepped"] is False
+tests/test_world.py:343:    assert w.history["1947-09"]["by_engine"]["story_opinion"]["stepped"] is True
+tests/test_world_big.py:57:        pol_be = world.history[lbl]["by_engine"]["politics"]
+tests/test_world_canon.py:120:        for k in ("by_engine", "proposals", "registry"):
+tests/test_world_constitution_system.py:181:    assert "A-PO-E2" in rec["by_engine"]["politics"]["assumptions"]
+tests/test_world_contract_v2.py:378:    assert rec["by_engine"]["old_eng"]["stepped"] is True
+tests/test_world_contract_v2.py:379:    assert rec["by_engine"]["old_eng"]["assumptions"] == ["A-OLD"]
+---
+111:def test_canon_parity_B_only_the_known_differences():
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/kerala_sim/world/modes.py [90m[limit=25][0m
+> build · deepseek-v4.1-flash-free
+Now I'll write the accounts module.
+[0m← [0mWrite sim/kerala_sim/world/accounts.py
+Created file successfully: sim/kerala_sim/world/accounts.py
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/accounts.py
+Index: sim/kerala_sim/world/accounts.py
+===================================================================
+--- sim/kerala_sim/world/accounts.py
++++ sim/kerala_sim/world/accounts.py
+@@ -319,17 +319,15 @@
+         if isinstance(val, dict):
+             if not isinstance(dst.get(key), dict):
+                 dst[key] = {}
+             _merge_sum(dst[key], val)
+-        elif isinstance(val, bool) or not isinstance(val, (int, float)):
+-            if key not in dst:
+-                dst[key] = val
+-        elif isinstance(dst.get(key), (int, float)) and not isinstance(dst.get(key), bool):
+-            dst[key] = dst[key] + val
+-        elif key not in dst:
+-            dst[key] = val
+-        else:
+-            dst[key] = val
++        elif isinstance(val, bool):
++            dst.setdefault(key, val)
++        elif isinstance(val, (int, float)):
++            cur = dst.get(key)
++            dst[key] = (cur if isinstance(cur, (int, float)) and not isinstance(cur, bool) else 0) + val
++        else:                                   # None or a string: the first month's value stays
++            dst.setdefault(key, val)
+ 
+ 
+ def _mean_skip_none(months: list[dict], key: str):
+     vals = [m.get(key) for m in months if isinstance(m, dict) and isinstance(m.get(key), (int, float))
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite sim/kerala_sim/world/engines/accounts.py
+Created file successfully: sim/kerala_sim/world/engines/accounts.py
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/params/engines.yaml
+Index: sim/params/engines.yaml
+===================================================================
+--- sim/params/engines.yaml
++++ sim/params/engines.yaml
+@@ -42,8 +42,9 @@
+ - {key: demography,  module: kerala_sim.world.engines.demography,  class: Demography,         enabled: true, phase: physical}
+ - {key: econ_m,      module: kerala_sim.world.engines.econ_m,      class: EconMonthly,         enabled: true, phase: market}
+ - {key: rbk,         module: kerala_sim.world.engines.rbk,         class: RBK,                enabled: true, phase: close}   # T-0056: the RBK sheet, before the ledger
+ - {key: ledger,      module: kerala_sim.world.engines.ledger,      class: LedgerEngine,       enabled: true, phase: close}
++- {key: accounts,    module: kerala_sim.world.engines.accounts,    class: Accounts,           enabled: true, phase: close}   # T-0094: the national accounts, native from 1956-01
+ - {key: toyclock,  module: kerala_sim.world.engines.toy, class: ToyClock,  enabled: false}
+ - {key: toyreader, module: kerala_sim.world.engines.toy, class: ToyReader, enabled: false}
+ - {key: toyrandom, module: kerala_sim.world.engines.toy, class: ToyRandom, enabled: false}
+ - {key: toylag,    module: kerala_sim.world.engines.toy, class: ToyLag,    enabled: false}
+
+[0m← [0mEdit sim/params/world_modes.yaml
+Index: sim/params/world_modes.yaml
+===================================================================
+--- sim/params/world_modes.yaml
++++ sim/params/world_modes.yaml
+@@ -56,8 +56,10 @@
+   - {years: "1952-", engines: [econ_m, econ_plan], mode: native}   # econ_m native from 1952 (T-0051, D7 section 5)
+   - {years: "1947-", engines: [econ_m], mode: shadow}   # the monthly economy block stays in shadow until phase B (T-0045)
+   - {years: "1947-1954", engines: [exchanges], mode: "off"}   # T-0089 C2: the exchange kit, native from 1955-01
+   - {years: "1955-", engines: [exchanges], mode: native}
++  - {years: "1947-1955", engines: [accounts], mode: "off"}   # T-0094: the national accounts, native from 1956-01
++  - {years: "1956-", engines: [accounts], mode: native}
+   # Approved years: the canon engine imports them. T-0006/T-0007 add their engines to this row.
+   - {years: "1947-1949", engines: [canon, params, climate, population, agriculture, money, festivals, econ, politics, legislature, hazards, negotiations, effects, society, commodities, sport, people, flows, development], mode: import}
+   - {years: "1947-1949", engines: "*", mode: shadow}
+   - {years: "1950-", engines: "*", mode: native}
+
+[0m← [0mEdit sim/params/schema.yaml
+Index: sim/params/schema.yaml
+===================================================================
+--- sim/params/schema.yaml
++++ sim/params/schema.yaml
+@@ -50,8 +50,10 @@
+   agriculture_v2.offsets: {kind: blob, dims: [], unit: factor, owner: agriculture_v2, lag: 0, canon_anchor: false, description: "shadow twin: A-CC-agriculture yield multipliers by year and season"}
+   agriculture_v2.clashes: {kind: blob, dims: [], unit: mixed, owner: agriculture_v2, lag: 0, canon_anchor: false, description: "shadow twin: offsets outside their bounds (used, never clipped)"}
+   money.month: {kind: blob, dims: [], unit: mixed, owner: money, lag: 0, canon_anchor: false, description: "monthly monetary and banking indicators"}
+   rbk.sheet: {kind: blob, dims: [], unit: Rs lakh, owner: rbk, lag: 0, canon_anchor: false, description: "the Reserve Bank of Kerala balance sheet at the month close: reserves, securities, notes, bank balances, reserve cover (T-0056)"}
++  accounts.month: {kind: blob, dims: [], unit: Rs lakh, owner: accounts, lag: 0, canon_anchor: false, description: "the month's national accounts (T-0094, D14 phase 0): output, income, the budget, the balance of payments, stocks and welfare, built from the posts"}
++  accounts.year: {kind: blob, dims: [], unit: Rs lakh, owner: accounts, lag: 0, canon_anchor: false, description: "the year's national accounts (T-0094): flows summed over the months, stocks at December, welfare as mean and December"}
+   disasters.month: {kind: blob, dims: [], unit: mixed, owner: disasters, lag: 1, canon_anchor: false, description: "the month flood and landslide outcome: rain ratios by division, the flood (severity, deaths, damage, relief, output share) and the landslides (T-0055)"}
+   disasters.ledger: {kind: blob, dims: [], unit: Rs lakh, owner: disasters, lag: 1, canon_anchor: false, description: "relief and repair entries for the next budget (add_to_head), read by econ at the January plan (T-0055 X02)"}
+   disasters.capital: {kind: blob, dims: [], unit: Rs lakh, owner: disasters, lag: 1, canon_anchor: false, description: "the capital destroyed by floods, by division and sector split; econ takes it from its capital stock at the December close and replays it after a load (T-0055 X01)"}
+   plantations.output: {kind: blob, dims: [], unit: tonnes, owner: plantations, lag: 0, canon_anchor: false, description: "T-0060 (D03, P01): the month's rubber, tea and coffee output in tonnes, the no-response tonnes, tapping intensity, real relative price and planting"}
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -c "
+import json
+from kerala_sim.world import accounts as A
+d=json.load(open('runs/world-1955-01_1955-12-steer-s1955/months.json'))
+mons=[]; prev=None; maxg=maxb=maxr=0
+for lab in sorted(d):
+    rec=dict(d[lab]); rec['label']=lab
+    acc=A.month_accounts(rec, prev_reserves_lakh=prev)
+    mons.append(acc)
+    g=acc['government']['net_lending']; maxg=max(maxg, abs(g-rec['indicators']['ledger_gov_net_lending_lakh']))
+    ca,cap,ov=acc['external']['current_account'],acc['external']['capital_account'],acc['external']['overall']
+    maxr=max(maxr,abs(ca+cap-ov))
+    if acc['unclassified']: print('UNCLASS',lab,acc['unclassified'])
+    if prev is not None: maxb=max(maxb,abs(acc['external']['reserves_change']-acc['external']['overall']))
+    prev=rec['indicators']['ledger_rbk_reserves_lakh']
+y=A.year_accounts(mons)
+print('max gov',maxg,'max bop',maxb,'max ca+cap-ov',maxr)
+print('year', y['label'], y['months'])
+e=y['external']
+for k in ('exports','imports','trade_balance','remittances','interest_paid_abroad','grants','current_account','capital_account','overall'):
+    print(k, e[k])
+print('gov net lending', y['government']['net_lending'], 'hh balance', y['income']['household_balance'])
+print('unclassified', y['unclassified'], 'fin_other', y['financial_other'])
+print('gaps', y['gaps'])
+print('welfare dec', y['welfare']['december'])
+"
+
+max gov 0.004997503212109677 max bop 0.006336324399299542 max ca+cap-ov 0
+year 1955 12
+exports 7372.7223998332565
+imports 8307.666944944112
+trade_balance -934.9445451108553
+remittances 999.7293942943169
+interest_paid_abroad 8.188343223434664
+grants 0.0
+current_account 56.59650596002668
+capital_account -5.3704493192738525
+overall 51.22605664075283
+gov net lending -1804.0448927570872 hh balance 29494.59051097563
+unclassified {} fin_other {'bank_repay': 258.2848503982859, 'repay': 343.392225533853, 'fund': 227.62441436287963, 'dev_deposit:credit': 93.72770003177398, 'dev_deposit:recap': 200.0, 'dev_deposit:spend': 323.61064564926414, 'dev_deposit:overdraft': 4.096112508379843, 'loan:private_credit': 30.0, 'dev_deposit:private_lend': 30.0, 'repay:private_credit': 12.126973844086908, 'dev_deposit:private_receipts': 16.371414689517326, 'default:private_credit': 5.106094250141855, 'bank_failure_loss': 18.745994774402703, 'currency': 269.61898092325146, 'fund_release': 35.39645810129524, 'bank_credit': 53.64750219861753}
+gaps ['household consumption is not posted (D14 phase 1)', 'private investment is not posted (D14 phase 5)']
+welfare dec {'poverty_pct': None, 'gini': None, 'deprived_pct': None, 'unemployment_pct': None, 'population_m': 19.9699}
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite sim/tests/test_t0094_accounts.py
+Created file successfully: sim/tests/test_t0094_accounts.py
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/tests/test_t0094_accounts.py
+Index: sim/tests/test_t0094_accounts.py
+===================================================================
+--- sim/tests/test_t0094_accounts.py
++++ sim/tests/test_t0094_accounts.py
+@@ -39,9 +39,9 @@
+ 
+ # --------------------------------------------------------------------------------------------- the current-flow rule
+ def test_is_current_needs_no_instrument_and_no_capital():
+     assert A.is_current({"kind": "wage:private", "amount_lakh": 1.0})
+-    assert A.is_current({"kind": "x", "instrument": None}) is False or True      # None is still an `instrument` key
++    assert A.is_current({"kind": "x", "instrument": None}) is False      # the key's presence is what matters
+     assert A.is_current({"kind": "loan", "instrument": "gov_debt_dom", "amount_lakh": 1.0}) is False
+     assert A.is_current({"kind": "bank_failure_loss", "capital": True, "amount_lakh": 1.0}) is False
+     assert A.is_current({"kind": "bank_failure_loss", "capital": False, "amount_lakh": 1.0}) is True
+     assert A.is_current({"kind": "export", "amount_lakh": 1.0, "sector": "plantations"}) is True
+
+[0m← [0mEdit sim/tests/test_t0094_accounts.py
+Index: sim/tests/test_t0094_accounts.py
+===================================================================
+--- sim/tests/test_t0094_accounts.py
++++ sim/tests/test_t0094_accounts.py
+@@ -116,17 +116,8 @@
+     data = fixture()
+     months = months_of(data, channels=_channels)
+     year = A.year_accounts(months)
+ 
+-    def check(dst, key, months_key):
+-        """Every leaf of the year's flow equals the sum of the twelve months' leaves."""
+-        for k, v in dst.items():
+-            if isinstance(v, dict):
+-                check(v, k, months_key)
+-            else:
+-                vals = [(m[months_key].get(k) if isinstance(m[months_key], dict) else None) for m in months] \
+-                    if not isinstance(dst, dict) else None
+-
+     def walk(block: str):
+         out = year[block]
+ 
+         def rec(path, node):
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/tests/test_t0094_accounts.py
+Index: sim/tests/test_t0094_accounts.py
+===================================================================
+--- sim/tests/test_t0094_accounts.py
++++ sim/tests/test_t0094_accounts.py
+@@ -107,12 +107,8 @@
+                             "bank": {"main": {"deposits": 6524.05, "loans": 2231.03}}},
+     }
+ 
+ 
+-def _sum_maps(block: str, months: list[dict]) -> dict:
+-    return A.year_accounts(months)[block]
+-
+-
+ def test_year_flows_equal_the_sum_of_the_months():
+     data = fixture()
+     months = months_of(data, channels=_channels)
+     year = A.year_accounts(months)
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m pytest tests/test_t0094_accounts.py -q 2>&1 | tail -30
+_step_year(unbroken, unbroken_world, data, upto=12)
+        want = unbroken_world.puts["accounts.year"]
+    
+        first_world = StubWorld()
+        first = Accounts()
+        _step_year(first, first_world, data, upto=6)
+        first.save(tmp_path)
+    
+        second_world = StubWorld()
+        second_world.puts = dict(first_world.puts)             # the World keeps what the first engine wrote
+        second = Accounts()
+        second.load(tmp_path)
+        _step_year(second, second_world, data, upto=12)
+    
+>       assert second_world.puts["accounts.year"] == want
+E       AssertionError: assert {'label': '19...64, ...}, ...} == {'label': '19...26, ...}, ...}
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Differing items:
+E         {'months': 18} != {'months': 12}
+E         {'welfare': {'mean': {'poverty_pct': 40.55, 'gini': 0.34, 'deprived_pct': 10.55, 'unemployment_pct': 5.0, ...}, 'december': {'poverty_pct': 41.2, 'gini': 0.34, 'deprived_pct': 11.2, 'unemployment_pct': 5.0, ...}}} != {'welfare': {'mean': {'poverty_pct': 40.65, 'gini': 0.34, 'deprived_pct': 10.65, 'unemployment_pct': 5.0, ...}, 'december': {'poverty_pct': 41.2, 'gini': 0.34, 'deprived_pct': 11.2, 'unemployment_pct': 5.0, ...}}}
+E         {'output': {'by_sector': {'rice_food': 1899.0, 'plantat...
+E         
+E         ...Full output truncated (6 lines hidden), use '-vv' to show
+
+tests\test_t0094_accounts.py:236: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_t0094_accounts.py::test_engine_indicators_are_rounded_and_carry_the_residual
+FAILED tests/test_t0094_accounts.py::test_engine_save_and_load_mid_year_gives_the_same_year_accounts
+2 failed, 11 passed in 3.67s
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m pytest tests/test_t0094_accounts.py::test_engine_indicators_are_rounded_and_carry_the_residual -q 2>&1 | tail -30
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________ test_engine_indicators_are_rounded_and_carry_the_residual __________
+
+    def test_engine_indicators_are_rounded_and_carry_the_residual():
+        data = fixture()
+        w = StubWorld()
+        acc = Accounts()
+        acc.step(w, Tick(1955, 1), [], None)                  # January: no previous reserves, so no residual
+        w.month_record = labelled(data["1955-02"], "1955-02")
+        w.vals = _channels("1955-02", data["1955-02"])
+        res = acc.step(w, Tick(1955, 2), [], None)
+>       assert "acc_bop_residual_lakh" in res.indicators
+E       AssertionError: assert 'acc_bop_residual_lakh' in {'acc_trade_balance_lakh': -78.78, 'acc_current_account_lakh': 4.53, 'acc_gov_net_lending_lakh': -313.28, 'acc_hh_balance_lakh': 2493.5}
+E        +  where {'acc_trade_balance_lakh': -78.78, 'acc_current_account_lakh': 4.53, 'acc_gov_net_lending_lakh': -313.28, 'acc_hh_balance_lakh': 2493.5} = Result(events=[], draws=[], indicators={'acc_trade_balance_lakh': -78.78, 'acc_current_account_lakh': 4.53, 'acc_gov_net_lending_lakh': -313.28, 'acc_hh_balance_lakh': 2493.5}, proposals=[], registry=[], assumptions=[], posts=[], bus=[]).indicators
+
+tests\test_t0094_accounts.py:211: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_t0094_accounts.py::test_engine_indicators_are_rounded_and_carry_the_residual
+1 failed in 0.65s
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/tests/test_t0094_accounts.py
+Index: sim/tests/test_t0094_accounts.py
+===================================================================
+--- sim/tests/test_t0094_accounts.py
++++ sim/tests/test_t0094_accounts.py
+@@ -179,10 +179,10 @@
+     def put(self, path: str, value, writer: str) -> None:
+         self.puts[path] = value
+ 
+ 
+-def _step_year(engine: Accounts, world: StubWorld, data: dict, upto: int = 12):
+-    for m in range(1, upto + 1):
++def _step_year(engine: Accounts, world: StubWorld, data: dict, start: int = 1, upto: int = 12):
++    for m in range(start, upto + 1):
+         label = f"1955-{m:02d}"
+         world.month_record = labelled(data[label], label)
+         world.vals = _channels(label, data[label])
+         engine.step(world, Tick(1955, m), [], None)
+
+[0m← [0mEdit sim/tests/test_t0094_accounts.py
+Index: sim/tests/test_t0094_accounts.py
+===================================================================
+--- sim/tests/test_t0094_accounts.py
++++ sim/tests/test_t0094_accounts.py
+@@ -203,9 +203,12 @@
+ def test_engine_indicators_are_rounded_and_carry_the_residual():
+     data = fixture()
+     w = StubWorld()
+     acc = Accounts()
+-    acc.step(w, Tick(1955, 1), [], None)                  # January: no previous reserves, so no residual
++    w.month_record = labelled(data["1955-01"], "1955-01")
++    w.vals = _channels("1955-01", data["1955-01"])
++    jan = acc.step(w, Tick(1955, 1), [], None)            # January: no previous reserves, so no residual
++    assert "acc_bop_residual_lakh" not in jan.indicators
+     w.month_record = labelled(data["1955-02"], "1955-02")
+     w.vals = _channels("1955-02", data["1955-02"])
+     res = acc.step(w, Tick(1955, 2), [], None)
+     assert "acc_bop_residual_lakh" in res.indicators
+
+[0m← [0mEdit sim/tests/test_t0094_accounts.py
+Index: sim/tests/test_t0094_accounts.py
+===================================================================
+--- sim/tests/test_t0094_accounts.py
++++ sim/tests/test_t0094_accounts.py
+@@ -233,9 +233,9 @@
+     second_world = StubWorld()
+     second_world.puts = dict(first_world.puts)             # the World keeps what the first engine wrote
+     second = Accounts()
+     second.load(tmp_path)
+-    _step_year(second, second_world, data, upto=12)
++    _step_year(second, second_world, data, start=7, upto=12)
+ 
+     assert second_world.puts["accounts.year"] == want
+ 
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m pytest tests/test_t0094_accounts.py -q 2>&1 | tail -20
+.............                                                            [100%]
+13 passed in 0.62s
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -c "
+from kerala_sim.world import registry, order, paths
+from kerala_sim.world.schema import Schema
+engs = registry.load_engines(paths.SIM/'params'/'engines.yaml')
+s = order.sort(engs)
+print([e.key for e in s if e.key in ('rbk','ledger','accounts')])
+sch = Schema.load(paths.SIM/'params'/'schema.yaml')
+print('problems', sch.check_engines(s))
+from kerala_sim.world.modes import Modes
+m = Modes.from_yaml(paths.SIM/'params'/'world_modes.yaml')
+print('1955', m.resolve('accounts',1955), '1956', m.resolve('accounts',1956))
+"
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    from kerala_sim.world import registry, order, paths
+ImportError: cannot import name 'paths' from 'kerala_sim.world' (C:\Users\anant\kerala-oc\T-0094\sim\kerala_sim\world\__init__.py)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -c "
+from kerala_sim import paths
+from kerala_sim.world import registry, order
+from kerala_sim.world.schema import Schema
+engs = registry.load_engines(paths.SIM/'params'/'engines.yaml')
+s = order.sort(engs)
+print([(e.key,e.phase) for e in s if e.key in ('rbk','ledger','accounts')])
+sch = Schema.load(paths.SIM/'params'/'schema.yaml')
+print('problems', sch.check_engines(s))
+from kerala_sim.world.modes import Modes
+m = Modes.from_yaml(paths.SIM/'params'/'world_modes.yaml')
+print('1955', m.resolve('accounts',1955), '1956', m.resolve('accounts',1956))
+"
+[('rbk', 'close'), ('ledger', 'close'), ('accounts', 'close')]
+problems []
+1955 off 1956 native
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m pytest tests/test_world_schema.py tests/test_parity_1951.py tests/test_engines.py tests/test_ledger_legs.py -q 2>&1 | tail -15
+.....................................................................    [100%]
+69 passed in 23.89s
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && grep -rln "1956" tests/*.py | head -20
+tests/test_agenda_c3.py
+tests/test_banking_kit.py
+tests/test_bridge.py
+tests/test_calendar.py
+tests/test_capacity.py
+tests/test_development_finance.py
+tests/test_development_kit.py
+tests/test_econ_plan_close.py
+tests/test_government_b.py
+tests/test_government_c.py
+tests/test_hazard.py
+tests/test_j1_leaders.py
+tests/test_plantations.py
+tests/test_senate.py
+tests/test_t0081_equalisation.py
+tests/test_t0081_plan_outlay.py
+tests/test_t0081_regional.py
+tests/test_t0087_builds.py
+tests/test_t0089a_politics.py
+tests/test_t0089b_economy.py
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m pytest tests/test_t0089b_economy.py -q 2>&1 | tail -12
+.............                                                            [100%]
+13 passed in 7.18s
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -c "
+import json
+from kerala_sim.world import runner
+from kerala_sim.world.contract import Tick
+w = runner.make_world(seed=1, only=['accounts'])
+print('mode 1956', w.mode_of('accounts', 1956), '1955', w.mode_of('accounts', 1955))
+for m in range(1,13):
+    rec = runner.step_month(w, Tick(1956,m), dues=[])
+print('month keys', sorted(w.state['accounts']['month'].keys()))
+print('year label', w.state['accounts']['year']['label'], w.state['accounts']['year']['months'])
+print('indicators', {k:v for k,v in w.history['1956-12']['indicators'].items() if k.startswith('acc')})
+json.dumps(w.state['accounts'])
+print('json ok')
+"
+mode 1956 native 1955 off
+month keys ['external', 'financial_other', 'gaps', 'government', 'income', 'label', 'output', 'sources', 'stocks', 'unclassified', 'welfare']
+year label 1956 12
+indicators {'acc_trade_balance_lakh': 0, 'acc_current_account_lakh': 0.0, 'acc_gov_net_lending_lakh': 0, 'acc_hh_balance_lakh': 0.0}
+json ok
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m pytest tests -q -n auto --dist loadgroup 2>&1 | tail -15
+regs["memberships"]["ioc"]["status"] = "member"
+        d = [d for d in cal.due(1948, 7, ITEMS, regs) if d.item["id"] == "olympics"][0]
+        assert d.eligibility == cal.OK
+        regs["memberships"]["ioc"]["status"] = "none"     # context: true -> still listed as world context
+        d = [d for d in cal.due(1948, 7, ITEMS, regs) if d.item["id"] == "olympics"][0]
+        assert d.eligibility.startswith(cal.CONTEXT)
+        regs["memberships"]["fide"]["status"] = "none"    # no context flag -> hidden
+>       assert "chess-olympiad" not in ids(1950, 8, regs)
+E       AssertionError: assert 'chess-olympiad' not in ['world-feed', 'cold-war-feed', 'approval', 'independence-day', 'sl-memberships', 'harvest-virippu', ...]
+E        +  where ['world-feed', 'cold-war-feed', 'approval', 'independence-day', 'sl-memberships', 'harvest-virippu', ...] = ids(1950, 8, {'foreign_relations': {'india': {'recognised': '1947-08-15', 'level': 'embassy', 'mission': 'New Delhi (1948, P7)', 't...07', 'medals': {'gold': 0, 'silver': 0, 'bronze': 0}, 'team': '4 (athletics, boxing, weightlifting)', ...}}, ...}, ...})
+
+tests\test_calendar.py:86: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_calendar.py::test_eligibility_follows_memberships - Asserti...
+1 failed, 1011 passed in 193.51s (0:03:13)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -c "
+import json
+from kerala_sim.world import accounts as A
+d=json.load(open('runs/world-1955-01_1955-12-steer-s1955/months.json'))
+mons=[];prev=None
+for lab in sorted(d):
+    rec=dict(d[lab]); rec['label']=lab
+    mons.append(A.month_accounts(rec, prev_reserves_lakh=prev)); prev=rec['indicators']['ledger_rbk_reserves_lakh']
+y=A.year_accounts(mons); e=y['external']
+R0=d['1955-01']['indicators']['ledger_rbk_reserves_lakh']; R1=d['1955-12']['indicators']['ledger_rbk_reserves_lakh']
+print('reserves Jan',R0,'Dec',R1,'change',R1-R0)
+print('year external:')
+for k in ('exports','imports','trade_balance','remittances','interest_paid_abroad','grants','current_account','capital_account','overall','reserves_change'):
+    print(' ',k,round(e[k],3))
+print('gov revenue',round(y['government']['revenue_total'],2),'spending',round(y['government']['spending_total'],2),'net',round(y['government']['net_lending'],2))
+print('gov borrowing',y['government']['borrowing'],'repayments',y['government']['repayments'])
+print('hh receipts',round(y['income']['household_receipts'],2),'payments',round(y['income']['household_payments'],2),'balance',round(y['income']['household_balance'],2))
+print('wages private',round(y['income']['wages_private'],2),'public',round(y['income']['wages_public'],2),'other',round(y['income']['wages_other'],2))
+print('transfers',{k:round(v,2) for k,v in y['income']['transfers'].items()})
+print('fin_other',{k:round(v,2) for k,v in sorted(y['financial_other'].items())})
+print('gov revenue kinds',{k:round(v,1) for k,v in sorted(y['government']['revenue'].items())})
+print('gov spending kinds',{k:round(v,1) for k,v in sorted(y['government']['spending'].items())})
+"
+reserves Jan 5128.67 Dec 5177.29 change 48.61999999999989
+year external:
+  exports 7372.722
+  imports 8307.667
+  trade_balance -934.945
+  remittances 999.729
+  interest_paid_abroad 8.188
+  grants 0.0
+  current_account 56.597
+  capital_account -5.37
+  overall 51.226
+  reserves_change 48.62
+gov revenue 3018.18 spending 4822.22 net -1804.04
+gov borrowing {'bank': 381.0080459999999} repayments {'bank': 124.348692, 'row': 5.3704493192738525}
+hh receipts 29916.28 payments 421.68 balance 29494.59
+wages private 26996.76 public 1595.17 other 17.99
+transfers {'transfer:other': 175.3, 'transfer:fund_release': 35.4, 'transfer:relief': 0.74}
+fin_other {'bank_credit': 53.65, 'bank_failure_loss': 18.75, 'bank_repay': 258.28, 'currency': 269.62, 'default:private_credit': 5.11, 'dev_deposit:credit': 93.73, 'dev_deposit:overdraft': 4.1, 'dev_deposit:private_lend': 30.0, 'dev_deposit:private_receipts': 16.37, 'dev_deposit:recap': 200.0, 'dev_deposit:spend': 323.61, 'fund': 227.62, 'fund_release': 35.4, 'loan:private_credit': 30.0, 'repay': 343.39, 'repay:private_credit': 12.13}
+gov revenue kinds {'interest:private_credit': 4.2, 'tax:direct': 321.5, 'tax:export_duty': 133.9, 'tax:indirect': 2558.6}
+gov spending kinds {'gov_purchase:budget': 1063.4, 'gov_purchase:development': 323.6, 'import': 1554.9, 'interest:external_debt': 8.2, 'interest:market_loans': 49.7, 'interest:overdraft': 4.1, 'interest:ways_means': 11.7, 'transfer:fund_release': 35.4, 'transfer:other': 175.3, 'transfer:relief': 0.7, 'wage:public': 1595.2}
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd C:/Users/anant/kerala-oc/T-0094 && git status --porcelain && git branch --show-current && git log --oneline -2
+M collab/tasks/T-0094-national-accounts.md
+ M sim/params/engines.yaml
+ M sim/params/schema.yaml
+ M sim/params/world_modes.yaml
+?? sim/kerala_sim/world/accounts.py
+?? sim/kerala_sim/world/engines/accounts.py
+?? sim/tests/test_t0094_accounts.py
+oc/T-0094
+5bd33cd D14 proposed: review of the economy, households and trade engines, phases 0-2 in detail; T-0094 (national accounts, phase 0) specified for opencode; board
+eef3888 T-0093 queued (user): trade surpluses into RBK reserves, before the 1956 proposal; world-state gaps updated
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite collab/reports/T-0094.md
+Created file successfully: collab/reports/T-0094.md
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/accounts.py
+Index: sim/kerala_sim/world/accounts.py
+===================================================================
+--- sim/kerala_sim/world/accounts.py
++++ sim/kerala_sim/world/accounts.py
+@@ -222,9 +222,9 @@
+         elif kind == "import":
+             imports_by_payer[p.get("frm")] = imports_by_payer.get(p.get("frm"), 0.0) + _amt(p)
+     exports = sum(exports_by_sector.values())
+     imports = sum(imports_by_payer.values())
+-    remittances_ext = sum(_amt(p) for p in current if p.get("kind") == "transfer:remittance")
++    remittances_ext = _row_net(p for p in current if p.get("kind") == "transfer:remittance")
+     interest_paid_abroad = sum(_amt(p) for p in current if p.get("kind", "").startswith("interest:") and p.get("to") == "row")
+     grants = _row_net(p for p in current if p.get("kind") == "aid_grant")
+     current_row = [p for p in current if touches_row(p)]
+     grants_posts = [p for p in current if p.get("kind") == "aid_grant"]
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m pytest tests/test_t0094_accounts.py tests/test_world_schema.py tests/test_parity_1951.py -q 2>&1 | tail -6
+..............................                                           [100%]
+30 passed in 5.09s
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/kerala_sim/world/accounts.py [90m[offset=86, limit=60][0m
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && grep -n "_sum(" kerala_sim/world/accounts.py
+91:def _sum(posts, kind: str | None = None) -> float:
+315:def _merge_sum(dst: dict, src: dict) -> None:
+322:            _merge_sum(dst[key], val)
+351:            _merge_sum(out[block], m.get(block) or {})
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/accounts.py
+Index: sim/kerala_sim/world/accounts.py
+===================================================================
+--- sim/kerala_sim/world/accounts.py
++++ sim/kerala_sim/world/accounts.py
+@@ -87,12 +87,8 @@
+ def _amt(post: dict) -> float:
+     return float(post.get("amount_lakh", 0.0))
+ 
+ 
+-def _sum(posts, kind: str | None = None) -> float:
+-    return sum(_amt(p) for p in posts if kind is None or p.get("kind") == kind)
+-
+-
+ def _row_net(posts) -> float:
+     """Net into Kerala: what row pays less what it is paid (a post from row is +, a post to row is -)."""
+     out = 0.0
+     for p in posts:
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd sim && "C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m pytest tests/test_t0094_accounts.py -q 2>&1 | tail -4
+.............                                                            [100%]
+13 passed in 0.66s
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit collab/tasks/T-0094-national-accounts.md
+Index: collab/tasks/T-0094-national-accounts.md
+===================================================================
+--- collab/tasks/T-0094-national-accounts.md
++++ collab/tasks/T-0094-national-accounts.md
+@@ -1,5 +1,5 @@
+-status: claimed
++status: done
+ runner: cli
+ model: opencode/deepseek-v4.1-flash-free
+ created: 2026-11-10 by Claude
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd C:/Users/anant/kerala-oc/T-0094 && git add sim/kerala_sim/world/accounts.py sim/kerala_sim/world/engines/accounts.py sim/tests/test_t0094_accounts.py sim/params/engines.yaml sim/params/world_modes.yaml sim/params/schema.yaml collab/tasks/T-0094-national-accounts.md collab/reports/T-0094.md && git status --porcelain && git commit -m "T-0094: national accounts module and accounts engine (D14 phase 0)" && git log --oneline -1
+A  collab/reports/T-0094.md
+M  collab/tasks/T-0094-national-accounts.md
+A  sim/kerala_sim/world/accounts.py
+A  sim/kerala_sim/world/engines/accounts.py
+M  sim/params/engines.yaml
+M  sim/params/schema.yaml
+M  sim/params/world_modes.yaml
+A  sim/tests/test_t0094_accounts.py
+[oc/T-0094 f8af7a9] T-0094: national accounts module and accounts engine (D14 phase 0)
+ 8 files changed, 850 insertions(+), 1 deletion(-)
+ create mode 100644 collab/reports/T-0094.md
+ create mode 100644 sim/kerala_sim/world/accounts.py
+ create mode 100644 sim/kerala_sim/world/engines/accounts.py
+ create mode 100644 sim/tests/test_t0094_accounts.py
+f8af7a9 T-0094: national accounts module and accounts engine (D14 phase 0)
+> build · deepseek-v4.1-flash-free
+Task complete on branch `oc/T-0094` (commit `f8af7a9`).
+
+## What I built
+
+**`sim/kerala_sim/world/accounts.py`** — pure functions on plain dicts:
+- `is_current(post)`: no `instrument` key and no truthy `capital`.
+- `month_accounts(record, channels=None, prev_reserves_lakh=None)`: the blocks `output`, `income`, `government`, `external`, `stocks`, `welfare`, plus `unclassified`, `financial_other`, `gaps`, `sources`.
+- `year_accounts(months)`: flows summed (nested dicts included), last month's stocks, welfare as `{mean, december}`, plus `months` and `label`.
+- One `KIND_BLOCK` table at the top (longest-prefix matching via `blocks_of`), so a new post kind is one line.
+
+**`sim/kerala_sim/world/engines/accounts.py`** — `Accounts` engine, close phase, after `ledger`, reads the five channels unlagged, takes reserves from `rbk.sheet`, publishes `accounts.month` every month and `accounts.year` in December, returns the four `acc_*` indicators plus `acc_bop_residual_lakh` when available, and saves/loads `accounts.json`. It posts nothing.
+
+**Registration** — one `engines.yaml` row, two `world_modes.yaml` rows (`off` 1947–1955, `native` 1956-), two `schema.yaml` fields.
+
+## Facts verified on the fixture (unchanged, read-only)
+- Government identity: max deviation 0.005 lakh (< 0.01).
+- Balance-of-payments identity: max deviation 0.006 lakh (< 0.02).
+- 1955 totals: exports 7,372.72, imports 8,307.67, remittances 999.73 — each within 1.0 of the stated figures.
+- `unclassified` empty every month; `current_account + capital_account == overall` exactly.
+
+**1955 year accounts:** exports 7,372.72; imports 8,307.67; trade balance −934.94; current account 56.60; capital account −5.37; overall 51.23; reserves change 48.62; government net lending −1,804.04; household balance 29,494.59 (the unposted consumption of F2).
+
+## Checks
+- `pytest tests/test_t0094_accounts.py -q` → **13 passed**.
+- Full suite: **1011 passed, 1 failed** — only the allowed pre-existing `test_calendar.py::test_eligibility_follows_memberships`.
+
+**Doubts flagged in `collab/reports/T-0094.md`:** the `repayments` dict is keyed by the lender repaid (`to`, since `frm` is always `gov`); the year's January has no previous reserves, so its `reserves_change` starts in February; `aid_grant` is kept in the capital account as the task specifies; `sales:firms_agent` is placed in `income` as a household payment.

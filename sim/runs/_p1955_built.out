@@ -1,0 +1,73 @@
+{
+ "seeds": 30,
+ "executive_per_year_overall": 10.96,
+ "bills_per_year_overall": 1.0,
+ "forks": {
+  "food.universal_ration_cards": {
+   "seeds_flagged": 4,
+   "share_of_seeds": 0.133,
+   "mean_prob": 0.678,
+   "share_chosen": 0.733,
+   "modal_share": 0.733
+  },
+  "labour.cashew_corporation": {
+   "seeds_flagged": 1,
+   "share_of_seeds": 0.033,
+   "mean_prob": 0.662,
+   "share_chosen": 0.1,
+   "modal_share": 0.9
+  }
+ },
+ "election_1956": {
+  "held_in_seeds": 30,
+  "gov_parties": {
+   "community_lists+kerala_state_congress": 10,
+   "kerala_state_congress": 14,
+   "communist_party+kerala_state_congress": 6
+  },
+  "gov_type": {
+   "coalition": 16,
+   "majority": 14
+  },
+  "seats_mean": {
+   "kerala_state_congress": [
+    75.9,
+    43,
+    104
+   ],
+   "communist_party": [
+    49.2,
+    31,
+    59
+   ],
+   "community_lists": [
+    21.3,
+    2,
+    52
+   ],
+   "loyalist": [
+    0.0,
+    0,
+    0
+   ],
+   "muslim_league": [
+    3.9,
+    2,
+    8
+   ],
+   "independents": [
+    0.0,
+    0,
+    0
+   ],
+   "ttnc": [
+    9.7,
+    8,
+    11
+   ]
+  }
+ },
+ "halts": {
+  "general election held in 1956-02: results are proposals for the user": 30
+ }
+}

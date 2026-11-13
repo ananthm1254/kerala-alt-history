@@ -38,6 +38,7 @@ KIND_BLOCK: dict[str, tuple[str, ...]] = {
     "interest:": ("income", "external"),
     "tax:": ("income", "government"),
     "gov_purchase:": ("government",),
+    "investment:": ("expenditure",),         # T-0113 (D16 phase 5): the investment register's purchases, an investor paying a selling sector
     "sales:firms_agent": ("income",),        # T-0075a: a household payment (the firms' agent's sales receipt)
     "consumption:": ("income", "expenditure"),   # T-0095: the cells' consumption, a household payment to a firm
     "profit:": ("income",),                  # T-0095: the profit drawings the firms pay the households
@@ -172,7 +173,7 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
             consumption[kind] = consumption.get(kind, 0.0) + amount
         elif kind.startswith("profit:") and p.get("to") == "hh":
             drawings += amount
-        if p.get("frm") == "hh" and not kind.startswith("tax:"):
+        if p.get("frm") == "hh" and not kind.startswith(("tax:", "investment:")):
             consumption_total += amount
         if p.get("to") == "hh":
             receipts += amount
@@ -285,12 +286,26 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
             consumption_by_sector[sector] = consumption_by_sector.get(sector, 0.0) + _amt(p)
     government_exp = sum(_amt(p) for p in current if p.get("kind", "").startswith("gov_purchase:"))
     government_exp += sum(_amt(p) for p in current if p.get("kind") == "wage:public")
-    posted_demand = consumption_total + government_exp + exports - imports
+    # T-0113 (D16 phase 5): from the month the register is live its purchases are spending: the investment: posts, the Development Fund works and the state enterprises' capex
+    # (already posted as gov_purchase:development / gov_purchase:firms_agent: the same money, labelled investment) and the imported machinery the imports engine pays.
+    inv_ch = _channel(channels, "investment.month") or {}
+    inv_live = bool(inv_ch.get("live"))
+    investment = {"live": inv_live, "register_lakh": inv_ch.get("total_lakh"), "posted": 0.0, "works_and_state": 0.0, "imported_machinery": 0.0}
+    if inv_live:
+        investment["posted"] = sum(_amt(p) for p in current if p.get("kind", "").startswith("investment:"))
+        investment["works_and_state"] = sum(_amt(p) for p in current if p.get("kind") in ("gov_purchase:development", "gov_purchase:firms_agent"))
+        investment["imported_machinery"] = float((live["goods"].get("machinery") or {}).get("imports", 0.0))
+        government_exp -= investment["works_and_state"]
+    investment_total = investment["posted"] + investment["works_and_state"] + investment["imported_machinery"]
+    posted_demand = consumption_total + government_exp + investment_total + exports - imports
     output_total = None if output is None else output["total"]
     expenditure = {
         "consumption": consumption_total,
         "consumption_by_sector": consumption_by_sector,
         "government": government_exp,
+        "investment": investment_total,
+        "investment_detail": {k: v for k, v in investment.items() if k not in ("live", "register_lakh")},
+        "investment_register": investment["register_lakh"] if investment["register_lakh"] is not None else 0.0,
         "exports": exports,
         "imports": imports,
         "posted_demand": posted_demand,
@@ -346,6 +361,8 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
     gaps = list(GAPS)
     if consumption:
         gaps = [g for g in gaps if not g.startswith("household consumption")]
+    if inv_live:                                                          # T-0113: the register posts it; what is left is stock changes, which are not modelled
+        gaps = [g for g in gaps if not g.startswith("private investment")] + ["stock changes and the investment register's rounding are not modelled (the named residual)"]
 
     return {
         "label": label,

@@ -265,4 +265,9 @@ def review(run: Path, rules: list[dict] | None = None) -> tuple[str, dict]:
     md += ["## 6. Fallbacks that fired", "", "Not built: waits for R4 (fallback log).", "",
            "## 7. Hidden items in public records", "", "Not built: waits for X7.", "",
            "## 8. Coupling counts", "", "Not built: waits for X2 (`world check --coupling` exists separately).", ""]
+    from . import targets as targets_mod
+    a = targets_mod.anchor_findings(run)
+    counts["anchors_failing"] = len(a)
+    md += [f"## 9. Anchors outside their band ({len(a)})", "",
+           "Real Kerala figures in params/targets_1950s.yaml (D16 phase 7 A); `world targets RUN` prints the whole table. Guides are never findings.", ""] + _table(a)
     return "\n".join(md), counts

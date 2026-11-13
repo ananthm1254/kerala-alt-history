@@ -139,3 +139,28 @@ def decay_panic(book: BankBook, cfg: dict) -> None:
 def add_panic(book: BankBook, cfg: dict, share_of_deposits: float) -> None:
     """A failure or a run of `share_of_deposits` of all deposits adds to the panic memory (capped at 1)."""
     book.panic = min(1.0, book.panic + float(cfg["panic_per_share"]["value"]) * max(0.0, share_of_deposits))
+
+
+# ---- D16 phase 5 (T-0113 step 2): credit that answers demand (A-BK-12 and following; parameters in params/phase567.yaml phase5.finance)
+def loan_demand(fin: dict, output_annual_lakh: float, term_stock_lakh: float, lending_rate: float) -> float:
+    """Loans firms and small enterprises ask for: working capital (a share of the borrowing sectors' annual output, falling with the lending rate by `rate_elasticity`
+    about `rate_ref_lending`) plus the stock of term loans the register's bank-financed rows have built up."""
+    wc = float(fin["working_capital_ratio"]) * max(float(output_annual_lakh), 0.0)
+    wc *= (max(float(lending_rate), 1e-6) / float(fin["rate_ref_lending"])) ** float(fin["rate_elasticity"])
+    return wc + max(float(term_stock_lakh), 0.0)
+
+
+def loan_supply(fin: dict, cfg: dict, deposits: float, panic: float, small_share: float, cap_ratio: float, bank_rate: float, treasury_paper: float) -> float:
+    """Loans the banks can make: deposits x `ceiling` (loans plus treasury paper, of deposits), less the panic effect (A-BK-5's panic_k), the small banks' capital shortfall
+    (their share x the shortfall of capital against the reference ratio), the Reserve Bank's rate (`rate_k` per unit of rate above `rate_ref_bank`), less what the banks hold of
+    the treasury's paper."""
+    ref = float(cfg["small_banks"]["capital_ratio_ref"]["value"])
+    short = max(0.0, 1.0 - float(cap_ratio) / ref) if ref > 0 else 0.0
+    f = max(0.0, 1.0 - float(cfg["panic_k"]["value"]) * float(panic)) * max(0.0, 1.0 - float(small_share) * short)
+    f *= max(0.0, 1.0 - float(fin["rate_k"]) * max(0.0, float(bank_rate) - float(fin["rate_ref_bank"])))
+    return max(0.0, float(fin["ceiling"]) * float(deposits) * f - max(float(treasury_paper), 0.0))
+
+
+def next_term_stock(stock: float, new_bank_financed: float, fin: dict) -> float:
+    """Term loans outstanding: the register's bank-financed investment added, repaid evenly over `term_months`."""
+    return max(0.0, float(stock) + float(new_bank_financed) - float(stock) / float(fin["term_months"]))

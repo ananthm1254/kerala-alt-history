@@ -461,6 +461,14 @@ class Model:
                 if self.ledger_notes.get(year):            # ledger spending stays in next year's G share (A-LG3)
                     self.ov["g_cons_share"] = fs.gov_consumption(self.fcal.par) / Y
                 self.ov["invest_share"] = priv + fs.capital / Y
+        inv = getattr(self, "reg_invest", None)
+        if inv:                                                    # D16 4.3 (A-IN-10, phase 5 live): next year's investment and its sector weights are the register's
+            self.ov["invest_weights"] = np.asarray(inv["weights"], float)
+            self.ov["invest_k_share"] = float(inv["k_share"])
+            self.ov["invest_share"] = float(inv["total_crore"]) / Y
+        else:
+            self.ov.pop("invest_weights", None)
+            self.ov.pop("invest_k_share", None)
         if self.ledger and self.mode == "sovereign":
             # A-LG4: a head dropped in year t leaves the state before year t is simulated (no debt effect; the
             # consumption share for t is taken without it)

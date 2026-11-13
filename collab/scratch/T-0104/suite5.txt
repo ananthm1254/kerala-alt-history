@@ -1,0 +1,6 @@
+E        +  where ['world-feed', 'cold-war-feed', 'approval', 'independence-day', 'sl-memberships', 'harvest-virippu', ...] = ids(1950, 8, {'foreign_relations': {'india': {'recognised': '1947-08-15', 'level': 'embassy', 'mission': 'New Delhi (1948, P7)', 't...07', 'medals': {'gold': 0, 'silver': 0, 'bronze': 0}, 'team': '4 (athletics, boxing, weightlifting)', ...}}, ...}, ...})
+
+tests\test_calendar.py:86: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_calendar.py::test_eligibility_follows_memberships - Asserti...
+1 failed, 1071 passed in 222.19s (0:03:42)

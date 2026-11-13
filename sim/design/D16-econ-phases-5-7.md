@@ -282,3 +282,36 @@ Before the code of each phase, a section "As built" at the end of this file (at 
 section 10: for each item the module and function, the data read, the parameter and its source, the assumption id,
 and "Choices for the user to review". Assumptions go in `sim/ENGINES.md`. Reports: `collab/reports/T-0113.md`
 (at most 100 lines a phase).
+
+## 12. Phase 5 as built (T-0113; steps 1 to 3, updated as each lands)
+
+**Step 1 (register, in shadow; commit see report).**
+- `params/phase567.yaml` block `phase5` (`shadow_from` 1957, `live_from` 9999 until U1's conditions are shown); loader `world/phase567.py` (`shadow(block, year)`, `live(block, year)`).
+- `world/investment.py`: `month_rows(inp, cfg)` (rows: investor, goods, asset sector, amount, finance, payer, seller, `posted_by`), `post_rows` (posts `investment:<investor>`, current flows,
+  payer gov / firm / hh, to the selling sector's firms), `summarise`, `merge_months`. Rows: treasury (the plan's capital heads net of what the Development Fund and state enterprises post, A-IN-6),
+  development fund (the month's `gov_purchase:development` posts), state enterprises (`gov_purchase:firms_agent`), large firms (the January draw x capex, by sector, from `firms_agent.spend`),
+  light manufacturing (new units x jobs x Rs per job, A-IN-3), planting (`builds.plantings.invest_lakh`), small enterprise (a share of the sector surplus x the credit index, A-IN-4) and housing
+  (new persons / persons per dwelling x cost x (1 + repairs), A-IN-5). The two last rows are the residual rows scaled by one factor, `residual_scale`, set once by `tools/calibrate_investment.py`
+  so that 1957 (seed 1956) totals the plan's investment (A-IN-4b).
+- `world/engines/investment.py`: key `investment`, phase `public`, after `development`; `off` to 1956 and native from 1957 (`world_modes.yaml`); publishes `investment.month` (with the rows) and
+  `investment.year` (December); posts only when live; state saved in `investment.json`. Schema rows added to `params/schema.yaml`. Households read their posts frm hh (`households.py`: the cells' saving
+  falls by them pro rata to positive saving; they are not counted in `already_paid`). Ledger rule `investment:` (pay, cash_payer) in `ledger_legs.yaml`.
+- `accounts`: `investment:` kind placed in `expenditure`; from a live month `expenditure.investment` = the register's posts + the Development Fund and state enterprise purchases (reclassified from
+  `government`) + the imports engine's machinery; `investment_register` (the register's total) is shown in shadow too; the gap line changes to the named residual.
+- `firms_agent`: from live the large firms' capex is no longer posted as `wage:`/`sales:firms_agent` (the register posts it as a purchase of the construction and machinery sectors; their wages are already `wage:private`). Fix in passing (trap 6): the export-credit assumption ids are no longer overwritten.
+- `imports`: from live the machinery driver is the register's imported-machinery row x `phase5.imports.machinery_scale` (A-IN-8; calibrated once to the plan's I x content at 1957).
+- Choices for the user to review: see `collab/reports/T-0113.md`.
+
+**Step 2 (finance and banks, 4.2).**
+- Finance sources: `phase5.finance.sources` (A-IN-9), shares by investor summing to 1, applied in `world/investment.py` `_split`; register `finance` carries own_funds / bank_credit / development_finance / share_issue / external_loan / budget. Housing is 100% household money. Retained profit stays the firms' own funds (the register's own_funds of the firm investors); the 3% retained share of value is not changed.
+- Share issues: `inv.share_posts` posts `share_issue` (hh to firm, instrument equity, deposit leg in `ledger_legs.yaml`); households pay it from saving like housing (`households.py` hh_invest).
+- Banks (`engines/money.py` `_step_v2`, kit `loan_demand`, `loan_supply`, `next_term_stock`): from the live month loans move 25% of the gap toward min(demand, supply); demand = 3.4% of the borrowing sectors' annual output x (lending rate / 5.5%)^-0.5 + term loans (the register's bank-financed rows, repaid over 60 months); supply = ledger hh + firm deposits x 0.70 x panic, small-bank capital and RBK-rate factors, less the treasury paper the banks hold. The credit index is the fill ratio (loans over demand); `money.credit` also gives `credit_fill` and `p5_*`. A-BK-9c applies only before the live month. A-BK-12 to 12d.
+- Tests: `tests/test_phase5_finance.py` (pure: sources, finance sums, supply never above the ceiling and falling with deposits, panic, capital, rate, paper; World: loans within the ceiling every live month; a run on the banks lowers the credit index, then loans, then the small-enterprise row; share issues posted).
+
+**Step 3 (capital, phase 3, phase 4, the lever, 4.3 to 4.5).**
+- `inv.close_inputs`: weights, K share and the amount from the register's twelve months to November (the engine publishes `investment.trailing`; econ_m closes the year in December before the engine runs). `engines/econ.py` `_register_inputs`, `replay_invest` (replay.json "invest"), `_put_invest` before a plan or an advance; `pipeline.close` sets `ov["invest_weights"]`, `ov["invest_k_share"]`, `ov["invest_share"]`; `production.step` uses them (K(t+1) = (1-delta)K + I x k_share / P_I x weights; unchanged when absent).
+- One path for the double count (A-IN-10): planting and light-manufacturing rows are not added to K (`investment.NOT_IN_K`); phase 4's 0.7 x capex output is dropped in a live month; light units keep their per-job output.
+- Phase 3 (`phase3.py`): investment demand by selling sector from the register's rows plus a trade margin (A-IN-11). Imports: the machinery driver was already the register's row (step 1; A-IN-8).
+- Lever: `reserve_policy.yaml` `over_target: {mode: none}` (A-IN-12), `inv.window_cut`, `inv.apply_window`; off.
+- Lending rate: the reinvested share of small enterprise moves with the lending rate (A-IN-4c).
+- Tests: `tests/test_phase5_capital.py`: continuity (register within 3% of the plan's I and GDP within 2%), thrift (N4), a lending-rate cut raises investment, reload (mid-year and a later January rebuild gives the same K).

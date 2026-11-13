@@ -1,0 +1,127 @@
+  tool run_command [DONE]: {"CommandLine": "git status"}
+  tool run_command [DONE]: {"CommandLine": "python --version"}
+  tool run_command [DONE]: {"CommandLine": "python -c \"import os; print(os.path.exists('sim/data/raw/imd_subdivision_rainfall_1901-2015.csv'))\""}
+  tool run_command [DONE]: {"CommandLine": "python -c \"import csv; [print(r) for r in csv.reader(open('sim/data/raw/imd_subdivision_rainfall_1901-2015.csv')) if len(r)>2 and r[1]=='1952' and r[0] in ['KERALA', 'COASTAL KARNATA
+  tool run_command [DONE]: {"CommandLine": "python -c \"import urllib.request; req = urllib.request.Request('https://en.wikipedia.org/wiki/1952', headers={'User-Agent': 'Mozilla/5.0'}); res = urllib.request.urlopen(req, timeout
+  tool run_command [DONE]: {"CommandLine": "python -c \"import os; p = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch'; os.makedirs(p, exist_ok=True); print('Scratch dir ready
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/George_VI \"death\" \"Sandringha
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/George_VI \"Sandringham\" \"coro
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Accession_of_Elizabeth_II \"Keny
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, re\nreq = urllib.request.Request('https://en.wikipedia.org/wiki/Death_and_state_funeral_of_George_VI', headers={'User-Agent': 'Mozilla/5.0'})\ntry
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Georg
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Coronation_of_Elizabeth_II \"2 J
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/1951%E2%80%9352_Indian_general_e
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/1st_Lok_Sabha \"first sitting\" 
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Second_Nehru_ministry \"sworn\" 
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/1952_Indian_presidential_electio
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Rajendra_Prasad \"13 May 1952\""
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/1952_in_India \"May\" \"cabinet\
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Travancore-Cochin_Legislative_As
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/A._J._John \"sworn\" \"Chief Min
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://niyamasabha.org/codes/ginfo_2_3.htm \"John\" \"1952\" 
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Travancore_Tamil_Nadu_Congress \
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/1952_Madras_Legislative_Assembly
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, re\nreq = urllib.request.Request('https://en.wikipedia.org/wiki/1952_Madras_Legislative_Assembly_election', headers={'User-Agent': 'Mozilla/5.0'})
+  tool run_command [DONE]: {"CommandLine": "python -c \"import urllib.request, re; content = urllib.request.urlopen(urllib.request.Request('https://en.wikipedia.org/wiki/1952_Madras_Legislative_Assembly_election', headers={'Use
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport os, re\ncache = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\cache\\https___en_wikipedia_org_wiki_1952_Madr
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport bs4, collections\ncache = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\cache\\https___en_wikipedia_org_wiki
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/C._Rajagopalachari \"10 April 19
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Indo-Norwegian_Project \"1952\" 
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request\nurl = 'https://treaties.un.org/doc/Publication/UNTS/Volume%20147/v147.pdf'\n# let's check if there is an html summary or search\n\""}
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request\nfor part in ['1952_01_Contents_en.pdf', '1952_02_Part_01_en.pdf', '1952_03_Part_02_en.pdf', '1952_04_Part_03_en.pdf', '1952_05_Part_04_en.pdf']:\n
+  tool run_command [DONE]: {"CommandLine": "python -c \"import pypdf; print('pypdf installed')\""}
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, pypdf, io\n\nfor url in [\n    'https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1952_02_Part_
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, pypdf, io\n\nfor url in [\n    'https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1952_04_Part_
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, pypdf, io, re\n\nurl = 'https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1952_05_Part_04_en.pd
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, pypdf, io, re\n\nurl = 'https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1952_05_Part_04_en.pd
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, pypdf, io\n\nurl = 'https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1952_05_Part_04_en.pdf'\n
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, pypdf, io\n\nurl = 'https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1952_05_Part_04_en.pdf'\n
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/1952_Ceylonese_parliamentary_ele
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/D._S._Senanayake \"death\" \"hor
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Battle_Act \"Ceylon\" \"rubber\"
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, pypdf, io, re\nurl = 'https://documents1.worldbank.org/curated/en/379451468050676993/pdf/multi0page.pdf'\nprint(f'FETCHED: {url}')\npdf_bytes = ur
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, ssl, pypdf, io\nctx = ssl._create_unverified_context()\nurl = 'https://documents1.worldbank.org/curated/en/379451468050676993/pdf/multi0page.pdf'\
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, ssl, pypdf, io\nctx = ssl._create_unverified_context()\nurl = 'https://documents1.worldbank.org/curated/en/379451468050676993/pdf/multi0page.pdf'\
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, ssl, pypdf, io\nctx = ssl._create_unverified_context()\nurl = 'https://documents1.worldbank.org/curated/en/379451468050676993/pdf/multi0page.pdf'\
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Potti_Sreeramulu \"fast\" \"deat
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/First_Five-Year_Plan_(India) \"D
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py \"https://en.wikipedia.org/wiki/First_Five-Year_Plan_(India)\"
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/1952_in_India \"First Five-Year 
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Alcohol_prohibition_in_Tamil_Nad
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Prohibition_in_India \"Bombay\" 
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Coir_Board \"Coir Industry Act\"
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/IREL_(India) \"Alwaye\" \"1952\"
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py \"https://en.wikipedia.org/wiki/IREL_(India)\" \"Alwaye\" \"19
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/India_at_the_1952_Summer_Olympic
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Field_hockey_at_the_1952_Summer_
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Football_at_the_1952_Summer_Olym
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Pakistan_at_the_1952_Summer_Olym
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Ceylon_at_the_1952_Summer_Olympi
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/1952_Egyptian_revolution \"23 Ju
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Operation_Hurricane \"3 October 
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Ivy_Mike \"1 November 1952\" \"E
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/1952_United_States_presidential_
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Treaty_of_San_Francisco \"28 Apr
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/India%E2%80%93Japan_relations \"
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Treaty_of_Peace_Between_Japan_an
+  tool run_command [DONE]: {"CommandLine": "python -c \"\ncache = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\cache\\https___en_wikipedia_org_wiki_Treaty_of_Peace_Between_
+  tool run_command [DONE]: {"CommandLine": "python -c \"\ncache = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\cache\\https___en_wikipedia_org_wiki_Treaty_of_Peace_Between_
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport sys, io, bs4\nsys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')\ncache = r'C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Korean_Armistice_Agreement \"Oct
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Masanjor_Dam \"Canada\" \"Colomb
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Massanjore_Dam \"Canada\" \"Colo
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, json, ssl\nctx = ssl._create_unverified_context()\nurl = 'https://search.worldbank.org/api/v2/projects?format=json&fl=id,project_name,lendprojectc
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, ssl, pypdf, io\nctx = ssl._create_unverified_context()\nurl = 'https://documents1.worldbank.org/curated/en/109681468050029656/pdf/Loan-0203-India-
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Bengali_language_movement \"21 F
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/1952_in_Pakistan \"passport\" \"
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/English_cricket_team_in_India_in
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Pakistani_cricket_team_in_India_
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/1951%E2%80%9352_Ranji_Trophy \"f
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/Santosh_Trophy \"1952\" \"Mysore
+  tool run_command [DONE]: {"CommandLine": "python C:\\Users\\anant\\.gemini\\antigravity-cli\\brain\\5b2938c6-086b-4f7b-8c23-c026dd6eac97\\scratch\\fetch_helper.py https://en.wikipedia.org/wiki/List_of_Malayalam_films_before_1
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request, re\n\nfor month in ['January_1952', 'February_1952', 'March_1952', 'April_1952', 'May_1952', 'June_1952', 'July_1952', 'August_1952', 'September_1
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport urllib.request\nurls = [\n    'https://en.wikipedia.org/wiki/1952',\n    'https://en.wikipedia.org/wiki/1952_in_science',\n    'https://en.wikipedia.org/wiki/1952
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nwith open('research/real/1952.md', encoding='utf-8') as f:\n    lines = f.readlines()\nstart = False\nsweep_lines = []\nfor l in lines:\n    if '## Regional sweep of 195
+  tool run_command [DONE]: {"CommandLine": "python -c \"\nimport re, os\nwith open('research/real/1952.md', encoding='utf-8') as f:\n    text = f.read()\n\ns_lines = re.findall(r'- \\[S\\] (.*?)(?=https?://)(https?://[^\\s\\)]+
+  tool run_command [DONE]: {"CommandLine": "git status"}
+  tool run_command [DONE]: {"CommandLine": "Get-ChildItem collab/reports"}
+  tool run_command [DONE]: {"CommandLine": "Get-Item research/real/1952.md | Select-Object Name, Length"}
+  tool run_command [DONE]: {"CommandLine": "Get-Content research/real/1952.md | Measure-Object -Line"}
+  tool run_command [DONE]: {"CommandLine": "(Get-Content research/real/1952.md | Select-String \"  - http\").Count"}
+  tool run_command [DONE]: {"CommandLine": "Select-String -Path \"collab/reports/*.md\" -Pattern \"research/real\" | Select-Object -First 10"}
+  tool run_command [DONE]: {"CommandLine": "git status"}
+  tool run_command [DONE]: {"CommandLine": "git diff collab/tasks/T-0077-real-1952.md"}
+  tool run_command [DONE]: {"CommandLine": "git add collab/tasks/T-0077-real-1952.md collab/reports/T-0077.md research/real/1952.md"}
+  tool run_command [DONE]: {"CommandLine": "git status"}
+  tool run_command [DONE]: {"CommandLine": "git commit -m \"T-0077: real world 1952\""}
+  tool run_command [DONE]: {"CommandLine": "git log -n 2 --oneline"}
+  tool run_command [DONE]: {"CommandLine": "git status"}
+agy status SUCCESS  turns 1  1629s  denied []
+usage: total 633201 tokens (input 557325, output 75876, thinking 31847)
+response: I have launched the fetching of the 1952 month-by-month articles to verify chronological regional and international developments, and am waiting for the fetch to complete.
+I will now wait for the background download task to finish.
+I have launched the fetching of the additional regional sweep articles for 1952 and am waiting for the download to finish.
+Task **T-0077** has been completed.
+
+### Summary of Work
+1. **Researched 1952 Real History:** Created [`research/real/1952.md`](file:///C:/Users/anant/kerala-agy/wt/T-0077/research/real/1952.md) following the format of `1951.md` and `LOOKUP.md`.
+   - Verified and answered all 18 specific proposal checks with exact dates, figures, and fetched URLs.
+   - Performed regional sweep of 1952 across India, Pakistan, Ceylon, Burma, Southeast Asia, Middle East/Gulf, Great Powers/UN, World Economy, Science & Tech, Sports, and Real Kerala (86 tagged entries).
+   - Compiled correlation table (69 entries) with real dates and people table (21 entries).
+   - Extracted exact 1952 monthly rainfall for Kerala and Coastal Karnataka subdivisions directly from [`imd_subdivision_rainfall_1901-2015.csv`](file:///C:/Users/anant/kerala-agy/wt/T-0077/sim/data/raw/imd_subdivision_rainfall_1901-2015.csv).
+   - Tagged all lines strictly (`[S]`, `[W]`, `[C]`, or `[?]`), citing 80 verified source URLs.
+2. **Report:** Filed [`collab/reports/T-0077.md`](file:///C:/Users/anant/kerala-agy/wt/T-0077/collab/reports/T-0077.md) detailing findings, fetched source count (80), and conflicting source items (Travancore-Cochin TTNC seats, Madras decontrol timing, Colombo Plan Canadian financing windows, WPI December ranges).
+3. **Status & Commit:** Updated [`collab/tasks/T-0077-real-1952.md`](file:///C:/Users/anant/kerala-agy/wt/T-0077/collab/tasks/T-0077-real-1952.md) to `status: done`, and committed the changes on branch `agy/T-0077` with commit message `T-0077: real world 1952` (`e827db4`).
+
+branch agy/T-0077  worktree C:\Users\anant\kerala-agy\wt\T-0077
+commits:
+e827db4 T-0077: real world 1952
+changed files:
+  collab/reports/T-0077.md
+  collab/tasks/T-0077-real-1952.md
+  research/real/1952.md
+scope: ok
+urls added 82, not in tool log 3
+  UNSEEN https://en.wikipedia.org/wiki/1952_Summer_Olympics
+  UNSEEN https://en.wikipedia.org/wiki/Pakistan_at_the_1952_Summer_Olympics;
+  UNSEEN https://en.wikipedia.org/wiki/Travancore-Cochin

@@ -1,0 +1,1403 @@
+[0m
+> build · deepseek-v4.1-flash-free
+I'll start by reading the rules and the task file.
+[0m→ [0mRead AGENTS.md 
+[0m→ [0mRead collab/tasks/T-0095-consumption-and-profit-posts.md 
+> build · deepseek-v4.1-flash-free
+Task is clear. Let me claim it and read the protocol and design docs.
+[0m→ [0mRead collab/PROTOCOL.md 
+[0m← [0mEdit collab/tasks/T-0095-consumption-and-profit-posts.md
+Index: collab/tasks/T-0095-consumption-and-profit-posts.md
+===================================================================
+--- collab/tasks/T-0095-consumption-and-profit-posts.md
++++ collab/tasks/T-0095-consumption-and-profit-posts.md
+@@ -1,5 +1,5 @@
+-status: open
++status: claimed
+ runner: cli
+ model: opencode/deepseek-v4.1-flash-free
+ created: 2026-11-10 by Claude
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/design/D14-econ-integration.md 
+[0m→ [0mRead sim/kerala_sim/world/ledger.py 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/params/ledger_legs.yaml 
+[0m→ [0mRead sim/kerala_sim/world/engines/households.py 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/kerala_sim/world/engines/firms_agent.py 
+[0m→ [0mRead sim/kerala_sim/world/accounts.py 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/params/households.yaml 
+[0m→ [0mRead sim/tests/test_ledger_legs.py 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/tests/test_households.py 
+[0m→ [0mRead sim/tests/test_t0094_accounts.py 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/kerala_sim/world/contract.py 
+[0m✱ [0mGrep "\"import\", \"frm\": \"hh\"|frm.*hh.*import|import.*frm.*hh" [90min sim/kerala_sim · 1 match[0m
+> build · deepseek-v4.1-flash-free
+[0m✱ [0mGrep "phase|key = |posts = " [90min sim/kerala_sim/world/engines/government.py · 5 matches[0m
+[0m✱ [0mGrep "\.posts\b" [90min sim/kerala_sim/world · 13 matches[0m
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/kerala_sim/world/engines/accounts.py 
+[0m→ [0mRead sim/kerala_sim/world/runner.py [90m[limit=200][0m
+> build · deepseek-v4.1-flash-free
+[0m✱ [0mGrep "month_accounts|accounts\.month|accounts\.year|acc_hh_balance" [90min . · 58 matches[0m
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead tools/year_annual.py 
+> build · deepseek-v4.1-flash-free
+Now I have the full picture. Let me make the ledger change.
+[0m← [0mEdit sim/kerala_sim/world/ledger.py
+Index: sim/kerala_sim/world/ledger.py
+===================================================================
+--- sim/kerala_sim/world/ledger.py
++++ sim/kerala_sim/world/ledger.py
+@@ -139,10 +139,15 @@
+     def _pay_legs(self, post: dict, rule: dict) -> list[dict]:
+         """The money channel (params/ledger_legs.yaml header): the legs of `post` paid from its payer to its payee."""
+         kind, payer, payee, amount = post["kind"], post["frm"], post["to"], float(post["amount_lakh"])
+         cash = 0.0
++        cash_payer = False                                          # T-0095: the notes come from the household
+         if rule.get("cash") and payee == "hh" and payer not in ("hh", "rbk", "bank", "row"):
+             cash = amount * float((self._legs or {}).get("cash_share", {}).get("value", 0.0))
++        elif rule.get("cash_payer") and payer == "hh" and payee not in ("hh", "rbk", "bank", "row", "gov"):
++            # T-0095 (A-FL-2): a household pays part of a purchase in notes, the same cash_share it receives on
++            cash_payer = True
++            cash = amount * float((self._legs or {}).get("cash_share", {}).get("value", 0.0))
+         dep = amount - cash
+         legs: list[dict] = []
+         out_leg, out_issuer = self._payer_leg(kind, payer, dep)
+         in_leg, in_issuer = self._payee_leg(kind, payee, dep)
+@@ -153,9 +158,10 @@
+             # the banks settle with the RBK in their reserve balance there
+             direction = "decrease" if out_issuer == "bank" else "increase"
+             legs.append(self._leg(kind, "bank", "rbk", dep, "reserves", direction, "at_rbk", "bank_balances"))
+         if cash > 0.0:
+-            legs.append(self._leg(kind, payer, "hh", cash, "currency", "transfer"))
++            legs.append(self._leg(kind, "hh", payee, cash, "currency", "transfer") if cash_payer
++                        else self._leg(kind, payer, "hh", cash, "currency", "transfer"))
+         return legs
+ 
+     def _explicit_legs(self, post: dict, rule: dict) -> list[dict]:
+         who = {"payer": post["frm"], "payee": post["to"]}
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/params/ledger_legs.yaml
+Index: sim/params/ledger_legs.yaml
+===================================================================
+--- sim/params/ledger_legs.yaml
++++ sim/params/ledger_legs.yaml
+@@ -28,8 +28,13 @@
+   value: 0.6079
+   low_high: [0.6079, 0.6143]
+   weak: true
+ 
++# A-FL-2 (weak, T-0095): a household pays the same share of a purchase in notes (`cash_share`) as it receives. There is
++# no source for the split of payments; the stock ratio above stands in for it, as it does for the receipts (A-LD2). The
++# notes move from the household to the seller; the rest of the purchase is paid from the household's deposits. Weak
++# for the same reasons as A-LD2 (an India stock ratio, not a Kerala payment split).
++
+ sides:                       # sub-accounts whose side the default (by institution and instrument) would get wrong
+   - {institution: rbk, sub: gov_treasury, instrument: deposits, side: liability}
+   - {institution: rbk, sub: bank_balances, instrument: reserves, side: liability}
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/params/ledger_legs.yaml
+Index: sim/params/ledger_legs.yaml
+===================================================================
+--- sim/params/ledger_legs.yaml
++++ sim/params/ledger_legs.yaml
+@@ -119,4 +119,9 @@
+      legs: [{instrument: deposits, frm: bank, to: firm, direction: decrease}]}
+   - {kind: "bank_failure_loss", type: own, why: "the post carries its own deposit leg and a capital transfer"}
+   # T-0075a item 7: the sales receipts of the firms (households buy the firms' goods with the wages the firms paid): the other side of the MISSING-FLOW
+   - {kind: "sales:firms_agent", type: pay, cash: true, why: "T-0075a item 7: households pay firms for goods, from the wages the firms paid"}
++  # T-0095 (D14 phase 1): the cells' consumption and the profits they draw. The consumption is a household purchase paid to
++  # the selling firm: part of it in notes (`cash_payer: true`, A-FL-2), the rest from deposits. The profit drawings run the
++  # other way and keep `cash: true`, so the household receives them in the same A-LD2 split as its wages.
++  - {kind: "consumption:", type: pay, cash_payer: true, why: "T-0095: a household buys the goods the cells consume; the payee is a firm"}
++  - {kind: "profit:", type: pay, cash: true, why: "T-0095: the firms pay the households the profit drawings the cells count as income"}
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/params/households.yaml
+Index: sim/params/households.yaml
+===================================================================
+--- sim/params/households.yaml
++++ sim/params/households.yaml
+@@ -8,8 +8,25 @@
+ goods: [rice, other_food, clothing, fuel_light, housing_services, other]
+ food_goods: [rice, other_food]
+ tol: 1.0e-6                      # HH-1/2/3 absolute tolerance, Rs lakh (strict raise from the native month)
+ 
++# ----------------------------------------------------------------------------------------------------------- flow posts (T-0095)
++# D14 phase 1 item 1: from this month the engine posts the cells' consumption (`consumption:<good>`, hh to firm) and the
++# profit drawings the cells already count as income (`profit:drawings`, firm to hh). Approved years are untouched: the two
++# kinds post nothing before it. The month is native 1956-01, the first year that is not yet approved.
++flow_posts_from: "1956-01"
++
++# A-FL-1 (weak: no source; Claude's judgement, M-1 2026-11-10). The sector that sells each good of the basket. It is a
++# label in this phase: it selects the `sector` of the `consumption:<good>` posts and drives nothing else (no price, no
++# output, no import). Each row sums to 1 (tested). Goods and sectors are the ones of `goods` and of econ_m's 12 sectors.
++goods_to_sector:
++  rice:             {rice_food: 0.80, trade_transport_tourism: 0.20}
++  other_food:       {rice_food: 0.40, fisheries: 0.15, coconut_coir: 0.15, plantations: 0.05, trade_transport_tourism: 0.25}
++  clothing:         {other_traditional: 0.50, modern_mfg: 0.30, trade_transport_tourism: 0.20}
++  fuel_light:       {forestry_mining: 0.50, construction_utilities: 0.20, modern_mfg: 0.10, trade_transport_tourism: 0.20}
++  housing_services: {finance_realestate: 0.80, construction_utilities: 0.20}
++  other:            {trade_transport_tourism: 0.50, modern_mfg: 0.20, other_traditional: 0.20, finance_realestate: 0.10}
++
+ # A-HH-3 (weak): log-sd of income inside a cell, by class (econ's single sigma is 0.55; the mixture of cells adds the between-cell spread)
+ sigma: {owner: 0.62, tenant: 0.50, labourer: 0.42, worker: 0.45, middle: 0.50, business: 0.70}
+ 
+ # A-HH-7 (weak): subsistence basket, Rs per head per month at 1952 prices = Radhakrishna-Murty committed expenditure (R-HH-2, rural, 1960-61
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/engines/households.py
+Index: sim/kerala_sim/world/engines/households.py
+===================================================================
+--- sim/kerala_sim/world/engines/households.py
++++ sim/kerala_sim/world/engines/households.py
+@@ -53,8 +53,37 @@
+         x *= (cols / np.maximum(x.sum(0), 1e-300))[None, :]
+     return x
+ 
+ 
++def flow_posts(cons_total, good_totals, drawings, already_paid, bridge) -> list[dict]:
++    """T-0095 (D14 phase 1 items 1 and 2): the month's consumption and profit-drawing posts, Rs lakh.
++
++    `cons_total` is the cells' consumption of the month, `good_totals` the spending by good (any scale: only the shares are
++    used), `drawings` the profit and mixed income the cells receive after the retained share, `already_paid` what households
++    have already posted this month as current payments other than tax (the firms' agent's sales, the monetary leak), and
++    `bridge` the goods-to-sector table (params/households.yaml, A-FL-1).
++
++    Consumption posted is `c = max(cons_total - already_paid, 0)`: the cells' spending that no post covers yet. It is split
++    over the goods by their shares of `good_totals` and each good over its bridge row, as `consumption:<good>` from `hh` to
++    `firm` with the selling `sector` (a label in this phase). A zero post is left out; a zero basket posts no consumption.
++    A positive `drawings` is one `profit:drawings` post from `firm` to `hh`.
++    """
++    out: list[dict] = []
++    total_goods = float(sum(float(v) for v in good_totals.values()))
++    c = max(float(cons_total) - float(already_paid), 0.0)
++    if c > 0.0 and total_goods > 0.0:
++        for good, amount in good_totals.items():
++            share = float(amount) / total_goods
++            for sector, weight in (bridge.get(good) or {}).items():
++                amt = round(c * share * float(weight), 6)
++                if amt == 0.0:
++                    continue
++                out.append({"kind": "consumption:" + good, "frm": "hh", "to": "firm", "sector": sector, "amount_lakh": amt})
++    if float(drawings) > 0.0:
++        out.append({"kind": "profit:drawings", "frm": "firm", "to": "hh", "amount_lakh": round(float(drawings), 6)})
++    return out
++
++
+ class Households(BaseEngine):
+     key = "households"
+     cadence = frozenset({"M"})
+     phase = "social"
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/engines/households.py
+Index: sim/kerala_sim/world/engines/households.py
+===================================================================
+--- sim/kerala_sim/world/engines/households.py
++++ sim/kerala_sim/world/engines/households.py
+@@ -89,9 +89,9 @@
+     phase = "social"
+     after = ("econ_m", "demography", "money", "agriculture")
+     reads = ("econ_m.sector_month", "money.month", "agriculture.food")
+     writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view")
+-    posts = ()
++    posts = ("consumption:", "profit:drawings")        # T-0095: from params/households.yaml flow_posts_from, native only
+ 
+     def __init__(self) -> None:
+         self.cfg = config()
+         c = self.cfg
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/engines/households.py
+Index: sim/kerala_sim/world/engines/households.py
+===================================================================
+--- sim/kerala_sim/world/engines/households.py
++++ sim/kerala_sim/world/engines/households.py
+@@ -2,9 +2,11 @@
+ 
+ 450 cells = division (5) x settlement (3) x community (5) x class (6). Each month the engine reads the flows econ_m and the other engines already
+ post (wages by sector, public wages, transfers, remittances, direct tax, interest; surplus by sector from econ_m.sector_month), spreads them over the
+ cells with the sector x class matrices E and O (params/households.yaml), spends them by a Linear Expenditure System with a subsistence floor
+-(kits/les.py), and keeps a memo split of the ledger's household deposits. It posts nothing and creates no money.
++(kits/les.py), and keeps a memo split of the ledger's household deposits. From `flow_posts_from` (params/households.yaml,
++1956-01) and in a native month it posts the cells' consumption and the profit drawings (T-0095, D14 phase 1); before that it
++posts nothing and creates no money.
+ 
+ Invariants, checked every month and written to households.month["checks"]:
+   HH-1  sum of cell income = econ's household income of the month (posts to households less direct tax, plus surplus after retained profit)
+   HH-2  sum of cell consumption = econ's consumption of the month (the plan's C scaled by the month's output); the discretionary part of the cells
+
+> build · deepseek-v4.1-flash-free
+Now the engine step changes:
+[0m→ [0mRead sim/kerala_sim/world/engines/households.py [90m[offset=350, limit=75][0m
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/engines/households.py
+Index: sim/kerala_sim/world/engines/households.py
+===================================================================
+--- sim/kerala_sim/world/engines/households.py
++++ sim/kerala_sim/world/engines/households.py
+@@ -384,8 +384,24 @@
+         extra = np.maximum(Chead - s_cell, 0.0)
+         food_g = [cfg["goods"].index(g) for g in cfg["food_goods"]]
+         spend_g = gam[None, :] * p[None, :] * (s_cell[:, None] / (gam * p).sum() / 1.0) + shares_b[cls_index] * extra[:, None]
+         food_share = float((spend_g[:, food_g].sum(axis=1) * Pf).sum() / max((spend_g.sum(axis=1) * Pf).sum(), 1e-300))
++        # ---- T-0095 (D14 phase 1): the flow posts the cells' aggregates imply, from the switch month and native only
++        flow_from = cfg.get("flow_posts_from")
++        flow_on = bool(flow_from) and tick.label >= str(flow_from) and native
++        res_posts: list[dict] = []
++        flows = None
++        if flow_on:
++            already_paid = float(sum(float(p.get("amount_lakh", 0.0)) for p in posts
++                                     if p.get("frm") == "hh" and not str(p.get("kind", "")).startswith("tax:")
++                                     and "instrument" not in p and not p.get("capital")))
++            good_totals = {g: float((spend_g[:, i] * Pf).sum()) for i, g in enumerate(cfg["goods"])}
++            res_posts = flow_posts(float(cons.sum()), good_totals, float(surp.sum()), already_paid, cfg["goods_to_sector"])
++            flows = {"consumption_posted_lakh": round(float(sum(p["amount_lakh"] for p in res_posts
++                                                               if p["kind"].startswith("consumption:"))), 3),
++                     "already_paid_lakh": round(already_paid, 3),
++                     "drawings_lakh": round(float(surp.sum()), 3),
++                     "saving_lakh": round(float(sav.sum()), 3)}
+         view = self._econ_view(Pf, y, sg, income, np.tile(np.repeat(np.arange(C), K), D * U))
+         # ---- shares for politics, deprivation by (D, C, K)
+         pdck = P.sum(axis=1)                                           # (D, C, K) persons
+         class_share = (self.cs * N3[..., None]).sum(axis=1) / np.maximum(N3.sum(axis=1)[..., None], 1e-300)
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/engines/households.py
+Index: sim/kerala_sim/world/engines/households.py
+===================================================================
+--- sim/kerala_sim/world/engines/households.py
++++ sim/kerala_sim/world/engines/households.py
+@@ -420,9 +420,9 @@
+         self.pub = {"class_share": class_share[:4].tolist(), "deprivation": deprivation[:4].tolist()}
+         world.put("households.class_share", class_share[:4].tolist(), self.key)
+         world.put("households.deprivation", deprivation[:4].tolist(), self.key)
+         world.put("households.econ_view", view.tolist(), self.key)
+-        world.put("households.month", {
++        month = {
+             "label": tick.label, "active": True, "checks": checks, "persons": float(Pf.sum()), "deprived_persons": deprived,
+             "unmet_need_lakh": float(unmet.sum()), "poverty_pct": None if pov is None else 100 * pov, "gini": gini, "food_share_pct": 100 * food_share,
+             "subsistence_rs_head": float(s_u[0]), "income_lakh": float(Y.sum()), "consumption_lakh": float(cons.sum()),
+             "deprived_by_division_pct": [100 * float((Fshare.reshape(P.shape) * P)[d].sum() / max(P[d].sum(), 1e-9)) for d in range(D)],
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/engines/households.py
+Index: sim/kerala_sim/world/engines/households.py
+===================================================================
+--- sim/kerala_sim/world/engines/households.py
++++ sim/kerala_sim/world/engines/households.py
+@@ -434,9 +434,12 @@
+             "class_share_by_division": [[float(P[d, ..., k].sum() / max(P[d].sum(), 1e-9)) for k in range(K)] for d in range(D)],
+             "class_pop_share": [float(P[..., k].sum() / P.sum()) for k in range(K)],
+             "income_by_source_lakh": {"wage": float(wage.sum()), "other": float(other_inc.sum()), "surplus": float(surp.sum()), "tax": float(tax_total)},
+             "transition": self.last_transition,
+-        }, self.key)
++        }
++        if flows is not None:                                  # T-0095: from the switch month only
++            month["flows"] = flows
++        world.put("households.month", month, self.key)
+         wl = [cfg["class_order"].index("worker"), cfg["class_order"].index("labourer")]
+         dep_wl = float((deprivation[:4][:, :, wl] * pdck[:4][:, :, wl]).sum() / max(pdck[:4][:, :, wl].sum(), 1e-9))
+         ind = {"hh_check_1": round(abs(hh1), 9), "hh_check_2": round(abs(hh2), 9), "hh_check_3": round(abs(hh3), 9), "hh_deprivation_wl": round(dep_wl, 5), "hh_deprived_k": round(deprived / 1000, 2), "hh_deprived_pct": round(100 * deprived / Pf.sum(), 3), "hh_unmet_lakh": round(float(unmet.sum()), 3),
+                "hh_gini": round(gini, 4), "hh_food_share_pct": round(100 * food_share, 2), "hh_kappa": round(kappa, 4),
+
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/kerala_sim/world/engines/households.py [90m[limit=30, offset=432][0m
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/engines/households.py
+Index: sim/kerala_sim/world/engines/households.py
+===================================================================
+--- sim/kerala_sim/world/engines/households.py
++++ sim/kerala_sim/world/engines/households.py
+@@ -445,9 +445,12 @@
+                "hh_gini": round(gini, 4), "hh_food_share_pct": round(100 * food_share, 2), "hh_kappa": round(kappa, 4),
+                "hh_deprivation_max": round(float(deprivation.max()), 4)}
+         if pov is not None:
+             ind["hh_poverty_pct"] = round(100 * pov, 3)
+-        return Result(indicators=ind, assumptions=["A-HH-1", "A-HH-2", "A-HH-3", "A-HH-5", "A-HH-7"])
++        if flows is not None:                                  # T-0095: the two flow indicators, from the switch month only
++            ind["hh_saving_lakh"] = round(flows["saving_lakh"], 3)
++            ind["hh_cons_posted_lakh"] = round(flows["consumption_posted_lakh"], 3)
++        return Result(indicators=ind, posts=res_posts, assumptions=["A-HH-1", "A-HH-2", "A-HH-3", "A-HH-5", "A-HH-7"])
+ 
+     # ------------------------------------------------------------------ helpers
+     def _ledger_deposits(self, world, default=None):
+         led = getattr(world.by_key.get("ledger"), "ledger", None)
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/accounts.py
+Index: sim/kerala_sim/world/accounts.py
+===================================================================
+--- sim/kerala_sim/world/accounts.py
++++ sim/kerala_sim/world/accounts.py
+@@ -35,8 +35,10 @@
+     "interest:": ("income", "external"),
+     "tax:": ("income", "government"),
+     "gov_purchase:": ("government",),
+     "sales:firms_agent": ("income",),        # T-0075a: a household payment (the firms' agent's sales receipt)
++    "consumption:": ("income", "expenditure"),   # T-0095: the cells' consumption, a household payment to a firm
++    "profit:": ("income",),                  # T-0095: the profit drawings the firms pay the households
+     "aid_grant": ("external",),
+     # --- financial legs: the budget's financing, the balance of payments' capital account, or financial_other
+     "loan": ("government", "external"),
+     "repay": ("government", "external"),
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/accounts.py
+Index: sim/kerala_sim/world/accounts.py
+===================================================================
+--- sim/kerala_sim/world/accounts.py
++++ sim/kerala_sim/world/accounts.py
+@@ -137,8 +137,11 @@
+     transfers: dict[str, float] = {}
+     remittances_income = 0.0
+     interest_received = 0.0
+     direct_tax = 0.0
++    consumption: dict[str, float] = {}
++    consumption_total = 0.0
++    drawings = 0.0
+     receipts = payments = 0.0
+     for p in current:
+         kind = p.get("kind", "")
+         amount = _amt(p)
+@@ -156,8 +159,14 @@
+         elif kind.startswith("interest:") and p.get("to") == "hh":
+             interest_received += amount
+         elif kind.startswith("tax:") and p.get("frm") == "hh":
+             direct_tax += amount
++        elif kind.startswith("consumption:"):
++            consumption[kind] = consumption.get(kind, 0.0) + amount
++        elif kind.startswith("profit:") and p.get("to") == "hh":
++            drawings += amount
++        if p.get("frm") == "hh" and not kind.startswith("tax:"):
++            consumption_total += amount
+         if p.get("to") == "hh":
+             receipts += amount
+         if p.get("frm") == "hh":
+             payments += amount
+@@ -169,8 +178,11 @@
+         "transfers": transfers,
+         "remittances": remittances_income,
+         "interest_received": interest_received,
+         "direct_tax": direct_tax,
++        "consumption": consumption,
++        "consumption_total": consumption_total,
++        "drawings": drawings,
+         "household_receipts": receipts,
+         "household_payments": payments,
+         "household_balance": receipts - payments,
+     }
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/accounts.py
+Index: sim/kerala_sim/world/accounts.py
+===================================================================
+--- sim/kerala_sim/world/accounts.py
++++ sim/kerala_sim/world/accounts.py
+@@ -261,8 +261,29 @@
+         "reserves_change": reserves_change,
+         "residual": None if reserves_change is None else reserves_change - overall,
+     }
+ 
++    # ---- expenditure (T-0095, D14 phase 1 item 8: GDP by spending beside output)
++    consumption_by_sector: dict[str, float] = {}
++    for p in current:
++        if p.get("kind", "").startswith("consumption:"):
++            sector = p.get("sector")
++            consumption_by_sector[sector] = consumption_by_sector.get(sector, 0.0) + _amt(p)
++    government_exp = sum(_amt(p) for p in current if p.get("kind", "").startswith("gov_purchase:"))
++    government_exp += sum(_amt(p) for p in current if p.get("kind") == "wage:public")
++    posted_demand = consumption_total + government_exp + exports - imports
++    output_total = None if output is None else output["total"]
++    expenditure = {
++        "consumption": consumption_total,
++        "consumption_by_sector": consumption_by_sector,
++        "government": government_exp,
++        "exports": exports,
++        "imports": imports,
++        "posted_demand": posted_demand,
++        "output": output_total,
++        "not_posted": None if output_total is None else output_total - posted_demand,
++    }
++
+     # ---- stocks (rbk.sheet and ledger.balances)
+     sheet = _channel(channels, "rbk.sheet") or {}
+     balances = _channel(channels, "ledger.balances") or {}
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/accounts.py
+Index: sim/kerala_sim/world/accounts.py
+===================================================================
+--- sim/kerala_sim/world/accounts.py
++++ sim/kerala_sim/world/accounts.py
+@@ -332,13 +332,14 @@
+         "output": output,
+         "income": income,
+         "government": government,
+         "external": external,
++        "expenditure": expenditure,
+         "stocks": stocks,
+         "welfare": welfare,
+         "unclassified": unclassified,
+         "financial_other": financial_other,
+-        "gaps": list(GAPS),
++        "gaps": gaps,
+         "sources": dict(SOURCES),
+     }
+ 
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/accounts.py
+Index: sim/kerala_sim/world/accounts.py
+===================================================================
+--- sim/kerala_sim/world/accounts.py
++++ sim/kerala_sim/world/accounts.py
+@@ -326,8 +326,13 @@
+             unclassified[kind] = unclassified.get(kind, 0.0) + amount
+         elif not is_current(p) and not touches_row(p) and not is_gov_debt(p):
+             financial_other[kind] = financial_other.get(kind, 0.0) + amount
+ 
++    # ---- gaps: what is still not posted (T-0095: the consumption line goes once a month posts a `consumption:` kind)
++    gaps = list(GAPS)
++    if consumption:
++        gaps = [g for g in gaps if not g.startswith("household consumption")]
++
+     return {
+         "label": label,
+         "output": output,
+         "income": income,
+
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/kerala_sim/world/accounts.py [90m[limit=80, offset=300][0m
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/accounts.py
+Index: sim/kerala_sim/world/accounts.py
+===================================================================
+--- sim/kerala_sim/world/accounts.py
++++ sim/kerala_sim/world/accounts.py
+@@ -381,9 +381,9 @@
+         lab = m.get("label")
+         if lab:
+             out["label"] = str(lab).split("-")[0]
+             break
+-    for block in ("output", "income", "government", "external", "unclassified", "financial_other"):
++    for block in ("output", "income", "government", "external", "expenditure", "unclassified", "financial_other"):
+         out[block] = {}
+         for m in months:
+             _merge_sum(out[block], m.get(block) or {})
+     last = months[-1] if months else {}
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/accounts.py
+Index: sim/kerala_sim/world/accounts.py
+===================================================================
+--- sim/kerala_sim/world/accounts.py
++++ sim/kerala_sim/world/accounts.py
+@@ -62,8 +62,10 @@
+     "output": "econ_m.sector_month.sectors[*].value_lakh",
+     "income": "posts wage:*, transfer:*, interest:* to hh, tax:* from hh, and every current post to/from hh",
+     "government": "current posts to/from gov; loan and repay of instrument gov_debt_dom and gov_debt_ext",
+     "external": "every post touching row: export, import, transfer:remittance, interest:*, aid_grant, loans and repayments",
++    "expenditure": "consumption: posts and every current hh payment (consumption), gov_purchase:* and wage:public (government), "
++                   "export and import (external), and econ_m.sector_month for output",
+     "stocks": "rbk.sheet (reserves, notes, cover, backing) and ledger.balances (debt, deposits, loans)",
+     "welfare": "households.month (poverty, Gini, persons, deprived), labour.month (unemployment) and indicators[demog_pop_m]",
+     "financial_other": "financial legs that belong to no report block and do not touch row",
+     "unclassified": "post kinds not in KIND_BLOCK",
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/accounts.py
+Index: sim/kerala_sim/world/accounts.py
+===================================================================
+--- sim/kerala_sim/world/accounts.py
++++ sim/kerala_sim/world/accounts.py
+@@ -11,8 +11,9 @@
+ government   the budget: revenue and spending by kind, net lending, borrowing and repayments
+ external     the balance of payments: trade, remittances, interest abroad, grants, current and capital accounts
+ stocks       reserves, notes and bank/debt stocks, from `rbk.sheet` and `ledger.balances`
+ welfare      poverty, Gini, the deprived share, unemployment and population, from the published channels
++expenditure  GDP by spending: consumption, government, exports and imports, against output, and what is not posted yet
+ financial_other  financial legs that belong to no report block above
+ unclassified every post of a kind the table does not know
+ 
+ The two identities this module is built around (checked on the approved 1955 run):
+
+> build · deepseek-v4.1-flash-free
+[0m✱ [0mGrep "SECTORS\s*=|^SECTORS" [90min sim/kerala_sim/econ · 2 matches[0m
+[0m✱ [0mGrep "trade_transport_tourism.*finance_realestate|SECTORS" [90min sim/kerala_sim · 91 matches[0m
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/kerala_sim/econ/state.py [90m[limit=15, offset=18][0m
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/engines/households.py
+Index: sim/kerala_sim/world/engines/households.py
+===================================================================
+--- sim/kerala_sim/world/engines/households.py
++++ sim/kerala_sim/world/engines/households.py
+@@ -55,8 +55,15 @@
+         x *= (cols / np.maximum(x.sum(0), 1e-300))[None, :]
+     return x
+ 
+ 
++def flows_on(cfg: dict, label: str, native: bool) -> bool:
++    """T-0095: may the month post the consumption and profit flows? From `flow_posts_from` (params/households.yaml), and
++    only when the engine is native, so an approved year (a replay) never posts them."""
++    flow_from = cfg.get("flow_posts_from")
++    return bool(flow_from) and label >= str(flow_from) and bool(native)
++
++
+ def flow_posts(cons_total, good_totals, drawings, already_paid, bridge) -> list[dict]:
+     """T-0095 (D14 phase 1 items 1 and 2): the month's consumption and profit-drawing posts, Rs lakh.
+ 
+     `cons_total` is the cells' consumption of the month, `good_totals` the spending by good (any scale: only the shares are
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/engines/households.py
+Index: sim/kerala_sim/world/engines/households.py
+===================================================================
+--- sim/kerala_sim/world/engines/households.py
++++ sim/kerala_sim/world/engines/households.py
+@@ -393,9 +393,9 @@
+         spend_g = gam[None, :] * p[None, :] * (s_cell[:, None] / (gam * p).sum() / 1.0) + shares_b[cls_index] * extra[:, None]
+         food_share = float((spend_g[:, food_g].sum(axis=1) * Pf).sum() / max((spend_g.sum(axis=1) * Pf).sum(), 1e-300))
+         # ---- T-0095 (D14 phase 1): the flow posts the cells' aggregates imply, from the switch month and native only
+         flow_from = cfg.get("flow_posts_from")
+-        flow_on = bool(flow_from) and tick.label >= str(flow_from) and native
++        flow_on = flows_on(cfg, tick.label, native)
+         res_posts: list[dict] = []
+         flows = None
+         if flow_on:
+             already_paid = float(sum(float(p.get("amount_lakh", 0.0)) for p in posts
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/kerala_sim/world/engines/households.py
+Index: sim/kerala_sim/world/engines/households.py
+===================================================================
+--- sim/kerala_sim/world/engines/households.py
++++ sim/kerala_sim/world/engines/households.py
+@@ -392,9 +392,8 @@
+         food_g = [cfg["goods"].index(g) for g in cfg["food_goods"]]
+         spend_g = gam[None, :] * p[None, :] * (s_cell[:, None] / (gam * p).sum() / 1.0) + shares_b[cls_index] * extra[:, None]
+         food_share = float((spend_g[:, food_g].sum(axis=1) * Pf).sum() / max((spend_g.sum(axis=1) * Pf).sum(), 1e-300))
+         # ---- T-0095 (D14 phase 1): the flow posts the cells' aggregates imply, from the switch month and native only
+-        flow_from = cfg.get("flow_posts_from")
+         flow_on = flows_on(cfg, tick.label, native)
+         res_posts: list[dict] = []
+         flows = None
+         if flow_on:
+
+> build · deepseek-v4.1-flash-free
+Now the test file:
+[0m← [0mWrite sim/tests/test_t0095_flows.py
+Created file successfully: sim/tests/test_t0095_flows.py
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/tests/test_t0095_flows.py
+Index: sim/tests/test_t0095_flows.py
+===================================================================
+--- sim/tests/test_t0095_flows.py
++++ sim/tests/test_t0095_flows.py
+@@ -65,14 +65,19 @@
+     led = _ledger()
+     before = _nfa(led)
+     led.apply([_post(kind, frm, to, 100.0, sector="rice_food", engine="households")], LABEL)
+     _check_closed(led)
+-    # the payer's notes fall by cash_share and its deposits by the rest; the payee takes both
+-    payer, payee = frm, to
+-    assert led.balance(payer, "currency") == pytest.approx(300.0 - 100.0 * CASH) if payer == "hh" else True
+-    assert led.balance(payee, "currency") == pytest.approx(300.0 + 100.0 * CASH) if payee == "hh" else True
+-    assert led.balance("hh", "deposits") == pytest.approx(5000.0 + sign * 100.0 * (1.0 - CASH))
+-    assert led.balance("firm", "deposits") == pytest.approx(600.0 - sign * 100.0 * (1.0 - CASH))
++    cash, dep = 100.0 * CASH, 100.0 * (1.0 - CASH)
++    if frm == "hh":                                           # hh pays: its notes and deposits fall, the firm's rise
++        assert led.balance("hh", "currency") == pytest.approx(300.0 - cash)
++        assert led.balance("firm", "currency") == pytest.approx(50.0 + cash)
++        assert led.balance("hh", "deposits") == pytest.approx(5000.0 - dep)
++        assert led.balance("firm", "deposits") == pytest.approx(600.0 + dep)
++    else:                                                     # the firm pays: the reverse, in the same split
++        assert led.balance("hh", "currency") == pytest.approx(300.0 + cash)
++        assert led.balance("firm", "currency") == pytest.approx(50.0 - cash)
++        assert led.balance("hh", "deposits") == pytest.approx(5000.0 + dep)
++        assert led.balance("firm", "deposits") == pytest.approx(600.0 - dep)
+     now = _nfa(led)
+     assert now["hh"] - before["hh"] == pytest.approx(100.0 * sign)
+     assert now["firm"] - before["firm"] == pytest.approx(-100.0 * sign)
+     assert now["bank"] - before["bank"] == pytest.approx(0.0)
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mC:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\.venv\Scripts\python.exe -m pytest tests/test_t0095_flows.py -q 2>&1 | tail -30
+/usr/bin/bash: line 1: C:UsersanantOneDriveDocumentsClaudekerala-alt-history.venvScriptspython.exe: command not found
+> build · deepseek-v4.1-flash-free
+[0m$ [0m"C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m pytest tests/test_t0095_flows.py -q 2>&1 | tail -40
+self._overdrafts[label] = overdrafts
+    
+        # I-1: Every post has both sides; \u03a3 over institutions of net lending = 0 (relative 1e-9)
+        nl = self.net_lending(label)
+        sum_nl = sum(nl.values())
+        scale_nl = max(1.0, sum(abs(v) for v in nl.values()))
+        if abs(sum_nl) > 1e-9 * scale_nl:
+            posts = self._posts_by_label.get(label, [])
+            raise InvariantError(
+                f"I-1 failed: net lending does not sum to zero in {label} (sum={sum_nl}, scale={scale_nl}). Posts: {posts}"
+            )
+    
+        # I-2: Each instrument: \u03a3 assets = \u03a3 liabilities (tolerance 1e-9)
+        for instr in INSTRUMENTS:
+            assets = 0.0
+            liabilities = 0.0
+            for inst in INSTITUTIONS:
+                for sub, instrs in self._balances.get(inst, {}).items():
+                    amt = instrs.get(instr, 0.0)
+                    if amt == 0.0:
+                        continue
+                    side = self._get_side(inst, sub, instr)
+                    if side == "asset":
+                        assets += amt
+                    else:
+                        liabilities += amt
+            scale_i = max(1.0, abs(assets), abs(liabilities))     # T-0065: abs(), so a large negative pair (households' deposits) gets its relative tolerance too
+            if abs(assets - liabilities) > 1e-9 * scale_i:
+                posts = self._posts_by_label.get(label, [])
+>               raise InvariantError(
+                    f"I-2 failed: instrument '{instr}' unbalanced in {label} (assets={assets}, liabilities={liabilities}). Posts: {posts}"
+                )
+E               kerala_sim.world.errors.InvariantError: I-2 failed: instrument 'currency' unbalanced in 1956-01 (assets=350.0, liabilities=300.0). Posts: [{'kind': 'sales:firms_agent', 'frm': 'hh', 'to': 'firm', 'amount_lakh': 100.0, 'engine': 'firms_agent'}, {'kind': 'leg:sales:firms_agent', 'leg_of': 'sales:firms_agent', 'engine': 'ledger', 'frm': 'hh', 'to': 'bank', 'amount_lakh': 100.0, 'instrument': 'deposits', 'direction': 'decrease', 'sub': {'frm_sub': 'main', 'to_sub': 'main'}}, {'kind': 'leg:sales:firms_agent', 'leg_of': 'sales:firms_agent', 'engine': 'ledger', 'frm': 'bank', 'to': 'firm', 'amount_lakh': 100.0, 'instrument': 'deposits', 'direction': 'increase', 'sub': {'frm_sub': 'main', 'to_sub': 'main'}}]
+
+kerala_sim\world\ledger.py:473: InvariantError
+=========================== short test summary info ===========================
+FAILED tests/test_t0095_flows.py::test_consumption_and_profit_close_with_the_cash_split[consumption:rice-hh-firm--1.0]
+FAILED tests/test_t0095_flows.py::test_consumption_and_profit_close_with_the_cash_split[profit:drawings-firm-hh-1.0]
+FAILED tests/test_t0095_flows.py::test_sales_firms_agent_still_moves_deposits_only
+3 failed, 15 passed in 1.01s
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/tests/test_t0095_flows.py
+Index: sim/tests/test_t0095_flows.py
+===================================================================
+--- sim/tests/test_t0095_flows.py
++++ sim/tests/test_t0095_flows.py
+@@ -33,9 +33,8 @@
+         {"institution": "bank", "sub": "main", "instrument": "deposits", "amount_lakh": 5000.0, "side": "liability"},
+         {"institution": "rbk", "sub": "main", "instrument": "currency", "amount_lakh": 300.0, "side": "liability"},
+         {"institution": "hh", "sub": "main", "instrument": "currency", "amount_lakh": 300.0, "side": "asset"},
+         {"institution": "firm", "sub": "main", "instrument": "deposits", "amount_lakh": 600.0, "side": "asset"},
+-        {"institution": "firm", "sub": "main", "instrument": "currency", "amount_lakh": 50.0, "side": "asset"},
+     ]
+ 
+ 
+ def _ledger() -> Ledger:
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/tests/test_t0095_flows.py
+Index: sim/tests/test_t0095_flows.py
+===================================================================
+--- sim/tests/test_t0095_flows.py
++++ sim/tests/test_t0095_flows.py
+@@ -67,14 +67,14 @@
+     _check_closed(led)
+     cash, dep = 100.0 * CASH, 100.0 * (1.0 - CASH)
+     if frm == "hh":                                           # hh pays: its notes and deposits fall, the firm's rise
+         assert led.balance("hh", "currency") == pytest.approx(300.0 - cash)
+-        assert led.balance("firm", "currency") == pytest.approx(50.0 + cash)
++        assert led.balance("firm", "currency") == pytest.approx(cash)
+         assert led.balance("hh", "deposits") == pytest.approx(5000.0 - dep)
+         assert led.balance("firm", "deposits") == pytest.approx(600.0 + dep)
+     else:                                                     # the firm pays: the reverse, in the same split
+         assert led.balance("hh", "currency") == pytest.approx(300.0 + cash)
+-        assert led.balance("firm", "currency") == pytest.approx(50.0 - cash)
++        assert led.balance("firm", "currency") == pytest.approx(-cash)      # a firm has no notes: an overdraft, listed
+         assert led.balance("hh", "deposits") == pytest.approx(5000.0 + dep)
+         assert led.balance("firm", "deposits") == pytest.approx(600.0 - dep)
+     now = _nfa(led)
+     assert now["hh"] - before["hh"] == pytest.approx(100.0 * sign)
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/tests/test_t0095_flows.py
+Index: sim/tests/test_t0095_flows.py
+===================================================================
+--- sim/tests/test_t0095_flows.py
++++ sim/tests/test_t0095_flows.py
+@@ -86,9 +86,9 @@
+ def test_the_consumption_post_moves_60_79_notes_and_39_21_deposits():
+     led = _ledger()
+     led.apply([_post("consumption:rice", "hh", "firm", 100.0, sector="rice_food", engine="households")], LABEL)
+     assert led.balance("hh", "currency") == pytest.approx(300.0 - 60.79, abs=1e-9)
+-    assert led.balance("firm", "currency") == pytest.approx(50.0 + 60.79, abs=1e-9)
++    assert led.balance("firm", "currency") == pytest.approx(60.79, abs=1e-9)
+     assert led.balance("hh", "deposits") == pytest.approx(5000.0 - 39.21, abs=1e-9)
+     assert led.balance("firm", "deposits") == pytest.approx(600.0 + 39.21, abs=1e-9)
+     legs = [p for p in led._posts_by_label[LABEL] if p.get("leg_of") == "consumption:rice"]
+     assert {p["instrument"] for p in legs} == {"currency", "deposits"}
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/tests/test_t0095_flows.py
+Index: sim/tests/test_t0095_flows.py
+===================================================================
+--- sim/tests/test_t0095_flows.py
++++ sim/tests/test_t0095_flows.py
+@@ -101,9 +101,9 @@
+     led = _ledger()
+     led.apply([_post("sales:firms_agent", "hh", "firm", 100.0, engine="firms_agent")], LABEL)
+     _check_closed(led)
+     assert led.balance("hh", "currency") == pytest.approx(300.0)
+-    assert led.balance("firm", "currency") == pytest.approx(50.0)
++    assert led.balance("firm", "currency") == pytest.approx(0.0)
+     assert led.balance("hh", "deposits") == pytest.approx(4900.0)
+     assert led.balance("firm", "deposits") == pytest.approx(700.0)
+ 
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0m"C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m pytest tests/test_t0095_flows.py -q 2>&1 | tail -40
+self._overdrafts[label] = overdrafts
+    
+        # I-1: Every post has both sides; \u03a3 over institutions of net lending = 0 (relative 1e-9)
+        nl = self.net_lending(label)
+        sum_nl = sum(nl.values())
+        scale_nl = max(1.0, sum(abs(v) for v in nl.values()))
+        if abs(sum_nl) > 1e-9 * scale_nl:
+            posts = self._posts_by_label.get(label, [])
+            raise InvariantError(
+                f"I-1 failed: net lending does not sum to zero in {label} (sum={sum_nl}, scale={scale_nl}). Posts: {posts}"
+            )
+    
+        # I-2: Each instrument: \u03a3 assets = \u03a3 liabilities (tolerance 1e-9)
+        for instr in INSTRUMENTS:
+            assets = 0.0
+            liabilities = 0.0
+            for inst in INSTITUTIONS:
+                for sub, instrs in self._balances.get(inst, {}).items():
+                    amt = instrs.get(instr, 0.0)
+                    if amt == 0.0:
+                        continue
+                    side = self._get_side(inst, sub, instr)
+                    if side == "asset":
+                        assets += amt
+                    else:
+                        liabilities += amt
+            scale_i = max(1.0, abs(assets), abs(liabilities))     # T-0065: abs(), so a large negative pair (households' deposits) gets its relative tolerance too
+            if abs(assets - liabilities) > 1e-9 * scale_i:
+                posts = self._posts_by_label.get(label, [])
+>               raise InvariantError(
+                    f"I-2 failed: instrument '{instr}' unbalanced in {label} (assets={assets}, liabilities={liabilities}). Posts: {posts}"
+                )
+E               kerala_sim.world.errors.InvariantError: I-2 failed: instrument 'deposits' unbalanced in 1956-01 (assets=5600.0, liabilities=5000.0). Posts: [{'kind': 'sales:firms_agent', 'frm': 'hh', 'to': 'firm', 'amount_lakh': 100.0, 'engine': 'firms_agent'}, {'kind': 'leg:sales:firms_agent', 'leg_of': 'sales:firms_agent', 'engine': 'ledger', 'frm': 'hh', 'to': 'bank', 'amount_lakh': 100.0, 'instrument': 'deposits', 'direction': 'decrease', 'sub': {'frm_sub': 'main', 'to_sub': 'main'}}, {'kind': 'leg:sales:firms_agent', 'leg_of': 'sales:firms_agent', 'engine': 'ledger', 'frm': 'bank', 'to': 'firm', 'amount_lakh': 100.0, 'instrument': 'deposits', 'direction': 'increase', 'sub': {'frm_sub': 'main', 'to_sub': 'main'}}]
+
+kerala_sim\world\ledger.py:473: InvariantError
+=========================== short test summary info ===========================
+FAILED tests/test_t0095_flows.py::test_consumption_and_profit_close_with_the_cash_split[consumption:rice-hh-firm--1.0]
+FAILED tests/test_t0095_flows.py::test_consumption_and_profit_close_with_the_cash_split[profit:drawings-firm-hh-1.0]
+FAILED tests/test_t0095_flows.py::test_sales_firms_agent_still_moves_deposits_only
+3 failed, 15 passed in 0.85s
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/tests/test_t0095_flows.py
+Index: sim/tests/test_t0095_flows.py
+===================================================================
+--- sim/tests/test_t0095_flows.py
++++ sim/tests/test_t0095_flows.py
+@@ -32,9 +32,8 @@
+         {"institution": "hh", "sub": "main", "instrument": "deposits", "amount_lakh": 5000.0, "side": "asset"},
+         {"institution": "bank", "sub": "main", "instrument": "deposits", "amount_lakh": 5000.0, "side": "liability"},
+         {"institution": "rbk", "sub": "main", "instrument": "currency", "amount_lakh": 300.0, "side": "liability"},
+         {"institution": "hh", "sub": "main", "instrument": "currency", "amount_lakh": 300.0, "side": "asset"},
+-        {"institution": "firm", "sub": "main", "instrument": "deposits", "amount_lakh": 600.0, "side": "asset"},
+     ]
+ 
+ 
+ def _ledger() -> Ledger:
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/tests/test_t0095_flows.py
+Index: sim/tests/test_t0095_flows.py
+===================================================================
+--- sim/tests/test_t0095_flows.py
++++ sim/tests/test_t0095_flows.py
+@@ -68,14 +68,14 @@
+     if frm == "hh":                                           # hh pays: its notes and deposits fall, the firm's rise
+         assert led.balance("hh", "currency") == pytest.approx(300.0 - cash)
+         assert led.balance("firm", "currency") == pytest.approx(cash)
+         assert led.balance("hh", "deposits") == pytest.approx(5000.0 - dep)
+-        assert led.balance("firm", "deposits") == pytest.approx(600.0 + dep)
++        assert led.balance("firm", "deposits") == pytest.approx(dep)
+     else:                                                     # the firm pays: the reverse, in the same split
+         assert led.balance("hh", "currency") == pytest.approx(300.0 + cash)
+         assert led.balance("firm", "currency") == pytest.approx(-cash)      # a firm has no notes: an overdraft, listed
+         assert led.balance("hh", "deposits") == pytest.approx(5000.0 + dep)
+-        assert led.balance("firm", "deposits") == pytest.approx(600.0 - dep)
++        assert led.balance("firm", "deposits") == pytest.approx(-dep)       # the firm's overdraft, listed too
+     now = _nfa(led)
+     assert now["hh"] - before["hh"] == pytest.approx(100.0 * sign)
+     assert now["firm"] - before["firm"] == pytest.approx(-100.0 * sign)
+     assert now["bank"] - before["bank"] == pytest.approx(0.0)
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/tests/test_t0095_flows.py
+Index: sim/tests/test_t0095_flows.py
+===================================================================
+--- sim/tests/test_t0095_flows.py
++++ sim/tests/test_t0095_flows.py
+@@ -87,9 +87,9 @@
+     led.apply([_post("consumption:rice", "hh", "firm", 100.0, sector="rice_food", engine="households")], LABEL)
+     assert led.balance("hh", "currency") == pytest.approx(300.0 - 60.79, abs=1e-9)
+     assert led.balance("firm", "currency") == pytest.approx(60.79, abs=1e-9)
+     assert led.balance("hh", "deposits") == pytest.approx(5000.0 - 39.21, abs=1e-9)
+-    assert led.balance("firm", "deposits") == pytest.approx(600.0 + 39.21, abs=1e-9)
++    assert led.balance("firm", "deposits") == pytest.approx(39.21, abs=1e-9)
+     legs = [p for p in led._posts_by_label[LABEL] if p.get("leg_of") == "consumption:rice"]
+     assert {p["instrument"] for p in legs} == {"currency", "deposits"}
+     cash_leg = [p for p in legs if p["instrument"] == "currency"]
+     assert len(cash_leg) == 1 and cash_leg[0]["frm"] == "hh" and cash_leg[0]["to"] == "firm"
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit sim/tests/test_t0095_flows.py
+Index: sim/tests/test_t0095_flows.py
+===================================================================
+--- sim/tests/test_t0095_flows.py
++++ sim/tests/test_t0095_flows.py
+@@ -102,9 +102,9 @@
+     _check_closed(led)
+     assert led.balance("hh", "currency") == pytest.approx(300.0)
+     assert led.balance("firm", "currency") == pytest.approx(0.0)
+     assert led.balance("hh", "deposits") == pytest.approx(4900.0)
+-    assert led.balance("firm", "deposits") == pytest.approx(700.0)
++    assert led.balance("firm", "deposits") == pytest.approx(100.0)
+ 
+ 
+ @pytest.mark.parametrize("kind,frm,to", [("consumption:rice", "hh", "firm"), ("profit:drawings", "firm", "hh")])
+ def test_delta_after_agrees_with_apply(kind, frm, to):
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0m"C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m pytest tests/test_t0095_flows.py -q 2>&1 | tail -40
+..................                                                       [100%]
+18 passed in 0.60s
+> build · deepseek-v4.1-flash-free
+[0m$ [0m"C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m pytest tests/test_t0095_flows.py tests/test_t0094_accounts.py tests/test_ledger_legs.py tests/test_households.py -q 2>&1 | tail -15
+........................................................................ [ 96%]
+...                                                                      [100%]
+75 passed in 39.47s
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls runs | head -20
+LOG.md
+_archive_world-1952-steer-s1952-r1
+_archive_world-1953-steer-s1953-r1
+_archive_world-1953-steer-s1953-r2
+_archive_world-1953-steer-s1953-r3
+_archive_world-1954-steer-s1954-r1
+_archive_world-1954-steer-s1954-r2
+_archive_world-1955-steer-s1955-r1
+_digest_1888_1947.txt
+_digest_prev.txt
+_gate_c
+_gate_c2
+_gate_c3
+_kickoff-1953-s1953_baht
+_p1952_built
+_p1952_built2
+_p1952_built3
+_p1952_built4
+_p1952_built5
+_p1952_preview
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls runs | grep 1955-01
+world-1955-01_1955-12-steer-s1955
+> build · deepseek-v4.1-flash-free
+[0m$ [0m"C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m kerala_sim.world run 1956-01 1956-03 --seed 1 --tag t0095check --no-log --from world-1955-01_1955-12-steer-s1955 2>&1 | tail -8
+HALT at 1956-01 (politics): general election due in 1956: month and system not set
+Run completed: C:\Users\anant\kerala-oc\T-0095\sim\runs\world-1956-01_1956-03-t0095check-s1955
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls runs/world-1956-01_1956-03-t0095check-s1955
+indicators.csv
+inputs.yaml
+months.json
+proposals.json
+summary.md
+world
+> build · deepseek-v4.1-flash-free
+[0m$ [0m"C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" - <<'PY'
+import json
+from pathlib import Path
+p = Path("runs/world-1956-01_1956-03-t0095check-s1955/months.json")
+d = json.loads(p.read_text(encoding="utf-8"))
+print("months:", sorted(d))
+r = d["1956-01"]
+ind = r["indicators"]
+hh = r["by_engine"].get("households", {}).get("indicators", {}) if "by_engine" in r else {}
+print("by_engine keys:", sorted(r.get("by_engine", {}))[:40])
+for k in sorted(ind):
+    if any(t in k for t in ("hh_", "acc_", "ledger_", "demog_pop")):
+        print(k, "=", ind[k])
+PY
+months: ['1956-01']
+by_engine keys: ['accounts', 'agriculture', 'agriculture_v2', 'builds', 'canon', 'capacity', 'capacity_state', 'climate', 'commodities', 'community', 'demography', 'development', 'disasters', 'drivers', 'econ', 'econ_m', 'econ_plan', 'effects', 'exchanges', 'festivals', 'firms_agent', 'flows', 'foreign', 'government', 'hazards', 'health', 'households', 'identity', 'labour', 'ledger', 'legislature', 'migration', 'money', 'money_v2', 'negotiations', 'params', 'people', 'plantations', 'politics', 'population']
+acc_current_account_lakh = 26.12
+acc_gov_net_lending_lakh = -284.27
+acc_hh_balance_lakh = 147.58
+acc_trade_balance_lakh = -61.62
+demog_pop_m = 20.0137
+hh_check_1 = 0.0
+hh_check_2 = 0.0
+hh_check_3 = 0.0
+hh_cons_posted_lakh = 4615.309
+hh_deprivation_max = 0.0682
+hh_deprivation_wl = 0.01218
+hh_deprived_k = 2208.76
+hh_deprived_pct = 11.036
+hh_food_share_pct = 53.59
+hh_gini = 0.3485
+hh_kappa = 1.0632
+hh_poverty_pct = 40.282
+hh_saving_lakh = 147.578
+hh_unmet_lakh = 1.22
+ledger_fund_lakh = 272.3
+ledger_gov_net_lending_lakh = -284.27
+ledger_rbk_reserves_lakh = 5203.4
+> build · deepseek-v4.1-flash-free
+[0m$ [0m"C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" - <<'PY'
+import json
+from pathlib import Path
+d = json.loads(Path("runs/world-1956-01_1956-03-t0095check-s1955/months.json").read_text(encoding="utf-8"))
+r = d["1956-01"]
+hm = r["by_engine"]["households"]
+print("households.month keys:", sorted(hm))
+print("flows:", hm.get("flows"))
+print("consumption_lakh:", hm.get("consumption_lakh"), "income_lakh:", hm.get("income_lakh"))
+print("income_by_source:", hm.get("income_by_source_lakh"))
+lm = r["by_engine"]["ledger"]
+print("ledger.month keys:", sorted(lm) if isinstance(lm, dict) else type(lm))
+if isinstance(lm, dict):
+    for k in ("missing_legs", "negative_stocks", "overdrafts", "i3", "i2"):
+        v = lm.get(k)
+        print(k, ":", v if k not in ("i3",) else {kk: round(vv,4) for kk,vv in (v or {}).items()})
+posts = r["posts"]
+from collections import defaultdict
+by = defaultdict(float)
+for p in posts:
+    if p.get("leg_of"):
+        continue
+    by[p["kind"]] += float(p["amount_lakh"])
+for k in sorted(by):
+    if k.startswith(("consumption:", "profit:", "sales:", "import", "wage")):
+        print("POST", k, round(by[k],3))
+PY
+households.month keys: ['assumptions', 'due', 'mode', 'stepped']
+flows: None
+consumption_lakh: None income_lakh: None
+income_by_source: None
+ledger.month keys: ['assumptions', 'due', 'mode', 'stepped']
+missing_legs : None
+negative_stocks : None
+overdrafts : None
+i3 : {}
+i2 : None
+POST consumption:clothing 422.144
+POST consumption:fuel_light 257.913
+POST consumption:housing_services 610.738
+POST consumption:other 851.358
+POST consumption:other_food 1333.507
+POST consumption:rice 1139.65
+POST import 1145.393
+POST profit:drawings 1981.569
+POST sales:firms_agent 5.214
+POST wage:firms_agent 6.518
+POST wage:private 2577.392
+POST wage:public 136.033
+> build · deepseek-v4.1-flash-free
+[0m$ [0m"C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" - <<'PY'
+import json
+from pathlib import Path
+w = json.loads(Path("runs/world-1956-01_1956-03-t0095check-s1955/world/world.json").read_text(encoding="utf-8"))
+S = w["state"]
+print("state keys:", sorted(S))
+hm = S["households"]["month"]
+print("flows:", json.dumps(hm.get("flows"), indent=1))
+print("consumption_lakh:", hm["consumption_lakh"], "income_lakh:", hm["income_lakh"])
+print("checks:", json.dumps(hm["checks"], indent=1))
+lm = S["ledger"]["month"]
+print("ledger.month keys:", sorted(lm))
+print("missing_legs:", lm.get("missing_legs"))
+print("negative_stocks:", lm.get("negative_stocks"))
+print("overdrafts:", lm.get("overdrafts"))
+print("i3:", {k: round(v,4) for k,v in (lm.get("i3") or {}).items() if abs(v) > 0.001})
+PY
+state keys: ['accounts', 'agriculture', 'builds', 'canon', 'capacity', 'capacity_state', 'climate', 'commodities', 'community', 'demography', 'development', 'disasters', 'drivers', 'econ', 'econ_m', 'effects', 'exchanges', 'festivals', 'firms_agent', 'flows', 'foreign', 'government', 'hazards', 'health', 'households', 'identity', 'labour', 'ledger', 'legislature', 'migration', 'money', 'negotiations', 'params', 'people', 'plantations', 'politics', 'population', 'rbk', 'society', 'sport', 'transport']
+flows: {
+ "consumption_posted_lakh": 4615.309,
+ "already_paid_lakh": 8.335,
+ "drawings_lakh": 1981.569,
+ "saving_lakh": 147.578
+}
+consumption_lakh: 4623.644056411098 income_lakh: 4771.222552889248
+checks: {
+ "HH-1": 9.094947017729282e-13,
+ "HH-2": 0.0,
+ "HH-3": -7.275957614183426e-12,
+ "hh3_drift_before_rescale": -938.7195120593024,
+ "kappa": 1.0631509797248115,
+ "kappa_clipped": false,
+ "overdraft_lakh": 0.4883505934533221,
+ "unclassified_posts": {
+  "currency": 86.45467583611648
+ }
+}
+ledger.month keys: ['econ_m_inputs', 'i3_gaps', 'i5', 'i6', 'indicators', 'label', 'legs', 'missing_legs', 'negative_stocks', 'net_lending', 'opening_note', 'overdrafts', 'owner_conflicts', 'totals_failures']
+missing_legs: {}
+negative_stocks: [{'institution': 'gov', 'sub': 'industry_jv', 'instrument': 'deposits', 'amount_lakh': -25.17}]
+overdrafts: [{'institution': 'firm', 'sub': 'main', 'instrument': 'deposits', 'amount_lakh': -42992.94}, {'institution': 'firm', 'sub': 'main', 'instrument': 'currency', 'amount_lakh': -63468.51}, {'institution': 'gov', 'sub': 'main', 'instrument': 'currency', 'amount_lakh': -4683.29}, {'institution': 'gov', 'sub': 'treasury', 'instrument': 'deposits', 'amount_lakh': -597.31}]
+i3: {}
+> build · deepseek-v4.1-flash-free
+[0m$ [0m"C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" - <<'PY'
+import json
+from pathlib import Path
+d = json.loads(Path("runs/world-1956-01_1956-03-t0095check-s1955/months.json").read_text(encoding="utf-8"))
+ind = d["1956-01"]["indicators"]
+for k in sorted(ind):
+    if k.startswith("ledger_") or k.startswith("acc_") or k.startswith("hh_saving") or k.startswith("hh_cons"):
+        print(f"{k} = {ind[k]}")
+w = json.loads(Path("runs/world-1956-01_1956-03-t0095check-s1955/world/world.json").read_text(encoding="utf-8"))
+S = w["state"]
+acc = S["accounts"]["month"]
+print("\naccounts.month label:", acc["label"])
+print("expenditure:", json.dumps({k: (round(v,2) if isinstance(v,(int,float)) else v) for k,v in acc["expenditure"].items()}, indent=1))
+print("income.consumption_total:", acc["income"]["consumption_total"], "drawings:", acc["income"]["drawings"])
+print("income.consumption:", {k: round(v,2) for k,v in acc["income"]["consumption"].items()})
+print("gaps:", acc["gaps"])
+print("unclassified:", acc["unclassified"])
+print("ledger i3_gaps:", S["ledger"]["month"].get("i3_gaps"))
+print("legs:", list((S["ledger"]["month"].get("legs") or {}))[:10])
+print("net_lending hh/firm:", S["ledger"]["month"]["net_lending"].get("hh"), S["ledger"]["month"]["net_lending"].get("firm"))
+PY
+acc_current_account_lakh = 26.12
+acc_gov_net_lending_lakh = -284.27
+acc_hh_balance_lakh = 147.58
+acc_trade_balance_lakh = -61.62
+hh_cons_posted_lakh = 4615.309
+hh_saving_lakh = 147.578
+ledger_fund_lakh = 272.3
+ledger_gov_net_lending_lakh = -284.27
+ledger_rbk_reserves_lakh = 5203.4
+
+accounts.month label: 1956-01
+expenditure: {
+ "consumption": 4623.64,
+ "consumption_by_sector": {
+  "rice_food": 1445.122298,
+  "trade_transport_tourism": 1122.9966610000001,
+  "fisheries": 200.025982,
+  "coconut_coir": 200.025982,
+  "plantations": 66.675327,
+  "other_traditional": 381.343279,
+  "modern_mfg": 322.705872,
+  "forestry_mining": 128.956471,
+  "construction_utilities": 173.730265,
+  "finance_realestate": 573.726471
+ },
+ "government": 246.15,
+ "exports": 1083.78,
+ "imports": 1145.39,
+ "posted_demand": 4808.18,
+ "output": 5200.5,
+ "not_posted": 392.32
+}
+income.consumption_total: 4623.644055000001 drawings: 1981.56851
+income.consumption: {'consumption:rice': 1139.65, 'consumption:other_food': 1333.51, 'consumption:clothing': 422.14, 'consumption:fuel_light': 257.91, 'consumption:housing_services': 610.74, 'consumption:other': 851.36}
+gaps: ['private investment is not posted (D14 phase 5)']
+unclassified: {}
+ledger i3_gaps: {'hh': -0.0, 'firm': 0.0, 'se': 0.0, 'coop': 0.0, 'bank': 0.0, 'rbk': -0.0, 'gov': -0.0, 'row': -0.0}
+legs: ['interest:market_loans', 'repay', 'interest:ways_means', 'import', 'loan', 'bank_credit', 'interest:bank_loans', 'interest:bank_deposits', 'currency', 'wage:firms_agent']
+net_lending hh/firm: 147.57849788924773 154.95572564939994
+> build · deepseek-v4.1-flash-free
+[0m$ [0m"C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" - <<'PY'
+import json
+from pathlib import Path
+d = json.loads(Path("runs/world-1956-01_1956-03-t0095check-s1955/months.json").read_text(encoding="utf-8"))
+r = d["1956-01"]
+paid = {}
+for p in r["posts"]:
+    if p.get("leg_of"): continue
+    if p.get("frm") == "hh" and not p.get("kind","").startswith("tax:") and "instrument" not in p and not p.get("capital"):
+        paid[p["kind"]] = paid.get(p["kind"],0.0) + float(p["amount_lakh"])
+print("already_paid by kind:", {k: round(v,3) for k,v in paid.items()}, "sum", round(sum(paid.values()),3))
+w = json.loads(Path("runs/world-1956-01_1956-03-t0095check-s1955/world/world.json").read_text(encoding="utf-8"))
+hm = w["state"]["households"]["month"]["flows"]
+acc = w["state"]["accounts"]["month"]
+print("flows:", hm)
+print("acc_hh_balance:", acc["income"]["household_balance"])
+print("diff:", acc["income"]["household_balance"] - hm["saving_lakh"])
+print("pct of consumption:", 100*abs(acc["income"]["household_balance"] - hm["saving_lakh"])/hm["consumption_posted_lakh"])
+PY
+already_paid by kind: {'import': 3.121, 'sales:firms_agent': 5.214, 'consumption:rice': 1139.65, 'consumption:other_food': 1333.507, 'consumption:clothing': 422.144, 'consumption:fuel_light': 257.913, 'consumption:housing_services': 610.738, 'consumption:other': 851.358} sum 4623.644
+flows: {'consumption_posted_lakh': 4615.309, 'already_paid_lakh': 8.335, 'drawings_lakh': 1981.569, 'saving_lakh': 147.578}
+acc_hh_balance: 147.57849788924796
+diff: 0.0004978892479527985
+pct of consumption: 1.0787777112058987e-05
+> build · deepseek-v4.1-flash-free
+[0m$ [0m"C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" -m pytest tests -q -n auto --dist loadgroup 2>&1 | tail -20
+def test_eligibility_follows_memberships():
+        d = [d for d in cal.due(1948, 7, ITEMS, REGS) if d.item["id"] == "olympics"][0]
+        assert d.eligibility.startswith(cal.DECIDE)
+        regs = copy.deepcopy(REGS)
+        del regs["memberships"]["ioc"]["history"]
+        regs["memberships"]["ioc"]["status"] = "member"
+        d = [d for d in cal.due(1948, 7, ITEMS, regs) if d.item["id"] == "olympics"][0]
+        assert d.eligibility == cal.OK
+        regs["memberships"]["ioc"]["status"] = "none"     # context: true -> still listed as world context
+        d = [d for d in cal.due(1948, 7, ITEMS, regs) if d.item["id"] == "olympics"][0]
+        assert d.eligibility.startswith(cal.CONTEXT)
+        regs["memberships"]["fide"]["status"] = "none"    # no context flag -> hidden
+>       assert "chess-olympiad" not in ids(1950, 8, regs)
+E       AssertionError: assert 'chess-olympiad' not in ['world-feed', 'cold-war-feed', 'approval', 'independence-day', 'sl-memberships', 'harvest-virippu', ...]
+E        +  where ['world-feed', 'cold-war-feed', 'approval', 'independence-day', 'sl-memberships', 'harvest-virippu', ...] = ids(1950, 8, {'foreign_relations': {'india': {'recognised': '1947-08-15', 'level': 'embassy', 'mission': 'New Delhi (1948, P7)', 't...07', 'medals': {'gold': 0, 'silver': 0, 'bronze': 0}, 'team': '4 (athletics, boxing, weightlifting)', ...}}, ...}, ...})
+
+tests\test_calendar.py:86: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_calendar.py::test_eligibility_follows_memberships - Asserti...
+1 failed, 1029 passed in 195.72s (0:03:15)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgit status --short; git branch --show-current
+M collab/tasks/T-0095-consumption-and-profit-posts.md
+ M sim/kerala_sim/world/accounts.py
+ M sim/kerala_sim/world/engines/households.py
+ M sim/kerala_sim/world/ledger.py
+ M sim/params/households.yaml
+ M sim/params/ledger_legs.yaml
+?? sim/runs/world-1956-01_1956-03-t0095check-s1955/
+?? sim/tests/test_t0095_flows.py
+oc/T-0095
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgit diff sim/kerala_sim/world/engines/households.py
+diff --git a/sim/kerala_sim/world/engines/households.py b/sim/kerala_sim/world/engines/households.py
+index af5f444..964c2f1 100644
+--- a/sim/kerala_sim/world/engines/households.py
++++ b/sim/kerala_sim/world/engines/households.py
+@@ -3,7 +3,9 @@
+ 450 cells = division (5) x settlement (3) x community (5) x class (6). Each month the engine reads the flows econ_m and the other engines already
+ post (wages by sector, public wages, transfers, remittances, direct tax, interest; surplus by sector from econ_m.sector_month), spreads them over the
+ cells with the sector x class matrices E and O (params/households.yaml), spends them by a Linear Expenditure System with a subsistence floor
+-(kits/les.py), and keeps a memo split of the ledger's household deposits. It posts nothing and creates no money.
++(kits/les.py), and keeps a memo split of the ledger's household deposits. From `flow_posts_from` (params/households.yaml,
++1956-01) and in a native month it posts the cells' consumption and the profit drawings (T-0095, D14 phase 1); before that it
++posts nothing and creates no money.
+ 
+ Invariants, checked every month and written to households.month["checks"]:
+   HH-1  sum of cell income = econ's household income of the month (posts to households less direct tax, plus surplus after retained profit)
+@@ -54,6 +56,42 @@ def _ipf(rows: np.ndarray, cols: np.ndarray, seed: np.ndarray, iters: int = 60)
+     return x
+ 
+ 
++def flows_on(cfg: dict, label: str, native: bool) -> bool:
++    """T-0095: may the month post the consumption and profit flows? From `flow_posts_from` (params/households.yaml), and
++    only when the engine is native, so an approved year (a replay) never posts them."""
++    flow_from = cfg.get("flow_posts_from")
++    return bool(flow_from) and label >= str(flow_from) and bool(native)
++
++
++def flow_posts(cons_total, good_totals, drawings, already_paid, bridge) -> list[dict]:
++    """T-0095 (D14 phase 1 items 1 and 2): the month's consumption and profit-drawing posts, Rs lakh.
++
++    `cons_total` is the cells' consumption of the month, `good_totals` the spending by good (any scale: only the shares are
++    used), `drawings` the profit and mixed income the cells receive after the retained share, `already_paid` what households
++    have already posted this month as current payments other than tax (the firms' agent's sales, the monetary leak), and
++    `bridge` the goods-to-sector table (params/households.yaml, A-FL-1).
++
++    Consumption posted is `c = max(cons_total - already_paid, 0)`: the cells' spending that no post covers yet. It is split
++    over the goods by their shares of `good_totals` and each good over its bridge row, as `consumption:<good>` from `hh` to
++    `firm` with the selling `sector` (a label in this phase). A zero post is left out; a zero basket posts no consumption.
++    A positive `drawings` is one `profit:drawings` post from `firm` to `hh`.
++    """
++    out: list[dict] = []
++    total_goods = float(sum(float(v) for v in good_totals.values()))
++    c = max(float(cons_total) - float(already_paid), 0.0)
++    if c > 0.0 and total_goods > 0.0:
++        for good, amount in good_totals.items():
++            share = float(amount) / total_goods
++            for sector, weight in (bridge.get(good) or {}).items():
++                amt = round(c * share * float(weight), 6)
++                if amt == 0.0:
++                    continue
++                out.append({"kind": "consumption:" + good, "frm": "hh", "to": "firm", "sector": sector, "amount_lakh": amt})
++    if float(drawings) > 0.0:
++        out.append({"kind": "profit:drawings", "frm": "firm", "to": "hh", "amount_lakh": round(float(drawings), 6)})
++    return out
++
++
+ class Households(BaseEngine):
+     key = "households"
+     cadence = frozenset({"M"})
+@@ -61,7 +99,7 @@ class Households(BaseEngine):
+     after = ("econ_m", "demography", "money", "agriculture")
+     reads = ("econ_m.sector_month", "money.month", "agriculture.food")
+     writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view")
+-    posts = ()
++    posts = ("consumption:", "profit:drawings")        # T-0095: from params/households.yaml flow_posts_from, native only
+ 
+     def __init__(self) -> None:
+         self.cfg = config()
+@@ -354,6 +392,21 @@ class Households(BaseEngine):
+         food_g = [cfg["goods"].index(g) for g in cfg["food_goods"]]
+         spend_g = gam[None, :] * p[None, :] * (s_cell[:, None] / (gam * p).sum() / 1.0) + shares_b[cls_index] * extra[:, None]
+         food_share = float((spend_g[:, food_g].sum(axis=1) * Pf).sum() / max((spend_g.sum(axis=1) * Pf).sum(), 1e-300))
++        # ---- T-0095 (D14 phase 1): the flow posts the cells' aggregates imply, from the switch month and native only
++        flow_on = flows_on(cfg, tick.label, native)
++        res_posts: list[dict] = []
++        flows = None
++        if flow_on:
++            already_paid = float(sum(float(p.get("amount_lakh", 0.0)) for p in posts
++                                     if p.get("frm") == "hh" and not str(p.get("kind", "")).startswith("tax:")
++                                     and "instrument" not in p and not p.get("capital")))
++            good_totals = {g: float((spend_g[:, i] * Pf).sum()) for i, g in enumerate(cfg["goods"])}
++            res_posts = flow_posts(float(cons.sum()), good_totals, float(surp.sum()), already_paid, cfg["goods_to_sector"])
++            flows = {"consumption_posted_lakh": round(float(sum(p["amount_lakh"] for p in res_posts
++                                                               if p["kind"].startswith("consumption:"))), 3),
++                     "already_paid_lakh": round(already_paid, 3),
++                     "drawings_lakh": round(float(surp.sum()), 3),
++                     "saving_lakh": round(float(sav.sum()), 3)}
+         view = self._econ_view(Pf, y, sg, income, np.tile(np.repeat(np.arange(C), K), D * U))
+         # ---- shares for politics, deprivation by (D, C, K)
+         pdck = P.sum(axis=1)                                           # (D, C, K) persons
+@@ -374,7 +427,7 @@ class Households(BaseEngine):
+         world.put("households.class_share", class_share[:4].tolist(), self.key)
+         world.put("households.deprivation", deprivation[:4].tolist(), self.key)
+         world.put("households.econ_view", view.tolist(), self.key)
+-        world.put("households.month", {
++        month = {
+             "label": tick.label, "active": True, "checks": checks, "persons": float(Pf.sum()), "deprived_persons": deprived,
+             "unmet_need_lakh": float(unmet.sum()), "poverty_pct": None if pov is None else 100 * pov, "gini": gini, "food_share_pct": 100 * food_share,
+             "subsistence_rs_head": float(s_u[0]), "income_lakh": float(Y.sum()), "consumption_lakh": float(cons.sum()),
+@@ -388,7 +441,10 @@ class Households(BaseEngine):
+             "class_pop_share": [float(P[..., k].sum() / P.sum()) for k in range(K)],
+             "income_by_source_lakh": {"wage": float(wage.sum()), "other": float(other_inc.sum()), "surplus": float(surp.sum()), "tax": float(tax_total)},
+             "transition": self.last_transition,
+-        }, self.key)
++        }
++        if flows is not None:                                  # T-0095: from the switch month only
++            month["flows"] = flows
++        world.put("households.month", month, self.key)
+         wl = [cfg["class_order"].index("worker"), cfg["class_order"].index("labourer")]
+         dep_wl = float((deprivation[:4][:, :, wl] * pdck[:4][:, :, wl]).sum() / max(pdck[:4][:, :, wl].sum(), 1e-9))
+         ind = {"hh_check_1": round(abs(hh1), 9), "hh_check_2": round(abs(hh2), 9), "hh_check_3": round(abs(hh3), 9), "hh_deprivation_wl": round(dep_wl, 5), "hh_deprived_k": round(deprived / 1000, 2), "hh_deprived_pct": round(100 * deprived / Pf.sum(), 3), "hh_unmet_lakh": round(float(unmet.sum()), 3),
+@@ -396,7 +452,10 @@ class Households(BaseEngine):
+                "hh_deprivation_max": round(float(deprivation.max()), 4)}
+         if pov is not None:
+             ind["hh_poverty_pct"] = round(100 * pov, 3)
+-        return Result(indicators=ind, assumptions=["A-HH-1", "A-HH-2", "A-HH-3", "A-HH-5", "A-HH-7"])
++        if flows is not None:                                  # T-0095: the two flow indicators, from the switch month only
++            ind["hh_saving_lakh"] = round(flows["saving_lakh"], 3)
++            ind["hh_cons_posted_lakh"] = round(flows["consumption_posted_lakh"], 3)
++        return Result(indicators=ind, posts=res_posts, assumptions=["A-HH-1", "A-HH-2", "A-HH-3", "A-HH-5", "A-HH-7"])
+ 
+     # ------------------------------------------------------------------ helpers
+     def _ledger_deposits(self, world, default=None):
+> build · deepseek-v4.1-flash-free
+[0m✱ [0mGrep "A-FL-1|A-FL-2" [90min . · 10 matches[0m
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite collab/reports/T-0095.md
+Created file successfully: collab/reports/T-0095.md
+> build · deepseek-v4.1-flash-free
+[0m$ [0m"C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe" - <<'PY'
+import json
+from pathlib import Path
+d = json.loads(Path("runs/world-1955-01_1955-12-steer-s1955/months.json").read_text(encoding="utf-8"))
+dec = d["1955-12"]
+print("keys with firm/negative:", [k for k in dec["indicators"] if "neg" in k or "overdraft" in k])
+w = json.loads(Path("runs/world-1955-01_1955-12-steer-s1955/world/world.json").read_text(encoding="utf-8"))
+S = w["state"]
+print("ledger.month negative/overdrafts:", S["ledger"]["month"].get("negative_stocks"), S["ledger"]["month"].get("overdrafts"))
+b = S["ledger"]["balances"] if "balances" in S["ledger"] else None
+print("ledger keys:", list(S["ledger"])[:15])
+PY
+keys with firm/negative: []
+ledger.month negative/overdrafts: [{'institution': 'gov', 'sub': 'industry_jv', 'instrument': 'deposits', 'amount_lakh': -115.8}] [{'institution': 'firm', 'sub': 'main', 'instrument': 'deposits', 'amount_lakh': -43132.85}, {'institution': 'firm', 'sub': 'main', 'instrument': 'currency', 'amount_lakh': -63498.8}, {'institution': 'gov', 'sub': 'main', 'instrument': 'currency', 'amount_lakh': -4600.6}, {'institution': 'gov', 'sub': 'treasury', 'instrument': 'deposits', 'amount_lakh': -330.2}]
+ledger keys: ['month', 'balances']
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit collab/reports/T-0095.md
+Index: collab/reports/T-0095.md
+===================================================================
+--- collab/reports/T-0095.md
++++ collab/reports/T-0095.md
+@@ -134,7 +134,9 @@
+ 3. `already_paid` counts `sales:firms_agent` and the government's `import` monetary leak but the cells' income does not
+    subtract them; today consumption posted absorbs them (`c = cons_total - already_paid`). In a month where
+    `already_paid > cons_total` the household's posted balance would exceed its saving by the excess. No month in this run
+    comes close (8.3 against 4,623.6); worth a line in the phase-1 review.
+-4. The firms' currency overdraft deepened (Rs -63,468.51 lakh) because the drawings are paid to households in notes
+-   (A-FL-2 via `cash: true`). That is the F2 artefact the phase-1 re-basing (T-0096) is for; nothing here was tuned to
+-   hide it.
++4. The firms' overdraft is the F2 artefact and is essentially unchanged: firm deposits -42,992.94 and currency
++   -63,468.51 in 1956-01 against -43,132.85 and -63,498.80 in the approved December 1955 (both a little less negative,
++   by 139.91 and 30.29 lakh). Paying the drawings to households in notes (A-FL-2 via `cash: true`) works the currency
++   the other way; the re-basing is T-0096's (D14 phase 1 item 4), and nothing here was tuned to hide the pattern. The one
++   negative stock, `gov/industry_jv/deposits -25.17`, also predates this task (-115.80 in December 1955).
+
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit collab/tasks/T-0095-consumption-and-profit-posts.md
+Index: collab/tasks/T-0095-consumption-and-profit-posts.md
+===================================================================
+--- collab/tasks/T-0095-consumption-and-profit-posts.md
++++ collab/tasks/T-0095-consumption-and-profit-posts.md
+@@ -1,5 +1,5 @@
+-status: claimed
++status: done
+ runner: cli
+ model: opencode/deepseek-v4.1-flash-free
+ created: 2026-11-10 by Claude
+ 
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgit diff --stat sim/kerala_sim/world/accounts.py sim/kerala_sim/world/ledger.py sim/params/ledger_legs.yaml sim/params/households.yaml
+sim/kerala_sim/world/accounts.py | 48 ++++++++++++++++++++++++++++++++++++++--
+ sim/kerala_sim/world/ledger.py   |  8 ++++++-
+ sim/params/households.yaml       | 17 ++++++++++++++
+ sim/params/ledger_legs.yaml      | 10 +++++++++
+ 4 files changed, 80 insertions(+), 3 deletions(-)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgit add sim/kerala_sim/world/ledger.py sim/params/ledger_legs.yaml sim/kerala_sim/world/engines/households.py sim/params/households.yaml sim/kerala_sim/world/accounts.py sim/tests/test_t0095_flows.py collab/reports/T-0095.md collab/tasks/T-0095-consumption-and-profit-posts.md && git status --short
+A  collab/reports/T-0095.md
+M  collab/tasks/T-0095-consumption-and-profit-posts.md
+M  sim/kerala_sim/world/accounts.py
+M  sim/kerala_sim/world/engines/households.py
+M  sim/kerala_sim/world/ledger.py
+M  sim/params/households.yaml
+M  sim/params/ledger_legs.yaml
+A  sim/tests/test_t0095_flows.py
+?? sim/runs/world-1956-01_1956-03-t0095check-s1955/
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgit commit -m "T-0095: consumption and profit posts from 1956-01 (D14 phase 1a)" 2>&1 | tail -5
+[oc/T-0095 b7184ec] T-0095: consumption and profit posts from 1956-01 (D14 phase 1a)
+ 8 files changed, 567 insertions(+), 9 deletions(-)
+ create mode 100644 collab/reports/T-0095.md
+ create mode 100644 sim/tests/test_t0095_flows.py
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgit show --stat --oneline HEAD | head -15
+b7184ec T-0095: consumption and profit posts from 1956-01 (D14 phase 1a)
+ collab/reports/T-0095.md                           | 142 +++++++++++
+ .../tasks/T-0095-consumption-and-profit-posts.md   |   2 +-
+ sim/kerala_sim/world/accounts.py                   |  48 +++-
+ sim/kerala_sim/world/engines/households.py         |  69 ++++-
+ sim/kerala_sim/world/ledger.py                     |   8 +-
+ sim/params/households.yaml                         |  17 ++
+ sim/params/ledger_legs.yaml                        |  10 +
+ sim/tests/test_t0095_flows.py                      | 280 +++++++++++++++++++++
+ 8 files changed, 567 insertions(+), 9 deletions(-)
+> build · deepseek-v4.1-flash-free
+T-0095 is done and committed on `oc/T-0095` as `b7184ec`.
+
+**What was built** (D14 phase 1a — items 1, 2, 3, 8 only; no approved year changes, everything gated on `flow_posts_from: "1956-01"`):
+
+- **Ledger** `_pay_legs`: new `cash_payer` rule flag — a household paying a firm splits the purchase `cash_share` into notes (`hh → payee`, currency transfer) and the rest into deposits. `cash: true` is untouched, so `sales:firms_agent` still moves deposits only. `delta_after` needed no change (it reads `legs_for`) and is tested against `apply`.
+- **Leg rules**: `consumption:` (`cash_payer: true`), `profit:` (`cash: true`), with a `# T-0095` block and the **A-FL-2 (weak)** paragraph under A-LD2.
+- **Params**: `flow_posts_from: "1956-01"` and the `goods_to_sector` bridge under **A-FL-1 (weak)**.
+- **Engine**: module-level `flow_posts(...)`, class `posts = ("consumption:", "profit:drawings")`, `households.month["flows"]` and the `hh_saving_lakh` / `hh_cons_posted_lakh` indicators from the switch month only. Nothing else moved (HH-1/2/3, `kappa`, the memo all unchanged).
+- **Accounts**: `KIND_BLOCK` lines, `income.consumption` / `consumption_total` / `drawings`, a new `expenditure` block (consumption, by sector, government, exports, imports, `posted_demand`, `output`, `not_posted`), the consumption gap retired when the month posts it, `SOURCES` and `year_accounts` extended. `test_t0094_accounts.py` is unchanged and still passes.
+
+**January 1956** (run `world-1956-01_1956-03-t0095check-s1955`, halted at the expected election HALT): consumption posted **4,615.309** lakh of a 4,623.644 total, drawings **1,981.569**, `already_paid` **8.335** (`sales:firms_agent` 5.214 + hh import leak 3.121), `hh_saving_lakh` **147.578** against `acc_hh_balance_lakh` **147.58** — a difference of 0.0005 lakh (rounding), no kind to explain because the posted payments equal the cells' consumption by construction. No missing legs, I-2 passes, I-3 gaps all zero, one pre-existing negative stock (`gov/industry_jv −25.17`); `accounts.gaps` no longer lists consumption.
+
+**Checks**: the four named test files 75 passed; the full suite 1029 passed with only the known old `test_calendar.py::test_eligibility_follows_memberships` failure. The run folder is left untracked as instructed. Details, both assumptions verbatim and four doubts are in `collab/reports/T-0095.md`.
