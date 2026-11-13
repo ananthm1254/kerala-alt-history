@@ -70,8 +70,8 @@ phase5:
     rate_ref_lending: 0.055
     rate_elasticity: -0.5
     term_months: 60                   # A-BK-12b (weak): term loans repaid evenly over five years
-    # A-BK-12c (weak): supply = deposits x ceiling (loans plus treasury paper, of the ledger deposit stock; 0.70; in 1956 loans + paper were 52% of deposits, real scheduled banks 1950s: advances 54% + investments about 35%) less panic, small-bank capital shortfall and the RBK's rate (rate_k per unit of rate over rate_ref_bank = the 3% bank rate), less the treasury paper held.
-    ceiling: 0.70
+    # A-BK-12c (weak): supply = deposits x ceiling (loans plus treasury paper, of the ledger deposit stock; 0.90, the rest cash and balances at the RBK; in 1956 loans + paper were 52% of deposits, real scheduled banks 1950s: advances 54% + investments about 35%. At 0.70 the treasury paper, growing Rs 500 lakh a year on flat deposits, squeezed private credit to 59% of demand by 1960 (five-year check, first try)) less panic, small-bank capital shortfall and the RBK's rate (rate_k per unit of rate over rate_ref_bank = the 3% bank rate), less the treasury paper held.
+    ceiling: 0.90
     rate_k: 5.0
     rate_ref_bank: 0.03
     speed: 0.25                       # A-BK-12d: share of the gap between loans and min(demand, supply) closed a month (the same as A-BK-1b)
