@@ -430,3 +430,16 @@ Merged to main: T-0108 (section 9 items 2-3: rubber's share A-TR-7, growers paid
 a five-year check) and T-0109 (phases 3-4 as section 10, shadow 1956, live 1957). Reports `collab/reports/T-0108.md`,
 `T-0109.md`. Choices taken for the user's review: `collab/reviews/choices-to-review-2026-11-12.md` items 11-19. Next:
 phases 5-7, and the export lines once the user rules on item 11.
+
+## 12. Phases 5 to 7: redesigned in D16 (2026-11-13, Claude)
+The short text of phases 5, 6 and 7 in section 3 is replaced by `sim/design/D16-econ-phases-5-7.md` (proposed), written
+from the 1956 steering run (`runs/world-1956-01_1956-12-steer-s1956`). What changed against section 3:
+- **Phase 5** is built around the link from saving to investment: an investment register with its finance, bank credit
+  that answers demand, capital by sector from the register. Reason: in 1956 Rs 4,045 lakh of spending (7.2% of output)
+  is posted by nobody, households' money rose 22% and bank loans to firms fell.
+- **Phase 6** is split into 6A (household balance sheets, credit between households, land and rent, with the reform
+  levers built and off) and 6B (prices by good and place, tax incidence, remittances by origin, expectations).
+  Decision 3 of section 5 (phase 6 research) is mostly met by `research/gemini/R-HH-3-land-wealth-emigrants.md`.
+- **Phase 7** starts first: the target table and its command are step 0, and the rest closes the build.
+- Switches in a new `params/phase567.yaml`; default shadow from 1957-01, live when the user rules (D16 section 3).
+Build brief: `collab/tasks/T-0113-d16-phases-5-7.md` (one Opus session).

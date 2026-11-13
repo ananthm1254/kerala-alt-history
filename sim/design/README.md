@@ -27,8 +27,9 @@ a time (`collab/PROTOCOL.md`); Claude reviews and merges each one.*
 | `D9-urban.md` | **Approved 2026-10-24**: settlement classes, urbanisation, city economies and identities (§4.4a), municipal finance |
 | `D10-coverage-gaps.md` | **Approved 2026-10-24**: coverage audit, 25 gaps in three tiers plus 4 method gaps, with placement by phase |
 | `D13-households.md` | **Approved 2026-11-03** (research T-0082 deferred): household cells v2 (division × settlement × community × class), income from posted flows, a subsistence-floor LES, the deprived share into politics; tasks T-0082 to T-0085 |
-| `D15-named-entities.md` | **Approved 2026-11-11** (U1 to U7 as recommended): one registry and an `actors` engine for people, offices, organisations, firms, institutions and agencies; casting first, feedback later; tiers; decisions U1 to U7 |
-| `D15-econ-integration.md` | **Proposed 2026-11-10** (not approved; numbered D14 until 2026-11-11, when the named-entities design took D14): review of the economy, households and trade engines (7 open loops, 8 numbers held twice) and a plan in 8 phases to close them |
+| `D14-named-entities.md` | **Approved 2026-11-11** (U1 to U7 as recommended): one registry and an `actors` engine for people, offices, organisations, firms, institutions and agencies; casting first, feedback later; tiers; decisions U1 to U7 |
+| `D15-econ-integration.md` | **Proposed 2026-11-10** (not approved; numbered D14 until 2026-11-11, when the named-entities design took D14): review of the economy, households and trade engines (7 open loops, 8 numbers held twice) and a plan in 8 phases to close them. Phases 0 to 4 built (sections 9 to 11); phases 5 to 7 redesigned in D16 (section 12) |
+| `D16-econ-phases-5-7.md` | **Proposed 2026-11-13** (not approved): what the 1956 run shows after D15 phases 0 to 4 (investment unposted, saving not lent, no household credit) and the design of phase 5 (investment register, finance, bank credit, capital by sector), phase 6A (household balance sheets, land, rent, reform levers), phase 6B (prices, tax incidence, remittances) and phase 7 (target table, one owner, stress runs); decisions U1 to U5; build brief T-0113 |
 
 ## Glossary
 | Term | Meaning |
