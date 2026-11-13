@@ -1,0 +1,51 @@
+# D16 phase 7 step A (T-0113): the target table. One row per indicator the sim should be judged against in the 1950s.
+# status: anchor = a real Kerala (or Travancore-Cochin) figure the sim should meet; guide = Ceylon or India, order of magnitude only (user rule 2026-11-11: comparators are
+#   guides, Kerala is meant to grow richer). A guide outside its band is a note, never a failure. An anchor outside its band is a finding in `world check` review.md.
+# measure: a key of kerala_sim/world/targets.py MEASURES (a function of one run's saved World and months). A measure that cannot be computed yet prints "n/a".
+# band: [lo, hi] in `unit`. years: the real years the band describes (text). Change a band only with a new source; the sim is never tuned to a band, an assumption is changed.
+# Sources: research/real-trade-targets-1950s.md (section numbers), research/real-capital-formation-1950s.md (R-0113), research/real-money-stocks-1948-1955.md.
+rows:
+  # ---- external (guide: Ceylon customs values; anchor: Kerala budget speech 1958-59)
+  - {id: exports_row_crore, label: "Exports to the rest of the world", unit: "Rs crore", status: anchor, band: [45.0, 61.0], years: "1955-56", measure: exports_row_crore,
+     source: "Kerala 1958-59 budget speech: export commodities Rs 53.09 crore in 1955-56 (research/real-trade-targets-1950s.md section 6); band is -15% to +15%; Kerala there includes Malabar"}
+  - {id: exports_gdp, label: "Exports over output (all partners)", unit: "%", status: guide, band: [15.0, 42.2], years: "1950-56", measure: exports_gdp,
+     source: "Ceylon 34.0-42.2%, India 5.1-7.3% (trade-targets section 8); the band runs from well under Ceylon to Ceylon's top: order of magnitude only, Kerala also trades with India"}
+  - {id: imports_gdp, label: "Imports over output (all partners)", unit: "%", status: guide, band: [15.0, 38.5], years: "1950-56", measure: imports_gdp,
+     source: "Ceylon 28.2-38.5%, India 5.6-9.7% (trade-targets section 8)"}
+  - {id: trade_balance_gdp, label: "Trade balance over output", unit: "%", status: guide, band: [-4.5, 10.3], years: "1950-56", measure: trade_balance_gdp,
+     source: "Ceylon -4.5% to +10.3% (trade-targets section 8)"}
+  - {id: import_food, label: "Import mix: food", unit: "% of imports", status: guide, band: [25.0, 44.0], years: "1950-56", measure: import_food,
+     source: "Ceylon 41-44%, India 11-25% (section 8); Kerala imports rice, sugar and other food"}
+  - {id: import_cloth, label: "Import mix: cloth", unit: "% of imports", status: guide, band: [9.0, 14.0], years: "1950-56", measure: import_cloth, source: "Ceylon 9-14% (section 8)"}
+  - {id: import_fuel, label: "Import mix: fuel", unit: "% of imports", status: guide, band: [7.5, 10.0], years: "1950-56", measure: import_fuel, source: "Ceylon 8-10%, India 7.5-8.5% (section 8)"}
+  - {id: import_machinery, label: "Import mix: machinery", unit: "% of imports", status: guide, band: [10.0, 24.6], years: "1950-56", measure: import_machinery,
+     source: "Ceylon 10-11.5%, India 14.6-24.6% (section 8; use Ceylon's total and India's split)"}
+  - {id: reserve_cover, label: "Reserves in months of imports", unit: "months", status: guide, band: [4.0, 11.1], years: "1950-56", measure: reserve_cover, source: "Ceylon 4.0-10.3 official, 4.5-11.1 all external assets (section 3)"}
+  # ---- money and banks
+  - {id: money_gdp, label: "Money (notes + deposits) over output", unit: "%", status: guide, band: [18.7, 23.7], years: "1950-56", measure: money_gdp, source: "Ceylon 18.7-23.7%, India 19.6-19.7% (section 8)"}
+  - {id: currency_share, label: "Notes over money", unit: "%", status: guide, band: [35.6, 67.0], years: "1950-56", measure: currency_share, source: "Ceylon 35.6-40.6%, India 65-67% (section 8)"}
+  - {id: deposits_gdp, label: "Bank deposits over output", unit: "%", status: guide, band: [9.0, 16.0], years: "1950-56", measure: deposits_gdp,
+     source: "India scheduled banks 9.2% (1950-51) and 10.2% (1955-56) of national income (section 7); upper edge allows a thriftier Kerala (weak, A-TG-3)"}
+  - {id: credit_deposit, label: "Bank loans over deposits", unit: "%", status: guide, band: [40.0, 65.0], years: "1950-56", measure: credit_deposit,
+     source: "India scheduled banks advances over deposits about 55-60% in the 1950s; Kerala lower (weak, R-0113; A-TG-4)"}
+  # ---- saving and investment
+  - {id: saving_rate, label: "Household saving over output", unit: "%", status: guide, band: [3.0, 10.0], years: "1950-56", measure: saving_rate, source: "India domestic saving 4.98% (1950-51) to 9.72% (1960-61 plan), 7.00% in 1955-56 (section 7)"}
+  - {id: investment_rate, label: "Investment over output", unit: "%", status: guide, band: [8.0, 14.0], years: "1950-56", measure: investment_rate,
+     source: "India gross domestic capital formation 10.3% (1950-51), 12.3% (1955-56) of GDP (Economic Survey table, R-0113); net 4.9% to 7.3% of national income (section 7)"}
+  - {id: investment_public_share, label: "Public share of investment", unit: "%", status: guide, band: [25.0, 40.0], years: "1950-56", measure: investment_public_share,
+     source: "India gross capital formation 26% public (1950-51), 38% (1955-56) (R-0113); n/a until phase 5 posts investment"}
+  - {id: investment_construction_share, label: "Construction and works share of investment", unit: "%", status: guide, band: [50.0, 70.0], years: "1950-56", measure: investment_construction_share,
+     source: "India fixed capital formation: construction about three fifths (R-0113, weak, from memory of the CSO tables); n/a until phase 5"}
+  - {id: capital_output, label: "Capital over output", unit: "ratio", status: guide, band: [1.5, 3.5], years: "1950-56", measure: capital_output,
+     source: "India incremental capital-output ratio about 3 in the First Plan; average K/Y 2-3 (R-0113, weak); n/a until phase 5 publishes capital"}
+  # ---- income and spending
+  - {id: consumption_share, label: "Household consumption over output", unit: "%", status: guide, band: [75.0, 92.0], years: "1950-56", measure: consumption_share, source: "India private consumption about 85% of GDP in the 1950s; Ceylon 70-80% (weak)"}
+  - {id: government_share, label: "Government purchases over output", unit: "%", status: guide, band: [4.0, 12.0], years: "1950-56", measure: government_share, source: "India government consumption 7-9% of GDP in the 1950s (weak)"}
+  - {id: wage_share, label: "Wages over output", unit: "%", status: guide, band: [30.0, 55.0], years: "1950-56", measure: wage_share, source: "labour's share of net domestic product in India 1950s about 40-50% including mixed income (weak); Kerala plantation economy higher"}
+  - {id: poverty_pct, label: "Poverty headcount (12-month mean)", unit: "%", status: guide, band: [35.0, 65.0], years: "1957-58", measure: poverty_pct, source: "NSS 1957-58 rural poverty for Kerala about 50% on the later Planning Commission line (weak; A-TG-5)"}
+  # ---- volumes
+  - {id: rubber_t, label: "Rubber output", unit: "tonnes", status: anchor, band: [18000.0, 28000.0], years: "1955-56", measure: rubber_t, source: "Rubber Board: India about 22-24 thousand tonnes in 1955-56, nearly all Kerala (weak, from memory; A-TG-6)"}
+  - {id: tea_t, label: "Tea output", unit: "tonnes", status: guide, band: [18000.0, 35000.0], years: "1955-56", measure: tea_t, source: "Kerala tea about 25-30 thousand tonnes in the mid-1950s (weak, from memory; A-TG-7)"}
+  # ---- household balance sheet (phase 6A; n/a until built)
+  - {id: debt_incidence, label: "Rural households in debt", unit: "%", status: anchor, band: [55.0, 66.0], years: "1951-52, 1961-62", measure: debt_incidence, source: "R-HH-3: six in ten rural families in debt (1951-52), 64% (1961-62); n/a until phase 6A"}
+  - {id: tenant_share, label: "Leased share of operated area (state)", unit: "%", status: anchor, band: [20.0, 50.0], years: "1953-54", measure: tenant_share, source: "R-HH-3: Malabar 75-80%, Cochin 40-50%, Travancore 15-18% by division; n/a until phase 6A"}

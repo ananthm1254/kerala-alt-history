@@ -982,3 +982,19 @@ Sources "R-0112" = research/real/export-credit-and-suez-1956.md and research/rea
 | A-PO-W4 | **Members who follow a split, and a decided draw** (2026-11-12, the user's October 1956 decision): a `party_split` may carry `mlas: N`; the N sitting members of the old party in the seats where the breakaway holds the largest share of party identification cross to it, the government's seat count is recomputed and the House is rebuilt (the legislature now refreshes on a party change as well as a new member). A drawn split for which the steer carries a shock of the same kind, party and month does not halt: the steer's shock applies it | politics/world.py, world/engines/politics.py, world/engines/legislature.py |
 | A-PO-W4b | **Real people do not follow an invented split** (user 2026-11-13, at the 1956 batch: the run had moved A. J. John (R) into the Kerala Socialist Party): the N crossing members are taken, in order of the breakaway's share, only from members who are not real (registry `real`); a real member stays with the old party. 1956 rerun r5 | politics/world.py; tests/test_t0111_landscape.py |
 | A-PO-W5 | **Pre-poll fronts through the steer** (2026-11-12): `front_form` (name, members) is a bridged steer type; the front shares seats at by-elections and elections (election.contest) and is tried first in government formation | world/steer.py, world/engines/politics.py |
+
+## T-0113: D16 phases 5 to 7 (builder, 2026-11-13)
+Specification `sim/design/D16-econ-phases-5-7.md` (sections "As built" are added there phase by phase); report `collab/reports/T-0113.md`. Switches in `params/phase567.yaml`
+(`shadow_from`, `live_from` per block); with every `live_from` at 9999 all numbers equal main's.
+
+### Step 0: the target table (phase 7 A)
+| Id | Assumption | Range | Grade |
+|---|---|---|---|
+| A-TG-1 | **Bands of `params/targets_1950s.yaml` are from the sources named in each row** (Ceylon and India 1950-56 from `research/real-trade-targets-1950s.md` sections 3-8; the one Kerala anchor from the 1958-59 budget speech); a guide outside its band is a note, an anchor outside is a finding in review.md section 9. Bands are never tuned to the sim | - | method |
+| A-TG-2 | Export anchor band is -15% to +15% of Rs 53.09 crore (the speech's 1955-56 figure, Kerala including Malabar) | 45-61 | judgement |
+| A-TG-3 | Deposits over output band 9-16%: India's 9.2-10.2% plus room for a thriftier Kerala | 9-16 | weak |
+| A-TG-4 | Bank loans over deposits band 40-65%: India about 55-60% (from memory of the RBI tables, not read), Kerala lower | 40-65 | weak |
+| A-TG-5 | Poverty band 35-65% (NSS 1957-58 Kerala about 50% on the later line) | 35-65 | weak |
+| A-TG-6 | Rubber 1955-56 band 18,000-28,000 t (India about 22-24 thousand t, nearly all Kerala; Rubber Board, from memory) | - | weak |
+| A-TG-7 | Tea band 18,000-35,000 t (Kerala mid-1950s about 25-30 thousand t, from memory) | - | weak |
+| A-TG-8 | Capital over output band 1.5-3.5 (India's incremental ratio about 3; average 2-3) | - | weak (guide) |
