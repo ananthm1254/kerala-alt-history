@@ -149,3 +149,5 @@ At the end, one message to the user of at most 40 lines:
 - the choices file, with the three or four choices most worth the user's eye first;
 - canon proposals not applied;
 - what is left, in order, and the files left alone under rule 10.
+
+- 2026-11-13 22:50 IST pause (5-hour limit): T-0114/15, T-0116 (built, off, proposal), T-0120, D17 housekeeping merged. T-0113 builder stopped after steps 0-1 (op/T-0113, da287eb, 16edb3c; report collab/reports/T-0113.md in that worktree); next: continue it (SendMessage) with step 2, then step 3 and the five-year check, then the validator; also the 60x5 shadow proof against main.
