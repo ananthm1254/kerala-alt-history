@@ -8,12 +8,12 @@ Grades: A 677, B 488, C 67, D 6, E 9535
 
 ## Estimates by rule
 
-- A-WD-F4: 5197
-- A-WD-F1: 3027
-- A-WD-F3: 820
+- A-WD-F4: 5321
+- A-WD-F1: 2841
+- A-WD-F3: 696
+- A-WD-F2: 275
 - A-WD-X1: 210
 - A-WD-F5: 127
-- A-WD-F2: 89
 - A-WD-R2: 24
 - A-WD-R1: 21
 - A-WD-C2: 20

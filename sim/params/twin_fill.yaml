@@ -47,6 +47,7 @@ rules:
   - {match: '^gsdp_cur_cr$', method: ratio, ref: gdp_mp_cur}
   - {match: '^(coffee_kl_share_of_india_area_pct|cashew_kl_share_of_india_area_pct|rubber_kl_share_of_india_area_pct)$', method: hold}
   - {match: '^(ls_seats|rs_seats)$', method: step}
+  - {match: '(_cr|_rscr|_rslakh|_annual|_kms)$|^nri_deposits_|^kl_interstate_goods_|^remittances_per_household', method: ratio, ref: gdp_mp_cur}   # A-WD-F6 (review, T-0119): a rupee flow outside its benchmarks keeps its share of India's GDP, not its level (the level held flat put India's 1995 remittances in 1956)
   - {match: '_pct$|_pct_|_share|ratio$', method: lin}
   - {match: '.*', method: loglin}
 
