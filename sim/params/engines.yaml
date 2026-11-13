@@ -1,5 +1,6 @@
 # World engines (sim/BUILD-PLAN.md §2). One entry per engine; tasks add a line each.
 # key: engine key; module: python module; class: class name; enabled: run by default
+- {key: worldfate, module: kerala_sim.world.engines.worldfate, class: WorldFate, enabled: true, phase: exo}   # D17 W5: real events checked against record + delta, shadow from 1957-01, first in the month
 - {key: canon, module: kerala_sim.world.engines.canon_record, class: CanonRecord, enabled: true, phase: exo}
 - {key: params, module: kerala_sim.world.engines.params, class: ParamsEngine, enabled: true, phase: exo}
 - {key: drivers,     module: kerala_sim.world.engines.drivers_m,   class: Drivers,          enabled: true, phase: exo}
