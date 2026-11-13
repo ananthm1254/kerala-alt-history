@@ -1,7 +1,8 @@
 """Month digests for the writers: one Markdown file per month of a run, with that month's events, government decisions,
 draws, proposals and key indicators, so a writer drafting `timeline/YYYY/MM.md` reads one small file, not months.json.
 
-Hidden items (the covert actors, J2) are left out: they never appear on month pages until exposed.
+Hidden items (the covert actors, J2) are left out: they never appear on month pages until exposed. An exposure
+(kind ``covert_exposed``) is public and is kept, with its draw p where the run recorded it (T-0115, 1956 decision 6).
 
 Usage:  python tools/month_digest.py <run id> [--out collab/scratch/YYYY-months]
 """
@@ -16,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "sim" / "runs"
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 HIDDEN = ("covert",)
+PUBLIC = ("covert_exposed",)          # T-0115: once exposed an item is news
 KEY_INDICATORS = [
     ("rain_mm", "Rain, mm"), ("rain_pct_normal", "Rain, % of normal"), ("cpi_1939_100", "Consumer index (Aug 1939 = 100)"),
     ("govt_approval_pct", "Government approval, %"), ("intention_ksc", "Vote intention, KSC"), ("intention_cpk", "Vote intention, CPK"),
@@ -28,6 +30,8 @@ KEY_INDICATORS = [
 
 
 def _hidden(x: dict) -> bool:
+    if str(x.get("kind", "")).lower() in PUBLIC:
+        return False
     s = json.dumps(x, default=str).lower()
     return any(h in str(x.get("kind", "")).lower() or f'"{h}' in s for h in HIDDEN)
 
@@ -49,14 +53,16 @@ def digest(run: str, out: Path) -> list[Path]:
         if bus:
             lines += ["", "## Government decisions this month (event bus)"]
             for b in bus:
-                extra = {k: b[k] for k in ("size", "title", "outlay_by_sector_lakh") if b.get(k)}
+                extra = {k: b[k] for k in ("size", "title", "outlay_by_sector_lakh", "sponsor", "funded") if b.get(k)}
                 lines.append(f"- {b.get('kind')}: {b.get('policy') or b.get('title') or ''} {json.dumps(extra, ensure_ascii=False)}")
         draws = [d for d in v.get("draws", []) if not _hidden(d)]
         if draws:
             lines += ["", "## Draws"] + [f"- {json.dumps(d, ensure_ascii=False, default=str)}" for d in draws]
         props = [p for p in v.get("proposals", []) if not _hidden(p)]
         if props:
-            lines += ["", "## Proposals for the user"] + [f"- {p.get('kind')} ({p.get('id')}): {p.get('text', '')}" for p in props]
+            lines += ["", "## Proposals for the user"] + [f"- {p.get('kind')} ({p.get('id')}): {p.get('text', '')}"
+                                                         + (f" (exposure hazard that month p = {p['event']['p']})" if (p.get("event") or {}).get("p") is not None else "")
+                                                         for p in props]
         row = ind.get(label, {})
         vals = [(name, row.get(k)) for k, name in KEY_INDICATORS if row.get(k) not in (None, "")]
         if vals:

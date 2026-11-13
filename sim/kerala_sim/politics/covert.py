@@ -136,6 +136,8 @@ def step_month(pw, label: str, year: int, month: int, rng, chance: float | None 
             cv[who]["retreat"] = int(ex["retreat_months"])
             sponsor = "usa" if who == "us" else "ussr"
             ev = {"label": label, "actor": who, "sponsor": sponsor, "funded": funded, "annual_lakh": round(_annual(cv[who]["hist"]), 2)}
+            if label >= str(ex.get("record_p_from", "9999-12")):    # T-0115: the draw's p goes on the record (from 1957-01)
+                ev["p"] = round(float(h), 4)
             cv["exposures"].append(ev)
             cv["last_exposure"] = label
             events.append(ev)
