@@ -160,3 +160,21 @@ def test_v2_the_shadow_changes_no_indicator():
     on, off = arm(False), arm(True)
     assert on.keys() == off.keys() and all(on[l][:2] == off[l][:2] for l in on)
     assert all(on[l][2] == "off" for l in on if l < "1957-01") and all(on[l][2] == "shadow" for l in on if l >= "1957-01")
+
+
+# ---- V6 -------------------------------------------------------------------------------------------------------------------------------------------
+
+def test_locality_report_lists_largest_deltas_with_chains_and_flags_causeless_ones(base):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("locality_report", paths.ROOT / "tools" / "locality_report.py")
+    LR = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(LR)
+    e = WorldResponse()
+    e.year(1957, wt(1.0, base), {}, {})
+    e.year(1958, wt(0.9, base), {}, {})
+    o = e.year(1959, wt(0.9, base), {}, {})
+    blocks = {"1959-12": {"worldresponse": o, "worldtrade": {"A_KL": 0.9, "theta": 4.0, "income_change": {"LKA": -0.01}}, "worldmarkets": {"mean_price_delta": {"tea": 0.02}}}}
+    rows, faults = LR.report(blocks, 5)
+    assert faults == [] and rows and all(r["chain"] for r in rows)
+    o["response"]["LKA"].update(growth_dev=0.5, from_kerala=0.0, from_india_rest=0.0, own_lag=0.0, tot=0.0)       # a delta with no cause
+    assert [f["country"] for f in LR.report(blocks, 5)[1]] == ["LKA"]
