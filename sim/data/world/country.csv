@@ -1,0 +1,292 @@
+code,iso3,name,name_history,valid_from,valid_to,predecessor,successor,territory_pre,note,source
+ABW,ABW,Aruba,,1986,,,,1,,CEPII Gravity 202211
+ADEN,ADEN,ADEN,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+AFG,AFG,Afghanistan,,1948,,,,0,,CEPII Gravity 202211
+AGO,AGO,Angola,,1948,,,,0,,CEPII Gravity 202211
+AIA,AIA,Anguilla,,1948,,,,0,,CEPII Gravity 202211
+ALB,ALB,Albania,,1948,,,,0,,CEPII Gravity 202211
+AND,AND,Andorra,,1948,,,,0,,CEPII Gravity 202211
+ANT.1,ANT,Netherlands Antilles + Aruba,,1948,1985,,ANT.2,0,,CEPII Gravity 202211
+ANT.2,ANT,Netherlands Antilles,,1986,2010,ANT.1,,0,,CEPII Gravity 202211
+AOFAEF,AOFAEF,AOFAEF,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+ARE,ARE,United Arab Emirates,Trucial States before 1971,1971,,,,1,independent 2 Dec 1971; series before are for the territory,CEPII Gravity 202211; overlay
+ARG,ARG,Argentina,,1948,,,,0,,CEPII Gravity 202211
+ARM,ARM,Armenia,,1991,,,,1,,CEPII Gravity 202211
+ASM,ASM,American Samoa,,1948,,,,0,,CEPII Gravity 202211
+ATG,ATG,Antigua and Barbuda,,1948,,,,0,,CEPII Gravity 202211
+AUS,AUS,Australia,,1948,,,,0,,CEPII Gravity 202211
+AUT,AUT,Austria,,1948,,,,0,,CEPII Gravity 202211
+AZE,AZE,Azerbaijan,,1991,,,,1,,CEPII Gravity 202211
+BDI,BDI,Burundi,,1948,,,,0,,CEPII Gravity 202211
+BEL,BEL,Belgium,,1948,,,,0,,CEPII Gravity 202211
+BEN,BEN,Benin,,1948,,,,0,,CEPII Gravity 202211
+BES,BES,"Bonaire, Sint Eustatius and Saba",,1948,,,,0,,CEPII Gravity 202211
+BFA,BFA,Burkina Faso,,1948,,,,0,,CEPII Gravity 202211
+BGD,BGD,Bangladesh,East Pakistan 1947-71,1971,,,,1,sources also carry a series for the territory before 1971,CEPII Gravity 202211; overlay
+BGR,BGR,Bulgaria,,1948,,,,0,,CEPII Gravity 202211
+BHR,BHR,Bahrain,,1971,,,,1,British-protected state until 1971; series before are for the territory,CEPII Gravity 202211; overlay
+BHS,BHS,Bahamas,,1948,,,,0,,CEPII Gravity 202211
+BIH,BIH,Bosnia and Herzegovina,,1992,,,,1,,CEPII Gravity 202211
+BLM,BLM,Saint Barthélemy,,1950,,,,0,not in CEPII Gravity; validity not checked,UN WPP 2024
+BLR,BLR,Belarus,,1991,,,,1,,CEPII Gravity 202211
+BLZ,BLZ,Belize,,1948,,,,0,,CEPII Gravity 202211
+BMU,BMU,Bermuda,,1948,,,,0,,CEPII Gravity 202211
+BOL,BOL,Bolivia,,1948,,,,0,,CEPII Gravity 202211
+BRA,BRA,Brazil,,1948,,,,0,,CEPII Gravity 202211
+BRB,BRB,Barbados,,1948,,,,0,,CEPII Gravity 202211
+BRN,BRN,Brunei,,1948,,,,0,,CEPII Gravity 202211
+BTN,BTN,Bhutan,,1948,,,,0,,CEPII Gravity 202211
+BWA,BWA,Botswana,,1948,,,,0,,CEPII Gravity 202211
+CAF,CAF,Central African Republic,,1948,,,,0,,CEPII Gravity 202211
+CAN,CAN,Canada,,1948,,,,0,,CEPII Gravity 202211
+CANARY,CANARY,CANARY,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+CCK,CCK,Cocos (Keeling) Islands,,1948,,,,0,,CEPII Gravity 202211
+CHE,CHE,Switzerland,,1948,,,,0,,CEPII Gravity 202211
+CHL,CHL,Chile,,1948,,,,0,,CEPII Gravity 202211
+CHN,CHN,China,,1948,,,,0,,CEPII Gravity 202211
+CIV,CIV,Cote d'Ivoire,,1948,,,,0,,CEPII Gravity 202211
+CMR,CMR,Cameroon,,1948,,,,0,,CEPII Gravity 202211
+COD,COD,"Congo, Democratic Rep. of the",,1948,,,,0,,CEPII Gravity 202211
+COG,COG,"Congo, Rep. of the",,1948,,,,0,,CEPII Gravity 202211
+COK,COK,Cook Islands,,1948,,,,0,,CEPII Gravity 202211
+COL,COL,Colombia,,1948,,,,0,,CEPII Gravity 202211
+COM,COM,Comoros,,1948,,,,0,,CEPII Gravity 202211
+CPV,CPV,Cape Verde,,1948,,,,0,,CEPII Gravity 202211
+CRI,CRI,Costa Rica,,1948,,,,0,,CEPII Gravity 202211
+CSK,CSK,Czechoslovakia,,1948,1992,,CZE;SVK,0,CEPII gives 1993; the federation ended 31 Dec 1992 and CZE and SVK start in 1993,CEPII Gravity 202211; overlay
+CUB,CUB,Cuba,,1948,,,,0,,CEPII Gravity 202211
+CUW,CUW,Curacao,,1948,,,,0,,CEPII Gravity 202211
+CXR,CXR,Christmas Island,,1948,,,,0,,CEPII Gravity 202211
+CYM,CYM,Cayman Islands,,1948,,,,0,,CEPII Gravity 202211
+CYP,CYP,Cyprus,,1948,,,,0,,CEPII Gravity 202211
+CZE,CZE,Czech Republic,,1993,,,,1,,CEPII Gravity 202211
+CZSK,CZSK,CZSK,,1948,,,,0,"TRADHIST historical code, same entity as CSK",CEPII TRADHIST
+DDR,DDR,East Germany,,1949,1990,,DEU.2,0,,CEPII Gravity 202211
+DEU.1,DEU,West Germany,,1948,1989,,DEU.2,0,,CEPII Gravity 202211
+DEU.2,DEU,Germany,,1990,,DEU.1,,0,,CEPII Gravity 202211
+DJI,DJI,Djibouti,,1948,,,,0,,CEPII Gravity 202211
+DMA,DMA,Dominica,,1948,,,,0,,CEPII Gravity 202211
+DNK,DNK,Denmark,,1948,,,,0,,CEPII Gravity 202211
+DOM,DOM,Dominican Republic,,1948,,,,0,,CEPII Gravity 202211
+DZA,DZA,Algeria,,1948,,,,0,,CEPII Gravity 202211
+ECU,ECU,Ecuador,,1948,,,,0,,CEPII Gravity 202211
+EDEU,EDEU,EDEU,,1948,,,,0,"TRADHIST historical code, same entity as DDR",CEPII TRADHIST
+EGY,EGY,Egypt,,1948,,,,0,,CEPII Gravity 202211
+ERI,ERI,Eritrea,,1993,,,,1,,CEPII Gravity 202211
+ESH,ESH,Western Sahara,,1948,,,,0,,CEPII Gravity 202211
+ESP,ESP,Spain,,1948,,,,0,,CEPII Gravity 202211
+EST,EST,Estonia,,1991,,,,1,,CEPII Gravity 202211
+ETH.1,ETH,Ethiopia + Eritrea,,1948,1992,,ETH.2;ERI,0,,CEPII Gravity 202211
+ETH.2,ETH,Ethiopia,,1993,,ETH.1,,0,,CEPII Gravity 202211
+FEDMYS,FEDMYS,FEDMYS,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+FIN,FIN,Finland,,1948,,,,0,,CEPII Gravity 202211
+FJI,FJI,Fiji,,1948,,,,0,,CEPII Gravity 202211
+FLK,FLK,Falkland Islands,,1948,,,,0,,CEPII Gravity 202211
+FRA,FRA,France,,1948,,,,0,,CEPII Gravity 202211
+FRAAEF,FRAAEF,FRAAEF,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+FRAAOF,FRAAOF,FRAAOF,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+FRAEAFRI,FRAEAFRI,FRAEAFRI,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+FRAIND,FRAIND,FRAIND,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+FRAWINDIES,FRAWINDIES,FRAWINDIES,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+FRO,FRO,Faroe Islands,,1948,,,,0,,CEPII Gravity 202211
+FSM,FSM,Micronesia,,1948,,,,0,,CEPII Gravity 202211
+GAB,GAB,Gabon,,1948,,,,0,,CEPII Gravity 202211
+GBR,GBR,United Kingdom,,1948,,,,0,,CEPII Gravity 202211
+GBRBORNEO,GBRBORNEO,GBRBORNEO,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+GBRSOM,GBRSOM,GBRSOM,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+GBRWAFRI,GBRWAFRI,GBRWAFRI,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+GBRWINDIES,GBRWINDIES,GBRWINDIES,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+GEO,GEO,Georgia,,1991,,,,1,,CEPII Gravity 202211
+GGY,GGY,Guernsey,,1950,,,,0,not in CEPII Gravity; validity not checked,UN WPP 2024
+GHA,GHA,Ghana,,1948,,,,0,,CEPII Gravity 202211
+GIB,GIB,Gibraltar,,1948,,,,0,,CEPII Gravity 202211
+GIN,GIN,Guinea,,1948,,,,0,,CEPII Gravity 202211
+GLP,GLP,Guadeloupe,,1948,,,,0,,CEPII Gravity 202211
+GMB,GMB,Gambia,,1948,,,,0,,CEPII Gravity 202211
+GNB,GNB,Guinea-Bissau,,1948,,,,0,,CEPII Gravity 202211
+GNQ,GNQ,Equatorial Guinea,,1948,,,,0,,CEPII Gravity 202211
+GRC,GRC,Greece,,1948,,,,0,,CEPII Gravity 202211
+GRD,GRD,Grenada,,1948,,,,0,,CEPII Gravity 202211
+GRL,GRL,Greenland,,1948,,,,0,,CEPII Gravity 202211
+GTM,GTM,Guatemala,,1948,,,,0,,CEPII Gravity 202211
+GUF,GUF,French Guiana,,1948,,,,0,,CEPII Gravity 202211
+GUM,GUM,Guam,,1948,,,,0,,CEPII Gravity 202211
+GUY,GUY,Guyana,,1948,,,,0,,CEPII Gravity 202211
+HKG,HKG,Hong Kong,,1948,,,,0,,CEPII Gravity 202211
+HND,HND,Honduras,,1948,,,,0,,CEPII Gravity 202211
+HRV,HRV,Croatia,,1991,,,,1,,CEPII Gravity 202211
+HTI,HTI,Haiti,,1948,,,,0,,CEPII Gravity 202211
+HUN,HUN,Hungary,,1948,,,,0,,CEPII Gravity 202211
+HWI,HWI,HWI,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+IDN.1,IDN,Indonesia + Timor-Leste,,1948,2001,,IDN.2;TLS,0,,CEPII Gravity 202211
+IDN.2,IDN,Indonesia,,2002,,IDN.1,,0,,CEPII Gravity 202211
+IMN,IMN,Isle of Man,,1950,,,,0,not in CEPII Gravity; validity not checked,UN WPP 2024
+IND,IND,India,,1948,,,,0,,CEPII Gravity 202211
+INDOCHI,INDOCHI,INDOCHI,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+IOT,IOT,British Indian Ocean Territory,,1948,,,,0,,CEPII Gravity 202211
+IRL,IRL,Ireland,,1948,,,,0,,CEPII Gravity 202211
+IRN,IRN,Iran,,1948,,,,0,,CEPII Gravity 202211
+IRQ,IRQ,Iraq,,1948,,,,0,,CEPII Gravity 202211
+ISL,ISL,Iceland,,1948,,,,0,,CEPII Gravity 202211
+ISR,ISR,Israel,,1948,,,,0,,CEPII Gravity 202211
+ITA,ITA,Italy,,1948,,,,0,,CEPII Gravity 202211
+ITAEAFRI,ITAEAFRI,ITAEAFRI,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+JAM,JAM,Jamaica,,1948,,,,0,,CEPII Gravity 202211
+JEY,JEY,Jersey,,1950,,,,0,not in CEPII Gravity; validity not checked,UN WPP 2024
+JOR,JOR,Jordan,,1948,,,,0,,CEPII Gravity 202211
+JPN,JPN,Japan,,1948,,,,0,,CEPII Gravity 202211
+KAZ,KAZ,Kazakhstan,,1991,,,,1,,CEPII Gravity 202211
+KEN,KEN,Kenya,,1948,,,,0,,CEPII Gravity 202211
+KGZ,KGZ,Kyrgyzstan,,1991,,,,1,,CEPII Gravity 202211
+KHM,KHM,Cambodia,,1948,,,,0,,CEPII Gravity 202211
+KIR,KIR,Kiribati,,1948,,,,0,,CEPII Gravity 202211
+KNA,KNA,Saint Kitts and Nevis,,1948,,,,0,,CEPII Gravity 202211
+KOR,KOR,South Korea,,1948,,,,0,,CEPII Gravity 202211
+KWT,KWT,Kuwait,,1961,,,,1,independent 19 Jun 1961; series before are for the territory,CEPII Gravity 202211; overlay
+LAO,LAO,Laos,,1948,,,,0,,CEPII Gravity 202211
+LBN,LBN,Lebanon,,1948,,,,0,,CEPII Gravity 202211
+LBR,LBR,Liberia,,1948,,,,0,,CEPII Gravity 202211
+LBY,LBY,Libya,,1948,,,,0,,CEPII Gravity 202211
+LCA,LCA,Saint Lucia,,1948,,,,0,,CEPII Gravity 202211
+LIE,LIE,Liechtenstein,,1948,,,,0,,CEPII Gravity 202211
+LKA,LKA,Sri Lanka,Ceylon (dominion from 4 Feb 1948; renamed Sri Lanka 1972),1948,,,,0,,CEPII Gravity 202211; overlay
+LSO,LSO,Lesotho,,1948,,,,0,,CEPII Gravity 202211
+LTU,LTU,Lithuania,,1991,,,,1,,CEPII Gravity 202211
+LUX,LUX,Luxembourg,,1948,,,,0,,CEPII Gravity 202211
+LVA,LVA,Latvia,,1991,,,,1,,CEPII Gravity 202211
+MAC,MAC,Macao,,1948,,,,0,,CEPII Gravity 202211
+MAF,MAF,Saint Martin (French part),,1950,,,,0,not in CEPII Gravity; validity not checked,UN WPP 2024
+MAR,MAR,Morocco,,1948,,,,0,,CEPII Gravity 202211
+MARESP,MARESP,MARESP,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+MCO,MCO,Monaco,,1948,,,,0,,CEPII Gravity 202211
+MDA,MDA,Moldova,,1991,,,,1,,CEPII Gravity 202211
+MDG,MDG,Madagascar,,1948,,,,0,,CEPII Gravity 202211
+MDV,MDV,Maldives,,1948,,,,0,,CEPII Gravity 202211
+MEX,MEX,Mexico,,1948,,,,0,,CEPII Gravity 202211
+MHL,MHL,Marshall Islands,,1948,,,,0,,CEPII Gravity 202211
+MKD,MKD,North Macedonia,,1991,,,,1,,CEPII Gravity 202211
+MLI,MLI,Mali,,1948,,,,0,,CEPII Gravity 202211
+MLT,MLT,Malta,,1948,,,,0,,CEPII Gravity 202211
+MMR,MMR,Myanmar,Burma (independent 4 Jan 1948; renamed Myanmar 1989),1948,,,,0,,CEPII Gravity 202211; overlay
+MNE,MNE,Montenegro,,2006,,,,1,,CEPII Gravity 202211
+MNG,MNG,Mongolia,,1948,,,,0,,CEPII Gravity 202211
+MNP,MNP,Northern Mariana Islands,,1948,,,,0,,CEPII Gravity 202211
+MOZ,MOZ,Mozambique,,1948,,,,0,,CEPII Gravity 202211
+MRT,MRT,Mauritania,,1948,,,,0,,CEPII Gravity 202211
+MSR,MSR,Montserrat,,1948,,,,0,,CEPII Gravity 202211
+MTQ,MTQ,Martinique,,1948,,,,0,,CEPII Gravity 202211
+MUS,MUS,Mauritius,,1948,,,,0,,CEPII Gravity 202211
+MWI,MWI,Malawi,,1948,,,,0,,CEPII Gravity 202211
+MYS.1,MYS,Malaya and Singapore (Malaysia from 1963),,1948,1964,,MYS.2;SGP,0,CEPII id for Malaysia + Singapore to 1964; the Federation of Malaya was independent from 31 Aug 1957,CEPII Gravity 202211; overlay
+MYS.2,MYS,Malaysia,"Malaysia formed 16 Sep 1963 (CEPII starts this row in 1965, the year Singapore left)",1965,,MYS.1,,0,,CEPII Gravity 202211; overlay
+MYT,MYT,Mayotte,,1948,,,,0,,CEPII Gravity 202211
+NAM,NAM,Namibia,,1948,,,,0,,CEPII Gravity 202211
+NCL,NCL,New Caledonia,,1948,,,,0,,CEPII Gravity 202211
+NER,NER,Niger,,1948,,,,0,,CEPII Gravity 202211
+NFK,NFK,Norfolk Island,,1948,,,,0,,CEPII Gravity 202211
+NFLD,NFLD,NFLD,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+NGA,NGA,Nigeria,,1948,,,,0,,CEPII Gravity 202211
+NIC,NIC,Nicaragua,,1948,,,,0,,CEPII Gravity 202211
+NIU,NIU,Niue,,1948,,,,0,,CEPII Gravity 202211
+NLD,NLD,Netherlands,,1948,,,,0,,CEPII Gravity 202211
+NOR,NOR,Norway,,1948,,,,0,,CEPII Gravity 202211
+NPL,NPL,Nepal,,1948,,,,0,,CEPII Gravity 202211
+NRU,NRU,Nauru,,1948,,,,0,,CEPII Gravity 202211
+NZL,NZL,New Zealand,,1948,,,,0,,CEPII Gravity 202211
+OMN,OMN,Oman,,1948,,,,0,,CEPII Gravity 202211
+PAK.1,PAK,Pakistan + Bangladesh,,1948,1970,,PAK.2;BGD,0,,CEPII Gravity 202211
+PAK.2,PAK,Pakistan,,1971,,PAK.1,,0,,CEPII Gravity 202211
+PAN,PAN,Panama,,1948,,,,0,,CEPII Gravity 202211
+PCN,PCN,Pitcairn Islands,,1948,,,,0,,CEPII Gravity 202211
+PER,PER,Peru,,1948,,,,0,,CEPII Gravity 202211
+PHL,PHL,Philippines,,1948,,,,0,,CEPII Gravity 202211
+PLW,PLW,Palau,,1948,,,,0,,CEPII Gravity 202211
+PNG,PNG,Papua New Guinea,,1948,,,,0,,CEPII Gravity 202211
+POL,POL,Poland,,1948,,,,0,,CEPII Gravity 202211
+PRI,PRI,Puerto Rico,,1948,,,,0,,CEPII Gravity 202211
+PRK,PRK,North Korea,,1948,,,,0,,CEPII Gravity 202211
+PRT,PRT,Portugal,,1948,,,,0,,CEPII Gravity 202211
+PRTIND,PRTIND,PRTIND,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+PRTWAFRI,PRTWAFRI,PRTWAFRI,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+PRY,PRY,Paraguay,,1948,,,,0,,CEPII Gravity 202211
+PSE,PSE,Palestine,,1948,,,,0,,CEPII Gravity 202211
+PYF,PYF,French Polynesia,,1948,,,,0,,CEPII Gravity 202211
+QAT,QAT,Qatar,,1971,,,,1,British-protected state until 1971; series before are for the territory,CEPII Gravity 202211; overlay
+REU,REU,Reunion,,1948,,,,0,,CEPII Gravity 202211
+RHOD,RHOD,RHOD,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+ROM,ROM,ROM,,1948,,,,0,"TRADHIST historical code, same entity as ROU",CEPII TRADHIST
+ROU,ROU,Romania,,1948,,,,0,,CEPII Gravity 202211
+RUS,RUS,Russia,,1991,,,,1,,CEPII Gravity 202211
+RWA,RWA,Rwanda,,1948,,,,0,,CEPII Gravity 202211
+SAU,SAU,Saudi Arabia,,1948,,,,0,,CEPII Gravity 202211
+SCG,SCG,Serbia and Montenegro,,1992,2006,,,1,,CEPII Gravity 202211
+SDN.1,SDN,Sudan + South Sudan,,1948,2010,,SDN.2;SSD,0,,CEPII Gravity 202211
+SDN.2,SDN,Sudan,,2011,,SDN.1,,0,,CEPII Gravity 202211
+SEN,SEN,Senegal,,1948,,,,0,,CEPII Gravity 202211
+SGP,SGP,Singapore,,1965,,,,1,,CEPII Gravity 202211
+SHN,SHN,Saint Helena,,1948,,,,0,,CEPII Gravity 202211
+SLB,SLB,Solomon Islands,,1948,,,,0,,CEPII Gravity 202211
+SLE,SLE,Sierra Leone,,1948,,,,0,,CEPII Gravity 202211
+SLV,SLV,El Salvador,,1948,,,,0,,CEPII Gravity 202211
+SMR,SMR,San Marino,,1948,,,,0,,CEPII Gravity 202211
+SOM,SOM,Somalia,,1948,,,,0,,CEPII Gravity 202211
+SPM,SPM,Saint Pierre and Miquelon,,1948,,,,0,,CEPII Gravity 202211
+SRB,SRB,Serbia,,2006,,,,1,,CEPII Gravity 202211
+SSD,SSD,South Sudan,,2011,,,,1,,CEPII Gravity 202211
+STP,STP,Sao Tome and Principe,,1948,,,,0,,CEPII Gravity 202211
+STRAITS,STRAITS,STRAITS,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+SUN,SUN,USSR,,1948,1991,,RUS;UKR;BLR;EST;LVA;LTU;MDA;GEO;ARM;AZE;KAZ;UZB;TKM;KGZ;TJK,0,"dissolved 1991 into RUS, UKR, BLR, the Baltic, Caucasus and Central Asian republics",CEPII Gravity 202211
+SUR,SUR,Suriname,,1948,,,,0,,CEPII Gravity 202211
+SVK,SVK,Slovakia,,1993,,,,1,,CEPII Gravity 202211
+SVN,SVN,Slovenia,,1991,,,,1,,CEPII Gravity 202211
+SWE,SWE,Sweden,,1948,,,,0,,CEPII Gravity 202211
+SWZ,SWZ,Eswatini,,1948,,,,0,,CEPII Gravity 202211
+SXM,SXM,Sint Marteen,,2010,,,,1,,CEPII Gravity 202211
+SYC,SYC,Seychelles,,1948,,,,0,,CEPII Gravity 202211
+SYR,SYR,Syria,,1948,,,,0,,CEPII Gravity 202211
+SYRLBN,SYRLBN,SYRLBN,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+TANGER,TANGER,TANGER,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+TCA,TCA,Turks and Caicos Islands,,1948,,,,0,,CEPII Gravity 202211
+TCD,TCD,Chad,,1948,,,,0,,CEPII Gravity 202211
+TGO,TGO,Togo,,1948,,,,0,,CEPII Gravity 202211
+THA,THA,Thailand,,1948,,,,0,,CEPII Gravity 202211
+TJK,TJK,Tajikistan,,1991,,,,1,,CEPII Gravity 202211
+TKL,TKL,Tokelau,,1948,,,,0,,CEPII Gravity 202211
+TKM,TKM,Turkmenistan,,1991,,,,1,,CEPII Gravity 202211
+TLS,TLS,Timor-Leste,,2002,,,,1,,CEPII Gravity 202211
+TON,TON,Tonga,,1948,,,,0,,CEPII Gravity 202211
+TRIEST,TRIEST,TRIEST,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+TTO,TTO,Trinidad and Tobago,,1948,,,,0,,CEPII Gravity 202211
+TUN,TUN,Tunisia,,1948,,,,0,,CEPII Gravity 202211
+TUR,TUR,Turkey,,1948,,,,0,,CEPII Gravity 202211
+TUV,TUV,Tuvalu,,1948,,,,0,,CEPII Gravity 202211
+TWN,TWN,Taiwan,,1948,,,,0,,CEPII Gravity 202211
+TZA,TZA,Tanzania,,1948,,,,0,,CEPII Gravity 202211
+UGA,UGA,Uganda,,1948,,,,0,,CEPII Gravity 202211
+UKR,UKR,Ukraine,,1991,,,,1,,CEPII Gravity 202211
+URY,URY,Uruguay,,1948,,,,0,,CEPII Gravity 202211
+USA,USA,United States of America,,1948,,,,0,,CEPII Gravity 202211
+USSR,USSR,USSR,,1948,,,,0,"TRADHIST historical code, same entity as SUN",CEPII TRADHIST
+UZB,UZB,Uzbekistan,,1991,,,,1,,CEPII Gravity 202211
+VAT,VAT,Holy See,,1948,,,,0,,CEPII Gravity 202211
+VCT,VCT,Saint Vincent and the Grenadines,,1948,,,,0,,CEPII Gravity 202211
+VDR,VDR,North Vietnam,,1954,1976,,,1,,CEPII Gravity 202211
+VEN,VEN,Venezuela,,1948,,,,0,,CEPII Gravity 202211
+VGB,VGB,British Virgin Islands,,1948,,,,0,,CEPII Gravity 202211
+VIR,VIR,United States Virgin Islands,,1950,,,,0,not in CEPII Gravity; validity not checked,UN WPP 2024
+VNM.1,VNM,South Vietnam,,1948,1975,,VNM.2,0,,CEPII Gravity 202211
+VNM.2,VNM,Vietnam,,1976,,VNM.1,,0,,CEPII Gravity 202211
+VUT,VUT,Vanuatu,,1948,,,,0,,CEPII Gravity 202211
+WDEU,WDEU,WDEU,,1948,,,,0,"TRADHIST historical code, same entity as DEU.1",CEPII TRADHIST
+WLF,WLF,Wallis and Futuna,,1948,,,,0,,CEPII Gravity 202211
+WSM,WSM,Samoa,,1948,,,,0,,CEPII Gravity 202211
+XKX,XKX,Kosovo (under UNSC res. 1244),,1950,,,,0,not in CEPII Gravity; validity not checked,UN WPP 2024
+YAR,YAR,YAR,,1948,,,,0,"TRADHIST historical code, same entity as YEM.1",CEPII TRADHIST
+YEM.1,YEM,North Yemen,,1948,1989,,YEM.2,0,,CEPII Gravity 202211
+YEM.2,YEM,Yemen,,1990,,YEM.1,,0,,CEPII Gravity 202211
+YMD,YMD,South Yemen,,1967,1990,,YEM.2,1,,CEPII Gravity 202211
+YUG,YUG,Yugoslavia,,1948,1992,,HRV;SVN;MKD;BIH;SRB;MNE,0,"dissolved 1991-92 (HRV, SVN, MKD, BIH, then SRB and MNE)",CEPII Gravity 202211
+ZAF,ZAF,South Africa,,1948,,,,0,,CEPII Gravity 202211
+ZANZ,ZANZ,ZANZ,,1948,,,,0,code used by TRADHIST only; name not given,CEPII TRADHIST
+ZMB,ZMB,Zambia,,1948,,,,0,,CEPII Gravity 202211
+ZWE,ZWE,Zimbabwe,,1948,,,,0,,CEPII Gravity 202211
