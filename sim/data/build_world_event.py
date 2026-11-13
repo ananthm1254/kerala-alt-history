@@ -7,7 +7,8 @@ One row per row of ``sim/calendar/real/*.csv`` (edition, name, host, start, end,
 source (their loaders keep working); this script only copies them into one table. Nothing is added, merged or
 reinterpreted.
 Columns: id, date, place, kind, actors, title, source, fate, depends_on, end, note. ``fate`` and ``depends_on`` are
-left blank: phase W5 of D17 fills them. ``actors`` is blank (the calendars name no actors apart from the host in
+left blank by the calendars; ``depends_on`` is filled from ``world/event_depends.csv`` (phase W5 of D17: id, depends_on, kind, scope, why, source; the
+sidecar is the place to edit, a rebuild copies it in). ``fate`` stays blank until an event forks. ``actors`` is blank (the calendars name no actors apart from the host in
 ``place``). ``kind`` is set by the calendar file (below) or, for the policies, by their ``domain``.
 ``id`` is ``<series>:<edition>`` for the calendars, the policy id otherwise. ``source`` is the file the row came from
 (plus the row's own ``notes`` in ``note``).
@@ -54,6 +55,9 @@ def policies() -> pd.DataFrame:
 def main() -> None:
     d = pd.concat([calendars(), policies()], ignore_index=True)[COLS]
     assert d.id.is_unique, d[d.id.duplicated(keep=False)]
+    dep = pd.read_csv(HERE / "world" / "event_depends.csv", keep_default_na=False, dtype=str)    # D17 W5: the conditions, each with its source
+    assert dep.id.is_unique and set(dep.id) <= set(d.id), sorted(set(dep.id) - set(d.id))
+    d["depends_on"] = d.id.map(dict(zip(dep.id, dep.depends_on))).fillna("")
     d = d.sort_values(["date", "id"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     d.to_csv(OUT, index=False)

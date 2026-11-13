@@ -40,7 +40,7 @@ afc_asian_cup:1956,1956-09-01,Hong Kong,sport,,AFC Asian Cup,sim/calendar/real/a
 cold_war:1956b,1956-10-23,Budapest,diplomacy,,Hungarian revolution crushed,sim/calendar/real/cold_war.csv,,,1956-11-10,prior knowledge
 india_language_states:1956,1956-11-01,India,state reorganisation,,States Reorganisation Act in force (Mysore and Kerala states; Kanyakumari to Madras),sim/calendar/real/india_language_states.csv,,,1956-11-01,"prior knowledge; void for Kerala's own borders, India-neighbour for Mysore and Madras"
 olympics_summer:1956,1956-11-22,Melbourne,sport,,Games of the XVI Olympiad,sim/calendar/real/olympics_summer.csv,,,1956-12-08,equestrian events in Stockholm in June 1956
-india_general_elections:1957,1957-02-24,India,election,,1957 Indian general election (2nd Lok Sabha),sim/calendar/real/india_general_elections.csv,,,1957-03-14,
+india_general_elections:1957,1957-02-24,India,election,,1957 Indian general election (2nd Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, 123, seats)",1957-03-14,
 IND-1957-07-IAEA,1957-07,India,foreign,,IAEA Statute enters into force (India a founding member of the Board of Governors),sim/data/india_policies.csv (research/real-1955-1975-kerala-india.md),,,,section 8; 29 July 1957
 cold_war:1957,1957-10-04,USSR,diplomacy,,Sputnik,sim/calendar/real/cold_war.csv,,,1957-10-04,prior knowledge
 asian_games:1958,1958-05-24,Tokyo,sport,,3rd Asian Games,sim/calendar/real/asian_games.csv,,,1958-06-01,
@@ -48,7 +48,7 @@ fifa_world_cup:1958,1958-06-08,Sweden,sport,,FIFA World Cup,sim/calendar/real/fi
 commonwealth_games:1958,1958-07-18,Cardiff,sport,,British Empire and Commonwealth Games,sim/calendar/real/commonwealth_games.csv,,,1958-07-26,
 chess_olympiad:1958,1958-09,Munich,sport,,13th Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
 cold_war:1959,1959-03,Tibet,diplomacy,,Tibetan uprising; Sino-Indian tension,sim/calendar/real/cold_war.csv,,,1959-03,month only; prior knowledge
-IND-1960-01-PL480-4YR,1960-01,India,food,,Four-year US PL-480 agreement for 16 Mt of wheat and 1 Mt of rice,sim/data/india_policies.csv (research/real-1955-1975-kerala-india.md),,,,section 2; month not given (year only)
+IND-1960-01-PL480-4YR,1960-01,India,food,,Four-year US PL-480 agreement for 16 Mt of wheat and 1 Mt of rice,sim/data/india_policies.csv (research/real-1955-1975-kerala-india.md),,event(IND-1956-01-PL480),,section 2; month not given (year only)
 ceylon_elections:1960a,1960-03-19,Ceylon,election,,March 1960 Ceylonese parliamentary election,sim/calendar/real/ceylon_elections.csv,,,1960-03-19,
 india_language_states:1960,1960-05-01,Bombay,state reorganisation,,Bombay State divided (Maharashtra and Gujarat),sim/calendar/real/india_language_states.csv,,,1960-05-01,prior knowledge
 ceylon_elections:1960b,1960-07-20,Ceylon,election,,July 1960 Ceylonese parliamentary election,sim/calendar/real/ceylon_elections.csv,,,1960-07-20,
@@ -58,7 +58,7 @@ afc_asian_cup:1960,1960-10-14,South Korea,sport,,AFC Asian Cup,sim/calendar/real
 cold_war:1960,1960-11,Moscow,diplomacy,,Moscow conference of communist parties (Sino-Soviet rift public),sim/calendar/real/cold_war.csv,,,1960-11,month only; prior knowledge
 nam_summits:1961,1961-09-01,Belgrade,summit,,1st Non-Aligned Summit,sim/calendar/real/nam_summits.csv,,,1961-09-06,
 IND-1962-01-INCOSPAR,1962-01,India,science,,Indian National Committee for Space Research founded,sim/data/india_policies.csv (research/real-1955-1975-kerala-india.md),,,,section 6; month not given (year only)
-india_general_elections:1962,1962-02-19,India,election,,1962 Indian general election (3rd Lok Sabha),sim/calendar/real/india_general_elections.csv,,,1962-02-25,
+india_general_elections:1962,1962-02-19,India,election,,1962 Indian general election (3rd Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, 113, seats)",1962-02-25,
 fifa_world_cup:1962,1962-05-30,Chile,sport,,FIFA World Cup,sim/calendar/real/fifa_world_cup.csv,,,1962-06-17,
 asian_games:1962,1962-08-24,Jakarta,sport,,4th Asian Games,sim/calendar/real/asian_games.csv,,,1962-09-04,Israel and Taiwan excluded by the host
 chess_olympiad:1962,1962-09,Varna,sport,,15th Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
@@ -72,14 +72,14 @@ olympics_summer:1964,1964-10-10,Tokyo,sport,,Games of the XVIII Olympiad,sim/cal
 chess_olympiad:1964,1964-11,Tel Aviv,sport,,16th Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
 india_language_states:1965,1965-01,Madras,state reorganisation,,Anti-Hindi agitation in Madras,sim/calendar/real/india_language_states.csv,,,1965-03,month only; prior knowledge
 ceylon_elections:1965,1965-03-22,Ceylon,election,,1965 Ceylonese parliamentary election,sim/calendar/real/ceylon_elections.csv,,,1965-03-22,
-IND-1966-06-DEVALUATION,1966-06,India,money,,India devalues the rupee by 36.5% (Rs 4.76 to Rs 7.50 per dollar) and imposes export duties on 12 commodities,sim/data/india_policies.csv (research/real-1955-1975-kerala-india.md),,,,section 4; 6 June 1966
+IND-1966-06-DEVALUATION,1966-06,India,money,,India devalues the rupee by 36.5% (Rs 4.76 to Rs 7.50 per dollar) and imposes export duties on 12 commodities,sim/data/india_policies.csv (research/real-1955-1975-kerala-india.md),,level(india.reserves_cover_weeks < gap:devaluation_1966_cover_weeks),,section 4; 6 June 1966
 fifa_world_cup:1966,1966-07-11,England,sport,,FIFA World Cup,sim/calendar/real/fifa_world_cup.csv,,,1966-07-30,African and Asian boycott of the qualifiers
 commonwealth_games:1966,1966-08-04,Kingston,sport,,British Empire and Commonwealth Games,sim/calendar/real/commonwealth_games.csv,,,1966-08-13,
 chess_olympiad:1966,1966-10,Havana,sport,,17th Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
 india_language_states:1966,1966-10,India,state reorganisation,,Mahajan Commission (Maharashtra-Mysore-Kerala boundary) appointed,sim/calendar/real/india_language_states.csv,,,1967-08,month only; prior knowledge; Kasaragod claim
 india_language_states:1966b,1966-11-01,Punjab,state reorganisation,,Punjab reorganised (Haryana),sim/calendar/real/india_language_states.csv,,,1966-11-01,prior knowledge
 asian_games:1966,1966-12-09,Bangkok,sport,,5th Asian Games,sim/calendar/real/asian_games.csv,,,1966-12-20,
-india_general_elections:1967,1967-02-17,India,election,,1967 Indian general election (4th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,1967-02-21,
+india_general_elections:1967,1967-02-17,India,election,,1967 Indian general election (4th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, 22, seats)",1967-02-21,
 cold_war:1967,1967-05-25,West Bengal,diplomacy,,Naxalbari rising,sim/calendar/real/cold_war.csv,,,1967-05-25,prior knowledge
 afc_asian_cup:1968,1968-05-10,Iran,sport,,AFC Asian Cup,sim/calendar/real/afc_asian_cup.csv,,,1968-05-19,
 IND-1968-07-NPT,1968-07,India,foreign,,India refuses to sign the Non-Proliferation Treaty,sim/data/india_policies.csv (research/real-1955-1975-kerala-india.md),,,,section 8; opened for signature 1 July 1968
@@ -93,7 +93,7 @@ commonwealth_games:1970,1970-07-16,Edinburgh,sport,,British Commonwealth Games,s
 chess_olympiad:1970,1970-09,Siegen,sport,,19th Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
 nam_summits:1970,1970-09-08,Lusaka,summit,,3rd Non-Aligned Summit,sim/calendar/real/nam_summits.csv,,,1970-09-10,
 asian_games:1970,1970-12-09,Bangkok,sport,,6th Asian Games,sim/calendar/real/asian_games.csv,,,1970-12-20,moved from Seoul
-india_general_elections:1971,1971-03-01,India,election,,1971 Indian general election (5th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,1971-03-10,
+india_general_elections:1971,1971-03-01,India,election,,1971 Indian general election (5th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, 92, seats)",1971-03-10,
 cold_war:1971,1971-08-09,New Delhi,diplomacy,,Indo-Soviet Treaty,sim/calendar/real/cold_war.csv,,,1971-08-09,prior knowledge
 IND-1972-03-CSL,1972-03,India,industry,,Cochin Shipyard Limited incorporated as a Government of India enterprise,sim/data/india_policies.csv (research/real-1955-1975-kerala-india.md),,,,section 7; 29 March 1972
 afc_asian_cup:1972,1972-05-07,Thailand,sport,,AFC Asian Cup,sim/calendar/real/afc_asian_cup.csv,,,1972-05-19,
@@ -110,8 +110,8 @@ afc_asian_cup:1976,1976-06-03,Iran,sport,,AFC Asian Cup,sim/calendar/real/afc_as
 olympics_summer:1976,1976-07-17,Montreal,sport,,Games of the XXI Olympiad,sim/calendar/real/olympics_summer.csv,,,1976-08-01,
 nam_summits:1976,1976-08-16,Colombo,summit,,5th Non-Aligned Summit,sim/calendar/real/nam_summits.csv,,,1976-08-19,
 chess_olympiad:1976,1976-10,Haifa,sport,,22nd Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only; Soviet bloc boycott
-india_general_elections:1977,1977-03-16,India,election,,1977 Indian general election (6th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,1977-03-20,after the Emergency (E24)
-ceylon_elections:1977,1977-07-21,Sri Lanka,election,,1977 Sri Lankan parliamentary election,sim/calendar/real/ceylon_elections.csv,,,1977-07-21,
+india_general_elections:1977,1977-03-16,India,election,,1977 Indian general election (6th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, 23, seats)",1977-03-20,after the Emergency (E24)
+ceylon_elections:1977,1977-07-21,Sri Lanka,election,,1977 Sri Lankan parliamentary election,sim/calendar/real/ceylon_elections.csv,,"margin(ceylon.election.lead_seats, 55, seats)",1977-07-21,
 fifa_world_cup:1978,1978-06-01,Argentina,sport,,FIFA World Cup,sim/calendar/real/fifa_world_cup.csv,,,1978-06-25,
 commonwealth_games:1978,1978-08-03,Edmonton,sport,,Commonwealth Games,sim/calendar/real/commonwealth_games.csv,,,1978-08-12,
 chess_olympiad:1978,1978-10,Buenos Aires,sport,,23rd Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
@@ -120,7 +120,7 @@ icc_trophy:1979,1979-05-22,England,sport,,ICC Trophy,sim/calendar/real/icc_troph
 cricket_world_cup:1979,1979-06-09,England,sport,,Cricket World Cup,sim/calendar/real/cricket_world_cup.csv,,,1979-06-23,two places from the ICC Trophy
 nam_summits:1979,1979-09-03,Havana,summit,,6th Non-Aligned Summit,sim/calendar/real/nam_summits.csv,,,1979-09-09,
 cold_war:1979,1979-12-24,Afghanistan,diplomacy,,Soviet intervention in Afghanistan,sim/calendar/real/cold_war.csv,,,1979-12-27,prior knowledge
-india_general_elections:1980,1980-01-03,India,election,,1980 Indian general election (7th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,1980-01-06,
+india_general_elections:1980,1980-01-03,India,election,,1980 Indian general election (7th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, 88, seats)",1980-01-06,
 olympics_summer:1980,1980-07-19,Moscow,sport,,Games of the XXII Olympiad,sim/calendar/real/olympics_summer.csv,,,1980-08-03,US-led boycott (a decision point for a neutral Kerala)
 afc_asian_cup:1980,1980-09-15,Kuwait,sport,,AFC Asian Cup,sim/calendar/real/afc_asian_cup.csv,,,1980-09-30,
 chess_olympiad:1980,1980-11,Valletta,sport,,24th Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
@@ -136,7 +136,7 @@ olympics_summer:1984,1984-07-28,Los Angeles,sport,,Games of the XXIII Olympiad,s
 south_asian_games:1984,1984-09-17,Kathmandu,sport,,1st South Asian Federation Games,sim/calendar/real/south_asian_games.csv,,,1984-09-23,founder members in our history: India; Pakistan; Sri Lanka; Nepal; Bangladesh; Bhutan; Maldives
 chess_olympiad:1984,1984-11,Thessaloniki,sport,,26th Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
 afc_asian_cup:1984,1984-12-01,Singapore,sport,,AFC Asian Cup,sim/calendar/real/afc_asian_cup.csv,,,1984-12-16,
-india_general_elections:1984,1984-12-24,India,election,,1984 Indian general election (8th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,1984-12-28,Assam and Punjab voted in 1985
+india_general_elections:1984,1984-12-24,India,election,,1984 Indian general election (8th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, 143, seats)",1984-12-28,Assam and Punjab voted in 1985
 cold_war:1985,1985-03-11,Moscow,diplomacy,,Gorbachev general secretary,sim/calendar/real/cold_war.csv,,,1985-03-11,prior knowledge
 saarc_summits:1985,1985-12,Dhaka,summit,,1st SAARC Summit,sim/calendar/real/saarc_summits.csv,,,,month only; SAARC founded here (founder members in our history: Bangladesh; Bhutan; India; Maldives; Nepal; Pakistan; Sri Lanka)
 south_asian_games:1985,1985-12-20,Dhaka,sport,,2nd South Asian Federation Games,sim/calendar/real/south_asian_games.csv,,,1985-12-26,
@@ -155,18 +155,18 @@ chess_olympiad:1988,1988-11,Thessaloniki,sport,,28th Chess Olympiad,sim/calendar
 saarc_summits:1988,1988-12,Islamabad,summit,,4th SAARC Summit,sim/calendar/real/saarc_summits.csv,,,,month only
 afc_asian_cup:1988,1988-12-02,Qatar,sport,,AFC Asian Cup,sim/calendar/real/afc_asian_cup.csv,,,1988-12-18,
 ceylon_elections:1988,1988-12-19,Sri Lanka,election,,1988 Sri Lankan presidential election,sim/calendar/real/ceylon_elections.csv,,,1988-12-19,
-ceylon_elections:1989,1989-02-15,Sri Lanka,election,,1989 Sri Lankan parliamentary election,sim/calendar/real/ceylon_elections.csv,,,1989-02-15,
+ceylon_elections:1989,1989-02-15,Sri Lanka,election,,1989 Sri Lankan parliamentary election,sim/calendar/real/ceylon_elections.csv,,"margin(ceylon.election.lead_seats, 12, seats)",1989-02-15,
 nam_summits:1989,1989-09-04,Belgrade,summit,,9th Non-Aligned Summit,sim/calendar/real/nam_summits.csv,,,1989-09-07,
 south_asian_games:1989,1989-10-20,Islamabad,sport,,4th South Asian Federation Games,sim/calendar/real/south_asian_games.csv,,,1989-10-27,end disputed: 27 Oct (stamp issue; Pakistan article) or 28 Oct (main article)
 cold_war:1989,1989-11-09,Berlin,diplomacy,,Berlin Wall falls,sim/calendar/real/cold_war.csv,,,1989-11-09,prior knowledge
-india_general_elections:1989,1989-11-22,India,election,,1989 Indian general election (9th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,1989-11-26,
+india_general_elections:1989,1989-11-22,India,election,,1989 Indian general election (9th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, gap:india_coalition_margin_1989, seats)",1989-11-26,
 commonwealth_games:1990,1990-01-24,Auckland,sport,,Commonwealth Games,sim/calendar/real/commonwealth_games.csv,,,1990-02-03,
 icc_trophy:1990,1990-06-04,Netherlands,sport,,ICC Trophy,sim/calendar/real/icc_trophy.csv,,,1990-06-23,
 fifa_world_cup:1990,1990-06-08,Italy,sport,,FIFA World Cup,sim/calendar/real/fifa_world_cup.csv,,,1990-07-08,
 asian_games:1990,1990-09-22,Beijing,sport,,11th Asian Games,sim/calendar/real/asian_games.csv,,,1990-10-07,
 chess_olympiad:1990,1990-11,Novi Sad,sport,,29th Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
 saarc_summits:1990,1990-11,Malé,summit,,5th SAARC Summit,sim/calendar/real/saarc_summits.csv,,,,month only
-india_general_elections:1991,1991-05-20,India,election,,1991 Indian general election (10th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,1991-06-15,Rajiv Gandhi assassinated 21 May 1991 (Sriperumbudur); Punjab voted on 19 Feb 1992
+india_general_elections:1991,1991-05-20,India,election,,1991 Indian general election (10th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, gap:india_coalition_margin_1991, seats)",1991-06-15,Rajiv Gandhi assassinated 21 May 1991 (Sriperumbudur); Punjab voted on 19 Feb 1992
 saarc_summits:1991,1991-12,Colombo,summit,,6th SAARC Summit,sim/calendar/real/saarc_summits.csv,,,,month only
 south_asian_games:1991,1991-12-22,Colombo,sport,,5th South Asian Federation Games,sim/calendar/real/south_asian_games.csv,,,1991-12-31,
 cold_war:1991,1991-12-26,Moscow,diplomacy,,Soviet Union dissolved,sim/calendar/real/cold_war.csv,,,1991-12-26,prior knowledge
@@ -188,13 +188,13 @@ saarc_summits:1995,1995-05,New Delhi,summit,,8th SAARC Summit,sim/calendar/real/
 nam_summits:1995,1995-10-18,Cartagena,summit,,11th Non-Aligned Summit,sim/calendar/real/nam_summits.csv,,,1995-10-20,
 south_asian_games:1995,1995-12-18,Madras,sport,,7th South Asian Federation Games,sim/calendar/real/south_asian_games.csv,,,1995-12-27,
 cricket_world_cup:1996,1996-02-14,"India, Pakistan and Sri Lanka",sport,,Cricket World Cup,sim/calendar/real/cricket_world_cup.csv,,,1996-03-17,
-india_general_elections:1996,1996-04-27,India,election,,1996 Indian general election (11th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,1996-05-07,
+india_general_elections:1996,1996-04-27,India,election,,1996 Indian general election (11th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, gap:india_coalition_margin_1996, seats)",1996-05-07,
 olympics_summer:1996,1996-07-19,Atlanta,sport,,Games of the XXVI Olympiad,sim/calendar/real/olympics_summer.csv,,,1996-08-04,
 chess_olympiad:1996,1996-09,Yerevan,sport,,32nd Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
 afc_asian_cup:1996,1996-12-04,United Arab Emirates,sport,,AFC Asian Cup,sim/calendar/real/afc_asian_cup.csv,,,1996-12-21,
 icc_trophy:1997,1997-03-24,Malaysia,sport,,ICC Trophy,sim/calendar/real/icc_trophy.csv,,,1997-04-13,
 saarc_summits:1997,1997-05,Malé,summit,,9th SAARC Summit,sim/calendar/real/saarc_summits.csv,,,,month only
-india_general_elections:1998,1998-02-16,India,election,,1998 Indian general election (12th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,1998-02-28,
+india_general_elections:1998,1998-02-16,India,election,,1998 Indian general election (12th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, gap:india_coalition_margin_1998, seats)",1998-02-28,
 fifa_world_cup:1998,1998-06-10,France,sport,,FIFA World Cup,sim/calendar/real/fifa_world_cup.csv,,,1998-07-12,
 saarc_summits:1998,1998-07,Colombo,summit,,10th SAARC Summit,sim/calendar/real/saarc_summits.csv,,,,month only
 chess_olympiad:1998,1998-09,Elista,sport,,33rd Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
@@ -202,7 +202,7 @@ nam_summits:1998,1998-09-02,Durban,summit,,12th Non-Aligned Summit,sim/calendar/
 commonwealth_games:1998,1998-09-11,Kuala Lumpur,sport,,Commonwealth Games,sim/calendar/real/commonwealth_games.csv,,,1998-09-21,
 asian_games:1998,1998-12-06,Bangkok,sport,,13th Asian Games,sim/calendar/real/asian_games.csv,,,1998-12-20,
 cricket_world_cup:1999,1999-05-14,England,sport,,Cricket World Cup,sim/calendar/real/cricket_world_cup.csv,,,1999-06-20,
-india_general_elections:1999,1999-09-05,India,election,,1999 Indian general election (13th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,1999-10-03,
+india_general_elections:1999,1999-09-05,India,election,,1999 Indian general election (13th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, gap:india_coalition_margin_1999, seats)",1999-10-03,
 south_asian_games:1999,1999-09-25,Kathmandu,sport,,8th South Asian Federation Games,sim/calendar/real/south_asian_games.csv,,,1999-10-04,
 ceylon_elections:1999,1999-12-21,Sri Lanka,election,,1999 Sri Lankan presidential election,sim/calendar/real/ceylon_elections.csv,,,1999-12-21,
 olympics_summer:2000,2000-09-15,Sydney,sport,,Games of the XXVII Olympiad,sim/calendar/real/olympics_summer.csv,,,2000-10-01,
@@ -221,7 +221,7 @@ nam_summits:2003,2003-02-20,Kuala Lumpur,summit,,13th Non-Aligned Summit,sim/cal
 saarc_summits:2004,2004-01,Islamabad,summit,,12th SAARC Summit,sim/calendar/real/saarc_summits.csv,,,,month only
 south_asian_games:2004,2004-03-29,Islamabad,sport,,9th South Asian Games,sim/calendar/real/south_asian_games.csv,,,2004-04-07,
 ceylon_elections:2004,2004-04-02,Sri Lanka,election,,2004 Sri Lankan parliamentary election,sim/calendar/real/ceylon_elections.csv,,,2004-04-02,
-india_general_elections:2004,2004-04-20,India,election,,2004 Indian general election (14th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,2004-05-10,
+india_general_elections:2004,2004-04-20,India,election,,2004 Indian general election (14th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, gap:india_coalition_margin_2004, seats)",2004-05-10,
 afc_asian_cup:2004,2004-07-17,China,sport,,AFC Asian Cup,sim/calendar/real/afc_asian_cup.csv,,,2004-08-07,
 olympics_summer:2004,2004-08-13,Athens,sport,,Games of the XXVIII Olympiad,sim/calendar/real/olympics_summer.csv,,,2004-08-29,
 chess_olympiad:2004,2004-10,Calvià,sport,,36th Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
@@ -242,7 +242,7 @@ saarc_summits:2008,2008-08,Colombo,summit,,15th SAARC Summit,sim/calendar/real/s
 olympics_summer:2008,2008-08-08,Beijing,sport,,Games of the XXIX Olympiad,sim/calendar/real/olympics_summer.csv,,,2008-08-24,
 chess_olympiad:2008,2008-11,Dresden,sport,,38th Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
 icc_trophy:2009,2009-04-01,South Africa,sport,,ICC World Cup Qualifier,sim/calendar/real/icc_trophy.csv,,,2009-04-19,
-india_general_elections:2009,2009-04-16,India,election,,2009 Indian general election (15th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,2009-05-13,
+india_general_elections:2009,2009-04-16,India,election,,2009 Indian general election (15th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, gap:india_coalition_margin_2009, seats)",2009-05-13,
 t20_world_cup:2009,2009-06-05,England,sport,,ICC World Twenty20,sim/calendar/real/t20_world_cup.csv,,,2009-06-21,
 nam_summits:2009,2009-07-11,Sharm el-Sheikh,summit,,15th Non-Aligned Summit,sim/calendar/real/nam_summits.csv,,,2009-07-16,
 ceylon_elections:2010a,2010-01-26,Sri Lanka,election,,2010 Sri Lankan presidential election,sim/calendar/real/ceylon_elections.csv,,,2010-01-26,
@@ -263,7 +263,7 @@ nam_summits:2012,2012-08-26,Tehran,summit,,16th Non-Aligned Summit,sim/calendar/
 t20_world_cup:2012,2012-09-18,Sri Lanka,sport,,ICC World Twenty20,sim/calendar/real/t20_world_cup.csv,,,2012-10-07,
 icc_trophy:2014,2014-01-13,New Zealand,sport,,ICC World Cup Qualifier,sim/calendar/real/icc_trophy.csv,,,2014-02-01,
 t20_world_cup:2014,2014-03-16,Bangladesh,sport,,ICC World Twenty20,sim/calendar/real/t20_world_cup.csv,,,2014-04-06,
-india_general_elections:2014,2014-04-07,India,election,,2014 Indian general election (16th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,2014-05-12,
+india_general_elections:2014,2014-04-07,India,election,,2014 Indian general election (16th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, 10, seats)",2014-05-12,
 fifa_world_cup:2014,2014-06-12,Brazil,sport,,FIFA World Cup,sim/calendar/real/fifa_world_cup.csv,,,2014-07-13,
 commonwealth_games:2014,2014-07-23,Glasgow,sport,,Commonwealth Games,sim/calendar/real/commonwealth_games.csv,,,2014-08-03,
 chess_olympiad:2014,2014-08,Tromsø,sport,,41st Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
@@ -284,7 +284,7 @@ fifa_world_cup:2018,2018-06-14,Russia,sport,,FIFA World Cup,sim/calendar/real/fi
 asian_games:2018,2018-08-18,Jakarta and Palembang,sport,,18th Asian Games,sim/calendar/real/asian_games.csv,,,2018-09-02,
 chess_olympiad:2018,2018-09,Batumi,sport,,43rd Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
 afc_asian_cup:2019,2019-01-05,United Arab Emirates,sport,,AFC Asian Cup,sim/calendar/real/afc_asian_cup.csv,,,2019-02-01,
-india_general_elections:2019,2019-04-11,India,election,,2019 Indian general election (17th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,2019-05-19,
+india_general_elections:2019,2019-04-11,India,election,,2019 Indian general election (17th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, 31, seats)",2019-05-19,
 cricket_world_cup:2019,2019-05-30,England and Wales,sport,,Cricket World Cup,sim/calendar/real/cricket_world_cup.csv,,,2019-07-14,
 nam_summits:2019,2019-10-25,Baku,summit,,18th Non-Aligned Summit,sim/calendar/real/nam_summits.csv,,,2019-10-26,
 ceylon_elections:2019,2019-11-16,Sri Lanka,election,,2019 Sri Lankan presidential election,sim/calendar/real/ceylon_elections.csv,,,2019-11-16,
@@ -301,12 +301,12 @@ asian_games:2022,2023-09-23,Hangzhou,sport,,19th Asian Games,sim/calendar/real/a
 cricket_world_cup:2023,2023-10-05,India,sport,,Cricket World Cup,sim/calendar/real/cricket_world_cup.csv,,,2023-11-19,
 afc_asian_cup:2023,2024-01-12,Qatar,sport,,AFC Asian Cup,sim/calendar/real/afc_asian_cup.csv,,,2024-02-10,moved from China; held in 2024
 nam_summits:2024,2024-01-19,Kampala,summit,,19th Non-Aligned Summit,sim/calendar/real/nam_summits.csv,,,2024-01-20,ministerial meetings from 15 Jan
-india_general_elections:2024,2024-04-19,India,election,,2024 Indian general election (18th Lok Sabha),sim/calendar/real/india_general_elections.csv,,,2024-06-01,
+india_general_elections:2024,2024-04-19,India,election,,2024 Indian general election (18th Lok Sabha),sim/calendar/real/india_general_elections.csv,,"margin(india.election.lead_seats, gap:india_coalition_margin_2024, seats)",2024-06-01,
 t20_world_cup:2024,2024-06-02,West Indies and United States,sport,,ICC Men's T20 World Cup,sim/calendar/real/t20_world_cup.csv,,,2024-06-29,
 olympics_summer:2024,2024-07-26,Paris,sport,,Games of the XXXIII Olympiad,sim/calendar/real/olympics_summer.csv,,,2024-08-11,
 chess_olympiad:2024,2024-09,Budapest,sport,,45th Chess Olympiad,sim/calendar/real/chess_olympiad.csv,,,,month only
-ceylon_elections:2024a,2024-09-21,Sri Lanka,election,,2024 Sri Lankan presidential election,sim/calendar/real/ceylon_elections.csv,,,2024-09-21,
-ceylon_elections:2024b,2024-11-14,Sri Lanka,election,,2024 Sri Lankan parliamentary election,sim/calendar/real/ceylon_elections.csv,,,2024-11-14,
+ceylon_elections:2024a,2024-09-21,Sri Lanka,election,,2024 Sri Lankan presidential election,sim/calendar/real/ceylon_elections.csv,,"margin(ceylon.presidential.lead_pct, 11.78, points)",2024-09-21,
+ceylon_elections:2024b,2024-11-14,Sri Lanka,election,,2024 Sri Lankan parliamentary election,sim/calendar/real/ceylon_elections.csv,,"margin(ceylon.election.lead_seats, 46, seats)",2024-11-14,
 t20_world_cup:2026,2026-02-07,India and Sri Lanka,sport,,ICC Men's T20 World Cup,sim/calendar/real/t20_world_cup.csv,,,2026-03-08,
 fifa_world_cup:2026,2026-06-11,"United States, Canada and Mexico",sport,,FIFA World Cup,sim/calendar/real/fifa_world_cup.csv,,,2026-07-19,scheduled
 commonwealth_games:2026,2026-07-23,Glasgow,sport,,Commonwealth Games,sim/calendar/real/commonwealth_games.csv,,,2026-08-02,scheduled
