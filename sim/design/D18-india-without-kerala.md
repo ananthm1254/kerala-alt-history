@@ -43,8 +43,11 @@ Kannada with Udupi, Lakshadweep). The alternate India does not. From 1 January 1
 
 ### 2.3 Output
 - `sim/data/build_india_rest.py` writes `india_rest_year.csv` (series, year, india, twin, rest, unit, grade, rules)
-  next to the world record's large tables (`paths.WORLD_DATA/world`), and a coverage note.
-- `worldrecord.india_rest(series, year)` reads it. Nothing in a run reads it yet.
+  beside the twin tables (`sim/data/processed/twin/`, small, in git), and `india_rest_coverage.md`.
+- `world.twin.india_rest(series, year)` reads it. Nothing in a run reads it yet.
+- *As built (T-0119 run, 2026-11-14):* 10 series, 631 rows (population, GDP at current prices, remittances; seven
+  outputs for Kerala state). Every territory row is grade E, because the twin's territory totals are estimates. Gaps:
+  Lok Sabha seats, exports by good, grain allotments, central taxes and transfers. Tests `test_d18_india_rest.py`.
 - Check V1 for India: `twin + rest = india` exactly for every row; the twin share of every series printed for 1956,
   1971, 1991, 2011.
 

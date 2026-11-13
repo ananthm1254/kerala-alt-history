@@ -92,3 +92,17 @@ class Twin:
         v["deflator_1956"] = self.deflator(fy)       # India's GDP deflator, 1956 = 1 (A-WD-U2): the twin's rupees are nominal, the sim's may be at 1956 prices
         v["grades"] = g
         return v
+
+
+# ------------------------------------------------------------------ D18 part A: India without Kerala (accounting, shadow; nothing reads it yet)
+@lru_cache(maxsize=1)
+def _india_rest() -> pd.DataFrame:
+    return pd.read_csv(TWIN_DIR / "india_rest_year.csv")
+
+
+def india_rest(series: str, year: int) -> dict | None:
+    """India's record, the twin and the rest (India - twin) for one series and year, with unit, grade, rules and
+    scope (sim/data/build_india_rest.py; A-IR-1 to A-IR-4), or None."""
+    d = _india_rest()
+    r = d[(d.series == series) & (d.year == int(year))]
+    return None if r.empty else r.iloc[0].to_dict()
