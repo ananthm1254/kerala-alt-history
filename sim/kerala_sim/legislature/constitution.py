@@ -109,7 +109,7 @@ class ConstitutionProcess:
         n = n or P["ca_mc"]
         h = leg.house
         fit = P["ca_call_fit"]
-        house_n = max(len(h.members), 1)
+        house_n = max(h.size(), 1)
         gov = h.gov[0] if h.gov else None
         opp = sorted(h.opposition(), key=lambda k: -h.parties[k]["seats"])
         crown = lambda k: float(((h.parties.get(k) or {}).get("pos") or [0] * 6)[3]) if k else 0.0
@@ -171,7 +171,7 @@ class ConstitutionProcess:
     def form_options(self, rng, pw=None, year: int = 1948) -> dict:
         leg, P = self.leg, self.leg.P
         h = leg.house
-        house_n = max(len(h.members), 1)
+        house_n = max(h.size(), 1)
         shares = dict(pw.intention()) if pw is not None else {k: v["seats"] / house_n for k, v in h.parties.items()}
         U = P["ca_form_utility"]
         forms = P["ca_forms"]
@@ -219,7 +219,7 @@ class ConstitutionProcess:
             comm[m.community] = comm.get(m.community, 0) + 1
         extra = {}
         if form == "assembly_as_ca":
-            return dict(h.seats()), comm, len(h.members), {"note": "the sitting Assembly resolves itself into a "
+            return dict(h.seats()), comm, h.size(), {"note": "the sitting Assembly resolves itself into a "
                                                                     "Constituent Assembly (Sri Lanka 1970; Travancore 1948)"}
         if form == "mixed_ca":
             comp = dict(h.seats())
@@ -229,12 +229,12 @@ class ConstitutionProcess:
             return comp, comm, sum(comp.values()), {"note": f"Assembly + State Council + {P['ca_nominees']} Crown and "
                                                             f"community nominees (India's indirect and nominated mix)"}
         if form == "commission_act":
-            return dict(h.seats()), comm, len(h.members), {"note": "a constitutional commission of 7-9 drafts; the "
+            return dict(h.seats()), comm, h.size(), {"note": "a constitutional commission of 7-9 drafts; the "
                                                                     "Assembly passes the text as an act (Ceylon 1945-46)",
                                                             "commission": 9}
         # elected CA: the politics engine's election machinery on a copy of the world (nothing is applied)
         if pw is None:
-            return dict(h.seats()), comm, len(h.members), {"note": "no politics world given: Assembly composition used"}
+            return dict(h.seats()), comm, h.size(), {"note": "no politics world given: Assembly composition used"}
         system = P["ca_elected_system"]
         seats, comms = [], []
         for j in range(6):

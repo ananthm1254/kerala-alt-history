@@ -306,7 +306,7 @@ class Legislature:
             if address:
                 txt += f"; the session opens with an address by [[{LINKS['crown']}|the Maharaja]]"
             self._ev(dates[0], SECTION_POL, txt + f". Government of {pr}: {self.house.gov_seats()} of "
-                     f"{len(self.house.members)} seats.", "medium", [LINKS["assembly"]])
+                     f"{self.house.size()} seats.", "medium", [LINKS["assembly"]])
 
     def _reserve(self, s: dict, y: int, rng):
         """Reserve sittings for the address, the budget and supplementary demands."""
@@ -863,7 +863,7 @@ class Legislature:
     def _draw_amendments(self, b, iso, rng):
         P = self.P
         a = P["amendments"]
-        opp = sum(self.house.parties[k]["seats"] for k in self.house.opposition()) / max(len(self.house.members), 1)
+        opp = sum(self.house.parties[k]["seats"] for k in self.house.opposition()) / max(self.house.size(), 1)
         mean = b.clauses * (a["base"] + a["controversy"] * b.controversy) * (0.3 + opp * a["opposition"])
         if b.routine:
             mean *= 0.3
@@ -1101,7 +1101,7 @@ class Legislature:
                 continue
             obstruct = any(self._line_mult(k) > 1 for k in self.house.opposition())
             g = P["guillotine"]
-            share = self.house.gov_seats() / max(len(self.house.members), 1)
+            share = self.house.gov_seats() / max(self.house.size(), 1)
             p = 1.0 if canon_here else (g["base"] + g["obstruction"] * obstruct) * (share >= g["min_share"])
             drawn = rng.random() < p
             self._draw(iso, f"Guillotine (allocation of time) on the {b.title}", p, drawn,
@@ -1224,7 +1224,7 @@ class Legislature:
             if k == lead or rng.random() < min(1.0, d / 1.2):
                 joins.append(k)
         rising = sum(self.house.parties[k]["seats"] for k in joins)
-        need = int(math.ceil(P["leave_min_share"] * len(self.house.members)))
+        need = int(math.ceil(P["leave_min_share"] * self.house.size()))
         pm = self.house.pm or "the Prime Minister"
         if rising < need:
             self._ev(iso, SECTION_POL, f"{self._pl(mover)} ({self.house.short(lead)}) seeks leave to move a motion of no "

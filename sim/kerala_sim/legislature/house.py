@@ -54,6 +54,7 @@ class House:
     council_mode: str = "mixed"
     electorate_mean: list = field(default_factory=lambda: [0.0] * len(AXES))
     speaker_pid: str = ""
+    vacancy_rule: bool = False     # A-LG-D3 (T-0114, from 1957-01): a dead member's seat leaves its party's count and the house size
 
     # ------------------------------------------------------------------------------------------------ build
     @classmethod
@@ -113,6 +114,7 @@ class House:
         lines = {k: v.get("line", "parliamentary") for k, v in self.parties.items()}
         new = House.from_politics(pw, P, cab, lines, self.speaker_name() or None, rng)
         new.council, new.council_mode = self.council, self.council_mode
+        new.set_vacancy_rule(self.vacancy_rule)
         self.__dict__.update(new.__dict__)
 
     def set_cabinet(self, cabinet: list):
@@ -134,6 +136,28 @@ class House:
             cand = [pool[int(rng.integers(len(pool)))]]
         cand[0].speaker = True
         self.speaker_pid = cand[0].pid
+
+    def set_vacancy_rule(self, on: bool):
+        """A-LG-D3 (T-0114): from its switch date a vacant seat (a dead member's, until the by-election) leaves its
+        party's count and the size of the house; before it the seat kept its party (the approved 1947-1956 runs)."""
+        self.vacancy_rule = bool(on)
+        if on:
+            for k, v in self.parties.items():
+                v["seats"] = self.seats().get(k, 0)
+
+    def sitting(self) -> list:
+        """The members who hold their seats: all of them, or (A-LG-D3 on) those alive."""
+        return [m for m in self.members if not (self.vacancy_rule and m.dead)]
+
+    def size(self) -> int:
+        return len(self.sitting())
+
+    def speaker_unfit(self) -> str:
+        """Why the Speaker can no longer preside ("minister", "dead"), or "" (A-LG-D4)."""
+        for m in self.members:
+            if m.speaker:
+                return "dead" if m.dead else "minister" if m.minister else ""
+        return ""
 
     def speaker_name(self) -> str:
         for m in self.members:
@@ -173,19 +197,19 @@ class House:
 
     def seats(self) -> dict:
         out = {}
-        for m in self.members:
+        for m in self.sitting():
             out[m.party] = out.get(m.party, 0) + 1
         return out
 
     def gov_seats(self) -> int:
-        return sum(1 for m in self.members if m.party in self.gov)
+        return sum(1 for m in self.sitting() if m.party in self.gov)
 
     def opposition(self) -> list:
         return [k for k, v in self.parties.items() if not v["gov"] and v["seats"] > 0 and k != "independents"]
 
     def margin(self) -> float:
         """Government seats as a share of the house, minus one half."""
-        return self.gov_seats() / max(len(self.members), 1) - 0.5
+        return self.gov_seats() / max(self.size(), 1) - 0.5
 
     def council_seats(self) -> dict:
         out = {}
@@ -204,7 +228,7 @@ class House:
         return (self.parties.get(key) or {}).get("name", key)
 
     def to_dict(self) -> dict:
-        d = {k: v for k, v in self.__dict__.items() if k != "members"}
+        d = {k: v for k, v in self.__dict__.items() if k != "members" and not (k == "vacancy_rule" and not v)}
         # `dead` is saved only when set, so Worlds saved before A-LG-D2 compare equal
         d["members"] = [{k: v for k, v in asdict(m).items() if k != "dead" or v} for m in self.members]
         return d
