@@ -1,4 +1,4 @@
-status: open
+status: claimed (part A dispatched 2026-11-13)
 runner: `researcher` subagent (Sonnet), in the main checkout; three runs, one per part (A, B, C), each within its context limit
 created: 2026-11-13 by Claude
 
