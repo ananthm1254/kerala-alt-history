@@ -25,6 +25,8 @@ and `division` columns and state which real districts and part-districts are cov
 
 Most series exist for `KL` only. Give `KK`, `DK` and `LD` where a source has them (census population always does) and
 say "not found" otherwise. **Do not scale, sum or interpolate**: a later script does that under a logged assumption.
+(User, 2026-11-13: years with no figure may be guessed or extrapolated. That is done by the build script, marked as
+estimates, D17 section 4.2 and A-WD13; the research table still holds sourced figures only, and gaps need no more research.)
 
 ## Rules
 - **Never invent a figure.** A row is a number read from a source, or it is absent.

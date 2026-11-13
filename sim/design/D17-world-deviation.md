@@ -107,6 +107,19 @@ emigrants by destination, remittances received, central taxes paid and transfers
 Sources: the RBI state tables already in hand (`rbi_states.csv`), the Kerala *Economic Review*, the censuses, the
 Kerala Migration Surveys, and `research/real/YYYY.md`.
 
+**Years with no figure are filled by estimate** (user, 2026-11-13: "figures can be guessed or extrapolated for years
+where there are none"). The research table (`sim/data/manual/twin_year*.csv`, T-0118) holds only figures read from
+sources. The build script makes `twin_year` from it and fills the rest:
+- between two benchmark years, by interpolation (on the share of India's figure where India has a yearly series, so
+  the twin follows India's real ups and downs);
+- before the first or after the last benchmark, by extrapolating the nearest trend or share;
+- for the Tamil Nadu, Karnataka and island parts, by their population share of a neighbouring area's figure;
+- where nothing exists at all, by a stated guess.
+
+Every filled value carries grade `E` (estimate) and the id of the rule that made it, so a sourced figure and an
+estimate are never confused, and a later source replaces an estimate without touching anything else (A-WD13). No
+further research is sent after gaps the fill can cover.
+
 **The delta vector** is published each month by a new engine, `worlddelta`:
 
 | Channel | Content (alternate minus twin) |
@@ -321,6 +334,7 @@ V4 and V7 use the comparators as guides, not targets, as the user ruled on 2026-
 | A-WD10 | The cost of Kerala-India trade over trade inside India: small, above zero | weak |
 | A-WD11 | The response coefficients `ρ`, `β`, `γ` of section 4.4 (d) | weak; calibrated, tested by V4 |
 | A-WD12 | Kerala's path departs from the average outcome of new states (about −24% income at ten years) | canon; stated, not modelled |
+| A-WD13 | Twin and world-record years with no figure are interpolated, extrapolated or guessed, each marked grade `E` with its rule | user, 2026-11-13 |
 
 ## 8. Build plan
 Each phase ends at a gate, and nothing is live before the user approves it. The year cycle is not blocked: phases
