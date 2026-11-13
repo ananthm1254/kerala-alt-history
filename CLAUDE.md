@@ -60,7 +60,7 @@ The user hits session limits on multi-agent runs, so spawns are capped and tiere
 - **Hard cap** (hook `.claude/hooks/subagent-limit.js`, limits in `.claude/settings.json` `env`):
   - 6 Sonnet or Opus spawns per session;
   - 20 Haiku spawns (`scout`, or `model: haiku`), counted separately (user, 2026-10-25);
-  - at most 2 Sonnet or Opus subagents and 5 Haiku subagents running at once.
+  - at most 4 Sonnet or Opus subagents (raised from 2 by the user, 2026-11-13) and 5 Haiku subagents running at once.
   A blocked spawn means: do the work inline, or ask the user to raise the limit.
 - **Haiku context** (user, 2026-10-25): keep every Haiku subagent under its 200k context.
   - Every brief caps output: chunked reads, `pytest -q | tail`, `head` on commands, no whole PDFs or logs.

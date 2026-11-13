@@ -1,4 +1,4 @@
-status: claimed (part A dispatched 2026-11-13)
+status: claimed (parts A, B and C dispatched 2026-11-13; B and C write their own part files, joined at review)
 runner: `researcher` subagent (Sonnet), in the main checkout; three runs, one per part (A, B, C), each within its context limit
 created: 2026-11-13 by Claude
 
