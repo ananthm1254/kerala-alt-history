@@ -1,8 +1,9 @@
-# D17. The world, 1956 to now: the real record plus a deviation layer (proposed, 2026-11-13)
+# D17. The world, 1956 to now: the real record plus a deviation layer (approved, 2026-11-13)
 
-*Status: **proposed**, not approved; nothing here is built. It adds a world model around the Kerala engines and
-proposes one amendment to an approved canon principle (butterfly rule 4, section 9 decision U2). Prior work this
-design draws on is in `research/world-sim-prior-art.md` and summarised in section 10.*
+*Status: **approved by the user on 2026-11-13**, decisions U1 to U7 as recommended (section 9); nothing here is built
+yet. It adds a world model around the Kerala engines and amends one canon principle (butterfly rule 4, decision U2;
+`canon/butterfly-rules.md` is updated). Prior work this design draws on is in `research/world-sim-prior-art.md` and
+summarised in section 10. First build brief: `collab/tasks/T-0117-d17-w0-world-record.md` (phase W0).*
 
 The user's request (2026-11-13): simulate the whole world from 1956 to now and tie Kerala's engines into it. Changes
 in Kerala should mostly have little effect, but should reach the world where they really would. In a normal scenario
@@ -340,6 +341,9 @@ Order of value: W0 and W1 first, because they measure how large the deltas are a
 worth building. W2 gives the first feedback into Kerala. W4 is the largest piece.
 
 ## 9. Decisions for the user
+**All seven approved as recommended** (user, 2026-11-13: "Approve as recommended"). The "Recommended" column is what
+holds.
+
 | # | Decision | Recommended | Alternative |
 |---|---|---|---|
 | U1 | How far small changes spread | **Strict causal links**: an event changes only through a traced dependency | random drift as well: closer to how history behaves, but it breaks the match with the record and cannot be tested |

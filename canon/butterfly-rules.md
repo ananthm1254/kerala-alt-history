@@ -15,8 +15,11 @@ Status values: `proposed` · `approved` · `rejected` · `deferred`.
 3. **People rule.** People born before ~1757 are unchanged. People born later in Kerala exist by
    default but their careers are re-simulated (see P-2, which replaced the original "only if the
    user approves" wording on 2026-10-07). People outside Kerala usually exist as in reality.
-4. **Global trends rule.** Technology, prices and global markets follow real data. Kerala's own
-   responses (policy, output) are simulated.
+4. **Global trends rule.** Technology, prices and global markets follow real data, plus a computed
+   deviation where Kerala's own share is large enough to move them. Kerala's own responses (policy,
+   output) are simulated. (Amended by the user on 2026-11-13, D17 decision U2; the earlier wording ended
+   at "follow real data". The deviation is computed by the method of
+   `sim/design/D17-world-deviation.md` and is zero until that layer is built and live.)
 
 ### Proposed amendments (bootstrap)
 - **P-1 Anchors vs guide** — `approved 2026-10-07`. The premise's constitutional path (1764 union, 1792
