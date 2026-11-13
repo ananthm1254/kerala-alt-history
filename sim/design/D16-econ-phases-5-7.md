@@ -70,7 +70,19 @@ Two things already in hand:
 | U4 | Reserves above target (choice 12) | build a capital-goods import window as a lever, off; propose it in a year proposal | leave as is |
 | U5 | Series that will move | investment rate (a realised figure), the monthly swing of poverty and so its annual mean, a new wealth Gini; a "new series" note on the first live year page | — |
 
-**Until the user rules, the default in `phase567.yaml` is shadow from 1957-01 and live 9999** (no canon number moves).
+**U1 decided, 2026-11-13 (user: "Yes, 1957 if checks pass"):** phase 5 goes live from **1957-01**, with phases 3 and
+4, on these conditions, all of them:
+1. the tests of section 4.6 pass, the shadow proof included (1947-56 unchanged with the switch on);
+2. the five-year check passes as section 4.6 states it (the 1957 dip smaller for the reason in N4, money over GDP no
+   longer rising without limit, nothing at a limit);
+3. the `sim-validator` review finds no fault that changes a result;
+4. Claude has reviewed and merged the branch before the 1957 proposal is written.
+
+If any condition fails, phase 5 stays in shadow through 1957 and goes live from 1958-01; the report says which
+condition failed and why. The builder sets `phase5.live_from: 1957` on the branch only after conditions 1 to 3 hold.
+
+U2 to U5 are open. **Until they are decided, the other blocks default to shadow from 1957-01 and live 9999** (no canon
+number moves).
 
 ## 4. Phase 5. Saving, credit and investment
 
@@ -244,7 +256,7 @@ Weak figures are used and logged, not chased (the user's rule). A figure not fou
 | 0 | Section 7 step A (targets, command); the design note of the step in section 11 | the table prints for the 1956 run |
 | 1 | Phase 5: register and posts (4.1), in shadow | accounts close; shadow proof |
 | 2 | Phase 5: finance and banks (4.2) | ledger invariants; bank tests |
-| 3 | Phase 5: capital, capacity, imports, phase 3 (4.3, 4.4), the lever (4.5) | reload test; five-year check; report; **U1 to the user** |
+| 3 | Phase 5: capital, capacity, imports, phase 3 (4.3, 4.4), the lever (4.5) | reload test; five-year check; `sim-validator`; report; then phase 5 live from 1957 if U1's conditions hold (section 3) |
 | 4 | Phase 6A (5.1 to 5.3) | 5.4 tests; five-year check; report |
 | 5 | Phase 6B | its tests |
 | 6 | Phase 7 steps B to F | full suite; final report; choices for the user |
