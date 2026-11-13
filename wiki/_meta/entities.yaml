@@ -77,7 +77,7 @@ places:
   - {title: Travancore, status: altered-real, enwiki: Travancore, summary: "Southern kingdom of the Venad line; core of the Kingdom of Travancore and Kerala and, from 1800, its Travancore division."}
   - {title: Kingdom of Cochin, status: altered-real, enwiki: Kingdom_of_Cochin, summary: "Kingdom of the Perumpadappu house, absorbed by Travancore through the Instrument of Union (1764) in this history; later the Cochin division."}
   - {title: Malabar, status: altered-real, enwiki: Malabar_District, summary: "Northern Kerala, conquered by Mysore (1766) and assigned to Travancore by the Treaty of Seringapatam (1792) in this history; the Malabar division."}
-  - {title: Canara division, status: alternate, enwiki: South_Canara, summary: "South Canara from Kasaragod to the Mulki river, including Mangalore, awarded to Kerala in 1799 (premise). 1901 population of the taluks concerned: 751,024 (Imperial Gazetteer)."}
+  - {title: Canara division, status: alternate, enwiki: South_Canara, summary: "The whole of South Canara, from Kasaragod to Kundapura, including Mangalore, Udupi and Karkal, awarded to Kerala in 1799 (premise, amended 2026-11-13). 1901 population of the taluks south of the Mulki, the model's calibration area: 751,024 (Imperial Gazetteer)."}
   - {title: Trivandrum, status: real, enwiki: Thiruvananthapuram, summary: "Capital of Travancore from 1795."}
   - {title: Padmanabhapuram, status: real, enwiki: Padmanabhapuram_Palace, summary: "Capital of Travancore until 1795."}
   - {title: Cochin, status: real, enwiki: Kochi, summary: "Port city on the Cochin backwaters."}
@@ -102,7 +102,7 @@ places:
   - {title: Tangasseri, status: altered-real, enwiki: Thangassery, summary: "Former Dutch/British enclave at Quilon; British until 1947 here."}
   - {title: Cranganore, status: real, enwiki: Kodungallur, summary: "Fort bought from the Dutch with Ayacotta on 31 July 1789 for Rs 3 lakh."}
   - {title: Travancore Lines, status: altered-real, enwiki: Nedumkotta, summary: "The Nedumkotta fortified line guarding Travancore's northern frontier; begun 1762; brought forward and breached by Hyder Ali in 1766 in this history."}
-  - {title: Mulki River, status: alternate, enwiki: Shambhavi_River, summary: "Northern boundary of the Canara division from 1799 (premise)."}
+  - {title: Mulki River, status: alternate, enwiki: Shambhavi_River, summary: "River of South Canara inside the Canara division; the 1757-1947 population model counts Canara only south of it (A-CAL-1)."}
   - {title: Gudalur, status: altered-real, enwiki: Gudalur, summary: "Nilgiri-Wynad; part of Malabar until ceded to the Crown/Madras in 1877 here (user decision)."}
   - {title: Periyar, status: real, enwiki: Periyar_River, summary: "Kerala's longest river; the 1886 lease let Madras divert its headwaters to Madurai."}
   - {title: Vaikom, status: real, enwiki: Vaikom, summary: "Temple town; site of the 1924–25 satyagraha."}
@@ -161,7 +161,7 @@ wars:
   - {title: First Anglo-Mysore War, date: 1767, status: real, enwiki: First_Anglo-Mysore_War, summary: "War of 1767–1769 between Mysore and the East India Company."}
   - {title: Second Anglo-Mysore War, date: 1780, status: real, enwiki: Second_Anglo-Mysore_War, summary: "War of 1780–1784."}
   - {title: Third Anglo-Mysore War, date: 1790, status: altered-real, enwiki: Third_Anglo-Mysore_War, summary: "War of 1790–1792 begun by Tipu's attack on Travancore; ends with Malabar assigned to Travancore here."}
-  - {title: Fourth Anglo-Mysore War, date: 1799, status: altered-real, enwiki: Fourth_Anglo-Mysore_War, summary: "War of 1798–1799 in which Tipu fell; South Canara to the Mulki river goes to Kerala here."}
+  - {title: Fourth Anglo-Mysore War, date: 1799, status: altered-real, enwiki: Fourth_Anglo-Mysore_War, summary: "War of 1798–1799 in which Tipu fell; the whole of South Canara, Kasaragod to Kundapura, goes to Kerala here."}
   - {title: Battle of Nedumkotta, date: 1789-12-29, status: altered-real, enwiki: Battle_of_Nedumkotta, summary: "Tipu's assaults on the Travancore Lines in December 1789 and April 1790, both repulsed in this history."}
   - {title: Velu Thampi's revolt, date: 1808, status: altered-real, enwiki: Travancore_rebellion, summary: "Revolt of 1808–1809 against the East India Company; scale simulated here (E8)."}
   - {title: Nair Brigade Mutiny of 1804, date: 1804, status: altered-real, summary: "Mutiny of the Nair troops against Velu Thampi's cut in their allowances, crushed by the Company's subsidiary force."}

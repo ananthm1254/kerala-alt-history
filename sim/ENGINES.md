@@ -220,6 +220,7 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-D2 | No net migration between divisions unless a shock says so | demography |
 | A-D3 | Religion differentials constant, fitted on Travancore 1881–1921 | demography |
 | A-D4 | 1816–1857 counts are undercounts (implied coverage ~55–65%); lower bounds only | demography, calibrate |
+| A-CAL-1 | The 1757-1947 Canara population was calibrated to the taluks south of the Mulki river (`calibrate.py` ANCHORS, share 682,096 / 1,056,081 of the 1891 district), while the Kingdom holds the whole of South Canara to Kundapura (premise amended 2026-11-13; T-0120). The approved 1757-1947 Canara totals therefore cover about two-thirds of the division's people (about 15% under the real whole-district count on 1 January 1948, where the other divisions run above theirs). Kept as run: no approved number changes, no rerun; pages say "model area". From 1947 the taluk grid has the three Udupi taluks inside | user (decision 2026-11-13); Claude (wording) | weak |
 | A-D5 | Cochin 1881 composition = 1901 shares; South Canara = 1951 shares | demography backtest |
 | A-D6 | Christian differential starts with the 1813 Charter Act | demography |
 | A-F1 | Real revenue per head constant (Rs 2.1, 1810 prices) unless a reform shock changes it | economy |
