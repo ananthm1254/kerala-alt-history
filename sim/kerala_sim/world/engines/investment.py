@@ -22,12 +22,13 @@ class Investment(BaseEngine):
     cadence = frozenset({"M"})
     phase = "public"
     after = ("development", "firms_agent", "builds", "econ_m", "money", "demography")
-    reads = ("econ_m.sector_month", "firms_agent.spend", "firms_agent.light", "builds.plantings", "~money.credit", "~demography.N", "econ.plan")
-    writes = ("investment.month", "investment.year")
-    posts = ("investment:",)
+    reads = ("econ_m.sector_month", "firms_agent.spend", "firms_agent.light", "builds.plantings", "~money.credit", "~demography.N", "econ.plan", "~rbk.sheet")
+    writes = ("investment.month", "investment.year", "investment.trailing")
+    posts = ("investment:", "share_issue")
 
     def __init__(self) -> None:
         self.months: list[dict] = []          # this year's month summaries (cleared each December)
+        self.roll: list[dict] = []            # the last 12 month summaries (the annual model closes the year in December before this engine has run: it reads these to November)
         self.prev_pop: float | None = None
         self.prev_units: float | None = None
         self.credit_ref: float | None = None
@@ -74,9 +75,26 @@ class Investment(BaseEngine):
             new_persons = pop * float(phase567.block("phase5")["housing"]["fallback_growth_per_year"]) / 12.0
         if pop is not None:
             self.prev_pop = pop
-        return {"development_lakh": dev, "state_lakh": state, "treasury_capital_lakh": treasury, "large_spend": large, "light_new_units": new_units,
+        cut = 0.0
+        try:                                                        # D16 4.5: the over-target lever (off by default)
+            import yaml
+            from ... import paths
+            ot = yaml.safe_load((paths.SIM / "params" / "reserve_policy.yaml").read_text(encoding="utf-8")).get("over_target")
+            if ot and ot.get("mode", "none") != "none":
+                sheet = self._get(world, "~rbk.sheet") or {}
+                cut = inv.window_cut(ot, sheet.get("cover_nonindia_months"))
+        except (OSError, ValueError):
+            cut = 0.0
+        return {"window_cut": cut, "development_lakh": dev, "state_lakh": state, "treasury_capital_lakh": treasury, "large_spend": large, "light_new_units": new_units,
                 "light_jobs_per_unit": 30.0, "planting_lakh": float((self._get(world, "builds.plantings") or {}).get("invest_lakh", 0.0)), "surplus": surplus,
-                "credit_rel": (float(ci) / self.credit_ref) if (ci is not None and self.credit_ref) else 1.0, "new_persons": new_persons}
+                "credit_rel": self._credit_rel(credit, ci),
+                "lend_rel": (float(phase567.block("phase5")["finance"]["rate_ref_lending"]) / float(credit["lending_rate"])) if credit.get("lending_rate") else 1.0, "new_persons": new_persons}
+
+    def _credit_rel(self, credit: dict, ci) -> float:
+        """The credit index over its opening value; from the month banks answer demand (D16 4.2, `credit_fill` published) the index IS the fill ratio, 1 = no rationing."""
+        if credit.get("credit_fill") is not None:
+            return float(credit["credit_fill"])
+        return (float(ci) / self.credit_ref) if (ci is not None and self.credit_ref) else 1.0
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         y = tick.year
@@ -90,10 +108,13 @@ class Investment(BaseEngine):
         summ["label"], summ["live"] = tick.label, live
         world.put("investment.month", {**summ, "rows": rows}, self.key)
         self.months.append({k: v for k, v in summ.items()})
+        self.roll = (self.roll + [{k: v for k, v in summ.items() if k != "finance"}])[-12:]
+        world.put("investment.trailing", {"months_list": list(self.roll), "label": tick.label}, self.key)
         res = Result(indicators={"inv_total_lakh": round(summ["total_lakh"], 3), "inv_public_lakh": round(summ["by_class"]["public"], 3), "inv_posted_new_lakh": round(summ["posted_new_lakh"], 3)},
-                     assumptions=["A-IN-1", "A-IN-2", "A-IN-3", "A-IN-4", "A-IN-5", "A-IN-6"])
+                     assumptions=["A-IN-1", "A-IN-2", "A-IN-3", "A-IN-4", "A-IN-4c", "A-IN-5", "A-IN-6", "A-IN-9", "A-IN-10"])
         if live:
             res.posts += inv.post_rows(rows)
+            res.posts += inv.share_posts(rows)                      # D16 4.2: share issues, bought by households
         if tick.month == 12:
             world.put("investment.year", inv.merge_months(self.months), self.key)
             self.months = []
@@ -102,11 +123,12 @@ class Investment(BaseEngine):
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "investment.json").write_text(json.dumps({"months": self.months, "prev_pop": self.prev_pop, "prev_units": self.prev_units, "credit_ref": self.credit_ref}), encoding="utf-8")
+        (folder / "investment.json").write_text(json.dumps({"months": self.months, "roll": self.roll, "prev_pop": self.prev_pop, "prev_units": self.prev_units, "credit_ref": self.credit_ref}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "investment.json"
         if p.is_file():
             d = json.loads(p.read_text(encoding="utf-8"))
             self.months = list(d.get("months", []))
+            self.roll = list(d.get("roll", []))
             self.prev_pop, self.prev_units, self.credit_ref = d.get("prev_pop"), d.get("prev_units"), d.get("credit_ref")

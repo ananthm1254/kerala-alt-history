@@ -35,6 +35,8 @@ phase5:
   # index (bank_credit_index over its first value, elasticity credit_elasticity). Not a rule on output.
   reinvest_share: {rice_food: 0.05, coconut_coir: 0.05, other_traditional: 0.12, trade_transport_tourism: 0.10, fisheries: 0.05, forestry_mining: 0.05, finance_realestate: 0.05}
   credit_elasticity: 0.5
+  # A-IN-4c (weak): the elasticity of the reinvested share to the lending rate: share x (reference lending rate / lending rate)^this (reference 5.5%, finance.rate_ref_lending). 0.5 means a two-point cut (5.5% to 3.5%) lifts it 25%.
+  rate_elasticity: 0.5
   # A-IN-5 (weak): housing: persons per dwelling, cost per new dwelling Rs, repairs as a share of the new-build cost; the growth rate is used only in the first month,
   # before two readings of the population exist
   housing: {persons_per_dwelling: 5.2, cost_rs: 1200.0, repair_share: 0.50, fallback_growth_per_year: 0.017}

@@ -19,7 +19,7 @@ import yaml
 from ... import paths
 from ...econ import monthly
 from ...econ.state import SECTORS
-from .. import phase34
+from .. import phase34, phase567
 from ..contract import BaseEngine, Result, Tick
 
 FARM = ("rice_food", "plantations", "coconut_coir", "cashew", "fisheries")
@@ -122,6 +122,8 @@ class Phase4(BaseEngine):
             stock = world.get("~firms_agent.stock", self.key) or {}
             fcfg = yaml.safe_load((paths.SIM / "params" / "firms_agent.yaml").read_text(encoding="utf-8"))["sectors"]
             for s, spec in fcfg.items():
+                if phase567.live("phase5", y):         # D16 4.4 (A-IN-10): from phase 5 live the large firms' capex is capital in K (the register), so 0.7 x capex of output is not added here as well;
+                    break                              # light units keep their per-job output (their capital is not added to K: investment.NOT_IN_K)
                 add = max(0.0, float(stock.get(s, spec["firms"])) - float(spec["firms"]))
                 if add > 0:
                     extra[s] = extra.get(s, 0.0) + add * float(spec["capex_lakh"]) * float(p4["large_output_over_capex"]) / 12.0

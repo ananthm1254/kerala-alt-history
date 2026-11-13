@@ -54,7 +54,7 @@ class EconAnnual(BaseEngine):
     key = "econ"
     cadence = frozenset({"A"})
     calendar_keys = ("econ", "macro", "fiscal", "trade", "firms", "labour", "migration")
-    reads = ("~rbk.sheet", "effects.ledger", "development.ledger", "disasters.ledger", "disasters.capital", "government.ledger_rows", "builds.ledger")
+    reads = ("~rbk.sheet", "~investment.trailing", "effects.ledger", "development.ledger", "disasters.ledger", "disasters.capital", "government.ledger_rows", "builds.ledger")
     writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check", "econ.plan")
 
     def __init__(self) -> None:
@@ -70,6 +70,7 @@ class EconAnnual(BaseEngine):
         self.replay_ca: dict = {}                # A-RB-1: year -> the planned current account / GDP the year was planned with (the closure on the RBK sheet's reserves)
         self.replay_interest: dict = {}          # A-FL-5b: year -> the budget interest (Rs crore) the year was planned with, from the government's debt service
         self.replay_debt: dict = {}              # A-FL-5: year -> the public debt (Rs crore) the year was planned with, from the ledger (replay.json "debt")
+        self.replay_invest: dict = {}            # D16 4.3 (A-IN-10): year -> {weights, k_share, share} the year was planned with from the register (replay.json "invest"), put back on a rebuilt model
         self.replay_ledger: dict = {}            # A-EC-G8: id -> the ledger entry the model took in (replay.json "ledger"), put back before a rebuilt model advances
 
     def _ensure_model(self, year: int, split: bool = False) -> None:
@@ -102,6 +103,7 @@ class EconAnnual(BaseEngine):
 
         while self.model.core.year < year:
             if split and self.model.core.year == year - 1:
+                self._put_invest(year)
                 self.model.plan()          # econ_m is native: the year is closed at December (close_year)
                 self.pending = year
                 return
@@ -112,9 +114,18 @@ class EconAnnual(BaseEngine):
                 self.model.ov["ca_gdp"] = np.full(self.model.D, self.replay_ca[nxt])
             if nxt in self.replay_interest and self._plan_year is not None and self._plan_year >= int(_load_adapters().get("econ", {}).get("replay_plan_from", 9999)):
                 self.model.policy.setdefault("fiscal", {})["interest_crore"] = self.replay_interest[nxt]
+            self._put_invest(nxt)
             s = self.model.advance()
             self.states[self.model.core.year] = s
             self._apply_losses(self.model.core.year)          # a rebuilt model replays the losses of the years it closes (T-0055 X01)
+
+    def _put_invest(self, y: int) -> None:
+        """The register's weights, K share and amount the year `y` was planned with (A-IN-10), put back on a rebuilt model before it plans or advances `y`."""
+        ri = self.replay_invest.get(y)
+        if ri:
+            self.model.ov["invest_weights"] = np.asarray(ri["weights"], float)
+            self.model.ov["invest_k_share"] = float(ri["k_share"])
+            self.model.ov["invest_share"] = np.full(self.model.D, float(ri["share"]))
 
     def _replay_inputs(self, cfg: dict, year: int) -> None:
         """A-EC-G8 (T-0104 R1): a model rebuilt to plan a year at or after `replay_plan_from` (1956) gets the demography inputs each
@@ -454,12 +465,28 @@ class EconAnnual(BaseEngine):
     def close_year(self, world, y: int, realised: dict | None = None) -> dict:
         """December of a year planned in January (econ_m native): close the model's year and publish it. Returns the
         indicators of the year."""
+        reg = self._register_inputs(world, y)
+        self.model.reg_invest = reg                    # read by pipeline.close (not in `realised`: its consumers sum arrays)
         s = self.model.close(self.model.last_plan, realised)
+        self.model.reg_invest = None
+        if reg:
+            Y = float(np.asarray(self.model.last_plan.Y, float).ravel()[0])
+            self.replay_invest[y + 1] = {"weights": reg["weights"], "k_share": reg["k_share"], "share": reg["total_crore"] / Y}
         self.states[y] = s
         self.losses = self._ledger_read(world, "", "disasters.capital") or self.losses
         self._apply_losses(y)
         self.pending = None
         return self._publish(world, y)
+
+    def _register_inputs(self, world, y: int) -> dict | None:
+        """D16 4.3 (A-IN-10): from `phase5.live_from` the investment register's last twelve months (to November: December's is not yet published when econ_m closes the year)
+        give the annual model's next-year weights, K share and amount (`investment.close_inputs`)."""
+        from .. import investment as inv, phase567
+        from ...econ.production import SECTORS
+        if not phase567.live("phase5", y):
+            return None
+        tr = self._ledger_read(world, "~", "investment.trailing")
+        return inv.close_inputs(list((tr or {}).get("months_list") or []), list(SECTORS))
 
     def _budget_doc(self, y: int) -> dict | None:
         if self.model.core.year != y:
@@ -497,11 +524,11 @@ class EconAnnual(BaseEngine):
         """Pickle is not allowed; econ.year etc. are in World state. The replay store (A-EC-G8) keeps what a rebuilt model needs:
         per year the crop ratios (A-EC-G5b) and the demography inputs the year was planned with."""
         years = set(self.crop_ratio) | set(self.replay_labour)
-        if years or self.replay_ledger or self.replay_debt or self.replay_interest or self.replay_ca:
+        if years or self.replay_ledger or self.replay_debt or self.replay_interest or self.replay_ca or self.replay_invest:
             import json
             folder = Path(folder)
             folder.mkdir(parents=True, exist_ok=True)
-            store = {str(y): {"crop_ratio": self.crop_ratio.get(y), "ext_labour": self.replay_labour.get(y), "debt": self.replay_debt.get(y), "interest": self.replay_interest.get(y), "ca": self.replay_ca.get(y)} for y in sorted(years | set(self.replay_debt) | set(self.replay_interest) | set(self.replay_ca))}
+            store = {str(y): {"crop_ratio": self.crop_ratio.get(y), "ext_labour": self.replay_labour.get(y), "debt": self.replay_debt.get(y), "interest": self.replay_interest.get(y), "ca": self.replay_ca.get(y), "invest": self.replay_invest.get(y)} for y in sorted(years | set(self.replay_debt) | set(self.replay_interest) | set(self.replay_ca) | set(self.replay_invest))}
             if self.replay_ledger:
                 store["ledger"] = sorted(self.replay_ledger.values(), key=lambda e: (e["year"], e["id"]))
             (folder / "replay.json").write_text(json.dumps(store), encoding="utf-8")
@@ -521,6 +548,7 @@ class EconAnnual(BaseEngine):
         self.replay_debt = {}
         self.replay_interest = {}
         self.replay_ca = {}
+        self.replay_invest = {}
         p = Path(folder) / "crop_ratio.json"
         if p.is_file():                                          # old Worlds: the realised harvests of the years before the load
             self.crop_ratio = {int(y): v for y, v in json.loads(p.read_text(encoding="utf-8")).items()}
@@ -532,6 +560,8 @@ class EconAnnual(BaseEngine):
                     continue
                 if v.get("ca") is not None:
                     self.replay_ca[int(y)] = v["ca"]
+                if v.get("invest") is not None:
+                    self.replay_invest[int(y)] = v["invest"]
                 if v.get("interest") is not None:
                     self.replay_interest[int(y)] = v["interest"]
                 if v.get("debt") is not None:

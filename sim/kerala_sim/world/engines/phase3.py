@@ -19,7 +19,7 @@ import yaml
 
 from ... import paths
 from ...econ.state import SECTORS
-from .. import phase34
+from .. import phase34, phase567
 from ..contract import BaseEngine, Result, Tick
 
 
@@ -27,8 +27,8 @@ class Phase3(BaseEngine):
     key = "phase3"
     cadence = frozenset({"M"})
     phase = "social"
-    after = ("households", "econ_m", "imports")
-    reads = ("econ_m.sector_month", "households.month", "econ.plan")
+    after = ("households", "econ_m", "imports", "investment")
+    reads = ("econ_m.sector_month", "households.month", "econ.plan", "investment.month")
     writes = ("phase3.shadow", "phase3.month")
     posts = ()
 
@@ -76,6 +76,19 @@ class Phase3(BaseEngine):
             f = float(free["cons_free_lakh"]) / float(hhm["consumption_lakh"])
             cons = {s: v * f for s, v in cons.items()}
         inv = float(np.asarray(core.macro["I"], float)[0]) * 100.0 / 12.0
+        inv_by = None
+        if phase567.live("phase5", y):                                 # D16 4.4 (A-IN-11): investment by selling sector from the register, not the plan's I x invest_shares
+            try:
+                rows = (world.get("investment.month", self.key) or {}).get("rows") or []
+            except KeyError:
+                rows = []
+            if rows:
+                inv_by = {s: 0.0 for s in SECTORS}
+                for r in rows:
+                    if r.get("seller") and r["goods"] != "machinery_import":
+                        inv_by[r["seller"]] = inv_by.get(r["seller"], 0.0) + float(r["amount_lakh"])
+                margin = float(phase567.block("phase5").get("trade_margin", p3["invest_shares"].get("trade_transport_tourism", 0.15)))
+                inv_by["trade_transport_tourism"] = inv_by.get("trade_transport_tourism", 0.0) + margin * sum(float(r["amount_lakh"]) for r in rows)
         io = yaml.safe_load((paths.SIM / "params" / "econ_io.yaml").read_text(encoding="utf-8"))["sales"]
         nt = list(p3["nontraded"])
         uses: dict[str, dict] = {}
@@ -86,7 +99,7 @@ class Phase3(BaseEngine):
                 if share and planV.get(j, 0.0) > 0:
                     im += float(share) * planV[s] / planV[j] * v
             uses[s] = {"consumption": cons.get(s, 0.0), "government": gov * float((p3["gov_purchase_shares"] or {}).get(s, 0.0)),
-                       "investment": inv * float((p3["invest_shares"] or {}).get(s, 0.0)), "exports": float(sectors[s].get("export_lakh", 0.0)), "intermediate": im}
+                       "investment": (inv_by.get(s, 0.0) if inv_by is not None else inv * float((p3["invest_shares"] or {}).get(s, 0.0))), "exports": float(sectors[s].get("export_lakh", 0.0)), "intermediate": im}
         gross = {s: sum(u.values()) for s, u in uses.items()}
         if self.ref_year is None:
             self.ref_year = y

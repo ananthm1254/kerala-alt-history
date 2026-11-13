@@ -47,7 +47,8 @@ def run_arm(tag: str, patch: dict, last: str = "1957-12", hook=None, overrides: 
             R.run(w, S.first_label(w), last, canon_source=CanonSource(runs_root=paths.RUNS))
         finally:
             R.step_month = orig_step
-        out["state"] = w.state
+        st_ = w.state                                              # only what the tests read: the whole state of eight arms in one worker was a memory error under -n auto
+        out["state"] = {"econ": {"year": st_["econ"]["year"]}, "investment": st_.get("investment"), "accounts": st_.get("accounts"), "money": {"credit": (st_.get("money") or {}).get("credit")}}
         out["halt"] = w.halt
     finally:
         Path.read_text = orig_read

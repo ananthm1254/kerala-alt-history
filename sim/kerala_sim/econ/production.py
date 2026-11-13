@@ -297,7 +297,13 @@ def step(core: Core, cal: Calib, par: dict, rng: np.random.Generator, drv: Drive
     rr = np.where(act, cal.alpha * VA / (P_I[:, None] * np.maximum(K, 1e-12)), 0.0)
     r = np.where(act, rr / ((rr * K).sum(axis=1, keepdims=True) / K.sum(axis=1, keepdims=True)), 1.0)
     wI = np.where(act, K * (r / cal.r0) ** mob["capital_mu"], 0.0)
-    I_s = (I / P_I)[:, None] * wI / wI.sum(axis=1, keepdims=True)
+    wts = getattr(drv, "invest_weights", None)
+    if wts is not None and np.asarray(wts, float).sum() > 0:           # D16 4.3 (A-IN-10): from phase 5 live the register's asset-sector shares replace the spread K x (r/r0)^mu
+        wI = np.where(act, np.broadcast_to(np.asarray(wts, float), K.shape), 0.0)
+        ks = float(getattr(drv, "invest_k_share", 1.0))
+    else:
+        ks = 1.0
+    I_s = (I * ks / P_I)[:, None] * wI / np.maximum(wI.sum(axis=1, keepdims=True), 1e-300)
     macro = {"Yn": Yn, "G": G, "I": I, "C": C, "pop": drv.pop, "Ltot": Ltot, "iter": it + 1,
              "P_I": P_I, "yrel": yrel, "drv": drv}
     return Core(year, K, L, lnA, gap, P, Y, Ystar, v, r, I_s, macro)

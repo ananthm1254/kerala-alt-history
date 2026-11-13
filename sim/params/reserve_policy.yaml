@@ -23,3 +23,7 @@ rule:
   ease_above_months: 15.0        # no revaluation: licences eased and the surplus reported as sterilised
   relax_above_months: 6.0        # tightening is withdrawn (a quarter at a time) once cover is back above this
   flag_devaluation: 0.20         # a devaluation of this size or more writes a run_review_flag
+# D16 4.5 / U4 (T-0113, A-IN-12, built and OFF): what the RBK does with reserves above the target. mode none = nothing (the 1957 behaviour). mode capital_goods_window = while the
+# cover (reserves over the non-India imports, rbk.sheet cover_nonindia_months) is at or above `above_months`, the RBK sells foreign exchange for machinery imports at the peg, which
+# lowers the cost of the machinery rows of the investment register by `cost_cut` (a share of their amount). A policy for a year proposal, never canon.
+over_target: {mode: none, above_months: 15.0, cost_cut: 0.15}
