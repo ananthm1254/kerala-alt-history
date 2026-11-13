@@ -17,7 +17,7 @@ sovereign:
   pop_growth: canon
   real_world_prices_from: 1950   # A-DR4: real 1948-60 world prices in sovereign mode from this year (P2-3 part 2)
   india_prices:                  # A-EC-P1 (T-0116, 1956 decision 8): India's deflator moves with the RBI wholesale index from this year (before: held at WDI's 1960 level)
-    from: 1957                   #   off before (approved 1947-56 replay); 9999 = the old flat level
+    from: 9999                   #   built, OFF (T-0116 finding): proposed 1957 once the consumer index also follows India's prices (collab/reports/T-0116.md); 9999 = the old flat level
     chain_base: 1956             #   calendar year the chain starts from (its level is kept, so no step at the switch)
     fy1960_est_growth: 0.0215    #   grade E: FY 1960-61 = FY 1959-60 x (1 + WDI deflator growth 1960-61, 1.4807 -> 1.5125)
 real:

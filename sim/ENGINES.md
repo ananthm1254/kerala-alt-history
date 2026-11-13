@@ -220,6 +220,7 @@ The monthly procedure and the engine contract are in `sim/MONTHLY.md`. The calen
 | A-D2 | No net migration between divisions unless a shock says so | demography |
 | A-D3 | Religion differentials constant, fitted on Travancore 1881–1921 | demography |
 | A-D4 | 1816–1857 counts are undercounts (implied coverage ~55–65%); lower bounds only | demography, calibrate |
+| A-EC-P1 | Before 1960 the econ model held India's deflator at WDI's 1960 level. From `sovereign.india_prices.from` (built; 9999 = off, T-0116) it moves with the RBI wholesale index (`data/manual/india_macro_1948_1960.csv`, calendar year = mean of two fiscal years), chained at 1956, and from 1960 with WDI's growth on the chained level; FY 1960-61 grade E (FY 1959-60 x WDI 1960-61 growth 2.15%). Off because the consumer index does not follow it (poverty falls spuriously; `collab/reports/T-0116.md`) | Claude (T-0116) | sourced (RBI), E for 1960-61 |
 | A-D5 | Cochin 1881 composition = 1901 shares; South Canara = 1951 shares | demography backtest |
 | A-D6 | Christian differential starts with the 1813 Charter Act | demography |
 | A-F1 | Real revenue per head constant (Rs 2.1, 1810 prices) unless a reform shock changes it | economy |
