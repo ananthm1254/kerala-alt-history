@@ -117,3 +117,14 @@ alternative, where it is set, how to undo it.
 28. W3: θ = 4; trade deficits held fixed; a **2% Kerala-India border cost** (weak; canon has free trade); the 1956
     matrix is the base for every later year; Kerala's partner mix taken to be India's. 48 of 108 countries in the base
     have imputed incomes.
+
+## D17 W6 and W7 (merged 31a1c0c; `collab/reports/D17-W6-W7.md` section 4)
+29. **One yearly shadow engine, `worldresponse`**: tier 1 (Ceylon, Pakistan, Kuwait, Saudi Arabia, Iraq, Britain to
+    1970), tier 2 (28 countries), tier 3 the rest. Response on the growth deviation, ρ = 0.40 (supported by Ceylon's
+    and Pakistan's own persistence, 0.40 and 0.42), **β = 0.25 and γ = 0.5 weak** (the India-spillover regression had
+    the wrong sign; set weak rather than zero). Fixed 1956 trade weights.
+30. Promotion: a country moves up a tier at a delta above 0.5% of its income two years running (A-WD7); reported,
+    nothing changes automatically. Labour: other origins fill 0.5 of a gap (A-WD6, weak).
+31. Gaps it reports each December: no engine publishes Kerala's emigrant flow by destination (so the labour channel
+    is empty), exports by good by country are missing (terms of trade), Bangladesh and the smaller Gulf states are not
+    in the 1956 matrix. It publishes no election `world_vars`, so `worldfate` still cannot fork in a real run.

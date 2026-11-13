@@ -140,7 +140,7 @@ Prior work: `research/world-sim-prior-art.md` (from search summaries only: read 
 | 8 | D17 W3 | done, merged 9004844 (shadow) | 9004844 | base year reproduced to 1e-12; choice 28 |
 | 9 | D17 W4 (D18, accounting) | done: D18 proposed (ac9e54c); part A merged f05abce; part B design only | f05abce | choices 16, 17 |
 | 10 | D17 W5 | done, merged 99379ad (shadow) | 99379ad | 23 conditions; 1957 replay no false forks; choices 18-20 |
-| 11 | D17 W6, W7 | in progress: the W5 worker, worktree D17-W6 | | |
+| 11 | D17 W6, W7 | done, merged 31a1c0c (shadow: worldresponse, V6 locality report) | 31a1c0c | choices 29-31 |
 
 ## 5. What to hand back
 At the end, one message to the user of at most 40 lines:
@@ -153,3 +153,4 @@ At the end, one message to the user of at most 40 lines:
 - 2026-11-13 22:50 IST pause (5-hour limit): T-0114/15, T-0116 (built, off, proposal), T-0120, D17 housekeeping merged. T-0113 builder stopped after steps 0-1 (op/T-0113, da287eb, 16edb3c; report collab/reports/T-0113.md in that worktree); next: continue it (SendMessage) with step 2, then step 3 and the five-year check, then the validator; also the 60x5 shadow proof against main.
 
 - 2026-11-14: merged main full suite 1 failed (baseline), 1295 passed, 2 skipped.
+- 2026-11-14: run complete; hand-back sent. Left open: D16 6A, 6B, 7 B-F; D18 part B; baseline.md line 110.
