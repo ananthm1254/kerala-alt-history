@@ -38,7 +38,7 @@ class ImportsByGood(BaseEngine):
     cadence = frozenset({"M"})
     phase = "social"
     after = ("households", "econ_m")
-    reads = ("econ_m.sector_month", "econ_m.month", "econ.plan", "econ_m.exports", "~rbk_policy.policy")
+    reads = ("econ_m.sector_month", "econ_m.month", "econ.plan", "econ_m.exports", "~rbk_policy.policy", "investment.month")
     CONSUMER = ("sugar", "other_food", "cloth", "kerosene_fuel", "other_consumer")
     writes = ("imports.month",)
     posts = ("import", "tax:tariff", "tax:export_duty")
@@ -61,6 +61,15 @@ class ImportsByGood(BaseEngine):
         view = world.by_key["econ"].plan_view(world, tick.year)
         if view is not None:
             out["investment"] = float(view.plan.core.macro["I"][0]) * 100.0 / 12.0
+        from .. import phase567
+        if phase567.live("phase5", tick.year):               # T-0113 (D16 4.4): the machinery driver is the register's imported-machinery row (the content is recalibrated once: phase5.imports.machinery_scale)
+            try:
+                reg = world.get("investment.month", self.key) or {}
+            except KeyError:
+                reg = {}
+            if reg:
+                content = float(load_cfg()["content"].get("machinery", 1.0)) or 1.0
+                out["investment"] = float(reg.get("by_goods", {}).get("machinery_import", 0.0)) * float(phase567.block("phase5")["imports"]["machinery_scale"]) / content
         return out
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:

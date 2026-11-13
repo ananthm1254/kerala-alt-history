@@ -1,0 +1,51 @@
+# D16 phases 5 to 7 (T-0113): the switches and parameters of the investment register, finance and capital (phase 5), household balance sheets (6A), prices and taxes (6B).
+# Each block computes and publishes from `shadow_from` and drives the economy from `live_from`; 9999 keeps a block in shadow for good. With every live_from at 9999
+# every number equals main's. Change a number here, never an output. Every number is a logged assumption in sim/ENGINES.md (A-IN-*, A-HB-*, A-PR-*).
+# Order of tests for a live switch: D16 section 3 (U1) for phase 5; U2 (open) for 6A and 6B.
+
+phase5:
+  shadow_from: 1957          # the register, finance and capital are computed and published (investment.month, investment.year) from here
+  live_from: 9999            # the register posts investment and (later steps) finance, capital, imports and phase 3 read it from here
+  # ---- 4.1 the register
+  # A-IN-1 (weak, R-0113 section 2: no Kerala split found; judgement): the goods an investor buys, as shares of its spending. construction = buildings, works, land improvement;
+  # machinery_home = made in the state (sector modern_mfg); machinery_import = imported (paid by the imports engine, not posted by the register); planting = the vintage engine's trees.
+  goods:
+    treasury:          {construction: 0.80, machinery_home: 0.08, machinery_import: 0.12}
+    development_fund:  {construction: 0.75, machinery_home: 0.10, machinery_import: 0.15}
+    state_enterprises: {construction: 0.45, machinery_home: 0.15, machinery_import: 0.40}
+    large_firms:       {construction: 0.45, machinery_home: 0.15, machinery_import: 0.40}
+    light_mfg:         {construction: 0.40, machinery_home: 0.20, machinery_import: 0.40}
+    planting:          {planting: 1.0}
+    small_enterprise:  {construction: 0.30, machinery_home: 0.15, machinery_import: 0.55}   # engines, pumps, looms, boats, tools: the imported share is set so the register's imported machinery is of the order of the import mix (A-IN-8)
+    housing:           {construction: 1.0}
+  # A-IN-2 (weak): the asset sector (the one of the 13 whose capital rises) of each investor's goods; large firms' own sector is kept, the others are listed here.
+  # An investor not listed puts everything in construction_utilities.
+  asset_sector:
+    treasury: construction_utilities
+    development_fund: construction_utilities
+    state_enterprises: modern_mfg
+    light_mfg: modern_mfg
+    planting: plantations
+    housing: construction_utilities
+  # the selling sector of each goods type (who is paid by the post)
+  seller: {construction: construction_utilities, machinery_home: modern_mfg, planting: plantations}
+  # A-IN-3 (weak): capital spent per job in a new light-manufacturing unit, Rs (units x jobs_per_unit x this), paid on entry
+  light_capital_rs_per_job: 2500.0
+  # A-IN-4 (weak): the share of a farm or small-enterprise or trade sector's drawings (sector surplus after retention) that is reinvested, by sector, a rate moved by the credit
+  # index (bank_credit_index over its first value, elasticity credit_elasticity). Not a rule on output.
+  reinvest_share: {rice_food: 0.05, coconut_coir: 0.05, other_traditional: 0.12, trade_transport_tourism: 0.10, fisheries: 0.05, forestry_mining: 0.05, finance_realestate: 0.05}
+  credit_elasticity: 0.5
+  # A-IN-5 (weak): housing: persons per dwelling, cost per new dwelling Rs, repairs as a share of the new-build cost; the growth rate is used only in the first month,
+  # before two readings of the population exist
+  housing: {persons_per_dwelling: 5.2, cost_rs: 1200.0, repair_share: 0.50, fallback_growth_per_year: 0.017}
+  # A-IN-4b: the one calibration of the level of the two residual rows (small enterprise, housing): the factor that makes the first live year (1957, seed 1956) total the plan's
+  # investment at that year's values (D16 4.1). Set by tools/calibrate_investment.py; fixed afterwards, never rescaled.
+  residual_scale: 1.4250
+  # A-IN-8 (4.4): from live the imports engine's machinery driver is the register's imported-machinery row times this scale (the content 0.2309 of the plan's I is recalibrated once:
+  # the scale makes the first live year's machinery imports equal the content x the plan's I; set by tools/calibrate_investment.py, then fixed)
+  imports: {machinery_scale: 1.2642}
+  # A-IN-6 (judgement): the treasury's capital outlay (the plan's capital heads) net of what the Development Fund and the state enterprises already post
+  treasury_net_of_posted: true
+  # ---- 4.2 finance (step 2)
+  finance:
+    retained_share_of_value: 0.03     # read from households.yaml at run time (kept here for the record; A-IN-7)

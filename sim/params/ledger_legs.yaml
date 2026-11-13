@@ -139,6 +139,8 @@ rules:
   # T-0099: the food department's trading account (A-RT9): households pay the treasury for the ration (part in notes); the treasury pays growers for home rice
   - {kind: "sales:ration", type: pay, cash_payer: true, why: "T-0099: households buy the ration from the food department (the treasury)"}
   - {kind: "trade:", type: pay, cash_firm: true, why: "T-0099: the food department buys home-grown rice for the ration from the growers (firms)"}
+  # T-0113 (D16 phase 5): the investment register's posts, a purchase of the selling sector's goods by the investor. A household investor pays part in notes (cash_payer, A-FL-2).
+  - {kind: "investment:", type: pay, cash_payer: true, why: "T-0113: investment bought from the construction, machinery or plantation sector"}
   - {kind: "rebase:", type: own, engine_legs: ["rebase:money_stock"], why: "T-0096: the re-basing posts are the financial transfers and capital posts themselves; no leg is added"}
 
 # T-0096 (D15 phase 1 item 4). A-FL-3 (weak: Claude's judgement, no source found yet; T-0098 looks for one).

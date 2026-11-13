@@ -68,6 +68,8 @@ rules:
   - {years: "1956-", engines: [rbk_policy], mode: native}
   - {years: "1947-1955", engines: [phase3, phase4], mode: "off"}   # T-0109: D15 phases 3 and 4, shadow from 1956 (params/phase34.yaml), live from 1957
   - {years: "1956-", engines: [phase3, phase4], mode: native}
+  - {years: "1947-1956", engines: [investment], mode: "off"}   # T-0113: D16 phase 5, the investment register: shadow from 1957 (params/phase567.yaml), live from phase5.live_from
+  - {years: "1957-", engines: [investment], mode: native}
   # Approved years: the canon engine imports them. T-0006/T-0007 add their engines to this row.
   - {years: "1947-1949", engines: [canon, params, climate, population, agriculture, money, festivals, econ, politics, legislature, hazards, negotiations, effects, society, commodities, sport, people, flows, development], mode: import}
   - {years: "1947-1949", engines: "*", mode: shadow}

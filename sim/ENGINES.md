@@ -998,3 +998,17 @@ Specification `sim/design/D16-econ-phases-5-7.md` (sections "As built" are added
 | A-TG-6 | Rubber 1955-56 band 18,000-28,000 t (India about 22-24 thousand t, nearly all Kerala; Rubber Board, from memory) | - | weak |
 | A-TG-7 | Tea band 18,000-35,000 t (Kerala mid-1950s about 25-30 thousand t, from memory) | - | weak |
 | A-TG-8 | Capital over output band 1.5-3.5 (India's incremental ratio about 3; average 2-3) | - | weak (guide) |
+
+### Step 1: the investment register (phase 5, shadow from 1957; `engines/investment.py`, `world/investment.py`, `params/phase567.yaml`)
+Registry row: `engines/investment.py` v1 (T-0113): collects every investment decision of the month into one table, publishes `investment.month` / `investment.year`; posts `investment:<investor>` from `phase5.live_from`. Off to 1956, native from 1957. Switch default: shadow 1957, live 9999.
+| Id | Assumption | Range | Grade |
+|---|---|---|---|
+| A-IN-1 | Goods bought by each investor (construction / machinery made at home / imported machinery / planting), shares in `phase5.goods`. No Kerala split found (R-0113 section 2): construction about 60% for India, Kerala's higher; small-enterprise imported share 0.55 set so the register's imported machinery is of the order of the import mix | construction 0.30-1.0 | weak |
+| A-IN-2 | Asset sector of each investor's goods (`phase5.asset_sector`); a large firm's own sector kept | - | weak |
+| A-IN-3 | Capital per job in a new light-manufacturing unit Rs 2,500 (paid on entry) | 1,000-6,000 | weak |
+| A-IN-4 | Reinvested share of sector surplus by sector (`reinvest_share`: 5% farms, coir, fisheries; 12% other traditional; 10% trade), moved by the credit index with elasticity 0.5 | 0.03-0.15 | weak |
+| A-IN-4b | One calibration of the two residual rows (small enterprise, housing): `residual_scale` 1.425 makes the 1957 register (seed 1956, shadow) total the plan's investment Rs 4,640 lakh; set once by `tools/calibrate_investment.py`, fixed after | - | calibration |
+| A-IN-5 | Housing: 5.2 persons a dwelling, Rs 1,200 a new dwelling, repairs 50% of new-build; new persons = the month's change in population (1.7% a year in the first month only) | cost 800-3,000 | weak |
+| A-IN-6 | The treasury's row is the plan's capital outlay net of what the Development Fund and state enterprises already post (never negative) | - | judgement |
+| A-IN-8 | From live the imports engine's machinery driver is the register's imported-machinery row x `imports.machinery_scale` 1.2642 (the content 0.2309 x the plan's I at 1957 over the register's row), set once by the same tool | - | calibration |
+Method notes: the Development Fund works and the state enterprises' capex are already posted as `gov_purchase:*`; from live the accounts count them as investment (reclassified from government). The large firms' capex is no longer posted as wage:/sales:firms_agent from live (the register posts it as a purchase of the construction and machinery sectors; their wages are wage:private already). Households pay `investment:` posts from their saving pro rata to positive saving. Imported machinery is paid by the imports engine, not by the register. 1957 live: spending exceeds output by 1.8% of output (the named residual: imported machinery 223 lakh above the register's row by calibration, and the structural residual that was already -535 lakh in 1956 once investment is counted).

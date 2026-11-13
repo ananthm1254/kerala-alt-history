@@ -245,7 +245,8 @@ class FirmsAgent(BaseEngine):
                                                              "risks": {k: round(v, 5) for k, v in risks.items()},
                                                              "strike_risk": {sec: round(self.strike_risk(sec, tick.label), 5) for sec in c["sectors"]}}, self.key)
         priv = sum(v for k, v in spend.items() if k != "state_enterprises")
-        if priv > 0 and self.POST_LEDGER:      # the private firms' own labour spending, paid to households (A-FI7)
+        from .. import phase567
+        if priv > 0 and self.POST_LEDGER and not phase567.live("phase5", tick.year):      # the private firms' own labour spending, paid to households (A-FI7); from phase 5 live the register posts the capex as a purchase of the construction and machinery sectors (whose wages wage:private already pays)
             wages = priv * float(c["wage_share"])
             res.posts.append({"kind": "wage:firms_agent", "frm": "firm", "to": "hh", "amount_lakh": round(wages, 6)})
             # T-0075a item 7 (A-FI8, weak): the sales receipts that closed no flow: households spend a share of those wages on the firms' goods
@@ -260,7 +261,7 @@ class FirmsAgent(BaseEngine):
                                    "xc_firms_using": round(sum(xc["takeup"].get(s, 0.0) * n for s, n in units.items()), 1),
                                    "xc_exports_financed_lakh": round(xc["exports_financed_lakh"], 2), "xc_takeup": round(max(xc["takeup"].values(), default=0.0), 4)})
             res.assumptions += ["A-FI-X2", "A-FI-X3", "A-FI-X4", "A-FI-X5"]
-        res.assumptions = ["A-FI1", "A-FI2", "A-FI3", "A-FI4", "A-FI5"]
+        res.assumptions = ["A-FI1", "A-FI2", "A-FI3", "A-FI4", "A-FI5"] + [a for a in res.assumptions if a not in ("A-FI1", "A-FI2", "A-FI3", "A-FI4", "A-FI5")]      # T-0113: the export-credit ids of the lines above are kept (they were overwritten)
         self._light_step(world, tick, risks, self.strike_risk(c["light_mfg"]["strike_sector"], tick.label), res, rng)
         return res
 

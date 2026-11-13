@@ -282,3 +282,22 @@ Before the code of each phase, a section "As built" at the end of this file (at 
 section 10: for each item the module and function, the data read, the parameter and its source, the assumption id,
 and "Choices for the user to review". Assumptions go in `sim/ENGINES.md`. Reports: `collab/reports/T-0113.md`
 (at most 100 lines a phase).
+
+## 12. Phase 5 as built (T-0113; steps 1 to 3, updated as each lands)
+
+**Step 1 (register, in shadow; commit see report).**
+- `params/phase567.yaml` block `phase5` (`shadow_from` 1957, `live_from` 9999 until U1's conditions are shown); loader `world/phase567.py` (`shadow(block, year)`, `live(block, year)`).
+- `world/investment.py`: `month_rows(inp, cfg)` (rows: investor, goods, asset sector, amount, finance, payer, seller, `posted_by`), `post_rows` (posts `investment:<investor>`, current flows,
+  payer gov / firm / hh, to the selling sector's firms), `summarise`, `merge_months`. Rows: treasury (the plan's capital heads net of what the Development Fund and state enterprises post, A-IN-6),
+  development fund (the month's `gov_purchase:development` posts), state enterprises (`gov_purchase:firms_agent`), large firms (the January draw x capex, by sector, from `firms_agent.spend`),
+  light manufacturing (new units x jobs x Rs per job, A-IN-3), planting (`builds.plantings.invest_lakh`), small enterprise (a share of the sector surplus x the credit index, A-IN-4) and housing
+  (new persons / persons per dwelling x cost x (1 + repairs), A-IN-5). The two last rows are the residual rows scaled by one factor, `residual_scale`, set once by `tools/calibrate_investment.py`
+  so that 1957 (seed 1956) totals the plan's investment (A-IN-4b).
+- `world/engines/investment.py`: key `investment`, phase `public`, after `development`; `off` to 1956 and native from 1957 (`world_modes.yaml`); publishes `investment.month` (with the rows) and
+  `investment.year` (December); posts only when live; state saved in `investment.json`. Schema rows added to `params/schema.yaml`. Households read their posts frm hh (`households.py`: the cells' saving
+  falls by them pro rata to positive saving; they are not counted in `already_paid`). Ledger rule `investment:` (pay, cash_payer) in `ledger_legs.yaml`.
+- `accounts`: `investment:` kind placed in `expenditure`; from a live month `expenditure.investment` = the register's posts + the Development Fund and state enterprise purchases (reclassified from
+  `government`) + the imports engine's machinery; `investment_register` (the register's total) is shown in shadow too; the gap line changes to the named residual.
+- `firms_agent`: from live the large firms' capex is no longer posted as `wage:`/`sales:firms_agent` (the register posts it as a purchase of the construction and machinery sectors; their wages are already `wage:private`). Fix in passing (trap 6): the export-credit assumption ids are no longer overwritten.
+- `imports`: from live the machinery driver is the register's imported-machinery row x `phase5.imports.machinery_scale` (A-IN-8; calibrated once to the plan's I x content at 1957).
+- Choices for the user to review: see `collab/reports/T-0113.md`.
