@@ -10,7 +10,7 @@ stub: true
 
 # Mulki River
 
-**Mulki River**: Northern boundary of the Canara division from 1799 (premise).
+**Mulki River**: River of South Canara inside the [[Canara division]]; Udupi, Karkal and Kundapura lie to its north. The kingdom's population model of 1757–1947 counts Canara only south of it (A-CAL-1).
 
 | | |
 |---|---|

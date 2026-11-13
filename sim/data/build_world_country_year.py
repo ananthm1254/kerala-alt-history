@@ -19,15 +19,19 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-RAWW = HERE / "raw" / "world"
+# D17 housekeeping: the raw downloads and the two large tables live outside OneDrive (KSIM_WORLD_DATA; sim/data/SOURCES.md)
+_EXT = Path(r"C:/Users/anant/kerala-data/world-record")
+WDATA = Path(os.environ.get("KSIM_WORLD_DATA") or (_EXT if _EXT.is_dir() else HERE))
+RAWW = WDATA / "raw" / "world"
 RAWE = HERE / "raw" / "econ"
 PROC = HERE / "processed" / "econ"
-OUT = HERE / "world" / "country_year.csv"
+OUT = WDATA / "world" / "country_year.csv"
 COLS = ["country", "year", "series", "value", "unit", "source"]
 
 PWT_UNITS = {

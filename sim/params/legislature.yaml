@@ -14,6 +14,7 @@ values:
   holiday_skip: 0.06                # A-LG-C5: chance a weekday in session is skipped (festival, adjournment)
   special_sitting_h0: 0.02          # A-LG-C4: monthly hazard of a special sitting outside the session months
   special_sitting_urgent: 0.08      # A-LG-C4: + per urgent major government bill or lapsing ordinance waiting
+  vacancy_rule_from: "1957-01"      # A-LG-D3, A-LG-D4 (T-0114; 1956 decision 4): from this month a dead member's seat leaves the count and a minister cannot stay Speaker; off before it (approved runs replay)
   address_days: 3                   # A-LG-C6: motion of thanks on the Maharaja's address (first session of each year; Kerala Governor's address, P)
 
   # ------------------------------------------------------------------ bills (A-LG-B*)

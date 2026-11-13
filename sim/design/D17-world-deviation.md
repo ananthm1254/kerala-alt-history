@@ -100,6 +100,18 @@ One store, `sim/data/world/`, built by loaders like those in `sim/data/build_eco
 - Raw downloads above 10 MB stay out of git, as `raw/imperial_gazetteer_1908` does now.
 - Most licences are not yet checked (section 10). Phase W0 starts with a licence and coverage check of each dataset.
 
+**As found in W0 (T-0117, 2026-11-13; this note corrects the table above, which is kept as written):**
+- There is **no `votes` table.** Voeten's file now holds country-year ideal points, not roll calls; they are in
+  `country_year` as the series `unga_ideal_point`.
+- **Bilateral migrant stocks start in 1990** (UN DESA); the World Bank's 1960-2000 matrices were not fetched.
+- **Bilateral trade after 2014** covers only India's and Ceylon's exports to 16 partners (IMF DOTS). `trade_year` is in
+  **British pounds** to 2014 (TRADHIST) and US dollars after: convert before any use.
+- **Regime type and leader are absent** (V-Dem needs a sign-up form, the user's to fill; Archigos states no licence);
+  the Global Macro Database is not used (academic and non-profit terms only); Jacks's prices are not fetched (login).
+- Hazards: the series `pop` in `country_year` holds two units; `price_month` has no pepper after 1954, no copra after
+  1960 and no cardamom. The two large tables and the raw downloads live outside OneDrive in
+  `paths.WORLD_DATA` (default `C:/Users/anant/kerala-data/world-record`, override `KSIM_WORLD_DATA`; `sim/data/SOURCES.md`).
+
 ### 4.2 The twin and the delta vector
 **The twin** is the Kingdom's territory in the real world: real Kerala state plus the districts the Kingdom holds
 outside it. One table, `twin_year`: population, state income by sector, output and exports of each export line,
@@ -396,6 +408,8 @@ only**; sources, links and the "Not verified" list are in that file).
 | A ready tool that replays history with one change | none found that is mature |
 
 ### 10.3 Not yet verified (carried into the build phases)
+*Updated after W0 (2026-11-13):* licences are checked in `sim/data/world/COVERAGE.md`; Jacks's prices were not
+fetched (login), so their coverage of Kerala's goods is still unknown; UN population (WPP 2024) is in hand.
 - Licences of most datasets; whether Jacks's prices cover pepper, tea, rubber, coconut oil or cashew.
 - World-market elasticities for every one of Kerala's goods (section 4.4 (a)).
 - The start years of Fair's country data; sector-level trade elasticities; GTAP.

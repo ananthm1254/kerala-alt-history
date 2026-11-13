@@ -14,11 +14,14 @@ Bulletin of Statistics and others). Jacks's long commodity series is not include
 from __future__ import annotations
 
 import re
+import os
 from pathlib import Path
 
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+_EXT = Path(r"C:/Users/anant/kerala-data/world-record")      # D17 housekeeping (sim/data/SOURCES.md)
+WDATA = Path(os.environ.get("KSIM_WORLD_DATA") or (_EXT if _EXT.is_dir() else HERE))
 OUT = HERE / "world" / "price_month.csv"
 MANUAL_GOOD = {"rubber_rss1": "rubber", "tea_auction": "tea", "pepper_black": "pepper", "cashew_kernels": "cashew",
                "coir_yarn": "coir", "rice_export": "rice", "coconut_oil": "coconut_oil", "copra": "copra",
@@ -30,7 +33,7 @@ def _slug(s: str) -> str:
 
 
 def pink() -> pd.DataFrame:
-    d = pd.read_csv(HERE / "processed" / "econ" / "pinksheet_monthly.csv")
+    d = pd.read_csv(next(p for p in (HERE / "processed" / "econ" / "pinksheet_monthly.csv", WDATA / "processed" / "econ" / "pinksheet_monthly.csv") if p.exists()))
     names = d.series.str.replace(r"\s*\*+", "", regex=True).str.strip()
     parts = names.str.split(", ", n=1, expand=True)
     out = pd.DataFrame({

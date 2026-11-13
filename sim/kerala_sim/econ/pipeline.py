@@ -168,6 +168,7 @@ class Model:
         m.static_over = static
         base_fn = cal.drv_fn
         _base_pw = dict(cal.base.pw)
+        _flat_defl = float(cal.base.deflator_india)        # WDI's 1960 level, held for every year before 1960
 
         def drv_fn(y, _m=m, _base=base_fn):
             over = dict(_m.ov)
@@ -181,6 +182,10 @@ class Model:
             d = drivers(y, _m.par, ypl, over)
             if _m.mode == "sovereign" and _m.pp.get("sovereign", {}).get("real_world_prices_from") is not None:
                 world_link.apply(d, _base_pw, y, int(_m.pp["sovereign"]["real_world_prices_from"]))
+            ip = _m.pp.get("sovereign", {}).get("india_prices") or {}          # A-EC-P1 (T-0116): India's prices move from 1957
+            if _m.mode == "sovereign" and y >= int(ip.get("from", 9999)):
+                from .drivers import india_deflator_chained
+                d.deflator_india = india_deflator_chained(y, _flat_defl, ip)
             return d
         cal.drv_fn = drv_fn
         m.pop0 = core.macro["pop"]

@@ -17,12 +17,16 @@ Reader rule (``kerala_sim.worldrecord``): iso3 + year -> the code whose valid_fr
 from __future__ import annotations
 
 import zipfile
+import os
 from pathlib import Path
 
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-RAWW = HERE / "raw" / "world"
+# D17 housekeeping: the raw downloads and the two large tables live outside OneDrive (KSIM_WORLD_DATA; sim/data/SOURCES.md)
+_EXT = Path(r"C:/Users/anant/kerala-data/world-record")
+WDATA = Path(os.environ.get("KSIM_WORLD_DATA") or (_EXT if _EXT.is_dir() else HERE))
+RAWW = WDATA / "raw" / "world"
 RAWE = HERE / "raw" / "econ"
 OUT = HERE / "world" / "country.csv"
 FIRST = 1948  # CEPII Gravity starts in 1948; the world record's own series start in 1950

@@ -1,0 +1,55 @@
+# Choices taken for the user to review (2026-11-13, T-0119 handover run, Claude)
+
+The user asked for T-0114, T-0115, T-0113, T-0116, T-0120 and D17 housekeeping and W1 to W7 to be done autonomously,
+taking the recommended option at each choice and listing it here. None of this is canon. Approved years 1947-56
+replay unchanged: every change below is off before 1957-01 or touches no number. Each item: what was taken, the
+alternative, where it is set, how to undo it.
+
+## T-0114 vacant seats and the Speaker (branch op/T-0114)
+1. **A dead member's seat leaves its party's count and the house size from 1957-01** (A-LG-D3; your decision 4 (a)).
+   Alternative: the seat keeps its party until the by-election (the 1947-56 behaviour). Set: `sim/params/legislature.yaml`
+   `vacancy_rule_from`. Undo: set it to "9999-12".
+2. **A Speaker made a minister (or dead) leaves the chair, and the successor is a uniform draw among government
+   back-benchers** (A-LG-D4, weak). It fires once at 1957-01 for V. Itty Kurian, who stayed Speaker after his 1 March
+   1956 appointment as minister. The successor is a draw recorded for you to confirm or replace in the 1957 proposal
+   (a `speaker` shock names a person). Alternative: a seniority rule, or your choice before the run. Set: same switch;
+   code `world/engines/legislature.py` `_vacancies`.
+
+## T-0115 the digest keeps exposed covert items (op/T-0114, second commit)
+3. **An exposed covert item is kept in the digest; from 1957-01 the exposure also records its hazard p** for the pages.
+   1956's exposure has no stored p (it was not recorded then); it is not back-filled. Set: `sim/params/covert.yaml`
+   `exposure.record_p_from`. Undo: "9999-12".
+
+## T-0120 Canara runs to Kundapura (op/T-0120)
+4. **`timeline/baseline.md` is not corrected** (its line 110 still says "to the Mulki river"): the file has your
+   uncommitted edits from an earlier session, and the rules say not to commit or sweep them. Alternative: fix that
+   one line by hand when you commit your edits.
+5. **The 1757-1947 Canara population is kept as run and labelled "model area, south of the Mulki"** on the pages and
+   in the world state (A-CAL-1, weak). Alternative: a rerun of the demography from 1757 with the whole district, which
+   would change approved numbers (a canon proposal, not applied).
+6. Wording: the Mulki River page now describes the river inside the division; the 1881 census page no longer compares
+   the model's Canara with the real district's count.
+
+## D17 housekeeping (op/D17-house)
+7. **The world record's git-ignored files are copied to `C:\Users\anant\kerala-data\world-record`** (raw downloads
+   368 MB, `country_year` and `trade_year`, `processed/econ` 14 MB), outside OneDrive; the T-0117 worktree keeps its
+   copy. One setting, `kerala_sim.paths.WORLD_DATA`: the variable `KSIM_WORLD_DATA`, else that folder if it exists,
+   else `sim/data`. This adds a machine path as a fallback (the precedent is `multi_year.py`'s scratch folder);
+   alternative: the variable only, set by you. Undo: delete the fallback line in `paths.py` and the loaders.
+8. **Blocked datasets, defaults taken:** Global Macro Database not used (academic and non-profit terms only); V-Dem
+   not fetched (needs a sign-up form, yours to fill); Archigos not used (no licence stated); Jacks's commodity prices
+   not fetched (needs a login). So regime type and leader are absent from `country_year`.
+
+## T-0116 price level (op/T-0116)
+9. **Diagnosis:** before 1960 the econ model held India's deflator at WDI's 1960 level (WDI starts in 1960), so
+   India's inflation never reached Kerala's price level; only export prices and local demand moved it. India's prices
+   were roughly flat 1948-56, so this mattered little until 1956-57, when India's wholesale prices rose about 8% a
+   year (calendar mean). **Taken:** from 1957 in sovereign mode India's deflator moves with the RBI wholesale index
+   (`data/manual/india_macro_1948_1960.csv`), chained at its 1956 level so there is no step at the switch, and from
+   1960 with WDI's growth on the chained level (A-EC-P1). FY 1960-61 is an estimate (grade E).
+   **Built but left OFF** (`from: 9999`): the five-year check showed the consumer index does not follow it, so
+   poverty falls 4 points in 1957 and 9 by 1960 from a price change alone (`collab/reports/T-0116.md`).
+   **Proposal for you:** switch it on from 1957 together with a link that moves the consumer basket's non-rice goods
+   by the same India price ratio (D16 phase 6B's prices by good). Alternative: leave the flat level (Kerala/India
+   income per head keeps drifting down on prices). Set: `sim/params/econ_pipeline.yaml`
+   `sovereign.india_prices.from`. 1956 stays as run.

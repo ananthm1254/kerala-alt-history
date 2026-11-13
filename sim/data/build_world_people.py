@@ -13,13 +13,17 @@ through an interactive DataBank query, with no file to download, so 1960-1985 is
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+# D17 housekeeping: the raw downloads and the two large tables live outside OneDrive (KSIM_WORLD_DATA; sim/data/SOURCES.md)
+_EXT = Path(r"C:/Users/anant/kerala-data/world-record")
+WDATA = Path(os.environ.get("KSIM_WORLD_DATA") or (_EXT if _EXT.is_dir() else HERE))
 RAW = HERE / "raw" / "econ" / "undesa_migrant_stock" / "undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx"
-WPP = HERE / "raw" / "world" / "un_wpp" / "WPP2024_Demographic_Indicators_Medium.csv.gz"
+WPP = WDATA / "raw" / "world" / "un_wpp" / "WPP2024_Demographic_Indicators_Medium.csv.gz"
 OUT = HERE / "world" / "people_flows.csv"
 SRC = "UN DESA IMS 2024"
 
