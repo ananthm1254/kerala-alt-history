@@ -1,4 +1,4 @@
-status: claimed
+status: reviewed (merged 2026-11-13)
 runner: one Sonnet worker (subagent, worktree `C:\Users\anant\kerala-oc\T-0117`, branch `sn/T-0117` from local main); Haiku `scout` for mechanical loaders
 created: 2026-11-13 by Claude
 
@@ -97,3 +97,33 @@ coverage report shows how much of the rest is worth building.
 
 ## Review
 <!-- Claude fills this in: merged / rejected and why -->
+
+**Reviewed by Claude, 2026-11-13: merged** (merge commit f8a5167, branch `sn/T-0117`, last worker commit e7c16a1).
+- Scope kept: 19 files, all inside the task's list. Tests: the worker's full suite gave the baseline plus 15 new
+  tests (1 old failure, `test_calendar.py::test_eligibility_follows_memberships`); Claude re-ran
+  `tests/test_world_record.py` (15 pass where the big tables exist; 7 pass and 8 skip in the main checkout, where
+  they are absent). The full suite was not re-run at review.
+- **Fault found and fixed at review: the bilateral trade values are in British pounds, not US dollars.** The worker
+  labelled TRADHIST flows "current US$" after a check on 1985 alone, when the pound stood near 1.30 dollars. India's
+  summed exports times the dollar rate of the pound are 1.05 to 1.22 times India's known exports in eight years from
+  1956 to 2010; read as dollars the ratio swings from 0.38 to 0.94. CEPII's page says "nominal values were all converted
+  to the British pound sterling". Fixed: the loader's unit and docstring, the test (now six years, and asserts the
+  unit), a note in the worker's report, and the unit column of the built table in the worktree.
+- Spot values that agree with what Claude knows: India's population in 1961 and 2011 (UN), India's exports to Britain
+  in 1956, 1970, 1990 and 2010 (as pounds), the successor-state dates in `country.csv`, 315 events for 315 source rows.
+- **Not built or blocked** (worker's report, section "blocked"): `votes` (Voeten's file no longer has roll calls; its
+  ideal points are in `country_year` as `unga_ideal_point`); regime type and leader (V-Dem needs a form with an
+  email; Archigos states no licence); Jacks's prices (page gone, the archive needs a login); the Global Macro
+  Database (its terms allow academic, teaching and non-profit use only: the user's call); bilateral migrant stocks
+  1960-2000 (no file, only an online query; `people_flows` starts in 1990); bilateral trade after 2014 (only
+  India's and Ceylon's exports to 16 partners).
+- **Hazards for whoever reads the tables:**
+  - `trade_year` holds pounds to 2014 and US dollars after: convert before joining;
+  - `country_year` series `pop` holds two units (Maddison in thousands, PWT in millions): pick by `source`; the
+    UN series is `TPopulation1July`;
+  - `price_month` has annual rows with a blank month; pepper stops in 1954, copra in 1960, cardamom has none;
+  - new states' series are backcast to their territory before they existed (`territory_pre` = 1);
+  - 39 `country` codes are not in CEPII's list and their dates are unchecked.
+- **Where the data are:** the raw downloads (368 MB) and the two ignored tables (`country_year.csv` 36 MB,
+  `trade_year.csv` 99 MB) are in the worktree `C:/Users/anant/kerala-oc/T-0117/sim/data/` only. They were not
+  copied into the main checkout, which is inside OneDrive. The worktree is kept for that reason.
