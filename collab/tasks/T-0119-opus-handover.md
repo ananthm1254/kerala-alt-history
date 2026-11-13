@@ -130,11 +130,11 @@ Prior work: `research/world-sim-prior-art.md` (from search summaries only: read 
 ## 4. Progress (the Opus session keeps this current)
 | # | Task | State | Commit | Notes |
 |---|---|---|---|---|
-| 1 | T-0114, T-0115 | not started | | |
-| 2 | T-0113 | not started | | |
-| 3 | T-0116 | not started | | |
-| 4 | T-0120 | not started | | |
-| 5 | D17 housekeeping | not started | | |
+| 1 | T-0114, T-0115 | built on op/T-0114 (T-0114 174a70d, T-0115 the next commit); full suite running; merge pending | | dead seat leaves the count and a minister vacates the Speaker's chair, from 1957-01; digest keeps exposures |
+| 2 | T-0113 | in progress: one Sonnet builder in worktree T-0113 (op/T-0113), steps 0-3 first | | coordinator runs the sim-validator after step 3 |
+| 3 | T-0116 | built on op/T-0116 (not yet committed at this update): India deflator chained to the RBI WPI from 1957; two-seed five-year check running | | choices file item 9 |
+| 4 | T-0120 | done (c46b5ad), merged into main (a3ca250) | | baseline.md line 110 left for the user (rule 10) |
+| 5 | D17 housekeeping | built on op/D17-house (f0f2ef4); full suite pending, then merge | | data in C:/Users/anant/kerala-data/world-record |
 | 6 | D17 W1 build | not started | | |
 | 7 | D17 W2 | not started | | |
 | 8 | D17 W3 | not started | | |
