@@ -34,9 +34,25 @@ The party backed the war after June 1941 and stayed legal. In the 1941 election 
 ### The Cold War line, 1947–48
 After independence the party stayed in the Assembly with its 13 members, led there by [[A. K. Gopalan]], with [[P. Krishna Pillai]] as secretary.[^d11] The founding of the Cominform in September 1947 and the Communist Party of India's Calcutta Thesis of March 1948, which called for armed struggle, divided its committee. Unlike the CPI, the Burmese and Malayan parties, it did not take up arms. It chose a line of **mass agitation**: the Karshaka Sangham land campaign in Malabar and Canara, and a campaign of the coir and cashew workers in the south.[^cw] The government answered with police restraint, no ban, the [[Malabar and Canara Tenancy Act 1948|Tenancy Act]] and minimum wages. The campaigns stayed small, at about 1% support, and the party's vote intention dipped to about 17% when they began, recovering to 18% by December, while rising prices hurt the government more.[^run] A forty-day coir strike at Alappuzha in August 1948 ended in a compromise through the labour office.[^aug] P. Krishna Pillai, who in our history died of snakebite while in hiding in August 1948, was not in hiding here and lived on.[^d9]
 
+## 1956
+**The election.** In the [[1956 Kerala general election]] the party contested all 160 seats and won 52 on 33.3% of the vote (2,168,652 votes), second to the Kerala State Congress with 88. Its platform was "land to the tiller", from its 1955 manifesto. Before the poll its vote intention was 31.0% in January.[^j56][^f56]
+
+**The secret speech.** Khrushchev's secret speech, made in Moscow on 25 February (R), reached the party in March, and its leaders divided over de-Stalinisation: [[A. K. Gopalan]]'s mass line against [[E. M. S. Namboodiripad]]'s parliamentary line.[^m56]
+
+**The Palghat congress.** In April the party held its congress at Palghat, in Malabar. The two lines were fought out and there was no split: the party kept its parliamentary line, with Gopalan leading it in the House.[^a56] (In our history the Communist Party of India held its all-India congress at Palghat that month; here the congress is the CPK's own.)
+
+**The exposure.** In September the Soviet Union's covert funding of the party was exposed and made public: about Rs 11.8 lakh a year, reaching the party, its press and its front bodies. The party's vote intention fell from 31.7% in August to 30.2% in September. The Government set up a police counter-intelligence branch (Rs 13 lakh) to watch foreign agents and funded fronts. The Foreign Contributions Bill and the party-funding disclosure bill announced in June were not introduced in 1956.[^s56][^jn56]
+<!-- TODO: how the funding came out, who exposed it, and the party's reply are not in the sources. -->
+
+**The Left Front and the House.** In October vote intention fell to 26.2% as the socialist wing of Congress broke away as the [[Kerala Socialist Party]]. In November the CPK and the KSP formed the [[Left Front (Kerala)]] to fight the Changanassery by-election, due in 1957, and the next general election together.[^o56][^n56] On 12 November Gopalan moved a motion of no confidence in the [[Pattom ministry (1956)|ministry]], supported by the CPK, the [[Kerala Muslim League]] and the [[Tamizh Makkal Katchi]]; it was lost 71–74.[^n56]
+
+**Hungary.** The party defended the Soviet action in Hungary in November, and the Church held protest meetings in Kottayam. At the United Nations Kerala voted for the resolution asking the Soviet Union to leave Hungary.[^n56] The CPK's vote intention was 26.0% in December.[^d56]
+
 ## See also
 - [[Kerala State Congress]]
 - [[1946 Kerala general election]]
+- [[1956 Kerala general election]]
+- [[Left Front (Kerala)]]
 
 ## Notes
 The party exists only in this history. Its founders are real; their offices here are simulated.
@@ -56,3 +72,12 @@ The party exists only in this history. Its founders are real; their offices here
 [^run]: Simulation run `month-1947-1948-s1948`.
 [^aug]: [[August 1948]].
 [^d9]: Natural-death rule D9; [[August 1948]].
+[^j56]: Timeline, [[January 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.
+[^f56]: Timeline, [[February 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.
+[^m56]: Timeline, [[March 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.
+[^a56]: Timeline, [[April 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.
+[^jn56]: Timeline, [[June 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.
+[^s56]: Timeline, [[September 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.
+[^o56]: Timeline, [[October 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.
+[^n56]: Timeline, [[November 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.
+[^d56]: Timeline, [[December 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.

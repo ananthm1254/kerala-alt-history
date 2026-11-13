@@ -64,7 +64,11 @@ The party is a real one (◇) and its place in the Kingdom of Kerala is an alter
 
 <!-- TODO: the party's leaders and candidates in the kingdom are not in the canon; the TTNC's seat count in the general election of 1956 is not yet simulated; the Kannada-Tulu movement in Canara has no party yet (A-RG4b). -->
 
+## Renamed, 1956
+At a convention in January 1956 the party was renamed the **[[Tamizh Makkal Katchi]]**, to speak for Tamils across the Kingdom; this page keeps the earlier name.[^tmk]
+
 ## See also
+- [[Tamizh Makkal Katchi]]
 - [[Kerala Official Languages Act 1952]]
 - [[Constitution of Kerala (text, Parts X–XVII)]]
 - [[Treaty of Friendship (Kerala–India)]]
@@ -88,3 +92,4 @@ The party is a real one (◇) and its place in the Kingdom of Kerala is an alter
 [^oct]: Timeline, [[October 1953]]; `sim/ENGINES.md` A-RG7.
 [^dec53]: Timeline, [[December 1953]]; simulation run `world-1953-01_1953-12-steer-s1953`.
 [^sep]: Timeline, [[September 1953]].
+[^tmk]: Timeline, [[January 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.

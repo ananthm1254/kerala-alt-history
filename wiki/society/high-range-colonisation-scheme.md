@@ -23,8 +23,9 @@ aliases: [High Range Colonisation, high-range colonisation scheme]
 | Plot | five acres a family |
 | Grant | Rs 2,000 a family, to clear and plant |
 | First allotments | October 1954: 2 colonies, 2,264 acres, 452 families |
-| Allotted by October 1955 | 14 colonies, 11,320 acres, 2,264 families (October 1955; no later figure in the sources) |
-| Inquiry | Committee of the House, appointed March 1955; not reported by December 1955 |
+| Allotted by October 1956 | 25 colonies, 20,377 acres, 4,075 families (1 October 1956) |
+| Allotted by October 1955 | 14 colonies, 11,320 acres, 2,264 families |
+| Inquiry | Committee of the House, appointed March 1955; reported May 1956: open to all, with small fixes to the allotment rules |
 | Programme | [[First Five-Year Plan (Kerala)]], sale of Government land |
 
 </div>
@@ -48,6 +49,15 @@ Each family receives five acres on permanent lease and a grant of Rs 2,000 to cl
 
 <!-- TODO: the committee's chairman and members, and the day on which it was granted, are not in the sources. The numbers of Tamil and Malayali families among the settlers are not given. -->
 
+## 1956
+**Allotments.** The quarterly allotments went on, in five-acre plots with a grant of Rs 2,000 a family: 16 colonies, 13,584 acres and 2,716 families on 1 January; 19 colonies, 15,849 acres and 3,169 families on 1 April; 22 colonies, 18,113 acres and 3,622 families on 1 July; and 25 colonies, 20,377 acres and 4,075 families on 1 October.[^y56]
+
+**The committee's report.** In May 1956 the committee of the House, which had sat through 1955 without reporting, reported that the scheme is **open to all, with small fixes to the allotment rules**. The allotments went on. The report gave the [[Tamizh Makkal Katchi]] (the renamed [[Travancore Tamil Nadu Congress]]) no change in the rules to claim as a win.[^may56]
+
+**The budget.** The ME 1132 budget of July carried the scheme as a new head of Rs 38 lakh.[^jul56]
+
+<!-- TODO: the committee's chairman and members are still not in the sources; the numbers of Tamil and Malayali settlers are not given. -->
+
 ## Notes
 The scheme is real but altered (◇). In our history Pattom A. Thanu Pillai's ministry in Travancore-Cochin launched it in 1954 with the same figures: about 50,000 acres in Devikulam and Peermade, 8,000 families, five-acre plots and Rs 2,000 a family. Its first large colony, Kallar Pattom, was opened on 20 January 1955.[^real] Here it is part of the Kingdom of Kerala's First Plan.
 
@@ -70,4 +80,7 @@ The scheme is real but altered (◇). In our history Pattom A. Thanu Pillai's mi
 [^mar55]: Timeline, [[March 1955]]; simulation run `world-1955-01_1955-12-steer-s1955`.
 [^oct55]: Timeline, [[October 1955]]; simulation run `world-1955-01_1955-12-steer-s1955`.
 [^dec55]: Timeline, [[December 1955]]; simulation run `world-1955-01_1955-12-steer-s1955`.
+[^y56]: Timeline, [[January 1956]], [[April 1956]], [[July 1956]] and [[October 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.
+[^may56]: Timeline, [[May 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.
+[^jul56]: Timeline, [[July 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.
 [^real]: `research/real/1954.md`, Checks for the 1954 proposal, item 12 (Onmanorama; The Hindu, 2025).

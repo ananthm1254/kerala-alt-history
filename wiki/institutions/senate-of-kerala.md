@@ -108,11 +108,15 @@ The 25 short-term seats (18 elected and 7 nominated) come up for election or ren
 
 <!-- TODO: the Chairman and Deputy Chairman of the Senate are not named in the month pages or the run files; add if the canon names them. The text of the Senate Act (distribution, method, terms) is not on the Constitution pages. -->
 
+## 1956
+On 1 March 1956 the half retiring that year was renewed by single transferable vote, and the Maharaja nominated 7 senators on the Government's advice. The Senate then stood at KSC 31, CPK 8, the old community lists 3, Loyalists 3, KML 3, independent 1 and TMK 1 (50): see [[1956 Kerala Senate election]].[^s56]
+
 ## Notes
 The Senate exists only in this history (alternate, ◆). The 1952 proposal approved a smaller Senate of 40 elected members (Travancore 18, Cochin 5, Malabar 13, Canara 4); a canon decision of 3 November 2026 revised this to the present 50, with 15 nominated and the elected seats as above. The Constitution's article was revised to match.[^dec] The model assumptions of the election (A-SN1 to A-SN6, A-SN9) are weak and logged in `sim/ENGINES.md`.[^eng]
 
 ## See also
 - [[1953 Kerala Senate election]]
+- [[1956 Kerala Senate election]]
 - [[Popular Assembly of Kerala]]
 - [[Constitution of Kerala]]
 - [[Drafting of the Constitution of Kerala]]
@@ -125,6 +129,7 @@ The Senate exists only in this history (alternate, ◆). The 1952 proposal appro
 [^m3]: Timeline, [[March 1953]]; simulation run `world-1953-01_1953-12-steer-s1953`.
 [^dec]: Canon decision, 3 November 2026 (`state/decisions.md`: the Senate becomes 50 seats; Senate conventions; Art. 77 amended).
 [^leg]: Simulation run `world-1953-01_1953-12-steer-s1953` (legislature state, bill histories); timeline, [[February 1953]], [[March 1953]], [[August 1953]], [[September 1953]], [[December 1953]].
+[^s56]: Timeline, [[March 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.
 [^kca]: [[Kerala Constitution Act]] (infobox and provisions).
 [^draft]: [[Drafting of the Constitution of Kerala]], section "The Senate (January 1951)".
 [^c1]: [[Constitution of Kerala (text, Parts I–IX)]], Arts. 51–55, 66–70, 88.

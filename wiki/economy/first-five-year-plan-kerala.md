@@ -248,6 +248,9 @@ The plan is **indicative**. It sets out where public money is meant to go and pu
 
 A pre-run estimate of the plan's fulfilment, taken from the year proposal's ensemble and not canon, was 0.63 to 0.72.[^y53]
 
+## The mid-term review, 1956
+The review fell in the July 1956 budget for ME 1132, presented on 4 July by [[T. M. Varghese]]. The lagging schemes were re-phased to 1958, and no new schemes were added. The revised outlay of the Plan (August 1953 to July 1958) is **Rs 7,751 lakh**: social Rs 3,160 lakh, industry Rs 1,704 lakh and works Rs 2,887 lakh. Work also began on preparing the Second Plan, to start in August 1958.[^rev56] Among the Plan's projects, the [[Calicut Medical College]] opened on 1 October 1956, and the [[High Range Colonisation Scheme]] reached 25 colonies and 4,075 families.[^oct56]
+
 ## Context
 The plan began in what the year proposal called a quiet year at home. World rice peaked in 1953, which made the ration subsidy the largest new item of the ME 1129 budget; the pre-run ensembles put the deficits of the following years below that of 1953 as the Asian rice market turned from shortage to glut.[^y53][^jul]
 
@@ -255,6 +258,8 @@ The plan began in what the year proposal called a quiet year at home. World rice
 The plan exists only in this history (alternate, ◆). Its real-world backdrop is India's First Five-Year Plan, 1951–56, whose headline public outlay in our history was Rs 2,069 crore.[^y53] K. N. Raj drafted parts of India's plan in our history; in this world he does the same work for Kerala (◇).[^y53]
 
 ## See also
+- [[Calicut Medical College]]
+- [[July 1956]]
 - [[Kerala Planning Board]]
 - [[Kerala Development Fund]]
 - [[P. J. Thomas]]
@@ -273,4 +278,6 @@ The plan exists only in this history (alternate, ◆). Its real-world backdrop i
 [^pb]: [[Kerala Planning Board]].
 [^dec]: Canon decision, 2 November 2026 (`state/decisions.md`: 1953 proposal part 1 approved as recommended).
 [^doc]: The plan document, as approved on 3 November 2026 (`canon/proposals/first-five-year-plan-1953.md`; `state/decisions.md`). India's figures: Planning Commission, *Review of the First Five Year Plan* (1957); Lok Sabha debates, 10 March 1953.
+[^rev56]: Timeline, [[July 1956]]; simulation run `world-1956-01_1956-12-steer-s1956` (mid-term review, C2).
+[^oct56]: Timeline, [[October 1956]]; simulation run `world-1956-01_1956-12-steer-s1956`.
 [^t81]: Task T-0081, item 5 (`collab/tasks/T-0081-1953-builds.md`): the plan's headline outlay.

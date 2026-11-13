@@ -249,16 +249,148 @@ Malabar, and the islands (E9, approved 2026-10-07), are the Kingdom's, so India 
 - Nov: India's linguistic-states struggle: effect on Kerala's minority taluks and the border (user 2026-10-20) (States Reorganisation Act in force (Mysore and Kerala states; Kanyakumari to Madras), India: 1 Nov 1956)
 - Nov–Dec: Summer Olympics (Games of the XVI Olympiad, Melbourne: 22 Nov – 8 Dec 1956)
 
-## The year in brief
-<!-- At the close: one paragraph per domain that moved, with links to the months. -->
+## The 1956 month batch (draft, for the user)
+Drafted 2026-11-13 by Claude. Pages [[January 1956]] to [[December 1956]] (`timeline/1956/01`–`12`, status draft). Run
+`world-1956-01_1956-12-steer-s1956` (seed 1956, from the approved end-1955 World), the fourth run of the year: r1 stopped at the
+election, r2 ran on after you accepted it, r3 stopped at the October split, and r4 ran the whole year after your decision
+(r1–r3 archived as `_archive_world-1956-steer-s1956-r1` to `-r3`). The run review of r4 was clean. Builds T-0111 (the politics landscape)
+and T-0112 (export credit, Suez, the poverty mean, the Acts counter) were merged before the run. There were no discrete runs: by-elections
+now happen inside the World. Brief for the writers: `collab/scratch/1956-months/BRIEF.md`.
 
-**Economy and society.** Real growth recovers to **3.0%** (1.6% in 1955), so with population growing 2.85% real income per head is
-about flat (**+0.1%**). Income per head is **Rs 277** at current prices, now only 1% above India's (1.18 times in 1955), because India's prices
-rose about 14%. The rice harvest is 2.9% smaller in a drier year (1.16 Mt). The ME 1132 budget runs a deficit of **Rs 316 lakh**
-([[July 1956]]), and the Plan's mid-term review re-phases it at Rs 7,751 lakh. Export credit starts in July, and Suez turns the trade
-balance to deficit in November ([[November 1956]]). Reserves are Rs 57.3 crore in December (6.9 months' cover). Poverty, published on the
-new household measure from 1956, averages **49.8%** over the year (a series break; the old measure gives 43.6% against 43.2%).
-Population reaches **20.6 million**; adult literacy is 63.3%, and the death rate falls to 14.3 per 1,000.
+Wiki pages:
+- **new:** [[1956 Kerala general election]], [[1956 Kerala Senate election]], [[Pattom ministry (1956)]], [[Kerala Socialist Party]],
+  [[Left Front (Kerala)]], [[Kannada Janata Vedike]], [[Tamizh Makkal Katchi]], [[Kerala Muslim League]], [[Cochin Stock Exchange]],
+  [[Kerala State Financial Corporation]], [[Calicut Medical College]];
+- **a 1956 section added to:** the [[Communist Party of Kerala]] (with the Soviet funding exposure, which has no page of its own), the
+  [[Kerala State Congress]], the [[High Range Colonisation Scheme]], the [[First Five-Year Plan (Kerala)]] and the [[Senate of Kerala]].
+
+**What changed after the proposal (your decisions during the run, 2026-11-12):**
+- **The February election accepted:** Congress 88 of 160 (34.5%), the CPK 52 (33.3%), the KML 10, the TMK 10, the Loyalists none on
+  12.9%. In the ensemble Congress averaged 83 seats.
+- **The October split:** Congress's socialist wing breaks away as the Kerala Socialist Party with 6 members, allied with the CPK in a Left
+  Front from November. The September exposure of Soviet funding of the CPK stands as drawn.
+- **The November bill defeats:** the ministry carries on, since these were ordinary bills.
+
+**Small details inside approved items (Claude):**
+- **Government seats** are written as 88, then 87 from the August death, then **81 of 159 sitting members** from October. The run's
+  own count (82 of 160) still includes the dead Changanassery member, so your split decision's "82" becomes 81 on the pages (Decision 4).
+- **E. Kesavan** appears as a former minister who lost his seat. The run listed him as the Public Works minister, but in canon he resigned
+  in May 1955.
+- **The community lists:** no leader of the lists is written for January, the month they dissolve.
+- **The September exposure** is written from the run's record, because the digest tool drops covert items even once they are exposed
+  (Decision 6).
+- **Two bills announced, not introduced:** the Foreign Contributions Bill and the party-funding disclosure bill are written as announced
+  in June. They are on the Government's list but were not introduced in 1956.
+
+**Method fixes during the year (Claude, committed with the runs):**
+- Accepted elections run on (A-PO-E4).
+- Members follow a split, and the House refreshes its numbers on crossings.
+- The Left Front reaches the World.
+- A decided draw no longer halts the run (A-PO-W4, W5).
+- A dissolved party cannot be ousted, and the results table has no empty row.
+- An Ordinance's lapse now names its defeated bill.
+
+### The year in brief
+- **Politics.**
+  - Pattom's Congress keeps power at the **[[1956 Kerala general election]]** in February, with 88 of 160 seats on 34.5% against the
+    CPK's 52 on 33.3%.
+  - The community lists are gone, and the Loyalists win nothing on 12.9%.
+  - Two ministers lose their seats, and three new ministers are sworn in on 1 March. The Prime Minister gives up Public Works to R. M.
+    Seethi Moulavi.
+  - The Senate's half is elected on 1 March (KSC 31 of 50).
+  - **N. Raghavan Panicker** (KSC, Changanassery) dies in August, and the by-election falls in 1957.
+  - In **October** the socialist wing leaves as the **[[Kerala Socialist Party]]** (6 members). The Government holds **81** seats.
+  - In **November** the Government loses two bills and carries on, and survives a no-confidence motion **71–74**.
+  - The year has **24 Acts** and 7 Ordinances, two of which lapse. None is a major reform: the Agricultural Workers Bill is still to come.
+  - Approval is flat at **32–33%**. Vote intention falls in October with the split and the exposure: KSC 37.1% to 28.1%, CPK 30.2% to
+    26.2%.
+- **The CPK and the Cold War.**
+  - The secret speech divides the CPK's leaders (March).
+  - The **Palghat congress** keeps the parliamentary line without a split (April).
+  - In **September** the Soviet Union's funding of the party, its press and its front bodies (about Rs 11.8 lakh a year) is exposed. The
+    Government creates a police counter-intelligence branch.
+  - In **November** the CPK and the KSP form the **[[Left Front (Kerala)|Left Front]]**. Over **Hungary** the CPK defends the Soviet
+    action, while the Church holds protest meetings in Kottayam. At the UN, Kerala votes for the Suez and Hungary resolutions.
+- **Language and the border.**
+  - The TTNC becomes the **[[Tamizh Makkal Katchi]]**, and the **[[Kannada Janata Vedike]]** is founded (January).
+  - The High Range committee reports that the scheme is open to all, with small fixes to the allotment rules (May). Allotments reach
+    4,075 families.
+  - India's States Reorganisation Act (1 November) has no force in the Kingdom. The ministry renews its offer of language talks, and
+    there is a Kannada protest at Mangalore (19 November).
+  - Tamil-taluk movement support stays about 2.4%.
+- **Economy.**
+  - **Growth and income:** real growth recovers to **3.0%** (1.6% in 1955), so with population growing 2.85% real income per head is
+    about flat (**+0.1%**). Income per head is **Rs 277**, now only **1.01 times India's** (1.18 in 1955), because India's prices rose
+    about 14%.
+  - **Rice:** the harvest is 2.9% smaller in a drier year (1.16 Mt).
+  - **The budget and the Plan:** the ME 1132 budget runs **a deficit of Rs 316 lakh** ([[July 1956]]), and the Plan's mid-term review
+    re-phases it at Rs 7,751 lakh.
+  - **Markets and firms:** the **[[Cochin Stock Exchange]]** opens on 1 January, and its index reaches 127.8. Export credit starts in
+    July (about 480 firms by December). A State Financial Corporation is set up (May), and the rubber price is raised to Rs 138 per
+    100 lb (April).
+  - **Prices and trade:** consumer prices rise 4.7%. Suez turns the trade balance to deficit in November.
+  - **Money:** reserves stand at Rs 57.3 crore (6.9 months' cover). Three small banks fail, and there is one run (March).
+  - **Food policy:** universal ration cards are decided in December.
+- **Society.**
+  - **Poverty** is published on the new household measure and averages **49.8%** over the year. That is a series break: on the old
+    measure it is 43.6% against 43.2%.
+  - Population reaches **20.6 million**, adult literacy is 63.3%, and the death rate falls to 14.3 per 1,000.
+  - The **[[Calicut Medical College]]** opens (October).
+  - There were no floods, epidemics or communal riots in the year.
+- **Foreign.**
+  - A small barter of rubber, pepper and cashew for Soviet machinery (April).
+  - After Sinhala Only, the talks with Ceylon on Kerala's nationals stall, and some nationals come home (July).
+  - Kerala applies to the Asian Football Confederation and is to be admitted at its next congress (June).
+- **Sport and culture.**
+  - FACT SC win the league, and Cochin win the inter-division title.
+  - A first Olympic team (athletics, hockey and swimming) goes to Melbourne.
+  - Five Malayalam films are released.
+
+### Decisions for you
+1. **Approve the batch as drafted**, with the draws of the year:
+   - the death of N. Raghavan Panicker (◆);
+   - the Soviet barter (35%);
+   - the High Range committee: open to all, with small fixes (55%);
+   - the AFC: to be admitted (55%);
+   - Ceylon: the talks stall (35%);
+   - the contract affair: nothing comes out (80%);
+   - the Mangalore protest.
+   *Recommended: approve.*
+2. **Universal ration cards** (December; the ministry's choice, a major fork):
+   - (a) **accept**, with the card's terms (who qualifies, the ration and the cost) set in the 1957 proposal;
+   - (b) reverse it.
+   *Recommended: (a).* A fuller ration system fits the ration margin and the equalisation account (Rs 532 lakh).
+3. **Melbourne results** (none were drawn):
+   - (a) **a small discrete draw at approval** for the team's events, written into the November and December pages;
+   - (b) record participation only.
+   *Recommended: (a).*
+4. **The seat count after a death:**
+   - (a) **accept 81 of 159 on the pages**, and fix the engine so that a vacant seat leaves its party's count (a method task before 1957);
+   - (b) keep the run's 82 of 160.
+   *Recommended: (a).*
+5. **The Kerala Socialist Party's members and leader:**
+   - (a) **named at approval by the registry's appointment rule** from the six KSC members who crossed;
+   - (b) left unnamed until 1957.
+   *Recommended: (a).* The by-election and the Left Front need named people.
+6. **The digest tool** drops exposed covert items. *Recommended:* fix it to keep an item once it has been exposed (a small task before
+   1957).
+7. **How the funding was exposed:**
+   - (a) **a newspaper disclosure**, details unstated;
+   - (b) a Government statement in the House;
+   - (c) leave it unstated.
+   *Recommended: (a).* The House was not sitting in September.
+8. **Prices against nominal income** (the annual figures): the consumer index rose 4.7% but the econ price level only 1.6%, while India's
+   prices rose about 14%. This is why the Kerala/India ratio falls to 1.01.
+   - (a) **a review task before the 1957 kickoff**: check the econ price level against the CPI and the export prices; 1956 stays as run;
+   - (b) leave it.
+   *Recommended: (a).*
+9. **Small open details**, left open on the pages: the polling day, the day of Panicker's death, and the TMK's reply to the talks offer.
+   *Recommended:* leave them open; the TMK's reply goes to the 1957 proposal.
+
+**Approve as recommended?** Or answer by number and option (for example "2 (b), 3 (b)").
+
+## The year in brief
+See "The 1956 month batch" above (the year in brief, by domain), written at the close.
 
 ## Months
 - [[January 1956]]: timeline/1956/01.md
