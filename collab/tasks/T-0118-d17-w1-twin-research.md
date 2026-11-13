@@ -135,3 +135,37 @@ was not reached.
   Tamil Nadu, Karnataka or island parts. The board sites (Spices Board, Rubber Board and others) refused connection.
 - Conflict to settle: the baseline file's 64.8% Kerala share of India's pepper (2015) against 33% (2019-20) in a 2024
   journal article.
+
+### Part A (people, income, state finance, food, seats): reviewed by Claude, 2026-11-13: accepted
+- Files: `sim/data/manual/twin_year.csv` (994 rows, 69 series; grades A 857, B 119, C 18) and
+  `research/real-twin-1956-2025.md` (Part A; Parts B and C are in their own files). No empty source or value.
+- Checked against sources:
+  - all 362 rows taken from the repo's data files (`mospi_nas`, `rbi_states`, `rbi_states_2018ed`, `rbi_hbie_2010ed`)
+    equal those files;
+  - 6 rows against the pages, opened in the browser: state income 1960-61 (462 crore) and income per head 1960-61 and
+    2017-18, paddy area 2019-20 (keralaindustry.org); paddy area 1955-56 and 2001-02 (ras.org.in): all as printed;
+  - census populations of Kerala, Kanniyakumari and Lakshadweep, the Lok Sabha seats of 1957 to 1977 and the 13th and
+    14th Finance Commission shares agree with what Claude knows of the official figures (not re-opened).
+  - Not opened: the Central Statistics Office state income PDFs (242 rows), the census workbook, the ECI reports.
+- **District mapping (step 0):** 588 to 601 are Kerala's 14 districts; 629 is Kanniyakumari (whole); 628 is
+  Tirunelveli, of which only Shenkottai taluk is in the territory; 575 is Dakshina Kannada (whole); 569 is Udupi
+  (whole).
+- **Conflict found, for the user (canon):** the taluk grid holds Udupi district's three taluks (Kundapura, Udupi,
+  Karkal; 1,177,361 people in 2011) in the Canara division, while `canon/premise.md` line 52 and butterfly rule E7
+  say the land north of the Mulki river (Udupi, Kundapura) stays with the Company. The approved runs of 1947-56 and
+  the page `timeline/1950/09.md` treat it as inside the Kingdom. Not changed here.
+- For the join script (the W1 build):
+  - area codes beyond the brief's: `D569` to `D629` (one district each), `IN`, `TN`, `KA`. `KK` is Kanniyakumari
+    only (Shenkottai has no history series). There is no `DK` row: build it from `D575`, and `D569` if the Udupi
+    question is settled that way;
+  - 19 keys appear twice (the same series and year from one source under two price bases or editions): pick by the
+    note;
+  - units change inside a few series (Rs lakh, Rs crore) and price bases change mid-series: convert and re-base
+    before chaining;
+  - `rice_requirement_kt` holds a text range ("2000-2300") with a year label "1955..1970".
+- Gaps, to be filled by estimate (A-WD13): Kerala's income year by year for 1957-79; yearly central taxes, grants
+  and loans before 2010; rice output yearly for 1956-2003; Lok Sabha seats for 1971, 1991 and from 2004; district
+  income for the Tamil Nadu and Karnataka parts.
+- Other conflicts kept as two rows each: state income 1960-61 (432 against 462 crore); two official population
+  estimates for the same years; the start of statutory rationing (1 November 1964 against 1 July 1965) between two
+  repo research files.
