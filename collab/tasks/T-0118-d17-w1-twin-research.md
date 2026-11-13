@@ -169,3 +169,33 @@ was not reached.
 - Other conflicts kept as two rows each: state income 1960-61 (432 against 462 crore); two official population
   estimates for the same years; the start of statutory rationing (1 November 1964 against 1 July 1965) between two
   repo research files.
+
+### Part C (people abroad, money from abroad, persons): reviewed by Claude, 2026-11-13: accepted
+- Files: `sim/data/manual/twin_year_partC.csv` (379 rows, 121 series; KL 316, IN 63; grades A 66, B 267, C 46),
+  `sim/data/manual/twin_persons.csv` (51 rows, 29 people) and `research/real-twin-1956-2025-partC.md`. No empty source
+  or value, no duplicate key.
+- Checked against sources:
+  - 6 rows against the pages, opened in the browser: Malayalees in Malaya 1947, 1957 and 1970 (Wikipedia, from the
+    censuses of Malaya); emigrants in the UAE 2018, Saudi Arabia 2013 and Qatar 2018 (the press report of the 2018
+    survey): all as printed;
+  - emigrant totals of the 1998, 2003 and 2018 surveys equal the repo's baseline file;
+  - the survey totals for 2008, 2013 and 2023 and all the RBI state shares of India's remittances (2016-17, 2020-21,
+    2023-24) agree with what Claude knows of the published figures (not re-opened);
+  - the persons list was read in full: the birthplaces and dates of office Claude knows are right. Not opened: the
+    Kerala Migration Survey report (198 rows) and the Zachariah and Rajan tables (93 rows).
+- **The persons list is a start, not a full list.** No category is complete: Ministers of State, Foreign
+  Secretaries, Supreme Court judges, the Comptroller and Auditor General, United Nations posts and heads of the atomic
+  programme were not reached; several rows have no dates. It grows as the yearly research meets these people.
+  Two of the 29 were born in the Udupi area (Oscar Fernandes at Udupi; K. S. Hegde at Kawdoor), so they depend on the
+  border question in the Part A review.
+- For the join script (the W1 build):
+  - `IN` rows are India's totals, not twin rows;
+  - several series are the same quantity from different sources (names ending `_gulffile`, `_press`, `_govkerala_guess`,
+    `_early_est`): the survey series is the main one, the others fill years it lacks;
+  - the Gulf research file's remittance shares and 2018 destination shares disagree with the survey report and cite
+    no table: use the survey's;
+  - Kerala's share of India's remittances: the RBI's surveys (10.2% in 2020-21) against the share implied by the
+    Kerala survey's own table (about 21.5%): the RBI's are the official ones.
+- Gaps, to be filled by estimate (A-WD13): emigrants by country before 1998 and for 2018 and 2023; yearly remittances
+  1972 to 1999; Kerala-born people in other Indian states at each census; Malayalis in Ceylon, Burma and Singapore;
+  Kerala's share of India's export earnings by year.
