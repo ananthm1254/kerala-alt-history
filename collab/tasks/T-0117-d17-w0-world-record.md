@@ -1,4 +1,4 @@
-status: open
+status: claimed
 runner: one Sonnet worker (subagent, worktree `C:\Users\anant\kerala-oc\T-0117`, branch `sn/T-0117` from local main); Haiku `scout` for mechanical loaders
 created: 2026-11-13 by Claude
 
