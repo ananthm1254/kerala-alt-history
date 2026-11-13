@@ -399,7 +399,7 @@ class Households(BaseEngine):
             hh2 = 0.0 if c_econ is None else hh2
         # deposits memo: saving = income - consumption; the draw is inside consumption
         sav = (income - cons).reshape(P.shape)
-        hh_invest = float(sum(float(p.get("amount_lakh", 0.0)) for p in posts if p.get("frm") == "hh" and str(p.get("kind", "")).startswith("investment:") and "instrument" not in p))
+        hh_invest = float(sum(float(p.get("amount_lakh", 0.0)) for p in posts if p.get("frm") == "hh" and ((str(p.get("kind", "")).startswith("investment:") and "instrument" not in p) or p.get("kind") == "share_issue")))
         if hh_invest > 0.0:                                            # T-0113 (D16 phase 5, live): housing and reinvested surplus are paid from the cells' saving (pro rata to positive saving, else to income)
             wgt = np.maximum(sav, 0.0)
             if wgt.sum() <= 0.0:

@@ -17,7 +17,7 @@ from .. import drivers
 from .. import fx
 from ..contract import BaseEngine, Result, Tick, labels, parse_label
 from ..events import make_event
-from .. import amendments
+from .. import amendments, phase567
 from ..kits import banking as bk
 from ...monthly import economy_m as eco
 from .agriculture import prev_label
@@ -31,7 +31,7 @@ MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 class Money(BaseEngine):
     key = "money"
     cadence = frozenset({"M"})
-    reads = ("~rbk_policy.policy", "agriculture.food", "drivers.month", "effects.facts", "~ledger.balances", "~econ_m.sector_month", "~labour.month")
+    reads = ("~rbk_policy.policy", "agriculture.food", "drivers.month", "effects.facts", "~ledger.balances", "~econ_m.sector_month", "~labour.month", "~investment.month")
     writes = ("money.month", "money.credit")
     posts = ("currency", "repay", "bank_credit", "bank_repay", "bank_failure_loss", "interest:bank_loans", "interest:bank_deposits")
     handles = ("bank_failed", "bank_run")                  # T-0056: v2 only; the legacy path ignores them
@@ -180,6 +180,12 @@ class Money(BaseEngine):
         L = getattr(led, "ledger", None)
         return 0.0 if L is None else float(L.balance(inst, instrument, sub=sub))
 
+    def _get_lag(self, world, path: str):
+        try:
+            return world.get(path, self.key)
+        except KeyError:
+            return None
+
     def _bank_rate(self, label: str, cfg: dict) -> float:
         rate = float(self.ms.bank_rate)
         for row in cfg.get("bank_rate", []):
@@ -310,7 +316,22 @@ class Money(BaseEngine):
             posts.append({"kind": "bank_failure_loss", "frm": "bank", "to": "hh", "amount_lakh": loss_total, "instrument": "deposits", "direction": "decrease"})
             posts.append({"kind": "bank_failure_loss", "frm": "hh", "to": "bank", "amount_lakh": loss_total, "capital": True})
         lfd = cfg.get("loans_follow_deposits") or {}
-        if tick.year >= int(lfd.get("from", 9999)):               # A-BK-9c (T-0105 8c): loans follow LAST month's deposits toward the opening loan-deposit ratio
+        fill = None
+        if phase567.live("phase5", tick.year):                    # D16 4.2 (A-BK-12): banks answer demand; replaces A-BK-9c from this month
+            fin = phase567.block("phase5")["finance"]
+            sm = (self._get_lag(world, "~econ_m.sector_month") or {}).get("sectors") or {}
+            out_ann = 12.0 * sum(float(s.get("value_lakh", 0.0)) for k, s in sm.items() if k != "public_admin_edu_health")
+            im = self._get_lag(world, "~investment.month") or {}
+            v["term"] = bk.next_term_stock(float(v.get("term", 0.0)), float((im.get("finance") or {}).get("bank_credit", 0.0)), fin)
+            demand = bk.loan_demand(fin, out_ann, v["term"], lend)
+            paper = self._ledger_bal(world, "bank", "gov_debt_dom")
+            dep_led = max(0.0, self._ledger_bal(world, "hh", "deposits") + self._ledger_bal(world, "firm", "deposits") - loss_total)      # the ledger's deposit stock: what the banks can lend against (the engine's D is a base of its own, 4,500 against 8,200)
+            supply = bk.loan_supply(fin, bcfg, dep_led, book.panic, bk.share(book, bcfg), bk.capital_ratio(book, L * bk.share(book, bcfg)), rate, paper)
+            tgt = min(demand, supply)
+            L1 = L + float(fin["speed"]) * (tgt - L)
+            fill = 1.0 if demand <= 0.0 else min(1.0, L1 / demand)
+            v["p5"] = {"demand": demand, "supply": supply, "paper": paper, "dep_ledger": dep_led, "term": v["term"], "out_ann": out_ann}
+        elif tick.year >= int(lfd.get("from", 9999)):               # A-BK-9c (T-0105 8c): loans follow LAST month's deposits toward the opening loan-deposit ratio
             if v.get("cd_ref") is None:
                 v["cd_ref"] = float(L) / max(float(v["dep"]), 1e-9)               # the engine's own ratio at the turn of 1955-56
             tgt = float(v["cd_ref"]) * float(v["dep"]) * max(0.0, 1.0 - float(bcfg["panic_k"]["value"]) * book.panic)
@@ -327,6 +348,8 @@ class Money(BaseEngine):
             posts.append({"kind": "interest:bank_deposits", "frm": "bank", "to": "hh", "amount_lakh": D_eff * dep_rate / 12.0})
         bk.step_capital(book, bcfg, L * bk.share(book, bcfg), lend)      # the depositors' loss is not charged to the survivors' capital
         ci = bk.credit_index(L1, D_eff, bcfg)
+        if fill is not None:
+            ci = fill                                              # live: the credit index is the fill ratio, loans over what the firms ask (1 = not rationed)
 
         # notes: the price level (A-BK-7), and cash out in a run until it comes back the next month
         prev_notes = float(self.ms.notes_kerala_crore)
@@ -355,7 +378,8 @@ class Money(BaseEngine):
         gf = self._india_growth_factor(label, cfg)
         world.put("money.credit", {"label": label, "user_cost_lag3": ucc_lag3, "lending_rate": lend, "credit_index": ci,
                                    "india_growth_factor": gf, "bank_loans_lakh": L1, "bank_deposits_lakh": D_eff,
-                                   "small_open": book.n_small_open, "panic": book.panic, "failed_total": book.failed_total}, self.key)
+                                   "small_open": book.n_small_open, "panic": book.panic, "failed_total": book.failed_total,
+                                   **({"credit_fill": fill, **{"p5_" + k: x for k, x in v["p5"].items()}} if fill is not None else {})}, self.key)
         reserves = self._ledger_bal(world, "rbk", "reserves")
         mo = {"wpi_india": now_wpi, "cpi_kerala": cpi, "bank_rate": rate, "peg_inr_per_krs": 1.0, "rbk_notes_crore": notes,
               "rbk_reserves_crore": reserves / 100.0, "cpi_quintile": quint}

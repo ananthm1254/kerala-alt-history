@@ -49,3 +49,27 @@ phase5:
   # ---- 4.2 finance (step 2)
   finance:
     retained_share_of_value: 0.03     # read from households.yaml at run time (kept here for the record; A-IN-7)
+    # A-IN-9 (weak, no source for Kerala; judgement): how each investor's spending is financed, shares summing to 1. own_funds = retained profit (firms) or household saving;
+    # bank_credit = bank loans (these make the loan demand below); development_finance = the Development Fund's and plantation / industrial finance credit; share_issue = shares
+    # sold to households on the Cochin exchange (posted, hh -> firm); external_loan = the treasury's foreign loans (a label, the budget already posts them); budget = the treasury.
+    sources:
+      treasury:          {budget: 0.88, external_loan: 0.12}
+      development_fund:  {development_finance: 1.0}
+      state_enterprises: {budget: 1.0}
+      large_firms:       {own_funds: 0.55, bank_credit: 0.20, development_finance: 0.10, share_issue: 0.15}
+      light_mfg:         {own_funds: 0.35, bank_credit: 0.30, development_finance: 0.30, share_issue: 0.05}
+      planting:          {own_funds: 0.60, bank_credit: 0.20, development_finance: 0.20}
+      small_enterprise:  {own_funds: 0.80, bank_credit: 0.15, development_finance: 0.05}
+      housing:           {own_funds: 1.00}      # paid from household money (saving, remittances): what stops money piling up (N3, N5)
+    # A-BK-12 (weak): loan demand = working capital + the term loans the register's bank-financed rows build up. Working capital: a share of the borrowing sectors' annual output
+    # (all sectors but public administration), set once so that the first live month's demand is near the loans then outstanding (about 3.4% of the Rs 50,000 lakh annual output of the borrowing sectors
+    # against loans of Rs 1,900 lakh); it falls with the lending rate by rate_elasticity about rate_ref_lending (the 1956 lending rate, 5.5%).
+    working_capital_ratio: 0.034
+    rate_ref_lending: 0.055
+    rate_elasticity: -0.5
+    term_months: 60                   # A-BK-12b (weak): term loans repaid evenly over five years
+    # A-BK-12c (weak): supply = deposits x ceiling (loans plus treasury paper, of the ledger deposit stock; 0.70; in 1956 loans + paper were 52% of deposits, real scheduled banks 1950s: advances 54% + investments about 35%) less panic, small-bank capital shortfall and the RBK's rate (rate_k per unit of rate over rate_ref_bank = the 3% bank rate), less the treasury paper held.
+    ceiling: 0.70
+    rate_k: 5.0
+    rate_ref_bank: 0.03
+    speed: 0.25                       # A-BK-12d: share of the gap between loans and min(demand, supply) closed a month (the same as A-BK-1b)

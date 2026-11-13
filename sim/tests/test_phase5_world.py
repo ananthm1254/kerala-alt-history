@@ -17,12 +17,14 @@ pytestmark = [pytest.mark.skipif(not HAVE, reason="needs the approved 1955 World
 _cache: dict = {}
 
 
-def run_arm(tag: str, patch: dict, last: str = "1957-12") -> dict:
+def run_arm(tag: str, patch: dict, last: str = "1957-12", hook=None, overrides: dict | None = None) -> dict:
     if tag in _cache:
         return _cache[tag]
     orig_read = Path.read_text
     yamlcache.clear()
     I._install_override("phase567.yaml", {"phase5": patch})
+    for fname, ov in (overrides or {}).items():
+        I._install_override(fname, ov)
     try:
         st = S.load_file(STEER)
         st["start_from"] = str(paths.RUNS / W1955)
@@ -31,8 +33,12 @@ def run_arm(tag: str, patch: dict, last: str = "1957-12") -> dict:
         orig_step = R.step_month
 
         def step(world, tick, *a, **k):
+            if hook is not None:
+                hook(world, tick)
             rec = orig_step(world, tick, *a, **k)
             out["ind"][tick.label] = dict(rec["indicators"])
+            out.setdefault("credit", {})[tick.label] = dict(world.state.get("money", {}).get("credit") or {})
+            out.setdefault("inv", {})[tick.label] = dict(world.state.get("investment", {}).get("month") or {})
             out["legs"][tick.label] = dict((world.state.get("ledger") or {}).get("month", {}).get("missing_legs") or {})
             return rec
 

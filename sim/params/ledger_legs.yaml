@@ -128,6 +128,9 @@ rules:
      legs: [{instrument: deposits, frm: bank, to: firm, direction: increase}]}
   - {kind: "bank_repay", type: legs, why: "loans down, the deposit the repayment uses",
      legs: [{instrument: deposits, frm: bank, to: firm, direction: decrease}]}
+  # T-0113 (D16 4.2): a share issue is bought by households: they hold the shares (equity up on both sides), and their deposits move to the firms
+  - {kind: "share_issue", instrument: equity, type: legs, why: "T-0113: shares issued by firms, bought by households; the deposits move from hh to firm",
+     legs: [{instrument: deposits, frm: hh, to: firm, direction: transfer}]}
   - {kind: "bank_failure_loss", type: own, why: "the post carries its own deposit leg and a capital transfer"}
   # T-0075a item 7: the sales receipts of the firms (households buy the firms' goods with the wages the firms paid): the other side of the MISSING-FLOW
   - {kind: "sales:firms_agent", type: pay, cash: true, why: "T-0075a item 7: households pay firms for goods, from the wages the firms paid"}
