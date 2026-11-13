@@ -1,0 +1,14 @@
+# D17 W6/W7: labour substitution, the country response and the tiers (design D17 4.4 c and d, 4.6). Every number here has an id in sim/ENGINES.md.
+labour:
+  other_origin_fill: 0.5          # A-WD6 (weak; range 0.2 to 0.8): the share of a gap in a destination that other origins fill
+response:
+  rho: 0.40                       # A-WD11 (range 0.3 to 0.5): persistence of a country's growth deviation; WDI growth of Ceylon on its own lag 0.40, Pakistan 0.42 (1962-2023, 1971-2023)
+  beta: 0.25                      # A-WD11 (weak, range 0 to 0.5): spillover from the trade-weighted growth deviation of partners; no sourced value (the WDI regression on India's growth gives -0.13 for Ceylon and -0.29 for Pakistan, not significant)
+  gamma: 0.50                     # A-WD11 (weak, range 0.2 to 1.0): growth deviation per unit of terms-of-trade change as a share of income
+tiers:
+  gbr_tier1_until: 1970           # A-WD-W1: Britain is tier 1 to about 1970, tier 2 after
+  n_large: 20                     # A-WD-W1: the largest incomes in the 1956 matrix outside tier 1 are tier 2
+  extra_tier2: [IDN, BRA, MYS, GTM, TZA, VNM, PHL, KEN, THA, USA, USSR, DEU, JPN, FRA, ITA]   # producers of Kerala's goods (pepper, cardamom, cashew, copra, tea) and its main partners; duplicates of the largest are harmless
+promotion:
+  threshold: 0.005                # A-WD7 (choice): a delta above 0.5% of income (growth or level, solver or response) for two years running
+  years: 2

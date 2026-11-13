@@ -56,7 +56,7 @@ def run_year(split_base: TP.Base, a_kl: float, cfg: dict) -> dict:
     part = sorted(((float(X1[kl, j] - X0[kl, j]), names[j]) for j in idx), key=lambda x: -abs(x[0]))[:8]
     return {"A_KL": a_kl, "w_hat_KL": float(sol.w_hat[kl]), "w_hat_INrest": float(sol.w_hat[rest]), "real_KL": float(sol.real_hat[kl]), "real_INrest": float(sol.real_hat[rest]), "kerala_exports_change": float(exp1 / exp0 - 1.0),
             "kerala_imports_change": float(imp1 / imp0 - 1.0), "kerala_exports_usd_base": float(exp0), "kerala_partner_deltas_usd": {k: v for v, k in part},
-            "top_income_changes": {nm: d for _, nm, d in top}, "iterations": sol.iterations, "residual": sol.residual, "adding_up": chk,
+            "top_income_changes": {nm: d for _, nm, d in top}, "income_change": {names[i]: float(sol.w_hat[i] - 1.0) for i in range(n)}, "iterations": sol.iterations, "residual": sol.residual, "adding_up": chk,
             "theta": float(cfg["theta"]), "border_cost": float(cfg["border_cost"])}
 
 
