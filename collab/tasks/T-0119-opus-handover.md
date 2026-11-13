@@ -130,16 +130,16 @@ Prior work: `research/world-sim-prior-art.md` (from search summaries only: read 
 ## 4. Progress (the Opus session keeps this current)
 | # | Task | State | Commit | Notes |
 |---|---|---|---|---|
-| 1 | T-0114, T-0115 | built on op/T-0114 (T-0114 174a70d, T-0115 the next commit); full suite running; merge pending | | dead seat leaves the count and a minister vacates the Speaker's chair, from 1957-01; digest keeps exposures |
-| 2 | T-0113 | in progress: one Sonnet builder in worktree T-0113 (op/T-0113), steps 0-3 first | | coordinator runs the sim-validator after step 3 |
-| 3 | T-0116 | built on op/T-0116 (not yet committed at this update): India deflator chained to the RBI WPI from 1957; two-seed five-year check running | | choices file item 9 |
+| 1 | T-0114, T-0115 | done, merged 6e3ffe8 | 6e3ffe8 | full suite: baseline failure only |
+| 2 | T-0113 | in progress: steps 0-1 done (da287eb, 16edb3c); second Sonnet builder on steps 2-3, five-year check, U1 | | validator after |
+| 3 | T-0116 | done: built OFF, proposal (choices 9) | merged | collab/reports/T-0116.md |
 | 4 | T-0120 | done (c46b5ad), merged into main (a3ca250) | | baseline.md line 110 left for the user (rule 10) |
-| 5 | D17 housekeeping | built on op/D17-house (f0f2ef4); full suite pending, then merge | | data in C:/Users/anant/kerala-data/world-record |
-| 6 | D17 W1 build | not started | | |
-| 7 | D17 W2 | not started | | |
-| 8 | D17 W3 | not started | | |
-| 9 | D17 W4 (D18, accounting) | not started | | |
-| 10 | D17 W5 | not started | | |
+| 5 | D17 housekeeping | done, merged 8639006 | 8639006 | full suite: baseline failure only |
+| 6 | D17 W1 build | done, merged 95ab68d (review fix A-WD-F6) | 95ab68d | V1, V2 pass; V3 report collab/reports/D17-W1.md |
+| 7 | D17 W2 | in progress: Sonnet worker, worktree D17-W2 (then W3) | | |
+| 8 | D17 W3 | queued after W2 on the same worker | | |
+| 9 | D17 W4 (D18, accounting) | done: D18 proposed (ac9e54c); part A merged f05abce; part B design only | f05abce | choices 16, 17 |
+| 10 | D17 W5 | in progress: Sonnet worker, worktree D17-W5 | | |
 | 11 | D17 W6, W7 | not started | | |
 
 ## 5. What to hand back
