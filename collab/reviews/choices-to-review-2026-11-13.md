@@ -88,3 +88,32 @@ alternative, where it is set, how to undo it.
     D18 part B, and W6 would). The 1957 replay had no false forks.
 20. **Canon proposal, not applied:** the Cochin Shipyard (India, 1972) lies in the Kingdom's own territory, so it
     cannot happen as recorded in India; left blank as a territorial case for the Kerala side (year research).
+
+## T-0113, D16 phase 5 (merged 90c0579; `collab/reports/T-0113.md`, sections "Choices for the user" and "Coordinator review")
+21. **Phase 5 is LIVE from 1957-01** (your U1 rule, all three conditions met after two fixes the validator found).
+    This moves 1957 numbers: the 1957 dip is +1.2% growth instead of -0.1%; money/GDP levels off near 22%; reserves
+    end 1960 about Rs 885 lakh lower (saving now buys imported machinery and goods). Undo: `sim/params/phase567.yaml`
+    `phase5.live_from: 9999` (every number then equals the old path). Series that change on the first live page:
+    investment rate, household saving, money, bank credit (D16 U5: a "new series" note).
+22. **Household saving falls to 0-0.4% of GDP** because the two residual register rows (small enterprise and
+    housing, calibrated so the 1957 total equals the plan's investment) are 82% of investment, against 52-64% for
+    India's household sector, and public investment is about 4% (guide 25-40%). A weakness the validator flagged;
+    alternative: recalibrate with a larger public row (the treasury's capital heads look too small, `fs.capital`
+    about Rs 2.2 crore a year). Set: `phase567.yaml` `goods`, `residual_scale` (`tools/calibrate_investment.py`).
+23. Bank ceiling 0.90 of deposits for loans plus treasury paper (0.70 rationed credit to 59% of demand by 1960);
+    credit would bind around 1962 as treasury paper grows. Set: `phase567.yaml` finance block (A-BK-12*).
+24. Known weaknesses left: households also pay the bank-financed 15% of the small-enterprise row (about Rs 180 lakh
+    a year of household money); `machinery_scale` 1.2642 counts about Rs 260 lakh a year more imported machinery than
+    the register buys; A-IN-13 smooths investment into phase 3 over 12 months.
+25. **Not built:** D16 phases 6A (balance sheets, land and rent), 6B (prices by good, tax incidence; also the place
+    for item 9's consumer-price link) and 7 B-F. They stay a next task.
+
+## D17 W2 and W3 (merged 9004844; `collab/reports/D17-W2.md`, `D17-W3.md`)
+26. **Commodity models built for six goods** over or near the 5% line: cashew kernels, coir, pepper, cardamom,
+    copra, tea (tea and copra despite their caveats). Elasticities: tea from FAO (A), pepper and cardamom B, cashew,
+    coir and copra weak (no world source found). V4 (real supply shocks): 4 of 12 land in the band, tea and cardamom
+    fail; no elasticity was tuned to pass.
+27. Both sides' shipments indexed to 1957 (plan units and tonnes differ), so the first price delta is 1958.
+28. W3: θ = 4; trade deficits held fixed; a **2% Kerala-India border cost** (weak; canon has free trade); the 1956
+    matrix is the base for every later year; Kerala's partner mix taken to be India's. 48 of 108 countries in the base
+    have imputed incomes.
