@@ -33,7 +33,7 @@ The Catholics of Canara had lived under Portuguese Padroado jurisdiction from Go
 ## The deportation
 Orders were carried out across Canara on the same day.[^wp]
 
-In this history, the demography model holds about 13,600 Christians in Canara south of the [[Mulki River]] at the start of 1784. It deports 84% of them, about 11,400, of whom about 7,600 survive the march.[^demog] The model's count is known to be too low: its baseline was back-projected from censuses taken after the deportation. It is to be recalibrated when Canara joins Kerala in 1799.
+In this history, the demography model holds about 13,600 Christians at the start of 1784 in the part of Canara it covers, the taluks south of the [[Mulki River]] (A-CAL-1). It deports 84% of them, about 11,400, of whom about 7,600 survive the march.[^demog] The model's count is known to be too low: its baseline was back-projected from censuses taken after the deportation. It is to be recalibrated when Canara joins Kerala in 1799.
 
 ## Escapees
 About 1,500 people escaped by sea.[^mig] Half went to the British factory at [[Tellicherry]]. The rest went on to the ports of the Cochin division and [[Travancore]], where [[Dharma Raja]]'s policy of tolerance allowed them to settle.

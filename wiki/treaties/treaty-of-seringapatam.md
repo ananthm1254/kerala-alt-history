@@ -45,7 +45,7 @@ Tipu's attacks on the [[Travancore Lines]] in December 1789 and April 1790 had b
 ## Aftermath
 Travancore settled Malabar under the [[Malabar Settlement of 1792]], making the rajas of its old houses hereditary karyakkar. Malabar's revenue for the rest of 1792 was Rs 7.1 lakh, and the kingdom's total revenue rose from Rs 37.8 lakh in 1791 to Rs 49.5 lakh in 1793.[^econ] About 71% of the refugees of 1788–90 returned to Malabar in 1792–93, with about 13,500 of those who had fled in 1773–74.[^mig]
 
-The question of Wayanad remained open. In 1798 the Governor-General, Lord Mornington, ruled that the treaty had not ceded it, and it passed to Kerala only in 1803. The [[Fourth Anglo-Mysore War]] of 1799 brought the kingdom [[Canara division|Canara]] as far as the Mulki river.
+The question of Wayanad remained open. In 1798 the Governor-General, Lord Mornington, ruled that the treaty had not ceded it, and it passed to Kerala only in 1803. The [[Fourth Anglo-Mysore War]] of 1799 brought the kingdom the whole of South [[Canara division|Canara]], from Kasaragod to Kundapura.
 
 ## See also
 - [[Third Anglo-Mysore War]]

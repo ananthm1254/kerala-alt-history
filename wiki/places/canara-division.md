@@ -16,7 +16,7 @@ aliases: [Canara, South Canara division]
 
 | | |
 |---|---|
-| Extent | From [[Kasaragod]] to the [[Mulki River]] |
+| Extent | From [[Kasaragod]] to Kundapura (the whole of South Canara) |
 | Chief town | [[Mangalore]] |
 | Includes | [[Amindivi Islands]] |
 | Part of the kingdom since | 1799 |
@@ -28,7 +28,7 @@ aliases: [Canara, South Canara division]
 
 </div>
 
-The **Canara division** is the northernmost division of the Kingdom of [[Travancore]] and Kerala, covering South Canara from [[Kasaragod]] to the [[Mulki River]], with the port of [[Mangalore]] and the [[Amindivi Islands]]. It passed to the kingdom on the fall of [[Tipu Sultan]] in 1799. Unlike [[Malabar]], it was settled directly on ryotwari lines, since none of its old ruling houses had survived Mysore rule.
+The **Canara division** is the northernmost division of the Kingdom of [[Travancore]] and Kerala, covering the whole of South Canara from [[Kasaragod]] north to Kundapura, with the port of [[Mangalore]], Udupi and Karkal across the [[Mulki River]], and the [[Amindivi Islands]]. It passed to the kingdom on the fall of [[Tipu Sultan]] in 1799. Unlike [[Malabar]], it was settled directly on ryotwari lines, since none of its old ruling houses had survived Mysore rule.
 
 ## History
 
@@ -36,7 +36,7 @@ The **Canara division** is the northernmost division of the Kingdom of [[Travanc
 Canara was ruled by the Keladi (Bednore) Nayakas until [[Hyder Ali]] took it in 1763. In the [[Second Anglo-Mysore War]] the British took Bednore in February 1783, but Tipu recovered it in April and besieged Mangalore, which surrendered on 30 January 1784. From 24 February 1784 Tipu deported Canara's Christians to Seringapatam (see [[Captivity of the Canara Christians]]). In the population model, 11,400 of 13,600 modelled Christians were deported, and about 1,500 escaped by sea to Tellicherry and the ports of Kerala.[^mig]
 
 ### Cession and settlement
-After Seringapatam fell on 4 May 1799, Canara from Kasaragod to the Mulki river, with Mangalore and the Amindivi islands, passed to Travancore. A Travancore contingent of about 7,000 men had served with the Company in the war.[^mw4] With no surviving rajas to employ as karyakkar, the kingdom settled Canara directly on ryotwari lines under a Kerala survey. Its administrative capacity was put at 0.45 at the start.[^tl99]
+After Seringapatam fell on 4 May 1799, South Canara from Kasaragod to Kundapura, with Mangalore, Udupi, Karkal and the Amindivi islands, passed to Travancore. North Canara stayed with the Company. A Travancore contingent of about 7,000 men had served with the Company in the war.[^mw4] With no surviving rajas to employ as karyakkar, the kingdom settled Canara directly on ryotwari lines under a Kerala survey. Its administrative capacity was put at 0.45 at the start.[^tl99]
 
 The Catholic captives returned from Seringapatam in 1799, and their lands and churches were restored. In the model about 7,600 came back to the division.[^tl99] In 1800 Canara became one of the kingdom's four divisions, and it yielded its first revenue, Rs 2.4 lakh.[^econ]
 
@@ -67,7 +67,7 @@ The division belongs to this history. The koota assemblies of 1830–1832 and th
 ## References
 {{references}}
 
-[^demog]: Simulation runs `demog-1778-1787-s1778`, `demog-1788-1797-s1788`, `demog-1798-1807-s1798`, `demog-1808-1817-s1808`, `demog-1818-1827-s1818`, `demog-1828-1837-s1828` (population on 1 January; Canara south of the Mulki).
+[^demog]: Simulation runs `demog-1778-1787-s1778`, `demog-1788-1797-s1788`, `demog-1798-1807-s1798`, `demog-1808-1817-s1808`, `demog-1818-1827-s1818`, `demog-1828-1837-s1828` (population on 1 January). The population model of 1757–1947 covers only the taluks south of the Mulki, about two-thirds of the district's people, so these figures understate the whole division (A-CAL-1).
 [^econ]: Simulation runs `econ-1798-1807-s1798`, `econ-1818-1827-s1818`, `econ-1828-1837-s1828`.
 [^econ18]: Simulation run `econ-1818-1827-s1818`.
 [^soc18]: Simulation run `soc-1818-1827-s1818`.

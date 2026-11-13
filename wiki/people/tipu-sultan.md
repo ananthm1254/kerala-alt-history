@@ -51,7 +51,7 @@ The Company treated the December attack as a breach of the Treaty of Mangalore. 
 In the [[Fourth Anglo-Mysore War]] Seringapatam fell on 4 May 1799, and Tipu was killed.[^res] A Travancore contingent of about 4,100 drilled and 2,900 irregular troops served with the Company, losing 289 dead or invalided.[^mw4]
 
 ## Aftermath
-After his death, Canara from Kasaragod to the Mulki river, with Mangalore and the Amindivi islands, passed to Travancore (see [[Canara division]]). Wayanad went to the restored Wodeyar Raja of Mysore, and from him to Kerala in 1803. The Christians he had deported returned from Seringapatam, and their lands and churches were restored.
+After his death, South Canara from Kasaragod to Kundapura, with Mangalore, Udupi, Karkal and the Amindivi islands, passed to Travancore (see [[Canara division]]). Wayanad went to the restored Wodeyar Raja of Mysore, and from him to Kerala in 1803. The Christians he had deported returned from Seringapatam, and their lands and churches were restored.
 
 ## See also
 - [[Hyder Ali]]
@@ -62,7 +62,7 @@ After his death, Canara from Kasaragod to the Mulki river, with Mangalore and th
 - [[Captivity of the Canara Christians]]
 
 ## Notes
-His life follows our history to April 1790. The failure of his second assault on the Lines in April 1790 belongs to this history; in our history he broke the Lines and devastated the country up to the Periyar, taking and destroying Cranganore fort on 7 May.[^wpn] The award of Malabar (1792) and of Canara to the Mulki river (1799) to Travancore belong to this history. His fall into the ditch at Nedumkotta and his resulting lameness are not confirmed.
+His life follows our history to April 1790. The failure of his second assault on the Lines in April 1790 belongs to this history; in our history he broke the Lines and devastated the country up to the Periyar, taking and destroying Cranganore fort on 7 May.[^wpn] The award of Malabar (1792) and of the whole of South Canara (1799) to Travancore belong to this history. His fall into the ditch at Nedumkotta and his resulting lameness are not confirmed.
 
 ## References
 {{references}}

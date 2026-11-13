@@ -11,7 +11,7 @@ stub: true
 
 # Fourth Anglo-Mysore War
 
-**Fourth Anglo-Mysore War**: War of 1798–1799 in which Tipu fell; South Canara to the Mulki river goes to Kerala here.
+**Fourth Anglo-Mysore War**: War of 1798–1799 in which Tipu fell; the whole of South Canara, Kasaragod to Kundapura, goes to Kerala here.
 
 | | |
 |---|---|

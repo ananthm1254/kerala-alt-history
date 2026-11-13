@@ -386,7 +386,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 
 ## State at 1 January 1808 (approved 2026-10-17, autonomous run)
 - **Head of state:** Balarama Varma (r. from Feb 1798, b. 1782), weak and ruled by palace factions. **Dalawa: Velu Thampi** (from 1802): harsh centraliser, enemy of corrupt officials, now also the face of the Company's subsidy. Resident: Colin Macaulay.
-- **Territory:** four divisions, Travancore, Cochin, **Malabar (1792)** and **Canara to the Mulki (1799)**, plus the Arakkal islands (vassal 1794), Amindivi (1799) and Wayanad (1803). Enclaves: Fort Cochin, Anjengo, Tangasseri (British); Mahé (British-held 1793–1817). Tellicherry is Kerala's (1792). The Company's cantonment is at Cannanore. Style: "of Travancore and Kerala" (1800).
+- **Territory:** four divisions, Travancore, Cochin, **Malabar (1792)** and **Canara, the whole of South Canara to Kundapura (1799)**, plus the Arakkal islands (vassal 1794), Amindivi (1799) and Wayanad (1803). Enclaves: Fort Cochin, Anjengo, Tangasseri (British); Mahé (British-held 1793–1817). Tellicherry is Kerala's (1792). The Company's cantonment is at Cannanore. Style: "of Travancore and Kerala" (1800).
 - **War record:** **the Lines held against Tipu in both December 1789 and April 1790** (a 25% draw; in our history they were breached). Travancore fought the Third and Fourth Mysore Wars as a Company ally.
 - **Malabar settlement:** the rajas are hereditary karyakkar collecting under a Kerala survey and keeping a fifth. **Pazhassi Raja is alive and loyal**, karyakkar of Kottayam and Wayanad. Cultivating tenants, Mappilas included, are confirmed in occupancy. Grievance runs among the nobles, jenmis and Cochin chiefs.
 - **Modernisation:** Kesavadas's programme survives his fall (d. 1799): Alappuzha port, Chalai bazaar, canals, the Udayagiri arsenal, a salaried revenue service and the Huzur school for writers (1795). Risings: the 1799 march on the capital (Nampoothiri dismissed) and the 1804 Nair brigade mutiny (crushed: 2,423 rebel casualties).
@@ -403,7 +403,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Army:** about 50,000. No European commander since De Lannoy, and A-P4 is still held as not European-led (user to review). The northern mobilisation of 1780–84 (about 1,800 drilled and 3,700 irregular above the peacetime garrison) has been stood down. A contingent of about 3,800 served with Fullarton in 1783 and lost 161.
 - **Malabar:** under Mysore. In 1782 the exiled Kottayam and Zamorin princes went north with Travancore arms to join the British, and came back south after 1784. Pazhassi Raja holds out in Wayanad. About 19,000 Malabar refugees remain in Travancore and Cochin.
 - **Canara:** Tipu deported its Christians in 1784. In the model, 11,400 of 13,600 modelled Christians were deported and about 7,600 are held at Seringapatam. About 1,500 escaped by sea, half to Tellicherry and the rest to Kerala's ports. The model's count of Canara Christians is too low (D4); recalibrate at the 1799 annexation.
-- **Population (1 Jan 1788):** Travancore 1.215 M, Cochin 0.295 M, Malabar 1.182 M, Canara (south of Mulki) 0.301 M. Groups are in `sim/runs/demog-1778-1787-s1778/jan1788_groups.json`.
+- **Population (1 Jan 1788):** Travancore 1.215 M, Cochin 0.295 M, Malabar 1.182 M, Canara (model area, south of the Mulki; A-CAL-1) 0.301 M. Groups are in `sim/runs/demog-1778-1787-s1778/jan1788_groups.json`.
 - **Revenue 1787:** Rs 32.6 lakh gross (5-year trailing CPI, A-F6). The low was Rs 24.7 lakh in the 1786 drought year, which brought about 1,500 excess deaths.
 - **Dutch:** Van Angelbeek has been governor at Cochin since 1783. The Fourth Anglo-Dutch War (1780–84) cut Dutch Cochin off from Batavia.
 - **Religion:** the Angamaly Padiyola (1 February 1787) followed Kariattil's death in Goa (1786). Paremmakkal governs the Cranganore archdiocese from Angamaly. Mar Dionysius I heads the Malankara Church.
@@ -415,7 +415,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Defence:** Nedumkotta was completed in 1775 (Krishnankotta near Kodungallur, along the Chalakudy river to the Anamalai hills), with a fortified Thrissur outpost to its north that **held against Sardar Khan in 1776**. Mysore holds Chettuva, Paponetty and the Cranganore Raja's lands, outside the line.
 - **Mysore:** tribute paid 1766–69, withheld from 1770; Hyder's 1776 demand for arrears was refused. **Arrears on Mysore's books: Rs 16 lakh (1770–77).** Hyder now faces the Marathas, and the Second Anglo-Mysore War comes in 1780.
 - **Malabar:** under Mysore since 1773–74. Exiles in Travancore: the Raja of Kottayam (at Kallara, near Vaikom), Kishen Raja of the Zamorin's house, and about 19,000 refugees (mostly Hindu). Pazhassi Raja has resisted Mysore in Wayanad since 1774.
-- **Population (1 Jan 1778):** Travancore 1.151 M, Cochin 0.279 M, Malabar 1.118 M, Canara (south of Mulki) 0.297 M. Group-level figures are in `sim/runs/demog-1768-1777-refuse-s1768/jan1778_groups.json`.
+- **Population (1 Jan 1778):** Travancore 1.151 M, Cochin 0.279 M, Malabar 1.118 M, Canara (model area, south of the Mulki; A-CAL-1) 0.297 M. Group-level figures are in `sim/runs/demog-1768-1777-refuse-s1768/jan1778_groups.json`.
 - **Revenue 1777:** Rs 32.2 lakh gross (nominal), Rs 30.9 lakh net of the garrison. Cochin's administrative capacity is 0.84.
 - **Religion:** Mar Dionysius I (reconsecrated 1770) heads the Malankara Church; Mar Kurilose's Thozhiyur line dates from 1772. Paulinus a S. Bartholomaeo has been at Verapoly since 1776.
 - **Pressure points:** Mysore's arrears claim; the exiled Malabar chiefs; the army after De Lannoy; Dutch weakness (Chettuva lost to Mysore).
@@ -426,7 +426,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Zamorin:** beaten in 1757 and 1763, paid Rs 1.5 lakh and made peace 1763–64; the reigning Zamorin died in 1766 as Hyder took Calicut; his successor Kishen Raja fought on and fled to Travancore in 1774.
 - **Hyder Ali:** ruler of Mysore from 1761, took Malabar in 1766, **broke Nedumkotta and overran Cochin's plain in spring 1766** (seeded draw, 34% chance), withdrew with the monsoon. Dharma Raja pays him **Rs 2 lakh a year** (assumed, 1766–67; weak source); whether it continues after the 1769 Treaty of Madras is open.
 - **Defence:** Nedumkotta (begun 1762, Kodungallur–Annamalai alignment) is partly built and breached; the drilled army (De Lannoy) took about 8,400 casualties in 1766. Standing garrison in the north: 2,000 drilled and 3,000 irregular.
-- **Population (1 Jan 1768):** Travancore 1.077 M, Cochin 0.258 M, Malabar 1.071 M, Canara (south of Mulki) 0.280 M.
+- **Population (1 Jan 1768):** Travancore 1.077 M, Cochin 0.258 M, Malabar 1.071 M, Canara (model area, south of the Mulki; A-CAL-1) 0.280 M.
 - **Revenue 1767:** Rs 31.0 lakh gross (nominal), net of tribute Rs 27.7 lakh. Amsterdam pepper 0.84 guilders per pond (rising from 0.43 in 1761).
 - **Foreign:** British hold Mahé until about 1765 (handed to the Kadathanad Raja, then returned to France). Dutch accept Travancore's pepper precedence (1761). Friendly contact with the Company at Anjengo and Tellicherry.
 - **Pressure points:** Mysore (tribute, further raids), exiled Malabar chiefs in Travancore, Cochin's integration (capacity 0.5 in 1764, 0.8 by about 1780).
@@ -451,7 +451,7 @@ monopoly from 1743. Mavelikkara treaty with the Dutch (1753).
 | Travancore | 1.03 M | 0.73–1.23 M | 83.9 / 12.0 / 4.1 |
 | Cochin | 0.25 M | 0.17–0.30 M | 81.7 / 13.6 / 4.8 |
 | Malabar *(not yet Kerala)* | 1.02 M | 0.71–1.23 M | 82.4 / 0.8 / 16.8 |
-| Canara south of Mulki *(not yet Kerala)* | 0.26 M | 0.18–0.32 M | 79.6 / 4.5 / 15.9 |
+| Canara south of Mulki *(not yet Kerala; the model's area, A-CAL-1)* | 0.26 M | 0.18–0.32 M | 79.6 / 4.5 / 15.9 |
 Back-projected from the first reliable censuses with the backtested demography engine. The early
 counts (Travancore 1816: 906,587) imply ~55–65% coverage. The Malabar figure ignores the 1766–92
 war losses, so the true value is probably in the upper band.
