@@ -3,7 +3,8 @@
 The tables are built by ``sim/data/build_world_*.py`` into ``sim/data/world/``: ``country``, ``country_year``,
 ``price_month``, ``trade_year``, ``people_flows``, ``event`` (``votes`` is not built: see ``world/COVERAGE.md``).
 Nothing in a run imports this module yet; it changes no number. Each table is read once and cached. A table that is
-ignored by git (``country_year``, ``trade_year``) raises ``FileNotFoundError`` until its loader has been run.
+ignored by git (``country_year``, ``trade_year``) is read from ``paths.WORLD_DATA / 'world'`` (outside OneDrive; the
+environment variable KSIM_WORLD_DATA overrides it) and raises ``FileNotFoundError`` until its loader has been run.
 
 Country codes: ``country.csv`` gives each state a unique ``code`` (CEPII ids such as ``DEU.1`` West Germany to 1989 and
 ``DEU.2`` Germany from 1990) and an ``iso3`` shared by the successive states of one place. ``resolve(iso3, year)`` maps
@@ -16,13 +17,18 @@ from pathlib import Path
 
 import pandas as pd
 
-WORLD_DIR = Path(__file__).resolve().parents[1] / "data" / "world"
+WORLD_DIR = Path(__file__).resolve().parents[1] / "data" / "world"          # the small tables, in git
+BIG_TABLES = ("country_year", "trade_year")                                    # git-ignored; in WORLD_DATA/world (paths.py)
 OPEN_END = 9999
 
 
 @lru_cache(maxsize=None)
 def _table(name: str) -> pd.DataFrame:
+    from .paths import WORLD_DATA
     p = WORLD_DIR / f"{name}.csv"
+    if name in BIG_TABLES or not p.exists():
+        q = WORLD_DATA / "world" / f"{name}.csv"
+        p = q if q.exists() or name in BIG_TABLES else p
     if not p.exists():
         raise FileNotFoundError(f"{p} is missing; run the loader sim/data/build_world_*.py for this table")
     return pd.read_csv(p, low_memory=False)

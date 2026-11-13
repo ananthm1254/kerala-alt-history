@@ -17,12 +17,16 @@ reports; the share is their ratio.
 from __future__ import annotations
 
 import zipfile
+import os
 from pathlib import Path
 
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-RAW = HERE / "raw" / "world" / "faostat_trade" / "Trade_CropsLivestock_E_All_Data.zip"
+# D17 housekeeping: the raw downloads and the two large tables live outside OneDrive (KSIM_WORLD_DATA; sim/data/SOURCES.md)
+_EXT = Path(r"C:/Users/anant/kerala-data/world-record")
+WDATA = Path(os.environ.get("KSIM_WORLD_DATA") or (_EXT if _EXT.is_dir() else HERE))
+RAW = WDATA / "raw" / "world" / "faostat_trade" / "Trade_CropsLivestock_E_All_Data.zip"
 OUT = HERE / "world" / "export_shares.csv"
 ITEMS = {687: "pepper", 702: "cardamom (with nutmeg and mace)", 217: "cashew in shell", 230: "cashew shelled",
          813: "coir (raw)", 667: "tea", 1900: "natural rubber", 252: "coconut oil", 251: "copra"}
