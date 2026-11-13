@@ -69,9 +69,10 @@ def month_rows(inp: dict, cfg: dict) -> list[dict]:
     rows += _split("planting", float(inp.get("planting_lakh", 0.0)), goods, dflt, asset, seller, sources=src)
     credit = (float(inp.get("credit_rel", 1.0))) ** float(cfg["credit_elasticity"])
     credit *= float(inp.get("lend_rel", 1.0)) ** float(cfg.get("rate_elasticity", 0.0))          # A-IN-4c: the dearer credit is, the less of the surplus is reinvested
-    small = sum(max(float(inp.get("surplus", {}).get(s, 0.0)), 0.0) * float(r) for s, r in cfg["reinvest_share"].items()) * credit
     scale = float(cfg.get("residual_scale", 1.0))                  # A-IN-4/5: the one calibration that fixes the two residual rows' level (tools/calibrate_investment.py)
-    rows += _split("small_enterprise", small * scale, goods, dflt, asset, seller, sources=src)
+    for sec, r in sorted(cfg["reinvest_share"].items()):          # A-IN-14 (validator F1): each surplus sector's reinvestment adds to that sector's own capital
+        amt = max(float(inp.get("surplus", {}).get(sec, 0.0)), 0.0) * float(r) * credit * scale
+        rows += _split("small_enterprise", amt, goods, dflt, asset, seller, asset_override=sec, sources=src)
     h = cfg["housing"]
     dwellings = max(float(inp.get("new_persons", 0.0)), 0.0) / float(h["persons_per_dwelling"])
     new_build = dwellings * float(h["cost_rs"]) / 1.0e5

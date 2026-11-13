@@ -27,7 +27,7 @@ phase5:
     state_enterprises: modern_mfg
     light_mfg: modern_mfg
     planting: plantations
-    housing: construction_utilities
+    housing: finance_realestate      # A-IN-14 (validator F1): dwellings are the real-estate sector's capital; construction is only the seller
   # the selling sector of each goods type (who is paid by the post)
   seller: {construction: construction_utilities, machinery_home: modern_mfg, planting: plantations}
   # A-IN-3 (weak): capital spent per job in a new light-manufacturing unit, Rs (units x jobs_per_unit x this), paid on entry
