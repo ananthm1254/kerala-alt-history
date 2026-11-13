@@ -1,0 +1,59 @@
+# D17 W1: how sim/data/build_twin_year.py cleans the sourced twin rows and fills the gaps (design/D17-world-deviation.md 4.2).
+# Every number here has an id in sim/ENGINES.md (A-WD-*). Change an assumption here, never an output.
+first_year: 1956
+last_year: 2025             # rows labelled later (e.g. 2026 devolution share) are kept out of the yearly table and listed in the report
+extrap_years: 5             # A-WD-F3: a trend is carried at most this many years past the first or last benchmark, then held flat (weak)
+twin_areas: [KL, KK, LD, D569, D575, D628, D629, D588, D589, D590, D591, D592, D593, D594, D595, D596, D597, D598, D599, D600, D601]
+rel_income_non_kl: 1.0      # A-WD-T1: income and remittances per head of the parts outside Kerala state, relative to Kerala's (weak, unsourced)
+shenkottai_pop_2011: 141416 # A-WD-T2: sourced (census 2011, research/real-twin-1956-2025.md); earlier censuses use the 2011 share of Tirunelveli
+
+# Two printing errors on the source pages (T-0118 review): left out.
+drop:
+  - {series: pepper_area_kl, year: "1970-71", value: "12"}
+  - {series: rubber_output_kl, year: "2012-13", value: "800"}
+# Not a yearly number: a text range or a total over a five-year period.
+drop_series: [rice_requirement_kt, finance_commission_9_grant_cr, revenue_deficit_grants_cr, remittances_share_of_india_kms_text]
+# Two sources disagree and the tie rule (grade, then latest edition) picks the wrong one: take the row whose source contains the text.
+prefer:
+  - {series: tea_india_output_t, year: "1996", contains: "es98-99"}      # FAOSTAT's 3,287,000 t is not India's 1996 tea crop (about 780,000 t in the Economic Survey)
+  - {series: pepper_kl_share_of_india_pct, year: "2015", drop: true}      # the baseline file's 64.8% against the journal's 33% (2019-20): the journal is kept (choice)
+
+# Labels that are not a plain year or a fiscal year. year = the year the label stands for; rule A-WD-L1.
+labels:
+  "1960s": 1965
+  "early 1980s": 1982
+  "early 1990s": 1992
+  "TE 1990": 1989
+  "1987-96 mean": 1991
+  "1997-2008 mean": 2002
+  "1950-51 to 1974-75": 1962
+  "undated (page c.2000s)": null       # no year: left out of the yearly table
+  "recent": null
+  "1990-91..1994-95": null
+  "2020-21..2025-26": null
+
+# Constant-price series on several bases: chained to the latest base by the ratio at the overlap years (A-WD-C1); with no overlap, spliced on
+# the later series' next-year growth (A-WD-C2, grade E).
+chain: [nsdp_fc_total_const, pcnsdp_fc_const, sdp_const_cr, pcsdp_const]
+
+# Rules by series, first match wins. method: ratio (interpolate the share of an India series and multiply back) | loglin | lin | hold | none.
+#   ratio: ref = the India series (same table, yearly), used for current-price money flows and constant-price money flows.
+#   a series with fewer than two benchmark years is not filled, unless method is hold (a share carried flat, A-WD-F4, weak).
+rules:
+  - {match: '^population_(census|census_district|estimate)$', method: loglin, extrap: 15}
+  - {match: '^(gdp_mp_cur|gdp_mp_const)$', method: loglin}
+  - {match: '^(nsdp|gsdp|pcnsdp|pcgsdp)_(fc_|mp_)?(total_|primary_|secondary_|tertiary_|agri_allied_|industry_|services_)?cur$', method: ratio, ref: gdp_mp_cur}
+  - {match: '^(nsdp|gsdp|pcnsdp)_.*const$|^(sdp_const_cr|pcsdp_const)$', method: ratio, ref: gdp_mp_const}
+  - {match: '^gsdp_cur_cr$', method: ratio, ref: gdp_mp_cur}
+  - {match: '^(coffee_kl_share_of_india_area_pct|cashew_kl_share_of_india_area_pct|rubber_kl_share_of_india_area_pct)$', method: hold}
+  - {match: '^(ls_seats|rs_seats)$', method: step}
+  - {match: '(_cr|_rscr|_rslakh|_annual|_kms)$|^nri_deposits_|^kl_interstate_goods_|^remittances_per_household', method: ratio, ref: gdp_mp_cur}   # A-WD-F6 (review, T-0119): a rupee flow outside its benchmarks keeps its share of India's GDP, not its level (the level held flat put India's 1995 remittances in 1956)
+  - {match: '_pct$|_pct_|_share|ratio$', method: lin}
+  - {match: '.*', method: loglin}
+
+# Series whose single benchmark is a share to be carried flat (method hold above); everything else with one benchmark stays unfilled.
+hold_series: [coffee_kl_share_of_india_area_pct, cashew_kl_share_of_india_area_pct, rubber_kl_share_of_india_area_pct]
+
+# Headline series for the territory table and the worlddelta engine.
+remittance_ramp_start: 1972     # A-WD-R2: remittances as a share of GSDP rise from the floor here to the 1980 survey-based value (weak guess; the Gulf boom began in 1973)
+remittance_floor_pct: 1.0       # A-WD-R2: remittances as a share of GSDP up to remittance_ramp_start (weak stated guess: no figure exists for the Ceylon, Malaya and Gulf money of the 1950s and 60s)
