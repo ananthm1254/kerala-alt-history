@@ -131,16 +131,16 @@ Prior work: `research/world-sim-prior-art.md` (from search summaries only: read 
 | # | Task | State | Commit | Notes |
 |---|---|---|---|---|
 | 1 | T-0114, T-0115 | done, merged 6e3ffe8 | 6e3ffe8 | full suite: baseline failure only |
-| 2 | T-0113 | in progress: steps 0-1 done (da287eb, 16edb3c); second Sonnet builder on steps 2-3, five-year check, U1 | | validator after |
+| 2 | T-0113 | done for phase 5: merged 90c0579, **live from 1957-01** (U1 met after validator fixes A-IN-14, 14b; A-IN-13); phases 6A, 6B, 7 B-F not built | 90c0579 | collab/reports/T-0113.md; choices 21-25 |
 | 3 | T-0116 | done: built OFF, proposal (choices 9) | merged | collab/reports/T-0116.md |
 | 4 | T-0120 | done (c46b5ad), merged into main (a3ca250) | | baseline.md line 110 left for the user (rule 10) |
 | 5 | D17 housekeeping | done, merged 8639006 | 8639006 | full suite: baseline failure only |
 | 6 | D17 W1 build | done, merged 95ab68d (review fix A-WD-F6) | 95ab68d | V1, V2 pass; V3 report collab/reports/D17-W1.md |
-| 7 | D17 W2 | in progress: Sonnet worker, worktree D17-W2 (then W3) | | |
-| 8 | D17 W3 | queued after W2 on the same worker | | |
+| 7 | D17 W2 | done, merged 9004844 (shadow) | 9004844 | 6 goods; V4 4 of 12 in band; choices 26-27 |
+| 8 | D17 W3 | done, merged 9004844 (shadow) | 9004844 | base year reproduced to 1e-12; choice 28 |
 | 9 | D17 W4 (D18, accounting) | done: D18 proposed (ac9e54c); part A merged f05abce; part B design only | f05abce | choices 16, 17 |
-| 10 | D17 W5 | in progress: Sonnet worker, worktree D17-W5 | | |
-| 11 | D17 W6, W7 | not started | | |
+| 10 | D17 W5 | done, merged 99379ad (shadow) | 99379ad | 23 conditions; 1957 replay no false forks; choices 18-20 |
+| 11 | D17 W6, W7 | in progress: the W5 worker, worktree D17-W6 | | |
 
 ## 5. What to hand back
 At the end, one message to the user of at most 40 lines:
@@ -151,3 +151,5 @@ At the end, one message to the user of at most 40 lines:
 - what is left, in order, and the files left alone under rule 10.
 
 - 2026-11-13 22:50 IST pause (5-hour limit): T-0114/15, T-0116 (built, off, proposal), T-0120, D17 housekeeping merged. T-0113 builder stopped after steps 0-1 (op/T-0113, da287eb, 16edb3c; report collab/reports/T-0113.md in that worktree); next: continue it (SendMessage) with step 2, then step 3 and the five-year check, then the validator; also the 60x5 shadow proof against main.
+
+- 2026-11-14: merged main full suite 1 failed (baseline), 1295 passed, 2 skipped.
