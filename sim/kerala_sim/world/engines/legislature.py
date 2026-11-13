@@ -76,7 +76,7 @@ class LegislatureMonthly(BaseEngine):
             house.pm = house.pm or pm                 # the politics engine's result carries no leader name
             after = {mb.name for mb in house.members if mb.minister}
             gone = [f"{n} ({p})" for n, p in before.items() if n not in after]
-            ev(f"The new House takes its seats: {len(house.members)} members"
+            ev(f"The new House takes its seats: {house.size()} members"
                + (f"; ministers who lost their seats leave the cabinet: {', '.join(gone)}" if gone else "") + ".")
         actors = world.by_key.get("actors")                  # T-0110 / X4: a minister who resigned through a story outcome leaves the cabinet at once
         for name in (actors.resigned() if actors is not None and hasattr(actors, "resigned") else []):
@@ -103,6 +103,45 @@ class LegislatureMonthly(BaseEngine):
                 mb.minister = portfolio
                 ev(f"{mb.name} ({house.parties.get(mb.party, {}).get('short', mb.party)}, {mb.seat}) is sworn in as "
                    f"minister for {portfolio}.")
+        out += self._vacancies(world, tick, rng, pw)
+        return out
+
+    def _vacancies(self, world, tick: Tick, rng, pw) -> list[dict]:
+        """T-0114, from ``vacancy_rule_from`` (legislature.yaml; 1957-01): A-LG-D3, a dead member's seat leaves its
+        party's count and the house size until the by-election; A-LG-D4, a Speaker who is made a minister (or dies)
+        leaves the chair and the House elects a government back-bencher, a simulated draw the user may replace.
+        Inert before the switch, so the approved 1947-1956 runs replay unchanged."""
+        house = self.leg.house
+        if tick.label < str(self.leg.P.get("vacancy_rule_from", "9999-12")):
+            return []
+        out = []
+        iso = f"{tick.year}-{tick.month:02d}-01"
+        if pw is not None:                       # deaths reach the registry without changing the seat map: refresh the flag
+            reg = pw.reg.set_index("pid")
+            for mb in house.members:
+                if mb.pid in reg.index:
+                    mb.dead = str(reg.loc[mb.pid].get("status", "")).startswith("died")
+        if not house.vacancy_rule or any(v["seats"] != house.seats().get(k, 0) for k, v in house.parties.items()):
+            house.set_vacancy_rule(True)
+        why = house.speaker_unfit()
+        if why:
+            old = house.speaker_name()
+            pool = [m for m in house.sitting() if m.party in house.gov and not m.minister and not m.dead and not m.speaker]
+            if pool:
+                new = pool[int(rng.integers(len(pool)))]
+                for m in house.members:
+                    m.speaker = False
+                new.speaker, house.speaker_pid = True, new.pid
+                short = house.parties.get(new.party, {}).get("short", new.party)
+                out.append({"date": f"1 {MN[tick.month]}", "iso": iso, "section": "politics", "marker": f"(S: {self.leg.run_id})",
+                            "text": f"{old} leaves the Speaker's chair ({'appointed a minister' if why == 'minister' else 'died'}); "
+                                    f"the House elects {new.name} ({short}, {new.seat}) Speaker.",
+                            "run_id": self.leg.run_id, "importance": "high", "links": []})
+                out.append({"date": f"1 {MN[tick.month]}", "iso": iso, "section": "draws", "marker": f"(S: {self.leg.run_id})",
+                            "text": f"Speaker's successor (A-LG-D4): uniform draw among {len(pool)} government back-benchers, "
+                                    f"p = {1 / len(pool):.3f}, drawn {new.name}; a simulated choice for the user to confirm or replace",
+                            "run_id": self.leg.run_id, "importance": "low", "links": [], "probability": round(1 / len(pool), 4),
+                            "outcome": True})
         return out
 
     def _senate_election(self, world, tick: Tick, rng) -> list[dict]:

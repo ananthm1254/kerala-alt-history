@@ -36,5 +36,6 @@ values:
     base: 0.004                       # monthly hazard with no spending
     k: 0.030                          # plus this x (12-month spend / max) per month
     scandal_alpha: -0.08              # utility hit on the funded parties, decaying
+    record_p_from: "1957-01"          # T-0115: from this month an exposure carries its hazard p (the draw), for the digest and the pages
     scandal_decay: 0.06               # monthly decay of the scandal stock
     retreat_months: 12                # the exposed actor halves its target for this long
