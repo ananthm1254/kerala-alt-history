@@ -19,7 +19,7 @@ from test_econ_replay import reload, start_world
 pytestmark = [pytest.mark.skipif(not HAVE, reason="needs the approved 1955 World"), pytest.mark.xdist_group("phase5")]
 
 
-def test_close_inputs_weights_sum_to_one_and_exclude_planting_and_light():
+def test_close_inputs_weights_sum_to_one_include_planting_exclude_light():
     rows = inv.month_rows({"development_lakh": 20.0, "state_lakh": 1.0, "treasury_capital_lakh": 100.0, "large_spend": {"modern_mfg": 12.0}, "light_new_units": 2.0, "light_jobs_per_unit": 30.0,
                            "planting_lakh": 21.0, "surplus": {"rice_food": 900.0}, "credit_rel": 1.0, "new_persons": 5000.0}, phase567.block("phase5"))
     m = inv.summarise(rows)
@@ -27,7 +27,8 @@ def test_close_inputs_weights_sum_to_one_and_exclude_planting_and_light():
     from kerala_sim.econ.state import SECTORS
     c = inv.close_inputs([m, m], list(SECTORS))
     assert abs(sum(c["weights"]) - 1.0) < 1e-12 and 0.0 < c["k_share"] < 1.0 and abs(c["total_crore"] - m["total_lakh"] * 12 / 100.0) < 1e-9
-    assert c["weights"][list(SECTORS).index("plantations")] == 0.0
+    assert c["weights"][list(SECTORS).index("plantations")] > 0.0       # A-IN-14b: planting adds to plantations' K
+    assert c["weights"][list(SECTORS).index("rice_food")] > 0.0         # A-IN-14: a surplus sector's reinvestment adds to its own K
     assert inv.close_inputs([], list(SECTORS)) is None
 
 

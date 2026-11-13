@@ -15,7 +15,7 @@ PAYER = {"treasury": "gov", "development_fund": "gov", "state_enterprises": "gov
          "small_enterprise": "hh", "housing": "hh"}
 EXISTING = ("development_fund", "state_enterprises")        # posted as gov_purchase:development / gov_purchase:firms_agent by their own engines
 BUDGET_FINANCED = PUBLIC
-NOT_IN_K = ("planting", "light_mfg")      # A-IN-10: planting is the vintage engine's trees; a light unit's capital is not added to K because phase 4 already counts its jobs' output (one path, no double count)
+NOT_IN_K = ("light_mfg",)      # A-IN-10: a light unit's capital is not added to K because phase 4 already counts its jobs' output (one path, no double count). A-IN-14b (validator, T-0119): planting IS added to plantations' K: the vintage engine's trees did not replace the annual model's plantation capital, which otherwise ran down 5% a year and cut plantation exports
 GOODS = ("construction", "machinery_home", "machinery_import", "planting")
 
 
