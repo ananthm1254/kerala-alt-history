@@ -3,7 +3,7 @@
 ## Divergence point
 In 1757, Travancore answers Cochin's appeal against the Zamorin and over the next seven years absorbs
 Cochin (Instrument of Union, 1764). It fights Mysore alongside the East India Company and is rewarded
-with Malabar (Treaty of Seringapatam, 1792) and South Canara up to the Mulki river (1799).
+with Malabar (Treaty of Seringapatam, 1792) and South Canara (1799).
 
 (Real history: Travancore expelled the Zamorin from Cochin in 1761–62; the divergence brings this
 forward to 1757 and makes it permanent. See butterfly rule E1.)
@@ -16,7 +16,7 @@ guide the simulation may change, with approval (butterfly rule P-1).
 ## Constitutional path (anchors)
 - 1764: Instrument of Union with Cochin.
 - 1792: Malabar assigned to Travancore (Treaty of Seringapatam).
-- 1799: South Canara south of the Mulki river assigned to Kerala.
+- 1799: South Canara assigned to Kerala, the whole of the later district from Kasaragod to Kundapura.
 - 1805: subsidiary alliance; the Resident reports to Calcutta, not Madras.
 - 1858: classed as a **Protected Kingdom** under the Foreign Department, not a "Native State".
 - Early 1900s (1904–05): **elections begin** — the Popular Assembly of Kerala has elected members on
@@ -48,8 +48,11 @@ How this is honoured without fudging:
 - **Malabar division**: the real Malabar district as of c. 1800 (Palakkad to Walayar, Attappadi,
   Wayanad, Kurumbranad, Chirakkal, etc.). **Nilgiri-Wynad (Gudalur) is detached to the Crown/Madras
   in 1877** (◇ treaty cession, mirroring the real 1873–77 transfer to the Nilgiris district).
-- **Canara division**: South Canara from Kasaragod north to the Mulki river, including Mangalore.
-  North of the Mulki (Udupi, Kundapura) stays with the Company.
+- **Canara division**: the whole of the real South Canara district, from Kasaragod north to Kundapura,
+  including Mangalore, Udupi and Karkal. North Canara stays with the Company. (Amended by the user on
+  2026-11-13. The earlier text ended the division at the Mulki river and left Udupi and Kundapura
+  outside, but the taluk grid and every run from 1947 have them inside. The approved numbers do not
+  change; pages that still state the Mulki line are to be corrected, `collab/BOARD.md` T-0120.)
 - **Islands**: the Arakkal Laccadives and Minicoy through Arakkal vassalage (1794); Amindivi with the
   Canara cession (1799) (E9).
 - **Enclaves**: Mahé stays French until a post-1947 settlement (E10). Fort Cochin, Anjengo and
