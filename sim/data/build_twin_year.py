@@ -293,9 +293,15 @@ def build():
 
     derived: dict = {}
 
-    def put(name, area, unit, basis, y, v, grade, rule):
-        derived.setdefault((name, area), {"unit": unit, "basis": basis, "rows": {}})["rows"][y] = (v, grade, rule)
+    def put(name, area, unit, basis, y, v, grade, rule, src=""):
+        derived.setdefault((name, area), {"unit": unit, "basis": basis, "rows": {}})["rows"][y] = (v, grade, rule, src)
 
+    # A-WD-R1: the Gulf file's share of GSDP is scaled once so that it meets the RBI's yearly series at the first year of that series
+    _pct = filled.get(("remittances_pct_gsdp_gulffile", "KL"), {})
+    _ann = tab.get(("remittances_kerala_annual", "KL"), {})
+    _y0 = min(_ann) if _ann else None
+    _gs0 = (filled.get(("gsdp_cur_cr", "KL"), {}).get(_y0) or (None,))[0] if _y0 else None
+    k_rem = (_ann[_y0]["v"] / (_pct[_y0][0] / 100 * _gs0)) if (_y0 and _gs0 and _y0 in _pct) else 1.0
     for y in range(first, last + 1):
         # A-WD-X1: Kerala's exports of a good = India's export value x Kerala's share of India's output (area for coffee)
         t_out, t_ind, t_val = getf("tea_output_kl", "KL", y), getf("tea_india_output_t", "IN", y), getf("tea_india_export_value_rscr", "IN", y)
@@ -313,24 +319,25 @@ def build():
         ann = tab.get(("remittances_kerala_annual", "KL"), {}).get(y)
         kms = tab.get(("remittances_kerala_kms", "KL"), {}).get(y)
         if ann:
-            put("remittances_cr", "KL", "Rs crore", "fy", y, ann["v"], ann["grade"], "")
+            put("remittances_cr", "KL", "Rs crore", "fy", y, ann["v"], ann["grade"], "", ann["source"])
         elif kms:
-            put("remittances_cr", "KL", "Rs crore", "fy", y, kms["v"], kms["grade"], "")
+            put("remittances_cr", "KL", "Rs crore", "fy", y, kms["v"], kms["grade"], "", kms["source"])
         elif gs and pct:
             y0 = min(k for k, v in pct.items() if v[1] != "E")
             if y >= y0 and y in pct:
-                put("remittances_cr", "KL", "Rs crore", "fy", y, pct[y][0] / 100 * gs, "E", "A-WD-R1")
+                put("remittances_cr", "KL", "Rs crore", "fy", y, pct[y][0] / 100 * gs * (k_rem if y < (_y0 or 0) else 1.0), "E", "A-WD-R1")
             elif y < y0:
                 ys = int(c["remittance_ramp_start"])
                 w = 0.0 if y <= ys else (y - ys) / (y0 - ys)
-                put("remittances_cr", "KL", "Rs crore", "fy", y, pct[y0][0] / 100 * w * gs, "E", "A-WD-R2")
+                floor = float(c["remittance_floor_pct"])
+                put("remittances_cr", "KL", "Rs crore", "fy", y, (floor + (pct[y0][0] * k_rem - floor) * w) / 100 * gs, "E", "A-WD-R2")
     # emigrants: the survey totals first, the early estimates for the years they lack
-    em = {y: (r["v"], r["grade"]) for y, r in tab.get(("emigrants_total_early_est", "KL"), {}).items()}
-    em.update({y: (r["v"], r["grade"]) for y, r in tab.get(("emigrants_total", "KL"), {}).items()})
+    em = {y: (r["v"], r["grade"], r["source"]) for y, r in tab.get(("emigrants_total_early_est", "KL"), {}).items()}
+    em.update({y: (r["v"], r["grade"], r["source"]) for y, r in tab.get(("emigrants_total", "KL"), {}).items()})
     ebm = {y: v[0] for y, v in em.items()}
     for y in range(first, last + 1):
         if y in em:
-            put("emigrants_stock", "KL", "persons", "cy", y, em[y][0], em[y][1], "")
+            put("emigrants_stock", "KL", "persons", "cy", y, em[y][0], em[y][1], "", em[y][2])
         else:
             got = interp(ebm, y, "loglin", int(c["extrap_years"]))
             if got and not (got[1] == "A-WD-F4" and y < min(ebm)):      # no flat guess before the first estimate: a named gap
@@ -370,8 +377,8 @@ def build():
             scope = "context" if a in ("IN", "WORLD", "TN", "KA") else "twin"
             out.append((s, a, y, v, unit, g, rule, scope, basis, (r["source"][:140] if r and g != "E" else ""), (r.get("note", "")[:160] if r and g != "E" else "")))
     for (s, a), d in derived.items():
-        for y, (v, g, rule) in sorted(d["rows"].items()):
-            out.append((s, a, y, v, d["unit"], g, rule, "twin", d["basis"], "", "derived (rule " + rule + ")" if g == "E" else ""))
+        for y, (v, g, rule, src) in sorted(d["rows"].items()):
+            out.append((s, a, y, v, d["unit"], g, rule, "twin", d["basis"], "" if g == "E" else src[:140], "derived (rule " + rule + ")" if g == "E" else "headline series merged from the sourced one"))
     cols = ["series", "area", "year", "value", "unit", "grade", "rule", "scope", "basis", "source", "note"]
     df = pd.DataFrame(out, columns=cols).sort_values(["series", "area", "year"])
     df["value"] = df["value"].map(lambda v: float(f"{v:.10g}"))

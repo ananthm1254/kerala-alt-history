@@ -54,4 +54,5 @@ rules:
 hold_series: [coffee_kl_share_of_india_area_pct, cashew_kl_share_of_india_area_pct, rubber_kl_share_of_india_area_pct]
 
 # Headline series for the territory table and the worlddelta engine.
-remittance_ramp_start: 1972     # A-WD-R2: remittances as a share of GSDP rise from 0 here to the 1980 survey-based value (weak guess; the Gulf boom began in 1973)
+remittance_ramp_start: 1972     # A-WD-R2: remittances as a share of GSDP rise from the floor here to the 1980 survey-based value (weak guess; the Gulf boom began in 1973)
+remittance_floor_pct: 1.0       # A-WD-R2: remittances as a share of GSDP up to remittance_ramp_start (weak stated guess: no figure exists for the Ceylon, Malaya and Gulf money of the 1950s and 60s)

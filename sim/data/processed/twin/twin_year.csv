@@ -3986,52 +3986,52 @@ emigrants_stock,KL,1974,98333.58292,persons,E,A-WD-F3,twin,cy,,derived (rule A-W
 emigrants_stock,KL,1975,115320.0,persons,E,A-WD-F3,twin,cy,,derived (rule A-WD-F3)
 emigrants_stock,KL,1976,135240.6981,persons,E,A-WD-F3,twin,cy,,derived (rule A-WD-F3)
 emigrants_stock,KL,1977,158602.5531,persons,E,A-WD-F3,twin,cy,,derived (rule A-WD-F3)
-emigrants_stock,KL,1978,186000.0,persons,C,,twin,cy,,
+emigrants_stock,KL,1978,186000.0,persons,C,,twin,cy,research/real-gulf-migration-1970-2025.md section 1 (Gulati and Mody 1983),headline series merged from the sourced one
 emigrants_stock,KL,1979,218130.1582,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,1980,255810.5695,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
-emigrants_stock,KL,1981,300000.0,persons,C,,twin,cy,,
+emigrants_stock,KL,1981,300000.0,persons,C,,twin,cy,research/real-gulf-migration-1970-2025.md section 1,headline series merged from the sourced one
 emigrants_stock,KL,1982,325341.5314,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,1983,352823.7068,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,1984,382627.3502,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,1985,414948.5602,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
-emigrants_stock,KL,1986,450000.0,persons,C,,twin,cy,,
+emigrants_stock,KL,1986,450000.0,persons,C,,twin,cy,research/real-gulf-migration-1970-2025.md section 1 (P. R. Gopinathan Nair 1986),headline series merged from the sourced one
 emigrants_stock,KL,1987,478442.0262,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,1988,508681.7165,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,1989,540832.6913,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,1990,575015.7526,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,1991,611359.3372,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
-emigrants_stock,KL,1992,650000.0,persons,C,,twin,cy,,
+emigrants_stock,KL,1992,650000.0,persons,C,,twin,cy,research/real-gulf-migration-1970-2025.md section 1 (MEA/CDS),headline series merged from the sourced one
 emigrants_stock,KL,1993,735280.4355,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,1994,831749.7213,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,1995,940875.842,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,1996,1064319.383,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,1997,1203958.799,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
-emigrants_stock,KL,1998,1361919.0,persons,B,,twin,cy,,
+emigrants_stock,KL,1998,1361919.0,persons,B,,twin,cy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 3.1,headline series merged from the sourced one
 emigrants_stock,KL,1999,1446147.897,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,2000,1535585.994,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,2001,1630555.456,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,2002,1731398.375,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
-emigrants_stock,KL,2003,1838478.0,persons,B,,twin,cy,,
+emigrants_stock,KL,2003,1838478.0,persons,B,,twin,cy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 3.1,headline series merged from the sourced one
 emigrants_stock,KL,2004,1904543.046,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,2005,1972982.115,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,2006,2043880.518,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,2007,2117326.629,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
-emigrants_stock,KL,2008,2193412.0,persons,B,,twin,cy,,
+emigrants_stock,KL,2008,2193412.0,persons,B,,twin,cy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 3.1,headline series merged from the sourced one
 emigrants_stock,KL,2009,2233325.327,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,2010,2273964.954,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,2011,2315344.096,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,2012,2357476.211,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
-emigrants_stock,KL,2013,2400375.0,persons,B,,twin,cy,,
+emigrants_stock,KL,2013,2400375.0,persons,B,,twin,cy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 3.1,headline series merged from the sourced one
 emigrants_stock,KL,2014,2356105.225,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,2015,2312651.911,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
-emigrants_stock,KL,2016,2270000.0,persons,C,,twin,cy,,
+emigrants_stock,KL,2016,2270000.0,persons,C,,twin,cy,sim/kerala_sim/econ/research/04_kerala_baseline.md A4.1,headline series merged from the sourced one
 emigrants_stock,KL,2017,2194694.396,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
-emigrants_stock,KL,2018,2121887.0,persons,B,,twin,cy,,
+emigrants_stock,KL,2018,2121887.0,persons,B,,twin,cy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 3.1,headline series merged from the sourced one
 emigrants_stock,KL,2019,2128325.409,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,2020,2134783.355,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,2021,2141260.895,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
 emigrants_stock,KL,2022,2147758.09,persons,E,A-WD-F1,twin,cy,,derived (rule A-WD-F1)
-emigrants_stock,KL,2023,2154275.0,persons,B,,twin,cy,,
+emigrants_stock,KL,2023,2154275.0,persons,B,,twin,cy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 3.1,headline series merged from the sourced one
 emigrants_stock,KL,2024,2160811.684,persons,E,A-WD-F3,twin,cy,,derived (rule A-WD-F3)
 emigrants_stock,KL,2025,2167368.202,persons,E,A-WD-F3,twin,cy,,derived (rule A-WD-F3)
 emigrants_total,KL,1956,1008890.703,persons,E,A-WD-F4,twin,cy,,
@@ -11483,74 +11483,74 @@ population_estimate,KL,2022,37975564.18,persons,E,A-WD-F3,twin,fy,,
 population_estimate,KL,2023,38280090.71,persons,E,A-WD-F3,twin,fy,,
 population_estimate,KL,2024,38280090.71,persons,E,A-WD-F4,twin,fy,,
 population_estimate,KL,2025,38280090.71,persons,E,A-WD-F4,twin,fy,,
-remittances_cr,KL,1956,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1957,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1958,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1959,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1960,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1961,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1962,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1963,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1964,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1965,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1966,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1967,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1968,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1969,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1970,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1971,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1972,0.0,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1973,33.006435,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1974,77.5116405,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1975,124.1432325,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1976,177.378852,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1977,249.8502431,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1978,322.9714215,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1979,410.9517668,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
-remittances_cr,KL,1980,555.89436,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1981,682.73769,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1982,795.8972736,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1983,963.4067496,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1984,1119.109469,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1985,1306.01106,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1986,1508.286024,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1987,1766.041066,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1988,2154.710261,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1989,2541.165793,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1990,3041.85552,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1991,3728.532078,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1992,4560.357305,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1993,5574.035645,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1994,6932.192734,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1995,8608.232224,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1996,10524.50684,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1997,12303.02406,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,1998,13652.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,1999,17189.62977,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
-remittances_cr,KL,2000,11712.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2001,13601.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2002,16053.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2003,19299.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2004,17001.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2005,18562.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2006,23763.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2007,25578.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2008,40411.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2009,38093.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2010,40217.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2011,48798.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2012,64090.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2013,70857.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2014,65650.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2015,67031.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2016,69170.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2017,85092.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2018,114506.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2019,121433.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2020,132891.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2021,144640.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2022,190734.0,Rs crore,B,,twin,fy,,
-remittances_cr,KL,2023,216893.0,Rs crore,B,,twin,fy,,
+remittances_cr,KL,1956,4.52642,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1957,4.6614,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1958,5.19622,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1959,5.47434,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1960,5.99522,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1961,6.426608,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1962,6.986448,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1963,8.116416,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1964,9.57462,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1965,10.2096,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1966,11.68622,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1967,13.837168,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1968,14.810808,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1969,16.48196,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1970,17.79008,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1971,18.944982,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1972,20.77212,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1973,42.29025027,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1974,69.78531943,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1975,96.00447795,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1976,125.9113699,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1977,167.8366704,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1978,208.7533058,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1979,258.1646927,Rs crore,E,A-WD-R2,twin,fy,,derived (rule A-WD-R2)
+remittances_cr,KL,1980,341.6561317,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1981,419.6148314,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1982,489.1634154,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1983,592.1157813,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1984,687.8116411,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1985,802.6825217,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1986,927.0019729,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1987,1085.419825,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1988,1324.29833,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1989,1561.816304,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1990,1869.543325,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1991,2291.579009,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1992,2802.823968,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1993,3425.836982,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1994,4260.568777,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1995,5290.673074,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1996,6468.427374,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1997,7561.515123,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,1998,13652.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.3,headline series merged from the sourced one
+remittances_cr,KL,1999,10564.85339,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
+remittances_cr,KL,2000,11712.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2001,13601.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2002,16053.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2003,19299.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2004,17001.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2005,18562.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2006,23763.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2007,25578.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2008,40411.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2009,38093.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2010,40217.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2011,48798.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2012,64090.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2013,70857.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2014,65650.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2015,67031.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2016,69170.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2017,85092.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2018,114506.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2019,121433.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2020,132891.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2021,144640.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2022,190734.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
+remittances_cr,KL,2023,216893.0,Rs crore,B,,twin,fy,https://iimad.org/wp-content/uploads/2024/06/KMS-2023-Report.pdf Table 5.1 (its source line: RBI Handbook of Statistics 2023-24; State Level,headline series merged from the sourced one
 remittances_cr,KL,2024,243463.937,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
 remittances_cr,KL,2025,262943.1826,Rs crore,E,A-WD-R1,twin,fy,,derived (rule A-WD-R1)
 remittances_household_kms,KL,1956,1564.456999,Rs crore,E,A-WD-F4,twin,cy,,
