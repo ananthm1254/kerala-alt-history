@@ -110,3 +110,26 @@ was not reached.
 
 ## Review
 <!-- Claude fills this in: spot-checks of at least ten rows per part against their sources; the SOURCES.md row -->
+
+### Part B (goods): reviewed by Claude, 2026-11-13: accepted
+- Files: `sim/data/manual/twin_year_partB.csv` (715 rows, 144 series; KL 212, IN 497, WORLD 6; grades A 407, B 290,
+  C 18) and `research/real-twin-1956-2025-partB.md`. No empty source or value, no duplicate key.
+- Checked against sources:
+  - all 139 FAOSTAT rows equal `faostat_crops.csv`;
+  - 4 rows against the repo files they cite (coir coastal and cashew foreign exports 1955-56; inland fish 2018-19 and
+    2022-23): all match;
+  - 9 rows against the pages, opened in the browser: coir exports 1970-71, 1999-2000 and 2005-06 and the 37% and 47%
+    destination shares (ccriindia.org); rubber output 1970-71, tea area 1990-91 and the two values the worker flagged
+    as suspect, pepper area 1970-71 "12" and rubber 2012-13 "800" (keralaindustry.org): all as printed on the page.
+  - Not opened: the Economic Survey PDFs (171 rows), NABARD and the Minerals Yearbook.
+- For the join script (the W1 build):
+  - the worker added area codes `IN` (India) and `WORLD`; they are not twin areas and must not be read as Kerala;
+  - 13 rows carry a label in `year` that is not a year ("1960s", "TE 1990", "recent", "undated", a range): treat
+    them as benchmarks with their own rule, or leave them out;
+  - FAOSTAT's cardamom is combined with nutmeg and mace;
+  - the two suspect values above are printing errors on the source page: leave them out.
+- Gaps that matter for D17: no yearly Kerala series for pepper, cardamom, rubber, tea or cashew between benchmark
+  years; no export destinations for pepper, cardamom, tea or cashew; mineral sands only from 2018-19; nothing for the
+  Tamil Nadu, Karnataka or island parts. The board sites (Spices Board, Rubber Board and others) refused connection.
+- Conflict to settle: the baseline file's 64.8% Kerala share of India's pepper (2015) against 33% (2019-20) in a 2024
+  journal article.
