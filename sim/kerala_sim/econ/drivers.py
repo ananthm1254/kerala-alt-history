@@ -130,3 +130,41 @@ def drivers(year: int, params: dict, years_per_lit: float = 5.0, over: dict | No
     for k, v in (over or {}).items():
         setattr(d, k, v)
     return d
+
+
+# ------------------------------------------------------------------------------------------------ T-0116: India's prices before 1960
+@lru_cache(maxsize=1)
+def _india_wpi_fy() -> dict:
+    """India's wholesale price index by fiscal year (April-March), base 1952-53 = 100, from
+    `data/manual/india_macro_1948_1960.csv` (RBI, Economic Adviser's index; tagged sources in the file)."""
+    from ..paths import SIM
+    t = pd.read_csv(SIM / "data" / "manual" / "india_macro_1948_1960.csv")
+    t = t[(t["series"] == "india_wpi") & (t["unit"] == "index 1952-53=100") & t["period"].astype(str).str.match(r"^\d{4}-\d{2}$")]
+    out = {}
+    for p, v in zip(t["period"].astype(str), t["value"]):
+        y0, y1 = int(p[:4]), int(p[5:7])
+        if y1 == (y0 + 1) % 100 and pd.notna(v):          # a fiscal year "1956-57", not a month "1956-04"
+            out[y0] = float(v)
+    return out
+
+
+def india_price_ratio(year: int, cfg: dict) -> float:
+    """A-EC-P1 (T-0116): India's price level in calendar ``year`` over ``cfg['chain_base']`` (1956), from the wholesale
+    index's fiscal years (calendar y = mean of FY y-1/y and FY y/y+1). FY 1960-61 is an estimate (grade E): FY 1959-60
+    rolled forward by WDI's 1960-61 deflator growth (``cfg['fy1960_est_growth']``)."""
+    fy = dict(_india_wpi_fy())
+    if 1960 not in fy:
+        fy[1960] = fy[1959] * (1 + float(cfg["fy1960_est_growth"]))
+    cal = lambda y: (fy[y - 1] + fy[y]) / 2
+    return cal(min(int(year), 1960)) / cal(int(cfg["chain_base"]))
+
+
+def india_deflator_chained(year: int, flat_level: float, cfg: dict) -> float:
+    """A-EC-P1: the India deflator the econ model reads in sovereign mode from ``cfg['from']`` (1957). Before 1960 WDI
+    has no deflator and `drivers` holds its 1960 level (``flat_level``); from the switch the level moves with the
+    wholesale index chained at 1956, and from 1960 with WDI's own growth on the chained 1960 level, so there is no step
+    at 1957 or at 1960."""
+    if year < 1960:
+        return flat_level * india_price_ratio(year, cfg)
+    wdi = _ser("NY.GDP.DEFL.ZS", "IND")
+    return flat_level * india_price_ratio(1960, cfg) * _interp(wdi, year) / _interp(wdi, 1960)
