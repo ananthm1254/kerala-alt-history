@@ -46,6 +46,10 @@ alternative, where it is set, how to undo it.
    were roughly flat 1948-56, so this mattered little until 1956-57, when India's wholesale prices rose about 8% a
    year (calendar mean). **Taken:** from 1957 in sovereign mode India's deflator moves with the RBI wholesale index
    (`data/manual/india_macro_1948_1960.csv`), chained at its 1956 level so there is no step at the switch, and from
-   1960 with WDI's growth on the chained level (A-EC-P1). FY 1960-61 is an estimate (grade E). Alternative: the
-   consumer index, or India's national-income deflator (no current-price series in hand). Set:
-   `sim/params/econ_pipeline.yaml` `sovereign.india_prices.from`. Undo: 9999. 1956 stays as run.
+   1960 with WDI's growth on the chained level (A-EC-P1). FY 1960-61 is an estimate (grade E).
+   **Built but left OFF** (`from: 9999`): the five-year check showed the consumer index does not follow it, so
+   poverty falls 4 points in 1957 and 9 by 1960 from a price change alone (`collab/reports/T-0116.md`).
+   **Proposal for you:** switch it on from 1957 together with a link that moves the consumer basket's non-rice goods
+   by the same India price ratio (D16 phase 6B's prices by good). Alternative: leave the flat level (Kerala/India
+   income per head keeps drifting down on prices). Set: `sim/params/econ_pipeline.yaml`
+   `sovereign.india_prices.from`. 1956 stays as run.
