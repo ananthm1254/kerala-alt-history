@@ -25342,15 +25342,28 @@
     "period": "1956-11"
    },
    {
-    "date": "7 November",
-    "iso": "1956-11-07",
+    "date": "9 November",
+    "iso": "1956-11-09",
+    "section": "draws",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "PROPOSAL (government_defeat): The government is defeated on the Kerala Ports (Second Amendment) Bill, 1956 (lost 74\u201375 (1 abstention; rebels: N. A. Chadayan (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on? (p = 1.00; pending approval)",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "high",
+    "links": [],
+    "probability": 1.0,
+    "outcome": "proposal",
+    "period": "1956-11"
+   },
+   {
+    "date": "9 November",
+    "iso": "1956-11-09",
     "section": "law",
     "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "The [[Kerala Hindu Religious Endowments (Amendment) Act 1956|Kerala Hindu Religious Endowments (Amendment) Bill, 1956]] is introduced by [[C. Kesavan]] and referred to a select committee of 15 (KSC 7, CPK 5, KML 1, KSP 1, TMK 1), to report at the next session.",
+    "text": "The [[Kerala Ports (Second Amendment) Act 1956|Kerala Ports (Second Amendment) Bill, 1956]] is defeated: motion that the bill be passed lost 74\u201375 (1 abstention; rebels: N. A. Chadayan (KSC, abstain)).",
     "run_id": "world-1956-01_1956-12-steer-s1956",
-    "importance": "low",
+    "importance": "high",
     "links": [
-     "Kerala Hindu Religious Endowments (Amendment) Act 1956"
+     "Kerala Ports (Second Amendment) Act 1956"
     ],
     "period": "1956-11"
    },
@@ -25359,7 +25372,7 @@
     "iso": "1956-11-12",
     "section": "politics",
     "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "The Assembly debates a motion of no confidence in the ministry of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]], moved by [[A. K. Gopalan]] (CPK; supported by CPK, KML, TMK). After two days it is lost 71\u201374 (6 abstentions).",
+    "text": "The Assembly debates a motion of no confidence in the ministry of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]], moved by [[A. K. Gopalan]] (CPK; supported by CPK, KML, TMK). After two days it is lost 65\u201378 (6 abstentions).",
     "run_id": "world-1956-01_1956-12-steer-s1956",
     "importance": "high",
     "links": [
@@ -25373,7 +25386,7 @@
     "iso": "1956-11-13",
     "section": "law",
     "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "[[T. M. Varghese]] presents supplementary demands for grants for ME 1132 (5 demands); they are voted the same day after a short discussion.",
+    "text": "[[T. M. Varghese]] presents supplementary demands for grants for ME 1132 (6 demands); they are voted the same day after a short discussion.",
     "run_id": "world-1956-01_1956-12-steer-s1956",
     "importance": "low",
     "links": [
@@ -25384,13 +25397,52 @@
    {
     "date": "14 November",
     "iso": "1956-11-14",
+    "section": "politics",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "Disorderly scenes in the Assembly: Communist Party of Kerala members crowd the well of the House over corruption in the civil supplies department; the Speaker adjourns the House for half an hour and later suspends [[M. P. Prabhakaran]] for the rest of the day.",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "medium",
+    "links": [
+     "M. P. Prabhakaran"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "14 November",
+    "iso": "1956-11-14",
     "section": "law",
     "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "The Assembly passes the [[Kerala Appropriation (No. 3) Act 1956|Kerala Appropriation (No. 3) Bill, 1956]], carried 66\u201359 (1 abstention; rebels: P. Raghavan Kartha (CPK, abstain)).",
+    "text": "The Assembly passes the [[Kerala Appropriation (No. 3) Act 1956|Kerala Appropriation (No. 3) Bill, 1956]] on a voice vote.",
     "run_id": "world-1956-01_1956-12-steer-s1956",
     "importance": "high",
     "links": [
      "Kerala Appropriation (No. 3) Act 1956"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "14 November",
+    "iso": "1956-11-14",
+    "section": "draws",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "PROPOSAL (government_defeat): The government is defeated on the Kerala Fisheries (Amendment) Bill, 1956 (lost 78\u201378 (the Speaker's casting vote against; rebels: N. Mathew Joseph (KSC, no))). Does the ministry resign, seek a confidence vote, or carry on? (p = 1.00; pending approval)",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "high",
+    "links": [],
+    "probability": 1.0,
+    "outcome": "proposal",
+    "period": "1956-11"
+   },
+   {
+    "date": "14 November",
+    "iso": "1956-11-14",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "The [[Kerala Fisheries (Amendment) Act 1956|Kerala Fisheries (Amendment) Bill, 1956]] is defeated: motion that the bill be passed lost 78\u201378 (the Speaker's casting vote against; rebels: N. Mathew Joseph (KSC, no)).",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "high",
+    "links": [
+     "Kerala Fisheries (Amendment) Act 1956"
     ],
     "period": "1956-11"
    },
@@ -25399,33 +25451,46 @@
     "iso": "1956-11-16",
     "section": "politics",
     "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "Private members' business: introduced, Kerala Hoarding Prevention Bill, 1956 ([[R. A. Kunhan]], CPK); [[C. Abdurahiman Moulavi]] (KML) moves a resolution urging a ban on processions in tense areas, which is negatived.",
+    "text": "Private members' business: introduced, Kerala Agrarian Relations Bill, 1956 ([[K. Mathew Abraham]], CPK); Kerala Apprentices' Training Bill, 1956 ([[K. Abdulla]], CPK); [[G. Bhaskaran]] (CPK) moves a resolution urging the abolition of jenmi rights in Malabar, which is negatived.",
     "run_id": "world-1956-01_1956-12-steer-s1956",
     "importance": "low",
     "links": [
-     "C. Abdurahiman Moulavi"
+     "G. Bhaskaran"
     ],
     "period": "1956-11"
    },
    {
-    "date": "19 November",
-    "iso": "1956-11-19",
+    "date": "20 November",
+    "iso": "1956-11-20",
     "section": "law",
     "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Ports (Second Amendment) Act 1956]] (Act 19 of 1956).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Factories (Amendment) Act 1956]] (Act 19 of 1956).",
     "run_id": "world-1956-01_1956-12-steer-s1956",
     "importance": "low",
     "links": [
-     "Kerala Ports (Second Amendment) Act 1956"
+     "Kerala Factories (Amendment) Act 1956"
     ],
     "period": "1956-11"
    },
    {
-    "date": "26 November",
-    "iso": "1956-11-26",
+    "date": "22 November",
+    "iso": "1956-11-22",
     "section": "law",
     "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Appropriation (No. 3) Act 1956]] (Act 20 of 1956).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Hindu Religious Endowments (Amendment) Act 1956]] (Act 20 of 1956).",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "low",
+    "links": [
+     "Kerala Hindu Religious Endowments (Amendment) Act 1956"
+    ],
+    "period": "1956-11"
+   },
+   {
+    "date": "24 November",
+    "iso": "1956-11-24",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Appropriation (No. 3) Act 1956]] (Act 21 of 1956).",
     "run_id": "world-1956-01_1956-12-steer-s1956",
     "importance": "high",
     "links": [
@@ -25434,11 +25499,24 @@
     "period": "1956-11"
    },
    {
+    "date": "25 November",
+    "iso": "1956-11-25",
+    "section": "law",
+    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Irrigation (Amendment) Act 1956]] (Act 22 of 1956).",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "importance": "low",
+    "links": [
+     "Kerala Irrigation (Amendment) Act 1956"
+    ],
+    "period": "1956-11"
+   },
+   {
     "date": "27 November",
     "iso": "1956-11-27",
     "section": "politics",
     "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "The November\u2013December session, 1956 ends; the Assembly is prorogued after 17 sittings (1290 question notices, 145 oral answers; 8 adjournment notices, 0 admitted; 9 divisions; 0 walkouts); questions led by land (47%), caste (16%), corruption (13%). Pending into the next session: [[Kerala Hindu Religious Endowments (Amendment) Act 1956|Kerala Hindu Religious Endowments (Amendment) Bill, 1956]].",
+    "text": "The November\u2013December session, 1956 ends; the Assembly is prorogued after 17 sittings (1285 question notices, 162 oral answers; 11 adjournment notices, 0 admitted; 10 divisions; 0 walkouts); questions led by land (45%), caste (17%), corruption (13%).",
     "run_id": "world-1956-01_1956-12-steer-s1956",
     "importance": "low",
     "links": [
@@ -25451,12 +25529,12 @@
     "iso": "1956-11-27",
     "section": "draws",
     "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "Disorderly scenes, November\u2013December session, 1956 (17 sittings): p = 0.036, fired 0 times (A-LG-N7: per-sitting hazard (mean shown); fired count as outcome)",
+    "text": "Disorderly scenes, November\u2013December session, 1956 (17 sittings): p = 0.036, fired 1 time (A-LG-N7: per-sitting hazard (mean shown); fired count as outcome)",
     "run_id": "world-1956-01_1956-12-steer-s1956",
     "importance": "low",
     "links": [],
     "probability": 0.0361,
-    "outcome": 0,
+    "outcome": 1,
     "period": "1956-11"
    }
   ],
@@ -25846,25 +25924,25 @@
    "politics_growth_per_head": -0.0127,
    "leg_sittings": 17,
    "leg_bills_introduced": 8,
-   "leg_bills_passed_assembly": 6,
-   "leg_acts": 2,
+   "leg_bills_passed_assembly": 5,
+   "leg_acts": 4,
    "leg_acts_major": 0,
    "leg_ordinances": 0,
    "leg_ordinances_lapsed": 0,
-   "leg_divisions": 9,
+   "leg_divisions": 10,
    "leg_walkouts": 0,
-   "leg_adjournment_notices": 8,
+   "leg_adjournment_notices": 11,
    "leg_adjournment_admitted": 0,
-   "leg_questions_notices": 1290,
-   "leg_questions_oral": 145,
-   "leg_calling_attention": 8,
+   "leg_questions_notices": 1285,
+   "leg_questions_oral": 162,
+   "leg_calling_attention": 6,
    "leg_no_confidence": 1,
-   "leg_disorder": 0,
-   "leg_suspensions": 0,
-   "leg_amendments_moved": 6,
-   "leg_amendments_adopted": 1,
+   "leg_disorder": 1,
+   "leg_suspensions": 1,
+   "leg_amendments_moved": 16,
+   "leg_amendments_adopted": 2,
    "leg_cut_motions": 0,
-   "leg_pmb_introduced": 1,
+   "leg_pmb_introduced": 2,
    "leg_resolutions": 1,
    "rbk_cover_months": 6.937,
    "ledger_gov_net_lending_lakh": -17.74,
@@ -25912,6 +25990,44 @@
      "reason": "The government is defeated on the Kerala Weights and Measures Bill, 1956 (lost 74\u201376 (1 abstention; rebels: V. Chathan (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
      "type": "government_defeat",
      "bill": "kerala_weights_and_measures_bill_1956"
+    },
+    "note": "the run continues on the recommended branch, pending approval"
+   },
+   {
+    "engine": "legislature",
+    "id": "leg-government_defeat-1956-11-09-15",
+    "kind": "government_defeat",
+    "iso": "1956-11-09",
+    "date": "9 November",
+    "p": 1.0,
+    "text": "The government is defeated on the Kerala Ports (Second Amendment) Bill, 1956 (lost 74\u201375 (1 abstention; rebels: N. A. Chadayan (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "shock": {
+     "id": "leg-government_defeat-1956-11-09-15",
+     "engine": "legislature",
+     "approved": false,
+     "reason": "The government is defeated on the Kerala Ports (Second Amendment) Bill, 1956 (lost 74\u201375 (1 abstention; rebels: N. A. Chadayan (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+     "type": "government_defeat",
+     "bill": "kerala_ports_second_amendment_bill_1956"
+    },
+    "note": "the run continues on the recommended branch, pending approval"
+   },
+   {
+    "engine": "legislature",
+    "id": "leg-government_defeat-1956-11-14-16",
+    "kind": "government_defeat",
+    "iso": "1956-11-14",
+    "date": "14 November",
+    "p": 1.0,
+    "text": "The government is defeated on the Kerala Fisheries (Amendment) Bill, 1956 (lost 78\u201378 (the Speaker's casting vote against; rebels: N. Mathew Joseph (KSC, no))). Does the ministry resign, seek a confidence vote, or carry on?",
+    "run_id": "world-1956-01_1956-12-steer-s1956",
+    "shock": {
+     "id": "leg-government_defeat-1956-11-14-16",
+     "engine": "legislature",
+     "approved": false,
+     "reason": "The government is defeated on the Kerala Fisheries (Amendment) Bill, 1956 (lost 78\u201378 (the Speaker's casting vote against; rebels: N. Mathew Joseph (KSC, no))). Does the ministry resign, seek a confidence vote, or carry on?",
+     "type": "government_defeat",
+     "bill": "kerala_fisheries_amendment_bill_1956"
     },
     "note": "the run continues on the recommended branch, pending approval"
    }
@@ -27759,50 +27875,11 @@
  "1956-12": {
   "events": [
    {
-    "date": "2 December",
-    "iso": "1956-12-02",
+    "date": "10 December",
+    "iso": "1956-12-10",
     "section": "law",
     "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Factories (Amendment) Act 1956]] (Act 21 of 1956).",
-    "run_id": "world-1956-01_1956-12-steer-s1956",
-    "importance": "low",
-    "links": [
-     "Kerala Factories (Amendment) Act 1956"
-    ],
-    "period": "1956-12"
-   },
-   {
-    "date": "2 December",
-    "iso": "1956-12-02",
-    "section": "law",
-    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Fisheries (Amendment) Act 1956]] (Act 22 of 1956).",
-    "run_id": "world-1956-01_1956-12-steer-s1956",
-    "importance": "low",
-    "links": [
-     "Kerala Fisheries (Amendment) Act 1956"
-    ],
-    "period": "1956-12"
-   },
-   {
-    "date": "5 December",
-    "iso": "1956-12-05",
-    "section": "law",
-    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Irrigation (Amendment) Act 1956]] (Act 23 of 1956).",
-    "run_id": "world-1956-01_1956-12-steer-s1956",
-    "importance": "low",
-    "links": [
-     "Kerala Irrigation (Amendment) Act 1956"
-    ],
-    "period": "1956-12"
-   },
-   {
-    "date": "9 December",
-    "iso": "1956-12-09",
-    "section": "law",
-    "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Electricity Supply (Amendment) Act 1956]] (Act 24 of 1956).",
+    "text": "[[Chithira Thirunal|The Maharaja]] assents to the [[Kerala Electricity Supply (Amendment) Act 1956]] (Act 23 of 1956).",
     "run_id": "world-1956-01_1956-12-steer-s1956",
     "importance": "low",
     "links": [
@@ -27815,7 +27892,7 @@
     "iso": "1956-12-17",
     "section": "law",
     "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "The Kerala Motor Vehicles Taxation (Second Amendment) Ordinance, 1956 lapses six weeks after the Assembly reassembled, its replacement bill not yet passed.",
+    "text": "The Kerala Motor Vehicles Taxation (Second Amendment) Ordinance, 1956 lapses six weeks after the Assembly reassembled, its replacement bill having been defeated.",
     "run_id": "world-1956-01_1956-12-steer-s1956",
     "importance": "medium",
     "links": [
@@ -27828,7 +27905,7 @@
     "iso": "1956-12-17",
     "section": "law",
     "marker": "(S: world-1956-01_1956-12-steer-s1956)",
-    "text": "The Kerala Weights and Measures Ordinance, 1956 lapses six weeks after the Assembly reassembled, its replacement bill not yet passed.",
+    "text": "The Kerala Weights and Measures Ordinance, 1956 lapses six weeks after the Assembly reassembled, its replacement bill having been defeated.",
     "run_id": "world-1956-01_1956-12-steer-s1956",
     "importance": "medium",
     "links": [
@@ -28233,7 +28310,7 @@
    "leg_sittings": 0,
    "leg_bills_introduced": 0,
    "leg_bills_passed_assembly": 0,
-   "leg_acts": 4,
+   "leg_acts": 1,
    "leg_acts_major": 0,
    "leg_ordinances": 0,
    "leg_ordinances_lapsed": 2,

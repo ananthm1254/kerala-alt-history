@@ -142,3 +142,15 @@ def test_league_org_grows_only_from_1956_and_only_with_a_base(pw):
     assert L["malabar"] > org0["malabar"] and L["canara"] > org0["canara"] and L["malabar"] < 0.75
     assert L["travancore"] == org0["travancore"]                      # below min_org: no organisation to grow
     assert pw.party("kerala_state_congress").org == ksc0
+
+
+def test_real_members_do_not_follow_an_invented_split(pw):
+    """A-PO-W4b (user 2026-11-13): the crossing members are taken only from ◆ members; a real person stays with the old party."""
+    wings.seed_wings(pw, "1956-01")
+    ksc = [s for s, m in pw.members.items() if m.get("party") == "kerala_state_congress"]
+    real = set(pw.reg.loc[pw.reg["real"].astype(str).str.strip().str.lower().isin(["true", "1", "r"]), "pid"])
+    assert any(pw.members[s]["pid"] in real for s in ksc)                  # the fixture has real Congress members to protect
+    pw.apply_shock({"id": "w", "engine": "politics", "type": "party_split", "party": "kerala_state_congress", "wing": "socialist",
+                    "mlas": len(ksc) - 1, "years": [1956]}, 1956, None, force=True)
+    crossed = [m for m in pw.members.values() if m.get("party") == "kerala_state_congress_socialist"]
+    assert crossed and not any(m["pid"] in real for m in crossed)

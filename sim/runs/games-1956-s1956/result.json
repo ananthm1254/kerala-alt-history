@@ -1,0 +1,45 @@
+{
+  "run": "games-1956-s1956",
+  "seed": 1956,
+  "games": "Melbourne 1956",
+  "hockey": {
+    "pool": [
+      "Kerala",
+      "Great Britain",
+      "Afghanistan"
+    ],
+    "games": [
+      "Kerala 0-5 Great Britain",
+      "Kerala 2-2 Afghanistan",
+      "Great Britain 3-1 Afghanistan"
+    ],
+    "points": {
+      "Kerala": 1,
+      "Great Britain": 4,
+      "Afghanistan": 1
+    },
+    "goal_difference": {
+      "Kerala": -5,
+      "Great Britain": 7,
+      "Afghanistan": -2
+    },
+    "kerala_place_in_pool": 3,
+    "note": "a pool winner would have met a medal team in the semifinal; Kerala's pool place ends its tournament unless first"
+  },
+  "individual": {
+    "athletics": {
+      "entrants": 4,
+      "medals": 1,
+      "finalists": 3,
+      "medal_colours": [
+        "bronze"
+      ]
+    },
+    "swimming": {
+      "entrants": 2,
+      "medals": 0,
+      "finalists": 1,
+      "medal_colours": []
+    }
+  }
+}

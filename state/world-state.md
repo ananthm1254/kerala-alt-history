@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1956** (approved 2026-11-04; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
+*As of: **1 January 1957** (approved 2026-11-13; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
@@ -9,6 +9,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Next session (handoff 2026-11-12, Claude):** D14 steps 1-5 and D15 phases 0-4 are built and merged (D15 sections 9-10; phases 3-4 shadow in 1956, live from 1957). **The user accepted all 19 choices in `collab/reviews/choices-to-review-2026-11-12.md` on 2026-11-12** (19 choices Claude took on the user's instruction to proceed autonomously; the key ones: trade at 19-20% of GDP after the rubber fix, reserves above target, phases 3-4 live from 1957 with a 1957 dip, vacant portfolios filled by rule). Five-year check: `python tools/multi_year.py run|compare|show`. Then the 1956 year cycle (`simulate 1956`). Still open: D15 phases 5-7; D14 multi-year backtests (ministry durations, 1959 firm sizes); framework review R3-R7, X2, X5, decisions D4, D5. The full suite always runs in parallel.
 - **1956 cycle (2026-11-12):** proposal approved as recommended; builds T-0111 and T-0112 merged; research fact-checked. Phase 4 done: steering run `sim/runs/world-1956-01_1956-12-steer-s1956` (r4) reviewed clean. The user accepted the February election (KSC 88, CPK 52, KML 10, TMK 10), the October split (Kerala Socialist Party, 6 members; Left Front with the CPK from November) and the ministry carrying on after two bill defeats in November. House at December: KSC 81, CPK 52, KML 10, TMK 10, KSP 6, Changanassery vacant (by-election due 1957-01 inside the World). **Next: phase 5, month pages and annual figures.**
 - **1956 cycle (2026-11-13):** phase 5 done: month pages `timeline/1956/01`–`12` drafted (status draft), annual engines and neighbours filled; phase 6: 1956 wiki pages written and the batch overview with nine "Decisions for you" in `timeline/1956/_year.md` §"The 1956 month batch". **Waiting for the user's approval** (skill `year-approve` next).
+- **1956 cycle (2026-11-13), approved:** the user approved the batch as recommended (decisions 1–9), with October–December rerun as r5 after A. J. John was wrongly carried into the split (A-PO-W4b) and the two new November defeats carried on; Melbourne drawn (`games-1956-s1956`, one athletics bronze); `world_approved` built; indicators appended; State at 1 January 1957 below. **Next: tasks T-0114 to T-0116 (and T-0113), then the 1957 kickoff.**
   - **User decisions 2026-11-11** (`state/decisions.md`): 1953-55 growth restated as 1956 revised estimates (notes on the year pages); the RBK's reserve and peg rule; comparator figures (Ceylon, India) are guides, not targets.
 - **D16 written 2026-11-13 (proposed, not canon, nothing built):** `sim/design/D16-econ-phases-5-7.md` redesigns D15 phases 5 to 7 from the 1956 run (investment unposted at 7.2% of output, household saving not lent, no household credit, land or debt). Build brief for one Opus session: `collab/tasks/T-0113-d16-phases-5-7.md`. Defaults: shadow from 1957-01, live 9999. **U1 decided 2026-11-13 (user): phase 5 live from 1957-01 with phases 3-4 if the checks pass** (conditions in D16 section 3; else 1958-01). **Decisions waiting for the user:** D16 U2 to U5.
 - **Video pipeline** set up 2026-10-18: see `video/README.md`. Smoke test (Travancore–Zamorin War, 1757) rendered and
@@ -103,6 +104,65 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1957 (approved 2026-11-13; monthly batch 1956, run world-1956-01_1956-12-steer-s1956, r5)
+- **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC). The [[1956 Kerala general election]] (February, first
+  past the post, 14 SC seats): **KSC 88** (34.5%), CPK 52 (33.3%), KML 10, TMK 10, Loyalists 0 (12.9%), independents (the old community
+  lists) 0 (9.7%), KJV 0 (0.8%); turnout 76.8%. Cabinet from 1 March: Varghese (Finance), C. Kesavan (Home), John Varkey (Industries
+  and Labour), A. J. John (Education), Usman Saheb (Health), and the new ministers V. Itty Kurian (Food and Supply), R. M. Seethi Moulavi
+  (Public Works, given up by the PM) and C. Kumaran Panicker (Revenue and Land); E. K. Padmanabhan Kartha and K. P. Kesava Menon lost
+  their seats. **N. Raghavan Panicker** (KSC, Changanassery) died in August: by-election **due 1957**. In October Congress's socialist
+  wing broke away as the **[[Kerala Socialist Party]]** (6 members, leader **N. Venkatesha Pai**), in the **[[Left Front (Kerala)|Left
+  Front]]** with the CPK from November. The Government holds **81 of the 159 sitting members** (the run's count, 82 of 160, still holds
+  the dead member: T-0114). In November it lost four ordinary bills and carried on; a no-confidence motion was lost **65–78**. Approval
+  **32.0%** (Dec); vote intention **KSC 28.3%, CPK 26.0%** (37.1% and 30.2% in September, before the split and the exposure). **23
+  Acts** and 7 Ordinances in 1956 (two lapsed with their defeated bills). The Agricultural Workers Bill has not been introduced; nor
+  have the Foreign Contributions Bill and the party-funding disclosure bill (announced June).
+- **Senate of Kerala:** the half elected and nominated on 1 March 1956 (to 1962): **KSC 31, CPK 8, the old community lists 3,
+  Loyalists 3, KML 3, independent 1, TMK 1**. The other half retires in March 1959.
+- **Constitution and what is due:** Art. 77 first past the post; no MMP amendment was introduced in 1956 (whether it comes
+  is the new ministry's platform's choice, B6). Changanassery by-election (1957). The Speaker's office after V. Itty Kurian joined the cabinet is not
+  in canon (the run still lists him; T-0114). Next general election by **February 1961**.
+- **Planning:** [[First Five-Year Plan (Kerala)]]: the mid-term review (July budget) re-phased lagging schemes to 1958, no new schemes,
+  revised outlay **Rs 7,751 lakh**; the Second Plan is prepared from August 1958. Opened in 1956: the [[Calicut Medical College]]
+  (Oct); 19 development projects open. The [[High Range Colonisation Scheme]]: the committee reported (May: open to all, small fixes to
+  the allotment rules); 25 colonies, 20,377 acres, 4,075 families (Oct).
+- **Money and budget:** ME 1132 budget (Jul): **a deficit of Rs 316 lakh**. **Universal ration cards** decided (Dec; accepted, terms in
+  the 1957 proposal); the food price-equalisation account holds Rs 532 lakh. RBK reserves **Rs 57.3 crore**, cover **6.9 months**
+  (4.4 at the March low); notes Rs 50.8 crore; peg 1:1 (US$0.21). Three small banks failed and one run (March, Rs 88 lakh) was met by
+  the Reserve Bank. Export credit through RBK refinancing from July (482 firms by December); the [[Kerala State Financial Corporation]]
+  (May). The [[Cochin Stock Exchange]] opened 1 January (index 127.8 in December).
+- **Economy:** GDP Rs 564 crore (current prices; **Rs 277 a head**, **1.01 times India's**, from 1.18, because India's prices rose about
+  14% and Kerala's econ price level only 1.6%: review T-0116); real growth **3.0%**, real income per head **+0.1%** with population
+  +2.85%. Poverty published on the new household measure: **49.8%** (series break; 43.6% on the old). Rice harvest 1.16 Mt (−2.9%);
+  stocks 2.48 months (Dec). Consumer index **379.0** (Dec; +4.7% on the year). Unemployment 4.34% (Dec). Suez (Canal blocked from 31
+  October) turned the trade balance to deficit in November–December. Exports and imports 18.8% and 20.0% of GDP on the fuller trade
+  coverage (series break).
+- **Language and the border:** the TTNC renamed the **[[Tamizh Makkal Katchi]]** (Jan; 10 of 11 seats); the **[[Kannada Janata
+  Vedike]]** founded (Jan; no seat). India's States Reorganisation Act (1 Nov) has no force in the Kingdom; the ministry renewed its
+  offer of language talks (no reply yet: the 1957 proposal); Mysore became the Kannada state; a Kannada protest at Mangalore (19 Nov).
+  Tamil-taluk movement support 2.35%; Canara 0.17%.
+- **The CPK and the Cold War:** the secret speech divided its leaders (Mar); the Palghat congress kept the parliamentary line without a
+  split (Apr). In September the Soviet Union's covert funding (about Rs 11.8 lakh a year to the party, its press and its fronts) was
+  **exposed in a newspaper disclosure** (details unstated); a police counter-intelligence branch was set up. Over Hungary the CPK
+  defended the Soviet action; the Church held protest meetings in Kottayam.
+- **Foreign:** a small barter with the Soviet Union (Apr). After Sinhala Only the talks with **Ceylon** on Kerala nationals stalled and
+  some nationals came home (Jul). Kerala applied to the **AFC** (Jun; to be admitted at its next congress). At the UN Kerala voted for
+  the Suez cease-fire and withdrawal resolutions and for the resolution asking the Soviet Union to leave Hungary.
+- **Society and sport:** population **20.60 M** (Dec 1956); birth rate 43.4, death rate 14.3; adult literacy 63.3%. No floods,
+  epidemics or communal riots. FACT SC won the 1955–56 league; Cochin the inter-division title. At **Melbourne**, Kerala's first
+  Olympic team (athletics, hockey, swimming) won **a bronze in athletics, Kerala's first Olympic medal** (event and athlete open;
+  `games-1956-s1956`); hockey went out third in its pool.
+- **Hidden (never on a page unless exposed):** no US covert money; the High Range scheme's language aim stays hidden. The minority
+  practice gap (D4) continues.
+- **Gaps (method), before the 1957 kickoff:**
+  - **T-0114:** a dead member's seat still counts for the party, and the Speaker is not refreshed when he is appointed minister.
+  - **T-0115:** the month digest drops covert items even once they are exposed.
+  - **T-0116:** the econ price level (+1.6%) against the CPI (+4.7%) and export prices; the Kerala/India income ratio rests on it.
+  - **T-0113:** D16 phases 5 to 7 (investment and finance, household balance sheets, prices and tax incidence); phase 5 live from
+    1957-01 with phases 3–4 if the checks pass (user 2026-11-13).
+  - A-PO-W4b (new): a real person does not follow an invented split.
+  - A-SPG7–9b (weak): the Melbourne draw.
 
 ## State at 1 January 1956 (approved 2026-11-04; monthly batch 1955, run world-1955-01_1955-12-steer-s1955)
 - **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC). **96 of 160** in the approved World, after the Kochi

@@ -207,5 +207,43 @@
    "bill": "kerala_weights_and_measures_bill_1956"
   },
   "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-government_defeat-1956-11-09-15",
+  "kind": "government_defeat",
+  "iso": "1956-11-09",
+  "date": "9 November",
+  "p": 1.0,
+  "text": "The government is defeated on the Kerala Ports (Second Amendment) Bill, 1956 (lost 74\u201375 (1 abstention; rebels: N. A. Chadayan (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+  "run_id": "world-1956-01_1956-12-steer-s1956",
+  "shock": {
+   "id": "leg-government_defeat-1956-11-09-15",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "The government is defeated on the Kerala Ports (Second Amendment) Bill, 1956 (lost 74\u201375 (1 abstention; rebels: N. A. Chadayan (KSC, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+   "type": "government_defeat",
+   "bill": "kerala_ports_second_amendment_bill_1956"
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-government_defeat-1956-11-14-16",
+  "kind": "government_defeat",
+  "iso": "1956-11-14",
+  "date": "14 November",
+  "p": 1.0,
+  "text": "The government is defeated on the Kerala Fisheries (Amendment) Bill, 1956 (lost 78\u201378 (the Speaker's casting vote against; rebels: N. Mathew Joseph (KSC, no))). Does the ministry resign, seek a confidence vote, or carry on?",
+  "run_id": "world-1956-01_1956-12-steer-s1956",
+  "shock": {
+   "id": "leg-government_defeat-1956-11-14-16",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "The government is defeated on the Kerala Fisheries (Amendment) Bill, 1956 (lost 78\u201378 (the Speaker's casting vote against; rebels: N. Mathew Joseph (KSC, no))). Does the ministry resign, seek a confidence vote, or carry on?",
+   "type": "government_defeat",
+   "bill": "kerala_fisheries_amendment_bill_1956"
+  },
+  "note": "the run continues on the recommended branch, pending approval"
  }
 ]

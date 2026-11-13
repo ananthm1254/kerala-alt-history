@@ -1,0 +1,13 @@
+{
+ "run_id": "elec-1956-byelections-s1956",
+ "method": "no by-election held in 1956; this record lists the seat left vacant at the year's approval (2026-11-13) so that the approved World's dead member is read as a vacancy",
+ "byelections": [],
+ "vacant": [
+  {
+   "seat": "Changanassery",
+   "since": "1956-09",
+   "member": "N. Raghavan Panicker (P00217, KSC), died August 1956",
+   "rule": "by-election due in 1957 (timeline/1956/08.md); the seat's count in the House is fixed by T-0114 (decision 4 of the 1956 batch)"
+  }
+ ]
+}

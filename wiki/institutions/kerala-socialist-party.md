@@ -21,19 +21,31 @@ aliases: [KSP]
 | Origin | The socialist wing of the [[Kerala State Congress]] |
 | Members in the House | 6 sitting members at the split |
 | Alliance | [[Left Front (Kerala)]] with the [[Communist Party of Kerala]], from November 1956 |
-| Leader | not named in the sources |
+| Leader | [[N. Venkatesha Pai]] (Puttur) |
 
 </div>
 
-The **Kerala Socialist Party** (KSP) is a party that broke away from the [[Kerala State Congress]] in October 1956. It was formed by the socialist wing of Congress with 6 sitting members of the Assembly. The ministry of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]] kept its majority, with 81 of the House's 159 sitting members.[^oct]
+The **Kerala Socialist Party** (KSP) is a party that broke away from the [[Kerala State Congress]] in October 1956. It was formed by the socialist wing of Congress with 6 sitting members of the Assembly, led by [[N. Venkatesha Pai]]. The ministry of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]] kept its majority, with 81 of the House's 159 sitting members.[^oct]
 
 ## The split
 The break came in October 1956, eight months after the [[1956 Kerala general election]]. In the same month the KSC's vote intention fell from 37.1% to 28.1% and the CPK's from 30.2% to 26.2%; the KSP's own share is not reported.[^oct] An earlier socialist wing had formed inside Congress in 1934 and left in 1939 to found the [[Communist Party of Kerala]]; the 1956 breakaway is a separate event.[^tl]
 
 ## The Left Front
-In November the KSP and the CPK formed a pre-poll Left Front, to fight the Changanassery by-election, due in 1957, and the next general election together.[^nov] The KSP held one place on the select committee of 15 on the Kerala Hindu Religious Endowments (Amendment) Bill, 1956.[^nov]
+In November the KSP and the CPK formed a pre-poll Left Front, to fight the Changanassery by-election, due in 1957, and the next general election together.[^nov]
 
-<!-- TODO: the party's leader, its six members and its vote share are not in the sources. -->
+## Members
+The six members who left Congress, all first elected in 1946:[^oct]
+
+| Member | Constituency |
+|---|---|
+| [[N. Venkatesha Pai]] (leader) | Puttur (Canara) |
+| A. V. Thomas Thomas | Kalamassery |
+| G. S. Kumaran | Irinjalakuda |
+| C. Chacko Mathew | Kanjirappally North |
+| R. P. Divakaran | Vamanapuram |
+| T. K. Joseph Chacko | Udumbanchola |
+
+<!-- TODO: the party's vote share is not in the sources. -->
 
 ## Notes
 The party exists only in this history (alternate, ◆).

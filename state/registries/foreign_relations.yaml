@@ -20,7 +20,9 @@ india:
   their_mission: Thiruvananthapuram (assumed with the treaty; the form is not yet canon)
   treaties: ["Treaty of Friendship, 15 Aug 1947; working terms Dec 1947 (own tariff, free trade, semi-open border, Periyar lease, rupee legal tender to 15 Aug 1950, Malabar-Canara railway purchase); confirmed by an exchange of letters after India became a republic (Feb 1950)"]
   interests: [trade (most of Kerala's), the border and the travel permit, the rupee peg, the Periyar lease, the language border, UN sponsorship]
-  next: '1956: the Kerala election (February) watched by Delhi; Mahé stays an Indian enclave (talks declined May 1955); the SRC''s lines on the border (Kerala''s frontiers not for an Indian commission, resolution Nov 1955); the TTNC after its walkout'
+  next: '1957: India''s second general election (watched as a neighbour); the TMK''s reply to the renewed language-talks offer; Mahé stays an Indian enclave'
+  record_1956:
+    - '1956-11: India''s States Reorganisation Act takes effect (R); no force in the Kingdom; the ministry renews its offer of language talks; Kannada protest at Mangalore (19 Nov) (1956/11)'
   record_1955:
     - '1955-05: India declines talks on Mahé''s future; Kerala protests (k7-mahe_talks_1955; 1955/05)'
     - '1955-10: the SRC report; Pattom''s ''Not one inch'' speech; the Assembly''s frontiers resolution (Nov) (1955/10-11)'
@@ -60,7 +62,9 @@ ceylon:
   mission: Colombo (1948, P7)
   treaties: ["exchange of letters on the Malayalis in Ceylon (Aug 1951)"]
   interests: [Malayalis in Ceylon and the 1948-49 citizenship laws, trade, shipping, later the Tamil question (arc E)]
-  next: 'Talks on registering Kerala nationals agreed (Jun 1955; approved 2026-11-04): their first round is due'
+  next: 'The stalled talks on Kerala nationals (after Sinhala Only); whether to reopen them is open'
+  record_1956:
+    - '1956-07: after the Sinhala Only Act and the June riots the talks on Kerala nationals stall and some nationals come home (F1, p 0.35; approved 2026-11-13; 1956/07)'
   record_1955:
     - '1955-06: Ceylon agrees to talks on Kerala nationals (k7-ceylon_nationals_1955; 1955/06)'
     - '1955-12: Ceylon admitted to the UN in the package of 16; Kerala welcomes it (1955/12)'
@@ -153,7 +157,11 @@ soviet_union:
   mission: none
   treaties: ["small barter agreement (Nov 1953)"]
   interests: [the UN vote (no objection to Kerala, Aug 1948), the CPK and the Cold War (direction 3), thorium]
-  next: The Soviet trade offer of November 1955 (content open); whether to exchange resident envoys is still open in canon
+  next: 'After the September 1956 exposure of Soviet funding of the CPK and the November vote on Hungary: the barter''s renewal and resident envoys are open in canon'
+  record_1956:
+    - '1956-04: the 1955 trade offer ends in a small barter of rubber, pepper and cashew for machinery (k7-soviet_trade_offer_1956, p 0.35; 1956/04)'
+    - '1956-09: the Soviet Union''s covert funding of the CPK (about Rs 11.8 lakh a year) exposed in a newspaper disclosure; a police counter-intelligence branch set up (1956/09)'
+    - '1956-11: Kerala votes at the UN for the resolution asking the Soviet Union to leave Hungary (1956/11)'
   record_1955:
     - '1955-11: Khrushchev and Bulganin spend a day in Trivandrum from the Coimbatore leg of their Indian tour, with a Soviet trade offer (k7-soviet_visit_1955, p 0.40; 1955/11)'
   policy_1949: "Non-resident: the London envoy accredited to Moscow"

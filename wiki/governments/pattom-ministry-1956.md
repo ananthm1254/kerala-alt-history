@@ -61,7 +61,7 @@ On 4 July [[T. M. Varghese]] presented the budget for ME 1132: revenue Rs 3,077 
 The Agricultural Workers Bill promised in the Maharaja's address was not introduced in 1956.[^dec]
 
 ## The November defeats
-On 5 November the Government was defeated on the Kerala Motor Vehicles Taxation (Second Amendment) Bill, 1956 (72–74), and on 6 November on the Kerala Weights and Measures Bill, 1956 (74–76). Both bills had replaced Ordinances. They were ordinary bills, not matters of confidence, and the ministry carried on. On 12 November [[A. K. Gopalan]] moved no confidence, supported by the CPK, the KML and the TMK; after two days it was lost 71–74 with 6 abstentions. The two Ordinances lapsed on 17 December.[^nov][^dec]
+In the November session the Government was defeated on four bills: the Kerala Motor Vehicles Taxation (Second Amendment) Bill, 1956 (72–74, 5 November), the Kerala Weights and Measures Bill, 1956 (74–76, 6 November), the Kerala Ports (Second Amendment) Bill, 1956 (74–75, 9 November) and the Kerala Fisheries (Amendment) Bill, 1956 (78–78 on the Speaker's casting vote, 14 November). The first two had replaced Ordinances. They were ordinary bills, not matters of confidence, and the ministry carried on. On 12 November [[A. K. Gopalan]] moved no confidence, supported by the CPK, the KML and the TMK; after two days it was lost 65–78 with 6 abstentions. On 14 November CPK members crowded the well of the House over corruption in the civil supplies department, and [[M. P. Prabhakaran]] was suspended for the day. The two Ordinances lapsed on 17 December. The year closed with 23 Acts.[^nov][^dec]
 
 ## Ration cards
 In December the Government decided to issue ration cards to every household.[^dec]

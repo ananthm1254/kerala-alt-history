@@ -1,8 +1,9 @@
 ---
 period: 1956
-status: proposed          # skeleton -> proposed (year proposal for the user) -> approved
-summary: ""
-sim_runs: [kickoff-1956-s1956, _p1956_preview]
+status: approved          # skeleton -> proposed (year proposal for the user) -> approved
+summary: "Pattom's Congress keeps power in February; the Soviet funding of the CPK is exposed; the socialist wing breaks away and joins the CPK in a Left Front; four bill defeats in November; Suez and Hungary; universal ration cards; Kerala's first Olympic medal."
+sim_runs: [kickoff-1956-s1956, _p1956_preview, world-1956-01_1956-12-steer-s1956, games-1956-s1956]
+approved: "2026-11-13"
 months: [1956/01, 1956/02, 1956/03, 1956/04, 1956/05, 1956/06, 1956/07, 1956/08, 1956/09, 1956/10, 1956/11, 1956/12]
 ---
 
@@ -249,8 +250,8 @@ Malabar, and the islands (E9, approved 2026-10-07), are the Kingdom's, so India 
 - Nov: India's linguistic-states struggle: effect on Kerala's minority taluks and the border (user 2026-10-20) (States Reorganisation Act in force (Mysore and Kerala states; Kanyakumari to Madras), India: 1 Nov 1956)
 - Nov–Dec: Summer Olympics (Games of the XVI Olympiad, Melbourne: 22 Nov – 8 Dec 1956)
 
-## The 1956 month batch (draft, for the user)
-Drafted 2026-11-13 by Claude. Pages [[January 1956]] to [[December 1956]] (`timeline/1956/01`–`12`, status draft). Run
+## The 1956 month batch (approved)
+Drafted 2026-11-13 by Claude; **approved 2026-11-13** (user: "Approve as recommended"). Pages [[January 1956]] to [[December 1956]] (`timeline/1956/01`–`12`, status approved). Run
 `world-1956-01_1956-12-steer-s1956` (seed 1956, from the approved end-1955 World), the fourth run of the year: r1 stopped at the
 election, r2 ran on after you accepted it, r3 stopped at the October split, and r4 ran the whole year after your decision
 (r1–r3 archived as `_archive_world-1956-steer-s1956-r1` to `-r3`). The run review of r4 was clean. Builds T-0111 (the politics landscape)
@@ -270,6 +271,7 @@ Wiki pages:
 - **The October split:** Congress's socialist wing breaks away as the Kerala Socialist Party with 6 members, allied with the CPK in a Left
   Front from November. The September exposure of Soviet funding of the CPK stands as drawn.
 - **The November bill defeats:** the ministry carries on, since these were ordinary bills.
+- **At approval, October to December rerun (r5).** A real member, A. J. John (Vaikom, KSC), had been carried into the invented split. You chose a rerun ("Rerun Oct–Dec (Recommended)"): a real person no longer follows an invented breakaway (A-PO-W4b; r4 archived as `_archive_world-1956-steer-s1956-r4`). January to October and every economic figure are unchanged. G. S. Kumaran (Irinjalakuda) crosses in John's place, and November changes: four bill defeats instead of two (Ports (Second Amendment) 74–75 and Fisheries (Amendment) 78–78 added; you chose "Carry on (Recommended)"), the no-confidence motion lost 65–78, one disorderly scene, and the year ends with 23 Acts.
 
 **Small details inside approved items (Claude):**
 - **Government seats** are written as 88, then 87 from the August death, then **81 of 159 sitting members** from October. The run's
@@ -299,9 +301,9 @@ Wiki pages:
     Seethi Moulavi.
   - The Senate's half is elected on 1 March (KSC 31 of 50).
   - **N. Raghavan Panicker** (KSC, Changanassery) dies in August, and the by-election falls in 1957.
-  - In **October** the socialist wing leaves as the **[[Kerala Socialist Party]]** (6 members). The Government holds **81** seats.
-  - In **November** the Government loses two bills and carries on, and survives a no-confidence motion **71–74**.
-  - The year has **24 Acts** and 7 Ordinances, two of which lapse. None is a major reform: the Agricultural Workers Bill is still to come.
+  - In **October** the socialist wing leaves as the **[[Kerala Socialist Party]]** (6 members, led by N. Venkatesha Pai). The Government holds **81** seats.
+  - In **November** the Government loses four bills and carries on, and survives a no-confidence motion **65–78**.
+  - The year has **23 Acts** and 7 Ordinances, two of which lapse. None is a major reform: the Agricultural Workers Bill is still to come.
   - Approval is flat at **32–33%**. Vote intention falls in October with the split and the exposure: KSC 37.1% to 28.1%, CPK 30.2% to
     26.2%.
 - **The CPK and the Cold War.**
@@ -343,10 +345,10 @@ Wiki pages:
   - Kerala applies to the Asian Football Confederation and is to be admitted at its next congress (June).
 - **Sport and culture.**
   - FACT SC win the league, and Cochin win the inter-division title.
-  - A first Olympic team (athletics, hockey and swimming) goes to Melbourne.
+  - A first Olympic team (athletics, hockey and swimming) goes to Melbourne and wins **a bronze in athletics**, Kerala's first Olympic medal.
   - Five Malayalam films are released.
 
-### Decisions for you
+### Decisions for the user (all approved as recommended, 2026-11-13)
 1. **Approve the batch as drafted**, with the draws of the year:
    - the death of N. Raghavan Panicker (◆);
    - the Soviet barter (35%);
@@ -360,34 +362,41 @@ Wiki pages:
    - (a) **accept**, with the card's terms (who qualifies, the ration and the cost) set in the 1957 proposal;
    - (b) reverse it.
    *Recommended: (a).* A fuller ration system fits the ration margin and the equalisation account (Rs 532 lakh).
+   *Approved (a):* the terms go to the 1957 proposal.
 3. **Melbourne results** (none were drawn):
    - (a) **a small discrete draw at approval** for the team's events, written into the November and December pages;
    - (b) record participation only.
    *Recommended: (a).*
+   *Done:* `sim/periods/games_1956.py`, run `games-1956-s1956` (seed 1956; A-SPG7–9b, weak). Hockey: a pool with Great Britain and Afghanistan, 0–5 and 2–2, third. Athletics: 3 of 4 in finals, **one bronze**. Swimming: 1 of 2 in a final.
 4. **The seat count after a death:**
    - (a) **accept 81 of 159 on the pages**, and fix the engine so that a vacant seat leaves its party's count (a method task before 1957);
    - (b) keep the run's 82 of 160.
    *Recommended: (a).*
+   *Approved (a):* engine fix on the board as T-0114.
 5. **The Kerala Socialist Party's members and leader:**
    - (a) **named at approval by the registry's appointment rule** from the six KSC members who crossed;
    - (b) left unnamed until 1957.
    *Recommended: (a).* The by-election and the Left Front need named people.
+   *Done:* after the r5 rerun the six are N. Venkatesha Pai (Puttur), A. V. Thomas Thomas (Kalamassery), G. S. Kumaran (Irinjalakuda), C. Chacko Mathew (Kanjirappally North), R. P. Divakaran (Vamanapuram) and T. K. Joseph Chacko (Udumbanchola). Leader by the appointment rule (A-NE-C1, seed 1956): **N. Venkatesha Pai** 3.75, ahead of A. V. Thomas Thomas 3.65.
 6. **The digest tool** drops exposed covert items. *Recommended:* fix it to keep an item once it has been exposed (a small task before
    1957).
+   *Approved:* on the board as T-0115.
 7. **How the funding was exposed:**
    - (a) **a newspaper disclosure**, details unstated;
    - (b) a Government statement in the House;
    - (c) leave it unstated.
    *Recommended: (a).* The House was not sitting in September.
+   *Done:* written into [[September 1956]] and the CPK page.
 8. **Prices against nominal income** (the annual figures): the consumer index rose 4.7% but the econ price level only 1.6%, while India's
    prices rose about 14%. This is why the Kerala/India ratio falls to 1.01.
    - (a) **a review task before the 1957 kickoff**: check the econ price level against the CPI and the export prices; 1956 stays as run;
    - (b) leave it.
    *Recommended: (a).*
+   *Approved (a):* on the board as T-0116.
 9. **Small open details**, left open on the pages: the polling day, the day of Panicker's death, and the TMK's reply to the talks offer.
    *Recommended:* leave them open; the TMK's reply goes to the 1957 proposal.
 
-**Approve as recommended?** Or answer by number and option (for example "2 (b), 3 (b)").
+**Approved as recommended (user, 2026-11-13).**
 
 ## The year in brief
 See "The 1956 month batch" above (the year in brief, by domain), written at the close.
@@ -455,8 +464,8 @@ are not comparable line by line)
 | Unemployment, labour engine (year mean, %) | — | **4.4** | econ: 5.3; the pages use the labour engine (4.43% in January to 4.34% in December) |
 
 Sport (state at December): the 1955–56 league won by **FACT SC (Alwaye)** with 21 points ([[April 1956]]); the inter-division final
-Travancore 0–1 **Cochin** at Thrissur ([[May 1956]]); the 1956–57 league led by FACT SC. The first Olympic team went to Melbourne;
-its results are not yet drawn ([[November 1956]]).
+Travancore 0–1 **Cochin** at Thrissur ([[May 1956]]); the 1956–57 league led by FACT SC. The first Olympic team went to Melbourne
+and won a bronze in athletics (`games-1956-s1956`, [[November 1956]]).
 
 *Series notes (January 1956).* As decided on 2026-11-10, **poverty, the Gini and public debt are published from the new sources from
 1956** (the households' cells and the ledger), so each series breaks at January 1956:

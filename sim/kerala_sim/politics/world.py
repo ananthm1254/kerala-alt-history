@@ -472,7 +472,10 @@ class PoliticalWorld:
                         return 0.0
                     tot = sum(float(self.PID[k][i].sum()) for k in self.PID)
                     return float(self.PID[new.key][i].sum()) / max(tot, 1e-9)
-                held = [s for s, m in self.members.items() if m.get("party") == old.key]
+                real = set()                                      # A-PO-W4b (user 2026-11-13): a real person does not follow an invented breakaway
+                if len(self.reg) and "real" in self.reg.columns:
+                    real = set(self.reg.loc[self.reg["real"].astype(str).str.strip().str.lower().isin(["true", "1", "r"]), "pid"])
+                held = [s for s, m in self.members.items() if m.get("party") == old.key and m.get("pid") not in real]
                 for seat in sorted(held, key=lean, reverse=True)[:n_mla]:
                     self.members[seat]["party"] = new.key
                 if self.gov.get("parties"):
