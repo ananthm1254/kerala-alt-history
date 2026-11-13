@@ -13,10 +13,14 @@ import gzip
 import json
 import time
 import urllib.request
+import os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-RAW = HERE / "raw" / "world" / "worldbank_wdi"
+# D17 housekeeping: the raw downloads and the two large tables live outside OneDrive (KSIM_WORLD_DATA; sim/data/SOURCES.md)
+_EXT = Path(r"C:/Users/anant/kerala-data/world-record")
+WDATA = Path(os.environ.get("KSIM_WORLD_DATA") or (_EXT if _EXT.is_dir() else HERE))
+RAW = WDATA / "raw" / "world" / "worldbank_wdi"
 INDICATORS = ["SP.POP.TOTL", "NY.GDP.MKTP.CD", "NY.GDP.MKTP.KD", "NY.GDP.PCAP.CD", "NY.GDP.PCAP.PP.KD", "FP.CPI.TOTL",
               "PA.NUS.FCRF", "NE.EXP.GNFS.CD", "NE.IMP.GNFS.CD", "FI.RES.TOTL.CD",
               "GC.NLD.TOTL.GD.ZS"]

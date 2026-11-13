@@ -11,6 +11,9 @@ from kerala_sim import worldrecord as wr
 
 DATA = wr.WORLD_DIR.parent
 PROC = DATA / "processed" / "econ"
+if not PROC.is_dir():                     # D17 housekeeping: the git-ignored processed files kept outside OneDrive
+    from kerala_sim.paths import WORLD_DATA
+    PROC = WORLD_DATA / "processed" / "econ"
 
 COLUMNS = {
     "country": ["code", "iso3", "name", "name_history", "valid_from", "valid_to", "predecessor", "successor",

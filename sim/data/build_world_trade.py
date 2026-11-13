@@ -20,20 +20,24 @@ Output is above 10 MB, so it is git-ignored and rebuilt by this script.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-RAW = HERE / "raw" / "world" / "cepii_tradhist"
-OUT = HERE / "world" / "trade_year.csv"
+# D17 housekeeping: the raw downloads and the two large tables live outside OneDrive (KSIM_WORLD_DATA; sim/data/SOURCES.md)
+_EXT = Path(r"C:/Users/anant/kerala-data/world-record")
+WDATA = Path(os.environ.get("KSIM_WORLD_DATA") or (_EXT if _EXT.is_dir() else HERE))
+RAW = WDATA / "raw" / "world" / "cepii_tradhist"
+OUT = WDATA / "world" / "trade_year.csv"
 FIRST_YEAR = 1948
 
 
 def _imf_after_tradhist(last: int) -> pd.DataFrame:
     """IND and LKA exports (FOB, US$) to the 16 partners of ``processed/econ/imf_dots.csv`` for the years after TRADHIST.
     The rest of the world's bilateral trade after 2014 is not in the record (IMF full matrix not fetched)."""
-    p = HERE / "processed" / "econ" / "imf_dots.csv"
+    p = next((q for q in (HERE / "processed" / "econ" / "imf_dots.csv", WDATA / "processed" / "econ" / "imf_dots.csv") if q.exists()), HERE / "processed" / "econ" / "imf_dots.csv")
     cols = ["exporter", "importer", "year", "value", "unit", "source"]
     if not p.exists():
         return pd.DataFrame(columns=cols)
