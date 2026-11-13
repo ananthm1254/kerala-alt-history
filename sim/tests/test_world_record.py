@@ -125,7 +125,9 @@ def test_event_has_one_row_per_source_row():
     n = sum(len(pd.read_csv(f)) for f in (DATA.parent / "calendar" / "real").glob("*.csv"))
     n += len(pd.read_csv(DATA / "india_policies.csv"))
     assert len(ev) == n
-    assert ev.fate.isna().all() and ev.depends_on.isna().all()
+    assert ev.fate.isna().all()                                   # D17 W5: depends_on is filled from event_depends.csv (tests/test_d17_w5_fate.py)
+    dep = pd.read_csv(DATA / "world" / "event_depends.csv")
+    assert ev.depends_on.notna().sum() == len(dep) and set(ev[ev.depends_on.notna()].id) == set(dep.id)
 
 
 def test_reader_country_mapping_1960_1975_1995():
