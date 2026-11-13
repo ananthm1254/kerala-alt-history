@@ -37,6 +37,7 @@ class Phase3(BaseEngine):
         self.ref_plan: dict[str, float] = {}    # sector -> the shadow year's plan value (Rs lakh a year)
         self.ref_year: int | None = None
         self.prev_value: dict[str, float] = {}  # sector -> last month's value (Rs lakh)
+        self.inv_hist: dict[str, list] = {}     # A-IN-13: sector -> the register's investment sales, the last 12 live months (saved only when used)
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()
@@ -89,6 +90,13 @@ class Phase3(BaseEngine):
                         inv_by[r["seller"]] = inv_by.get(r["seller"], 0.0) + float(r["amount_lakh"])
                 margin = float(phase567.block("phase5").get("trade_margin", p3["invest_shares"].get("trade_transport_tourism", 0.15)))
                 inv_by["trade_transport_tourism"] = inv_by.get("trade_transport_tourism", 0.0) + margin * sum(float(r["amount_lakh"]) for r in rows)
+                if phase567.block("phase5").get("phase3_smooth_months", 12):   # A-IN-13: the register follows the seasons, the reference (the plan's I) does not;
+                    n = int(phase567.block("phase5").get("phase3_smooth_months", 12))   # so phase 3 reads its trailing mean and only a lasting change adds demand
+                    for k, v in inv_by.items():
+                        h = self.inv_hist.setdefault(k, [])
+                        h.append(float(v))
+                        del h[:-n]
+                        inv_by[k] = sum(h) / len(h)
         io = yaml.safe_load((paths.SIM / "params" / "econ_io.yaml").read_text(encoding="utf-8"))["sales"]
         nt = list(p3["nontraded"])
         uses: dict[str, dict] = {}
@@ -134,10 +142,12 @@ class Phase3(BaseEngine):
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "phase3.json").write_text(json.dumps({"ref": self.ref, "ref_plan": self.ref_plan, "ref_year": self.ref_year, "prev_value": self.prev_value}), encoding="utf-8")
+        (folder / "phase3.json").write_text(json.dumps({"ref": self.ref, "ref_plan": self.ref_plan, "ref_year": self.ref_year, "prev_value": self.prev_value,
+                                                         **({"inv_hist": self.inv_hist} if self.inv_hist else {})}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "phase3.json"
         if p.is_file():
             d = json.loads(p.read_text(encoding="utf-8"))
             self.ref, self.ref_plan, self.ref_year, self.prev_value = d["ref"], d["ref_plan"], d["ref_year"], d["prev_value"]
+            self.inv_hist = d.get("inv_hist", {})
