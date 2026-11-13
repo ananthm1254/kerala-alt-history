@@ -1,4 +1,4 @@
-status: claimed (parts A, B and C dispatched 2026-11-13; B and C write their own part files, joined at review)
+status: done (parts A, B, C reviewed and accepted 2026-11-13; rows joined in sim/data/manual/twin_year.csv)
 runner: `researcher` subagent (Sonnet), in the main checkout; three runs, one per part (A, B, C), each within its context limit
 created: 2026-11-13 by Claude
 
