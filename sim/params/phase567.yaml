@@ -5,7 +5,8 @@
 
 phase5:
   shadow_from: 1957          # the register, finance and capital are computed and published (investment.month, investment.year) from here
-  live_from: 9999            # the register posts investment and (later steps) finance, capital, imports and phase 3 read it from here
+  live_from: 9999            # U1 (D16 section 3): NOT set at the end of T-0113 session 2, see collab/reports/T-0113.md "U1 decision": condition 1 fails with 1957 (tests/test_phase34.py::test_government_spending_multiplier_is_between_one_and_two: 0.85) because
+                             # construction_utilities sits at phase 3's capacity ceiling (1.15) in 7 of 12 months of 1957. Set to 1957 once phase 3's investment reference is re-based (choice 8). With 9999 every number equals main's.
   # ---- 4.1 the register
   # A-IN-1 (weak, R-0113 section 2: no Kerala split found; judgement): the goods an investor buys, as shares of its spending. construction = buildings, works, land improvement;
   # machinery_home = made in the state (sector modern_mfg); machinery_import = imported (paid by the imports engine, not posted by the register); planting = the vintage engine's trees.
