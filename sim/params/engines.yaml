@@ -59,3 +59,5 @@
 - {key: worlddelta, module: kerala_sim.world.engines.worlddelta, class: WorldDelta, enabled: true, phase: close}   # D17 W1: alternate minus twin, shadow from 1957-01
 - {key: worldmarkets, module: kerala_sim.world.engines.worldmarkets, class: WorldMarkets, enabled: true, phase: close}   # D17 W2: world price delta by good, shadow from 1957-01
 - {key: worldtrade, module: kerala_sim.world.engines.worldtrade, class: WorldTrade, enabled: true, phase: close}   # D17 W3: trade partners by exact hat algebra, yearly, shadow from 1957-01
+
+- {key: worldresponse, module: kerala_sim.world.engines.worldresponse, class: WorldResponse, enabled: true, phase: close}   # D17 W6/W7: labour substitution, tier 1 and 2 response, promotion; yearly shadow from 1957-01
