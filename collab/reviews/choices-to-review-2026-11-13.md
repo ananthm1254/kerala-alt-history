@@ -78,3 +78,13 @@ alternative, where it is set, how to undo it.
     rest, U3 India's 1957-58 crisis replays unless the delta beats the real margin).
 17. Twin shares outside [0, 1] (rubber in 14 years) are reported, not clipped (A-IR-4): the Kerala and India series
     come from different sources. Seats, exports by good, grain allotments, central taxes and transfers are gaps.
+
+## D17 W5, event fates (merged 99379ad; full table in `collab/reports/D17-W5.md` section 6)
+18. **23 of 315 real events have a condition** (13 election margins with real figures from Wikipedia lists, grade B;
+    8 hung Lok Sabha houses with the margin as a named gap; the 1966 devaluation with its threshold a gap; one
+    event link). Everything else replays. Margins are seats over the majority line, not vote share; a fork needs a
+    delta strictly larger than the margin. Edit in `sim/data/world/event_depends.csv`.
+19. **No fork can fire in a real run yet**: no engine publishes the deltas the conditions read (India's model,
+    D18 part B, and W6 would). The 1957 replay had no false forks.
+20. **Canon proposal, not applied:** the Cochin Shipyard (India, 1972) lies in the Kingdom's own territory, so it
+    cannot happen as recorded in India; left blank as a territorial case for the Kerala side (year research).
