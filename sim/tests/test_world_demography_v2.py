@@ -182,7 +182,7 @@ def test_no_canon_reads_shadow():
     assert "demog_pop_m" not in rec["indicators"]
     # agriculture reads demography.N (lagged) only in its v2 path, from 1952-01, when demography is native (T-0053 item 5);
     # in 1951 it never reads it, so the shadow guard is kept for every other reader
-    reads = {r.lstrip("~") for e in w.engines if e.key not in ("demography", "agriculture", "labour", "disasters", "firms_agent", "phase4") for r in e.reads}   # T-0057: labour reads ~demography.N only from 1952 (it returns before any read in the shadow years)
+    reads = {r.lstrip("~") for e in w.engines if e.key not in ("demography", "agriculture", "labour", "disasters", "firms_agent", "phase4", "worlddelta") for r in e.reads}   # D17 W1: worlddelta reads ~demography.N from 1957 (shadow, demography native since 1952); T-0057: labour reads ~demography.N only from 1952 (it returns before any read in the shadow years)
     assert not any(r.startswith("demography.") for r in reads)
 
 
