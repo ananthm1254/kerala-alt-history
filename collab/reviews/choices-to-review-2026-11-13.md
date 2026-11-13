@@ -53,3 +53,28 @@ alternative, where it is set, how to undo it.
    by the same India price ratio (D16 phase 6B's prices by good). Alternative: leave the flat level (Kerala/India
    income per head keeps drifting down on prices). Set: `sim/params/econ_pipeline.yaml`
    `sovereign.india_prices.from`. 1956 stays as run.
+
+## D17 W1, the twin and `worlddelta` (merged 95ab68d; full list in `collab/reports/D17-W1.md` section 5)
+10. **Remittances before 1980 start from a floor of 1% of the twin's gross product, ramping to the 1980 survey value
+    from 1972** (A-WD-R2, unsourced guess). Alternative: zero before the first survey (the worker's first build;
+    clearly wrong). Set: `sim/params/twin_fill.yaml` `remittance_floor_pct`, `remittance_ramp_start`.
+11. **The parts of the territory outside Kerala state earn and remit as much per head as Kerala** (A-WD-T1, weak).
+    Set: `twin_fill.yaml` `rel_income_non_kl`.
+12. Source conflicts: the journal's 33% pepper share of India (2019-20) kept over the baseline file's 64.8%; the
+    Economic Survey's 1996 tea crop kept over FAOSTAT's. Set: `twin_fill.yaml` `prefer`.
+13. **Gap filling** (A-WD13, your rule): 88.5% of the twin's yearly values are estimates (grade E), each with a rule.
+    At review Claude changed one rule: a rupee flow outside its benchmarks now keeps its **share of India's GDP**,
+    not its level (A-WD-F6); the level held flat had put India's 1995 remittances in 1956. US$ series are still held
+    flat in dollars (weak).
+14. `worlddelta` publishes money deltas twice, nominal and at 1956 prices. **Open question for you:** V3 shows the
+    Kingdom's nominal output falling to 0.66 of the twin's by 1969 while its 1956-price output stays within 2%. That
+    is T-0116's flat India price level (item 9), not a units error.
+15. **The Kingdom's population runs 17-20% above the twin's territory** every year 1957-69 (V3). Not changed; a
+    question for the demography review (the 1947 opening population and its growth since).
+
+## D17 W4, India without Kerala (D18, proposed; part A merged f05abce)
+16. **Only part A (accounting) is built**, in shadow; part B (the reduced model of India's response) is a design
+    for you to rule on (D18 section 4: U1 wait until the 1957 deltas are measured, U2 Tamil Nadu, Karnataka and the
+    rest, U3 India's 1957-58 crisis replays unless the delta beats the real margin).
+17. Twin shares outside [0, 1] (rubber in 14 years) are reported, not clipped (A-IR-4): the Kerala and India series
+    come from different sources. Seats, exports by good, grain allotments, central taxes and transfers are gaps.
