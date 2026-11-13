@@ -1,0 +1,30 @@
+# World record: licence and coverage check (T-0117, phase W0 of D17)
+
+Checked 2026-11-13 on each dataset's own page. The project's use is personal and non-commercial. "Built" means the
+table in `sim/data/world/` holds it; "blocked" means nothing was downloaded, with the reason. Raw files are in
+`sim/data/raw/world/<dataset>/` (git-ignored).
+
+| Dataset | Licence as stated on its own page | Years and countries | Format and size | Result |
+|---|---|---|---|---|
+| CEPII TRADHIST | Etalab 2.0 (stated on the page) | bilateral trade 1827-2014; this build keeps 1948-2014, 244 exporters | Stata `TRADHIST_v4.dta` 1.1 GB (not downloaded); Excel parts 1-3 of the bilateral trade file 27, 23 and 13 MB; `GDP_POP.xlsx` 1.3 MB | built (`trade_year`) from the three Excel parts. Flow unit is plain US$ |
+| CEPII Gravity 202211 | Etalab 2.0 (stated on the page) | 252 country ids, pairs 1948-2020 | CSV zip 207 MB (`Gravity_V202211.csv` 1.25 GB inside) | downloaded; only `Countries_V202211.csv` (ids, `first_year`, `last_year`) is used, for `country`. Pair variables (distance, borders, colony) not loaded: nothing needs them before W3 |
+| IMF direction of trade (IMTS) | free to use with attribution (IMF data portal, as recorded in `build_econ_imf.py`) | India and Ceylon to 16 partners to 2025 already in hand | gz CSV | India and Ceylon exports to the partners added to `trade_year` for 2015-2025. The full matrix after 2014 was not fetched, so `trade_year` has no bilateral trade outside those two exporters after 2014 |
+| Global Macro Database | "GMD Research Use Terms" v1.1: free for academic use, teachers and non-profit organisations; "everyone else ... may not use the GMD without our written permission"; no re-hosting | 46 variables, 239 countries, 1086-2025 | CSV, Stata or Excel from globalmacrodata.com | **blocked**: a personal hobby project is none of the three named classes, so the terms do not clearly allow it. Needs the user's go-ahead or a written permission |
+| UN World Population Prospects 2024 | CC BY 3.0 IGO (stated in the WPP publications; the download page itself is a script page that could not be read, so the dataset page statement is from the publications) | 237 countries and areas, 1950-2100 (estimates to 2023) | CSV gz 16.6 MB (demographic indicators, medium) | built into `country_year` (population, births, deaths, fertility, life expectancy, infant mortality, net migration), estimates 1950-2023 only |
+| V-Dem v16 | CC BY-SA 4.0 (stated on v-dem.net) | 202 countries, 1789-2025 | ZIP via a download form | **blocked**: the download form asks for an email address, gender and a privacy consent. No account or form is filled. The v15 copy on curate.nd.edu is listed as "All Rights Reserved" and holds only huge coder-level files |
+| Archigos 4.1 | none stated on the page; it asks users to cite Goemans, Gleditsch and Chiozza (2009) | leaders 1875-2015 (not "to 2004" as the research note said) | Stata `Archigos_4.1_stata14.dta` | **blocked**: no licence can be found, so by the task's rule it is not downloaded. The page is public and asks only for citation; the user may vouch for it |
+| David Jacks, real commodity prices | the SFU page that carried the statement ("freely provided") now returns 404; ICPSR record E198401 | 42 commodities, 1850-2023 (per ICPSR record) | openICPSR project 198401 | **blocked**: the author's page is gone, and openICPSR needs a login to download. Which of pepper, tea, rubber, coconut oil, copra, cashew, coffee and cardamom it holds could not be checked (secondary sources list tea, rubber and coffee; none lists pepper, coconut oil, copra, cashew or cardamom) |
+| World Bank bilateral migrant stocks 1960-2000 (Ozden, Parsons, Schiff, Walmsley) | CC BY 4.0 (datacatalog.worldbank.org, dataset 0039577) | 226 x 226, 1960, 1970, 1980, 1990, 2000 | no file: "No Data Available"; the data are served only through an interactive DataBank query | **blocked**: nothing to download. `people_flows` starts in 1990 from UN DESA (below) |
+| UN DESA International Migrant Stock 2024 (in hand) | CC BY 3.0 IGO | destination x origin, 1990-2024 | xlsx 5.8 MB | built (`people_flows`, stocks) |
+| Voeten UNGA data, Harvard Dataverse doi:10.7910/DVN/LEJUQZ | CC0 1.0 (stated in the dataset record) | ideal points 1946-2025 (197 states, 11,610 country-years); agreement scores by pair | CSV 1.4 MB (ideal points), 145 MB (agreement scores, not taken) | the dataset **no longer holds individual roll calls** (the research note and D17 expected them); `votes` is not built. Country-year ideal points are in `country_year` as `unga_ideal_point` |
+| FAOSTAT trade, crops and livestock | CC BY 4.0 (fao.org database terms) | 1961-2024, all countries | zip 93 MB | downloaded for step 5 (India's export shares); also the only source in the record of world exports by good |
+| WDI (World Bank) | CC BY 4.0 | 1950-2025, all countries | JSON via the API | 12 indicators fetched for every country by `build_world_fetch_wdi.py`; the 50 comparator-only indicators already in hand are kept |
+| PWT 10.01, Maddison 2023, Pink Sheet, IMF ER and CPI (in hand) | CC BY 4.0 (PWT, Maddison, Pink Sheet); IMF free with attribution | see `country_year` and `price_month` | | built, widened to every country in the raw file for PWT and Maddison; WDI widened by fetch; IMF raw holds only 11 comparator countries |
+| International Futures (Pardee Center) | not found | history mostly from 1960, 188 countries, "5,000+ series" | the online system and a desktop download that asks for an email address | looked at once, not used. No bulk export was found, and the desktop download asks for an email address |
+
+## What is in the record and what is not
+
+See the report `collab/reports/T-0117.md` for rows, countries and years per table from 1956 to 2025. Absent on
+purpose: regime type and leader (V-Dem, Archigos blocked), bloc, votes, bilateral trade outside India and Ceylon after
+2014, bilateral remittances (model estimates only), goods-level bilateral trade (UN Comtrade by good is not in the record;
+India's and Ceylon's exports by good from 1975/1988 are in `processed/econ/comtrade_exports.csv`).
