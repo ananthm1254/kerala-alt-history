@@ -1,0 +1,6 @@
+# D17 W3 (A-WD9, A-WD10, A-WD-T*): the trade partners calculation of the world deviation layer. Read by world/engines/worldtrade.py.
+base_year: 1956          # the matrix of the year the layer starts from; held for every later year (A-WD-T7)
+theta: 4.0               # trade elasticity (A-WD9); range 4 to 8
+border_cost: 0.02        # change in the cost of trade between the Kingdom and the rest of India, over trade inside India (A-WD10; weak: small, above zero)
+deficit: fixed           # fixed | prop_own  (Costinot and Rodriguez-Clare 5.1)
+import_intensity: 1.0    # Kerala's foreign purchases per unit of income relative to India's (A-WD-T3; weak)

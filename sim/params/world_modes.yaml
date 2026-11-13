@@ -72,6 +72,10 @@ rules:
   - {years: "1957-", engines: [worlddelta], mode: shadow}
   - {years: "1947-1956", engines: [worldfate], mode: "off"}   # D17 W5: the fate engine (real events against record + delta), shadow from 1957-01; nothing reads it (its own switch)
   - {years: "1957-", engines: [worldfate], mode: shadow}
+  - {years: "1947-1956", engines: [worldmarkets], mode: "off"}   # D17 W2: the world commodity markets (price delta by good), shadow from 1957-01; nothing reads it (its own switch)
+  - {years: "1957-", engines: [worldmarkets], mode: shadow}
+  - {years: "1947-1956", engines: [worldtrade], mode: "off"}   # D17 W3: trade partners (hat algebra), shadow from 1957-01; nothing reads it (its own switch)
+  - {years: "1957-", engines: [worldtrade], mode: shadow}
   # Approved years: the canon engine imports them. T-0006/T-0007 add their engines to this row.
   - {years: "1947-1949", engines: [canon, params, climate, population, agriculture, money, festivals, econ, politics, legislature, hazards, negotiations, effects, society, commodities, sport, people, flows, development], mode: import}
   - {years: "1947-1949", engines: "*", mode: shadow}

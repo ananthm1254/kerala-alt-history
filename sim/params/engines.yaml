@@ -57,3 +57,5 @@
 - {key: phase3,      module: kerala_sim.world.engines.phase3,      class: Phase3,             enabled: true, phase: social}   # T-0109: D15 phase 3, demand-led months (shadow 1956, live 1957)
 - {key: phase4,      module: kerala_sim.world.engines.phase4,      class: Phase4,             enabled: true, phase: social}   # T-0109: D15 phase 4, wages and jobs (shadow 1956, live 1957)
 - {key: worlddelta, module: kerala_sim.world.engines.worlddelta, class: WorldDelta, enabled: true, phase: close}   # D17 W1: alternate minus twin, shadow from 1957-01
+- {key: worldmarkets, module: kerala_sim.world.engines.worldmarkets, class: WorldMarkets, enabled: true, phase: close}   # D17 W2: world price delta by good, shadow from 1957-01
+- {key: worldtrade, module: kerala_sim.world.engines.worldtrade, class: WorldTrade, enabled: true, phase: close}   # D17 W3: trade partners by exact hat algebra, yearly, shadow from 1957-01
