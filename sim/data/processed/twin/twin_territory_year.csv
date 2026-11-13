@@ -1,0 +1,264 @@
+metric,year,value,unit,basis,grade,rule,kl_value,kl_grade
+population,1956,17580405.78,persons,cy,E,A-WD-T2,15133751.32521246,E
+population,1957,17960472.22,persons,cy,E,A-WD-T2,15472258.301403815,E
+population,1958,18348845.76,persons,cy,E,A-WD-T2,15818336.894867571,E
+population,1959,18745709.14,persons,cy,E,A-WD-T2,16172156.465150658,E
+population,1960,19151249.15,persons,cy,E,A-WD-T2,16533890.159980929,E
+population,1961,19565656.69,persons,cy,E,A-WD-T2,16903715.0,A
+population,1962,20021257.63,persons,cy,E,A-WD-T2,17302879.908706628,E
+population,1963,20487499.81,persons,cy,E,A-WD-T2,17711470.71132727,E
+population,1964,20964632.38,persons,cy,E,A-WD-T2,18129709.991245676,E
+population,1965,21452910.36,persons,cy,E,A-WD-T2,18557825.58793754,E
+population,1966,21952594.72,persons,cy,E,A-WD-T2,18996050.72108735,E
+population,1967,22463952.58,persons,cy,E,A-WD-T2,19444624.117637713,E
+population,1968,22987257.29,persons,cy,E,A-WD-T2,19903790.141837213,E
+population,1969,23522788.66,persons,cy,E,A-WD-T2,20373798.928360313,E
+population,1970,24070833.04,persons,cy,E,A-WD-T2,20854906.51857028,E
+population,1971,24631683.5,persons,cy,E,A-WD-T2,21347375.0,A
+population,1972,25070927.48,persons,cy,E,A-WD-T2,21726265.843874346,E
+population,1973,25518031.62,persons,cy,E,A-WD-T2,22111881.55539967,E
+population,1974,25973137.07,persons,cy,E,A-WD-T2,22504341.493081737,E
+population,1975,26436387.5,persons,cy,E,A-WD-T2,22903767.13389936,E
+population,1976,26907929.19,persons,cy,E,A-WD-T2,23310282.11090545,E
+population,1977,27387911.05,persons,cy,E,A-WD-T2,23724012.251494195,E
+population,1978,27876484.67,persons,cy,E,A-WD-T2,24145085.616348322,E
+population,1979,28373804.39,persons,cy,E,A-WD-T2,24573632.539077573,E
+population,1980,28880027.3,persons,cy,E,A-WD-T2,25009785.666559897,E
+population,1981,29395313.35,persons,cy,E,A-WD-T2,25453680.0,A
+population,1982,29787156.16,persons,cy,E,A-WD-T2,25796608.281236958,E
+population,1983,30184253.28,persons,cy,E,A-WD-T2,26144156.71194053,E
+population,1984,30586675.56,persons,cy,E,A-WD-T2,26496387.537723534,E
+population,1985,30994494.84,persons,cy,E,A-WD-T2,26853363.842811868,E
+population,1986,31407783.92,persons,cy,E,A-WD-T2,27215149.561342433,E
+population,1987,31826616.58,persons,cy,E,A-WD-T2,27581809.488813877,E
+population,1988,32251067.61,persons,cy,E,A-WD-T2,27953409.293691017,E
+population,1989,32681212.83,persons,cy,E,A-WD-T2,28330015.52916668,E
+population,1990,33117129.07,persons,cy,E,A-WD-T2,28711695.645080544,E
+population,1991,33558894.21,persons,cy,E,A-WD-T2,29098518.0,A
+population,1992,33861308.77,persons,cy,E,A-WD-T2,29361819.440546755,E
+population,1993,34166522.94,persons,cy,E,A-WD-T2,29627503.395852268,E
+population,1994,34474563.33,persons,cy,E,A-WD-T2,29895591.42438787,E
+population,1995,34785456.83,persons,cy,E,A-WD-T2,30166105.279699694,E
+population,1996,35099230.56,persons,cy,E,A-WD-T2,30439066.91217283,E
+population,1997,35415911.94,persons,cy,E,A-WD-T2,30714498.470813487,E
+population,1998,35735528.65,persons,cy,E,A-WD-T2,30992422.305045594,E
+population,1999,36058108.62,persons,cy,E,A-WD-T2,31272860.966524877,E
+population,2000,36383680.07,persons,cy,E,A-WD-T2,31555837.210968092,E
+population,2001,36712271.52,persons,cy,E,A-WD-T2,31841374.0,A
+population,2002,36910580.95,persons,cy,E,A-WD-T2,31994486.690652426,E
+population,2003,37110068.03,persons,cy,E,A-WD-T2,32148335.640237667,E
+population,2004,37310740.75,persons,cy,E,A-WD-T2,32302924.38913637,E
+population,2005,37512607.19,persons,cy,E,A-WD-T2,32458256.494753554,E
+population,2006,37715675.49,persons,cy,E,A-WD-T2,32614335.531600397,E
+population,2007,37919953.83,persons,cy,E,A-WD-T2,32771165.091376495,E
+population,2008,38125450.49,persons,cy,E,A-WD-T2,32928748.783052526,E
+population,2009,38332173.8,persons,cy,E,A-WD-T2,33087090.2329533,E
+population,2010,38540132.15,persons,cy,E,A-WD-T2,33246193.084841188,E
+population,2011,38749334.0,persons,cy,E,A-WD-T2,33406061.0,A
+population,2012,38959787.89,persons,cy,E,A-WD-T2,33566697.65731921,E
+population,2013,39171502.41,persons,cy,E,A-WD-T2,33728106.75337865,E
+population,2014,39384486.23,persons,cy,E,A-WD-T2,33890292.00253353,E
+population,2015,39598748.1,persons,cy,E,A-WD-T2,34053257.136999965,E
+population,2016,39814296.8,persons,cy,E,A-WD-T2,34217005.906940825,E
+population,2017,40031141.23,persons,cy,E,A-WD-T2,34381542.080552034,E
+population,2018,40249290.33,persons,cy,E,A-WD-T2,34546869.44414931,E
+population,2019,40468753.12,persons,cy,E,A-WD-T2,34712991.802255265,E
+population,2020,40689538.69,persons,cy,E,A-WD-T2,34879912.97768697,E
+population,2021,40911656.21,persons,cy,E,A-WD-T2,35047636.81164395,E
+population,2022,41135114.92,persons,cy,E,A-WD-T2,35216167.16379652,E
+population,2023,41359924.13,persons,cy,E,A-WD-T2,35385507.91237465,E
+population,2024,41586093.23,persons,cy,E,A-WD-T2,35555662.95425722,E
+population,2025,41813631.7,persons,cy,E,A-WD-T2,35726636.20506163,E
+gsdp_cur_cr,1956,525.8200601,Rs crore,fy,E,A-WD-T1,452.64200000000005,E
+gsdp_cur_cr,1957,541.1035905,Rs crore,fy,E,A-WD-T1,466.14000000000004,E
+gsdp_cur_cr,1958,602.7475577,Rs crore,fy,E,A-WD-T1,519.6220000000001,E
+gsdp_cur_cr,1959,634.5497931,Rs crore,fy,E,A-WD-T1,547.4340000000001,E
+gsdp_cur_cr,1960,694.4279345,Rs crore,fy,E,A-WD-T1,599.522,D
+gsdp_cur_cr,1961,743.8649186,Rs crore,fy,E,A-WD-T1,642.6608,E
+gsdp_cur_cr,1962,808.4057454,Rs crore,fy,E,A-WD-T1,698.6448000000001,E
+gsdp_cur_cr,1963,938.8552421,Rs crore,fy,E,A-WD-T1,811.6416,E
+gsdp_cur_cr,1964,1107.179258,Rs crore,fy,E,A-WD-T1,957.462,E
+gsdp_cur_cr,1965,1180.23328,Rs crore,fy,E,A-WD-T1,1020.9600000000002,E
+gsdp_cur_cr,1966,1350.506246,Rs crore,fy,E,A-WD-T1,1168.622,E
+gsdp_cur_cr,1967,1598.578012,Rs crore,fy,E,A-WD-T1,1383.7168,E
+gsdp_cur_cr,1968,1710.527753,Rs crore,fy,E,A-WD-T1,1481.0808,E
+gsdp_cur_cr,1969,1902.942417,Rs crore,fy,E,A-WD-T1,1648.1960000000001,E
+gsdp_cur_cr,1970,2053.339558,Rs crore,fy,E,A-WD-T1,1779.008,D
+gsdp_cur_cr,1971,2185.968066,Rs crore,fy,E,A-WD-T1,1894.4982,E
+gsdp_cur_cr,1972,2396.989514,Rs crore,fy,E,A-WD-T1,2077.212,E
+gsdp_cur_cr,1973,2902.15617,Rs crore,fy,E,A-WD-T1,2514.7760000000003,E
+gsdp_cur_cr,1974,3407.969653,Rs crore,fy,E,A-WD-T1,2952.8244,E
+gsdp_cur_cr,1975,3639.130856,Rs crore,fy,E,A-WD-T1,3152.8440000000005,E
+gsdp_cur_cr,1976,3900.095871,Rs crore,fy,E,A-WD-T1,3378.6448,E
+gsdp_cur_cr,1977,4395.22618,Rs crore,fy,E,A-WD-T1,3807.2418000000002,E
+gsdp_cur_cr,1978,4735.030595,Rs crore,fy,E,A-WD-T1,4101.2244,E
+gsdp_cur_cr,1979,5164.659691,Rs crore,fy,E,A-WD-T1,4472.9444,E
+gsdp_cur_cr,1980,6113.509597,Rs crore,fy,E,A-WD-T1,5294.232000000001,D
+gsdp_cur_cr,1981,7103.271489,Rs crore,fy,E,A-WD-T1,6150.790000000001,E
+gsdp_cur_cr,1982,7854.844439,Rs crore,fy,E,A-WD-T1,6802.540800000002,E
+gsdp_cur_cr,1983,9042.955038,Rs crore,fy,E,A-WD-T1,7832.575199999999,E
+gsdp_cur_cr,1984,10014.48152,Rs crore,fy,E,A-WD-T1,8675.2672,E
+gsdp_cur_cr,1985,11166.03417,Rs crore,fy,E,A-WD-T1,9674.156,E
+gsdp_cur_cr,1986,12345.00196,Rs crore,fy,E,A-WD-T1,10697.064000000002,E
+gsdp_cur_cr,1987,13862.80713,Rs crore,fy,E,A-WD-T1,12013.8848,E
+gsdp_cur_cr,1988,16248.25631,Rs crore,fy,E,A-WD-T1,14083.073600000002,E
+gsdp_cur_cr,1989,18436.87151,Rs crore,fy,E,A-WD-T1,15982.174800000003,E
+gsdp_cur_cr,1990,21264.17203,Rs crore,fy,E,A-WD-T1,18435.488,D
+gsdp_cur_cr,1991,25128.18924,Rs crore,fy,E,A-WD-T1,21788.354,E
+gsdp_cur_cr,1992,29671.08335,Rs crore,fy,E,A-WD-T1,25728.390999999996,E
+gsdp_cur_cr,1993,35053.81917,Rs crore,fy,E,A-WD-T1,30396.922399999996,E
+gsdp_cur_cr,1994,42184.51292,Rs crore,fy,E,A-WD-T1,36581.49199999999,E
+gsdp_cur_cr,1995,50742.05928,Rs crore,fy,E,A-WD-T1,44003.742999999995,E
+gsdp_cur_cr,1996,60152.60947,Rs crore,fy,E,A-WD-T1,52166.08099999999,E
+gsdp_cur_cr,1997,68244.02167,Rs crore,fy,E,A-WD-T1,59184.72189999999,E
+gsdp_cur_cr,1998,80106.4082,Rs crore,fy,E,A-WD-T1,69474.04239999999,E
+gsdp_cur_cr,1999,91929.11835,Rs crore,fy,E,A-WD-T1,79729.2661,E
+gsdp_cur_cr,2000,101158.2269,Rs crore,fy,E,A-WD-T1,87735.28499999999,D
+gsdp_cur_cr,2001,108645.1286,Rs crore,fy,E,A-WD-T1,94230.34939999998,E
+gsdp_cur_cr,2002,116174.8057,Rs crore,fy,E,A-WD-T1,100701.5652,E
+gsdp_cur_cr,2003,129263.3708,Rs crore,fy,E,A-WD-T1,111980.45299999996,E
+gsdp_cur_cr,2004,146475.8381,Rs crore,fy,E,A-WD-T1,126815.97379999998,E
+gsdp_cur_cr,2005,165809.6582,Rs crore,fy,E,A-WD-T1,143468.898,E
+gsdp_cur_cr,2006,192868.3728,Rs crore,fy,E,A-WD-T1,166781.4176,E
+gsdp_cur_cr,2007,220497.157,Rs crore,fy,E,A-WD-T1,190557.95179999998,E
+gsdp_cur_cr,2008,246436.9319,Rs crore,fy,E,A-WD-T1,212846.26719999997,E
+gsdp_cur_cr,2009,282486.6822,Rs crore,fy,E,A-WD-T1,243833.3498,E
+gsdp_cur_cr,2010,336305.4303,Rs crore,fy,E,A-WD-T1,290109.936,D
+gsdp_cur_cr,2011,422277.0501,Rs crore,fy,E,A-WD-T1,364047.88,A
+gsdp_cur_cr,2012,478558.4566,Rs crore,fy,E,A-WD-T1,412313.0,A
+gsdp_cur_cr,2013,540094.4385,Rs crore,fy,E,A-WD-T1,465041.21,A
+gsdp_cur_cr,2014,595659.4228,Rs crore,fy,E,A-WD-T1,512564.05,A
+gsdp_cur_cr,2015,653512.9167,Rs crore,fy,E,A-WD-T1,561993.61,A
+gsdp_cur_cr,2016,738742.4731,Rs crore,fy,E,A-WD-T1,634886.4,A
+gsdp_cur_cr,2017,816873.7358,Rs crore,fy,E,A-WD-T1,701588.26,A
+gsdp_cur_cr,2018,918402.6131,Rs crore,fy,E,A-WD-T1,788285.5800000001,A
+gsdp_cur_cr,2019,947727.3243,Rs crore,fy,E,A-WD-T1,812934.63,A
+gsdp_cur_cr,2020,900262.8274,Rs crore,fy,E,A-WD-T1,771723.89,A
+gsdp_cur_cr,2021,1079142.986,Rs crore,fy,E,A-WD-T1,924465.42,A
+gsdp_cur_cr,2022,1213319.006,Rs crore,fy,E,A-WD-T1,1038734.06,A
+gsdp_cur_cr,2023,1327065.354,Rs crore,fy,E,A-WD-T1,1135371.56,A
+gsdp_cur_cr,2024,1460290.875,Rs crore,fy,E,A-WD-T1,1248533.01,A
+gsdp_cur_cr,2025,1578167.392,Rs crore,fy,E,A-WD-T1,1348426.5774925342,E
+remittances_cr,1956,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1957,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1958,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1959,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1960,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1961,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1962,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1963,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1964,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1965,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1966,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1967,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1968,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1969,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1970,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1971,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1972,0.0,Rs crore,fy,E,A-WD-T1,0.0,E
+remittances_cr,1973,38.09079973,Rs crore,fy,E,A-WD-T1,33.006435,E
+remittances_cr,1974,89.45920339,Rs crore,fy,E,A-WD-T1,77.5116405,E
+remittances_cr,1975,143.2907775,Rs crore,fy,E,A-WD-T1,124.14323250000002,E
+remittances_cr,1976,204.7550332,Rs crore,fy,E,A-WD-T1,177.378852,E
+remittances_cr,1977,288.4367181,Rs crore,fy,E,A-WD-T1,249.85024312500002,E
+remittances_cr,1978,372.8836594,Rs crore,fy,E,A-WD-T1,322.9714215,E
+remittances_cr,1979,474.5031091,Rs crore,fy,E,A-WD-T1,410.95176675000005,E
+remittances_cr,1980,641.9185077,Rs crore,fy,E,A-WD-T1,555.8943600000001,E
+remittances_cr,1981,788.4631353,Rs crore,fy,E,A-WD-T1,682.7376900000002,E
+remittances_cr,1982,919.0167994,Rs crore,fy,E,A-WD-T1,795.8972736000002,E
+remittances_cr,1983,1112.28347,Rs crore,fy,E,A-WD-T1,963.4067496,E
+remittances_cr,1984,1291.868116,Rs crore,fy,E,A-WD-T1,1119.1094688,E
+remittances_cr,1985,1507.414613,Rs crore,fy,E,A-WD-T1,1306.0110600000003,E
+remittances_cr,1986,1740.645276,Rs crore,fy,E,A-WD-T1,1508.2860240000005,E
+remittances_cr,1987,2037.832647,Rs crore,fy,E,A-WD-T1,1766.0410656,E
+remittances_cr,1988,2485.983215,Rs crore,fy,E,A-WD-T1,2154.7102608,E
+remittances_cr,1989,2931.46257,Rs crore,fy,E,A-WD-T1,2541.1657932,E
+remittances_cr,1990,3508.588386,Rs crore,fy,E,A-WD-T1,3041.8555200000005,E
+remittances_cr,1991,4300.061384,Rs crore,fy,E,A-WD-T1,3728.53207825,E
+remittances_cr,1992,5259.199523,Rs crore,fy,E,A-WD-T1,4560.3573047499995,E
+remittances_cr,1993,6427.99409,Rs crore,fy,E,A-WD-T1,5574.035645099999,E
+remittances_cr,1994,7993.965199,Rs crore,fy,E,A-WD-T1,6932.192733999998,E
+remittances_cr,1995,9926.415347,Rs crore,fy,E,A-WD-T1,8608.232224374999,E
+remittances_cr,1996,12135.78896,Rs crore,fy,E,A-WD-T1,10524.506841749997,E
+remittances_cr,1997,14186.226,Rs crore,fy,E,A-WD-T1,12303.024064962496,E
+remittances_cr,1998,15741.31355,Rs crore,fy,E,A-WD-T1,13652.0,B
+remittances_cr,1999,19819.91792,Rs crore,fy,E,A-WD-T1,17189.62977116,E
+remittances_cr,2000,13503.86168,Rs crore,fy,E,A-WD-T1,11712.0,B
+remittances_cr,2001,15681.59731,Rs crore,fy,E,A-WD-T1,13601.0,B
+remittances_cr,2002,18519.61439,Rs crore,fy,E,A-WD-T1,16053.0,B
+remittances_cr,2003,22277.58261,Rs crore,fy,E,A-WD-T1,19299.0,B
+remittances_cr,2004,19636.60924,Rs crore,fy,E,A-WD-T1,17001.0,B
+remittances_cr,2005,21452.44662,Rs crore,fy,E,A-WD-T1,18562.0,B
+remittances_cr,2006,27479.86681,Rs crore,fy,E,A-WD-T1,23763.0,B
+remittances_cr,2007,29596.64621,Rs crore,fy,E,A-WD-T1,25578.0,B
+remittances_cr,2008,46788.52482,Rs crore,fy,E,A-WD-T1,40411.0,B
+remittances_cr,2009,44131.63824,Rs crore,fy,E,A-WD-T1,38093.0,B
+remittances_cr,2010,46620.93162,Rs crore,fy,E,A-WD-T1,40217.0,B
+remittances_cr,2011,56603.20145,Rs crore,fy,E,A-WD-T1,48798.0,B
+remittances_cr,2012,74387.20458,Rs crore,fy,E,A-WD-T1,64090.0,B
+remittances_cr,2013,82292.64591,Rs crore,fy,E,A-WD-T1,70857.0,B
+remittances_cr,2014,76292.98447,Rs crore,fy,E,A-WD-T1,65650.0,B
+remittances_cr,2015,77946.83701,Rs crore,fy,E,A-WD-T1,67031.0,B
+remittances_cr,2016,80484.97631,Rs crore,fy,E,A-WD-T1,69170.0,B
+remittances_cr,2017,99074.37722,Rs crore,fy,E,A-WD-T1,85092.0,B
+remittances_cr,2018,133406.7402,Rs crore,fy,E,A-WD-T1,114506.0,B
+remittances_cr,2019,141567.8062,Rs crore,fy,E,A-WD-T1,121433.0,B
+remittances_cr,2020,155025.4294,Rs crore,fy,E,A-WD-T1,132891.0,B
+remittances_cr,2021,168840.5408,Rs crore,fy,E,A-WD-T1,144640.0,B
+remittances_cr,2022,222791.5654,Rs crore,fy,E,A-WD-T1,190734.0,B
+remittances_cr,2023,253512.767,Rs crore,fy,E,A-WD-T1,216893.0,B
+remittances_cr,2024,284756.7206,Rs crore,fy,E,A-WD-T1,243463.93695,E
+remittances_cr,2025,307742.6414,Rs crore,fy,E,A-WD-T1,262943.18261104415,E
+emigrants_stock,1973,96765.50452,persons,cy,E,A-WD-T1,83849.23282120352,E
+emigrants_stock,1974,113490.6182,persons,cy,E,A-WD-T1,98333.58291520346,E
+emigrants_stock,1975,133106.6714,persons,cy,E,A-WD-T1,115320.00000000006,E
+emigrants_stock,1976,156113.3885,persons,cy,E,A-WD-T1,135240.69809871525,E
+emigrants_stock,1977,183096.8796,persons,cy,E,A-WD-T1,158602.55308903774,E
+emigrants_stock,1978,214744.575,persons,cy,E,A-WD-T1,186000.0,C
+emigrants_stock,1979,251862.7407,persons,cy,E,A-WD-T1,218130.15822373444,E
+emigrants_stock,1980,295397.023,persons,cy,E,A-WD-T1,255810.56949844802,E
+emigrants_stock,1981,346456.5441,persons,cy,E,A-WD-T1,300000.0,C
+emigrants_stock,1982,375669.5026,persons,cy,E,A-WD-T1,325341.5313593096,E
+emigrants_stock,1983,407346.0944,persons,cy,E,A-WD-T1,352823.70675740234,E
+emigrants_stock,1984,441694.1217,persons,cy,E,A-WD-T1,382627.3501877371,E
+emigrants_stock,1985,478938.9174,persons,cy,E,A-WD-T1,414948.5601667783,E
+emigrants_stock,1986,519324.8242,persons,cy,E,A-WD-T1,450000.0,C
+emigrants_stock,1987,552073.6747,persons,cy,E,A-WD-T1,478442.02616770234,E
+emigrants_stock,1988,586888.2846,persons,cy,E,A-WD-T1,508681.7164521258,E
+emigrants_stock,1989,623898.9976,persons,cy,E,A-WD-T1,540832.6913195989,E
+emigrants_stock,1990,663244.3841,persons,cy,E,A-WD-T1,575015.7525615117,E
+emigrants_stock,1991,705071.7608,persons,cy,E,A-WD-T1,611359.3371863903,E
+emigrants_stock,1992,749607.8622,persons,cy,E,A-WD-T1,650000.0,C
+emigrants_stock,1993,847927.5331,persons,cy,E,A-WD-T1,735280.4354972346,E
+emigrants_stock,1994,959145.0471,persons,cy,E,A-WD-T1,831749.721269237,E
+emigrants_stock,1995,1084952.654,persons,cy,E,A-WD-T1,940875.841968534,E
+emigrants_stock,1996,1227264.67,persons,cy,E,A-WD-T1,1064319.3828176172,E
+emigrants_stock,1997,1388246.624,persons,cy,E,A-WD-T1,1203958.7989327495,E
+emigrants_stock,1998,1570348.228,persons,cy,E,A-WD-T1,1361919.0,B
+emigrants_stock,1999,1667431.643,persons,cy,E,A-WD-T1,1446147.8972420709,E
+emigrants_stock,2000,1770520.907,persons,cy,E,A-WD-T1,1535585.9935118463,E
+emigrants_stock,2001,1879987.799,persons,cy,E,A-WD-T1,1630555.4556119223,E
+emigrants_stock,2002,1997435.386,persons,cy,E,A-WD-T1,1731398.3749912947,E
+emigrants_stock,2003,2122226.308,persons,cy,E,A-WD-T1,1838478.0,B
+emigrants_stock,2004,2199798.104,persons,cy,E,A-WD-T1,1904543.045708895,E
+emigrants_stock,2005,2280211.911,persons,cy,E,A-WD-T1,1972982.1150745929,E
+emigrants_stock,2006,2363572.125,persons,cy,E,A-WD-T1,2043880.5177833743,E
+emigrants_stock,2007,2449986.987,persons,cy,E,A-WD-T1,2117326.6290944037,E
+emigrants_stock,2008,2539568.727,persons,cy,E,A-WD-T1,2193412.0,B
+emigrants_stock,2009,2587360.024,persons,cy,E,A-WD-T1,2233325.3271395494,E
+emigrants_stock,2010,2636058.498,persons,cy,E,A-WD-T1,2273964.9536170005,E
+emigrants_stock,2011,2685681.55,persons,cy,E,A-WD-T1,2315344.0958381533,E
+emigrants_stock,2012,2736246.921,persons,cy,E,A-WD-T1,2357476.2107065907,E
+emigrants_stock,2013,2787772.696,persons,cy,E,A-WD-T1,2400375.0,B
+emigrants_stock,2014,2738070.058,persons,cy,E,A-WD-T1,2356105.22478214,E
+emigrants_stock,2015,2689261.708,persons,cy,E,A-WD-T1,2312651.910741318,E
+emigrants_stock,2016,2641331.447,persons,cy,E,A-WD-T1,2270000.0,C
+emigrants_stock,2017,2555328.121,persons,cy,E,A-WD-T1,2194694.39558222,E
+emigrants_stock,2018,2472132.708,persons,cy,E,A-WD-T1,2121887.0,B
+emigrants_stock,2019,2481223.054,persons,cy,E,A-WD-T1,2128325.4093303755,E
+emigrants_stock,2020,2490354.547,persons,cy,E,A-WD-T1,2134783.354627884,E
+emigrants_stock,2021,2499527.431,persons,cy,E,A-WD-T1,2141260.8951702225,E
+emigrants_stock,2022,2508741.949,persons,cy,E,A-WD-T1,2147758.0904149394,E
+emigrants_stock,2023,2517998.35,persons,cy,E,A-WD-T1,2154275.0,B
+emigrants_stock,2024,2527296.883,persons,cy,E,A-WD-T1,2160811.6837443225,E
+emigrants_stock,2025,2536637.796,persons,cy,E,A-WD-T1,2167368.201648338,E
