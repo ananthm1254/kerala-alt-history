@@ -5,7 +5,7 @@
 Needs ``world/country.csv`` (run ``build_world_country.py`` first) and, for the IMF rows, ``processed/econ/imf_*.csv``
 (``build_econ_imf.py``). Sources, all in ``raw/`` and widened to every country the file holds:
   PWT 10.01 (183 countries, 1950-2019, CC BY 4.0), Maddison Project 2023 (all countries, 1950 on, CC BY 4.0),
-  World Bank WDI (all countries via ``build_world_fetch_wdi.py`` for 12 indicators; the 50 in-hand comparator indicators
+  World Bank WDI (all countries via ``build_world_fetch_wdi.py`` for 11 indicators; the 50 in-hand comparator indicators
   fill the rest, CC BY 4.0), IMF IMTS/ER/CPI as already processed (comparator countries; free with attribution),
   UN World Population Prospects 2024, medium variant, estimates to 2023 (CC BY 3.0 IGO),
   Voeten UNGA ideal points (``ideal_2026FP.csv``, CC0).

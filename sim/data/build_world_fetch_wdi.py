@@ -1,6 +1,6 @@
 """Fetch World Bank WDI indicators for every country (W0 world record) -> raw/world/worldbank_wdi/<id>.json.gz.
 
-    python -I sim/data/build_world_fetch_wdi.py
+    python -I sim/data/build_world_fetch_wdi.py [indicator ids ...]
 
 Source: World Bank WDI API v2 (https://api.worldbank.org/v2/country/all/indicator/<id>?format=json&source=2),
 the official data service. Licence CC BY 4.0 (https://datacatalog.worldbank.org/public-licenses). Data only; nothing
@@ -18,7 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw" / "world" / "worldbank_wdi"
 INDICATORS = ["SP.POP.TOTL", "NY.GDP.MKTP.CD", "NY.GDP.MKTP.KD", "NY.GDP.PCAP.CD", "NY.GDP.PCAP.PP.KD", "FP.CPI.TOTL",
-              "PA.NUS.FCRF", "NE.EXP.GNFS.CD", "NE.IMP.GNFS.CD", "FI.RES.TOTL.CD", "GC.BAL.CASH.GD.ZS",
+              "PA.NUS.FCRF", "NE.EXP.GNFS.CD", "NE.IMP.GNFS.CD", "FI.RES.TOTL.CD",
               "GC.NLD.TOTL.GD.ZS"]
 URL = ("https://api.worldbank.org/v2/country/all/indicator/{i}?format=json&per_page=3000&date=1950:2025&source=2")
 
@@ -36,7 +36,8 @@ def _get(url: str) -> bytes:
 
 def main() -> None:
     RAW.mkdir(parents=True, exist_ok=True)
-    for i in INDICATORS:
+    import sys
+    for i in (sys.argv[1:] or INDICATORS):
         out = RAW / f"{i}.json.gz"
         if out.exists():
             continue
