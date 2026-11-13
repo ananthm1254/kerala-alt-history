@@ -42,6 +42,26 @@ and the approved examples `research/real/1952.md` and `1953.md`.
    - becomes news only: India is a neighbour.
 
    Name the approved premise or decision behind each fate.
+
+   **`Depends on` column (D17 W5, from the 1957 table on).** The table gains a last column, `Depends on`, for the
+   events of tier 1 countries (India by state, Ceylon, Pakistan and Bangladesh, the Gulf, Britain to about 1970) and
+   any event that touches a channel of D17 section 4.4 (India's balance of payments and reserves, a commodity price
+   Kerala moves, a labour market Kerala sends to). Leave it blank for everything else: blank means the event replays
+   as recorded (A-WD8), and most rows should be blank. Fill it only where Kerala has a **named** way to change the
+   event. Use the grammar of `sim/kerala_sim/world/fate.py`, terms joined by ` & `:
+   - `level(india.reserves_cover_weeks < N)`: a world variable, record plus delta, against a threshold you can source;
+   - `margin(india.election.lead_seats, M, seats)`: an election or vote and its **real** margin (seats beyond the
+     majority line, or points of a runoff), with the figure and its source;
+   - `person(Name; Office)`: a Kerala-born person (listed in `twin_persons.csv`) holds the office;
+   - `event(ID)`: another row of `sim/data/world/event.csv` happened as recorded.
+
+   Rules: never write a number you cannot source; where the threshold or the margin is not in hand write
+   `gap:short_name` (for example `margin(india.election.lead_seats, gap:coalition_count_1998, seats)`) and list it
+   under open questions. Each filled row gets a source and a one-line why in `sim/data/world/event_depends.csv`
+   (the place to edit; then run `python -I sim/data/build_world_event.py`), and `fate.validate` must return no
+   errors (`pytest sim/tests/test_d17_w5_fate.py`). A new variable needs an entry in `fate.VARS` with its unit, the
+   chain of causes from Kerala, and the source of its record. The fate engine only reports would-be forks
+   (`worldfate.month`, shadow); a fork becomes a proposal for the user (D17 4.5), never an edit.
 6. **Open questions** for the proposal: real events whose fate needs the user (they become proposal items).
 
 ## Brief for the researcher (adapt)
