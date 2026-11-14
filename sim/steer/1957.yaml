@@ -16,7 +16,16 @@ elections: {}
 directives: []
 shocks: []
 proposals:
-  - {id: no-inputs-1957, item: A, value: "status quo; the engines' draws stand (user 2026-11-14)"}
+  - {id: no-inputs-1957, item: A, value: "SUPERSEDED 2026-11-14: the user gave policy steers U1-U7 below; the autonomous run world-1957-01_1957-12-steer-s1957 (r2) stays a test, not canon"}
+  # User policy steers 2026-11-14 (/simulate 1957). Directions, not yet sized: the proposal (timeline/1957/_year.md) turns each into options with costs,
+  # and the builds that carry them. None acts in the kickoff ensemble (status quo baseline).
+  - {id: U1-industrial-policy, item: U1, value: "raise output and export of finished, non-commodity goods incl. heavy industry; seek foreign capital, expertise and worker training"}
+  - {id: U2-kayamkulam-thermal, item: U2, value: "more power; a coal-fired thermal station at Kayamkulam"}
+  - {id: U3-rubber-goods, item: U3, value: "rubber-using industry (tyres and other goods); an MRF-type Malayali tyre works at Aluva or another industrial area"}
+  - {id: U4-vizhinjam-study, item: U4, value: "Vizhinjam port study and plan"}
+  - {id: U5-light-exports-west, item: U5, value: "textiles and cheap consumer goods for Western markets, raw materials (cotton, yarn) from India"}
+  - {id: U6-family-planning, item: U6, value: "a concerted family planning programme to cut population growth"}
+  - {id: U7-coastal-industrial-centre, item: U7, value: "for the Second Plan (preparation from 1958-08): a coastal urban-industrial centre; noted, not for 1957"}
   - {id: agent-forks-1957, item: D1, value: government_choice}
   - {id: rbk-rule-1957, item: D2, value: "as built"}
   - {id: hazard-news-third, item: G2, value: "keep hazard news at a third on the direct path"}
