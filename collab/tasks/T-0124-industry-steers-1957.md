@@ -6,7 +6,7 @@ created: 2026-11-14 by Claude
 # T-0124: Costs and precedents for the 1957 industry, power, port and family-planning steers
 
 ## Goal
-The user has steered the alternate Kingdom of Kerala's 1957 policy (sovereign since 1947, about 15 million people,
+The user has steered the alternate Kingdom of Kerala's 1957 policy (sovereign since 1947, about 21 million people,
 rupee pegged, rubber, tea, coir, cashew exporter). To size each policy in the simulation we need **real** unit costs,
 build times, outputs and precedents from the 1950s-60s. Real facts only, each with a fetched source.
 
