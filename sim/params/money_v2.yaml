@@ -25,7 +25,8 @@ twin: {assumption_prefix: A-CC-money}
 # 1 + elasticity x ((1 + g) / (1 + g_ref) - 1). g = India's net national output at constant prices over the year before ([S], RBI, series
 # india_ni_constant, the fiscal-year values interpolated by drivers.interp); g_ref = its average annual growth 1950-51 to 1958-59 from the
 # same series. The elasticity row is in econ_monthly.yaml (inputs: india_growth).
-india_growth: {series: india_ni_constant, unit: "Rs crore (1948-49 prices)", ref_from: "1950-10", ref_to: "1958-10"}
+india_growth: {series: india_ni_constant, unit: "Rs crore (1948-49 prices)", ref_from: "1950-10", ref_to: "1958-10",
+               chain: [{unit: "Rs crore (1999-2000 prices)", overlap: "1958-59"}]}   # A-DR6 (T-0126): CSO NDP at 1999-2000 prices after 1958-59
 
 # A-BK-6b (weak): the consumer pass-through of India's wholesale index to India-priced sectors' prices: dom = (WPI now / WPI at handover)^lambda.
 # 1.0 would be full pass-through (A-K4's 0.8 on the whole CPI is about 0.9 on the India-priced sectors of the basket, which are 0.91 of

@@ -126,8 +126,28 @@ def test_price_and_flat_end():
 
     pts_rub = drivers.points("rubber_rss1", "Straits cents per lb", "Singapore")
     last_rub_key = sorted(pts_rub.keys())[-1]
-    p_last, _ = drivers.price("rubber", "1965-01")
+    p_last, _ = drivers.price("rubber", "1960-03")            # flat after the old series' last point, up to the splice
     assert p_last == pts_rub[last_rub_key]
+    # A-DR6 (T-0126): from 1960-04 rubber follows the Pink Sheet, ratio-linked at 1960-03 (continuous), flat after 1980
+    new = drivers.points("rubber_rss1", "USD per kg", "Singapore", ext=True)
+    p_apr, _ = drivers.price("rubber", "1960-04")
+    assert abs(p_apr - p_last / drivers.interp(new, "1960-03") * drivers.interp(new, "1960-04")) < 1e-9
+    assert drivers.price("rubber", "1985-01")[0] == drivers.price("rubber", "1990-06")[0]
+
+
+def test_extension_gate_and_chains():
+    """A-DR6: the 1960-1980 files are read only from `extension.from` (1958-01): earlier months are unchanged; the WPI
+    chains its 1961-62 and 1970-71 bases; the rupee steps to 7.50 in June 1966."""
+    base = drivers.points("pepper_black", "Rupees per 112 lb cwt", "Cochin")
+    assert drivers.price("pepper", "1957-12")[0] == drivers.interp(base, "1957-12")
+    assert drivers.extension_from() == "1958-01"
+    w = drivers.wpi_anchors()
+    assert w["1962-04"] > w["1960-03"] and max(w) >= "1980-12"
+    assert drivers.inr_usd("1966-05") == 4.7619 and drivers.inr_usd("1966-06") == 7.5
+    g = drivers.chained_points("india_ni_constant", "Rs crore (1948-49 prices)",
+                               [{"unit": "Rs crore (1999-2000 prices)", "overlap": "1958-59"}])
+    assert g["1958-10"] == drivers.points("india_ni_constant", "Rs crore (1948-49 prices)")["1958-10"]
+    assert g["1961-10"] > g["1958-10"]
 
     pts_tea = drivers.points("tea_auction", "Ceylon Rs per lb", "Colombo")
     p_tea, _ = drivers.price("tea", "1950-06")

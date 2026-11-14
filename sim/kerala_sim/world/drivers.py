@@ -46,12 +46,34 @@ def _classify_period(period: str, note: str) -> str:
     raise ValueError(f"Unknown period format: {p}")
 
 
-@functools.lru_cache(maxsize=1)
-def table() -> pd.DataFrame:
-    """All rows of the configured files, concatenated (paths relative to paths.SIM; read with encoding="utf-8").
-    Add a column `kind`: "month" | "year" | "fiscal" (rule in Facts). Cache it (functools.lru_cache)."""
+def extension_from(cfg: dict | None = None) -> str:
+    """A-DR6 (T-0126, 2026-11-14): the first month that reads the `extension` files (the 1960-1980 series). Earlier
+    months read only `files`, so approved and accepted months are unchanged (new pepper rows in the old unit would
+    otherwise move its interpolation back to 1954). "9999-12" when there is no extension."""
+    cfg = config() if cfg is None else cfg
+    ext = cfg.get("extension") or {}
+    return str(ext.get("from", "9999-12"))
+
+
+def table(ext: bool = False) -> pd.DataFrame:
+    """All rows of the configured files (`ext`: also the `extension` files), concatenated (paths relative to
+    paths.SIM; read with encoding="utf-8"), with a column `kind`: "month" | "year" | "fiscal". Cached per file list."""
     cfg = config()
-    files = cfg.get("files", [])
+    files = list(cfg.get("files", []))
+    if ext:
+        files += list((cfg.get("extension") or {}).get("files", []))
+    return _table(tuple(files))
+
+
+def _cache_clear() -> None:
+    _table.cache_clear()
+
+
+table.cache_clear = _cache_clear     # callers and tests used table.cache_clear() when table was the cached function
+
+
+@functools.lru_cache(maxsize=4)
+def _table(files: tuple) -> pd.DataFrame:
     dfs = []
     for f in files:
         f_path = paths.SIM / f
@@ -68,16 +90,44 @@ _POINTS: dict[tuple, dict[str, float]] = {}
 _POINTS_TBL: list = [None]
 
 
-def points(series: str, unit: str, market: str | None = None) -> dict[str, float]:
-    """Cached `_points` (2026-11-02 profiling): built once per series for the table in use, rebuilt if the table is reloaded; callers get a copy."""
-    tbl = table()
-    if tbl is not _POINTS_TBL[0]:
+def points(series: str, unit: str, market: str | None = None, ext: bool = False) -> dict[str, float]:
+    """Cached `_points` (2026-11-02 profiling): built once per series for the table in use, rebuilt if the table is reloaded; callers get a copy.
+    `ext`: read the extension files too (A-DR6)."""
+    base, full = table(), table(True)
+    if _POINTS_TBL[0] is not base or (len(_POINTS_TBL) > 1 and _POINTS_TBL[1] is not full):
         _POINTS.clear()
-        _POINTS_TBL[0] = tbl
-    key = (series, unit, market)
+        _POINTS_TBL[:] = [base, full]
+    key = (series, unit, market, bool(ext))
     if key not in _POINTS:
-        _POINTS[key] = _points(tbl, series, unit, market)
+        _POINTS[key] = _points(full if ext else base, series, unit, market)
     return dict(_POINTS[key])
+
+
+def _period_value(series: str, unit: str, period: str, market: str | None = None, ext: bool = True) -> float:
+    tbl = table(ext)
+    sub = tbl[(tbl["series"] == series) & (tbl["unit"] == unit) & (tbl["period"].astype(str) == str(period))]
+    if market is not None:
+        sub = sub[sub["market"] == market]
+    if sub.empty:
+        raise ValueError(f"No overlap row for {series} '{unit}' at {period}")
+    return float(sub["value"].iloc[0])
+
+
+def chained_points(series: str, base_unit: str, chain: list[dict], market: str | None = None,
+                   ext: bool = True) -> dict[str, float]:
+    """A-DR3 generalised (A-DR6, T-0126): the base unit's points, then each later unit's points at labels not already
+    covered, times the cumulative ratio (previous unit / this unit) at the link's `overlap` period, a row present in
+    both units. Earlier units keep precedence, so nothing before a new unit's first point moves."""
+    out = points(series, base_unit, market, ext)
+    prev, factor = base_unit, 1.0
+    for link in chain or []:
+        unit, ov = link["unit"], str(link["overlap"])
+        factor *= _period_value(series, prev, ov, market, ext) / _period_value(series, unit, ov, market, ext)
+        for k, v in points(series, unit, market, ext).items():
+            if k not in out:
+                out[k] = v * factor
+        prev = unit
+    return dict(sorted(out.items()))
 
 
 def _points(tbl: pd.DataFrame, series: str, unit: str, market: str | None = None) -> dict[str, float]:
@@ -157,18 +207,10 @@ def wpi_anchors(cfg: dict | None = None) -> dict[str, float]:
     canon_raw = yaml.safe_load(p_anchors.read_text(encoding="utf-8")) or {}
     canon_pts = {k: float(v) for k, v in canon_raw.items() if k <= canon_end}
 
-    pts_39 = points(w_cfg["series"], w_cfg["unit"])
-    pts_39_post = {k: v for k, v in pts_39.items() if k > canon_end}
-
-    ratio = rebase_ratio(cfg)
-    pts_52 = points(w_cfg["series"], w_cfg["rebased_unit"])
-    pts_52_post = {
-        k: v * ratio
-        for k, v in pts_52.items()
-        if k > canon_end and k not in pts_39_post
-    }
-
-    combined = {**canon_pts, **pts_39_post, **pts_52_post}
+    # A-DR3, and A-DR6 (T-0126): the later bases (1961-62=100, 1970-71=100) chained at their overlap fiscal years
+    chain = [{"unit": w_cfg["rebased_unit"], "overlap": w_cfg["overlap"]}] + list(w_cfg.get("chain", []))
+    pts = chained_points(w_cfg["series"], w_cfg["unit"], chain, ext=True)
+    combined = {**canon_pts, **{k: v for k, v in pts.items() if k > canon_end}}
     return dict(sorted(combined.items()))
 
 
@@ -178,7 +220,7 @@ def inr_usd(label: str, cfg: dict | None = None) -> float:
     if cfg is None:
         cfg = config()
     i_cfg = cfg["inr_usd"]
-    tbl = table()
+    tbl = table(True)            # A-DR6: the extension's rows start 1960-04, after the last base row
     sub = tbl[(tbl["series"] == i_cfg["series"]) & (tbl["unit"] == i_cfg["unit"])]
     if sub.empty:
         raise ValueError(f"No rows found for inr_usd: series='{i_cfg['series']}', unit='{i_cfg['unit']}'")
@@ -211,16 +253,7 @@ def price(name: str, label: str, cfg: dict | None = None, ovr: list | None = Non
         ovr = overrides()
 
     p_info = cfg["prices"][name]
-    pts = points(p_info["series"], p_info["unit"], p_info.get("market"))
-    val = interp(pts, label)
-    sp = p_info.get("splice")
-    if sp and label >= str(sp["from"]):
-        # A-DR5 (2026-11-01): from `from`, the price follows another unit/market of the series, ratio-linked at the month
-        # before `from`, so the level is continuous and the months before `from` are untouched
-        new_pts = points(sp.get("series", p_info["series"]), sp["unit"], sp.get("market", p_info.get("market")))
-        y, m = int(str(sp["from"])[:4]), int(str(sp["from"])[5:7])
-        anchor = f"{y - 1}-12" if m == 1 else f"{y}-{m - 1:02d}"
-        val = interp(pts, anchor) / interp(new_pts, anchor) * interp(new_pts, label)
+    val = _spliced(p_info, label, label >= extension_from(cfg))
 
     applied: list[str] = []
     for o in ovr:
@@ -229,6 +262,27 @@ def price(name: str, label: str, cfg: dict | None = None, ovr: list | None = Non
             applied.append(str(o["id"]))
 
     return float(val), applied
+
+
+def _spliced(p_info: dict, label: str, ext: bool) -> float:
+    """A-DR5 (2026-11-01): from a splice's `from`, the price follows another unit/market of the series, ratio-linked at
+    the month before `from`, so the level is continuous and the months before `from` are untouched. A-DR6 (T-0126):
+    `splice` may be a list, applied in order (each linked to the chain before it); `ext` reads the extension files."""
+    sps = p_info.get("splice") or []
+    sps = [sps] if isinstance(sps, dict) else list(sps)
+    base = points(p_info["series"], p_info["unit"], p_info.get("market"), ext)
+
+    def value(lbl: str, n: int) -> float:
+        val = interp(base, lbl)
+        for k, sp in enumerate(sps[:n]):
+            if lbl >= str(sp["from"]):
+                new_pts = points(sp.get("series", p_info["series"]), sp["unit"], sp.get("market", p_info.get("market")), ext)
+                y, m = int(str(sp["from"])[:4]), int(str(sp["from"])[5:7])
+                anchor = f"{y - 1}-12" if m == 1 else f"{y}-{m - 1:02d}"
+                val = value(anchor, k) / interp(new_pts, anchor) * interp(new_pts, lbl)
+        return val
+
+    return value(label, len(sps))
 
 
 def month(label: str, cfg: dict | None = None, ovr: list | None = None) -> dict:

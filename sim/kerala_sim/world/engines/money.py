@@ -196,7 +196,7 @@ class Money(BaseEngine):
     def _india_growth_factor(self, label: str, cfg: dict) -> float:
         """WD01: (1 + g) / (1 + g_ref), g = India's real net national output over the year to `label`, g_ref its trend (money_v2.yaml)."""
         c = cfg["india_growth"]
-        pts = drivers.points(c["series"], c["unit"])
+        pts = drivers.chained_points(c["series"], c["unit"], c.get("chain", []))   # A-DR6: chained past 1958-59
         y, m = int(label[:4]), int(label[5:])
         prev = f"{y - 1}-{m:02d}"
         g = drivers.interp(pts, label) / drivers.interp(pts, prev) - 1.0

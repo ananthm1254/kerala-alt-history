@@ -8,14 +8,30 @@ canon_end: "1949-12"
 files:
   - data/manual/india_macro_1948_1960.csv
   - data/manual/world_prices_1948_1960.csv
-wpi_india: {series: india_wpi, unit: "index 1939=100", rebased_unit: "index 1952-53=100", overlap: "1956-57"}
+# A-DR6 (T-0126, 2026-11-14): the 1960-1980 series (agy, reviewed by Claude). Read only from `from`, the first month not
+# yet run when they were added, so the approved years and the accepted 1957 run are unchanged.
+extension:
+  from: "1958-01"
+  files:
+    - data/manual/india_macro_1960_1980.csv
+    - data/manual/world_prices_1960_1980.csv
+wpi_india: {series: india_wpi, unit: "index 1939=100", rebased_unit: "index 1952-53=100", overlap: "1956-57",
+            chain: [{unit: "index 1961-62=100", overlap: "1961-62"}, {unit: "index 1970-71=100", overlap: "1970-71"}]}   # A-DR6
 inr_usd: {series: inr_usd, unit: "INR per USD"}          # a step series: the latest value whose period <= the month
 prices:                                                    # name -> one (series, unit, market); units as in the CSV
-  rubber:      {series: rubber_rss1,  unit: "Straits cents per lb",   market: Singapore}
-  tea:         {series: tea_auction,  unit: "Ceylon Rs per lb",       market: Colombo}
-  coffee:      {series: coffee,       unit: "US cents per lb",        market: New York}
-  pepper:      {series: pepper_black, unit: "Rupees per 112 lb cwt",  market: Cochin}
-  coconut_oil: {series: coconut_oil,  unit: "GBP per long ton",       market: London}
+  # A-DR6 (T-0126): from 1960-04 (coconut oil 1961-01, pepper 1961-01) each follows the World Bank Pink Sheet (pepper:
+  # FAO, India, annual 1965-70 only), ratio-linked at the month before, so the level is continuous
+  rubber:      {series: rubber_rss1,  unit: "Straits cents per lb",   market: Singapore,
+                splice: {from: "1960-04", unit: "USD per kg"}}
+  tea:         {series: tea_auction,  unit: "Ceylon Rs per lb",       market: Colombo,
+                splice: {from: "1960-04", unit: "USD per kg"}}
+  coffee:      {series: coffee,       unit: "US cents per lb",        market: New York,
+                splice: {from: "1960-04", unit: "USD per kg"}}
+  pepper:      {series: pepper_black, unit: "Rupees per 112 lb cwt",  market: Cochin,
+                splice: {from: "1961-01", unit: "USD per metric ton", market: India}}
+  coconut_oil: {series: coconut_oil,  unit: "GBP per long ton",       market: London,
+                splice: {from: "1961-01", unit: "USD per metric ton", market: Rotterdam/Europe}}
   rice_export: {series: rice_export,  unit: "Baht per 60 kg",         market: Bangkok,
-                splice: {from: "1953-01", unit: "GBP per long ton"}}   # A-DR5 (2026-11-01, 1953 proposal G): the baht series ends 1955-09 on Thailand's exchange reform and misses the 1953 peak; from 1953 the sterling f.o.b. Bangkok series (UN MBS Table 47), ratio-linked at 1952-12
+                splice: [{from: "1953-01", unit: "GBP per long ton"},
+                         {from: "1960-04", unit: "USD per metric ton"}]}   # A-DR5 (2026-11-01, 1953 proposal G): the baht series ends 1955-09 on Thailand's exchange reform and misses the 1953 peak; from 1953 the sterling f.o.b. Bangkok series (UN MBS Table 47), ratio-linked at 1952-12
 # Not exposed yet: copra (no series covers 1950-51 and 1952-60 together), coir_yarn and cashew_kernels (two [?] rows each).
