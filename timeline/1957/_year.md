@@ -13,7 +13,7 @@ the close. The month files hold the detail; this page summarises and links them.
 
 ## Year proposal 1957, part 1 (for the user)
 *Written by Claude, 2026-11-14. The user's policy steers U1–U7 (2026-11-14) turned into decisions with costs. Nothing here is canon until approved.*
-*Approval: approved as recommended by the user, 2026-11-14 ("Approve as recommended"). Build T-0125.*
+*Approved as recommended by the user, 2026-11-14 ("Approve as recommended"). Build T-0125.*
 
 > **Fact-check note (2026-11-14), no decision changed:** India's reserves fell from Rs 746 crore (March 1956) to Rs 543 crore (November 1956) and about Rs 527 crore (March 1957); the "about Rs 450 crore by mid-1957" in R2 is unsourced. MRF's Mansfield stake of 20% (D1) is unsourced; the partnership itself is real, and the real Premier Tyres partner was U.S. Rubber. The 1959 Lancashire ceiling for Hong Kong was 118 m sq yd (F1). The thermal cost per kW (C1) is unconfirmed (scanned source), and Neyveli was a 600 MW station built 1962–70, so its "4.75 years" is the first unit only. K. M. Mammen Mappillai (1922–2003) was the son of K. C. Mammen Mappillai, so D1's premise holds. Details: the "Fact-check" sections of the two research files.
 
