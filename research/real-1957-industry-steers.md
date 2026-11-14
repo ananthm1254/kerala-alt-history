@@ -251,4 +251,103 @@ By contrast, Cochin Harbour is an artificial lagoon port created across an estua
 | Cochin Harbour Ocean Steam Tug | Cochin Port | 1957 | cost of Rs. 16 lakhs | 16.00 lakh INR | INR | https://archive.org/download/dli.csl.3235/3235_djvu.txt | `[S]` |
 | Cochin Annual Cargo Throughput | Cochin Port | 1959–60 | crossed the 2 million ton mark | >2,000,000 tons/yr | - | https://archive.org/download/dli.csl.3235/3235_djvu.txt | `[S]` |
 
+---
+
+## 4. Textiles and Light Goods for Export (1950s)
+
+### Capital Costs of Cotton Spinning and Composite Mills (per Spindle and per Loom)
+Comprehensive machinery valuations and plant outlays recorded in the *Report of the Working Party for the Cotton Textile Industry* (Ministry of Commerce and Industry, 1952, pp. 50–52) and the Planning Commission's *Programmes of Industrial Development 1961–66* (p. 596) establish the capital economics of Indian textile mills in the 1950s:
+* **Itemized Machinery Costs (Working Party 1952, p. 50):**
+  * **Blow Room Line:** Rs. 60,000 per single-process line (Rs. 10,000 per unit machine).
+  * **Carding Engine / Draw Frame:** Rs. 10,000 per unit.
+  * **Ring Spinning Frame (350–400 spindles):** Rs. 20,000 to Rs. 30,000 per frame (**Rs. 50 to Rs. 75 per spindle** for bare ring frames; Texmaco, Textool, and imported Platt Brothers).
+  * **High-Speed Warping Machine:** Rs. 60,000.
+  * **Slasher (Sizing Machine):** Rs. 1,00,000 (Rs. 1.0 lakh).
+  * **Ordinary Plain Powerloom:** **Rs. 4,000 per loom** (conversion with automatic warp stop motion and pirn changing: Rs. 2,000 per loom).
+  * **New Automatic Loom (Northrop, Ruti, or Cimmco Sakamoto):** **Rs. 8,000 to Rs. 10,000 per loom**.
+* **Overall Mill Capital Cost per Spindle and per Loom:**
+  * According to *PID 1961–66* (p. 596), installing **3.8 million spindles** (0.5M replacement, 3.3M new) and **25,000 automatic looms** was officially budgeted at a fixed capital investment of **Rs. 130 to 140 crore**.
+  * **Standard Pure Spinning Mill (12,000 to 25,000 spindles):**
+    * Required capital cost was **Rs. 300 to Rs. 350 per spindle** (including land, masonry saw-tooth roof shed, humidification ducts, blowroom, carding, ring frames, cone winding, and electric power substation).
+    * A standard "minimum economic unit" of **12,000 spindles** (such as Cannanore, Mokameh, and Srivilliputtur; *PID 1961*, p. 586) cost **Rs. 36.0 to Rs. 42.0 lakhs**. A larger unit of 25,000 spindles cost **Rs. 75.0 to Rs. 87.5 lakhs**.
+  * **Composite Mill (Spinning, Weaving, and Wet Finishing):**
+    * Required capital cost was **Rs. 500 to Rs. 600 per spindle equivalent**, or **Rs. 10,000 to Rs. 12,000 per loom installed**.
+    * A standard composite mill of 25,000 spindles and 500 looms cost approximately **Rs. 1.30 to Rs. 1.50 crore**.
+
+### International Competition and Western Quotas: Japan, Hong Kong, and the 1957–59 Accords
+During the 1950s, Asian low-cost textile exports caused massive structural distress in the United States and the United Kingdom, prompting the birth of modern quantitative import quotas:
+1. **Japan's Export Growth and the 1957 US-Japan Voluntary Agreement:**
+   * After rapid post-war reconstruction under the Dodge Plan, Japanese cotton textile exports surged, crossing 1,300 million yards in 1955–56. Influx of Japanese cotton blouses, ginghams, and velveteens provoked fierce protectionist backlash from the American Cotton Manufacturers Institute.
+   * To prevent mandatory US congressional tariffs, the Eisenhower administration negotiated the **1957 US-Japan Voluntary Export Restraint (VER)**, announced on **16 January 1957** (*Foreign Relations of the United States, 1955–1957, Vol. IX*, Document 99):
+     > Verbatim Quote (FRUS Vol. IX, Doc 99): *"On January 16, 1957, the Japanese Government announced a five year program for the control of cotton textile exports to the United States... The Japanese set an over-all annual ceiling of 235 million square yards for cotton fabrics and cotton manufactured goods. Ceilings were established for 5 major groups of cotton manufactures and for a number of specific items, such as ginghams, velveteens, blouses, shirts, brassieres, pillowcases, dish towels, etc."*
+   * This 5-year pact was the first comprehensive VER in international commercial diplomacy.
+2. **Hong Kong's Surge into Britain:**
+   * Diverted by US restrictions and benefiting from duty-free Commonwealth Imperial Preference under the Ottawa Agreements of 1932, Hong Kong expanded its modern textile mill industry (founded by Shanghai refugee industrialists). Hong Kong cotton piecegoods exports to the UK surged from 5 million yards in 1953 to over 140 million yards in 1958.
+3. **The 1959 Lancashire Pact (UK Voluntary Restraint Agreements):**
+   * The British cotton industry in Lancashire suffered massive contraction, closing hundreds of mills. The UK Parliament enacted the **Cotton Industry Act of 1959**, providing £30 million in state subsidies to scrap redundant machinery on the explicit condition that cheap Commonwealth imports were capped.
+   * Under threat of unilateral tariffs, bilateral voluntary export ceiling pacts were concluded in **1958–1959**:
+     * **Hong Kong:** Capped at an annual ceiling of **164 million square yards** (effective February 1959 for 3 years).
+     * **India:** Capped at an annual ceiling of **175 million square yards** (negotiated between the Cotton Board of Manchester and the Indian Cotton Mills Federation).
+     * **Pakistan:** Capped at an annual ceiling of **38 million square yards**.
+   * These voluntary quotas became the immediate precursor to the GATT Short-Term Arrangement (STA, 1961), the Long-Term Arrangement (LTA, 1962), and the Multi-Fibre Arrangement (MFA, 1974), formally institutionalizing the exclusion of developing-country textile exports from free trade rules.
+
+### India's 1957 Raw Cotton and Yarn Export Policy
+India maintained strict state regulatory controls over raw cotton and yarn to protect domestic handlooms and mill margins:
+* **Raw Cotton Export Prohibition:** Because partition had transferred the prime irrigated canal colonies of West Punjab and Sind (which grew the long-staple American cotton varieties) to Pakistan, India entered the 1950s with a deficit of long-staple cotton (*PID 1956*, pp. 208–210). The Government of India prohibited the export of all spinnable medium and long-staple cotton (staple length 11/16 in and above). Exports were permitted only for non-spinnable, coarse short-staple varieties (Bengal Deshi, Assam Comillas, Zoda) under rigid quantitative release quotas announced by the Textile Commissioner.
+* **Raw Cotton Export Duties:** Heavy fiscal export duties (Rs. 25.00 to Rs. 50.00 per bale of 392 lbs) were levied on allowable raw cotton exports to depress domestic lint prices below world parity, providing an implicit subsidy to domestic spinning mills.
+* **Cotton Yarn Allocation Policy:** Under the statutory **All-India Yarn Distribution Scheme** (*PID 1956*, p. 209), composite mills were mandated to surrender their surplus yarn (after direct mill weaving) to State Governments:
+  > Verbatim Quote (PID 1956, p. 209): *"About 75 per cent, of this surplus yarn is supplied to the handloom industry and the balance is distributed to other consumers such as powerlooms, hosiery factories, jute mills and manufacturers of fishing nets, cotton braid... The non-availability of yarn has caused considerable distress in rural areas and to a large number of workers dependent on handloom weaving."*
+  Direct commercial export of cotton yarn was severely restricted; when domestic shortages occurred in 1951–52, sea-borne yarn exports were slashed from **74.5 million lbs** (1950–51) to **6.2 million lbs** (1951–52) to keep rural handlooms supplied.
+
+### Real Kerala Textile Mills of the 1950s
+The organized cotton textile industry of Kerala in the 1950s consisted of approximately a dozen prominent spinning and composite units, documented across the Kerala District Gazetteers:
+1. **Sitaram Spinning and Weaving Mills Ltd (Punkunnam, Trichur):**
+   * Founded 1909 (spinning added 1924). The largest composite mill in Cochin. Closed 23 July 1953 due to financial crisis; taken over by the Travancore-Cochin Government on 2 November 1953; Government assumed mortgagee in possession on 1 April 1956.
+   * Equipment & Labor: **18,764 spindles and 418 powerlooms**; employed **~2,160 workers** (*Trichur Gazetteer*). Suffered a major fire in December 1959, after which the state leased management to Pudukottah Co. (Pvt) Ltd.
+2. **Alagappa Textiles (Cochin) Ltd (Alagappanagar, near Pudukad, Trichur):**
+   * Founded in 1943 by the industrialist Dr. Rm. Alagappa Chettiar. Paid-up capital was **Rs. 25.0 lakhs**. Employed **1,694 workers** (c. 1960–63). The largest dedicated spinning mill in Kerala (*Trichur Gazetteer*), supplying yarn across south India.
+3. **Asoka Textiles (Pvt) Ltd (Asokapuram, Alwaye):**
+   * Pure spinning mill. Authorised capital **Rs. 25.0 lakhs**, paid-up capital **Rs. 15.0 lakhs**. Employed **674 workers** (*Ernakulam Gazetteer*, p. 389).
+4. **Chakola Spinning and Weaving Mills Ltd (Kalamassery, Alwaye):**
+   * Public limited company. Authorised capital **Rs. 1.00 crore**, paid-up capital **Rs. 30.0 lakhs**. Employed **~630 workers** (*Ernakulam Gazetteer*, p. 389).
+5. **Kathayee Cotton Mills (Pvt) Ltd (Alwaye):**
+   * Spinning mill. Authorised capital **Rs. 15.0 lakhs**. Employed **258 workers** (*Ernakulam Gazetteer*, p. 390).
+6. **Cochin Mahalakshmi Cotton Mills (Mulankunnathukavu, Trichur):**
+   * Founded 1947. Liquidated and closed in March 1957; taken over under Kerala Government management in August 1957. Employed **~300 workers** (*Trichur Gazetteer*).
+7. **Vanaja Textiles Ltd (Ramavarmapuram, Trichur):**
+   * Founded 1947. Paid-up capital **Rs. 5.16 lakhs**. Employed **275 workers** (*Trichur Gazetteer*).
+8. **Parvathi Cotton Mills (Quilon):**
+   * Composite mill operating in Quilon (*Quilon Gazetteer*, p. 337).
+9. **Cannanore Spinning and Weaving Mills (Cannanore):**
+   * Established in the cooperative/state sector during the Second Plan with **12,000 spindles** licensed (*PID 1961*, p. 586).
+10. **Komalapuram / Alleppey:**
+    * Center of handloom and powerloom weaving, and spinning for the coir and matting export industry (*Alleppey Gazetteer*).
+
+---
+
+### Section 4 Summary Table: Textiles and Light Goods Figures
+
+| Metric / Item | Location / Project | Year | Value (As Written) | Value (Standard Unit) | Currency | Primary Source URL | Tag |
+|---|---|---|---|---|---|---|---|
+| Ring Frame Machine Cost (350–400 sp) | Indian Mill Replacements | 1952 | Rs. 20,000 to 30,000 | 50–75 INR/spindle | INR | https://archive.org/download/in.ernet.dli.2015.53259/2015.53259.Report-Of-The-Cotton-Textile-Industry-1952_djvu.txt | `[S]` |
+| Plain Powerloom Machine Cost | Indian Mill Replacements | 1952 | Rs. 4,000 for a loom | 4,000 INR/loom | INR | https://archive.org/download/in.ernet.dli.2015.53259/2015.53259.Report-Of-The-Cotton-Textile-Industry-1952_djvu.txt | `[S]` |
+| Automatic Loom Pirn-Change Kit | Indian Mill Modernisation | 1952 | Rs. 2,000 per loom | 2,000 INR/loom | INR | https://archive.org/download/in.ernet.dli.2015.53259/2015.53259.Report-Of-The-Cotton-Textile-Industry-1952_djvu.txt | `[S]` |
+| Slasher Sizing Machine Cost | Indian Mill Modernisation | 1952 | Rs. 1,00,000 for a Slasher | 1.00 lakh INR | INR | https://archive.org/download/in.ernet.dli.2015.53259/2015.53259.Report-Of-The-Cotton-Textile-Industry-1952_djvu.txt | `[S]` |
+| High Speed Warping Machine Cost | Indian Mill Modernisation | 1952 | Rs. 60,000 for Warping | 0.60 lakh INR | INR | https://archive.org/download/in.ernet.dli.2015.53259/2015.53259.Report-Of-The-Cotton-Textile-Industry-1952_djvu.txt | `[S]` |
+| Third Plan Textile Fixed Investment | 3.8M spindles + 25k looms | 1961 | Rs. 130 to 140 crores | 13,000–14,000 lakh INR | INR | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| Spinning Mill Unit Capital Cost | New complete unit | 1961 | Rs. 300 to 350 per spindle | 300–350 INR/spindle | INR | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[W]` |
+| Composite Mill Unit Capital Cost | Spinning + weaving | 1961 | Rs. 500 to 600 per spindle | 500–600 INR/spindle | INR | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[W]` |
+| US-Japan VER Export Ceiling | Cotton fabrics & goods | 1957-01 | 235 million square yards | 235M sq yds/yr | - | https://history.state.gov/historicaldocuments/frus1955-57v09/d99 | `[S]` |
+| Lancashire Pact Hong Kong Ceiling | Cotton goods to UK | 1959 | 164 million square yards | 164M sq yds/yr | - | https://www.ide.go.jp/library/English/Publish/Periodicals/De/pdf/91_03_01.pdf | `[W]` |
+| Lancashire Pact India Ceiling | Cotton cloth to UK | 1959 | 175 million square yards | 175M sq yds/yr | - | https://www.ide.go.jp/library/English/Publish/Periodicals/De/pdf/91_03_01.pdf | `[W]` |
+| Lancashire Pact Pakistan Ceiling | Cotton cloth to UK | 1959 | 38 million square yards | 38M sq yds/yr | - | https://www.ide.go.jp/library/English/Publish/Periodicals/De/pdf/91_03_01.pdf | `[W]` |
+| Surplus Mill Yarn to Handlooms | All-India Yarn Scheme | 1956 | About 75 per cent | 75% reserved | - | https://archive.org/download/in.ernet.dli.2015.51551/2015.51551.Programmes-Of-Industrial-Development-1956_djvu.txt | `[S]` |
+| Indian Yarn Exports Curtailment | Domestic cloth shortage | 1951-52 | 6.2 million lbs (vs 74.5M) | 6.2M lbs | - | https://archive.org/download/in.ernet.dli.2015.51551/2015.51551.Programmes-Of-Industrial-Development-1956_djvu.txt | `[S]` |
+| Sitaram Mills Capacity & Labor | Punkunnam, Trichur | 1959 | 18,764 spindles, 418 looms | ~2,160 workers | - | https://archive.org/download/dli.csl.3246/3246_djvu.txt | `[S]` |
+| Alagappa Textiles Capital & Labor | Alagappanagar, Trichur | 1960 | paid-up Rs. 25 lakh | 1,694 workers | INR | https://archive.org/download/dli.csl.3246/3246_djvu.txt | `[S]` |
+| Asoka Textiles Capital & Labor | Asokapuram, Alwaye | 1961 | authorised Rs. 25 lakh | 674 workers | INR | https://archive.org/download/dli.csl.3235/3235_djvu.txt | `[S]` |
+| Chakola Mills Capital & Labor | Kalamassery, Alwaye | 1961 | authorised Rs. 1 crore | 630 workers | INR | https://archive.org/download/dli.csl.3235/3235_djvu.txt | `[S]` |
+| Cannanore Coop Spinning Spindleage | Cannanore, Kerala | 1961 | 12,000 spindles | 12,000 spindles | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+
+
 
