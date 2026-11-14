@@ -26,7 +26,7 @@ from ..contract import BaseEngine, Result, Tick
 
 IMPACTS = paths.SIM / "params" / "impacts" / "econ_m.yaml"
 MULTIPLIERS = ("power", "labour_days", "damage", "demand")
-BASE_READS = ("~econ.year", "~econ.plan", "~commodities.month", "~rbk_policy.policy", "~phase3.month", "~phase4.month")
+BASE_READS = ("~econ.year", "~econ.plan", "~commodities.month", "~rbk_policy.policy", "~phase3.month", "~phase4.month", "~builds.new_land", "~money.month")
 
 
 def load_impacts(path=None) -> dict:
@@ -214,6 +214,10 @@ class EconMonthly(BaseEngine):
             if inp.get("mode") == "index":              # T-0060 (P01): the channel is {sector: ratio}, the price-induced quantity index
                 for sector, r in (value or {}).items():
                     j = SECTORS.index(sector)
+                    pl = getattr(self, "_pl_now", None)
+                    if pl is not None and sector == (self._config().get("physical_lead") or {}).get("sector"):
+                        r = float(r) * pl["I_vol"]                     # T-0122 (A-PH-1): the physical lead on the price-induced index
+                        applied.setdefault("physical_lead", {})[sector] = round(pl["I_vol"], 6)
                     overrides[j] = float(plan_value[j]) * float(r)
                     applied.setdefault(inp["name"], {})[sector] = round(float(r), 6)
                 continue
@@ -247,6 +251,8 @@ class EconMonthly(BaseEngine):
                 "inh": {str(j): bool(v) for j, v in getattr(self, "_inh", {}).items()},
                 "r": {str(j): v for j, v in getattr(self, "_r", {}).items()},
                 "share": {str(j): v for j, v in (getattr(self, "_share", None) or {}).items()}}
+        if getattr(self, "_pl", None):                    # T-0122: the physical lead's reference (the switch year's plan volume, the same-month tonnes)
+            data["pl"] = self._pl
         (folder / "ratio.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     def load(self, folder) -> None:
@@ -259,6 +265,7 @@ class EconMonthly(BaseEngine):
             self._inh = {int(j): bool(v) for j, v in d["inh"].items()}
             self._r = {int(j): float(v) for j, v in d["r"].items()}
             self._share = {int(j): float(v) for j, v in d["share"].items()} if d.get("share") else None
+            self._pl = d.get("pl")
 
     def _duty_by_sector(self, world, view) -> dict[str, float]:
         try:
@@ -274,6 +281,57 @@ class EconMonthly(BaseEngine):
 
     PRICE_SERIES = {"rubber": "rubber", "tea": "tea", "coffee": "coffee", "pepper": "pepper", "coconut_oil": "coconut_oil"}
     VOLUME_CROPS = ("rubber", "tea", "coffee")                  # plantations.output tonnes
+
+    def _physical_lead(self, world, tick: Tick, view) -> dict | None:
+        """D16 phase 6C (T-0122, A-PH-1..3): from `physical_lead.from` the plantation crops' share of the sector follows their physical tonnes, not the plan's
+        capital: volume = the switch year's plan volume x tonnes now / tonnes in the same month of the switch year (rubber, tea, coffee: the vintage engine's
+        no-response tonnes, so maturing trees count when they bear; pepper and cardamom: the 1956 base plus the new land's tonnes, builds.new_land).
+        The rest of the sector keeps the plan. Returns {"I_vol": the sector's factor on the plan, "ratio": {crop: its own factor}} or None."""
+        pl_cfg = self._config().get("physical_lead") or {}
+        if not pl_cfg or tick.year < int(pl_cfg.get("from", 9999)):
+            return None
+        sec = pl_cfg["sector"]
+        j = SECTORS.index(sec)
+        st = getattr(self, "_pl", None) or {}
+        if "y0" not in st:
+            st = {"from": tick.year, "y0": float(view.plan.core.Y[0][j]), "qref": {}}
+        self._pl = st
+        yt = float(view.plan.core.Y[0][j])
+        yr = st["y0"] / yt if yt > 0 else 1.0
+        import yaml as _y
+        ext = _y.safe_load((paths.SIM / "params" / "econ_external.yaml").read_text(encoding="utf-8"))
+        rows = {**(ext.get("commodities") or {}), **(ext.get("extra_commodities") or {})}
+        try:
+            out = world.get("plantations.output", self.key)
+        except KeyError:
+            out = None
+        try:
+            nl = world.get("~builds.new_land", self.key) or {}
+        except KeyError:
+            nl = {}
+        base = pl_cfg.get("base_tonnes") or {}
+        ratio, wsum, acc = {}, 0.0, 0.0
+        for crop in pl_cfg["crops"]:
+            w = float(rows[crop]["sector_share"]) if crop in rows and rows[crop].get("sector") == sec else 0.0
+            if w <= 0:
+                continue
+            if crop in base:                                             # pepper, cardamom: base + new land (yearly rates; no season)
+                q = float(base[crop]) + float((nl.get("tonnes_year") or {}).get(crop, 0.0))
+                qref = float(base[crop])
+            elif out is not None and crop in out.get("base_tonnes", {}):  # vintage crops: the same calendar month of the switch year
+                q = float(out["base_tonnes"][crop])
+                key = f"{crop}|{tick.month:02d}"
+                if key not in st["qref"] and tick.year == int(st["from"]):
+                    st["qref"][key] = q
+                qref = float(st["qref"].get(key, q))
+            else:
+                continue
+            ratio[crop] = yr * (q / qref if qref > 0 else 1.0)
+            wsum += w
+            acc += w * ratio[crop]
+        if wsum <= 0:
+            return None
+        return {"I_vol": (1.0 - wsum) + acc, "ratio": ratio, "yr": yr, "weights_sum": wsum}
 
     def _export_factor(self, world, tick: Tick):
         """A-TR-1 (T-0105 step 1): from `trade_by_commodity_from` (1956) each export line is the plan's value times the month's price against the
@@ -308,6 +366,9 @@ class EconMonthly(BaseEngine):
                 pf = float(prices[self.PRICE_SERIES[g]]) / (sum(self._pref[g]) / 12.0)
             if out is not None and g in self.VOLUME_CROPS and float(out["base_tonnes"][g]) > 0:
                 vf = float(out["tonnes"][g]) / float(out["base_tonnes"][g]) / max(index, 1e-9)
+            pl = getattr(self, "_pl_now", None)
+            if pl is not None and g in pl["ratio"]:                # T-0122 (A-PH-2): the crop's own physical factor over the sector's, which the sector value carries
+                vf *= pl["ratio"][g] / max(pl["I_vol"], 1e-9)
             f[i] = pf * vf * peg
             detail[g] = {"price_factor": round(pf, 6), "volume_factor": round(vf, 6)}
             view = getattr(self, "_view_now", None)           # set by _step_v2 (so a test can replace _export_factor(world, tick))
@@ -365,6 +426,25 @@ class EconMonthly(BaseEngine):
         rice_lakh = sum(float(p["amount_lakh"]) for p in getattr(world, "month_record", {}).get("posts", [])
                         if p.get("kind") == "import" and p.get("engine") == "agriculture")
         self._view_now = view
+        self._pl_now = self._physical_lead(world, tick, view)
+        pl_cfg = self._config().get("physical_lead") or {}
+        if pl_cfg and tick.year >= int(pl_cfg.get("from", 9999)):   # T-0122 (A-NL-7): the colony plots' food crops, output the plan does not hold
+            try:
+                nl = world.get("~builds.new_land", self.key) or {}
+            except KeyError:
+                nl = {}
+            if nl.get("tonnes_year"):
+                from ..kits import new_land as nlk
+                try:
+                    cpi = float(world.get("~money.month", self.key)["cpi_kerala"])
+                except (KeyError, TypeError):
+                    cpi = None
+                v = nlk.food_value_lakh_month(nl["tonnes_year"], cpi) / monthly.LAKH_PER_CRORE
+                if v > 0:
+                    extra_value = dict(extra_value or {})
+                    j = SECTORS.index(pl_cfg["colony_food_to"])
+                    extra_value[j] = extra_value.get(j, 0.0) + v
+                    applied.setdefault("new_land_food", {})[pl_cfg["colony_food_to"]] = round(v * monthly.LAKH_PER_CRORE, 4)
         xf, xdetail = self._export_factor(world, tick)
         base = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, export_factor=xf, extra_value=extra_value)
         overrides, out_applied = self._output_overrides(world, view, base["value"][0], m)

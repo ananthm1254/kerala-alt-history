@@ -1,0 +1,36 @@
+# D16 phase 6C (T-0122): what the new land grows. The High Range Colonisation Scheme's five-acre plots (params/first_plan_builds.yaml high_range) and the
+# cardamom and pepper acres of the 1954 land sales (export_crops: 10,000 + 6,000 acres) had no output in any engine before this file. Read by
+# kerala_sim/world/kits/new_land.py, published by the builds engine as builds.new_land, read by econ_m from `from`. Every number is a logged assumption
+# (sim/ENGINES.md A-NL-*); grade E where no source is named. Rubber, tea and coffee of the land sales are planted by the plantations engine (vintage), not here.
+from: "1957-01"                   # nothing is published before this month, so 1947-56 replays unchanged (the land planted earlier is counted by its age)
+
+# A-NL-1 (weak; judgement from the scheme's practice: settlers cleared and grew food first, then planted pepper and cardamom under the forest shade):
+# hectares of a colony plot (5 acres = 2.02 ha) under each crop by the plot's age in months since allotment. A crop planted at an age bears from age + bearing.
+colony_plot:
+  - {from_age: 0,  food: {tapioca: 0.25, hill_paddy: 0.25}}
+  - {from_age: 12, food: {tapioca: 0.60, hill_paddy: 0.40}, plant: {pepper: 0.30, cardamom: 0.30}}
+  - {from_age: 48, food: {tapioca: 0.50, hill_paddy: 0.30}}
+food_first_harvest_age: 10        # A-NL-2 (weak): tapioca 9-10 months, hill paddy one season; no food output before this age
+
+# A-NL-3: full-bearing yields, t per ha a year.
+yields:
+  tapioca: 7.45                   # [S] Kerala 1961 Review Tables 2.6-2.7: 1,594,800 t fresh roots on 213,970 ha (data/manual/crop_area_output_1951.csv)
+  hill_paddy: 0.80                # A-NL-3b (weak): upland (modan) paddy below the state's 1.15 t/ha (883,000 t on 766,800 ha)
+  pepper: 0.283                   # twin_year 1956: 27,840 t on 98,470 ha (grade E rows on B benchmarks of 1960)
+  cardamom: 0.042                 # twin_year 1956: 1,000 t on 23,910 ha
+# A-NL-4 (weak): bearing ramp: share of the full yield by years since planting (index = whole years; the last value holds after)
+ramp:
+  pepper:   [0.0, 0.0, 0.0, 0.25, 0.50, 0.75, 0.90, 1.0]    # first berries in year 3, full by year 7
+  cardamom: [0.0, 0.0, 0.0, 0.40, 0.75, 1.0]                # first capsules in year 3, full by year 5
+# A-NL-5 (weak): the land sales' cardamom and pepper acres are planted at the sale's planting lag (builds: planting_lag_months) on planted_fraction of the
+# acres; "pepper_spices" is all pepper.
+land_sale_crops: {cardamom: cardamom, pepper_spices: pepper}
+
+# A-NL-6: the Kingdom's 1956 output of the two spices, the base the new tonnes are added to (twin_year 1956, Kerala state; the Kingdom's own
+# high ranges are the same hills)
+base_tonnes: {pepper: 27840.0, cardamom: 1000.0}
+
+# A-NL-7 (weak): unit values of the colony's food crops at 1955-56 prices, Rs lakh per tonne. Hill paddy at the rice unit value of agriculture.py
+# (Table 2.7: Rs 41.4 crore / 869 thousand long tons). Tapioca: no value in hand (NEEDS-DATA: Table 2.7 values); Rs 110 a tonne of fresh roots (E).
+unit_value_lakh: {tapioca: 0.0011, hill_paddy: 0.004764}
+cpi_base_1955_56: 360.0           # A-NL-7b (weak; the World's Apr 1955-Mar 1956 mean, 358-370): the consumer index (1939 = 100) of 1955-56, to move the food value to the month's prices

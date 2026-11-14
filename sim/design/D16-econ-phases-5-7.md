@@ -315,3 +315,26 @@ and "Choices for the user to review". Assumptions go in `sim/ENGINES.md`. Report
 - Lever: `reserve_policy.yaml` `over_target: {mode: none}` (A-IN-12), `inv.window_cut`, `inv.apply_window`; off.
 - Lending rate: the reinvested share of small enterprise moves with the lending rate (A-IN-4c).
 - Tests: `tests/test_phase5_capital.py`: continuity (register within 3% of the plan's I and GDP within 2%), thrift (N4), a lending-rate cut raises investment, reload (mid-year and a later January rebuild gives the same K).
+
+## 13. Phase 6C. Physical volumes and new land (T-0122, built 2026-11-14; user: "do it together with the volume link")
+The user asked whether new land and new capacity raise commodity output. Before 6C, investment raised the plan's capital, so a sector's
+value grew with capital, while the physical engines (agriculture, plantations by vintage) produced tonnes that did not agree with it.
+New planting added to plantation capital at once, though rubber bears after 7 years. And two kinds of new land grew nothing in any engine:
+the High Range colony plots and the land sales' cardamom and pepper acres.
+
+- **Plantations follow physical tonnes (A-PH-1..3).** From `econ_monthly.yaml physical_lead.from` (1957), the crops' share of the sector
+  (rubber, tea, coffee, pepper, cardamom: 0.73) is the switch year's plan volume times tonnes over the switch year's same month. Rubber,
+  tea and coffee use the vintage engine's no-response tonnes, so maturing trees count. Pepper and cardamom use the 1956 base plus the new
+  land. The other 0.27 of the sector keeps the plan. Each crop's export line carries its own factor. The factor is 1 in 1957.
+- **New land (A-NL-1..7, `params/new_land.yaml`, `kits/new_land.py`, `builds.new_land` from 1957-01).**
+  - The colony plots grow tapioca and hill paddy from 10 months.
+  - They plant pepper and cardamom at 12 months, bearing from year 3.
+  - The land sales' 16,000 acres of spices are planted at the sales' lag.
+  - The food is added to rice_food as output the plan does not hold.
+  - About 6,200 families and 20,000 t of tapioca at the end of 1957. By 1965: cardamom 280 t a year (+28% on the base) and pepper
+    1,370 t (+5%).
+- **Not done (A-PH-4, open).**
+  - Rice, coconut and cashew keep the plan's trend: their physical engines have no area or yield trend, so a physical lead would freeze them.
+  - There is no processing capacity in tonnes for cashew and coir.
+  - Raw-nut imports follow output; they did not bind in the 1950s.
+  - The colony food does not yet enter the food balance (rice stock, tapioca substitution).

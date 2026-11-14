@@ -83,3 +83,16 @@ trade_by_commodity_from: 1956
 # A-TR-3 (T-0105 step 3): from this year econ_m no longer posts the plan's single non-rice `import`; the imports engine posts them by good
 # (params/imports_by_good.yaml, `from`), and the plan's M is a check value.
 imports_by_good_from: 1956
+
+# D16 phase 6C (T-0122, A-PH-1..3; user 2026-11-14 "do it together with the volume link"): from `from` the plantation crops' share of the plantations sector
+# (their econ_external.yaml sector_share: rubber 0.30, tea 0.25, coffee 0.02, pepper 0.12, cardamom 0.04) follows physical tonnes, not the plan's capital:
+# rubber, tea and coffee the vintage engine's no-response tonnes against the same month of the switch year (trees count when they bear); pepper and
+# cardamom the 1956 base plus the new land's tonnes (params/new_land.yaml). The rest of the sector keeps the plan. The colony plots' food crops add to
+# `colony_food_to` as output the plan does not hold (A-NL-7). The crop sectors (rice, coconut, cashew) keep the plan's trend: their physical engines have
+# no area or yield trend (coconut and cashew are the 1955-56 table values), so a physical lead would freeze them (open, A-PH-4).
+physical_lead:
+  from: 1957
+  sector: plantations
+  crops: [rubber, tea, coffee, pepper, cardamom]
+  base_tonnes: {pepper: 27840.0, cardamom: 1000.0}
+  colony_food_to: rice_food

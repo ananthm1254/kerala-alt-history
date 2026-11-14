@@ -17,6 +17,7 @@ from pathlib import Path
 from ..contract import BaseEngine, Result, Tick
 from ..kits import development as devkit
 from ..kits import first_plan as fp
+from ..kits import new_land as nl
 
 MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 LAND_HEAD = "land revenue"
@@ -34,7 +35,7 @@ class Builds(BaseEngine):
     cadence = frozenset({"M"})
     phase = "decide"
     reads = ("~effects.facts", "~econ_m.sector_month", "~plantations.value")
-    writes = ("builds.plantings", "builds.ledger", "builds.institutions", "builds.debt_check")
+    writes = ("builds.plantings", "builds.ledger", "builds.institutions", "builds.debt_check", "builds.new_land")
     posts = ()
 
     def __init__(self) -> None:
@@ -134,6 +135,14 @@ class Builds(BaseEngine):
                 events.append(self._event(world, tick, "society", "medium",
                                           f"High Range Colonisation Scheme: {int(fam / float(h['families_per_colony']))} colonies, {int(fam * float(h['plot_acres'])):,} acres allotted in "
                                           f"five-acre plots to {int(fam):,} families (a grant of Rs {int(h['grant_rs']):,} each)."))
+
+        # 7. D16 phase 6C (T-0122, A-NL-1..7): what the colony plots and the land sales' cardamom and pepper grow, from new_land.yaml `from`
+        if label >= nl.cfg()["from"]:
+            nlm = nl.month(label)
+            world.put("builds.new_land", nlm, self.key)
+            ind["nl_tapioca_t_year"] = round(nlm["tonnes_year"]["tapioca"], 1)
+            ind["nl_pepper_t_year"] = round(nlm["tonnes_year"]["pepper"], 2)
+            ind["nl_cardamom_t_year"] = round(nlm["tonnes_year"]["cardamom"], 2)
 
         world.put("builds.ledger", list(self.ledger), self.key)
         world.put("builds.institutions", {"founded": list(s["founded"]), "pfc": {k: pfc[k] for k in ("fact", "line_lakh", "drawn_lakh")}}, self.key)
