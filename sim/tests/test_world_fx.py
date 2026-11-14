@@ -141,6 +141,7 @@ def test_basket_rule_event(tmp_path, monkeypatch):
     cfg["anchors"]["INR"].append(
         {"from": "1950-10", "usd": 0.13335, "source": "TEST ONLY: not a real event"}
     )
+    cfg["anchors"]["INR"].sort(key=lambda e: str(e["from"]))   # real later anchors (1966-06, A-DR6) stay after it
     tmp_fx = tmp_path / "fx.yaml"
     tmp_fx.write_text(yaml.safe_dump(cfg), encoding="utf-8")
 

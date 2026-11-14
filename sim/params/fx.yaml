@@ -13,6 +13,7 @@ anchors:                     # US dollars per unit of each anchor currency, by m
   INR:
     - {from: "1947-08", usd: 0.30225, source: "research/real/1949.md (par before the devaluation)"}
     - {from: "1949-09", usd: 0.2100, source: "research/real/1949.md (devaluation of 19 September 1949)"}
+    - {from: "1966-06", usd: 0.133333, source: "sim/data/manual/india_macro_1960_1980.csv (inr_usd 7.50 from 1966-06, the devaluation of 6 June 1966; T-0126, A-DR6)"}
   GBP:
     - {from: "1947-08", usd: 4.03, source: "research/real/1949.md"}
     - {from: "1949-09", usd: 2.80, source: "research/real/1949.md (devaluation of 18 September 1949)"}
