@@ -73,6 +73,24 @@ def cost_push(world, reader: str, label: str, view) -> np.ndarray | None:
     return out
 
 
+def india_dom(label: str, now: dict, base: dict, cfg: dict) -> float | None:
+    """A-EC-P2 (T-0121, with A-EC-P1): from the year India's deflator moves with the RBI wholesale index (econ_pipeline.yaml
+    sovereign.india_prices.from), India's price change after the switch reaches the consumer basket at `dom_passthrough_after`
+    (1.0) instead of A-BK-6b's 0.27: dom = (WPI at switch / WPI at handover)^0.27 x (WPI now / WPI at switch)^after. None before the switch
+    (the caller's own A-BK-6b rule, so every month to then is as approved)."""
+    after = cfg.get("dom_passthrough_after")
+    if not after:
+        return None
+    pp = yaml.safe_load((paths.SIM / "params" / "econ_pipeline.yaml").read_text(encoding="utf-8")) or {}
+    y0 = int(((pp.get("sovereign") or {}).get("india_prices") or {}).get("from", 9999))
+    if int(label[:4]) < y0:
+        return None
+    m = drivers.month(f"{y0 - 1}-12")
+    w_sw = float(m["wpi_india"])                                  # Kerala rupee at par with the rupee to the switch (A-MO6)
+    lam = float(cfg["dom_passthrough"]["value"])
+    return (w_sw / float(base["wpi"])) ** lam * (float(now["wpi"]) / w_sw) ** float(after["value"])
+
+
 def price_month(world, reader: str, tick: Tick, base: dict, premium: float, inr_per_krs: float, view=None) -> dict | None:
     """One month's basket prices relative to `base` ({"wpi", "inr_usd", "prices", "premium"}). None if the year has no plan."""
     view = view if view is not None else world.by_key["econ"].plan_view(world, tick.year, replan=True)
@@ -82,7 +100,8 @@ def price_month(world, reader: str, tick: Tick, base: dict, premium: float, inr_
     now = now_point(world, reader, tick.label, inr_per_krs)
     premium_rel = (1.0 + float(premium)) / (1.0 + float(base["premium"]))
     demand = demand_vector(world, reader)
-    P = monthly.sector_prices(view.par, view.cal.nt, now, base, premium_rel, demand, cfg, push=cost_push(world, reader, tick.label, view))
+    P = monthly.sector_prices(view.par, view.cal.nt, now, base, premium_rel, demand, cfg, push=cost_push(world, reader, tick.label, view),
+                              dom=india_dom(tick.label, now, base, cfg))
     head, q = monthly.cpi_relative(P, view.cal, view.par)
     return {"P": P, "head": head, "quintile": q, "now": now, "demand": demand, "premium_rel": premium_rel}
 

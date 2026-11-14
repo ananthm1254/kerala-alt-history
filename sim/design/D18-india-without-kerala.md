@@ -1,6 +1,6 @@
 # D18. India without Kerala: accounting, then a reduced model by state (proposed, 2026-11-14)
 
-*Status: **proposed**, not approved. Written in the T-0119 handover run (D17 phase W4). Only part A (accounting) is
+*Status: **approved** (user, 2026-11-14, section 4 decisions as recommended); was proposed. Written in the T-0119 handover run (D17 phase W4). Only part A (accounting) is
 built in that run, in shadow; part B is a design for the user to rule on. It continues `D17-world-deviation.md`
 section 4.3, which fixed this model's inputs and outputs and left its design to this note.*
 
@@ -96,4 +96,5 @@ run as a shock to the record-only model and must land inside a stated band of wh
 | U2 | States in part B | **Tamil Nadu, Karnataka, rest** | India as one; or all states |
 | U3 | India's 1957-58 crisis | **replay it as recorded** unless the fate engine finds the delta larger than the real margin (D17 margin rule) | treat it as a fork now |
 
-Until the user rules, part A is built in shadow and part B is not built (T-0119 run).
+**Ruled (user, 2026-11-14: 'take the recommended'):** U1 wait, U2 Tamil Nadu, Karnataka and the rest, U3 replay the 1957-58 crisis unless the
+fate engine finds the delta larger than the real margin. Part A runs in shadow; part B is built when the foreign-exchange delta passes 1% of India's.

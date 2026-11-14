@@ -419,7 +419,7 @@ def border_index(source: dict, base: dict, now: dict, border_map: dict) -> float
 
 
 def sector_prices(par: dict, nt: np.ndarray, now: dict, base: dict, premium_rel: float, demand: np.ndarray, cfg: dict,
-                  exposure: dict | None = None, push: np.ndarray | None = None) -> np.ndarray:
+                  exposure: dict | None = None, push: np.ndarray | None = None, dom: float | None = None) -> np.ndarray:
     """(S,) price of each sector relative to the handover month (T-0056 item 4, D2 section 6.2).
 
     India-priced sectors follow India's wholesale index in Kerala rupees with the consumer pass-through `dom_passthrough` (A-BK-6b, weak):
@@ -431,7 +431,8 @@ def sector_prices(par: dict, nt: np.ndarray, now: dict, base: dict, premium_rel:
     phi = float(par.get("passthrough", {}).get(cfg.get("passthrough_mode", "sovereign"), 1.0))
     lam = float(cfg["dom_passthrough"]["value"])
     kappa = float(cfg["kappa"])
-    dom = (float(now["wpi"]) / float(base["wpi"])) ** lam
+    if dom is None:                                                               # A-EC-P2 (T-0121): the caller may pass the chained index
+        dom = (float(now["wpi"]) / float(base["wpi"])) ** lam
     out = np.ones(len(SECTORS))
     for j, s in enumerate(SECTORS):
         src = par["price_source"].get(s)

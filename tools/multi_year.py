@@ -152,7 +152,9 @@ def year_rows(res: dict) -> dict:
             r["gov_net_lending_gdp"] = sm("acc.government.net_lending") / L * 100
             r["debt_gdp"] = ((dec.get("acc.stocks.debt_domestic") or 0.0) + (dec.get("acc.stocks.debt_external") or 0.0)) / L * 100
             r["wage_share"] = (sm("acc.income.wages_private") + sm("acc.income.wages_public")) / (sm("acc.output.total") or 1.0) * 100
-            r["saving_rate"] = sm("ind.hh_saving_lakh") / L * 100 if any("ind.hh_saving_lakh" in v[l] for l in labs) else None
+            r["saving_rate"] = sm("ind.hh_saving_lakh") / L * 100 if any("ind.hh_saving_lakh" in v[l] for l in labs) else None   # financial (money kept)
+            if any("acc.income.household_saving_gross" in v[l] for l in labs):                                            # A-HH-S1: gross, with dwellings and own business
+                r["saving_gross"] = (sm("ind.hh_saving_lakh") + sm("acc.income.household_investment") + sm("acc.income.household_share_purchases")) / L * 100
         cov = [v[l].get("rbk.cover_months") for l in labs if v[l].get("rbk.cover_months") is not None]
         covn = [v[l].get("rbk.cover_nonindia_months") for l in labs if v[l].get("rbk.cover_nonindia_months") is not None]
         r["cover_dec"], r["cover_min"] = (cov[-1], min(cov)) if cov else (None, None)
@@ -202,7 +204,7 @@ COLS = [("gdp_crore", "GDP cr", 7, 0), ("real_growth_pct", "real g%", 7, 2), ("n
         ("money_gdp", "money/GDP", 9, 1), ("deposits_lakh", "deposits", 8, 0), ("dep_swing_pct", "dep swing%", 10, 1), ("cover_dec", "cover", 6, 1),
         ("cover_ni_dec", "cov-nonIN", 9, 1), ("cover_ni_min", "cov-min", 7, 1), ("reserves_lakh", "reserves", 8, 0), ("notes_lakh", "notes", 8, 0),
         ("gov_net_lending_gdp", "netlend%", 8, 2), ("debt_gdp", "debt/GDP", 8, 1), ("poverty_pct", "poverty", 7, 1), ("unemployment_pct", "unemp", 6, 2),
-        ("wage_share", "wage sh", 7, 1), ("saving_rate", "save%", 6, 1), ("peg_rate", "peg", 6, 3), ("policy_actions", "rbk acts", 8, 1),
+        ("wage_share", "wage sh", 7, 1), ("saving_rate", "save%", 6, 1), ("saving_gross", "gsave%", 6, 1), ("peg_rate", "peg", 6, 3), ("policy_actions", "rbk acts", 8, 1),
         ("p3_index", "dem idx", 7, 3), ("p3_saving_pct", "p3 sav%", 7, 1), ("p4_unemp", "p4 unemp", 8, 2), ("bill_ratio", "bill n/o", 8, 3), ("agri_wage_share", "agri wsh", 8, 1),
         ("p4_extra_lakh", "extra out", 9, 0)]
 

@@ -26,10 +26,11 @@ def test_plan_close_equals_advance():
         for k in sa.a:
             np.testing.assert_allclose(sa[k], sb[k], rtol=1e-9, atol=0.0, err_msg=f"{year} {k}")
     # and the single-step year itself is the pre-refactor figure (taken from the old advance(), 2026-10-24; 1501.037 before
-    # T-0092, whose export lines and rubber share from 1956 raise the 1960 SAM, and A-EC-G7's cover basis; refreshed 2026-11-05 with the fixture; refreshed 2026-11-12 (T-0108 A-TR-7: rubber's share of plantations 0.30 -> 0.09 from 1956; 1949-55 unchanged); refreshed again 2026-11-11 (T-0105 step 8d: world_exposure year-aware, 1956+ standalone years move) and, T-0105 A-TR-2: coconut oil, copra and pepper take India-heavy partners from 1956, so exports to India, the cover basis and the 1957-60 standalone years move; 1949-55 unchanged)
-    assert float(sa["sam"].sum()) == pytest.approx(1578.6817281210238, rel=1e-9)
-    assert float(sa["revenue"].sum()) == pytest.approx(31.701336870034396, rel=1e-9)
-    assert float(sa["reserves"].sum()) == pytest.approx(23.83679385529507, rel=1e-9)
+    # T-0092, whose export lines and rubber share from 1956 raise the 1960 SAM, and A-EC-G7's cover basis; refreshed 2026-11-05 with the fixture; refreshed 2026-11-12 (T-0108 A-TR-7: rubber's share of plantations 0.30 -> 0.09 from 1956; 1949-55 unchanged); refreshed again 2026-11-11 (T-0105 step 8d: world_exposure year-aware, 1956+ standalone years move) and, T-0105 A-TR-2: coconut oil, copra and pepper take India-heavy partners from 1956, so exports to India, the cover basis and the 1957-60 standalone years move; 1949-55 unchanged;
+    # refreshed 2026-11-14, T-0121: A-EC-P1 on from 1957, India's deflator moves with the RBI wholesale index, 1957-60 move; 1949-56 unchanged)
+    assert float(sa["sam"].sum()) == pytest.approx(1813.0471526686995, rel=1e-9)
+    assert float(sa["revenue"].sum()) == pytest.approx(36.24352963240397, rel=1e-9)
+    assert float(sa["reserves"].sum()) == pytest.approx(24.688914878945244, rel=1e-9)
 
 
 def test_month_sums_equal_year():

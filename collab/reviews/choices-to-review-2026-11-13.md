@@ -128,3 +128,23 @@ alternative, where it is set, how to undo it.
 31. Gaps it reports each December: no engine publishes Kerala's emigrant flow by destination (so the labour channel
     is empty), exports by good by country are missing (terms of trade), Bangladesh and the smaller Gulf states are not
     in the 1956 matrix. It publishes no election `world_vars`, so `worldfate` still cannot fork in a real run.
+
+## User review, 2026-11-14 (from the phone): "fix the household savings thing; rest all take the recommended"
+- **Item 22, household saving (fixed, T-0121).** The 0.4% was a definition fault: the series counted only the money households kept, after
+  their spending on dwellings, their own businesses and shares. In national accounts (and in the guide band's India source) that spending is
+  household saving. Accounts now publish `household_saving_gross` (financial + share purchases + dwellings and own-business investment),
+  `household_saving_financial` and `household_investment` from phase 5 live; the `saving_rate` target reads the gross figure (A-HH-S1).
+  Before 1957 the two are equal, so 1947-56 is unchanged. The composition weakness (public investment about 4%) stays: it is the treasury's
+  capital budget, which the 1957 budget decides.
+- **Item 9, India prices: ON from 1957** (`econ_pipeline.yaml` `india_prices.from: 1957`) with the consumer link A-EC-P2
+  (`money_v2.yaml` `dom_passthrough_after: 1.0`): India's wholesale change after 1956 reaches India-priced consumer goods in full.
+- **Item 2:** the drawn Speaker successor stands unless the 1957 run review finds a reason against it.
+- **Items 5 and 20:** canon unchanged (Canara kept as "model area"; the Cochin Shipyard is left for the 1972 year research as a territorial case).
+- **Item 15:** the population gap to the twin goes on the demography review list.
+- **Item 16 (D18 U1-U3):** taken as recommended; D18 marked approved.
+- Everything else: the defaults stand.
+- **Finding from switching item 9 on (open, for the 1957 run review):** with A-EC-P1 on, the phase 3 test's within-year government
+  spending multiplier for 1957 falls from 1.3 to 0.69. From April the households' second round of spending stalls: the same extra
+  consumption moves the non-traded sectors' demand index less. The test now measures the mechanism on the flat price level
+  (`tests/test_phase34.py`, `india_prices_off`); the cause under prices is not yet found. Fixtures of `test_econ_plan_close.py`
+  refreshed (1957-60 only moved; 1949-56 unchanged).

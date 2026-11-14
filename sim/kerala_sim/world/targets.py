@@ -89,7 +89,12 @@ MEASURES = {
     "currency_share": lambda c: _pct(_money(c)[0], sum(_money(c))) if _money(c)[0] is not None else None,
     "deposits_gdp": lambda c: _pct(_money(c)[1], c["out"]) if _money(c)[0] is not None else None,
     "credit_deposit": lambda c: _pct(_g(c["acc"], "stocks", "bank_loans"), _g(c["acc"], "stocks", "bank_deposits")),
-    "saving_rate": lambda c: _pct(_g(c["acc"], "income", "household_balance"), c["out"]),
+    # A-HH-S1 (T-0121): gross household saving (financial plus dwellings and own-business investment, the national-accounts definition the
+    # band's source uses); before phase 5 is live the two are equal
+    "saving_rate": lambda c: _pct(_g(c["acc"], "income", "household_saving_gross") if _g(c["acc"], "income", "household_saving_gross") is not None
+                                  else _g(c["acc"], "income", "household_balance"), c["out"]),
+    "saving_rate_financial": lambda c: _pct(_g(c["acc"], "income", "household_saving_financial") if _g(c["acc"], "income", "household_saving_financial") is not None
+                                            else _g(c["acc"], "income", "household_balance"), c["out"]),
     "investment_rate": lambda c: _pct(_investment_total(c), c["out"]) if _investment_total(c) is not None else (
         100.0 * float(_g(c["state"], "econ", "year", "investment_share")) if _g(c["state"], "econ", "year", "investment_share") is not None else None),
     "investment_public_share": lambda c: _pct(_g(c["inv"], "by_class", "public"), c["inv"].get("total_lakh")) if c["inv"] else None,

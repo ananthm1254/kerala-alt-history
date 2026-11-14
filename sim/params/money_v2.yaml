@@ -35,6 +35,10 @@ india_growth: {series: india_ni_constant, unit: "Rs crore (1948-49 prices)", ref
 # Low-high 0.0 (the 1952-53 stickiness) to 0.55 (the 1951-52 ratio over 0.91). The India envelope of the 1952 path in the report comes from the
 # same two years, so it is a consistency check, not an independent one. NEEDS-DATA: India WPI/CPI 1952 monthly; a Kerala consumer index.
 dom_passthrough: {value: 0.27, low_high: [0.0, 0.55], assumption: A-BK-6b, weak: true}
+# A-EC-P2 (T-0121, weak; user 2026-11-14 'take the recommended' on choices item 9): from the year of econ_pipeline.yaml sovereign.india_prices.from, India's wholesale
+# change after that year reaches India-priced consumer goods in full, as the yearly economy's deflator does (A-EC-P1). 1956-60 India's consumer and wholesale prices rose
+# together (RBI; the 1951-53 stickiness behind 0.27 was a falling WPI). Remove this line to keep 0.27 throughout.
+dom_passthrough_after: {value: 1.0, assumption: A-EC-P2, weak: true}
 passthrough_mode: sovereign        # econ_production.yaml passthrough: real 0.5 | sovereign 1.0 (A-EC50); the World's econ runs sovereign
 
 # econ series (econ_production.yaml price_source) -> the series of drivers.month["prices"]. "Shrimps, Mexican" has no driver series: a

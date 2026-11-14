@@ -151,6 +151,7 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
     consumption_total = 0.0
     drawings = 0.0
     receipts = payments = 0.0
+    hh_physical = hh_shares = 0.0                     # A-HH-S1 (T-0121): households' investment (dwellings, own businesses) and share purchases are saving, not spending
     for p in current:
         kind = p.get("kind", "")
         amount = _amt(p)
@@ -179,6 +180,10 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
             receipts += amount
         if p.get("frm") == "hh":
             payments += amount
+            if kind.startswith("investment:") and "instrument" not in p:
+                hh_physical += amount
+            elif kind == "share_issue":
+                hh_shares += amount
     income = {
         "wages_private_by_sector": wages_private,
         "wages_private": sum(wages_private.values()),
@@ -195,6 +200,11 @@ def month_accounts(record: dict, channels: dict | None = None, prev_reserves_lak
         "household_payments": payments,
         "household_balance": receipts - payments,
     }
+    if hh_physical or hh_shares:                      # only from D16 phase 5 live (1957): before it the dict is as approved
+        income["household_investment"] = hh_physical
+        income["household_share_purchases"] = hh_shares
+        income["household_saving_financial"] = receipts - payments + hh_shares
+        income["household_saving_gross"] = receipts - payments + hh_shares + hh_physical
 
     # ---- government (the budget)
     revenue: dict[str, float] = {}
