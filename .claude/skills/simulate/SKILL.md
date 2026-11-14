@@ -156,3 +156,6 @@ Then the next year starts at phase 1.
   by-election 4 months later inside the World (A-NE-B1). A death late in the year is held by the next year's run. The
   government's seat count (`pw.gov`) does not drop for a vacancy; say "N of 159" on the pages.
 - **`month_digest.py` takes the run name**, not a `runs/` path; digests land in `collab/scratch/YYYY-months/`.
+- **Annual-rate indicators** (2026-11-14): `works_output_lakh` is the yearly rate published each month (`development.py`, x12), so
+  take its mean or last value, never the sum (summing overstated the new works twelvefold, Rs 46.8 crore for Rs 3.9 crore). Check
+  an indicator's code before summing it over a year.
