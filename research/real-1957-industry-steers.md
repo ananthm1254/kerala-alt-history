@@ -14,13 +14,36 @@ Tags used:
 
 ---
 
+> **Fact-check (2026-11-14, fact-checker agent; corrections applied by Claude). Status: fact-checked, with these limits:**
+> - **K. M. Mammen Mappillai** (MRF's founder): born 28 Nov 1922, died 3 Mar 2003; son of K. C. Mammen Mappillai (about 1873–1953),
+>   editor of *Malayala Manorama*, nephew of Kandathil Varghese Mappillai; brothers K. M. Cherian and K. M. Mathew
+>   (https://en.wikipedia.org/wiki/K._M._Mammen_Mappillai). MRF: balloons at Tiruvottiyur 1946, tread rubber 1952, private company
+>   Nov 1960, public 1 Apr 1961, tyres with Mansfield (exit 1978 or 1979). **The 20% Mansfield stake, the Rs 25 lakh takeover and
+>   the share table are unsourced.**
+> - **Premier Tyres, Kalamassery:** collaborator **U.S. Rubber** (not Dayton); fixed capital Rs 2.32 crore, working capital Rs 64
+>   lakh, production from 27 May 1962, about 1,000 tyres and tubes a day (80% truck), about 300,000 a year (Ernakulam gazetteer).
+>   The 240,000 licensed capacity is from the 1961–66 programme (licensed vs rated).
+> - **Thermal cost Rs 830–1,000 a kW, coal per kWh, pithead and freight figures:** unconfirmed (the World Bank 1960 PDF is scanned).
+>   Neyveli Station I was 600 MW (6 x 50 + 3 x 100), units from July 1962 to 1970, on the Indo-Soviet 112.5 m rouble credit; the
+>   $47 m and "9 Nov 1957" are unconfirmed. Trombay loan details unconfirmed.
+> - **Lancashire Pact:** Hong Kong 118 m sq yd a year for three years (Hansard, 22 Jan 1959); the India 175 m and Pakistan 38 m
+>   figures are unsourced.
+> - **Vizhinjam:** natural depth about 20 m close inshore; the 20 m contour about 1 km off (sources differ: under 800 m to 1.5 km).
+>   The 1962 S. K. Patil event was a pillar, not a confirmed foundation stone. The Trivandrum gazetteer (dli.csl.3240, 1962) names
+>   Vizhinjam as the most suitable fishing-harbour site with two Swedish fishery experts; it **cannot source** the 1991, 1995,
+>   1958–59 aid or "1957 Catholic share" rows that cite it. Gazetteer ids: 3214 Alleppey (1975), 3223 Quilon (1964), 3235 Ernakulam
+>   (1965), 3240 Trivandrum (1962), 3246 Trichur (1962).
+> - **Cochin works costs** (Rs 224, 117, 17.4, 13.31, 16 lakh; 2 m tons): not found in the part of the gazetteer read; unconfirmed.
+> - **Kerala clinics** 22 rural and 6 urban (Nov 1958): unconfirmed (table garbled); targets 14 urban, 78 rural confirmed; Board
+>   chairman Dr A. R. Menon.
+
 ## 1. Coal-Fired Thermal Power (1950s–1960s)
 
 ### Capital Costs per MW for Small and Medium Thermal Stations (30–100 MW)
 In 1950s–1960s India, steam thermal generating capacity was established at costs substantially lower than hydroelectric headworks on a per-kilowatt basis, though requiring ongoing fuel expenditures:
 * **All-India Benchmark Capital Cost:** According to the International Bank for Reconstruction and Development (World Bank) comprehensive appraisal *India's Third Five-Year Plan: Fuel and Power* (Report No. AS 80a, Annex IV, September 1960, pp. 20–21, 25), steam thermal plants of standard design in India had a capital cost of **Rs. 830 per kW** (Rs. 8.30 lakh per MW / $174.30 per kW at the official exchange rate of Rs. 4.762 per US$). Planners estimated that smaller, isolated, or initial-phase stations with extensive civil works, remote coal handling, and housing colonies cost up to **Rs. 1,000 per kW** (Rs. 10.00 lakh per MW / $210 per kW). By contrast, contemporaneous hydroelectric stations averaged **Rs. 2,000 per kW** ($420 per kW), and nuclear was evaluated at over Rs. 3,000 per kW.
   > Verbatim Quote (IBRD Report AS 80a, p. 20, para 55): *"Steam thermal plants are expected to cost up to Rs. 1,000 per kw, and may possibly cost less in the future if the trend to larger units in India continues... Cost estimates based on a plant of Rs. 830 per kw... and coal at Rs. 45 per ton."* (p. 21, Table 7, note b).
-* **Neyveli Thermal Power Station (Madras State):** The initial 250 MW thermal station (five 50 MW Soviet-supplied units burning raw opencast lignite) was contracted under the Indo-Soviet Agreement of 9 November 1957. The foreign exchange equipment and technical assistance credit from the USSR (Technopromexport) totaled **$47.0 million** for the station (expanded to 400 MW), representing an imported plant cost of **$117,500 per MW** (Rs. 5.60 lakh per MW). Total capital cost including local civil construction was approximately Rs. 29.0 crore (Rs. 7.25–8.50 lakh per MW).
+* **Neyveli Thermal Power Station (Madras State):** [fact-check 2026-11-14: Station I was 6 x 50 MW plus 3 x 100 MW = 600 MW, units commissioned Jul 1962 to 1970, on the Indo-Soviet 112.5 m rouble credit; the $47 m and 9 Nov 1957 below are unconfirmed] The initial 250 MW thermal station (five 50 MW Soviet-supplied units burning raw opencast lignite) was contracted under the Indo-Soviet Agreement of 9 November 1957. The foreign exchange equipment and technical assistance credit from the USSR (Technopromexport) totaled **$47.0 million** for the station (expanded to 400 MW), representing an imported plant cost of **$117,500 per MW** (Rs. 5.60 lakh per MW). Total capital cost including local civil construction was approximately Rs. 29.0 crore (Rs. 7.25–8.50 lakh per MW).
 * **Trombay Thermal Power Station (Tata Power, Bombay):** Built in units of 62.5 MW (Units 1, 2, and 3 commissioned 1956–1960). Financed under IBRD Loans 106-IN ($16.20 million in Nov 1954) and 188-IN ($9.80 million in Nov 1957) and US DLF loans. Plant capital cost averaged **Rs. 850–920 per kW**.
 * **Basin Bridge Thermal Station (Madras City):** Operated by the Madras State Electricity Board. Basin Bridge 'B' station 30 MW extension commissioned in the late 1950s utilized British Babcock & Wilcox boilers and British Thomson-Houston/English Electric turbo-alternators. Capital outlay was approximately Rs. 2.70 crore (**Rs. 9.0 lakh per MW**).
 * **Ennore Thermal Power Station (Madras State):** Established in the 1960s with Czechoslovak technical and credit assistance (Škodaexport) in collaboration with BHEL. Stage 1 consisted of two 60 MW units (120 MW), with the first unit commissioned in March 1970. Equipment capital cost ran at **Rs. 10.5 lakh per MW** (incorporating late-1960s post-1966 rupee devaluation inflation).
@@ -125,7 +148,7 @@ Prior to 1958, the Indian pneumatic automotive tyre industry was a duopoly of tw
 5. **Premier Tyres Ltd (Kalamassery, Kerala):**
    * **Origins:** The first automotive tyre factory in Kerala. Incorporated in October 1959 by the Desai family (Indo-Orient Agencies). Foundation stone laid by Prime Minister Jawaharlal Nehru in January 1960; commercial production commenced on **27 May 1962**.
    * **Location & Capital:** Set up on 40 acres at Kalamassery (Ernakulam District). Total fixed capital investment was **Rs. 2.32 crore** (Rs. 232.00 lakhs; Kerala District Gazetteers: Ernakulam, p. 390).
-   * **Foreign Collaborator:** Dayton Rubber Company (Dayco Corp, Dayton, Ohio, USA) under an Initial Service Agreement signed 9 October 1959, providing machinery purchase assistance, plant erection, patent licensing, and operator training.
+   * **Foreign Collaborator:** **[corrected 2026-11-14, fact-check: U.S. Rubber (Ernakulam gazetteer, dli.csl.3235); fixed capital Rs 2.32 crore, working capital Rs 64 lakh, production from 27 May 1962, about 1,000 tyres and tubes a day (80% truck)]** was: Dayton Rubber Company (Dayco Corp, Dayton, Ohio, USA) under an Initial Service Agreement signed 9 October 1959, providing machinery purchase assistance, plant erection, patent licensing, and operator training.
    * **Capacity:** Licensed for **240,000 automobile tyres and 240,000 tubes** per annum (PID 1961, Annexure I, p. 491).
 6. **General Tyres Ltd / National Rubber Manufacturers (Calcutta):**
    * Licensed for **180,000 automobile tyres and 180,000 tubes** at Kankinarra, West Bengal, in collaboration with Technoexport (Czechoslovakia).
@@ -288,7 +311,7 @@ During the 1950s, Asian low-cost textile exports caused massive structural distr
 3. **The 1959 Lancashire Pact (UK Voluntary Restraint Agreements):**
    * The British cotton industry in Lancashire suffered massive contraction, closing hundreds of mills. The UK Parliament enacted the **Cotton Industry Act of 1959**, providing £30 million in state subsidies to scrap redundant machinery on the explicit condition that cheap Commonwealth imports were capped.
    * Under threat of unilateral tariffs, bilateral voluntary export ceiling pacts were concluded in **1958–1959**:
-     * **Hong Kong:** Capped at an annual ceiling of **164 million square yards** (effective February 1959 for 3 years).
+     * **Hong Kong:** Capped at **118 million square yards** of cotton piece goods for three years (Hansard, 22 Jan 1959; corrected 2026-11-14 from 164 m, unsourced) (effective February 1959 for 3 years).
      * **India:** Capped at an annual ceiling of **175 million square yards** (negotiated between the Cotton Board of Manchester and the Indian Cotton Mills Federation).
      * **Pakistan:** Capped at an annual ceiling of **38 million square yards**.
    * These voluntary quotas became the immediate precursor to the GATT Short-Term Arrangement (STA, 1961), the Long-Term Arrangement (LTA, 1962), and the Multi-Fibre Arrangement (MFA, 1974), formally institutionalizing the exclusion of developing-country textile exports from free trade rules.
@@ -340,7 +363,7 @@ The organized cotton textile industry of Kerala in the 1950s consisted of approx
 | Spinning Mill Unit Capital Cost | New complete unit | 1961 | Rs. 300 to 350 per spindle | 300–350 INR/spindle | INR | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[W]` |
 | Composite Mill Unit Capital Cost | Spinning + weaving | 1961 | Rs. 500 to 600 per spindle | 500–600 INR/spindle | INR | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[W]` |
 | US-Japan VER Export Ceiling | Cotton fabrics & goods | 1957-01 | 235 million square yards | 235M sq yds/yr | - | https://history.state.gov/historicaldocuments/frus1955-57v09/d99 | `[S]` |
-| Lancashire Pact Hong Kong Ceiling | Cotton goods to UK | 1959 | 164 million square yards | 164M sq yds/yr | - | https://www.ide.go.jp/library/English/Publish/Periodicals/De/pdf/91_03_01.pdf | `[W]` |
+| Lancashire Pact Hong Kong Ceiling | Cotton goods to UK | 1959 | 118 million square yards (corrected; Hansard 22 Jan 1959) | 118M sq yds | - | https://www.ide.go.jp/library/English/Publish/Periodicals/De/pdf/91_03_01.pdf | `[W]` |
 | Lancashire Pact India Ceiling | Cotton cloth to UK | 1959 | 175 million square yards | 175M sq yds/yr | - | https://www.ide.go.jp/library/English/Publish/Periodicals/De/pdf/91_03_01.pdf | `[W]` |
 | Lancashire Pact Pakistan Ceiling | Cotton cloth to UK | 1959 | 38 million square yards | 38M sq yds/yr | - | https://www.ide.go.jp/library/English/Publish/Periodicals/De/pdf/91_03_01.pdf | `[W]` |
 | Surplus Mill Yarn to Handlooms | All-India Yarn Scheme | 1956 | About 75 per cent | 75% reserved | - | https://archive.org/download/in.ernet.dli.2015.51551/2015.51551.Programmes-Of-Industrial-Development-1956_djvu.txt | `[S]` |
@@ -418,7 +441,7 @@ Family planning encountered formidable sectarian and political resistance in 195
 | First Plan Central FP Allocation | All-India | 1951–56 | Rs. 65.00 lakhs | 65.00 lakh INR | INR | https://archive.org/download/b32172242/b32172242_djvu.txt | `[S]` |
 | First Plan Central FP Expenditure | All-India | 1951–56 | Rs. 15.82 lakhs | 15.82 lakh INR | INR | https://archive.org/download/b32172242/b32172242_djvu.txt | `[S]` |
 | First Plan Total Clinics Established | All-India | 1951–56 | 21 rural and 126 urban | 147 clinics | - | https://archive.org/download/b32172242/b32172242_djvu.txt | `[S]` |
-| Second Plan Central FP Allocation | All-India | 1956–61 | Rs. 497.00 lakhs | 497.00 lakh INR | INR | https://archive.org/download/b32172242/b32172242_djvu.txt | `[S]` |
+| Second Plan FP provision, Centre 400 + States 97 (corrected label) | All-India | 1956–61 | Rs. 497.00 lakhs | 497.00 lakh INR | INR | https://archive.org/download/b32172242/b32172242_djvu.txt | `[S]` |
 | Second Plan Target Total Clinics | All-India | 1956–61 | 2,000 rural and 500 urban | 2,500 clinics | - | https://archive.org/download/b32172242/b32172242_djvu.txt | `[S]` |
 | Urban Clinic Population Formula | Second Plan Norma | 1956 | 1 clinic per 1.4 lakhs | 1 per 140,000 | - | https://archive.org/download/b32172242/b32172242_djvu.txt | `[S]` |
 | Rural Clinic Population Formula | Second Plan Norma | 1956 | 1 clinic per 1.6 lakhs | 1 per 160,000 | - | https://archive.org/download/b32172242/b32172242_djvu.txt | `[S]` |
