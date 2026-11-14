@@ -192,6 +192,11 @@ Until then, the budget and plan are shaped only in the year proposal, and the el
   by-election 4 months later inside the World (A-NE-B1). A death late in the year is held by the next year's run. The
   government's seat count (`pw.gov`) does not drop for a vacancy; say "N of 159" on the pages.
 - **`month_digest.py` takes the run name**, not a `runs/` path; digests land in `collab/scratch/YYYY-months/`.
+- **Seat-level election votes are not saved** (2026-11-14): runs keep only the party totals (`reports/election-YYYY.md`) and
+  the winners (`politics/state.json` `members`). To recover a seat table, replay the year into a scratch `KSIM_RUNS` folder (copy in the
+  start world and whichever old runs it asks for) with `PoliticalWorld._apply_election` wrapped to dump `res["seats_table"]` (votes
+  in `v_<party>`). Do not wrap `election.run`: the opinion polls call it too. 1956: `collab/scratch/election-viewer/seats_1956_votes.csv`.
+  Saving the seat table in the run is part of the counting-rounds build.
 - **Annual-rate indicators** (2026-11-14): `works_output_lakh` is the yearly rate published each month (`development.py`, x12), so
   take its mean or last value, never the sum (summing overstated the new works twelvefold, Rs 46.8 crore for Rs 3.9 crore). Check
   an indicator's code before summing it over a year.
