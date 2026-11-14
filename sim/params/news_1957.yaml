@@ -1,0 +1,12 @@
+# Scheduled news for 1957 (timeline/1957/_year.md, approved 2026-11-14). Same pattern as news_1956.yaml (A-NW2, weak).
+dated:
+  - id: P1_family_planning_board
+    label: "1957-08"
+    title: "The Kerala Family Planning Board is set up; the Catholic bishops issue a pastoral letter against it (P1)"
+    issue: identity
+    months: 4
+    target: {community: [christian]}
+    salience:
+      identity: 0.01
+    grievance:
+      religion: 0.02            # A-FP9 (weak): a small grievance among Christians; the camps of 1958 bring a larger one (news_1958)

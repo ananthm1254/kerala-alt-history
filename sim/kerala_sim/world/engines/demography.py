@@ -643,6 +643,12 @@ class Demography(BaseEngine):
             assumptions.append(f"A-CC-demography-{y}")
         else:
             off = self._native_level(y)
+            from ..kits import family_planning as fpk          # T-0125 step 7 (P1 b, A-FP1): the programme lowers each community's fertility from the year after protection
+            fpf, fprep = fpk.factors(y, self.core.group_totals())
+            if fprep.get("births_averted", 0.0) > 0.0:
+                off = Offsets(off.mort, off.fert * fpf[None, :], off.scope)
+                assumptions.append("A-FP1")
+            self.fp_year = fprep
             self.offsets[y] = {**off.to_plain(), "from_month": m}
             if y > max(cond_years) and self.core.cond.get("native_fertility_level", {}).get("enabled"):
                 assumptions.append("A-DM-C")
@@ -731,6 +737,13 @@ class Demography(BaseEngine):
             "demog_cbr_ann": round(float(births.sum()) * 12.0 / pop * 1000.0, 2),
             "demog_cdr_ann": round(float(deaths.sum()) * 12.0 / pop * 1000.0, 2),
         }
+        fp = getattr(self, "fp_year", None)                     # T-0125 step 7: family planning (annual figures, repeated monthly)
+        if fp is None:                                          # a World loaded mid-year: the report is a pure function of the year (the offsets themselves are saved)
+            from ..kits import family_planning as fpk
+            fp = self.fp_year = fpk.factors(tick.year, self.core.group_totals())[1]
+        if fp and fp.get("clinics", 0.0) > 0.0:
+            ind.update({"fp_clinics": fp["clinics"], "fp_acceptors": round(fp["acceptors"]), "fp_births_averted": round(fp["births_averted"]),
+                        "fp_sterilised_stock": round(fp["sterilised"])})
         return Result(indicators=ind, assumptions=assumptions)
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
