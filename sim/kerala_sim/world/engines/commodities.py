@@ -29,7 +29,7 @@ class Commodities(BaseEngine):
         """J4: with the board in force, last month's payment (from the Development Fund's industry account) builds the stock; this month's multipliers and
         price premia are published as commodities.export_promotion, with the spend the board asks of the Fund. Returns the price premia."""
         from ..kits import export_promo as xp
-        pc = xp.cfg()
+        pc = xp.cfg_at(tick.label)
         gov = getattr(world, "by_key", {}).get("government")
         if tick.year < 1952 or gov is None or pc["board"] not in getattr(gov, "in_force", ()):
             return {}

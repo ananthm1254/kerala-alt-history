@@ -36,6 +36,10 @@ risk:                                   # delay and overrun draws by kind (logno
   default: {delay_median: 1.2, delay_sigma: 0.2, overrun_median: 1.15, overrun_sigma: 0.15}
   hydro:   {delay_median: 1.4, delay_sigma: 0.3, overrun_median: 1.3, overrun_sigma: 0.2}   # Poringalkuthu: work from 1946,
                                         # first power May 1957 (Trichur gazetteer); hydro runs late
+  thermal: {delay_median: 1.05, delay_sigma: 0.10, overrun_median: 1.15, overrun_sigma: 0.15}   # T-0125 A-TH5 (weak): 48 months from the contract, a small slip; Rs 10 lakh a MW against the 8.3-10 of research/real-1957-industry-steers.md S1, so the overrun median 1.15
+  factory: {delay_median: 1.10, delay_sigma: 0.15, overrun_median: 1.10, overrun_sigma: 0.12}   # T-0125 A-IN7 (weak): a private-led works with a foreign partner slips less than hydro
+  harbour: {delay_median: 1.10, delay_sigma: 0.15, overrun_median: 1.10, overrun_sigma: 0.12}   # T-0125 A-VZ1 (weak)
+  study: {delay_median: null, delay_sigma: null, overrun_median: null, overrun_sigma: null}   # T-0125: the port study reports on time
   flood_control: {delay_median: null, delay_sigma: null, overrun_median: null, overrun_sigma: null}   # T-0087: the Thottappally spillway is built to its real December 1954 date (A-IR7, weak: no delay or overrun draw)
 loan_wait_max_months: 24                # D1: a project waiting for a loan this long is paid by the fund instead
 
@@ -46,3 +50,28 @@ overdraft:                          # part 3 (b), approved by the user 2026-10-2
   industry_jv: {limit_lakh: 300.0, rate_pa: 0.05}   # a bank loan against the Fund's later transfers (rate: Claude, weak)
 irrigation:                         # T-0087 item 1 (B1), A-IR3 (weak): the acres of a finished irrigation or flood-control project come into use linearly over this many months
   ramp_months: 36
+thermal:                            # T-0125 step 3 (C1, Kayamkulam): how the coal unit is dispatched and fed (A-TH2..A-TH4)
+  coal_kg_per_kwh: 0.544            # the standard Indian plant, 29% thermal efficiency, 1.2 lb a kWh ([S] World Bank, Fuel and Power, 1960; research/real-1957-industry-steers.md S1)
+  coal_rs_per_t: 46.0               # delivered at the south-west coast: the midpoint of Rs 40-52 ([W], same source), imported from India
+  min_cf: 0.25                      # a floor load factor: the unit is kept on and warm (A-TH2, weak)
+  dry_months: [2, 3, 4, 5]          # the run-of-river hydro yields little before the south-west monsoon (A-TH3, weak)
+  dry_hydro_factor: 0.6             # hydro yield in those months against capacity (A-TH3, weak)
+foreign_investment_act:             # T-0125 step 5 (B1, A-IN9): the Act's five-year tax holiday for new export factories lowers the light firms' hurdle (weak)
+  from: "1957-08"
+  light_hurdle_relief: 0.01         # the entry rate is exp(8 x relief): +8% (weak elasticity: the holiday reaches only the firms that export, 15% of light units)
+hazards_1957:                       # T-0125 steps 4 and 6 (B2, A-IN12): draws that are a stop for the user
+  quota:                            # a Western ceiling on cloth (Japan 1957; Hong Kong, India and Pakistan 1959)
+    from: "1959-01"
+    threshold_lakh_pa: 30.0         # the hazard starts when cloth exports to the West pass this (weak: Rs 30 lakh a year, about 2% of the cloth the mill makes at full run)
+    base_pa: 0.15                   # a year's chance at the threshold, rising in proportion to the exports, at most 0.6 (weak)
+    ceiling_share: 0.8              # the ceiling is this share of the exports at the draw (weak)
+  soviet:                           # a Soviet offer, after the November 1955 visit and the 1956 trade talks
+    from: "1957-06"
+    to: "1959-12"
+    base_pa: 0.12                   # (weak) a year's chance of an unsolicited offer: Ceylon and India were offered credits in 1955-58
+    max_offers: 2
+    thermal_share: 0.5              # half the offers are for the thermal plant, half for a works
+port_study:                         # T-0125 step 8 (E1, A-VZ3): the verdict of the Vizhinjam feasibility study, drawn when it reports (December 1958), a proposal for the Second Plan
+  project: vizhinjam_port_study
+  # Weights (weak): the natural 20 m contour lies 1-1.5 km off shore and needs little dredging (research S3 [S]), against a first cost no small state can carry without a loan and Cochin already built (Rs 2.24 crore of berths, 1955-59)
+  verdicts: {"feasible": 0.25, "feasible at high cost": 0.45, "not now": 0.30}

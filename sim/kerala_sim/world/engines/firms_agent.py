@@ -30,7 +30,7 @@ class FirmsAgent(BaseEngine):
     cadence = frozenset({"M"})
     phase = "market"
     reads = ("~development.power", "~money.credit", "~community.tension")
-    reads = reads + ("~exchanges.month", "~econ.year", "~demography.N", "~money.month", "~econ_m.sector_month", "~econ_m.exports")
+    reads = reads + ("~exchanges.month", "~econ.year", "~demography.N", "~money.month", "~econ_m.sector_month", "~econ_m.exports", "~development.flows")
     writes = ("firms_agent.spend", "firms_agent.stock", "firms_agent.hurdle", "firms_agent.light")
     handles = ("strike",)
     POST_LEDGER = True                   # False: the report of T-0069b compares the MISSING-FLOW with and without the L-1b posts
@@ -181,10 +181,15 @@ class FirmsAgent(BaseEngine):
             relief = float(ex.get("hurdle_relief_light", 0.0))
         except KeyError:
             pass
+        try:                       # T-0125 (A-IN9, A-IN10): the Foreign Investment Act's tax holiday and the Kottayam estate, published by the development engine
+            dfl = world.get("~development.flows", self.key) or {}
+        except KeyError:
+            dfl = {}
+        relief += float(dfl.get("light_hurdle_relief", 0.0))
         hurdle = self.hurdle(rk, strike) - relief
         gap = ret - hurdle
         units = int(round(L["n"]))
-        lam = L["n"] * float(c["entry_rate"]) * math.exp(float(c["entry_k"]) * (gap - float(c["gap_ref"]))) / 12.0
+        lam = L["n"] * float(c["entry_rate"]) * math.exp(float(c["entry_k"]) * (gap - float(c["gap_ref"]))) * float(dfl.get("light_entry_mult", 1.0)) / 12.0
         k = int(rng.poisson(lam))
         ex_n = int(rng.binomial(units, float(c["exit_rate"]) / 12.0)) if units > 0 else 0
         L["n"] = max(0.0, L["n"] + k - ex_n)

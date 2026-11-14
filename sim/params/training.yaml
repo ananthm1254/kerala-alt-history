@@ -1,0 +1,21 @@
+# T-0125 step 5 (B3): the skills stock (kits/training.py). Every number is a logged weak assumption (ENGINES.md A-SK1..A-SK4); the fellowship count is the user's ask (about 100 a year),
+# the Colombo Plan and West German precedents are in research/real-1957-industry-steers.md S6.
+from: "1958-01"                    # fellows from 1958, the two institutes from 1958 (approved 2026-11-14, B3)
+fellows_pa:                        # persons a year, by the menu fact colombo_fellows_1957
+  "about 100 a year": 100
+  "about 50 a year": 50
+  "none": 0
+  default: 100                     # no menu drawn (an old World): the user's ask
+fellow_return_months: 24           # a two-year course abroad, then home (A-SK2, weak)
+fellow_skill: 1.0                  # skill-units a returning fellow adds
+institute_trainees_pa: 300         # two institutes of about 150 a year (A-SK2, weak: the polytechnics of 1951 took 60-120)
+institute_months: 18               # a course of 18 months
+trainee_skill: 0.4                 # a trained craftsman is worth 0.4 of a fellow (A-SK2, weak)
+partner_factor:                    # the institutes with a foreign partner teach better, by the menu fact training_partner_1957
+  "a West German partner": 1.0
+  "a Swiss partner": 1.0
+  "no partner; the institutes start with local staff": 0.6
+  default: 1.0
+decay_pa: 0.05                     # emigration, retirement, forgetting (A-SK3, weak)
+half_stock: 800.0                  # skill-units at which the gain is half its cap (A-SK3, weak: modern manufacturing has about 60,000 workers)
+cap: 0.03                          # the most skills add to modern-manufacturing output: 3% (A-SK4, weak)

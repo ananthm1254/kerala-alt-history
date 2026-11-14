@@ -1,0 +1,31 @@
+# Family planning (T-0125 step 7; P1 (b) approved by the user 2026-11-14, timeline/1957/_year.md: a concerted programme).
+# Sourced figures: research/real-1957-industry-steers.md section 5 (fact-checked 2026-11-14). Every other number is a logged
+# weak assumption (sim/ENGINES.md A-FP1..A-FP8). The engine is kerala_sim/world/kits/family_planning.py; the demography engine
+# multiplies the year's fertility offsets by its factors (A-FP1).
+version: 1
+from_year: 1957
+board_from: "1957-08"                  # the Kerala Family Planning Board (real Kerala's state board: August 1957, [S] section 5)
+clinics_by_year:                       # A-FP2 (weak): a ramp to about 140 by 1961, India's Second Plan norm of one clinic per 1.4-1.6 lakh people ([S]) on 21 m;
+  1957: 20                             # real Kerala had 28 working by Nov 1958 against a target of 92 (section 5, the 28 unconfirmed)
+  1958: 60
+  1959: 100
+  1960: 125
+  1961: 140                            # the last year holds
+clinic_acceptors_per_year: 250         # A-FP3 (weak): new acceptors a clinic a year, so 30,000-40,000 at 140 clinics (the approved P1 range)
+clinic_cyp_per_acceptor: 0.5           # A-FP3b (weak): couple-years of protection a clinic acceptor gives in the year (condoms, diaphragms, foam; high drop-out)
+sterilisations_by_year:                # A-FP4 (weak): taluk hospitals with a cash incentive and camps from 1958 (P1 b), about 60,000 a year as approved, rising
+  1957: 0
+  1958: 40000
+  1959: 60000
+  1960: 70000
+  1961: 70000                          # the last year holds
+sterilised_attrition_pa: 0.08          # A-FP5 (weak): sterilised couples leave the reproductive ages (older, high-parity acceptors)
+births_averted_per_cyp: 0.25           # A-FP6 (weak): births averted per couple-year of protection at high fertility (literature range about 0.2-0.33; the
+                                       # acceptors are older and of high parity, so the low middle); protection in year y averts births in y+1 (gestation and lag)
+uptake:                                # A-FP7 (weak): relative uptake by community; the Catholic bishops oppose it (section 5) and Muslim uptake was low in India
+  hindu: 1.0
+  christian: 0.5
+  muslim: 0.6
+cbr_ref_per_1000: 39.0                 # A-FP1: the births the programme is measured against (the A-CO11 calibration, 38.9)
+max_reduction: 0.25                    # A-FP1b: no group's fertility falls by more than a quarter from the programme alone
+annual_cost_lakh: 35.0                 # P1 (b): about Rs 35 lakh a year (the programme row in projects.yaml carries the spending)

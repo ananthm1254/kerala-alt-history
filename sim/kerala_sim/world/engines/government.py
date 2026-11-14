@@ -40,6 +40,12 @@ RATION_HEAD = "Ration subsidy (new)"     # T-0078 item 4 / A-RT8: the ration's b
 RECAP_HEAD = "Development Fund industry recapitalisation (new)"   # A-GV31: a one-off, as the ration head under A-RT8
 
 
+def _add_months(label: str, n: int) -> str:
+    """'YYYY-MM' plus n months."""
+    t = int(label[:4]) * 12 + int(label[5:7]) - 1 + n
+    return f"{t // 12:04d}-{t % 12 + 1:02d}"
+
+
 class Government(BaseEngine):
     key = "government"
     cadence = frozenset({"M"})
@@ -755,6 +761,17 @@ class Government(BaseEngine):
         self.recap_done.append(tick.label)
         return {"label": tick.label, "amount_lakh": float(r["amount_lakh"]), "account_lakh": round(float(acc), 3)}
 
+    def _monthly_transfers(self, tick) -> dict:
+        """T-0125 (B1 and K, A-IN8, A-IN19): the budget's monthly payments into the Development Fund's industry account: the Kerala Industrial
+        Development Corporation's capital and the Kerala Development Loan's proceeds, each a twelfth of its year's sum while it runs. They were
+        first folded into the yearly recap, which is published only in the budget month, so eleven months in twelve were lost (fixed 2026-11-14)."""
+        out = {}
+        for key in ("kidc", "development_loan"):
+            k = self.cfg.get(key) or {}
+            if k and str(k["from"]) <= tick.label < _add_months(str(k["from"]), int(k["months"])):
+                out[f"{key}_lakh"] = float(k["annual_lakh"]) / 12.0
+        return out
+
     def _budget(self, world, tick, rng, res) -> dict | None:
         """D5 section 5, steps 1-3 and 5 (step 4, tax measures, scores the family entries when room is negative).
         The document is published as government.budget and as ledger rows; econ reads it only when budget.wire_econ."""
@@ -911,9 +928,16 @@ class Government(BaseEngine):
         world.put("government.choices", choices, self.key)
         world.put("government.forks", forks, self.key)
         world.put("government.ledger_rows", list(self.ledger_rows) + list(self.tax_rows), self.key)
+        recap = dict(doc.get("recap") or {}) if doc is not None else {}
+        tr = self._monthly_transfers(tick)
+        if tr:                                       # T-0125: KIDC capital and the Development Loan, every month (with the budget's own top-up in its month)
+            recap = {**recap, **tr, "label": tick.label, "amount_lakh": float(recap.get("amount_lakh", 0.0)) + sum(tr.values())}
         if doc is not None:
+            if recap:
+                doc["recap"] = recap
             world.put("government.budget", doc, self.key)
-            world.put("government.recap", doc.get("recap") or {}, self.key)
+        if doc is not None or tr:
+            world.put("government.recap", recap, self.key)
         if self.plan is not None:
             plan_put = {"fulfilment": self.plan["fulfilment"], "departure": self.plan["departure"], "shares": dict(self.plan["shares"]),
                         "term": plan_kit.approval_term(self.plan)}

@@ -54,6 +54,11 @@ def _keys(d: dict, allowed: set, where: str) -> None:
         raise SteerError(f"{where}: unknown key(s) {bad}; allowed: {sorted(allowed)}")
 
 
+def _is_note(dec) -> bool:
+    """T-0125: a decision-log row of the steering file ({date, by, text}), kept for the record; it carries no proposal and applies nothing."""
+    return isinstance(dec, dict) and "text" in dec and not ({"target", "run", "proposal"} & set(dec))
+
+
 def _is_label(s) -> bool:
     return isinstance(s, str) and len(s) == 7 and s[4] == "-" and s[:4].isdigit() and s[5:].isdigit()
 
@@ -145,6 +150,8 @@ def validate(data, year: int | None = None) -> dict:
     for dec in data.get("decisions") or []:
         if not isinstance(dec, dict):
             raise SteerError("each decision is a mapping")
+        if _is_note(dec):
+            continue
         _keys(dec, DECISION_KEYS, "decision")
         for req in ("target", "run", "proposal", "approved"):
             if req not in dec:
@@ -353,6 +360,8 @@ def resolve_decisions(steer: dict) -> list[dict]:
     out = []
     cache: dict[str, list] = {}
     for dec in steer.get("decisions") or []:
+        if _is_note(dec):
+            continue
         run = dec["run"]
         if run not in cache:
             p = paths.RUNS / run / "proposals.json"

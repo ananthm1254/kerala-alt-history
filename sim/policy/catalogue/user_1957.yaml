@@ -1,0 +1,68 @@
+# The user's 1957 additions (T-0125 steps 5-6, approved 2026-11-14: timeline/1957/_year.md part 1, B1, B3, R2). origin `user`.
+# The money and the effects of B1/B3 act by date from params/development.yaml, params/government.yaml (kidc) and kerala_sim/world/kits/training.py (A-IN8..A-IN10, A-SK1);
+# these entries are the record, the politics stances and (for R2) the relations move when the steering file pins them in a directive. Stances are weak (NEEDS-DATA).
+
+- id: industry.industrial_policy_statement_1957
+  title: "The Industrial Policy Statement (July 1957): the State's part in heavy and finished-goods industry, private enterprise, foreign capital and training"
+  domain: industry
+  kind: executive
+  origin: user
+  real: {kerala: null, india: "Industrial Policy Resolution, 30 April 1956"}
+  available: {from: "1957-07"}
+  cost: {setup_lakh: 1, annual_lakh: 0, lead_months: {draft: 1, implement: 1}}
+  importance: major
+  controversy: 0.25
+  stances: {class: {business: 0.5, middle: 0.3, worker: 0.1}}
+  evidence: ["timeline/1957/_year.md B1 (a), approved 2026-11-14", "research/real-1957-industry-steers.md S6"]
+
+- id: industry.foreign_investment_act_1957
+  title: "The Foreign Investment Act 1957: foreign equity to 49%, repatriation of profits, a five-year tax holiday for new export factories, duty-free machinery"
+  domain: industry
+  kind: act
+  origin: user
+  real: {kerala: null, india: null}
+  available: {from: "1957-07"}
+  cost: {setup_lakh: 1, annual_lakh: 0, lead_months: {draft: 1, implement: 1}}
+  importance: major
+  controversy: 0.35
+  stances: {class: {business: 0.6, middle: 0.2, worker: -0.1}}
+  evidence: ["timeline/1957/_year.md B1 (a), approved 2026-11-14: the tax holiday lowers the light firms' hurdle (params/development.yaml foreign_investment_act, A-IN9); foreign equity enters the balance of payments as capital inflow on each project's finance list"]
+
+- id: industry.kerala_industrial_development_corporation
+  title: "The Kerala Industrial Development Corporation: capital Rs 300 lakh over five years, stakes up to 26% and loans"
+  domain: industry
+  kind: institution
+  origin: user
+  real: {kerala: "Kerala State Industrial Development Corporation, founded 1961", india: "Industrial Finance Corporation of India, 1948"}
+  available: {from: "1957-07"}
+  cost: {setup_lakh: 2, annual_lakh: 0, lead_months: {draft: 1, implement: 1}}      # the Rs 60 lakh a year of capital is paid into the Fund's industry account from the budget (params/government.yaml kidc, A-IN8); not printed (K)
+  importance: major
+  controversy: 0.2
+  stances: {class: {business: 0.3, middle: 0.3, worker: 0.2}}
+  evidence: ["timeline/1957/_year.md B1 and K (a), approved 2026-11-14"]
+
+- id: education.industrial_training_institutes_1957
+  title: "Industrial training institutes at Kalamassery and Quilon with a foreign partner, and about 100 fellowships a year abroad (about Rs 15 lakh a year, from 1958)"
+  domain: education
+  kind: programme
+  origin: user
+  real: {kerala: "Kalamassery polytechnic 1951", india: "ITIs from 1950s; IIT Madras with West Germany, 1959"}
+  available: {from: "1957-07"}
+  cost: {setup_lakh: 5, annual_lakh: 15, lead_months: {draft: 2, implement: 3}}
+  importance: normal
+  controversy: 0.1
+  stances: {class: {worker: 0.4, middle: 0.4, business: 0.3}}
+  evidence: ["timeline/1957/_year.md B3 (a), approved 2026-11-14; the skills stock is kerala_sim/world/kits/training.py (A-SK1)"]
+
+- id: trade.india_import_rules_1957
+  title: "Kerala enforces India's import rules on goods bound for India (no re-export of goods India has barred)"
+  domain: trade
+  kind: executive
+  origin: user
+  real: {kerala: null, india: "India's import cuts of 1957, sterling balances Rs 746 crore to about Rs 450 crore"}
+  available: {from: "1957-01"}
+  cost: {setup_lakh: 0.5, annual_lakh: 1, lead_months: {draft: 1, implement: 1}}
+  importance: normal
+  controversy: 0.1
+  stances: {class: {business: -0.1, middle: 0.1}, foreign: {india: 0.05}}
+  evidence: ["timeline/1957/_year.md R2 (a), approved 2026-11-14: a small positive for relations with India; no re-export boom (T-0125 step 6, A-IN17)"]

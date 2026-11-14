@@ -1,0 +1,121 @@
+# K7 menus for 1957 (T-0125 step 6): the partners and credits of the approved 1957 proposal (timeline/1957/_year.md B1-B3, C1, D1, F1, F2, R3; approved by the user 2026-11-14).
+# Drawn once at the first native month of 1957, in this order (A-NG1); each outcome comes back to the user as a proposal. Base weights are Claude's (A-NG3, weak), each reasoned below;
+# the foreign engine scales the foreign ones. The facts feed params/projects.yaml (`finance` lists, `cotton_fact`) and the training stock (kits/training.py). The Soviet offer (B2) is not a menu:
+# it is a yearly hazard in params/development.yaml hazards_1957 that halts a run which is not autonomous. R2 (India's import rules) is the catalogue entry trade.india_import_rules_1957.
+year: "1957"
+seed_offset: 7
+menus:
+  - key: thermal_credit_1957
+    title: "C1: the supplier credit for the Kayamkulam plant (30 MW, about 55% of Rs 300 lakh)"
+    # Weights (weak): Britain's Export Credits Guarantee Department and the Colombo Plan were the usual channel for a Commonwealth country's power plant (Ceylon's Grandpass 25 MW got an IBRD loan in 1958, [W]); a
+    # West German supplier credit was available from 1957 for plant (research/real-1957-industry-steers.md S6); the US Export-Import Bank lent for power in India. A one-in-three chance that no supplier will lend to a 30 MW unit the Fund can barely guarantee.
+    options:
+      "a British credit (ECGD, Colombo Plan terms)": 0.40
+      "a West German supplier credit": 0.15
+      "an American Export-Import Bank loan": 0.10
+      "no credit is agreed; the Fund pays": 0.35
+    month: "1957-06"
+    effects:
+      "a British credit (ECGD, Colombo Plan terms)":
+        - {kind: fact, name: thermal_credit_1957, value: "a British credit (ECGD, Colombo Plan terms)"}
+      "a West German supplier credit":
+        - {kind: fact, name: thermal_credit_1957, value: "a West German supplier credit"}
+      "an American Export-Import Bank loan":
+        - {kind: fact, name: thermal_credit_1957, value: "an American Export-Import Bank loan"}
+      "no credit is agreed; the Fund pays":
+        - {kind: fact, name: thermal_credit_1957, value: "no credit is agreed; the Fund pays"}
+
+  - key: tyre_partner_1957
+    title: "D1: the foreign partner of the Aluva tyre works (25% of the equity)"
+    # Weights (weak): MRF found Mansfield of Ohio in 1960-61 (20%), Premier Tyres had Dayton, Ceat had Pirelli-linked Turin (research S2, [S]); a Malayali group with a government corporation behind it is a reasonable partner for an American independent or a European maker, but 1957 is early and the
+    # market is small, so three chances in ten that nobody comes and the group goes on with the Corporation alone.
+    options:
+      "a US independent maker (as Mansfield for MRF)": 0.40
+      "a European maker": 0.30
+      "no partner is found; the group and the Corporation go on alone": 0.30
+    month: "1957-07"
+    effects:
+      "a US independent maker (as Mansfield for MRF)":
+        - {kind: fact, name: tyre_partner_1957, value: "a US independent maker (as Mansfield for MRF)"}
+      "a European maker":
+        - {kind: fact, name: tyre_partner_1957, value: "a European maker"}
+      "no partner is found; the group and the Corporation go on alone":
+        - {kind: fact, name: tyre_partner_1957, value: "no partner is found; the group and the Corporation go on alone"}
+
+  - key: cotton_clause_1957
+    title: "F2: India's cotton and yarn clause under the Treaty (a yearly quota at the Indian price)"
+    # Weights (weak): India kept strict export controls on raw cotton and reserved 75% of surplus mill yarn for domestic handlooms, and cut imports hard in 1957 (research S4; timeline R2); against that the Treaty gives Kerala a case and Kerala's mills are
+    # small beside India's. Granted in about one case in three.
+    options:
+      "granted: a yearly quota of cotton and yarn at the Indian price": 0.35
+      "refused; PL-480, Egyptian or Pakistani cotton instead": 0.65
+    month: "1957-08"
+    effects:
+      "granted: a yearly quota of cotton and yarn at the Indian price":
+        - {kind: fact, name: cotton_clause_1957, value: "granted: a yearly quota of cotton and yarn at the Indian price"}
+        - {kind: news, months: 3, approval: 0.001}
+      "refused; PL-480, Egyptian or Pakistani cotton instead":
+        - {kind: fact, name: cotton_clause_1957, value: "refused; PL-480, Egyptian or Pakistani cotton instead"}
+
+  - key: japan_textiles_1957
+    title: "F1: Japan: a textile machinery credit and a technical mission for the export mill"
+    # Weights (weak): Japan was extending deferred-payment machinery credits to India and Ceylon and sent technical missions (research S6); it was also the competitor the West had just capped (US-Japan 1957). A credit and a mission is the full offer.
+    options:
+      "a machinery credit and a technical mission": 0.30
+      "technical help only": 0.35
+      "nothing comes of it": 0.35
+    month: "1957-09"
+    effects:
+      "a machinery credit and a technical mission":
+        - {kind: fact, name: japan_textiles_1957, value: "a machinery credit and a technical mission"}
+      "technical help only":
+        - {kind: fact, name: japan_textiles_1957, value: "technical help only"}
+      "nothing comes of it":
+        - {kind: fact, name: japan_textiles_1957, value: "nothing comes of it"}
+
+  - key: training_partner_1957
+    title: "B3: the foreign partner of the training institutes at Kalamassery and Quilon"
+    # Weights (weak): West Germany gave India the IIT Madras (DM 15 million, 20 professors, 1959) and Switzerland small workshop training (research S6); a German or Swiss partner is likely for a small Commonwealth country with a clear request.
+    options:
+      "a West German partner": 0.40
+      "a Swiss partner": 0.25
+      "no partner; the institutes start with local staff": 0.35
+    month: "1957-10"
+    effects:
+      "a West German partner":
+        - {kind: fact, name: training_partner_1957, value: "a West German partner"}
+      "a Swiss partner":
+        - {kind: fact, name: training_partner_1957, value: "a Swiss partner"}
+      "no partner; the institutes start with local staff":
+        - {kind: fact, name: training_partner_1957, value: "no partner; the institutes start with local staff"}
+
+  - key: colombo_fellows_1957
+    title: "B3: Colombo Plan fellowships for Kerala engineers and technicians (about 100 a year from 1958)"
+    # Weights (weak): the Colombo Plan gave India and Ceylon several hundred fellowships a year each (research S6); Kerala's request is for 100.
+    options:
+      "about 100 a year": 0.45
+      "about 50 a year": 0.40
+      "none": 0.15
+    month: "1957-11"
+    effects:
+      "about 100 a year":
+        - {kind: fact, name: colombo_fellows_1957, value: "about 100 a year"}
+      "about 50 a year":
+        - {kind: fact, name: colombo_fellows_1957, value: "about 50 a year"}
+      "none":
+        - {kind: fact, name: colombo_fellows_1957, value: "none"}
+
+  - key: ceylon_flood_relief_1957
+    title: "R3: Ceylon's December floods: a Kerala medical team and a gift of about Rs 2 lakh"
+    # Weights (weak): Ceylon is a neighbour and a Commonwealth partner; the gift is small. The sum is below the resolution of the ledger and is not posted (A-IN15); goodwill only.
+    options:
+      "the team and the gift are accepted with thanks": 0.85
+      "Ceylon accepts the team only": 0.15
+    month: "1957-12"
+    effects:
+      "the team and the gift are accepted with thanks":
+        - {kind: fact, name: ceylon_flood_relief_1957, value: "team and gift accepted with thanks"}
+        - {kind: news, months: 2, approval: 0.001}
+        - {kind: registry, registry: foreign_relations, item: Ceylon, field: goodwill, value: "flood relief, December 1957"}
+      "Ceylon accepts the team only":
+        - {kind: fact, name: ceylon_flood_relief_1957, value: "team accepted; gift declined"}

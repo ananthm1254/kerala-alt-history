@@ -31,7 +31,7 @@ class Phase4(BaseEngine):
     cadence = frozenset({"M"})
     phase = "social"
     after = ("households", "econ_m", "labour", "phase3")
-    reads = ("econ_m.sector_month", "econ.plan", "labour.month", "~demography.N", "~firms_agent.light", "~firms_agent.stock")
+    reads = ("econ_m.sector_month", "econ.plan", "labour.month", "~demography.N", "~firms_agent.light", "~firms_agent.stock", "~development.flows")
     writes = ("phase4.shadow", "phase4.month")
     posts = ()
 
@@ -118,6 +118,15 @@ class Phase4(BaseEngine):
             extra["modern_mfg"] = jobs_extra_k * 1000.0 * float(p4["light_output_rs_per_job"]) / 1.0e5 / 12.0
         except KeyError:
             pass
+        try:                                               # T-0125 step 2 (G2, A-IN1): the new works' output (Rs lakh a month) joins modern manufacturing, their jobs the employed
+            dfw = world.get("~development.flows", self.key) or {}
+        except KeyError:
+            dfw = {}
+        if dfw.get("output_lakh"):
+            extra["modern_mfg"] = extra.get("modern_mfg", 0.0) + float(dfw["output_lakh"])
+            jobs_extra_k += float(dfw.get("jobs", 0.0)) / 1000.0
+        if dfw.get("skills_tfp") and sectors.get("modern_mfg"):       # T-0125 B3 (A-SK4): skills raise modern-manufacturing output by tfp x its value (capped at 3%, weak)
+            extra["modern_mfg"] = extra.get("modern_mfg", 0.0) + float(dfw["skills_tfp"]) * float(sectors["modern_mfg"]["value_lakh"])
         try:
             stock = world.get("~firms_agent.stock", self.key) or {}
             fcfg = yaml.safe_load((paths.SIM / "params" / "firms_agent.yaml").read_text(encoding="utf-8"))["sectors"]

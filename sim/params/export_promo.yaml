@@ -15,5 +15,6 @@ values:
     tea: 0.030
     pepper: 0.030
   later:                          # A-J4f: rubber goods and seafood join when their capacity exists; neither is built here (no rubber-goods or processing-capacity engine to gate them): NEEDS-DATA
-    rubber_goods: {needs: "a rubber-goods factory capacity", ceiling: 0.06}
+    manufactures: {from: "1957-07", extra_annual_lakh: 10.0, ceiling: 0.06, sector: modern_mfg}   # T-0125 F3 (A-IN16, weak): the board widened to tyres, cloth and rubber goods now that the Aluva works and the mill are being built; +Rs 10 lakh a year, ceiling 0.06 as the `later` slot gave rubber goods (approved 2026-11-14)
+    rubber_goods: {needs: "a rubber-goods factory capacity", ceiling: 0.06}   # superseded by `manufactures` from 1957-07
     seafood: {needs: "freezing and canning capacity", ceiling: 0.06}

@@ -26,7 +26,7 @@ from ..contract import BaseEngine, Result, Tick
 
 IMPACTS = paths.SIM / "params" / "impacts" / "econ_m.yaml"
 MULTIPLIERS = ("power", "labour_days", "damage", "demand")
-BASE_READS = ("~econ.year", "~econ.plan", "~commodities.month", "~rbk_policy.policy", "~phase3.month", "~phase4.month", "~builds.new_land", "~money.month")
+BASE_READS = ("~econ.year", "~econ.plan", "~commodities.month", "~rbk_policy.policy", "~phase3.month", "~phase4.month", "~builds.new_land", "~money.month", "~development.flows")
 
 
 def load_impacts(path=None) -> dict:
@@ -385,6 +385,46 @@ class EconMonthly(BaseEngine):
                 detail[g]["tonnes"] = round(float(out["tonnes"][g]), 3)
         return f, detail
 
+    # the destinations of a works' exports onto the four partners (A-IN5, weak): the West is the rest of the world, Asia and Africa is Ceylon, the Gulf and the rest of the world
+    GOOD_LINE = {"traditional_mfg": "traditional_mfg"}          # every other named good (tyres, cloth) is part of the manufactures line
+    DEST_PARTNERS = {"west": (0.0, 0.0, 0.0, 1.0), "india": (1.0, 0.0, 0.0, 0.0), "asia_africa": (0.0, 0.2, 0.2, 0.6)}
+
+    def _works_exports(self, world, tick: Tick, xf, xdetail):
+        """T-0125 step 2 (G2, A-IN1-A-IN5): the new works' exports of last month (development.flows) as an addition to the manufactures line, by partner
+        (Rs crore, (C, P)), and the rubber they use kept at home: the rubber line's volume factor falls by the tonnes used over the month's exportable
+        tonnes (rubber output x the export share 0.95 of A-EC-G6b). Returns None when there is nothing, so the earlier months are unchanged."""
+        self._works_by_good = {}
+        if xf is None:
+            return None
+        try:
+            fl = world.get("~development.flows", self.key) or {}
+        except KeyError:
+            return None
+        if not fl:
+            return None
+        from ...econ.state import PARTNERS
+        add = np.zeros((len(COMMODITIES), len(PARTNERS)))
+        i_man = COMMODITIES.index("manufactures")
+        by_good: dict = {}
+        for good, dests in (fl.get("exports") or {}).items():
+            for dest, lakh in dests.items():
+                row = np.array(self.DEST_PARTNERS[dest]) * float(lakh) / monthly.LAKH_PER_CRORE
+                add[COMMODITIES.index(self.GOOD_LINE.get(good, "manufactures"))] += row
+                by_good[good] = by_good.get(good, np.zeros(len(PARTNERS))) + row
+        kept = float(fl.get("rubber_t", 0.0))
+        if kept > 0.0:
+            try:
+                tonnes = float(world.get("plantations.output", self.key)["tonnes"]["rubber"])
+            except KeyError:
+                tonnes = 0.0
+            exportable = tonnes * 0.95
+            share = min(1.0, kept / exportable) if exportable > 0 else 0.0
+            xf[COMMODITIES.index("rubber")] *= (1.0 - share)
+            xdetail["rubber"]["kept_home_t"] = round(min(kept, exportable), 3)
+            xdetail["rubber"]["kept_home_share"] = round(share, 6)
+        self._works_by_good = {g: v * monthly.LAKH_PER_CRORE for g, v in by_good.items()}
+        return add if add.any() else None
+
     def _step_v2(self, world, tick: Tick) -> Result:
         y, m = tick.year, tick.month
         view = world.by_key["econ"].plan_view(world, y, replan=True)
@@ -446,10 +486,11 @@ class EconMonthly(BaseEngine):
                     extra_value[j] = extra_value.get(j, 0.0) + v
                     applied.setdefault("new_land_food", {})[pl_cfg["colony_food_to"]] = round(v * monthly.LAKH_PER_CRORE, 4)
         xf, xdetail = self._export_factor(world, tick)
-        base = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, export_factor=xf, extra_value=extra_value)
+        extra_x = self._works_exports(world, tick, xf, xdetail)
+        base = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, export_factor=xf, extra_value=extra_value, extra_export=extra_x)
         overrides, out_applied = self._output_overrides(world, view, base["value"][0], m)
         applied.update(out_applied)
-        mo = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, overrides=overrides, export_factor=xf, extra_value=extra_value, wage_factor=wage_factor)
+        mo = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, overrides=overrides, export_factor=xf, extra_value=extra_value, wage_factor=wage_factor, extra_export=extra_x)
         if "export_by_cp" in mo:
             from ...econ.state import PARTNERS
             lines = {}
@@ -496,6 +537,10 @@ class EconMonthly(BaseEngine):
             indicators["export_row_lakh"] = round(float(mo["export_by_cp"][0][:, k_row].sum()) * monthly.LAKH_PER_CRORE, 2)
             for c, g in enumerate(COMMODITIES):
                 indicators[f"export_row_{g}_lakh"] = round(float(mo["export_by_cp"][0][c][k_row]) * monthly.LAKH_PER_CRORE, 3)
+            for g, v in (getattr(self, "_works_by_good", None) or {}).items():      # T-0125: the part of the manufactures line that is a named good of the new works (A-IN5)
+                if g in COMMODITIES:
+                    continue
+                indicators[f"export_row_{g}_lakh"] = round(float(v[k_row]), 3)
         return Result(indicators=indicators, posts=posts, assumptions=["A-EM2b", "A-EM3"])
 
     # ---- the event inputs
