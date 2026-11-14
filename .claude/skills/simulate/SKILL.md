@@ -31,7 +31,7 @@ it, and update this file and its constituent skills when you do. Earlier eras us
   - `writer`: pages from a brief.
   - Sonnet: longer builds. Antigravity: research and mechanical code (`collab/PROTOCOL.md`).
   - Small code changes stay inline.
-- **Tests** from `sim/`: `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup` (8 minutes in the main checkout and 11-12 in a worktree under OneDrive, as of November 2026; put builders' worktrees under `C:/Users/anant/kerala-oc`, outside OneDrive; must pass
+- **Tests** from `sim/`: `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup` (6-12 minutes as of November 2026, depending on machine load; it was about 3 when this skill was written; must pass
   before every commit that touches code).
 
 ## Commands (from `sim/`, prefix `PYTHONPATH=.`, Python `../.venv/Scripts/python`)
