@@ -17,6 +17,7 @@ HEALTH_KINDS = ("medical_college", "health_centre")
 EDUCATION_KINDS = ("polytechnic", "college", "school", "scholarship")
 INDUSTRY_KINDS = ("fertiliser", "minerals", "chemicals", "shipyard", "factory")      # T-0125: "factory" is a new works with a Rs lakh output (A-IN)
 THERMAL_KINDS = ("thermal",)                         # T-0125 step 3 (A-TH): a coal-fired unit, MW into the supply, coal burned when hydro falls short
+SCHEME_KINDS = ("scheme", "estate")                  # T-0125: an export scheme (a programme) and an industrial estate (a building)
 PORT_KINDS = ("harbour",)                            # T-0125 step 8 (E1): a fishing harbour; no output beyond the port study
 IRRIGATION_KINDS = ("irrigation", "flood_control")      # T-0087 item 1 (B1): works that put acres under supply or protect them from floods
 WORKS_KINDS = ("transmission", "study")                 # T-0087 item 1: the transmission line, a survey; no output beyond what other engines read
@@ -29,6 +30,8 @@ SOURCE_NAMES = {
     "us_tca": "the United States (technical cooperation)",
     "us_eximbank": "the US Export-Import Bank",
     "partner": "the foreign partner",
+    "private_group": "the promoting group",
+    "japan_credit": "Japan (textile machinery credit)",
     "supplier_credit": "the plant's suppliers",
     "london_market": "the London market",
 }
@@ -61,7 +64,7 @@ def load(path: Path | None = None, projects_path: Path | None = None) -> dict:
             raise ValueError(f"Account share for '{a}' cannot be negative: {share}")
 
     seen_ids = set()
-    valid_kinds = HEALTH_KINDS + EDUCATION_KINDS + INDUSTRY_KINDS + IRRIGATION_KINDS + WORKS_KINDS + THERMAL_KINDS + PORT_KINDS + ("hydro",)
+    valid_kinds = HEALTH_KINDS + EDUCATION_KINDS + INDUSTRY_KINDS + IRRIGATION_KINDS + WORKS_KINDS + THERMAL_KINDS + PORT_KINDS + SCHEME_KINDS + ("hydro",)
     for p in projects:
         pid = p.get("id")
         if pid in seen_ids:
@@ -302,7 +305,8 @@ def thermal_dispatch(cfg: dict, pw: dict, month: int) -> dict:
     return {"mw": cap, "cf": cf, "kwh": kwh, "coal_t": coal_t, "coal_lakh": coal_t * float(th["coal_rs_per_t"]) / 1.0e5}
 
 
-def project_flows(cfg: dict, state: dict, label: str, power_factor: float, struck: set, thermal: dict | None = None, facts: dict | None = None) -> dict:
+def project_flows(cfg: dict, state: dict, label: str, power_factor: float, struck: set, thermal: dict | None = None, facts: dict | None = None,
+                  caps: dict | None = None) -> dict:
     """T-0125 step 2 (G2, A-IN1-A-IN4): what the new works put into the economy this month, Rs lakh a month. Only a project with `output_lakh`
     counts (the old rows keep their physical output_value). A project online yields output_lakh / 12 x the ramp (linear over `ramp_months` from
     `ramp_start`) x the power factor (a plant that is short of power makes less), nothing in a strike month. `export_share` of it goes abroad by
@@ -310,10 +314,22 @@ def project_flows(cfg: dict, state: dict, label: str, power_factor: float, struc
     (rubber_t, cotton_t) with `cotton_price_rs_t` and the `cotton_from` clause. Jobs count at the ramp. Returns the totals and the lines."""
     tot: dict = {"output_lakh": 0.0, "jobs": 0.0, "exports": {}, "rubber_t": 0.0, "cotton_t": 0.0, "cotton_india_lakh": 0.0, "cotton_abroad_lakh": 0.0,
                  "by_project": {}}
+    tot["light_entry_mult"] = 1.0
+    tot["light_hurdle_relief"] = 0.0
+    act = cfg.get("foreign_investment_act") or {}
+    if act and label >= str(act["from"]):                  # B1 (A-IN9): the five-year tax holiday for new export factories lowers the light firms' hurdle
+        tot["light_hurdle_relief"] += float(act.get("light_hurdle_relief", 0.0))
     for p in cfg.get("projects", []):
+        pst = state["projects"].get(p["id"], {})
+        if p.get("light_entry_mult") and pst.get("status") == "open":              # D2 (A-IN10): the Kottayam estate raises the light firms' entry rate
+            tot["light_entry_mult"] *= float(p["light_entry_mult"])
+        if p.get("export_add_lakh_pa") and pst.get("status") in ("running", "open"):   # F1 (A-IN11): the handloom export scheme adds exports, rising over its first year
+            ramp = min(1.0, (_months_between(pst.get("start_label") or label, label) + 1.0) / 12.0)
+            d = tot["exports"].setdefault(p.get("export_good") or "traditional_mfg", {})
+            for dest, sh in (p.get("export_dest") or {"west": 1.0}).items():
+                d[dest] = d.get(dest, 0.0) + float(p["export_add_lakh_pa"]) / 12.0 * ramp * float(sh)
         if p.get("output_lakh") is None:
             continue
-        pst = state["projects"].get(p["id"], {})
         if pst.get("status") != "open":
             continue
         ramp_m = float(p.get("ramp_months", 12))
@@ -342,6 +358,11 @@ def project_flows(cfg: dict, state: dict, label: str, power_factor: float, struc
             else:                                            # else imported from abroad, dearer by `cotton_abroad_premium` (A-IN6, weak)
                 tot["cotton_abroad_lakh"] += cost * (1.0 + float(inp.get("cotton_abroad_premium", 0.15)))
         tot["by_project"][p["id"]] = round(out_m, 4)
+    tot["uncapped"] = {g: dict(d) for g, d in tot["exports"].items()}
+    for (good, dest), cap in (caps or {}).items():         # A-IN12: a Western ceiling caps the named export; the rest stays at home
+        d = tot["exports"].get(good, {})
+        if dest in d:
+            d[dest] = min(d[dest], float(cap) / 12.0)
     if thermal is not None:
         tot["thermal"] = thermal
     return tot
@@ -357,6 +378,7 @@ def month_step(
     revenue_base: float | None,
     rng,
     strike_mult: float = 1.0,
+    caps: dict | None = None,
 ) -> tuple[dict, dict]:
     """One month. Never changes `state` in place (copy.deepcopy first). Returns (new_state, out)."""
     if label < cfg.get("act_from", "1951-08"):
@@ -480,8 +502,8 @@ def month_step(
                 for i, entry in enumerate(fin_list):
                     k = str(i)
                     if st_fin.get(k) == "pending":
-                        v = facts.get(entry["fact"]) if facts is not None else None
-                        ok = entry.get("ok", [])
+                        v = ("fixed" if entry.get("fixed") else (facts.get(entry["fact"]) if facts is not None else None))      # T-0125: a leg that is always in (the promoting group's equity)
+                        ok = (["fixed"] if entry.get("fixed") else entry.get("ok", []))
                         refused = entry.get("refused", [])
                         wait_max = entry.get("wait_max_months", cfg.get("loan_wait_max_months", 24))
                         if v in ok:
@@ -777,7 +799,7 @@ def month_step(
                 industry_output[p["id"]] = val
 
     th_out = thermal_dispatch(cfg, pw, int(label[5:7])) if "thermal_mw" in pw else None
-    flows = project_flows(cfg, st, label, float(pw["factor"]), set(strikes), th_out, facts) if any(p.get("output_lakh") is not None or p.get("kind") in THERMAL_KINDS for p in cfg.get("projects", [])) else None
+    flows = project_flows(cfg, st, label, float(pw["factor"]), set(strikes), th_out, facts, caps) if any(p.get("output_lakh") is not None or p.get("kind") in THERMAL_KINDS + SCHEME_KINDS for p in cfg.get("projects", [])) else None
 
     cdr_cut = sum(
         float(p.get("cdr_cut_per_1000") or 0.0)

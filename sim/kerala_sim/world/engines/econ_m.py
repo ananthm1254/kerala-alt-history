@@ -386,6 +386,7 @@ class EconMonthly(BaseEngine):
         return f, detail
 
     # the destinations of a works' exports onto the four partners (A-IN5, weak): the West is the rest of the world, Asia and Africa is Ceylon, the Gulf and the rest of the world
+    GOOD_LINE = {"traditional_mfg": "traditional_mfg"}          # every other named good (tyres, cloth) is part of the manufactures line
     DEST_PARTNERS = {"west": (0.0, 0.0, 0.0, 1.0), "india": (1.0, 0.0, 0.0, 0.0), "asia_africa": (0.0, 0.2, 0.2, 0.6)}
 
     def _works_exports(self, world, tick: Tick, xf, xdetail):
@@ -408,7 +409,7 @@ class EconMonthly(BaseEngine):
         for good, dests in (fl.get("exports") or {}).items():
             for dest, lakh in dests.items():
                 row = np.array(self.DEST_PARTNERS[dest]) * float(lakh) / monthly.LAKH_PER_CRORE
-                add[i_man] += row
+                add[COMMODITIES.index(self.GOOD_LINE.get(good, "manufactures"))] += row
                 by_good[good] = by_good.get(good, np.zeros(len(PARTNERS))) + row
         kept = float(fl.get("rubber_t", 0.0))
         if kept > 0.0:
@@ -537,6 +538,8 @@ class EconMonthly(BaseEngine):
             for c, g in enumerate(COMMODITIES):
                 indicators[f"export_row_{g}_lakh"] = round(float(mo["export_by_cp"][0][c][k_row]) * monthly.LAKH_PER_CRORE, 3)
             for g, v in (getattr(self, "_works_by_good", None) or {}).items():      # T-0125: the part of the manufactures line that is a named good of the new works (A-IN5)
+                if g in COMMODITIES:
+                    continue
                 indicators[f"export_row_{g}_lakh"] = round(float(v[k_row]), 3)
         return Result(indicators=indicators, posts=posts, assumptions=["A-EM2b", "A-EM3"])
 

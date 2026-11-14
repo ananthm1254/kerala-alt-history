@@ -93,6 +93,10 @@ executive:
 recap:                           # B2 (D12 4): recapitalise the Development Fund's industry account from the budget
   below_lakh: 50.0               # A-GV21 (weak): when the account is under this
   amount_lakh: 100.0
+kidc:                            # T-0125 step 5 (B1, A-IN8): the Kerala Industrial Development Corporation, capital Rs 300 lakh over five years from the budget (approved 2026-11-14, timeline/1957/_year.md B1)
+  from: "1957-08"                # after the July 1957 budget session passes the Industrial Policy and the Corporation
+  months: 60
+  annual_lakh: 60.0              # paid into the Development Fund's industry account, which is the Corporation's equity for the projects (stakes up to 26%); none of it printed (K)
 financing:                       # L-1 (D12 4): the budget deficit is financed by treasury bills, RBK advances or loans
   costs: {tbill: 0.035, rbk_advance: 0.075, loan: 0.045}     # A-GV22 (weak): rate, with a 0.04 inflation penalty on RBK advances in rbk_advance
   temperature: 0.01

@@ -40,6 +40,12 @@ RATION_HEAD = "Ration subsidy (new)"     # T-0078 item 4 / A-RT8: the ration's b
 RECAP_HEAD = "Development Fund industry recapitalisation (new)"   # A-GV31: a one-off, as the ration head under A-RT8
 
 
+def _add_months(label: str, n: int) -> str:
+    """'YYYY-MM' plus n months."""
+    t = int(label[:4]) * 12 + int(label[5:7]) - 1 + n
+    return f"{t // 12:04d}-{t % 12 + 1:02d}"
+
+
 class Government(BaseEngine):
     key = "government"
     cadence = frozenset({"M"})
@@ -750,10 +756,19 @@ class Government(BaseEngine):
         development engine reads `government.recap` once)."""
         r = self.cfg["recap"]
         acc = ((self._get(world, "~development.month", {}) or {}).get("accounts") or {}).get("industry_jv")
+        k = self.cfg.get("kidc") or {}          # T-0125 step 5 (B1, A-IN8): the Kerala Industrial Development Corporation's capital from the budget, a twelfth of the year's sum each month
+        kidc = 0.0
+        if k and str(k["from"]) <= tick.label < _add_months(str(k["from"]), int(k["months"])):
+            kidc = float(k["annual_lakh"]) / 12.0
         if acc is None or float(acc) >= float(r["below_lakh"]):
-            return None
+            if kidc <= 0.0 or acc is None:
+                return None
+            return {"label": tick.label, "amount_lakh": kidc, "account_lakh": round(float(acc), 3), "kidc_lakh": kidc}
         self.recap_done.append(tick.label)
-        return {"label": tick.label, "amount_lakh": float(r["amount_lakh"]), "account_lakh": round(float(acc), 3)}
+        out = {"label": tick.label, "amount_lakh": float(r["amount_lakh"]) + kidc, "account_lakh": round(float(acc), 3)}
+        if kidc:
+            out["kidc_lakh"] = kidc
+        return out
 
     def _budget(self, world, tick, rng, res) -> dict | None:
         """D5 section 5, steps 1-3 and 5 (step 4, tax measures, scores the family entries when room is negative).

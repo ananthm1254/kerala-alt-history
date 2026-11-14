@@ -17,6 +17,19 @@ def cfg() -> dict:
     return dict(yaml.safe_load(PATH.read_text(encoding="utf-8"))["values"])
 
 
+def cfg_at(label: str) -> dict:
+    """T-0125 F3 (A-IN16): from `manufactures.from` the board is widened to manufactures (tyres, cloth, rubber goods): `extra_annual_lakh` more a year and a modern-manufacturing
+    demand ceiling. Before that month (and in every approved year) this is `cfg()` itself."""
+    c = cfg()
+    m = (c.get("later") or {}).get("manufactures")
+    if not m or "from" not in m or label < str(m["from"]):
+        return c
+    out = dict(c)
+    out["annual_lakh"] = float(c["annual_lakh"]) + float(m["extra_annual_lakh"])
+    out["demand_ceiling"] = {**c["demand_ceiling"], str(m["sector"]): float(m["ceiling"])}
+    return out
+
+
 def monthly_spend(c: dict | None = None) -> float:
     c = c or cfg()
     return float(c["annual_lakh"]) / 12.0

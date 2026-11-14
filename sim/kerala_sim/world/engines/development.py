@@ -5,6 +5,7 @@ society engine's school spending. A-51c, A-51d, A-51g."""
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 from ..contract import BaseEngine, Result, Tick
@@ -268,8 +269,10 @@ class Development(BaseEngine):
         except KeyError:
             strike_mult = 1.0
 
+        hz = (self.state or {}).get("hz") or {}
+        caps = {("cloth", "west"): float(hz["quota"]["cap_lakh_pa"])} if hz.get("quota") else None        # A-IN12
         self.state, out = devkit.month_step(
-            self.cfg, self.state, tick.label, transfer, facts, revenue_now, revenue_base, rng, strike_mult=strike_mult
+            self.cfg, self.state, tick.label, transfer, facts, revenue_now, revenue_base, rng, strike_mult=strike_mult, caps=caps
         )
         try:                                     # T-0079 J4: the Export Promotion Board's monthly spend is paid from the industry account (what the account holds, no more)
             xs = float((world.get("~commodities.export_promotion", self.key) or {}).get("spend_lakh", 0.0))
@@ -317,6 +320,11 @@ class Development(BaseEngine):
             world.put("development.power", {"shortfall": power_shortfall(pw["supply_mw"], pw["base_load_mw"]), "supply_mw": pw["supply_mw"],
                                             "base_load_mw": pw["base_load_mw"], "factor": pw["factor"]}, self.key)
 
+        if out.get("flows") is not None:
+            from ..kits import training                  # T-0125 step 5 (B3, A-SK1..4): the skills stock, built from the fellows and the institutes; phase 4 reads skills_tfp
+            sk, skout = training.step(self.state.get("skills"), tick.label, facts)
+            self.state["skills"] = sk
+            out["flows"].update(skout)
         if out.get("flows") is not None:                # T-0125 steps 2-3: what the new works and the thermal unit put into the economy, read next month by phase 4, econ_m and imports
             world.put("development.flows", out["flows"], self.key)
 
@@ -351,6 +359,8 @@ class Development(BaseEngine):
                 "coal_cost_lakh": round(float(th.get("coal_lakh", 0.0)), 3),
                 "works_output_lakh": round(float(fl["output_lakh"]) * 12.0, 1),
                 "works_jobs": int(round(float(fl["jobs"]))),
+                "skills_stock": float(fl.get("skills_stock", 0.0)),
+                "skills_tfp_pct": round(100.0 * float(fl.get("skills_tfp", 0.0)), 3),
                 "rubber_kept_t": round(float(fl["rubber_t"]) * 12.0, 1),
                 "cotton_imports_t": round(float(fl["cotton_t"]) * 12.0, 1),
                 "cotton_cost_lakh": round(float(fl["cotton_india_lakh"]) + float(fl["cotton_abroad_lakh"]), 3),
@@ -462,12 +472,67 @@ class Development(BaseEngine):
         bank_legs = tick.label >= str(load_leg_spec()["rebase"]["month"]) and world.mode_of(self.key, tick.year) == "native"
         posts.extend(account_posts(out, proj_map, bank_legs))
 
-        return Result(
+        res = Result(
             indicators=indicators,
             events=events,
             assumptions=["A-51c", "A-51d", "A-51g"],
             posts=posts,
         )
+        self._stops(world, tick, rng, out, res)
+        return res
+
+    def _stops(self, world, tick: Tick, rng, out: dict, res: Result) -> None:
+        """T-0125 (B2, A-IN12): the two draws that are a stop for the user. (1) A Western ceiling on cloth: from `quota.from`, once the mill's uncapped
+        cloth exports to the West pass `threshold_lakh_pa`, a yearly hazard (base_pa x exports over the threshold, at most 0.6) that Britain or the US asks for a ceiling,
+        as Japan 1957 and Hong Kong, India and Pakistan 1959; the ceiling is `ceiling_share` of the exports at the draw. (2) A Soviet offer
+        (a credit for the thermal plant or a works, 2.5% over 12 years repaid in goods): a yearly hazard from `soviet.from`. Each is drawn only
+        where its config exists, so no earlier month draws. In a run that is not autonomous the run halts for the user; in an autonomous one the
+        quota applies at once and the Soviet offer is declined. The offer has no economic effect unless the user decides it (a steering directive)."""
+        ps = self.cfg.get("port_study")
+        if ps and self.state is not None:               # T-0125 step 8 (E1): the report of the port study, a verdict drawn once
+            hz0 = self.state.setdefault("hz", {})
+            if not hz0.get("vizhinjam") and any(ev.get("kind") == "complete" and ev.get("id") == ps["project"] for ev in out.get("events", [])):
+                names = list(ps["verdicts"])
+                w = [float(ps["verdicts"][n]) for n in names]
+                pick = names[int(rng.choice(len(names), p=[x / sum(w) for x in w]))]
+                hz0["vizhinjam"] = {"label": tick.label, "verdict": pick}
+                txt = f"The Vizhinjam port study reports: {pick}. It goes to the Second Plan as a proposal."
+                res.draws.append({"engine": self.key, "label": tick.label, "what": "vizhinjam port study", "kind": "proposal", "proposal": True, "importance": "major", "text": txt, "outcome": pick})
+                res.events.append({"date": f"1 {MN[tick.month]}", "y": tick.year, "m": tick.month, "day": 1, "section": "economy", "marker": "S", "importance": "high", "text": txt,
+                                   "run_id": getattr(world, "run_id", ""), "engine": self.key})
+        hzc = self.cfg.get("hazards_1957")
+        if not hzc or self.state is None:
+            return
+        hz = self.state.setdefault("hz", {})
+        autonomous = bool(((getattr(world, "steer", None) or {}).get("autonomy") or {}).get("autonomous", False))
+        q = hzc.get("quota") or {}
+        fl = out.get("flows") or {}
+        west = float(((fl.get("uncapped") or {}).get("cloth") or {}).get("west", 0.0)) * 12.0
+        if q and tick.label >= str(q["from"]) and not hz.get("quota") and west >= float(q["threshold_lakh_pa"]):
+            p_year = min(0.6, float(q["base_pa"]) * west / float(q["threshold_lakh_pa"]))
+            u = float(rng.random())
+            if u < 1.0 - math.exp(-p_year / 12.0):
+                cap = float(q["ceiling_share"]) * west
+                hz["quota"] = {"label": tick.label, "cap_lakh_pa": cap, "exports_lakh_pa": west}
+                txt = (f"Britain and the United States ask Kerala for a ceiling on cotton cloth sent to the West, as they did of Japan in 1957 and of Hong Kong, India and Pakistan in 1959: "
+                       f"cloth exports to the West are held at Rs {cap:.0f} lakh a year (they ran at Rs {west:.0f} lakh).")
+                res.draws.append({"engine": self.key, "label": tick.label, "what": "western quota", "kind": "proposal", "proposal": True, "importance": "major", "p": round(p_year, 4), "text": txt})
+                res.events.append({"date": f"1 {MN[tick.month]}", "y": tick.year, "m": tick.month, "day": 1, "section": "economy", "marker": "S", "importance": "high", "text": txt,
+                                   "run_id": getattr(world, "run_id", ""), "engine": self.key})
+                if not autonomous and not world.halt:
+                    world.halt = {"label": tick.label, "engine": self.key, "reason": f"western quota drawn: {txt} (a stop for the user)"}
+        s = hzc.get("soviet") or {}
+        if s and str(s["from"]) <= tick.label <= str(s["to"]) and int(hz.get("soviet_n", 0)) < int(s["max_offers"]):
+            if float(rng.random()) < 1.0 - math.exp(-float(s["base_pa"]) / 12.0):
+                hz["soviet_n"] = int(hz.get("soviet_n", 0)) + 1
+                what = "a credit for the Kayamkulam plant" if float(rng.random()) < float(s.get("thermal_share", 0.5)) else "a credit for a factory"
+                txt = f"The Soviet Union offers {what} at 2.5% over 12 years, repayable in tea, rubber and cashew."
+                hz.setdefault("soviet", []).append({"label": tick.label, "what": what})
+                res.draws.append({"engine": self.key, "label": tick.label, "what": "soviet offer", "kind": "proposal", "proposal": True, "importance": "major", "text": txt})
+                res.events.append({"date": f"1 {MN[tick.month]}", "y": tick.year, "m": tick.month, "day": 1, "section": "economy", "marker": "S", "importance": "high", "text": txt,
+                                   "run_id": getattr(world, "run_id", ""), "engine": self.key})
+                if not autonomous and not world.halt:
+                    world.halt = {"label": tick.label, "engine": self.key, "reason": f"soviet offer drawn: {txt} (a stop for the user)"}
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)

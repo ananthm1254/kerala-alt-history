@@ -84,6 +84,6 @@ def test_thermal_unit_adds_mw_and_burns_more_coal_when_hydro_is_short():
 
 
 def test_no_thermal_project_leaves_the_power_record_unchanged():
-    cfg = dk.load()
+    cfg = dk.live_cfg(dk.load(), "1956-06")                 # the 1957 rows have active_from 1957-01, so a 1956 month does not see them
     st = dk.new_state(cfg)
     assert "thermal_mw" not in dk.power_balance(cfg, st, "1956-06")
