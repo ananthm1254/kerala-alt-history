@@ -82,6 +82,7 @@ def test_eligibility_follows_memberships():
     regs["memberships"]["ioc"]["status"] = "none"     # context: true -> still listed as world context
     d = [d for d in cal.due(1948, 7, ITEMS, regs) if d.item["id"] == "olympics"][0]
     assert d.eligibility.startswith(cal.CONTEXT)
+    regs["memberships"]["fide"].pop("history", None)   # dated history (1954 canon) overrides status, as for the IOC above
     regs["memberships"]["fide"]["status"] = "none"    # no context flag -> hidden
     assert "chess-olympiad" not in ids(1950, 8, regs)
     assert "chess-olympiad" in ids(1950, 8, regs, show_hidden=True)
