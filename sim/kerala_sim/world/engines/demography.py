@@ -659,6 +659,11 @@ class Demography(BaseEngine):
         cond_years = self.core.cond["years"]
         if not spec.get("enabled") or y <= max(cond_years):
             return Offsets.unit()
+        cal = spec.get("calibration_from")
+        if cal and y >= int(cal):
+            # A-DM-B1 (T-0125, G1): from this year the native fertility is the A-CO11 calibration itself (offsets 1.0 x `calibration_scale`),
+            # not the 1949-51 canon-fitted level (crude birth rate about 43), which sat 10% above the census-fitted decade rate of 38.9.
+            return Offsets(np.ones(4), np.full((4, 3), float(spec.get("calibration_scale", 1.0))), "native")
         tab = spec.get("table")
         if tab:
             return Offsets(np.ones(4), np.array([[float(x) for x in tab[dv]] for dv in DIVS]), "native")

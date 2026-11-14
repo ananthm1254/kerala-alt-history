@@ -16,6 +16,9 @@ demography:
   native_fertility_level:
     enabled: true
     from_years: [1949, 1950, 1951]
+    # A-DM-B1 (T-0125, G1): from 1957 the level is the A-CO11 calibration (decade CBR 38.9), not the 1949-51 canon fit; approved years are untouched.
+    calibration_from: 1957
+    calibration_scale: 1.0
     table:
       travancore: [1.1448, 1.0903, 1.0631]
       cochin:     [1.1557, 1.1007, 1.0630]

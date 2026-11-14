@@ -1141,3 +1141,9 @@ Engine `worldresponse` (`world/engines/worldresponse.py`; pure model `world/resp
 | A-WD-LB2 | India's row in the stock table includes Kerala, so the other origins that fill a gap exclude `IND` | response.py `fill_gap` |
 | A-WD-LB3 | **Weak.** The substitutes remit what a Kerala worker does; with no per-worker figure published the change in their remittances is a named gap, not zero | response.py `remittance_change` |
 | A-WD-LB4 | The alternate-minus-twin emigrant flow by destination is a named gap in W1 (the Kerala engines publish none and the twin has none), so the labour channel reports a gap each year until a source publishes `worlddelta.month.channels.people.emigrant_flow_by_destination` (a dict destination to persons) | worldresponse.py |
+
+## T-0125 (1957 builds)
+
+| id | assumption | files | task |
+|---|---|---|---|
+| A-DM-B1 | From 1957 the native fertility offsets are 1.0 (the A-CO11 calibration to the census decade CBR 38.9), not the 1949-51 canon-fitted table of A-DM-C (CBR about 42.7). Cause of G1: A-DM-C carried canon fertility (CBR 42.8-43.4, fitted to the 1949-51 canon vitals) forward, 8-9% above the census estimate the base rates were calibrated to. Approved years 1952-56 keep the table (parity). Status-quo 1957 CBR 39.1. Switch: `calibration_from`, `calibration_scale` in conditioning.yaml | params/conditioning.yaml; engines/demography.py `_native_level` | T-0125 |
