@@ -41,6 +41,7 @@ build times, outputs and precedents from the 1950s-60s. Real facts only, each wi
    agreements, Soviet credits (rates, terms), Swiss and Swedish help. Real examples with amounts (Ceylon, Burma, India).
 
 ## Rules
+- **Write and commit after each month or section** (agy stops at its one-hour limit and unsaved work is lost).
 - **Every `[S]` row carries a URL you actually fetched in this task.** Never tag from memory. Unsure = `[?]` with a note.
 - Budget: stop and write the report at about 1.5 M tokens. Report under 30 lines: what is weak.
 
