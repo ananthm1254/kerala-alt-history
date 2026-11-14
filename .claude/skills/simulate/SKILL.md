@@ -15,7 +15,8 @@ it, and update this file and its constituent skills when you do. Earlier eras us
 
 ## Firm points
 - **The year is the unit of approval.** Two stops for the user each year: the **proposal** (phase 2) and the **batch**
-  (phase 6). Stop mid-year too for an election, a crisis or any draw that would set major canon.
+  (phase 6). Stop mid-year too for an election, a crisis or any draw that would set major canon. The budget, the
+  Planning Board and the election campaign get their own **working sessions** (below).
 - **Canon is the user's.** Engines and Claude propose. Record every user decision in `state/decisions.md` and in the
   steering file. Never change approved canon silently.
 - **Don't fudge.** A result that looks wrong is fixed by a logged assumption (`sim/ENGINES.md`), a test, and a rerun
@@ -78,7 +79,8 @@ Run `tools/year_status.py` first; start at the first unfinished phase.
    - Merge, and update `collab/BOARD.md`.
 
 **Phase 4: The run**
-1. Run the steering run with the canon seed. Read `summary.md` and the halts.
+1. Run the steering run with the canon seed. Read `summary.md` and the halts. At a budget, Planning Board or campaign
+   halt, hold the working session (section below) and rerun with its decisions before going on.
 2. **Skill `run-review`**: hunt anomalies, decide fix versus canon proposal versus accept, archive and rerun. Mid-year
    stops for the user's decisions go here. Loop until the run is clean.
 3. Run the discrete events the run drew: by-elections and any event run, each with its own seed and run id.
@@ -114,6 +116,40 @@ Run `tools/year_status.py` first; start at the first unfinished phase.
 - decisions;
 - tests, commit, push.
 Then the next year starts at phase 1.
+
+## Working sessions at the budget, the Planning Board and the election (user, 2026-11-14)
+The user takes part in these three as a member of the body, inline, in a session of their own. Phase 4 pauses for each.
+
+| Stop | When the run halts | The user acts as | The session's draft to discuss |
+|---|---|---|---|
+| Budget | June, before the July budget, every year | Finance Minister / the Cabinet | the engine's draft budget: revenue by tax, spending heads, the ration subsidy, the Development Fund, borrowing, the deficit and reserve cover |
+| Planning Board | when a plan is prepared (the Second Plan from August 1958) and at each mid-term review | a Board member | the draft plan: outlay, sector shares, the project list with costs, jobs and power, the waiting items (e.g. U7, Kayamkulam unit 2, Vizhinjam) |
+| Election | the start of the campaign, about three months before polling | a campaign strategist / party leadership | standings by division and party, issues, movements, alliances, candidates |
+
+**How a stop runs**
+1. The steering run halts at the stop month (`autonomy.stop_at` in the steer). Archive nothing yet; the halted run is the record.
+2. Start a separate session (`start_session`, initiation `user_asked`: the user asked for these sessions; context `fresh`) with a
+   brief: the halted run's id, the draft (from the engine's draft output), the year proposal's decisions that bind it, the
+   relevant engine assumptions, and the output format below. In the session the user adds, changes, agrees or disagrees inline;
+   the session argues with figures from the run, and says when something breaks a constraint (the reserve rule, the
+   Constitution, money the Fund does not have) or needs a real-world fact it must check.
+3. The session ends by writing `collab/scratch/YYYY-<stop>-decisions.yaml` (budget: heads, tax rates, subsidy, borrowing; plan:
+   outlay, shares, projects with start dates; election: events, alliances, candidates, each as a steering shock) and a summary
+   for `state/decisions.md`. It edits nothing else.
+4. Back in the main session: check the file, put it into the steer (`budget`, `plan` or `shocks` entries), record the
+   decisions, archive the halted run as `_archive_world-YYYY-steer-sYYYY-rN` and run `world run YYYY` again (same seed), as for an
+   accepted election (A-PO-E4). Check the rerun's budget, plan or campaign matches the decisions, then go on to the next stop.
+5. The election itself, when polling comes: counting by rounds (division by division, leads and results through the day), then
+   the usual acceptance stop.
+
+**Not built yet (do not use these stops until they are):**
+- `autonomy.stop_at` is recorded but not acted on: the halt at a chosen month is a build.
+- The government engine writes its own budget and plan; the steer's `set_param`/`force` directives are validated but not
+  applied. The engines need user pins for budget heads, tax rates, plan shares and projects, and a draft readout before the
+  halt. **Build in the 1958 cycle** (with the factory-expansion work), before the Second Plan's preparation in August 1958.
+- Election: campaign events already enter as politics shocks. Counting rounds and a constitution-scheduled election (the
+  ten-year-test fault 2) are builds **before the 1961 election**.
+Until then, the budget and plan are shaped only in the year proposal, and the election stop comes after the result.
 
 ## Things that went wrong before (check for them)
 - Annual engine output never reached the year page (1950–53): phase 5 step 2 exists for this.
