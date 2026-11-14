@@ -93,6 +93,10 @@ executive:
 recap:                           # B2 (D12 4): recapitalise the Development Fund's industry account from the budget
   below_lakh: 50.0               # A-GV21 (weak): when the account is under this
   amount_lakh: 100.0
+development_loan:                # T-0125 (K a, approved 2026-11-14, A-IN19): the Kerala Development Loan raised at home for the state's share of the 1957 projects,
+  from: "1957-08"                # paid into the Development Fund's industry account a twelfth of the year each month; financed by the budget's market borrowing, none printed
+  months: 60
+  annual_lakh: 100.0             # Rs 500 lakh over five years: the state's share of the package (proposal K: Rs 450-550 lakh), weak
 kidc:                            # T-0125 step 5 (B1, A-IN8): the Kerala Industrial Development Corporation, capital Rs 300 lakh over five years from the budget (approved 2026-11-14, timeline/1957/_year.md B1)
   from: "1957-08"                # after the July 1957 budget session passes the Industrial Policy and the Corporation
   months: 60
