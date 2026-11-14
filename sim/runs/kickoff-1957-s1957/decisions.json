@@ -1,0 +1,411 @@
+[
+ {
+  "seed": 1957,
+  "month": "1957-04",
+  "kind": "politics",
+  "p": 0.025,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 32%, majority 82/160)",
+  "id": "pol-government_fall-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1959,
+  "month": "1957-02",
+  "kind": "politics",
+  "p": 0.025,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 32%, majority 82/160)",
+  "id": "pol-government_fall-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1959,
+  "month": "1957-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Balussery: the sitting member died",
+  "id": "pol-byelection-1957-12",
+  "proposal": true
+ },
+ {
+  "seed": 1959,
+  "month": "1957-04",
+  "kind": "politics",
+  "p": 0.011,
+  "outcome": "regional_demand",
+  "text": "Tamil Taluks Movement: demand escalates to regional autonomy (radicalism 0.27)",
+  "id": "pol-regional_demand-1957-13",
+  "proposal": true
+ },
+ {
+  "seed": 1960,
+  "month": "1957-07",
+  "kind": "politics",
+  "p": 0.002,
+  "outcome": "party_split",
+  "text": "Kerala Socialist Party splits (supporter spread 0.19, 0 years out of office) (applied as an unapproved draw: autonomous run)",
+  "id": "pol-party_split-1957-11",
+  "proposal": true,
+  "applied_unapproved": true
+ },
+ {
+  "seed": 1961,
+  "month": "1957-08",
+  "kind": "politics",
+  "p": 0.002,
+  "outcome": "party_split",
+  "text": "Kerala Socialist Party splits (supporter spread 0.19, 0 years out of office) (applied as an unapproved draw: autonomous run)",
+  "id": "pol-party_split-1957-11",
+  "proposal": true,
+  "applied_unapproved": true
+ },
+ {
+  "seed": 1961,
+  "month": "1957-10",
+  "kind": "politics",
+  "p": 0.026,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 30%, majority 82/160)",
+  "id": "pol-government_fall-1957-12",
+  "proposal": true
+ },
+ {
+  "seed": 1961,
+  "month": "1957-10",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Vatakara: the sitting member died",
+  "id": "pol-byelection-1957-13",
+  "proposal": true
+ },
+ {
+  "seed": 1963,
+  "month": "1957-12",
+  "kind": "politics",
+  "p": 0.024,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 33%, majority 82/160)",
+  "id": "pol-government_fall-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1965,
+  "month": "1957-03",
+  "kind": "politics",
+  "p": 0.002,
+  "outcome": "party_split",
+  "text": "Kerala Socialist Party splits (supporter spread 0.19, 0 years out of office) (applied as an unapproved draw: autonomous run)",
+  "id": "pol-party_split-1957-11",
+  "proposal": true,
+  "applied_unapproved": true
+ },
+ {
+  "seed": 1965,
+  "month": "1957-10",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Vamanapuram: the sitting member died",
+  "id": "pol-byelection-1957-12",
+  "proposal": true
+ },
+ {
+  "seed": 1966,
+  "month": "1957-05",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Mangalore City South: the sitting member died",
+  "id": "pol-byelection-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1967,
+  "month": "1957-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Udumbanchola: the sitting member died",
+  "id": "pol-byelection-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1968,
+  "month": "1957-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kollam: the sitting member died",
+  "id": "pol-byelection-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1969,
+  "month": "1957-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Ponnani: the sitting member died",
+  "id": "pol-byelection-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1970,
+  "month": "1957-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Manalur: the sitting member died",
+  "id": "pol-byelection-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1970,
+  "month": "1957-09",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Eranad: the sitting member died",
+  "id": "pol-byelection-1957-12",
+  "proposal": true
+ },
+ {
+  "seed": 1971,
+  "month": "1957-03",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Puthukkad: the sitting member died",
+  "id": "pol-byelection-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1973,
+  "month": "1957-12",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Ranni: the sitting member died",
+  "id": "pol-byelection-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1974,
+  "month": "1957-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Chengannur: the sitting member died",
+  "id": "pol-byelection-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1975,
+  "month": "1957-06",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kanniyakumari: the sitting member died",
+  "id": "pol-byelection-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1976,
+  "month": "1957-02",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Irikkur: the sitting member died",
+  "id": "pol-byelection-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1976,
+  "month": "1957-04",
+  "kind": "politics",
+  "p": 0.002,
+  "outcome": "party_split",
+  "text": "Kerala Muslim League splits (supporter spread 0.18, 2 years out of office) (applied as an unapproved draw: autonomous run)",
+  "id": "pol-party_split-1957-12",
+  "proposal": true,
+  "applied_unapproved": true
+ },
+ {
+  "seed": 1976,
+  "month": "1957-10",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kunnathur: the sitting member died",
+  "id": "pol-byelection-1957-13",
+  "proposal": true
+ },
+ {
+  "seed": 1976,
+  "month": "1957-11",
+  "kind": "politics",
+  "p": 0.002,
+  "outcome": "party_split",
+  "text": "Kerala State Congress splits (supporter spread 0.17, 0 years out of office) (applied as an unapproved draw: autonomous run)",
+  "id": "pol-party_split-1957-14",
+  "proposal": true,
+  "applied_unapproved": true
+ },
+ {
+  "seed": 1976,
+  "month": "1957-11",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Perambra: the sitting member died",
+  "id": "pol-byelection-1957-15",
+  "proposal": true
+ },
+ {
+  "seed": 1976,
+  "month": "1957-12",
+  "kind": "politics",
+  "p": 0.025,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 31%, majority 82/160)",
+  "id": "pol-government_fall-1957-16",
+  "proposal": true
+ },
+ {
+  "seed": 1977,
+  "month": "1957-12",
+  "kind": "politics",
+  "p": 0.024,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 32%, majority 82/160)",
+  "id": "pol-government_fall-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1978,
+  "month": "1957-01",
+  "kind": "politics",
+  "p": 0.025,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 32%, majority 82/160)",
+  "id": "pol-government_fall-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1978,
+  "month": "1957-10",
+  "kind": "politics",
+  "p": 0.002,
+  "outcome": "party_split",
+  "text": "Kerala Muslim League splits (supporter spread 0.17, 2 years out of office) (applied as an unapproved draw: autonomous run)",
+  "id": "pol-party_split-1957-12",
+  "proposal": true,
+  "applied_unapproved": true
+ },
+ {
+  "seed": 1981,
+  "month": "1957-04",
+  "kind": "politics",
+  "p": 0.025,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 32%, majority 82/160)",
+  "id": "pol-government_fall-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1981,
+  "month": "1957-12",
+  "kind": "politics",
+  "p": 0.002,
+  "outcome": "party_split",
+  "text": "Kerala Socialist Party splits (supporter spread 0.18, 0 years out of office) (applied as an unapproved draw: autonomous run)",
+  "id": "pol-party_split-1957-12",
+  "proposal": true,
+  "applied_unapproved": true
+ },
+ {
+  "seed": 1982,
+  "month": "1957-06",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Colachel: the sitting member died",
+  "id": "pol-byelection-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1982,
+  "month": "1957-09",
+  "kind": "politics",
+  "p": 0.002,
+  "outcome": "party_split",
+  "text": "Communist Party of Kerala splits (supporter spread 0.19, 2 years out of office) (applied as an unapproved draw: autonomous run)",
+  "id": "pol-party_split-1957-12",
+  "proposal": true,
+  "applied_unapproved": true
+ },
+ {
+  "seed": 1983,
+  "month": "1957-02",
+  "kind": "politics",
+  "p": 0.025,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 32%, majority 82/160)",
+  "id": "pol-government_fall-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1984,
+  "month": "1957-02",
+  "kind": "politics",
+  "p": 0.004,
+  "outcome": "party_split",
+  "text": "Kannada Janata Vedike splits (supporter spread 0.21, 1 years out of office); the unification wing breaks away (applied as an unapproved draw: autonomous run)",
+  "id": "pol-party_split-1957-11",
+  "proposal": true,
+  "applied_unapproved": true
+ },
+ {
+  "seed": 1984,
+  "month": "1957-06",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Colachel: the sitting member died",
+  "id": "pol-byelection-1957-12",
+  "proposal": true
+ },
+ {
+  "seed": 1984,
+  "month": "1957-09",
+  "kind": "politics",
+  "p": 0.025,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 31%, majority 82/160)",
+  "id": "pol-government_fall-1957-13",
+  "proposal": true
+ },
+ {
+  "seed": 1985,
+  "month": "1957-06",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Varkala: the sitting member died",
+  "id": "pol-byelection-1957-11",
+  "proposal": true
+ },
+ {
+  "seed": 1986,
+  "month": "1957-08",
+  "kind": "politics",
+  "p": 0.024,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 33%, majority 82/160)",
+  "id": "pol-government_fall-1957-11",
+  "proposal": true
+ }
+]
