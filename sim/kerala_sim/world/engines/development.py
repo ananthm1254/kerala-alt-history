@@ -189,7 +189,7 @@ class Development(BaseEngine):
     key = "development"
     cadence = frozenset({"M"})
     reads = ("commodities.month", "~effects.facts", "~econ.budget", "~hazards.strike_mult", "~government.recap", "~commodities.export_promotion")
-    writes = ("development.month", "development.health", "development.education", "development.ledger", "development.power", "development.export_paid", "development.irrigation")
+    writes = ("development.month", "development.health", "development.education", "development.ledger", "development.power", "development.export_paid", "development.irrigation", "development.flows")
     posts = (
         "fund", "gov_purchase:development", "loan", "interest:external_debt", "repay", "aid_grant", "deposit",
         "dev_deposit", "interest:overdraft", "interest:private_credit", "default:private_credit",
@@ -307,7 +307,7 @@ class Development(BaseEngine):
 
         # the ledger-only keys (external loan/grant split, overdraft interest) are not published, so the World's
         # published month, and the parity record, are unchanged (T-0048 items 1 and 5)
-        ledger_only = ("external_loan_lakh", "external_grant_lakh", "overdraft_interest_lakh", "works")
+        ledger_only = ("external_loan_lakh", "external_grant_lakh", "overdraft_interest_lakh", "works", "flows")
         world.put("development.month", {k: v for k, v in out.items() if k not in ledger_only}, self.key)
         world.put("development.health", {"cdr_cut_per_1000": out["cdr_cut_per_1000"]}, self.key)
         world.put("development.education", {"spend_lakh": out["education_running_lakh"]}, self.key)
@@ -316,6 +316,9 @@ class Development(BaseEngine):
             pw = out["power"]                           # the share of the base load the supply cannot serve
             world.put("development.power", {"shortfall": power_shortfall(pw["supply_mw"], pw["base_load_mw"]), "supply_mw": pw["supply_mw"],
                                             "base_load_mw": pw["base_load_mw"], "factor": pw["factor"]}, self.key)
+
+        if out.get("flows") is not None:                # T-0125 steps 2-3: what the new works and the thermal unit put into the economy, read next month by phase 4, econ_m and imports
+            world.put("development.flows", out["flows"], self.key)
 
         if out.get("works") is not None:                # T-0087 item 1: the acres in use, read by agriculture (rice yield, Kuttanad flood loss)
             wk = out["works"]
@@ -338,6 +341,20 @@ class Development(BaseEngine):
             "dev_reimbursed_lakh": round(out.get("reimbursed_lakh", 0.0), 1),
             "dev_plant_strikes": int(len(out.get("strikes", []))),
         }
+
+        fl = out.get("flows")
+        if fl is not None:                              # T-0125: indicators only once a new works or the thermal unit exists in the config
+            th = fl.get("thermal") or {}
+            indicators.update({
+                "power_thermal_mw": round(float(th.get("mw", 0.0)), 1),
+                "coal_imports_t": round(float(th.get("coal_t", 0.0)), 1),
+                "coal_cost_lakh": round(float(th.get("coal_lakh", 0.0)), 3),
+                "works_output_lakh": round(float(fl["output_lakh"]) * 12.0, 1),
+                "works_jobs": int(round(float(fl["jobs"]))),
+                "rubber_kept_t": round(float(fl["rubber_t"]) * 12.0, 1),
+                "cotton_imports_t": round(float(fl["cotton_t"]) * 12.0, 1),
+                "cotton_cost_lakh": round(float(fl["cotton_india_lakh"]) + float(fl["cotton_abroad_lakh"]), 3),
+            })
 
         events: list[dict] = []
         if tick.label == self.cfg.get("act_from"):

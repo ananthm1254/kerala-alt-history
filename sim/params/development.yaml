@@ -36,6 +36,9 @@ risk:                                   # delay and overrun draws by kind (logno
   default: {delay_median: 1.2, delay_sigma: 0.2, overrun_median: 1.15, overrun_sigma: 0.15}
   hydro:   {delay_median: 1.4, delay_sigma: 0.3, overrun_median: 1.3, overrun_sigma: 0.2}   # Poringalkuthu: work from 1946,
                                         # first power May 1957 (Trichur gazetteer); hydro runs late
+  thermal: {delay_median: 1.05, delay_sigma: 0.10, overrun_median: 1.15, overrun_sigma: 0.15}   # T-0125 A-TH5 (weak): 48 months from the contract, a small slip; Rs 10 lakh a MW against the 8.3-10 of research/real-1957-industry-steers.md S1, so the overrun median 1.15
+  factory: {delay_median: 1.10, delay_sigma: 0.15, overrun_median: 1.10, overrun_sigma: 0.12}   # T-0125 A-IN7 (weak): a private-led works with a foreign partner slips less than hydro
+  harbour: {delay_median: 1.10, delay_sigma: 0.15, overrun_median: 1.10, overrun_sigma: 0.12}   # T-0125 A-VZ1 (weak)
   flood_control: {delay_median: null, delay_sigma: null, overrun_median: null, overrun_sigma: null}   # T-0087: the Thottappally spillway is built to its real December 1954 date (A-IR7, weak: no delay or overrun draw)
 loan_wait_max_months: 24                # D1: a project waiting for a loan this long is paid by the fund instead
 
@@ -46,3 +49,9 @@ overdraft:                          # part 3 (b), approved by the user 2026-10-2
   industry_jv: {limit_lakh: 300.0, rate_pa: 0.05}   # a bank loan against the Fund's later transfers (rate: Claude, weak)
 irrigation:                         # T-0087 item 1 (B1), A-IR3 (weak): the acres of a finished irrigation or flood-control project come into use linearly over this many months
   ramp_months: 36
+thermal:                            # T-0125 step 3 (C1, Kayamkulam): how the coal unit is dispatched and fed (A-TH2..A-TH4)
+  coal_kg_per_kwh: 0.544            # the standard Indian plant, 29% thermal efficiency, 1.2 lb a kWh ([S] World Bank, Fuel and Power, 1960; research/real-1957-industry-steers.md S1)
+  coal_rs_per_t: 46.0               # delivered at the south-west coast: the midpoint of Rs 40-52 ([W], same source), imported from India
+  min_cf: 0.25                      # a floor load factor: the unit is kept on and warm (A-TH2, weak)
+  dry_months: [2, 3, 4, 5]          # the run-of-river hydro yields little before the south-west monsoon (A-TH3, weak)
+  dry_hydro_factor: 0.6             # hydro yield in those months against capacity (A-TH3, weak)

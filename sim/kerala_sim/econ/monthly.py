@@ -174,9 +174,10 @@ def _head_flows(plan, model) -> dict[str, np.ndarray]:
 
 def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = None, release: np.ndarray | None = None,
                  rice_import_lakh: float = 0.0, flows: dict | None = None, overrides: dict | None = None,
-                 export_factor: np.ndarray | None = None, extra_value: dict | None = None, wage_factor: np.ndarray | None = None) -> dict:
+                 export_factor: np.ndarray | None = None, extra_value: dict | None = None, wage_factor: np.ndarray | None = None,
+                 extra_export: np.ndarray | None = None) -> dict:
     """One month (1..12) of the planned year, by sector. `extra_value` {sector index: Rs crore} adds output of firms the plan does not hold (T-0109 phase 4);
-    `wage_factor` (S,) scales the sector's wage bill to employment x wage over beta x value (phase 4). `mult` maps a multiplier name (power, labour_days, damage,
+    `extra_export` (C, P) adds the new works' exports (T-0125); `wage_factor` (S,) scales the sector's wage bill to employment x wage over beta x value (phase 4). `mult` maps a multiplier name (power, labour_days, damage,
     demand) to a scalar or an (S,) array. Returns arrays (D, S) 'utilisation', 'output', 'value', 'wage' and the flows
     (D,) 'wage_public', 'tax_direct', 'tax_indirect', 'gov_purchase', 'transfer', 'export', 'import_other', 'remittance'
     in Rs crore, 'export_by_commodity' (D, C), and 'output_value' (D,)."""
@@ -233,6 +234,10 @@ def sector_month(plan, model, m: int, season: np.ndarray, mult: dict | None = No
         ex = ex * np.asarray(export_factor, float)[None, :]
         out["export_by_cp"] = ex[:, :, None] * external.partners_for(ecal, plan.year)[None, :, :]       # (D, C, P)
         out["export_sector_idx"] = [int(j) for j in ecal.sector]
+    if extra_export is not None and "export_by_cp" in out:      # T-0125 (G2): the new works' exports by commodity line and partner, Rs crore a month, on top of the structural line
+        ee = np.asarray(extra_export, float)
+        ex = ex + ee.sum(axis=1)[None, :]
+        out["export_by_cp"] = out["export_by_cp"] + ee[None, :, :]
     if plan.year >= int((load() or {}).get("imports_by_good_from", 9999)):
         out["imports_by_good"] = True                                             # A-TR-3: the imports engine posts the non-rice imports from here on
     out["export_by_commodity"] = ex

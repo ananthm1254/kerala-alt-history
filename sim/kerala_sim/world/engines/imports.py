@@ -38,7 +38,7 @@ class ImportsByGood(BaseEngine):
     cadence = frozenset({"M"})
     phase = "social"
     after = ("households", "econ_m")
-    reads = ("econ_m.sector_month", "econ_m.month", "econ.plan", "econ_m.exports", "~rbk_policy.policy", "investment.month")
+    reads = ("econ_m.sector_month", "econ_m.month", "econ.plan", "econ_m.exports", "~rbk_policy.policy", "investment.month", "~development.flows")
     CONSUMER = ("sugar", "other_food", "cloth", "kerosene_fuel", "other_consumer")
     writes = ("imports.month",)
     posts = ("import", "tax:tariff", "tax:export_duty")
@@ -106,6 +106,18 @@ class ImportsByGood(BaseEngine):
                 continue
             if rate and base > 0:
                 posts.append({"kind": "tax:export_duty", "frm": "firm", "to": "gov", "amount_lakh": base * float(rate), "good": good, "ref": "trade_policy"})
+        try:                       # T-0125 steps 2-3 (A-IN6, A-TH4): the cotton of the export mill (from India under the clause, else dearer abroad) and the coal of the thermal unit (from India)
+            fl = world.get("~development.flows", self.key) or {}
+        except KeyError:
+            fl = {}
+        if fl:
+            th = fl.get("thermal") or {}
+            for good, lakh, part in (("coal", float(th.get("coal_lakh", 0.0)), "india"),
+                                     ("cotton", float(fl.get("cotton_india_lakh", 0.0)), "india"),
+                                     ("cotton", float(fl.get("cotton_abroad_lakh", 0.0)), "rest_of_world")):
+                if lakh > 0:
+                    lines[good] = round(lines.get(good, 0.0) + lakh, 4)
+                    posts.append({"kind": "import", "frm": "firm", "to": "row", "amount_lakh": lakh, "good": good, "partner": part})
         try:
             plan = float(world.get("econ_m.month", self.key).get("import_other_plan_lakh", 0.0))
         except KeyError:
