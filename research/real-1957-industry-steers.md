@@ -92,3 +92,93 @@ Coal in southern and western India was heavily burdened by transport geography:
 | Delivered Coal Price at Bombay | Thermal power coal | 1960 | Rs. 42.5 to 45 per ton | 42.50–45.00 INR/t | INR | https://documents1.worldbank.org/curated/en/743031468257961054/pdf/Fuel-and-Power.pdf | `[S]` |
 | Delivered Coal Price at Kerala | South-West Coast | 1960 | Rs. 40 to 52 per ton | 40.00–52.00 INR/t | INR | https://documents1.worldbank.org/curated/en/743031468257961054/pdf/Fuel-and-Power.pdf | `[W]` |
 | Kayamkulam Proposal Pre-1980 | KSEB / Alleppey records | 1950–65 | None found | None | - | https://archive.org/download/dli.csl.3214/3214_djvu.txt | `[?]` |
+
+---
+
+## 2. Tyres and Rubber Goods (1950s–1960s)
+
+### Madras Rubber Factory (MRF): Origins, Capital, and Mansfield Partnership
+MRF represents the preeminent Indian private enterprise transition from small-scale rubber manufacture to large-scale pneumatic tyre production:
+* **Origins & Early Growth:** Founded in 1946 by K. M. Mammen Mappillai (a Syrian Christian entrepreneur from Travancore) in a small shed at Tiruvottiyur, near Madras, starting with an initial capital of roughly Rs. 10,000–15,000 to manufacture toy balloons. In 1952, Mammen Mappillai ventured into tread rubber (camelback) for tyre retreading. By 1956, MRF commanded over 50% of the Indian retreading rubber market, producing over 4.0 million pounds of tyre repair material annually.
+* **Corporate Reconstruction:** On 5 November 1960, the firm was incorporated as a private limited company (Madras Rubber Factory Pvt Ltd). On 16 November 1960, it acquired the entire existing business of the partnership firm as a going concern for a consideration of **Rs. 25.00 lakhs**.
+* **Public Conversion & Share Capital:** To finance the establishment of an integrated automobile tyre plant, the company converted into a public limited company on **1 April 1961**. Initial authorised capital was Rs. 2.00 crore. The issued and subscribed equity capital was **Rs. 1.25 crore** (1,250,000 equity shares of Rs. 10 each):
+  * **250,000 shares (Rs. 25.0 lakhs):** Allotted to the vendor-promoters without cash payment as consideration for the acquisition.
+  * **250,000 shares (Rs. 25.0 lakhs):** Reserved and allotted to directors, promoters, and associates.
+  * **250,000 shares (Rs. 25.0 lakhs):** Allotted to the foreign technical collaborator, Mansfield Tire & Rubber Co., USA (representing an initial **20.0% equity stake**).
+  * **500,000 shares (Rs. 50.0 lakhs):** Offered to the Indian public at par in April 1961 (heavily oversubscribed).
+* **Foreign Collaboration Terms (Mansfield Tire & Rubber Co., Ohio):** Under the agreement of late 1960, Mansfield provided complete plant engineering blueprints, machinery specifications, compound formulations, and supervisory personnel. Tyres were branded and marketed under the joint trade name *"Mansfield Tyres (Manufactured by MRF)"*. Mansfield received 20% equity participation, technical service fees/royalties, and agreed to permit MRF to export tyres bearing the Mansfield trademark (leading in 1964 to an export office in Beirut and in 1967 to MRF becoming the first Indian company to export tyres directly to the United States).
+* **Licensed Capacity & Output:** Licensed under the Second/Third Plan for **300,000 automobile tyres and 300,000 tubes** per annum (Planning Commission, *Programmes of Industrial Development 1961–66*, Annexure I, p. 491), plus 4,200,000 lbs/year of tyre retreading material (Annexure IV, p. 493). A pilot plant was commissioned in 1961 with tyres released by Chief Minister K. Kamaraj; the main commercial plant in Tiruvottiyur was commissioned on 4 December 1962.
+
+### Other 1950s–1960s Indian Tyre Plants
+Prior to 1958, the Indian pneumatic automotive tyre industry was a duopoly of two foreign sterling/dollar subsidiaries (Dunlop and Firestone). The Second and Third Plans deliberately licensed new joint ventures to break this foreign cartel:
+1. **Dunlop Rubber Co. of India Ltd (UK subsidiary):**
+   * **Sahaganj (Hooghly, West Bengal):** Opened 1936. Installed capacity at end of Second Plan: **652,000 automobile tyres and 839,000 tubes**; expanded by 188,400 auto tyres in 1959–60; bicycle tyre capacity was 5.45 million numbers.
+   * **Ambattur (near Madras):** New plant commissioned in February 1959 with installed capacity of **134,400 giant (truck/bus) tyres** and 1.50 million bicycle tyres (later expanded to 2.0 million).
+2. **Firestone Tyre & Rubber Co. of India Ltd (US subsidiary):**
+   * **Sewri (Bombay):** Established 1939. Expanded by 252,000 tyres in 1958–59 to reach an installed capacity of **672,000 automobile tyres** and 822,000 tubes. In 1959, Firestone partnered with Kilachand Devichand to establish *Synthetics and Chemicals Ltd* at Bareilly, UP (20,000–30,000 tons/yr synthetic SBR rubber plant based on alcohol).
+3. **Ceat Tyres of India Ltd (Bombay):**
+   * **Bhandup (Bombay):** Incorporated 1958 by Tata Sons in technical and financial collaboration with CEAT (Turin, Italy). Commissioned in 1960–61 with an initial capacity of **150,000 automobile tyres**. Cleared for Stage II/III expansion to 300,000 tyres.
+4. **Goodyear India Ltd (Ballabhgarh, Punjab/Haryana):**
+   * Established in 1960–61; full commercial operation began August 1961. Licensed capacity was **210,000 automobile tyres and 182,000 tubes**. Technical and equity collaboration with Goodyear Tire & Rubber Co., Akron, Ohio.
+5. **Premier Tyres Ltd (Kalamassery, Kerala):**
+   * **Origins:** The first automotive tyre factory in Kerala. Incorporated in October 1959 by the Desai family (Indo-Orient Agencies). Foundation stone laid by Prime Minister Jawaharlal Nehru in January 1960; commercial production commenced on **27 May 1962**.
+   * **Location & Capital:** Set up on 40 acres at Kalamassery (Ernakulam District). Total fixed capital investment was **Rs. 2.32 crore** (Rs. 232.00 lakhs; Kerala District Gazetteers: Ernakulam, p. 390).
+   * **Foreign Collaborator:** Dayton Rubber Company (Dayco Corp, Dayton, Ohio, USA) under an Initial Service Agreement signed 9 October 1959, providing machinery purchase assistance, plant erection, patent licensing, and operator training.
+   * **Capacity:** Licensed for **240,000 automobile tyres and 240,000 tubes** per annum (PID 1961, Annexure I, p. 491).
+6. **General Tyres Ltd / National Rubber Manufacturers (Calcutta):**
+   * Licensed for **180,000 automobile tyres and 180,000 tubes** at Kankinarra, West Bengal, in collaboration with Technoexport (Czechoslovakia).
+
+### Sector Investment, Unit Capital Costs, and Employment
+* **Macro Capital Investment:** Planning Commission records (*PID 1961–66*, pp. 488–489) show that during the Second Plan (1956–61), total capital investment in the organized rubber goods manufacturing industry was **Rs. 12.0 crore**, with a foreign exchange component of **Rs. 7.0 crore** (58.3%).
+* **Capital Cost per Unit of Tyre Capacity:** For the Third Plan, creating 1.90 million additional automotive tyre capacity required **Rs. 10.0 crore** of fixed investment, representing **Rs. 52.60 per tyre of annual capacity** (e.g., a standard 240,000 tyre plant required Rs. 1.25–1.50 crore plant investment, rising to Rs. 2.32 crore including land, township, and duty-paid imported vulcanizing presses).
+* **Employment per Plant and All-India:**
+   * Total organized employment in rubber manufacturing was **27,370 persons** at the end of 1960 (*PID 1961–66*, p. 488), projected to reach 50,000 by 1965–66.
+   * A standard 240,000–300,000 auto tyre plant employed **800 to 1,200 direct workers** and technical staff on a 3-shift basis.
+
+### Rubber Consumption per Tyre and Across Product Categories
+* **Total National Raw Rubber Consumption (1960–61):** **58,000 long tons**, comprising 48,000 tons natural rubber (25,000 tons domestic production, 23,000 tons imported), 7,000 tons synthetic rubber, and 3,000 tons reclaimed rubber (*PID 1961–66*, p. 486).
+* **Rubber Content per Tyre:**
+  * **Heavy Truck / Bus (Giant) Tyre (7.00-20 to 9.00-20):** **20.0 to 25.0 kg (44 to 55 lbs)** of raw rubber per tyre. Heavy commercial vehicle tyres dominated Indian demand (over 70% of total automotive tyre production by weight).
+  * **Passenger Car Tyre (5.20-14, 5.90-15):** **4.5 to 5.5 kg (10 to 12 lbs)** of raw rubber per tyre.
+  * **Bicycle Tyre (28 × 1½ in):** **0.25 to 0.35 kg (0.55 to 0.77 lb)** of rubber hydrocarbon per tyre.
+  * **Automobile Tube:** **1.5 to 2.5 kg** (truck) and **0.4 to 0.7 kg** (car).
+
+### Other Rubber Goods and Small-Scale Industry Costs
+* **Rubber Footwear:** Largest non-tyre sector and largest single employer. All-India capacity was **45.0 million pairs** in 1960; actual production was 41.5 million pairs (36.7 million canvas/rubber shoes, 4.8 million all-rubber shoes). Dominated by Bata Shoe Co. (Batanagar, West Bengal) and Carona Sahu (Bombay).
+* **Conveyor and Transmission Belting:** In Kerala, **Premier Belting Ltd** (Kottayam) was licensed for **540 tons per annum** of rubber conveyor belts (*PID 1961–66*, Annexure IV, p. 493).
+* **Industrial Hoses:** Imperial Tyres & Rubber Co. (Bombay) was licensed for 5.4 lakh ft/year of petrol, welding, and air delivery hoses, and 3.6 lakh ft/year of belting rubber.
+* **Bicycle Tyres in Kerala:** Travancore Rubber Works (Trivandrum, state-owned) was licensed for **1,530,000 cycle tyres and 1,125,000 cycle tubes** per annum (*PID 1961–66*, Annexure II, p. 491). Ruby Rubber Works (Changanacherry) produced 900,000 cycle tyres/tubes and 780,000 lbs/year retreading camelback.
+* **Small-Scale Industry Capital Outlays (1955–60 prices):**
+  * Small tyre retreading shop (2 electric moulds, buffer, boiler): **Rs. 25,000 to Rs. 60,000**; 8–15 workers.
+  * Dipped latex goods unit (balloons, feeding teats, surgical gloves): **Rs. 20,000 to Rs. 50,000**; 10–25 workers.
+  * Moulded mechanical goods unit (bushes, engine mountings, soles/heels): **Rs. 30,000 to Rs. 80,000**; 12–30 workers.
+  * Independent cycle tyre/tube unit (500,000 units/yr): **Rs. 8.0 to 15.0 lakhs**; 75–120 workers.
+
+---
+
+### Section 2 Summary Table: Tyres and Rubber Goods Figures
+
+| Metric / Item | Location / Project | Year | Value (As Written) | Value (Standard Unit) | Currency | Primary Source URL | Tag |
+|---|---|---|---|---|---|---|---|
+| MRF Partnership Takeover Price | Madras (Tiruvottiyur) | 1960-11 | Rs. 25 lakhs | 25.00 lakh INR | INR | https://www.source2update.com/Company-History/MRF-MRFTYR.html | `[S]` |
+| MRF Initial Issued Equity Capital | Madras | 1961-04 | Rs. 1.25 crores (12.5 lakh shares) | 125.00 lakh INR | INR | https://www.source2update.com/Company-History/MRF-MRFTYR.html | `[S]` |
+| Mansfield Tire Initial Equity Stake | MRF Madras | 1961-04 | 2,50,000 shares (Rs. 25 lakhs) | 20.0% equity | INR | https://www.source2update.com/Company-History/MRF-MRFTYR.html | `[S]` |
+| MRF Licensed Tyre Capacity | Tiruvottiyur, Madras | 1961 | 300,000 tyres, 300,000 tubes | 300,000 units/yr | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| MRF Retreading Material Capacity | Madras | 1961 | 4,200,000 lbs per annum | 1,905 metric t/yr | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| Premier Tyres Fixed Capital | Kalamassery, Kerala | 1962 | Rs. 2.32 crore | 232.00 lakh INR | INR | https://archive.org/download/dli.csl.3235/3235_djvu.txt | `[S]` |
+| Premier Tyres Licensed Capacity | Kalamassery, Kerala | 1961 | 240,000 tyres, 240,000 tubes | 240,000 units/yr | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| Dunlop Sahaganj Auto Tyre Capacity | Hooghly, West Bengal | 1960 | 652,000 tyres, 839,000 tubes | 652,000 units/yr | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| Dunlop Ambattur Giant Tyre Capacity | Ambattur, Madras | 1959 | 134,400 numbers | 134,400 units/yr | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| Firestone Bombay Expansion | Sewri, Bombay | 1958-59 | 252,000 numbers | 252,000 units/yr | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| Ceat Tyres Initial Capacity | Bhandup, Bombay | 1960-61 | 150,000 numbers | 150,000 units/yr | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| Goodyear India Capacity | Ballabhgarh, Punjab | 1961 | 210,000 tyres, 182,000 tubes | 210,000 units/yr | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| Second Plan Rubber Sector Investment | All-India | 1956–61 | Rs. 12.0 crores | 1,200 lakh INR | INR | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| Second Plan Foreign Exchange Element | Rubber manufactures | 1956–61 | about Rs. 7.0 crores | 700 lakh INR (58.3%) | INR | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| Total Rubber Industry Employment | All-India organized | 1960 | 27,370 persons | 27,370 workers | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| Raw Rubber Consumption | All-India (all products) | 1960-61 | 58,000 tons | 58,000 long tons | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| Raw Rubber per Truck/Bus Tyre | Standard 7.00-20 to 9.00-20 | 1960 | ~20 to 25 kg | 20.0–25.0 kg | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[W]` |
+| Raw Rubber per Passenger Car Tyre | Standard 5.20-14 / 5.90-15 | 1960 | ~4.5 to 5.5 kg | 4.5–5.5 kg | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[W]` |
+| Raw Rubber per Bicycle Tyre | Standard 28 × 1½ in | 1960 | ~0.25 to 0.35 kg | 0.25–0.35 kg | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[W]` |
+| Travancore Rubber Works Cycle Tyres | Trivandrum, Kerala | 1961 | 1,530,000 tyres, 1,125,000 tubes | 1.53M tyres/yr | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+| Premier Belting Conveyor Capacity | Kottayam, Kerala | 1961 | 540 tons per annum | 540 metric t/yr | - | https://archive.org/download/in.ernet.dli.2015.121083/2015.121083.Programmes-Of-Industrial-Development-1961-66_djvu.txt | `[S]` |
+
