@@ -1,0 +1,4976 @@
+{
+ "year": 1958.0,
+ "P_overrides": {},
+ "parties": [
+  {
+   "key": "kerala_state_congress",
+   "name": "Kerala State Congress",
+   "short": "KSC",
+   "rule": "aggregator",
+   "lang": [
+    0.0,
+    0.0
+   ],
+   "org": {
+    "travancore": 0.8584959060158865,
+    "cochin": 0.8710776922906924,
+    "malabar": 0.8049439758010611,
+    "canara": 0.7615337146793362
+   },
+   "leader": "Pattom A. Thanu Pillai",
+   "leader_pop": 0.3,
+   "in_gov": true,
+   "founded": 1910,
+   "front": null,
+   "active": true,
+   "years_out": 0,
+   "last_support": 0.27181248325988805,
+   "color": "#1f77b4",
+   "alpha": 0.060263133733738226,
+   "alpha_div": {},
+   "charisma": 0.5,
+   "pos": [
+    0.2494,
+    0.2984,
+    0.3563,
+    0.1695,
+    0.096,
+    0.0359
+   ],
+   "anchor": [
+    0.2,
+    0.4,
+    0.6,
+    0.2,
+    0.2,
+    0.0
+   ],
+   "tie": [
+    0.2207,
+    0.0345,
+    0.0737,
+    0.1271,
+    -0.4561
+   ],
+   "last_move": [
+    0.0008,
+    0.0004,
+    -0.0002,
+    -0.0003,
+    -0.0001,
+    -0.0005
+   ]
+  },
+  {
+   "key": "communist_party",
+   "name": "Communist Party of Kerala",
+   "short": "CPK",
+   "rule": "sticker",
+   "lang": [
+    0.0,
+    0.0
+   ],
+   "org": {
+    "travancore": 0.6256833609693218,
+    "cochin": 0.5794632001991834,
+    "malabar": 1.0,
+    "canara": 0.34253089607935133
+   },
+   "leader": "A. K. Gopalan",
+   "leader_pop": 0.0,
+   "in_gov": false,
+   "founded": 1939,
+   "front": "Left Front",
+   "active": true,
+   "years_out": 2,
+   "last_support": 0.24147938802303145,
+   "color": "#d62728",
+   "alpha": 0.3681122321859382,
+   "alpha_div": {
+    "malabar": 0.37215791473814447,
+    "travancore": -0.12405263824604816,
+    "cochin": -0.12405263824604816,
+    "canara": -0.12405263824604816
+   },
+   "charisma": 0.8,
+   "pos": [
+    0.8,
+    0.7,
+    0.4,
+    -0.5,
+    -0.2,
+    -0.7
+   ],
+   "anchor": [
+    0.8,
+    0.7,
+    0.4,
+    -0.5,
+    -0.2,
+    -0.7
+   ],
+   "tie": [
+    0.2728,
+    -0.1304,
+    -0.106,
+    0.2001,
+    -0.2366
+   ],
+   "last_move": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "community_lists",
+   "name": "Community lists",
+   "short": "LIST",
+   "rule": "aggregator",
+   "lang": [
+    0.0,
+    0.0
+   ],
+   "org": {
+    "travancore": 0.6636265819358592,
+    "cochin": 0.721688174145188,
+    "malabar": 0.515164661350513,
+    "canara": 0.6503614084216821
+   },
+   "leader": "E. S. Raghavan Channar",
+   "leader_pop": 0.0,
+   "in_gov": false,
+   "founded": 0,
+   "front": null,
+   "active": false,
+   "years_out": 2,
+   "last_support": 0.21827275987304184,
+   "color": "#8c564b",
+   "alpha": -0.17795688288656086,
+   "alpha_div": {
+    "travancore": -0.06462602062271498,
+    "cochin": 0.02154200687423833,
+    "malabar": 0.02154200687423833,
+    "canara": 0.02154200687423833
+   },
+   "charisma": 0.35,
+   "pos": [
+    0.0807,
+    -0.0488,
+    -0.3438,
+    0.2742,
+    -0.0049,
+    0.1498
+   ],
+   "anchor": [
+    -0.1,
+    -0.3,
+    -0.8,
+    0.4,
+    0.0,
+    0.2
+   ],
+   "tie": [
+    -0.4416,
+    0.7469,
+    0.5298,
+    0.3947,
+    -1.2298
+   ],
+   "last_move": [
+    -0.0007,
+    -0.0003,
+    -0.0003,
+    0.0002,
+    -0.0001,
+    0.0001
+   ]
+  },
+  {
+   "key": "loyalist",
+   "name": "Loyalist Party",
+   "short": "LOY",
+   "rule": "sticker",
+   "lang": [
+    0.0,
+    0.0
+   ],
+   "org": {
+    "travancore": 0.5359069945778332,
+    "cochin": 0.49077323827951164,
+    "malabar": 0.23970346419241956,
+    "canara": 0.2992496925712915
+   },
+   "leader": "",
+   "leader_pop": 0.0,
+   "in_gov": false,
+   "founded": 0,
+   "front": null,
+   "active": true,
+   "years_out": 2,
+   "last_support": 0.07204482470047455,
+   "color": "#ff7f0e",
+   "alpha": 0.025544554155619157,
+   "alpha_div": {},
+   "charisma": 0.3,
+   "pos": [
+    -0.6,
+    -0.3,
+    0.1,
+    0.9,
+    -0.1,
+    0.4
+   ],
+   "anchor": [
+    -0.6,
+    -0.3,
+    0.1,
+    0.9,
+    -0.1,
+    0.4
+   ],
+   "tie": [
+    -0.0232,
+    0.1737,
+    0.4116,
+    -0.4202,
+    -0.1419
+   ],
+   "last_move": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "muslim_league",
+   "name": "Kerala Muslim League",
+   "short": "KML",
+   "rule": "sticker",
+   "lang": [
+    0.0,
+    0.0
+   ],
+   "org": {
+    "travancore": 0.09689612690364165,
+    "cochin": 0.10621634931497716,
+    "malabar": 0.6583152843350316,
+    "canara": 0.6567374064575769
+   },
+   "leader": "P. Ali Haji",
+   "leader_pop": 0.0,
+   "in_gov": false,
+   "founded": 1937,
+   "front": null,
+   "active": true,
+   "years_out": 2,
+   "last_support": 0.09865135596095836,
+   "color": "#2ca02c",
+   "alpha": -4.024,
+   "alpha_div": {
+    "malabar": -0.5,
+    "travancore": 0.5,
+    "cochin": 0.5,
+    "canara": 0.5
+   },
+   "charisma": 0.4,
+   "contest_rule": {
+    "community": "muslim",
+    "divisions": [
+     "malabar",
+     "canara"
+    ],
+    "min_share": 0.36
+   },
+   "base_community": "muslim",
+   "pos": [
+    0.0,
+    -0.4,
+    -0.7,
+    0.2,
+    -0.2,
+    0.0
+   ],
+   "anchor": [
+    0.0,
+    -0.4,
+    -0.7,
+    0.2,
+    -0.2,
+    0.0
+   ],
+   "tie": [
+    -1.9113,
+    -1.2862,
+    -1.106,
+    -1.3844,
+    5.6879
+   ],
+   "last_move": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "independents",
+   "name": "Independents",
+   "short": "IND",
+   "rule": "sticker",
+   "lang": [
+    0.0,
+    0.0
+   ],
+   "org": {
+    "travancore": 0.6636265819358592,
+    "cochin": 0.721688174145188,
+    "malabar": 0.515164661350513,
+    "canara": 0.6503614084216821
+   },
+   "leader": "",
+   "leader_pop": 0.0,
+   "in_gov": false,
+   "founded": 0,
+   "front": null,
+   "active": true,
+   "years_out": 2,
+   "last_support": 0.0,
+   "color": "#7f7f7f",
+   "alpha": -0.10720124295303601,
+   "alpha_div": {},
+   "pos": null,
+   "anchor": null,
+   "tie": [
+    -0.3333,
+    0.5147,
+    0.3714,
+    0.2739,
+    -0.8266
+   ],
+   "last_move": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "ttnc",
+   "name": "Tamizh Makkal Katchi",
+   "short": "TMK",
+   "rule": "sticker",
+   "lang": [
+    -5.0,
+    1.5
+   ],
+   "org": {
+    "travancore": 0.4353704605939168,
+    "cochin": 0.02,
+    "malabar": 0.02,
+    "canara": 0.02
+   },
+   "leader": "",
+   "leader_pop": 0.0,
+   "in_gov": false,
+   "founded": 1945,
+   "front": null,
+   "active": true,
+   "years_out": 1,
+   "last_support": 0.04136140833938909,
+   "color": "#888888",
+   "alpha": -0.415,
+   "alpha_div": {
+    "cochin": -50.0,
+    "malabar": -50.0,
+    "canara": -50.0
+   },
+   "contested_seats": [
+    "Kanniyakumari",
+    "Nagercoil",
+    "Agastheeswaram North",
+    "Padmanabhapuram",
+    "Kalkulam North",
+    "Vilavancode",
+    "Killiyoor",
+    "Colachel",
+    "Shencottah",
+    "Devikulam",
+    "Peerumade"
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    -0.7,
+    0.0,
+    0.5,
+    0.0
+   ],
+   "anchor": [
+    0.0,
+    0.0,
+    -0.7,
+    0.0,
+    0.5,
+    0.0
+   ],
+   "tie": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "last_move": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "kannada_janata_vedike",
+   "name": "Kannada Janata Vedike",
+   "short": "KJV",
+   "rule": "sticker",
+   "lang": [
+    -5.0,
+    0.3405
+   ],
+   "org": {
+    "travancore": 0.02,
+    "cochin": 0.02,
+    "malabar": 0.02,
+    "canara": 0.4087842706726011
+   },
+   "leader": "",
+   "leader_pop": 0.0,
+   "in_gov": false,
+   "founded": 1956,
+   "front": null,
+   "active": true,
+   "years_out": 1,
+   "last_support": 0.005354509763476953,
+   "color": "#888888",
+   "alpha": -0.998,
+   "alpha_div": {
+    "travancore": -50.0,
+    "cochin": -50.0,
+    "malabar": -50.0
+   },
+   "contested_seats": [
+    "Kasaragod",
+    "Manjeshwaram",
+    "Mangalore City North",
+    "Mangalore City South",
+    "Mangalore",
+    "Moodabidri",
+    "Bantval",
+    "Belthangady",
+    "Puttur",
+    "Sullia",
+    "Udupi",
+    "Kaup",
+    "Kundapura",
+    "Karkal"
+   ],
+   "wings": {
+    "language_rights": {
+     "pos": [
+      0.0,
+      0.0,
+      -0.5,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share": 0.6,
+     "label": "language-rights wing"
+    },
+    "unification": {
+     "pos": [
+      0.0,
+      0.0,
+      -0.4,
+      0.0,
+      0.5,
+      0.0
+     ],
+     "share": 0.4,
+     "label": "unification wing"
+    }
+   },
+   "pos": [
+    0.0,
+    0.0,
+    -0.6,
+    0.0,
+    0.3,
+    0.0
+   ],
+   "anchor": [
+    0.0,
+    0.0,
+    -0.6,
+    0.0,
+    0.3,
+    0.0
+   ],
+   "tie": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "last_move": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "key": "kerala_socialist_party",
+   "name": "Kerala Socialist Party",
+   "short": "KSP",
+   "rule": "aggregator",
+   "lang": [
+    0.0,
+    0.0
+   ],
+   "org": {
+    "travancore": 0.25679830220825334,
+    "cochin": 0.26320350156946426,
+    "malabar": 0.23016910087864698,
+    "canara": 0.22213894035926024
+   },
+   "leader": "",
+   "leader_pop": 0.3,
+   "in_gov": false,
+   "founded": 1956,
+   "front": "Left Front",
+   "active": true,
+   "years_out": 0,
+   "last_support": 0.20522670239332444,
+   "color": "#1f77b4",
+   "alpha": 0.060263133733738226,
+   "alpha_div": {},
+   "charisma": 0.5,
+   "pos": [
+    0.4689,
+    0.2663,
+    0.3072,
+    0.1714,
+    0.0757,
+    0.053
+   ],
+   "anchor": [
+    0.5174,
+    0.285,
+    0.3562,
+    0.1781,
+    0.0967,
+    0.0463
+   ],
+   "tie": [
+    0.2207,
+    0.0345,
+    0.0737,
+    0.1271,
+    -0.4561
+   ],
+   "last_move": [
+    -0.0032,
+    -0.0012,
+    -0.0033,
+    -0.0005,
+    -0.0014,
+    0.0004
+   ]
+  }
+ ],
+ "movements": [
+  {
+   "key": "land-1948",
+   "name": "Karshaka Sangham land campaign",
+   "issue": "land",
+   "pos": [
+    0.8,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "radicalism": 0.4279352916657227,
+   "org": 0.18450309175628565,
+   "demand": "",
+   "endorse": {
+    "communist_party": 1.0
+   },
+   "status": "active",
+   "founded": 1948,
+   "unmet_years": 4.416666666666668,
+   "repression": 0.0,
+   "conceded": true,
+   "divisions": [
+    2,
+    3
+   ]
+  },
+  {
+   "key": "wages-1948",
+   "name": "Coir and cashew workers' campaign",
+   "issue": "wages",
+   "pos": [
+    0.8,
+    0.3,
+    null,
+    -0.3,
+    null,
+    -0.4
+   ],
+   "radicalism": 0.17476995864000322,
+   "org": 0.16844756724280407,
+   "demand": "",
+   "endorse": {
+    "communist_party": 1.0
+   },
+   "status": "active",
+   "founded": 1948,
+   "unmet_years": 0.41666666666666663,
+   "repression": 0.0,
+   "conceded": true,
+   "divisions": [
+    0,
+    1
+   ]
+  },
+  {
+   "key": "tamil_taluk",
+   "name": "Tamil Taluks Movement",
+   "issue": "language",
+   "pos": [
+    null,
+    null,
+    -0.7,
+    null,
+    null,
+    null
+   ],
+   "radicalism": 0.2722030396957534,
+   "org": 0.37950532985320445,
+   "demand": "language_rights",
+   "endorse": {
+    "ttnc": 1.0
+   },
+   "status": "active",
+   "founded": 1953,
+   "unmet_years": 4.999999999999999,
+   "repression": 0.0,
+   "conceded": false,
+   "divisions": [
+    0
+   ],
+   "seats": [
+    96,
+    100,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159
+   ],
+   "languages": [
+    1
+   ]
+  },
+  {
+   "key": "canara",
+   "name": "Kannada Janata movement",
+   "issue": "language",
+   "pos": [
+    null,
+    null,
+    -0.7,
+    null,
+    null,
+    null
+   ],
+   "radicalism": 0.24963132090102017,
+   "org": 0.13667792796989217,
+   "demand": "language_rights",
+   "endorse": {
+    "kannada_janata_vedike": 1.0
+   },
+   "status": "active",
+   "founded": 1953,
+   "unmet_years": 4.999999999999999,
+   "repression": 0.0,
+   "conceded": false,
+   "divisions": [
+    3
+   ],
+   "languages": [
+    1
+   ],
+   "language_share": 0.227
+  },
+  {
+   "key": "agri-labour-1955",
+   "name": "Agricultural labourers' unions (Kuttanad, Palakkad, Ernad)",
+   "issue": "wages",
+   "pos": [
+    0.8,
+    0.3,
+    null,
+    -0.3,
+    null,
+    -0.4
+   ],
+   "radicalism": 0.2316394134866611,
+   "org": 0.20561419651894952,
+   "demand": "",
+   "endorse": {
+    "communist_party": 1.0
+   },
+   "status": "active",
+   "founded": 1955,
+   "unmet_years": 0.25,
+   "repression": 0.0,
+   "conceded": true,
+   "divisions": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "key": "students-1955",
+   "name": "Kerala Students' Federation",
+   "issue": "jobs",
+   "pos": [
+    0.4,
+    0.3,
+    null,
+    null,
+    null,
+    null
+   ],
+   "radicalism": 0.22392193336374755,
+   "org": 0.19761842452444972,
+   "demand": "",
+   "endorse": {
+    "communist_party": 0.8
+   },
+   "status": "active",
+   "founded": 1955,
+   "unmet_years": 2.5833333333333335,
+   "repression": 0.0,
+   "conceded": false,
+   "divisions": null
+  },
+  {
+   "key": "raksha-1955",
+   "name": "Kerala Raksha Samithi (Kerala Defence League)",
+   "issue": "india",
+   "pos": [
+    0.3,
+    null,
+    null,
+    0.5,
+    -0.8,
+    0.8
+   ],
+   "radicalism": 0.18170138942046057,
+   "org": 0.19182015818578,
+   "demand": "",
+   "endorse": {},
+   "status": "active",
+   "founded": 1955,
+   "unmet_years": 2.2499999999999996,
+   "repression": 0.0,
+   "conceded": false,
+   "divisions": [
+    0,
+    1,
+    2
+   ],
+   "languages": [
+    0
+   ]
+  }
+ ],
+ "fronts": [
+  {
+   "name": "Left Front",
+   "members": [
+    "communist_party",
+    "kerala_socialist_party"
+   ],
+   "leader": null
+  }
+ ],
+ "gov": {
+  "parties": [
+   "kerala_state_congress"
+  ],
+  "type": "majority",
+  "seats": 82,
+  "house": 160,
+  "hung": false
+ },
+ "years_in_power": 11.500000000000012,
+ "members": {
+  "Kasaragod": {
+   "pid": "P00492",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Manjeshwaram": {
+   "pid": "P00322",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Udma": {
+   "pid": "P00323",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Kanhangad": {
+   "pid": "P00325",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Taliparamba": {
+   "pid": "P00520",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Payyanur": {
+   "pid": "P00018",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Irikkur": {
+   "pid": "P00328",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Kannur": {
+   "pid": "P00523",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Kalliasseri": {
+   "pid": "P00024",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Azhikode": {
+   "pid": "P00026",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Thalassery": {
+   "pid": "P00028",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Peravoor": {
+   "pid": "P00030",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Dharmadom": {
+   "pid": "P00334",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Kuthuparamba": {
+   "pid": "P00529",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Mananthavady": {
+   "pid": "P00337",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Sulthan Bathery": {
+   "pid": "P00038",
+   "party": "communist_party",
+   "community": "christian"
+  },
+  "Kalpetta": {
+   "pid": "P00532",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Vatakara": {
+   "pid": "P00534",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Kuttiady": {
+   "pid": "P00341",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Nadapuram": {
+   "pid": "P00537",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Koyilandy": {
+   "pid": "P00343",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Perambra": {
+   "pid": "P00539",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Balussery": {
+   "pid": "P00540",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Kozhikode North": {
+   "pid": "P00346",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Kozhikode South": {
+   "pid": "P00347",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Elathur": {
+   "pid": "P00348",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Beypore": {
+   "pid": "P00059",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Kunnamangalam": {
+   "pid": "P00545",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Koduvally": {
+   "pid": "P00547",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Kondotty": {
+   "pid": "P00548",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Eranad": {
+   "pid": "P00549",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Manjeri": {
+   "pid": "P00355",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Malappuram": {
+   "pid": "P00552",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Nilambur": {
+   "pid": "P00513",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Wandoor": {
+   "pid": "P00359",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Perinthalmanna": {
+   "pid": "P00555",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Mankada": {
+   "pid": "P00556",
+   "party": "communist_party",
+   "community": "muslim"
+  },
+  "Mangalore City North": {
+   "pid": "P00558",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Mangalore City South": {
+   "pid": "P00083",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Mangalore": {
+   "pid": "P00085",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Moodabidri": {
+   "pid": "P00562",
+   "party": "kerala_state_congress",
+   "community": "muslim"
+  },
+  "Tirurangadi": {
+   "pid": "P00564",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Vengara": {
+   "pid": "P00368",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Vallikkunnu": {
+   "pid": "P00369",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Tirur": {
+   "pid": "P00567",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Tanur": {
+   "pid": "P00371",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Kottakkal": {
+   "pid": "P00372",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Thavanur": {
+   "pid": "P00571",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Bantval": {
+   "pid": "P00375",
+   "party": "muslim_league",
+   "community": "muslim"
+  },
+  "Belthangady": {
+   "pid": "P00105",
+   "party": "kerala_state_congress",
+   "community": "muslim"
+  },
+  "Puttur": {
+   "pid": "P00107",
+   "party": "kerala_socialist_party",
+   "community": "avarna"
+  },
+  "Sullia": {
+   "pid": "P00109",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Ponnani": {
+   "pid": "P00111",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Udupi": {
+   "pid": "P00577",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Kaup": {
+   "pid": "P00115",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Ottapalam": {
+   "pid": "P00383",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Thrithala": {
+   "pid": "P00514",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Pattambi": {
+   "pid": "P00121",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Shornur": {
+   "pid": "P00123",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Kundapura": {
+   "pid": "P00125",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Karkal": {
+   "pid": "P00585",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Palakkad": {
+   "pid": "P00389",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Kongad": {
+   "pid": "P00131",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Mannarkkad": {
+   "pid": "P00133",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Tarur": {
+   "pid": "P00590",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Alathur": {
+   "pid": "P00393",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Chittur": {
+   "pid": "P00394",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Nenmara": {
+   "pid": "P00140",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Chelakkara": {
+   "pid": "P00142",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Kunnamkulam": {
+   "pid": "P00595",
+   "party": "communist_party",
+   "community": "christian"
+  },
+  "Wadakkanchery": {
+   "pid": "P00146",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Thrissur": {
+   "pid": "P00148",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Manalur": {
+   "pid": "P00599",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Ollur": {
+   "pid": "P00152",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Nattika": {
+   "pid": "P00602",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Chavakkad North": {
+   "pid": "P00156",
+   "party": "communist_party",
+   "community": "avarna"
+  },
+  "Kodungallur": {
+   "pid": "P00158",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Kaipamangalam": {
+   "pid": "P00606",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Irinjalakuda": {
+   "pid": "P00162",
+   "party": "kerala_socialist_party",
+   "community": "avarna"
+  },
+  "Puthukkad": {
+   "pid": "P00164",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Chalakudy": {
+   "pid": "P00610",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Kunnathunad": {
+   "pid": "P00002",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Perumbavoor": {
+   "pid": "P00613",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Aluva": {
+   "pid": "P00170",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Angamaly": {
+   "pid": "P00172",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Kalamassery": {
+   "pid": "P00174",
+   "party": "kerala_socialist_party",
+   "community": "christian"
+  },
+  "Thrippunithura": {
+   "pid": "P00176",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Ernakulam": {
+   "pid": "P00619",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Thrikkakara": {
+   "pid": "P00180",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Paravur": {
+   "pid": "P00182",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Paravur North": {
+   "pid": "P00184",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Vypin": {
+   "pid": "P00624",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Kochi": {
+   "pid": "P00626",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Muvattupuzha": {
+   "pid": "P00628",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Piravom": {
+   "pid": "P00630",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Kothamangalam": {
+   "pid": "P00631",
+   "party": "communist_party",
+   "community": "christian"
+  },
+  "Devikulam": {
+   "pid": "P00632",
+   "party": "ttnc",
+   "community": "bonded"
+  },
+  "Udumbanchola": {
+   "pid": "P00198",
+   "party": "kerala_socialist_party",
+   "community": "christian"
+  },
+  "Thodupuzha": {
+   "pid": "P00200",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Idukki": {
+   "pid": "P00635",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Peerumade": {
+   "pid": "P00204",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Pala": {
+   "pid": "P00206",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Poonjar": {
+   "pid": "P00208",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Vaikom": {
+   "pid": "P00006",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Kottayam": {
+   "pid": "P00211",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Ettumanoor": {
+   "pid": "P00213",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Puthuppally": {
+   "pid": "P00215",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Changanassery": {
+   "pid": "P00822",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Kanjirappally": {
+   "pid": "P00219",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Kanjirappally North": {
+   "pid": "P00221",
+   "party": "kerala_socialist_party",
+   "community": "christian"
+  },
+  "Cherthala": {
+   "pid": "P00647",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Aroor": {
+   "pid": "P00225",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Ambalappuzha": {
+   "pid": "P00227",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Alappuzha": {
+   "pid": "P00229",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Kuttanad": {
+   "pid": "P00652",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Haripad": {
+   "pid": "P00233",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Kayamkulam": {
+   "pid": "P00235",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Mavelikara": {
+   "pid": "P00448",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Chengannur": {
+   "pid": "P00239",
+   "party": "kerala_state_congress",
+   "community": "muslim"
+  },
+  "Thiruvalla": {
+   "pid": "P00241",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Ranni": {
+   "pid": "P00243",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Konni": {
+   "pid": "P00245",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Adoor": {
+   "pid": "P00247",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Adoor North": {
+   "pid": "P00662",
+   "party": "communist_party",
+   "community": "christian"
+  },
+  "Chavara": {
+   "pid": "P00251",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Karunagapally": {
+   "pid": "P00253",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Kunnathur": {
+   "pid": "P00255",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Kottarakkara": {
+   "pid": "P00666",
+   "party": "communist_party",
+   "community": "bonded"
+  },
+  "Kottarakkara North": {
+   "pid": "P00259",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Kollam": {
+   "pid": "P00261",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Pathanapuram": {
+   "pid": "P00263",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Punalur": {
+   "pid": "P00265",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Chathannoor": {
+   "pid": "P00267",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Kundara": {
+   "pid": "P00672",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Eravipuram": {
+   "pid": "P00003",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Kollam North": {
+   "pid": "P00675",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Chirayinkeezhu": {
+   "pid": "P00274",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Varkala": {
+   "pid": "P00276",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Attingal": {
+   "pid": "P00679",
+   "party": "communist_party",
+   "community": "savarna"
+  },
+  "Nedumangad": {
+   "pid": "P00512",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Vamanapuram": {
+   "pid": "P00282",
+   "party": "kerala_socialist_party",
+   "community": "avarna"
+  },
+  "Aruvikkara": {
+   "pid": "P00284",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Thiruvananthapuram": {
+   "pid": "P00001",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Nemom": {
+   "pid": "P00287",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Kazhakkoottam": {
+   "pid": "P00289",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Vattiyoorkavu": {
+   "pid": "P00291",
+   "party": "kerala_state_congress",
+   "community": "savarna"
+  },
+  "Kovalam": {
+   "pid": "P00293",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Neyyattinkara": {
+   "pid": "P00295",
+   "party": "kerala_state_congress",
+   "community": "avarna"
+  },
+  "Parassala": {
+   "pid": "P00690",
+   "party": "communist_party",
+   "community": "christian"
+  },
+  "Kattakkada": {
+   "pid": "P00691",
+   "party": "kerala_state_congress",
+   "community": "bonded"
+  },
+  "Neyyattinkara North": {
+   "pid": "P00301",
+   "party": "kerala_state_congress",
+   "community": "christian"
+  },
+  "Kanniyakumari": {
+   "pid": "P00694",
+   "party": "ttnc",
+   "community": "muslim"
+  },
+  "Nagercoil": {
+   "pid": "P00695",
+   "party": "ttnc",
+   "community": "avarna"
+  },
+  "Agastheeswaram North": {
+   "pid": "P00697",
+   "party": "ttnc",
+   "community": "christian"
+  },
+  "Padmanabhapuram": {
+   "pid": "P00699",
+   "party": "ttnc",
+   "community": "avarna"
+  },
+  "Kalkulam North": {
+   "pid": "P00700",
+   "party": "ttnc",
+   "community": "christian"
+  },
+  "Vilavancode": {
+   "pid": "P00701",
+   "party": "ttnc",
+   "community": "christian"
+  },
+  "Killiyoor": {
+   "pid": "P00702",
+   "party": "ttnc",
+   "community": "christian"
+  },
+  "Colachel": {
+   "pid": "P00704",
+   "party": "ttnc",
+   "community": "christian"
+  },
+  "Shencottah": {
+   "pid": "P00705",
+   "party": "ttnc",
+   "community": "savarna"
+  }
+ },
+ "proposals": [
+  {
+   "id": "pol-byelection-1951-1",
+   "kind": "byelection",
+   "year": 1951,
+   "p": 1.0,
+   "text": "By-election in Nedumangad: the sitting member died",
+   "shock": {
+    "id": "pol-byelection-1951-1",
+    "years": [
+     1951
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "By-election in Nedumangad: the sitting member died",
+    "type": "byelection",
+    "seat": "Nedumangad"
+   }
+  },
+  {
+   "id": "pol-byelection-1952-2",
+   "kind": "byelection",
+   "year": 1952,
+   "p": 1.0,
+   "text": "By-election in Nilambur: the sitting member died",
+   "shock": {
+    "id": "pol-byelection-1952-2",
+    "years": [
+     1952
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "By-election in Nilambur: the sitting member died",
+    "type": "byelection",
+    "seat": "Nilambur"
+   }
+  },
+  {
+   "id": "pol-byelection-1953-3",
+   "kind": "byelection",
+   "year": 1953,
+   "p": 1.0,
+   "text": "By-election in Thrithala: the sitting member died",
+   "shock": {
+    "id": "pol-byelection-1953-3",
+    "years": [
+     1953
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "By-election in Thrithala: the sitting member died",
+    "type": "byelection",
+    "seat": "Thrithala"
+   }
+  },
+  {
+   "id": "pol-liberation_day-1954-4",
+   "kind": "liberation_day",
+   "year": 1954,
+   "p": 0.609,
+   "text": "Liberation Day, 1954-08: dispersal. Decide the Government's response to the TTNC (an inquiry, talks on language rights, or none).",
+   "shock": {
+    "id": "pol-liberation_day-1954-4",
+    "years": [
+     1955
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "Liberation Day, 1954-08: dispersal. Decide the Government's response to the TTNC (an inquiry, talks on language rights, or none).",
+    "movement": "tamil_taluk",
+    "label": "1954-08",
+    "outcome": "dispersal",
+    "deaths": 0
+   }
+  },
+  {
+   "id": "pol-byelection-1955-5",
+   "kind": "byelection",
+   "year": 1955,
+   "p": 1.0,
+   "text": "By-election in Kochi: the sitting member died",
+   "shock": {
+    "id": "pol-byelection-1955-5",
+    "years": [
+     1955
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "By-election in Kochi: the sitting member died",
+    "type": "byelection",
+    "seat": "Kochi"
+   }
+  },
+  {
+   "id": "pol-highrange_exposed-1955-6",
+   "kind": "highrange_exposed",
+   "year": 1955,
+   "p": 0.004,
+   "text": "The High Range Colonisation Scheme's bias towards Malayali settlers is exposed. Decide the Government's response: (a) defend the scheme as open to all; (b) reopen the allotments with a quota for Tamil workers; (c) halt the scheme.",
+   "shock": {
+    "id": "pol-highrange_exposed-1955-6",
+    "years": [
+     1956
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "The High Range Colonisation Scheme's bias towards Malayali settlers is exposed. Decide the Government's response: (a) defend the scheme as open to all; (b) reopen the allotments with a quota for Tamil workers; (c) halt the scheme.",
+    "movement": "tamil_taluk",
+    "label": "1955-02",
+    "families": 1056
+   }
+  },
+  {
+   "id": "pol-assembly_inquiry-1955-7",
+   "kind": "assembly_inquiry",
+   "year": 1955,
+   "p": 0.004,
+   "text": "The Opposition and the TTNC demand an Assembly inquiry into the High Range Colonisation Scheme: (a) grant a committee of the House; (b) refuse.",
+   "shock": {
+    "id": "pol-assembly_inquiry-1955-7",
+    "years": [
+     1956
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "The Opposition and the TTNC demand an Assembly inquiry into the High Range Colonisation Scheme: (a) grant a committee of the House; (b) refuse.",
+    "movement": "tamil_taluk",
+    "label": "1955-02"
+   }
+  },
+  {
+   "id": "pol-byelection-1955-8",
+   "kind": "byelection",
+   "year": 1955,
+   "p": 1.0,
+   "text": "By-election in Kalpetta: the sitting member died",
+   "shock": {
+    "id": "pol-byelection-1955-8",
+    "years": [
+     1955
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "By-election in Kalpetta: the sitting member died",
+    "type": "byelection",
+    "seat": "Kalpetta"
+   }
+  },
+  {
+   "id": "pol-byelection-1955-9",
+   "kind": "byelection",
+   "year": 1955,
+   "p": 1.0,
+   "text": "By-election in Kollam North: the sitting member died",
+   "shock": {
+    "id": "pol-byelection-1955-9",
+    "years": [
+     1955
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "By-election in Kollam North: the sitting member died",
+    "type": "byelection",
+    "seat": "Kollam North"
+   }
+  },
+  {
+   "id": "pol-byelection-1956-10",
+   "kind": "byelection",
+   "year": 1956,
+   "p": 1.0,
+   "text": "By-election in Changanassery: the sitting member died",
+   "shock": {
+    "id": "pol-byelection-1956-10",
+    "years": [
+     1956
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "By-election in Changanassery: the sitting member died",
+    "type": "byelection",
+    "seat": "Changanassery"
+   }
+  },
+  {
+   "id": "pol-government_fall-1957-11",
+   "kind": "government_fall",
+   "year": 1957,
+   "p": 0.025,
+   "text": "The kerala_state_congress government falls (approval 32%, majority 82/160)",
+   "shock": {
+    "id": "pol-government_fall-1957-11",
+    "years": [
+     1958
+    ],
+    "engine": "politics",
+    "kind": "alternate",
+    "approved": false,
+    "reason": "The kerala_state_congress government falls (approval 32%, majority 82/160)",
+    "type": "government_fall"
+   }
+  }
+ ],
+ "history": [
+  {
+   "kind": "election",
+   "year": 1946,
+   "system": "fptp",
+   "turnout": 0.7440969311036598,
+   "seats": {
+    "kerala_state_congress": 140,
+    "communist_party": 13,
+    "community_lists": 4,
+    "loyalist": 0,
+    "muslim_league": 3,
+    "independents": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.37006570675258205,
+    "communist_party": 0.17989950153513504,
+    "community_lists": 0.19182611118590034,
+    "loyalist": 0.1078192651430859,
+    "muslim_league": 0.08081792619421953,
+    "independents": 0.06957148918907731
+   },
+   "government": null
+  },
+  {
+   "kind": "election",
+   "year": 1951,
+   "system": "fptp",
+   "turnout": 0.7603231778313065,
+   "seats": {
+    "kerala_state_congress": 97,
+    "communist_party": 37,
+    "community_lists": 22,
+    "loyalist": 0,
+    "muslim_league": 4,
+    "independents": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.31003896846328005,
+    "communist_party": 0.20120254933432297,
+    "community_lists": 0.24146228323180435,
+    "loyalist": 0.11606429004665904,
+    "muslim_league": 0.06157937569342675,
+    "independents": 0.06965253323050673
+   },
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 97,
+    "house": 160,
+    "hung": false
+   }
+  },
+  {
+   "kind": "election",
+   "year": 1956,
+   "system": "fptp",
+   "turnout": 0.7675634126738418,
+   "seats": {
+    "kerala_state_congress": 88,
+    "communist_party": 52,
+    "community_lists": 0,
+    "loyalist": 0,
+    "muslim_league": 10,
+    "independents": 0,
+    "ttnc": 10,
+    "kannada_janata_vedike": 0
+   },
+   "shares": {
+    "kerala_state_congress": 0.34518648331606255,
+    "communist_party": 0.33314840414560926,
+    "community_lists": 0.0,
+    "loyalist": 0.12856828450934127,
+    "muslim_league": 0.050491244842687535,
+    "independents": 0.09727796586774155,
+    "ttnc": 0.037630039348115214,
+    "kannada_janata_vedike": 0.007697577970442613
+   },
+   "government": {
+    "parties": [
+     "kerala_state_congress"
+    ],
+    "type": "majority",
+    "seats": 88,
+    "house": 160,
+    "hung": false
+   }
+  },
+  {
+   "kind": "byelection",
+   "year": 1957,
+   "seat": "Changanassery",
+   "winner": "V. C. John Abraham",
+   "party": "kerala_state_congress",
+   "share": 0.4581152252277856,
+   "margin": 0.18169634572044885,
+   "p_win": 0.91,
+   "turnout": 0.7729770981552646
+  }
+ ],
+ "applied_shocks": [
+  "k-lang-1947",
+  "k-ration-1947",
+  "k-tenancy-1948",
+  "k-cpk-land-1948",
+  "k-cpk-wages-1948",
+  "k-cpk-left-1948",
+  "k-minwage-1948",
+  "l-cpk-parl-1949",
+  "gov-family.ration_issue_price_step.food.ration.issue_price.cut-1952-02",
+  "gov-family.wage_floor_step.labour.min_wage.cashew.raise-1952-03",
+  "gov-family.wage_floor_step.labour.min_wage.coir.raise-1952-04",
+  "gov-family.wage_floor_step.labour.min_wage.plantations.raise-1952-05",
+  "gov-labour.agricultural_minimum_wage_notification-1952-06",
+  "gov-land.stay_of_eviction_proceedings-1952-08",
+  "gov-labour.plantation_welfare_rules-1952-09",
+  "gov-language.official_languages_legislation_act-1952-09",
+  "gov-food.paddy_levy_graduated-1953-01",
+  "gov-land.kudikidappu_homestead_protection_1955-1953-04",
+  "gov-land.tenants_improvements_compensation_1958-1953-04",
+  "gov-land.fair_rent_revision_1954-1953-04",
+  "cpk-india-axis",
+  "agri-labour-unions",
+  "gov-family.wage_floor_step.labour.min_wage.coir.raise-1955-06",
+  "gov-labour.provident_fund_extension-1955-06",
+  "students-federation",
+  "gov-family.wage_floor_step.labour.min_wage.plantations.raise-1955-07",
+  "gov-family.wage_floor_step.labour.min_wage.cashew.raise-1955-07",
+  "gov-family.ration_issue_price_step.food.ration.issue_price.cut-1955-09",
+  "kerala-raksha-samithi",
+  "A-RG18:language",
+  "A-RG16:reseed",
+  "A-RG18:community",
+  "A-PO-W2:seed",
+  "A-PO-L1:seed",
+  "tmk-rename",
+  "kml-name",
+  "lists-dissolve",
+  "kannada-janata-vedike",
+  "gov-labour.plantation_da_indexation-1956-06",
+  "ksc-socialist-split",
+  "left-front-1956",
+  "gov-food.universal_ration_cards-1957-01",
+  "gov-labour.agricultural_workers_act_1974-1957-04"
+ ],
+ "seat_org": {
+  "ttnc": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "independents": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "last_election": 1956,
+ "term_years": 5,
+ "system": "fptp",
+ "mmp_rule": null,
+ "policies_in_force": [
+  {
+   "name": "minority_language_rights",
+   "target": {
+    "language": [
+     "other"
+    ]
+   },
+   "grievance": {
+    "language": -0.3
+   },
+   "approval": 0.06
+  },
+  {
+   "name": "food_rationing",
+   "target": null,
+   "grievance": {
+    "prices": -0.15
+   },
+   "approval": 0.02
+  },
+  {
+   "name": "food_rationing",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.03
+  },
+  {
+   "name": "land_tenure_fixity",
+   "target": {
+    "class": [
+     "tenant"
+    ]
+   },
+   "grievance": {
+    "land": -0.25
+   },
+   "approval": 0.06
+  },
+  {
+   "name": "land_tenure_fixity",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.08
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "worker"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "business"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.06
+  },
+  {
+   "name": "tax_cut",
+   "target": {
+    "class": [
+     "business",
+     "middle"
+    ]
+   },
+   "grievance": {
+    "prices": -0.05
+   },
+   "approval": 0.04
+  },
+  {
+   "name": "tax_cut",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": 0.02
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "worker"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "business"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.06
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "worker"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "business"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.06
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "worker"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "business"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.06
+  },
+  {
+   "name": "agricultural_minimum_wage",
+   "target": {
+    "class": [
+     "labourer"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "agricultural_minimum_wage",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.04
+  },
+  {
+   "name": "land_tenure_fixity",
+   "target": {
+    "class": [
+     "tenant"
+    ]
+   },
+   "grievance": {
+    "land": -0.25
+   },
+   "approval": 0.06
+  },
+  {
+   "name": "land_tenure_fixity",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.08
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "worker"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "business"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.06
+  },
+  {
+   "name": "minority_language_rights",
+   "target": {
+    "language": [
+     "other"
+    ]
+   },
+   "grievance": {
+    "language": -0.3
+   },
+   "approval": 0.06
+  },
+  {
+   "name": "food_rationing",
+   "target": null,
+   "grievance": {
+    "prices": -0.15
+   },
+   "approval": 0.02
+  },
+  {
+   "name": "food_rationing",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.03
+  },
+  {
+   "name": "land_tenure_fixity",
+   "target": {
+    "class": [
+     "tenant"
+    ]
+   },
+   "grievance": {
+    "land": -0.25
+   },
+   "approval": 0.06
+  },
+  {
+   "name": "land_tenure_fixity",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.08
+  },
+  {
+   "name": "land_tenure_fixity",
+   "target": {
+    "class": [
+     "tenant"
+    ]
+   },
+   "grievance": {
+    "land": -0.25
+   },
+   "approval": 0.06
+  },
+  {
+   "name": "land_tenure_fixity",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.08
+  },
+  {
+   "name": "land_tenure_fixity",
+   "target": {
+    "class": [
+     "tenant"
+    ]
+   },
+   "grievance": {
+    "land": -0.25
+   },
+   "approval": 0.06
+  },
+  {
+   "name": "land_tenure_fixity",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.08
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "worker"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "business"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.06
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "worker"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "business"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.06
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "worker"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "business"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.06
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "worker"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "business"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.06
+  },
+  {
+   "name": "tax_cut",
+   "target": {
+    "class": [
+     "business",
+     "middle"
+    ]
+   },
+   "grievance": {
+    "prices": -0.05
+   },
+   "approval": 0.04
+  },
+  {
+   "name": "tax_cut",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": 0.02
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "worker"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "industrial_relations_act",
+   "target": {
+    "class": [
+     "business"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.06
+  },
+  {
+   "name": "food_rationing",
+   "target": null,
+   "grievance": {
+    "prices": -0.15
+   },
+   "approval": 0.02
+  },
+  {
+   "name": "food_rationing",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.03
+  },
+  {
+   "name": "agricultural_minimum_wage",
+   "target": {
+    "class": [
+     "labourer"
+    ]
+   },
+   "grievance": {
+    "wages": -0.2
+   },
+   "approval": 0.05
+  },
+  {
+   "name": "agricultural_minimum_wage",
+   "target": {
+    "class": [
+     "owner"
+    ]
+   },
+   "grievance": {},
+   "approval": -0.04
+  }
+ ],
+ "leaders": {
+  "communist_party": {
+   "head": {
+    "name": "A. K. Gopalan",
+    "pid": "P00018",
+    "born": 1904,
+    "charisma": 0.8,
+    "role": "mass leader"
+   },
+   "rivals": [
+    {
+     "name": "E. M. S. Namboodiripad",
+     "pid": "P00079",
+     "born": 1909,
+     "charisma": 0.7376,
+     "role": "rival"
+    }
+   ],
+   "secretary": {
+    "name": "P. Krishna Pillai",
+    "pid": "P00321",
+    "born": 1906
+   },
+   "since": "1952",
+   "log": []
+  },
+  "kerala_state_congress": {
+   "head": {
+    "name": "Pattom A. Thanu Pillai",
+    "pid": "P00001",
+    "born": 1885,
+    "charisma": 0.5,
+    "role": "party leader and Chief Minister"
+   },
+   "rivals": [],
+   "secretary": null,
+   "since": "1952",
+   "log": []
+  },
+  "community_lists": {
+   "head": {
+    "name": "E. S. Raghavan Channar",
+    "pid": "P00413",
+    "born": 1918,
+    "charisma": 0.35,
+    "role": "named by the registry"
+   },
+   "rivals": [],
+   "secretary": null,
+   "since": "1956",
+   "log": [
+    {
+     "party": "community_lists",
+     "year": 1956,
+     "why": "named by the registry (appointment rule)",
+     "old": "(unnamed)",
+     "new": "E. S. Raghavan Channar",
+     "charisma": [
+      0.35,
+      0.35
+     ]
+    }
+   ]
+  },
+  "loyalist": {
+   "head": {
+    "name": "",
+    "pid": null,
+    "born": null,
+    "charisma": 0.3,
+    "role": "weak prior"
+   },
+   "rivals": [],
+   "secretary": null,
+   "since": "1952",
+   "log": []
+  },
+  "muslim_league": {
+   "head": {
+    "name": "P. Ali Haji",
+    "pid": "P00492",
+    "born": 1913,
+    "charisma": 0.4,
+    "role": "named by the registry"
+   },
+   "rivals": [],
+   "secretary": null,
+   "since": "1956",
+   "log": [
+    {
+     "party": "muslim_league",
+     "year": 1956,
+     "why": "named by the registry (appointment rule)",
+     "old": "(unnamed)",
+     "new": "P. Ali Haji",
+     "charisma": [
+      0.4,
+      0.4
+     ]
+    }
+   ]
+  },
+  "kerala_socialist_party": {
+   "head": {
+    "name": "N. Venkatesha Pai",
+    "pid": "P00107",
+    "born": 1904,
+    "charisma": 0.35,
+    "role": "named by the registry"
+   },
+   "rivals": [],
+   "secretary": null,
+   "since": "1956",
+   "log": [
+    {
+     "party": "kerala_socialist_party",
+     "year": 1956,
+     "why": "named at the 1956 approval by the registry appointment rule (A-NE-C1, seed 1956; user 2026-11-13, decision 5)",
+     "old": "(unnamed)",
+     "new": "N. Venkatesha Pai"
+    }
+   ]
+  }
+ },
+ "boom": {
+  "retained": [
+   7.879104170814809,
+   6.669680929367388,
+   14.65476008671952,
+   12.106512731640597,
+   9.617813831594606,
+   7.191951186324005,
+   4.825643791297751,
+   2.5191110750884547,
+   1.7515401506282844,
+   1.0926200176734668,
+   0.45217236278554834,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.1199238061074199,
+   0.2569844934089083
+  ],
+  "wage": [
+   437.09,
+   453.545,
+   452.439,
+   451.338,
+   450.231,
+   449.152,
+   448.082,
+   446.939,
+   445.912,
+   445.244,
+   444.963,
+   444.504,
+   444.021,
+   463.92,
+   450.53,
+   449.734,
+   453.833,
+   454.948,
+   455.311,
+   454.208,
+   453.697,
+   456.03,
+   454.901,
+   455.751
+  ],
+  "ration": [
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32,
+   20.32
+  ],
+  "wage_fill": 397.739,
+  "gap": 0.0,
+  "bust": {
+   "wage": [
+    996.912,
+    997.338,
+    996.782,
+    996.182,
+    1078.129,
+    1046.255,
+    1050.639,
+    1056.713,
+    1058.816,
+    1059.751,
+    1057.631,
+    1056.8,
+    1062.901,
+    1060.862,
+    1063.031
+   ],
+   "distress": 0.0
+  }
+ },
+ "covert": {
+  "us": {
+   "budget": 5.500342098050751,
+   "hist": [
+    0.39581014990125535,
+    0.4041453379091549,
+    0.41181371087642255,
+    0.4188686140063087,
+    0.425359124885804,
+    0.4313303948949397,
+    0.43682396330334455,
+    0.441878046239077,
+    0.44652780253995084,
+    0.4508055783367548,
+    0.4547411320698144,
+    0.45836184150422926
+   ],
+   "retreat": 0,
+   "split_hist": [
+    {
+     "party": 0.13853355246543936,
+     "union": 0.09895253747531384,
+     "press": 0.09895253747531384,
+     "bodies": 0.0593715224851883
+    },
+    {
+     "party": 0.14145086826820422,
+     "union": 0.10103633447728873,
+     "press": 0.10103633447728873,
+     "bodies": 0.06062180068637323
+    },
+    {
+     "party": 0.14413479880674787,
+     "union": 0.10295342771910564,
+     "press": 0.10295342771910564,
+     "bodies": 0.06177205663146338
+    },
+    {
+     "party": 0.14660401490220804,
+     "union": 0.10471715350157718,
+     "press": 0.10471715350157718,
+     "bodies": 0.0628302921009463
+    },
+    {
+     "party": 0.1488756937100314,
+     "union": 0.106339781221451,
+     "press": 0.106339781221451,
+     "bodies": 0.0638038687328706
+    },
+    {
+     "party": 0.1509656382132289,
+     "union": 0.10783259872373492,
+     "press": 0.10783259872373492,
+     "bodies": 0.06469955923424095
+    },
+    {
+     "party": 0.1528883871561706,
+     "union": 0.10920599082583614,
+     "press": 0.10920599082583614,
+     "bodies": 0.06552359449550169
+    },
+    {
+     "party": 0.15465731618367695,
+     "union": 0.11046951155976925,
+     "press": 0.11046951155976925,
+     "bodies": 0.06628170693586155
+    },
+    {
+     "party": 0.1562847308889828,
+     "union": 0.11163195063498771,
+     "press": 0.11163195063498771,
+     "bodies": 0.06697917038099262
+    },
+    {
+     "party": 0.15778195241786416,
+     "union": 0.1127013945841887,
+     "press": 0.1127013945841887,
+     "bodies": 0.06762083675051321
+    },
+    {
+     "party": 0.15915939622443503,
+     "union": 0.1136852830174536,
+     "press": 0.1136852830174536,
+     "bodies": 0.06821116981047216
+    },
+    {
+     "party": 0.16042664452648023,
+     "union": 0.11459046037605732,
+     "press": 0.11459046037605732,
+     "bodies": 0.06875427622563439
+    }
+   ]
+  },
+  "ussr": {
+   "budget": 7.898351553946584,
+   "hist": [
+    0.8652422764290741,
+    0.8406294319150366,
+    0.8174393025757278,
+    0.7955743490256048,
+    0.7749210807270207,
+    0.7551610269674119,
+    0.7365476429994707,
+    0.7189791751709262,
+    0.7024209277937156,
+    0.6868109704788142,
+    0.672087063532548,
+    0.6581959628288819
+   ],
+   "retreat": 5,
+   "split_hist": [
+    {
+     "press": 0.3893590243930834,
+     "fronts": 0.2595726829287222,
+     "party": 0.21631056910726854
+    },
+    {
+     "press": 0.37828324436176647,
+     "fronts": 0.25218882957451094,
+     "party": 0.21015735797875915
+    },
+    {
+     "press": 0.36784768615907754,
+     "fronts": 0.24523179077271834,
+     "party": 0.20435982564393196
+    },
+    {
+     "press": 0.3580084570615221,
+     "fronts": 0.23867230470768142,
+     "party": 0.1988935872564012
+    },
+    {
+     "press": 0.34871448632715935,
+     "fronts": 0.2324763242181062,
+     "party": 0.19373027018175518
+    },
+    {
+     "press": 0.3398224621353354,
+     "fronts": 0.22654830809022358,
+     "party": 0.18879025674185299
+    },
+    {
+     "press": 0.3314464393497618,
+     "fronts": 0.2209642928998412,
+     "party": 0.18413691074986768
+    },
+    {
+     "press": 0.3235406288269168,
+     "fronts": 0.21569375255127787,
+     "party": 0.17974479379273156
+    },
+    {
+     "press": 0.316089417507172,
+     "fronts": 0.21072627833811466,
+     "party": 0.1756052319484289
+    },
+    {
+     "press": 0.3090649367154664,
+     "fronts": 0.20604329114364425,
+     "party": 0.17170274261970356
+    },
+    {
+     "press": 0.3024391785896466,
+     "fronts": 0.20162611905976438,
+     "party": 0.168021765883137
+    },
+    {
+     "press": 0.2961881832729969,
+     "fronts": 0.19745878884866458,
+     "party": 0.16454899070722048
+    }
+   ]
+  },
+  "alpha": {
+   "kerala_state_congress": 0.0012163218769063444,
+   "community_lists": 0.0013970610996596278,
+   "communist_party": 0.0036307187402041274
+  },
+  "scandal": {
+   "kerala_state_congress": -0.014147180277651843,
+   "community_lists": -0.014147180277651843,
+   "communist_party": -0.0835015514361857
+  },
+  "line": 0.24421677345640785,
+  "chance": 0.0,
+  "log": [
+   {
+    "label": "1952-01",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-01",
+    "actor": "ussr",
+    "lakh": 0.436,
+    "split": {
+     "press": 0.196,
+     "fronts": 0.131,
+     "party": 0.109
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-02",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-02",
+    "actor": "ussr",
+    "lakh": 0.532,
+    "split": {
+     "press": 0.24,
+     "fronts": 0.16,
+     "party": 0.133
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-03",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-03",
+    "actor": "ussr",
+    "lakh": 0.623,
+    "split": {
+     "press": 0.28,
+     "fronts": 0.187,
+     "party": 0.156
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-04",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-04",
+    "actor": "ussr",
+    "lakh": 0.707,
+    "split": {
+     "press": 0.318,
+     "fronts": 0.212,
+     "party": 0.177
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-05",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-05",
+    "actor": "ussr",
+    "lakh": 0.786,
+    "split": {
+     "press": 0.354,
+     "fronts": 0.236,
+     "party": 0.197
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-06",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-06",
+    "actor": "ussr",
+    "lakh": 0.861,
+    "split": {
+     "press": 0.387,
+     "fronts": 0.258,
+     "party": 0.215
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-07",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-07",
+    "actor": "ussr",
+    "lakh": 0.93,
+    "split": {
+     "press": 0.419,
+     "fronts": 0.279,
+     "party": 0.233
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-08",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-08",
+    "actor": "ussr",
+    "lakh": 0.995,
+    "split": {
+     "press": 0.448,
+     "fronts": 0.299,
+     "party": 0.249
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-09",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-09",
+    "actor": "ussr",
+    "lakh": 1.056,
+    "split": {
+     "press": 0.475,
+     "fronts": 0.317,
+     "party": 0.264
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-10",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-10",
+    "actor": "ussr",
+    "lakh": 1.114,
+    "split": {
+     "press": 0.501,
+     "fronts": 0.334,
+     "party": 0.278
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-11",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-11",
+    "actor": "ussr",
+    "lakh": 1.167,
+    "split": {
+     "press": 0.525,
+     "fronts": 0.35,
+     "party": 0.292
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-12",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1952-12",
+    "actor": "ussr",
+    "lakh": 1.217,
+    "split": {
+     "press": 0.548,
+     "fronts": 0.365,
+     "party": 0.304
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-01",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-01",
+    "actor": "ussr",
+    "lakh": 1.203,
+    "split": {
+     "press": 0.542,
+     "fronts": 0.361,
+     "party": 0.301
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-02",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-02",
+    "actor": "ussr",
+    "lakh": 1.191,
+    "split": {
+     "press": 0.536,
+     "fronts": 0.357,
+     "party": 0.298
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-03",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-03",
+    "actor": "ussr",
+    "lakh": 1.178,
+    "split": {
+     "press": 0.53,
+     "fronts": 0.353,
+     "party": 0.295
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-04",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-04",
+    "actor": "ussr",
+    "lakh": 1.166,
+    "split": {
+     "press": 0.525,
+     "fronts": 0.35,
+     "party": 0.292
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-05",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-05",
+    "actor": "ussr",
+    "lakh": 1.155,
+    "split": {
+     "press": 0.52,
+     "fronts": 0.347,
+     "party": 0.289
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-06",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-06",
+    "actor": "ussr",
+    "lakh": 1.144,
+    "split": {
+     "press": 0.515,
+     "fronts": 0.343,
+     "party": 0.286
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-07",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-07",
+    "actor": "ussr",
+    "lakh": 1.134,
+    "split": {
+     "press": 0.51,
+     "fronts": 0.34,
+     "party": 0.284
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-08",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-08",
+    "actor": "ussr",
+    "lakh": 1.124,
+    "split": {
+     "press": 0.506,
+     "fronts": 0.337,
+     "party": 0.281
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-09",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-09",
+    "actor": "ussr",
+    "lakh": 1.115,
+    "split": {
+     "press": 0.502,
+     "fronts": 0.335,
+     "party": 0.279
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-10",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-10",
+    "actor": "ussr",
+    "lakh": 1.107,
+    "split": {
+     "press": 0.498,
+     "fronts": 0.332,
+     "party": 0.277
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-11",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-11",
+    "actor": "ussr",
+    "lakh": 1.099,
+    "split": {
+     "press": 0.494,
+     "fronts": 0.33,
+     "party": 0.275
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-12",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1953-12",
+    "actor": "ussr",
+    "lakh": 1.091,
+    "split": {
+     "press": 0.491,
+     "fronts": 0.327,
+     "party": 0.273
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-01",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-01",
+    "actor": "ussr",
+    "lakh": 1.083,
+    "split": {
+     "press": 0.487,
+     "fronts": 0.325,
+     "party": 0.271
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-02",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-02",
+    "actor": "ussr",
+    "lakh": 1.076,
+    "split": {
+     "press": 0.484,
+     "fronts": 0.323,
+     "party": 0.269
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-03",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-03",
+    "actor": "ussr",
+    "lakh": 1.068,
+    "split": {
+     "press": 0.481,
+     "fronts": 0.321,
+     "party": 0.267
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-04",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-04",
+    "actor": "ussr",
+    "lakh": 1.062,
+    "split": {
+     "press": 0.478,
+     "fronts": 0.319,
+     "party": 0.265
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-05",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-05",
+    "actor": "ussr",
+    "lakh": 1.055,
+    "split": {
+     "press": 0.475,
+     "fronts": 0.317,
+     "party": 0.264
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-06",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-06",
+    "actor": "ussr",
+    "lakh": 1.049,
+    "split": {
+     "press": 0.472,
+     "fronts": 0.315,
+     "party": 0.262
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-07",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-07",
+    "actor": "ussr",
+    "lakh": 1.044,
+    "split": {
+     "press": 0.47,
+     "fronts": 0.313,
+     "party": 0.261
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-08",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-08",
+    "actor": "ussr",
+    "lakh": 1.038,
+    "split": {
+     "press": 0.467,
+     "fronts": 0.311,
+     "party": 0.26
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-09",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-09",
+    "actor": "ussr",
+    "lakh": 1.033,
+    "split": {
+     "press": 0.465,
+     "fronts": 0.31,
+     "party": 0.258
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-10",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-10",
+    "actor": "ussr",
+    "lakh": 1.028,
+    "split": {
+     "press": 0.463,
+     "fronts": 0.308,
+     "party": 0.257
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-11",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-11",
+    "actor": "ussr",
+    "lakh": 1.023,
+    "split": {
+     "press": 0.46,
+     "fronts": 0.307,
+     "party": 0.256
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-12",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1954-12",
+    "actor": "ussr",
+    "lakh": 1.018,
+    "split": {
+     "press": 0.458,
+     "fronts": 0.306,
+     "party": 0.255
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-01",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-01",
+    "actor": "ussr",
+    "lakh": 1.014,
+    "split": {
+     "press": 0.456,
+     "fronts": 0.304,
+     "party": 0.253
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-02",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-02",
+    "actor": "ussr",
+    "lakh": 1.009,
+    "split": {
+     "press": 0.454,
+     "fronts": 0.303,
+     "party": 0.252
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-03",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-03",
+    "actor": "ussr",
+    "lakh": 1.006,
+    "split": {
+     "press": 0.453,
+     "fronts": 0.302,
+     "party": 0.252
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-04",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-04",
+    "actor": "ussr",
+    "lakh": 1.003,
+    "split": {
+     "press": 0.451,
+     "fronts": 0.301,
+     "party": 0.251
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-05",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-05",
+    "actor": "ussr",
+    "lakh": 1.0,
+    "split": {
+     "press": 0.45,
+     "fronts": 0.3,
+     "party": 0.25
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-06",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-06",
+    "actor": "ussr",
+    "lakh": 0.997,
+    "split": {
+     "press": 0.448,
+     "fronts": 0.299,
+     "party": 0.249
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-07",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-07",
+    "actor": "ussr",
+    "lakh": 0.994,
+    "split": {
+     "press": 0.447,
+     "fronts": 0.298,
+     "party": 0.248
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-08",
+    "actor": "us",
+    "lakh": 0.5,
+    "split": {
+     "party": 0.175,
+     "union": 0.125,
+     "press": 0.125,
+     "bodies": 0.075
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-08",
+    "actor": "ussr",
+    "lakh": 0.991,
+    "split": {
+     "press": 0.446,
+     "fronts": 0.297,
+     "party": 0.248
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-09",
+    "actor": "us",
+    "lakh": 0.48,
+    "split": {
+     "party": 0.168,
+     "union": 0.12,
+     "press": 0.12,
+     "bodies": 0.072
+    },
+    "visible": false
+   },
+   {
+    "label": "1955-09",
+    "actor": "ussr",
+    "lakh": 0.989,
+    "split": {
+     "press": 0.445,
+     "fronts": 0.297,
+     "party": 0.247
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-10",
+    "actor": "us",
+    "lakh": 0.462,
+    "split": {
+     "party": 0.162,
+     "union": 0.115,
+     "press": 0.115,
+     "bodies": 0.069
+    },
+    "visible": false
+   },
+   {
+    "label": "1955-10",
+    "actor": "ussr",
+    "lakh": 0.987,
+    "split": {
+     "press": 0.444,
+     "fronts": 0.296,
+     "party": 0.247
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-11",
+    "actor": "us",
+    "lakh": 0.445,
+    "split": {
+     "party": 0.156,
+     "union": 0.111,
+     "press": 0.111,
+     "bodies": 0.067
+    },
+    "visible": false
+   },
+   {
+    "label": "1955-11",
+    "actor": "ussr",
+    "lakh": 0.985,
+    "split": {
+     "press": 0.443,
+     "fronts": 0.295,
+     "party": 0.246
+    },
+    "visible": true
+   },
+   {
+    "label": "1955-12",
+    "actor": "us",
+    "lakh": 0.429,
+    "split": {
+     "party": 0.15,
+     "union": 0.107,
+     "press": 0.107,
+     "bodies": 0.064
+    },
+    "visible": false
+   },
+   {
+    "label": "1955-12",
+    "actor": "ussr",
+    "lakh": 0.983,
+    "split": {
+     "press": 0.442,
+     "fronts": 0.295,
+     "party": 0.246
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-01",
+    "actor": "us",
+    "lakh": 0.415,
+    "split": {
+     "party": 0.145,
+     "union": 0.104,
+     "press": 0.104,
+     "bodies": 0.062
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-01",
+    "actor": "ussr",
+    "lakh": 0.983,
+    "split": {
+     "press": 0.442,
+     "fronts": 0.295,
+     "party": 0.246
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-02",
+    "actor": "us",
+    "lakh": 0.402,
+    "split": {
+     "party": 0.141,
+     "union": 0.1,
+     "press": 0.1,
+     "bodies": 0.06
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-02",
+    "actor": "ussr",
+    "lakh": 0.983,
+    "split": {
+     "press": 0.442,
+     "fronts": 0.295,
+     "party": 0.246
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-03",
+    "actor": "us",
+    "lakh": 0.389,
+    "split": {
+     "party": 0.136,
+     "union": 0.097,
+     "press": 0.097,
+     "bodies": 0.058
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-03",
+    "actor": "ussr",
+    "lakh": 0.982,
+    "split": {
+     "press": 0.442,
+     "fronts": 0.295,
+     "party": 0.246
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-04",
+    "actor": "us",
+    "lakh": 0.378,
+    "split": {
+     "party": 0.132,
+     "union": 0.095,
+     "press": 0.095,
+     "bodies": 0.057
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-04",
+    "actor": "ussr",
+    "lakh": 0.982,
+    "split": {
+     "press": 0.442,
+     "fronts": 0.295,
+     "party": 0.245
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-05",
+    "actor": "us",
+    "lakh": 0.368,
+    "split": {
+     "party": 0.129,
+     "union": 0.092,
+     "press": 0.092,
+     "bodies": 0.055
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-05",
+    "actor": "ussr",
+    "lakh": 0.981,
+    "split": {
+     "press": 0.442,
+     "fronts": 0.294,
+     "party": 0.245
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-06",
+    "actor": "us",
+    "lakh": 0.359,
+    "split": {
+     "party": 0.126,
+     "union": 0.09,
+     "press": 0.09,
+     "bodies": 0.054
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-06",
+    "actor": "ussr",
+    "lakh": 0.981,
+    "split": {
+     "press": 0.441,
+     "fronts": 0.294,
+     "party": 0.245
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-07",
+    "actor": "us",
+    "lakh": 0.35,
+    "split": {
+     "party": 0.122,
+     "union": 0.087,
+     "press": 0.087,
+     "bodies": 0.052
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-07",
+    "actor": "ussr",
+    "lakh": 0.981,
+    "split": {
+     "press": 0.441,
+     "fronts": 0.294,
+     "party": 0.245
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-08",
+    "actor": "us",
+    "lakh": 0.342,
+    "split": {
+     "party": 0.12,
+     "union": 0.085,
+     "press": 0.085,
+     "bodies": 0.051
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-08",
+    "actor": "ussr",
+    "lakh": 0.98,
+    "split": {
+     "press": 0.441,
+     "fronts": 0.294,
+     "party": 0.245
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-09",
+    "actor": "us",
+    "lakh": 0.355,
+    "split": {
+     "party": 0.124,
+     "union": 0.089,
+     "press": 0.089,
+     "bodies": 0.053
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-09",
+    "actor": "ussr",
+    "lakh": 0.979,
+    "split": {
+     "press": 0.441,
+     "fronts": 0.294,
+     "party": 0.245
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-10",
+    "actor": "us",
+    "lakh": 0.366,
+    "split": {
+     "party": 0.128,
+     "union": 0.092,
+     "press": 0.092,
+     "bodies": 0.055
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-10",
+    "actor": "ussr",
+    "lakh": 0.948,
+    "split": {
+     "press": 0.427,
+     "fronts": 0.284,
+     "party": 0.237
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-11",
+    "actor": "us",
+    "lakh": 0.377,
+    "split": {
+     "party": 0.132,
+     "union": 0.094,
+     "press": 0.094,
+     "bodies": 0.057
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-11",
+    "actor": "ussr",
+    "lakh": 0.919,
+    "split": {
+     "press": 0.414,
+     "fronts": 0.276,
+     "party": 0.23
+    },
+    "visible": true
+   },
+   {
+    "label": "1956-12",
+    "actor": "us",
+    "lakh": 0.387,
+    "split": {
+     "party": 0.135,
+     "union": 0.097,
+     "press": 0.097,
+     "bodies": 0.058
+    },
+    "visible": false
+   },
+   {
+    "label": "1956-12",
+    "actor": "ussr",
+    "lakh": 0.891,
+    "split": {
+     "press": 0.401,
+     "fronts": 0.267,
+     "party": 0.223
+    },
+    "visible": true
+   },
+   {
+    "label": "1957-01",
+    "actor": "us",
+    "lakh": 0.396,
+    "split": {
+     "party": 0.139,
+     "union": 0.099,
+     "press": 0.099,
+     "bodies": 0.059
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-01",
+    "actor": "ussr",
+    "lakh": 0.865,
+    "split": {
+     "press": 0.389,
+     "fronts": 0.26,
+     "party": 0.216
+    },
+    "visible": true
+   },
+   {
+    "label": "1957-02",
+    "actor": "us",
+    "lakh": 0.404,
+    "split": {
+     "party": 0.141,
+     "union": 0.101,
+     "press": 0.101,
+     "bodies": 0.061
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-02",
+    "actor": "ussr",
+    "lakh": 0.841,
+    "split": {
+     "press": 0.378,
+     "fronts": 0.252,
+     "party": 0.21
+    },
+    "visible": true
+   },
+   {
+    "label": "1957-03",
+    "actor": "us",
+    "lakh": 0.412,
+    "split": {
+     "party": 0.144,
+     "union": 0.103,
+     "press": 0.103,
+     "bodies": 0.062
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-03",
+    "actor": "ussr",
+    "lakh": 0.817,
+    "split": {
+     "press": 0.368,
+     "fronts": 0.245,
+     "party": 0.204
+    },
+    "visible": true
+   },
+   {
+    "label": "1957-04",
+    "actor": "us",
+    "lakh": 0.419,
+    "split": {
+     "party": 0.147,
+     "union": 0.105,
+     "press": 0.105,
+     "bodies": 0.063
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-04",
+    "actor": "ussr",
+    "lakh": 0.796,
+    "split": {
+     "press": 0.358,
+     "fronts": 0.239,
+     "party": 0.199
+    },
+    "visible": true
+   },
+   {
+    "label": "1957-05",
+    "actor": "us",
+    "lakh": 0.425,
+    "split": {
+     "party": 0.149,
+     "union": 0.106,
+     "press": 0.106,
+     "bodies": 0.064
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-05",
+    "actor": "ussr",
+    "lakh": 0.775,
+    "split": {
+     "press": 0.349,
+     "fronts": 0.232,
+     "party": 0.194
+    },
+    "visible": true
+   },
+   {
+    "label": "1957-06",
+    "actor": "us",
+    "lakh": 0.431,
+    "split": {
+     "party": 0.151,
+     "union": 0.108,
+     "press": 0.108,
+     "bodies": 0.065
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-06",
+    "actor": "ussr",
+    "lakh": 0.755,
+    "split": {
+     "press": 0.34,
+     "fronts": 0.227,
+     "party": 0.189
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-07",
+    "actor": "us",
+    "lakh": 0.437,
+    "split": {
+     "party": 0.153,
+     "union": 0.109,
+     "press": 0.109,
+     "bodies": 0.066
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-07",
+    "actor": "ussr",
+    "lakh": 0.737,
+    "split": {
+     "press": 0.331,
+     "fronts": 0.221,
+     "party": 0.184
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-08",
+    "actor": "us",
+    "lakh": 0.442,
+    "split": {
+     "party": 0.155,
+     "union": 0.11,
+     "press": 0.11,
+     "bodies": 0.066
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-08",
+    "actor": "ussr",
+    "lakh": 0.719,
+    "split": {
+     "press": 0.324,
+     "fronts": 0.216,
+     "party": 0.18
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-09",
+    "actor": "us",
+    "lakh": 0.447,
+    "split": {
+     "party": 0.156,
+     "union": 0.112,
+     "press": 0.112,
+     "bodies": 0.067
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-09",
+    "actor": "ussr",
+    "lakh": 0.702,
+    "split": {
+     "press": 0.316,
+     "fronts": 0.211,
+     "party": 0.176
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-10",
+    "actor": "us",
+    "lakh": 0.451,
+    "split": {
+     "party": 0.158,
+     "union": 0.113,
+     "press": 0.113,
+     "bodies": 0.068
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-10",
+    "actor": "ussr",
+    "lakh": 0.687,
+    "split": {
+     "press": 0.309,
+     "fronts": 0.206,
+     "party": 0.172
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-11",
+    "actor": "us",
+    "lakh": 0.455,
+    "split": {
+     "party": 0.159,
+     "union": 0.114,
+     "press": 0.114,
+     "bodies": 0.068
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-11",
+    "actor": "ussr",
+    "lakh": 0.672,
+    "split": {
+     "press": 0.302,
+     "fronts": 0.202,
+     "party": 0.168
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-12",
+    "actor": "us",
+    "lakh": 0.458,
+    "split": {
+     "party": 0.16,
+     "union": 0.115,
+     "press": 0.115,
+     "bodies": 0.069
+    },
+    "visible": false
+   },
+   {
+    "label": "1957-12",
+    "actor": "ussr",
+    "lakh": 0.658,
+    "split": {
+     "press": 0.296,
+     "fronts": 0.197,
+     "party": 0.165
+    },
+    "visible": false
+   }
+  ],
+  "exposures": [
+   {
+    "label": "1955-08",
+    "actor": "us",
+    "sponsor": "usa",
+    "funded": [
+     "kerala_state_congress",
+     "community_lists"
+    ],
+    "annual_lakh": 6.0
+   },
+   {
+    "label": "1956-09",
+    "actor": "ussr",
+    "sponsor": "ussr",
+    "funded": [
+     "communist_party"
+    ],
+    "annual_lakh": 11.79
+   },
+   {
+    "label": "1957-05",
+    "actor": "ussr",
+    "sponsor": "ussr",
+    "funded": [
+     "communist_party"
+    ],
+    "annual_lakh": 10.77,
+    "p": 0.0369
+   }
+  ],
+  "last_exposure": "1957-05",
+  "press_tone": -0.0018103558002714349,
+  "labour": {
+   "density_mult": 0.997539152099194,
+   "militancy_mult": 1.0073280658813077
+  }
+ },
+ "highrange": {
+  "settled": {
+   "Devikulam": 2475.471698113207,
+   "Peerumade": 3713.2075471698104
+  },
+  "adults": {
+   "Devikulam": 6807.547169811328,
+   "Peerumade": 10211.32075471698
+  },
+  "exposed": "1955-02",
+  "liberation": {
+   "label": "1954-08",
+   "outcome": "dispersal",
+   "deaths": 0,
+   "weights": {
+    "dispersal": 0.6093,
+    "lathi_charge": 0.3005,
+    "firing": 0.0902
+   }
+  },
+  "removed_from": 17018.867924528302
+ },
+ "wing_bump": {
+  "community_lists": 1956.1666666666665,
+  "muslim_league": 1956.0833333333333,
+  "kerala_state_congress": 1956.1666666666665
+ },
+ "lists_dissolved": {
+  "party": "community_lists",
+  "into": "independents",
+  "to_parties": 0.5,
+  "drift": 0.15,
+  "year": 1956
+ }
+}

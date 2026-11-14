@@ -50,3 +50,4 @@ proposals:
   - {id: birth-rate-fix, item: G1, value: "the World's birth rate brought back to its calibration before the run", build: T-0125}
 decisions:
   - {date: "2026-11-14", by: user, text: "Approve as recommended (timeline/1957/_year.md part 1)"}
+  - {date: "2026-11-14", by: user, text: "Accept as recommended: the run's stops M1 (a) fall not applied, M2 (a) second covert exposure canon, M3 (a) carry on after the August defeats, M4 (a) negotiations as drawn (run world-1957-01_1957-12-steer-s1957; no rerun)"}

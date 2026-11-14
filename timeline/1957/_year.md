@@ -219,6 +219,7 @@ event for the CPK); Trincomalee and Katunayake handed to Ceylon (Oct–Nov); Cey
 **Answer by letter, or "approve as recommended".**
 
 ## 1957 run: the year's stops (for the user)
+*Approval: accepted as recommended by the user, 2026-11-14 ("Accept as recommended"): M1 (a), M2 (a), M3 (a), M4 (a); no rerun.*
 *Written by Claude, 2026-11-14. Run `world-1957-01_1957-12-steer-s1957` (seed 1957, steer approved, builds T-0125 merged; the
 autonomous test run is archived as `_archive_world-1957-steer-s1957-r2`). `world check`: 0 errors. The run went through all twelve
 months: these draws are recorded as proposals and do not halt it, so they come to you here (R1). Nothing below is canon until you answer.*
