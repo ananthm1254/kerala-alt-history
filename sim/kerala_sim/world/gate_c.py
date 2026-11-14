@@ -395,5 +395,10 @@ if __name__ == "__main__":
             i = a.index("--steer")
             steer_arg = a[i + 1]
             a = a[:i] + a[i + 2:]
-        s = ensemble(a[1], int(a[2]) if len(a) > 2 else 30, int(a[3]) if len(a) > 3 else 10, steer_path=steer_arg)
+        end_arg = "1956-12"
+        if "--end" in a:                                   # 2026-11-14: the end was fixed at 1956-12, so a 1957 preview failed (start after end)
+            i = a.index("--end")
+            end_arg = a[i + 1]
+            a = a[:i] + a[i + 2:]
+        s = ensemble(a[1], int(a[2]) if len(a) > 2 else 30, int(a[3]) if len(a) > 3 else 10, end=end_arg, steer_path=steer_arg)
         print(json.dumps({k: s[k] for k in ("seeds", "executive_per_year_overall", "bills_per_year_overall", "forks", "election_1956", "halts")}, indent=1, default=str))

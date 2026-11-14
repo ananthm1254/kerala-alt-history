@@ -39,7 +39,7 @@ it, and update this file and its constituent skills when you do. Earlier eras us
 |---|---|
 | Skeletons (year page, real-world file, schedule) | `python ../tools/month_plan.py --year YYYY`; months `python ../tools/month_plan.py YYYY-MM` |
 | Kickoff ensemble (bands) | `-m kerala_sim.world kickoff YYYY --mc 30` → `runs/kickoff-YYYY-sYYYY` |
-| Preview to the next election (choices, senate, election) | `-m kerala_sim.world.gate_c ensemble runs/_pYYYY_preview 30 15 --steer steer/YYYY.yaml` |
+| Preview (choices, senate, election) | `-m kerala_sim.world.gate_c ensemble runs/_pYYYY_preview 30 10 --steer steer/YYYY.yaml --end YYYY+1-12` (3rd number = processes; `--end` added 2026-11-14, the default 1956-12 broke later years; an election past 1960 needs a steering entry until the ten-year-test fix) |
 | Generated proposal section | `-m kerala_sim.world propose YYYY [--write]` |
 | The steering run | `-m kerala_sim.world run YYYY` → `runs/world-YYYY-01_YYYY-12-steer-sYYYY` |
 | Checks / diff / rollback | `-m kerala_sim.world check RUN`; `diff A B`; `rollback YYYY-MM --run RUN --with ID` |
