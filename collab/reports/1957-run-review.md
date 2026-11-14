@@ -58,3 +58,27 @@ Not done yet:
 
 ## Next, if the year is to become canon
 Kickoff ensemble and year research, the proposal (with the four draws above as decisions), rerun non-autonomously, pages.
+
+## Rerun r2 (T-0122, D16 phase 6C), 2026-11-14
+Run 1 is archived as `sim/runs/_archive_world-1957-steer-s1957-r1`.
+
+What changed in r2:
+- Plantations follow physical tonnes.
+- The High Range colony plots grow food: tapioca at a rate of 12,700 to 20,100 t a year through 1957, as 4,500 to 6,200 families farm.
+- Their pepper and cardamom, and the land sales' spice acres, bear from 1958-59.
+
+Effects:
+- Real growth is 1.07% (r1: 0.93%) and GDP Rs 601.7 crore. Plantation tonnes are unchanged in 1957 (the lead's factor is 1 in its
+  first year).
+- The same draws: government fall, covert exposure, two August defeats.
+- `world check`: 0 errors.
+
+Five-year check (2 seeds, on against off; physical lead on vs off):
+
+| | 1957 | 1958 | 1959 | 1960 |
+|---|---:|---:|---:|---:|
+| Real growth, on | 1.04% | 2.10% | 3.13% | 4.52% |
+| Real growth, off | 0.90% | 2.40% | 3.25% | 4.40% |
+| Reserves 1960, on / off | | | | Rs 7,031 / 7,288 lakh |
+
+Plantation value no longer runs ahead of the trees.
