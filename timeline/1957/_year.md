@@ -218,6 +218,63 @@ event for the CPK); Trincomalee and Katunayake handed to Ceylon (Oct–Nov); Cey
 
 **Answer by letter, or "approve as recommended".**
 
+## 1957 run: the year's stops (for the user)
+*Written by Claude, 2026-11-14. Run `world-1957-01_1957-12-steer-s1957` (seed 1957, steer approved, builds T-0125 merged; the
+autonomous test run is archived as `_archive_world-1957-steer-s1957-r2`). `world check`: 0 errors. The run went through all twelve
+months: these draws are recorded as proposals and do not halt it, so they come to you here (R1). Nothing below is canon until you answer.*
+
+**The year as run, in brief (not canon).** Growth 1.2%; birth rate 39.1 per 1,000 (42.5 in the test run, before the A-DM-B1 fix);
+population 20.97 m at December; RBK cover 7.3 months; approval 30%; 33 Acts; 10 small bank failures. In July the House passes
+the Industrial Policy Statement and the Kerala Industrial Development Corporation, and in October the Foreign Investment Act. Kayamkulam
+(contract July), the Aluva tyre works (September), the export mill, the Vizhinjam fishing harbour and the port study (October) all start.
+The Family Planning Board opens in August with 20 clinics. Development spending is Rs 274 lakh (168 in the test run). P. T. Madhavi (KSC,
+Neyyattinkara) becomes Speaker in January when V. Itty Kurian joins the ministry (A-LG-D4). In June a no-confidence motion is lost.
+
+### M1. A government fall drawn in April (p = 0.025)
+The politics engine draws a fall of Pattom's ministry (approval 32%, a majority of 82 of 160). There is no defeat, split or scandal
+behind it in April; it is the engine's background hazard.
+- (a) **Not applied:** the ministry stays (the run as it stands).
+- (b) Applied: the ministry falls in April. This needs a small build first (who is asked to form a government, or an early election),
+  then a rerun from April; every later month changes.
+- **Recommended: (a).** A fall with no event behind it would be an unexplained ◆; the August defeats (M3) are the real test of the majority.
+
+### M2. The Soviet funding of the CPK exposed a second time (May; p = 0.037)
+Exposed first in September 1956, the Soviet Union halved its spending for a year but kept paying the CPK's press and fronts (about
+Rs 10.8 lakh a year); the engine draws a second exposure in May.
+- (a) **Accept, as proof that the funding went on after the 1956 exposure**: for example papers seized in a police raid on a front
+  body, or a statement in the House. The CPK takes a second, smaller scandal.
+- (b) Accept, unstated how it came out.
+- (c) Reject: a rerun with this exposure removed.
+- **Recommended: (a):** a newspaper publishes the documents in May, and the Home Minister makes a statement when the House meets in
+  June (it does not sit in May).
+
+### M3. Two government defeats in August
+The ministry loses the Kerala District Boards (Amendment) Bill on 5 August (65–66; C. K. Ibrahim Saheb, KML, abstains) and the Kerala
+Police (Amendment) Bill on 7 August (65–67), on thin attendance. It already lost four bills in November 1956 and carried on.
+- (a) **Carry on**, as in 1956: the bills are withdrawn for redrafting; the whips tighten attendance.
+- (b) Seek a vote of confidence (needs a small build: the vote is drawn on the House as it stands; a loss brings M1's question back).
+- (c) Resign (needs the M1 (b) build).
+- **Recommended: (a).** Both defeats were on attendance, not a revolt (one abstention), and the June no-confidence motion failed.
+
+### M4. The negotiations drawn in 1957 (accept or redraw)
+| Approach | Drawn outcome | p |
+|---|---|---:|
+| C1 supplier credit for Kayamkulam | none agreed: the Fund (with the Development Loan) pays the whole Rs 300 lakh | 0.35 |
+| D1 the tyre works' foreign partner | none found: the Kandathil group and the Corporation go on alone | 0.30 |
+| F2 India's cotton and yarn clause | refused: PL-480, Egyptian or Pakistani cotton instead (dearer) | 0.65 |
+| F1 Japan and the export mill | technical help only, no machinery credit | 0.35 |
+| B3 the training institutes' partner | a Swiss partner | 0.25 |
+| B3 Colombo Plan fellowships | about 50 a year (half the ask) | 0.40 |
+| R3 Ceylon flood relief | the team and the gift accepted with thanks | 0.85 |
+- (a) **Accept all as drawn.**
+- (b) Redraw one or more (name them).
+- **Recommended: (a).** A hard first year is plausible while India's foreign-exchange crisis makes lenders cautious. One
+  consequence for the pages: without a foreign partner, the tyre works buys its process under a licence and hires foreign technicians
+  (no equity partner); the engine already runs it this way. The approaches can be renewed in 1958.
+
+**Answer by letter, or "accept as recommended".** On your answer: the decisions go to `state/decisions.md` and the steering file, any
+rerun is done, then phase 5 (the month pages).
+
 ## The year in brief
 <!-- At the close: one paragraph per domain that moved, with links to the months. -->
 
