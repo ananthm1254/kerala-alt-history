@@ -1,0 +1,24 @@
+# 1957 steering file. User 2026-11-14: "do the 1957 simulation (no additional inputs from me for this year, to see how it behaves)".
+# So: the status quo, no menus, pins or shocks of the user's, autonomous (no stops; every draw the engines make stands and is reported for review).
+# Carried by their own parameters (not restated): the First Plan works, the 1956 decisions (Plan review, export credit, RBK rule), the
+# movements, stories, fronts and parties live in the approved 1956 World. Engine behaviour new from 1957-01 (T-0119 run, merged 2026-11-13/14):
+# D16 phase 5 live (investment register), A-EC-P1/P2 India's prices, A-LG-D3/D4 vacancies and the Speaker, D17 W1-W7 and D18 part A in shadow.
+year: 1957
+status: draft
+seeds: {canon: 1957, ensemble: 30}
+start_from: world-1956-01_1956-12-steer-s1956/world_approved   # the approved 1956 batch
+reseed: true
+clear_halt: true
+redraw_menus: []
+engine_state: {}
+autonomy: {autonomous: true}   # user 2026-11-14: no inputs this year
+elections: {}
+directives: []
+shocks: []
+proposals:
+  - {id: no-inputs-1957, item: A, value: "status quo; the engines' draws stand (user 2026-11-14)"}
+  - {id: agent-forks-1957, item: D1, value: government_choice}
+  - {id: rbk-rule-1957, item: D2, value: "as built"}
+  - {id: hazard-news-third, item: G2, value: "keep hazard news at a third on the direct path"}
+  - {id: poverty-annual-mean, item: G5, value: "publish the 12-month mean as the poverty figure"}
+decisions: []
