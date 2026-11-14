@@ -1,17 +1,18 @@
-# 1957 steering file. User 2026-11-14: "do the 1957 simulation (no additional inputs from me for this year, to see how it behaves)".
-# So: the status quo, no menus, pins or shocks of the user's, autonomous (no stops; every draw the engines make stands and is reported for review).
+# 1957 steering file. Proposal part 1 approved by the user 2026-11-14 ("Approve as recommended"; timeline/1957/_year.md, state/decisions.md).
+# The year turns on the user's policy steers U1-U7 (2026-11-14). Items marked build act only once T-0125 is merged (collab/tasks/T-0125-1957-builds.md).
 # Carried by their own parameters (not restated): the First Plan works, the 1956 decisions (Plan review, export credit, RBK rule), the
 # movements, stories, fronts and parties live in the approved 1956 World. Engine behaviour new from 1957-01 (T-0119 run, merged 2026-11-13/14):
 # D16 phase 5 live (investment register), A-EC-P1/P2 India's prices, A-LG-D3/D4 vacancies and the Speaker, D17 W1-W7 and D18 part A in shadow.
+# The earlier autonomous run (world-1957-01_1957-12-steer-s1957 r2) is a test, not canon; it is archived before the steering run.
 year: 1957
-status: draft
+status: approved
 seeds: {canon: 1957, ensemble: 30}
 start_from: world-1956-01_1956-12-steer-s1956/world_approved   # the approved 1956 batch
 reseed: true
 clear_halt: true
 redraw_menus: []
 engine_state: {}
-autonomy: {autonomous: true}   # user 2026-11-14: no inputs this year
+autonomy: {autonomous: false}   # R1 (a): stops at a government fall, a defeat asking resignation, a split, a covert exposure, a Soviet offer
 elections: {}
 directives: []
 shocks: []
@@ -30,4 +31,22 @@ proposals:
   - {id: rbk-rule-1957, item: D2, value: "as built"}
   - {id: hazard-news-third, item: G2, value: "keep hazard news at a third on the direct path"}
   - {id: poverty-annual-mean, item: G5, value: "publish the 12-month mean as the poverty figure"}
-decisions: []
+  # The approved decisions (proposal part 1, user 2026-11-14). build: T-0125 = acts once the build is merged.
+  - {id: industrial-policy-1957, item: B1, value: "(a) Industrial Policy Statement; KIDC, Rs 300 lakh over five years, stakes up to 26%; Foreign Investment Act: foreign equity to 49%, repatriation, five-year tax holiday for new export factories, duty-free machinery", build: T-0125}
+  - {id: partners-1957, item: B2, value: "(a) the West, Japan, Colombo Plan donors; Soviet offers one by one, each a stop", build: T-0125}
+  - {id: training-1957, item: B3, value: "(a) industrial training institutes at Kalamassery and Quilon with a foreign partner; ~100 fellowships a year; apprentices in KIDC firms; ~Rs 15 lakh a year", build: T-0125}
+  - {id: kayamkulam-thermal, item: C1, value: "(b) one 30 MW coal unit, ~Rs 300 lakh, supplier credit for plant, first power 1961; the second unit for the Second Plan", build: T-0125}
+  - {id: aluva-tyres, item: D1, value: "(a) Kandathil group tyre works at Aluva with a foreign tyre maker; ~240,000 tyres a year, Rs 232 lakh, from 1960; group ~49%, partner 20-25%, KIDC 26%", build: T-0125}
+  - {id: kottayam-rubber-estate, item: D2, value: "(a) rubber-goods industrial estate at Kottayam, ~Rs 20 lakh", build: T-0125}
+  - {id: vizhinjam-1957, item: E1, value: "(b) fishing harbour with the Indo-Norwegian project, and a deep-water port feasibility study reporting by end-1958 (~Rs 5 lakh)", build: T-0125}
+  - {id: export-mill, item: F1, value: "(b) one export composite mill (~25,000 spindles, 500 looms) and a handloom export scheme", build: T-0125}
+  - {id: cotton-clause, item: F2, value: "(a) a cotton and yarn supply clause asked of India under the Treaty; PL-480, Egyptian or Pakistani cotton as fallback", build: T-0125}
+  - {id: epb-manufactures, item: F3, value: "(a) Export Promotion Board widened to manufactures, +Rs 10 lakh a year", build: T-0125}
+  - {id: family-planning-1957, item: P1, value: "(b) concerted: Kerala Family Planning Board 1957, ~140 clinics by 1961, sterilisation with incentive, camps from 1958, ~Rs 35 lakh a year", build: T-0125}
+  - {id: finance-1957, item: K, value: "(a) foreign credit for plant, a Kerala Development Loan, private equity; no RBK printing", build: T-0125}
+  - {id: stops-1957, item: R1, value: "(a) not autonomous"}
+  - {id: india-import-rules, item: R2, value: "(a) India's import rules enforced on goods bound for India", build: T-0125}
+  - {id: ceylon-flood-relief, item: R3, value: "(a) medical team and ~Rs 2 lakh, December 1957", build: T-0125}
+  - {id: birth-rate-fix, item: G1, value: "the World's birth rate brought back to its calibration before the run", build: T-0125}
+decisions:
+  - {date: "2026-11-14", by: user, text: "Approve as recommended (timeline/1957/_year.md part 1)"}

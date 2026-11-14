@@ -13,7 +13,7 @@ the close. The month files hold the detail; this page summarises and links them.
 
 ## Year proposal 1957, part 1 (for the user)
 *Written by Claude, 2026-11-14. The user's policy steers U1–U7 (2026-11-14) turned into decisions with costs. Nothing here is canon until approved.*
-*Approval: (pending)*
+*Approval: approved as recommended by the user, 2026-11-14 ("Approve as recommended"). Build T-0125.*
 
 **The shape of the year.** At home, Pattom's Congress ministry starts the year with 81 of 160 seats and 32% approval (Changanassery
 vacant, its by-election due in January). The Left Front (CPK and the Kerala Socialist Party) sits opposite. Growth is weak:
