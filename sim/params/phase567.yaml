@@ -43,10 +43,12 @@ phase5:
   housing: {persons_per_dwelling: 5.2, cost_rs: 1200.0, repair_share: 0.50, fallback_growth_per_year: 0.017}
   # A-IN-4b: the one calibration of the level of the two residual rows (small enterprise, housing): the factor that makes the first live year (1957, seed 1956) total the plan's
   # investment at that year's values (D16 4.1). Set by tools/calibrate_investment.py; fixed afterwards, never rescaled.
-  residual_scale: 1.4250
+  # A-IN-4c (2026-11-14, T-0125): recalibrated once, 1.425 -> 1.5987 (machinery 1.2642 -> 1.1299), because the first fit absorbed the too-high birth rate
+  # (A-DM-B1 fixed it: housing per new person fell with population growth). Same tool, same seed; fixed again afterwards.
+  residual_scale: 1.5987
   # A-IN-8 (4.4): from live the imports engine's machinery driver is the register's imported-machinery row times this scale (the content 0.2309 of the plan's I is recalibrated once:
   # the scale makes the first live year's machinery imports equal the content x the plan's I; set by tools/calibrate_investment.py, then fixed)
-  imports: {machinery_scale: 1.2642}
+  imports: {machinery_scale: 1.1299}
   # A-IN-6 (judgement): the treasury's capital outlay (the plan's capital heads) net of what the Development Fund and the state enterprises already post
   treasury_net_of_posted: true
   # ---- 4.2 finance (step 2)
