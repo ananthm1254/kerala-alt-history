@@ -58,7 +58,7 @@ class Catalog:
     cap_rel: np.ndarray          # (T,)
     imp_k: np.ndarray            # (T,) imported share of capital
     world_first: np.ndarray      # (T,) year, 0 = always
-    india_first: np.ndarray      # (T,)
+    india_first: np.ndarray      # (T,) India's first year; a known Kerala first year caps it (A-PD-10b: Kerala is in real India)
     replaces: list               # (T,) tech id or ""
     prereq: list                 # (T,) list of strings
     labour_saving: np.ndarray    # (T,) bool: lab_rel below its predecessor's
@@ -109,7 +109,29 @@ class Catalog:
         lag = a["world_lag_sovereign"] if mode == "sovereign" else a["world_lag_real"]
         w = np.where(self.world_first > 0, self.world_first + lag, 99999)
         i = np.where(self.india_first > 0, self.india_first, 99999)
-        return np.where((self.world_first == 0) & (self.india_first == 0), 0, np.minimum(w, i))
+        own = np.where((self.world_first == 0) & (self.india_first == 0), 0, np.minimum(w, i))
+        return np.array([max(own[a] for a in self.ancestors[t]) if self.ancestors[t] else own[t] for t in range(self.T)])   # not before its parent
+
+    @property
+    def ancestors(self) -> list:
+        """(T,) for each technique: itself and the techniques it builds on, base techniques excluded (a chain)."""
+        if not hasattr(self, "_anc"):
+            ix = {t: j for j, t in enumerate(self.tech_ids)}
+            anc = []
+            for j, t in enumerate(self.tech_ids):
+                chain, k = [], j
+                while k is not None and not self.tech_ids[k].endswith(".base"):
+                    chain.append(k)
+                    k = ix.get(self.replaces[k])
+                anc.append(chain)
+            object.__setattr__(self, "_anc", anc)
+        return self._anc
+
+
+def _india_first(r) -> int:
+    """A-PD-10b: the earlier of India's first year and Kerala's (Kerala's first use is also India's, in real history)."""
+    v = [int(r[k]) for k in ("india_first", "kerala_first") if pd.notna(r.get(k))]
+    return min(v) if v else 0
 
 
 def load(par: dict | None = None, extra: Path | None = None) -> Catalog:
@@ -172,7 +194,7 @@ def load(par: dict | None = None, extra: Path | None = None) -> Catalog:
             base_cap = pa["cap_rel"] if pa is not None else 1.0
             rows.append(dict(tech_id=r["tech_id"], good=good, name=r.get("name", r["tech_id"]),
                              world_first=int(r["world_first"]) if pd.notna(r.get("world_first")) else 0,
-                             india_first=int(r["india_first"]) if pd.notna(r.get("india_first")) else 0,
+                             india_first=_india_first(r),
                              replaces=prev, A=A, lab_rel=base_lab * lab, tier=tier, cap_rel=base_cap * cap,
                              prereq=[x for x in str(r.get("prereq") or "").split(";") if x and x != "nan"],
                              source=r.get("source", ""), decline=float(r["cost_decline"]) if pd.notna(r.get("cost_decline")) else 0.0,

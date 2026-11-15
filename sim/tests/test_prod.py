@@ -121,3 +121,23 @@ def test_taluks_add_back_to_divisions_and_clusters_land(base):
     dist = tm.taluks.set_index("taluk_id").district
     assert dist[f["coir_mats"].idxmax()] == "Alappuzha"
     assert dist[f["cashew_kernel"].idxmax()] == "Kollam"
+
+
+def test_diffusion_caps_a_technique_chain_and_children_wait_for_parents(base):
+    par, cat, st, _ = base
+    fy = cat.first_year("real", par)
+    hyv, tiller = cat.ti("paddy.hyv"), cat.ti("paddy.power_tiller")
+    assert fy[tiller] >= fy[hyv]                                   # a tiller on HYV land cannot come before HYV
+    s = st.copy()
+    year = int(fy[hyv]) + 2
+    s.year = year - 1
+    _, out = kernel.step(s, cat, par, {"year": year, "mode": "real", "wage_index": 3.0})
+    fam = [k for k in range(cat.T) if hyv in cat.ancestors[k]]
+    held = sum(out["tech_share"].get(cat.tech_ids[k], 0.0) for k in fam)
+    assert held <= kernel.diffusion_cap(cat, par, year, "real")[hyv] + 1e-9
+
+
+def test_kerala_first_year_caps_india_first_year():
+    par = catalog.load_params()
+    cat = catalog.load(par)
+    assert cat.first_year("real", par)[cat.ti("fish_frozen.freeze_plant")] == 1963

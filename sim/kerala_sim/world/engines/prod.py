@@ -44,6 +44,14 @@ def world_inputs(y: dict, base: dict, labour: dict | None, hurdle: dict | None, 
            "income_pc": real_idx / max(pop_idx, 1e-9),
            "inv_growth": real_idx * inv_sh / max(inv_sh0, 1e-9),
            "gov_growth": real_idx * gov / max(gov0, 1e-9)}
+    # A-PD-33 (C): labour productivity by sector = the economy's real output per worker x the sector's relative output
+    # per worker (its share of value added over its share of workers, against the base). Econ owns both; the nominal
+    # shares carry relative price moves too (no real value added by sector on econ.year yet).
+    lp = []
+    for s in SECTORS:
+        v, e, v0, e0 = (float(d.get(f"{k}_{s}", 0.0) or 0.0) for d, k in ((y, "va"), (y, "emp"), (base, "va"), (base, "emp")))
+        lp.append((v / e) / (v0 / e0) if min(v, e, v0, e0) > 0 else 1.0)
+    inp["lab_prod"] = np.array(lp) * real_idx / max(pop_idx, 1e-9)
     cpi, cpi0 = float(y.get("cpi", 1.0)), float(base.get("cpi", 1.0))
     inp["p_border"] = cpi / max(cpi0, 1e-9)
     if labour and isinstance(labour.get("sector_wage_index"), dict) and isinstance(base.get("_wage"), dict):
@@ -88,6 +96,7 @@ class Prod(BaseEngine):
         lab = _get(world, "labour.month", self.key) or {}
         hd = _get(world, "firms_agent.hurdle", self.key) or {}
         self.base = {k: y[k] for k in ("year", "workers_k", "investment_share", "rev_spend_gdp_pct", "cpi") if k in y}
+        self.base.update({k: v for k, v in y.items() if k.startswith(("va_", "emp_"))})
         self.base.update({"_real_index": 1.0, "_wage": lab.get("sector_wage_index") or {}, "_hurdle": hd.get("by_sector") or {}})
         self.real_index = 1.0
 

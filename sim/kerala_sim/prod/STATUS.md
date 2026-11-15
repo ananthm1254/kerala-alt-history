@@ -9,7 +9,7 @@ Build mode: autonomous at the user's request (2026-11-15), shadow-only; nothing 
 | P0 | D20, goods list (125), research dispatched (IO table, Kerala industry 1958-61, tech catalogue) | files committed | ✓ |
 | P1 | Kernel + 1958 calibration + World engine `prod` shadow 1959 + tests | 1958 sums equal approved econ.year; shadow run 1959 completes | ✓ |
 | P2 | Traditional industries | coir/cashew/handloom/beedi/tiles/fishing techniques with union friction | ✓ |
-| P3 | Tech catalogue + adoption + diffusion backtests | S-curves vs real diffusion | |
+| P3 | Tech catalogue + adoption + diffusion backtests | S-curves vs real diffusion | ✓ |
 | P4 | Services and transport | 13-sector coverage complete | |
 | P5 | Agriculture techniques | HYV, fertiliser, tractors; tonnes consistent with agriculture | |
 | P6 | Setups, clusters, linkages, projects, environment | named projects become works | |
@@ -20,3 +20,4 @@ Build mode: autonomous at the user's request (2026-11-15), shadow-only; nothing 
   dispatched (IO coefficients, Kerala industry base, technology catalogue).
 - 2026-11-15: P1 done (kernel, calibration exact to 1958, shadow 1959 World run completes, 9 tests). P2 done: division_good, co-op bins, mechanisation bans, entrant friction (A-PD-28..31). Full suite: no new failures against baseline (24 failed / 8 errors, all pre-existing data or platform issues).
 - 2026-11-15: taluk tie (user request): prod/taluks.py + channel prod.taluk (A-PD-32), test. Speed checked: kernel ~0.03 s/year at ~630 establishments by 1990, taluk table 0.07 s; no vectorising needed yet (re-check if E passes ~5,000).
+- 2026-11-15: P3 done. prod/backtest.py (econ real 1960-90 drives prod) + REPORT_backtest.md. Added A-PD-10b, 33, 34, 35 (productivity drift, land rent in choice, epidemic diffusion per chain). PC1 10/12; failures explained in the report (primary sectors lack yield growth vs econ's TFP; no world price per good). Next: P4 services check, P5 world prices per good + fish stock, P6 named works.

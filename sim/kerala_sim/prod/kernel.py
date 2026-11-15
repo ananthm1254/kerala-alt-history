@@ -53,13 +53,15 @@ def demand(st: ProdState, cat: Catalog, inp: dict) -> np.ndarray:
     return hh0 * cat_g * eng * norm + c["gov0"] * float(inp.get("gov_growth", 1.0)) + c["inv0"] * float(inp.get("inv_growth", 1.0))
 
 
-def unit_costs(st: ProdState, cat: Catalog, par: dict, W: float, A: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Per establishment: variable cost and labour (thousand workers) per unit of output."""
+def unit_costs(st: ProdState, cat: Catalog, par: dict, W: float, A: np.ndarray, lu: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Per establishment: variable cost and labour (thousand workers) per unit of output. `lu` = workers per unit by
+    sector after the productivity drift (A-PD-33); the calibrated lab_unit when None."""
     c, e = st.cal, st.est
     t, g = e["tech"], e["good"]
     s = cat.sector_of[g]
     tw = np.array(par["tier_wage"], float)
-    lab = c["lab_unit"][s] * c["lab_int"][g] * cat.lab_rel[t] / e["z"]
+    lu = c["lab_unit"] if lu is None else lu
+    lab = lu[s] * c["lab_int"][g] * cat.lab_rel[t] / e["z"]
     labc = lab * (cat.tier[t] @ tw) * c["omega"][s] * W
     mat = A[t] @ st.p
     return mat + labc, lab
@@ -73,6 +75,9 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     mode = inp.get("mode", "sovereign")
     A = cat.A * c["a_scale"][None, :]
     W = float(inp.get("wage_index", 1.0))
+    # A-PD-33: labour productivity drift by sector, common to every technique and to the frozen twin (so the technique
+    # index still measures techniques alone): the sector's output per worker against the base, from econ (lab_prod)
+    lu = c["lab_unit"] / np.maximum(_vec(inp.get("lab_prod"), S, 1.0), 1e-9)
     mk, iv, ad = par["market"], par["invest"], par["adopt"]
     # prices of tradables
     pb = _vec(inp.get("p_border"), cat.G, 1.0)
@@ -81,7 +86,7 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     cap = st.capacity()
     g_of = e["good"]
     Cg = np.bincount(g_of, weights=cap, minlength=cat.G)
-    vc, lab = unit_costs(st, cat, par, W, A)
+    vc, lab = unit_costs(st, cat, par, W, A, lu)
     pe = st.p[g_of]
     m = (pe - vc) / np.maximum(pe, 1e-12)
     m0 = c["m0"][g_of]
@@ -129,7 +134,11 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
         avail |= np.isin(np.arange(cat.T), c["base_t"])
     militancy = _vec(inp.get("militancy"), S, 0.0)
     power_ok = float(inp.get("power_ok", 1.0))
-    fc_t = full_cost_by_tech(st, cat, par, W, A, avail, power_ok, cat.cap_rel_at(year, mode, par))
+    fc_t = full_cost_by_tech(st, cat, par, W, A, avail, power_ok, cat.cap_rel_at(year, mode, par), lu)
+    # A-PD-35: epidemic diffusion (Griliches 1957, Mansfield 1961). A new technique's share of its good's capacity is
+    # capped by a logistic in the years since it first became available in Kerala; new and converted capacity beyond
+    # the cap stays with the incumbent technique. diffusion_speed (by sector, input) scales the slope: extension services.
+    headroom = Headroom(st, cat, par, year, mode, _vec(inp.get("diffusion_speed"), S, 1.0)) if not frozen else None
     exp_g = _vec(inp.get("export_growth"), cat.G, 1.0)
     pull_D = np.where(cat.tradable, np.maximum(D, 0.0) + np.maximum(c["q0"] - c["absorb0"], 0.0) * exp_g, D)
     pull = np.where(Cg > 0, c["cap0"] * pull_D / np.maximum(c["pull0"], 1e-12) / np.maximum(Cg, 1e-12) - 1.0, 0.0)   # market growth since 1958
@@ -172,11 +181,16 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
             if share <= 1e-6:
                 continue
             moved = e["cap"][i] * share
+            vol_n = e["n"][i] * e["z"][i]
+            moved = min(moved, headroom.room(best, t) / max(vol_n, 1e-12))
+            if moved <= 0:
+                continue
+            headroom.use(best, t, moved * vol_n)
             e["cap"][i] -= moved
             yld = cat.land_rel[t] / cat.land_rel[best]     # same land, higher yield (A-PD-26)
             vol = moved * e["n"][i] * e["z"][i]
-            lab_old = c["lab_unit"][s_e[i]] * c["lab_int"][g_of[i]] * cat.lab_rel[t] / e["z"][i]
-            lab_new = c["lab_unit"][s_e[i]] * c["lab_int"][g_of[i]] * cat.lab_rel[best]
+            lab_old = lu[s_e[i]] * c["lab_int"][g_of[i]] * cat.lab_rel[t] / e["z"][i]
+            lab_new = lu[s_e[i]] * c["lab_int"][g_of[i]] * cat.lab_rel[best]
             displaced[s_e[i]] += max(0.0, vol * c["util0"][g_of[i]] * (lab_old - lab_new * yld))
             adds.append((("conv", i, best), moved * e["n"][i] * e["z"][i] * yld))
             conv_log.append({"good": cat.goods[g_of[i]], "from": cat.tech_ids[t], "to": cat.tech_ids[best], "share": round(share, 4)})
@@ -188,6 +202,17 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
             i = key
             t_new = best_tech(cat, fc_t, avail, g_of[i]) if not frozen else e["tech"][i]
             t_new = e["tech"][i] if t_new is None else t_new
+            if not frozen and t_new != e["tech"][i] and headroom is not None:
+                t_old = int(e["tech"][i])
+                v_new = min(vol, headroom.room(t_new, t_old))     # A-PD-35: beyond the diffusion cap, the incumbent technique
+                if v_new < vol:
+                    j0 = i
+                    e["cap"][j0] += (vol - v_new) / max(e["n"][j0] * e["z"][j0], 1e-12)
+                    invest += (vol - v_new) * c["kap"][cat.sector_of[g_of[i]]] * cat.cap_rel[int(e["tech"][j0])]
+                    vol = v_new
+                headroom.use(t_new, t_old, vol)
+                if vol <= 0:
+                    continue
             if (not frozen and par.get("entrant_friction") and t_new != e["tech"][i] and cat.labour_saving[t_new]):
                 keep = float(np.clip(ad["union_weight"] * militancy[cat.sector_of[g_of[i]]], 0.0, 1.0))   # A-PD-31
                 if keep > 0:
@@ -223,18 +248,25 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     return st, out
 
 
-def full_cost_by_tech(st, cat, par, W, A, avail, power_ok, cap_rel=None) -> np.ndarray:
+def full_cost_by_tech(st, cat, par, W, A, avail, power_ok, cap_rel=None, lu=None) -> np.ndarray:
     """(T,) full unit cost of new capacity with technique t at current prices: inputs + labour + capital charge."""
     c = st.cal
     s = cat.sector_of[cat.good_of]
     tw = np.array(par["tier_wage"], float)
-    lab = c["lab_unit"][s] * c["lab_int"][cat.good_of] * cat.lab_rel
+    lu = c["lab_unit"] if lu is None else lu
+    lab = lu[s] * c["lab_int"][cat.good_of] * cat.lab_rel
     labc = lab * (cat.tier @ tw) * c["omega"][s] * W
     cap_rel = cat.cap_rel if cap_rel is None else cap_rel
     kchg = c["kap"][s] * cap_rel * (np.maximum(c["r0"][s], 0.02) + c["delta"][s]) / c["util0"][cat.good_of]
     pw = A[:, cat.goods.index("electricity")] if "electricity" in cat.goods else 0.0
     shortage = (1.0 - power_ok) * pw * 5.0              # A-PD-21 (C): an unreliable grid weighs on power-hungry techniques
-    fc = A @ st.p + labc + kchg + shortage
+    # A-PD-34 (C): land, trees and fish stocks are scarce, so a technique's choice also weighs their rent: for a good in
+    # land_goods, land_rent_share of the base technique's value added per unit, valued at the good's price, x land_rel
+    lg = par.get("land_goods") or {}
+    rent = np.array([float(par.get("land_rent_share", 0.0)) if cat.goods[g] in lg else 0.0 for g in cat.good_of])
+    va_b = 1.0 - A[c["base_t"]].sum(axis=1)
+    rentc = rent * va_b[cat.good_of] * st.p[cat.good_of] * cat.land_rel
+    fc = A @ st.p + labc + kchg + shortage + rentc
     return np.where(avail, fc, np.inf)
 
 
@@ -244,6 +276,45 @@ def banned_mask(cat: Catalog, banned: dict, year: int) -> np.ndarray:
         if tid in cat.tech_ids and int(rule.get("from", 0)) <= year <= int(rule.get("until", 99999)):
             m[cat.ti(tid)] = True
     return m
+
+
+def diffusion_cap(cat: Catalog, par: dict, year: int, mode: str, speed: np.ndarray | None = None) -> np.ndarray:
+    """(T,) the most of its good's capacity a technique may hold in `year` (A-PD-35). Base techniques and techniques
+    available from the start (first year 0) are not capped."""
+    d = par.get("diffusion") or {}
+    if not d:
+        return np.ones(cat.T)
+    fy = cat.first_year(mode, par)
+    k = float(d["k"]) * (np.ones(cat.T) if speed is None else speed[cat.sector_of[cat.good_of]])
+    t = year - fy
+    cap = 1.0 / (1.0 + np.exp(-k * (t - float(d["mid"]))))
+    return np.where((fy == 0) | (fy >= 99999), np.where(fy == 0, 1.0, 0.0), np.where(t >= 0, cap, 0.0))
+
+
+class Headroom:
+    """Capacity volume each technique chain may still take this year (A-PD-35): the cap of a technique covers it and
+    every technique built on it (HYV with tillers and combines on HYV land), so capacity cannot pass a cap by a child."""
+
+    def __init__(self, st: ProdState, cat: Catalog, par: dict, year: int, mode: str, speed=None):
+        e = st.est
+        vol = e["cap"] * e["n"] * e["z"]
+        capT = np.bincount(e["tech"], weights=vol, minlength=cat.T)
+        chain = np.zeros(cat.T)
+        for t in np.nonzero(capT)[0]:
+            for a in cat.ancestors[t]:
+                chain[a] += capT[t]
+        Cg = np.bincount(e["good"], weights=vol, minlength=cat.G)
+        self.hr = diffusion_cap(cat, par, year, mode, speed) * Cg[cat.good_of] - chain
+        self.anc = cat.ancestors
+
+    def room(self, t_to: int, t_from: int) -> float:
+        new = [a for a in self.anc[t_to] if a not in self.anc[t_from]]
+        return max(0.0, min((self.hr[a] for a in new), default=np.inf))
+
+    def use(self, t_to: int, t_from: int, v: float) -> None:
+        for a in self.anc[t_to]:
+            if a not in self.anc[t_from]:
+                self.hr[a] -= v
 
 
 def best_tech(cat: Catalog, fc_t: np.ndarray, avail: np.ndarray, g: int):

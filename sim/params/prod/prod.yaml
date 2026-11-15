@@ -185,6 +185,9 @@ land_goods: {paddy: 0.0, tapioca: 0.01, banana: 0.01, vegetables_fruit: 0.01, pu
   coconut: 0.01, rubber_sheet: 0.04, tea_leaf: 0.005, coffee: 0.01, pepper: 0.01, cardamom: 0.01, ginger_turmeric: 0.01,
   arecanut: 0.01, cocoa: 0.10, raw_cashew: 0.02, timber: 0.0, firewood: 0.0, bamboo_reeds: 0.0, forest_produce: 0.0,
   fish_marine: 0.01, prawns: 0.01, fish_inland: 0.01, mineral_sands: 0.02, china_clay: 0.02, limeshell: 0.0}
+# A-PD-34 (C): rent of land, trees or a fish stock as a share of the base technique's value added, weighed when a
+# technique is chosen (yield matters because land is scarce). Not charged in the accounts (it is part of value added).
+land_rent_share: 0.35
 
 # ---- P2 traditional industries
 # A-PD-28 (C): divisions where a traditional good is made, overriding division_share (Travancore, Cochin, Malabar,
@@ -254,3 +257,10 @@ taluk_category: {coir_fibre: mfg, coir_yarn: mfg, coir_mats: mfg, coir_rope: mfg
                  oilcake: mfg, desiccated_coconut: mfg, rice_milled: mfg, sugar_jaggery: mfg, food_processed: mfg,
                  animal_feed: mfg, wheat_flour: mfg, edible_oil_other: mfg, spice_extracts: mfg,
                  fish_cured: mfg, fish_frozen: mfg, fish_meal: mfg}
+
+# A-PD-35 (B for the form, C for the values): epidemic diffusion. A technique's share of its good's capacity is capped
+# by 1 / (1 + exp(-k (years since its first year in Kerala - mid))). Form: Griliches (1957) hybrid corn, Mansfield
+# (1961). Values set between Kerala's HYV share of rice area (18% in 1970-71, four years after 1966) and India's
+# (about 58% at the start of the 1990s, prod_tech_diffusion.csv): the HYV check PD1 is in-sample. The input
+# diffusion_speed (by sector) scales k: an extension service or a sovereign technology policy.
+diffusion: {k: 0.12, mid: 15}
