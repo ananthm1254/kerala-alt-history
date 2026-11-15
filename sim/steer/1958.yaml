@@ -12,8 +12,26 @@ autonomy:
   autonomous: false   # H3 (a): stops at a government fall, a defeat asking resignation, a split, a covert exposure, a Soviet offer
   stop_at:   # T-0130: the run halts at the end of the month for the user's working session (skill simulate); an entry with `accepted: "<note>"` is passed on the rerun
     - {month: "1958-06", name: budget, accepted: "G1 (a) approved 2026-11-15: the engine's own budget, no session", why: "the July budget: the engine's draft budget, G1 (a) engine's choice unless the user asks for a session"}
-    - {month: "1958-08", name: planning-board, accepted: "PROVISIONAL, for the run review only: the engine's own plan; the Second Plan is sized in the user's Planning Board session (G2) and the run is redone with its decisions", why: "the Second Plan prepared from August (G2): sized in the working session"}
+    - {month: "1958-08", name: planning-board, accepted: "G2 decided by the user in the Planning Board working session 2026-11-15 (collab/pilot/1958-planning-board-session.md): the big push (c), core and reserve, the rest as the Board recommended; the plan is the `plans` entry below", why: "the Second Plan prepared from August (G2): sized in the working session"}
 elections: {}   # the preview-only 1961 entry removed at approval
+plans:
+  # G2, the Planning Board working session with the user, 2026-11-15 (collab/pilot/1958-planning-board-session.md, T-0132, A-J3j). The user chose the big push (c),
+  # financed as a core and a reserve list (the reserve starts as each foreign credit or partner is signed), the rest as the Board recommended, and added the coastal
+  # urban centres, one per division: Trivandrum, Cochin, Calicut, Mangalore (Rs 1,200 lakh in the core; the Board's sizing). The Plan Frame goes to the cabinet in
+  # December 1958; published about March 1959; the July 1959 budget is the first it pulls. New projects start in 1959 through the 1959 proposal.
+  - id: second
+    item: G2
+    title: "Second Five-Year Plan"
+    start: "1958-08"
+    end: "1963-07"
+    adopt: "1958-12"
+    review_year: 1961
+    outlay_lakh: 19200
+    core_lakh: 15700
+    reserve_lakh: 3500
+    shares: {social: 0.33, industry: 0.345, works: 0.325}
+    text: "The Planning Board's frame of the Second Five-Year Plan (August 1958 - July 1963) goes to the cabinet: outlay Rs 19,200 lakh, a core of Rs 15,700 lakh and a reserve list of Rs 3,500 lakh started as foreign credit is signed; industry and power Rs 6,624 lakh, social services Rs 6,336 lakh, works, agriculture and the four coastal centres Rs 6,240 lakh."
+    note: "heads in collab/pilot/1958-planning-board-session.md (Decision); P1-P5 and A1-A9 as assessed; U7 the coastal centres Trivandrum, Cochin, Calicut, Mangalore; Vizhinjam fishing harbour and Rs 50 lakh for engineering if the report is favourable; Kayamkulam unit 2 on the reserve list"
 directives: []
 shocks:
   # Pinned bills of the approved proposal (A-LG-P1/P2; T-0130). Teachers' service code (B b), Foreign Investment Act (D a, pinned to the bill already before the House since Nov 1957),
@@ -29,8 +47,10 @@ proposals:
   - {id: delimitation-commission-1958, item: F, value: "(a) Delimitation Commission on the 1951 census appointed March 1958, a retired High Court judge as chair, report by December 1959", build: T-0130}
   - {id: budget-1958, item: G1, value: "(a) the engine own choice for the July budget; shaped in the budget working session once built"}
   - {id: second-plan-frame-1958, item: G2, value: "frame only: First Plan Rs 7,751 lakh, lagging schemes re-phased to 1958; the Second Plan is sized in the August Planning Board working session (U7 and open items there)", build: T-0130}
+  - {id: second-plan-1958, item: G2, value: "decided in the Planning Board working session 2026-11-15: the big push, Rs 19,200 lakh as a core (15,700) and a reserve list (3,500), the four coastal centres, the rest as the Board recommended (plans: second)", build: T-0132}
   - {id: vizhinjam-report-1958, item: H1, value: "(a) take the draw; the study reports in December"}
   - {id: ceylon-riots-relief-1958, item: H2, value: "(a) about Rs 2 lakh through the Red Cross to the riots relief, and an offer to talk on Kerala nationals", build: T-0130}
   - {id: stops-1958, item: H3, value: "(a) not autonomous"}
 decisions:
   - {date: "2026-11-15", by: user, text: "Approve as recommended (timeline/1958/_year.md part 1)"}
+  - {date: "2026-11-15", by: user, text: "G2 Planning Board session: '(c) Big push'; financing 'Core + reserve'; the rest 'Yes, as recommended'; added 'Coastal urban centre expansion and investment as part of the push', one per division: Trivandrum, Cochin, Calicut and Mangalore"}

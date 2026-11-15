@@ -28,8 +28,10 @@ STEER_DIR = paths.SIM / "steer"
 STATUSES = ("draft", "proposed", "approved")
 TOP_KEYS = {
     "year", "status", "seeds", "start_from", "reseed", "clear_halt", "redraw_menus", "engine_state", "autonomy",
-    "elections", "directives", "shocks", "proposals", "decisions", "bridge",
+    "elections", "directives", "shocks", "proposals", "decisions", "bridge", "plans",
 }
+PLAN_KEYS = {"id", "item", "title", "start", "end", "adopt", "review_year", "outlay_lakh", "core_lakh", "reserve_lakh", "shares", "text", "heads", "note"}
+PLAN_SECTORS = {"social", "industry", "works"}
 SEED_KEYS = {"canon", "ensemble"}
 AUTONOMY_KEYS = {"autonomous", "stop_at", "list_from"}
 ELECTION_KEYS = {"month", "system", "cutoff", "mmp_rule", "accepted"}   # accepted: the user accepted this election's result at its stop (A-PO-E4)
@@ -147,6 +149,21 @@ def validate(data, year: int | None = None) -> dict:
         for x in data.get(name) or []:
             if not (isinstance(x, dict) and "id" in x):
                 raise SteerError(f"each {name} item is a mapping with an id")
+    for p in data.get("plans") or []:                       # T-0132 (A-J3j): a plan sized in the Planning Board working session
+        if not (isinstance(p, dict) and "id" in p):
+            raise SteerError("each plans item is a mapping with an id")
+        _keys(p, PLAN_KEYS, f"plan {p['id']}")
+        for k in ("start", "end", "adopt"):
+            if not _is_label(p.get(k)):
+                raise SteerError(f"plan {p['id']}: {k} must be YYYY-MM")
+        if not isinstance(p.get("review_year"), int):
+            raise SteerError(f"plan {p['id']}: review_year must be an integer")
+        if not isinstance(p.get("outlay_lakh"), (int, float)) or p["outlay_lakh"] <= 0:
+            raise SteerError(f"plan {p['id']}: outlay_lakh must be a positive number")
+        sh = p.get("shares")
+        if not (isinstance(sh, dict) and set(sh) == PLAN_SECTORS and all(isinstance(v, (int, float)) and v > 0 for v in sh.values())
+                and abs(sum(sh.values()) - 1.0) < 1e-6):
+            raise SteerError(f"plan {p['id']}: shares must give social, industry and works, positive, summing to 1")
     if "bridge" in data and not isinstance(data["bridge"], bool):
         raise SteerError("bridge must be true or false")
     if bridge_active(data):

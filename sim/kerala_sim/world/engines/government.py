@@ -727,17 +727,43 @@ class Government(BaseEngine):
             self.plan = {"id": "first", "start": pc["first_plan"]["start"], "end": pc["first_plan"]["end"], "drafted": tick.label, "reviewed": None,
                          "shares": plan_kit.draft(self.salience, pc, heads), "fulfilment": None, "departure": None, "history": []}
             return "drafted"
-        if tick.year >= int(pc["review_year"]) and self.plan["reviewed"] is None:
+        if tick.year >= int(self.plan.get("review_year", pc["review_year"])) and self.plan["reviewed"] is None:
             self.plan["shares"] = plan_kit.review(self.plan, self.salience, pc, heads)
             self.plan["reviewed"] = tick.label
             return "reviewed"
         return "pull"
 
+    def _steer_plan(self, world, tick, res) -> None:
+        """T-0132 (A-J3j): a plan of the steering file's `plans` list, sized by the user in the Planning Board working session, replaces the running
+        plan in its `adopt` month: period, sector shares, outlay and review year are the user's, not drafted. The old plan's fulfilment and departure
+        carry until the next budget measures the new one (no approval step from the change of plan alone). The old plan is kept in `previous`."""
+        for p in (getattr(world, "steer", None) or {}).get("plans") or []:
+            if p.get("adopt") != tick.label or (self.plan or {}).get("id") == p["id"]:
+                continue
+            old = self.plan or {}
+            shares = {s: float(v) for s, v in p["shares"].items()}
+            outlay = float(p["outlay_lakh"])
+            secs = list(shares)
+            by_sec = {s: round(outlay * shares[s], 2) for s in secs[:-1]}
+            by_sec[secs[-1]] = round(outlay - sum(by_sec.values()), 2)
+            self.plan = {"id": p["id"], "title": p.get("title", p["id"]), "start": p["start"], "end": p["end"], "drafted": tick.label,
+                         "review_year": int(p["review_year"]), "reviewed": None, "shares": shares, "by": "steer",
+                         "fulfilment": old.get("fulfilment"), "departure": old.get("departure"), "history": [],
+                         "outlay_lakh": round(outlay, 2), "outlay_by_sector_lakh": by_sec,
+                         "core_lakh": p.get("core_lakh"), "reserve_lakh": p.get("reserve_lakh"),
+                         "previous": {k: old.get(k) for k in ("id", "start", "end", "outlay_lakh", "shares", "fulfilment", "departure")} if old else None}
+            sec_text = ", ".join(f"{s}: Rs {amt:,.0f} lakh" for s, amt in by_sec.items())
+            text = p.get("text") or f"{self.plan['title']} adopted: outlay Rs {outlay:,.0f} lakh ({sec_text})"
+            res.bus.append(make_event("policy_adopted", self.key, tick, size={"budget_lakh": round(outlay, 2)}, policy=f"plan:{p['id']}",
+                                      title=f"{self.plan['title']} ({p['start']}..{p['end']})", instrument=[], new_params=[], politics=None,
+                                      outlay_lakh=round(outlay, 2), outlay_by_sector_lakh=dict(by_sec), text=text))
+            res.assumptions.append(f"government: plan {p['id']} adopted from the steer in {tick.label} (A-J3j)")
+
     def _plan_post(self, tick, final_heads, note, dev_spending_lakh: float = 0.0) -> dict:
         pc = plan_kit.cfg()
         dep = plan_kit.departure(final_heads, self.plan, pc)
         self.plan["departure"], self.plan["fulfilment"] = round(dep, 5), round(plan_kit.fulfilment(dep, pc), 5)
-        if tick.label >= "1953-07":
+        if tick.label >= "1953-07" and self.plan.get("by") != "steer":          # A-J3j: a user-sized plan keeps the user's outlay
             if "outlay_lakh" not in self.plan or note in ("drafted", "reviewed") or tick.label == "1953-07":
                 outlay, by_sec = plan_kit.compute_outlay(final_heads, dev_spending_lakh, self.plan["shares"], pc)
                 self.plan["outlay_lakh"] = outlay
@@ -813,10 +839,11 @@ class Government(BaseEngine):
             doc["plan"] = self._plan_post(tick, {h: float(heads[h]) + delta[h] for h in heads}, plan_note, dev_spending_lakh=dev_spending_lakh)
             if self.plan is not None and "outlay_lakh" in self.plan and (plan_note in ("drafted", "reviewed") or tick.label == "1953-07"):
                 sec_text = ", ".join(f"{s}: Rs {amt} lakh" for s, amt in self.plan["outlay_by_sector_lakh"].items())
+                ptitle = self.plan.get("title", "First Five-Year Plan")
                 text = (
-                    f"First Five-Year Plan published: headline public outlay Rs {self.plan['outlay_lakh']} lakh ({sec_text})"
+                    f"{ptitle} published: headline public outlay Rs {self.plan['outlay_lakh']} lakh ({sec_text})"
                     if plan_note != "reviewed"
-                    else f"First Five-Year Plan reviewed: headline public outlay Rs {self.plan['outlay_lakh']} lakh ({sec_text})"
+                    else f"{ptitle} reviewed: headline public outlay Rs {self.plan['outlay_lakh']} lakh ({sec_text})"
                 )
                 res.bus.append(make_event(
                     "policy_adopted",
@@ -824,7 +851,7 @@ class Government(BaseEngine):
                     tick,
                     size={"budget_lakh": self.plan["outlay_lakh"]},
                     policy=f"plan:{self.plan['id']}",
-                    title=f"First Five-Year Plan ({self.plan['start']}..{self.plan['end']})",
+                    title=f"{ptitle} ({self.plan['start']}..{self.plan['end']})",
                     instrument=[],
                     new_params=[],
                     politics=None,
@@ -915,6 +942,7 @@ class Government(BaseEngine):
         self._ministry_and_platforms(world, tick, res)
         self._release_exec(tick, res, world)
         self._finance(tick, res)
+        self._steer_plan(world, tick, res)
         for pid in self._passed_now:
             choices.append({"label": tick.label, "pass": "vote", "id": pid, "passed": True, "prob": None})
         self._passed_now = []

@@ -147,6 +147,8 @@ The user takes part in these three as a member of the body, inline, in a session
 - The government engine writes its own budget and plan; the steer's `set_param`/`force` directives are validated but not
   applied. The engines need user pins for budget heads, tax rates, plan shares and projects, and a draft readout before the
   halt. **Build in the 1958 cycle** (with the factory-expansion work), before the Second Plan's preparation in August 1958.
+  *Built (T-0132, A-J3j):* a user-sized plan enters as a steer `plans` entry (period, adopt month, outlay, core/reserve, shares, review year); only its
+  shares act, through the budget pull. Still to build: the plan's project list, reserve triggers, budget-head pins, spending against outlay.
 - Election: campaign events already enter as politics shocks. Counting rounds and a constitution-scheduled election (the
   ten-year-test fault 2) are builds **before the 1961 election**.
 Until then, the budget and plan are shaped only in the year proposal, and the election stop comes after the result.

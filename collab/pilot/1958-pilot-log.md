@@ -46,3 +46,21 @@
 - Spawns: none. Deviations: none (no workers, Antigravity or opencode).
 - Open: price hump June-Sept (India WPI driver, deterministic), defeats on bills (canon carry-on), budget-balance gap and in-year inflation (T-0128), `world check` office-dead rule skipped (reads keys offices.yaml lacks).
 - Advisor call 3 (phase 4, after the hunt): changed: held the commit until the full tests end; asked for the World-registry check of A. J. John's link (done: closed 1958-01), the FIA title garble and the review.md rows (triaged F11-F13). Advisor calls so far: 3 of 4. Archives: r1, r2 were already there on arrival; r3 = the first full run (broken pins), archived before the fix-run.
+
+## Session D: the Planning Board working session (G2) and the rerun (2026-11-15, Opus 5.5 at the user's request; an earlier Sonnet attempt was stopped)
+- **The session was held inline with the user**, in collab/pilot/1958-planning-board-session.md.
+  1. The Board reviewed the First Plan, at the user's request: targets against outcomes, and what was done outside the plan.
+  2. The user put five proposals, and the Board assessed them with targets and rejections.
+  3. Three size options were offered. The user chose **(c) Big push**, financed as **core + reserve**, the rest as recommended.
+  4. The user added **coastal urban centres, one per division: Trivandrum, Cochin, Calicut, Mangalore**.
+  
+  The Second Plan is **Rs 19,200 lakh** (core 15,700, reserve 3,500), 1958-08..1963-07, adopted December 1958.
+- **Engine fact found:** the engine had no Second Plan. The First Plan's shares simply carried on after July 1958.
+- **Build T-0132 (A-J3j):** steer `plans` and `Government._steer_plan`. Test: tests/test_second_plan.py (4 tests).
+- **Recorded:** steer/1958.yaml (planning-board `accepted`, `plans: second`, proposal and decision rows), state/decisions.md (G2, with F3, F4 and G1).
+- **Run:** r4 = the provisional run, archived (copy, diff, delete). Rerun r5 is identical to r4 except December's Plan Frame event. Review clean (collab/pilot/1958-run-review.md).
+- **Spawns:** none. **Advisor calls:** none this session (still 3 of 4; the 4th is for phase 6).
+- **Deviations:**
+  - the session was held inline, not in a separate session;
+  - I logged F3, F4 and G1 in decisions.md now rather than at the batch.
+- **Next:** phase 5, month pages (not started).

@@ -46,3 +46,22 @@ F3: the two February 1958 bill defeats (Entertainment Tax (Amendment) 64-70, 7 F
 
 ## Decision (user, 2026-11-15): F4
 The June-September price hump is **accepted** (India WPI driver series). Log in state/decisions.md at the batch.
+
+## Rerun on the user's Second Plan (r5, 2026-11-15, Opus session)
+- **G2 decided** in the Planning Board working session (collab/pilot/1958-planning-board-session.md): the big push, Rs 19,200 lakh (core 15,700, reserve 3,500), the four coastal centres, the rest as the Board recommended.
+- **Build T-0132 (A-J3j):** steer `plans`; the engine adopts the plan in December 1958. The provisional run was archived as `_archive_world-1958-steer-s1958-r4`, and the run was redone with the same seed.
+- **Result:**
+  - indicators.csv is identical to r4 in all twelve months;
+  - months.json is identical through November;
+  - December adds one event: the Plan Frame to the cabinet (ev-1958-12-government-0001, Rs 19,200 lakh: industry 6,624, social 6,336, works 6,240) and the politics engine's response to it, with no change in approval;
+  - the government state holds `plan: second` (shares 0.33 / 0.345 / 0.325, review 1961; the First Plan in `previous`, fulfilment 0.72);
+  - check.md and review.md are the same as r4's (0 errors; office-dead skipped, F5).
+
+  This is as expected: the Plan's shares first act in the July 1959 budget.
+- **Every row above stands** (bands, pins, by-election, appointment, the dead).
+- **New for the pages (month-pages brief):**
+  - December 1958: the Plan Frame and its heads come from the session file;
+  - the Vizhinjam verdict ("feasible at high cost") goes to the Plan's Rs 50 lakh engineering provision;
+  - the Board's review of the First Plan (session file, item 1) is narrated in August-September, when the Board meets.
+- **Open for the 1959 cycle:** the Plan's project list, the reserve's triggers, the budget-head pins (teacher and bed targets), plan spending against outlay (A8). Also the F3/F4/G1 decisions, now logged in state/decisions.md with G2, so they must not be logged again at the batch.
+- **Review clean.**
