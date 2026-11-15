@@ -1,0 +1,52 @@
+[
+ {
+  "engine": "legislature",
+  "id": "leg-government_defeat-1958-02-07-19",
+  "kind": "government_defeat",
+  "iso": "1958-02-07",
+  "date": "7 February",
+  "p": 1.0,
+  "text": "The government is defeated on the Kerala Entertainment Tax (Amendment) Bill, 1958 (lost 64\u201370 (1 abstention; rebels: V. S. Kunhiraman (CPK, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+  "run_id": "world-1958-01_1958-12-steer-s1958",
+  "shock": {
+   "id": "leg-government_defeat-1958-02-07-19",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "The government is defeated on the Kerala Entertainment Tax (Amendment) Bill, 1958 (lost 64\u201370 (1 abstention; rebels: V. S. Kunhiraman (CPK, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+   "type": "government_defeat",
+   "bill": "kerala_entertainment_tax_amendment_bill_1958"
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-government_defeat-1958-02-21-20",
+  "kind": "government_defeat",
+  "iso": "1958-02-21",
+  "date": "21 February",
+  "p": 1.0,
+  "text": "The government is defeated on the Kerala Electricity Supply (Second Amendment) Bill, 1958 (lost 76\u201376 (the Speaker's casting vote against; rebels: G. E. Divakaran (KSC, no))). Does the ministry resign, seek a confidence vote, or carry on?",
+  "run_id": "world-1958-01_1958-12-steer-s1958",
+  "shock": {
+   "id": "leg-government_defeat-1958-02-21-20",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "The government is defeated on the Kerala Electricity Supply (Second Amendment) Bill, 1958 (lost 76\u201376 (the Speaker's casting vote against; rebels: G. E. Divakaran (KSC, no))). Does the ministry resign, seek a confidence vote, or carry on?",
+   "type": "government_defeat",
+   "bill": "kerala_electricity_supply_second_amendment_bill_1958"
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "negotiations",
+  "kind": "negotiation",
+  "id": "k7-ceylon_riots_relief_1958-1958",
+  "p": 0.55,
+  "text": "H2: Ceylon's riots of 22-29 May: a gift of about Rs 2 lakh through the Red Cross and an offer to talk on the Kerala nationals: the gift is accepted and Colombo agrees to talks",
+  "options": {
+   "the gift is accepted and Colombo agrees to talks": 0.55,
+   "the gift is accepted; the talks are put off": 0.35,
+   "Colombo declines both": 0.1
+  }
+ }
+]

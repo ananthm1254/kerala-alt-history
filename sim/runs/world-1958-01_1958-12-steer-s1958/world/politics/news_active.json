@@ -1,0 +1,64 @@
+[
+  {
+    "source": "bus:bank_failed:ev-1958-08-money-0001",
+    "event": {
+      "grievance": {
+        "prices": 0.015
+      },
+      "approval": -0.005
+    },
+    "left": 1,
+    "start": "1958-08"
+  },
+  {
+    "source": "bus:bank_failed:ev-1958-08-money-0002",
+    "event": {
+      "grievance": {
+        "prices": 0.015
+      },
+      "approval": -0.005
+    },
+    "left": 1,
+    "start": "1958-08"
+  },
+  {
+    "source": "bus:bank_failed:ev-1958-09-money-0001",
+    "event": {
+      "grievance": {
+        "prices": 0.015
+      },
+      "approval": -0.005
+    },
+    "left": 2,
+    "start": "1958-09"
+  },
+  {
+    "source": "hazard:land_clash:1958-09",
+    "event": {
+      "grievance": {
+        "land": 0.15
+      },
+      "target": {
+        "class": [
+          "tenant",
+          "labourer"
+        ],
+        "division": [
+          "malabar"
+        ]
+      }
+    },
+    "left": 3,
+    "start": "1958-10"
+  },
+  {
+    "source": "bus:wage_settlement:ev-1958-12-labour-0001",
+    "event": {
+      "grievance": {
+        "wages": -0.03
+      }
+    },
+    "left": 1,
+    "start": "1958-12"
+  }
+]

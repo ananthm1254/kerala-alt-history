@@ -1,6 +1,6 @@
 ---
 period: 1958
-status: proposed          # skeleton -> proposed (year proposal for the user) -> approved
+status: approved          # skeleton -> proposed (year proposal for the user) -> approved
 summary: ""
 sim_runs: [kickoff-1958-s1958, _p1958_preview, _p1958_preview_e]
 months: [1958/01, 1958/02, 1958/03, 1958/04, 1958/05, 1958/06, 1958/07, 1958/08, 1958/09, 1958/10, 1958/11, 1958/12]
@@ -163,7 +163,7 @@ The Vaikom by-election (February, in the World); India's budget (28 Feb); Ceylon
 
 **Answer by letter, or "approve as recommended".**
 
-## The 1958 month batch (draft, for the user)
+## The 1958 month batch (approved)
 *Written by Claude (Sonnet 5.5, pilot method), 2026-11-15, on branch `pilot/1958-builds` (not yet on main). The twelve pages are `status: draft`; nothing here is canon until approved.*
 
 **Run:** `world-1958-01_1958-12-steer-s1958` (rerun r5). Archives r1–r4.
@@ -204,7 +204,7 @@ The Vaikom by-election (February, in the World); India's budget (28 Feb); Ceylon
 ### Carried into 1959
 The July 1959 budget stop inherits a tension: the deficit runs at about Rs 600 lakh a year, while the Plan's core allows deficit financing of at most Rs 500 lakh at the Reserve Bank's six-month cover floor (cover ends 1958 at 6.9 months), and the general sales tax is due to start in 1959. This is a note for the 1959 proposal, not a decision now.
 
-### Decisions for you
+### Decisions for the user (all approved as recommended, 2026-11-15)
 Answer by number, or "approve as recommended".
 1. **The twelve month pages.** (a) Approve all twelve as drafted. (b) Approve with changes, by month. **Recommended: (a).**
 2. **Growth below population growth for a third year.** Real growth is 2.0% against population growth of 2.3%, so real income per head falls again (−0.9% in 1957, −0.3% in 1958), poverty rises (46.0% to 48.3%) and Kerala slips behind India (1.06 to 0.99). The Second Plan assumes 3.5% a year. (a) **Review the growth model before the 1959 run** (A-EC-G2: why the trend sits below population growth; real capital, productivity and the plan's effect), and report what it shows before any change. (b) Leave it: the slow growth is the history to tell. **Recommended: (a)**, since the Plan's target cannot be met unless the engine can deliver it, and a model fault would otherwise be told as history.

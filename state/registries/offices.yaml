@@ -62,7 +62,8 @@ cabinet:                    # ministers (D10, user 2026-10-20); dates ISO
   - {office: Industries and Labour, name: Panampilly Govinda Menon, from: "1947-08-15", to: "1948-09", note: "Resigned over the police's handling of the coir strikes (K7 draw, month-1947-1948-s1948); approved 2026-10-20. Senator for Cochin (KSC) from 1953-03-01"}
   - {office: Industries and Labour, name: M. P. John Varkey, from: "1948-09", seat: Angamaly, note: "approved 2026-10-20"}
   - {office: Education, name: A. J. John, from: "1947-08-15", to: "1957-10-01", seat: Vaikom, note: "died in office 1 October 1957 (real, P-2; timeline/1957/10.md)"}
-  - {office: Education, name: Pattom A. Thanu Pillai, from: "1957-10-01", marker: ◆, note: "the Prime Minister in charge until an appointment (the appointment rule draws one in January 1958; timeline/1957/10.md)"}
+  - {office: Education, name: Pattom A. Thanu Pillai, from: "1957-10-01", to: "1958-01-01", marker: ◆, note: "the Prime Minister in charge until an appointment (the appointment rule draws one in January 1958; timeline/1957/10.md)"}
+  - {office: Education, name: K. O. Vasudevan Unnithan, from: "1958-01-01", seat: Thalassery, party: kerala_state_congress, marker: ◆, note: "appointed by the appointment rule on 1 January 1958 (timeline/1958/01.md; approved 2026-11-15)"}
   - {office: Food and Supply, name: K. P. Kesava Menon, from: "1947-08-15", to: "1956-02", seat: Tarur, note: "Lost his seat in the February 1956 election; elected senator (Malabar) 1 March 1956"}
   - {office: Health, name: M. Mammu Haji, from: "1947-08-15", to: "1951-03-01", note: "Lost his Malabar seat in the 1951 election (timeline/1951/03.md)"}
   - {office: Public Works, name: N. P. Raman, from: "1947-08-15", to: "1951-03-01", note: "Lost his Malabar seat in the 1951 election (timeline/1951/03.md); nominated senator (KSC) from 1953-03-01"}

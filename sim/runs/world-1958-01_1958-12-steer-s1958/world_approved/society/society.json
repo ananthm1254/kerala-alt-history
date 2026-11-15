@@ -1,0 +1,194 @@
+{
+  "st": {
+    "lit": {
+      "travancore": {
+        "savarna|m": 0.9393382531650659,
+        "avarna|m": 0.6124387251922678,
+        "bonded|m": 0.3383810398006266,
+        "christian|m": 0.8885688863911962,
+        "muslim|m": 0.41351278760396787,
+        "savarna|f": 0.6672256245318755,
+        "avarna|f": 0.5772719187533792,
+        "bonded|f": 0.3214286917765082,
+        "christian|f": 0.7216651362531041,
+        "muslim|f": 0.3311128122658989
+      },
+      "cochin": {
+        "savarna|m": 0.9386245564039771,
+        "avarna|m": 0.5917969005235889,
+        "bonded|m": 0.3151589870483626,
+        "christian|m": 0.8701603705949605,
+        "muslim|m": 0.41222267356217546,
+        "savarna|f": 0.6648285681597046,
+        "avarna|f": 0.5580954677760109,
+        "bonded|f": 0.2998551844269687,
+        "christian|f": 0.6976945725313936,
+        "muslim|f": 0.3299142840798134
+      },
+      "malabar": {
+        "savarna|m": 0.9381544228124991,
+        "avarna|m": 0.5789757679448975,
+        "bonded|m": 0.30073521289733496,
+        "christian|m": 0.8579729024051734,
+        "muslim|m": 0.6864664325861468,
+        "savarna|f": 0.6633450204247013,
+        "avarna|f": 0.5462270858959853,
+        "bonded|f": 0.2865032548119401,
+        "christian|f": 0.6828590951813621,
+        "muslim|f": 0.5913355113201073
+      },
+      "canara": {
+        "savarna|m": 0.9383379565538932,
+        "avarna|m": 0.5835312014909287,
+        "bonded|m": 0.30586007563661993,
+        "christian|m": 0.8624337750483646,
+        "muslim|m": 0.41170606737263415,
+        "savarna|f": 0.6638693903768111,
+        "avarna|f": 0.5504220455128633,
+        "bonded|f": 0.2912225843809279,
+        "christian|f": 0.6881027947024595,
+        "muslim|f": 0.3294346951883667
+      }
+    },
+    "in_force": {
+      "travancore": [
+        "school_exclusion"
+      ],
+      "cochin": [
+        "school_exclusion"
+      ],
+      "malabar": [
+        "school_exclusion"
+      ],
+      "canara": [
+        "school_exclusion"
+      ]
+    },
+    "identity": {
+      "travancore": 0.9954407757638769,
+      "cochin": 0.9952623666893753,
+      "malabar": 0.9951421901408926,
+      "canara": 0.6082569879777878
+    },
+    "G": {
+      "cochin_chiefs": 1.2235275999999997,
+      "nair_chiefs": 0.8823509999999999,
+      "temple_trustees": 0.14705849999999998,
+      "jenmis": 0.9705849999999999,
+      "malabar_nobles": 0.9705849999999999,
+      "mappila_tenants": 0.27730999999999995
+    },
+    "partial": {
+      "travancore": {
+        "school_exclusion": 0.0
+      },
+      "cochin": {
+        "school_exclusion": 0.0
+      },
+      "malabar": {
+        "school_exclusion": 0.0
+      },
+      "canara": {
+        "school_exclusion": 0.0
+      }
+    }
+  },
+  "years_done": [
+    1950,
+    1951,
+    1952,
+    1953,
+    1954,
+    1955,
+    1956,
+    1957,
+    1958
+  ],
+  "literacy": {
+    "1950": 0.6184733679664048,
+    "1951": 0.6220934520708956,
+    "1952": 0.6239373141997379,
+    "1953": 0.6262769861473424,
+    "1954": 0.6286527651596386,
+    "1955": 0.6310562008434574,
+    "1956": 0.6333578928611039,
+    "1957": 0.6355624658482755,
+    "1958": 0.6376738191828051
+  },
+  "last_lit": 0.6376738191828051,
+  "last_rows": [
+    {
+      "year": 1958,
+      "division": "canara",
+      "lit_male": 0.601814908678017,
+      "lit_female": 0.49159986161607017,
+      "lit_total": 0.5467073851470436,
+      "lit_m_savarna": 0.9383379565538932,
+      "lit_m_avarna": 0.5835312014909287,
+      "lit_m_bonded": 0.30586007563661993,
+      "lit_m_christian": 0.8624337750483646,
+      "lit_m_muslim": 0.41170606737263415,
+      "state_places": 0.7228159169978344,
+      "disabilities": 0.0,
+      "salience": 0.2104326333778726,
+      "identity": 0.6082569879777878,
+      "haz_avarna": 0.0,
+      "haz_bonded": 0.0
+    },
+    {
+      "year": 1958,
+      "division": "cochin",
+      "lit_male": 0.7188500450154833,
+      "lit_female": 0.5900109249547655,
+      "lit_total": 0.6544304849851243,
+      "lit_m_savarna": 0.9386245564039771,
+      "lit_m_avarna": 0.5917969005235889,
+      "lit_m_bonded": 0.3151589870483626,
+      "lit_m_christian": 0.8701603705949605,
+      "lit_m_muslim": 0.41222267356217546,
+      "state_places": 0.7228159169978345,
+      "disabilities": 0.0,
+      "salience": 0.20674788841096456,
+      "identity": 0.9952623666893753,
+      "haz_avarna": 0.0,
+      "haz_bonded": 0.0
+    },
+    {
+      "year": 1958,
+      "division": "malabar",
+      "lit_male": 0.6583337530351796,
+      "lit_female": 0.5606169885159014,
+      "lit_total": 0.6094753707755405,
+      "lit_m_savarna": 0.9381544228124991,
+      "lit_m_avarna": 0.5789757679448975,
+      "lit_m_bonded": 0.30073521289733496,
+      "lit_m_christian": 0.8579729024051734,
+      "lit_m_muslim": 0.6864664325861468,
+      "state_places": 0.7228159169978345,
+      "disabilities": 0.0,
+      "salience": 0.21245923710407047,
+      "identity": 0.9951421901408926,
+      "haz_avarna": 0.0,
+      "haz_bonded": 0.0
+    },
+    {
+      "year": 1958,
+      "division": "travancore",
+      "lit_male": 0.7343554204140749,
+      "lit_female": 0.6070059064454603,
+      "lit_total": 0.6706806634297675,
+      "lit_m_savarna": 0.9393382531650659,
+      "lit_m_avarna": 0.6124387251922678,
+      "lit_m_bonded": 0.3383810398006266,
+      "lit_m_christian": 0.8885688863911962,
+      "lit_m_muslim": 0.41351278760396787,
+      "state_places": 0.7228159169978344,
+      "disabilities": 0.0,
+      "salience": 0.19755540418179673,
+      "identity": 0.9954407757638769,
+      "haz_avarna": 0.0,
+      "haz_bonded": 0.0
+    }
+  ],
+  "last_agitations": []
+}

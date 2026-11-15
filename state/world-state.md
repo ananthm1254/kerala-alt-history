@@ -1,6 +1,6 @@
 # World State
 
-*As of: **1 January 1958** (approved 2026-11-15; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
+*As of: **1 January 1959** (approved 2026-11-15; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
@@ -16,7 +16,7 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **1957 cycle restarted with the user's policy steers (2026-11-14, not canon):** U1-U7 in `sim/steer/1957.yaml` (draft): finished-goods industry with foreign capital, expertise and training; a Kayamkulam coal thermal station; tyres and rubber goods (Aluva); a Vizhinjam port study; textiles and light goods for the West from Indian cotton; family planning; a coastal industrial centre for the Second Plan (later). The autonomous run is a test only. Kickoff `kickoff-1957-s1957` and preview `_p1957_preview` (to 1958-12) done. Research dispatched to agy: T-0123 (real 1957), T-0124 (steer costs). T-0123 and T-0124 merged. **Proposal part 1 approved as recommended 2026-11-14** (steer approved, not autonomous). Research fact-checked (corrections applied, no decision changed). **T-0125 merged** (birth-rate fix A-DM-B1 and A-IN-4c, factories reach the economy, Kayamkulam, tyres, export mill, menus, KIDC, Development Loan A-IN19, training, family planning A-FP1-9, Vizhinjam); 10-seed check to 1962 in `collab/reports/T-0125.md`. Phase 4 done: steering run `world-1957-01_1957-12-steer-s1957`, stops M1-M4 accepted as recommended (fall not applied, second Soviet-funding exposure, carry on after the August defeats, negotiations as drawn), digests regenerated. **Next: phase 5, the month pages (skill month-pages); paused 2026-11-14 for the weekly usage reset (user).** Drivers extended past 1960-03 (T-0126, A-DR6: 1960-80 India and world prices from 1958-01; India's June 1966 devaluation moves the Kerala rupee to US$0.167 by the basket rule); 10-seed check 1957-66 in `sim/runs/_t0126_kick5766` (scratch). For the 1957 review: the tax holiday (A-IN9) acts from 1957-08 though the Foreign Investment Bill is still in select committee at December. **For the 1958 cycle's builds (user 2026-11-14: build then, not before):** factory expansion and linkages: works reinvest and expand capacity, local supplier purchases raise small-firm entry near the works, a capped cluster productivity effect, all as logged assumptions; the estimate (scratchpad, not canon) shows the 1957 works are only about Rs 3.9 crore a year (0.4% of GDP), so scale of new investment (Second Plan, coastal centre) and the small-firm sector matter more than expansion. Open for 1966: the annual deflator ignores the Kerala-India cross rate (A-DR6). **Working sessions (user 2026-11-14, `.claude/skills/simulate/SKILL.md`):** the run will halt before the July budget, at plan preparation and at the campaign start, and a separate session lets the user act as Finance Minister, Board member or campaign strategist. Builds needed: halts at `autonomy.stop_at`, user pins for budget heads, taxes, plan shares and projects, and a draft readout (**1958 cycle**, before the Second Plan's preparation in August 1958); counting rounds and a constitution-scheduled election (**before 1961**).
 - **1957 cycle (2026-11-15), approved:** the user approved the batch as recommended (decisions 1-5); run r8 approved (`world_approved`, A. J. John's death recorded, Vaikom queued for a 1958 by-election); indicators appended; State at 1 January 1958 written. **Next:** the one-owner-per-number build and the real-death-dates task, then the 1958 kickoff.
 - **D17 approved 2026-11-13 (nothing built):** `sim/design/D17-world-deviation.md`: the world from 1956 to now as the real record plus a deviation layer (the twin, Kerala's delta vector, India without Kerala, commodity markets, trade partners by exact hat algebra, event fates with dependencies, three tiers of countries). The user approved U1 to U7 as recommended; butterfly rule 4 is amended (`canon/butterfly-rules.md`). Shadow from 1957-01, first live piece 1958-01. Prior work: `research/world-sim-prior-art.md` (search summaries only). Dispatched 2026-11-13: T-0117 (phase W0, the world record; Sonnet worker, worktree `C:/Users/anant/kerala-oc/T-0117`, branch `sn/T-0117`) and T-0118 (the twin research, parts A, B, C; parts B and C write `twin_year_partB.csv` and `twin_year_partC.csv`, to be joined). Next: review and merge both in the dispatching session; then write the handover brief T-0119 (W1 build onward). **Build order (user, 2026-11-13): one Opus session does T-0113 first, then D17 from the W1 build.**
-- **1958 cycle (2026-11-15), batch waiting for the user (pilot method, branch `pilot/1958-builds`, not on main):** run `world-1958-01_1958-12-steer-s1958` (r5) reviewed clean; twelve month pages `timeline/1958/01`-`12` (draft); annual engines, neighbours, six wiki pages and three "Decisions for you" in `timeline/1958/_year.md` section "The 1958 month batch". Waiting for the answers; then phase 7 (year-approve).
+- **1958 cycle (2026-11-15), approved (pilot method, branch `pilot/1958-builds`):** the user approved the batch as recommended (decisions 1-3); run `world-1958-01_1958-12-steer-s1958` (r5) approved (`world_approved`); indicators appended; State at 1 January 1959 written. Next: the 1959 kickoff, after the growth-model review (A-EC-G2).
 - **Video pipeline** set up 2026-10-18: see `video/README.md`. Smoke test (Travancore–Zamorin War, 1757) rendered and
   checked. Heavy files are in `C:\Users\anant\kerala-video`.
 - **First video made (2026-10-18), approved by the user:** *The Wars for Kerala, 1757–1799* (12:15.6, 1080p30;
@@ -109,6 +109,71 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1959 (approved 2026-11-15; monthly batch 1958, run world-1958-01_1958-12-steer-s1958, r5)
+- **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC). **K. O. Vasudevan Unnithan** (KSC, Thalassery) has been
+  Minister for Education since 1 January 1958. [[N. Radhakrishnan Kartha]] (KSC) won the **Vaikom by-election** (Feb, 45.0%, turnout
+  75.6%). Cabinet otherwise unchanged: Varghese (Finance), C. Kesavan (Home), John Varkey (Industries and Labour), Usman Saheb (Health),
+  Itty Kurian (Food and Supply), Seethi Moulavi (Public Works), Kumaran Panicker (Revenue and Land).
+  - **Speaker:** P. T. Madhavi (KSC, Neyyattinkara).
+  - **The House:** the Government holds **82 of 160**. Two bills were lost in February (64–70; 76–76 on the casting vote) and the
+    ministry carried on. [[A. K. Gopalan]]'s no-confidence motions were lost **67–79** (July) and **74–78** (November). The Appropriation
+    (No. 3) Bill passed **66–64**.
+  - **Opinion:** approval **31.7%** (Dec); vote intention **KSC 37.3%, CPK 30.0%**.
+  - **Legislation:** **29 Acts** and 6 Ordinances in 1958 (three ordinances lapsed on 13 August and came back as Acts). Among them the
+    [[Foreign Investment Act 1958]] (Act 1), the [[Kerala Teachers (Service Code) Act 1958]] (Act 13) and the
+    [[Kerala Panchayats (Amendment) Act 1958]] (Act 14). The schools: aided-school management and grant-in-aid kept.
+- **Senate of Kerala:** unchanged: **KSC 31, CPK 8, the old community lists 3, Loyalists 3, KML 3, independent 1, TMK 1**. The half elected
+  on 1 March 1953 for the longer term retires in **March 1959**.
+- **Constitution and what is due:**
+  - Art. 77, first past the post; no MMP amendment introduced.
+  - The next general election by **February 1961**, on the 1951-census map (160 seats, 13 replaced; A-PO-R5). The **Delimitation
+    Commission** ([[Delimitation Commission (1958)]]) was appointed in March 1958 and reports by **December 1959**.
+  - The Land Reforms Commission (announced February 1958) reports in 1959; no bill is promised.
+  - The SC reservations of the 1955 Act lapse on 25 September 1961 unless renewed.
+  - First Kingdom-wide local elections in **1960** (five-year terms: Act 14 of 1958).
+  - The census in March 1961.
+- **Planning:** the First Plan ended on 31 July 1958. The [[Second Five-Year Plan (Kerala)]] (1 Aug 1958 – 31 Jul 1963) was adopted in
+  December: **Rs 19,200 lakh** (core 15,700, reserve 3,500), the "big push", with four coastal urban centres (Cochin, Calicut,
+  Trivandrum, Mangalore: Rs 1,200 lakh). Growth target 3.5% a year. Only its sector shares (social 33%, industry 34.5%, works 32.5%)
+  act in the engine, from the July 1959 budget; review year 1961.
+  - **Projects:** Kayamkulam unit 1 (30 MW, about 1961), Neriamangalam, the Aluva tyre works, the export mill, the Kottayam estate and the
+    Vizhinjam fishing harbour (mid-1959); 24 development projects open. The Vizhinjam deep-water port study reported *feasible at high
+    cost* (1 Dec); the **Rs 50 lakh for detailed engineering is released** and the port is decided at the 1961 mid-term review.
+  - The [[High Range Colonisation Scheme]]: 48 colonies, 7,698 families (Oct).
+- **Money and budget:** the ME 1134 budget (2 Jul) has revenue **Rs 3,497 lakh**, expenditure **Rs 4,093 lakh** and **a deficit of Rs 596
+  lakh**. A general sales tax is due from 1959.
+  - **The RBK:** reserves **Rs 69.3 crore**, cover **6.9 months** (the six-month floor limits deficit financing to about Rs 500 lakh);
+    notes Rs 71.2 crore; peg 1:1.
+  - **Banks:** small banks failed in February and August; one run (February, Rs 110 lakh) was met by the Reserve Bank.
+  - **One owner per number** (T-0128): reserves, current account, price level and budget balance each have one owner from 1958.
+- **Economy:** GDP Rs 629 crore at current prices, **Rs 296 a head**, **0.99 times India's** (1.06 in 1957; India's harvest recovered).
+  Real growth **1.97%**; real income per head **−0.3%** (population +2.30%).
+  - **Prices:** consumer index **406.2** (Dec; 394.9 in January, hump of 419.6 in September from India's wholesale prices).
+  - **Poverty and jobs:** poverty **48.3%** (household measure; 46.0% in 1957); unemployment 5.1% (labour engine).
+  - **Rice:** harvest 1.108 Mt; stocks 2.82 months (Dec).
+  - **Labour:** coir strike (April, nine days, 4.9% settlement); a month-long stoppage at the FACT expansion (June).
+- **Language and the border:** no agitation fired. Ceylon's Tamil Language Act (3 Sep) is watched by the Tamil-taluk movement.
+- **Land:** a land-campaign clash at **Ernad** (14 Sep, 52 injured).
+- **Foreign:** after Ceylon's riots (22–29 May) Kerala sent about Rs 2 lakh through the Red Cross; Colombo accepted and agreed to talks on
+  the Kerala nationals. The AFC application is pending.
+- **Society and sport:**
+  - **Population:** **21.45 M** (Dec 1958); birth rate 38.7, death rate 16.2; adult literacy 63.8%; urban share 14.6%.
+  - **Family planning:** 60 clinics and 55,000 acceptors (Dec).
+  - **Sport:** FACT SC won the 1957–58 league; Travancore the inter-division title (1–0 Canara).
+  - **Deaths:** the poet [[Vallathol Narayana Menon]] (13 March).
+- **Hidden (never on a page unless exposed):** no US covert money; the High Range scheme's language aim. The minority practice gap (D4)
+  continues.
+- **Gaps (method), before the 1959 kickoff:**
+  - **Growth model review** (user, 2026-11-15): why Kerala's growth trend sits below its population growth (A-EC-G2); report before any
+    change.
+  - **Budget-balance gap** (econ −1.14% of GDP against −1.8% in the ledger) and in-year inflation using the previous December's rate (F7).
+  - **The Plan:** project list, the conditions that release each reserve item, and pins on budget heads (teacher and bed targets); plan
+    spending against outlay (A8). The July 1959 budget stop inherits a deficit above the core's Rs 500 lakh ceiling.
+  - `world check` office-dead rule is skipped (F5, tool).
+  - **The local-body layer (D19)** acts from 1959.
+  - Wiki pages still missing for the [[Kerala Industrial Development Corporation]], the [[Kerala Family Planning Board]] and the Land
+    Reforms Commission.
 
 ## State at 1 January 1958 (approved 2026-11-15; monthly batch 1957, run world-1957-01_1957-12-steer-s1957, r8)
 - **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC). V. C. John Abraham (KSC) won the **Changanassery
