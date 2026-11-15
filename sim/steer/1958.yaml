@@ -1,18 +1,27 @@
-# 1958 steering file (DRAFT, pilot method: collab/pilot/1958-pilot-log.md). Status quo: no menus, pins or shocks.
-# Autonomous for the kickoff and preview; set autonomy false in the approved file. The 1957 approved decisions live in the approved 1957 World.
+# 1958 steering file. Proposal part 1 approved by the user 2026-11-15 ("Approve as recommended"; timeline/1958/_year.md). Pilot method: collab/pilot/1958-pilot-log.md). Status quo: no menus, pins or shocks.
+# Not autonomous (H3 a). Preview-only 1961 election entry removed. The 1957 approved decisions live in the approved 1957 World. Builds T-0128-T-0130 (collab/tasks) act before the steering run.
 year: 1958
-status: draft
+status: approved
 seeds: {canon: 1958, ensemble: 30}
 start_from: world-1957-01_1957-12-steer-s1957/world_approved   # the approved 1957 batch
 reseed: true
 clear_halt: true
 redraw_menus: []
 engine_state: {}
-autonomy: {autonomous: true}
-elections:
-  # preview only (draft): the next general election by Feb 1961, law in force at the Dec 1960 cutoff (a constitution-scheduled election is not built yet)
-  "1961": {month: "1961-02", system: constitution, cutoff: "1960-12", mmp_rule: null}
+autonomy: {autonomous: false}   # H3 (a): stops at a government fall, a defeat asking resignation, a split, a covert exposure, a Soviet offer
+elections: {}   # the preview-only 1961 entry removed at approval
 directives: []
 shocks: []
-proposals: []
-decisions: []
+proposals:
+  - {id: education-1958, item: B, value: "(b) grant-in-aid and management kept, a teachers service code bill in the July-August session; Education minister by the appointment rule in January", build: T-0130}
+  - {id: land-commission-1958, item: C, value: "(b) a Land Reforms Commission in the spring session, report in 1959; no bill in 1958", build: T-0130}
+  - {id: foreign-investment-act-1958, item: D, value: "(a) pin passage of the Foreign Investment Act in the spring session", build: T-0130}
+  - {id: panchayats-amendment-1958, item: E, value: "(a) the amendment of the Kerala Panchayats Act 1953 introduced in the winter session (Nov 1958), in force by March 1959", build: T-0130}
+  - {id: delimitation-commission-1958, item: F, value: "(a) Delimitation Commission on the 1951 census appointed March 1958, a retired High Court judge as chair, report by December 1959", build: T-0130}
+  - {id: budget-1958, item: G1, value: "(a) the engine own choice for the July budget; shaped in the budget working session once built"}
+  - {id: second-plan-frame-1958, item: G2, value: "frame only: First Plan Rs 7,751 lakh, lagging schemes re-phased to 1958; the Second Plan is sized in the August Planning Board working session (U7 and open items there)", build: T-0130}
+  - {id: vizhinjam-report-1958, item: H1, value: "(a) take the draw; the study reports in December"}
+  - {id: ceylon-riots-relief-1958, item: H2, value: "(a) about Rs 2 lakh through the Red Cross to the riots relief, and an offer to talk on Kerala nationals", build: T-0130}
+  - {id: stops-1958, item: H3, value: "(a) not autonomous"}
+decisions:
+  - {date: "2026-11-15", by: user, text: "Approve as recommended (timeline/1958/_year.md part 1)"}

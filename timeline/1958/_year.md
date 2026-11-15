@@ -13,7 +13,7 @@ the close. The month files hold the detail; this page summarises and links them.
 
 ## Year proposal 1958, part 1 (for the user)
 *Written by Claude (Sonnet 5.5, pilot method, `collab/pilot/1958-pilot-log.md`), 2026-11-15. Nothing here is canon until approved.*
-*Approval line: (open).*
+*Approved as recommended by the user, 2026-11-15 ("Approve as recommended"). Builds T-0128, T-0129, T-0130.*
 
 > **Order of work.** The 1 January 1958 state listed two builds before the 1958 kickoff: **one owner per number** (RBK reserves,
 > current account, price level, budget balance) and **real death dates**. Neither is built, so the kickoff and preview ran without
