@@ -64,3 +64,9 @@
   - the session was held inline, not in a separate session;
   - I logged F3, F4 and G1 in decisions.md now rather than at the batch.
 - **Next:** phase 5, month pages (not started).
+
+## Session E: phase 5, month pages (2026-11-15)
+- All twelve pages (timeline/1958/01-12.md, status draft) written inline by the pilot session, no writer agents (user instruction). Digests regenerated from rerun r5; fixed points in collab/scratch/1958-months/BRIEF.md.
+- page_lint: 0 meta, hidden, dead, front-matter or figure findings. Commit cda697d7.
+- Advisor calls: none (still 3 of 4; the 4th is for phase 6). Spawns: none.
+- Next: phase 6 (year-annual, the batch overview and Decisions for you in _year.md, advisor call 4).
