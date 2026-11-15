@@ -163,8 +163,57 @@ The Vaikom by-election (February, in the World); India's budget (28 Feb); Ceylon
 
 **Answer by letter, or "approve as recommended".**
 
+## The 1958 month batch (draft, for the user)
+*Written by Claude (Sonnet 5.5, pilot method), 2026-11-15, on branch `pilot/1958-builds` (not yet on main). The twelve pages are `status: draft`; nothing here is canon until approved.*
+
+**Run:** `world-1958-01_1958-12-steer-s1958` (rerun r5). Archives r1–r4.
+
+### What changed after the proposal
+- **June budget (G1):** the stop was accepted as recommended. The ME 1134 budget (2 July) has revenue Rs 3,497 lakh, expenditure Rs 4,093 lakh and a deficit of Rs 596 lakh.
+- **Second Plan (G2):** decided with you in the Planning Board session: the big push, Rs 19,200 lakh (core 15,700, reserve 3,500), with four coastal urban centres (Cochin, Calicut, Trivandrum, Mangalore). See [[Second Five-Year Plan (Kerala)]]. This became build T-0132.
+- **February defeats (F3)** and **the price hump (F4):** you chose "carry on" and "accept". Logged in `state/decisions.md`.
+- Nothing else in the proposal moved: every kickoff band held.
+
+### Method fixes this year
+- **T-0128, one owner per number:** reserves, current account, price level and the budget balance each have one owner (the RBK sheet and the accounts); the old replay of 1952–57 is bit for bit unchanged.
+- **T-0129:** real death dates for real people.
+- **T-0130:** stops and pins: the steering run halts at the budget and Planning Board stops; pins on bills, commissions and budget heads.
+- **A-LG-P3:** a pinned bill is now reached even when the session's drawn sittings end before the pinned month. Before it, the Foreign Investment Act passed in July and the Panchayats Bill was still pending in December (run r3, archived).
+- **A-J3j / T-0132:** the Second Plan in the engine (steer `plans`).
+- **Open for the 1959 cycle:** the split of the budget-balance gap (econ −1.14% of GDP against −1.8% in the ledger) and in-year inflation using the previous December's rate (F7); the `world check` office-dead rule that cannot run (F5); the Plan's project list, the reserve's release conditions and pins on budget heads.
+
+### The year in brief
+- **Politics.**
+  - **February:** [[N. Radhakrishnan Kartha]] (KSC) wins the [[1958 Vaikom by-election]] (45.0%, turnout 75.6%); the Government holds **82 of 160**. The Assembly sits from 4 February; the ministry loses two bills (64–70, and 76–76 on the Speaker's casting vote) and carries on.
+  - **July and November:** [[A. K. Gopalan]]'s no-confidence motions are lost **67–79** and **74–78**. The Appropriation (No. 3) Bill passes only **66–64** (25 November).
+  - **August:** three ordinances lapse on the 13th and come back as Acts. The year has **29 Acts**.
+  - Approval ends at **31.7%**.
+- **Law.** The [[Foreign Investment Act 1958]] (Act 1, 18 February); the [[Kerala Teachers (Service Code) Act 1958]] (Act 13, 12 August, passed 79–9 under the guillotine); the [[Kerala Panchayats (Amendment) Act 1958]] (Act 14, 17 November); a [[Delimitation Commission (1958)]] and a Land Reforms Commission (February, to report in 1959).
+- **Economy.** Real growth **1.97%**; Rs 629 crore at current prices; income per head Rs 296; consumer prices 394.9 in January, a hump to 419.6 in September (India's wholesale prices) and 406.2 in December; reserve cover 6.9 months. Rice 1.108 Mt; coir strike (April, nine days, 4.9% settlement); bank failures in February and August.
+- **Planning.** The First Plan ends on 31 July; the Second Plan is drafted from August and its Plan Frame goes to the cabinet in December. Vizhinjam: the fishing harbour finishes; the port study reports *feasible at high cost* (1 December).
+- **Society.** Population **21.45 million** (2.30% growth), birth rate 38.7 and death rate 16.2; adult literacy 63.8%; poverty 48.3% on the household headcount (46.0% in 1957). The Ernad land clash (14 September) leaves 52 injured. The High Range scheme reaches 48 colonies.
+- **Sport.** FACT SC win the league (April); Travancore beat Canara 1–0 in the inter-division final (May).
+- **Abroad.** Ceylon's riots (22–29 May): a gift of about Rs 2 lakh through the Red Cross, accepted by Colombo with talks agreed.
+- **Against India.** Income per head falls to **0.99** of India's (1.06 in 1957), because India recovers 5.3% in real terms and Kerala falls 0.3% (see "Progress against neighbours").
+- **Deaths:** the poet [[Vallathol Narayana Menon]] (13 March).
+
+### Wiki pages written with the batch
+[[Second Five-Year Plan (Kerala)]], [[Foreign Investment Act 1958]], [[Kerala Teachers (Service Code) Act 1958]], [[Kerala Panchayats (Amendment) Act 1958]], [[1958 Vaikom by-election]], [[Delimitation Commission (1958)]].
+**Not yet written (open, not a decision):** the 1957 institutions the pages link to, [[Kerala Industrial Development Corporation]] and [[Kerala Family Planning Board]]; a page for the Land Reforms Commission (its chair and members are not yet named); the other 1958 Acts, which stay on the month pages.
+
+### Carried into 1959
+The July 1959 budget stop inherits a tension: the deficit runs at about Rs 600 lakh a year, while the Plan's core allows deficit financing of at most Rs 500 lakh at the Reserve Bank's six-month cover floor (cover ends 1958 at 6.9 months), and the general sales tax is due to start in 1959. This is a note for the 1959 proposal, not a decision now.
+
+### Decisions for you
+Answer by number, or "approve as recommended".
+1. **The twelve month pages.** (a) Approve all twelve as drafted. (b) Approve with changes, by month. **Recommended: (a).**
+2. **Growth below population growth for a third year.** Real growth is 2.0% against population growth of 2.3%, so real income per head falls again (−0.9% in 1957, −0.3% in 1958), poverty rises (46.0% to 48.3%) and Kerala slips behind India (1.06 to 0.99). The Second Plan assumes 3.5% a year. (a) **Review the growth model before the 1959 run** (A-EC-G2: why the trend sits below population growth; real capital, productivity and the plan's effect), and report what it shows before any change. (b) Leave it: the slow growth is the history to tell. **Recommended: (a)**, since the Plan's target cannot be met unless the engine can deliver it, and a model fault would otherwise be told as history.
+3. **Vizhinjam: does "feasible at high cost" release the Rs 50 lakh?** The Plan provides Rs 50 lakh for detailed engineering "if the December report is favourable". The report says *feasible at high cost*, and the port is not in the core Plan. (a) **Release it:** the port stays a live proposal for the 1961 mid-term review. (b) Hold it until the 1959 budget. (c) Drop the port. **Recommended: (a)**; it is a small sum and keeps the option.
+
+F3, F4, G1 and G2 are already decided and logged.
+
 ## The year in brief
-<!-- At the close: one paragraph per domain that moved, with links to the months. -->
+See "The 1958 month batch" above (the year in brief, by domain).
 
 ## Months
 - [[January 1958]]: timeline/1958/01.md

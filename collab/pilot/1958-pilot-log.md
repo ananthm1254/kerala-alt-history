@@ -70,3 +70,11 @@
 - page_lint: 0 meta, hidden, dead, front-matter or figure findings. Commit cda697d7.
 - Advisor calls: none (still 3 of 4; the 4th is for phase 6). Spawns: none.
 - Next: phase 6 (year-annual, the batch overview and Decisions for you in _year.md, advisor call 4).
+
+## Session F: phase 6, annual, wiki and the batch (2026-11-15, Sonnet 5.5, advisor present)
+- Annual engines and neighbours filled in `_year.md` (India 298.1 / 1,288.7 for 1958-59 and Ceylon Rs 574 from research/real/1958.md; the 1957 Ceylon figure corrected to 557 in a note). Wiki pages written inline: Second Plan, Foreign Investment Act 1958, Teachers (Service Code) Act 1958, Panchayats (Amendment) Act 1958, 1958 Vaikom by-election, Delimitation Commission (1958). Batch section with three decisions.
+- Advisor call 4 (phase 6, before "Decisions for you") - changed: (1) the first wiki drafts had meta phrasing (engine, seeds, pin, session dates) and were rewritten in-world; I had skipped the skill's review step; (2) added the Delimitation Commission page and checked the Land Reforms Commission (narrated in February); (3) trimmed the decisions to three real forks (pages, growth below population growth, the Vizhinjam Rs 50 lakh) and moved the budget-balance split and wiki gaps to "open for 1959"; (4) added the 1959 deficit-against-floor note. Advisor calls for the year: 4 of 4.
+- Spawns: none. Deviations: none.
+- Anomaly the advisor-less steps could have missed: wiki drafts' meta phrasing (caught by call 4, not by a checklist: add a grep to the phase-6 routine).
+- Not written: KIDC and Family Planning Board pages (1957 gaps), a Land Reforms Commission page.
+- Next: user answers the batch; session G = phase 7 (year-approve).

@@ -32,7 +32,7 @@ aliases: [Second Five-Year Plan, Second Plan (Kerala), Kerala Second Five-Year P
 The **Second Five-Year Plan (Kerala)** covers 1 August 1958 to 31 July 1963. The [[Planning Board of Kerala]] reviewed the [[First Five-Year Plan (Kerala)|First Plan]] in August 1958, assessed five proposals in September, chose the size in October, fixed the heads in November, and sent the Plan Frame to the cabinet in December.[^aug][^oct][^dec]
 
 ## Background
-The engine had no Second Plan until this year: after July 1958 the First Plan's shares simply carried on. The Board's August review found the First Plan's schemes behind schedule and listed what the Government had done outside the plan, among them the Industrial Policy Statement 1957, the [[Kerala Industrial Development Corporation]], the [[Foreign Investment Act 1958]], the Kayamkulam thermal station, the Aluva tyre works and the [[Kerala Family Planning Board]].[^aug]
+No successor plan existed when the First Plan ended on 31 July 1958. The Board's August review found the First Plan's schemes behind schedule and listed what the Government had done outside the plan, among them the Industrial Policy Statement 1957, the [[Kerala Industrial Development Corporation]], the [[Foreign Investment Act 1958]], the Kayamkulam thermal station, the Aluva tyre works and the [[Kerala Family Planning Board]].[^aug]
 
 ## Size and financing
 The Board offered three sizes and the plan took the largest, the "big push", financed as a **core** that fits inside the Reserve Bank's six-month import-cover floor and a **reserve** released item by item as foreign credits and partners are signed.[^oct]
@@ -59,8 +59,8 @@ The Board offered three sizes and the plan took the largest, the "big push", fin
 ## Targets for 1962–63
 Growth 3.5% a year; power 161.5 MW (191.5 MW with Kayamkulam unit 2); rice 1.30 Mt with imports held at 0.35–0.40 Mt; 35,500 teachers and 8,600 beds; manufactured and processed exports about Rs 700 lakh a year; revenue about 6.8% of GDP.[^dec]
 
-## In the simulation
-The engine adopts the plan in December 1958 with shares of 0.33 (social), 0.345 (industry) and 0.325 (works) and a review year of 1961. Only the shares act, from the July 1959 budget. The project list, the reserve's triggers and the pinning of budget heads are left to the 1959 cycle.[^dec]
+## Adoption and next steps
+The cabinet adopts the plan in December 1958, with sector shares of 33% (social), 34.5% (industry) and 32.5% (works) and a mid-term review in 1961. The shares first govern the budget for ME 1135, presented in July 1959. The project list, the conditions that release each reserve item, and the fixing of budget heads against the targets are still to be settled.[^dec]
 
 ## See also
 - [[First Five-Year Plan (Kerala)]]
@@ -71,8 +71,8 @@ The engine adopts the plan in December 1958 with shares of 0.33 (social), 0.345 
 ## References
 {{references}}
 
-[^aug]: Timeline, [[August 1958]]; the Planning Board working session of 15 November 2026 (`collab/pilot/1958-planning-board-session.md`).
+[^aug]: Timeline, [[August 1958]]; the Planning Board's review of the First Plan and its Second Plan heads (August–November 1958).
 [^sep]: Timeline, [[September 1958]].
 [^oct]: Timeline, [[October 1958]]; simulation run `world-1958-01_1958-12-steer-s1958`.
 [^nov]: Timeline, [[November 1958]].
-[^dec]: Timeline, [[December 1958]]; simulation run `world-1958-01_1958-12-steer-s1958` (Plan Frame event).
+[^dec]: Timeline, [[December 1958]]; Plan Frame, December 1958 (simulation run `world-1958-01_1958-12-steer-s1958`).

@@ -19,12 +19,12 @@ The **1958 Vaikom by-election** filled the seat of [[Vaikom]] in the [[Popular A
 | Share of the vote | 45.0% |
 | Turnout | 75.6% |
 | Margin | about 16.6 points |
-| Opponent | the [[Left Front (Kerala)|Left Front]]; the candidate and runner-up are not given in the sources |
+| Opponent | the [[Left Front (Kerala)|Left Front]]; candidate and runner-up not yet recorded |
 | Effect | the Government returns to 82 of 160 seats |
 
-The ministry of [[Pattom Thanu Pillai]] had held 81 seats since John's death. The engine gave the Government a 93.5% chance of winning the seat.[^feb]
+The ministry of [[Pattom Thanu Pillai]] had held 81 seats since John's death. The seat was regarded as safe for the Government.[^feb]
 
-<!-- TODO: polling day, candidate names and vote counts are not in the sources. -->
+<!-- TODO: polling day, candidate names and vote counts are not yet recorded. -->
 
 ## References
 {{references}}
