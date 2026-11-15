@@ -20,7 +20,9 @@ india:
   their_mission: Thiruvananthapuram (assumed with the treaty; the form is not yet canon)
   treaties: ["Treaty of Friendship, 15 Aug 1947; working terms Dec 1947 (own tariff, free trade, semi-open border, Periyar lease, rupee legal tender to 15 Aug 1950, Malabar-Canara railway purchase); confirmed by an exchange of letters after India became a republic (Feb 1950)"]
   interests: [trade (most of Kerala's), the border and the travel permit, the rupee peg, the Periyar lease, the language border, UN sponsorship]
-  next: '1957: India''s second general election (watched as a neighbour); the TMK''s reply to the renewed language-talks offer; Mahé stays an Indian enclave'
+  next: '1958: the Treaty and India''s import rules (enforced on goods bound for India since 1957); a new approach on cotton and yarn; Mahe stays an Indian enclave'
+  record_1957:
+    - '1957: the Kingdom enforces India''s import rules on goods bound for India, to protect the Treaty (R2; 1957/05); India refuses a cotton and yarn supply clause (F2, p 0.65; approved 2026-11-15; 1957/10)'
   record_1956:
     - '1956-11: India''s States Reorganisation Act takes effect (R); no force in the Kingdom; the ministry renews its offer of language talks; Kannada protest at Mangalore (19 Nov) (1956/11)'
   record_1955:
@@ -62,7 +64,9 @@ ceylon:
   mission: Colombo (1948, P7)
   treaties: ["exchange of letters on the Malayalis in Ceylon (Aug 1951)"]
   interests: [Malayalis in Ceylon and the 1948-49 citizenship laws, trade, shipping, later the Tamil question (arc E)]
-  next: 'The stalled talks on Kerala nationals (after Sinhala Only); whether to reopen them is open'
+  next: 'The stalled talks on Kerala nationals; relief after the December 1957 floods given'
+  record_1957:
+    - '1957-12: after the late-December floods Kerala sends a medical team and a gift of about Rs 2 lakh, accepted with thanks (R3, p 0.85; approved 2026-11-15; 1957/12)'
   record_1956:
     - '1956-07: after the Sinhala Only Act and the June riots the talks on Kerala nationals stall and some nationals come home (F1, p 0.35; approved 2026-11-13; 1956/07)'
   record_1955:

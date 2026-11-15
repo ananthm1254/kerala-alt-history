@@ -276,8 +276,8 @@ Police (Amendment) Bill on 7 August (65–67), on thin attendance. It already lo
 **Answer by letter, or "accept as recommended".** On your answer: the decisions go to `state/decisions.md` and the steering file, any
 rerun is done, then phase 5 (the month pages).
 
-## The 1957 month batch (draft, for the user)
-Drafted 2026-11-15 by Claude. Pages [[January 1957]] to [[December 1957]] (`timeline/1957/01`–`12`, status draft). Run
+## The 1957 month batch (approved)
+Drafted 2026-11-15 by Claude; **approved 2026-11-15** (user: "Approve as recommended"). Pages [[January 1957]] to [[December 1957]] (`timeline/1957/01`–`12`, status approved). Run
 `world-1957-01_1957-12-steer-s1957` (seed 1957, from the approved end-1956 World, steer approved), **r8**: r1–r7 are archived as
 `_archive_world-1957-steer-s1957-r1` to `-r7`. No rerun changed an event's outcome or a draw after you accepted the stops (M1–M4).
 The run check gives 0 errors and 1 warning. The writers' brief is `collab/scratch/1957-months/BRIEF.md`.
@@ -331,7 +331,7 @@ The run check gives 0 errors and 1 warning. The writers' brief is `collab/scratc
     Minister makes a statement. The CPK falls to 28.3%.
   - **June:** a no-confidence motion is lost **72–74**, and the **Foreign Contributions (Regulation) Act** passes 77–75.
   - **August:** two bills are lost on thin attendance (65–66 and 65–67), and the ministry carries on.
-  - **October:** [[A. J. John]] dies; the Government holds 81.
+  - **October:** [[A. J. John]], Minister for Education since 1947, dies; the Prime Minister takes charge of Education, and the Government holds 81.
   - **November:** the **Foreign Investment Bill** goes to a select committee.
   - The year has **33 Acts** and 5 Ordinances, none of which lapse. Approval drifts from 32.1% to **30.8%**.
 - **Industry and the economy.**
@@ -355,7 +355,7 @@ The run check gives 0 errors and 1 warning. The writers' brief is `collab/scratc
   December floods. The world's year: the Treaty of Rome, Ghana, Malaya, Sputnik.
 - **Sport.** **Alappuzha Coir Mills SC** win the league (April), and **Malabar** win the inter-division title, 3–2 against Cochin (May).
 
-### Decisions for you
+### Decisions for the user (all approved as recommended, 2026-11-15)
 1. **Approve the batch as drafted**, with the draws of the year:
    - P. T. Madhavi as Speaker;
    - the Changanassery result;
@@ -368,6 +368,7 @@ The run check gives 0 errors and 1 warning. The writers' brief is `collab/scratc
      registry before the 1958 run (a method task);
    - (b) rerun October–December with the death.
    *Recommended: (a).* No division in November–December was close, so his vote changes no reported result.
+   *Done:* in `world_approved` his roster status is "died 1957", his registry entry ends 1957-10 (death), and Vaikom is queued for a by-election (vacated 1957-10, held about February 1958). He was the **Minister for Education**: the pages have the Prime Minister take charge of it, and his House record no longer holds the portfolio, so the appointment rule names a successor in January 1958 (a draw for the 1958 review); the real-death-dates task is on the board before the 1958 run.
 3. **Numbers the engines still hold twice** (the national accounts table below): RBK reserves (ledger Rs 6,740 lakh against econ's
    3,116), the current account (1.2% against 0.14% of GDP), the budget balance (net lending −2.3% against econ's −0.97% and the
    budget's Rs 519 lakh), and econ's price level (+8.0% against consumer prices +3.8%, which lifts nominal GDP).
@@ -375,11 +376,13 @@ The run check gives 0 errors and 1 warning. The writers' brief is `collab/scratc
      The 1957 pages stay as drafted and name their source;
    - (b) leave it.
    *Recommended: (a).*
+   *Approved (a):* a build before the 1958 run (D15 phase 0 completion).
 4. **The population series break:** 1956 was published on the legacy engine (20.60 M, death rate 14.3), and 1957 is on demography's
    (20.97 M, death rate 16.3).
    - (a) **state the break on this page as a new series**, as for poverty in 1956; the approved 1956 pages stay;
    - (b) restate 1956 too.
    *Recommended: (a).*
+   *Done:* the break is stated under "Annual engines".
 5. **Small open details,** left open on the pages: the Changanassery runner-up, the newspaper of May, the festival dates and the Vaikom
    by-election date. *Recommended:* leave them; the by-election date goes into the 1958 steering file.
 

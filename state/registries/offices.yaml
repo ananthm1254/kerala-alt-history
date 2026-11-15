@@ -61,7 +61,8 @@ cabinet:                    # ministers (D10, user 2026-10-20); dates ISO
   - {office: Revenue and Land, name: K. Kelappan, from: "1947-08-15", to: "1951-03-01", note: "Lost his Malabar seat in the 1951 election and left the cabinet when the new House met (timeline/1951/03.md)"}
   - {office: Industries and Labour, name: Panampilly Govinda Menon, from: "1947-08-15", to: "1948-09", note: "Resigned over the police's handling of the coir strikes (K7 draw, month-1947-1948-s1948); approved 2026-10-20. Senator for Cochin (KSC) from 1953-03-01"}
   - {office: Industries and Labour, name: M. P. John Varkey, from: "1948-09", seat: Angamaly, note: "approved 2026-10-20"}
-  - {office: Education, name: A. J. John, from: "1947-08-15", seat: Vaikom}
+  - {office: Education, name: A. J. John, from: "1947-08-15", to: "1957-10-01", seat: Vaikom, note: "died in office 1 October 1957 (real, P-2; timeline/1957/10.md)"}
+  - {office: Education, name: Pattom A. Thanu Pillai, from: "1957-10-01", marker: ◆, note: "the Prime Minister in charge until an appointment (the appointment rule draws one in January 1958; timeline/1957/10.md)"}
   - {office: Food and Supply, name: K. P. Kesava Menon, from: "1947-08-15", to: "1956-02", seat: Tarur, note: "Lost his seat in the February 1956 election; elected senator (Malabar) 1 March 1956"}
   - {office: Health, name: M. Mammu Haji, from: "1947-08-15", to: "1951-03-01", note: "Lost his Malabar seat in the 1951 election (timeline/1951/03.md)"}
   - {office: Public Works, name: N. P. Raman, from: "1947-08-15", to: "1951-03-01", note: "Lost his Malabar seat in the 1951 election (timeline/1951/03.md); nominated senator (KSC) from 1953-03-01"}
@@ -80,7 +81,7 @@ speaker:
   title: Speaker of the Assembly
   holders:
   - {name: V. Itty Kurian, party: kerala_state_congress, from: "1949-02", seat: Nemom, note: "elected by the House; engine draw (C3, approved 2026-10-22; leg-1949-s1949). Speaker in the approved 1953 roster. TODO: his election by the 1951 House is not recorded in the month pages (the 1951 year file left it to the engine)"}
-  - {name: TODO, from: "1956-03", note: "V. Itty Kurian became Food and Supply minister on 1 March 1956; the run still lists him as Speaker (speaker_pid not refreshed on appointment); his successor is not in canon. Method task T-0114"}
+  - {name: P. T. Madhavi, party: kerala_state_congress, from: "1957-02-11", seat: Neyyattinkara, marker: ◆, note: "elected by the House when it met (A-LG-D4 draw, approved 2026-11-15; timeline/1957/02.md); who chaired between March 1956 and February 1957 is not in canon"}
 deputy_speaker: {holders: [], note: "TODO: not named in canon"}
 
 senate_presiding_officers:
