@@ -505,8 +505,8 @@
    "identity_national_min": 0.27945,
    "identity_fired": 0,
    "govt_approval_pct": 32.1,
-   "intention_ksc": 0.284,
-   "intention_cpk": 0.253,
+   "intention_ksc": 0.353,
+   "intention_cpk": 0.294,
    "unrest": 0.0385,
    "news_active": 6,
    "mov_tamil_taluk_sup": 0.0232,
@@ -515,15 +515,17 @@
    "mov_canara_sup": 0.0017,
    "mov_canara_rad": 0.229,
    "mov_canara_demand": "language_rights",
-   "ksc_majority_risk": 0.235,
+   "ksc_majority_risk": 0.04,
    "mmp_fear_threshold": 0.35,
    "covert_us_lakh": 4.75,
-   "covert_ussr_lakh": 10.38,
+   "covert_ussr_lakh": 10.39,
    "cpk_line": 0.291,
    "boom_gap": 0.0,
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
    "politics_growth_per_head": 0.0009,
+   "politics_reshare_kerala_socialist_party_before": 0.2174,
+   "politics_reshare_kerala_socialist_party_after": 0.1,
    "politics_roll_adults_m": 9.8894,
    "politics_roll_before_m": 8.4808,
    "leg_sittings": 0,
@@ -3373,8 +3375,8 @@
    "identity_national_min": 0.27737,
    "identity_fired": 0,
    "govt_approval_pct": 32.1,
-   "intention_ksc": 0.284,
-   "intention_cpk": 0.255,
+   "intention_ksc": 0.353,
+   "intention_cpk": 0.297,
    "unrest": 0.0378,
    "news_active": 4,
    "mov_tamil_taluk_sup": 0.0231,
@@ -3384,7 +3386,7 @@
    "mov_canara_rad": 0.231,
    "mov_canara_demand": "language_rights",
    "covert_us_lakh": 4.85,
-   "covert_ussr_lakh": 10.09,
+   "covert_ussr_lakh": 10.11,
    "cpk_line": 0.279,
    "boom_gap": 0.0,
    "bust_distress": 0.0,
@@ -6108,9 +6110,9 @@
    "phase4_unemployment_pct": 4.486,
    "identity_national_min": 0.2753,
    "identity_fired": 0,
-   "govt_approval_pct": 31.9,
-   "intention_ksc": 0.284,
-   "intention_cpk": 0.255,
+   "govt_approval_pct": 32.0,
+   "intention_ksc": 0.354,
+   "intention_cpk": 0.298,
    "unrest": 0.0372,
    "news_active": 6,
    "mov_tamil_taluk_sup": 0.023,
@@ -6120,7 +6122,7 @@
    "mov_canara_rad": 0.233,
    "mov_canara_demand": "language_rights",
    "covert_us_lakh": 4.94,
-   "covert_ussr_lakh": 9.81,
+   "covert_ussr_lakh": 9.84,
    "cpk_line": 0.289,
    "boom_gap": 0.0,
    "bust_distress": 0.0,
@@ -8859,9 +8861,9 @@
    "phase4_unemployment_pct": 4.505,
    "identity_national_min": 0.27326,
    "identity_fired": 0,
-   "govt_approval_pct": 31.9,
-   "intention_ksc": 0.284,
-   "intention_cpk": 0.253,
+   "govt_approval_pct": 32.0,
+   "intention_ksc": 0.355,
+   "intention_cpk": 0.296,
    "unrest": 0.0366,
    "news_active": 6,
    "mov_tamil_taluk_sup": 0.0229,
@@ -8871,7 +8873,7 @@
    "mov_canara_rad": 0.235,
    "mov_canara_demand": "language_rights",
    "covert_us_lakh": 5.03,
-   "covert_ussr_lakh": 9.55,
+   "covert_ussr_lakh": 9.59,
    "cpk_line": 0.28,
    "boom_gap": 0.0,
    "bust_distress": 0.0,
@@ -9703,7 +9705,7 @@
     "kind": "wage:private",
     "frm": "firm",
     "to": "hh",
-    "amount_lakh": 470.48065622291773,
+    "amount_lakh": 470.4806564256857,
     "sector": "coconut_coir",
     "engine": "econ_m"
    },
@@ -11541,8 +11543,8 @@
    "identity_national_min": 0.27123,
    "identity_fired": 0,
    "govt_approval_pct": 31.4,
-   "intention_ksc": 0.288,
-   "intention_cpk": 0.24,
+   "intention_ksc": 0.362,
+   "intention_cpk": 0.283,
    "unrest": 0.036,
    "news_active": 5,
    "mov_tamil_taluk_sup": 0.0228,
@@ -11552,7 +11554,7 @@
    "mov_canara_rad": 0.236,
    "mov_canara_demand": "language_rights",
    "covert_us_lakh": 5.1,
-   "covert_ussr_lakh": 9.3,
+   "covert_ussr_lakh": 9.35,
    "cpk_line": 0.271,
    "boom_gap": 0.0,
    "bust_distress": 0.0,
@@ -11596,7 +11598,7 @@
     "kind": "covert_exposed",
     "id": "covert-ussr-1957-05",
     "p": 1.0,
-    "text": "ussr: covert funding of communist_party is exposed (about Rs 10.77 lakh a year)",
+    "text": "ussr: covert funding of communist_party is exposed (about Rs 10.79 lakh a year)",
     "event": {
      "label": "1957-05",
      "actor": "ussr",
@@ -11604,8 +11606,8 @@
      "funded": [
       "communist_party"
      ],
-     "annual_lakh": 10.77,
-     "p": 0.0369
+     "annual_lakh": 10.79,
+     "p": 0.037
     }
    }
   ],
@@ -12373,7 +12375,7 @@
     "kind": "wage:private",
     "frm": "firm",
     "to": "hh",
-    "amount_lakh": 471.0700245986344,
+    "amount_lakh": 471.0700248008984,
     "sector": "coconut_coir",
     "engine": "econ_m"
    },
@@ -13762,7 +13764,7 @@
     "section": "politics",
     "importance": "major",
     "size": {
-     "annual_lakh": 10.77
+     "annual_lakh": 10.79
     },
     "sponsor": "ussr",
     "funded": [
@@ -13817,7 +13819,7 @@
     "run_id": "world-1957-01_1957-12-steer-s1957",
     "importance": "low",
     "links": [],
-    "probability": 0.2273,
+    "probability": 0.2269,
     "outcome": true,
     "period": "1957-06"
    },
@@ -14376,9 +14378,9 @@
    "phase4_unemployment_pct": 4.599,
    "identity_national_min": 0.26923,
    "identity_fired": 0,
-   "govt_approval_pct": 30.6,
-   "intention_ksc": 0.286,
-   "intention_cpk": 0.242,
+   "govt_approval_pct": 30.7,
+   "intention_ksc": 0.36,
+   "intention_cpk": 0.285,
    "unrest": 0.0354,
    "news_active": 6,
    "mov_tamil_taluk_sup": 0.0227,
@@ -14388,7 +14390,7 @@
    "mov_canara_rad": 0.238,
    "mov_canara_demand": "language_rights",
    "covert_us_lakh": 5.18,
-   "covert_ussr_lakh": 9.06,
+   "covert_ussr_lakh": 9.12,
    "cpk_line": 0.266,
    "boom_gap": 0.0,
    "bust_distress": 0.0,
@@ -15214,7 +15216,7 @@
     "kind": "wage:private",
     "frm": "firm",
     "to": "hh",
-    "amount_lakh": 471.4454820431148,
+    "amount_lakh": 471.4454822452492,
     "sector": "coconut_coir",
     "engine": "econ_m"
    },
@@ -16329,7 +16331,7 @@
     "frm": "hh",
     "to": "firm",
     "sector": "finance_realestate",
-    "amount_lakh": 313.253903,
+    "amount_lakh": 313.253904,
     "engine": "households"
    },
    {
@@ -16714,7 +16716,7 @@
     "run_id": "world-1957-01_1957-12-steer-s1957",
     "importance": "low",
     "links": [],
-    "probability": 0.2284,
+    "probability": 0.2279,
     "outcome": false,
     "period": "1957-07"
    },
@@ -17250,9 +17252,9 @@
    "phase4_unemployment_pct": 4.649,
    "identity_national_min": 0.26726,
    "identity_fired": 0,
-   "govt_approval_pct": 30.3,
-   "intention_ksc": 0.285,
-   "intention_cpk": 0.241,
+   "govt_approval_pct": 30.4,
+   "intention_ksc": 0.36,
+   "intention_cpk": 0.285,
    "unrest": 0.0349,
    "news_active": 6,
    "mov_tamil_taluk_sup": 0.0226,
@@ -17262,7 +17264,7 @@
    "mov_canara_rad": 0.24,
    "mov_canara_demand": "language_rights",
    "covert_us_lakh": 5.24,
-   "covert_ussr_lakh": 8.84,
+   "covert_ussr_lakh": 8.91,
    "cpk_line": 0.263,
    "boom_gap": 0.0,
    "bust_distress": 0.0,
@@ -17298,7 +17300,7 @@
    "acc_current_account_lakh": 50.33,
    "acc_gov_net_lending_lakh": -120.57,
    "acc_hh_balance_lakh": 13.63,
-   "acc_bop_residual_lakh": 0.0
+   "acc_bop_residual_lakh": -0.0
   },
   "proposals": [
    {
@@ -18011,7 +18013,7 @@
     "kind": "interest:bank_deposits",
     "frm": "bank",
     "to": "hh",
-    "amount_lakh": 8.043779455090421,
+    "amount_lakh": 8.043779455090425,
     "engine": "money"
    },
    {
@@ -18075,7 +18077,7 @@
     "kind": "wage:private",
     "frm": "firm",
     "to": "hh",
-    "amount_lakh": 470.79136448602526,
+    "amount_lakh": 470.79136468847275,
     "sector": "coconut_coir",
     "engine": "econ_m"
    },
@@ -18139,7 +18141,7 @@
     "kind": "wage:private",
     "frm": "firm",
     "to": "hh",
-    "amount_lakh": 27.338048258117016,
+    "amount_lakh": 27.338048458117008,
     "sector": "finance_realestate",
     "engine": "econ_m"
    },
@@ -18154,14 +18156,14 @@
     "kind": "tax:direct",
     "frm": "hh",
     "to": "gov",
-    "amount_lakh": 27.226162188374886,
+    "amount_lakh": 27.2261621975791,
     "engine": "econ_m"
    },
    {
     "kind": "tax:indirect",
     "frm": "firm",
     "to": "gov",
-    "amount_lakh": 231.3520497283526,
+    "amount_lakh": 231.35204983251992,
     "engine": "econ_m"
    },
    {
@@ -19074,7 +19076,7 @@
     "frm": "hh",
     "to": "firm",
     "sector": "rice_food",
-    "amount_lakh": 453.99426,
+    "amount_lakh": 453.994261,
     "engine": "households"
    },
    {
@@ -19224,7 +19226,7 @@
     "kind": "import",
     "frm": "firm",
     "to": "row",
-    "amount_lakh": 50.5217298260412,
+    "amount_lakh": 50.5217298705543,
     "good": "sugar",
     "partner": "india",
     "engine": "imports"
@@ -19233,7 +19235,7 @@
     "kind": "import",
     "frm": "firm",
     "to": "row",
-    "amount_lakh": 5.613525536226801,
+    "amount_lakh": 5.6135255411727005,
     "good": "sugar",
     "partner": "rest_of_world",
     "engine": "imports"
@@ -19242,7 +19244,7 @@
     "kind": "import",
     "frm": "firm",
     "to": "row",
-    "amount_lakh": 129.9134086906152,
+    "amount_lakh": 129.91340880507778,
     "good": "other_food",
     "partner": "india",
     "engine": "imports"
@@ -19251,7 +19253,7 @@
     "kind": "import",
     "frm": "firm",
     "to": "row",
-    "amount_lakh": 10.826117390884601,
+    "amount_lakh": 10.82611740042315,
     "good": "other_food",
     "partner": "ceylon",
     "engine": "imports"
@@ -19260,7 +19262,7 @@
     "kind": "import",
     "frm": "firm",
     "to": "row",
-    "amount_lakh": 75.7828217361922,
+    "amount_lakh": 75.78282180296203,
     "good": "other_food",
     "partner": "rest_of_world",
     "engine": "imports"
@@ -20106,9 +20108,9 @@
    "phase4_unemployment_pct": 4.711,
    "identity_national_min": 0.2653,
    "identity_fired": 0,
-   "govt_approval_pct": 30.3,
-   "intention_ksc": 0.284,
-   "intention_cpk": 0.243,
+   "govt_approval_pct": 30.4,
+   "intention_ksc": 0.36,
+   "intention_cpk": 0.287,
    "unrest": 0.0343,
    "news_active": 7,
    "mov_tamil_taluk_sup": 0.0225,
@@ -20118,7 +20120,7 @@
    "mov_canara_rad": 0.242,
    "mov_canara_demand": "language_rights",
    "covert_us_lakh": 5.3,
-   "covert_ussr_lakh": 8.63,
+   "covert_ussr_lakh": 8.7,
    "cpk_line": 0.253,
    "boom_gap": 0.0,
    "bust_distress": 0.0,
@@ -20154,7 +20156,7 @@
    "acc_current_account_lakh": 103.75,
    "acc_gov_net_lending_lakh": -127.87,
    "acc_hh_balance_lakh": 80.32,
-   "acc_bop_residual_lakh": -0.0
+   "acc_bop_residual_lakh": 0.0
   },
   "proposals": [
    {
@@ -20893,7 +20895,7 @@
     "kind": "interest:bank_deposits",
     "frm": "bank",
     "to": "hh",
-    "amount_lakh": 8.098740307229653,
+    "amount_lakh": 8.09874030664032,
     "engine": "money"
    },
    {
@@ -20957,7 +20959,7 @@
     "kind": "wage:private",
     "frm": "firm",
     "to": "hh",
-    "amount_lakh": 470.59898944555505,
+    "amount_lakh": 470.59898964817233,
     "sector": "coconut_coir",
     "engine": "econ_m"
    },
@@ -22842,9 +22844,9 @@
    "phase4_unemployment_pct": 4.78,
    "identity_national_min": 0.26337,
    "identity_fired": 0,
-   "govt_approval_pct": 30.3,
-   "intention_ksc": 0.284,
-   "intention_cpk": 0.243,
+   "govt_approval_pct": 30.4,
+   "intention_ksc": 0.361,
+   "intention_cpk": 0.288,
    "unrest": 0.0338,
    "news_active": 7,
    "mov_tamil_taluk_sup": 0.0224,
@@ -22854,7 +22856,7 @@
    "mov_canara_rad": 0.244,
    "mov_canara_demand": "language_rights",
    "covert_us_lakh": 5.36,
-   "covert_ussr_lakh": 8.43,
+   "covert_ussr_lakh": 8.51,
    "cpk_line": 0.255,
    "boom_gap": 0.0,
    "bust_distress": 0.0,
@@ -23584,7 +23586,7 @@
     "kind": "bank_failure_loss",
     "frm": "bank",
     "to": "hh",
-    "amount_lakh": 2.6192498826569763,
+    "amount_lakh": 2.6192498824706183,
     "instrument": "deposits",
     "direction": "decrease",
     "engine": "money"
@@ -23593,7 +23595,7 @@
     "kind": "bank_failure_loss",
     "frm": "hh",
     "to": "bank",
-    "amount_lakh": 2.6192498826569763,
+    "amount_lakh": 2.6192498824706183,
     "capital": true,
     "engine": "money"
    },
@@ -23617,7 +23619,7 @@
     "kind": "interest:bank_deposits",
     "frm": "bank",
     "to": "hh",
-    "amount_lakh": 8.292471825744853,
+    "amount_lakh": 8.292471825154847,
     "engine": "money"
    },
    {
@@ -23681,7 +23683,7 @@
     "kind": "wage:private",
     "frm": "firm",
     "to": "hh",
-    "amount_lakh": 473.4850145996732,
+    "amount_lakh": 473.48501480205664,
     "sector": "coconut_coir",
     "engine": "econ_m"
    },
@@ -25646,9 +25648,9 @@
    "phase4_unemployment_pct": 4.835,
    "identity_national_min": 0.26147,
    "identity_fired": 0,
-   "govt_approval_pct": 30.1,
-   "intention_ksc": 0.284,
-   "intention_cpk": 0.244,
+   "govt_approval_pct": 30.2,
+   "intention_ksc": 0.36,
+   "intention_cpk": 0.29,
    "unrest": 0.0334,
    "news_active": 8,
    "mov_tamil_taluk_sup": 0.0223,
@@ -25658,7 +25660,7 @@
    "mov_canara_rad": 0.246,
    "mov_canara_demand": "language_rights",
    "covert_us_lakh": 5.41,
-   "covert_ussr_lakh": 8.24,
+   "covert_ussr_lakh": 8.33,
    "cpk_line": 0.25,
    "boom_gap": 0.0,
    "bust_distress": 0.0,
@@ -26377,7 +26379,7 @@
     "kind": "bank_failure_loss",
     "frm": "bank",
     "to": "hh",
-    "amount_lakh": 6.264095633382106,
+    "amount_lakh": 6.264095632950548,
     "instrument": "deposits",
     "direction": "decrease",
     "engine": "money"
@@ -26386,7 +26388,7 @@
     "kind": "bank_failure_loss",
     "frm": "hh",
     "to": "bank",
-    "amount_lakh": 6.264095633382106,
+    "amount_lakh": 6.264095632950548,
     "capital": true,
     "engine": "money"
    },
@@ -26410,14 +26412,14 @@
     "kind": "interest:bank_deposits",
     "frm": "bank",
     "to": "hh",
-    "amount_lakh": 8.56325091739299,
+    "amount_lakh": 8.563250916803034,
     "engine": "money"
    },
    {
     "kind": "currency",
     "frm": "rbk",
     "to": "hh",
-    "amount_lakh": 102.88429292138352,
+    "amount_lakh": 102.88429291429544,
     "instrument": "currency",
     "direction": "increase",
     "engine": "money"
@@ -26503,7 +26505,7 @@
     "kind": "wage:private",
     "frm": "firm",
     "to": "hh",
-    "amount_lakh": 472.90267337911115,
+    "amount_lakh": 472.9026735817758,
     "sector": "coconut_coir",
     "engine": "econ_m"
    },
@@ -28101,11 +28103,11 @@
     "iso": "1957-11-08",
     "section": "draws",
     "marker": "(S: world-1957-01_1957-12-steer-s1957)",
-    "text": "No-confidence notice in the November\u2013December session, 1957: p = 0.228, not drawn (A-LG-N5: hazard from the majority's margin, approval and unrest)",
+    "text": "No-confidence notice in the November\u2013December session, 1957: p = 0.227, not drawn (A-LG-N5: hazard from the majority's margin, approval and unrest)",
     "run_id": "world-1957-01_1957-12-steer-s1957",
     "importance": "low",
     "links": [],
-    "probability": 0.2278,
+    "probability": 0.2273,
     "outcome": false,
     "period": "1957-11"
    },
@@ -28611,9 +28613,9 @@
    "phase4_unemployment_pct": 4.869,
    "identity_national_min": 0.25958,
    "identity_fired": 0,
-   "govt_approval_pct": 30.2,
-   "intention_ksc": 0.284,
-   "intention_cpk": 0.245,
+   "govt_approval_pct": 30.3,
+   "intention_ksc": 0.361,
+   "intention_cpk": 0.291,
    "unrest": 0.0329,
    "news_active": 7,
    "mov_tamil_taluk_sup": 0.0222,
@@ -28623,7 +28625,7 @@
    "mov_canara_rad": 0.248,
    "mov_canara_demand": "language_rights",
    "covert_us_lakh": 5.46,
-   "covert_ussr_lakh": 8.06,
+   "covert_ussr_lakh": 8.16,
    "cpk_line": 0.231,
    "boom_gap": 0.0,
    "bust_distress": 0.0,
@@ -28659,7 +28661,7 @@
    "acc_current_account_lakh": 174.18,
    "acc_gov_net_lending_lakh": -144.36,
    "acc_hh_balance_lakh": 32.8,
-   "acc_bop_residual_lakh": 0.0
+   "acc_bop_residual_lakh": -0.0
   },
   "proposals": [
    {
@@ -29345,7 +29347,7 @@
     "kind": "bank_failure_loss",
     "frm": "bank",
     "to": "hh",
-    "amount_lakh": 3.025044057670779,
+    "amount_lakh": 3.0250440574732242,
     "instrument": "deposits",
     "direction": "decrease",
     "engine": "money"
@@ -29354,7 +29356,7 @@
     "kind": "bank_failure_loss",
     "frm": "hh",
     "to": "bank",
-    "amount_lakh": 3.025044057670779,
+    "amount_lakh": 3.0250440574732242,
     "capital": true,
     "engine": "money"
    },
@@ -29378,14 +29380,14 @@
     "kind": "interest:bank_deposits",
     "frm": "bank",
     "to": "hh",
-    "amount_lakh": 8.851839896437792,
+    "amount_lakh": 8.85183989585971,
     "engine": "money"
    },
    {
     "kind": "currency",
     "frm": "rbk",
     "to": "hh",
-    "amount_lakh": 3.398286717023402,
+    "amount_lakh": 3.3982867171705733,
     "instrument": "currency",
     "direction": "increase",
     "engine": "money"
@@ -29471,7 +29473,7 @@
     "kind": "wage:private",
     "frm": "firm",
     "to": "hh",
-    "amount_lakh": 474.0162523015224,
+    "amount_lakh": 474.0162525043537,
     "sector": "coconut_coir",
     "engine": "econ_m"
    },
@@ -31388,8 +31390,8 @@
    "exch_crash": 0.0,
    "econ_m_output_value_lakh": 5519.9,
    "econ_m_wage_lakh": 2800.1,
-   "econ_gdp_crore": 602.3814658653645,
-   "econ_growth_per_head": 0.01183861459216895,
+   "econ_gdp_crore": 602.3814658753645,
+   "econ_growth_per_head": 0.011838614608833398,
    "export_total_lakh": 941.51,
    "export_row_lakh": 478.69,
    "export_row_pepper_lakh": 69.306,
@@ -31469,9 +31471,9 @@
    "phase4_unemployment_pct": 4.888,
    "identity_national_min": 0.25772,
    "identity_fired": 0,
-   "govt_approval_pct": 30.4,
-   "intention_ksc": 0.284,
-   "intention_cpk": 0.244,
+   "govt_approval_pct": 30.5,
+   "intention_ksc": 0.363,
+   "intention_cpk": 0.291,
    "unrest": 0.0325,
    "news_active": 5,
    "mov_tamil_taluk_sup": 0.0222,
@@ -31481,7 +31483,7 @@
    "mov_canara_rad": 0.25,
    "mov_canara_demand": "language_rights",
    "covert_us_lakh": 5.5,
-   "covert_ussr_lakh": 7.9,
+   "covert_ussr_lakh": 8.0,
    "cpk_line": 0.244,
    "boom_gap": 0.0,
    "bust_distress": 0.0,
@@ -32236,14 +32238,14 @@
     "kind": "interest:bank_deposits",
     "frm": "bank",
     "to": "hh",
-    "amount_lakh": 9.128599039678312,
+    "amount_lakh": 9.128599039099353,
     "engine": "money"
    },
    {
     "kind": "repay",
     "frm": "rbk",
     "to": "hh",
-    "amount_lakh": 106.28257963840693,
+    "amount_lakh": 106.282579631466,
     "instrument": "currency",
     "direction": "decrease",
     "engine": "money"
@@ -32329,7 +32331,7 @@
     "kind": "wage:private",
     "frm": "firm",
     "to": "hh",
-    "amount_lakh": 473.76000318170276,
+    "amount_lakh": 473.7600033842009,
     "sector": "coconut_coir",
     "engine": "econ_m"
    },

@@ -23,7 +23,7 @@
   "kind": "covert_exposed",
   "id": "covert-ussr-1957-05",
   "p": 1.0,
-  "text": "ussr: covert funding of communist_party is exposed (about Rs 10.77 lakh a year)",
+  "text": "ussr: covert funding of communist_party is exposed (about Rs 10.79 lakh a year)",
   "event": {
    "label": "1957-05",
    "actor": "ussr",
@@ -31,8 +31,8 @@
    "funded": [
     "communist_party"
    ],
-   "annual_lakh": 10.77,
-   "p": 0.0369
+   "annual_lakh": 10.79,
+   "p": 0.037
   }
  },
  {

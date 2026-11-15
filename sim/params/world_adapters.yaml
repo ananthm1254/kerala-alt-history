@@ -10,6 +10,18 @@ politics:
   # A-PO-R1..R4 (user, 2026-11-15; politics/rolls.py): from this month every January the seats' voters by community follow
   # demography.N (ages roll_min_age+) on the same seat map. Before it W is the 1951 build (approved 1951-56 unchanged).
   rolls_from: "1957-01"
+  # A-PO-W6 (user 2026-11-15): the KSP's support is local. At the split it took a uniform 20% of Congress identification in every seat (A-PO-W3),
+  # 27% by the end of 1957; the user puts it at about 10% of the Congress vote, larger in its own seats and districts and small elsewhere.
+  # One correction in January 1957; base seats are the six members' seats of the October 1956 split (canon).
+  reshares:
+    - month: "1957-01"
+      party: kerala_socialist_party
+      parent: kerala_state_congress
+      target: 0.10
+      base_seats: [Puttur, Irinjalakuda, Kalamassery, Udumbanchola, Kanjirappally North, Vamanapuram]
+      w_district: 0.35
+      w_else: 0.08
+      cap: 0.45
   roll_min_age: 21
   # A-PO-R5 (user 2026-11-15, D19-1 option 1 and the census rule): after each census a Delimitation Commission redraws the seats; its map
   # takes effect at the next general election, applied in the election month before the vote. 1961: the map cut on the 1951 census

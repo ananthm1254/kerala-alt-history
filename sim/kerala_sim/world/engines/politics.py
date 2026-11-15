@@ -542,6 +542,7 @@ class Politics(LocalBodiesMixin, BaseEngine):
             inp["unemployment"] = u_in
         self._c_inputs(world, tick, inp, u_in)                    # T-0089 items 3 and 4 (A-PO-C1, A-PO-C2), from 1955
         j1_events = self._j1_pre(world, tick, inp)
+        self._reshare_pre(world, tick)                          # A-PO-W6: a breakaway's support made local (one month, from params)
         self._rolls_pre(world, tick)                            # A-PO-R1..R4: January rolls from demography (before the class shares)
         self._lb_pre(world, tick)                               # D19 (A-LBD-*): the local bodies' January figures, from `local_bodies.from` (default 1959-01)
         self._hh_pre(world, tick, inp)
@@ -768,6 +769,10 @@ class Politics(LocalBodiesMixin, BaseEngine):
         }
         if getattr(self, "_growth_in", None) is not None and growth_neutral is not None:
             indicators["politics_growth_per_head"] = self._growth_in          # A-EC-G1: the growth approval reads (from 1954)
+        rn = getattr(self, "_reshare_note", None) or {}
+        if rn.get("label") == tick.label and rn.get("party"):           # A-PO-W6
+            indicators[f"politics_reshare_{rn['party']}_before"] = rn["before"]
+            indicators[f"politics_reshare_{rn['party']}_after"] = rn["after"]
         if (getattr(self, "_roll_note", None) or {}).get("label") == tick.label:     # A-PO-R1: the January roll revision
             indicators["politics_roll_adults_m"] = round(self._roll_note["after"] / 1e6, 4)
             indicators["politics_roll_before_m"] = round(self._roll_note["before"] / 1e6, 4)
@@ -836,6 +841,16 @@ class Politics(LocalBodiesMixin, BaseEngine):
         return []
 
     # ------------------------------------------------------------------ A-PO-R1..R4: the electoral rolls from demography
+    def _reshare_pre(self, world, tick: Tick) -> None:
+        """A-PO-W6 (user 2026-11-15): in the month a `politics.reshares` entry names, move a breakaway's identification back to its parent except in
+        its own seats and districts (politics/wings.reshare). Applied once, by month label, so a run that starts later never repeats it."""
+        if self.pw is None:
+            return
+        from ...politics import wings
+        for spec in _load_adapters().get("politics", {}).get("reshares") or []:
+            if str(spec.get("month")) == tick.label:
+                self._reshare_note = {"label": tick.label, **wings.reshare(self.pw, spec)}
+
     def _rolls_pre(self, world, tick: Tick) -> None:
         """Every January from `rolls_from`: reweight the seats' voters by community to demography.N (politics/rolls.py). The class shares the household
         engine applied are reset to what W now holds, so `_hh_apply_classes` re-targets them this month."""

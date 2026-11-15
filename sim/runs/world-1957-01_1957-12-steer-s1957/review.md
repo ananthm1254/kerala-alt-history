@@ -29,13 +29,13 @@ Against world-1956-01_1956-12-steer-s1956 1956-12 against 1957-01. Limits: `jump
 | acc_current_account_lakh | 1956-12: 53.26 | 1957-01: -208.01 | 491% | 50% |
 | acc_gov_net_lending_lakh | 1956-12: -21.84 | 1957-01: -87.72 | 302% | 50% |
 
-## 3. Constant or empty indicator columns (of 230; 14 listed in flat_ok)
+## 3. Constant or empty indicator columns (of 232; 14 listed in flat_ok)
 
 - empty all year: 0 []
-- constant, but different from the previous December (annual-looking): 5 ['actors_residual_min', 'hh_kappa', 'politics_roll_adults_m', 'politics_roll_before_m', 'leg_ordinances_lapsed']
+- constant, but different from the previous December (annual-looking): 7 ['actors_residual_min', 'hh_kappa', 'politics_reshare_kerala_socialist_party_before', 'politics_reshare_kerala_socialist_party_after', 'politics_roll_adults_m', 'politics_roll_before_m', 'leg_ordinances_lapsed']
 - constant and equal to the previous December (monthly and flat, Claude to sort): 52 ['foreign_leverage_india', 'nl_pepper_t_year', 'nl_cardamom_t_year', 'disasters_flood', 'disasters_landslides', 'agri_food_stress', 'health_epidemic_deaths', 'fp_clinics', 'fp_acceptors', 'fp_births_averted', 'fp_sterilised_stock', 'inr_per_krs', 'usd_per_krs', 'krs_par_usd_cents', 'rbk_reserves_inr_share', 'rbk_reserves_gbp_share', 'rbk_reserves_usd_share', 'rbk_fx_valuation_crore', 'xc_takeup', 'exch_crash', 'export_row_coconut_oil_lakh', 'export_row_copra_lakh', 'export_row_fish_lakh', 'export_row_coconut_other_lakh', 'dev_running_cost_lakh', 'power_supply_mw', 'power_factor', 'dev_cdr_cut_per_1000', 'dev_reimbursed_lakh', 'dev_plant_strikes', 'power_thermal_mw', 'coal_imports_t', 'coal_cost_lakh', 'works_output_lakh', 'works_jobs', 'skills_stock', 'skills_tfp_pct', 'rubber_kept_t', 'cotton_imports_t', 'cotton_cost_lakh', 'org_campaigns', 'hh_check_1', 'hh_check_2', 'hh_check_3', 'identity_fired', 'mov_tamil_taluk_demand', 'mov_canara_demand', 'boom_gap', 'bust_distress', 'charisma_cpk', 'leg_adjournment_admitted', 'acc_bop_residual_lakh']
 
-## 4. Indicators outside the kickoff 5th to 95th band (57 columns)
+## 4. Indicators outside the kickoff 5th to 95th band (61 columns)
 
 kickoff-1957-s1957: 30 seeds, 5th to 95th percentile by month.
 
@@ -44,6 +44,7 @@ kickoff-1957-s1957: 30 seeds, 5th to 95th percentile by month.
 | acc_gov_net_lending_lakh | 6 | 1957-07 | -120.57 | -115.727 to -114.919 |
 | acc_hh_balance_lakh | 9 | 1957-01 | 165.95 | 191.905 to 191.94 |
 | bank_failures | 2 | 1957-05 | 2 | 0 to 1.55 |
+| covert_ussr_lakh | 5 | 1957-05 | 9.35 | 9.29 to 9.3 |
 | demog_cbr_ann | 12 | 1957-01 | 39.12 | 42.6 to 42.6 |
 | dev_account_edu_health_lakh | 5 | 1957-08 | 17.4 | 20.3 to 20.3 |
 | dev_account_industry_jv_lakh | 6 | 1957-07 | -125.7 | -116.2 to -116.2 |
@@ -67,9 +68,12 @@ kickoff-1957-s1957: 30 seeds, 5th to 95th percentile by month.
 | hh_poverty_pct | 1 | 1957-12 | 44.675 | 44.9382 to 45.1146 |
 | hh_saving_lakh | 8 | 1957-01 | 163.997 | 189.44 to 190.781 |
 | hh_unmet_lakh | 8 | 1957-02 | 23.78 | 23.308 to 23.347 |
+| intention_cpk | 12 | 1957-01 | 0.294 | 0.24 to 0.254 |
+| intention_ksc | 12 | 1957-01 | 0.353 | 0.282 to 0.28755 |
 | inv_posted_new_lakh | 2 | 1957-01 | 272.308 | 242.956 to 248.373 |
 | inv_public_lakh | 6 | 1957-07 | 24.582 | 19.223 to 19.223 |
 | inv_total_lakh | 8 | 1957-01 | 389.785 | 347.73 to 356.759 |
+| ksc_majority_risk | 1 | 1957-01 | 0.04 | 0.19 to 0.25325 |
 | ledger_gov_net_lending_lakh | 6 | 1957-07 | -120.57 | -115.727 to -114.919 |
 | ledger_rbk_reserves_lakh | 4 | 1957-09 | 6324.96 | 6133.8 to 6194.66 |
 | leg_acts | 3 | 1957-03 | 12 | 0 to 11.55 |
@@ -77,11 +81,7 @@ kickoff-1957-s1957: 30 seeds, 5th to 95th percentile by month.
 | leg_adjournment_notices | 3 | 1957-06 | 1 | 0 to 0 |
 | leg_amendments_adopted | 1 | 1957-06 | 2 | 0 to 0 |
 | leg_amendments_moved | 1 | 1957-06 | 9 | 0 to 3.3 |
-| leg_bills_introduced | 1 | 1957-06 | 2 | 0 to 0.55 |
-| leg_bills_passed_assembly | 1 | 1957-06 | 3 | 0 to 1.1 |
-| leg_calling_attention | 1 | 1957-06 | 3 | 0 to 0.55 |
-| leg_divisions | 1 | 1957-06 | 7 | 0 to 2.2 |
-| ... 17 more |  |  |  |  |
+| ... 21 more |  |  |  |  |
 
 ## 5. Menu outcomes whose fact is missing from effects.facts (0)
 
