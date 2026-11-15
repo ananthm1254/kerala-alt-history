@@ -61,7 +61,10 @@ class LocalBodiesMixin:
         fig = lb.figures(bodies, N, slots, tids, cells, float(cfg.get("household_size", 5.5)), min_age, bodies["tag"].tolist())
         fig["label"] = tick.label
         self._lb_fig = fig
-        k = bodies.kind
+        self._lb_review(tick, fig)
+        bodies = self._lb_df()
+        ub, fu, _ = lb.collapse(bodies, fig)
+        k = ub.kind
         ind = {f"lb_bodies_{kind}": int((k == kind).sum()) for kind in lb.KINDS}
         ind["lb_pop_town_m"] = round(float(fig["pop_u"][:, 1].sum()) / 1e6, 4)
         ind["lb_pop_city_m"] = round(float(fig["pop_u"][:, 2].sum()) / 1e6, 4)
@@ -114,10 +117,11 @@ class LocalBodiesMixin:
         if len(self._lb_fig["pop"]) != len(bodies):
             return
         F, ftids = self._lb_F(tick)
-        B = lb.seat_matrix(F, ftids, bodies)
+        bodies, fu, B = lb.collapse(bodies, self._lb_fig, lb.seat_matrix(F, ftids, bodies))      # merged bodies (a census review) count once
+        self._lb_units_fig = fu
         rng = np.random.default_rng(np.random.SeedSequence([int(world.seed), 1919, int(tick.year)]))      # its own stream: no other draw moves
         prev = getattr(self, "_lb_last", None)
-        res = lb.run_local(self.pw, bodies, self._lb_fig, B, rng, prev, self._lb_cfg().get("election"))
+        res = lb.run_local(self.pw, bodies, fu, B, rng, prev, self._lb_cfg().get("election"))
         self._lb_results = {**getattr(self, "_lb_results", {}), int(tick.year): res}
         self._lb_last = res
         self._lb_done = getattr(self, "_lb_done", set()) | {int(tick.year)}
@@ -139,19 +143,19 @@ class LocalBodiesMixin:
         o["proposals"].append({"engine": "politics", "kind": "local_election", "p": 1.0, "id": f"local-election-{tick.year}", "text": text,
                                "result": summ, "report_md": self._lb_report(res, summ, names)})
         o["assumptions"] = sorted(set(o["assumptions"]) | {"A-LB-8", "A-LB-9", "A-LB-10", "A-LB-11", "A-LB-12"})
-        self._lb_feedback(tick, res, B, names)
+        self._lb_feedback(tick, res, B, fu["pop"])
 
     # ------------------------------------------------------------------ step 5: feedback to the Assembly
     def _lb_fb_cfg(self) -> dict:
         return lb.feedback_cfg(self._lb_cfg().get("feedback"))
 
-    def _lb_feedback(self, tick, res, B, names) -> None:
+    def _lb_feedback(self, tick, res, B, pop) -> None:
         """At a local election: (A-LB-13) each party's organisation in a seat moves with its share of the seat's councils; the factor of the
         last election is taken off first, so effects do not compound. (A-LB-16) the state-wide local vote is kept for the published intention."""
         from ...politics.params import COMMUNITIES
         cfg = self._lb_fb_cfg()
         keys = [p.key for p in self.pw.parties]
-        sig = lb.seat_signals(B, res, keys, self._lb_fig["pop"], COMMUNITIES)
+        sig = lb.seat_signals(B, res, keys, pop, COMMUNITIES)
         fac = lb.org_factor(sig, cfg)
         S = fac.shape[0]
         applied = getattr(self, "_lb_org_applied", None) or {}
@@ -184,15 +188,17 @@ class LocalBodiesMixin:
         cfg = self._lb_fb_cfg()
         months = (tick.year - poll["year"]) * 12 + tick.month - poll["month"]
         bodies = self._lb_df()
-        if getattr(self, "_lb_fig", None) is None or len(self._lb_fig["pop"]) != len(bodies) or len(res) != len(bodies):
+        if getattr(self, "_lb_fig", None) is None or len(self._lb_fig["pop"]) != len(bodies):
             return
         F, ftids = self._lb_F(tick)
+        bodies, fu, Bu = lb.collapse(bodies, self._lb_fig, lb.seat_matrix(F, ftids, bodies))
+        if len(res) != len(bodies):
+            return
         key = (len(pw.E.seats), id(F), int(res["electorate"].sum()), min(max(months, 0), int(cfg["tenure_months"])))
         if getattr(self, "_lb_refresh_key", None) == key and getattr(pw, "lb_local", None) is not None:
             return
-        B = lb.seat_matrix(F, ftids, bodies)
         keys = [p.key for p in pw.parties]
-        sig = lb.seat_signals(B, res, keys, self._lb_fig["pop"], COMMUNITIES)
+        sig = lb.seat_signals(Bu, res, keys, fu["pop"], COMMUNITIES)
         pw.lb_local = lb.grievance(sig, cfg, months)
         pw.lb_pool = sig["pool"]
         pw.lb_pool_bonus = cfg["pool_bonus"]
@@ -225,6 +231,29 @@ class LocalBodiesMixin:
         tw = res[res.kind != "panchayat"].party_control.value_counts()
         lines.append("| Municipalities and corporations | " + " | ".join(str(int(tw.get(k, 0))) for k in parties) + " |")
         return chr(10).join(lines)
+
+    def _lb_review(self, tick, fig) -> None:
+        """A-LB-17 (D19-5): the January after a census (first 1962), list the promotions and mergers the rule gives. They are a proposal for the
+        user, never applied silently: `local_bodies.reviews."YYYY".apply` ("all" or action ids) in params/world_adapters.yaml applies them."""
+        cfg = self._lb_cfg()
+        rc = cfg.get("review") or {}
+        if not lb.review_year(tick.year, lb.review_cfg(rc)) or tick.year in (getattr(self, "_lb_reviews", None) or {}):
+            return
+        bodies = self._lb_df()
+        ub, fu, _ = lb.collapse(bodies, fig)
+        acts = lb.review(ub, fu, tick.year, rc)
+        self._lb_reviews = {**(getattr(self, "_lb_reviews", None) or {}), int(tick.year): acts}
+        o = self._lb_out
+        apply = (cfg.get("reviews") or {}).get(str(tick.year), {}).get("apply") if isinstance(cfg.get("reviews"), dict) else None
+        text = (f"Census review {tick.year}: " + ("; ".join(f"{a['action'].replace('_', ' ')} {a['new_name']} ({a['pop']:,} people"
+                                                       + (f", swallowing {len(a['absorb'])} small panchayats" if a['absorb'] else "") + ")" for a in acts)
+                                                 or "no body crosses a line") + (". Applied." if apply else ". Proposed; not applied."))
+        o["proposals"].append({"engine": "politics", "kind": "local_review", "p": 1.0, "id": f"local-review-{tick.year}", "text": text, "actions": acts,
+                               "applied": bool(apply)})
+        o["assumptions"] = sorted(set(o["assumptions"]) | {"A-LB-17"})
+        if apply and acts:
+            self._lb_bodies = lb.apply_review(bodies, acts, apply)
+            self._lb_changed = True
 
     def _lb_adapters(self) -> dict:
         from .politics import _load_adapters
@@ -272,12 +301,19 @@ class LocalBodiesMixin:
                                                        "org_applied": getattr(self, "_lb_org_applied", None), "poll": getattr(self, "_lb_poll_state", None)}), encoding="utf-8")
         for y, res in (getattr(self, "_lb_results", None) or {}).items():
             res.to_csv(d / f"local_elections_{y}.csv", index=False)
+        for y, acts in (getattr(self, "_lb_reviews", None) or {}).items():
+            (d / f"review_{y}.json").write_text(json.dumps(acts, indent=1), encoding="utf-8")
+        if getattr(self, "_lb_changed", False):
+            b.to_csv(d / "bodies.csv", index=False)
 
     def _lb_load(self, folder: Path) -> None:
         d = Path(folder) / LB_DIR
         f = d / "figures.csv"
         if not f.is_file():
             return
+        if (d / "bodies.csv").is_file():
+            self._lb_bodies, self._lb_changed = lb.load_bodies(d / "bodies.csv"), True
+        self._lb_reviews = {int(g.stem.split("_")[-1]): json.loads(g.read_text(encoding="utf-8")) for g in sorted(d.glob("review_*.json"))}
         b = self._lb_df()
         t = pd.read_csv(f, keep_default_na=False)
         st = json.loads((d / "state.json").read_text(encoding="utf-8"))

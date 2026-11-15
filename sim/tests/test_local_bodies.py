@@ -282,3 +282,57 @@ def test_engine_feedback_org_grievance_poll_and_no_compounding():
         o = np.broadcast_to(org0[p.key], (len(st.E.seats),))
         r = (np.asarray(st.seat_org[p.key]) / np.where(o == 0, 1, o))[o != 0]
         assert r.min() >= 1 - cap - 1e-9 and r.max() <= 1 + cap + 1e-9
+
+
+# ---------------------------------------------------------------------------------------------------------- step 6: census review
+def test_review_years():
+    c = lb.review_cfg()
+    assert [y for y in range(1955, 1990) if lb.review_year(y, c)] == [1962, 1972, 1982]
+
+
+@needs_world
+def test_review_lists_merges_and_applies_only_when_asked():
+    st, b, fig, B, *_ = _stub_state()
+    cochin = b.name.isin(["Ernakulam", "Mattancheri", "Fort Cochin"]).to_numpy()
+    f = dict(fig)
+    f["pop"] = np.where(cochin, 80000.0, np.minimum(fig["pop"], 20000.0))                   # Cochin's three bodies 240,000 together
+    acts = lb.review(b, f, 1962)
+    ch = [a for a in acts if a["new_name"] == "Cochin"]
+    assert len(ch) == 1 and ch[0]["action"] == "merge_into_corporation" and ch[0]["pop"] == 240000 and len(ch[0]["bodies"]) == 3
+    assert all(a["new_kind"] in ("corporation", "municipality") for a in acts)
+    assert (b.kind == "corporation").sum() == 1                                         # the review only lists
+    g = dict(f)
+    g["pop"] = np.where(cochin, 50000.0, np.minimum(fig["pop"], 20000.0))                   # 150,000: below the line
+    assert not [a for a in lb.review(b, g, 1962) if a["new_name"] == "Cochin"]
+    nb = lb.apply_review(b, acts)
+    full = {**f, "pop_c": fig["pop_c"], "adults_c": fig["adults_c"], "pop_u": fig["pop_u"], "bands": fig["bands"], "female": fig["female"],
+            "households": f["pop"] / 5.5, "income_head": np.full(len(b), 25.0), "class_mix": np.full((len(b), 6), 1 / 6), "tag": fig["tag"]}
+    ub, fu, Bu = lb.collapse(nb, full, B)
+    assert len(ub) == len(b) - 2 - sum(len(a["absorb"]) + len(a["bodies"]) - 1 for a in acts if a["new_name"] != "Cochin") - sum(len(a["absorb"]) for a in ch)
+    assert np.isclose(fu["pop"].sum(), full["pop"].sum()) and np.allclose(Bu.sum(axis=0), 1.0)
+    assert "Cochin" in set(ub.name) and (ub.kind == "corporation").sum() >= 2
+    res = lb.run_local(st, ub, fu, Bu, np.random.default_rng(2))
+    assert len(res) == len(ub)
+    same, _, _ = lb.collapse(b, full, B)                                                  # nothing merged: unchanged
+    assert same is b
+
+
+@needs_world
+def test_engine_review_proposes_and_applies_only_with_the_param():
+    from kerala_sim.world.engines.politics import Politics
+    st, b, fig, B, *_ = _stub_state()
+    cochin = b.name.isin(["Ernakulam", "Mattancheri", "Fort Cochin"]).to_numpy()
+    f = {**fig, "pop": np.where(cochin, 80000.0, np.minimum(fig["pop"], 20000.0))}
+    class Tk:
+        year, month, label = 1962, 1, "1962-01"
+    for reviews, applied in (({}, False), ({"1962": {"apply": "all"}}, True)):
+        e = Politics()
+        e.pw = st
+        e._lb_cfg = lambda r=reviews: {"reviews": r}
+        e._lb_reset_out()
+        e._lb_review(Tk, f)
+        pr = [p for p in e._lb_out["proposals"] if p["kind"] == "local_review"]
+        assert len(pr) == 1 and pr[0]["applied"] is applied and "Cochin" in pr[0]["text"]
+        assert (e._lb_df().kind == "corporation").sum() == (1 if not applied else 1 + 3 + sum(len(a["absorb"]) for a in pr[0]["actions"] if a["new_name"] == "Cochin") + sum(len(a["bodies"]) + len(a["absorb"]) for a in pr[0]["actions"] if a["new_name"] != "Cochin" and a["new_kind"] == "corporation"))
+        e._lb_review(Tk, f)                                                              # once a year
+        assert len([p for p in e._lb_out["proposals"] if p["kind"] == "local_review"]) == 1

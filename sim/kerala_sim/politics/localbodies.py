@@ -407,3 +407,146 @@ def blend_intention(intention: dict, state_vote: dict, weight: float) -> dict:
     mix = (1 - weight) * base + weight * loc
     mix = mix / mix.sum()
     return {k: float(v) for k, v in zip(keys, mix)}
+
+
+# ---------------------------------------------------------------------------------------------------------------- 6. census review
+REVIEW_DEFAULTS = {
+    "corporation_line": 200000,    # A-LB-17 (D19-5): a city above this many people is promoted to a corporation ...
+    "municipality_line": 30000,    # A-LB-17 (estimated): ... a town panchayat above this becomes a municipality
+    "fringe_max": 8000,            # A-LB-17: rural panchayats smaller than this, in the town's taluks, may be swallowed by it ...
+    "fringe_share": 0.10,          # ... up to this share of the town's people
+    "first_census": 1961,
+    "census_every": 10,
+    "lag": 1,                      # the review is the January after the census year (first 1962)
+}
+
+
+def review_cfg(over: dict | None = None) -> dict:
+    return {**REVIEW_DEFAULTS, **{k: v for k, v in (over or {}).items() if k in REVIEW_DEFAULTS}}
+
+
+def review_year(year: int, cfg: dict) -> bool:
+    c = year - int(cfg["lag"])
+    return c >= int(cfg["first_census"]) and (c - int(cfg["first_census"])) % int(cfg["census_every"]) == 0
+
+
+def city_groups() -> dict[str, list[str]]:
+    """The towns that make each city (demography_v2.yaml settlement.cities, the D9 list), by city key."""
+    from .. import yamlcache
+    return {k: list(v) for k, v in yamlcache.load(paths.SIM / "params" / "demography_v2.yaml")["settlement"]["cities"].items()}
+
+
+def _unit_ids(bodies: pd.DataFrame) -> pd.Series:
+    if "unit_id" not in bodies.columns:
+        return bodies.body_id
+    u = bodies.unit_id.fillna("").astype(str)
+    return pd.Series(np.where(u == "", bodies.body_id, u), index=bodies.index)
+
+
+def collapse(bodies: pd.DataFrame, fig: dict, B: np.ndarray | None = None):
+    """Bodies made of several rows (a review merged them: ``unit_id``) become one body: (units table, figures, B), people summed and incomes and
+    class mixes weighted by people. With no merged rows the inputs come back unchanged."""
+    uid = _unit_ids(bodies)
+    if uid.is_unique:
+        if "unit_name" in bodies.columns and (bodies.unit_name.fillna("").astype(str) != "").any():
+            bodies = bodies.copy()
+            nm = bodies.unit_name.fillna("").astype(str)
+            bodies["name"] = np.where(nm != "", nm, bodies.name)
+        return bodies, fig, B
+    order = list(dict.fromkeys(uid))
+    col = {u: i for i, u in enumerate(order)}
+    nb, nu = len(bodies), len(order)
+    R = np.zeros((nb, nu))
+    R[np.arange(nb), [col[u] for u in uid]] = 1.0
+    pop = np.asarray(fig["pop"], float)
+    w = R * pop[:, None]
+    wn = w / np.maximum(w.sum(axis=0, keepdims=True), 1e-12)
+    f = {k: R.T @ np.asarray(fig[k], float) for k in ("pop", "pop_c", "adults_c", "pop_u", "bands", "female", "households")}
+    f["income_head"] = wn.T @ np.asarray(fig["income_head"], float)
+    f["class_mix"] = wn.T @ np.asarray(fig["class_mix"], float)
+    first = [int(np.nonzero(R[:, i])[0][0]) for i in range(nu)]
+    big = [int(np.nonzero(R[:, i])[0][np.argmax(pop[R[:, i] > 0])]) for i in range(nu)]
+    ub = bodies.iloc[first].reset_index(drop=True).copy()
+    ub["body_id"] = order
+    ub["taluk_id"] = bodies.taluk_id.to_numpy()[big]
+    if "unit_name" in bodies.columns:
+        nm = bodies.unit_name.fillna("").astype(str).to_numpy()
+        ub["name"] = [nm[i] if nm[i] else bodies.name.iloc[i] for i in first]
+    f["label"] = fig.get("label")
+    f["tag"] = [fig["tag"][i] for i in big]
+    Bu = None if B is None else (B * pop[None, :]) @ R / np.maximum(R.T @ pop, 1e-12)[None, :]
+    return ub, f, Bu
+
+
+def review(bodies: pd.DataFrame, fig: dict, year: int, over: dict | None = None) -> list[dict]:
+    """A-LB-17 (D19-5): the review after a census. Lists, never applies: (1) a city group (demography's D9 city: Cochin is Ernakulam,
+    Mattancheri and Fort Cochin) whose people exceed ``corporation_line`` and that is not yet a corporation is promoted, its towns merged
+    into one corporation; (2) a town panchayat above ``municipality_line`` becomes a municipality; (3) each promotion may swallow the smallest
+    rural panchayats (under ``fringe_max`` people) of its taluks, up to ``fringe_share`` of its people. Each action carries an id, the bodies
+    it touches and the people they hold. ``bodies`` is the unit table (after any earlier review), ``fig`` its figures."""
+    cfg = review_cfg(over)
+    pop = dict(zip(bodies.body_id, np.asarray(fig["pop"], float)))
+    kind = dict(zip(bodies.body_id, bodies.kind))
+    byname = {r.name: r.body_id for r in bodies.itertuples()}
+    taluk = dict(zip(bodies.body_id, bodies.taluk_id))
+    uclass = dict(zip(bodies.body_id, bodies.urban_class))
+    nameof = dict(zip(bodies.body_id, bodies.name))
+    used, acts = set(), []
+
+    def fringe(ids: list[str], total: float) -> list[str]:
+        ts = {taluk[i] for i in ids}
+        cand = sorted((i for i in bodies.body_id if kind[i] == "panchayat" and taluk[i] in ts and pop[i] < cfg["fringe_max"]
+                       and uclass[i] == "rural" and i not in used), key=lambda i: pop[i])
+        out, acc = [], 0.0
+        for i in cand:
+            if acc + pop[i] > cfg["fringe_share"] * total:
+                break
+            out.append(i)
+            acc += pop[i]
+        return out
+
+    n = 0
+    for key, towns in city_groups().items():
+        ids = [byname[t] for t in towns if t in byname]
+        if not ids or any(kind[i] == "corporation" for i in ids):
+            continue
+        total = sum(pop[i] for i in ids)
+        if total >= cfg["corporation_line"]:
+            n += 1
+            extra = fringe(ids, total)
+            acts.append({"id": f"review-{year}-{n:02d}", "action": "merge_into_corporation" if len(ids) > 1 else "promote_corporation",
+                         "bodies": ids, "names": [nameof[i] for i in ids], "new_name": key.title(),
+                         "new_kind": "corporation", "pop": round(total), "absorb": extra, "absorb_pop": round(sum(pop[i] for i in extra))})
+            used |= set(ids) | set(extra)
+    in_city = {byname[t] for ts in city_groups().values() for t in ts if t in byname}
+    for r in bodies.itertuples():
+        if r.kind == "panchayat" and r.body_id not in in_city and r.body_id not in used and r.urban_class != "rural" and pop[r.body_id] >= cfg["municipality_line"]:
+            n += 1
+            extra = fringe([r.body_id], pop[r.body_id])
+            acts.append({"id": f"review-{year}-{n:02d}", "action": "promote_municipality", "bodies": [r.body_id], "names": [r.name],
+                         "new_name": r.name, "new_kind": "municipality", "pop": round(pop[r.body_id]), "absorb": extra,
+                         "absorb_pop": round(sum(pop[i] for i in extra))})
+            used |= {r.body_id} | set(extra)
+    return acts
+
+
+def apply_review(bodies: pd.DataFrame, actions: list[dict], accept=None) -> pd.DataFrame:
+    """Apply the listed actions (``accept``: "all", None for all, or a list of action ids). A merged body keeps its rows and gets a shared
+    ``unit_id`` and ``unit_name`` (see ``collapse``); a promotion changes the rows' kind."""
+    b = bodies.copy()
+    for c in ("unit_id", "unit_name"):
+        if c not in b.columns:
+            b[c] = ""
+    ok = None if accept in (None, "all") else set(accept)
+    for a in actions:
+        if ok is not None and a["id"] not in ok:
+            continue
+        ids = a["bodies"] + a.get("absorb", [])
+        rows = b.body_id.isin(ids) | _unit_ids(b).isin(ids)
+        b.loc[rows, "kind"] = a["new_kind"]
+        if len(a["bodies"]) > 1 or a.get("absorb"):
+            b.loc[rows, "unit_id"] = a["bodies"][0]
+            b.loc[rows, "unit_name"] = a["new_name"]
+        elif a["new_name"]:
+            b.loc[rows, "unit_name"] = a["new_name"]
+    return b
