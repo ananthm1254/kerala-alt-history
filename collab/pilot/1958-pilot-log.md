@@ -21,3 +21,9 @@
   canon decision; (6) wrote the sequencing note and warning on reserves bands; (7) fixed the research file (Burma line, January line, gap, Folidol).
 - Advice conflicts with evidence: none.
 - Preview `_p1958_preview_e` (1961 election entry) gave the 1961 band; first preview's summary has no election.
+
+## Session A, continued: approval recorded (2026-11-15)
+- The user answered "Approve as recommended". Steer approved, decisions logged (state/decisions.md), year page approval line set, task notes T-0128..T-0130 written (commit d36aa9a3).
+- Spawns: 1 fact-checker (research/real/1958.md), running in the background at this point. Its corrections are applied by hand afterwards (the agent has no write tools).
+- Advisor calls so far: 1 of 4. Next: call 2 before any engine-logic build (T-0130 certainly; T-0128 probably).
+- Phases 3-4 (builds, run, review) go to session B, fresh, on branch pilot/1958-<name> from main.
