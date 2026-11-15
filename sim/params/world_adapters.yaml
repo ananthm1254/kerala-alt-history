@@ -25,6 +25,9 @@ politics:
   local_bodies:
     from: "1959-01"           # the January figures start here (A-LB-4); no draw, no file before it
     household_size: 5.5       # A-LB-5 (estimated): persons per household, to turn a body's people into households
+    first_election: 1960      # D19-3/D19-4: the first local elections; then every `period` years, always a year before a general election
+    period: 5
+    month: 11                 # November
   # General elections (A-PO-E1): the World runs one only in a month the user has set. Until then a due election
   # halts the run at January of the due year with a proposal. system: fptp | mmp (as PoliticalWorld.run_election).
   elections:

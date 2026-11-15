@@ -169,3 +169,149 @@ def delimit_from_bodies(bodies: pd.DataFrame, pop: np.ndarray, seats_per_unit: d
             B.append(v)
             rows.append({"unit": unit, "bodies": len(g), "people": float(pop[g].sum()), "dev": float(pop[g].sum() / (tot / k) - 1.0)})
     return np.array(B), pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------------------------------------------------------- 4. local elections
+LOCAL_DEFAULTS = {
+    "turnout_factor": 0.90,        # A-LB-9: local turnout as a share of the Assembly model's turnout (a lower-stakes poll)
+    "sigma_nat": 0.15,             # A-LB-10: the local swing common to the state, per party (log-share)
+    "sigma_div": 0.10,             # ... to a division
+    "sigma_body": 0.30,            # ... to a body (local personalities and issues dominate)
+    "sigma_ward": 0.40,            # ... to a ward inside a body
+    "incumbent_penalty": 0.12,     # A-LB-11: log-share lost by the party that held the council (the local-incumbency grievance)
+    "min_share": 0.01,             # a party below this share of a body's vote fields no ward candidates
+    "stand_share": 0.03,           # A-LB-8: a party stands in a seat's bodies where it has 3% of the sincere vote or organisation 0.15
+    "stand_org": 0.15,
+    "ward_people": {"panchayat": 1500, "municipality": 2000, "corporation": 3000},      # A-LB-12: people per ward, and the limits
+    "ward_min": {"panchayat": 9, "municipality": 15, "corporation": 40},
+    "ward_max": {"panchayat": 15, "municipality": 45, "corporation": 75},
+    "tie_weight": 1.5,             # the president's community: body mix x exp(tie_weight x the party's tie), as for Assembly candidates
+}
+
+
+def local_cfg(over: dict | None = None) -> dict:
+    out = {k: (dict(v) if isinstance(v, dict) else v) for k, v in LOCAL_DEFAULTS.items()}
+    for k, v in (over or {}).items():
+        if k in out:
+            out[k] = {**out[k], **v} if isinstance(v, dict) else v
+    return out
+
+
+def ward_counts(kind, pop: np.ndarray, cfg: dict) -> np.ndarray:
+    """A-LB-12: wards of each body, one per ward_people persons, inside the kind's limits."""
+    w = np.array([cfg["ward_people"][k] for k in kind])
+    lo = np.array([cfg["ward_min"][k] for k in kind])
+    hi = np.array([cfg["ward_max"][k] for k in kind])
+    return np.clip(np.round(np.asarray(pop, float) / w), lo, hi).astype(int)
+
+
+def _stand(st, seat_sh: np.ndarray, cfg: dict) -> np.ndarray:
+    """(S, NP) which parties field candidates in a seat's bodies (A-LB-8): the Assembly rule without fronts (no seat sharing in local polls)."""
+    from .params import COMMUNITIES, DIVS
+    S, NP = seat_sh.shape
+    stand = np.zeros((S, NP), bool)
+    for j, p in enumerate(st.parties):
+        if not p.active:
+            continue
+        if p.pos is None:
+            stand[:, j] = True
+            continue
+        if getattr(p, "contest_rule", None):
+            cr = p.contest_rule
+            stand[:, j] = np.isin(st.E.div, [DIVS.index(d) for d in cr["divisions"]]) & (st.E.comm_share[:, COMMUNITIES.index(cr["community"])] >= cr["min_share"])
+            continue
+        stand[:, j] = (seat_sh[:, j] >= cfg["stand_share"]) | (p.org_seat(st) >= cfg["stand_org"])
+    return stand
+
+
+def expected_votes(st, B: np.ndarray, adults_c: np.ndarray, cfg: dict) -> dict:
+    """The vote model of the Assembly election at the level of a body (A-LB-8). Each seat's cells give, per adult of each community, the
+    chance of voting and the party chosen (vote.utilities with no errors and no candidate term, softmax, turnout x turnout_factor). A body
+    is the mix of the seats it lies in (B) and has its own adults by community. Returns {"votes" (nb, NP), "adults" (nb,), "turnout" (nb,)}."""
+    from . import vote
+    S, NP = len(st.E.seats), len(st.parties)
+    allp = np.array([p.active for p in st.parties])[None, :].repeat(S, 0)
+    U0 = vote.utilities(st, st.parties, allp, None, candidate=False)
+    sh0, _ = vote.softmax(U0)
+    exp_v = (st.E.W[..., None] * sh0).sum((1, 2, 3))
+    seat_sh = exp_v / np.maximum(exp_v.sum(1, keepdims=True), 1e-9)
+    stand = _stand(st, seat_sh, cfg)
+    U = vote.add_err(st, U0, None, stand)
+    sh, iv = vote.softmax(U)
+    pv = vote.turnout(st, iv, None) * cfg["turnout_factor"]
+    W = st.E.W
+    q = W / np.maximum(W.sum(axis=(2, 3), keepdims=True), 1e-300)                 # (S, C, K, L) shape inside each community
+    qp = q * pv
+    T = np.einsum("sckl,sckln->scn", qp, sh)                                      # (S, C, NP) votes per adult of community c in seat s
+    R = qp.sum(axis=(2, 3))                                                      # (S, C) turnout of community c in seat s
+    C = adults_c.shape[1]
+    M = (B.T @ T.reshape(S, C * NP)).reshape(-1, C, NP)                           # (nb, C, NP)
+    votes = np.einsum("bc,bcn->bn", adults_c, M)
+    adults = adults_c.sum(axis=1)
+    turn = np.einsum("bc,bc->b", adults_c, B.T @ R) / np.maximum(adults, 1e-9)
+    return {"votes": votes, "adults": adults, "turnout": turn, "stand": stand}
+
+
+def run_local(st, bodies: pd.DataFrame, fig: dict, B: np.ndarray, rng, prev: pd.DataFrame | None = None, over: dict | None = None) -> pd.DataFrame:
+    """One contest per body (A-LB-8..A-LB-12), the council of its wards by plurality in each. Outcome per body: council control (a
+    majority of wards; otherwise the largest party's plurality, marked), the president's party and community, the party shares of the
+    vote and the wards each party won. ``prev``: the last local election's table (a party that held a council loses ``incumbent_penalty``
+    of log-share there). All draws come from ``rng`` (the local stream)."""
+    from .params import COMMUNITIES
+    cfg = local_cfg(over)
+    keys = [p.key for p in st.parties]
+    NP = len(keys)
+    ev = expected_votes(st, B, fig["adults_c"], cfg)
+    share0 = ev["votes"] / np.maximum(ev["votes"].sum(axis=1, keepdims=True), 1e-12)
+    nb = len(bodies)
+    div = bodies.division.map({"travancore": 0, "cochin": 1, "malabar": 2, "canara": 3}).to_numpy()
+    e_nat = rng.normal(0, cfg["sigma_nat"], NP)
+    e_div = rng.normal(0, cfg["sigma_div"], (4, NP))
+    e_body = rng.normal(0, cfg["sigma_body"], (nb, NP))
+    logit = np.log(np.maximum(share0, 1e-9)) + e_nat[None, :] + e_div[div] + e_body
+    if prev is not None and len(prev):
+        held = dict(zip(prev.body_id, prev.party_control))
+        for i, bid in enumerate(bodies.body_id):
+            j = held.get(bid)
+            if j in keys:
+                logit[i, keys.index(j)] -= cfg["incumbent_penalty"]
+    logit = np.where(share0 > 0, logit, -np.inf)
+    sh = np.exp(logit - logit.max(axis=1, keepdims=True))
+    sh = sh / sh.sum(axis=1, keepdims=True)
+    nw = ward_counts(bodies.kind, fig["pop"], cfg)
+    won = np.zeros((nb, NP), int)
+    for i in range(nb):
+        run = sh[i] >= cfg["min_share"]
+        lw = np.log(np.maximum(sh[i], 1e-12))[None, :] + rng.normal(0, cfg["sigma_ward"], (nw[i], NP))
+        won[i] = np.bincount(np.argmax(np.where(run[None, :], lw, -np.inf), axis=1), minlength=NP)
+    lead = won.argmax(axis=1)
+    top = won[np.arange(nb), lead]
+    majority = top * 2 > nw
+    ties = np.array([p.tie for p in st.parties])                                    # (NP, C)
+    comm = np.zeros(nb, int)
+    for i in range(nb):
+        wgt = fig["adults_c"][i] * np.exp(cfg["tie_weight"] * ties[lead[i]])
+        comm[i] = rng.choice(len(COMMUNITIES), p=wgt / wgt.sum())
+    out = pd.DataFrame({"body_id": bodies.body_id.to_numpy(), "name": bodies.name.to_numpy(), "kind": bodies.kind.to_numpy(),
+                        "division": bodies.division.to_numpy(), "district": bodies.district.to_numpy(), "taluk_id": bodies.taluk_id.to_numpy(),
+                        "electorate": np.round(ev["adults"]).astype(int), "turnout": np.round(ev["turnout"], 4), "wards": nw,
+                        "party_control": [keys[j] for j in lead], "control_type": np.where(majority, "majority", "plurality"),
+                        "president_party": [keys[j] for j in lead], "president_community": [COMMUNITIES[c] for c in comm]})
+    for j, k in enumerate(keys):
+        if sh[:, j].max() >= cfg["min_share"]:
+            out[f"v_{k}"] = np.round(sh[:, j], 4)
+            out[f"w_{k}"] = won[:, j]
+    return out
+
+
+def summarise(res: pd.DataFrame) -> dict:
+    """Councils by party and division, and the towns (municipalities and corporations) apart: {"panchayats": {div: {party: n}}, "towns":
+    {party: n}, "no_majority": n, "wards": {party: n}, "n": {kind: bodies}}."""
+    pan = res[res.kind == "panchayat"]
+    town = res[res.kind != "panchayat"]
+    by_div = {d: g.party_control.value_counts().to_dict() for d, g in pan.groupby("division")}
+    wcols = [c for c in res.columns if c.startswith("w_")]
+    return {"panchayats": by_div, "towns": town.party_control.value_counts().to_dict(),
+            "no_majority": int((res.control_type != "majority").sum()),
+            "wards": {c[2:]: int(res[c].sum()) for c in wcols},
+            "n": res.kind.value_counts().to_dict()}

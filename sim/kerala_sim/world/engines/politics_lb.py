@@ -69,6 +69,83 @@ class LocalBodiesMixin:
         self._lb_out["indicators"] = ind
         self._lb_out["assumptions"] = ["A-LB-1", "A-LB-4", "A-LB-5", "A-LB-6"]
 
+    # ------------------------------------------------------------------ step 4: the local elections
+    def _lb_election_year(self, tick) -> bool:
+        """The fixed cycle (D19-4): first_election (1960), then every `period` (5) years, in `month` (11). An early dissolution of the Assembly
+        does not move it."""
+        cfg = self._lb_cfg()
+        first, period, month = int(cfg.get("first_election", 1960)), int(cfg.get("period", 5)), int(cfg.get("month", 11))
+        return tick.year >= first and (tick.year - first) % period == 0 and tick.month == month and tick.year not in getattr(self, "_lb_done", set())
+
+    def _lb_F(self, tick):
+        """F (S, T) of the sitting map and its taluk ids (the rolls' pieces; built here if the rolls have not made them yet)."""
+        from ...politics import geography, rolls
+        F = getattr(self, "_roll_F", None)
+        if F is not None and F.shape[0] == len(self.pw.E.seats):
+            return F, self._roll_tids
+        F, tids, resid = rolls.pieces(self.pw.E.seats, geography.at(tick.year), self._cut_weights(tick.year))
+        if resid > 1e-6:
+            raise ValueError(f"A-LB-7: seat pieces do not rebuild the delimitation (residual {resid:.2e})")
+        return F, tids
+
+    def _lb_ensure_fig(self, world, tick) -> bool:
+        if getattr(self, "_lb_fig", None) is not None:
+            return True
+        if world.mode_of("demography", tick.year) != "native":
+            return False
+        saved = tick.month
+        tick_jan = type("T", (), {"label": tick.label, "month": 1, "year": tick.year})()
+        self._lb_pre(world, tick_jan)
+        self._lb_reset_out()
+        return getattr(self, "_lb_fig", None) is not None
+
+    def _lb_month(self, world, tick) -> None:
+        """Every month from `local_bodies.from`: on a local-election month, one contest per body (A-LB-8..A-LB-12) on its own random stream."""
+        if not self._lb_active(tick.label) or not self._lb_election_year(tick):
+            return
+        if not self._lb_ensure_fig(world, tick):
+            return
+        bodies = self._lb_df()
+        if len(self._lb_fig["pop"]) != len(bodies):
+            return
+        F, ftids = self._lb_F(tick)
+        B = lb.seat_matrix(F, ftids, bodies)
+        rng = np.random.default_rng(np.random.SeedSequence([int(world.seed), 1919, int(tick.year)]))      # its own stream: no other draw moves
+        prev = getattr(self, "_lb_last", None)
+        res = lb.run_local(self.pw, bodies, self._lb_fig, B, rng, prev, self._lb_cfg().get("election"))
+        self._lb_results = {**getattr(self, "_lb_results", {}), int(tick.year): res}
+        self._lb_last = res
+        self._lb_done = getattr(self, "_lb_done", set()) | {int(tick.year)}
+        summ = lb.summarise(res)
+        names = {p.key: p.name for p in self.pw.parties}
+        from ...politics.params import DIVS  # noqa: F401
+        top = sorted(res.party_control.value_counts().items(), key=lambda kv: -kv[1])
+        councils = ", ".join(f"{names.get(k, k)} {v}" for k, v in top)
+        towns = ", ".join(f"{names.get(k, k)} {v}" for k, v in sorted(summ["towns"].items(), key=lambda kv: -kv[1]))
+        text = (f"Local-body elections {tick.label}: {len(res)} bodies ({summ['n'].get('panchayat', 0)} panchayats, "
+                f"{summ['n'].get('municipality', 0) + summ['n'].get('corporation', 0)} municipal bodies and corporations). Councils won: {councils}. "
+                f"Towns: {towns}. {summ['no_majority']} councils without a majority; turnout {float((res.turnout * res.electorate).sum() / res.electorate.sum()):.1%}")
+        o = self._lb_out
+        o["events"].append({"date": "1 " + ("January February March April May June July August September October November December".split()[tick.month - 1]),
+                            "y": tick.year, "m": tick.month, "day": 1, "section": "politics", "marker": "S", "importance": "high", "text": text,
+                            "run_id": getattr(world, "run_id", ""), "engine": self.key})
+        o["draws"].append({"kind": "politics", "p": 1.0, "outcome": "local_election", "text": text, "id": f"local-election-{tick.year}",
+                           "label": tick.label, "proposal": False})
+        o["proposals"].append({"engine": "politics", "kind": "local_election", "p": 1.0, "id": f"local-election-{tick.year}", "text": text,
+                               "result": summ, "report_md": self._lb_report(res, summ, names)})
+        o["assumptions"] = sorted(set(o["assumptions"]) | {"A-LB-8", "A-LB-9", "A-LB-10", "A-LB-11", "A-LB-12"})
+
+    @staticmethod
+    def _lb_report(res, summ, names) -> str:
+        parties = [k for k in res.party_control.value_counts().index]
+        lines = ["| Division | " + " | ".join(names.get(k, k) for k in parties) + " |", "|---|" + "---|" * len(parties)]
+        for d, g in res[res.kind == "panchayat"].groupby("division"):
+            vc = g.party_control.value_counts()
+            lines.append(f"| {d} (panchayats) | " + " | ".join(str(int(vc.get(k, 0))) for k in parties) + " |")
+        tw = res[res.kind != "panchayat"].party_control.value_counts()
+        lines.append("| Municipalities and corporations | " + " | ".join(str(int(tw.get(k, 0))) for k in parties) + " |")
+        return chr(10).join(lines)
+
     def _lb_adapters(self) -> dict:
         from .politics import _load_adapters
         return _load_adapters().get("politics", {}) or {}
@@ -111,7 +188,9 @@ class LocalBodiesMixin:
         for c in range(6):
             cols[f"class_mix{c}"] = fig["class_mix"][:, c]
         pd.DataFrame(cols).to_csv(d / "figures.csv", index=False, float_format="%.6g")
-        (d / "state.json").write_text(json.dumps({"label": fig["label"]}), encoding="utf-8")
+        (d / "state.json").write_text(json.dumps({"label": fig["label"], "done": sorted(getattr(self, "_lb_done", set()))}), encoding="utf-8")
+        for y, res in (getattr(self, "_lb_results", None) or {}).items():
+            res.to_csv(d / f"local_elections_{y}.csv", index=False)
 
     def _lb_load(self, folder: Path) -> None:
         d = Path(folder) / LB_DIR
@@ -128,3 +207,6 @@ class LocalBodiesMixin:
                         "class_mix": g("class_mix", 6), "tag": t["tag"].tolist(), "label": st["label"]}
         if "tag" not in b.columns:
             b["tag"] = t["tag"].tolist()
+        self._lb_done = set(int(y) for y in st.get("done", []))
+        self._lb_results = {int(f.stem.split("_")[-1]): pd.read_csv(f, dtype={"taluk_id": str}, keep_default_na=False) for f in sorted(d.glob("local_elections_*.csv"))}
+        self._lb_last = self._lb_results[max(self._lb_results)] if self._lb_results else None

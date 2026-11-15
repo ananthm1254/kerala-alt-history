@@ -575,6 +575,7 @@ class Politics(LocalBodiesMixin, BaseEngine):
         hr_events = [{"date": f"1 {MONTHS[tick.month]}", "y": tick.year, "m": tick.month, "day": 1, "section": "society", "marker": "S", "importance": "high",
                       "text": t, "run_id": getattr(world, "run_id", ""), "engine": self.key} for t in hr["events"]]
 
+        self._lb_month(world, tick)                              # D19 (A-LB-8..12): the local elections, on their own random stream, from `local_bodies.from`
         props_seen = world.get("politics.proposals_seen", self.key)
         new_props = self.pw.proposals[props_seen:]
         res_proposals = []

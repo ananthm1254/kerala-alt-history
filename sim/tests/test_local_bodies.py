@@ -119,3 +119,80 @@ def test_delimit_from_bodies_uses_whole_bodies():
     for s in range(B.shape[0]):
         m = B[s] > 0
         assert b[m].groupby(["division", "district"]).ngroups == 1
+
+
+# ---------------------------------------------------------------------------------------------------------- step 4: local elections
+R56 = paths.RUNS / "world-1956-01_1956-12-steer-s1956" / "world_approved"
+
+
+def _stub_state():
+    from kerala_sim.politics import geography, rolls
+    from kerala_sim.politics.world import PoliticalWorld
+    from kerala_sim.world import crosswalk
+    st = PoliticalWorld.load(R56 / "politics")
+    b = lb.load_bodies()
+    geo = dm.Geo()
+    tids = [str(x) for x in geo.base.taluk_id]
+    N = np.load(N56)["N"]
+    slots = {int(k): v for k, v in crosswalk.taluk_slots(1949).items()}
+    fig = lb.figures(b, N, slots, tids, None, 5.5)
+    F, ft, _ = rolls.pieces(st.E.seats, geography.at(1956))
+    return st, b, fig, lb.seat_matrix(F, ft, b), N, slots
+
+
+@needs_world
+def test_local_election_is_reproducible_and_consistent():
+    st, b, fig, B, *_ = _stub_state()
+    r1 = lb.run_local(st, b, fig, B, np.random.default_rng(7))
+    r2 = lb.run_local(st, b, fig, B, np.random.default_rng(7))
+    assert r1.equals(r2)
+    keys = {p.key for p in st.parties}
+    assert set(r1.party_control) <= keys and len(r1) == len(b)
+    wcols = [c for c in r1.columns if c.startswith("w_")]
+    assert (r1[wcols].sum(axis=1) == r1.wards).all()                    # every ward is won by someone
+    vcols = [c for c in r1.columns if c.startswith("v_")]
+    assert np.allclose(r1[vcols].sum(axis=1), 1.0, atol=1e-3)
+    assert ((r1.control_type == "majority") == (r1[wcols].max(axis=1) * 2 > r1.wards)).all()
+    asm = 0.0
+    assert 0.3 < r1.turnout.mean() < 0.9
+    s = lb.summarise(r1)
+    assert sum(sum(d.values()) for d in s["panchayats"].values()) == (b.kind == "panchayat").sum()
+
+
+@needs_world
+def test_incumbency_penalty_moves_the_holder_down():
+    st, b, fig, B, *_ = _stub_state()
+    r1 = lb.run_local(st, b, fig, B, np.random.default_rng(7))
+    r2 = lb.run_local(st, b, fig, B, np.random.default_rng(7), prev=r1)       # same draws; the holders now carry the grievance
+    k = r1.party_control
+    v1 = np.array([r1.loc[i, f"v_{k[i]}"] for i in range(len(r1))])
+    v2 = np.array([r2.loc[i, f"v_{k[i]}"] for i in range(len(r1))])
+    assert (v2 < v1).mean() > 0.95 and v2.mean() < v1.mean() - 0.01
+
+
+@needs_world
+def test_engine_month_uses_its_own_stream_and_is_dormant_off_cycle():
+    from kerala_sim.world.engines.politics import Politics
+    st, b, fig, B, N, slots = _stub_state()
+    e = Politics()
+    e.pw = st
+    e._lb_fig = {**fig, "label": "1960-01"}
+    e._lb_reset_out()
+
+    class W:
+        seed = 1960
+        run_id = "t"
+        def mode_of(self, *a): return "native"
+    class T:
+        def __init__(s, y, m): s.year, s.month, s.label = y, m, f"{y}-{m:02d}"
+    w = W()
+    e._lb_month(w, T(1960, 10))
+    assert e._lb_out["events"] == [] and not getattr(e, "_lb_results", None)       # not an election month
+    e._lb_month(w, T(1959, 11))
+    assert not getattr(e, "_lb_results", None)                                      # not an election year
+    state_before = np.random.default_rng(5).random()
+    e._lb_month(w, T(1960, 11))
+    assert 1960 in e._lb_results and len(e._lb_out["events"]) == 1 and e._lb_out["proposals"][0]["kind"] == "local_election"
+    e._lb_month(w, T(1960, 11))
+    assert len(e._lb_out["events"]) == 1                                            # once per election year
+    assert e._lb_election_year(T(1965, 11)) and not e._lb_election_year(T(1961, 11))
