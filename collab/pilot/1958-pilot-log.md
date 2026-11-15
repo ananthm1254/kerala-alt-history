@@ -37,3 +37,5 @@
 - Build facts: econ's own reserves fed only import cover and the crisis hazard (not prices or interest); the price link rescales all prices by one factor in production.step.
 - Open from T-0128: the budget balance gap (-2.3% vs -0.97%) is not split into definition and substance; in-year inflation is the previous December's rate (weak).
 - Spawns this session: none.
+- Builds committed on branch pilot/1958-builds (5fd0dc12); full tests 1365 passed. First steering run `world-1958-01_1958-12-steer-s1958` halted at 1958-06 (stop_at budget) in 11 s, no other halt before it. June stop marked accepted in steer/1958.yaml (G1 (a), engine budget). The halted folder could not be archived (mv: "Device or resource busy", likely OneDrive); still `runs/world-1958-01_1958-12-steer-s1958`, needs archiving as `_archive_world-1958-steer-s1958-r1` before the rerun.
+- User instruction (2026-11-15): the steering run and its review go to a new session (session C, hand-off from this one). The August Planning Board stop (G2) needs the user: report there.

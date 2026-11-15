@@ -11,7 +11,7 @@ engine_state: {}
 autonomy:
   autonomous: false   # H3 (a): stops at a government fall, a defeat asking resignation, a split, a covert exposure, a Soviet offer
   stop_at:   # T-0130: the run halts at the end of the month for the user's working session (skill simulate); an entry with `accepted: "<note>"` is passed on the rerun
-    - {month: "1958-06", name: budget, why: "the July budget: the engine's draft budget, G1 (a) engine's choice unless the user asks for a session"}
+    - {month: "1958-06", name: budget, accepted: "G1 (a) approved 2026-11-15: the engine's own budget, no session", why: "the July budget: the engine's draft budget, G1 (a) engine's choice unless the user asks for a session"}
     - {month: "1958-08", name: planning-board, why: "the Second Plan prepared from August (G2): sized in the working session"}
 elections: {}   # the preview-only 1961 entry removed at approval
 directives: []
