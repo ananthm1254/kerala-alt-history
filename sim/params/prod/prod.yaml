@@ -220,3 +220,37 @@ banned: {}
 # A-PD-31 (C): union friction also falls on new capacity: of the capacity built in a year, the share militancy x
 # union_weight keeps the old (labour-using) technique when the best one saves labour.
 entrant_friction: true
+
+# ---- taluks
+# A-PD-32 (C): where a good is made inside its division. A taluk's weight for a good = its 2011 persons x the
+# district intensity of the good's sector category (econ regions.py, A-EC4) x the cluster factor below for its district
+# (default 1). Real locations, stylised factors: coir in Alappuzha and the Kollam-Chirayinkeezhu backwaters; cashew in
+# Kollam; beedi in Kannur, Kasaragod and Dakshina Kannada; tiles at Feroke (Kozhikode), Mangalore and Kollam; handloom
+# at Balaramapuram (Thiruvananthapuram) and Kannur; tea at Munnar and Peermade (Idukki) and Wayanad; cardamom in
+# Idukki; rubber in Kottayam and Pathanamthitta; mineral sands at Chavara (Kollam) and Manavalakurichi (Kanniyakumari);
+# china clay at Kundara (Kollam). Named works (P6) carry their own taluk.
+taluk_cluster:
+  husk: {Alappuzha: 3, Kollam: 1.5}
+  coir_fibre: {Alappuzha: 4, Kollam: 2, Thiruvananthapuram: 1.5}
+  coir_yarn: {Alappuzha: 5, Kollam: 2, Thiruvananthapuram: 1.5}
+  coir_mats: {Alappuzha: 8, Kollam: 1.5}
+  coir_rope: {Alappuzha: 4, Kollam: 2, Kozhikode: 1.5}
+  cashew_kernel: {Kollam: 8}
+  cnsl: {Kollam: 8}
+  raw_cashew: {Kannur: 2, Kasaragod: 2, Kollam: 1.5}
+  beedi: {Kannur: 4, Kasaragod: 2, Dakshina Kannada: 3}
+  tiles: {Kozhikode: 3, Dakshina Kannada: 4, Kollam: 2, Thrissur: 1.5}
+  handloom_cloth: {Thiruvananthapuram: 3, Kannur: 3, Kanniyakumari: 1.5}
+  tea_leaf: {Idukki: 8, Wayanad: 3}
+  tea_made: {Idukki: 8, Wayanad: 3}
+  cardamom: {Idukki: 8}
+  coffee: {Wayanad: 6}
+  rubber_sheet: {Kottayam: 4, Pathanamthitta: 2.5}
+  mineral_sands: {Kollam: 10, Kanniyakumari: 6}
+  china_clay: {Kollam: 6}
+  prawns: {Alappuzha: 2, Ernakulam: 2}
+# the district intensity category of a good when it differs from its sector's (processing inside a farm sector)
+taluk_category: {coir_fibre: mfg, coir_yarn: mfg, coir_mats: mfg, coir_rope: mfg, copra: mfg, coconut_oil: mfg,
+                 oilcake: mfg, desiccated_coconut: mfg, rice_milled: mfg, sugar_jaggery: mfg, food_processed: mfg,
+                 animal_feed: mfg, wheat_flour: mfg, edible_oil_other: mfg, spice_extracts: mfg,
+                 fish_cured: mfg, fish_frozen: mfg, fish_meal: mfg}

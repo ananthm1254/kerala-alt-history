@@ -273,6 +273,12 @@ def aggregate(st0, cat, par, q_e, vc, lab, prof, K_e, A, D, q, net, unmet, f) ->
         "power_lakh": float((A[e["tech"], cat.goods.index("electricity")] * q_e).sum()),
         "tech_share": tech_shares(cat, e["tech"], q_e),
     }
+    # by division x good, for the taluk downscaling (prod/taluks.py)
+    k = e["div"] * cat.G + g_of
+    n = 5 * cat.G
+    out["q_dg"] = np.bincount(k, weights=q_e, minlength=n).reshape(5, cat.G)
+    out["emp_dg"] = np.bincount(k, weights=emp_e, minlength=n).reshape(5, cat.G)
+    out["va_dg"] = np.bincount(k, weights=va_real_e, minlength=n).reshape(5, cat.G)
     return out
 
 

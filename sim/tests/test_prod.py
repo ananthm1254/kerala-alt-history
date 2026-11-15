@@ -106,3 +106,18 @@ def test_world_inputs_from_econ_year(base):
     assert inp["hh_growth"]["all"] == pytest.approx(1.04)
     assert inp["militancy"][SECTORS.index("coconut_coir")] == 1.0
     assert inp["power_ok"] == pytest.approx(0.9)
+
+
+def test_taluks_add_back_to_divisions_and_clusters_land(base):
+    from kerala_sim.prod import taluks
+    par, cat, st, _ = base
+    _, out = kernel.step(st.copy(), cat, par, {"year": st.year + 1, "mode": "sovereign"})
+    tm = taluks.TalukMap(cat, par, st.year + 1)
+    for k in ("q_dg", "emp_dg", "va_dg"):
+        x = tm.downscale(out[k])
+        for r in range(4):
+            assert np.allclose(x[tm.reg == r].sum(axis=0), out[k][r])
+    f = tm.frame(out)
+    dist = tm.taluks.set_index("taluk_id").district
+    assert dist[f["coir_mats"].idxmax()] == "Alappuzha"
+    assert dist[f["cashew_kernel"].idxmax()] == "Kollam"

@@ -19,3 +19,4 @@ Build mode: autonomous at the user's request (2026-11-15), shadow-only; nothing 
 - 2026-11-15: P0 started. Design D20 written; goods list `params/prod/goods.csv` (125 goods). Three research packets
   dispatched (IO coefficients, Kerala industry base, technology catalogue).
 - 2026-11-15: P1 done (kernel, calibration exact to 1958, shadow 1959 World run completes, 9 tests). P2 done: division_good, co-op bins, mechanisation bans, entrant friction (A-PD-28..31). Full suite: no new failures against baseline (24 failed / 8 errors, all pre-existing data or platform issues).
+- 2026-11-15: taluk tie (user request): prod/taluks.py + channel prod.taluk (A-PD-32), test. Speed checked: kernel ~0.03 s/year at ~630 establishments by 1990, taluk table 0.07 s; no vectorising needed yet (re-check if E passes ~5,000).

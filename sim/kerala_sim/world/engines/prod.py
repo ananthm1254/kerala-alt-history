@@ -7,7 +7,8 @@ Off to 1958, shadow from 1959-01 (params/world_modes.yaml): nothing reads it, it
     econ.year, earnings from labour.month, the hurdle and strike risk from firms_agent.hurdle, the power shortfall from
     development.power, consumer prices for the tradables' price until a world price per good is joined. It also steps
     the frozen twin (no new techniques, no learning) and publishes the index of each sector (real value added / twin).
-Writes prod.year (sector table, index, tiers, technique shares, CO2) and prod.goods (output, demand, net trade, price).
+Writes prod.year (sector table, index, tiers, technique shares, CO2), prod.goods (output, demand, net trade, price) and
+prod.taluk (workers, real value added and main goods by taluk, A-PD-32).
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ...prod import calibrate, catalog, kernel
+from ...prod import calibrate, catalog, kernel, taluks
 from ...prod.catalog import SECTORS
 from ...prod.state import ProdState
 from ..contract import BaseEngine, Result, Tick
@@ -66,7 +67,7 @@ class Prod(BaseEngine):
     cadence = frozenset({"M"})
     phase = "close"
     reads = ("econ.year", "labour.month", "firms_agent.hurdle", "development.power")
-    writes = ("prod.year", "prod.goods")
+    writes = ("prod.year", "prod.goods", "prod.taluk")
     posts = ()
 
     def __init__(self) -> None:
@@ -107,6 +108,8 @@ class Prod(BaseEngine):
         self.twin, tw = kernel.step(self.twin, self.cat, self.par, {**inp, "frozen": True})
         world.put("prod.year", publish(self.cat, self.st, out, tw), self.key)
         world.put("prod.goods", goods_table(self.cat, self.st, out), self.key)
+        tm = taluks.TalukMap(self.cat, self.par, tick.year)          # A-PD-32: rebuilt each year (geography changes)
+        world.put("prod.taluk", {"year": out["year"], "taluks": tm.table(out)}, self.key)
         return Result(assumptions=["A-PD-19", "A-PD-27"])
 
     def save(self, folder: Path) -> None:
