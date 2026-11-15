@@ -1,0 +1,1403 @@
+body_id,taluk_id,name,kind,district,division,pop_share_in_taluk,urban_class,sh_rural,sh_town,sh_city,pop_1961_est,pop_1961_real,estimated,source
+LB0001,5522,Coondapur,panchayat,South Kanara,canara,0.114274807,town,0,1,1,22299,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0002,5522,Kundapura 1,panchayat,South Kanara,canara,0.0315321881,rural,0.0356004192,0,0,6153,,yes,count 392 (real); size drawn
+LB0003,5522,Kundapura 10,panchayat,South Kanara,canara,0.0242771003,rural,0.0274092919,0,0,4737,,yes,count 392 (real); size drawn
+LB0004,5522,Kundapura 11,panchayat,South Kanara,canara,0.0193534774,rural,0.0218504312,0,0,3777,,yes,count 392 (real); size drawn
+LB0005,5522,Kundapura 12,panchayat,South Kanara,canara,0.0136726002,rural,0.0154366166,0,0,2668,,yes,count 392 (real); size drawn
+LB0006,5522,Kundapura 13,panchayat,South Kanara,canara,0.0110373116,rural,0.0124613274,0,0,2154,,yes,count 392 (real); size drawn
+LB0007,5522,Kundapura 14,panchayat,South Kanara,canara,0.0131254042,rural,0.0148188222,0,0,2561,,yes,count 392 (real); size drawn
+LB0008,5522,Kundapura 15,panchayat,South Kanara,canara,0.0256632143,rural,0.02897424,0,0,5008,,yes,count 392 (real); size drawn
+LB0009,5522,Kundapura 16,panchayat,South Kanara,canara,0.0180568325,rural,0.0203864954,0,0,3524,,yes,count 392 (real); size drawn
+LB0010,5522,Kundapura 17,panchayat,South Kanara,canara,0.0139149469,rural,0.0157102304,0,0,2715,,yes,count 392 (real); size drawn
+LB0011,5522,Kundapura 18,panchayat,South Kanara,canara,0.0129661886,rural,0.0146390649,0,0,2530,,yes,count 392 (real); size drawn
+LB0012,5522,Kundapura 19,panchayat,South Kanara,canara,0.035180907,rural,0.0397198898,0,0,6865,,yes,count 392 (real); size drawn
+LB0013,5522,Kundapura 2,panchayat,South Kanara,canara,0.0151036177,rural,0.0170522616,0,0,2947,,yes,count 392 (real); size drawn
+LB0014,5522,Kundapura 20,panchayat,South Kanara,canara,0.013218778,rural,0.014924243,0,0,2579,,yes,count 392 (real); size drawn
+LB0015,5522,Kundapura 21,panchayat,South Kanara,canara,0.0107051734,rural,0.0120863373,0,0,2089,,yes,count 392 (real); size drawn
+LB0016,5522,Kundapura 22,panchayat,South Kanara,canara,0.0161211371,rural,0.0182010597,0,0,3146,,yes,count 392 (real); size drawn
+LB0017,5522,Kundapura 23,panchayat,South Kanara,canara,0.0162492886,rural,0.018345745,0,0,3171,,yes,count 392 (real); size drawn
+LB0018,5522,Kundapura 24,panchayat,South Kanara,canara,0.0128735518,rural,0.0145344763,0,0,2512,,yes,count 392 (real); size drawn
+LB0019,5522,Kundapura 25,panchayat,South Kanara,canara,0.0193717818,rural,0.0218710973,0,0,3780,,yes,count 392 (real); size drawn
+LB0020,5522,Kundapura 26,panchayat,South Kanara,canara,0.0155345228,rural,0.0175387614,0,0,3031,,yes,count 392 (real); size drawn
+LB0021,5522,Kundapura 27,panchayat,South Kanara,canara,0.0090252269,rural,0.0101896468,0,0,1761,,yes,count 392 (real); size drawn
+LB0022,5522,Kundapura 28,panchayat,South Kanara,canara,0.0175864153,rural,0.0198553857,0,0,3432,,yes,count 392 (real); size drawn
+LB0023,5522,Kundapura 29,panchayat,South Kanara,canara,0.0120043967,rural,0.0135531842,0,0,2342,,yes,count 392 (real); size drawn
+LB0024,5522,Kundapura 3,panchayat,South Kanara,canara,0.0132250896,rural,0.0149313689,0,0,2581,,yes,count 392 (real); size drawn
+LB0025,5522,Kundapura 30,panchayat,South Kanara,canara,0.0240933926,rural,0.0272018824,0,0,4701,,yes,count 392 (real); size drawn
+LB0026,5522,Kundapura 31,panchayat,South Kanara,canara,0.017761739,rural,0.0200533293,0,0,3466,,yes,count 392 (real); size drawn
+LB0027,5522,Kundapura 32,panchayat,South Kanara,canara,0.0204847256,rural,0.0231276312,0,0,3997,,yes,count 392 (real); size drawn
+LB0028,5522,Kundapura 33,panchayat,South Kanara,canara,0.0176134438,rural,0.0198859014,0,0,3437,,yes,count 392 (real); size drawn
+LB0029,5522,Kundapura 34,panchayat,South Kanara,canara,0.0188327015,rural,0.0212624656,0,0,3675,,yes,count 392 (real); size drawn
+LB0030,5522,Kundapura 35,panchayat,South Kanara,canara,0.0184767248,rural,0.0208605614,0,0,3605,,yes,count 392 (real); size drawn
+LB0031,5522,Kundapura 36,panchayat,South Kanara,canara,0.0203779284,rural,0.0230070552,0,0,3976,,yes,count 392 (real); size drawn
+LB0032,5522,Kundapura 37,panchayat,South Kanara,canara,0.0244807411,rural,0.0276392061,0,0,4777,,yes,count 392 (real); size drawn
+LB0033,5522,Kundapura 38,panchayat,South Kanara,canara,0.0147002172,rural,0.0165968151,0,0,2869,,yes,count 392 (real); size drawn
+LB0034,5522,Kundapura 39,panchayat,South Kanara,canara,0.0108843819,rural,0.012288667,0,0,2124,,yes,count 392 (real); size drawn
+LB0035,5522,Kundapura 4,panchayat,South Kanara,canara,0.021250853,rural,0.023992603,0,0,4147,,yes,count 392 (real); size drawn
+LB0036,5522,Kundapura 40,panchayat,South Kanara,canara,0.0075417184,rural,0.00851473849,0,0,1472,,yes,count 392 (real); size drawn
+LB0037,5522,Kundapura 41,panchayat,South Kanara,canara,0.0351056601,rural,0.0396349346,0,0,6850,,yes,count 392 (real); size drawn
+LB0038,5522,Kundapura 42,panchayat,South Kanara,canara,0.0183490147,rural,0.0207163744,0,0,3581,,yes,count 392 (real); size drawn
+LB0039,5522,Kundapura 43,panchayat,South Kanara,canara,0.0149157539,rural,0.0168401599,0,0,2911,,yes,count 392 (real); size drawn
+LB0040,5522,Kundapura 44,panchayat,South Kanara,canara,0.0115803441,rural,0.013074421,0,0,2260,,yes,count 392 (real); size drawn
+LB0041,5522,Kundapura 45,panchayat,South Kanara,canara,0.0103227105,rural,0.0116545296,0,0,2014,,yes,count 392 (real); size drawn
+LB0042,5522,Kundapura 46,panchayat,South Kanara,canara,0.0217203054,rural,0.0245226234,0,0,4238,,yes,count 392 (real); size drawn
+LB0043,5522,Kundapura 47,panchayat,South Kanara,canara,0.0131117934,rural,0.0148034554,0,0,2559,,yes,count 392 (real); size drawn
+LB0044,5522,Kundapura 48,panchayat,South Kanara,canara,0.0201955323,rural,0.0228011267,0,0,3941,,yes,count 392 (real); size drawn
+LB0045,5522,Kundapura 49,panchayat,South Kanara,canara,0.0164996088,rural,0.0186283612,0,0,3220,,yes,count 392 (real); size drawn
+LB0046,5522,Kundapura 5,panchayat,South Kanara,canara,0.0258032521,rural,0.0291323452,0,0,5035,,yes,count 392 (real); size drawn
+LB0047,5522,Kundapura 50,panchayat,South Kanara,canara,0.0207499295,rural,0.0234270512,0,0,4049,,yes,count 392 (real); size drawn
+LB0048,5522,Kundapura 6,panchayat,South Kanara,canara,0.0243508952,rural,0.0274926076,0,0,4752,,yes,count 392 (real); size drawn
+LB0049,5522,Kundapura 7,panchayat,South Kanara,canara,0.0185835524,rural,0.0209811718,0,0,3626,,yes,count 392 (real); size drawn
+LB0050,5522,Kundapura 8,panchayat,South Kanara,canara,0.0120764613,rural,0.0136345465,0,0,2357,,yes,count 392 (real); size drawn
+LB0051,5522,Kundapura 9,panchayat,South Kanara,canara,0.0160626614,rural,0.0181350395,0,0,3134,,yes,count 392 (real); size drawn
+LB0052,5523,Udipi,municipality,South Kanara,canara,0.103956062,town,0,1,1,33899,24592,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0053,5523,Udupi 1,panchayat,South Kanara,canara,0.00834419945,rural,0.00931226595,0,0,2721,,yes,count 392 (real); size drawn
+LB0054,5523,Udupi 10,panchayat,South Kanara,canara,0.0112345291,rural,0.0125379221,0,0,3663,,yes,count 392 (real); size drawn
+LB0055,5523,Udupi 11,panchayat,South Kanara,canara,0.0055119984,rural,0.00615148227,0,0,1797,,yes,count 392 (real); size drawn
+LB0056,5523,Udupi 12,panchayat,South Kanara,canara,0.00768007632,rural,0.00857109345,0,0,2504,,yes,count 392 (real); size drawn
+LB0057,5523,Udupi 13,panchayat,South Kanara,canara,0.00584476571,rural,0.00652285615,0,0,1906,,yes,count 392 (real); size drawn
+LB0058,5523,Udupi 14,panchayat,South Kanara,canara,0.0135558988,rural,0.0151286095,0,0,4420,,yes,count 392 (real); size drawn
+LB0059,5523,Udupi 15,panchayat,South Kanara,canara,0.0120291579,rural,0.0134247411,0,0,3923,,yes,count 392 (real); size drawn
+LB0060,5523,Udupi 16,panchayat,South Kanara,canara,0.0051439841,rural,0.00574077217,0,0,1677,,yes,count 392 (real); size drawn
+LB0061,5523,Udupi 17,panchayat,South Kanara,canara,0.00703786991,rural,0.00785438036,0,0,2295,,yes,count 392 (real); size drawn
+LB0062,5523,Udupi 18,panchayat,South Kanara,canara,0.00837251737,rural,0.00934386922,0,0,2730,,yes,count 392 (real); size drawn
+LB0063,5523,Udupi 19,panchayat,South Kanara,canara,0.00895476643,rural,0.0099936689,0,0,2920,,yes,count 392 (real); size drawn
+LB0064,5523,Udupi 2,panchayat,South Kanara,canara,0.0103930662,rural,0.0115988355,0,0,3389,,yes,count 392 (real); size drawn
+LB0065,5523,Udupi 20,panchayat,South Kanara,canara,0.00800340202,rural,0.00893193033,0,0,2610,,yes,count 392 (real); size drawn
+LB0066,5523,Udupi 21,panchayat,South Kanara,canara,0.00846001675,rural,0.00944152,0,0,2759,,yes,count 392 (real); size drawn
+LB0067,5523,Udupi 22,panchayat,South Kanara,canara,0.0150130129,rural,0.0167547731,0,0,4896,,yes,count 392 (real); size drawn
+LB0068,5523,Udupi 23,panchayat,South Kanara,canara,0.00938264441,rural,0.0104711879,0,0,3060,,yes,count 392 (real); size drawn
+LB0069,5523,Udupi 24,panchayat,South Kanara,canara,0.0168836524,rural,0.018842438,0,0,5506,,yes,count 392 (real); size drawn
+LB0070,5523,Udupi 25,panchayat,South Kanara,canara,0.00873764864,rural,0.00975136181,0,0,2849,,yes,count 392 (real); size drawn
+LB0071,5523,Udupi 26,panchayat,South Kanara,canara,0.0154204291,rural,0.0172094564,0,0,5028,,yes,count 392 (real); size drawn
+LB0072,5523,Udupi 27,panchayat,South Kanara,canara,0.0140404101,rural,0.0156693322,0,0,4578,,yes,count 392 (real); size drawn
+LB0073,5523,Udupi 28,panchayat,South Kanara,canara,0.008046859,rural,0.00898042905,0,0,2624,,yes,count 392 (real); size drawn
+LB0074,5523,Udupi 29,panchayat,South Kanara,canara,0.00828813283,rural,0.00924969467,0,0,2703,,yes,count 392 (real); size drawn
+LB0075,5523,Udupi 3,panchayat,South Kanara,canara,0.011819202,rural,0.0131904269,0,0,3854,,yes,count 392 (real); size drawn
+LB0076,5523,Udupi 30,panchayat,South Kanara,canara,0.0134504388,rural,0.0150109143,0,0,4386,,yes,count 392 (real); size drawn
+LB0077,5523,Udupi 31,panchayat,South Kanara,canara,0.00671467728,rural,0.007493692,0,0,2190,,yes,count 392 (real); size drawn
+LB0078,5523,Udupi 32,panchayat,South Kanara,canara,0.0119871633,rural,0.0133778745,0,0,3909,,yes,count 392 (real); size drawn
+LB0079,5523,Udupi 33,panchayat,South Kanara,canara,0.010444644,rural,0.0116563971,0,0,3406,,yes,count 392 (real); size drawn
+LB0080,5523,Udupi 34,panchayat,South Kanara,canara,0.00747872637,rural,0.00834638354,0,0,2439,,yes,count 392 (real); size drawn
+LB0081,5523,Udupi 35,panchayat,South Kanara,canara,0.015322989,rural,0.0171007116,0,0,4997,,yes,count 392 (real); size drawn
+LB0082,5523,Udupi 36,panchayat,South Kanara,canara,0.0153182246,rural,0.0170953945,0,0,4995,,yes,count 392 (real); size drawn
+LB0083,5523,Udupi 37,panchayat,South Kanara,canara,0.00649817758,rural,0.00725207471,0,0,2119,,yes,count 392 (real); size drawn
+LB0084,5523,Udupi 38,panchayat,South Kanara,canara,0.00952940407,rural,0.0106349741,0,0,3107,,yes,count 392 (real); size drawn
+LB0085,5523,Udupi 39,panchayat,South Kanara,canara,0.0119053113,rural,0.0132865263,0,0,3882,,yes,count 392 (real); size drawn
+LB0086,5523,Udupi 4,panchayat,South Kanara,canara,0.00886572771,rural,0.0098943002,0,0,2891,,yes,count 392 (real); size drawn
+LB0087,5523,Udupi 40,panchayat,South Kanara,canara,0.00888048674,rural,0.00991077152,0,0,2896,,yes,count 392 (real); size drawn
+LB0088,5523,Udupi 41,panchayat,South Kanara,canara,0.0133058851,rural,0.01484959,0,0,4339,,yes,count 392 (real); size drawn
+LB0089,5523,Udupi 42,panchayat,South Kanara,canara,0.0103109096,rural,0.0115071473,0,0,3362,,yes,count 392 (real); size drawn
+LB0090,5523,Udupi 43,panchayat,South Kanara,canara,0.00725939989,rural,0.00810161152,0,0,2367,,yes,count 392 (real); size drawn
+LB0091,5523,Udupi 44,panchayat,South Kanara,canara,0.0145845677,rural,0.0162766212,0,0,4756,,yes,count 392 (real); size drawn
+LB0092,5523,Udupi 45,panchayat,South Kanara,canara,0.0114140037,rural,0.0127382187,0,0,3722,,yes,count 392 (real); size drawn
+LB0093,5523,Udupi 46,panchayat,South Kanara,canara,0.00729150587,rural,0.00813744234,0,0,2378,,yes,count 392 (real); size drawn
+LB0094,5523,Udupi 47,panchayat,South Kanara,canara,0.00963458695,rural,0.0107523599,0,0,3142,,yes,count 392 (real); size drawn
+LB0095,5523,Udupi 48,panchayat,South Kanara,canara,0.0149953484,rural,0.0167350593,0,0,4890,,yes,count 392 (real); size drawn
+LB0096,5523,Udupi 49,panchayat,South Kanara,canara,0.0102666709,rural,0.0114577762,0,0,3348,,yes,count 392 (real); size drawn
+LB0097,5523,Udupi 5,panchayat,South Kanara,canara,0.00986958829,rural,0.0110146254,0,0,3218,,yes,count 392 (real); size drawn
+LB0098,5523,Udupi 50,panchayat,South Kanara,canara,0.00992643277,rural,0.0110780648,0,0,3237,,yes,count 392 (real); size drawn
+LB0099,5523,Udupi 51,panchayat,South Kanara,canara,0.00999526497,rural,0.0111548826,0,0,3259,,yes,count 392 (real); size drawn
+LB0100,5523,Udupi 52,panchayat,South Kanara,canara,0.00657212929,rural,0.00733460606,0,0,2143,,yes,count 392 (real); size drawn
+LB0101,5523,Udupi 53,panchayat,South Kanara,canara,0.00570350226,rural,0.00636520379,0,0,1860,,yes,count 392 (real); size drawn
+LB0102,5523,Udupi 54,panchayat,South Kanara,canara,0.0229710488,rural,0.0256360741,0,0,7491,,yes,count 392 (real); size drawn
+LB0103,5523,Udupi 55,panchayat,South Kanara,canara,0.0106803414,rural,0.0119194394,0,0,3483,,yes,count 392 (real); size drawn
+LB0104,5523,Udupi 56,panchayat,South Kanara,canara,0.00747916028,rural,0.00834686779,0,0,2439,,yes,count 392 (real); size drawn
+LB0105,5523,Udupi 57,panchayat,South Kanara,canara,0.0105394687,rural,0.0117622231,0,0,3437,,yes,count 392 (real); size drawn
+LB0106,5523,Udupi 58,panchayat,South Kanara,canara,0.0163830796,rural,0.0182837905,0,0,5342,,yes,count 392 (real); size drawn
+LB0107,5523,Udupi 59,panchayat,South Kanara,canara,0.00560861964,rural,0.00625931319,0,0,1829,,yes,count 392 (real); size drawn
+LB0108,5523,Udupi 6,panchayat,South Kanara,canara,0.0140285838,rural,0.0156561339,0,0,4575,,yes,count 392 (real); size drawn
+LB0109,5523,Udupi 60,panchayat,South Kanara,canara,0.00890898096,rural,0.00994257155,0,0,2905,,yes,count 392 (real); size drawn
+LB0110,5523,Udupi 61,panchayat,South Kanara,canara,0.0104508564,rural,0.0116633303,0,0,3408,,yes,count 392 (real); size drawn
+LB0111,5523,Udupi 62,panchayat,South Kanara,canara,0.0159996297,rural,0.017855854,0,0,5217,,yes,count 392 (real); size drawn
+LB0112,5523,Udupi 63,panchayat,South Kanara,canara,0.0152769348,rural,0.0170493144,0,0,4982,,yes,count 392 (real); size drawn
+LB0113,5523,Udupi 64,panchayat,South Kanara,canara,0.00415743849,rural,0.00463977079,0,0,1356,,yes,count 392 (real); size drawn
+LB0114,5523,Udupi 65,panchayat,South Kanara,canara,0.0067756353,rural,0.00756172217,0,0,2209,,yes,count 392 (real); size drawn
+LB0115,5523,Udupi 66,panchayat,South Kanara,canara,0.00845663452,rural,0.00943774537,0,0,2758,,yes,count 392 (real); size drawn
+LB0116,5523,Udupi 67,panchayat,South Kanara,canara,0.00663306762,rural,0.00740261425,0,0,2163,,yes,count 392 (real); size drawn
+LB0117,5523,Udupi 68,panchayat,South Kanara,canara,0.00904983278,rural,0.0100997645,0,0,2951,,yes,count 392 (real); size drawn
+LB0118,5523,Udupi 69,panchayat,South Kanara,canara,0.0184587794,rural,0.0206003061,0,0,6019,,yes,count 392 (real); size drawn
+LB0119,5523,Udupi 7,panchayat,South Kanara,canara,0.0109400675,rural,0.0122092981,0,0,3567,,yes,count 392 (real); size drawn
+LB0120,5523,Udupi 70,panchayat,South Kanara,canara,0.0133719911,rural,0.0149233654,0,0,4360,,yes,count 392 (real); size drawn
+LB0121,5523,Udupi 71,panchayat,South Kanara,canara,0.00730505625,rural,0.00815256478,0,0,2382,,yes,count 392 (real); size drawn
+LB0122,5523,Udupi 72,panchayat,South Kanara,canara,0.00976089239,rural,0.0108933189,0,0,3183,,yes,count 392 (real); size drawn
+LB0123,5523,Udupi 73,panchayat,South Kanara,canara,0.00841444623,rural,0.00939066253,0,0,2744,,yes,count 392 (real); size drawn
+LB0124,5523,Udupi 74,panchayat,South Kanara,canara,0.00855509428,rural,0.0095476281,0,0,2790,,yes,count 392 (real); size drawn
+LB0125,5523,Udupi 75,panchayat,South Kanara,canara,0.00800041648,rural,0.00892859842,0,0,2609,,yes,count 392 (real); size drawn
+LB0126,5523,Udupi 76,panchayat,South Kanara,canara,0.012278493,rural,0.0137030033,0,0,4004,,yes,count 392 (real); size drawn
+LB0127,5523,Udupi 77,panchayat,South Kanara,canara,0.0134844812,rural,0.0150489063,0,0,4397,,yes,count 392 (real); size drawn
+LB0128,5523,Udupi 78,panchayat,South Kanara,canara,0.0131437561,rural,0.0146686513,0,0,4286,,yes,count 392 (real); size drawn
+LB0129,5523,Udupi 79,panchayat,South Kanara,canara,0.00783552651,rural,0.00874457845,0,0,2555,,yes,count 392 (real); size drawn
+LB0130,5523,Udupi 8,panchayat,South Kanara,canara,0.0230061791,rural,0.0256752801,0,0,7502,,yes,count 392 (real); size drawn
+LB0131,5523,Udupi 80,panchayat,South Kanara,canara,0.0153567424,rural,0.017138381,0,0,5008,,yes,count 392 (real); size drawn
+LB0132,5523,Udupi 81,panchayat,South Kanara,canara,0.0108999377,rural,0.0121645125,0,0,3554,,yes,count 392 (real); size drawn
+LB0133,5523,Udupi 82,panchayat,South Kanara,canara,0.0086122918,rural,0.00961146149,0,0,2808,,yes,count 392 (real); size drawn
+LB0134,5523,Udupi 83,panchayat,South Kanara,canara,0.00893046954,rural,0.00996655316,0,0,2912,,yes,count 392 (real); size drawn
+LB0135,5523,Udupi 84,panchayat,South Kanara,canara,0.00568736888,rural,0.00634719866,0,0,1855,,yes,count 392 (real); size drawn
+LB0136,5523,Udupi 85,panchayat,South Kanara,canara,0.0088486011,rural,0.00987518662,0,0,2885,,yes,count 392 (real); size drawn
+LB0137,5523,Udupi 9,panchayat,South Kanara,canara,0.0140300276,rural,0.0156577451,0,0,4575,,yes,count 392 (real); size drawn
+LB0138,5524,Karkal,panchayat,South Kanara,canara,0.172036438,town,0,1,1,31392,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0139,5524,Karkal 1,panchayat,South Kanara,canara,0.0205010865,rural,0.0247608559,0,0,3741,,yes,count 392 (real); size drawn
+LB0140,5524,Karkal 10,panchayat,South Kanara,canara,0.0135161107,rural,0.0163245235,0,0,2466,,yes,count 392 (real); size drawn
+LB0141,5524,Karkal 11,panchayat,South Kanara,canara,0.0139381115,rural,0.0168342088,0,0,2543,,yes,count 392 (real); size drawn
+LB0142,5524,Karkal 12,panchayat,South Kanara,canara,0.0157250944,rural,0.0189924957,0,0,2869,,yes,count 392 (real); size drawn
+LB0143,5524,Karkal 13,panchayat,South Kanara,canara,0.0157402397,rural,0.0190107879,0,0,2872,,yes,count 392 (real); size drawn
+LB0144,5524,Karkal 14,panchayat,South Kanara,canara,0.0235786767,rural,0.0284779159,0,0,4302,,yes,count 392 (real); size drawn
+LB0145,5524,Karkal 15,panchayat,South Kanara,canara,0.0147236901,rural,0.017783017,0,0,2687,,yes,count 392 (real); size drawn
+LB0146,5524,Karkal 16,panchayat,South Kanara,canara,0.0208934263,rural,0.0252347171,0,0,3812,,yes,count 392 (real); size drawn
+LB0147,5524,Karkal 17,panchayat,South Kanara,canara,0.0181702732,rural,0.0219457402,0,0,3316,,yes,count 392 (real); size drawn
+LB0148,5524,Karkal 18,panchayat,South Kanara,canara,0.017141579,rural,0.0207033012,0,0,3128,,yes,count 392 (real); size drawn
+LB0149,5524,Karkal 19,panchayat,South Kanara,canara,0.0117071557,rural,0.0141396991,0,0,2136,,yes,count 392 (real); size drawn
+LB0150,5524,Karkal 2,panchayat,South Kanara,canara,0.0279130283,rural,0.0337128705,0,0,5093,,yes,count 392 (real); size drawn
+LB0151,5524,Karkal 20,panchayat,South Kanara,canara,0.0164819538,rural,0.0199066173,0,0,3007,,yes,count 392 (real); size drawn
+LB0152,5524,Karkal 21,panchayat,South Kanara,canara,0.0126060576,rural,0.0152253773,0,0,2300,,yes,count 392 (real); size drawn
+LB0153,5524,Karkal 22,panchayat,South Kanara,canara,0.0117854209,rural,0.0142342265,0,0,2150,,yes,count 392 (real); size drawn
+LB0154,5524,Karkal 23,panchayat,South Kanara,canara,0.0198574267,rural,0.0239834548,0,0,3623,,yes,count 392 (real); size drawn
+LB0155,5524,Karkal 24,panchayat,South Kanara,canara,0.0192506551,rural,0.0232506066,0,0,3513,,yes,count 392 (real); size drawn
+LB0156,5524,Karkal 25,panchayat,South Kanara,canara,0.01306981,rural,0.0157854893,0,0,2385,,yes,count 392 (real); size drawn
+LB0157,5524,Karkal 26,panchayat,South Kanara,canara,0.031536294,rural,0.0380889878,0,0,5754,,yes,count 392 (real); size drawn
+LB0158,5524,Karkal 27,panchayat,South Kanara,canara,0.0166768498,rural,0.0201420093,0,0,3043,,yes,count 392 (real); size drawn
+LB0159,5524,Karkal 28,panchayat,South Kanara,canara,0.00920306794,rural,0.0111153055,0,0,1679,,yes,count 392 (real); size drawn
+LB0160,5524,Karkal 29,panchayat,South Kanara,canara,0.0142599985,rural,0.0172229783,0,0,2602,,yes,count 392 (real); size drawn
+LB0161,5524,Karkal 3,panchayat,South Kanara,canara,0.0126256635,rural,0.0152490569,0,0,2304,,yes,count 392 (real); size drawn
+LB0162,5524,Karkal 30,panchayat,South Kanara,canara,0.012891673,rural,0.0155703386,0,0,2352,,yes,count 392 (real); size drawn
+LB0163,5524,Karkal 31,panchayat,South Kanara,canara,0.0207246549,rural,0.0250308779,0,0,3782,,yes,count 392 (real); size drawn
+LB0164,5524,Karkal 32,panchayat,South Kanara,canara,0.0181073379,rural,0.021869728,0,0,3304,,yes,count 392 (real); size drawn
+LB0165,5524,Karkal 33,panchayat,South Kanara,canara,0.0119301173,rural,0.0144089884,0,0,2177,,yes,count 392 (real); size drawn
+LB0166,5524,Karkal 34,panchayat,South Kanara,canara,0.0144429933,rural,0.0174439962,0,0,2635,,yes,count 392 (real); size drawn
+LB0167,5524,Karkal 35,panchayat,South Kanara,canara,0.0196623072,rural,0.0237477929,0,0,3588,,yes,count 392 (real); size drawn
+LB0168,5524,Karkal 36,panchayat,South Kanara,canara,0.0159019936,rural,0.0192061515,0,0,2902,,yes,count 392 (real); size drawn
+LB0169,5524,Karkal 37,panchayat,South Kanara,canara,0.0248400565,rural,0.0300013886,0,0,4533,,yes,count 392 (real); size drawn
+LB0170,5524,Karkal 38,panchayat,South Kanara,canara,0.0122653588,rural,0.0148138872,0,0,2238,,yes,count 392 (real); size drawn
+LB0171,5524,Karkal 39,panchayat,South Kanara,canara,0.0296475361,rural,0.0358077788,0,0,5410,,yes,count 392 (real); size drawn
+LB0172,5524,Karkal 4,panchayat,South Kanara,canara,0.0164598176,rural,0.0198798816,0,0,3003,,yes,count 392 (real); size drawn
+LB0173,5524,Karkal 40,panchayat,South Kanara,canara,0.0271859534,rural,0.032834722,0,0,4961,,yes,count 392 (real); size drawn
+LB0174,5524,Karkal 41,panchayat,South Kanara,canara,0.0158601865,rural,0.0191556576,0,0,2894,,yes,count 392 (real); size drawn
+LB0175,5524,Karkal 42,panchayat,South Kanara,canara,0.0224350812,rural,0.0270967012,0,0,4094,,yes,count 392 (real); size drawn
+LB0176,5524,Karkal 43,panchayat,South Kanara,canara,0.027146831,rural,0.0327874707,0,0,4954,,yes,count 392 (real); size drawn
+LB0177,5524,Karkal 44,panchayat,South Kanara,canara,0.0306006306,rural,0.0369589098,0,0,5584,,yes,count 392 (real); size drawn
+LB0178,5524,Karkal 5,panchayat,South Kanara,canara,0.0272496016,rural,0.0329115952,0,0,4972,,yes,count 392 (real); size drawn
+LB0179,5524,Karkal 6,panchayat,South Kanara,canara,0.0283154876,rural,0.0341989538,0,0,5167,,yes,count 392 (real); size drawn
+LB0180,5524,Karkal 7,panchayat,South Kanara,canara,0.0330998576,rural,0.0399774327,0,0,6040,,yes,count 392 (real); size drawn
+LB0181,5524,Karkal 8,panchayat,South Kanara,canara,0.00905458663,rural,0.0109359724,0,0,1652,,yes,count 392 (real); size drawn
+LB0182,5524,Karkal 9,panchayat,South Kanara,canara,0.0192398302,rural,0.0232375325,0,0,3511,,yes,count 392 (real); size drawn
+LB0183,5561,Mangalore,municipality,South Kanara,canara,0.299075162,city,0,0,1,117517,142231,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0184,5561,Mangalore 1,panchayat,South Kanara,canara,0.00729113457,rural,0.0108650633,0,0,2865,,yes,count 392 (real); size drawn
+LB0185,5561,Mangalore 10,panchayat,South Kanara,canara,0.006492328,rural,0.0096747021,0,0,2551,,yes,count 392 (real); size drawn
+LB0186,5561,Mangalore 11,panchayat,South Kanara,canara,0.00656676876,rural,0.00978563183,0,0,2580,,yes,count 392 (real); size drawn
+LB0187,5561,Mangalore 12,panchayat,South Kanara,canara,0.00772170406,rural,0.011506687,0,0,3034,,yes,count 392 (real); size drawn
+LB0188,5561,Mangalore 13,panchayat,South Kanara,canara,0.0106679418,rural,0.0158970956,0,0,4192,,yes,count 392 (real); size drawn
+LB0189,5561,Mangalore 14,panchayat,South Kanara,canara,0.0102733915,rural,0.0153091468,0,0,4037,,yes,count 392 (real); size drawn
+LB0190,5561,Mangalore 15,panchayat,South Kanara,canara,0.0176410583,rural,0.0262882564,0,0,6932,,yes,count 392 (real); size drawn
+LB0191,5561,Mangalore 16,panchayat,South Kanara,canara,0.00855117675,rural,0.0127427461,0,0,3360,,yes,count 392 (real); size drawn
+LB0192,5561,Mangalore 17,panchayat,South Kanara,canara,0.00781802267,rural,0.0116502186,0,0,3072,,yes,count 392 (real); size drawn
+LB0193,5561,Mangalore 18,panchayat,South Kanara,canara,0.0098944935,rural,0.0147445226,0,0,3888,,yes,count 392 (real); size drawn
+LB0194,5561,Mangalore 19,panchayat,South Kanara,canara,0.0186203349,rural,0.0277475495,0,0,7317,,yes,count 392 (real); size drawn
+LB0195,5561,Mangalore 2,panchayat,South Kanara,canara,0.00956654548,rural,0.0142558228,0,0,3759,,yes,count 392 (real); size drawn
+LB0196,5561,Mangalore 20,panchayat,South Kanara,canara,0.00768611782,rural,0.0114536573,0,0,3020,,yes,count 392 (real); size drawn
+LB0197,5561,Mangalore 21,panchayat,South Kanara,canara,0.00466321704,rural,0.00694900746,0,0,1832,,yes,count 392 (real); size drawn
+LB0198,5561,Mangalore 22,panchayat,South Kanara,canara,0.0104802886,rural,0.0156174596,0,0,4118,,yes,count 392 (real); size drawn
+LB0199,5561,Mangalore 23,panchayat,South Kanara,canara,0.00491729258,rural,0.00732762436,0,0,1932,,yes,count 392 (real); size drawn
+LB0200,5561,Mangalore 24,panchayat,South Kanara,canara,0.00612776707,rural,0.00913144268,0,0,2408,,yes,count 392 (real); size drawn
+LB0201,5561,Mangalore 25,panchayat,South Kanara,canara,0.00676639692,rural,0.0100831126,0,0,2659,,yes,count 392 (real); size drawn
+LB0202,5561,Mangalore 26,panchayat,South Kanara,canara,0.00826751085,rural,0.0123200344,0,0,3249,,yes,count 392 (real); size drawn
+LB0203,5561,Mangalore 27,panchayat,South Kanara,canara,0.0104057777,rural,0.0155064254,0,0,4089,,yes,count 392 (real); size drawn
+LB0204,5561,Mangalore 28,panchayat,South Kanara,canara,0.00842790898,rural,0.0125590557,0,0,3312,,yes,count 392 (real); size drawn
+LB0205,5561,Mangalore 29,panchayat,South Kanara,canara,0.00411562498,rural,0.00613299969,0,0,1617,,yes,count 392 (real); size drawn
+LB0206,5561,Mangalore 3,panchayat,South Kanara,canara,0.00737773294,rural,0.01099411,0,0,2899,,yes,count 392 (real); size drawn
+LB0207,5561,Mangalore 30,panchayat,South Kanara,canara,0.00645974121,rural,0.00962614209,0,0,2538,,yes,count 392 (real); size drawn
+LB0208,5561,Mangalore 31,panchayat,South Kanara,canara,0.00863807002,rural,0.0128722323,0,0,3394,,yes,count 392 (real); size drawn
+LB0209,5561,Mangalore 32,panchayat,South Kanara,canara,0.00973019127,rural,0.0144996836,0,0,3823,,yes,count 392 (real); size drawn
+LB0210,5561,Mangalore 33,panchayat,South Kanara,canara,0.00481017541,rural,0.00716800109,0,0,1890,,yes,count 392 (real); size drawn
+LB0211,5561,Mangalore 34,panchayat,South Kanara,canara,0.00670993856,rural,0.00999897982,0,0,2637,,yes,count 392 (real); size drawn
+LB0212,5561,Mangalore 35,panchayat,South Kanara,canara,0.0180252731,rural,0.0268608036,0,0,7083,,yes,count 392 (real); size drawn
+LB0213,5561,Mangalore 36,panchayat,South Kanara,canara,0.00815870955,rural,0.0121579015,0,0,3206,,yes,count 392 (real); size drawn
+LB0214,5561,Mangalore 37,panchayat,South Kanara,canara,0.00690461087,rural,0.0102890755,0,0,2713,,yes,count 392 (real); size drawn
+LB0215,5561,Mangalore 38,panchayat,South Kanara,canara,0.00820043898,rural,0.0122200856,0,0,3222,,yes,count 392 (real); size drawn
+LB0216,5561,Mangalore 39,panchayat,South Kanara,canara,0.00907687232,rural,0.0135261243,0,0,3567,,yes,count 392 (real); size drawn
+LB0217,5561,Mangalore 4,panchayat,South Kanara,canara,0.00988851439,rural,0.0147356127,0,0,3886,,yes,count 392 (real); size drawn
+LB0218,5561,Mangalore 40,panchayat,South Kanara,canara,0.0130063758,rural,0.0193817705,0,0,5111,,yes,count 392 (real); size drawn
+LB0219,5561,Mangalore 41,panchayat,South Kanara,canara,0.0116013649,rural,0.0172880589,0,0,4559,,yes,count 392 (real); size drawn
+LB0220,5561,Mangalore 42,panchayat,South Kanara,canara,0.00895619841,rural,0.0133462991,0,0,3519,,yes,count 392 (real); size drawn
+LB0221,5561,Mangalore 43,panchayat,South Kanara,canara,0.00774795666,rural,0.011545808,0,0,3044,,yes,count 392 (real); size drawn
+LB0222,5561,Mangalore 44,panchayat,South Kanara,canara,0.00554811475,rural,0.00826765952,0,0,2180,,yes,count 392 (real); size drawn
+LB0223,5561,Mangalore 45,panchayat,South Kanara,canara,0.00346267112,rural,0.00515998445,0,0,1361,,yes,count 392 (real); size drawn
+LB0224,5561,Mangalore 46,panchayat,South Kanara,canara,0.0115404874,rural,0.0171973409,0,0,4535,,yes,count 392 (real); size drawn
+LB0225,5561,Mangalore 47,panchayat,South Kanara,canara,0.00665538391,rural,0.00991768387,0,0,2615,,yes,count 392 (real); size drawn
+LB0226,5561,Mangalore 48,panchayat,South Kanara,canara,0.00803312658,rural,0.011970761,0,0,3157,,yes,count 392 (real); size drawn
+LB0227,5561,Mangalore 49,panchayat,South Kanara,canara,0.0103726102,rural,0.0154569999,0,0,4076,,yes,count 392 (real); size drawn
+LB0228,5561,Mangalore 5,panchayat,South Kanara,canara,0.0069107977,rural,0.010298295,0,0,2716,,yes,count 392 (real); size drawn
+LB0229,5561,Mangalore 50,panchayat,South Kanara,canara,0.00841908239,rural,0.0125459025,0,0,3308,,yes,count 392 (real); size drawn
+LB0230,5561,Mangalore 51,panchayat,South Kanara,canara,0.0102375761,rural,0.0152557756,0,0,4023,,yes,count 392 (real); size drawn
+LB0231,5561,Mangalore 52,panchayat,South Kanara,canara,0.0132974326,rural,0.019815496,0,0,5225,,yes,count 392 (real); size drawn
+LB0232,5561,Mangalore 53,panchayat,South Kanara,canara,0.00914913306,rural,0.0136338054,0,0,3595,,yes,count 392 (real); size drawn
+LB0233,5561,Mangalore 54,panchayat,South Kanara,canara,0.0102030469,rural,0.015204321,0,0,4009,,yes,count 392 (real); size drawn
+LB0234,5561,Mangalore 55,panchayat,South Kanara,canara,0.00393218959,rural,0.00585964894,0,0,1545,,yes,count 392 (real); size drawn
+LB0235,5561,Mangalore 56,panchayat,South Kanara,canara,0.00683634739,rural,0.010187351,0,0,2686,,yes,count 392 (real); size drawn
+LB0236,5561,Mangalore 57,panchayat,South Kanara,canara,0.00587848487,rural,0.00875996868,0,0,2310,,yes,count 392 (real); size drawn
+LB0237,5561,Mangalore 58,panchayat,South Kanara,canara,0.0125043037,rural,0.0186335954,0,0,4913,,yes,count 392 (real); size drawn
+LB0238,5561,Mangalore 59,panchayat,South Kanara,canara,0.00778107641,rural,0.0115951622,0,0,3057,,yes,count 392 (real); size drawn
+LB0239,5561,Mangalore 6,panchayat,South Kanara,canara,0.0113024695,rural,0.0168426526,0,0,4441,,yes,count 392 (real); size drawn
+LB0240,5561,Mangalore 60,panchayat,South Kanara,canara,0.00443914224,rural,0.00661509688,0,0,1744,,yes,count 392 (real); size drawn
+LB0241,5561,Mangalore 61,panchayat,South Kanara,canara,0.00770152241,rural,0.0114766129,0,0,3026,,yes,count 392 (real); size drawn
+LB0242,5561,Mangalore 62,panchayat,South Kanara,canara,0.00489455775,rural,0.0072937455,0,0,1923,,yes,count 392 (real); size drawn
+LB0243,5561,Mangalore 63,panchayat,South Kanara,canara,0.00772377716,rural,0.0115097763,0,0,3035,,yes,count 392 (real); size drawn
+LB0244,5561,Mangalore 64,panchayat,South Kanara,canara,0.0079347369,rural,0.0118241432,0,0,3118,,yes,count 392 (real); size drawn
+LB0245,5561,Mangalore 65,panchayat,South Kanara,canara,0.0109923701,rural,0.0163805504,0,0,4319,,yes,count 392 (real); size drawn
+LB0246,5561,Mangalore 66,panchayat,South Kanara,canara,0.00823579749,rural,0.012272776,0,0,3236,,yes,count 392 (real); size drawn
+LB0247,5561,Mangalore 67,panchayat,South Kanara,canara,0.00972355732,rural,0.0144897979,0,0,3821,,yes,count 392 (real); size drawn
+LB0248,5561,Mangalore 68,panchayat,South Kanara,canara,0.00833114588,rural,0.0124148617,0,0,3274,,yes,count 392 (real); size drawn
+LB0249,5561,Mangalore 69,panchayat,South Kanara,canara,0.00590908925,rural,0.00880557454,0,0,2322,,yes,count 392 (real); size drawn
+LB0250,5561,Mangalore 7,panchayat,South Kanara,canara,0.00706614759,rural,0.0105297935,0,0,2777,,yes,count 392 (real); size drawn
+LB0251,5561,Mangalore 70,panchayat,South Kanara,canara,0.00947307693,rural,0.0141165384,0,0,3722,,yes,count 392 (real); size drawn
+LB0252,5561,Mangalore 71,panchayat,South Kanara,canara,0.0123742143,rural,0.0184397395,0,0,4862,,yes,count 392 (real); size drawn
+LB0253,5561,Mangalore 72,panchayat,South Kanara,canara,0.00920482398,rural,0.0137167946,0,0,3617,,yes,count 392 (real); size drawn
+LB0254,5561,Mangalore 73,panchayat,South Kanara,canara,0.0114359459,rural,0.0170415557,0,0,4494,,yes,count 392 (real); size drawn
+LB0255,5561,Mangalore 74,panchayat,South Kanara,canara,0.011988906,rural,0.0178655629,0,0,4711,,yes,count 392 (real); size drawn
+LB0256,5561,Mangalore 75,panchayat,South Kanara,canara,0.0107289592,rural,0.0159880222,0,0,4216,,yes,count 392 (real); size drawn
+LB0257,5561,Mangalore 76,panchayat,South Kanara,canara,0.00810996741,rural,0.0120852672,0,0,3187,,yes,count 392 (real); size drawn
+LB0258,5561,Mangalore 77,panchayat,South Kanara,canara,0.00696461574,rural,0.0103784933,0,0,2737,,yes,count 392 (real); size drawn
+LB0259,5561,Mangalore 8,panchayat,South Kanara,canara,0.0103231051,rural,0.0153832288,0,0,4056,,yes,count 392 (real); size drawn
+LB0260,5561,Mangalore 9,panchayat,South Kanara,canara,0.00718755629,rural,0.0107107136,0,0,2824,,yes,count 392 (real); size drawn
+LB0261,5561,Mulki,panchayat,South Kanara,canara,0.0298625216,town,0,1,0,11734,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0262,5562,Bantval,panchayat,South Kanara,canara,0.0871840493,town,0,1,1,15620,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0263,5562,Bantval 1,panchayat,South Kanara,canara,0.0336420449,rural,0.0368552334,0,0,6027,,yes,count 392 (real); size drawn
+LB0264,5562,Bantval 10,panchayat,South Kanara,canara,0.0167456918,rural,0.0183450911,0,0,3000,,yes,count 392 (real); size drawn
+LB0265,5562,Bantval 11,panchayat,South Kanara,canara,0.0101270164,rural,0.0110942589,0,0,1814,,yes,count 392 (real); size drawn
+LB0266,5562,Bantval 12,panchayat,South Kanara,canara,0.0272014781,rural,0.029799521,0,0,4873,,yes,count 392 (real); size drawn
+LB0267,5562,Bantval 13,panchayat,South Kanara,canara,0.0149508186,rural,0.0163787877,0,0,2679,,yes,count 392 (real); size drawn
+LB0268,5562,Bantval 14,panchayat,South Kanara,canara,0.0161362347,rural,0.0176774241,0,0,2891,,yes,count 392 (real); size drawn
+LB0269,5562,Bantval 15,panchayat,South Kanara,canara,0.0185225639,rural,0.0202916743,0,0,3319,,yes,count 392 (real); size drawn
+LB0270,5562,Bantval 16,panchayat,South Kanara,canara,0.0149969703,rural,0.0164293473,0,0,2687,,yes,count 392 (real); size drawn
+LB0271,5562,Bantval 17,panchayat,South Kanara,canara,0.0194369899,rural,0.021293438,0,0,3482,,yes,count 392 (real); size drawn
+LB0272,5562,Bantval 18,panchayat,South Kanara,canara,0.0151164374,rural,0.0165602248,0,0,2708,,yes,count 392 (real); size drawn
+LB0273,5562,Bantval 19,panchayat,South Kanara,canara,0.0113499988,rural,0.0124340496,0,0,2033,,yes,count 392 (real); size drawn
+LB0274,5562,Bantval 2,panchayat,South Kanara,canara,0.0127973098,rural,0.0140195949,0,0,2293,,yes,count 392 (real); size drawn
+LB0275,5562,Bantval 20,panchayat,South Kanara,canara,0.0286907798,rural,0.0314310675,0,0,5140,,yes,count 392 (real); size drawn
+LB0276,5562,Bantval 21,panchayat,South Kanara,canara,0.0111018014,rural,0.0121621465,0,0,1989,,yes,count 392 (real); size drawn
+LB0277,5562,Bantval 22,panchayat,South Kanara,canara,0.0157695332,rural,0.0172756985,0,0,2825,,yes,count 392 (real); size drawn
+LB0278,5562,Bantval 23,panchayat,South Kanara,canara,0.0208632499,rural,0.0228559217,0,0,3738,,yes,count 392 (real); size drawn
+LB0279,5562,Bantval 24,panchayat,South Kanara,canara,0.0178991699,rural,0.0196087392,0,0,3207,,yes,count 392 (real); size drawn
+LB0280,5562,Bantval 25,panchayat,South Kanara,canara,0.0116211099,rural,0.0127310548,0,0,2082,,yes,count 392 (real); size drawn
+LB0281,5562,Bantval 26,panchayat,South Kanara,canara,0.0192292417,rural,0.0210658475,0,0,3445,,yes,count 392 (real); size drawn
+LB0282,5562,Bantval 27,panchayat,South Kanara,canara,0.017954407,rural,0.019669252,0,0,3217,,yes,count 392 (real); size drawn
+LB0283,5562,Bantval 28,panchayat,South Kanara,canara,0.0136524971,rural,0.014956462,0,0,2446,,yes,count 392 (real); size drawn
+LB0284,5562,Bantval 29,panchayat,South Kanara,canara,0.0155883598,rural,0.0170772211,0,0,2793,,yes,count 392 (real); size drawn
+LB0285,5562,Bantval 3,panchayat,South Kanara,canara,0.0113640795,rural,0.0124494751,0,0,2036,,yes,count 392 (real); size drawn
+LB0286,5562,Bantval 30,panchayat,South Kanara,canara,0.0179321557,rural,0.0196448755,0,0,3213,,yes,count 392 (real); size drawn
+LB0287,5562,Bantval 31,panchayat,South Kanara,canara,0.0213326694,rural,0.023370176,0,0,3822,,yes,count 392 (real); size drawn
+LB0288,5562,Bantval 32,panchayat,South Kanara,canara,0.0121615434,rural,0.0133231057,0,0,2179,,yes,count 392 (real); size drawn
+LB0289,5562,Bantval 33,panchayat,South Kanara,canara,0.0174946681,rural,0.019165603,0,0,3134,,yes,count 392 (real); size drawn
+LB0290,5562,Bantval 34,panchayat,South Kanara,canara,0.0138009888,rural,0.0151191363,0,0,2473,,yes,count 392 (real); size drawn
+LB0291,5562,Bantval 35,panchayat,South Kanara,canara,0.0238212365,rural,0.0260964288,0,0,4268,,yes,count 392 (real); size drawn
+LB0292,5562,Bantval 36,panchayat,South Kanara,canara,0.0392191998,rural,0.0429650684,0,0,7027,,yes,count 392 (real); size drawn
+LB0293,5562,Bantval 37,panchayat,South Kanara,canara,0.0262030412,rural,0.0287057223,0,0,4695,,yes,count 392 (real); size drawn
+LB0294,5562,Bantval 38,panchayat,South Kanara,canara,0.0315858731,rural,0.0346026744,0,0,5659,,yes,count 392 (real); size drawn
+LB0295,5562,Bantval 39,panchayat,South Kanara,canara,0.0149425546,rural,0.0163697343,0,0,2677,,yes,count 392 (real); size drawn
+LB0296,5562,Bantval 4,panchayat,South Kanara,canara,0.0277930844,rural,0.0304476323,0,0,4979,,yes,count 392 (real); size drawn
+LB0297,5562,Bantval 40,panchayat,South Kanara,canara,0.0139610137,rural,0.0152944453,0,0,2501,,yes,count 392 (real); size drawn
+LB0298,5562,Bantval 41,panchayat,South Kanara,canara,0.0102100484,rural,0.0111852213,0,0,1829,,yes,count 392 (real); size drawn
+LB0299,5562,Bantval 42,panchayat,South Kanara,canara,0.0254552926,rural,0.0278865554,0,0,4561,,yes,count 392 (real); size drawn
+LB0300,5562,Bantval 43,panchayat,South Kanara,canara,0.0161763031,rural,0.0177213195,0,0,2898,,yes,count 392 (real); size drawn
+LB0301,5562,Bantval 44,panchayat,South Kanara,canara,0.0142025436,rural,0.0155590441,0,0,2545,,yes,count 392 (real); size drawn
+LB0302,5562,Bantval 45,panchayat,South Kanara,canara,0.0262451838,rural,0.02875189,0,0,4702,,yes,count 392 (real); size drawn
+LB0303,5562,Bantval 46,panchayat,South Kanara,canara,0.0132112056,rural,0.0144730223,0,0,2367,,yes,count 392 (real); size drawn
+LB0304,5562,Bantval 47,panchayat,South Kanara,canara,0.0123697639,rural,0.0135512135,0,0,2216,,yes,count 392 (real); size drawn
+LB0305,5562,Bantval 48,panchayat,South Kanara,canara,0.0237529732,rural,0.0260216456,0,0,4256,,yes,count 392 (real); size drawn
+LB0306,5562,Bantval 5,panchayat,South Kanara,canara,0.035189212,rural,0.0385501721,0,0,6305,,yes,count 392 (real); size drawn
+LB0307,5562,Bantval 6,panchayat,South Kanara,canara,0.0194604869,rural,0.0213191793,0,0,3487,,yes,count 392 (real); size drawn
+LB0308,5562,Bantval 7,panchayat,South Kanara,canara,0.0272601328,rural,0.0298637779,0,0,4884,,yes,count 392 (real); size drawn
+LB0309,5562,Bantval 8,panchayat,South Kanara,canara,0.0214083215,rural,0.0234530537,0,0,3836,,yes,count 392 (real); size drawn
+LB0310,5562,Bantval 9,panchayat,South Kanara,canara,0.0128686709,rural,0.0140977718,0,0,2306,,yes,count 392 (real); size drawn
+LB0311,5563,Beltangadi 1,panchayat,South Kanara,canara,0.0480270284,rural,0.0487260453,0,0,5113,,yes,count 392 (real); size drawn
+LB0312,5563,Beltangadi 10,panchayat,South Kanara,canara,0.0288784782,rural,0.0292987946,0,0,3074,,yes,count 392 (real); size drawn
+LB0313,5563,Beltangadi 11,panchayat,South Kanara,canara,0.0268638264,rural,0.0272548202,0,0,2860,,yes,count 392 (real); size drawn
+LB0314,5563,Beltangadi 12,panchayat,South Kanara,canara,0.0556323616,rural,0.0564420715,0,0,5922,,yes,count 392 (real); size drawn
+LB0315,5563,Beltangadi 13,panchayat,South Kanara,canara,0.0195561234,rural,0.0198407561,0,0,2082,,yes,count 392 (real); size drawn
+LB0316,5563,Beltangadi 14,panchayat,South Kanara,canara,0.0264921257,rural,0.0268777096,0,0,2820,,yes,count 392 (real); size drawn
+LB0317,5563,Beltangadi 15,panchayat,South Kanara,canara,0.0332676889,rural,0.0337518888,0,0,3541,,yes,count 392 (real); size drawn
+LB0318,5563,Beltangadi 16,panchayat,South Kanara,canara,0.0184233602,rural,0.0186915059,0,0,1961,,yes,count 392 (real); size drawn
+LB0319,5563,Beltangadi 17,panchayat,South Kanara,canara,0.0433293308,rural,0.0439599744,0,0,4612,,yes,count 392 (real); size drawn
+LB0320,5563,Beltangadi 18,panchayat,South Kanara,canara,0.0402717551,rural,0.0408578967,0,0,4287,,yes,count 392 (real); size drawn
+LB0321,5563,Beltangadi 19,panchayat,South Kanara,canara,0.0382800733,rural,0.0388372266,0,0,4075,,yes,count 392 (real); size drawn
+LB0322,5563,Beltangadi 2,panchayat,South Kanara,canara,0.0314107091,rural,0.0318678812,0,0,3344,,yes,count 392 (real); size drawn
+LB0323,5563,Beltangadi 20,panchayat,South Kanara,canara,0.0213521506,rural,0.0216629238,0,0,2273,,yes,count 392 (real); size drawn
+LB0324,5563,Beltangadi 21,panchayat,South Kanara,canara,0.0344676454,rural,0.0349693102,0,0,3669,,yes,count 392 (real); size drawn
+LB0325,5563,Beltangadi 22,panchayat,South Kanara,canara,0.0400594017,rural,0.0406424525,0,0,4264,,yes,count 392 (real); size drawn
+LB0326,5563,Beltangadi 23,panchayat,South Kanara,canara,0.0254976687,rural,0.0258687785,0,0,2714,,yes,count 392 (real); size drawn
+LB0327,5563,Beltangadi 24,panchayat,South Kanara,canara,0.0250979663,rural,0.0254632586,0,0,2672,,yes,count 392 (real); size drawn
+LB0328,5563,Beltangadi 25,panchayat,South Kanara,canara,0.0231694852,rural,0.0235067091,0,0,2466,,yes,count 392 (real); size drawn
+LB0329,5563,Beltangadi 26,panchayat,South Kanara,canara,0.0275138138,rural,0.0279142679,0,0,2929,,yes,count 392 (real); size drawn
+LB0330,5563,Beltangadi 27,panchayat,South Kanara,canara,0.0402745998,rural,0.0408607828,0,0,4287,,yes,count 392 (real); size drawn
+LB0331,5563,Beltangadi 28,panchayat,South Kanara,canara,0.0329975212,rural,0.0334777889,0,0,3513,,yes,count 392 (real); size drawn
+LB0332,5563,Beltangadi 29,panchayat,South Kanara,canara,0.0195898862,rural,0.0198750103,0,0,2085,,yes,count 392 (real); size drawn
+LB0333,5563,Beltangadi 3,panchayat,South Kanara,canara,0.038235539,rural,0.0387920442,0,0,4070,,yes,count 392 (real); size drawn
+LB0334,5563,Beltangadi 30,panchayat,South Kanara,canara,0.0504300606,rural,0.0511640528,0,0,5368,,yes,count 392 (real); size drawn
+LB0335,5563,Beltangadi 31,panchayat,South Kanara,canara,0.0267471043,rural,0.0271363992,0,0,2847,,yes,count 392 (real); size drawn
+LB0336,5563,Beltangadi 4,panchayat,South Kanara,canara,0.0241389412,rural,0.0244902752,0,0,2570,,yes,count 392 (real); size drawn
+LB0337,5563,Beltangadi 5,panchayat,South Kanara,canara,0.020178373,rural,0.0204720623,0,0,2148,,yes,count 392 (real); size drawn
+LB0338,5563,Beltangadi 6,panchayat,South Kanara,canara,0.0250056285,rural,0.0253695769,0,0,2662,,yes,count 392 (real); size drawn
+LB0339,5563,Beltangadi 7,panchayat,South Kanara,canara,0.0431949814,rural,0.0438236695,0,0,4598,,yes,count 392 (real); size drawn
+LB0340,5563,Beltangadi 8,panchayat,South Kanara,canara,0.0277277404,rural,0.0281313082,0,0,2952,,yes,count 392 (real); size drawn
+LB0341,5563,Beltangadi 9,panchayat,South Kanara,canara,0.0295427735,rural,0.0299727585,0,0,3145,,yes,count 392 (real); size drawn
+LB0342,5563,Beltangadi town area,panchayat,South Kanara,canara,0.0143458582,town,0,1,1,1527,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0343,5564,Puttur,panchayat,South Kanara,canara,0.110271545,town,0,1,1,13310,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0344,5564,Puttur 1,panchayat,South Kanara,canara,0.043027372,rural,0.0483601168,0,0,5193,,yes,count 392 (real); size drawn
+LB0345,5564,Puttur 10,panchayat,South Kanara,canara,0.0239781093,rural,0.0269499185,0,0,2894,,yes,count 392 (real); size drawn
+LB0346,5564,Puttur 11,panchayat,South Kanara,canara,0.0290162806,rural,0.0326125128,0,0,3502,,yes,count 392 (real); size drawn
+LB0347,5564,Puttur 12,panchayat,South Kanara,canara,0.0507210406,rural,0.0570073266,0,0,6122,,yes,count 392 (real); size drawn
+LB0348,5564,Puttur 13,panchayat,South Kanara,canara,0.0708269326,rural,0.0796051112,0,0,8549,,yes,count 392 (real); size drawn
+LB0349,5564,Puttur 14,panchayat,South Kanara,canara,0.0408015008,rural,0.0458583746,0,0,4925,,yes,count 392 (real); size drawn
+LB0350,5564,Puttur 15,panchayat,South Kanara,canara,0.0251940298,rural,0.0283165382,0,0,3041,,yes,count 392 (real); size drawn
+LB0351,5564,Puttur 16,panchayat,South Kanara,canara,0.0222640731,rural,0.0250234473,0,0,2687,,yes,count 392 (real); size drawn
+LB0352,5564,Puttur 17,panchayat,South Kanara,canara,0.0155090461,rural,0.0174312129,0,0,1872,,yes,count 392 (real); size drawn
+LB0353,5564,Puttur 18,panchayat,South Kanara,canara,0.0216445108,rural,0.0243270974,0,0,2612,,yes,count 392 (real); size drawn
+LB0354,5564,Puttur 19,panchayat,South Kanara,canara,0.0303385831,rural,0.0340986994,0,0,3662,,yes,count 392 (real); size drawn
+LB0355,5564,Puttur 2,panchayat,South Kanara,canara,0.0173249141,rural,0.0194721367,0,0,2091,,yes,count 392 (real); size drawn
+LB0356,5564,Puttur 20,panchayat,South Kanara,canara,0.0204377482,rural,0.0229707706,0,0,2467,,yes,count 392 (real); size drawn
+LB0357,5564,Puttur 21,panchayat,South Kanara,canara,0.0301655343,rural,0.0339042032,0,0,3641,,yes,count 392 (real); size drawn
+LB0358,5564,Puttur 22,panchayat,South Kanara,canara,0.0188097743,rural,0.0211410281,0,0,2270,,yes,count 392 (real); size drawn
+LB0359,5564,Puttur 23,panchayat,South Kanara,canara,0.0238000757,rural,0.0267498197,0,0,2873,,yes,count 392 (real); size drawn
+LB0360,5564,Puttur 24,panchayat,South Kanara,canara,0.0226868081,rural,0.0254985754,0,0,2738,,yes,count 392 (real); size drawn
+LB0361,5564,Puttur 25,panchayat,South Kanara,canara,0.0280148786,rural,0.0314869986,0,0,3381,,yes,count 392 (real); size drawn
+LB0362,5564,Puttur 26,panchayat,South Kanara,canara,0.0162885048,rural,0.0183072765,0,0,1966,,yes,count 392 (real); size drawn
+LB0363,5564,Puttur 27,panchayat,South Kanara,canara,0.0212992683,rural,0.0239390661,0,0,2571,,yes,count 392 (real); size drawn
+LB0364,5564,Puttur 28,panchayat,South Kanara,canara,0.0169471463,rural,0.019047549,0,0,2045,,yes,count 392 (real); size drawn
+LB0365,5564,Puttur 29,panchayat,South Kanara,canara,0.0449403646,rural,0.0505102027,0,0,5424,,yes,count 392 (real); size drawn
+LB0366,5564,Puttur 3,panchayat,South Kanara,canara,0.0383167536,rural,0.0430656718,0,0,4625,,yes,count 392 (real); size drawn
+LB0367,5564,Puttur 30,panchayat,South Kanara,canara,0.0191064305,rural,0.0214744514,0,0,2306,,yes,count 392 (real); size drawn
+LB0368,5564,Puttur 31,panchayat,South Kanara,canara,0.0186278941,rural,0.020936606,0,0,2248,,yes,count 392 (real); size drawn
+LB0369,5564,Puttur 32,panchayat,South Kanara,canara,0.047689738,rural,0.0536003291,0,0,5756,,yes,count 392 (real); size drawn
+LB0370,5564,Puttur 4,panchayat,South Kanara,canara,0.0241240399,rural,0.0271139355,0,0,2912,,yes,count 392 (real); size drawn
+LB0371,5564,Puttur 5,panchayat,South Kanara,canara,0.0171102825,rural,0.019230904,0,0,2065,,yes,count 392 (real); size drawn
+LB0372,5564,Puttur 6,panchayat,South Kanara,canara,0.0234768649,rural,0.0263865506,0,0,2834,,yes,count 392 (real); size drawn
+LB0373,5564,Puttur 7,panchayat,South Kanara,canara,0.0182366182,rural,0.020496836,0,0,2201,,yes,count 392 (real); size drawn
+LB0374,5564,Puttur 8,panchayat,South Kanara,canara,0.0219028437,rural,0.0246174477,0,0,2644,,yes,count 392 (real); size drawn
+LB0375,5564,Puttur 9,panchayat,South Kanara,canara,0.0271004932,rural,0.0304592857,0,0,3271,,yes,count 392 (real); size drawn
+LB0376,5565,Sulya 1,panchayat,South Kanara,canara,0.0435978632,rural,0.0442323947,0,0,2655,,yes,count 392 (real); size drawn
+LB0377,5565,Sulya 10,panchayat,South Kanara,canara,0.0472361747,rural,0.0479236589,0,0,2876,,yes,count 392 (real); size drawn
+LB0378,5565,Sulya 11,panchayat,South Kanara,canara,0.0349270004,rural,0.0354353346,0,0,2127,,yes,count 392 (real); size drawn
+LB0379,5565,Sulya 12,panchayat,South Kanara,canara,0.0477169436,rural,0.048411425,0,0,2906,,yes,count 392 (real); size drawn
+LB0380,5565,Sulya 13,panchayat,South Kanara,canara,0.0364015918,rural,0.0369313874,0,0,2217,,yes,count 392 (real); size drawn
+LB0381,5565,Sulya 14,panchayat,South Kanara,canara,0.0740536502,rural,0.075131441,0,0,4509,,yes,count 392 (real); size drawn
+LB0382,5565,Sulya 15,panchayat,South Kanara,canara,0.0442420413,rural,0.0448859483,0,0,2694,,yes,count 392 (real); size drawn
+LB0383,5565,Sulya 16,panchayat,South Kanara,canara,0.0986235318,rural,0.100058917,0,0,6006,,yes,count 392 (real); size drawn
+LB0384,5565,Sulya 17,panchayat,South Kanara,canara,0.0546597776,rural,0.0554553063,0,0,3328,,yes,count 392 (real); size drawn
+LB0385,5565,Sulya 18,panchayat,South Kanara,canara,0.0525042136,rural,0.0532683699,0,0,3197,,yes,count 392 (real); size drawn
+LB0386,5565,Sulya 2,panchayat,South Kanara,canara,0.0343238643,rural,0.0348234203,0,0,2090,,yes,count 392 (real); size drawn
+LB0387,5565,Sulya 3,panchayat,South Kanara,canara,0.0295494795,rural,0.0299795482,0,0,1799,,yes,count 392 (real); size drawn
+LB0388,5565,Sulya 4,panchayat,South Kanara,canara,0.0895906339,rural,0.0908945529,0,0,5456,,yes,count 392 (real); size drawn
+LB0389,5565,Sulya 5,panchayat,South Kanara,canara,0.0333067538,rural,0.0337915066,0,0,2028,,yes,count 392 (real); size drawn
+LB0390,5565,Sulya 6,panchayat,South Kanara,canara,0.0557346699,rural,0.0565458428,0,0,3394,,yes,count 392 (real); size drawn
+LB0391,5565,Sulya 7,panchayat,South Kanara,canara,0.0613176398,rural,0.0622100683,0,0,3734,,yes,count 392 (real); size drawn
+LB0392,5565,Sulya 8,panchayat,South Kanara,canara,0.0961728774,rural,0.0975725956,0,0,5856,,yes,count 392 (real); size drawn
+LB0393,5565,Sulya 9,panchayat,South Kanara,canara,0.0516958903,rural,0.052448282,0,0,3148,,yes,count 392 (real); size drawn
+LB0394,5565,Sulya town area,panchayat,South Kanara,canara,0.0143454029,town,0,1,1,874,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0395,5630,Kasaragod,panchayat,Cannanore,canara,0.0964895259,town,0,1,1,26150,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0396,5630,Kasaragod 1,panchayat,Cannanore,canara,0.0344458925,rural,0.0381245083,0,0,9335,,yes,count 197 (real); size drawn
+LB0397,5630,Kasaragod 10,panchayat,Cannanore,canara,0.0288196358,rural,0.0318974009,0,0,7811,,yes,count 197 (real); size drawn
+LB0398,5630,Kasaragod 11,panchayat,Cannanore,canara,0.0271107038,rural,0.0300059652,0,0,7347,,yes,count 197 (real); size drawn
+LB0399,5630,Kasaragod 12,panchayat,Cannanore,canara,0.0257492227,rural,0.028499086,0,0,6978,,yes,count 197 (real); size drawn
+LB0400,5630,Kasaragod 13,panchayat,Cannanore,canara,0.019556479,rural,0.0216449942,0,0,5300,,yes,count 197 (real); size drawn
+LB0401,5630,Kasaragod 14,panchayat,Cannanore,canara,0.0252412315,rural,0.0279368444,0,0,6841,,yes,count 197 (real); size drawn
+LB0402,5630,Kasaragod 15,panchayat,Cannanore,canara,0.0224411356,rural,0.0248377149,0,0,6082,,yes,count 197 (real); size drawn
+LB0403,5630,Kasaragod 16,panchayat,Cannanore,canara,0.0293634666,rural,0.0324993096,0,0,7958,,yes,count 197 (real); size drawn
+LB0404,5630,Kasaragod 17,panchayat,Cannanore,canara,0.0395878488,rural,0.0438155947,0,0,10729,,yes,count 197 (real); size drawn
+LB0405,5630,Kasaragod 18,panchayat,Cannanore,canara,0.0458289698,rural,0.0507232303,0,0,12420,,yes,count 197 (real); size drawn
+LB0406,5630,Kasaragod 19,panchayat,Cannanore,canara,0.0308045183,rural,0.034094257,0,0,8348,,yes,count 197 (real); size drawn
+LB0407,5630,Kasaragod 2,panchayat,Cannanore,canara,0.029118376,rural,0.0322280448,0,0,7892,,yes,count 197 (real); size drawn
+LB0408,5630,Kasaragod 20,panchayat,Cannanore,canara,0.0232189877,rural,0.025698637,0,0,6293,,yes,count 197 (real); size drawn
+LB0409,5630,Kasaragod 21,panchayat,Cannanore,canara,0.025722317,rural,0.028469307,0,0,6971,,yes,count 197 (real); size drawn
+LB0410,5630,Kasaragod 22,panchayat,Cannanore,canara,0.0335185359,rural,0.0370981154,0,0,9084,,yes,count 197 (real); size drawn
+LB0411,5630,Kasaragod 23,panchayat,Cannanore,canara,0.0196479624,rural,0.0217462476,0,0,5325,,yes,count 197 (real); size drawn
+LB0412,5630,Kasaragod 24,panchayat,Cannanore,canara,0.0333593484,rural,0.0369219277,0,0,9041,,yes,count 197 (real); size drawn
+LB0413,5630,Kasaragod 25,panchayat,Cannanore,canara,0.0423502972,rural,0.0468730562,0,0,11478,,yes,count 197 (real); size drawn
+LB0414,5630,Kasaragod 26,panchayat,Cannanore,canara,0.0519309489,rural,0.0574768643,0,0,14074,,yes,count 197 (real); size drawn
+LB0415,5630,Kasaragod 27,panchayat,Cannanore,canara,0.0232730502,rural,0.0257584731,0,0,6307,,yes,count 197 (real); size drawn
+LB0416,5630,Kasaragod 28,panchayat,Cannanore,canara,0.0161648875,rural,0.017891201,0,0,4381,,yes,count 197 (real); size drawn
+LB0417,5630,Kasaragod 29,panchayat,Cannanore,canara,0.0265003919,rural,0.0293304756,0,0,7182,,yes,count 197 (real); size drawn
+LB0418,5630,Kasaragod 3,panchayat,Cannanore,canara,0.0368502729,rural,0.0407856621,0,0,9987,,yes,count 197 (real); size drawn
+LB0419,5630,Kasaragod 4,panchayat,Cannanore,canara,0.041185695,rural,0.0455840814,0,0,11162,,yes,count 197 (real); size drawn
+LB0420,5630,Kasaragod 5,panchayat,Cannanore,canara,0.0371785198,rural,0.0411489638,0,0,10076,,yes,count 197 (real); size drawn
+LB0421,5630,Kasaragod 6,panchayat,Cannanore,canara,0.0269159217,rural,0.0297903815,0,0,7295,,yes,count 197 (real); size drawn
+LB0422,5630,Kasaragod 7,panchayat,Cannanore,canara,0.0429043253,rural,0.0474862511,0,0,11628,,yes,count 197 (real); size drawn
+LB0423,5630,Kasaragod 8,panchayat,Cannanore,canara,0.0302458365,rural,0.0334759114,0,0,8197,,yes,count 197 (real); size drawn
+LB0424,5630,Kasaragod 9,panchayat,Cannanore,canara,0.0344756951,rural,0.0381574935,0,0,9343,,yes,count 197 (real); size drawn
+LB0425,5650,Chittur-Thathamangalam,municipality,Palghat,cochin,0.121352227,town,0,0.58075719,0.58075719,33041,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0426,5650,Chittur 1,panchayat,Palghat,cochin,0.0464911105,rural,0.0587717785,0,0,12658,,yes,count 112 (real); size drawn
+LB0427,5650,Chittur 10,panchayat,Palghat,cochin,0.0352952747,rural,0.0446185527,0,0,9610,,yes,count 112 (real); size drawn
+LB0428,5650,Chittur 11,panchayat,Palghat,cochin,0.0266206018,rural,0.0336524572,0,0,7248,,yes,count 112 (real); size drawn
+LB0429,5650,Chittur 12,panchayat,Palghat,cochin,0.0341075969,rural,0.0431171488,0,0,9287,,yes,count 112 (real); size drawn
+LB0430,5650,Chittur 13,panchayat,Palghat,cochin,0.0723402084,rural,0.0914489384,0,0,19696,,yes,count 112 (real); size drawn
+LB0431,5650,Chittur 14,panchayat,Palghat,cochin,0.0587905201,rural,0.074320088,0,0,16007,,yes,count 112 (real); size drawn
+LB0432,5650,Chittur 15,panchayat,Palghat,cochin,0.0502538246,rural,0.0635284168,0,0,13683,,yes,count 112 (real); size drawn
+LB0433,5650,Chittur 16,panchayat,Palghat,cochin,0.0469845238,rural,0.0593955272,0,0,12793,,yes,count 112 (real); size drawn
+LB0434,5650,Chittur 17,panchayat,Palghat,cochin,0.0612089637,rural,0.0773773655,0,0,16665,,yes,count 112 (real); size drawn
+LB0435,5650,Chittur 18,panchayat,Palghat,cochin,0.0340320461,rural,0.0430216412,0,0,9266,,yes,count 112 (real); size drawn
+LB0436,5650,Chittur 2,panchayat,Palghat,cochin,0.0399037192,rural,0.0504443218,0,0,10865,,yes,count 112 (real); size drawn
+LB0437,5650,Chittur 3,panchayat,Palghat,cochin,0.0687708124,rural,0.0869366833,0,0,18724,,yes,count 112 (real); size drawn
+LB0438,5650,Chittur 4,panchayat,Palghat,cochin,0.0292105343,rural,0.0369265227,0,0,7953,,yes,count 112 (real); size drawn
+LB0439,5650,Chittur 5,panchayat,Palghat,cochin,0.0198989417,rural,0.0251552647,0,0,5418,,yes,count 112 (real); size drawn
+LB0440,5650,Chittur 6,panchayat,Palghat,cochin,0.0570785627,rural,0.0721559154,0,0,15541,,yes,count 112 (real); size drawn
+LB0441,5650,Chittur 7,panchayat,Palghat,cochin,0.036520439,rural,0.0461673452,0,0,9943,,yes,count 112 (real); size drawn
+LB0442,5650,Chittur 8,panchayat,Palghat,cochin,0.0317943363,rural,0.0401928383,0,0,8657,,yes,count 112 (real); size drawn
+LB0443,5650,Chittur 9,panchayat,Palghat,cochin,0.0417427974,rural,0.0527691943,0,0,11365,,yes,count 112 (real); size drawn
+LB0444,5650,Eruthempadi,panchayat,Palghat,cochin,0.0250870918,town,0,0.120059675,0.120059675,6831,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0445,5650,Kozhinjampara,panchayat,Palghat,cochin,0.0141098921,town,0,0.0675259245,0.0675259245,3842,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0446,5650,Nalleppalli,panchayat,Palghat,cochin,0.0170534987,town,0,0.0816131872,0.0816131872,4643,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0447,5650,Nemmara,panchayat,Palghat,cochin,0.0313524767,town,0,0.150044023,0.150044023,8536,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0448,5652,Kunnamkulam,municipality,Trichur,cochin,0.064975154,town,0,1,1,20765,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0449,5652,Talappilly 1,panchayat,Trichur,cochin,0.0655368833,rural,0.0700910608,0,0,20945,,yes,count 78 (real); size drawn
+LB0450,5652,Talappilly 10,panchayat,Trichur,cochin,0.0916025366,rural,0.0979680241,0,0,29275,,yes,count 78 (real); size drawn
+LB0451,5652,Talappilly 11,panchayat,Trichur,cochin,0.113040222,rural,0.12089542,0,0,36126,,yes,count 78 (real); size drawn
+LB0452,5652,Talappilly 12,panchayat,Trichur,cochin,0.0522122283,rural,0.0558404716,0,0,16686,,yes,count 78 (real); size drawn
+LB0453,5652,Talappilly 13,panchayat,Trichur,cochin,0.0565098132,rural,0.0604366968,0,0,18060,,yes,count 78 (real); size drawn
+LB0454,5652,Talappilly 14,panchayat,Trichur,cochin,0.037921491,rural,0.0405566667,0,0,12119,,yes,count 78 (real); size drawn
+LB0455,5652,Talappilly 15,panchayat,Trichur,cochin,0.0618524764,rural,0.0661506233,0,0,19767,,yes,count 78 (real); size drawn
+LB0456,5652,Talappilly 2,panchayat,Trichur,cochin,0.0731930848,rural,0.078279294,0,0,23392,,yes,count 78 (real); size drawn
+LB0457,5652,Talappilly 3,panchayat,Trichur,cochin,0.0463162017,rural,0.0495347283,0,0,14802,,yes,count 78 (real); size drawn
+LB0458,5652,Talappilly 4,panchayat,Trichur,cochin,0.0341964354,rural,0.0365727558,0,0,10929,,yes,count 78 (real); size drawn
+LB0459,5652,Talappilly 5,panchayat,Trichur,cochin,0.0747873947,rural,0.079984393,0,0,23901,,yes,count 78 (real); size drawn
+LB0460,5652,Talappilly 6,panchayat,Trichur,cochin,0.0571485764,rural,0.0611198479,0,0,18264,,yes,count 78 (real); size drawn
+LB0461,5652,Talappilly 7,panchayat,Trichur,cochin,0.0579305691,rural,0.0619561816,0,0,18514,,yes,count 78 (real); size drawn
+LB0462,5652,Talappilly 8,panchayat,Trichur,cochin,0.0708788124,rural,0.0758042021,0,0,22652,,yes,count 78 (real); size drawn
+LB0463,5652,Talappilly 9,panchayat,Trichur,cochin,0.0418981208,rural,0.0448096336,0,0,13390,,yes,count 78 (real); size drawn
+LB0464,5654,Trichur,municipality,Trichur,cochin,0.171237484,city,0,0,1,79097,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0465,5654,Ollur,panchayat,Trichur,cochin,0.0225831051,town,0,1,0,10431,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0466,5654,Thrissur 1,panchayat,Trichur,cochin,0.0391284535,rural,0.0485356646,0,0,18074,,yes,count 78 (real); size drawn
+LB0467,5654,Thrissur 10,panchayat,Trichur,cochin,0.030459384,rural,0.0377823888,0,0,14070,,yes,count 78 (real); size drawn
+LB0468,5654,Thrissur 11,panchayat,Trichur,cochin,0.0480820954,rural,0.0596419293,0,0,22210,,yes,count 78 (real); size drawn
+LB0469,5654,Thrissur 12,panchayat,Trichur,cochin,0.0344320319,rural,0.0427101355,0,0,15905,,yes,count 78 (real); size drawn
+LB0470,5654,Thrissur 13,panchayat,Trichur,cochin,0.0589743913,rural,0.0731529365,0,0,27241,,yes,count 78 (real); size drawn
+LB0471,5654,Thrissur 14,panchayat,Trichur,cochin,0.062777374,rural,0.0778702273,0,0,28998,,yes,count 78 (real); size drawn
+LB0472,5654,Thrissur 15,panchayat,Trichur,cochin,0.0235266521,rural,0.0291828987,0,0,10867,,yes,count 78 (real); size drawn
+LB0473,5654,Thrissur 16,panchayat,Trichur,cochin,0.0425164141,rural,0.0527381543,0,0,19639,,yes,count 78 (real); size drawn
+LB0474,5654,Thrissur 17,panchayat,Trichur,cochin,0.0339525769,rural,0.0421154106,0,0,15683,,yes,count 78 (real); size drawn
+LB0475,5654,Thrissur 18,panchayat,Trichur,cochin,0.026341041,rural,0.0326739193,0,0,12167,,yes,count 78 (real); size drawn
+LB0476,5654,Thrissur 2,panchayat,Trichur,cochin,0.0554348975,rural,0.0687624824,0,0,25606,,yes,count 78 (real); size drawn
+LB0477,5654,Thrissur 3,panchayat,Trichur,cochin,0.0567790876,rural,0.0704298409,0,0,26227,,yes,count 78 (real); size drawn
+LB0478,5654,Thrissur 4,panchayat,Trichur,cochin,0.0534657893,rural,0.0663199638,0,0,24697,,yes,count 78 (real); size drawn
+LB0479,5654,Thrissur 5,panchayat,Trichur,cochin,0.0271170789,rural,0.0336365312,0,0,12526,,yes,count 78 (real); size drawn
+LB0480,5654,Thrissur 6,panchayat,Trichur,cochin,0.0688883501,rural,0.0854503963,0,0,31821,,yes,count 78 (real); size drawn
+LB0481,5654,Thrissur 7,panchayat,Trichur,cochin,0.0632039399,rural,0.0783993477,0,0,29195,,yes,count 78 (real); size drawn
+LB0482,5654,Thrissur 8,panchayat,Trichur,cochin,0.0350937931,rural,0.0435309965,0,0,16210,,yes,count 78 (real); size drawn
+LB0483,5654,Thrissur 9,panchayat,Trichur,cochin,0.0460060599,rural,0.0570667761,0,0,21251,,yes,count 78 (real); size drawn
+LB0484,5655,Azhikkode,panchayat,Trichur,cochin,0.0507064705,town,0,0.223355191,0.223355191,7715,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0485,5655,Cranganur,panchayat,Trichur,cochin,0.0916121118,town,0,0.403539046,0.403539046,13938,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0486,5655,Eriyad,panchayat,Trichur,cochin,0.084703097,town,0,0.373105763,0.373105763,12887,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0487,5655,Kodungallur 1,panchayat,Trichur,cochin,0.203212407,rural,0.262895352,0,0,30918,,yes,count 78 (real); size drawn
+LB0488,5655,Kodungallur 2,panchayat,Trichur,cochin,0.141569003,rural,0.183147443,0,0,21539,,yes,count 78 (real); size drawn
+LB0489,5655,Kodungallur 3,panchayat,Trichur,cochin,0.117306279,rural,0.151758821,0,0,17848,,yes,count 78 (real); size drawn
+LB0490,5655,Kodungallur 4,panchayat,Trichur,cochin,0.0578484708,rural,0.074838413,0,0,8801,,yes,count 78 (real); size drawn
+LB0491,5655,Kodungallur 5,panchayat,Trichur,cochin,0.116627356,rural,0.1508805,0,0,17744,,yes,count 78 (real); size drawn
+LB0492,5655,Kodungallur 6,panchayat,Trichur,cochin,0.136414805,rural,0.176479471,0,0,20755,,yes,count 78 (real); size drawn
+LB0493,5656,Irinjalakkuda,municipality,Trichur,cochin,0.058901128,town,0,0.646112688,0.646112688,23861,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0494,5656,Chalakkudi,panchayat,Trichur,cochin,0.0322611864,town,0,0.353887312,0.353887312,13069,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0495,5656,Mukundapuram 1,panchayat,Trichur,cochin,0.072521389,rural,0.0797957547,0,0,29379,,yes,count 78 (real); size drawn
+LB0496,5656,Mukundapuram 10,panchayat,Trichur,cochin,0.0629027724,rural,0.0692123285,0,0,25482,,yes,count 78 (real); size drawn
+LB0497,5656,Mukundapuram 11,panchayat,Trichur,cochin,0.0436595532,rural,0.0480388896,0,0,17687,,yes,count 78 (real); size drawn
+LB0498,5656,Mukundapuram 12,panchayat,Trichur,cochin,0.0518434791,rural,0.0570437163,0,0,21002,,yes,count 78 (real); size drawn
+LB0499,5656,Mukundapuram 13,panchayat,Trichur,cochin,0.0987674472,rural,0.108674463,0,0,40011,,yes,count 78 (real); size drawn
+LB0500,5656,Mukundapuram 14,panchayat,Trichur,cochin,0.0421343525,rural,0.0463607013,0,0,17069,,yes,count 78 (real); size drawn
+LB0501,5656,Mukundapuram 15,panchayat,Trichur,cochin,0.0569319607,rural,0.0626426056,0,0,23063,,yes,count 78 (real); size drawn
+LB0502,5656,Mukundapuram 16,panchayat,Trichur,cochin,0.0425586527,rural,0.0468275616,0,0,17241,,yes,count 78 (real); size drawn
+LB0503,5656,Mukundapuram 17,panchayat,Trichur,cochin,0.0516222856,rural,0.0568003357,0,0,20912,,yes,count 78 (real); size drawn
+LB0504,5656,Mukundapuram 18,panchayat,Trichur,cochin,0.040932758,rural,0.0450385791,0,0,16582,,yes,count 78 (real); size drawn
+LB0505,5656,Mukundapuram 2,panchayat,Trichur,cochin,0.0319289012,rural,0.0351315771,0,0,12935,,yes,count 78 (real); size drawn
+LB0506,5656,Mukundapuram 3,panchayat,Trichur,cochin,0.0510417664,rural,0.0561615866,0,0,20677,,yes,count 78 (real); size drawn
+LB0507,5656,Mukundapuram 4,panchayat,Trichur,cochin,0.0325235128,rural,0.0357858321,0,0,13175,,yes,count 78 (real); size drawn
+LB0508,5656,Mukundapuram 5,panchayat,Trichur,cochin,0.0574359079,rural,0.063197102,0,0,23268,,yes,count 78 (real); size drawn
+LB0509,5656,Mukundapuram 6,panchayat,Trichur,cochin,0.0299011208,rural,0.0329003971,0,0,12113,,yes,count 78 (real); size drawn
+LB0510,5656,Mukundapuram 7,panchayat,Trichur,cochin,0.0546520597,rural,0.0601340158,0,0,22140,,yes,count 78 (real); size drawn
+LB0511,5656,Mukundapuram 8,panchayat,Trichur,cochin,0.038075217,rural,0.0418944082,0,0,15424,,yes,count 78 (real); size drawn
+LB0512,5656,Mukundapuram 9,panchayat,Trichur,cochin,0.0494045492,rural,0.0543601459,0,0,20014,,yes,count 78 (real); size drawn
+LB0513,5660,Fort Cochin,municipality,Ernakulam,cochin,0.126014727,city,0,0,0.287912511,39566,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0514,5660,Mattancheri,municipality,Ernakulam,cochin,0.311669367,city,0,0,0.712087489,97857,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0515,5660,Kochi 1,panchayat,Ernakulam,cochin,0.0616146357,rural,0.117526848,0,0,19346,,yes,count 94 (estimated); size drawn
+LB0516,5660,Kochi 10,panchayat,Ernakulam,cochin,0.0371460573,rural,0.0708542535,0,0,11663,,yes,count 94 (estimated); size drawn
+LB0517,5660,Kochi 11,panchayat,Ernakulam,cochin,0.0501551868,rural,0.0956685197,0,0,15748,,yes,count 94 (estimated); size drawn
+LB0518,5660,Kochi 2,panchayat,Ernakulam,cochin,0.071141958,rural,0.13569974,0,0,22337,,yes,count 94 (estimated); size drawn
+LB0519,5660,Kochi 3,panchayat,Ernakulam,cochin,0.0280785604,rural,0.0535584549,0,0,8816,,yes,count 94 (estimated); size drawn
+LB0520,5660,Kochi 4,panchayat,Ernakulam,cochin,0.0482471657,rural,0.0920290646,0,0,15149,,yes,count 94 (estimated); size drawn
+LB0521,5660,Kochi 5,panchayat,Ernakulam,cochin,0.0502665827,rural,0.0958810019,0,0,15783,,yes,count 94 (estimated); size drawn
+LB0522,5660,Kochi 6,panchayat,Ernakulam,cochin,0.035323215,rural,0.0673772726,0,0,11091,,yes,count 94 (estimated); size drawn
+LB0523,5660,Kochi 7,panchayat,Ernakulam,cochin,0.0611561598,rural,0.116652328,0,0,19202,,yes,count 94 (estimated); size drawn
+LB0524,5660,Kochi 8,panchayat,Ernakulam,cochin,0.0501957747,rural,0.0957459391,0,0,15760,,yes,count 94 (estimated); size drawn
+LB0525,5660,Kochi 9,panchayat,Ernakulam,cochin,0.0309347941,rural,0.0590065784,0,0,9713,,yes,count 94 (estimated); size drawn
+LB0526,5660,Njarackal,panchayat,Ernakulam,cochin,0.0380558156,town,0,1,0,11949,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0527,5661,Ernakulam,municipality,Ernakulam,cochin,0.15978736,city,0,0,1,60711,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0528,5661,Kanayannur 1,panchayat,Ernakulam,cochin,0.0403684241,rural,0.0500747029,0,0,15338,,yes,count 94 (estimated); size drawn
+LB0529,5661,Kanayannur 10,panchayat,Ernakulam,cochin,0.0393799572,rural,0.0488485667,0,0,14962,,yes,count 94 (estimated); size drawn
+LB0530,5661,Kanayannur 11,panchayat,Ernakulam,cochin,0.0625985246,rural,0.0776498611,0,0,23784,,yes,count 94 (estimated); size drawn
+LB0531,5661,Kanayannur 12,panchayat,Ernakulam,cochin,0.0466465833,rural,0.0578623976,0,0,17723,,yes,count 94 (estimated); size drawn
+LB0532,5661,Kanayannur 13,panchayat,Ernakulam,cochin,0.0126107779,rural,0.015642943,0,0,4791,,yes,count 94 (estimated); size drawn
+LB0533,5661,Kanayannur 14,panchayat,Ernakulam,cochin,0.0503462378,rural,0.0624516056,0,0,19129,,yes,count 94 (estimated); size drawn
+LB0534,5661,Kanayannur 15,panchayat,Ernakulam,cochin,0.0386076605,rural,0.0478905772,0,0,14669,,yes,count 94 (estimated); size drawn
+LB0535,5661,Kanayannur 16,panchayat,Ernakulam,cochin,0.0474612955,rural,0.058873001,0,0,18033,,yes,count 94 (estimated); size drawn
+LB0536,5661,Kanayannur 17,panchayat,Ernakulam,cochin,0.0495364155,rural,0.0614470678,0,0,18821,,yes,count 94 (estimated); size drawn
+LB0537,5661,Kanayannur 18,panchayat,Ernakulam,cochin,0.0379711347,rural,0.0471010036,0,0,14427,,yes,count 94 (estimated); size drawn
+LB0538,5661,Kanayannur 19,panchayat,Ernakulam,cochin,0.0303182198,rural,0.0376080039,0,0,11519,,yes,count 94 (estimated); size drawn
+LB0539,5661,Kanayannur 2,panchayat,Ernakulam,cochin,0.03202888,rural,0.0397299792,0,0,12169,,yes,count 94 (estimated); size drawn
+LB0540,5661,Kanayannur 3,panchayat,Ernakulam,cochin,0.0467510284,rural,0.0579919556,0,0,17763,,yes,count 94 (estimated); size drawn
+LB0541,5661,Kanayannur 4,panchayat,Ernakulam,cochin,0.0371431692,rural,0.0460739601,0,0,14113,,yes,count 94 (estimated); size drawn
+LB0542,5661,Kanayannur 5,panchayat,Ernakulam,cochin,0.0453920942,rural,0.0563062761,0,0,17247,,yes,count 94 (estimated); size drawn
+LB0543,5661,Kanayannur 6,panchayat,Ernakulam,cochin,0.0387190789,rural,0.0480287853,0,0,14711,,yes,count 94 (estimated); size drawn
+LB0544,5661,Kanayannur 7,panchayat,Ernakulam,cochin,0.0558278122,rural,0.0692511827,0,0,21212,,yes,count 94 (estimated); size drawn
+LB0545,5661,Kanayannur 8,panchayat,Ernakulam,cochin,0.0391099999,rural,0.0485137002,0,0,14860,,yes,count 94 (estimated); size drawn
+LB0546,5661,Kanayannur 9,panchayat,Ernakulam,cochin,0.0553467319,rural,0.0686544303,0,0,21029,,yes,count 94 (estimated); size drawn
+LB0547,5661,Thrippunithura,panchayat,Ernakulam,cochin,0.0340486143,town,0,1,0,12937,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0548,5631,Hosdrug,panchayat,Cannanore,malabar,0.0848386601,town,0,1,1,20457,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0549,5631,Hosdurg 1,panchayat,Cannanore,malabar,0.0570379415,rural,0.0623255583,0,0,13754,,yes,count 197 (real); size drawn
+LB0550,5631,Hosdurg 10,panchayat,Cannanore,malabar,0.0196457229,rural,0.0214669501,0,0,4737,,yes,count 197 (real); size drawn
+LB0551,5631,Hosdurg 11,panchayat,Cannanore,malabar,0.0490492002,rural,0.0535962328,0,0,11827,,yes,count 197 (real); size drawn
+LB0552,5631,Hosdurg 12,panchayat,Cannanore,malabar,0.0235060727,rural,0.025685168,0,0,5668,,yes,count 197 (real); size drawn
+LB0553,5631,Hosdurg 13,panchayat,Cannanore,malabar,0.020519479,rural,0.0224217066,0,0,4948,,yes,count 197 (real); size drawn
+LB0554,5631,Hosdurg 14,panchayat,Cannanore,malabar,0.0201846618,rural,0.0220558506,0,0,4867,,yes,count 197 (real); size drawn
+LB0555,5631,Hosdurg 15,panchayat,Cannanore,malabar,0.0551040384,rural,0.0602123757,0,0,13287,,yes,count 197 (real); size drawn
+LB0556,5631,Hosdurg 16,panchayat,Cannanore,malabar,0.0487108758,rural,0.0532265445,0,0,11746,,yes,count 197 (real); size drawn
+LB0557,5631,Hosdurg 17,panchayat,Cannanore,malabar,0.045526111,rural,0.0497465408,0,0,10978,,yes,count 197 (real); size drawn
+LB0558,5631,Hosdurg 18,panchayat,Cannanore,malabar,0.0266524835,rural,0.029123262,0,0,6427,,yes,count 197 (real); size drawn
+LB0559,5631,Hosdurg 19,panchayat,Cannanore,malabar,0.0276600115,rural,0.0302241914,0,0,6670,,yes,count 197 (real); size drawn
+LB0560,5631,Hosdurg 2,panchayat,Cannanore,malabar,0.0361566645,rural,0.0395085139,0,0,8718,,yes,count 197 (real); size drawn
+LB0561,5631,Hosdurg 20,panchayat,Cannanore,malabar,0.0253844121,rural,0.027737636,0,0,6121,,yes,count 197 (real); size drawn
+LB0562,5631,Hosdurg 21,panchayat,Cannanore,malabar,0.028079344,rural,0.0306823975,0,0,6771,,yes,count 197 (real); size drawn
+LB0563,5631,Hosdurg 22,panchayat,Cannanore,malabar,0.0599025846,rural,0.0654557639,0,0,14444,,yes,count 197 (real); size drawn
+LB0564,5631,Hosdurg 23,panchayat,Cannanore,malabar,0.0361904818,rural,0.0395454662,0,0,8727,,yes,count 197 (real); size drawn
+LB0565,5631,Hosdurg 24,panchayat,Cannanore,malabar,0.0238860406,rural,0.0261003602,0,0,5760,,yes,count 197 (real); size drawn
+LB0566,5631,Hosdurg 25,panchayat,Cannanore,malabar,0.0223041975,rural,0.0243718747,0,0,5378,,yes,count 197 (real); size drawn
+LB0567,5631,Hosdurg 26,panchayat,Cannanore,malabar,0.0451077067,rural,0.0492893491,0,0,10877,,yes,count 197 (real); size drawn
+LB0568,5631,Hosdurg 27,panchayat,Cannanore,malabar,0.0428579372,rural,0.0468310181,0,0,10334,,yes,count 197 (real); size drawn
+LB0569,5631,Hosdurg 3,panchayat,Cannanore,malabar,0.0275320607,rural,0.0300843792,0,0,6639,,yes,count 197 (real); size drawn
+LB0570,5631,Hosdurg 4,panchayat,Cannanore,malabar,0.0246016623,rural,0.0268823225,0,0,5932,,yes,count 197 (real); size drawn
+LB0571,5631,Hosdurg 5,panchayat,Cannanore,malabar,0.0268086712,rural,0.0292939289,0,0,6464,,yes,count 197 (real); size drawn
+LB0572,5631,Hosdurg 6,panchayat,Cannanore,malabar,0.0384115113,rural,0.0419723929,0,0,9262,,yes,count 197 (real); size drawn
+LB0573,5631,Hosdurg 7,panchayat,Cannanore,malabar,0.0410890635,rural,0.0448981635,0,0,9908,,yes,count 197 (real); size drawn
+LB0574,5631,Hosdurg 8,panchayat,Cannanore,malabar,0.0256613701,rural,0.0280402689,0,0,6188,,yes,count 197 (real); size drawn
+LB0575,5631,Hosdurg 9,panchayat,Cannanore,malabar,0.0175910335,rural,0.0192217839,0,0,4242,,yes,count 197 (real); size drawn
+LB0576,5632,Taliparamba 1,panchayat,Cannanore,malabar,0.0276756032,rural,0.0280783387,0,0,8599,,yes,count 197 (real); size drawn
+LB0577,5632,Taliparamba 10,panchayat,Cannanore,malabar,0.0341045187,rural,0.0346008078,0,0,10597,,yes,count 197 (real); size drawn
+LB0578,5632,Taliparamba 11,panchayat,Cannanore,malabar,0.0185999679,rural,0.0188706347,0,0,5779,,yes,count 197 (real); size drawn
+LB0579,5632,Taliparamba 12,panchayat,Cannanore,malabar,0.023371186,rural,0.0237112836,0,0,7262,,yes,count 197 (real); size drawn
+LB0580,5632,Taliparamba 13,panchayat,Cannanore,malabar,0.0361237036,rural,0.0366493759,0,0,11224,,yes,count 197 (real); size drawn
+LB0581,5632,Taliparamba 14,panchayat,Cannanore,malabar,0.0374053254,rural,0.0379496479,0,0,11623,,yes,count 197 (real); size drawn
+LB0582,5632,Taliparamba 15,panchayat,Cannanore,malabar,0.017856659,rural,0.0181165091,0,0,5548,,yes,count 197 (real); size drawn
+LB0583,5632,Taliparamba 16,panchayat,Cannanore,malabar,0.0190230028,rural,0.0192998257,0,0,5911,,yes,count 197 (real); size drawn
+LB0584,5632,Taliparamba 17,panchayat,Cannanore,malabar,0.0406975619,rural,0.041289793,0,0,12646,,yes,count 197 (real); size drawn
+LB0585,5632,Taliparamba 18,panchayat,Cannanore,malabar,0.0253017203,rural,0.0256699111,0,0,7862,,yes,count 197 (real); size drawn
+LB0586,5632,Taliparamba 19,panchayat,Cannanore,malabar,0.0156779989,rural,0.0159061452,0,0,4872,,yes,count 197 (real); size drawn
+LB0587,5632,Taliparamba 2,panchayat,Cannanore,malabar,0.0369158707,rural,0.0374530706,0,0,11471,,yes,count 197 (real); size drawn
+LB0588,5632,Taliparamba 20,panchayat,Cannanore,malabar,0.0368183662,rural,0.0373541472,0,0,11440,,yes,count 197 (real); size drawn
+LB0589,5632,Taliparamba 21,panchayat,Cannanore,malabar,0.0306469431,rural,0.0310929176,0,0,9523,,yes,count 197 (real); size drawn
+LB0590,5632,Taliparamba 22,panchayat,Cannanore,malabar,0.0375325369,rural,0.0380787106,0,0,11662,,yes,count 197 (real); size drawn
+LB0591,5632,Taliparamba 23,panchayat,Cannanore,malabar,0.0282932541,rural,0.0287049776,0,0,8791,,yes,count 197 (real); size drawn
+LB0592,5632,Taliparamba 24,panchayat,Cannanore,malabar,0.0223802461,rural,0.0227059235,0,0,6954,,yes,count 197 (real); size drawn
+LB0593,5632,Taliparamba 25,panchayat,Cannanore,malabar,0.028801837,rural,0.0292209615,0,0,8949,,yes,count 197 (real); size drawn
+LB0594,5632,Taliparamba 26,panchayat,Cannanore,malabar,0.0235912743,rural,0.0239345746,0,0,7330,,yes,count 197 (real); size drawn
+LB0595,5632,Taliparamba 27,panchayat,Cannanore,malabar,0.0250815849,rural,0.0254465722,0,0,7793,,yes,count 197 (real); size drawn
+LB0596,5632,Taliparamba 28,panchayat,Cannanore,malabar,0.0281057844,rural,0.0285147799,0,0,8733,,yes,count 197 (real); size drawn
+LB0597,5632,Taliparamba 29,panchayat,Cannanore,malabar,0.0313890572,rural,0.0318458309,0,0,9753,,yes,count 197 (real); size drawn
+LB0598,5632,Taliparamba 3,panchayat,Cannanore,malabar,0.0181597719,rural,0.018424033,0,0,5643,,yes,count 197 (real); size drawn
+LB0599,5632,Taliparamba 30,panchayat,Cannanore,malabar,0.0446255178,rural,0.0452749086,0,0,13866,,yes,count 197 (real); size drawn
+LB0600,5632,Taliparamba 31,panchayat,Cannanore,malabar,0.0239123099,rural,0.024260282,0,0,7430,,yes,count 197 (real); size drawn
+LB0601,5632,Taliparamba 32,panchayat,Cannanore,malabar,0.0167510937,rural,0.0169948557,0,0,5205,,yes,count 197 (real); size drawn
+LB0602,5632,Taliparamba 33,panchayat,Cannanore,malabar,0.0256163108,rural,0.0259890795,0,0,7960,,yes,count 197 (real); size drawn
+LB0603,5632,Taliparamba 34,panchayat,Cannanore,malabar,0.0230014045,rural,0.023336121,0,0,7147,,yes,count 197 (real); size drawn
+LB0604,5632,Taliparamba 35,panchayat,Cannanore,malabar,0.0461072957,rural,0.0467782493,0,0,14327,,yes,count 197 (real); size drawn
+LB0605,5632,Taliparamba 36,panchayat,Cannanore,malabar,0.0204150305,rural,0.0207121101,0,0,6343,,yes,count 197 (real); size drawn
+LB0606,5632,Taliparamba 4,panchayat,Cannanore,malabar,0.020418697,rural,0.0207158299,0,0,6345,,yes,count 197 (real); size drawn
+LB0607,5632,Taliparamba 5,panchayat,Cannanore,malabar,0.0183555174,rural,0.0186226269,0,0,5703,,yes,count 197 (real); size drawn
+LB0608,5632,Taliparamba 6,panchayat,Cannanore,malabar,0.0266543864,rural,0.0270422612,0,0,8282,,yes,count 197 (real); size drawn
+LB0609,5632,Taliparamba 7,panchayat,Cannanore,malabar,0.0211234106,rural,0.0214307985,0,0,6564,,yes,count 197 (real); size drawn
+LB0610,5632,Taliparamba 8,panchayat,Cannanore,malabar,0.0192020705,rural,0.0194814992,0,0,5967,,yes,count 197 (real); size drawn
+LB0611,5632,Taliparamba 9,panchayat,Cannanore,malabar,0.0359198996,rural,0.0364426061,0,0,11161,,yes,count 197 (real); size drawn
+LB0612,5632,Taliparamba town area,panchayat,Cannanore,malabar,0.0143432813,town,0,1,1,4457,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0613,5633,Cannanore,municipality,Cannanore,malabar,0.137835736,city,0,1,1,53981,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0614,5633,Kannur 1,panchayat,Cannanore,malabar,0.0168638141,rural,0.0195598621,0,0,6604,,yes,count 197 (real); size drawn
+LB0615,5633,Kannur 10,panchayat,Cannanore,malabar,0.0213645466,rural,0.0247801347,0,0,8367,,yes,count 197 (real); size drawn
+LB0616,5633,Kannur 11,panchayat,Cannanore,malabar,0.0380201944,rural,0.0440985506,0,0,14890,,yes,count 197 (real); size drawn
+LB0617,5633,Kannur 12,panchayat,Cannanore,malabar,0.025469239,rural,0.0295410516,0,0,9975,,yes,count 197 (real); size drawn
+LB0618,5633,Kannur 13,panchayat,Cannanore,malabar,0.0158541269,rural,0.0183887543,0,0,6209,,yes,count 197 (real); size drawn
+LB0619,5633,Kannur 14,panchayat,Cannanore,malabar,0.0107110318,rural,0.0124234236,0,0,4195,,yes,count 197 (real); size drawn
+LB0620,5633,Kannur 15,panchayat,Cannanore,malabar,0.018670508,rural,0.0216553954,0,0,7312,,yes,count 197 (real); size drawn
+LB0621,5633,Kannur 16,panchayat,Cannanore,malabar,0.0143898063,rural,0.0166903302,0,0,5636,,yes,count 197 (real); size drawn
+LB0622,5633,Kannur 17,panchayat,Cannanore,malabar,0.0355004582,rural,0.0411759797,0,0,13903,,yes,count 197 (real); size drawn
+LB0623,5633,Kannur 18,panchayat,Cannanore,malabar,0.0262577028,rural,0.0304555686,0,0,10283,,yes,count 197 (real); size drawn
+LB0624,5633,Kannur 19,panchayat,Cannanore,malabar,0.0323779597,rural,0.0375542818,0,0,12680,,yes,count 197 (real); size drawn
+LB0625,5633,Kannur 2,panchayat,Cannanore,malabar,0.0238117612,rural,0.0276185899,0,0,9326,,yes,count 197 (real); size drawn
+LB0626,5633,Kannur 20,panchayat,Cannanore,malabar,0.0151857821,rural,0.0176135602,0,0,5947,,yes,count 197 (real); size drawn
+LB0627,5633,Kannur 21,panchayat,Cannanore,malabar,0.0292471149,rural,0.0339229032,0,0,11454,,yes,count 197 (real); size drawn
+LB0628,5633,Kannur 22,panchayat,Cannanore,malabar,0.0239765683,rural,0.0278097449,0,0,9390,,yes,count 197 (real); size drawn
+LB0629,5633,Kannur 23,panchayat,Cannanore,malabar,0.0262440354,rural,0.0304397161,0,0,10278,,yes,count 197 (real); size drawn
+LB0630,5633,Kannur 24,panchayat,Cannanore,malabar,0.0163897138,rural,0.0190099665,0,0,6419,,yes,count 197 (real); size drawn
+LB0631,5633,Kannur 25,panchayat,Cannanore,malabar,0.0199363115,rural,0.0231235651,0,0,7808,,yes,count 197 (real); size drawn
+LB0632,5633,Kannur 26,panchayat,Cannanore,malabar,0.0231562681,rural,0.0268583019,0,0,9069,,yes,count 197 (real); size drawn
+LB0633,5633,Kannur 27,panchayat,Cannanore,malabar,0.0273344389,rural,0.0317044443,0,0,10705,,yes,count 197 (real); size drawn
+LB0634,5633,Kannur 28,panchayat,Cannanore,malabar,0.0259294631,rural,0.0300748525,0,0,10155,,yes,count 197 (real); size drawn
+LB0635,5633,Kannur 29,panchayat,Cannanore,malabar,0.026055469,rural,0.0302210032,0,0,10204,,yes,count 197 (real); size drawn
+LB0636,5633,Kannur 3,panchayat,Cannanore,malabar,0.0241604641,rural,0.0280230405,0,0,9462,,yes,count 197 (real); size drawn
+LB0637,5633,Kannur 30,panchayat,Cannanore,malabar,0.0359283953,rural,0.0416723319,0,0,14071,,yes,count 197 (real); size drawn
+LB0638,5633,Kannur 31,panchayat,Cannanore,malabar,0.0155236592,rural,0.0180054542,0,0,6080,,yes,count 197 (real); size drawn
+LB0639,5633,Kannur 32,panchayat,Cannanore,malabar,0.00934612372,rural,0.0108403052,0,0,3660,,yes,count 197 (real); size drawn
+LB0640,5633,Kannur 33,panchayat,Cannanore,malabar,0.00916812086,rural,0.0106338447,0,0,3591,,yes,count 197 (real); size drawn
+LB0641,5633,Kannur 34,panchayat,Cannanore,malabar,0.0265635776,rural,0.0308103441,0,0,10403,,yes,count 197 (real); size drawn
+LB0642,5633,Kannur 35,panchayat,Cannanore,malabar,0.02002171,rural,0.0232226165,0,0,7841,,yes,count 197 (real); size drawn
+LB0643,5633,Kannur 36,panchayat,Cannanore,malabar,0.02714669,rural,0.0314866797,0,0,10632,,yes,count 197 (real); size drawn
+LB0644,5633,Kannur 37,panchayat,Cannanore,malabar,0.013546481,rural,0.015712181,0,0,5305,,yes,count 197 (real); size drawn
+LB0645,5633,Kannur 38,panchayat,Cannanore,malabar,0.0138531266,rural,0.0160678506,0,0,5425,,yes,count 197 (real); size drawn
+LB0646,5633,Kannur 39,panchayat,Cannanore,malabar,0.0157687222,rural,0.0182896959,0,0,6176,,yes,count 197 (real); size drawn
+LB0647,5633,Kannur 4,panchayat,Cannanore,malabar,0.0249142075,rural,0.0288972862,0,0,9757,,yes,count 197 (real); size drawn
+LB0648,5633,Kannur 40,panchayat,Cannanore,malabar,0.0182548752,rural,0.0211733146,0,0,7149,,yes,count 197 (real); size drawn
+LB0649,5633,Kannur 5,panchayat,Cannanore,malabar,0.0280973527,rural,0.0325893265,0,0,11004,,yes,count 197 (real); size drawn
+LB0650,5633,Kannur 6,panchayat,Cannanore,malabar,0.0257533149,rural,0.0298705433,0,0,10086,,yes,count 197 (real); size drawn
+LB0651,5633,Kannur 7,panchayat,Cannanore,malabar,0.0132219277,rural,0.0153357408,0,0,5178,,yes,count 197 (real); size drawn
+LB0652,5633,Kannur 8,panchayat,Cannanore,malabar,0.0186973742,rural,0.0216865567,0,0,7323,,yes,count 197 (real); size drawn
+LB0653,5633,Kannur 9,panchayat,Cannanore,malabar,0.00945182697,rural,0.0109629074,0,0,3702,,yes,count 197 (real); size drawn
+LB0654,5634,Tellicherry,municipality,Cannanore,malabar,0.108345816,city,0,1,1,51528,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0655,5634,Thalassery 1,panchayat,Cannanore,malabar,0.0132531915,rural,0.0148636005,0,0,6303,,yes,count 197 (real); size drawn
+LB0656,5634,Thalassery 10,panchayat,Cannanore,malabar,0.0201351548,rural,0.0225817982,0,0,9576,,yes,count 197 (real); size drawn
+LB0657,5634,Thalassery 11,panchayat,Cannanore,malabar,0.0121673998,rural,0.013645873,0,0,5787,,yes,count 197 (real); size drawn
+LB0658,5634,Thalassery 12,panchayat,Cannanore,malabar,0.0177535932,rural,0.0199108506,0,0,8443,,yes,count 197 (real); size drawn
+LB0659,5634,Thalassery 13,panchayat,Cannanore,malabar,0.0108570629,rural,0.0121763157,0,0,5163,,yes,count 197 (real); size drawn
+LB0660,5634,Thalassery 14,panchayat,Cannanore,malabar,0.0141016462,rural,0.0158151517,0,0,6707,,yes,count 197 (real); size drawn
+LB0661,5634,Thalassery 15,panchayat,Cannanore,malabar,0.0181487589,rural,0.0203540332,0,0,8631,,yes,count 197 (real); size drawn
+LB0662,5634,Thalassery 16,panchayat,Cannanore,malabar,0.00926974507,rural,0.0103961213,0,0,4409,,yes,count 197 (real); size drawn
+LB0663,5634,Thalassery 17,panchayat,Cannanore,malabar,0.017578005,rural,0.0197139264,0,0,8360,,yes,count 197 (real); size drawn
+LB0664,5634,Thalassery 18,panchayat,Cannanore,malabar,0.0163541282,rural,0.0183413351,0,0,7778,,yes,count 197 (real); size drawn
+LB0665,5634,Thalassery 19,panchayat,Cannanore,malabar,0.0291858571,rural,0.0327322606,0,0,13880,,yes,count 197 (real); size drawn
+LB0666,5634,Thalassery 2,panchayat,Cannanore,malabar,0.0196228935,rural,0.0220072915,0,0,9332,,yes,count 197 (real); size drawn
+LB0667,5634,Thalassery 20,panchayat,Cannanore,malabar,0.0109615182,rural,0.0122934635,0,0,5213,,yes,count 197 (real); size drawn
+LB0668,5634,Thalassery 21,panchayat,Cannanore,malabar,0.0151640364,rural,0.017006634,0,0,7212,,yes,count 197 (real); size drawn
+LB0669,5634,Thalassery 22,panchayat,Cannanore,malabar,0.0138473879,rural,0.0155299982,0,0,6586,,yes,count 197 (real); size drawn
+LB0670,5634,Thalassery 23,panchayat,Cannanore,malabar,0.00914252913,rural,0.0102534472,0,0,4348,,yes,count 197 (real); size drawn
+LB0671,5634,Thalassery 24,panchayat,Cannanore,malabar,0.0122362111,rural,0.0137230457,0,0,5819,,yes,count 197 (real); size drawn
+LB0672,5634,Thalassery 25,panchayat,Cannanore,malabar,0.0180100797,rural,0.020198503,0,0,8565,,yes,count 197 (real); size drawn
+LB0673,5634,Thalassery 26,panchayat,Cannanore,malabar,0.00896473288,rural,0.0100540468,0,0,4264,,yes,count 197 (real); size drawn
+LB0674,5634,Thalassery 27,panchayat,Cannanore,malabar,0.0188749226,rural,0.0211684338,0,0,8977,,yes,count 197 (real); size drawn
+LB0675,5634,Thalassery 28,panchayat,Cannanore,malabar,0.0103030098,rural,0.0115549391,0,0,4900,,yes,count 197 (real); size drawn
+LB0676,5634,Thalassery 29,panchayat,Cannanore,malabar,0.0211146735,rural,0.0236803392,0,0,10042,,yes,count 197 (real); size drawn
+LB0677,5634,Thalassery 3,panchayat,Cannanore,malabar,0.0149639206,rural,0.0167822019,0,0,7117,,yes,count 197 (real); size drawn
+LB0678,5634,Thalassery 30,panchayat,Cannanore,malabar,0.0316777493,rural,0.0355269452,0,0,15066,,yes,count 197 (real); size drawn
+LB0679,5634,Thalassery 31,panchayat,Cannanore,malabar,0.00989445024,rural,0.0110967351,0,0,4706,,yes,count 197 (real); size drawn
+LB0680,5634,Thalassery 32,panchayat,Cannanore,malabar,0.0204606297,rural,0.0229468218,0,0,9731,,yes,count 197 (real); size drawn
+LB0681,5634,Thalassery 33,panchayat,Cannanore,malabar,0.0167433518,rural,0.0187778537,0,0,7963,,yes,count 197 (real); size drawn
+LB0682,5634,Thalassery 34,panchayat,Cannanore,malabar,0.0236469411,rural,0.0265203053,0,0,11246,,yes,count 197 (real); size drawn
+LB0683,5634,Thalassery 35,panchayat,Cannanore,malabar,0.0101886191,rural,0.0114266487,0,0,4846,,yes,count 197 (real); size drawn
+LB0684,5634,Thalassery 36,panchayat,Cannanore,malabar,0.0109747438,rural,0.0123082962,0,0,5219,,yes,count 197 (real); size drawn
+LB0685,5634,Thalassery 37,panchayat,Cannanore,malabar,0.0162950151,rural,0.0182750392,0,0,7750,,yes,count 197 (real); size drawn
+LB0686,5634,Thalassery 38,panchayat,Cannanore,malabar,0.0264101933,rural,0.0296193231,0,0,12560,,yes,count 197 (real); size drawn
+LB0687,5634,Thalassery 39,panchayat,Cannanore,malabar,0.0111040048,rural,0.0124532638,0,0,5281,,yes,count 197 (real); size drawn
+LB0688,5634,Thalassery 4,panchayat,Cannanore,malabar,0.0186360532,rural,0.0209005391,0,0,8863,,yes,count 197 (real); size drawn
+LB0689,5634,Thalassery 40,panchayat,Cannanore,malabar,0.0136006449,rural,0.0152532733,0,0,6468,,yes,count 197 (real); size drawn
+LB0690,5634,Thalassery 41,panchayat,Cannanore,malabar,0.0186438677,rural,0.0209093033,0,0,8867,,yes,count 197 (real); size drawn
+LB0691,5634,Thalassery 42,panchayat,Cannanore,malabar,0.0165285577,rural,0.0185369598,0,0,7861,,yes,count 197 (real); size drawn
+LB0692,5634,Thalassery 43,panchayat,Cannanore,malabar,0.0188550516,rural,0.0211461482,0,0,8967,,yes,count 197 (real); size drawn
+LB0693,5634,Thalassery 44,panchayat,Cannanore,malabar,0.034373051,rural,0.0385497558,0,0,16347,,yes,count 197 (real); size drawn
+LB0694,5634,Thalassery 45,panchayat,Cannanore,malabar,0.0132477353,rural,0.0148574813,0,0,6300,,yes,count 197 (real); size drawn
+LB0695,5634,Thalassery 46,panchayat,Cannanore,malabar,0.0139360267,rural,0.0156294076,0,0,6628,,yes,count 197 (real); size drawn
+LB0696,5634,Thalassery 47,panchayat,Cannanore,malabar,0.0110738108,rural,0.0124194009,0,0,5267,,yes,count 197 (real); size drawn
+LB0697,5634,Thalassery 48,panchayat,Cannanore,malabar,0.0258606729,rural,0.0290030298,0,0,12299,,yes,count 197 (real); size drawn
+LB0698,5634,Thalassery 49,panchayat,Cannanore,malabar,0.0170055379,rural,0.0190718983,0,0,8088,,yes,count 197 (real); size drawn
+LB0699,5634,Thalassery 5,panchayat,Cannanore,malabar,0.0314210851,rural,0.0352390934,0,0,14944,,yes,count 197 (real); size drawn
+LB0700,5634,Thalassery 50,panchayat,Cannanore,malabar,0.0379759435,rural,0.0425904394,0,0,18061,,yes,count 197 (real); size drawn
+LB0701,5634,Thalassery 6,panchayat,Cannanore,malabar,0.031805997,rural,0.0356707764,0,0,15127,,yes,count 197 (real); size drawn
+LB0702,5634,Thalassery 7,panchayat,Cannanore,malabar,0.0206243162,rural,0.0231303981,0,0,9809,,yes,count 197 (real); size drawn
+LB0703,5634,Thalassery 8,panchayat,Cannanore,malabar,0.0203041824,rural,0.0227713645,0,0,9656,,yes,count 197 (real); size drawn
+LB0704,5634,Thalassery 9,panchayat,Cannanore,malabar,0.0183554937,rural,0.0205858886,0,0,8730,,yes,count 197 (real); size drawn
+LB0705,5635,Mananthavady 1,panchayat,Cannanore,malabar,0.0540193748,rural,0.054805492,0,0,4873,,yes,count 197 (real); size drawn
+LB0706,5635,Mananthavady 10,panchayat,Cannanore,malabar,0.111301446,rural,0.11292116,0,0,10039,,yes,count 197 (real); size drawn
+LB0707,5635,Mananthavady 11,panchayat,Cannanore,malabar,0.0805825037,rural,0.0817551809,0,0,7269,,yes,count 197 (real); size drawn
+LB0708,5635,Mananthavady 2,panchayat,Cannanore,malabar,0.0467636697,rural,0.0474441981,0,0,4218,,yes,count 197 (real); size drawn
+LB0709,5635,Mananthavady 3,panchayat,Cannanore,malabar,0.101007424,rural,0.102477335,0,0,9111,,yes,count 197 (real); size drawn
+LB0710,5635,Mananthavady 4,panchayat,Cannanore,malabar,0.111285709,rural,0.112905194,0,0,10038,,yes,count 197 (real); size drawn
+LB0711,5635,Mananthavady 5,panchayat,Cannanore,malabar,0.0909341823,rural,0.0922575023,0,0,8202,,yes,count 197 (real); size drawn
+LB0712,5635,Mananthavady 6,panchayat,Cannanore,malabar,0.0955550059,rural,0.0969455704,0,0,8619,,yes,count 197 (real); size drawn
+LB0713,5635,Mananthavady 7,panchayat,Cannanore,malabar,0.0889988738,rural,0.0902940302,0,0,8028,,yes,count 197 (real); size drawn
+LB0714,5635,Mananthavady 8,panchayat,Cannanore,malabar,0.0865911831,rural,0.0878513016,0,0,7811,,yes,count 197 (real); size drawn
+LB0715,5635,Mananthavady 9,panchayat,Cannanore,malabar,0.118616862,rural,0.120343035,0,0,10699,,yes,count 197 (real); size drawn
+LB0716,5635,Mananthavady town area,panchayat,Cannanore,malabar,0.0143437657,town,0,1,1,1294,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0717,5636,Sulthanbathery 1,panchayat,Kozhikode,malabar,0.317323713,rural,0.321941319,0,0,31274,,yes,count 85 (approx); size drawn
+LB0718,5636,Sulthanbathery 2,panchayat,Kozhikode,malabar,0.213250697,rural,0.216353861,0,0,21017,,yes,count 85 (approx); size drawn
+LB0719,5636,Sulthanbathery 3,panchayat,Kozhikode,malabar,0.455082585,rural,0.461704819,0,0,44852,,yes,count 85 (approx); size drawn
+LB0720,5636,Sulthanbathery town area,panchayat,Kozhikode,malabar,0.0143430051,town,0,1,1,1414,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0721,5637,Vythiri 1,panchayat,Kozhikode,malabar,0.297528368,rural,0.301858395,0,0,25736,,yes,count 85 (approx); size drawn
+LB0722,5637,Vythiri 2,panchayat,Kozhikode,malabar,0.375617752,rural,0.381084238,0,0,32490,,yes,count 85 (approx); size drawn
+LB0723,5637,Vythiri 3,panchayat,Kozhikode,malabar,0.312509318,rural,0.317057367,0,0,27031,,yes,count 85 (approx); size drawn
+LB0724,5637,Vythiri town area,panchayat,Kozhikode,malabar,0.0143445616,town,0,1,1,1241,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0725,5638,Badagara,municipality,Kozhikode,malabar,0.084033144,town,0,1,1,26883,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0726,5638,Vadakara 1,panchayat,Kozhikode,malabar,0.0999789463,rural,0.109151271,0,0,31985,,yes,count 85 (approx); size drawn
+LB0727,5638,Vadakara 2,panchayat,Kozhikode,malabar,0.0978697654,rural,0.106848588,0,0,31310,,yes,count 85 (approx); size drawn
+LB0728,5638,Vadakara 3,panchayat,Kozhikode,malabar,0.1180279,rural,0.128856082,0,0,37759,,yes,count 85 (approx); size drawn
+LB0729,5638,Vadakara 4,panchayat,Kozhikode,malabar,0.127680437,rural,0.139394167,0,0,40847,,yes,count 85 (approx); size drawn
+LB0730,5638,Vadakara 5,panchayat,Kozhikode,malabar,0.158825543,rural,0.173396604,0,0,50810,,yes,count 85 (approx); size drawn
+LB0731,5638,Vadakara 6,panchayat,Kozhikode,malabar,0.107082285,rural,0.116906288,0,0,34257,,yes,count 85 (approx); size drawn
+LB0732,5638,Vadakara 7,panchayat,Kozhikode,malabar,0.0996779252,rural,0.108822633,0,0,31888,,yes,count 85 (approx); size drawn
+LB0733,5638,Vadakara 8,panchayat,Kozhikode,malabar,0.106824055,rural,0.116624367,0,0,34174,,yes,count 85 (approx); size drawn
+LB0734,5639,Panthalayini,panchayat,Kozhikode,malabar,0.105334433,town,0,1,1,38589,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0735,5639,Quilandy 1,panchayat,Kozhikode,malabar,0.0436009289,rural,0.0487343321,0,0,15973,,yes,count 85 (approx); size drawn
+LB0736,5639,Quilandy 2,panchayat,Kozhikode,malabar,0.096876267,rural,0.108282101,0,0,35490,,yes,count 85 (approx); size drawn
+LB0737,5639,Quilandy 3,panchayat,Kozhikode,malabar,0.0999834418,rural,0.111755102,0,0,36628,,yes,count 85 (approx); size drawn
+LB0738,5639,Quilandy 4,panchayat,Kozhikode,malabar,0.186182414,rural,0.208102805,0,0,68207,,yes,count 85 (approx); size drawn
+LB0739,5639,Quilandy 5,panchayat,Kozhikode,malabar,0.123841015,rural,0.138421572,0,0,45368,,yes,count 85 (approx); size drawn
+LB0740,5639,Quilandy 6,panchayat,Kozhikode,malabar,0.0770088418,rural,0.0860755623,0,0,28212,,yes,count 85 (approx); size drawn
+LB0741,5639,Quilandy 7,panchayat,Kozhikode,malabar,0.0974223487,rural,0.108892476,0,0,35690,,yes,count 85 (approx); size drawn
+LB0742,5639,Quilandy 8,panchayat,Kozhikode,malabar,0.0889179835,rural,0.0993868399,0,0,32574,,yes,count 85 (approx); size drawn
+LB0743,5639,Quilandy 9,panchayat,Kozhikode,malabar,0.080832327,rural,0.0903492098,0,0,29612,,yes,count 85 (approx); size drawn
+LB0744,5640,Kozhikode,municipality,Kozhikode,malabar,0.225183863,city,0,0,1,148705,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0745,5640,Feroke,panchayat,Kozhikode,malabar,0.0328022152,town,0,1,0,21662,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0746,5640,Kozhikode 1,panchayat,Kozhikode,malabar,0.153194589,rural,0.206457837,0,0,101165,,yes,count 85 (approx); size drawn
+LB0747,5640,Kozhikode 10,panchayat,Kozhikode,malabar,0.0251114162,rural,0.0338422441,0,0,16583,,yes,count 85 (approx); size drawn
+LB0748,5640,Kozhikode 11,panchayat,Kozhikode,malabar,0.063730549,rural,0.0858886163,0,0,42086,,yes,count 85 (approx); size drawn
+LB0749,5640,Kozhikode 12,panchayat,Kozhikode,malabar,0.0403323954,rural,0.0543553083,0,0,26634,,yes,count 85 (approx); size drawn
+LB0750,5640,Kozhikode 13,panchayat,Kozhikode,malabar,0.0269077393,rural,0.0362631193,0,0,17769,,yes,count 85 (approx); size drawn
+LB0751,5640,Kozhikode 2,panchayat,Kozhikode,malabar,0.0502926794,rural,0.0677786197,0,0,33212,,yes,count 85 (approx); size drawn
+LB0752,5640,Kozhikode 3,panchayat,Kozhikode,malabar,0.0538817835,rural,0.0726155965,0,0,35582,,yes,count 85 (approx); size drawn
+LB0753,5640,Kozhikode 4,panchayat,Kozhikode,malabar,0.0328160633,rural,0.0442256707,0,0,21671,,yes,count 85 (approx); size drawn
+LB0754,5640,Kozhikode 5,panchayat,Kozhikode,malabar,0.0866318068,rural,0.116752266,0,0,57209,,yes,count 85 (approx); size drawn
+LB0755,5640,Kozhikode 6,panchayat,Kozhikode,malabar,0.0535686791,rural,0.0721936309,0,0,35375,,yes,count 85 (approx); size drawn
+LB0756,5640,Kozhikode 7,panchayat,Kozhikode,malabar,0.0330044426,rural,0.0444795463,0,0,21795,,yes,count 85 (approx); size drawn
+LB0757,5640,Kozhikode 8,panchayat,Kozhikode,malabar,0.0636545098,rural,0.0857861396,0,0,42036,,yes,count 85 (approx); size drawn
+LB0758,5640,Kozhikode 9,panchayat,Kozhikode,malabar,0.0588872679,rural,0.0793614057,0,0,38888,,yes,count 85 (approx); size drawn
+LB0759,5641,Ernad 1,panchayat,Kozhikode,malabar,0.117117593,rural,0.122038311,0,0,36719,,yes,count 85 (approx); size drawn
+LB0760,5641,Ernad 2,panchayat,Kozhikode,malabar,0.112609217,rural,0.117340516,0,0,35305,,yes,count 85 (approx); size drawn
+LB0761,5641,Ernad 3,panchayat,Kozhikode,malabar,0.0816792099,rural,0.0851109779,0,0,25608,,yes,count 85 (approx); size drawn
+LB0762,5641,Ernad 4,panchayat,Kozhikode,malabar,0.206418884,rural,0.215091614,0,0,64717,,yes,count 85 (approx); size drawn
+LB0763,5641,Ernad 5,panchayat,Kozhikode,malabar,0.132199484,rural,0.137753871,0,0,41447,,yes,count 85 (approx); size drawn
+LB0764,5641,Ernad 6,panchayat,Kozhikode,malabar,0.122131595,rural,0.127262978,0,0,38291,,yes,count 85 (approx); size drawn
+LB0765,5641,Ernad 7,panchayat,Kozhikode,malabar,0.0644203761,rural,0.0671270108,0,0,20197,,yes,count 85 (approx); size drawn
+LB0766,5641,Ernad 8,panchayat,Kozhikode,malabar,0.123102544,rural,0.128274722,0,0,38595,,yes,count 85 (approx); size drawn
+LB0767,5641,Manjeri,panchayat,Kozhikode,malabar,0.0403210969,town,0,1,1,12642,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0768,5642,Nilambur 1,panchayat,Kozhikode,malabar,0.174708655,rural,0.177251473,0,0,34517,,yes,count 85 (approx); size drawn
+LB0769,5642,Nilambur 2,panchayat,Kozhikode,malabar,0.184621503,rural,0.187308598,0,0,36475,,yes,count 85 (approx); size drawn
+LB0770,5642,Nilambur 3,panchayat,Kozhikode,malabar,0.12630632,rural,0.12814466,0,0,24954,,yes,count 85 (approx); size drawn
+LB0771,5642,Nilambur 4,panchayat,Kozhikode,malabar,0.246072864,rural,0.249654361,0,0,48616,,yes,count 85 (approx); size drawn
+LB0772,5642,Nilambur 5,panchayat,Kozhikode,malabar,0.149510422,rural,0.151686489,0,0,29538,,yes,count 85 (approx); size drawn
+LB0773,5642,Nilambur 6,panchayat,Kozhikode,malabar,0.104434415,rural,0.105954419,0,0,20633,,yes,count 85 (approx); size drawn
+LB0774,5642,Nilambur town area,panchayat,Kozhikode,malabar,0.0143458218,town,0,1,1,2834,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0775,5643,Perinthalmanna 1,panchayat,Kozhikode,malabar,0.142236325,rural,0.144306678,0,0,29684,,yes,count 85 (approx); size drawn
+LB0776,5643,Perinthalmanna 2,panchayat,Kozhikode,malabar,0.0980932762,rural,0.0995210947,0,0,20472,,yes,count 85 (approx); size drawn
+LB0777,5643,Perinthalmanna 3,panchayat,Kozhikode,malabar,0.178277608,rural,0.180872568,0,0,37206,,yes,count 85 (approx); size drawn
+LB0778,5643,Perinthalmanna 4,panchayat,Kozhikode,malabar,0.147691136,rural,0.149840887,0,0,30823,,yes,count 85 (approx); size drawn
+LB0779,5643,Perinthalmanna 5,panchayat,Kozhikode,malabar,0.16955811,rural,0.172026151,0,0,35386,,yes,count 85 (approx); size drawn
+LB0780,5643,Perinthalmanna 6,panchayat,Kozhikode,malabar,0.249796651,rural,0.253432622,0,0,52132,,yes,count 85 (approx); size drawn
+LB0781,5643,Perinthalmanna town area,panchayat,Kozhikode,malabar,0.0143468939,town,0,1,1,2994,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0782,5644,Tanur,panchayat,Kozhikode,malabar,0.0526421801,town,0,0.601924759,0.601924759,16825,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0783,5644,Tirukandayur,panchayat,Kozhikode,malabar,0.0348142325,town,0,0.398075241,0.398075241,11127,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0784,5644,Tirur 1,panchayat,Kozhikode,malabar,0.09279964,rural,0.101693378,0,0,29660,,yes,count 85 (approx); size drawn
+LB0785,5644,Tirur 2,panchayat,Kozhikode,malabar,0.0784559476,rural,0.0859750139,0,0,25075,,yes,count 85 (approx); size drawn
+LB0786,5644,Tirur 3,panchayat,Kozhikode,malabar,0.137325925,rural,0.150486976,0,0,43891,,yes,count 85 (approx); size drawn
+LB0787,5644,Tirur 4,panchayat,Kozhikode,malabar,0.12180484,rural,0.13347838,0,0,38930,,yes,count 85 (approx); size drawn
+LB0788,5644,Tirur 5,panchayat,Kozhikode,malabar,0.128985277,rural,0.141346977,0,0,41225,,yes,count 85 (approx); size drawn
+LB0789,5644,Tirur 6,panchayat,Kozhikode,malabar,0.0593822505,rural,0.0650733306,0,0,18979,,yes,count 85 (approx); size drawn
+LB0790,5644,Tirur 7,panchayat,Kozhikode,malabar,0.168022728,rural,0.184125701,0,0,53702,,yes,count 85 (approx); size drawn
+LB0791,5644,Tirur 8,panchayat,Kozhikode,malabar,0.125766979,rural,0.137820243,0,0,40196,,yes,count 85 (approx); size drawn
+LB0792,5645,Tirurangadi 1,panchayat,Kozhikode,malabar,0.169569382,rural,0.172037658,0,0,41611,,yes,count 85 (approx); size drawn
+LB0793,5645,Tirurangadi 2,panchayat,Kozhikode,malabar,0.148744796,rural,0.150909947,0,0,36501,,yes,count 85 (approx); size drawn
+LB0794,5645,Tirurangadi 3,panchayat,Kozhikode,malabar,0.110239994,rural,0.111844663,0,0,27052,,yes,count 85 (approx); size drawn
+LB0795,5645,Tirurangadi 4,panchayat,Kozhikode,malabar,0.144088797,rural,0.146186174,0,0,35358,,yes,count 85 (approx); size drawn
+LB0796,5645,Tirurangadi 5,panchayat,Kozhikode,malabar,0.161574372,rural,0.163926272,0,0,39649,,yes,count 85 (approx); size drawn
+LB0797,5645,Tirurangadi 6,panchayat,Kozhikode,malabar,0.150725519,rural,0.152919502,0,0,36987,,yes,count 85 (approx); size drawn
+LB0798,5645,Tirurangadi 7,panchayat,Kozhikode,malabar,0.100709837,rural,0.102175784,0,0,24713,,yes,count 85 (approx); size drawn
+LB0799,5645,Tirurangadi town area,panchayat,Kozhikode,malabar,0.0143473041,town,0,1,1,3521,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0800,5646,Ponnani,panchayat,Kozhikode,malabar,0.156344531,town,0,1,1,20436,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0801,5646,Ponnani 1,panchayat,Kozhikode,malabar,0.319703387,rural,0.378950175,0,0,41789,,yes,count 85 (approx); size drawn
+LB0802,5646,Ponnani 2,panchayat,Kozhikode,malabar,0.289976686,rural,0.343714581,0,0,37903,,yes,count 85 (approx); size drawn
+LB0803,5646,Ponnani 3,panchayat,Kozhikode,malabar,0.233975396,rural,0.277335244,0,0,30583,,yes,count 85 (approx); size drawn
+LB0804,5647,Ottapalam,panchayat,Palghat,malabar,0.0652043748,town,0,0.661835467,0.661835467,32882,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0805,5647,Ottappalam 1,panchayat,Palghat,malabar,0.027322899,rural,0.0303089528,0,0,13779,,yes,count 112 (real); size drawn
+LB0806,5647,Ottappalam 10,panchayat,Palghat,malabar,0.0263838039,rural,0.0292672262,0,0,13305,,yes,count 112 (real); size drawn
+LB0807,5647,Ottappalam 11,panchayat,Palghat,malabar,0.0391121582,rural,0.0433866318,0,0,19724,,yes,count 112 (real); size drawn
+LB0808,5647,Ottappalam 12,panchayat,Palghat,malabar,0.0141467719,rural,0.0156928385,0,0,7134,,yes,count 112 (real); size drawn
+LB0809,5647,Ottappalam 13,panchayat,Palghat,malabar,0.0296772346,rural,0.0329205881,0,0,14966,,yes,count 112 (real); size drawn
+LB0810,5647,Ottappalam 14,panchayat,Palghat,malabar,0.03404531,rural,0.03776604,0,0,17169,,yes,count 112 (real); size drawn
+LB0811,5647,Ottappalam 15,panchayat,Palghat,malabar,0.0185345417,rural,0.0205601371,0,0,9347,,yes,count 112 (real); size drawn
+LB0812,5647,Ottappalam 16,panchayat,Palghat,malabar,0.0185647738,rural,0.0205936732,0,0,9362,,yes,count 112 (real); size drawn
+LB0813,5647,Ottappalam 17,panchayat,Palghat,malabar,0.0194647158,rural,0.0215919677,0,0,9816,,yes,count 112 (real); size drawn
+LB0814,5647,Ottappalam 18,panchayat,Palghat,malabar,0.0256116168,rural,0.0284106487,0,0,12916,,yes,count 112 (real); size drawn
+LB0815,5647,Ottappalam 19,panchayat,Palghat,malabar,0.0185883193,rural,0.020619792,0,0,9374,,yes,count 112 (real); size drawn
+LB0816,5647,Ottappalam 2,panchayat,Palghat,malabar,0.0285766837,rural,0.0316997606,0,0,14411,,yes,count 112 (real); size drawn
+LB0817,5647,Ottappalam 20,panchayat,Palghat,malabar,0.0152871384,rural,0.0169578329,0,0,7709,,yes,count 112 (real); size drawn
+LB0818,5647,Ottappalam 21,panchayat,Palghat,malabar,0.0464892953,rural,0.0515699984,0,0,23444,,yes,count 112 (real); size drawn
+LB0819,5647,Ottappalam 22,panchayat,Palghat,malabar,0.0200544888,rural,0.0222461955,0,0,10113,,yes,count 112 (real); size drawn
+LB0820,5647,Ottappalam 23,panchayat,Palghat,malabar,0.0236874853,rural,0.0262762335,0,0,11946,,yes,count 112 (real); size drawn
+LB0821,5647,Ottappalam 24,panchayat,Palghat,malabar,0.0447998258,rural,0.0496958908,0,0,22592,,yes,count 112 (real); size drawn
+LB0822,5647,Ottappalam 25,panchayat,Palghat,malabar,0.0179274665,rural,0.0198867161,0,0,9041,,yes,count 112 (real); size drawn
+LB0823,5647,Ottappalam 26,panchayat,Palghat,malabar,0.0378563494,rural,0.0419935786,0,0,19091,,yes,count 112 (real); size drawn
+LB0824,5647,Ottappalam 27,panchayat,Palghat,malabar,0.0203665876,rural,0.0225924029,0,0,10271,,yes,count 112 (real); size drawn
+LB0825,5647,Ottappalam 28,panchayat,Palghat,malabar,0.0204110017,rural,0.0226416709,0,0,10293,,yes,count 112 (real); size drawn
+LB0826,5647,Ottappalam 29,panchayat,Palghat,malabar,0.0174141669,rural,0.0193173192,0,0,8782,,yes,count 112 (real); size drawn
+LB0827,5647,Ottappalam 3,panchayat,Palghat,malabar,0.021053527,rural,0.0233544162,0,0,10617,,yes,count 112 (real); size drawn
+LB0828,5647,Ottappalam 30,panchayat,Palghat,malabar,0.0308152364,rural,0.0341829593,0,0,15540,,yes,count 112 (real); size drawn
+LB0829,5647,Ottappalam 31,panchayat,Palghat,malabar,0.0254328139,rural,0.0282123049,0,0,12826,,yes,count 112 (real); size drawn
+LB0830,5647,Ottappalam 32,panchayat,Palghat,malabar,0.0256472725,rural,0.0284502011,0,0,12934,,yes,count 112 (real); size drawn
+LB0831,5647,Ottappalam 33,panchayat,Palghat,malabar,0.0174883761,rural,0.0193996386,0,0,8819,,yes,count 112 (real); size drawn
+LB0832,5647,Ottappalam 34,panchayat,Palghat,malabar,0.0276066981,rural,0.0306237676,0,0,13922,,yes,count 112 (real); size drawn
+LB0833,5647,Ottappalam 35,panchayat,Palghat,malabar,0.0236223352,rural,0.0262039633,0,0,11913,,yes,count 112 (real); size drawn
+LB0834,5647,Ottappalam 36,panchayat,Palghat,malabar,0.0234335567,rural,0.0259945537,0,0,11817,,yes,count 112 (real); size drawn
+LB0835,5647,Ottappalam 37,panchayat,Palghat,malabar,0.0249429953,rural,0.0276689552,0,0,12579,,yes,count 112 (real); size drawn
+LB0836,5647,Ottappalam 4,panchayat,Palghat,malabar,0.0157307646,rural,0.0174499419,0,0,7933,,yes,count 112 (real); size drawn
+LB0837,5647,Ottappalam 5,panchayat,Palghat,malabar,0.0211136191,rural,0.0234210757,0,0,10648,,yes,count 112 (real); size drawn
+LB0838,5647,Ottappalam 6,panchayat,Palghat,malabar,0.0342005879,rural,0.0379382878,0,0,17247,,yes,count 112 (real); size drawn
+LB0839,5647,Ottappalam 7,panchayat,Palghat,malabar,0.0106056617,rural,0.0117647289,0,0,5348,,yes,count 112 (real); size drawn
+LB0840,5647,Ottappalam 8,panchayat,Palghat,malabar,0.0157643068,rural,0.0174871499,0,0,7950,,yes,count 112 (real); size drawn
+LB0841,5647,Ottappalam 9,panchayat,Palghat,malabar,0.0196990936,rural,0.0218519601,0,0,9934,,yes,count 112 (real); size drawn
+LB0842,5647,Shoranur,panchayat,Palghat,malabar,0.0333161458,town,0,0.338164533,0.338164533,16801,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0843,5648,Mannarkad 1,panchayat,Palghat,malabar,0.0690195631,rural,0.0700240364,0,0,9131,,yes,count 112 (real); size drawn
+LB0844,5648,Mannarkad 10,panchayat,Palghat,malabar,0.0589488931,rural,0.0598068033,0,0,7798,,yes,count 112 (real); size drawn
+LB0845,5648,Mannarkad 11,panchayat,Palghat,malabar,0.0793740005,rural,0.0805291666,0,0,10501,,yes,count 112 (real); size drawn
+LB0846,5648,Mannarkad 2,panchayat,Palghat,malabar,0.168548912,rural,0.171001882,0,0,22298,,yes,count 112 (real); size drawn
+LB0847,5648,Mannarkad 3,panchayat,Palghat,malabar,0.0767523669,rural,0.0778693791,0,0,10154,,yes,count 112 (real); size drawn
+LB0848,5648,Mannarkad 4,panchayat,Palghat,malabar,0.119266976,rural,0.121002722,0,0,15778,,yes,count 112 (real); size drawn
+LB0849,5648,Mannarkad 5,panchayat,Palghat,malabar,0.0475716077,rural,0.048263939,0,0,6293,,yes,count 112 (real); size drawn
+LB0850,5648,Mannarkad 6,panchayat,Palghat,malabar,0.139972077,rural,0.142009155,0,0,18517,,yes,count 112 (real); size drawn
+LB0851,5648,Mannarkad 7,panchayat,Palghat,malabar,0.0954962526,rural,0.0968860532,0,0,12633,,yes,count 112 (real); size drawn
+LB0852,5648,Mannarkad 8,panchayat,Palghat,malabar,0.0666987299,rural,0.067669427,0,0,8824,,yes,count 112 (real); size drawn
+LB0853,5648,Mannarkad 9,panchayat,Palghat,malabar,0.0640059289,rural,0.0649374365,0,0,8467,,yes,count 112 (real); size drawn
+LB0854,5648,Mannarkad town area,panchayat,Palghat,malabar,0.0143446921,town,0,1,1,1898,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0855,5649,Palghat,municipality,Palghat,malabar,0.273756128,city,0,1,1,81091,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0856,5649,Palakkad 1,panchayat,Palghat,malabar,0.0473188239,rural,0.0651555569,0,0,14017,,yes,count 112 (real); size drawn
+LB0857,5649,Palakkad 10,panchayat,Palghat,malabar,0.0394086263,rural,0.0542636266,0,0,11674,,yes,count 112 (real); size drawn
+LB0858,5649,Palakkad 11,panchayat,Palghat,malabar,0.0487042824,rural,0.067063261,0,0,14427,,yes,count 112 (real); size drawn
+LB0859,5649,Palakkad 12,panchayat,Palghat,malabar,0.04145109,rural,0.0570759928,0,0,12279,,yes,count 112 (real); size drawn
+LB0860,5649,Palakkad 13,panchayat,Palghat,malabar,0.0541947124,rural,0.0746232974,0,0,16053,,yes,count 112 (real); size drawn
+LB0861,5649,Palakkad 14,panchayat,Palghat,malabar,0.0390986835,rural,0.0538368515,0,0,11582,,yes,count 112 (real); size drawn
+LB0862,5649,Palakkad 15,panchayat,Palghat,malabar,0.0591109481,rural,0.081392698,0,0,17510,,yes,count 112 (real); size drawn
+LB0863,5649,Palakkad 16,panchayat,Palghat,malabar,0.0238865091,rural,0.0328904794,0,0,7076,,yes,count 112 (real); size drawn
+LB0864,5649,Palakkad 17,panchayat,Palghat,malabar,0.019252353,rural,0.0265094877,0,0,5703,,yes,count 112 (real); size drawn
+LB0865,5649,Palakkad 18,panchayat,Palghat,malabar,0.0489794144,rural,0.0674421035,0,0,14509,,yes,count 112 (real); size drawn
+LB0866,5649,Palakkad 2,panchayat,Palghat,malabar,0.0175223844,rural,0.024127411,0,0,5190,,yes,count 112 (real); size drawn
+LB0867,5649,Palakkad 3,panchayat,Palghat,malabar,0.0482986157,rural,0.0665046792,0,0,14307,,yes,count 112 (real); size drawn
+LB0868,5649,Palakkad 4,panchayat,Palghat,malabar,0.037617781,rural,0.0517977258,0,0,11143,,yes,count 112 (real); size drawn
+LB0869,5649,Palakkad 5,panchayat,Palghat,malabar,0.0216230216,rural,0.029773775,0,0,6405,,yes,count 112 (real); size drawn
+LB0870,5649,Palakkad 6,panchayat,Palghat,malabar,0.0399604924,rural,0.0550235176,0,0,11837,,yes,count 112 (real); size drawn
+LB0871,5649,Palakkad 7,panchayat,Palghat,malabar,0.0642099674,rural,0.0884137821,0,0,19020,,yes,count 112 (real); size drawn
+LB0872,5649,Palakkad 8,panchayat,Palghat,malabar,0.0281653983,rural,0.038782287,0,0,8343,,yes,count 112 (real); size drawn
+LB0873,5649,Palakkad 9,panchayat,Palghat,malabar,0.0474407679,rural,0.0653234674,0,0,14053,,yes,count 112 (real); size drawn
+LB0874,5651,Alathur 1,panchayat,Palghat,malabar,0.0410882161,rural,0.041686113,0,0,9923,,yes,count 112 (real); size drawn
+LB0875,5651,Alathur 10,panchayat,Palghat,malabar,0.109694482,rural,0.111290706,0,0,26491,,yes,count 112 (real); size drawn
+LB0876,5651,Alathur 11,panchayat,Palghat,malabar,0.0495580555,rural,0.0502792016,0,0,11968,,yes,count 112 (real); size drawn
+LB0877,5651,Alathur 12,panchayat,Palghat,malabar,0.0262326169,rural,0.0266143419,0,0,6335,,yes,count 112 (real); size drawn
+LB0878,5651,Alathur 13,panchayat,Palghat,malabar,0.0163949058,rural,0.016633477,0,0,3959,,yes,count 112 (real); size drawn
+LB0879,5651,Alathur 14,panchayat,Palghat,malabar,0.0366958439,rural,0.037229825,0,0,8862,,yes,count 112 (real); size drawn
+LB0880,5651,Alathur 15,panchayat,Palghat,malabar,0.0296203395,rural,0.0300513611,0,0,7153,,yes,count 112 (real); size drawn
+LB0881,5651,Alathur 16,panchayat,Palghat,malabar,0.0369947927,rural,0.037533124,0,0,8934,,yes,count 112 (real); size drawn
+LB0882,5651,Alathur 17,panchayat,Palghat,malabar,0.0475464037,rural,0.0482382771,0,0,11482,,yes,count 112 (real); size drawn
+LB0883,5651,Alathur 18,panchayat,Palghat,malabar,0.0514625628,rural,0.0522114224,0,0,12428,,yes,count 112 (real); size drawn
+LB0884,5651,Alathur 19,panchayat,Palghat,malabar,0.0640340092,rural,0.0649658028,0,0,15464,,yes,count 112 (real); size drawn
+LB0885,5651,Alathur 2,panchayat,Palghat,malabar,0.0463824162,rural,0.0470573518,0,0,11201,,yes,count 112 (real); size drawn
+LB0886,5651,Alathur 20,panchayat,Palghat,malabar,0.0375166483,rural,0.0380625734,0,0,9060,,yes,count 112 (real); size drawn
+LB0887,5651,Alathur 3,panchayat,Palghat,malabar,0.0314423475,rural,0.0318998822,0,0,7593,,yes,count 112 (real); size drawn
+LB0888,5651,Alathur 4,panchayat,Palghat,malabar,0.027005624,rural,0.0273985975,0,0,6522,,yes,count 112 (real); size drawn
+LB0889,5651,Alathur 5,panchayat,Palghat,malabar,0.0975356,rural,0.0989548933,0,0,23554,,yes,count 112 (real); size drawn
+LB0890,5651,Alathur 6,panchayat,Palghat,malabar,0.0770459255,rural,0.0781670624,0,0,18606,,yes,count 112 (real); size drawn
+LB0891,5651,Alathur 7,panchayat,Palghat,malabar,0.0413671176,rural,0.041969073,0,0,9990,,yes,count 112 (real); size drawn
+LB0892,5651,Alathur 8,panchayat,Palghat,malabar,0.0820621478,rural,0.0832562785,0,0,19818,,yes,count 112 (real); size drawn
+LB0893,5651,Alathur 9,panchayat,Palghat,malabar,0.0359771133,rural,0.0365006357,0,0,8688,,yes,count 112 (real); size drawn
+LB0894,5651,Alathur town area,panchayat,Palghat,malabar,0.0143428312,town,0,1,1,3464,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0895,5653,Chavakkad 1,panchayat,Trichur,malabar,0.0531175184,rural,0.0538905361,0,0,15994,,yes,count 78 (real); size drawn
+LB0896,5653,Chavakkad 10,panchayat,Trichur,malabar,0.0662387834,rural,0.0672027545,0,0,19945,,yes,count 78 (real); size drawn
+LB0897,5653,Chavakkad 11,panchayat,Trichur,malabar,0.0912521289,rural,0.0925801184,0,0,27477,,yes,count 78 (real); size drawn
+LB0898,5653,Chavakkad 12,panchayat,Trichur,malabar,0.0442201147,rural,0.0448636487,0,0,13315,,yes,count 78 (real); size drawn
+LB0899,5653,Chavakkad 13,panchayat,Trichur,malabar,0.079510255,rural,0.0806673654,0,0,23941,,yes,count 78 (real); size drawn
+LB0900,5653,Chavakkad 14,panchayat,Trichur,malabar,0.0683057402,rural,0.0692997916,0,0,20567,,yes,count 78 (real); size drawn
+LB0901,5653,Chavakkad 15,panchayat,Trichur,malabar,0.039369529,rural,0.0399424726,0,0,11855,,yes,count 78 (real); size drawn
+LB0902,5653,Chavakkad 2,panchayat,Trichur,malabar,0.124512905,rural,0.126324938,0,0,37492,,yes,count 78 (real); size drawn
+LB0903,5653,Chavakkad 3,panchayat,Trichur,malabar,0.0772547424,rural,0.0783790284,0,0,23262,,yes,count 78 (real); size drawn
+LB0904,5653,Chavakkad 4,panchayat,Trichur,malabar,0.0478390952,rural,0.0485352962,0,0,14405,,yes,count 78 (real); size drawn
+LB0905,5653,Chavakkad 5,panchayat,Trichur,malabar,0.049948392,rural,0.0506752895,0,0,15040,,yes,count 78 (real); size drawn
+LB0906,5653,Chavakkad 6,panchayat,Trichur,malabar,0.0458909164,rural,0.0465587656,0,0,13818,,yes,count 78 (real); size drawn
+LB0907,5653,Chavakkad 7,panchayat,Trichur,malabar,0.0447980521,rural,0.0454499968,0,0,13489,,yes,count 78 (real); size drawn
+LB0908,5653,Chavakkad 8,panchayat,Trichur,malabar,0.0905424849,rural,0.091860147,0,0,27263,,yes,count 78 (real); size drawn
+LB0909,5653,Chavakkad 9,panchayat,Trichur,malabar,0.0628551226,rural,0.0637698514,0,0,18926,,yes,count 78 (real); size drawn
+LB0910,5653,Chavakkad town area,panchayat,Trichur,malabar,0.0143442199,town,0,1,1,4319,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0911,5657,Perumpavur,municipality,Ernakulam,travancore,0.0474217671,town,0,1,1,10873,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0912,5657,Kunnathunad 1,panchayat,Ernakulam,travancore,0.0347272259,rural,0.0364560356,0,0,7962,,yes,count 94 (estimated); size drawn
+LB0913,5657,Kunnathunad 10,panchayat,Ernakulam,travancore,0.0499624879,rural,0.0524497477,0,0,11455,,yes,count 94 (estimated); size drawn
+LB0914,5657,Kunnathunad 11,panchayat,Ernakulam,travancore,0.0685598006,rural,0.0719728819,0,0,15720,,yes,count 94 (estimated); size drawn
+LB0915,5657,Kunnathunad 12,panchayat,Ernakulam,travancore,0.148464402,rural,0.155855338,0,0,34040,,yes,count 94 (estimated); size drawn
+LB0916,5657,Kunnathunad 13,panchayat,Ernakulam,travancore,0.0758957785,rural,0.0796740634,0,0,17402,,yes,count 94 (estimated); size drawn
+LB0917,5657,Kunnathunad 14,panchayat,Ernakulam,travancore,0.0463915417,rural,0.0487010306,0,0,10637,,yes,count 94 (estimated); size drawn
+LB0918,5657,Kunnathunad 2,panchayat,Ernakulam,travancore,0.0904583833,rural,0.0949616317,0,0,20740,,yes,count 94 (estimated); size drawn
+LB0919,5657,Kunnathunad 3,panchayat,Ernakulam,travancore,0.0531240551,rural,0.0557687057,0,0,12180,,yes,count 94 (estimated); size drawn
+LB0920,5657,Kunnathunad 4,panchayat,Ernakulam,travancore,0.0790026663,rural,0.0829356199,0,0,18114,,yes,count 94 (estimated); size drawn
+LB0921,5657,Kunnathunad 5,panchayat,Ernakulam,travancore,0.0835140255,rural,0.0876715661,0,0,19148,,yes,count 94 (estimated); size drawn
+LB0922,5657,Kunnathunad 6,panchayat,Ernakulam,travancore,0.0881223907,rural,0.0925093474,0,0,20205,,yes,count 94 (estimated); size drawn
+LB0923,5657,Kunnathunad 7,panchayat,Ernakulam,travancore,0.044234672,rural,0.0464367865,0,0,10142,,yes,count 94 (estimated); size drawn
+LB0924,5657,Kunnathunad 8,panchayat,Ernakulam,travancore,0.0389366353,rural,0.0408750001,0,0,8927,,yes,count 94 (estimated); size drawn
+LB0925,5657,Kunnathunad 9,panchayat,Ernakulam,travancore,0.0511841676,rural,0.0537322457,0,0,11736,,yes,count 94 (estimated); size drawn
+LB0926,5658,Alwaye,municipality,Ernakulam,travancore,0.0781889274,town,0,0.742789663,0.742789663,17713,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0927,5658,Aluva 1,panchayat,Ernakulam,travancore,0.0630957847,rural,0.0705188757,0,0,14294,,yes,count 94 (estimated); size drawn
+LB0928,5658,Aluva 10,panchayat,Ernakulam,travancore,0.0566311066,rural,0.0632936414,0,0,12829,,yes,count 94 (estimated); size drawn
+LB0929,5658,Aluva 11,panchayat,Ernakulam,travancore,0.0532808331,rural,0.059549215,0,0,12071,,yes,count 94 (estimated); size drawn
+LB0930,5658,Aluva 12,panchayat,Ernakulam,travancore,0.0408232616,rural,0.0456260354,0,0,9248,,yes,count 94 (estimated); size drawn
+LB0931,5658,Aluva 13,panchayat,Ernakulam,travancore,0.0612222716,rural,0.0684249476,0,0,13870,,yes,count 94 (estimated); size drawn
+LB0932,5658,Aluva 2,panchayat,Ernakulam,travancore,0.0850925551,rural,0.0951035215,0,0,19277,,yes,count 94 (estimated); size drawn
+LB0933,5658,Aluva 3,panchayat,Ernakulam,travancore,0.112890302,rural,0.126171617,0,0,25575,,yes,count 94 (estimated); size drawn
+LB0934,5658,Aluva 4,panchayat,Ernakulam,travancore,0.102374775,rural,0.11441896,0,0,23192,,yes,count 94 (estimated); size drawn
+LB0935,5658,Aluva 5,panchayat,Ernakulam,travancore,0.0679897787,rural,0.0759886382,0,0,15403,,yes,count 94 (estimated); size drawn
+LB0936,5658,Aluva 6,panchayat,Ernakulam,travancore,0.0414254811,rural,0.0462991049,0,0,9385,,yes,count 94 (estimated); size drawn
+LB0937,5658,Aluva 7,panchayat,Ernakulam,travancore,0.0835747721,rural,0.0934071744,0,0,18933,,yes,count 94 (estimated); size drawn
+LB0938,5658,Aluva 8,panchayat,Ernakulam,travancore,0.0212667613,rural,0.0237687526,0,0,4818,,yes,count 94 (estimated); size drawn
+LB0939,5658,Aluva 9,panchayat,Ernakulam,travancore,0.105068429,rural,0.117429517,0,0,23803,,yes,count 94 (estimated); size drawn
+LB0940,5658,Kalady,panchayat,Ernakulam,travancore,0.02707496,town,0,0.257210337,0.257210337,6134,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0941,5659,Parur,municipality,Ernakulam,travancore,0.100282414,town,0,1,1,22181,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0942,5659,Paravur 1,panchayat,Ernakulam,travancore,0.166168956,rural,0.184690128,0,0,36754,,yes,count 94 (estimated); size drawn
+LB0943,5659,Paravur 10,panchayat,Ernakulam,travancore,0.0373290672,rural,0.0414897605,0,0,8257,,yes,count 94 (estimated); size drawn
+LB0944,5659,Paravur 11,panchayat,Ernakulam,travancore,0.03632579,rural,0.0403746582,0,0,8035,,yes,count 94 (estimated); size drawn
+LB0945,5659,Paravur 12,panchayat,Ernakulam,travancore,0.0494922768,rural,0.05500868,0,0,10947,,yes,count 94 (estimated); size drawn
+LB0946,5659,Paravur 13,panchayat,Ernakulam,travancore,0.0440231045,rural,0.0489299145,0,0,9737,,yes,count 94 (estimated); size drawn
+LB0947,5659,Paravur 2,panchayat,Ernakulam,travancore,0.0478853378,rural,0.0532226318,0,0,10591,,yes,count 94 (estimated); size drawn
+LB0948,5659,Paravur 3,panchayat,Ernakulam,travancore,0.0947358803,rural,0.10529513,0,0,20954,,yes,count 94 (estimated); size drawn
+LB0949,5659,Paravur 4,panchayat,Ernakulam,travancore,0.0968690504,rural,0.107666063,0,0,21426,,yes,count 94 (estimated); size drawn
+LB0950,5659,Paravur 5,panchayat,Ernakulam,travancore,0.0613743251,rural,0.0682151,0,0,13575,,yes,count 94 (estimated); size drawn
+LB0951,5659,Paravur 6,panchayat,Ernakulam,travancore,0.0701855252,rural,0.0780083953,0,0,15524,,yes,count 94 (estimated); size drawn
+LB0952,5659,Paravur 7,panchayat,Ernakulam,travancore,0.0662358454,rural,0.0736184848,0,0,14650,,yes,count 94 (estimated); size drawn
+LB0953,5659,Paravur 8,panchayat,Ernakulam,travancore,0.0748277872,rural,0.0831680834,0,0,16551,,yes,count 94 (estimated); size drawn
+LB0954,5659,Paravur 9,panchayat,Ernakulam,travancore,0.0542646403,rural,0.0603129705,0,0,12002,,yes,count 94 (estimated); size drawn
+LB0955,5662,Muvattupuzha,municipality,Ernakulam,travancore,0.0656982346,town,0,0.505724811,0.505724811,11595,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0956,5662,Kuthattukulam,panchayat,Ernakulam,travancore,0.0303108205,town,0,0.233323377,0.233323377,5349,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0957,5662,Muvattupuzha 1,panchayat,Ernakulam,travancore,0.0820686677,rural,0.0943219425,0,0,14484,,yes,count 94 (estimated); size drawn
+LB0958,5662,Muvattupuzha 10,panchayat,Ernakulam,travancore,0.0519941265,rural,0.0597571174,0,0,9176,,yes,count 94 (estimated); size drawn
+LB0959,5662,Muvattupuzha 2,panchayat,Ernakulam,travancore,0.129011002,rural,0.148273009,0,0,22769,,yes,count 94 (estimated); size drawn
+LB0960,5662,Muvattupuzha 3,panchayat,Ernakulam,travancore,0.0924906726,rural,0.106300006,0,0,16323,,yes,count 94 (estimated); size drawn
+LB0961,5662,Muvattupuzha 4,panchayat,Ernakulam,travancore,0.14017498,rural,0.161103827,0,0,24739,,yes,count 94 (estimated); size drawn
+LB0962,5662,Muvattupuzha 5,panchayat,Ernakulam,travancore,0.107293831,rural,0.123313353,0,0,18936,,yes,count 94 (estimated); size drawn
+LB0963,5662,Muvattupuzha 6,panchayat,Ernakulam,travancore,0.0526721292,rural,0.0605363495,0,0,9296,,yes,count 94 (estimated); size drawn
+LB0964,5662,Muvattupuzha 7,panchayat,Ernakulam,travancore,0.0972915411,rural,0.111817669,0,0,17170,,yes,count 94 (estimated); size drawn
+LB0965,5662,Muvattupuzha 8,panchayat,Ernakulam,travancore,0.0467876379,rural,0.0537732733,0,0,8257,,yes,count 94 (estimated); size drawn
+LB0966,5662,Muvattupuzha 9,panchayat,Ernakulam,travancore,0.070306352,rural,0.0808034526,0,0,12408,,yes,count 94 (estimated); size drawn
+LB0967,5662,Piravam,panchayat,Ernakulam,travancore,0.0339000045,town,0,0.260951812,0.260951812,5983,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0968,5663,Kothamangalam,panchayat,Ernakulam,travancore,0.07642314,town,0,1,1,9563,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0969,5663,Kothamangalam 1,panchayat,Ernakulam,travancore,0.0954538402,rural,0.103352351,0,0,11945,,yes,count 94 (estimated); size drawn
+LB0970,5663,Kothamangalam 2,panchayat,Ernakulam,travancore,0.0726199459,rural,0.0786290227,0,0,9088,,yes,count 94 (estimated); size drawn
+LB0971,5663,Kothamangalam 3,panchayat,Ernakulam,travancore,0.276409542,rural,0.29928158,0,0,34589,,yes,count 94 (estimated); size drawn
+LB0972,5663,Kothamangalam 4,panchayat,Ernakulam,travancore,0.0660006846,rural,0.071462038,0,0,8259,,yes,count 94 (estimated); size drawn
+LB0973,5663,Kothamangalam 5,panchayat,Ernakulam,travancore,0.0909080114,rural,0.0984303693,0,0,11376,,yes,count 94 (estimated); size drawn
+LB0974,5663,Kothamangalam 6,panchayat,Ernakulam,travancore,0.0767931185,rural,0.0831475125,0,0,9610,,yes,count 94 (estimated); size drawn
+LB0975,5663,Kothamangalam 7,panchayat,Ernakulam,travancore,0.109820162,rural,0.118907443,0,0,13743,,yes,count 94 (estimated); size drawn
+LB0976,5663,Kothamangalam 8,panchayat,Ernakulam,travancore,0.135571555,rural,0.146789683,0,0,16965,,yes,count 94 (estimated); size drawn
+LB0977,5664,Devikulam 1,panchayat,Kottayam,travancore,0.153318355,rural,0.160768889,0,0,18882,,yes,count 76 (real); size drawn
+LB0978,5664,Devikulam 2,panchayat,Kottayam,travancore,0.367990707,rural,0.385873286,0,0,45319,,yes,count 76 (real); size drawn
+LB0979,5664,Devikulam 3,panchayat,Kottayam,travancore,0.14454554,rural,0.151569758,0,0,17801,,yes,count 76 (real); size drawn
+LB0980,5664,Devikulam 4,panchayat,Kottayam,travancore,0.13533561,rural,0.14191227,0,0,16667,,yes,count 76 (real); size drawn
+LB0981,5664,Devikulam 5,panchayat,Kottayam,travancore,0.152466651,rural,0.159875796,0,0,18777,,yes,count 76 (real); size drawn
+LB0982,5664,Munnar,panchayat,Kottayam,travancore,0.0463431371,town,0,1,1,5707,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0983,5665,Udumbanchola 1,panchayat,Kottayam,travancore,0.248914486,rural,0.252538499,0,0,38727,,yes,count 76 (real); size drawn
+LB0984,5665,Udumbanchola 2,panchayat,Kottayam,travancore,0.21378417,rural,0.216896711,0,0,33261,,yes,count 76 (real); size drawn
+LB0985,5665,Udumbanchola 3,panchayat,Kottayam,travancore,0.177369062,rural,0.179951426,0,0,27596,,yes,count 76 (real); size drawn
+LB0986,5665,Udumbanchola 4,panchayat,Kottayam,travancore,0.128144368,rural,0.130010057,0,0,19937,,yes,count 76 (real); size drawn
+LB0987,5665,Udumbanchola 5,panchayat,Kottayam,travancore,0.0853976739,rural,0.0866410017,0,0,13287,,yes,count 76 (real); size drawn
+LB0988,5665,Udumbanchola 6,panchayat,Kottayam,travancore,0.1320399,rural,0.133962305,0,0,20543,,yes,count 76 (real); size drawn
+LB0989,5665,Udumbanchola town area,panchayat,Kottayam,travancore,0.0143503396,town,0,1,1,2233,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0990,5666,Thodupuzha,panchayat,Kottayam,travancore,0.044856684,town,0,1,1,8404,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0991,5666,Thodupuzha 1,panchayat,Kottayam,travancore,0.121771556,rural,0.127490351,0,0,22814,,yes,count 76 (real); size drawn
+LB0992,5666,Thodupuzha 2,panchayat,Kottayam,travancore,0.178433571,rural,0.1868134,0,0,33430,,yes,count 76 (real); size drawn
+LB0993,5666,Thodupuzha 3,panchayat,Kottayam,travancore,0.121960777,rural,0.127688458,0,0,22850,,yes,count 76 (real); size drawn
+LB0994,5666,Thodupuzha 4,panchayat,Kottayam,travancore,0.142794079,rural,0.14950016,0,0,26753,,yes,count 76 (real); size drawn
+LB0995,5666,Thodupuzha 5,panchayat,Kottayam,travancore,0.143258134,rural,0.149986009,0,0,26840,,yes,count 76 (real); size drawn
+LB0996,5666,Thodupuzha 6,panchayat,Kottayam,travancore,0.143011838,rural,0.149728146,0,0,26794,,yes,count 76 (real); size drawn
+LB0997,5666,Thodupuzha 7,panchayat,Kottayam,travancore,0.103913361,rural,0.108793476,0,0,19468,,yes,count 76 (real); size drawn
+LB0998,5667,Azhutha,panchayat,Kottayam,travancore,0.0294098786,town,0,0.687185443,0.687185443,3930,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB0999,5667,Peerumade 1,panchayat,Kottayam,travancore,0.202548099,rural,0.21160425,0,0,27068,,yes,count 76 (real); size drawn
+LB1000,5667,Peerumade 2,panchayat,Kottayam,travancore,0.254580856,rural,0.26596345,0,0,34021,,yes,count 76 (real); size drawn
+LB1001,5667,Peerumade 3,panchayat,Kottayam,travancore,0.298128322,rural,0.311457971,0,0,39840,,yes,count 76 (real); size drawn
+LB1002,5667,Peerumade 4,panchayat,Kottayam,travancore,0.111790876,rural,0.116789171,0,0,14939,,yes,count 76 (real); size drawn
+LB1003,5667,Peerumade 5,panchayat,Kottayam,travancore,0.09015426,rural,0.0941851574,0,0,12048,,yes,count 76 (real); size drawn
+LB1004,5667,Vandiperiyar,panchayat,Kottayam,travancore,0.0133877081,town,0,0.312814557,0.312814557,1789,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1005,5668,Palai,municipality,Kottayam,travancore,0.0744499499,town,0,0.737741865,0.737741865,23067,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1006,5668,Erattupettah,panchayat,Kottayam,travancore,0.0264660391,town,0,0.262258135,0.262258135,8200,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1007,5668,Meenachil 1,panchayat,Kottayam,travancore,0.0414801209,rural,0.0461359788,0,0,12852,,yes,count 76 (real); size drawn
+LB1008,5668,Meenachil 10,panchayat,Kottayam,travancore,0.108310565,rural,0.12046768,0,0,33558,,yes,count 76 (real); size drawn
+LB1009,5668,Meenachil 2,panchayat,Kottayam,travancore,0.105085886,rural,0.116881053,0,0,32559,,yes,count 76 (real); size drawn
+LB1010,5668,Meenachil 3,panchayat,Kottayam,travancore,0.0920736115,rural,0.10240824,0,0,28527,,yes,count 76 (real); size drawn
+LB1011,5668,Meenachil 4,panchayat,Kottayam,travancore,0.0992163351,rural,0.110352686,0,0,30740,,yes,count 76 (real); size drawn
+LB1012,5668,Meenachil 5,panchayat,Kottayam,travancore,0.0812199274,rural,0.090336305,0,0,25164,,yes,count 76 (real); size drawn
+LB1013,5668,Meenachil 6,panchayat,Kottayam,travancore,0.123598465,rural,0.137471542,0,0,38295,,yes,count 76 (real); size drawn
+LB1014,5668,Meenachil 7,panchayat,Kottayam,travancore,0.0842023747,rural,0.0936535114,0,0,26088,,yes,count 76 (real); size drawn
+LB1015,5668,Meenachil 8,panchayat,Kottayam,travancore,0.0698770972,rural,0.0777203201,0,0,21650,,yes,count 76 (real); size drawn
+LB1016,5668,Meenachil 9,panchayat,Kottayam,travancore,0.0940196283,rural,0.104572684,0,0,29130,,yes,count 76 (real); size drawn
+LB1017,5669,Vaikom,municipality,Kottayam,travancore,0.107629518,town,0,0.706620901,0.706620901,23186,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1018,5669,Thalayolapparampu,panchayat,Kottayam,travancore,0.044686268,town,0,0.293379099,0.293379099,9626,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1019,5669,Vaikom 1,panchayat,Kottayam,travancore,0.13402811,rural,0.158110896,0,0,28872,,yes,count 76 (real); size drawn
+LB1020,5669,Vaikom 2,panchayat,Kottayam,travancore,0.103746844,rural,0.122388553,0,0,22349,,yes,count 76 (real); size drawn
+LB1021,5669,Vaikom 3,panchayat,Kottayam,travancore,0.155266571,rural,0.183165581,0,0,33448,,yes,count 76 (real); size drawn
+LB1022,5669,Vaikom 4,panchayat,Kottayam,travancore,0.125432427,rural,0.147970701,0,0,27021,,yes,count 76 (real); size drawn
+LB1023,5669,Vaikom 5,panchayat,Kottayam,travancore,0.100764755,rural,0.118870628,0,0,21707,,yes,count 76 (real); size drawn
+LB1024,5669,Vaikom 6,panchayat,Kottayam,travancore,0.0894109043,rural,0.105476666,0,0,19261,,yes,count 76 (real); size drawn
+LB1025,5669,Vaikom 7,panchayat,Kottayam,travancore,0.139034602,rural,0.164016977,0,0,29951,,yes,count 76 (real); size drawn
+LB1026,5670,Kottayam,municipality,Kottayam,travancore,0.142529076,city,0,0,1,60153,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1027,5670,Ettumanur,panchayat,Kottayam,travancore,0.0346578644,town,0,1,0,14627,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1028,5670,Kottayam 1,panchayat,Kottayam,travancore,0.0231697084,rural,0.0281591403,0,0,9779,,yes,count 76 (real); size drawn
+LB1029,5670,Kottayam 10,panchayat,Kottayam,travancore,0.0515155213,rural,0.0626090224,0,0,21742,,yes,count 76 (real); size drawn
+LB1030,5670,Kottayam 11,panchayat,Kottayam,travancore,0.0685036995,rural,0.083255484,0,0,28911,,yes,count 76 (real); size drawn
+LB1031,5670,Kottayam 12,panchayat,Kottayam,travancore,0.0815476215,rural,0.0991083218,0,0,34416,,yes,count 76 (real); size drawn
+LB1032,5670,Kottayam 13,panchayat,Kottayam,travancore,0.0601912739,rural,0.0731530366,0,0,25403,,yes,count 76 (real); size drawn
+LB1033,5670,Kottayam 2,panchayat,Kottayam,travancore,0.0490271355,rural,0.0595847805,0,0,20691,,yes,count 76 (real); size drawn
+LB1034,5670,Kottayam 3,panchayat,Kottayam,travancore,0.0546921806,rural,0.0664697527,0,0,23082,,yes,count 76 (real); size drawn
+LB1035,5670,Kottayam 4,panchayat,Kottayam,travancore,0.068643839,rural,0.0834258015,0,0,28970,,yes,count 76 (real); size drawn
+LB1036,5670,Kottayam 5,panchayat,Kottayam,travancore,0.0672905066,rural,0.0817810386,0,0,28399,,yes,count 76 (real); size drawn
+LB1037,5670,Kottayam 6,panchayat,Kottayam,travancore,0.05362137,rural,0.0651683506,0,0,22630,,yes,count 76 (real); size drawn
+LB1038,5670,Kottayam 7,panchayat,Kottayam,travancore,0.0880993486,rural,0.107070917,0,0,37181,,yes,count 76 (real); size drawn
+LB1039,5670,Kottayam 8,panchayat,Kottayam,travancore,0.0594349127,rural,0.0722337984,0,0,25084,,yes,count 76 (real); size drawn
+LB1040,5670,Kottayam 9,panchayat,Kottayam,travancore,0.0970759422,rural,0.117980556,0,0,40970,,yes,count 76 (real); size drawn
+LB1041,5671,Changanachery,municipality,Kottayam,travancore,0.211657089,town,0,1,1,47502,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1042,5671,Changanassery 1,panchayat,Kottayam,travancore,0.148769729,rural,0.188711951,0,0,33389,,yes,count 76 (real); size drawn
+LB1043,5671,Changanassery 2,panchayat,Kottayam,travancore,0.076827601,rural,0.0974545466,0,0,17242,,yes,count 76 (real); size drawn
+LB1044,5671,Changanassery 3,panchayat,Kottayam,travancore,0.0806561628,rural,0.102311014,0,0,18102,,yes,count 76 (real); size drawn
+LB1045,5671,Changanassery 4,panchayat,Kottayam,travancore,0.14196973,rural,0.180086265,0,0,31862,,yes,count 76 (real); size drawn
+LB1046,5671,Changanassery 5,panchayat,Kottayam,travancore,0.135154175,rural,0.171440846,0,0,30333,,yes,count 76 (real); size drawn
+LB1047,5671,Changanassery 6,panchayat,Kottayam,travancore,0.116107112,rural,0.14727996,0,0,26058,,yes,count 76 (real); size drawn
+LB1048,5671,Changanassery 7,panchayat,Kottayam,travancore,0.0888584002,rural,0.112715417,0,0,19943,,yes,count 76 (real); size drawn
+LB1049,5672,Kanjirappalli,panchayat,Kottayam,travancore,0.0649926247,town,0,0.355436538,0.355436538,9670,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1050,5672,Kanjirappally 1,panchayat,Kottayam,travancore,0.170647581,rural,0.208833384,0,0,25390,,yes,count 76 (real); size drawn
+LB1051,5672,Kanjirappally 2,panchayat,Kottayam,travancore,0.138134037,rural,0.169044286,0,0,20552,,yes,count 76 (real); size drawn
+LB1052,5672,Kanjirappally 3,panchayat,Kottayam,travancore,0.152360971,rural,0.18645478,0,0,22669,,yes,count 76 (real); size drawn
+LB1053,5672,Kanjirappally 4,panchayat,Kottayam,travancore,0.197740778,rural,0.241989226,0,0,29421,,yes,count 76 (real); size drawn
+LB1054,5672,Kanjirappally 5,panchayat,Kottayam,travancore,0.158263669,rural,0.193678324,0,0,23547,,yes,count 76 (real); size drawn
+LB1055,5672,Mundakkayam,panchayat,Kottayam,travancore,0.0836463318,town,0,0.45745133,0.45745133,12445,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1056,5672,Ponkunnam,panchayat,Kottayam,travancore,0.0342140079,town,0,0.187112131,0.187112131,5091,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1057,5673,Sherthalla,municipality,Alleppey,travancore,0.0397136119,town,0,1,1,12372,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1058,5673,Cherthala 1,panchayat,Alleppey,travancore,0.0800378021,rural,0.0833478461,0,0,24934,,yes,count 93 (real); size drawn
+LB1059,5673,Cherthala 10,panchayat,Alleppey,travancore,0.0316105483,rural,0.0329178344,0,0,9848,,yes,count 93 (real); size drawn
+LB1060,5673,Cherthala 11,panchayat,Alleppey,travancore,0.0230128101,rural,0.0239645281,0,0,7169,,yes,count 93 (real); size drawn
+LB1061,5673,Cherthala 12,panchayat,Alleppey,travancore,0.0638648558,rural,0.0665060513,0,0,19896,,yes,count 93 (real); size drawn
+LB1062,5673,Cherthala 13,panchayat,Alleppey,travancore,0.0666576577,rural,0.0694143523,0,0,20766,,yes,count 93 (real); size drawn
+LB1063,5673,Cherthala 14,panchayat,Alleppey,travancore,0.0505705867,rural,0.0526619843,0,0,15754,,yes,count 93 (real); size drawn
+LB1064,5673,Cherthala 15,panchayat,Alleppey,travancore,0.0841050912,rural,0.087583342,0,0,26201,,yes,count 93 (real); size drawn
+LB1065,5673,Cherthala 16,panchayat,Alleppey,travancore,0.0667145155,rural,0.0694735616,0,0,20783,,yes,count 93 (real); size drawn
+LB1066,5673,Cherthala 17,panchayat,Alleppey,travancore,0.0811081831,rural,0.0844624937,0,0,25267,,yes,count 93 (real); size drawn
+LB1067,5673,Cherthala 18,panchayat,Alleppey,travancore,0.0430901439,rural,0.0448721803,0,0,13424,,yes,count 93 (real); size drawn
+LB1068,5673,Cherthala 2,panchayat,Alleppey,travancore,0.0708866264,rural,0.0738182143,0,0,22083,,yes,count 93 (real); size drawn
+LB1069,5673,Cherthala 3,panchayat,Alleppey,travancore,0.0442054907,rural,0.0460336533,0,0,13771,,yes,count 93 (real); size drawn
+LB1070,5673,Cherthala 4,panchayat,Alleppey,travancore,0.0408692355,rural,0.0425594239,0,0,12732,,yes,count 93 (real); size drawn
+LB1071,5673,Cherthala 5,panchayat,Alleppey,travancore,0.0427382661,rural,0.0445057501,0,0,13314,,yes,count 93 (real); size drawn
+LB1072,5673,Cherthala 6,panchayat,Alleppey,travancore,0.0367428001,rural,0.0382623356,0,0,11446,,yes,count 93 (real); size drawn
+LB1073,5673,Cherthala 7,panchayat,Alleppey,travancore,0.0461015311,rural,0.0480081064,0,0,14362,,yes,count 93 (real); size drawn
+LB1074,5673,Cherthala 8,panchayat,Alleppey,travancore,0.0405614269,rural,0.0422388857,0,0,12636,,yes,count 93 (real); size drawn
+LB1075,5673,Cherthala 9,panchayat,Alleppey,travancore,0.0474088171,rural,0.0493694566,0,0,14769,,yes,count 93 (real); size drawn
+LB1076,5674,Alleppey,municipality,Alleppey,travancore,0.510607144,city,0,0,1,137883,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1077,5674,Ambalappuzha 1,panchayat,Alleppey,travancore,0.049643479,rural,0.114342288,0,0,13406,,yes,count 93 (real); size drawn
+LB1078,5674,Ambalappuzha 2,panchayat,Alleppey,travancore,0.0504864364,rural,0.116283845,0,0,13633,,yes,count 93 (real); size drawn
+LB1079,5674,Ambalappuzha 3,panchayat,Alleppey,travancore,0.0612033017,rural,0.140967669,0,0,16527,,yes,count 93 (real); size drawn
+LB1080,5674,Ambalappuzha 4,panchayat,Alleppey,travancore,0.0487389873,rural,0.112259,0,0,13161,,yes,count 93 (real); size drawn
+LB1081,5674,Ambalappuzha 5,panchayat,Alleppey,travancore,0.0678941935,rural,0.156378593,0,0,18334,,yes,count 93 (real); size drawn
+LB1082,5674,Ambalappuzha 6,panchayat,Alleppey,travancore,0.0448498493,rural,0.103301269,0,0,12111,,yes,count 93 (real); size drawn
+LB1083,5674,Ambalappuzha 7,panchayat,Alleppey,travancore,0.0601565572,rural,0.138556735,0,0,16244,,yes,count 93 (real); size drawn
+LB1084,5674,Ambalappuzha 8,panchayat,Alleppey,travancore,0.0511927178,rural,0.117910601,0,0,13824,,yes,count 93 (real); size drawn
+LB1085,5674,Ampalapuzha,panchayat,Alleppey,travancore,0.0552273336,town,0,1,0,14913,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1086,5675,Kuttanad 1,panchayat,Alleppey,travancore,0.0977878787,rural,0.0992116021,0,0,16548,,yes,count 93 (real); size drawn
+LB1087,5675,Kuttanad 10,panchayat,Alleppey,travancore,0.127183467,rural,0.12903517,0,0,21522,,yes,count 93 (real); size drawn
+LB1088,5675,Kuttanad 11,panchayat,Alleppey,travancore,0.0944005005,rural,0.0957749061,0,0,15974,,yes,count 93 (real); size drawn
+LB1089,5675,Kuttanad 2,panchayat,Alleppey,travancore,0.102577875,rural,0.104071338,0,0,17358,,yes,count 93 (real); size drawn
+LB1090,5675,Kuttanad 3,panchayat,Alleppey,travancore,0.0564837577,rural,0.0573061219,0,0,9558,,yes,count 93 (real); size drawn
+LB1091,5675,Kuttanad 4,panchayat,Alleppey,travancore,0.10459383,rural,0.106116643,0,0,17699,,yes,count 93 (real); size drawn
+LB1092,5675,Kuttanad 5,panchayat,Alleppey,travancore,0.071131762,rural,0.0721673909,0,0,12037,,yes,count 93 (real); size drawn
+LB1093,5675,Kuttanad 6,panchayat,Alleppey,travancore,0.0974979664,rural,0.0989174689,0,0,16499,,yes,count 93 (real); size drawn
+LB1094,5675,Kuttanad 7,panchayat,Alleppey,travancore,0.123518109,rural,0.125316446,0,0,20902,,yes,count 93 (real); size drawn
+LB1095,5675,Kuttanad 8,panchayat,Alleppey,travancore,0.0558988695,rural,0.0567127181,0,0,9459,,yes,count 93 (real); size drawn
+LB1096,5675,Kuttanad 9,panchayat,Alleppey,travancore,0.0545756121,rural,0.055370195,0,0,9235,,yes,count 93 (real); size drawn
+LB1097,5675,Kuttanad town area,panchayat,Alleppey,travancore,0.0143503725,town,0,1,1,2428,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1098,5676,Kayamkulam,municipality,Alleppey,travancore,0.0702516207,town,0,0.526658673,0.526658673,19979,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1099,5676,Harippad,panchayat,Alleppey,travancore,0.0631395571,town,0,0.473341327,0.473341327,17957,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1100,5676,Karthikappally 1,panchayat,Alleppey,travancore,0.0740091257,rural,0.085400845,0,0,21048,,yes,count 93 (real); size drawn
+LB1101,5676,Karthikappally 10,panchayat,Alleppey,travancore,0.0513806843,rural,0.0592893622,0,0,14613,,yes,count 93 (real); size drawn
+LB1102,5676,Karthikappally 11,panchayat,Alleppey,travancore,0.0460560209,rural,0.0531451097,0,0,13098,,yes,count 93 (real); size drawn
+LB1103,5676,Karthikappally 12,panchayat,Alleppey,travancore,0.0686893508,rural,0.0792622334,0,0,19535,,yes,count 93 (real); size drawn
+LB1104,5676,Karthikappally 13,panchayat,Alleppey,travancore,0.0301837563,rural,0.0348297357,0,0,8584,,yes,count 93 (real); size drawn
+LB1105,5676,Karthikappally 14,panchayat,Alleppey,travancore,0.0487309538,rural,0.0562317767,0,0,13859,,yes,count 93 (real); size drawn
+LB1106,5676,Karthikappally 15,panchayat,Alleppey,travancore,0.0417740923,rural,0.0482040931,0,0,11880,,yes,count 93 (real); size drawn
+LB1107,5676,Karthikappally 2,panchayat,Alleppey,travancore,0.0881872291,rural,0.101761287,0,0,25080,,yes,count 93 (real); size drawn
+LB1108,5676,Karthikappally 3,panchayat,Alleppey,travancore,0.0851002324,rural,0.0981991299,0,0,24202,,yes,count 93 (real); size drawn
+LB1109,5676,Karthikappally 4,panchayat,Alleppey,travancore,0.0615837579,rural,0.0710629252,0,0,17514,,yes,count 93 (real); size drawn
+LB1110,5676,Karthikappally 5,panchayat,Alleppey,travancore,0.048271186,rural,0.05570124,0,0,13728,,yes,count 93 (real); size drawn
+LB1111,5676,Karthikappally 6,panchayat,Alleppey,travancore,0.0580864864,rural,0.0670273426,0,0,16520,,yes,count 93 (real); size drawn
+LB1112,5676,Karthikappally 7,panchayat,Alleppey,travancore,0.0695840111,rural,0.0802946027,0,0,19789,,yes,count 93 (real); size drawn
+LB1113,5676,Karthikappally 8,panchayat,Alleppey,travancore,0.0553333622,rural,0.0638504488,0,0,15737,,yes,count 93 (real); size drawn
+LB1114,5676,Karthikappally 9,panchayat,Alleppey,travancore,0.0396385731,rural,0.0457398679,0,0,11273,,yes,count 93 (real); size drawn
+LB1115,5677,Chengannur,panchayat,Alleppey,travancore,0.157008638,town,0,1,1,20916,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1116,5677,Chengannur 1,panchayat,Alleppey,travancore,0.118234289,rural,0.140255635,0,0,15751,,yes,count 93 (real); size drawn
+LB1117,5677,Chengannur 2,panchayat,Alleppey,travancore,0.116544785,rural,0.138251458,0,0,15526,,yes,count 93 (real); size drawn
+LB1118,5677,Chengannur 3,panchayat,Alleppey,travancore,0.0811956169,rural,0.0963184446,0,0,10817,,yes,count 93 (real); size drawn
+LB1119,5677,Chengannur 4,panchayat,Alleppey,travancore,0.12333215,rural,0.146302982,0,0,16430,,yes,count 93 (real); size drawn
+LB1120,5677,Chengannur 5,panchayat,Alleppey,travancore,0.153056714,rural,0.181563798,0,0,20390,,yes,count 93 (real); size drawn
+LB1121,5677,Chengannur 6,panchayat,Alleppey,travancore,0.104542896,rural,0.124014196,0,0,13927,,yes,count 93 (real); size drawn
+LB1122,5677,Chengannur 7,panchayat,Alleppey,travancore,0.146084912,rural,0.173293486,0,0,19461,,yes,count 93 (real); size drawn
+LB1123,5678,Mavelikkara,municipality,Alleppey,travancore,0.114587524,town,0,1,1,31122,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1124,5678,Mavelikkara 1,panchayat,Alleppey,travancore,0.0333823601,rural,0.0377026087,0,0,9067,,yes,count 93 (real); size drawn
+LB1125,5678,Mavelikkara 10,panchayat,Alleppey,travancore,0.0479981148,rural,0.0542098921,0,0,13036,,yes,count 93 (real); size drawn
+LB1126,5678,Mavelikkara 11,panchayat,Alleppey,travancore,0.0526146536,rural,0.05942389,0,0,14290,,yes,count 93 (real); size drawn
+LB1127,5678,Mavelikkara 12,panchayat,Alleppey,travancore,0.0619861693,rural,0.0700082402,0,0,16836,,yes,count 93 (real); size drawn
+LB1128,5678,Mavelikkara 13,panchayat,Alleppey,travancore,0.0620131966,rural,0.0700387654,0,0,16843,,yes,count 93 (real); size drawn
+LB1129,5678,Mavelikkara 14,panchayat,Alleppey,travancore,0.0808509576,rural,0.0913144549,0,0,21959,,yes,count 93 (real); size drawn
+LB1130,5678,Mavelikkara 15,panchayat,Alleppey,travancore,0.042322506,rural,0.0477997624,0,0,11495,,yes,count 93 (real); size drawn
+LB1131,5678,Mavelikkara 2,panchayat,Alleppey,travancore,0.065389356,rural,0.0738518575,0,0,17760,,yes,count 93 (real); size drawn
+LB1132,5678,Mavelikkara 3,panchayat,Alleppey,travancore,0.0606573797,rural,0.0685074825,0,0,16475,,yes,count 93 (real); size drawn
+LB1133,5678,Mavelikkara 4,panchayat,Alleppey,travancore,0.0614563346,rural,0.0694098358,0,0,16692,,yes,count 93 (real); size drawn
+LB1134,5678,Mavelikkara 5,panchayat,Alleppey,travancore,0.114748262,rural,0.129598651,0,0,31166,,yes,count 93 (real); size drawn
+LB1135,5678,Mavelikkara 6,panchayat,Alleppey,travancore,0.0443053632,rural,0.0500392353,0,0,12033,,yes,count 93 (real); size drawn
+LB1136,5678,Mavelikkara 7,panchayat,Alleppey,travancore,0.0481173086,rural,0.0543445117,0,0,13069,,yes,count 93 (real); size drawn
+LB1137,5678,Mavelikkara 8,panchayat,Alleppey,travancore,0.0720015341,rural,0.0813197646,0,0,19556,,yes,count 93 (real); size drawn
+LB1138,5678,Mavelikkara 9,panchayat,Alleppey,travancore,0.0375689791,rural,0.0424310478,0,0,10204,,yes,count 93 (real); size drawn
+LB1139,5679,Thiruvalla,municipality,Alleppey,travancore,0.193563759,town,0,1,1,29193,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1140,5679,Thiruvalla 1,panchayat,Alleppey,travancore,0.119384117,rural,0.148039127,0,0,18006,,yes,count 93 (real); size drawn
+LB1141,5679,Thiruvalla 2,panchayat,Alleppey,travancore,0.089315888,rural,0.110753812,0,0,13471,,yes,count 93 (real); size drawn
+LB1142,5679,Thiruvalla 3,panchayat,Alleppey,travancore,0.0928687418,rural,0.115159435,0,0,14006,,yes,count 93 (real); size drawn
+LB1143,5679,Thiruvalla 4,panchayat,Alleppey,travancore,0.0631200099,rural,0.0782703042,0,0,9520,,yes,count 93 (real); size drawn
+LB1144,5679,Thiruvalla 5,panchayat,Alleppey,travancore,0.144528589,rural,0.179218867,0,0,21798,,yes,count 93 (real); size drawn
+LB1145,5679,Thiruvalla 6,panchayat,Alleppey,travancore,0.134138553,rural,0.166334976,0,0,20231,,yes,count 93 (real); size drawn
+LB1146,5679,Thiruvalla 7,panchayat,Alleppey,travancore,0.0937168138,rural,0.116211064,0,0,14134,,yes,count 93 (real); size drawn
+LB1147,5679,Thiruvalla 8,panchayat,Alleppey,travancore,0.0693635282,rural,0.0860124144,0,0,10461,,yes,count 93 (real); size drawn
+LB1148,5680,Mallappally 1,panchayat,Alleppey,travancore,0.105367849,rural,0.106901928,0,0,9543,,yes,count 93 (real); size drawn
+LB1149,5680,Mallappally 2,panchayat,Alleppey,travancore,0.306756884,rural,0.311223041,0,0,27783,,yes,count 93 (real); size drawn
+LB1150,5680,Mallappally 3,panchayat,Alleppey,travancore,0.123828506,rural,0.125631359,0,0,11215,,yes,count 93 (real); size drawn
+LB1151,5680,Mallappally 4,panchayat,Alleppey,travancore,0.185087199,rural,0.187781934,0,0,16764,,yes,count 93 (real); size drawn
+LB1152,5680,Mallappally 5,panchayat,Alleppey,travancore,0.108488073,rural,0.110067581,0,0,9826,,yes,count 93 (real); size drawn
+LB1153,5680,Mallappally 6,panchayat,Alleppey,travancore,0.156121147,rural,0.158394157,0,0,14140,,yes,count 93 (real); size drawn
+LB1154,5680,Mallappally town area,panchayat,Alleppey,travancore,0.0143503414,town,0,1,1,1300,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1155,5681,Ranni 1,panchayat,Quilon,travancore,0.128257705,rural,0.130125044,0,0,17153,,yes,count 87 (real); size drawn
+LB1156,5681,Ranni 2,panchayat,Quilon,travancore,0.153735112,rural,0.155973383,0,0,20561,,yes,count 87 (real); size drawn
+LB1157,5681,Ranni 3,panchayat,Quilon,travancore,0.136807301,rural,0.138799116,0,0,18297,,yes,count 87 (real); size drawn
+LB1158,5681,Ranni 4,panchayat,Quilon,travancore,0.234078668,rural,0.237486683,0,0,31306,,yes,count 87 (real); size drawn
+LB1159,5681,Ranni 5,panchayat,Quilon,travancore,0.169776262,rural,0.172248081,0,0,22706,,yes,count 87 (real); size drawn
+LB1160,5681,Ranni 6,panchayat,Quilon,travancore,0.16299461,rural,0.165367693,0,0,21799,,yes,count 87 (real); size drawn
+LB1161,5681,Ranni town area,panchayat,Quilon,travancore,0.0143503406,town,0,1,1,1919,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1162,5682,Kozhencherry,panchayat,Quilon,travancore,0.0379061886,town,0,0.481369766,0.481369766,8660,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1163,5682,Kozhenchery 1,panchayat,Quilon,travancore,0.150882015,rural,0.163779043,0,0,34471,,yes,count 87 (real); size drawn
+LB1164,5682,Kozhenchery 2,panchayat,Quilon,travancore,0.0553412569,rural,0.060071693,0,0,12643,,yes,count 87 (real); size drawn
+LB1165,5682,Kozhenchery 3,panchayat,Quilon,travancore,0.114331877,rural,0.124104688,0,0,26120,,yes,count 87 (real); size drawn
+LB1166,5682,Kozhenchery 4,panchayat,Quilon,travancore,0.113041801,rural,0.122704339,0,0,25826,,yes,count 87 (real); size drawn
+LB1167,5682,Kozhenchery 5,panchayat,Quilon,travancore,0.11135103,rural,0.120869045,0,0,25439,,yes,count 87 (real); size drawn
+LB1168,5682,Kozhenchery 6,panchayat,Quilon,travancore,0.10331883,rural,0.112150272,0,0,23604,,yes,count 87 (real); size drawn
+LB1169,5682,Kozhenchery 7,panchayat,Quilon,travancore,0.0745200636,rural,0.0808898575,0,0,17025,,yes,count 87 (real); size drawn
+LB1170,5682,Kozhenchery 8,panchayat,Quilon,travancore,0.0917441712,rural,0.0995862399,0,0,20960,,yes,count 87 (real); size drawn
+LB1171,5682,Kozhenchery 9,panchayat,Quilon,travancore,0.106722447,rural,0.115844822,0,0,24382,,yes,count 87 (real); size drawn
+LB1172,5682,Pathanamthitta,panchayat,Quilon,travancore,0.0408403205,town,0,0.518630234,0.518630234,9330,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1173,5683,Adoor 1,panchayat,Quilon,travancore,0.103906984,rural,0.122402673,0,0,21241,,yes,count 87 (real); size drawn
+LB1174,5683,Adoor 2,panchayat,Quilon,travancore,0.134329267,rural,0.158240194,0,0,27460,,yes,count 87 (real); size drawn
+LB1175,5683,Adoor 3,panchayat,Quilon,travancore,0.163510254,rural,0.192615467,0,0,33425,,yes,count 87 (real); size drawn
+LB1176,5683,Adoor 4,panchayat,Quilon,travancore,0.12156168,rural,0.143199947,0,0,24850,,yes,count 87 (real); size drawn
+LB1177,5683,Adoor 5,panchayat,Quilon,travancore,0.0777237825,rural,0.0915587999,0,0,15888,,yes,count 87 (real); size drawn
+LB1178,5683,Adoor 6,panchayat,Quilon,travancore,0.166362908,rural,0.1959759,0,0,34008,,yes,count 87 (real); size drawn
+LB1179,5683,Adoor 7,panchayat,Quilon,travancore,0.0814998517,rural,0.0960070184,0,0,16660,,yes,count 87 (real); size drawn
+LB1180,5683,Adur,panchayat,Quilon,travancore,0.096967271,town,0,0.641719968,0.641719968,19822,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1181,5683,Pandalam,panchayat,Quilon,travancore,0.054138002,town,0,0.358280032,0.358280032,11067,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1182,5684,Karunagapally,panchayat,Quilon,travancore,0.0411731551,town,0,0.537180508,0.537180508,10919,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1183,5684,Karunagappally 1,panchayat,Quilon,travancore,0.0620570739,rural,0.0672083797,0,0,16457,,yes,count 87 (real); size drawn
+LB1184,5684,Karunagappally 10,panchayat,Quilon,travancore,0.0807738082,rural,0.0874787743,0,0,21420,,yes,count 87 (real); size drawn
+LB1185,5684,Karunagappally 2,panchayat,Quilon,travancore,0.0636998088,rural,0.0689874766,0,0,16892,,yes,count 87 (real); size drawn
+LB1186,5684,Karunagappally 3,panchayat,Quilon,travancore,0.0731794655,rural,0.0792540316,0,0,19406,,yes,count 87 (real); size drawn
+LB1187,5684,Karunagappally 4,panchayat,Quilon,travancore,0.0854096069,rural,0.0924993868,0,0,22650,,yes,count 87 (real); size drawn
+LB1188,5684,Karunagappally 5,panchayat,Quilon,travancore,0.101207592,rural,0.109608749,0,0,26839,,yes,count 87 (real); size drawn
+LB1189,5684,Karunagappally 6,panchayat,Quilon,travancore,0.0968448532,rural,0.104883863,0,0,25682,,yes,count 87 (real); size drawn
+LB1190,5684,Karunagappally 7,panchayat,Quilon,travancore,0.160036579,rural,0.173321081,0,0,42440,,yes,count 87 (real); size drawn
+LB1191,5684,Karunagappally 8,panchayat,Quilon,travancore,0.128162286,rural,0.13880093,0,0,33987,,yes,count 87 (real); size drawn
+LB1192,5684,Karunagappally 9,panchayat,Quilon,travancore,0.0719821489,rural,0.0779573268,0,0,19089,,yes,count 87 (real); size drawn
+LB1193,5684,Oachira,panchayat,Quilon,travancore,0.0354736228,town,0,0.462819492,0.462819492,9407,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1194,5685,Kunnathur 1,panchayat,Quilon,travancore,0.222414129,rural,0.225652321,0,0,29935,,yes,count 87 (real); size drawn
+LB1195,5685,Kunnathur 2,panchayat,Quilon,travancore,0.191214962,rural,0.193998916,0,0,25736,,yes,count 87 (real); size drawn
+LB1196,5685,Kunnathur 3,panchayat,Quilon,travancore,0.146940185,rural,0.14907953,0,0,19777,,yes,count 87 (real); size drawn
+LB1197,5685,Kunnathur 4,panchayat,Quilon,travancore,0.117581244,rural,0.119293144,0,0,15826,,yes,count 87 (real); size drawn
+LB1198,5685,Kunnathur 5,panchayat,Quilon,travancore,0.188414248,rural,0.191157426,0,0,25359,,yes,count 87 (real); size drawn
+LB1199,5685,Kunnathur 6,panchayat,Quilon,travancore,0.119084871,rural,0.120818662,0,0,16028,,yes,count 87 (real); size drawn
+LB1200,5685,Kunnathur town area,panchayat,Quilon,travancore,0.0143503611,town,0,1,1,1931,,yes,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1201,5686,Pathanapuram,panchayat,Quilon,travancore,0.0546480531,town,0,0.367781661,0.367781661,13538,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1202,5686,Pathanapuram 1,panchayat,Quilon,travancore,0.0791106098,rural,0.0929169874,0,0,19599,,yes,count 87 (real); size drawn
+LB1203,5686,Pathanapuram 2,panchayat,Quilon,travancore,0.103608681,rural,0.12169046,0,0,25668,,yes,count 87 (real); size drawn
+LB1204,5686,Pathanapuram 3,panchayat,Quilon,travancore,0.0848843865,rural,0.0996984031,0,0,21029,,yes,count 87 (real); size drawn
+LB1205,5686,Pathanapuram 4,panchayat,Quilon,travancore,0.132133462,rural,0.155193383,0,0,32734,,yes,count 87 (real); size drawn
+LB1206,5686,Pathanapuram 5,panchayat,Quilon,travancore,0.0700611853,rural,0.082288258,0,0,17357,,yes,count 87 (real); size drawn
+LB1207,5686,Pathanapuram 6,panchayat,Quilon,travancore,0.08370954,rural,0.0983185225,0,0,20738,,yes,count 87 (real); size drawn
+LB1208,5686,Pathanapuram 7,panchayat,Quilon,travancore,0.08285011,rural,0.0973091048,0,0,20525,,yes,count 87 (real); size drawn
+LB1209,5686,Pathanapuram 8,panchayat,Quilon,travancore,0.0820331038,rural,0.0963495148,0,0,20323,,yes,count 87 (real); size drawn
+LB1210,5686,Pathanapuram 9,panchayat,Quilon,travancore,0.133020618,rural,0.156235366,0,0,32954,,yes,count 87 (real); size drawn
+LB1211,5686,Punalur,panchayat,Quilon,travancore,0.0939402506,town,0,0.632218339,0.632218339,23272,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1212,5687,Kottarakkara,panchayat,Quilon,travancore,0.0421738788,town,0,1,1,13975,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1213,5687,Kottarakkara 1,panchayat,Quilon,travancore,0.0625722274,rural,0.0653273345,0,0,20734,,yes,count 87 (real); size drawn
+LB1214,5687,Kottarakkara 10,panchayat,Quilon,travancore,0.0618497369,rural,0.0645730322,0,0,20495,,yes,count 87 (real); size drawn
+LB1215,5687,Kottarakkara 11,panchayat,Quilon,travancore,0.0815865691,rural,0.0851788934,0,0,27035,,yes,count 87 (real); size drawn
+LB1216,5687,Kottarakkara 12,panchayat,Quilon,travancore,0.0596432237,rural,0.0622693643,0,0,19763,,yes,count 87 (real); size drawn
+LB1217,5687,Kottarakkara 2,panchayat,Quilon,travancore,0.0736028195,rural,0.0768436127,0,0,24389,,yes,count 87 (real); size drawn
+LB1218,5687,Kottarakkara 3,panchayat,Quilon,travancore,0.0520761577,rural,0.0543691141,0,0,17256,,yes,count 87 (real); size drawn
+LB1219,5687,Kottarakkara 4,panchayat,Quilon,travancore,0.0835447866,rural,0.0872233329,0,0,27683,,yes,count 87 (real); size drawn
+LB1220,5687,Kottarakkara 5,panchayat,Quilon,travancore,0.138281923,rural,0.144370591,0,0,45821,,yes,count 87 (real); size drawn
+LB1221,5687,Kottarakkara 6,panchayat,Quilon,travancore,0.105096595,rural,0.109724085,0,0,34825,,yes,count 87 (real); size drawn
+LB1222,5687,Kottarakkara 7,panchayat,Quilon,travancore,0.0708345316,rural,0.0739534348,0,0,23472,,yes,count 87 (real); size drawn
+LB1223,5687,Kottarakkara 8,panchayat,Quilon,travancore,0.0853529048,rural,0.0891110641,0,0,28283,,yes,count 87 (real); size drawn
+LB1224,5687,Kottarakkara 9,panchayat,Quilon,travancore,0.0833846463,rural,0.0870561415,0,0,27630,,yes,count 87 (real); size drawn
+LB1225,5688,Quilon,municipality,Quilon,travancore,0.143831691,city,0,1,1,75596,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1226,5688,Kollam 1,panchayat,Quilon,travancore,0.0265868552,rural,0.0310533045,0,0,13974,,yes,count 87 (real); size drawn
+LB1227,5688,Kollam 10,panchayat,Quilon,travancore,0.0719973225,rural,0.0840924871,0,0,37841,,yes,count 87 (real); size drawn
+LB1228,5688,Kollam 11,panchayat,Quilon,travancore,0.038494729,rural,0.0449616373,0,0,20232,,yes,count 87 (real); size drawn
+LB1229,5688,Kollam 12,panchayat,Quilon,travancore,0.0169645178,rural,0.019814466,0,0,8916,,yes,count 87 (real); size drawn
+LB1230,5688,Kollam 13,panchayat,Quilon,travancore,0.101038152,rural,0.118012021,0,0,53105,,yes,count 87 (real); size drawn
+LB1231,5688,Kollam 14,panchayat,Quilon,travancore,0.0589721361,rural,0.0688791391,0,0,30995,,yes,count 87 (real); size drawn
+LB1232,5688,Kollam 15,panchayat,Quilon,travancore,0.0390247161,rural,0.0455806594,0,0,20511,,yes,count 87 (real); size drawn
+LB1233,5688,Kollam 16,panchayat,Quilon,travancore,0.0455879315,rural,0.0532464598,0,0,23961,,yes,count 87 (real); size drawn
+LB1234,5688,Kollam 17,panchayat,Quilon,travancore,0.0670404996,rural,0.0783029445,0,0,35236,,yes,count 87 (real); size drawn
+LB1235,5688,Kollam 2,panchayat,Quilon,travancore,0.0335656347,rural,0.0392044816,0,0,17642,,yes,count 87 (real); size drawn
+LB1236,5688,Kollam 3,panchayat,Quilon,travancore,0.0623085905,rural,0.0727761001,0,0,32749,,yes,count 87 (real); size drawn
+LB1237,5688,Kollam 4,panchayat,Quilon,travancore,0.039929554,rural,0.0466375052,0,0,20987,,yes,count 87 (real); size drawn
+LB1238,5688,Kollam 5,panchayat,Quilon,travancore,0.040556416,rural,0.0473696766,0,0,21316,,yes,count 87 (real); size drawn
+LB1239,5688,Kollam 6,panchayat,Quilon,travancore,0.0741727407,rural,0.0866333639,0,0,38984,,yes,count 87 (real); size drawn
+LB1240,5688,Kollam 7,panchayat,Quilon,travancore,0.0626807455,rural,0.0732107751,0,0,32944,,yes,count 87 (real); size drawn
+LB1241,5688,Kollam 8,panchayat,Quilon,travancore,0.0425755498,rural,0.0497280141,0,0,22377,,yes,count 87 (real); size drawn
+LB1242,5688,Kollam 9,panchayat,Quilon,travancore,0.034672218,rural,0.0404969649,0,0,18223,,yes,count 87 (real); size drawn
+LB1243,5689,Attingal,municipality,Trivandrum,travancore,0.0630421531,town,0,0.426132213,0.426132213,23342,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1244,5689,Chirayinkeezhu 1,panchayat,Trivandrum,travancore,0.0800928124,rural,0.0939990684,0,0,29655,,yes,count 70 (real); size drawn
+LB1245,5689,Chirayinkeezhu 10,panchayat,Trivandrum,travancore,0.058874621,rural,0.069096831,0,0,21799,,yes,count 70 (real); size drawn
+LB1246,5689,Chirayinkeezhu 11,panchayat,Trivandrum,travancore,0.107349448,rural,0.125988186,0,0,39747,,yes,count 70 (real); size drawn
+LB1247,5689,Chirayinkeezhu 12,panchayat,Trivandrum,travancore,0.104294283,rural,0.122402562,0,0,38616,,yes,count 70 (real); size drawn
+LB1248,5689,Chirayinkeezhu 2,panchayat,Trivandrum,travancore,0.0554595976,rural,0.0650888681,0,0,20535,,yes,count 70 (real); size drawn
+LB1249,5689,Chirayinkeezhu 3,panchayat,Trivandrum,travancore,0.0904587065,rural,0.106164759,0,0,33493,,yes,count 70 (real); size drawn
+LB1250,5689,Chirayinkeezhu 4,panchayat,Trivandrum,travancore,0.0388121349,rural,0.0455509604,0,0,14371,,yes,count 70 (real); size drawn
+LB1251,5689,Chirayinkeezhu 5,panchayat,Trivandrum,travancore,0.0465959017,rural,0.0546861974,0,0,17253,,yes,count 70 (real); size drawn
+LB1252,5689,Chirayinkeezhu 6,panchayat,Trivandrum,travancore,0.105137718,rural,0.12339244,0,0,38929,,yes,count 70 (real); size drawn
+LB1253,5689,Chirayinkeezhu 7,panchayat,Trivandrum,travancore,0.0438045075,rural,0.0514101425,0,0,16219,,yes,count 70 (real); size drawn
+LB1254,5689,Chirayinkeezhu 8,panchayat,Trivandrum,travancore,0.0456659585,rural,0.0535947912,0,0,16908,,yes,count 70 (real); size drawn
+LB1255,5689,Chirayinkeezhu 9,panchayat,Trivandrum,travancore,0.075513951,rural,0.0886251941,0,0,27960,,yes,count 70 (real); size drawn
+LB1256,5689,Chirayinkil,panchayat,Trivandrum,travancore,0.0388931046,town,0,0.262897188,0.262897188,14401,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1257,5689,Kadakkavur,panchayat,Trivandrum,travancore,0.0268709241,town,0,0.181633492,0.181633492,9949,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1258,5689,Varkala,panchayat,Trivandrum,travancore,0.0191341782,town,0,0.129337107,0.129337107,7085,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1259,5690,Kilimanur,panchayat,Trivandrum,travancore,0.0226098617,town,0,0.358540487,0.358540487,7794,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1260,5690,Nedumangad,panchayat,Trivandrum,travancore,0.0120208257,town,0,0.190622693,0.190622693,4144,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1261,5690,Nedumangad 1,panchayat,Trivandrum,travancore,0.0782452653,rural,0.0835115748,0,0,26973,,yes,count 70 (real); size drawn
+LB1262,5690,Nedumangad 10,panchayat,Trivandrum,travancore,0.094574087,rural,0.10093941,0,0,32602,,yes,count 70 (real); size drawn
+LB1263,5690,Nedumangad 11,panchayat,Trivandrum,travancore,0.056344034,rural,0.0601362777,0,0,19423,,yes,count 70 (real); size drawn
+LB1264,5690,Nedumangad 12,panchayat,Trivandrum,travancore,0.0853799672,rural,0.0911264788,0,0,29433,,yes,count 70 (real); size drawn
+LB1265,5690,Nedumangad 13,panchayat,Trivandrum,travancore,0.0876500921,rural,0.0935493948,0,0,30215,,yes,count 70 (real); size drawn
+LB1266,5690,Nedumangad 2,panchayat,Trivandrum,travancore,0.0581623385,rural,0.0620769636,0,0,20050,,yes,count 70 (real); size drawn
+LB1267,5690,Nedumangad 3,panchayat,Trivandrum,travancore,0.0472156063,rural,0.0503934599,0,0,16276,,yes,count 70 (real); size drawn
+LB1268,5690,Nedumangad 4,panchayat,Trivandrum,travancore,0.0856854174,rural,0.0914524874,0,0,29538,,yes,count 70 (real); size drawn
+LB1269,5690,Nedumangad 5,panchayat,Trivandrum,travancore,0.0739850716,rural,0.0789646481,0,0,25505,,yes,count 70 (real); size drawn
+LB1270,5690,Nedumangad 6,panchayat,Trivandrum,travancore,0.0702839097,rural,0.0750143789,0,0,24229,,yes,count 70 (real); size drawn
+LB1271,5690,Nedumangad 7,panchayat,Trivandrum,travancore,0.0883134222,rural,0.0942573705,0,0,30444,,yes,count 70 (real); size drawn
+LB1272,5690,Nedumangad 8,panchayat,Trivandrum,travancore,0.0460420007,rural,0.0491408645,0,0,15872,,yes,count 70 (real); size drawn
+LB1273,5690,Nedumangad 9,panchayat,Trivandrum,travancore,0.0650579552,rural,0.0694366907,0,0,22427,,yes,count 70 (real); size drawn
+LB1274,5690,Vamanapuram,panchayat,Trivandrum,travancore,0.0284301453,town,0,0.45083682,0.45083682,9801,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1275,5691,Trivandrum,corporation,Trivandrum,travancore,0.328389031,city,0,0,1,187974,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1276,5691,Nemom,panchayat,Trivandrum,travancore,0.0080117838,town,0,0.184563899,0,4586,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1277,5691,Poonthura,panchayat,Trivandrum,travancore,0.0102816682,town,0,0.236854215,0,5885,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1278,5691,Thirumala,panchayat,Trivandrum,travancore,0.00797183384,town,0,0.183643589,0,4563,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1279,5691,Thiruvananthapuram 1,panchayat,Trivandrum,travancore,0.0372865939,rural,0.0593544937,0,0,21343,,yes,count 70 (real); size drawn
+LB1280,5691,Thiruvananthapuram 10,panchayat,Trivandrum,travancore,0.0391082347,rural,0.0622542643,0,0,22386,,yes,count 70 (real); size drawn
+LB1281,5691,Thiruvananthapuram 11,panchayat,Trivandrum,travancore,0.0370908504,rural,0.0590429003,0,0,21231,,yes,count 70 (real); size drawn
+LB1282,5691,Thiruvananthapuram 12,panchayat,Trivandrum,travancore,0.0449298464,rural,0.0715213702,0,0,25718,,yes,count 70 (real); size drawn
+LB1283,5691,Thiruvananthapuram 13,panchayat,Trivandrum,travancore,0.0273787531,rural,0.0435827427,0,0,15672,,yes,count 70 (real); size drawn
+LB1284,5691,Thiruvananthapuram 14,panchayat,Trivandrum,travancore,0.0310229233,rural,0.0493836983,0,0,17758,,yes,count 70 (real); size drawn
+LB1285,5691,Thiruvananthapuram 2,panchayat,Trivandrum,travancore,0.0458135741,rural,0.0729281281,0,0,26224,,yes,count 70 (real); size drawn
+LB1286,5691,Thiruvananthapuram 3,panchayat,Trivandrum,travancore,0.0366476182,rural,0.0583373432,0,0,20978,,yes,count 70 (real); size drawn
+LB1287,5691,Thiruvananthapuram 4,panchayat,Trivandrum,travancore,0.0997316123,rural,0.15875731,0,0,57088,,yes,count 70 (real); size drawn
+LB1288,5691,Thiruvananthapuram 5,panchayat,Trivandrum,travancore,0.0553418559,rural,0.0880956797,0,0,31678,,yes,count 70 (real); size drawn
+LB1289,5691,Thiruvananthapuram 6,panchayat,Trivandrum,travancore,0.0409273494,rural,0.0651500136,0,0,23427,,yes,count 70 (real); size drawn
+LB1290,5691,Thiruvananthapuram 7,panchayat,Trivandrum,travancore,0.0358575797,rural,0.057079724,0,0,20525,,yes,count 70 (real); size drawn
+LB1291,5691,Thiruvananthapuram 8,panchayat,Trivandrum,travancore,0.0367290684,rural,0.0584669993,0,0,21024,,yes,count 70 (real); size drawn
+LB1292,5691,Thiruvananthapuram 9,panchayat,Trivandrum,travancore,0.0603358413,rural,0.0960453325,0,0,34537,,yes,count 70 (real); size drawn
+LB1293,5691,Vizhinjam,panchayat,Trivandrum,travancore,0.0171439825,town,0,0.394938297,0,9813,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1294,5692,Neyyattinkara,municipality,Trivandrum,travancore,0.0424379833,town,0,0.45191379,0.45191379,19400,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1295,5692,Balaramapuram,panchayat,Trivandrum,travancore,0.0161967144,town,0,0.172475646,0.172475646,7404,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1296,5692,Kattakkada,panchayat,Trivandrum,travancore,0.00674042468,town,0,0.071777465,0.071777465,3081,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1297,5692,Neyyattinkara 1,panchayat,Trivandrum,travancore,0.0329138607,rural,0.036325046,0,0,15046,,yes,count 70 (real); size drawn
+LB1298,5692,Neyyattinkara 10,panchayat,Trivandrum,travancore,0.0667950266,rural,0.0737176486,0,0,30534,,yes,count 70 (real); size drawn
+LB1299,5692,Neyyattinkara 11,panchayat,Trivandrum,travancore,0.0563684468,rural,0.0622104604,0,0,25768,,yes,count 70 (real); size drawn
+LB1300,5692,Neyyattinkara 12,panchayat,Trivandrum,travancore,0.0636096483,rural,0.0702021383,0,0,29078,,yes,count 70 (real); size drawn
+LB1301,5692,Neyyattinkara 13,panchayat,Trivandrum,travancore,0.0623846924,rural,0.0688502283,0,0,28518,,yes,count 70 (real); size drawn
+LB1302,5692,Neyyattinkara 14,panchayat,Trivandrum,travancore,0.036593025,rural,0.0403855182,0,0,16728,,yes,count 70 (real); size drawn
+LB1303,5692,Neyyattinkara 15,panchayat,Trivandrum,travancore,0.0714830729,rural,0.078891563,0,0,32677,,yes,count 70 (real); size drawn
+LB1304,5692,Neyyattinkara 16,panchayat,Trivandrum,travancore,0.0747284126,rural,0.082473249,0,0,34161,,yes,count 70 (real); size drawn
+LB1305,5692,Neyyattinkara 2,panchayat,Trivandrum,travancore,0.0557835568,rural,0.0615649524,0,0,25500,,yes,count 70 (real); size drawn
+LB1306,5692,Neyyattinkara 3,panchayat,Trivandrum,travancore,0.0658048175,rural,0.0726248145,0,0,30081,,yes,count 70 (real); size drawn
+LB1307,5692,Neyyattinkara 4,panchayat,Trivandrum,travancore,0.0531935881,rural,0.0587065599,0,0,24316,,yes,count 70 (real); size drawn
+LB1308,5692,Neyyattinkara 5,panchayat,Trivandrum,travancore,0.0327551309,rural,0.0361498655,0,0,14973,,yes,count 70 (real); size drawn
+LB1309,5692,Neyyattinkara 6,panchayat,Trivandrum,travancore,0.0555630125,rural,0.061321551,0,0,25400,,yes,count 70 (real); size drawn
+LB1310,5692,Neyyattinkara 7,panchayat,Trivandrum,travancore,0.0750019898,rural,0.0827751797,0,0,34286,,yes,count 70 (real); size drawn
+LB1311,5692,Neyyattinkara 8,panchayat,Trivandrum,travancore,0.0317322809,rural,0.0350210076,0,0,14506,,yes,count 70 (real); size drawn
+LB1312,5692,Neyyattinkara 9,panchayat,Trivandrum,travancore,0.0713821835,rural,0.0787802174,0,0,32631,,yes,count 70 (real); size drawn
+LB1313,5692,Ooruttumbalam,panchayat,Trivandrum,travancore,0.00789363075,town,0,0.084057731,0.084057731,3608,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1314,5692,Parassala,panchayat,Trivandrum,travancore,0.00777442293,town,0,0.0827883103,0.0827883103,3554,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1315,5692,Poovar,panchayat,Trivandrum,travancore,0.0128640785,town,0,0.136987057,0.136987057,5881,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1316,5874,Shenkotta,municipality,Kanyakumari-Shenkottai,travancore,0.242962323,town,0,0.411813624,0.411813624,27212,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1317,5874,Achamputhur,panchayat,Kanyakumari-Shenkottai,travancore,0.0853984809,town,0,0.144747784,0.144747784,9565,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1318,5874,Ayikkudi,panchayat,Kanyakumari-Shenkottai,travancore,0.0469327173,town,0,0.0795495046,0.0795495046,5256,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1319,5874,Elathur,panchayat,Kanyakumari-Shenkottai,travancore,0.0398815952,town,0,0.0675980707,0.0675980707,4467,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1320,5874,Puliyara,panchayat,Kanyakumari-Shenkottai,travancore,0.0547548369,town,0,0.0928077554,0.0928077554,6133,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1321,5874,Samburvadakara,panchayat,Kanyakumari-Shenkottai,travancore,0.120051312,town,0,0.203483261,0.203483261,13446,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1322,5874,Shenkottai 1,panchayat,Kanyakumari-Shenkottai,travancore,0.129885444,rural,0.316779291,0,0,14547,,yes,count estimated (estimated); size drawn
+LB1323,5874,Shenkottai 2,panchayat,Kanyakumari-Shenkottai,travancore,0.0507148914,rural,0.123689205,0,0,5680,,yes,count estimated (estimated); size drawn
+LB1324,5874,Shenkottai 3,panchayat,Kanyakumari-Shenkottai,travancore,0.0985088637,rural,0.240254543,0,0,11033,,yes,count estimated (estimated); size drawn
+LB1325,5874,Shenkottai 4,panchayat,Kanyakumari-Shenkottai,travancore,0.130909536,rural,0.319276962,0,0,14662,,yes,count estimated (estimated); size drawn
+LB1326,5881,Kuzhithura,municipality,Kanyakumari-Shenkottai,travancore,0.0389361857,town,0,0.234734681,0.234734681,12364,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1327,5881,Arumana,panchayat,Kanyakumari-Shenkottai,travancore,0.0327730822,town,0,0.197579164,0.197579164,10407,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1328,5881,Karingal,panchayat,Kanyakumari-Shenkottai,travancore,0.0111394778,town,0,0.0671565979,0.0671565979,3537,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1329,5881,Kollamkode,panchayat,Kanyakumari-Shenkottai,travancore,0.0251507682,town,0,0.1516265,0.1516265,7987,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1330,5881,Thengappattanam,panchayat,Kanyakumari-Shenkottai,travancore,0.030145069,town,0,0.181735653,0.181735653,9573,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1331,5881,Thuthur,panchayat,Kanyakumari-Shenkottai,travancore,0.0277285875,town,0,0.167167405,0.167167405,8805,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1332,5881,Vilavancode 1,panchayat,Kanyakumari-Shenkottai,travancore,0.02148178,rural,0.0257536135,0,0,6822,,yes,count estimated (estimated); size drawn
+LB1333,5881,Vilavancode 10,panchayat,Kanyakumari-Shenkottai,travancore,0.0540000518,rural,0.0647384186,0,0,17148,,yes,count estimated (estimated); size drawn
+LB1334,5881,Vilavancode 11,panchayat,Kanyakumari-Shenkottai,travancore,0.0316663884,rural,0.0379635174,0,0,10056,,yes,count estimated (estimated); size drawn
+LB1335,5881,Vilavancode 12,panchayat,Kanyakumari-Shenkottai,travancore,0.0442114214,rural,0.0530032362,0,0,14039,,yes,count estimated (estimated); size drawn
+LB1336,5881,Vilavancode 13,panchayat,Kanyakumari-Shenkottai,travancore,0.0249292874,rural,0.0298866869,0,0,7916,,yes,count estimated (estimated); size drawn
+LB1337,5881,Vilavancode 14,panchayat,Kanyakumari-Shenkottai,travancore,0.0618643384,rural,0.0741665849,0,0,19645,,yes,count estimated (estimated); size drawn
+LB1338,5881,Vilavancode 15,panchayat,Kanyakumari-Shenkottai,travancore,0.0526005932,rural,0.0630606657,0,0,16703,,yes,count estimated (estimated); size drawn
+LB1339,5881,Vilavancode 16,panchayat,Kanyakumari-Shenkottai,travancore,0.028527041,rural,0.0341998843,0,0,9059,,yes,count estimated (estimated); size drawn
+LB1340,5881,Vilavancode 17,panchayat,Kanyakumari-Shenkottai,travancore,0.0825816367,rural,0.0990036932,0,0,26224,,yes,count estimated (estimated); size drawn
+LB1341,5881,Vilavancode 18,panchayat,Kanyakumari-Shenkottai,travancore,0.0288127313,rural,0.0345423865,0,0,9150,,yes,count estimated (estimated); size drawn
+LB1342,5881,Vilavancode 19,panchayat,Kanyakumari-Shenkottai,travancore,0.0445089477,rural,0.0533599282,0,0,14134,,yes,count estimated (estimated); size drawn
+LB1343,5881,Vilavancode 2,panchayat,Kanyakumari-Shenkottai,travancore,0.0742119746,rural,0.088969653,0,0,23566,,yes,count estimated (estimated); size drawn
+LB1344,5881,Vilavancode 3,panchayat,Kanyakumari-Shenkottai,travancore,0.0453122269,rural,0.0543229462,0,0,14389,,yes,count estimated (estimated); size drawn
+LB1345,5881,Vilavancode 4,panchayat,Kanyakumari-Shenkottai,travancore,0.0432255887,rural,0.0518213624,0,0,13726,,yes,count estimated (estimated); size drawn
+LB1346,5881,Vilavancode 5,panchayat,Kanyakumari-Shenkottai,travancore,0.0213920503,rural,0.0256460403,0,0,6793,,yes,count estimated (estimated); size drawn
+LB1347,5881,Vilavancode 6,panchayat,Kanyakumari-Shenkottai,travancore,0.0346788302,rural,0.0415750087,0,0,11012,,yes,count estimated (estimated); size drawn
+LB1348,5881,Vilavancode 7,panchayat,Kanyakumari-Shenkottai,travancore,0.0323091501,rural,0.0387340977,0,0,10260,,yes,count estimated (estimated); size drawn
+LB1349,5881,Vilavancode 8,panchayat,Kanyakumari-Shenkottai,travancore,0.033546367,rural,0.0402173456,0,0,10653,,yes,count estimated (estimated); size drawn
+LB1350,5881,Vilavancode 9,panchayat,Kanyakumari-Shenkottai,travancore,0.0742664244,rural,0.0890349306,0,0,23583,,yes,count estimated (estimated); size drawn
+LB1351,5882,Colachel,municipality,Kanyakumari-Shenkottai,travancore,0.0466338254,town,0,0.227039114,0.227039114,15877,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1352,5882,Padmanabhapuram,municipality,Kanyakumari-Shenkottai,travancore,0.0459174892,town,0,0.223551595,0.223551595,15633,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1353,5882,Iraniel,panchayat,Kanyakumari-Shenkottai,travancore,0.0312343121,town,0,0.152065812,0.152065812,10634,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1354,5882,Kadiapattanam,panchayat,Kanyakumari-Shenkottai,travancore,0.0326875491,town,0,0.159140969,0.159140969,11129,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1355,5882,Kalkulam 1,panchayat,Kanyakumari-Shenkottai,travancore,0.0449496987,rural,0.0565689612,0,0,15304,,yes,count estimated (estimated); size drawn
+LB1356,5882,Kalkulam 10,panchayat,Kanyakumari-Shenkottai,travancore,0.0419391094,rural,0.0527801503,0,0,14279,,yes,count estimated (estimated); size drawn
+LB1357,5882,Kalkulam 11,panchayat,Kanyakumari-Shenkottai,travancore,0.033293937,rural,0.0419002459,0,0,11335,,yes,count estimated (estimated); size drawn
+LB1358,5882,Kalkulam 12,panchayat,Kanyakumari-Shenkottai,travancore,0.0369909249,rural,0.0465528859,0,0,12594,,yes,count estimated (estimated); size drawn
+LB1359,5882,Kalkulam 13,panchayat,Kanyakumari-Shenkottai,travancore,0.0791606782,rural,0.0996233004,0,0,26952,,yes,count estimated (estimated); size drawn
+LB1360,5882,Kalkulam 14,panchayat,Kanyakumari-Shenkottai,travancore,0.0280309423,rural,0.0352767946,0,0,9544,,yes,count estimated (estimated); size drawn
+LB1361,5882,Kalkulam 15,panchayat,Kanyakumari-Shenkottai,travancore,0.0442493844,rural,0.0556876193,0,0,15065,,yes,count estimated (estimated); size drawn
+LB1362,5882,Kalkulam 16,panchayat,Kanyakumari-Shenkottai,travancore,0.038548285,rural,0.0485128155,0,0,13124,,yes,count estimated (estimated); size drawn
+LB1363,5882,Kalkulam 17,panchayat,Kanyakumari-Shenkottai,travancore,0.0281637318,rural,0.0354439095,0,0,9589,,yes,count estimated (estimated); size drawn
+LB1364,5882,Kalkulam 18,panchayat,Kanyakumari-Shenkottai,travancore,0.0562468527,rural,0.0707863706,0,0,19150,,yes,count estimated (estimated); size drawn
+LB1365,5882,Kalkulam 19,panchayat,Kanyakumari-Shenkottai,travancore,0.0262791746,rural,0.033072204,0,0,8947,,yes,count estimated (estimated); size drawn
+LB1366,5882,Kalkulam 2,panchayat,Kanyakumari-Shenkottai,travancore,0.0481484168,rural,0.0605945313,0,0,16393,,yes,count estimated (estimated); size drawn
+LB1367,5882,Kalkulam 20,panchayat,Kanyakumari-Shenkottai,travancore,0.0309635712,rural,0.0389674928,0,0,10542,,yes,count estimated (estimated); size drawn
+LB1368,5882,Kalkulam 3,panchayat,Kanyakumari-Shenkottai,travancore,0.0389358629,rural,0.0490005802,0,0,13256,,yes,count estimated (estimated); size drawn
+LB1369,5882,Kalkulam 4,panchayat,Kanyakumari-Shenkottai,travancore,0.0283403298,rural,0.0356661571,0,0,9649,,yes,count estimated (estimated); size drawn
+LB1370,5882,Kalkulam 5,panchayat,Kanyakumari-Shenkottai,travancore,0.0391502421,rural,0.0492703753,0,0,13329,,yes,count estimated (estimated); size drawn
+LB1371,5882,Kalkulam 6,panchayat,Kanyakumari-Shenkottai,travancore,0.0367419009,rural,0.0462394905,0,0,12509,,yes,count estimated (estimated); size drawn
+LB1372,5882,Kalkulam 7,panchayat,Kanyakumari-Shenkottai,travancore,0.0346661891,rural,0.043627218,0,0,11803,,yes,count estimated (estimated); size drawn
+LB1373,5882,Kalkulam 8,panchayat,Kanyakumari-Shenkottai,travancore,0.0508643348,rural,0.0640124998,0,0,17318,,yes,count estimated (estimated); size drawn
+LB1374,5882,Kalkulam 9,panchayat,Kanyakumari-Shenkottai,travancore,0.0289364711,rural,0.0364163978,0,0,9852,,yes,count estimated (estimated); size drawn
+LB1375,5882,Kulasekharam,panchayat,Kanyakumari-Shenkottai,travancore,0.016773919,town,0,0.0816646643,0.0816646643,5711,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1376,5882,Thiruvithamkode,panchayat,Kanyakumari-Shenkottai,travancore,0.02553447,town,0,0.124315846,0.124315846,8694,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1377,5882,Tiruvattar,panchayat,Kanyakumari-Shenkottai,travancore,0.00661839753,town,0,0.0322219997,0.0322219997,2253,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1378,5883,Aramboly,panchayat,Kanyakumari-Shenkottai,travancore,0.132519298,town,0,0.721382697,0.721382697,8255,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1379,5883,Azhakiapandipuram,panchayat,Kanyakumari-Shenkottai,travancore,0.0511824993,town,0,0.278617303,0.278617303,3188,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1380,5883,Thovala 1,panchayat,Kanyakumari-Shenkottai,travancore,0.207992234,rural,0.254799329,0,0,12956,,yes,count estimated (estimated); size drawn
+LB1381,5883,Thovala 2,panchayat,Kanyakumari-Shenkottai,travancore,0.109974414,rural,0.134723332,0,0,6851,,yes,count estimated (estimated); size drawn
+LB1382,5883,Thovala 3,panchayat,Kanyakumari-Shenkottai,travancore,0.230994034,rural,0.282977511,0,0,14389,,yes,count estimated (estimated); size drawn
+LB1383,5883,Thovala 4,panchayat,Kanyakumari-Shenkottai,travancore,0.135226273,rural,0.165657933,0,0,8424,,yes,count estimated (estimated); size drawn
+LB1384,5883,Thovala 5,panchayat,Kanyakumari-Shenkottai,travancore,0.132111247,rural,0.161841894,0,0,8229,,yes,count estimated (estimated); size drawn
+LB1385,5884,Nagercoil,municipality,Kanyakumari-Shenkottai,travancore,0.289171237,town,0,0.798139647,0.798139647,79986,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1386,5884,Agastheeswaram 1,panchayat,Kanyakumari-Shenkottai,travancore,0.0310913753,rural,0.0487559912,0,0,8600,,yes,count estimated (estimated); size drawn
+LB1387,5884,Agastheeswaram 10,panchayat,Kanyakumari-Shenkottai,travancore,0.0848242913,rural,0.133017352,0,0,23463,,yes,count estimated (estimated); size drawn
+LB1388,5884,Agastheeswaram 11,panchayat,Kanyakumari-Shenkottai,travancore,0.0293312933,rural,0.0459959157,0,0,8113,,yes,count estimated (estimated); size drawn
+LB1389,5884,Agastheeswaram 12,panchayat,Kanyakumari-Shenkottai,travancore,0.0799241192,rural,0.125333139,0,0,22107,,yes,count estimated (estimated); size drawn
+LB1390,5884,Agastheeswaram 13,panchayat,Kanyakumari-Shenkottai,travancore,0.0721771746,rural,0.113184755,0,0,19965,,yes,count estimated (estimated); size drawn
+LB1391,5884,Agastheeswaram 2,panchayat,Kanyakumari-Shenkottai,travancore,0.0631103997,rural,0.0989666769,0,0,17457,,yes,count estimated (estimated); size drawn
+LB1392,5884,Agastheeswaram 3,panchayat,Kanyakumari-Shenkottai,travancore,0.0186139553,rural,0.0291895045,0,0,5149,,yes,count estimated (estimated); size drawn
+LB1393,5884,Agastheeswaram 4,panchayat,Kanyakumari-Shenkottai,travancore,0.0566525486,rural,0.088839787,0,0,15670,,yes,count estimated (estimated); size drawn
+LB1394,5884,Agastheeswaram 5,panchayat,Kanyakumari-Shenkottai,travancore,0.0256519321,rural,0.0402261194,0,0,7095,,yes,count estimated (estimated); size drawn
+LB1395,5884,Agastheeswaram 6,panchayat,Kanyakumari-Shenkottai,travancore,0.0332130271,rural,0.052083063,0,0,9187,,yes,count estimated (estimated); size drawn
+LB1396,5884,Agastheeswaram 7,panchayat,Kanyakumari-Shenkottai,travancore,0.0233456586,rural,0.0366095328,0,0,6458,,yes,count estimated (estimated); size drawn
+LB1397,5884,Agastheeswaram 8,panchayat,Kanyakumari-Shenkottai,travancore,0.0472822355,rural,0.0741457153,0,0,13079,,yes,count estimated (estimated); size drawn
+LB1398,5884,Agastheeswaram 9,panchayat,Kanyakumari-Shenkottai,travancore,0.07247542,rural,0.113652449,0,0,20047,,yes,count estimated (estimated); size drawn
+LB1399,5884,Bhoothappandy,panchayat,Kanyakumari-Shenkottai,travancore,0.023594278,town,0,0.0651224128,0.0651224128,6526,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1400,5884,Kannyakumari,panchayat,Kanyakumari-Shenkottai,travancore,0.0190315261,town,0,0.0525287912,0.0525287912,5264,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1401,5884,Suchindram,panchayat,Kanyakumari-Shenkottai,travancore,0.0165404314,town,0,0.0456531368,0.0456531368,4575,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
+LB1402,5884,Thazhakudi,panchayat,Kanyakumari-Shenkottai,travancore,0.0139690964,town,0,0.0385560119,0.0385560119,3864,,size,research/real/census-taluks-1951-1961.md Part B; towns_1951.csv
