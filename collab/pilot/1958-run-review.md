@@ -40,3 +40,6 @@ Archives: r1 (halted June), r2 (halted August), r3 (the first full run, with the
 1. G2: the Second Plan (August): the run must be redone with the user's decisions; this run is provisional.
 2. F3: the February defeats (ministry carries on, as recommended).
 3. F4: whether the price hump is acceptable.
+
+## Decision (user, 2026-11-15)
+F3: the two February 1958 bill defeats (Entertainment Tax (Amendment) 64-70, 7 Feb; Electricity Supply (Second Amendment) 76-76 on the casting vote, 21 Feb): **the ministry carries on** (answer "Carry on"). To be logged in state/decisions.md at the batch; no rerun needed for this.
