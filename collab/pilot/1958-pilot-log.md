@@ -27,3 +27,5 @@
 - Spawns: 1 fact-checker (research/real/1958.md), running in the background at this point. Its corrections are applied by hand afterwards (the agent has no write tools).
 - Advisor calls so far: 1 of 4. Next: call 2 before any engine-logic build (T-0130 certainly; T-0128 probably).
 - Phases 3-4 (builds, run, review) go to session B, fresh, on branch pilot/1958-<name> from main.
+
+- User instruction (2026-11-15): do the builds inside this one session, never in a separate worker agent. T-0128..T-0130 are built inline; no Sonnet, Antigravity or opencode workers. Only spawn: the fact-checker.
