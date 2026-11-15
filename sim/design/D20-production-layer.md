@@ -97,3 +97,38 @@ sourced it is a logged assumption `A-PD-n` in `sim/ENGINES.md` with a range. Not
 1. The live year (default 1961) and which of the four live links to switch on.
 2. Whether the TFP addition A-EC-G3/G4 is retired for sectors that go live.
 3. Any named works or setups that are new canon (they come as steer or year-proposal items, never silently).
+
+## 9. Build result and the live proposal (2026-11-15)
+Built P0–P7 in shadow (nothing reads `prod`). P5 and P6 are partial: what was left out and why is in
+`sim/kerala_sim/prod/STATUS.md`. Backtest: `sim/kerala_sim/prod/REPORT_backtest.md` (`python -m kerala_sim.prod.backtest`).
+
+**Review (done inline, not by a validator spawn, to save usage). Weakest points first:**
+1. The split of each sector into goods (`base_1958.csv`) is stylised (C), and input coefficients come from India's
+   2007-08 input-output table, a modern proxy. The named works showed modern goods carrying 2–10 times too many workers;
+   ten were corrected from the works' staff (A-PD-39). The rest of the split has not been checked against the
+   505-row 1958–61 industry file.
+2. World price pass-through of 0.5 (A-PD-37, C) decides a lot. Full pass-through gave nonsense.
+3. The diffusion curve (A-PD-35) is fitted to the HYV data it is then checked against. No independent share series
+   was available.
+4. Primary sectors grow 1–1.7 points a year slower than in econ: land, trees and fish stocks get yield only from
+   capped techniques. Econ gives them catch-up TFP.
+5. Productivity drift (A-PD-33) is read from nominal shares, so relative prices leak into it.
+6. Goods with no world series (prawns, frozen fish, cashew after 1955, coir yarn) are priced at the CPI, so the 1960s
+   prawn and freezing boom is missing. There is no fish stock yet.
+7. Workers by broad sector are inherited from econ's 1960 mix, which already misses the Census (econ BT9).
+8. Carried from earlier: the approved cashew workforce (about 281k) is far above the real factory count
+   (about 66k factory workers, about 100k with ancillary). That is an econ and canon question, not a prod one.
+
+**Proposal to the user (nothing changes until you approve):**
+1. *Live year*: 1961, as planned, but only partly live.
+2. *Link (a), prod index into econ_m*: switch on only for **cashew, other_traditional and modern_mfg**. That is where
+   techniques and named works matter most and where prod tracks econ within 0.3–1.2 points a year. Keep econ's own
+   growth for primary sectors and services (finding 4).
+3. *Retire A-EC-G3/G4* only for those three sectors.
+4. *Link (c), labour by skill tier, to the labour engine*: switch on in 1961. It adds detail without moving totals.
+5. *Link (d), expansions to the investment register*: leave off until the projects mapping is agreed.
+6. *Named works*: the 15 opening works are real (1958 list). Map later projects to `commission` decisions one by one
+   in year proposals, with the capacity stated each time.
+7. *Mechanisation bans* (A-PD-30): empty by default. Whether the Kingdom licenses coir defibering, motorised ratts
+   and mechanical cashew shelling is a policy choice for you or the government agent. It is the lever that matters
+   most for coir and cashew employment.

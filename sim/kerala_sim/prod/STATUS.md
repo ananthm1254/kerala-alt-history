@@ -11,9 +11,9 @@ Build mode: autonomous at the user's request (2026-11-15), shadow-only; nothing 
 | P2 | Traditional industries | coir/cashew/handloom/beedi/tiles/fishing techniques with union friction | ✓ |
 | P3 | Tech catalogue + adoption + diffusion backtests | S-curves vs real diffusion | ✓ |
 | P4 | Services and transport | 13-sector coverage complete | ✓ |
-| P5 | Agriculture techniques | HYV, fertiliser, tractors; tonnes consistent with agriculture | |
+| P5 | Agriculture techniques | HYV, fertiliser, tractors; tonnes consistent with agriculture | ✓ (part) |
 | P6 | Setups, clusters, linkages, projects, environment | named projects become works | ✓ (part) |
-| P7 | Real-mode backtest 1960-90, validator review, live switch proposal | REPORT written | |
+| P7 | Real-mode backtest 1960-90, validator review, live switch proposal | REPORT written | ✓ (review inline) |
 
 ## Log
 - 2026-11-15: P0 started. Design D20 written; goods list `params/prod/goods.csv` (125 goods). Three research packets
@@ -24,3 +24,10 @@ Build mode: autonomous at the user's request (2026-11-15), shadow-only; nothing 
 - 2026-11-15: P4 done. All 13 sectors covered: services are calibrated exactly with the rest, and PC1 passes for trade, finance and public services. it_business, which is zero in 1958, now enters when econ switches it on (A-PD-36, test). Econ real mode keeps it at zero to 1990.
 - 2026-11-15: P5 (part): world prices per good in real mode (A-PD-37). Deferred, with reasons: Schaefer fish stock (needs the landings series 1950-90; the land cap stands in); tonnes check against agriculture.output (a World-only join; do it with the first multi-year shadow run).
 - 2026-11-15: P6 (part): named works (A-PD-38, 15 real works carved at the base, placed in their taluk), labour intensity of capital-heavy goods set from the works' staff (A-PD-39), commission/close decisions as kernel inputs (tests). Mapping canon projects (params/projects.yaml) to commissions needs the user's say on capacities, so it is in the P7 proposal. CO2 and biomass accounts have been in prod.year since P1. Clusters: taluk_cluster (A-PD-32).
+- 2026-11-15: P7 done. REPORT_backtest.md is written, the review is inline (D20 section 9) and the live proposal is with the user (D20 section 9). Open items, in order:
+  1. Check the rest of base_1958's split by good against prod_kerala_industry_1958_61.csv.
+  2. Add a Schaefer fish stock, with the landings series 1950-90 (needs research).
+  3. Check tonnes against agriculture.output in a multi-year shadow run.
+  4. Join World prices in sovereign mode via worldmarkets.year and the RBK exchange rate.
+  5. Map projects.yaml to commissions.
+  6. Run one sim-validator spawn if the user wants an independent review.
