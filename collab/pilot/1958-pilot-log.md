@@ -78,3 +78,14 @@
 - Anomaly the advisor-less steps could have missed: wiki drafts' meta phrasing (caught by call 4, not by a checklist: add a grep to the phase-6 routine).
 - Not written: KIDC and Family Planning Board pages (1957 gaps), a Land Reforms Commission page.
 - Next: user answers the batch; session G = phase 7 (year-approve).
+
+## Session G: phase 7, approval (2026-11-15, Sonnet 5.5)
+- User answered "Approve as recommended" to decisions 1-3. Done per skill year-approve: decisions.md, twelve pages approved, year page, `world approve` (world_approved), no by-election seating needed (Vaikom held inside the World), indicators (12 rows), registries (Education minister, football records, Ceylon relief), storylines, State at 1 January 1959. Tests 1370 passed. Commit 1ef08ad2 on pilot/1958-builds (pushed, not merged to main).
+- Advisor calls: none (4 of 4 overall). Spawns: the one fact-checker only. Deviations: none.
+- Slips to note for the method: Python/Edit/sed rewrites flipped line endings three times (world-state.md, _year.md, offices.yaml); `git show` in this shell strips CRs, so restore from `git cat-file blob` in Python; a hand-rolled insert broke offices.yaml indentation (caught by a YAML load).
+
+## Comparison with 1957 (standing method), for the user
+- Spawns: 1 (fact-checker) against several workers in 1957. Advisor calls: 4. Rework: reruns r1-r5 (r3 a pin fault found in review, r5 for the Second Plan, which was a user decision, not a fault).
+- Anomalies: the pin fault was caught by run-review; the wiki meta phrasing was caught only by advisor call 4 (the checklist lacked a grep).
+- Not measured here: usage and time per phase (run explain-usage if wanted). Page quality: month pages passed page_lint with 0 findings.
+- Things that went wrong: line-ending flips, the YAML insert, the first wiki drafts. The user decides whether the pilot replaces, merges into or is dropped from skill `simulate`.
