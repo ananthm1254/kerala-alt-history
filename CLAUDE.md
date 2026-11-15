@@ -79,6 +79,9 @@ The user hits session limits on multi-agent runs, so spawns are capped and tiere
 ## The year cycle (1952 onward)
 - Skill `simulate` (`.claude/skills/simulate/`) runs a year end to end. Its constituent skills hold the judgement steps:
   `year-research`, `year-proposal`, `run-review`, `month-pages`, `year-annual`, `year-approve`.
+- Skill `simulate-with-advisor` is a separate, cheaper way to run the same cycle (user, 2026-11-15). One Sonnet session does
+  all the work and consults the Opus advisor four times a year. In the 1958 trial it cost about a quarter of 1957.
+  Use it when asked; `/simulate` stays the standing method.
 - `python tools/year_status.py YYYY` shows where a year stands.
 
 ## Conventions in use (change them if you find better ones)

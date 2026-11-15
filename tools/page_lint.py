@@ -6,7 +6,7 @@
 
 Reports only; it never edits a page. Checks (counts first, then the first N lines of each kind):
   meta     meta phrases (not in _year.md) outside the "Draws and decisions" section ("the run", "the user", "seed", "the engine",
-           "steering", "the digest", "the government agent"); wikilinks and (S: ...) citations are blanked first
+           "steering", "the digest", "the government agent", "research file", "open point"); wikilinks and (S: ...) citations are blanked first
   hidden   covert, CIA, KGB, Soviet funds and similar (month pages only; (R) lines are skipped, they may be real history)
   dead     a person the latest approved World's roster marks "died YYYY" named in a month page of a later year
            (not in "Births and deaths", not on a line about the death)
@@ -34,7 +34,8 @@ RUNS = Path(os.environ["KSIM_RUNS"]) if os.environ.get("KSIM_RUNS") else ROOT / 
 META = [(re.compile(p, re.I), n) for p, n in [
     (r"\bthe run\b|\bthe run's\b", "the run"), (r"\bthe user\b", "the user"), (r"\bseeds?\b", "seed"),
     (r"\bthe engine\b", "the engine"), (r"\bsteering\b", "steering"), (r"\bthe digest\b", "the digest"),
-    (r"\bthe government agent\b", "the government agent")]]
+    (r"\bthe government agent\b", "the government agent"),
+    (r"\bresearch file\b", "research file"), (r"\bopen point\b", "open point")]]   # leaked into the 1958 bodies
 HIDDEN = re.compile(r"\bcovert\b|\bCIA\b|\bKGB\b|Soviet funds|\bhidden item", re.I)
 DEATH_WORDS = re.compile(r"\b(dies|died|death|funeral|mourn|obituary|late|successor|by-election|vacan|memory)", re.I)
 TIMELINE_STATUS = {"skeleton", "draft", "proposed", "approved"}
@@ -158,7 +159,7 @@ def lint_file(f: Path, kind: str, ctx: dict) -> list[tuple[str, int, str]]:
             continue
         in_draws = sec.lower().startswith("draws and decisions")
         plain = blank(line)
-        if not in_draws and sub != "year":                # _year.md is written to the user: meta there is the point
+        if not in_draws and sub != "year" and not line.startswith("[^"):   # _year.md is written to the user; footnotes cite sources
             for pat, name in META:
                 if pat.search(plain):
                     out.append(("meta", ln, f"{name}: {line.strip()[:110]}"))
