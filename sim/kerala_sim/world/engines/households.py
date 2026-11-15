@@ -474,6 +474,7 @@ class Households(BaseEngine):
             self.base_cap[str(tick.month)] = cur.tolist()
             deprivation = np.zeros_like(cur)
         self.pub = {"class_share": class_share[:4].tolist(), "deprivation": deprivation[:4].tolist()}
+        self.cells_view = (P, Y)                               # D19 (A-LB-5): this month's persons and income by cell, read by the local-body figures; not saved
         world.put("households.class_share", class_share[:4].tolist(), self.key)
         world.put("households.deprivation", deprivation[:4].tolist(), self.key)
         world.put("households.econ_view", view.tolist(), self.key)

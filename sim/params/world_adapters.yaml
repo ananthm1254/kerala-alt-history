@@ -20,6 +20,11 @@ politics:
       cut_on: 1951
       reserved: {travancore: 7, malabar: 4, cochin: 2, canara: 1}
       source: "the 1951 census"
+  # D19 local bodies (T-0127; user 2026-11-15: Kingdom-wide Panchayats Act 1958-59, first local elections 1960, five-year cycle a year before each
+  # general election). Everything below acts only from `from`; a run before it is unchanged. A-LB-* in ENGINES.md.
+  local_bodies:
+    from: "1959-01"           # the January figures start here (A-LB-4); no draw, no file before it
+    household_size: 5.5       # A-LB-5 (estimated): persons per household, to turn a body's people into households
   # General elections (A-PO-E1): the World runs one only in a month the user has set. Until then a due election
   # halts the run at January of the due year with a proposal. system: fptp | mmp (as PoliticalWorld.run_election).
   elections:

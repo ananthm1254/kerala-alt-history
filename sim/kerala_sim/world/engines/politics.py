@@ -14,6 +14,7 @@ from ..events import make_event
 from ...politics.world import PoliticalWorld
 from .. import news
 from .agriculture import prev_label
+from .politics_lb import LocalBodiesMixin
 
 
 SYSTEM_OF_OPTION = {
@@ -76,7 +77,7 @@ def _load_trigger() -> dict:
 MONTHS = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
-class Politics(BaseEngine):
+class Politics(LocalBodiesMixin, BaseEngine):
     """Monthly politics engine adapter wrapping kerala_sim.politics.world.PoliticalWorld."""
 
     NEWS_PATH = None
@@ -542,6 +543,7 @@ class Politics(BaseEngine):
         self._c_inputs(world, tick, inp, u_in)                    # T-0089 items 3 and 4 (A-PO-C1, A-PO-C2), from 1955
         j1_events = self._j1_pre(world, tick, inp)
         self._rolls_pre(world, tick)                            # A-PO-R1..R4: January rolls from demography (before the class shares)
+        self._lb_pre(world, tick)                               # D19 (A-LB-*): the local bodies' January figures, from `local_bodies.from` (default 1959-01)
         self._hh_pre(world, tick, inp)
         self._j2_pre(world, tick, inp)
         try:                                                    # T-0079 J3: the plan's fulfilment index enters approval (absent until the Planning Board is in force)
@@ -778,6 +780,7 @@ class Politics(BaseEngine):
             indicators_extra["campaign_window_of"] = camp_label
         if tick.year >= self._c()["bridge_from"]:
             assumptions.extend(["A-PO-B1", "A-PO-C1", "A-PO-C2", "A-PO-C5"])
+        self._lb_finish(indicators, res_draws, hr_events, assumptions, res_proposals)       # D19: indicators, draws and events of the local-body layer (empty before it starts)
         if hr["draws"]:
             assumptions.extend(["A-HX1", "A-RG15", "A-LD5"])
         return Result(
@@ -1027,6 +1030,7 @@ class Politics(BaseEngine):
                                                                "delimited": sorted(getattr(self, "_delimited", set()))}), encoding="utf-8")
         if self._camp_prev is not None:                         # T-0111: only inside a campaign window, so earlier saves are unchanged
             (folder / "campaign_prev.json").write_text(json.dumps(self._camp_prev), encoding="utf-8")
+        self._lb_save(folder)                                    # D19: only once the local-body layer has run, so earlier saves are unchanged
         (folder / "mmp_trigger.json").write_text(
             json.dumps({"proposed": self._mmp_proposed, "risk": {str(k): v for k, v in self.mmp_risk.items()}}),
             encoding="utf-8",
@@ -1070,3 +1074,4 @@ class Politics(BaseEngine):
             data = json.loads(p_mmp.read_text(encoding="utf-8"))
             self._mmp_proposed = bool(data.get("proposed", False))
             self.mmp_risk = {int(k): float(v) for k, v in data.get("risk", {}).items()}
+        self._lb_load(folder)

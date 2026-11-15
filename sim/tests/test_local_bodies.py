@@ -47,3 +47,75 @@ def test_class_split_matches_demography_at_1956():
     mg = b[b.name == "Mangalore"]
     est = float(mg.pop_1961_est.iloc[0])
     assert abs(est / 142231 - 1) < 0.25                                  # the estimate against the real 1961 count (reported, not tuned)
+
+
+@needs_world
+def test_figures_add_back_to_demography_and_households():
+    from kerala_sim.econ import regions
+    from kerala_sim.econ.state import SECTORS
+    from kerala_sim.world import crosswalk
+    b = lb.load_bodies()
+    geo = dm.Geo()
+    tids = [str(x) for x in geo.base.taluk_id]
+    N = np.load(N56)["N"]
+    slots = {int(k): v for k, v in crosswalk.taluk_slots(1949).items()}
+    rng = np.random.default_rng(3)
+    P = rng.uniform(1e3, 2e4, (5, 3, 5, 6))
+    Y = P * rng.uniform(5, 40, P.shape) / 1e5
+    tags = lb.econ_tags(b, regions.build(1961), SECTORS)
+    f = lb.figures(b, N, slots, tids, (P, Y), 5.5, 21, tags)
+    # the bodies add back to the taluk and to the division, exactly
+    X = N[geo.slot].sum(axis=(1, 2, 3, 4))
+    byt = pd.Series(f["pop"]).groupby(b.taluk_id.to_numpy()).sum()
+    assert np.allclose([byt[t] for t in tids], X, rtol=1e-9)
+    assert np.isclose(f["pop"].sum(), X.sum())
+    A = N[geo.slot][:, :, 21:].sum(axis=(1, 2, 3, 4))
+    assert np.isclose(f["adults_c"].sum(), A.sum())
+    assert np.allclose(f["bands"].sum(axis=1), f["pop"]) and (f["female"] < f["pop"]).all()
+    assert np.allclose(f["class_mix"].sum(axis=1), 1.0)
+    assert f["income_head"].min() > 0 and not np.isnan(f["income_head"]).any()
+    assert np.allclose(f["households"] * 5.5, f["pop"])
+    assert set(tags) <= set(SECTORS) and len(tags) == len(b)
+    t = dict(zip(b.name, tags))
+    assert t["Trivandrum"] in lb.URBAN_SECTORS
+    assert lb.figures(b, N, slots, tids, None, 5.5)["income_head"].shape == (len(b),)
+
+
+def test_engine_hook_is_dormant_before_the_start():
+    from kerala_sim.world.engines.politics import Politics
+    e = Politics()
+    assert e._lb_active("1958-12") is False                              # no pw, and before `from`
+    e._lb_reset_out()
+    assert e._lb_out["indicators"] == {}
+
+
+def test_seat_matrix_columns_add_to_one_and_follow_the_taluk():
+    from kerala_sim.politics import geography, rolls
+    seats = pd.read_csv(paths.SIM / "data" / "politics" / "geography" / "seats_1951_census.csv", dtype={"taluks": str}, keep_default_na=False)
+    for c in seats.columns:
+        if c not in ("name", "division", "taluks", "taluk_main", "other_language", "reserved"):
+            seats[c] = pd.to_numeric(seats[c])
+    F, tids, resid = rolls.pieces(seats, geography.at(1961), dm.real_taluk_shares(dm.Geo(), dm.load_cfg(), 1951, 3))
+    b = lb.load_bodies()
+    B = lb.seat_matrix(F, tids, b)
+    assert B.shape == (len(seats), len(b)) and np.allclose(B.sum(axis=0), 1.0)
+    i = int(np.argmax(b.taluk_id.to_numpy() == tids[5]))
+    assert np.allclose(B[:, i], F[:, 5])
+
+
+def test_delimit_from_bodies_uses_whole_bodies():
+    b = lb.load_bodies()
+    rng = np.random.default_rng(5)
+    pop = b.pop_1961_est.to_numpy(float) * rng.uniform(0.9, 1.1, len(b))
+    units = b.groupby(["division", "district"]).pop_1961_est.sum()
+    tot = float(units.sum())
+    k = {u: max(1, int(round(160 * v / tot))) for u, v in units.items()}
+    B, tab = lb.delimit_from_bodies(b, pop, k)
+    assert B.shape[0] == sum(k.values()) and np.allclose(B.sum(axis=0), 1.0) and set(np.unique(B)) == {0.0, 1.0}
+    assert (B.sum(axis=1) >= 1).all()
+    q = pop.sum() / B.shape[0]
+    assert np.abs(tab.dev).mean() < 0.12                               # whole bodies: near-equal seats, not exact
+    # a body is in one seat; a seat holds whole bodies of one (division, district)
+    for s in range(B.shape[0]):
+        m = B[s] > 0
+        assert b[m].groupby(["division", "district"]).ngroups == 1
