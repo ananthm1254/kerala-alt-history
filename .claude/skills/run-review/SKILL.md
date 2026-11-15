@@ -59,6 +59,9 @@ items (the dead in later events, December-to-January jumps, flat columns, the ki
   3. add a test;
   4. run the full suite;
   5. archive the run (`runs/_archive_world-YYYY-steer-sYYYY-rN`), rerun, and add a `LOG.md` row.
+     Archiving is a **move** (the runner refuses to overwrite a run). `world diff A B` writes `diff_A.md` into B, so
+     drop that file before comparing folders. Then regenerate the digests (`tools/month_digest.py RUN_ID`, the run id
+     only, not a path).
 
   Never edit an output, and never loosen a test to pass. Refit to a real target instead.
 - **Canon question**: a fork the user should decide, such as the shape of an institution or a reservation policy. Put
