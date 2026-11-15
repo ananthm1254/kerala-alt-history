@@ -14,6 +14,7 @@ import numpy as np
 from ... import params, paths, shocks as shk
 from ... import periodkit as pk
 from ...engines import climate, demography
+from . import demography as demography_v2
 from .. import amendments
 from ..contract import BaseEngine, Result, Tick
 
@@ -67,7 +68,7 @@ class PopulationDemography(BaseEngine):
 
     key = "population"
     cadence = frozenset({"M"})
-    reads = ("~development.health",)
+    reads = ("~development.health", "~demography.vitals")
     writes = ("population.total", "population.groups", "population.vitals")
 
     def __init__(self) -> None:
@@ -201,16 +202,30 @@ class PopulationDemography(BaseEngine):
             self._project(y)
 
         total = self.jan[y] + (self.jan[y + 1] - self.jan[y]) * (m - 1) / 12.0
+        delegated = y >= demography_v2.population_from_demography()
+        if delegated:                                          # A-DM2-12: total and rates from the demography engine (last month's)
+            try:
+                dv = world.get("~demography.vitals", self.key) or {}
+            except KeyError:
+                dv = {}
+            if dv.get("pop"):
+                total = float(dv["pop"])
+                n = max(int(dv.get("months") or 0), 1)
+                cbr = float(dv["births_ytd"]) * 12.0 / n / total * 1000.0
+                cdr = float(dv["deaths_ytd"]) * 12.0 / n / total * 1000.0
+                if int(dv.get("year", y)) == y or not self.vitals.get(y, {}).get("source"):
+                    self.vitals[y] = {"cbr": cbr, "cdr": cdr, "births": float(dv["births_ytd"]), "deaths": float(dv["deaths_ytd"]),
+                                      "months": n, "source": "demography", "shocks": self.vitals.get(y, {}).get("shocks", [])}
         world.put("population.total", total, self.key)
         world.put("population.groups", self.groups_by_year[y], self.key)
         world.put("population.vitals", self.vitals[y], self.key)
 
-        ind = {"population_m": round(total / 1e6, 3)}
+        ind = {} if delegated else {"population_m": round(total / 1e6, 3)}
         if m == 1:
             ind["cbr"] = round(self.vitals[y]["cbr"], 2)
             ind["cdr"] = round(self.vitals[y]["cdr"], 2)
 
-        return Result(indicators=ind, assumptions=["A-M50a"])
+        return Result(indicators=ind, assumptions=["A-M50a"] + (["A-DM2-12"] if delegated else []))
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)

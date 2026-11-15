@@ -276,8 +276,115 @@ Police (Amendment) Bill on 7 August (65–67), on thin attendance. It already lo
 **Answer by letter, or "accept as recommended".** On your answer: the decisions go to `state/decisions.md` and the steering file, any
 rerun is done, then phase 5 (the month pages).
 
+## The 1957 month batch (draft, for the user)
+Drafted 2026-11-15 by Claude. Pages [[January 1957]] to [[December 1957]] (`timeline/1957/01`–`12`, status draft). Run
+`world-1957-01_1957-12-steer-s1957` (seed 1957, from the approved end-1956 World, steer approved), **r8**: r1–r7 are archived as
+`_archive_world-1957-steer-s1957-r1` to `-r7`. No rerun changed an event's outcome or a draw after you accepted the stops (M1–M4).
+The run check gives 0 errors and 1 warning. The writers' brief is `collab/scratch/1957-months/BRIEF.md`.
+
+**Wiki pages (not yet written; proposed after you approve the pages):**
+- **new:** [[Kerala Agricultural Workers Act 1957]], [[Kerala Foreign Contributions (Regulation) Act 1957]],
+  [[Kerala Party Funds (Disclosure) Act 1957]], [[Industrial Policy Statement 1957]], [[Kerala Industrial Development Corporation]],
+  [[Kerala Family Planning Board]], [[Kayamkulam thermal station]], [[P. T. Madhavi]];
+- **a 1957 section added to:** the [[Communist Party of Kerala]] (the second exposure), the [[Kerala Socialist Party]], the
+  [[Kerala State Congress]], [[A. J. John]], the [[Kandathil group]] (the Aluva tyre works) and the [[High Range Colonisation Scheme]].
+
+**What changed after the proposal:**
+- **The stops (accepted as recommended, 14 November):** the April fall is not applied (M1). The second exposure of the Soviet funding stands: a newspaper in May, the Home Minister's statement in June (M2). The ministry carries on after the August defeats (M3). The negotiations stand as drawn (M4).
+- **Your decisions of 15 November, each a rerun with no event changed:**
+  - **The electoral rolls follow the population from January 1957** (A-PO-R1–R4; r3 archived).
+  - **The taluk re-base starts in January 1958** (A-DM2-11). Run from 1957, it reopened approved stops (r5 archived).
+  - **The KSP's support is local** (A-PO-W6; r7). The January page tells it as Congress voters drifting back: KSC 28.3% to 35.3%,
+    CPK 26.0% to 29.4%, KSP about 4%.
+  - **One population, the demography engine's** (A-DM2-12; r8). The headline population was the legacy engine's (21.21 M in
+    December, birth rate 43.4); it is now demography's (20.97 M, birth rate 38.7). Approval moves up 0.1–0.3 points from May.
+- **Built but not yet acting:** the 1951-census map for the February 1961 election (A-PO-R5) and the local-body layer (D19, from 1959).
+
+**Small details inside approved items (Claude):**
+- **The Speaker:** the run names P. T. Madhavi on 1 January. The pages have the House elect her when it meets on **11 February**
+  (it does not sit in January), and they leave open who chaired it after V. Itty Kurian joined the ministry in March 1956.
+- **A. J. John** (real, KSC, Vaikom) died on **1 October 1957**. The run did not include it, so the pages add it from the real record
+  (P-2) and count the Government at **81 of 159 sitting members** from October (Decision 2).
+- **The Foreign Investment Bill** is introduced on 12 November and sent to a select committee. It is **not passed in 1957**; the stops
+  text above ("in October the Foreign Investment Act") was written from an earlier run.
+- **The Industrial Policy Statement** is announced with the budget in July and adopted with the KIDC in August.
+- **Act 4** is titled the Kerala Panchayats (Amendment) Act 1957 to match the [[Kerala Panchayats Act 1953]]; the run's catalogue label
+  said "Village Panchayats".
+- **The tyre-partner and cotton-clause outcomes** are told in September and October, with the works and the mill, though the run drew
+  them in July and August.
+- **Family planning:** the Board is set up in August, with 20 clinics and about 5,000 acceptors in the year. The run carries those two
+  figures flat from January.
+
+**Method fixes during the year (Claude, committed with the reruns):**
+- the rolls, the taluk re-base and the 1961 map (A-PO-R1–R5, A-DM2-11);
+- the local KSP (A-PO-W6);
+- one population (A-DM2-12);
+- the local-body layer (A-LBD-1–17, inactive until 1959).
+
+### The year in brief
+- **Politics.**
+  - **January:** V. C. John Abraham (KSC) wins the **Changanassery by-election** (45.8%), and the Government holds **82 of 160**.
+  - **Congress voters drift back** from the KSP: KSC 35.3%, CPK 29.4%, KSP about 4%, strong only around its six seats.
+  - **February:** P. T. Madhavi becomes Speaker. The **Agricultural Workers Act** (75–24) and the **Party Funds (Disclosure) Act**
+    pass.
+  - **May–June:** documents show that the **Soviet funding of the CPK went on after 1956** (about Rs 10.8 lakh a year). The Home
+    Minister makes a statement. The CPK falls to 28.3%.
+  - **June:** a no-confidence motion is lost **72–74**, and the **Foreign Contributions (Regulation) Act** passes 77–75.
+  - **August:** two bills are lost on thin attendance (65–66 and 65–67), and the ministry carries on.
+  - **October:** [[A. J. John]] dies; the Government holds 81.
+  - **November:** the **Foreign Investment Bill** goes to a select committee.
+  - The year has **33 Acts** and 5 Ordinances, none of which lapse. Approval drifts from 32.1% to **30.8%**.
+- **Industry and the economy.**
+  - **Industry:** the year of the industrial turn. It brings the [[Industrial Policy Statement 1957]] and the
+    [[Kerala Industrial Development Corporation]] (August), and work starts on the **Kayamkulam thermal station** (July), the
+    **Aluva tyre works** (September, with no foreign partner), the **export mill**, the **Kottayam rubber-goods estate** and
+    **Vizhinjam** (fishing harbour and port study, October). No foreign credit was won, so the Development Fund and the Development
+    Loan pay. India refuses the cotton clause.
+  - **Growth and income:** real growth **1.2%**; real income per head **−0.9%**; income per head **Rs 290** at current prices.
+  - **Rice:** the harvest is 1.11 Mt, 4.2% smaller.
+  - **The budget:** the ME 1133 budget runs a **deficit of Rs 519 lakh**.
+  - **Prices and money:** consumer prices rise **3.8%**. Reserve cover recovers from 4.5 months (March) to 7.3 months. Ten small
+    banks fail, and there are three runs (March, October, November), each met by the Reserve Bank.
+- **Society.**
+  - **Population:** 20.97 million on the new series (Decision 4). The birth rate is 38.7 and the death rate 16.3 per 1,000.
+  - **Literacy and poverty:** adult literacy is 63.6%. Poverty averages **50.1%** on the household measure.
+  - **Family planning:** the **[[Kerala Family Planning Board]]** opens (August), and the Catholic bishops preach against it.
+  - **The High Range:** allotments go on.
+  - **Land:** a land-campaign clash at **Walluvanad** on 26 December leaves 81 injured and 1 dead.
+- **Abroad.** Kerala enforces India's import rules on goods bound for India and sends a medical team and Rs 2 lakh to Ceylon after its
+  December floods. The world's year: the Treaty of Rome, Ghana, Malaya, Sputnik.
+- **Sport.** **Alappuzha Coir Mills SC** win the league (April), and **Malabar** win the inter-division title, 3–2 against Cochin (May).
+
+### Decisions for you
+1. **Approve the batch as drafted**, with the draws of the year:
+   - P. T. Madhavi as Speaker;
+   - the Changanassery result;
+   - the Walluvanad clash;
+   - the ten bank failures and three runs.
+   *Recommended: approve.*
+2. **A. J. John's death** (real, 1 October), which the run left out:
+   - (a) **accept the pages as written.** At approval he is recorded dead from 1 October; the **Vaikom by-election** goes into the
+     1958 run (early 1958, as Changanassery followed its August death); and the World learns real members' real death dates from the
+     registry before the 1958 run (a method task);
+   - (b) rerun October–December with the death.
+   *Recommended: (a).* No division in November–December was close, so his vote changes no reported result.
+3. **Numbers the engines still hold twice** (the national accounts table below): RBK reserves (ledger Rs 6,740 lakh against econ's
+   3,116), the current account (1.2% against 0.14% of GDP), the budget balance (net lending −2.3% against econ's −0.97% and the
+   budget's Rs 519 lakh), and econ's price level (+8.0% against consumer prices +3.8%, which lifts nominal GDP).
+   - (a) **one owner for each before the 1958 run** (D15 phase 0 finished), reserves, the current account and the price level first.
+     The 1957 pages stay as drafted and name their source;
+   - (b) leave it.
+   *Recommended: (a).*
+4. **The population series break:** 1956 was published on the legacy engine (20.60 M, death rate 14.3), and 1957 is on demography's
+   (20.97 M, death rate 16.3).
+   - (a) **state the break on this page as a new series**, as for poverty in 1956; the approved 1956 pages stay;
+   - (b) restate 1956 too.
+   *Recommended: (a).*
+5. **Small open details,** left open on the pages: the Changanassery runner-up, the newspaper of May, the festival dates and the Vaikom
+   by-election date. *Recommended:* leave them; the by-election date goes into the 1958 steering file.
+
 ## The year in brief
-<!-- At the close: one paragraph per domain that moved, with links to the months. -->
+See "The 1957 month batch" above (the year in brief, by domain).
 
 ## Months
 - [[January 1957]]: timeline/1957/01.md
@@ -294,15 +401,77 @@ rerun is done, then phase 5 (the month pages).
 - [[December 1957]]: timeline/1957/12.md
 
 ## Annual engines
-<!-- Year-kickoff runs (demography, macro, firms, fiscal, education): headline numbers with run ids. -->
+Source: `world-1957-01_1957-12-steer-s1957` against `world-1956-01_1956-12-steer-s1956`
+
+| Engine | 1956 | 1957 | Note |
+|---|---:|---:|---|
+| Population, December (M) | 20.60 | **20.97** | mean for the year 20.76 M |
+| Birth rate / death rate, per 1,000 | 43.4 / 14.3 | **38.7 / 16.3** | births 743,490, deaths 312,131 |
+| Adult literacy | 63.3% | **63.6%** | Canara 54.5%, Cochin 65.2%, Malabar 60.7%, Travancore 66.8% |
+| Urban share | 13.9% | **14.1%** | |
+| GDP, current prices (Rs crore) | 563.6 | **602.4** | econ price level 0.998 to 1.078 |
+| Real growth (total, chained) | 3.00% | **1.18%** | |
+| Real income per head | — | **-0.9%** | population growth 2.09% |
+| Income per head, current prices (Rs) | 277 | **290** | GDP over mean population |
+| Poverty headcount | 43.6% | **46.0%** | |
+| Workers (thousand) | 6,660 | **6,810** | |
+| Tax / GDP | 5.32% | **5.32%** | |
+| Overall budget balance / GDP | 0.15% | **-0.97%** | debt 5.8% of GDP |
+| Exports / imports, % of GDP | 18.8 / 20.0 | **18.8 / 20.3** | current account 0.14% |
+| Plantations, % of GDP | 20.4 | **20.3** | |
+| Rice harvest (t) | 1,156,061 | **1,107,889** | virippu 484,040, mundakan 471,041, puncha 152,808 |
+| Rubber / tea / coffee output (t, December) | 1,773 / 2,211 / 358 | **1,774 / 2,209 / 362** | |
+| Teachers / hospital beds / road miles | 27,574 / 7,038 / 8,162 | **27,706 / 7,075 / 8,383** | pipeline: teachers 1,285, beds 651, dispensaries 9, roads 1,497 |
+| Development projects open / jobs | 19 / 2,777 | **22 / 3,043** | |
+
+Sport (state at December): inter-division final Malabar 3–2 Cochin at Thrissur; league 1957–58 led by Mangalore Sporting.
+
+National accounts (Rs lakh; 1957: accounts.year; 1956: accounts.year)
+
+| Account | 1956 | 1957 | Note |
+|---|---:|---:|---|
+| Exports | 10,671 | **11,475** | 19.0% of GDP |
+| Imports | 11,134 | **11,851** | 19.7% of GDP |
+| Trade balance | -462 | **-376** |  |
+| Remittances | 1,065 | **1,169** |  |
+| Current account | 558 | **747** | econ: 0.14% of GDP; accounts: 1.2% of GDP |
+| Capital account | -5 | **263** |  |
+| Change in reserves | 702 | **1,010** | from the second month the accounts cover |
+| Government revenue | 6,851 | **8,228** | 13.7% of GDP |
+| Government spending | 6,994 | **9,640** | 16.0% of GDP |
+| Government net lending | -143 | **-1,411** | econ overall balance -0.97% of GDP; accounts: -2.3% of GDP |
+| Household balance (receipts less payments posted) | 1,996 | **507** | consumption is not posted (D15 phase 1) |
+| RBK reserves, December | 5,730 | **6,740** | econ: 3,116 |
+| Public debt, domestic | 2,883 | **3,664** |  |
+| Public debt, external | 150 | **142** | total 6.3% of GDP; econ: 5.8% of GDP |
+| Bank deposits / loans | 8,077 | **9,125** | loans 2,065 |
+| Poverty, cells (12-month mean, %) | 49.8 | **50.1** | December 44.7; series break from 1955 (the year page uses the mean); econ: 46.0 |
+| Gini, cells (December) | 0.353 | **0.351** | econ: 0.304 |
+| Unemployment, labour engine (year mean, %) | 4.4 | **4.6** | econ: 8.2 |
+
+**New population series from 1957** (A-DM2-12): population, births and deaths are the demography engine's. The 1956 column is the legacy engine's (on demography's own series December 1956 was about 20.50 M), so the change from 1956 mixes two series. Where the two tables differ, the year's sentences use: the budget for the deficit (Rs 519 lakh), the ledger for reserves and debt, the household cells for poverty and the Gini, and the labour engine for unemployment (Decision 3).
+
 
 ## Progress against neighbours
 | Indicator | Kerala (sim) | India | Ceylon / Sri Lanka | Source |
 |---|---|---|---|---|
-| Income per head | | | | |
-| Adult literacy | | | | |
-| Death rate / life expectancy | | | | |
-| Infant mortality | | | | |
+| Income per head, 1957 (current Rs) | 290 (1957; GDP over mean population) | 273.3 (1957–58, NNP at factor cost per head) | about Rs 560 (1957, money income per head, slightly below 1956) | S; Economic Survey 1999–2000, App. Table 1.1 (old series, base 1980–81); Central Bank of Ceylon, Annual Report 1957, Part II, p. 7 |
+| Kerala / India, income per head (current prices) | 1950 **1.23**, 1951 **1.23**, 1952 **1.18**, 1953 **1.06**, 1954 **1.17**, 1955 **1.18**, 1956 **1.01**, 1957 **1.06** | 238.8, 247.5, 238.8, 255.8, 233.8, 233.1, 273.6, 273.3 (1950–51 to 1957–58) | — | S; same table; Kerala calendar years against India's April–March years |
+| Real income per head, 1957 | −0.9% | −3.7% (1957–58; constant prices 1,270.7 to 1,223.7) | fell (import prices outran money income; no figure) | S; same tables |
+| Literacy | 63.6% (adults) | about 24% (all ages, interpolated between the 1951 and 1961 censuses, *unchecked*) | 65.4% (1953 census, *unchecked*) | S; definitions differ |
+| Death rate, per 1,000 | 16.3 (new series) | 22.8 for the decade 1951–60 (*unchecked*) | about 10.1–10.5 (*unchecked*) | S; Economic Survey 1996–97, Table 10.2; Registrar-General of Ceylon (research/real/1957.md) |
+| Infant mortality | not modelled yet | 146 for the decade 1951–60 (*unchecked*) | about 67–71 (*unchecked*) | as above |
+
+*Why the ratio rises from 1.01 to 1.06:* prices and India's harvest.
+- **India:** income per head at current prices is flat (Rs 273.6 to 273.3), and at constant prices it falls **3.7%** in a year of
+  agricultural shortfall. Its wholesale prices rose only about 3% (unchecked).
+- **Kerala:** income per head at current prices rises **4.7%** (Rs 277 to 290). About 0.7 points of that is the new population
+  series: on the legacy series it would be Rs 288. Most of the rest is econ's price level, up **8.0%** (0.998 to 1.078) against
+  consumer prices up 3.8%. That gap is the T-0116 question again, and it lifts nominal GDP (Decision 3). Real income per head falls
+  **0.9%**: real growth is 1.2% against population growth of about 2.1%.
+- **Real income per head:** Kerala gains about 2.8 points on India this year, through India's poor harvest rather than Kerala's
+  growth. Kerala's growth trend is still below its population growth (A-EC-G2), an open model question.
+- **Ceylon:** money income per head is about flat, at roughly twice Kerala's and India's in rupees.
 
 ## Schedule
 **Every month:** The world this month: world, India, neighbours, with Kerala's reactions; Government approval and polls; Money: the peg, reserves, interest rates, banks; Prices: CPI, rice and tapioca; Monthly rainfall against normal; floods and landslides; Births and deaths of notable people.

@@ -504,7 +504,7 @@
    }
   },
   "population": {
-   "total": 21204639.35870306,
+   "total": 20932348.350763492,
    "groups": {
     "jan": {
      "travancore": {
@@ -552,10 +552,12 @@
     }
    },
    "vitals": {
-    "cbr": 43.38971720717532,
-    "cdr": 13.948608804415795,
-    "births": 895885.4334388006,
-    "deaths": 288002.6939319577,
+    "cbr": 38.74766910015882,
+    "cdr": 16.266980408084688,
+    "births": 743489.7317692525,
+    "deaths": 312130.5921406508,
+    "months": 11,
+    "source": "demography",
     "shocks": [
      {
       "id": "influenza-1918",
@@ -2001,22 +2003,22 @@
    "strike_mult": 0.7200000000000001
   },
   "politics": {
-   "approval": 30.5,
+   "approval": 30.8,
    "intention": {
-    "kerala_state_congress": 0.3626860509555614,
-    "communist_party": 0.29088824625952137,
-    "loyalist": 0.08134794621604706,
-    "muslim_league": 0.10632969265629774,
-    "independents": 0.06968939678255648,
-    "ttnc": 0.043277895856172206,
-    "kannada_janata_vedike": 0.005743424217364656,
-    "kerala_socialist_party": 0.040037347056478954
+    "kerala_state_congress": 0.36349157086312917,
+    "communist_party": 0.2904638987899165,
+    "loyalist": 0.08125864657064379,
+    "muslim_league": 0.10627055763015775,
+    "independents": 0.06956310569434848,
+    "ttnc": 0.04325115853291393,
+    "kannada_janata_vedike": 0.005733017390068908,
+    "kerala_socialist_party": 0.03996804452882126
    },
    "unrest": 0.0325,
    "proposals_seen": 11,
    "covert_labour": {
     "density_mult": 0.997539152099194,
-    "militancy_mult": 1.0073724139568379
+    "militancy_mult": 1.0073722774681686
    }
   },
   "legislature": {
@@ -3438,13 +3440,13 @@
     },
     "pending_exec": 0,
     "salience": {
-     "land": 0.403048,
-     "wages": 0.04352,
+     "land": 0.40305,
+     "wages": 0.043521,
      "prices": 0.152983,
      "caste": 0.30116,
      "religion": 0.082247,
-     "language": 0.108598,
-     "industry": 0.251676,
+     "language": 0.108602,
+     "industry": 0.251678,
      "crown": 0.02694,
      "finance": 0.074633,
      "governance": 0.482459
@@ -3452,7 +3454,7 @@
     "salience_inputs": {
      "land": {
       "grievance": 0.08235,
-      "movement": 0.00769,
+      "movement": 0.0077,
       "orgs": 0.0,
       "extra": 0.0,
       "answered": 0.0,
@@ -4228,7 +4230,15 @@
     }
    },
    "clashes": [],
-   "N": "__array__"
+   "N": "__array__",
+   "vitals": {
+    "year": 1957,
+    "month": 12,
+    "pop": 20972079.019400727,
+    "births_ytd": 811826.8884599165,
+    "deaths_ytd": 340737.0801940827,
+    "months": 12
+   }
   },
   "migration": {
    "month": {
@@ -5247,11 +5257,11 @@
      "population": {
       "values": {
        "demography": 20972079.019401,
-       "population": 21204639.358703
+       "population": 20932348.350763
       },
       "diffs": {
        "demography~population": {
-        "rel": 0.01096742723930747,
+        "rel": 0.0018944554138138096,
         "fail": true
        }
       }
@@ -5311,7 +5321,7 @@
        "demography",
        "population"
       ],
-      "rel": 0.01096742723930747,
+      "rel": 0.0018944554138138096,
       "known": true
      }
     ],
@@ -9562,7 +9572,7 @@
    "gini": 0.30311493278502866,
    "wage_mean": 481.79006974945736
   },
-  "politics.approval": 30.3,
+  "politics.approval": 30.5,
   "politics.unrest": 0.0329,
   "agriculture.food": {
    "need_t": 142671.59283409454,
@@ -10064,7 +10074,7 @@
   "demography.N": "__array__",
   "politics.covert_labour": {
    "density_mult": 0.9975715422158192,
-   "militancy_mult": 1.0075363999405542
+   "militancy_mult": 1.007536296177819
   },
   "community.pressure": {
    "org:nss": 0.087913,
@@ -10945,10 +10955,12 @@
    "coffee": 22.262583201145603
   },
   "population.vitals": {
-   "cbr": 43.38971720717532,
-   "cdr": 13.948608804415795,
-   "births": 895885.4334388006,
-   "deaths": 288002.6939319577,
+   "cbr": 38.78536198921886,
+   "cdr": 16.28680741089476,
+   "births": 675275.848520245,
+   "deaths": 283562.84768297133,
+   "months": 10,
+   "source": "demography",
    "shocks": [
     {
      "id": "influenza-1918",
@@ -11455,6 +11467,14 @@
     "people.emigrants_flow",
     "state"
    ]
+  },
+  "demography.vitals": {
+   "year": 1957,
+   "month": 11,
+   "pop": 20932348.350763492,
+   "births_ytd": 743489.7317692525,
+   "deaths_ytd": 312130.5921406508,
+   "months": 11
   },
   "investment.month": {
    "total_lakh": 424.07155564330355,

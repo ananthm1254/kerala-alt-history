@@ -64,6 +64,15 @@ def canon_anchors() -> dict:
 
 
 # ------------------------------------------------------------------------------------------------------- places
+
+def population_from_demography() -> int:
+    """A-DM2-12 (user 2026-11-15, "take the data from demography engine"): from this year the World's population total, the headline
+    `population_m` and the birth and death rates come from this engine; the legacy population engine passes them on. 9999 = never."""
+    import yaml as _y
+    p = paths.SIM / "params" / "world_adapters.yaml"
+    cfg = (_y.safe_load(p.read_text(encoding="utf-8")) or {}) if p.is_file() else {}
+    return int((cfg.get("population") or {}).get("from_demography", 9999))
+
 class Geo:
     """The 76 taluks of the base map in slot order (crosswalk.taluk_slots(1949)) with the columns the build needs."""
 
@@ -542,7 +551,7 @@ class Demography(BaseEngine):
     handles = ("flood", "landslide", "cyclone")           # T-0055 X03: the dead of a disaster come out of the taluks (native months only)
     reads = ("population.groups", "population.vitals", "society.rows", "~flows.year", "health.mort_mult",
              "~agriculture.mort_mult")         # T-0053 item 7 (A06): the food-stress channel, from 1952-01 (lagged: no read cycle)
-    writes = ("demography.N", "demography.edu", "demography.act", "demography.offsets", "demography.clashes")
+    writes = ("demography.N", "demography.edu", "demography.act", "demography.offsets", "demography.clashes", "demography.vitals")
 
     def __init__(self) -> None:
         self.core: DemographyCore | None = None
@@ -780,11 +789,15 @@ class Demography(BaseEngine):
             yl["shares_next"] = self._community_shares()
             yl["pop_end"] = pop
         world.put("demography.N", self.core.N.copy(), self.key)
+        world.put("demography.vitals", {"year": y, "month": m, "pop": pop, "births_ytd": float(np.sum(yl["births"])),     # A-DM2-12
+                                        "deaths_ytd": float(np.sum(yl["deaths"])), "months": m - int(yl.get("from_month", 1)) + 1}, self.key)
         ind = {
             "demog_pop_m": round(pop / 1e6, 4),
             "demog_cbr_ann": round(float(births.sum()) * 12.0 / pop * 1000.0, 2),
             "demog_cdr_ann": round(float(deaths.sum()) * 12.0 / pop * 1000.0, 2),
         }
+        if y >= population_from_demography():                  # A-DM2-12: the headline population is this engine's
+            ind["population_m"] = round(pop / 1e6, 3)
         fp = getattr(self, "fp_year", None)                     # T-0125 step 7: family planning (annual figures, repeated monthly)
         if fp is None:                                          # a World loaded mid-year: the report is a pure function of the year (the offsets themselves are saved)
             from ..kits import family_planning as fpk

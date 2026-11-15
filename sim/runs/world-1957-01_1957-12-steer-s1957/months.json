@@ -351,7 +351,6 @@
    "nl_cardamom_t_year": 0.0,
    "disasters_flood": 0,
    "disasters_landslides": 0,
-   "population_m": 20.647,
    "cbr": 43.39,
    "cdr": 13.95,
    "adult_literacy": 0.6356,
@@ -373,6 +372,7 @@
    "demog_pop_m": 20.5398,
    "demog_cbr_ann": 39.12,
    "demog_cdr_ann": 16.46,
+   "population_m": 20.54,
    "fp_clinics": 20.0,
    "fp_acceptors": 5000,
    "fp_births_averted": 0,
@@ -726,7 +726,8 @@
     "mode": "native",
     "stepped": true,
     "assumptions": [
-     "A-M50a"
+     "A-M50a",
+     "A-DM2-12"
     ],
     "due": []
    },
@@ -3227,7 +3228,6 @@
    "nl_cardamom_t_year": 0.0,
    "disasters_flood": 0,
    "disasters_landslides": 0,
-   "population_m": 20.698,
    "ration_sales_lakh": 418.303,
    "ration_procurement_lakh": 254.89,
    "rice_stock_months": 3.72,
@@ -3246,6 +3246,7 @@
    "demog_pop_m": 20.5786,
    "demog_cbr_ann": 39.12,
    "demog_cdr_ann": 16.45,
+   "population_m": 20.579,
    "fp_clinics": 20.0,
    "fp_acceptors": 5000,
    "fp_births_averted": 0,
@@ -3585,7 +3586,8 @@
     "mode": "native",
     "stepped": true,
     "assumptions": [
-     "A-M50a"
+     "A-M50a",
+     "A-DM2-12"
     ],
     "due": []
    },
@@ -5963,7 +5965,6 @@
    "nl_cardamom_t_year": 0.0,
    "disasters_flood": 0,
    "disasters_landslides": 0,
-   "population_m": 20.749,
    "ration_sales_lakh": 419.078,
    "ration_procurement_lakh": 256.051,
    "rice_stock_months": 3.94,
@@ -5982,6 +5983,7 @@
    "demog_pop_m": 20.6176,
    "demog_cbr_ann": 39.12,
    "demog_cdr_ann": 16.45,
+   "population_m": 20.618,
    "fp_clinics": 20.0,
    "fp_acceptors": 5000,
    "fp_births_averted": 0,
@@ -6127,7 +6129,7 @@
    "boom_gap": 0.0,
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
-   "politics_growth_per_head": 0.0005,
+   "politics_growth_per_head": 0.0072,
    "leg_sittings": 2,
    "leg_bills_introduced": 2,
    "leg_bills_passed_assembly": 3,
@@ -6321,7 +6323,8 @@
     "mode": "native",
     "stepped": true,
     "assumptions": [
-     "A-M50a"
+     "A-M50a",
+     "A-DM2-12"
     ],
     "due": []
    },
@@ -8714,7 +8717,6 @@
    "nl_cardamom_t_year": 0.0,
    "disasters_flood": 0,
    "disasters_landslides": 0,
-   "population_m": 20.799,
    "ration_sales_lakh": 419.854,
    "ration_procurement_lakh": 257.213,
    "rice_stock_months": 4.16,
@@ -8733,6 +8735,7 @@
    "demog_pop_m": 20.6566,
    "demog_cbr_ann": 39.12,
    "demog_cdr_ann": 16.44,
+   "population_m": 20.657,
    "fp_clinics": 20.0,
    "fp_acceptors": 5000,
    "fp_births_averted": 0,
@@ -8878,7 +8881,7 @@
    "boom_gap": 0.0,
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
-   "politics_growth_per_head": 0.0005,
+   "politics_growth_per_head": 0.0072,
    "leg_sittings": 0,
    "leg_bills_introduced": 0,
    "leg_bills_passed_assembly": 0,
@@ -9091,7 +9094,8 @@
     "mode": "native",
     "stepped": true,
     "assumptions": [
-     "A-M50a"
+     "A-M50a",
+     "A-DM2-12"
     ],
     "due": []
    },
@@ -11395,7 +11399,6 @@
    "nl_cardamom_t_year": 0.0,
    "disasters_flood": 0,
    "disasters_landslides": 0,
-   "population_m": 20.85,
    "ration_sales_lakh": 420.631,
    "ration_procurement_lakh": 353.424,
    "rice_stock_months": 3.5,
@@ -11414,6 +11417,7 @@
    "demog_pop_m": 20.6958,
    "demog_cbr_ann": 39.12,
    "demog_cdr_ann": 16.43,
+   "population_m": 20.696,
    "fp_clinics": 20.0,
    "fp_acceptors": 5000,
    "fp_births_averted": 0,
@@ -11542,7 +11546,7 @@
    "phase4_unemployment_pct": 4.546,
    "identity_national_min": 0.27123,
    "identity_fired": 0,
-   "govt_approval_pct": 31.4,
+   "govt_approval_pct": 31.5,
    "intention_ksc": 0.362,
    "intention_cpk": 0.283,
    "unrest": 0.036,
@@ -11559,7 +11563,7 @@
    "boom_gap": 0.0,
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
-   "politics_growth_per_head": 0.0005,
+   "politics_growth_per_head": 0.0072,
    "leg_sittings": 0,
    "leg_bills_introduced": 0,
    "leg_bills_passed_assembly": 0,
@@ -11770,7 +11774,8 @@
     "mode": "native",
     "stepped": true,
     "assumptions": [
-     "A-M50a"
+     "A-M50a",
+     "A-DM2-12"
     ],
     "due": []
    },
@@ -13815,11 +13820,11 @@
     "iso": "1957-06-06",
     "section": "draws",
     "marker": "(S: world-1957-01_1957-12-steer-s1957)",
-    "text": "No-confidence notice in the special sittings, 1957: p = 0.227, drawn (A-LG-N5: hazard from the majority's margin, approval and unrest)",
+    "text": "No-confidence notice in the special sittings, 1957: p = 0.226, drawn (A-LG-N5: hazard from the majority's margin, approval and unrest)",
     "run_id": "world-1957-01_1957-12-steer-s1957",
     "importance": "low",
     "links": [],
-    "probability": 0.2269,
+    "probability": 0.2264,
     "outcome": true,
     "period": "1957-06"
    },
@@ -14231,7 +14236,6 @@
    "nl_cardamom_t_year": 0.0,
    "disasters_flood": 0,
    "disasters_landslides": 0,
-   "population_m": 20.901,
    "ration_sales_lakh": 421.408,
    "ration_procurement_lakh": 419.608,
    "rice_stock_months": 2.5,
@@ -14250,6 +14254,7 @@
    "demog_pop_m": 20.735,
    "demog_cbr_ann": 39.12,
    "demog_cdr_ann": 16.42,
+   "population_m": 20.735,
    "fp_clinics": 20.0,
    "fp_acceptors": 5000,
    "fp_births_averted": 0,
@@ -14378,7 +14383,7 @@
    "phase4_unemployment_pct": 4.599,
    "identity_national_min": 0.26923,
    "identity_fired": 0,
-   "govt_approval_pct": 30.7,
+   "govt_approval_pct": 30.8,
    "intention_ksc": 0.36,
    "intention_cpk": 0.285,
    "unrest": 0.0354,
@@ -14395,7 +14400,7 @@
    "boom_gap": 0.0,
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
-   "politics_growth_per_head": 0.0005,
+   "politics_growth_per_head": 0.0072,
    "leg_sittings": 4,
    "leg_bills_introduced": 2,
    "leg_bills_passed_assembly": 3,
@@ -14603,7 +14608,8 @@
     "mode": "native",
     "stepped": true,
     "assumptions": [
-     "A-M50a"
+     "A-M50a",
+     "A-DM2-12"
     ],
     "due": []
    },
@@ -16716,7 +16722,7 @@
     "run_id": "world-1957-01_1957-12-steer-s1957",
     "importance": "low",
     "links": [],
-    "probability": 0.2279,
+    "probability": 0.2275,
     "outcome": false,
     "period": "1957-07"
    },
@@ -17105,7 +17111,6 @@
    "nl_cardamom_t_year": 0.0,
    "disasters_flood": 0,
    "disasters_landslides": 0,
-   "population_m": 20.951,
    "ration_sales_lakh": 422.186,
    "ration_procurement_lakh": 312.789,
    "rice_stock_months": 2.06,
@@ -17124,6 +17129,7 @@
    "demog_pop_m": 20.7743,
    "demog_cbr_ann": 39.12,
    "demog_cdr_ann": 16.42,
+   "population_m": 20.774,
    "fp_clinics": 20.0,
    "fp_acceptors": 5000,
    "fp_births_averted": 0,
@@ -17252,7 +17258,7 @@
    "phase4_unemployment_pct": 4.649,
    "identity_national_min": 0.26726,
    "identity_fired": 0,
-   "govt_approval_pct": 30.4,
+   "govt_approval_pct": 30.5,
    "intention_ksc": 0.36,
    "intention_cpk": 0.285,
    "unrest": 0.0349,
@@ -17269,7 +17275,7 @@
    "boom_gap": 0.0,
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
-   "politics_growth_per_head": 0.0005,
+   "politics_growth_per_head": 0.0073,
    "leg_sittings": 19,
    "leg_bills_introduced": 0,
    "leg_bills_passed_assembly": 2,
@@ -17488,7 +17494,8 @@
     "mode": "native",
     "stepped": true,
     "assumptions": [
-     "A-M50a"
+     "A-M50a",
+     "A-DM2-12"
     ],
     "due": []
    },
@@ -19961,7 +19968,6 @@
    "nl_cardamom_t_year": 0.0,
    "disasters_flood": 0,
    "disasters_landslides": 0,
-   "population_m": 21.002,
    "ration_sales_lakh": 422.965,
    "ration_procurement_lakh": 407.275,
    "rice_stock_months": 2.79,
@@ -19980,6 +19986,7 @@
    "demog_pop_m": 20.8137,
    "demog_cbr_ann": 39.11,
    "demog_cdr_ann": 16.41,
+   "population_m": 20.814,
    "fp_clinics": 20.0,
    "fp_acceptors": 5000,
    "fp_births_averted": 0,
@@ -20108,7 +20115,7 @@
    "phase4_unemployment_pct": 4.711,
    "identity_national_min": 0.2653,
    "identity_fired": 0,
-   "govt_approval_pct": 30.4,
+   "govt_approval_pct": 30.5,
    "intention_ksc": 0.36,
    "intention_cpk": 0.287,
    "unrest": 0.0343,
@@ -20125,7 +20132,7 @@
    "boom_gap": 0.0,
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
-   "politics_growth_per_head": 0.0005,
+   "politics_growth_per_head": 0.0073,
    "leg_sittings": 22,
    "leg_bills_introduced": 10,
    "leg_bills_passed_assembly": 8,
@@ -20369,7 +20376,8 @@
     "mode": "native",
     "stepped": true,
     "assumptions": [
-     "A-M50a"
+     "A-M50a",
+     "A-DM2-12"
     ],
     "due": []
    },
@@ -22697,7 +22705,6 @@
    "nl_cardamom_t_year": 0.0,
    "disasters_flood": 0,
    "disasters_landslides": 0,
-   "population_m": 21.053,
    "ration_sales_lakh": 423.745,
    "ration_procurement_lakh": 410.559,
    "rice_stock_months": 3.5,
@@ -22716,6 +22723,7 @@
    "demog_pop_m": 20.8531,
    "demog_cbr_ann": 39.11,
    "demog_cdr_ann": 16.4,
+   "population_m": 20.853,
    "fp_clinics": 20.0,
    "fp_acceptors": 5000,
    "fp_births_averted": 0,
@@ -22844,7 +22852,7 @@
    "phase4_unemployment_pct": 4.78,
    "identity_national_min": 0.26337,
    "identity_fired": 0,
-   "govt_approval_pct": 30.4,
+   "govt_approval_pct": 30.6,
    "intention_ksc": 0.361,
    "intention_cpk": 0.288,
    "unrest": 0.0338,
@@ -22861,7 +22869,7 @@
    "boom_gap": 0.0,
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
-   "politics_growth_per_head": 0.0005,
+   "politics_growth_per_head": 0.0073,
    "leg_sittings": 0,
    "leg_bills_introduced": 0,
    "leg_bills_passed_assembly": 0,
@@ -23069,7 +23077,8 @@
     "mode": "native",
     "stepped": true,
     "assumptions": [
-     "A-M50a"
+     "A-M50a",
+     "A-DM2-12"
     ],
     "due": []
    },
@@ -25500,7 +25509,6 @@
    "nl_cardamom_t_year": 0.0,
    "disasters_flood": 0,
    "disasters_landslides": 0,
-   "population_m": 21.103,
    "ration_sales_lakh": 424.526,
    "ration_procurement_lakh": 430.367,
    "rice_stock_months": 2.5,
@@ -25519,6 +25527,7 @@
    "demog_pop_m": 20.8927,
    "demog_cbr_ann": 39.11,
    "demog_cdr_ann": 16.39,
+   "population_m": 20.893,
    "fp_clinics": 20.0,
    "fp_acceptors": 5000,
    "fp_births_averted": 0,
@@ -25648,9 +25657,9 @@
    "phase4_unemployment_pct": 4.835,
    "identity_national_min": 0.26147,
    "identity_fired": 0,
-   "govt_approval_pct": 30.2,
-   "intention_ksc": 0.36,
-   "intention_cpk": 0.29,
+   "govt_approval_pct": 30.4,
+   "intention_ksc": 0.361,
+   "intention_cpk": 0.289,
    "unrest": 0.0334,
    "news_active": 8,
    "mov_tamil_taluk_sup": 0.0223,
@@ -25665,7 +25674,7 @@
    "boom_gap": 0.0,
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
-   "politics_growth_per_head": 0.0005,
+   "politics_growth_per_head": 0.0073,
    "leg_sittings": 0,
    "leg_bills_introduced": 0,
    "leg_bills_passed_assembly": 0,
@@ -25872,7 +25881,8 @@
     "mode": "native",
     "stepped": true,
     "assumptions": [
-     "A-M50a"
+     "A-M50a",
+     "A-DM2-12"
     ],
     "due": []
    },
@@ -28103,11 +28113,11 @@
     "iso": "1957-11-08",
     "section": "draws",
     "marker": "(S: world-1957-01_1957-12-steer-s1957)",
-    "text": "No-confidence notice in the November\u2013December session, 1957: p = 0.227, not drawn (A-LG-N5: hazard from the majority's margin, approval and unrest)",
+    "text": "No-confidence notice in the November\u2013December session, 1957: p = 0.226, not drawn (A-LG-N5: hazard from the majority's margin, approval and unrest)",
     "run_id": "world-1957-01_1957-12-steer-s1957",
     "importance": "low",
     "links": [],
-    "probability": 0.2273,
+    "probability": 0.2264,
     "outcome": false,
     "period": "1957-11"
    },
@@ -28465,7 +28475,6 @@
    "nl_cardamom_t_year": 0.0,
    "disasters_flood": 0,
    "disasters_landslides": 0,
-   "population_m": 21.154,
    "ration_sales_lakh": 425.307,
    "ration_procurement_lakh": 419.705,
    "rice_stock_months": 1.57,
@@ -28484,6 +28493,7 @@
    "demog_pop_m": 20.9323,
    "demog_cbr_ann": 39.11,
    "demog_cdr_ann": 16.38,
+   "population_m": 20.932,
    "fp_clinics": 20.0,
    "fp_acceptors": 5000,
    "fp_births_averted": 0,
@@ -28613,9 +28623,9 @@
    "phase4_unemployment_pct": 4.869,
    "identity_national_min": 0.25958,
    "identity_fired": 0,
-   "govt_approval_pct": 30.3,
-   "intention_ksc": 0.361,
-   "intention_cpk": 0.291,
+   "govt_approval_pct": 30.5,
+   "intention_ksc": 0.362,
+   "intention_cpk": 0.29,
    "unrest": 0.0329,
    "news_active": 7,
    "mov_tamil_taluk_sup": 0.0222,
@@ -28630,7 +28640,7 @@
    "boom_gap": 0.0,
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
-   "politics_growth_per_head": 0.0005,
+   "politics_growth_per_head": 0.0073,
    "leg_sittings": 15,
    "leg_bills_introduced": 8,
    "leg_bills_passed_assembly": 8,
@@ -28837,7 +28847,8 @@
     "mode": "native",
     "stepped": true,
     "assumptions": [
-     "A-M50a"
+     "A-M50a",
+     "A-DM2-12"
     ],
     "due": []
    },
@@ -31321,7 +31332,6 @@
    "nl_cardamom_t_year": 0.0,
    "disasters_flood": 0,
    "disasters_landslides": 0,
-   "population_m": 21.205,
    "ration_sales_lakh": 426.09,
    "ration_procurement_lakh": 335.891,
    "rice_stock_months": 2.68,
@@ -31340,6 +31350,7 @@
    "demog_pop_m": 20.9721,
    "demog_cbr_ann": 39.1,
    "demog_cdr_ann": 16.37,
+   "population_m": 20.972,
    "fp_clinics": 20.0,
    "fp_acceptors": 5000,
    "fp_births_averted": 0,
@@ -31471,9 +31482,9 @@
    "phase4_unemployment_pct": 4.888,
    "identity_national_min": 0.25772,
    "identity_fired": 0,
-   "govt_approval_pct": 30.5,
+   "govt_approval_pct": 30.8,
    "intention_ksc": 0.363,
-   "intention_cpk": 0.291,
+   "intention_cpk": 0.29,
    "unrest": 0.0325,
    "news_active": 5,
    "mov_tamil_taluk_sup": 0.0222,
@@ -31488,7 +31499,7 @@
    "boom_gap": 0.0,
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
-   "politics_growth_per_head": -0.0171,
+   "politics_growth_per_head": -0.0104,
    "leg_sittings": 5,
    "leg_bills_introduced": 0,
    "leg_bills_passed_assembly": 0,
@@ -31703,7 +31714,8 @@
     "mode": "native",
     "stepped": true,
     "assumptions": [
-     "A-M50a"
+     "A-M50a",
+     "A-DM2-12"
     ],
     "due": []
    },

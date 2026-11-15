@@ -67,6 +67,11 @@ def load(run: str, year: int) -> dict | None:
     rice = {k.split("-")[0]: v["tonnes"] for k, v in harv.items() if v.get("season") == year}
     lit = [r for r in (S.get("society") or {}).get("rows", []) if r.get("year") == year]
     vit = (S.get("population") or {}).get("vitals") or {}
+    dyl = (((S.get("demography") or {}).get("year_log") or {}).get(str(year)) or {})
+    if vit.get("source") == "demography" and dyl.get("births") is not None and pops:     # A-DM2-12: the year's own totals from demography
+        b, d = float(sum(dyl["births"])), float(sum(dyl["deaths"]))
+        pm = sum(pops) / len(pops) * 1e6
+        vit = {"cbr": b / pm * 1000.0, "cdr": d / pm * 1000.0, "births": b, "deaths": d}
     cap = ((S.get("capacity") or {}).get("stocks") or {})
     plant = ((S.get("plantations") or {}).get("output") or {}).get("tonnes") or {}
     last = rows[-1] if rows else {}
