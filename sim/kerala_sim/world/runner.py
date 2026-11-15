@@ -390,7 +390,26 @@ def step_month(world: World, tick: Tick, canon_source=None, dues: list | None = 
 
     record["indicators"] = {"period": tick.label, **top_indicators}
     world.history[tick.label] = record
+    _steer_stop(world, tick)
     return record
+
+
+def _steer_stop(world: World, tick: Tick) -> None:
+    """T-0130: `autonomy.stop_at` of the steering file halts the run at the end of the named month (the budget in June, the Planning Board in
+    August), as the election halt does, unless the entry carries `accepted` (the working session's decisions are in the file: archive the halted
+    run and run again with the same seed, as for an accepted election, A-PO-E4). Another halt drawn in the month is kept."""
+    steer = getattr(world, "steer", None)
+    stops = ((steer or {}).get("autonomy") or {}).get("stop_at") or []
+    if world.halt:
+        return
+    for st in stops:
+        month = st if isinstance(st, str) else st.get("month")
+        if month != tick.label or (isinstance(st, dict) and st.get("accepted")):
+            continue
+        name = "stop" if isinstance(st, str) else st.get("name", "stop")
+        why = "" if isinstance(st, str) else st.get("why", "")
+        world.halt = {"label": tick.label, "engine": "steer", "reason": f"stop_at {name}: {why or 'a working session of the user'} (the run waits for the session's decisions)"}
+        return
 
 
 def snapshot(world: World, folder: Path) -> Path:

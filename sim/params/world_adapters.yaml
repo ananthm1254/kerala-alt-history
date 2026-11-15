@@ -65,6 +65,8 @@ econ:
   # A-FL-5b (T-0104 0b): from this plan year the budget's interest line is the government's planned debt service (its stocks, plus development's
   # external interest due), not econ's rate x debt: the service has one owner.
   interest_from_government_from: 1956
+  # T-0128 (one owner per number, user 2026-11-15): from this plan year econ starts from the RBK sheet's reserves and plans with the money engine's consumer-price growth
+  one_owner_from: 1958
 
 # A-DM2-12 (user 2026-11-15: "take the data from demography engine"): from this year the World's population total (population.total,
 # last month's), the headline population_m and the birth and death rates come from the demography engine (A-DM-B1 calibration); the legacy

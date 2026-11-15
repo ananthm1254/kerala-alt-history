@@ -1,0 +1,17 @@
+# T-0129 (user 2026-11-15, 1958 cycle): the month in which a real person in the registry really died. The World works in months,
+# so the month is the precision kept; the registry holds the year (`end`). Without an entry here a real person dies in the month
+# the entity id hashes to (actors.death_month), which is a fault for anyone whose real month is known (Vallathol would die in a
+# random month of 1958 instead of March). Years must agree with the registry's `end`; a disagreement is ignored and logged by the test.
+# Sources: the project's own entity notes (years) and the fact-checked 1958 research file (Vallathol, 13 March 1958); the other months are
+# from general knowledge of well-documented deaths and have not been through the fact-checker (month only, low risk).
+version: 1
+deaths:
+  person:vallathol-narayana-menon: "1958-03"   # 13 March 1958 (research/real/1958.md, fact-checked)
+  person:k-m-panikkar: "1963-12"
+  person:c-p-ramaswamy-iyer: "1966-09"
+  person:v-p-menon: "1966-12"
+  person:mannathu-padmanabhan: "1970-02"
+  person:pattom-thanu-pillai: "1970-07"
+  person:k-kelappan: "1971-10"
+  person:a-k-gopalan: "1977-04"
+  person:e-m-s-namboodiripad: "1998-03"

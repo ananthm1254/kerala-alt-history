@@ -1,4 +1,4 @@
-status: open
+status: built (tests pending full run)
 runner: pilot-inline (Sonnet session, branch pilot/1958-real-deaths from main)
 created: 2026-11-15 by Claude
 
@@ -17,4 +17,4 @@ A real member dies on the registry date in a test; no invented death for a real 
 - sim tests, from sim/: ../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup
 
 ## Review
-(open)
+Built inline, same branch. params/actors/real_deaths.yaml (months of nine real deaths), actors.death_month, roster marked on a dated real death (seat opens a by-election), politics age_out no longer draws real members from 1958. Tests: tests/test_real_deaths.py. A. J. John was already in the registry (death 1957-10); Vallathol is in it (1958, now March).

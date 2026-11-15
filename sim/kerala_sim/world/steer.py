@@ -111,6 +111,10 @@ def validate(data, year: int | None = None) -> dict:
         _keys(data["autonomy"], AUTONOMY_KEYS, "autonomy")
         if "autonomous" in data["autonomy"] and not isinstance(data["autonomy"]["autonomous"], bool):
             raise SteerError("autonomy.autonomous must be true or false")
+        for st in data["autonomy"].get("stop_at") or []:             # T-0130: a month, or {month, name, why, accepted}
+            m = st if isinstance(st, str) else (st or {}).get("month")
+            if not _is_label(m) or not (isinstance(st, str) or isinstance(st, dict) and set(st) <= {"month", "name", "why", "accepted"}):
+                raise SteerError("autonomy.stop_at items are 'YYYY-MM' or {month, name, why, accepted}")
 
     for y, el in (data.get("elections") or {}).items():
         if not str(y).isdigit():
@@ -134,6 +138,8 @@ def validate(data, year: int | None = None) -> dict:
         if d["id"] in ids:
             raise SteerError(f"directive id {d['id']} is repeated")
         ids.add(d["id"])
+        if "set_param" in d and not _is_label(d.get("from")):                   # T-0130: applied by the params engine in its month
+            raise SteerError(f"directive {d['id']}: set_param needs from: YYYY-MM")
         if "pin" in d and (not isinstance(d["pin"], str) or not d["pin"].startswith("k7.") or "outcome" not in d):
             raise SteerError(f"directive {d['id']}: a pin is {{pin: k7.<menu>, outcome: \"...\"}}")
 

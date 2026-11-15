@@ -87,6 +87,8 @@ class Drivers:
     g_cons_share: float | None = None    # government consumption / nominal GDP (fiscal.py)
     ca_gdp: float | None = None          # current account surplus / GDP (absorption = income x (1 + remittances - ca)) (external.py)
     remit_gdp: float | None = None       # remittances / GDP (migration.py)
+    cpi_link: float | None = None        # one owner (T-0128): the year's gross consumer-price growth the World's price level sets; econ keeps its relative prices
+
 
 
 def world_series(params: dict) -> list[str]:

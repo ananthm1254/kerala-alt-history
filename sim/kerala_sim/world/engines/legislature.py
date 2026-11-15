@@ -192,6 +192,19 @@ class LegislatureMonthly(BaseEngine):
             v = sh["value"]
             if sh["label"] != tick.label or f"pinned-{sh['id']}" in self.leg.bills:
                 continue
+            if v.get("existing"):                    # T-0130: pin a bill already before the House (the Foreign Investment Bill, in select committee since 1957)
+                b = self.leg.bills.get(v["existing"])
+                if b is None or b.status != "open" or str(getattr(b, "notes", "")).startswith("pinned:"):
+                    continue
+                b.notes = f"pinned:{sh['id']}"
+                b.canon_session, b.select_committee, b.committee_next_session = v["pass_by"], False, False
+                b.priority = 1
+                if b.stage in ("committee", "agenda", "introduced", "deferred"):
+                    b.stage, b.hours_left = "reported", self.leg._stage_hours(b, "consider")
+                b.log(f"{tick.label}-01", "pinned", "taken up from the committee stage on the Government's decision")
+                draws.append({"kind": "steer", "p": 1.0, "outcome": "pinned_bill_introduced", "id": sh["id"], "label": tick.label, "proposal": False,
+                              "text": f"{sh['id']}: the {b.link} (before the House since {b.earliest}) is pinned to pass by {v['pass_by']}"})
+                continue
             c = {**self._pin_cfg(), **{k: v[k] for k in self.PIN_KEYS if k in v}}     # A-LG-P2: a shock may set its own bill fields
             title = v["title"]
             if title.rsplit(" ", 1)[-1].isdigit():
@@ -218,7 +231,7 @@ class LegislatureMonthly(BaseEngine):
         reads the electorate's seats). Returns (events, draws, indicators)."""
         events, draws, ind = [], [], {}
         for sh in self._pinned_shocks(world):
-            key = f"pinned-{sh['id']}"
+            key = sh["value"].get("existing") or f"pinned-{sh['id']}"
             b = self.leg.bills.get(key)
             if b is None or b.status != "act" or sh["id"] in self.pinned_done:
                 continue

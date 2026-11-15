@@ -1,0 +1,23 @@
+# K7 menus for 1958 (T-0130): Ceylon's riots, the approved 1958 proposal H2 (a): about Rs 2 lakh through the Red Cross to the riots' relief and an offer to talk on Kerala nationals (user 2026-11-15).
+# Drawn once at the first native month of 1958. The gift is below the resolution of the ledger and is not posted (A-IN15, as for the 1957 flood relief); goodwill only.
+year: "1958"
+seed_offset: 8
+menus:
+  - key: ceylon_riots_relief_1958
+    title: "H2: Ceylon's riots of 22-29 May: a gift of about Rs 2 lakh through the Red Cross and an offer to talk on the Kerala nationals"
+    # Weights (weak): the gift is small and goes through the Red Cross, so Colombo is likely to accept it; the offer to talk on nationals is a request about Colombo's own citizens, so it may be received coldly (the real Ceylon government of S. W. R. D. Bandaranaike was under Sinhalese pressure in June 1958, [W]).
+    options:
+      "the gift is accepted and Colombo agrees to talks": 0.55
+      "the gift is accepted; the talks are put off": 0.35
+      "Colombo declines both": 0.10
+    month: "1958-06"
+    effects:
+      "the gift is accepted and Colombo agrees to talks":
+        - {kind: fact, name: ceylon_riots_relief_1958, value: "gift accepted; talks agreed"}
+        - {kind: news, months: 2, approval: 0.001}
+        - {kind: registry, registry: foreign_relations, item: Ceylon, field: goodwill, value: "riots relief, June 1958"}
+      "the gift is accepted; the talks are put off":
+        - {kind: fact, name: ceylon_riots_relief_1958, value: "gift accepted; talks put off"}
+        - {kind: registry, registry: foreign_relations, item: Ceylon, field: goodwill, value: "riots relief, June 1958"}
+      "Colombo declines both":
+        - {kind: fact, name: ceylon_riots_relief_1958, value: "gift and talks declined"}

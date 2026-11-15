@@ -53,8 +53,17 @@ class ParamsEngine(BaseEngine):
         world.put("params.tree", self.tree.to_plain(), self.key)
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
+        res = Result()
+        for d in ((getattr(world, "steer", None) or {}).get("directives") or []):       # T-0130: the user's `set_param` directives, in their month
+            if not isinstance(d, dict) or "set_param" not in d or d.get("from") != tick.label:
+                continue
+            by = f"directive:{d['id']}"
+            if any(c.by == by for c in self.tree.params[d["set_param"]].changes) if self.tree.has(d["set_param"]) else False:
+                continue                                                                   # applied already (a re-step of the month after a load)
+            self.tree.set(d["set_param"], tick.label, d["value"], by)                     # an unknown path or a date before the latest change raises: a pin that cannot act must not pass silently
+            res.assumptions.append(f"params: {d['set_param']} set by {by} from {tick.label}")
         world.put("params.tree", self.tree.to_plain(), self.key)
-        return Result()
+        return res
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return self.step(world, tick, [], None)

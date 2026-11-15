@@ -8,10 +8,19 @@ reseed: true
 clear_halt: true
 redraw_menus: []
 engine_state: {}
-autonomy: {autonomous: false}   # H3 (a): stops at a government fall, a defeat asking resignation, a split, a covert exposure, a Soviet offer
+autonomy:
+  autonomous: false   # H3 (a): stops at a government fall, a defeat asking resignation, a split, a covert exposure, a Soviet offer
+  stop_at:   # T-0130: the run halts at the end of the month for the user's working session (skill simulate); an entry with `accepted: "<note>"` is passed on the rerun
+    - {month: "1958-06", name: budget, why: "the July budget: the engine's draft budget, G1 (a) engine's choice unless the user asks for a session"}
+    - {month: "1958-08", name: planning-board, why: "the Second Plan prepared from August (G2): sized in the working session"}
 elections: {}   # the preview-only 1961 entry removed at approval
 directives: []
-shocks: []
+shocks:
+  # Pinned bills of the approved proposal (A-LG-P1/P2; T-0130). Teachers' service code (B b), Foreign Investment Act (D a, pinned to the bill already before the House since Nov 1957),
+  # the Panchayats Act 1953 amendment (E a). Sessions: spring Feb-Mar, budget Jul-Aug, winter Nov-Dec.
+  - {id: teachers-service-code-1958, item: B, engine: legislature, value: {type: pinned_bill, title: "Kerala Teachers (Service Code) Act 1958", introduce: "1958-07", pass_by: "1958-08", portfolio: Education, tags: [education], controversy: 0.35, clauses: 40, effect: {}, note: "B (b): grant-in-aid and management kept; a code on teachers' pay and dismissal appeals (approved 2026-11-15)"}, build: T-0130}
+  - {id: foreign-investment-act-1958, item: D, engine: legislature, value: {type: pinned_bill, existing: "cat-industry.foreign_investment_act_1957", title: "The Foreign Investment Act 1957", introduce: "1958-02", pass_by: "1958-03", effect: {}, note: "D (a): passage pinned in the spring session; the Bill has been in select committee since Nov 1957 (approved 2026-11-15)"}, build: T-0130}
+  - {id: panchayats-amendment-1958, item: E, engine: legislature, value: {type: pinned_bill, title: "Kerala Panchayats (Amendment) Act 1958", introduce: "1958-11", pass_by: "1958-12", portfolio: Home, tags: [local], controversy: 0.2, clauses: 30, effect: {}, note: "E (a): the amendment of the Kerala Panchayats Act 1953, introduced in the winter session, in force by March 1959 (approved 2026-11-15)"}, build: T-0130}
 proposals:
   - {id: education-1958, item: B, value: "(b) grant-in-aid and management kept, a teachers service code bill in the July-August session; Education minister by the appointment rule in January", build: T-0130}
   - {id: land-commission-1958, item: C, value: "(b) a Land Reforms Commission in the spring session, report in 1959; no bill in 1958", build: T-0130}

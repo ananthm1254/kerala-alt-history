@@ -56,6 +56,7 @@ stocks:
 
 # Engines that hold the same stock under their own figure.
 others:
+  # T-0128: from plan year 1958 (world_adapters econ.one_owner_from) econ starts each year from the sheet's reserves; what it holds at the close is its planned figure plus its own flows.
   - {stock: rbk_reserves, engine: econ, getter: econ_reserves,
      note: "econ.year[reserves], Rs crore x 100: the annual model's reserves under its own currency-board rule (A-EC31); validator F8"}
   - {stock: rbk_notes, engine: econ, getter: econ_reserves,

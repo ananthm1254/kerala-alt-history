@@ -49,11 +49,27 @@ def alive(e: E.Entity, label: str) -> bool:
         return True
     s = str(e.end)
     if len(s) == 4:
-        return label[:4] < s or (label[:4] == s and int(label[5:7]) < death_month(e.id))
+        return label[:4] < s or (label[:4] == s and int(label[5:7]) < death_month(e.id, s))
     return s[:7] > label
 
 
-def death_month(eid: str) -> int:
+_REAL_DEATHS: dict | None = None
+
+
+def real_deaths() -> dict:
+    """T-0129: person id -> "YYYY-MM" of a real person's real death (params/actors/real_deaths.yaml)."""
+    global _REAL_DEATHS
+    if _REAL_DEATHS is None:
+        p = paths.SIM / "params" / "actors" / "real_deaths.yaml"
+        _REAL_DEATHS = {str(k): str(v) for k, v in ((yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("deaths") or {}).items()} if p.is_file() else {}
+    return _REAL_DEATHS
+
+
+def death_month(eid: str, year: str | int | None = None) -> int:
+    """The month a registry person with a bare end year dies in: the real month where known and the year agrees (T-0129), else a hash of the id."""
+    d = real_deaths().get(eid)
+    if d and (year is None or str(year) == d[:4]):
+        return int(d[5:7])
     return zlib.crc32(eid.encode("utf-8")) % 12 + 1
 
 
@@ -384,12 +400,13 @@ class Actors(BaseEngine):
         lf = c["life"]
         roster_pids = None
         for e in reg.by_kind("person"):
-            if e.end and len(str(e.end)) == 4 and e.end_reason in ("death", None) and e.id and str(e.end) == str(tick.year) and death_month(e.id) == tick.month:
+            if e.end and len(str(e.end)) == 4 and e.end_reason in ("death", None) and e.id and str(e.end) == str(tick.year) and death_month(e.id, e.end) == tick.month:
                 e.end = tick.label
                 e.end_reason = "death"
                 reg.append_history(e.id, tick.label, "death", f"{e.name} dies (natural death on its real date)", run)
                 res.events.append(self._ev(tick, f"{e.name} dies.", run, [e.id], "minor", "society"))
                 self._vacate(world, tick, e, vac)
+                self._roster_death(world, tick, e, run)
                 continue
             if e.tier not in ("A", "B") or e.end or e.source == "real" or not e.start or any(k.startswith("P0") for k in e.aka):
                 continue
@@ -405,6 +422,21 @@ class Actors(BaseEngine):
                 reg.append_history(e.id, tick.label, "death", f"{e.name} dies (life table, age {age})", run, draw=round(u, 5))
                 res.events.append(self._ev(tick, f"{e.name} dies.", run, [e.id], "minor", "society"))
                 self._vacate(world, tick, e, vac)
+
+    def _roster_death(self, world, tick: Tick, e: E.Entity, run: str) -> None:
+        """T-0129: a real person with a politics-roster pid who dies here on the registry's date is marked dead in the roster too, and a sitting member's
+        seat goes to a by-election (the roster, not the registry, is what the House reads)."""
+        pw = getattr(world.by_key.get("politics"), "pw", None)
+        pid = next((k for k in e.aka if len(k) == 6 and k[0] == "P" and k[1:].isdigit()), None)
+        if pw is None or pid is None or not len(pw.reg):
+            return
+        hit = pw.reg.index[pw.reg.pid == pid]
+        if not len(hit) or str(pw.reg.at[hit[0], "status"]) != "active":
+            return
+        pw.reg.at[hit[0], "status"] = f"died {tick.year}"
+        seat = next((s for s, m in pw.members.items() if m.get("pid") == pid), None)
+        if seat:
+            self.s.setdefault("byel", []).append({"seat": seat, "pid": pid, "vacated": tick.label})
 
     def _vacate(self, world, tick: Tick, person: E.Entity, vac: list) -> None:
         for ln in person.links:

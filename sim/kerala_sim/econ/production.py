@@ -288,6 +288,11 @@ def step(core: Core, cal: Calib, par: dict, rng: np.random.Generator, drv: Drive
             break
     else:
         raise RuntimeError(f"{year}: fixed point did not converge in {fp['max_iter']} iterations")
+    link = getattr(drv, "cpi_link", None)                       # T-0128: the price level has one owner (the World's consumer prices); relative prices stay econ's
+    if link is not None:
+        g_own = float(prices.cpi(P, cal.w0, cal.eps, yrel)[0] / prices.cpi(core.P, cal.w0, cal.eps, np.asarray(core.macro.get("yrel", np.ones(D))))[0])
+        f = float(link) / g_own
+        P, Yn, G, I, C = P * f, Yn * f, G * f, I * f, C * f
     # marginal products for next year's factor movement, and investment by sector
     VA = P * Y
     vmp = np.where(act, cal.beta * VA / np.maximum(L, 1e-12), 0.0)

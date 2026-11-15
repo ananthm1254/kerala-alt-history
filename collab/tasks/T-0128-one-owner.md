@@ -1,4 +1,4 @@
-status: open
+status: built (tests pending full run)
 runner: pilot-inline (Sonnet session, branch pilot/1958-one-owner from main)
 created: 2026-11-15 by Claude
 
@@ -17,4 +17,4 @@ The four numbers agree across ledger, econ and accounts in a test; 1956-57 backt
 - sim tests, from sim/: ../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup
 
 ## Review
-(open)
+Built inline on branch pilot/1958-builds (one branch for all three; deviation from the per-task names). Advisor call 2 taken first. Reserves and price level from 1958 (A-OO-1); current account and budget balance labelled with accounts as owner, budget-balance gap NOT split (open). Tests: tests/test_one_owner.py.

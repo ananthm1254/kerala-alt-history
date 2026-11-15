@@ -30,3 +30,10 @@
 
 - User instruction (2026-11-15): do the builds inside this one session, never in a separate worker agent. T-0128..T-0130 are built inline; no Sonnet, Antigravity or opencode workers. Only spawn: the fact-checker.
 - Fact-check done: corrections applied by Claude (status fact-checked). Unverified by the agent but read by Claude via pypdf: India NNP, Ceylon 1958 per-head figures. Ceylon CPI average still unread.
+
+## Session B: phases 3-4 (started 2026-11-15, Sonnet 5.5, advisor present)
+- Branch: one branch `pilot/1958-builds` for all three builds (the task notes name one branch each: deviation, logged on advisor's advice).
+- Advisor call 2 (phase 3, before T-0128): changed the design: switch year `one_owner_from: 1958` (replay of 1952-57 bit for bit); reserves synced from the RBK sheet each January; price level linked at rates; current account and budget balance owner = accounts, budget-balance gap to be split first; T-0129 and T-0130 need no second call 2 unless the government budget computation changes (it did not: budget/plan pins were left for the working sessions).
+- Build facts: econ's own reserves fed only import cover and the crisis hazard (not prices or interest); the price link rescales all prices by one factor in production.step.
+- Open from T-0128: the budget balance gap (-2.3% vs -0.97%) is not split into definition and substance; in-year inflation is the previous December's rate (weak).
+- Spawns this session: none.

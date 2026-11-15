@@ -90,12 +90,17 @@ def death_prob(age: float) -> float:
     return float(min(0.5, 0.0006 * np.exp(0.085 * (age - 30))))     # A-PO-C1
 
 
+REAL_NO_DRAW_FROM = 1958
+
+
 def age_out(reg: pd.DataFrame, year: int, rng, dt: float = 1.0) -> list:
     """Deaths and retirements over dt years among active politicians with a known birth year (real people without
     one are left to canon); returns pids of those who died (for by-elections)."""
     died = []
     for i, r in reg[reg.status == "active"].iterrows():
         if r.born in ("", None):
+            continue
+        if year >= REAL_NO_DRAW_FROM and bool(r.get("real", False)):      # T-0129: a real person leaves only on the registry's real date (A-J1i, extended to every real member from 1958)
             continue
         age = year - int(r.born)
         if rng.random() < 1 - (1 - death_prob(age)) ** dt:
