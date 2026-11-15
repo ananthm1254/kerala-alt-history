@@ -181,15 +181,71 @@ The Vaikom by-election (February, in the World); India's budget (28 Feb); Ceylon
 - [[December 1958]]: timeline/1958/12.md
 
 ## Annual engines
-<!-- Year-kickoff runs (demography, macro, firms, fiscal, education): headline numbers with run ids. -->
+Source: run `world-1958-01_1958-12-steer-s1958` (rerun r5) against `world-1957-01_1957-12-steer-s1957` (`python tools/year_annual.py 1958`).
+
+| Engine | 1957 | 1958 | Note |
+|---|---:|---:|---|
+| Population, December (M) | 20.97 | **21.45** | mean for the year 21.23 M |
+| Birth rate / death rate, per 1,000 | 38.7 / 16.3 | **38.7 / 16.2** | births 759,149, deaths 317,200 |
+| Adult literacy | 63.6% | **63.8%** | Canara 54.7%, Cochin 65.4%, Malabar 60.9%, Travancore 67.1% |
+| Urban share | 14.1% | **14.6%** | |
+| GDP, current prices (Rs crore) | 602.4 | **629.3** | econ price level 1.078 to 1.119 |
+| Real growth (total, chained) | 1.18% | **1.97%** | |
+| Real income per head | −0.9% | **−0.3%** | population growth 2.30% |
+| Income per head, current prices (Rs) | 290 | **296** | GDP over mean population |
+| Poverty headcount | 46.0% | **48.3%** | |
+| Workers (thousand) | 6,810 | **6,952** | |
+| Tax / GDP | 5.32% | **5.41%** | |
+| Overall budget balance / GDP | −0.97% | **−1.14%** | debt 7.0% of GDP |
+| Exports / imports, % of GDP | 18.8 / 20.3 | **18.5 / 19.7** | current account 0.34% |
+| Plantations, % of GDP | 20.3 | **19.6** | |
+| Rice harvest (t) | 1,107,889 | **1,108,151** | virippu 481,391, mundakan 460,644, puncha 166,115 |
+| Rubber / tea / coffee output (t, December) | 1,774 / 2,209 / 362 | **1,826 / 2,204 / 364** | |
+| Teachers / hospital beds / road miles | 27,706 / 7,075 / 8,383 | **27,880 / 7,109 / 8,880** | pipeline: teachers 1,308, beds 672, dispensaries 9, roads 1,874 |
+| Development projects open / jobs | 22 / 3,043 | **24 / 3,307** | |
+
+**Sport (state at December):** the inter-division final Travancore 1–0 Canara at Thrissur; the 1958–59 league led by Alappuzha Coir Mills SC.
+
+**National accounts** (Rs lakh; the World's `accounts.year`):
+
+| Account | 1957 | 1958 | Note |
+|---|---:|---:|---|
+| Exports | 11,475 | **11,610** | 18.4% of GDP |
+| Imports | 11,851 | **12,541** | 19.9% of GDP |
+| Trade balance | −376 | **−931** | |
+| Remittances | 1,169 | **1,188** | |
+| Current account | 747 | **209** | owner: accounts; econ's planned figure 0.34% of GDP; realised 0.3% |
+| Capital account | 263 | **−15** | |
+| Change in reserves | 1,010 | **195** | |
+| Government revenue | 8,228 | **8,837** | 14.0% of GDP |
+| Government spending | 9,640 | **9,946** | 15.8% of GDP |
+| Government net lending | −1,411 | **−1,109** | owner: accounts; econ's planned overall balance −1.14%; realised −1.8% |
+| Household balance (receipts less payments posted) | 507 | **429** | consumption is not posted (D15 phase 1) |
+| RBK reserves, December | 6,740 | **6,934** | owner: ledger; econ's own (synced each January from 1958): 7,213 |
+| Public debt, domestic | 3,664 | **4,571** | |
+| Public debt, external | 142 | **127** | total 7.5% of GDP; econ: 7.0% |
+| Bank deposits / loans | 9,125 | **9,839** | loans 2,473 |
+| Poverty, cells (12-month mean, %) | 50.1 | **52.0** | December 45.2; series break from 1955; econ: 48.3 |
+| Gini, cells (December) | 0.351 | **0.351** | econ: 0.301 |
+| Unemployment, labour engine (year mean, %) | 4.6 | **5.1** | econ: 7.7 |
+
+*Which figure the text uses.* The sentences in this file use econ's figures for growth, income and poverty (the published series) and the ledger's for reserves. The two budget balances differ (econ −1.14% of GDP, ledger −1.8%; the gap is the open item F7/T-0128), and the poverty and unemployment figures differ by definition (econ's headcount against the cells and the labour engine); the household balance is not saving.
 
 ## Progress against neighbours
 | Indicator | Kerala (sim) | India | Ceylon / Sri Lanka | Source |
 |---|---|---|---|---|
-| Income per head | | | | |
-| Adult literacy | | | | |
-| Death rate / life expectancy | | | | |
-| Infant mortality | | | | |
+| Income per head, 1958 (current Rs) | 296 (GDP over mean population) | 298.1 (1958–59, NNP at factor cost per head) | Rs 574 (1958, per capita gross output at current factor cost; 1957: 557) | S; Economic Survey 1999–2000, App. Table 1.1 (old series, base 1980–81); Central Bank of Ceylon, Annual Report 1958, Part II |
+| Kerala / India, income per head (current prices) | 1950 **1.23**, 1951 **1.23**, 1952 **1.18**, 1953 **1.06**, 1954 **1.17**, 1955 **1.18**, 1956 **1.01**, 1957 **1.06**, 1958 **0.99** | 238.8, 247.5, 238.8, 255.8, 233.8, 233.1, 273.6, 273.3, 298.1 (1950–51 to 1958–59) | — | S; same table; Kerala calendar years against India's April–March years |
+| Real income per head, 1958 | −0.3% | +5.3% (1958–59; constant prices 1,223.7 to 1,288.7) | about +0.8% (per capita real output; real output +3.2%) | S; same tables |
+| Literacy | 63.8% (adults) | about 24% (all ages, interpolated between the 1951 and 1961 censuses, *unchecked*) | 65.4% (1953 census, *unchecked*) | S; definitions differ |
+| Death rate, per 1,000 | 16.2 | 22.8 for the decade 1951–60 (*unchecked*) | about 10.1–10.5 (the 1957 file's estimate; the 1958 figure was not read) | S; Economic Survey 1996–97, Table 10.2; research/real/1957.md |
+| Infant mortality | not modelled yet | 146 for the decade 1951–60 (*unchecked*) | about 67–71 (*unchecked*; 1957 file) | as above |
+
+*Why the ratio falls from 1.06 to 0.99:* India's harvest, and prices.
+- **India:** income per head at current prices rises **9.1%** (Rs 273.3 to 298.1) and at constant prices **5.3%**, after the 1957–58 fall of 3.7%: a recovery year.
+- **Kerala:** income per head at current prices rises **2.1%** (Rs 290 to 296). Econ's price level rises 3.8% (1.078 to 1.119) and real growth is 2.0% against population growth of 2.3%, so real income per head falls **0.3%** (A-EC-G1). Consumer prices rise from 394.9 in January to 406.2 in December, with a hump to 419.6 in September that follows India's wholesale prices (F4, accepted by the user).
+- **Position:** Kerala loses about 5.6 points on India in real income per head. The cause is volumes and population, not prices: the rice harvest is flat (1.108 Mt) and the population grows 2.3%. Kerala's growth trend is still below its population growth (A-EC-G2), an open model question.
+- **Ceylon:** per capita gross output is about Rs 574, roughly twice Kerala's in rupees, and grew faster in real terms (+0.8%) than Kerala's income per head. The Ceylon figure is a different concept (gross output) and the 1957 page's "about Rs 560" is corrected by the Central Bank's later Rs 557.
 
 ## Schedule
 **Every month:** The world this month: world, India, neighbours, with Kerala's reactions; Government approval and polls; Money: the peg, reserves, interest rates, banks; Prices: CPI, rice and tapioca; Monthly rainfall against normal; floods and landslides; Births and deaths of notable people.
