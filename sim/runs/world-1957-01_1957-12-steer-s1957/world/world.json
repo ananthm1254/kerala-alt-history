@@ -2003,20 +2003,20 @@
   "politics": {
    "approval": 30.4,
    "intention": {
-    "kerala_state_congress": 0.2844342359747921,
-    "communist_party": 0.24444460617329467,
-    "loyalist": 0.06426276286281243,
-    "muslim_league": 0.09932315874805928,
-    "independents": 0.05551408737794496,
-    "ttnc": 0.039650447046317316,
-    "kannada_janata_vedike": 0.004676535713641682,
-    "kerala_socialist_party": 0.20769416610313746
+    "kerala_state_congress": 0.2844341175590777,
+    "communist_party": 0.2444446103678774,
+    "loyalist": 0.06426281314889268,
+    "muslim_league": 0.09932316812785641,
+    "independents": 0.05551410777072291,
+    "ttnc": 0.03965044466039127,
+    "kannada_janata_vedike": 0.004676537413024373,
+    "kerala_socialist_party": 0.20769420095215724
    },
    "unrest": 0.0325,
    "proposals_seen": 11,
    "covert_labour": {
     "density_mult": 0.997539152099194,
-    "militancy_mult": 1.00732773477584
+    "militancy_mult": 1.0073277347728953
    }
   },
   "legislature": {
@@ -5269,7 +5269,7 @@
       "wage:private": {
        "posted_lakh": 29847.126861,
        "annual_lakh": 29847.126861,
-       "rel": 2.437741377241151e-16,
+       "rel": 0.0,
        "planned_lakh": 30022.00973
       },
       "wage:public": {
@@ -10064,7 +10064,7 @@
   "demography.N": "__array__",
   "politics.covert_labour": {
    "density_mult": 0.9975715422158192,
-   "militancy_mult": 1.0074982321881558
+   "militancy_mult": 1.0074982321853392
   },
   "community.pressure": {
    "org:nss": 0.087913,
@@ -10657,7 +10657,7 @@
     "main": {
      "loans": 2148.807458914969,
      "deposits": 3245.227108400277,
-     "currency": 1651.4353013122513,
+     "currency": 1651.4353013122518,
      "equity": 30.75
     },
     "equity": {

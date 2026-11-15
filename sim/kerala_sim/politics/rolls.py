@@ -28,14 +28,16 @@ import pandas as pd
 from . import geography
 
 
-def pieces(seats: pd.DataFrame, m: geography.Map) -> tuple[np.ndarray, list[str], float]:
+def pieces(seats: pd.DataFrame, m: geography.Map, weights: np.ndarray | None = None) -> tuple[np.ndarray, list[str], float]:
     """F (S, T) share of each taluk's people in each seat, the taluk ids in column order, and the largest residual
-    (unallocated or over-allocated taluk share, a check of the reconstruction)."""
+    (unallocated or over-allocated taluk share, a check of the reconstruction). ``weights``: the taluk shares inside
+    each division the map was cut on (default the map's own, the 2011 ones; the 1951-census map: real 1951 shares)."""
     t = m.taluks.reset_index(drop=True)
     tids = [str(x) for x in t.taluk_id]
     col = {k: i for i, k in enumerate(tids)}
     div_pop = seats.groupby("division").population.sum().to_dict()
-    tpop = np.array([div_pop.get(d, 0.0) * w for d, w in zip(t.division, t.weight)])
+    w_t = t.weight.to_numpy() if weights is None else np.asarray(weights, float)
+    tpop = np.array([div_pop.get(d, 0.0) * w for d, w in zip(t.division, w_t)])
     left = tpop.copy()
     S = len(seats)
     F = np.zeros((S, len(tids)))
@@ -55,6 +57,26 @@ def pieces(seats: pd.DataFrame, m: geography.Map) -> tuple[np.ndarray, list[str]
     resid = float(np.max(np.abs(left) / np.maximum(tpop, 1.0)))
     F = F / np.maximum(F.sum(axis=0, keepdims=True), 1e-300)
     return F, tids, resid
+
+
+def local_factor(seats: pd.DataFrame, m: geography.Map, F: np.ndarray, P: dict, weights: np.ndarray | None = None) -> np.ndarray:
+    """(S, C) A-PO-R3 for a new map: each seat's community mix (with its drawn local variation, A-PO-E9) over the mix of
+    its taluks without the variation, both through electorate.community_shares. Multiplied onto the taluk mix of
+    demography.N, it keeps the local variation but not the 2011 level."""
+    from . import electorate
+    t = m.taluks.reset_index(drop=True)
+    div_pop = seats.groupby("division").population.sum().to_dict()
+    w_t = t.weight.to_numpy() if weights is None else np.asarray(weights, float)
+    tpop = np.array([div_pop.get(d, 0.0) * x for d, x in zip(t.division, w_t)])
+    pop_t = F * tpop[None, :]                                                    # seat x taluk people
+    cols = ["hindu", "sc", "muslim", "christian", "other_rel"]
+    base = seats.copy()
+    w = pop_t / np.maximum(pop_t.sum(axis=1, keepdims=True), 1e-300)          # seat x taluk people weights
+    for c in cols:
+        base[c] = w @ t[c].to_numpy()
+    a = electorate.community_shares(seats, P)
+    b = electorate.community_shares(base, P)
+    return np.where(b > 0, a / np.maximum(b, 1e-300), 1.0)
 
 
 def taluk_adults(N: np.ndarray, slot_of: dict, tids: list[str], min_age: int = 21) -> np.ndarray:

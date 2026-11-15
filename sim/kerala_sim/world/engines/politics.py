@@ -98,7 +98,7 @@ class Politics(BaseEngine):
         "~econ_m.sector_month",
         "~government.plan",
         "~population.vitals",
-        "~demography.N",
+        "demography.N",                 # A-PO-R1: this month's (demography runs in `physical`, after its January re-base)
     )
     handles = ("strike", "flood", "bank_failed", "load_shedding", "wage_settlement", "act_passed", "policy_adopted")      # T-0059: params/impacts/politics.yaml
     writes = ("politics.approval", "politics.intention", "politics.unrest", "politics.proposals_seen", "politics.covert_labour")
@@ -646,6 +646,7 @@ class Politics(BaseEngine):
                 else:
                     n_before = len(self.pw.proposals)
                     seats_before = next((dict(h_.get("seats", {})) for h_ in reversed(self.pw.history) if h_.get("kind") == "election"), {})
+                    res_draws.extend(self._delimit_for_election(world, tick, y))       # A-PO-R5: the last census's map, in force at this election
                     res = self.pw.run_election(y, rng, system=system or self.pw.system, rule=cfg_entry.get("mmp_rule"))
                     self._election_done_years.add(y)
                     seats = {k: int(v["seats"]) for k, v in res["parties"].items()}
@@ -837,10 +838,63 @@ class Politics(BaseEngine):
         frm = cfg.get("rolls_from")
         if frm is None or tick.month != 1 or tick.label < str(frm) or self.pw is None:
             return
+        self._rolls_apply(world, tick, cfg)
+
+    def _cut_weights(self, year: int):
+        """The taluk shares the sitting map was cut on: None (the map's own 2011 weights) or the real Census shares of `_roll_cut` (A-PO-R5)."""
+        cut = getattr(self, "_roll_cut", None)
+        if cut is None:
+            return None
+        from . import demography as dm
+        return dm.real_taluk_shares(dm.Geo(), dm.load_cfg(), int(cut), 3)
+
+    def _delimit_for_election(self, world, tick: Tick, y: int) -> list:
+        """A-PO-R5 (user 2026-11-15): the Delimitation Commission's map of the last census takes effect at the next general election. In the election month,
+        before the vote: move the cell arrays to the new seats (PoliticalWorld.redelimit, members of vanished seats lose them, logged), reserve the seats by
+        division, and rebuild the rolls on the new map from demography.N. Literacy is carried from the old electorate by division x community."""
+        cfg = _load_adapters().get("politics", {})
+        d = (cfg.get("delimitations") or {}).get(str(y))
+        if not d or self.pw is None or str(y) in getattr(self, "_delimited", set()):
+            return []
+        import numpy as np
+        import pandas as pd
+        from ...politics import geography, rolls
+        seats = pd.read_csv(paths.SIM / "data" / "politics" / "geography" / d["seats_csv"], dtype={"taluks": str}, keep_default_na=False)
+        for c in seats.columns:
+            if c not in ("name", "division", "taluks", "taluk_main", "other_language", "reserved"):
+                seats[c] = pd.to_numeric(seats[c])
+        E = self.pw.E
+        lit = {}
+        for di, dn in enumerate(("travancore", "cochin", "malabar", "canara")):
+            m = E.div == di
+            w = E.W[m].sum(axis=(0, 2, 3))
+            lv = (E.lit[m] * E.W[m]).sum(axis=(0, 2, 3)) / np.maximum(w, 1e-300)
+            lit[dn] = {c: float(lv[i]) for i, c in enumerate(COMMUNITIES)}
+        old_n = len(E.seats)
+        self.pw.redelimit(seats, lit=lit)
+        if d.get("reserved"):
+            self.pw.reserve_by_division(d["reserved"])
+        self._roll_cut = d.get("cut_on")
+        w_cut = self._cut_weights(y)
+        m = geography.at(y)
+        F, tids, resid = rolls.pieces(self.pw.E.seats, m, w_cut)
+        if resid > 1e-6:
+            raise ValueError(f"A-PO-R5: the new map's pieces do not rebuild its delimitation (residual {resid:.2e})")
+        self._roll_F, self._roll_tids = F, tids
+        self._roll_dev = rolls.local_factor(self.pw.E.seats, m, F, self.pw.P, w_cut)
+        self._rolls_apply(world, tick, cfg)
+        self._delimited = getattr(self, "_delimited", set()) | {str(y)}
+        gone = self.pw.history[-1].get("vanished", []) if self.pw.history and self.pw.history[-1].get("kind") == "delimitation" else []
+        return [{"kind": "steer", "p": 1.0, "outcome": "delimitation_in_force", "id": f"delimitation-{y}", "label": tick.label, "proposal": False,
+                 "text": f"The Delimitation Commission's map ({d.get('source', d['seats_csv'])}) is in force for the {y} general election: "
+                         f"{len(seats)} seats (was {old_n}); {len(gone)} seats vanish ({', '.join(gone)}); "
+                         f"{int((self.pw.E.seats.reserved == 'SC').sum())} reserved for the Scheduled Castes"}]
+
+    def _rolls_apply(self, world, tick: Tick, cfg: dict) -> None:
         if world.mode_of("demography", tick.year) != "native":
             return
         try:
-            N = world.get("~demography.N", self.key)
+            N = world.get("demography.N", self.key)
         except KeyError:
             return
         import numpy as np
@@ -852,7 +906,7 @@ class Politics(BaseEngine):
         if getattr(self, "_roll_dev", None) is not None and self._roll_dev.shape[0] != len(E.seats):
             self._roll_dev = None
         if getattr(self, "_roll_F", None) is None:
-            F, tids, resid = rolls.pieces(E.seats, geography.at(tick.year))
+            F, tids, resid = rolls.pieces(E.seats, geography.at(tick.year), self._cut_weights(tick.year))
             if resid > 1e-6:
                 raise ValueError(f"A-PO-R1: seat pieces do not rebuild the delimitation (residual {resid:.2e})")
             self._roll_F, self._roll_tids = F, tids
@@ -968,6 +1022,9 @@ class Politics(BaseEngine):
             (folder / "hh_classes.json").write_text(json.dumps(self._hh_applied.tolist()), encoding="utf-8")
         if getattr(self, "_roll_dev", None) is not None:        # A-PO-R3: only once the rolls follow demography, so earlier saves are unchanged
             (folder / "rolls_dev.json").write_text(json.dumps(self._roll_dev.tolist()), encoding="utf-8")
+        if getattr(self, "_roll_cut", None) is not None or getattr(self, "_delimited", None):   # A-PO-R5: only once a census map is in force
+            (folder / "rolls_cut.json").write_text(json.dumps({"cut_on": getattr(self, "_roll_cut", None),
+                                                               "delimited": sorted(getattr(self, "_delimited", set()))}), encoding="utf-8")
         if self._camp_prev is not None:                         # T-0111: only inside a campaign window, so earlier saves are unchanged
             (folder / "campaign_prev.json").write_text(json.dumps(self._camp_prev), encoding="utf-8")
         (folder / "mmp_trigger.json").write_text(
@@ -998,6 +1055,10 @@ class Politics(BaseEngine):
         if p_hh.is_file():
             import numpy as np
             self._hh_applied = np.array(json.loads(p_hh.read_text(encoding="utf-8")))
+        p_rc = folder / "rolls_cut.json"
+        if p_rc.is_file():
+            rc = json.loads(p_rc.read_text(encoding="utf-8"))
+            self._roll_cut, self._delimited = rc.get("cut_on"), set(rc.get("delimited", []))
         p_rd = folder / "rolls_dev.json"
         if p_rd.is_file():
             import numpy as np

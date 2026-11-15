@@ -524,7 +524,7 @@
    "bust_distress": 0.0,
    "charisma_cpk": 0.8,
    "politics_growth_per_head": 0.0009,
-   "politics_roll_adults_m": 9.8704,
+   "politics_roll_adults_m": 9.8894,
    "politics_roll_before_m": 8.4808,
    "leg_sittings": 0,
    "leg_bills_introduced": 0,
@@ -12373,7 +12373,7 @@
     "kind": "wage:private",
     "frm": "firm",
     "to": "hh",
-    "amount_lakh": 471.0700245986345,
+    "amount_lakh": 471.0700245986344,
     "sector": "coconut_coir",
     "engine": "econ_m"
    },

@@ -11,6 +11,15 @@ politics:
   # demography.N (ages roll_min_age+) on the same seat map. Before it W is the 1951 build (approved 1951-56 unchanged).
   rolls_from: "1957-01"
   roll_min_age: 21
+  # A-PO-R5 (user 2026-11-15, D19-1 option 1 and the census rule): after each census a Delimitation Commission redraws the seats; its map
+  # takes effect at the next general election, applied in the election month before the vote. 1961: the map cut on the 1951 census
+  # (real 1951 taluk shares, divisions held 73/19/54/14; research/recount), seats reserved as the 1955 Act divides them.
+  delimitations:
+    "1961":
+      seats_csv: seats_1951_census.csv
+      cut_on: 1951
+      reserved: {travancore: 7, malabar: 4, cochin: 2, canara: 1}
+      source: "the 1951 census"
   # General elections (A-PO-E1): the World runs one only in a month the user has set. Until then a due election
   # halts the run at January of the due year with a proposal. system: fptp | mmp (as PoliticalWorld.run_election).
   elections:

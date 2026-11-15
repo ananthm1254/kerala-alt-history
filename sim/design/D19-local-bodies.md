@@ -42,6 +42,19 @@ before the general election. Let local results and local figures feed the Assemb
    - the candidate pool (council presidents as candidates);
    - the poll signal a year before the general election.
 
+## 3a. Decided by the user (2026-11-15)
+
+- **D19-1: re-base and re-cut.** The demography spreads people over taluks on the real Census path from January
+  1958 (A-DM2-11, built; 1958 so that the approved 1957 stops stand). The seat map is re-cut on the 1951 census shares (research/recount/seats_recut_1951.csv: 160 seats,
+  divisions held at 73/19/54/14; 13 names replaced).
+- **Census and delimitation cycle (standing rule).** A census every ten years (1951 done in canon; next 1961). After each
+  census a Delimitation Commission redraws the seats, and its map takes effect at the next general election. After each
+  census, local-body status is reviewed: new municipalities or corporations, and panchayats or municipalities merged into
+  larger bodies.
+- **Timing (user: "Option 1").** The 1951 re-cut takes effect at the February 1961 general election. The commission
+  appointed after the 1951 census reports in 1957-60. The 1956 election and all approved results stay on the 1946 map.
+  The 1961 census gets its own commission, whose map is in force from the 1966 election (A-PO-R5).
+
 ## 4. Decisions for the user (canon)
 
 - **D19-1. Base taluk population.** Should the demography's spread over taluks be re-based to real 1951/1961 shares,

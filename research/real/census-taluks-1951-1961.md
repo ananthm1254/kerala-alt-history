@@ -88,3 +88,13 @@ Kasaragod/Hosdurg (then in Cannanore district) are inside the Cannanore figures 
 Population per panchayat 1961 (derived): about 16.9 million people, roughly 85% rural, over about 890 panchayats gives roughly 16,000 persons per panchayat (rough, uses the unverified 892).
 
 Gaps: Ernakulam's panchayat count, Kerala-wide 1963 panchayat count, 1953 counts by district, member-per-panchayat rules under the 1950 and 1960 Acts, 1953/1963 turnout and exact election dates.
+
+## Correction used by the model (Claude, 2026-11-15)
+
+The CSV above put the whole 1961-jurisdiction Ponnani taluk (261,971 / 302,910) into 2011 Ottappalam, so 2011 Ponnani and the
+other Malappuram taluks were filled from a pool that did not contain it: Ottappalam's 1961-2011 growth came out 1.48 against
+1.85 for the rest of Palakkad district (Palakkad, Alathur, Chittur), and the Malappuram taluks 3.16. The model's copy
+(`sim/data/manual/taluk_pop_1951_1971.csv`, method `split_corrected`) gives Ottappalam the 1961 Ottapalam taluk plus 59.3% of
+1961 Ponnani, the share that makes its 1961-2011 growth equal the rest of the district's (1.846); the remaining 40.7% goes to
+the Malappuram pool in proportion. 1951 uses the same share; 1971 is rescaled by the 1961 change. Totals are unchanged.
+Weak (assumption A-DM2-11).

@@ -291,3 +291,11 @@ mort_inputs:
   - {channel: health.mort_mult, form: multiply, by: [div, age], from: "1952-01", assumption: A-HE-5}
   # T-0053 item 7 (A06): food stress to mortality (A-EC49 moved here). The channel is 1 below the stress threshold.
   - {channel: agriculture.mort_mult, form: multiply, by: [div, age], from: "1952-01", assumption: A-AG-v2-8}
+# A-DM2-11 (user, 2026-11-15, D19-1 "re-base and re-cut map"): from this year every January each division's people are spread
+# over its taluks on the real Census path (data/manual/taluk_pop_1951_1971.csv: 1951 and 1961 from the 1961 District Census
+# Handbooks, 1971 estimated from district growth; log-linear between census dates (1 March), held at 1971 after). IPF on
+# taluk x community keeps every division x community total; the age, sex and settlement mix inside a taluk x community is kept.
+taluk_rebase:
+  from: 1958                     # not 1957: from 1957 it reopened the approved 1957 stops (run r5 archived, 2026-11-15)
+  csv: taluk_pop_1951_1971.csv
+  census_month: 3

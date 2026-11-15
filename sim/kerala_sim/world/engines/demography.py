@@ -96,6 +96,48 @@ def census_shape(cfg: dict) -> np.ndarray:
     return shape / shape.sum()
 
 
+def real_taluk_shares(geo: Geo, cfg: dict, year: int, month: int = 1) -> np.ndarray | None:
+    """(76,) A-DM2-11: each taluk's share of its division's people at the start of `month` of `year` on the real Census path
+    (log-linear between the census dates, held at the last census after it). None if the rebase is not configured."""
+    rb = cfg.get("taluk_rebase")
+    if not rb:
+        return None
+    t = pd.read_csv(paths.SIM / "data" / "manual" / rb["csv"], dtype={"taluk_id": str}).set_index("taluk_id")
+    cm = (int(rb.get("census_month", 3)) - 1) / 12
+    yrs = np.array([1951 + cm, 1961 + cm, 1971 + cm])
+    x = min(max(year + (month - 1) / 12, yrs[0]), yrs[-1])
+    P = np.log(np.array([[float(t.loc[str(k), f"pop{y}"]) for y in (1951, 1961, 1971)] for k in geo.base.taluk_id]))
+    p = np.exp(np.array([np.interp(x, yrs, row) for row in P]))
+    out = np.zeros_like(p)
+    for d in range(len(DIVS)):
+        idx = geo.div == d
+        out[idx] = p[idx] / p[idx].sum()
+    return out
+
+
+def rebase_taluks(N: np.ndarray, geo: Geo, shares: np.ndarray, iters: int = 200) -> tuple[np.ndarray, float]:
+    """A-DM2-11: move people between the taluks of each division so the taluk totals equal `shares` x the division total,
+    by IPF on taluk x community (each division x community total kept exactly). Inside a taluk x community the settlement,
+    age and sex mix is kept (one factor). Returns (N, persons moved)."""
+    N = np.array(N, float)
+    X = N[geo.slot].sum(axis=(1, 2, 3))                               # (76, 5)
+    Y = X.copy()
+    for d in range(len(DIVS)):
+        idx = np.where(geo.div == d)[0]
+        m = X[idx].copy()
+        cols = m.sum(0)
+        rows = shares[idx] * cols.sum()
+        for _ in range(iters):
+            m *= (rows / np.maximum(m.sum(1), 1e-300))[:, None]
+            m *= (cols / np.maximum(m.sum(0), 1e-300))[None, :]
+        Y[idx] = m
+    f = np.where(X > 0, Y / np.maximum(X, 1e-300), 1.0)
+    for i, s in enumerate(geo.slot):
+        N[s] *= f[i][None, None, None, :]
+    moved = float(np.abs(Y.sum(1) - X.sum(1)).sum() / 2)
+    return N, moved
+
+
 def taluk_group_totals(geo: Geo, div_groups: dict, iters: int = 400) -> np.ndarray:
     """(76, 3) persons by taluk x (hindu, christian, muslim) (A-DM2-2): the 2011 population share of the taluk times its
     religion columns, fitted by IPF to the canon division x group totals (columns exact, rows to 1e-9 or better)."""
@@ -707,6 +749,12 @@ class Demography(BaseEngine):
             world.put("demography.offsets", self.offsets, self.key)
             world.put("demography.clashes", list(self.clashes), self.key)
             self.year_log[y]["shares_jan"] = self._community_shares()
+            rb = self.core.cfg.get("taluk_rebase") or {}
+            if rb and y >= int(rb["from"]):                              # A-DM2-11: taluks on the real Census path
+                sh = real_taluk_shares(self.core.geo, self.core.cfg, y, 1)
+                self.core.N, moved = rebase_taluks(self.core.N, self.core.geo, sh)
+                self.year_log[y]["taluk_rebase_moved"] = round(moved)
+                assumptions.append("A-DM2-11")
         try:
             flows = world.get("~flows.year", self.key)
         except KeyError:
