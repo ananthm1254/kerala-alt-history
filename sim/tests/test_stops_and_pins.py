@@ -65,3 +65,17 @@ def test_the_1958_steering_file_validates_and_carries_the_stops_and_pinned_bills
     assert stops == ["1958-06", "1958-08"]
     ids = {sh["id"] for sh in st["shocks"]}
     assert {"teachers-service-code-1958", "foreign-investment-act-1958", "panchayats-amendment-1958"} <= ids
+
+
+def test_a_pin_is_released_when_the_pinned_months_session_sat_before_it():
+    """A-LG-P3 (T-0131): spring 1958 sat 4-25 February, so a pin to March was never reached (the Foreign Investment Act waited until July)."""
+    from kerala_sim.legislature.engine import Legislature as L
+    b = types.SimpleNamespace(canon_session="1958-03")
+    me = types.SimpleNamespace(session={"id": "1958-spring", "dates": ["1958-02-04", "1958-02-25"]})
+    me._canon_in_session = lambda bb, sid: sid == "1958-spring"
+    assert L._pin_reached(me, b, "1958-02-10")                       # the session ends before March: released now
+    me.session["dates"][-1] = "1958-03-04"
+    assert not L._pin_reached(me, b, "1958-02-10")                   # a sitting in March remains: wait for the pinned month
+    assert L._pin_reached(me, b, "1958-03-02")
+    me.session = {"id": "1958-budget", "dates": ["1958-07-07"]}
+    assert not L._pin_reached(me, b, "1958-02-10")                   # another session's sittings do not release it

@@ -609,7 +609,7 @@ class Legislature:
             if b.stage in ("committee", "passed", "council", "assent", "deferred"):
                 continue
             canon_here = bool(b.canon_session) and self._canon_in_session(b, sid)
-            if self._pinned(b) and b.stage != "agenda" and b.canon_session and ym < b.canon_session:
+            if self._pinned(b) and b.stage != "agenda" and b.canon_session and not self._pin_reached(b, iso):
                 continue                      # T-0089 (A-LG-P1): introduced at its month, but considered and passed only from the pinned month on
             out.append((0 if canon_here else 1, b.priority, -b.urgency, self.order.index(k), b))
         out.sort(key=lambda t: t[:4])
@@ -635,13 +635,22 @@ class Legislature:
                 else:
                     break
 
+    def _pin_reached(self, b, iso: str) -> bool:
+        """A-LG-P3 (T-0131): a pinned bill is released from its pinned month, or from the start of the session of that month when the session's
+        drawn sittings all fall before it (1958: the spring session sat 4-25 February, so a pin to March was never reached and the Foreign Investment
+        Act waited for July; a winter session sitting only in November never reached a December pin)."""
+        if iso[:7] >= b.canon_session:
+            return True
+        s = self.session
+        return bool(s) and not s.get("special") and bool(s["dates"]) and self._canon_in_session(b, s["id"]) and s["dates"][-1][:7] < b.canon_session
+
     def _pinned_business(self, i: int, iso: str, rng):
         """T-0089 (A-LG-P1): from its pinned month a pinned bill is taken first at every sitting, with its own floor time (the House sits late on it), so
         the budget days that fill the early sittings of the July session do not push it past its month. Ordinary stages and votes."""
         hours = float(self.P.get("pinned_hours", 2.0))
         for k in self.order:
             b = self.bills[k]
-            if not self._pinned(b) or b.status != "open" or not b.canon_session or iso[:7] < b.canon_session:
+            if not self._pinned(b) or b.status != "open" or not b.canon_session or not self._pin_reached(b, iso):
                 continue
             while hours > 0.05 and b.status == "open" and b.stage in ("agenda", "introduced", "reported", "considered", "third"):
                 use = min(hours, b.hours_left)

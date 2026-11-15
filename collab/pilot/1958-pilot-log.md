@@ -39,3 +39,10 @@
 - Spawns this session: none.
 - Builds committed on branch pilot/1958-builds (5fd0dc12); full tests 1365 passed. First steering run `world-1958-01_1958-12-steer-s1958` halted at 1958-06 (stop_at budget) in 11 s, no other halt before it. June stop marked accepted in steer/1958.yaml (G1 (a), engine budget). The halted folder could not be archived (mv: "Device or resource busy", likely OneDrive); still `runs/world-1958-01_1958-12-steer-s1958`, needs archiving as `_archive_world-1958-steer-s1958-r1` before the rerun.
 - User instruction (2026-11-15): the steering run and its review go to a new session (session C, hand-off from this one). The August Planning Board stop (G2) needs the user: report there.
+
+## Session C: phase 4, steering run and review (2026-11-15, Sonnet 5.5, advisor present)
+- Found on arrival: r1 (June halt) and r2 (August halt) already archived and a full provisional run in place (August Planning Board stop passed with `accepted: "PROVISIONAL ..."` in steer/1958.yaml). Taken as step 1 done.
+- Review: `collab/pilot/1958-run-review.md` (checks, 10 findings, triage). Method fault: pinned bills never reached when the session's drawn sittings end before the pinned month (Foreign Investment Act passed in July not March; Panchayats pending at year end). Fixed as A-LG-P3 (`Legislature._pin_reached`), test added; archive r3, rerun clean: FIA assent 18 Feb, Panchayats assent 17 Nov.
+- Spawns: none. Deviations: none (no workers, Antigravity or opencode).
+- Open: price hump June-Sept (India WPI driver, deterministic), defeats on bills (canon carry-on), budget-balance gap and in-year inflation (T-0128), `world check` office-dead rule skipped (reads keys offices.yaml lacks).
+- Advisor call 3 (phase 4, after the hunt): changed: held the commit until the full tests end; asked for the World-registry check of A. J. John's link (done: closed 1958-01), the FIA title garble and the review.md rows (triaged F11-F13). Advisor calls so far: 3 of 4. Archives: r1, r2 were already there on arrival; r3 = the first full run (broken pins), archived before the fix-run.
