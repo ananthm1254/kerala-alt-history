@@ -1,0 +1,67 @@
+tech_id,region,year,metric,value,unit,source
+powerloom_plain,India,1991,powerloom share of fabric output,71.23,percent (FY1991-92; 22588 m sq m total),https://www.indiabudget.gov.in/budget_archive/es96-97/TAB715.HTM Table 7.15 Production of Fabrics
+powerloom_plain,India,1995,powerloom share of fabric output,70.0,percent (FY1995-96; 30151 m sq m),https://www.indiabudget.gov.in/budget_archive/es96-97/TAB715.HTM
+powerloom_plain,India,1991,powerloom output,16089,million sq m (FY1991-92),https://www.indiabudget.gov.in/budget_archive/es96-97/TAB715.HTM
+powerloom_plain,India,1995,powerloom output,21095,million sq m (FY1995-96),https://www.indiabudget.gov.in/budget_archive/es96-97/TAB715.HTM
+cloth_handloom_throw,India,1991,handloom share of fabric output,18.25,percent (FY1991-92; 4123 m sq m),https://www.indiabudget.gov.in/budget_archive/es96-97/TAB715.HTM
+cloth_handloom_throw,India,1995,handloom share of fabric output,23.3,percent (FY1995-96; 7020 m sq m),https://www.indiabudget.gov.in/budget_archive/es96-97/TAB715.HTM
+mill_automatic_loom,India,1991,mill share of fabric output,10.52,percent (FY1991-92; 2376 m sq m),https://www.indiabudget.gov.in/budget_archive/es96-97/TAB715.HTM
+mill_automatic_loom,India,1995,mill share of fabric output,6.7,percent (FY1995-96; incl non-SSI units),https://www.indiabudget.gov.in/budget_archive/es96-97/TAB715.HTM
+mill_automatic_loom,India,1950,mill cloth output,3730,million sq m (FY 1950-51),SECONDARY compiled table 'Production of Cloth' (all-fibre) surfaced via search; primary = Textile Commissioner; exact page not retrieved: https://gktoday.in/?p=8673 (unverified which hit). Use with caution
+powerloom_plain,India,1950,decentralised (powerloom+handloom+hosiery) output,1010,million sq m (FY 1950-51),SECONDARY compiled table 'Production of Cloth' (all-fibre) surfaced via search; primary = Textile Commissioner; exact page not retrieved: https://gktoday.in/?p=8673 (unverified which hit). Use with caution
+mill_automatic_loom,India,1970,mill cloth output,4050,million sq m (FY 1970-71),SECONDARY compiled table 'Production of Cloth' (all-fibre) surfaced via search; primary = Textile Commissioner; exact page not retrieved: https://gktoday.in/?p=8673 (unverified which hit). Use with caution
+powerloom_plain,India,1970,decentralised (powerloom+handloom+hosiery) output,3550,million sq m (FY 1970-71),SECONDARY compiled table 'Production of Cloth' (all-fibre) surfaced via search; primary = Textile Commissioner; exact page not retrieved: https://gktoday.in/?p=8673 (unverified which hit). Use with caution
+mill_automatic_loom,India,1990,mill cloth output,2590,million sq m (FY 1990-91),SECONDARY compiled table 'Production of Cloth' (all-fibre) surfaced via search; primary = Textile Commissioner; exact page not retrieved: https://gktoday.in/?p=8673 (unverified which hit). Use with caution
+powerloom_plain,India,1990,decentralised (powerloom+handloom+hosiery) output,20340,million sq m (FY 1990-91),SECONDARY compiled table 'Production of Cloth' (all-fibre) surfaced via search; primary = Textile Commissioner; exact page not retrieved: https://gktoday.in/?p=8673 (unverified which hit). Use with caution
+mill_automatic_loom,India,2000,mill cloth output,1670,million sq m (FY 2000-01),SECONDARY compiled table 'Production of Cloth' (all-fibre) surfaced via search; primary = Textile Commissioner; exact page not retrieved: https://gktoday.in/?p=8673 (unverified which hit). Use with caution
+powerloom_plain,India,2000,decentralised (powerloom+handloom+hosiery) output,38563,million sq m (FY 2000-01),SECONDARY compiled table 'Production of Cloth' (all-fibre) surfaced via search; primary = Textile Commissioner; exact page not retrieved: https://gktoday.in/?p=8673 (unverified which hit). Use with caution
+powerloom_plain,India,1990,"Textile Commissioner split: handloom 4295, powerloom 13348, mill 2589 (total 23330)",13348,million sq m (FY1990-91 powerloom),https://cicr.org.in/wp-content/uploads/sector_wise_production_of_cloth.pdf (URL returned 404 on my retrieval; value taken from search summary only - UNVERIFIED)
+paddy_hyv_irri,India,1970,HYV area all crops,15.4,million ha (FY1970-71; ALL crops not rice),https://www.indiabudget.gov.in/budget_archive/es98-99/chap85.pdf (via search; page blocked 403 on direct fetch) ; RBI Table 24 gives 15.38
+paddy_hyv_irri,India,1980,HYV area all crops,43.1,million ha (FY1980-81; all crops),same; RBI 43.08
+paddy_hyv_irri,India,1990,HYV area all crops,65.0,million ha (FY1990-91; all crops),same; RBI 64.98
+paddy_chem_fert,India,1970,total rice area,37381,thousand ha (FY1970-71),https://desagri.gov.in/wp-content/uploads/2021/04/AI_7.pdf
+paddy_chem_fert,India,1980,total rice area,40237,thousand ha (FY1980-81),same
+paddy_chem_fert,India,1990,total rice area,42744,thousand ha (FY1990-91),same
+paddy_hyv_irri,India,1990,HYV share of rice area (start of 1990s decade),58.4,percent (year approximate: start of 1990s),"https://www.fao.org/4/x6905e/x6905e09.htm Siddiq, Bridging the rice yield gap (58.4 to 74.0 over the nineties)"
+paddy_hyv_irri,India,1998,HYV share of rice area (end of 1990s window),74.0,percent (year approximate),same
+paddy_hyv_irri,Kerala,1970,HYV share of gross rice area,18.17,percent (FY1970-71),https://i-scholar.in/index.php/CURS/article/download/169220/156716 (via search snippet; not read in full)
+paddy_hyv_irri,Kerala,2010,HYV share of gross rice area,92.98,percent (FY2010-11),same
+paddy_chem_fert,India,1950,NPK fertiliser use,0.49,kg/ha (FY1950-51; one source says 0.52),https://www.fao.org/3/a0257e/A0257E03.htm and ipipotash.org Tewatia paper (via search; Fertiliser Association of India origin)
+paddy_chem_fert,India,1965,NPK fertiliser use,5.05,kg/ha (FY1965-66),same
+paddy_chem_fert,India,1969,NPK fertiliser use,11.04,kg/ha (FY1969-70),same
+paddy_chem_fert,India,1979,NPK fertiliser use,30.99,kg/ha (FY1979-80),same
+paddy_chem_fert,India,1989,NPK fertiliser use,63.47,kg/ha (FY1989-90),same
+paddy_chem_fert,India,1999,NPK fertiliser use,94.9,kg/ha (FY1999-2000; another report 94.72),same
+paddy_chem_fert,India,2000,NPK fertiliser use,89.3,kg/ha (FY2000-01; 16.70 Mt),same (series mismatch with 1999-00 value noted)
+paddy_tractor,India,1961,agricultural tractors in use,31016,"number (calendar year, FAO series)",https://db.nomics.world/FAO/RM/5116.100.2455011
+paddy_tractor,India,1971,agricultural tractors in use,143000,"number (calendar year, FAO series)",https://db.nomics.world/FAO/RM/5116.100.2455011
+paddy_tractor,India,1981,agricultural tractors in use,417769,"number (calendar year, FAO series)",https://db.nomics.world/FAO/RM/5116.100.2455011
+paddy_tractor,India,1991,agricultural tractors in use,1063012,"number (calendar year, FAO series)",https://db.nomics.world/FAO/RM/5116.100.2455011
+paddy_tractor,India,1951,agricultural tractors in use (estimate),8500,number,"https://en.wikipedia.org/wiki/Tractors_in_India (pointer; secondary estimate, conflicts in method with FAO series)"
+fish_inp_boat,Kerala,1980,mechanised fishing vessels,983,number,https://core.ac.uk/download/287791085.pdf (via search summary; direct fetch 403) (Anon 1981)
+fish_inp_boat,Kerala,1998,mechanised fishing vessels,5088,number,https://core.ac.uk/download/287791085.pdf (via search summary; direct fetch 403)
+fish_inp_boat,Kerala,2005,mechanised fishing vessels,5504,number,https://core.ac.uk/download/287791085.pdf (via search summary; direct fetch 403) (CMFRI 2006)
+fish_inp_boat,Kerala,2010,mechanised fishing vessels,4722,number,https://eprints.cmfri.org.in/10979/1/226-11.pdf (CMFRI Marine Fisheries Census 2010)
+fish_outboard,Kerala,2010,motorised craft,11175,number,same
+fish_country_craft,Kerala,2010,non-mechanised non-motorised craft,5884,number,same
+fish_country_craft,Kerala,2010,total craft,21781,number,same
+fish_inp_boat,Kerala,1972,motorised fishing boats (claim; definition unclear; conflicts with 983 mechanised in 1980),5000,number approx (early 1970s),https://www.onmanorama.com/lifestyle/keralaspora/2021/06/13/how-norway-helped-modernise-kerala-fishing-industry.html - LOW CONFIDENCE
+cashew_hand_shell,Kerala,1947,cashew factories,170,number,https://en.wikipedia.org/wiki/Cashew_business_in_Kollam (pointer; secondary)
+cashew_hand_shell,Kerala,1966,cashew factories,211,number (of 273 in India),same
+cashew_hand_shell,Kerala,2009,cashew factories in Kollam/Kerala (254 of 296; ambiguous denominator),254,number,same
+rubber_rrii105,India,2000,natural rubber yield,1576,kg/ha (FY2000-01; production 630 kt),https://www.indiabudget.gov.in/budget_archive/es2001-02/chapt2002/chap86.pdf (via search)
+rubber_rrii105,Kerala,2009,rubber yield Kerala,1419,kg/ha (FY2009-10; India 1784),"https://dyuthi.cusat.ac.in/ (CUSAT thesis; via search, URL unspecified)"
+rubber_rrii105,India,1980,yield advantage of RRII 105 over RRIM 600,369,kg/ha/yr (study estimate),https://core.ac.uk/download/236019789.pdf
+rubber_rrii105,Kerala,1974,Kerala share of India rubber area,94,percent (1950-51 to 1974-75 period),https://dyuthi.cusat.ac.in/jspui/bitstream/purl/974/8/Dyuthi-T0285.pdf (via search)
+tel_cellular,India,2000,teledensity,2.86,telephones per 100 population,RBI Handbook table (117) via search: https://website.rbi.org.in/documents/87730/30842423/117TABLEb90ecbd93c464dfa89d5a068e9340055.pdf (direct download blocked)
+tel_cellular,India,2001,teledensity,3.53,per 100,same
+tel_cellular,India,2002,teledensity,4.29,per 100,same
+tel_cellular,Kerala,2001,households with telephone (any),19.1,percent of households (Census),https://twocircles.net/?p=282960
+tel_cellular,Kerala,2011,households with telephone (landline or mobile),90,percent of households approx (Census),same
+elec_hydro,Kerala,2009,per capita electricity consumption,420,kWh (FY2009-10),sim/data/manual/econ_kerala_power_kseb.csv (existing in repo; KSEB Power System Statistics 2019-20)
+elec_hydro,Kerala,2019,per capita electricity consumption,657,kWh (FY2019-20),sim/data/manual/econ_kerala_power_kseb.csv (existing in repo; KSEB Power System Statistics 2019-20)
+elec_hydro,Kerala,2009,installed capacity,2752.96,MW,sim/data/manual/econ_kerala_power_kseb.csv (existing in repo; KSEB Power System Statistics 2019-20)
+cloth_handloom_throw,Kerala,1999,"handloom weavers (before 2000s, approx)",200000,persons approx,https://deccanherald.com/india/kerala/threads-of-decline-keralas-handloom-hubsstruggle-to-survive-4096095 (quote of Handloom Director; vague timing)
+cloth_handloom_throw,Kerala,2002,"handloom weavers (early 2000s, approx)",50000,persons approx,same
+cloth_handloom_throw,Kerala,2025,handloom weavers (now),20000,persons approx,same
+coconut_hybrid_txd,India,1934,first hybrid planted at Nileshwar,1,event,https://krishi.icar.gov.in/jspui/bitstream/123456789/24188/1/Genetic%20Resource%20Management%20and%20Improved%20Varieties%20of%20Coconut.pdf

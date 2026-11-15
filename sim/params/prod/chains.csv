@@ -1,0 +1,133 @@
+good,input,coef,note
+rice_milled,paddy,0.82,A-PD-2 (C) milling: paddy is most of the value of milled rice
+coconut_oil,copra,0.80,A-PD-2 (C) expeller or chakku; oilcake is the joint product
+oilcake,copra,0.10,A-PD-2 (C) joint product share
+copra,coconut,0.75,A-PD-2 (C) drying
+coir_fibre,husk,0.35,A-PD-2 (C) retting and beating
+coir_yarn,coir_fibre,0.50,A-PD-2 (C) spinning
+coir_mats,coir_yarn,0.45,A-PD-2 (C) weaving
+coir_rope,coir_yarn,0.50,A-PD-2 (C)
+desiccated_coconut,coconut,0.60,A-PD-2 (C)
+toddy,coconut,0.05,A-PD-2 (C) the tree's yield forgone (rent) is small in value
+cashew_kernel,raw_cashew,0.70,A-PD-2 (C) raw nut is most of the cost of kernels
+cnsl,raw_cashew,0.10,A-PD-2 (C) shell liquid from the shells
+tea_made,tea_leaf,0.55,A-PD-2 (C)
+sugar_jaggery,sugarcane,0.65,A-PD-2 (C)
+edible_oil_other,pulses_millets,0.10,A-PD-2 (C) stand-in for groundnut; mostly imported oil
+food_processed,wheat_flour,0.30,A-PD-2 (C)
+food_processed,sugar_jaggery,0.10,
+food_processed,coconut_oil,0.05,
+food_modern,wheat_flour,0.25,A-PD-2 (C)
+food_modern,sugar_jaggery,0.15,
+fish_cured,fish_marine,0.55,A-PD-2 (C)
+fish_frozen,prawns,0.60,A-PD-2 (C) freezing and canning are mostly prawns
+fish_meal,fish_marine,0.50,A-PD-2 (C)
+animal_feed,oilcake,0.40,A-PD-2 (C)
+animal_feed,rice_milled,0.10,bran
+milk_dairy,animal_feed,0.20,A-PD-2 (C)
+poultry_eggs,animal_feed,0.40,A-PD-2 (C)
+handloom_cloth,cotton_yarn,0.50,A-PD-2 (C) yarn is half the value of handloom cloth
+powerloom_cloth,cotton_yarn,0.55,A-PD-2 (C)
+mill_cloth,cotton_yarn,0.45,A-PD-2 (C) integrated mills buy cotton; yarn stands in
+garments,mill_cloth,0.35,A-PD-2 (C)
+garments,handloom_cloth,0.10,
+beedi,forest_produce,0.30,A-PD-2 (C) tendu leaf and tobacco (tobacco in forest produce: weak)
+tiles,stone_laterite,0.05,A-PD-2 (C) clay counted with stone
+tiles,firewood,0.15,A-PD-2 (C) kiln fuel
+bricks,firewood,0.20,A-PD-2 (C)
+pottery,firewood,0.15,
+furniture,timber,0.40,A-PD-2 (C)
+plywood,timber,0.45,A-PD-2 (C)
+boats_wooden,timber,0.40,A-PD-2 (C)
+cane_products,bamboo_reeds,0.40,
+handicrafts,timber,0.10,
+handicrafts,metal_products,0.15,brass and bell metal
+jewellery,metal_products,0.70,A-PD-2 (C) gold is in metal products (imported)
+footwear_leather,meat_livestock,0.25,A-PD-2 (C) hides
+rayon_pulp,bamboo_reeds,0.25,A-PD-2 (C) bamboo and eucalyptus pulpwood
+rayon_pulp,chemicals_basic,0.15,
+paper,bamboo_reeds,0.25,A-PD-2 (C)
+paper,chemicals_basic,0.10,
+tyres,rubber_sheet,0.35,A-PD-2 (C) natural rubber is about a third of tyre value
+tyres,chemicals_basic,0.12,carbon black and chemicals
+tyres,cotton_yarn,0.08,tyre cord
+rubber_goods,rubber_sheet,0.35,A-PD-2 (C)
+rubber_goods,chemicals_basic,0.08,
+fertiliser,petroleum,0.25,A-PD-2 (C) naphtha or fuel feedstock
+fertiliser,chemicals_basic,0.15,sulphur and acids
+titanium_dioxide,mineral_sands,0.25,A-PD-2 (C)
+titanium_dioxide,chemicals_basic,0.20,
+rare_earths,mineral_sands,0.30,A-PD-2 (C)
+chemicals_basic,limeshell,0.05,A-PD-2 (C)
+chemicals_basic,edible_oil_other,0.0,
+soap_cosmetics,coconut_oil,0.35,A-PD-2 (C)
+soap_cosmetics,chemicals_basic,0.15,
+pharmaceuticals,chemicals_basic,0.30,
+plastics,petroleum,0.30,A-PD-2 (C) polymers
+cement,limeshell,0.20,A-PD-2 (C)
+cement,china_clay,0.05,
+glass_ceramics,china_clay,0.20,A-PD-2 (C)
+glass_ceramics,sand_gravel,0.05,
+aluminium,chemicals_basic,0.45,A-PD-2 (C) alumina stands in (imported)
+conductors_cables,aluminium,0.55,A-PD-2 (C)
+steel_castings,metal_products,0.40,A-PD-2 (C) scrap and billets
+metal_products,steel_castings,0.30,
+machinery,steel_castings,0.25,
+machinery,metal_products,0.15,
+electrical,metal_products,0.20,
+electrical,conductors_cables,0.10,
+electronics,electrical,0.20,
+ships,steel_castings,0.35,
+ships,machinery,0.20,
+vehicles,steel_castings,0.20,
+vehicles,tyres,0.05,
+vehicles,machinery,0.20,
+bicycles,steel_castings,0.30,
+bicycles,tyres,0.05,
+instruments,metal_products,0.20,
+printing,paper,0.35,
+construction_residential,stone_laterite,0.10,A-PD-2 (C)
+construction_residential,tiles,0.06,
+construction_residential,timber,0.10,
+construction_residential,cement,0.05,
+construction_residential,sand_gravel,0.05,
+construction_residential,bricks,0.04,
+construction_other,cement,0.12,
+construction_other,steel_castings,0.10,
+construction_other,stone_laterite,0.06,
+construction_other,sand_gravel,0.05,
+construction_other,timber,0.05,
+construction_works,cement,0.10,
+construction_works,stone_laterite,0.12,
+construction_works,steel_castings,0.06,
+construction_works,petroleum,0.05,bitumen and fuel
+construction_works,sand_gravel,0.06,
+electricity,petroleum,0.02,A-PD-2 (C) hydro system in 1958: little fuel
+road_goods,petroleum,0.25,A-PD-2 (C)
+road_goods,tyres,0.06,
+road_passenger,petroleum,0.22,
+road_passenger,tyres,0.05,
+inland_water,petroleum,0.05,
+shipping_ports,petroleum,0.10,
+air,petroleum,0.30,
+hotels,rice_milled,0.15,A-PD-2 (C)
+hotels,vegetables_fruit,0.08,
+hotels,coconut_oil,0.04,
+hotels,fish_marine,0.05,
+hotels,milk_dairy,0.05,
+hotels,firewood,0.05,
+tourism,hotels,0.30,
+tourism,road_passenger,0.10,
+printing,chemicals_basic,0.05,
+education,printing,0.03,
+health,pharmaceuticals,0.15,
+public_admin,printing,0.02,
+fish_marine,boats_wooden,0.06,A-PD-2 (C) craft and nets
+fish_marine,petroleum,0.0,country craft: no fuel
+prawns,boats_wooden,0.06,
+paddy,animal_feed,0.0,
+paddy,fertiliser,0.02,A-PD-2 (C) little chemical fertiliser in 1958
+rubber_sheet,chemicals_basic,0.02,formic acid
+rubber_sheet,firewood,0.03,smoking
+tea_leaf,fertiliser,0.06,A-PD-2 (C)
+coffee,fertiliser,0.04,

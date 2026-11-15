@@ -1,0 +1,258 @@
+"""The production layer's annual step (D20 section 3). Pure: (state, catalogue, params, inputs) -> (state, outputs).
+
+Inputs (dict; every key optional, a missing key leaves the base value):
+    year           the year being made (state.year + 1)
+    hh_growth      {household category: real factor against the base year}; "all" for goods with no category
+    income_pc      real income per head against the base year (Engel shift within a category, A-PD-6)
+    gov_growth, inv_growth   real factors against the base year
+    export_growth  (G,) or float: real world-demand factor for exports (a capacity pull for tradables)
+    p_border       (G,) tradable price index against the base year (default: unchanged)
+    wage_index     nominal earnings index against the base year (default 1)
+    militancy      (S,) 0..1 union militancy by sector (labour engine)
+    power_ok       0..1 share of power demand met (development engine)
+    hurdle_rel     (S,) the hurdle against its base value (firms engine); default 1
+    mode           "sovereign" | "real" (technique availability, A-PD-10)
+    frozen         True: no switches, no learning, entrants keep the base technique (the twin)
+    setups         list of active setup dicts (P6)
+Deterministic (canon draw); an ensemble adds noise outside the kernel.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+from .catalog import SECTORS, Catalog
+from .state import ProdState
+
+S = len(SECTORS)
+
+
+def _vec(x, n, default):
+    if x is None:
+        return np.full(n, default, float)
+    a = np.asarray(x, float)
+    return np.full(n, float(a)) if a.ndim == 0 else a
+
+
+def demand(st: ProdState, cat: Catalog, inp: dict) -> np.ndarray:
+    """(G,) domestic final demand in volume."""
+    c = st.cal
+    hg = inp.get("hh_growth") or {}
+    allg = float(hg.get("all", 1.0))
+    cat_g = np.array([float(hg.get(l, allg)) if l else allg for l in cat.les])
+    y = float(inp.get("income_pc", 1.0))
+    eng = y ** (cat.elast - 1.0)
+    hh0 = c["hh0"]
+    # renormalise the Engel shift within each category so a category's total follows its own growth
+    keys = [l or "_" for l in cat.les]
+    norm = np.ones(cat.G)
+    for k in set(keys):
+        m = np.array([x == k for x in keys])
+        den = (hh0[m] * eng[m]).sum()
+        if den > 0:
+            norm[m] = hh0[m].sum() / den
+    return hh0 * cat_g * eng * norm + c["gov0"] * float(inp.get("gov_growth", 1.0)) + c["inv0"] * float(inp.get("inv_growth", 1.0))
+
+
+def unit_costs(st: ProdState, cat: Catalog, par: dict, W: float, A: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Per establishment: variable cost and labour (thousand workers) per unit of output."""
+    c, e = st.cal, st.est
+    t, g = e["tech"], e["good"]
+    s = cat.sector_of[g]
+    tw = np.array(par["tier_wage"], float)
+    lab = c["lab_unit"][s] * c["lab_int"][g] * cat.lab_rel[t] / e["z"]
+    labc = lab * (cat.tier[t] @ tw) * c["omega"][s] * W
+    mat = A[t] @ st.p
+    return mat + labc, lab
+
+
+def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState, dict]:
+    st = st0.copy()
+    year = int(inp.get("year", st.year + 1))
+    c, e = st.cal, st.est
+    frozen = bool(inp.get("frozen", False))
+    mode = inp.get("mode", "sovereign")
+    A = cat.A * c["a_scale"][None, :]
+    W = float(inp.get("wage_index", 1.0))
+    mk, iv, ad = par["market"], par["invest"], par["adopt"]
+    # prices of tradables
+    pb = _vec(inp.get("p_border"), cat.G, 1.0)
+    st.p = np.where(cat.tradable, pb, st.p)
+    f = demand(st, cat, inp)
+    cap = st.capacity()
+    g_of = e["good"]
+    Cg = np.bincount(g_of, weights=cap, minlength=cat.G)
+    vc, lab = unit_costs(st, cat, par, W, A)
+    pe = st.p[g_of]
+    m = (pe - vc) / np.maximum(pe, 1e-12)
+    m0 = c["m0"][g_of]
+    trd = cat.tradable[g_of]
+    u_T = np.clip(c["util0"][g_of] + mk["util_slope"] * (m - m0), 0.3, mk["util_max"])
+    mat_e = (A[e["tech"]] @ st.p)
+    u_T = np.where(pe < mat_e, 0.0, u_T)                  # a unit stops only when the price does not cover its materials: household
+                                                          # producers (coir spinning, handloom) keep working below a full wage (A-PD-22)
+    # fixed point: non-tradables meet demand (final + intermediate) up to util_max
+    q_e = np.where(trd, cap * u_T, cap * c["util0"][g_of])
+    for _ in range(60):
+        I = (A[e["tech"]] * q_e[:, None]).sum(axis=0)
+        D = f + I
+        ratio = np.where(Cg > 0, D / np.where(Cg > 0, Cg, 1.0), 0.0)
+        qn = np.where(trd, q_e, cap * np.minimum(ratio[g_of], mk["util_max"]))
+        if np.max(np.abs(qn - q_e)) < 1e-9 * max(1.0, q_e.sum()):
+            q_e = qn
+            break
+        q_e = qn
+    I = (A[e["tech"]] * q_e[:, None]).sum(axis=0)
+    D = f + I
+    q = np.bincount(g_of, weights=q_e, minlength=cat.G)
+    unmet = np.where(~cat.tradable, np.maximum(D - q, 0.0), 0.0)
+    net = np.where(cat.tradable, q - D, 0.0)              # net exports by good (negative = imports)
+    # non-tradable prices: cost plus the base margin, times demand pressure, adjusted partly (A-PD-7)
+    vc_g = np.bincount(g_of, weights=vc * q_e, minlength=cat.G) / np.maximum(q, 1e-12)
+    vc_g = np.where(q > 0, vc_g, st.p)
+    press = np.where(Cg > 0, (D / np.maximum(Cg * c["util0"], 1e-12)), 1.0) ** (1.0 / mk["nontradable_price_elasticity"])
+    p_target = (vc_g + c["m0"] * W) * np.clip(press, 0.5, 2.0)   # A-PD-7b: cost plus the base margin, the margin moving with earnings
+    p_target = np.where(q > 0, p_target, st.p)             # a good nobody makes keeps its price
+    st.p = np.where(cat.tradable, st.p, st.p + mk["price_adjust"] * (p_target - st.p))
+    # profits and returns
+    s_e = cat.sector_of[g_of]
+    pK = 1.0
+    K_e = cap * c["kap"][s_e] * cat.cap_rel[e["tech"]] / e["z"]
+    prof = q_e * (st.p[g_of] - vc)
+    r_e = np.where(K_e > 0, prof / np.maximum(K_e * pK, 1e-12) - c["delta"][s_e], 0.0)
+    h = c["r0_g"][g_of] * _vec(inp.get("hurdle_rel"), S, 1.0)[s_e]
+    # ---- investment: replacement and growth go to the cheapest available technique (vintage turnover)
+    avail = np.ones(cat.T, bool) if not frozen else np.isin(np.arange(cat.T), c["base_t"])
+    if not frozen:
+        avail = cat.available(year, mode, par)
+    militancy = _vec(inp.get("militancy"), S, 0.0)
+    power_ok = float(inp.get("power_ok", 1.0))
+    fc_t = full_cost_by_tech(st, cat, par, W, A, avail, power_ok)
+    exp_g = _vec(inp.get("export_growth"), cat.G, 1.0)
+    pull_D = np.where(cat.tradable, np.maximum(D, 0.0) + np.maximum(c["q0"] - c["absorb0"], 0.0) * exp_g, D)
+    pull = np.where(Cg > 0, c["cap0"] * pull_D / np.maximum(c["pull0"], 1e-12) / np.maximum(Cg, 1e-12) - 1.0, 0.0)   # market growth since 1958
+    invest = 0.0
+    adds = []
+    named = np.array([x != "" for x in e["name"]])
+    for i in range(len(q_e)):
+        if named[i]:
+            continue                                       # named works: capacity changes only by decision (A-PD-8)
+        gr = iv["expand_k"] * (r_e[i] - h[i]) + (pull[g_of[i]] / iv["pull_years"] if r_e[i] > 0.5 * h[i] else 0.0)
+        gr = float(np.clip(gr, -c["delta"][s_e[i]], iv["max_growth"]))
+        dep = c["delta"][s_e[i]] * cap[i]
+        gross = max(0.0, dep + gr * cap[i])
+        e["cap"][i] = max(cap[i] - dep, 0.0) / max(e["n"][i] * e["z"][i], 1e-12)       # scrap the year's depreciation
+        if gross > 0:
+            adds.append((i, gross))
+    # loss years and exit
+    e["loss"] = np.where(prof < 0, e["loss"] + 1, 0)
+    ex = (e["loss"] >= iv["exit_after_loss_years"]) & ~named
+    e["cap"] = np.where(ex, e["cap"] * (1 - iv["exit_share"]), e["cap"])
+    # adoption: conversion of existing capacity (D20 step 7)
+    conv_log = []
+    if not frozen:
+        for i in range(len(q_e)):
+            if named[i] or e["cap"][i] <= 0:
+                continue
+            t = e["tech"][i]
+            best = best_tech(cat, fc_t, avail, g_of[i])
+            if best is None or best == t:
+                continue
+            G_ = (fc_t[t] - fc_t[best]) / max(fc_t[t], 1e-12)
+            s = ad["s_max"] / (1.0 + np.exp(-ad["k"] * (G_ - ad["g0"])))
+            F = 1.0 - ad["union_weight"] * militancy[s_e[i]] if cat.labour_saving[best] else 1.0
+            share = float(np.clip(s * F, 0.0, 1.0))
+            if share <= 1e-6:
+                continue
+            moved = e["cap"][i] * share
+            e["cap"][i] -= moved
+            adds.append((("conv", i, best), moved * e["n"][i] * e["z"][i]))
+            conv_log.append({"good": cat.goods[g_of[i]], "from": cat.tech_ids[t], "to": cat.tech_ids[best], "share": round(share, 4)})
+    # place new capacity
+    for key, vol in adds:
+        if isinstance(key, tuple):
+            _, i, t_new = key
+        else:
+            i = key
+            t_new = best_tech(cat, fc_t, avail, g_of[i]) if not frozen else e["tech"][i]
+            t_new = e["tech"][i] if t_new is None else t_new
+        j = st.find_bin(int(g_of[i]), int(t_new), int(e["div"][i]), int(e["owner"][i]))
+        if j < 0:
+            j = st.add(int(g_of[i]), int(t_new), int(e["div"][i]), int(e["owner"][i]), 1.0, 0.0, 1.0, year)
+            e = st.est
+        e["cap"][j] += vol / max(e["n"][j] * e["z"][j], 1e-12)
+        invest += vol * c["kap"][cat.sector_of[g_of[i]]] * cat.cap_rel[int(t_new)]
+    # learning by doing (A-PD-11)
+    t_e = st0.est["tech"]
+    out_t = np.bincount(t_e, weights=q_e, minlength=cat.T)
+    ref = st.hist.get("cum_ref", np.where(np.isin(np.arange(cat.T), c["base_t"]), st.cum, 0.0)).copy()
+    newly = (ref <= 0) & (out_t > 0)
+    st.cum = st.cum + out_t
+    ref = np.where(newly, out_t, ref)
+    if not frozen:                                       # A-PD-11: z of a technique = (cumulative / first year's output)^b, capped
+        zt = np.where(ref > 0, np.clip((np.maximum(st.cum, 1e-12) / np.maximum(ref, 1e-12)) ** par["learning"]["b"], 1.0, par["learning"]["cap"]), 1.0)
+        e = st.est
+        old = e["z"].copy()
+        e["z"] = np.maximum(old, zt[e["tech"]])           # z never falls; capacity per unit is rescaled so the volume is kept
+        e["cap"] = e["cap"] * old / e["z"]
+    st.compact()
+    st.year = year
+    st.W = W
+    out = aggregate(st0, cat, par, q_e, vc, lab, prof, K_e, A, D, q, net, unmet, f)
+    out.update({"year": year, "conversions": conv_log, "investment_lakh": float(invest)})
+    st.hist = {"q": q, "absorb": D, "cum_ref": ref}
+    return st, out
+
+
+def full_cost_by_tech(st, cat, par, W, A, avail, power_ok) -> np.ndarray:
+    """(T,) full unit cost of new capacity with technique t at current prices: inputs + labour + capital charge."""
+    c = st.cal
+    s = cat.sector_of[cat.good_of]
+    tw = np.array(par["tier_wage"], float)
+    lab = c["lab_unit"][s] * c["lab_int"][cat.good_of] * cat.lab_rel
+    labc = lab * (cat.tier @ tw) * c["omega"][s] * W
+    kchg = c["kap"][s] * cat.cap_rel * (np.maximum(c["r0"][s], 0.02) + c["delta"][s]) / c["util0"][cat.good_of]
+    pw = A[:, cat.goods.index("electricity")] if "electricity" in cat.goods else 0.0
+    shortage = (1.0 - power_ok) * pw * 5.0              # A-PD-21 (C): an unreliable grid weighs on power-hungry techniques
+    fc = A @ st.p + labc + kchg + shortage
+    return np.where(avail, fc, np.inf)
+
+
+def best_tech(cat: Catalog, fc_t: np.ndarray, avail: np.ndarray, g: int):
+    idx = np.where((cat.good_of == g) & avail & np.isfinite(fc_t))[0]
+    if len(idx) == 0:
+        return None
+    return int(idx[np.argmin(fc_t[idx])])
+
+
+def aggregate(st0, cat, par, q_e, vc, lab, prof, K_e, A, D, q, net, unmet, f) -> dict:
+    e = st0.est
+    g_of = e["good"]
+    s_e = cat.sector_of[g_of]
+    va_real_e = q_e * (1.0 - A[e["tech"]].sum(axis=1))
+    emp_e = q_e * lab
+    tw = np.array(par["tier_wage"], float)
+    tiers = (emp_e[:, None] * cat.tier[e["tech"]])
+    out = {
+        "va_real_s": np.bincount(s_e, weights=va_real_e, minlength=S),
+        "emp_s": np.bincount(s_e, weights=emp_e, minlength=S),
+        "emp_tier": tiers.sum(axis=0),
+        "emp_tier_s": np.vstack([np.bincount(s_e, weights=tiers[:, k], minlength=S) for k in range(tiers.shape[1])]).T,
+        "capital_s": np.bincount(s_e, weights=K_e, minlength=S),
+        "profit_s": np.bincount(s_e, weights=prof, minlength=S),
+        "q": q, "D": D, "net": net, "unmet": unmet, "f": f,
+        "co2_t": float((cat.co2[e["tech"]] * q_e).sum()), "biomass_t": float((cat.biomass[e["tech"]] * q_e).sum()),
+        "power_lakh": float((A[e["tech"], cat.goods.index("electricity")] * q_e).sum()),
+        "tech_share": tech_shares(cat, e["tech"], q_e),
+    }
+    return out
+
+
+def tech_shares(cat, t_e, q_e) -> dict:
+    out_t = np.bincount(t_e, weights=q_e, minlength=cat.T)
+    tot = np.bincount(cat.good_of, weights=out_t, minlength=cat.G)
+    res = {}
+    for t in np.nonzero(out_t)[0]:
+        g = cat.good_of[t]
+        if tot[g] > 0 and not cat.tech_ids[t].endswith(".base"):
+            res[cat.tech_ids[t]] = float(out_t[t] / tot[g])
+    return res

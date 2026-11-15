@@ -50,6 +50,7 @@ bamboo_reeds,Bamboo and reeds,forestry_mining,N,,
 forest_produce,Minor forest produce,forestry_mining,T,,
 mineral_sands,Mineral sands (ilmenite rutile monazite zircon),forestry_mining,T,,
 china_clay,China clay,forestry_mining,T,,
+coal,Coal (imported),forestry_mining,T,fuel_light,no Kerala coal; imported
 limeshell,Limeshell and limestone,forestry_mining,N,,
 stone_laterite,Granite and laterite stone,forestry_mining,N,,
 sand_gravel,Sand and gravel,forestry_mining,N,,

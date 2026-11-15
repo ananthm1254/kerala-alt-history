@@ -1,0 +1,178 @@
+# Production layer (D20) parameters. Assumptions A-PD-n are registered in sim/ENGINES.md. Grades: A official statistic,
+# B secondary compilation, C placeholder or stylised (weak). Change a number here, never an output.
+
+base_year: 1958
+shadow_from: "1959-01"     # World mode rule in params/world_modes.yaml
+live_from: 9999            # D20 section 4: nothing live until the user approves (each link below has its own switch)
+live:
+  index_to_econ_m: 9999    # (a) prod.index enters econ_m by output_from / mode index
+  retire_trend_add: 9999   # (b) A-EC-G3/G4 set to zero for live sectors
+  labour_tiers: 9999       # (c) labour demand by tier to the labour engine
+  investment_posts: 9999   # (d) expansions and switches to the investment register
+
+tiers: [unskilled, semiskilled, skilled, technical, managerial]
+divisions: [Travancore, Cochin, Malabar, Canara, Islands]
+owners: [household, domestic_group, state, foreign, cooperative]
+
+# A-PD-1 (C): relative annual earnings by skill tier (unskilled = 1). Stylised from the 1950s wage ladder (casual
+# labour, mill operative, fitter or clerk, engineer or teacher, manager). Range +-30% on each step.
+tier_wage: [1.0, 1.5, 2.2, 3.5, 6.0]
+
+# A-PD-3 (C): workers by skill tier within each econ sector (shares sum to 1). Kerala 1961: most workers had at most
+# primary schooling (Census 1961, sim/data/manual/kerala_census1961_edu_activity.csv); technical and managerial
+# tiers stand for matriculates with training and graduates. Weak until the Census 1961 industrial-education cross
+# table is found (NEEDS-DATA).
+tier_mix:
+  rice_food:               [0.86, 0.11, 0.02, 0.005, 0.005]
+  plantations:             [0.80, 0.12, 0.04, 0.02, 0.02]
+  coconut_coir:            [0.80, 0.15, 0.03, 0.01, 0.01]
+  cashew:                  [0.88, 0.08, 0.02, 0.01, 0.01]
+  fisheries:               [0.80, 0.15, 0.04, 0.005, 0.005]
+  forestry_mining:         [0.70, 0.18, 0.07, 0.03, 0.02]
+  other_traditional:       [0.55, 0.30, 0.12, 0.01, 0.02]
+  modern_mfg:              [0.30, 0.35, 0.22, 0.08, 0.05]
+  construction_utilities:  [0.60, 0.20, 0.14, 0.04, 0.02]
+  trade_transport_tourism: [0.35, 0.35, 0.20, 0.04, 0.06]
+  finance_realestate:      [0.10, 0.20, 0.40, 0.15, 0.15]
+  public_admin_edu_health: [0.20, 0.20, 0.20, 0.32, 0.08]
+  it_business:             [0.05, 0.10, 0.25, 0.45, 0.15]
+
+# A-PD-4 (C): capital per unit of annual output (capital-output ratio on gross output, Rs of capital at 1958 prices
+# per Rs of output) for a sector's base technique, and its imported share. Stylised from Indian plan-era capital-
+# output ratios on value added (agriculture ~1.5-2, factory industry ~2-3, utilities ~6-8, dwellings ~10) times the
+# value-added ratio. Replaced by prod_sector_ratios_india.csv where the research gives a figure.
+capital_output:
+  rice_food: 0.9
+  plantations: 1.6
+  coconut_coir: 0.6
+  cashew: 0.3
+  fisheries: 0.8
+  forestry_mining: 1.2
+  other_traditional: 0.4
+  modern_mfg: 1.5
+  construction_utilities: 1.5
+  trade_transport_tourism: 0.8
+  finance_realestate: 6.0
+  public_admin_edu_health: 1.0
+  it_business: 0.8
+imported_capital: {modern_mfg: 0.6, construction_utilities: 0.3, fisheries: 0.2, default: 0.1}
+depreciation: {default: 0.04, modern_mfg: 0.06, construction_utilities: 0.035, trade_transport_tourism: 0.07}   # A-PD-5 (C)
+
+# A-PD-6 (C): final demand. Household categories grow with the World's consumption by category; within a category,
+# a good's share moves with its income elasticity relative to the category (Engel). Elasticities: food staples 0.5,
+# processed and modern goods 1.4, services 1.3; others 1.0 (stylised, NSS consumer surveys of the 1960s show this
+# ranking; NEEDS-DATA for values).
+income_elasticity:
+  default: 1.0
+  rice_milled: 0.5
+  tapioca: 0.3
+  pulses_millets: 0.5
+  wheat_flour: 0.8
+  food_processed: 1.4
+  food_modern: 1.6
+  milk_dairy: 1.3
+  poultry_eggs: 1.3
+  meat_livestock: 1.2
+  mill_cloth: 1.1
+  garments: 1.5
+  handloom_cloth: 0.7
+  beedi: 0.6
+  electricity: 1.5
+  petroleum: 1.3
+  firewood: 0.4
+  electronics: 2.0
+  vehicles: 2.0
+  bicycles: 1.2
+  hotels: 1.4
+  road_passenger: 1.3
+  communications: 1.6
+  banking: 1.5
+  insurance: 1.6
+  health: 1.3
+  education: 1.2
+  dwellings: 1.0
+
+# A-PD-7 (C): market behaviour.
+market:
+  nontradable_price_elasticity: 0.5    # p moves by (demand / capacity)^(1/eta) ... eta here; partial adjustment below
+  price_adjust: 0.5                    # share of the gap closed in a year
+  util_max: 1.05                       # output can exceed rated capacity by 5% (overtime, extra shifts)
+  util_slope: 2.0                      # tradables: utilisation responds to the variable margin u = clip(u0 + slope (m - m0), 0.3, util_max)
+  export_elasticity: 1.5               # sigma: export volume ~ (relative price)^-sigma
+
+# A-PD-8 (C): investment and entry of bin establishments.
+invest:
+  hurdle_default: 0.12                 # profit rate on capital when no firms_agent hurdle exists for the sector
+  expand_k: 0.6                        # capacity growth = expand_k x (r - hurdle), bounded below
+  target_util: 0.85                    # demand pull: capacity aims at demand / target_util over pull_years
+  pull_years: 3
+  max_growth: 0.25                     # a bin's capacity cannot grow more than 25% a year
+  exit_after_loss_years: 2
+  exit_share: 0.15                     # share of a loss-making bin that closes each year after that
+  named_reinvest: 0.0                  # named works do not expand by rule (decisions only) until a logged rule is approved
+
+# A-PD-9 (C): adoption of a better technique by existing capacity (D20 section 3, step 7).
+adopt:
+  s_max: 0.25        # at most a quarter of a bin's capacity converts in a year
+  k: 12.0            # logistic steepness in the cost gain
+  g0: 0.10           # the cost gain at which half of s_max converts
+  entrants_best: true          # new capacity takes the cheapest available technique
+  world_lag_sovereign: 6       # sovereign Kerala gets a technique world_first + this lag, or India's year if earlier (switch A-PD-10)
+  world_lag_real: 99           # real mode: India's year only
+  union_weight: 0.6            # friction = 1 - union_weight x militancy (labour engine, 0..1) for labour-saving switches
+
+# A-PD-11 (C): learning by doing, z = (cumulative output / base)^b, capped.
+learning: {b: 0.05, cap: 1.5, base_history_years: 30}
+
+# A-PD-12 (C): cluster bonus from a setup, capped.
+cluster: {max_bonus: 0.10}
+
+# A-PD-2b (C): inputs every base technique of a sector buys besides its chain links (chains.csv): trade margin,
+# goods transport, power, fuel, credit services. Rs of input per Rs of output at 1958 prices. Replaced by the
+# input-output table (prod_io_india.csv) when it is joined (P1 data step).
+generic_inputs:
+  default: {trade: 0.04, road_goods: 0.02, electricity: 0.005, banking: 0.01}
+  rice_food: {trade: 0.05, road_goods: 0.02, electricity: 0.002, banking: 0.01}
+  plantations: {trade: 0.03, road_goods: 0.03, electricity: 0.01, banking: 0.015, petroleum: 0.01}
+  coconut_coir: {trade: 0.05, road_goods: 0.02, inland_water: 0.02, electricity: 0.005, banking: 0.01}
+  cashew: {trade: 0.03, road_goods: 0.02, electricity: 0.005, banking: 0.02, firewood: 0.02}
+  fisheries: {trade: 0.05, road_goods: 0.02, banking: 0.005}
+  forestry_mining: {trade: 0.03, road_goods: 0.04, electricity: 0.01, banking: 0.01, petroleum: 0.02}
+  other_traditional: {trade: 0.05, road_goods: 0.02, electricity: 0.01, banking: 0.01}
+  modern_mfg: {trade: 0.04, road_goods: 0.03, electricity: 0.04, banking: 0.02, petroleum: 0.02, shipping_ports: 0.01, coal: 0.0}
+  construction_utilities: {trade: 0.03, road_goods: 0.04, electricity: 0.01, banking: 0.01}
+  trade_transport_tourism: {electricity: 0.005, banking: 0.02, communications: 0.005, storage: 0.01}
+  finance_realestate: {electricity: 0.002, communications: 0.01, printing: 0.01}
+  public_admin_edu_health: {electricity: 0.005, communications: 0.005, printing: 0.01, petroleum: 0.005}
+  it_business: {electricity: 0.02, communications: 0.03, banking: 0.01}
+no_generic: [dwellings, trade, electricity]   # no margins on these (rent; trade itself; the grid)
+
+# A-PD-15 (C): tonnes of CO2 per Rs lakh (1958 prices) of fuel bought. Kerosene and diesel about Rs 0.4-0.5 a litre
+# in 1958 (2.5-2.7 kg CO2 a litre); coal about Rs 40-60 a tonne landed (2.4 t CO2 a tonne). Firewood is biogenic and
+# is reported apart (biomass_t), not as fossil CO2.
+emission: {petroleum: 550.0, coal: 4800.0}
+biomass: {firewood: 1500.0}
+
+# A-PD-16 (C): who buys a good's domestic final demand at base: shares of households, government, investment.
+final_split:
+  default: {hh: 1.0}
+  construction_residential: {inv: 1.0}
+  construction_other: {inv: 0.8, gov: 0.2}
+  construction_works: {inv: 0.4, gov: 0.6}
+  machinery: {inv: 0.9, hh: 0.1}
+  electrical: {inv: 0.5, hh: 0.5}
+  ships: {inv: 1.0}
+  vehicles: {inv: 0.6, hh: 0.4}
+  instruments: {inv: 0.5, hh: 0.5}
+  public_admin: {gov: 1.0}
+  defence: {gov: 1.0}
+  education: {gov: 0.7, hh: 0.3}
+  health: {gov: 0.5, hh: 0.5}
+  boats_wooden: {inv: 0.8, hh: 0.2}
+  metal_products: {inv: 0.3, hh: 0.7}
+
+# A-PD-14 (C): opening bins are split by division in population shares (1958, the four divisions; Islands 0 while
+# the islands unit is off). Goods with a known home (coir in Alleppey, cashew in Quilon, beedi in Malabar and
+# Canara, tiles in Feroke and Quilon) get their own split in P2.
+division_share: [0.40, 0.18, 0.35, 0.07, 0.0]
+base_util: 0.90           # A-PD-17 (C): tradable capacity at base = output / 0.90; non-tradables / target_util

@@ -1,0 +1,188 @@
+"""The production layer's catalogue (D20 section 2): goods, techniques and their arrays. Pure, no World.
+
+A technique `t` makes one good. Per unit of output (Rs lakh at 1958 prices):
+    A[t, g]       input of good g (chains.csv links + the sector's generic inputs, prod.yaml A-PD-2/2b, then the
+                  technique's own multipliers and additions)
+    lab_rel[t]    labour per unit relative to its sector's base (the calibration sets the sector's workers per unit)
+    tier[t, k]    workers by skill tier (sector mix A-PD-3, shifted by the technique)
+    cap_rel[t]    capital per unit of capacity relative to the sector's base (A-PD-4)
+Base techniques (`<good>.base`) are built here for every good; others come from params/prod/techniques.csv.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yaml
+
+from ..paths import SIM
+
+PDIR = SIM / "params" / "prod"
+SECTORS = ("rice_food", "plantations", "coconut_coir", "cashew", "fisheries", "forestry_mining",
+           "other_traditional", "modern_mfg", "construction_utilities", "trade_transport_tourism",
+           "finance_realestate", "public_admin_edu_health", "it_business")   # = econ.state.SECTORS (checked in tests)
+TIERS = 5
+
+
+def load_params(path: Path | None = None) -> dict:
+    return yaml.safe_load(Path(path or PDIR / "prod.yaml").read_text(encoding="utf-8"))
+
+
+def _pairs(s) -> dict:
+    """'g:0.1;h:-0.02' -> {g: 0.1, h: -0.02}."""
+    if not isinstance(s, str) or not s.strip():
+        return {}
+    out = {}
+    for part in s.split(";"):
+        if part.strip():
+            k, v = part.split(":")
+            out[k.strip()] = float(v)
+    return out
+
+
+@dataclass
+class Catalog:
+    goods: list
+    sector_of: np.ndarray        # (G,) sector index
+    tradable: np.ndarray         # (G,) bool
+    les: list                    # (G,) household category or ""
+    elast: np.ndarray            # (G,) income elasticity
+    base: pd.DataFrame           # base_1958.csv indexed by good
+    tech_ids: list
+    good_of: np.ndarray          # (T,)
+    A: np.ndarray                # (T, G)
+    lab_rel: np.ndarray          # (T,)
+    tier: np.ndarray             # (T, 5)
+    cap_rel: np.ndarray          # (T,)
+    imp_k: np.ndarray            # (T,) imported share of capital
+    world_first: np.ndarray      # (T,) year, 0 = always
+    india_first: np.ndarray      # (T,)
+    replaces: list               # (T,) tech id or ""
+    prereq: list                 # (T,) list of strings
+    labour_saving: np.ndarray    # (T,) bool: lab_rel below its predecessor's
+    co2: np.ndarray              # (T,) t CO2 per unit output (fossil)
+    biomass: np.ndarray          # (T,) t CO2 per unit (biogenic)
+    meta: pd.DataFrame = field(default=None)
+
+    @property
+    def G(self) -> int:
+        return len(self.goods)
+
+    @property
+    def T(self) -> int:
+        return len(self.tech_ids)
+
+    def gi(self, g: str) -> int:
+        return self.goods.index(g)
+
+    def ti(self, t: str) -> int:
+        return self.tech_ids.index(t)
+
+    def va_ratio(self, p: np.ndarray | None = None) -> np.ndarray:
+        """(T,) value added per unit of output at prices p (1 at base)."""
+        p = np.ones(self.G) if p is None else p
+        return p[self.good_of] - self.A @ p
+
+    def available(self, year: int, mode: str, par: dict) -> np.ndarray:
+        """(T,) bool: a technique can be used in `year`. Real mode: India's year (or world year + world_lag_real);
+        sovereign mode A-PD-10: the earlier of India's year and world year + world_lag_sovereign."""
+        return self.first_year(mode, par) <= year
+
+    def first_year(self, mode: str, par: dict) -> np.ndarray:
+        """(T,) the first year a technique can be used in Kerala (0 = always)."""
+        a = par["adopt"]
+        lag = a["world_lag_sovereign"] if mode == "sovereign" else a["world_lag_real"]
+        w = np.where(self.world_first > 0, self.world_first + lag, 99999)
+        i = np.where(self.india_first > 0, self.india_first, 99999)
+        return np.where((self.world_first == 0) & (self.india_first == 0), 0, np.minimum(w, i))
+
+
+def load(par: dict | None = None, extra: Path | None = None) -> Catalog:
+    par = par or load_params()
+    g = pd.read_csv(PDIR / "goods.csv")
+    base = pd.read_csv(PDIR / "base_1958.csv").set_index("good")
+    goods = list(g["id"])
+    G = len(goods)
+    gi = {x: j for j, x in enumerate(goods)}
+    sector_of = np.array([SECTORS.index(s) for s in g["sector"]])
+    tradable = (g["tradable"] == "T").to_numpy()
+    les = [x if isinstance(x, str) else "" for x in g["les_cat"]]
+    el = par["income_elasticity"]
+    elast = np.array([float(el.get(x, el["default"])) for x in goods])
+
+    ch = pd.read_csv(PDIR / "chains.csv")
+    gen, nogen = par["generic_inputs"], set(par.get("no_generic", []))
+    tmix = par["tier_mix"]
+
+    def base_inputs(good: str) -> np.ndarray:
+        row = np.zeros(G)
+        s = SECTORS[sector_of[gi[good]]]
+        if good not in nogen:
+            for k, v in (gen.get(s) or gen["default"]).items():
+                if k != good:
+                    row[gi[k]] += float(v)
+        for _, r in ch[ch["good"] == good].iterrows():
+            row[gi[r["input"]]] += float(r["coef"])
+        return row
+
+    rows = []
+    for good in goods:
+        s = SECTORS[sector_of[gi[good]]]
+        rows.append(dict(tech_id=f"{good}.base", good=good, name=f"{good} (1958 practice)", world_first=0, india_first=0,
+                         replaces="", A=base_inputs(good), lab_rel=1.0, tier=np.array(tmix[s], float), cap_rel=1.0,
+                         prereq=[], source="base"))
+    tp = extra or PDIR / "techniques.csv"
+    if Path(tp).is_file():
+        tx = pd.read_csv(tp)
+        for _, r in tx.iterrows():
+            good = r["good"]
+            s = SECTORS[sector_of[gi[good]]]
+            prev = r.get("replaces") if isinstance(r.get("replaces"), str) else f"{good}.base"
+            pa = next((x for x in rows if x["tech_id"] == prev), None)
+            A = (pa["A"] if pa is not None else base_inputs(good)).copy()
+            for k, m in _pairs(r.get("input_mult")).items():
+                A[gi[k]] *= m
+            for k, v in _pairs(r.get("input_add")).items():
+                A[gi[k]] += v
+            A = np.maximum(A, 0.0)
+            tier = (pa["tier"] if pa is not None else np.array(tmix[s], float)).copy()
+            names = par["tiers"]
+            for k, v in _pairs(r.get("tier_shift")).items():
+                tier[names.index(k)] += v
+            tier = np.maximum(tier, 0.0)
+            tier = tier / tier.sum()
+            lab = float(r["labour_rel"]) if pd.notna(r.get("labour_rel")) else 1.0
+            cap = float(r["capital_rel"]) if pd.notna(r.get("capital_rel")) else 1.0
+            base_lab = pa["lab_rel"] if pa is not None else 1.0
+            base_cap = pa["cap_rel"] if pa is not None else 1.0
+            rows.append(dict(tech_id=r["tech_id"], good=good, name=r.get("name", r["tech_id"]),
+                             world_first=int(r["world_first"]) if pd.notna(r.get("world_first")) else 0,
+                             india_first=int(r["india_first"]) if pd.notna(r.get("india_first")) else 0,
+                             replaces=prev, A=A, lab_rel=base_lab * lab, tier=tier, cap_rel=base_cap * cap,
+                             prereq=[x for x in str(r.get("prereq") or "").split(";") if x and x != "nan"],
+                             source=r.get("source", "")))
+    T = len(rows)
+    A = np.vstack([r["A"] for r in rows])
+    good_of = np.array([gi[r["good"]] for r in rows])
+    lab_rel = np.array([r["lab_rel"] for r in rows])
+    ids = [r["tech_id"] for r in rows]
+    rep = [r["replaces"] for r in rows]
+    ls = np.array([bool(rep[t]) and lab_rel[t] < lab_rel[ids.index(rep[t])] for t in range(T)])
+    em, bm = par["emission"], par["biomass"]
+    co2 = sum(A[:, gi[k]] * v for k, v in em.items())
+    bio = sum(A[:, gi[k]] * v for k, v in bm.items())
+    imp = par["imported_capital"]
+    imp_k = np.array([float(imp.get(SECTORS[sector_of[j]], imp["default"])) for j in good_of])
+    va = 1.0 - A.sum(axis=1)
+    if (va < 0.02).any():
+        bad = [ids[t] for t in np.where(va < 0.02)[0]]
+        raise ValueError(f"techniques with value added below 2% of output: {bad}")
+    meta = pd.DataFrame({"tech_id": ids, "good": [r["good"] for r in rows], "name": [r["name"] for r in rows],
+                         "source": [r["source"] for r in rows]})
+    return Catalog(goods=goods, sector_of=sector_of, tradable=tradable, les=les, elast=elast, base=base,
+                   tech_ids=ids, good_of=good_of, A=A, lab_rel=lab_rel, tier=np.vstack([r["tier"] for r in rows]),
+                   cap_rel=np.array([r["cap_rel"] for r in rows]), imp_k=imp_k,
+                   world_first=np.array([r["world_first"] for r in rows]), india_first=np.array([r["india_first"] for r in rows]),
+                   replaces=rep, prereq=[r["prereq"] for r in rows], labour_saving=ls, co2=co2, biomass=bio, meta=meta)

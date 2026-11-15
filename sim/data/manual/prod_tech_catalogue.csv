@@ -1,0 +1,181 @@
+tech_id,good_id,name,world_first_year,india_first_year,kerala_first_year,replaces,labour_per_output_vs_prev,capital_per_output_vs_prev,energy_note,skill_note,source
+paddy_traditional,paddy,"Traditional tall varieties, bullock ploughing, hand transplant/harvest",,,,,,,animal draught; human labour,farmer knowledge,baseline (no date)
+paddy_hyv_irri,paddy,Semi-dwarf HYV (IR8 1966; Jaya 1968 India) with fertiliser and irrigation,1966,1966,,paddy_traditional,,,needs chemical N and water control,extension/seed supply,V:https://drdpat.bih.nic.in/Status%20Paper%20-%2008.htm (HYV programme initiated 1966-67 India); IR8 year R:https://en.wikipedia.org/wiki/IR8
+paddy_hyv_kerala_varieties,paddy,"Kerala-bred HYV (Jyothi, Aswathy, Bharathi, Triveni) on Kuttanad/Palakkad",,,,paddy_hyv_irri,,,"fertiliser, pump drainage in Kuttanad",agronomy,UNSURE - release years not verified; Kerala HYV share 18.17% in 1970-71 (see diffusion file)
+paddy_chem_fert,paddy,Chemical fertiliser (urea/complex) on rice,1913,1906,1947,paddy_traditional,,,fossil-energy fertiliser,basic,world=Haber-Bosch R:https://en.wikipedia.org/wiki/Haber_process ; Kerala=FACT ammonium sulphate 1947 V:https://fact.co.in/home/Dynamicpages?MenuId=2 ; India year UNSURE (1906 not sourced - treat blank)
+paddy_pumpset,paddy,Electric/diesel pumpsets for irrigation and Kuttanad drainage,,,,paddy_traditional,,,electricity/diesel,mechanic,UNSURE - no dates verified
+paddy_power_tiller,paddy,Power tillers (small walking tractors),,,,paddy_traditional,,,diesel,operator,UNSURE - Kerala adoption date not found
+paddy_tractor,paddy,Tractor ploughing,1892,,,paddy_traditional,,,diesel,driver/mechanic,world R:https://en.wikipedia.org/wiki/Tractor ; India fleet series in diffusion file V:https://db.nomics.world/FAO/RM/5116.100.2455011
+paddy_combine,paddy,Combine harvester / transplanter,1830,,,paddy_traditional,,,diesel,skilled operator,world R:https://en.wikipedia.org/wiki/Combine_harvester ; India/Kerala date UNSURE
+rice_hand_pound,rice_milled,Hand pounding (ural/ulakka),,,,,,,human,household,baseline
+rice_huller_mill,rice_milled,Huller rice mill (engine/electric huller),,,,rice_hand_pound,,,diesel/electric,mill hand,UNSURE dates; pointer R:https://en.wikipedia.org/wiki/Rice_huller
+rice_modern_mill,rice_milled,"Modern rice mill (rubber-roll sheller, polisher, parboiling)",,,,rice_huller_mill,,,electric,trained operators,UNSURE - dates not verified
+rice_parboil_steam,rice_milled,Steam parboiling (vs traditional boiling),,,,rice_hand_pound,,,steam/firewood,operator,UNSURE
+coconut_traditional,coconut,"Traditional tall coconut, climb-harvest",,,,,,,human,climber,baseline
+coconut_hybrid_txd,coconut,"Hybrid coconut (TxD, DxT)",1932,1932,1932,coconut_traditional,,,irrigation/fertiliser for gains,nursery,V:https://krishi.icar.gov.in/jspui/bitstream/123456789/24188/1/Genetic%20Resource%20Management%20and%20Improved%20Varieties%20of%20Coconut.pdf (first hybrid 1932/1934 Nileshwar; sources differ); India=Kerala site (Nileshwar then in Madras Presidency/South Kanara - region ambiguous)
+coconut_chandrasankara,coconut,Chandra Sankara (DxT) hybrid recommended for commercial cultivation,,1985,1985,coconut_hybrid_txd,,,,nursery,"V: same ICAR source (1985 recommended for Kerala, Karnataka, TN)"
+coconut_climbing_machine,coconut,Coconut tree climbing devices / tree-climbing machine,,,,coconut_traditional,,,manual device,trained operators,UNSURE - dates not found
+copra_sun_dry,copra,Sun-drying copra,,,,,,,solar,household,baseline
+copra_kiln_dryer,copra,Kiln / hot-air copra dryer,,,,copra_sun_dry,,,firewood/husk,operator,UNSURE
+oil_chakku,coconut_oil,Wooden ghani/chakku (bullock) oil pressing,,,,,,,animal draught,miller,baseline
+oil_rotary_mill,coconut_oil,Power rotary mills,,,,oil_chakku,,,electric,miller,UNSURE
+oil_expeller,coconut_oil,Screw expeller (copra oil expellers),1900,,,oil_rotary_mill,,,electric,operator,"world R:https://en.wikipedia.org/wiki/Expeller_pressing (V.D. Anderson ~1900, unverified)"
+oil_solvent_extraction,oilcake,Solvent extraction of cake/low-oil copra,,,,oil_expeller,,,"steam/electric, hexane",chemical operator,UNSURE
+coconut_virgin_oil,coconut_oil,Virgin coconut oil (cold process),,,,,,,low,small units,UNSURE - dates not found
+desiccated_plant,desiccated_coconut,"Desiccated coconut plant (dryers, mills)",,,,,,,steam/electric,plant operators,UNSURE
+toddy_tapping_trad,toddy,Traditional toddy tapping and arrack distillation,,,,,,,human,tapper,baseline
+coir_retting_hand,coir_fibre,Pit/backwater retting and hand beating of husk,,,,,,,human,women workers,V:https://keralafolklore.com/alappuzha-coir-blog.html (process description)
+coir_defibering_machine,coir_fibre,Mechanical defibering mill (dry/green husk),,,,coir_retting_hand,,,electric,mill hand,UNSURE - date of first Kerala mill not found (search failed)
+coir_pith,husk,Coir pith processing (compost/briquettes),,,,,,,electric,small units,UNSURE
+coir_hand_spin,coir_yarn,Hand spinning (spindle/ratt hand-driven),,,,,,,human,women spinners,baseline
+coir_motor_ratt,coir_yarn,Motorised ratt,,,,coir_hand_spin,,,electric,spinner,V:https://eparlib.nic.in/bitstream/123456789/2403325/1/10_XV_20-12-1995_p60_p60_u3653.pdf (Coir Board lists motorised ratt and automatic spinning machine as R&D outcomes; no date)
+coir_auto_spin,coir_yarn,Automatic spinning machine,,,,coir_motor_ratt,,,electric,trained,same source; date unknown
+coir_mat_handloom,coir_mats,Hand-loom coir mat/matting (Darragh 1859 Alleppey),,1859,1859,,,,human,weaver,V:https://handicrafts.nic.in/crafts/All_Crafts/Craft_Categories/Natural_Fiber_&_Grass/Natural_Fiber/Alleppey_Coir/AlleppeyCoirWebPage.html (James Darragh factory 1859 per Wikipedia Alleppy_Coir; indicated by search)
+coir_mat_powerloom,coir_mats,Power loom for coir matting,,,,coir_mat_handloom,,,electric,weaver,UNSURE; Coir Board registers powered looms since 1953/54 Act V:https://eparlib.nic.in/bitstream/123456789/58172/1/ec_02_154_1961.pdf
+coir_rope_machine,coir_rope,Rope-making machines (twisting),,,,,,,electric,,UNSURE
+coir_geotextile,coir_mats,Coir geotextiles/rubberised coir,,,,,,,electric,,UNSURE - dates not found
+cashew_hand_shell,cashew_kernel,Hand shelling after open-fire roasting (mallet),,,1925,,,,firewood; human,women workers,"V:https://en.wikipedia.org/wiki/Cashew_business_in_Kollam (first organised factory Kollam c.1925, founder disputed); factories 170 by 1947"
+cashew_drum_roast,cashew_kernel,Drum roasting (CNSL-bath/drum),,,,cashew_hand_shell,,,firewood/oil,operator,UNSURE - date not found
+cashew_steam_roast,cashew_kernel,"Steam cooking of nuts (soft-shell treatment, borma tunnel dryers)",,,,cashew_drum_roast,,,steam,operator,UNSURE - date not found
+cashew_mech_shell,cashew_kernel,Mechanical/semi-mechanical shelling machines,,,,cashew_hand_shell,,,electric,trained,UNSURE; adoption limited by union opposition V:https://www.deccanchronicle.com/nation/in-other-news/051217/mechanisation-can-save-cashew-business-say-experts.html ; first modernised unit Kollam 2019 V:https://www.onmanorama.com/news/kerala/2019/06/09/grubby-cashew-processing-factories-being-revamped.html
+cnsl_extraction,cnsl,CNSL by roasting-bath / expeller / cold process,,,,,,,heat,,UNSURE
+cashew_orchard_hyv,raw_cashew,Grafted high-yielding cashew varieties (NRCC/KAU),,,,,,,,nursery,UNSURE - dates not found
+fish_country_craft,fish_marine,"Country craft (kattamaram, canoes, shore seine/Chinese nets) with sail/paddle",,,,,,,sail/human,fisher,baseline
+fish_nylon_net,fish_marine,Synthetic (nylon) nets replacing cotton,1938,,,fish_country_craft,,,,,world: nylon introduced 1938 R:https://en.wikipedia.org/wiki/Nylon ; fishing-net adoption date UNSURE
+fish_outboard,fish_marine,Outboard motor on canoes (thangu vallam),1909,1955,1955,fish_country_craft,,,petrol/kerosene,mechanic,V:https://fao.org/docrep/pdf/007/ad965e/ad965e00.pdf (INP trials Neendakara c.1955 per search summary); world R:https://en.wikipedia.org/wiki/Outboard_motor
+fish_inp_boat,fish_marine,Indo-Norwegian Project 30-32ft inboard diesel trawler/gillnetter,,1953,1953,fish_country_craft,,,diesel,trained crews,"V:https://keralamuseum.org/article/mechanised-fishing-part-1-the-indo-norwegian-project/ (INP agreement Jan 1953, schooners 1955, M-boats 1956; Onmanorama says 1952); world year UNSURE"
+prawn_trawl,prawns,Small shrimp trawlers (bottom trawl),,1953,,fish_country_craft,,,diesel,trained,V: Kerala Museum above; Kerala shrimp export boom from early 1960s V:https://www.onmanorama.com/lifestyle/keralaspora/2021/06/13/how-norway-helped-modernise-kerala-fishing-industry.html
+fish_purse_seine,fish_marine,Purse seine / ring seine,1850,,,fish_country_craft,,,diesel/outboard,crew teams,world R:https://en.wikipedia.org/wiki/Purse_seine ; Kerala ring seine date UNSURE
+fish_stern_trawler,fish_marine,Large stern-trawler / deep-sea vessels,1954,,,fish_inp_boat,,,diesel,crews,R:https://en.wikipedia.org/wiki/Trawler (Fairtry 1954)
+fish_ice_plant,fish_marine,Ice plants and insulated transport,,,,,,,electric,,UNSURE; refrigeration plant provided 1938 in Travancore V: Kerala Museum above
+fish_freeze_plant,fish_frozen,Freezing and cold-chain plants,1924,,1963,,,,electric/ammonia refrigeration,plant staff,world: Birdseye R:https://en.wikipedia.org/wiki/Clarence_Birdseye ; Kerala Sea Foods near Neendakara 1963 V: Kerala Museum above
+fish_canning,fish_frozen,Fish canning,,,,,,,steam,,"UNSURE; Kerala had ~50 canneries & 80 freezers early 1970s per Onmanorama (V above, single source)"
+fish_sun_cure,fish_cured,Sun-drying/salting,,,,,,,solar,,baseline
+fish_meal_plant,fish_meal,Fish-meal/oil reduction plant,,,,,,,steam/electric,,UNSURE
+fish_aquaculture_shrimp,prawns,Cultured shrimp (Penaeus monodon / vannamei) in gher/pokkali,,,,,,,"pumping, feed",farmer,UNSURE
+fish_inland_pond,fish_inland,Inland pond culture (carp polyculture),,,,,,,,,UNSURE
+rubber_seedling,rubber_sheet,"Seedling rubber, smoke-house sheet",,1902,1902,,,,firewood smoking,tapper,V:https://en.wikipedia.org/wiki/John_Joseph_Murphy_(rubber_planter) (Thattekad 1902 Periyar Syndicate)
+rubber_bud_clonal,rubber_sheet,Budded clonal planting (RRIM/Tjir/GT1/PB),,,,rubber_seedling,,,,budder,"world year UNSURE; ""vegetative propagation by budding and grafting"" noted in search results; India date not found"
+rubber_rrii105,rubber_sheet,RRII 105 high-yielding Indian clone,1980,1980,1980,rubber_bud_clonal,,,,nursery,V:https://core.ac.uk/download/236019789.pdf (released 1980; +369 kg/ha/yr vs RRIM 600)
+rubber_rrii_institute,rubber_sheet,RRII research institute (Puthuppally),,1955,1955,,,,,,V:https://en.wikipedia.org/wiki/Rubber_Board (pointer; RRII est. 1955; Board 1947)
+rubber_stimulation,rubber_sheet,Ethephon yield stimulation and low-frequency tapping,,,,rubber_rrii105,,,,tapper,"UNSURE dates; source: core.ac.uk/works/71130491 (RRII 105 stimulation, no date)"
+rubber_centrifuged_latex,rubber_sheet,Centrifuged latex concentrate,,,,rubber_seedling,,,electric centrifuge,,UNSURE dates - to verify
+rubber_block_crumb,rubber_sheet,Block / crumb rubber (ISNR),,,,rubber_seedling,,,dryer fuel,,UNSURE
+tea_orthodox,tea_made,"Orthodox tea manufacture (withering, roller, fermentation)",,,,,,,electric/fuel,,baseline
+tea_ctc,tea_made,CTC (crush-tear-curl) tea,1930,,,tea_orthodox,,,electric,,"world R:https://en.wikipedia.org/wiki/Tea_processing#CTC (William McKercher 1930, unverified); India/Kerala (Munnar) date UNSURE"
+tea_clonal_vp,tea_leaf,Vegetatively propagated clonal tea (UPASI),,,,,,,,nursery,UNSURE
+cardamom_hyv,cardamom,"Improved cardamom varieties (Mudigere, ICRI)",,,,,,,,,UNSURE
+pepper_panniyur,pepper,Panniyur-1 hybrid pepper,,,,,,,,nursery,"UNSURE - release year (c.1970) from memory, verify"
+spice_oleoresin,spice_extracts,Solvent oleoresin extraction,,,,,,,steam/solvent,chemical engineer,UNSURE
+cocoa_cultivation,cocoa,Cocoa as intercrop (Cadbury/KAU),,,,,,,,,UNSURE
+arecanut_dehusk_machine,arecanut,Arecanut dehusking/slicing machines,,,,,,,electric,,UNSURE
+cloth_handloom_throw,handloom_cloth,Throw-shuttle handloom,,,,,,,human,weaver,baseline
+cloth_flyshuttle_handloom,handloom_cloth,Fly-shuttle handloom,1733,,,cloth_handloom_throw,,,human,weaver,R:https://en.wikipedia.org/wiki/Flying_shuttle
+cloth_jacquard,handloom_cloth,Jacquard/dobby attachment,1804,,,,,,human,,R:https://en.wikipedia.org/wiki/Jacquard_machine
+cotton_mule,cotton_yarn,Mule spinning,1779,,,,,,steam/electric,spinner,R:https://en.wikipedia.org/wiki/Spinning_mule
+cotton_ring,cotton_yarn,Ring spinning,1828,,,cotton_mule,,,electric,,R:https://en.wikipedia.org/wiki/Ring_spinning
+cotton_openend,cotton_yarn,Rotor/open-end spinning,1967,,,cotton_ring,,,electric,,R:https://en.wikipedia.org/wiki/Open-end_spinning (1967 ITMA unverified)
+mill_automatic_loom,mill_cloth,Automatic (Northrop) shuttle loom,1894,,,cloth_flyshuttle_handloom,,,steam/electric,weaver,R:https://en.wikipedia.org/wiki/Northrop_Loom
+mill_shuttleless,mill_cloth,Shuttleless looms (projectile/rapier/air-jet),1953,,,mill_automatic_loom,,,electric,technician,R:https://en.wikipedia.org/wiki/Shuttleless_loom (Sulzer 1953 unverified)
+powerloom_plain,powerloom_cloth,Plain power loom (decentralised sector),1785,,,cloth_flyshuttle_handloom,,,electric,weaver-mechanic,R:https://en.wikipedia.org/wiki/Power_loom ; share data V:https://www.indiabudget.gov.in/budget_archive/es96-97/TAB715.HTM
+garments_sewing,garments,"Treadle/electric sewing machine, cutting tables",1846,,,,,,electric,tailor,R:https://en.wikipedia.org/wiki/Sewing_machine
+garments_cad_industrial,garments,Industrial sewing lines + CAD/CAM (export garments),,,,garments_sewing,,,electric,trained,UNSURE
+rayon_viscose,rayon_pulp,Viscose rayon process,1905,,1946,,,,"chemical, steam",chemists,Travancore Rayons Perumbavoor 1946 - R: not verified this session
+paper_handmade,paper,Handmade paper,,,,,,,human,,baseline
+paper_bamboo_kraft,paper,"Bamboo/hardwood kraft pulp, Fourdrinier machine",1879,,,paper_handmade,,,"steam, chemicals",mill staff,world kraft R:https://en.wikipedia.org/wiki/Kraft_process ; Punalur Paper Mills 1931 UNVERIFIED (not found by search)
+paper_bagasse,paper,Bagasse pulp paper,,,,paper_bamboo_kraft,,,steam,,UNSURE
+paper_newsprint_hnl,paper,Newsprint from eucalyptus/hardwood (Velloor),,,,paper_bamboo_kraft,,,,,UNSURE - HNL year ~1982 unverified
+fert_wood_gas,fertiliser,Ammonium sulphate via firewood gasification (FACT 1947),,,1947,,,,firewood,chemical operators,V:https://fact.co.in/home/Dynamicpages?MenuId=2 (also gypsum route)
+fert_naphtha_ammonia,fertiliser,Ammonia from naphtha reforming (Udyogamandal stage 4),,,1971,fert_wood_gas,,,naphtha,chemical engineers,V:https://fact.co.in/images/upload/Coffee-Table-Book_8489.pdf (Oct 1971); world year UNSURE
+fert_haber_bosch,fertiliser,Haber-Bosch ammonia (coal/coke),1913,,,,,,coal,,R:https://en.wikipedia.org/wiki/Haber_process
+fert_urea_cochin,fertiliser,Urea complex at Cochin Division (FACT),,,1973,fert_naphtha_ammonia,,,naphtha,,V: FACT sources above (CD I urea 27-04-1973)
+fert_gas_rlng,fertiliser,Natural gas / RLNG feedstock,,,2013,fert_naphtha_ammonia,,,RLNG,,V: FACT: naphtha changed to RLNG on 05-10-2013
+chem_chloralkali_mercury,chemicals_basic,"Chlor-alkali (mercury, diaphragm, membrane)",,,,,,,electricity,,UNSURE; R:https://en.wikipedia.org/wiki/Chloralkali_process
+tio2_sulphate,titanium_dioxide,TiO2 via sulphate route from ilmenite,,,,,,,acid,,"UNSURE; Kerala Minerals & Metals, Travancore Titanium (1932) not verified"
+mineral_sands_beach,mineral_sands,Beach-sand dredge and separation,,,,,,,electric,,UNSURE
+rare_earth_ire,rare_earths,Monazite processing to rare earths/thorium,,,,,,,chemical,,UNSURE
+aluminium_hall_heroult,aluminium,Hall-Heroult electrolysis,1886,1943,1943,,,,very high electricity,potroom,"V:https://www.hindalco.com/about-us/manufacturing/alupuram (Alupuram first Indian ingot 1943, company claim; Mettur 1941 conflicts? unverified)"
+alu_extrusion,conductors_cables,Aluminium extrusion press (Alupuram),,,1955,,,,electric,,V: Hindalco Alupuram
+cement_vertical_wet,cement,Wet-process rotary kiln,1885,,,,,,coal,,R:https://en.wikipedia.org/wiki/Cement_kiln
+cement_dry_preheater,cement,Dry process with preheater/precalciner,1971,,,cement_vertical_wet,,,coal,,R:https://en.wikipedia.org/wiki/Cement_kiln (date unverified)
+cement_grinding_unit,cement,Clinker grinding units / slag cement,,,,,,,electric,,UNSURE
+steel_rerolling,steel_castings,Induction furnace and re-rolling mills,,,,,,,electric,,UNSURE
+plastics_injection,plastics,Injection moulding / polymers,,,,,,,electric,,UNSURE R:https://en.wikipedia.org/wiki/Injection_moulding
+petro_refining,petroleum,Cochin Refinery (Russian-aided era 1966),,,,,,,crude,,UNSURE year 1966 CRL not verified this session
+glass_float,glass_ceramics,Float glass,1959,,,,,,gas,,R:https://en.wikipedia.org/wiki/Float_glass_process
+tyres_radial,tyres,Radial tyres,1946,,,,,,,,R:https://en.wikipedia.org/wiki/Radial_tire (unverified date)
+elec_hydro,electricity,Hydroelectric (storage / run-of-river),1882,,1940,,,,hydro,engineers,"V: KSEB milestones via https://en.wikipedia.org/wiki/KSEB (pointer; Pallivasal first stage 1940; Idukki 390 MW 1976, 780 MW 1986)"
+elec_diesel,electricity,"Diesel generation (Brahmapuram, 1997)",1897,,1997,,,,diesel,,V: KSEB milestone (commissioned 06-05-1997; other source 1994)
+elec_naphtha_cc,electricity,"Naphtha-fired combined cycle (Kayamkulam NTPC, Kozhikode BSES/Kochi)",1939,,1998,,,,naphtha,,"V:https://cag.gov.in/uploads/old_reports/state/Kerala/rep_2003/comm_chap3.pdf (PPA Jan 1995, 359.58 MW) ; opened 1998 in one table"
+elec_coal_thermal,electricity,Coal steam turbine plant,1882,,,,,,coal,,R:https://en.wikipedia.org/wiki/Pearl_Street_Station ; Kerala has none (no data)
+elec_nuclear,electricity,Nuclear power,1954,1969,,,,,uranium,,world Obninsk R:https://en.wikipedia.org/wiki/Nuclear_power ; Kerala none (Kudankulam in TN) ; India Tarapur 1969 unverified
+elec_wind,electricity,Utility wind turbine,1980,,,,,,wind,,R:https://en.wikipedia.org/wiki/Wind_power ; India/Kerala first farm date NOT found
+elec_solar_pv,electricity,Solar PV (Cochin airport 12 MW 2015),1954,,2015,,,,solar,,V:https://cleantechnica.com/2015/08/21/1st-airport-world-go-100-solar-india/ ; world Bell Labs R:https://en.wikipedia.org/wiki/Solar_cell
+elec_rural_electrification,electricity,Rural electrification schemes,,,,,,,,,UNSURE
+transport_bullock_cart,road_goods,Bullock cart / head-load / country boat,,,,,,,animal,,baseline
+transport_lorry_petrol,road_goods,Petrol lorry,1896,,,transport_bullock_cart,,,petrol,driver,R:https://en.wikipedia.org/wiki/Truck
+transport_lorry_diesel,road_goods,Diesel lorry,1924,,,transport_lorry_petrol,,,diesel,driver,R:https://en.wikipedia.org/wiki/Truck ; Tata truck 1954 unverified
+transport_bus_diesel,road_passenger,Motor bus (KSRTC 1965 state),,,,,,,diesel,,UNSURE Kerala dates
+transport_container,shipping_ports,ISO containers,1956,1973,1973,,,,port crane,crane/stevedore,"V:https://cochinport.gov.in/history (President Tyler, 27 Nov 1973, first container vessel at any Indian port) ; 1956 R:https://en.wikipedia.org/wiki/Containerization"
+transport_icd_vallarpadam,shipping_ports,Transshipment container terminal Vallarpadam,2011,,2011,transport_container,,,,,V:https://cochinport.gov.in/history (2010-11)
+transport_inland_diesel_boat,inland_water,Diesel-engine boats on backwaters (replacing kettuvallam sail),,,,,,,diesel,,UNSURE; cargo kettuvallam until 1980s V:https://en.wikipedia.org/wiki/Kettuvallam
+transport_rail_steam,rail,Steam traction,,,,,,,coal,,UNSURE Kerala 1861 Tirur-Beypore R: not verified
+transport_rail_diesel_electric,rail,Diesel/electric traction,,,,transport_rail_steam,,,diesel/electric,,UNSURE
+transport_jet_aircraft,air,Jet airliners,1952,1960,,,,,jet fuel,,R:https://en.wikipedia.org/wiki/De_Havilland_Comet ; Kerala: Cochin International Airport opened 1999 unverified
+transport_airport_cial,air,Cochin International (public-private) airport,,,,,,,,,UNSURE - year from memory
+tel_manual_exchange,communications,Manual (magneto) telephone exchange,1878,1881,,,,,,operators,R:https://en.wikipedia.org/wiki/Telephone_exchange
+tel_automatic_strowger,communications,Strowger automatic exchange,1892,,,tel_manual_exchange,,,,,R:https://en.wikipedia.org/wiki/Strowger_switch
+tel_std,communications,Subscriber trunk dialling,1958,1960,,tel_manual_exchange,,,,,V (search): Lucknow-Kanpur 1960 - see Telecommunications_in_India pointer R:https://en.wikipedia.org/wiki/Telecommunications_in_India
+tel_digital_exchange,communications,Digital electronic exchange / C-DOT,,,,tel_automatic_strowger,,,,,UNSURE - C-DOT year not verified
+tel_cellular,communications,Cellular mobile telephony,1979,1995,1996,tel_std,,,,,V:https://www.onmanorama.com/news/kerala/2021/09/17/first-mobile-phone-call-kerala.html (Kerala first call 17 Sep 1996 Escotel) ; India 31 Jul 1995 Calcutta; world NTT 1979 R:https://en.wikipedia.org/wiki/Cellular_network
+tel_internet,communications,Public Internet access,,,,,,,,,"UNSURE: India VSNL Aug 1995 from memory, Kerala date not found"
+tel_broadband_4g,communications,Mobile broadband 3G/4G/5G,,,,tel_cellular,,,,,UNSURE
+elec_valve,electronics,Vacuum tube (valve) electronics,1904,,,,,,,,R:https://en.wikipedia.org/wiki/Vacuum_tube
+elec_transistor,electronics,Transistor,1947,,,elec_valve,,,,,R:https://en.wikipedia.org/wiki/Transistor
+elec_ic,electronics,Integrated circuit,1958,,,elec_transistor,,,,,R:https://en.wikipedia.org/wiki/Integrated_circuit
+elec_microprocessor,electronics,Microprocessor / PC,1971,,,elec_ic,,,,,R:https://en.wikipedia.org/wiki/Microprocessor
+elec_keltron,electronics,Keltron state electronics (Kerala),,,,,,,,,"UNSURE - year from memory, verify"
+sw_mainframe,software,Mainframe computing,1951,,,,,,,,R:https://en.wikipedia.org/wiki/History_of_computing_in_India (HEC-2M 1956 unverified)
+sw_pc_software,software,PC-based software services,,,,sw_mainframe,,,,programmers,UNSURE
+sw_technopark,software,Technopark IT park,1990,1990,1990,sw_pc_software,,,"electricity, bandwidth",engineers,"V:https://en.wikipedia.org/wiki/Technopark,_Trivandrum (est. July 1990; 1st-park claim ""India first"")"
+sw_infopark,business_services,Infopark Kochi,,,,,,,,,UNSURE - 2004 from memory
+sw_cloud,software,Cloud/outsourced global delivery,,,,sw_technopark,,,,,UNSURE
+bank_ledger,banking,Manual ledger banking,,,,,,,,clerk,baseline
+bank_mechanised_ledger,banking,Mechanised (ALPM) ledger posting,,,,bank_ledger,,,,,UNSURE (MICR 1959 R:https://en.wikipedia.org/wiki/Magnetic_ink_character_recognition)
+bank_atm,banking,ATM,1967,1987,1993,bank_ledger,,,electric,,"V:https://openthemagazine.com/shorts/money-machine (India first ATM HSBC Mumbai 1987) ; Kerala 1993 Trivandrum (single weak source, not verified)"
+bank_cbs,banking,Core banking solution (CBS),,,,bank_mechanised_ledger,,,,IT staff,UNSURE - year not found
+bank_upi,banking,UPI instant payments,2016,2016,2016,bank_atm,,,,,"R(recall; verify):https://en.wikipedia.org/wiki/Unified_Payments_Interface (NPCI, 2016)"
+bank_microfinance_kudumbashree,banking,Self-help group microcredit (Kudumbashree 1998),,,,,,,,,UNSURE - from memory
+health_antibiotic,health,Antibiotics (penicillin),1941,,,,,,,,R:https://en.wikipedia.org/wiki/Penicillin ; HAL Pimpri 1954 unverified
+health_immunisation_epi,health,Mass immunisation (EPI/UIP),,,,,,,,,UNSURE
+health_modern_hospital_icu,health,Intensive care / diagnostic imaging,,,,,,,,,UNSURE
+constr_laterite_lime,construction_residential,Laterite block and lime mortar,,,,,,,,mason,baseline
+constr_brick_cement,construction_residential,Burnt brick and cement mortar,,,,constr_laterite_lime,,,,mason,UNSURE
+constr_rcc,construction_residential,Reinforced concrete (RCC),1892,,,constr_brick_cement,,,cement/steel,engineer,R:https://en.wikipedia.org/wiki/Reinforced_concrete (Hennebique 1892 unverified)
+constr_lowcost_baker,construction_residential,Laurie Baker low-cost methods (Costford),,,,constr_rcc,,,,,UNSURE: Costford 1985 from memory
+constr_readymix,construction_other,Ready-mix / precast,,,,constr_rcc,,,,,UNSURE
+tiles_hand_mould,tiles,Hand-moulded country tiles,,,,,,,firewood,,baseline
+tiles_machine_pressed,tiles,Machine-pressed Mangalore tiles,1865,,,tiles_hand_mould,,,firewood/kiln,,R:https://en.wikipedia.org/wiki/Mangalore_tiles (Basel Mission Jeppu 1865 unverified); Calicut factory date UNSURE
+bricks_kiln,bricks,Clamp to Hoffmann/chimney kiln,1858,,,,,,coal/firewood,,R:https://en.wikipedia.org/wiki/Hoffmann_kiln
+tourism_houseboat,tourism,Converted kettuvallam houseboats,1990,,,,,,diesel,boat crews,"UNSURE: start c.1990s; counts 400 (2000), 1000+ (2005), 1200 licensed (2010) from low-reliability site; V:https://www.deccanherald.com/features/keralas-houseboat-industry-comes-of-age-220999.html"
+tourism_ayurveda,tourism,Ayurveda/wellness tourism package,,,,,,,,,UNSURE
+beedi_hand_roll,beedi,"Hand-rolled beedi (tendu leaf, thread)",,,,,,,human,women rollers,baseline
+beedi_machine,beedi,Mechanised beedi rolling,,,,beedi_hand_roll,,,,,UNSURE
+matches_hand,matches,Hand-dipped matches,,,,,,,,,UNSURE
+matches_mech,matches,Mechanised match splints and boxes,,,,matches_hand,,,electric,,UNSURE
+pottery_wheel,pottery,Potter wheel; kiln,,,,,,,,,baseline
+furniture_machine,furniture,"Wood machinery (saw, plane, CNC)",,,,,,,electric,,UNSURE
+plywood_rotary,plywood,Rotary-peeled plywood,,,,,,,electric,,UNSURE; Kerala rubberwood ply dates not found
+jewellery_hallmark,jewellery,Machine-made chain and hallmarking,,,,,,,,,UNSURE
+boats_gfrp,,Fibreglass (FRP) boats,,,,boats_wooden,,,,,UNSURE R:https://en.wikipedia.org/wiki/Fiberglass_boat
+boats_steel,ships,Steel shipbuilding (Cochin Shipyard 1972/1982),,,,,,,,,UNSURE - dates not verified
+vehicles_assembly,vehicles,Motor assembly in Kerala,,,,,,,,,UNSURE
+milk_cooperative,milk_dairy,Cooperative milk collection with pasteurisation/chilling,,,,,,,electric,,UNSURE (Amul 1946; Milma Kerala 1980 unverified)
+poultry_broiler,poultry_eggs,Commercial broiler production,,,,,,,,,UNSURE
+sugar_vacuum_pan,sugar_jaggery,Vacuum-pan sugar mill,,,,,,,,,UNSURE
+fruit_veg_cold_chain,vegetables_fruit,Cold chain,,,,,,,,,UNSURE
+food_processing_modern,food_processed,Automated bakery/canning,,,,,,,,,UNSURE
+printing_offset,printing,Offset litho / digital press,,,,,,,,,UNSURE
+education_computer_lab,education,Computer-aided teaching (IT@School),,,,,,,,,UNSURE
+timber_chainsaw,timber,Power chainsaws / mechanised logging,,,,,,,,,UNSURE
+water_piped,water_supply,Piped treated water supply,,,,,,,electric pumping,,UNSURE
