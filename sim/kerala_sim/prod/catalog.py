@@ -62,6 +62,8 @@ class Catalog:
     replaces: list               # (T,) tech id or ""
     prereq: list                 # (T,) list of strings
     labour_saving: np.ndarray    # (T,) bool: lab_rel below its predecessor's
+    land_rel: np.ndarray         # (T,) land (or stock) per unit of output relative to the base technique (yield = 1 / land_rel)
+    cost_decline: np.ndarray     # (T,) yearly fall of the capital cost from the technique's first year (A-PD-25)
     co2: np.ndarray              # (T,) t CO2 per unit output (fossil)
     biomass: np.ndarray          # (T,) t CO2 per unit (biogenic)
     meta: pd.DataFrame = field(default=None)
@@ -89,6 +91,17 @@ class Catalog:
         """(T,) bool: a technique can be used in `year`. Real mode: India's year (or world year + world_lag_real);
         sovereign mode A-PD-10: the earlier of India's year and world year + world_lag_sovereign."""
         return self.first_year(mode, par) <= year
+
+    def cap_rel_at(self, year: int, mode: str, par: dict) -> np.ndarray:
+        """(T,) capital per unit relative to the sector base in `year`: falls by cost_decline a year after the technique's first year."""
+        fy = self.first_year(mode, par)
+        n = np.where((fy > 0) & (fy < 99999), np.maximum(year - fy, 0), 0)
+        return self.cap_rel * (1.0 - self.cost_decline) ** n
+
+    def prereq_ok(self, ok: dict | None) -> np.ndarray:
+        """(T,) bool: every prerequisite of the technique is met. `ok` maps a prerequisite to True/False; a missing key is met."""
+        ok = ok or {}
+        return np.array([all(bool(ok.get(x, True)) for x in pr) for pr in self.prereq])
 
     def first_year(self, mode: str, par: dict) -> np.ndarray:
         """(T,) the first year a technique can be used in Kerala (0 = always)."""
@@ -132,7 +145,7 @@ def load(par: dict | None = None, extra: Path | None = None) -> Catalog:
         s = SECTORS[sector_of[gi[good]]]
         rows.append(dict(tech_id=f"{good}.base", good=good, name=f"{good} (1958 practice)", world_first=0, india_first=0,
                          replaces="", A=base_inputs(good), lab_rel=1.0, tier=np.array(tmix[s], float), cap_rel=1.0,
-                         prereq=[], source="base"))
+                         prereq=[], source="base", decline=0.0, land=1.0))
     tp = extra or PDIR / "techniques.csv"
     if Path(tp).is_file():
         tx = pd.read_csv(tp)
@@ -162,7 +175,8 @@ def load(par: dict | None = None, extra: Path | None = None) -> Catalog:
                              india_first=int(r["india_first"]) if pd.notna(r.get("india_first")) else 0,
                              replaces=prev, A=A, lab_rel=base_lab * lab, tier=tier, cap_rel=base_cap * cap,
                              prereq=[x for x in str(r.get("prereq") or "").split(";") if x and x != "nan"],
-                             source=r.get("source", "")))
+                             source=r.get("source", ""), decline=float(r["cost_decline"]) if pd.notna(r.get("cost_decline")) else 0.0,
+                             land=(pa["land"] if pa is not None else 1.0) * (float(r["land_rel"]) if pd.notna(r.get("land_rel")) else 1.0)))
     T = len(rows)
     A = np.vstack([r["A"] for r in rows])
     good_of = np.array([gi[r["good"]] for r in rows])
@@ -185,4 +199,4 @@ def load(par: dict | None = None, extra: Path | None = None) -> Catalog:
                    tech_ids=ids, good_of=good_of, A=A, lab_rel=lab_rel, tier=np.vstack([r["tier"] for r in rows]),
                    cap_rel=np.array([r["cap_rel"] for r in rows]), imp_k=imp_k,
                    world_first=np.array([r["world_first"] for r in rows]), india_first=np.array([r["india_first"] for r in rows]),
-                   replaces=rep, prereq=[r["prereq"] for r in rows], labour_saving=ls, co2=co2, biomass=bio, meta=meta)
+                   replaces=rep, prereq=[r["prereq"] for r in rows], labour_saving=ls, land_rel=np.array([r["land"] for r in rows]), cost_decline=np.array([r["decline"] for r in rows]), co2=co2, biomass=bio, meta=meta)

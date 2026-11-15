@@ -1,0 +1,108 @@
+"""D20 production layer: catalogue, 1958 calibration, steady state, adoption, land limits, frozen twin, save/load."""
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from kerala_sim.econ.state import SECTORS as ECON_SECTORS
+from kerala_sim.prod import calibrate, catalog, kernel
+from kerala_sim.prod.catalog import SECTORS
+from kerala_sim.prod.state import ProdState
+
+FIX = Path(__file__).parent / "fixtures" / "prod_econ_year_1958.json"
+
+
+@pytest.fixture(scope="module")
+def base():
+    par = catalog.load_params()
+    cat = catalog.load(par)
+    y = json.loads(FIX.read_text())
+    st = calibrate.build(cat, par, calibrate.targets_from_econ_year(y))
+    return par, cat, st, y
+
+
+def test_sectors_match_econ():
+    assert tuple(SECTORS) == tuple(ECON_SECTORS)
+
+
+def test_catalogue_ids_and_value_added(base):
+    par, cat, st, _ = base
+    assert len(set(cat.tech_ids)) == cat.T
+    assert (cat.va_ratio() > 0.02).all()
+    for t, r in enumerate(cat.replaces):
+        assert r == "" or r in cat.tech_ids
+
+
+def test_calibration_is_exact(base):
+    par, cat, st, y = base
+    va_s = np.array([y["gdp_crore"] * y[f"va_{s}"] for s in SECTORS])          # lakh: crore x 100 x pct / 100
+    emp_s = np.array([y["workers_k"] * y[f"emp_{s}"] / 100 for s in SECTORS])
+    assert np.allclose(st.cal["va_real_s"], va_s, rtol=1e-9, atol=1e-6)
+    _, out = kernel.step(st, cat, par, {"year": st.year + 1, "frozen": True})
+    assert np.allclose(out["va_real_s"], va_s, rtol=1e-8, atol=1e-6)
+    assert np.allclose(out["emp_s"], emp_s, rtol=1e-8, atol=1e-6)
+
+
+def test_base_inputs_are_a_steady_state(base):
+    par, cat, st, _ = base
+    st1, _ = kernel.step(st, cat, par, {"year": st.year + 1, "frozen": True})
+    assert np.allclose(st1.p, 1.0, atol=1e-9)
+    assert st1.capacity().sum() == pytest.approx(st.capacity().sum(), rel=1e-9)
+
+
+def test_frozen_twin_never_switches(base):
+    par, cat, st, _ = base
+    s = st
+    for y in range(1959, 1975):
+        s, out = kernel.step(s, cat, par, {"year": y, "frozen": True, "hh_growth": {"all": 1.03 ** (y - 1958)}})
+        assert out["conversions"] == []
+    assert set(np.unique(s.est["tech"])) <= set(st.cal["base_t"].tolist())
+
+
+def test_land_goods_grow_only_with_area(base):
+    par, cat, st, _ = base
+    s = st
+    paddy = cat.gi("paddy")
+    c0 = st.capacity()[st.est["good"] == paddy].sum()
+    for y in range(1959, 1969):
+        s, _ = kernel.step(s, cat, par, {"year": y, "frozen": True, "hh_growth": {"all": 1.08 ** (y - 1958)}, "wage_index": 0.9})
+    c1 = s.capacity()[s.est["good"] == paddy].sum()
+    assert c1 <= c0 * (1 + par["land_goods"]["paddy"]) ** 10 + 1e-6
+
+
+def test_militancy_slows_labour_saving_switches(base):
+    par, cat, st, _ = base
+    def share(mil):
+        s = st
+        m = np.zeros(len(SECTORS)); m[SECTORS.index("cashew")] = mil
+        for y in range(1959, 1972):
+            s, out = kernel.step(s, cat, par, {"year": y, "militancy": m, "wage_index": 1.04 ** (y - 1958), "p_border": 1.03 ** (y - 1958)})
+        g = cat.gi("cashew_kernel")
+        e = s.est
+        cap = s.capacity()
+        mine = e["good"] == g
+        base_t = cat.ti("cashew_kernel.base")
+        return 1 - cap[mine & (e["tech"] == base_t)].sum() / cap[mine].sum()
+    assert share(1.0) < share(0.0)
+
+
+def test_save_load_roundtrip(base, tmp_path):
+    par, cat, st, _ = base
+    s1, _ = kernel.step(st, cat, par, {"year": 1959})
+    s1.save(tmp_path / "s.json")
+    s2 = ProdState.load(tmp_path / "s.json")
+    a, _ = kernel.step(s1, cat, par, {"year": 1960})
+    b, _ = kernel.step(s2, cat, par, {"year": 1960})
+    assert np.allclose(a.capacity(), b.capacity())
+    assert np.allclose(a.p, b.p)
+
+
+def test_world_inputs_from_econ_year(base):
+    from kerala_sim.world.engines.prod import world_inputs
+    _, _, _, y = base
+    b = {**y, "_real_index": 1.0}
+    inp = world_inputs({**y, "year": 1959, "_real_index": 1.04}, b, None, {"by_sector": {"cashew": 0.12}, "strike_risk": {"coconut_coir": 1.0}}, {"shortfall": 0.1}, "sovereign")
+    assert inp["hh_growth"]["all"] == pytest.approx(1.04)
+    assert inp["militancy"][SECTORS.index("coconut_coir")] == 1.0
+    assert inp["power_ok"] == pytest.approx(0.9)

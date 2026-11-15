@@ -1217,3 +1217,37 @@ Spec `sim/design/D19-local-bodies.md` sections 3b and 6. Code `kerala_sim/politi
 | A-LBD-16 | **Feedback: polls.** From a local election to the next Assembly election the published `politics.intention` is (1 - w) x the model's + w x the state-wide local vote, w = 0.15 fading to 0 over 12 months. The raw intention still drives the campaign momentum | `localbodies.blend_intention`, `politics_lb._lb_poll` | estimated |
 | A-LBD-17 | **Census review.** The January after a census (first 1962; every ten years): a city group (the D9 city: Cochin is Ernakulam, Mattancheri and Fort Cochin) with 200,000 or more people and no corporation yet is merged into one corporation; a town panchayat of 30,000 or more (estimated line) becomes a municipality; each promotion may swallow rural panchayats under 8,000 people, up to 10% of its people. The list is a proposal (`local_review`, `review_YYYY.json`), never applied silently: `politics.local_bodies.reviews."YYYY".apply` ("all" or action ids) applies it, merged rows then share a `unit_id` and count as one body. On the January 1960 figures of the smoke run it lists Cochin (225,000 with one small panchayat), Karkal, Panthalayini, Ottapalam; Calicut (180,000) is below the line, against the user's expectation (D19-5): the class split in `N` understates the cities (A-LBD-1). Open for the user | `localbodies.review`, `apply_review`, `collapse` | proposal only until params |
 | A-OO-1 | **One owner per number (T-0128, D15 phase 0, user 2026-11-15; `one_owner_from: 1958` in `world_adapters.yaml`, replay store key `oo`).** (1) RBK reserves: owner the RBK sheet (ledger). Each January econ's external state starts from the sheet's December reserves (notes shift by the same step), so its import cover and crisis hazard read the ledger's figure (end-1957: 3,116 against 6,740 lakh). (2) Price level: owner the money engine's consumer prices. The year is planned with the December-on-December rate known in January (`cpi_link`; `production.step` rescales all prices by one factor, relative prices stay econ's, real output unchanged, nominal flows scale with it). Weak: in-year inflation is the last year's rate, not the year's own. (3) Current account and (4) budget balance: owner accounts (the posted flows); econ's figures are its plan and are labelled so in `year_annual`. The 1957 gap of the budget balance (-2.3% against -0.97%) has not been split into definition and substance: open. Approved years 1952-57 replay unchanged (switch year 1958) | tests/test_one_owner.py | method (weak for 2-4) |
+
+## D20: the production layer (goods, techniques, establishments; builder Claude, 2026-11-15)
+Shadow from 1959-01; nothing reads it. Design `sim/design/D20-production-layer.md`, status `sim/kerala_sim/prod/STATUS.md`, params `sim/params/prod/`.
+| Id | Assumption | Range | Source |
+|---|---|---|---|
+| A-PD-1 | Relative annual earnings by skill tier 1 : 1.5 : 2.2 : 3.5 : 6 (unskilled to managerial) | ±30% each step | stylised 1950s wage ladder (C) |
+| A-PD-2 | Production-chain links (chains.csv): the value of each processed good's main input per Rs of output (copra 0.80 of coconut oil, raw nut 0.70 of kernels, rubber 0.35 of tyres ...) | ±25% | stylised (C); the 2007-08 CSO table (prod_io_india.csv) is a modern check only |
+| A-PD-2b | Generic inputs by sector (trade margin, goods transport, power, fuel, banking) | ±50% | stylised (C) |
+| A-PD-3 | Workers by skill tier within each econ sector | ±30% | Census 1961 schooling (C); NEEDS-DATA industry x education table |
+| A-PD-4 | Capital per unit of output by sector (capital-output on gross output) and imported share | ±40% | plan-era ICORs (C) |
+| A-PD-5 | Depreciation 4% (6% manufacturing, 7% transport, 3.5% construction) | 3-8% | (C) |
+| A-PD-6 | Household demand by category with Engel income elasticities renormalised within each category | elasticities ±0.3 | NSS ranking (C) |
+| A-PD-7 | Tradables are price-takers (border price); non-tradables cost-plus with demand pressure (eta 0.5, half the gap closed a year) | | D20 closure (C) |
+| A-PD-7b | A non-tradable's margin moves with nominal earnings (rents and returns keep pace with wages) | | (C) |
+| A-PD-8 | Bin investment: capacity growth = 0.6 (r - hurdle) + market growth over 3 years; at most 25% a year; exit 15% a year after two loss years; named works change only by decision | | (C) |
+| A-PD-9 | Conversion of existing capacity to a cheaper technique: at most 25% a year, logistic in the full-cost gain (k 12, half at 10%) | | (C), to be fitted to prod_tech_diffusion.csv (P3) |
+| A-PD-10 | Technique availability: real mode India's year; sovereign mode the earlier of India's year and the world year + 6 | lag 3-12 | (C) |
+| A-PD-11 | Learning by doing: z = (cumulative / first year's output)^0.05, at most 1.5; 1958 practice carries 30 years of history | b 0.03-0.1 | (C) |
+| A-PD-12 | A setup's cluster bonus is at most 10% | | (C) |
+| A-PD-13 | Within-sector split of the approved 1958 value added by good, relative labour intensity, import share of absorption, export share of output (base_1958.csv) | ±30% | stylised from 1950s trade and the Factories Act returns (C); to be refined from prod_kerala_industry_1958_61.csv |
+| A-PD-14 | Opening bins split by division in population shares (40/18/35/7) | | (C) |
+| A-PD-15 | CO2 550 t per Rs lakh of petroleum and 4,800 t per Rs lakh of coal at 1958 prices; firewood biogenic, reported apart | ±30% | 1958 prices x emission factors (C) |
+| A-PD-16 | Domestic final demand split between households, government and investment by good | | (C) |
+| A-PD-17 | Base utilisation 0.90 for tradables, 0.85 for non-tradables | | (C) |
+| A-PD-18 | A non-tradable whose 1958 intermediate use would exceed 90% of its output has its use coefficients scaled down (feasibility of the approved base) | | arithmetic |
+| A-PD-19 | 1958 is a steady state: each good's 1958 return is its normal return (the hurdle moves with the firms engine's hurdle) | | arithmetic (tested) |
+| A-PD-20 | Owners of the opening bins by sector; utilities, rail, post, ports and public services state-owned | | (C) |
+| A-PD-21 | An unreliable grid raises the full cost of power-hungry techniques by 5 x shortfall x power input | | (C) |
+| A-PD-22 | A household unit stops only when the price does not cover its materials (hand spinning and weaving go on below a full wage) | | (C) |
+| A-PD-23 | Where the catalogue has no sourced year, a technique's India year is assumed and marked `A-PD-23 assumed year` in techniques.csv (coir defibering, motorised ratts, cashew mechanisation, power tillers, combines ...) | ±5 years | NEEDS-DATA: fact-check before any is used in canon prose |
+| A-PD-24 | Labour, capital and input ratios of each technique against its predecessor (techniques.csv) | ±40% | (C); none sourced yet (research/prod/tech-catalogue.md) |
+| A-PD-25 | Capital cost of wind falls 3% and of solar PV 8% a year from the technique's first year; cellular 4%, ICs 2% | | (C) |
+| A-PD-26 | Land, tree and fish-stock goods: capacity grows by investment only as fast as their area (land_goods); a higher-yield technique raises output of the same land on conversion (land_rel) | | (C); fish stock (Schaefer) in P5 |
+| A-PD-27 | World inputs: household and investment demand from econ.year real growth and the investment share; government from revenue spending; earnings from labour.month; hurdle and strike risk from firms_agent.hurdle; tradables priced at consumer prices until a world price per good is joined | | adapter |

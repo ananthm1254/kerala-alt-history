@@ -176,3 +176,12 @@ final_split:
 # Canara, tiles in Feroke and Quilon) get their own split in P2.
 division_share: [0.40, 0.18, 0.35, 0.07, 0.0]
 base_util: 0.90           # A-PD-17 (C): tradable capacity at base = output / 0.90; non-tradables / target_util
+
+# A-PD-26 (C): goods tied to land, trees or a fish stock. Their capacity grows by investment only as fast as the area
+# (or fishing effort the stock allows) can grow a year; a technique with land_rel < 1 (techniques.csv) raises the
+# output of the same land when capacity converts to it (yield). Values are stylised: Kerala's net sown area grew
+# little after 1960; rubber area grew fast in the 1960s; marine landings are capped by the stock (Schaefer in P5).
+land_goods: {paddy: 0.0, tapioca: 0.01, banana: 0.01, vegetables_fruit: 0.01, pulses_millets: 0.0, sugarcane: 0.0,
+  coconut: 0.01, rubber_sheet: 0.04, tea_leaf: 0.005, coffee: 0.01, pepper: 0.01, cardamom: 0.01, ginger_turmeric: 0.01,
+  arecanut: 0.01, cocoa: 0.10, raw_cashew: 0.02, timber: 0.0, firewood: 0.0, bamboo_reeds: 0.0, forest_produce: 0.0,
+  fish_marine: 0.01, prawns: 0.01, fish_inland: 0.01, mineral_sands: 0.02, china_clay: 0.02, limeshell: 0.0}

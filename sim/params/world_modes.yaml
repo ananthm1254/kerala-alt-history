@@ -76,6 +76,8 @@ rules:
   - {years: "1957-", engines: [worldmarkets], mode: shadow}
   - {years: "1947-1956", engines: [worldtrade], mode: "off"}   # D17 W3: trade partners (hat algebra), shadow from 1957-01; nothing reads it (its own switch)
   - {years: "1957-", engines: [worldtrade], mode: shadow}
+  - {years: "1947-1958", engines: [prod], mode: "off"}   # D20: the production layer, shadow from 1959-01; nothing reads it until the user switches a live link (params/prod/prod.yaml)
+  - {years: "1959-", engines: [prod], mode: shadow}
   - {years: "1947-1956", engines: [investment], mode: "off"}   # T-0113: D16 phase 5, the investment register: shadow from 1957 (params/phase567.yaml), live from phase5.live_from
   - {years: "1957-", engines: [investment], mode: native}
   - {years: "1947-1956", engines: [worldresponse], mode: "off"}   # D17 W6/W7: labour, tier response, promotion (its own switch), shadow from 1957-01; nothing reads it

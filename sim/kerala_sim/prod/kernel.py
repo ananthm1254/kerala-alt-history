@@ -115,7 +115,8 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     st.p = np.where(cat.tradable, st.p, st.p + mk["price_adjust"] * (p_target - st.p))
     # profits and returns
     s_e = cat.sector_of[g_of]
-    pK = 1.0
+    inv0 = c["inv0"]
+    pK = float((inv0 * st.p).sum() / max(inv0.sum(), 1e-12))     # price of capital goods (the investment basket)
     K_e = cap * c["kap"][s_e] * cat.cap_rel[e["tech"]] / e["z"]
     prof = q_e * (st.p[g_of] - vc)
     r_e = np.where(K_e > 0, prof / np.maximum(K_e * pK, 1e-12) - c["delta"][s_e], 0.0)
@@ -123,21 +124,26 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     # ---- investment: replacement and growth go to the cheapest available technique (vintage turnover)
     avail = np.ones(cat.T, bool) if not frozen else np.isin(np.arange(cat.T), c["base_t"])
     if not frozen:
-        avail = cat.available(year, mode, par)
+        avail = cat.available(year, mode, par) & cat.prereq_ok(inp.get("prereq_ok"))     # power, port, irrigation, licence (P6 setups)
+        avail |= np.isin(np.arange(cat.T), c["base_t"])
     militancy = _vec(inp.get("militancy"), S, 0.0)
     power_ok = float(inp.get("power_ok", 1.0))
-    fc_t = full_cost_by_tech(st, cat, par, W, A, avail, power_ok)
+    fc_t = full_cost_by_tech(st, cat, par, W, A, avail, power_ok, cat.cap_rel_at(year, mode, par))
     exp_g = _vec(inp.get("export_growth"), cat.G, 1.0)
     pull_D = np.where(cat.tradable, np.maximum(D, 0.0) + np.maximum(c["q0"] - c["absorb0"], 0.0) * exp_g, D)
     pull = np.where(Cg > 0, c["cap0"] * pull_D / np.maximum(c["pull0"], 1e-12) / np.maximum(Cg, 1e-12) - 1.0, 0.0)   # market growth since 1958
     invest = 0.0
     adds = []
+    land = par.get("land_goods") or {}
     named = np.array([x != "" for x in e["name"]])
     for i in range(len(q_e)):
         if named[i]:
             continue                                       # named works: capacity changes only by decision (A-PD-8)
         gr = iv["expand_k"] * (r_e[i] - h[i]) + (pull[g_of[i]] / iv["pull_years"] if r_e[i] > 0.5 * h[i] else 0.0)
         gr = float(np.clip(gr, -c["delta"][s_e[i]], iv["max_growth"]))
+        lg = land.get(cat.goods[g_of[i]])
+        if lg is not None:
+            gr = min(gr, float(lg))                        # A-PD-26: land, trees and fish stocks
         dep = c["delta"][s_e[i]] * cap[i]
         gross = max(0.0, dep + gr * cap[i])
         e["cap"][i] = max(cap[i] - dep, 0.0) / max(e["n"][i] * e["z"][i], 1e-12)       # scrap the year's depreciation
@@ -165,7 +171,8 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
                 continue
             moved = e["cap"][i] * share
             e["cap"][i] -= moved
-            adds.append((("conv", i, best), moved * e["n"][i] * e["z"][i]))
+            yld = cat.land_rel[t] / cat.land_rel[best]     # same land, higher yield (A-PD-26)
+            adds.append((("conv", i, best), moved * e["n"][i] * e["z"][i] * yld))
             conv_log.append({"good": cat.goods[g_of[i]], "from": cat.tech_ids[t], "to": cat.tech_ids[best], "share": round(share, 4)})
     # place new capacity
     for key, vol in adds:
@@ -203,14 +210,15 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     return st, out
 
 
-def full_cost_by_tech(st, cat, par, W, A, avail, power_ok) -> np.ndarray:
+def full_cost_by_tech(st, cat, par, W, A, avail, power_ok, cap_rel=None) -> np.ndarray:
     """(T,) full unit cost of new capacity with technique t at current prices: inputs + labour + capital charge."""
     c = st.cal
     s = cat.sector_of[cat.good_of]
     tw = np.array(par["tier_wage"], float)
     lab = c["lab_unit"][s] * c["lab_int"][cat.good_of] * cat.lab_rel
     labc = lab * (cat.tier @ tw) * c["omega"][s] * W
-    kchg = c["kap"][s] * cat.cap_rel * (np.maximum(c["r0"][s], 0.02) + c["delta"][s]) / c["util0"][cat.good_of]
+    cap_rel = cat.cap_rel if cap_rel is None else cap_rel
+    kchg = c["kap"][s] * cap_rel * (np.maximum(c["r0"][s], 0.02) + c["delta"][s]) / c["util0"][cat.good_of]
     pw = A[:, cat.goods.index("electricity")] if "electricity" in cat.goods else 0.0
     shortage = (1.0 - power_ok) * pw * 5.0              # A-PD-21 (C): an unreliable grid weighs on power-hungry techniques
     fc = A @ st.p + labc + kchg + shortage

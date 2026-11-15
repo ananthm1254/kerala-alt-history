@@ -1,0 +1,28 @@
+# India input-output tables: what was found (goods-level production layer)
+
+## Headline
+The 1960s-70s CSO tables could NOT be obtained in machine-readable form. The only complete table I could download and parse is the **CSO/MoSPI Input-Output Table 2007-08 (130 x 130 sectors)**. For 1968-69 to 1993-94 only **4-sector aggregates** (and aggregate GVA ratios) are available online. Real 1960s-70s coefficients at goods level are therefore a gap; 2007-08 coefficients are a modern proxy and must be adjusted (e.g. far higher service and chemical input shares than 1950s-70s Kerala).
+
+## Files used (all downloaded to /tmp/claude-0/prod_dl/, not in repo)
+1. 2007-08 full report incl. Matrices 1-7: https://mospi.gov.in/sites/default/files/reports_and_publication/cso_national_accounts/input_output_transactions_table/2007_08/Binder1.pdf (426 pp). Matrix 3 (PDF pp. 159-207, 0-index 158-206) = input-output coefficient matrix, commodity x industry, 130 x 130, at **factor cost** (excludes trade/transport margins and net indirect taxes on commodities; table is at basic/factor-cost values), fiscal year 2007-08. Parsed with pdfplumber using x-coordinates (blank cells are zero). Check: for 129 of 130 columns, sum of coefficients equals the table's own "Total Input" row to within 0.003; column 130 (Public administration) is empty in the source. Rows: coef = input of row commodity per rupee of column industry output. Extra rows: VA_T = "NIT" (net indirect taxes on inputs, can be negative, e.g. -0.05 for paddy), VA_GVA = gross value added. **Wages vs operating surplus are not split in this report (VA_W, VA_S not available); no import row in Matrix 3** (the 2007-08 report has no import matrix).
+2. 1993-94 report chapters (mospi.gov.in/.../input_output_transactions_table/1993_94/): chapter203.pdf (Ch.3 analysis; Tables 3.0-3.6 comparing 1968-69, 1973-74, 1978-79, 1983-84, 1989-90, 1993-94 at 4 sectors P/S/TR/OTH, and GVA ratios), appendix203.pdf (115-sector list), appendix204.pdf (60-sector aggregation). Table 3.5 percent-of-output input structure converted to coefficients (/100) in the "(4-sector)" blocks of prod_io_india.csv. Column sums (inputs + NIT + GVA) verified = 100.
+3. Feature paper confirming table history: https://www.iioa.org/conferences/17th/papers/89005152_090517_225849_PAPER267.PDF (ISI tables 1951-52, 1953-54, 1955-56 at 36 sectors; 1960-61 31 sectors; 1964-65 77 and 144 sectors, per Saluja, Sankhya Series B 30(1-2) 1968 and 34(4) 1972; CSO 1968-69 60 sectors published in NAS 1978; 1973-74 onward 115 sectors; 2003-04 130).
+
+## Not obtained (gaps)
+- CSO 1968-69 (60 sectors), 1973-74 (60 aggregated in NAS 1981; 115 in CSO report Sept 1981), 1978-79 (June 1989), 1983-84 (Sept 1990), 1989-90 (Nov 1997): no PDF found on mospi.gov.in or archive.org (search of archive.org titles found nothing). 1993-94 and 1998-99 folders on MoSPI host only chapters/appendices that I could find; the Matrix PDFs (Matrix-1 begins report p.52 for 1993-94) were not found at guessed URLs (matrix1.pdf etc. return 404). Likely print only or on a MoSPI page needing a browser (node/2171 is a JS app).
+- ISI/Saluja 1964-65 77/144-sector tables and Manne-Rudra 1960-61: in Sankhya (JSTOR), not fetched.
+- 1998-99 and 2003-04 full matrices: not tried beyond directory probing; 2003-04 is 130 sectors (same classification as 2007-08, so adds little).
+- Labour per Rs lakh output, capital-output ratios, wage share of VA by sector: **nothing found with real numbers**. Planning Commission working group report on ICOR in the 1970s (https://archive.org/details/dli.ministry.21864, 1985, scanned 31 pp) was inspected: only qualitative statements (ICOR rose in mining, construction, electricity, trade; fell in railways, banking), no tables. ASI 1960s-70s tables not searched. Ratios file therefore holds only GVA/output (real).
+- Kerala-specific coefficients: none; all-India only.
+
+## Caveats / unsure
+- 2007-08 sector names are as printed (e.g. "Jems & jewelry"). Sector 130 Public administration has no inputs in the table.
+- 4-sector 1968-69 to 1993-94 tables use IOTT sector groupings P = 1-32, S = 33-102, TR = 103-108, OTH = 109-114 (PAD excluded); this is the 115-sector 1993-94 numbering; 1968-69/1973-74 compiled on a slightly different classification, per report.
+- Table 3.4 1993-94 net indirect taxes on P are negative (subsidies on fertiliser/power); keep sign.
+- Mapping (prod_io_map.csv) uses 2007-08 codes. Many Kerala goods have no dedicated sector (pepper, cardamom, ginger, arecanut, cocoa, raw cashew, tapioca, husk map to 20 "Other crops"; cashew kernels, fish processing, spice extracts, desiccated coconut map to 43 "Misc food products"; coir to 51 "Jute, hemp, mesta textiles"; mineral sands to 34+37; handicrafts/matches to 105 "Misc manufacturing"; rare earths to 73 "Other chemicals"; TiO2 to 69 paints). Weight = 1/n when a good maps to several sectors (equal split, my judgement, not a real share). Several goods share one sector (e.g. paddy and rice_milled both 1; coconut and copra both 10). Coconut oil/oilcake map to 41 (edible oils) as the closest; animal_feed to 22 is weak. ships/boats_wooden -> 95. Mapping is judgemental, not sourced.
+- Year type: Indian fiscal year (April-March). Units: coefficients are dimensionless; Matrix 1 values are Rs lakh (not extracted).
+
+## Output files
+- /home/user/kerala-alt-history/sim/data/manual/prod_io_india.csv (2007-08 130x130 nonzero coefficients plus VA_T/VA_GVA; 4-sector blocks 1968-69 ... 1993-94)
+- /home/user/kerala-alt-history/sim/data/manual/prod_io_map.csv
+- /home/user/kerala-alt-history/sim/data/manual/prod_sector_ratios_india.csv
