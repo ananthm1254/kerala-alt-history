@@ -9,7 +9,9 @@ clear_halt: true
 redraw_menus: []
 engine_state: {}
 autonomy: {autonomous: true}
-elections: {}
+elections:
+  # preview only (draft): the next general election by Feb 1961, law in force at the Dec 1960 cutoff (a constitution-scheduled election is not built yet)
+  "1961": {month: "1961-02", system: constitution, cutoff: "1960-12", mmp_rule: null}
 directives: []
 shocks: []
 proposals: []

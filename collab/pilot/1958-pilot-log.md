@@ -12,3 +12,12 @@
 - Advisor calls: (none yet)
 - Spawns: none yet.
 - Deviations: none yet.
+
+### Advisor call 1 (phase 2, before the proposal) — changed: a different decision structure
+- Outcome: (1) checked Vaikom by-election: queued in the approved World (`actors.byel`), so not a fault; the Education appointment cannot be verified
+  from the kickoff output, left to the run review; (2) added the carried approved items the first draft missed (Foreign Investment Act pin,
+  Panchayats Act amendment month, Delimitation Commission, the budget and the general sales tax fork); (3) dropped the NSS-Church front as its own decision and
+  the firings and poisoning as decisions (now risks in A); (4) Second Plan shape left to the August working session; (5) real death dates became a build, not a
+  canon decision; (6) wrote the sequencing note and warning on reserves bands; (7) fixed the research file (Burma line, January line, gap, Folidol).
+- Advice conflicts with evidence: none.
+- Preview `_p1958_preview_e` (1961 election entry) gave the 1961 band; first preview's summary has no election.
