@@ -125,6 +125,7 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     avail = np.ones(cat.T, bool) if not frozen else np.isin(np.arange(cat.T), c["base_t"])
     if not frozen:
         avail = cat.available(year, mode, par) & cat.prereq_ok(inp.get("prereq_ok"))     # power, port, irrigation, licence (P6 setups)
+        avail &= ~banned_mask(cat, {**(par.get("banned") or {}), **(inp.get("banned") or {})}, year)      # A-PD-30
         avail |= np.isin(np.arange(cat.T), c["base_t"])
     militancy = _vec(inp.get("militancy"), S, 0.0)
     power_ok = float(inp.get("power_ok", 1.0))
@@ -155,6 +156,7 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     e["cap"] = np.where(ex, e["cap"] * (1 - iv["exit_share"]), e["cap"])
     # adoption: conversion of existing capacity (D20 step 7)
     conv_log = []
+    displaced = np.zeros(S)
     if not frozen:
         for i in range(len(q_e)):
             if named[i] or e["cap"][i] <= 0:
@@ -172,6 +174,10 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
             moved = e["cap"][i] * share
             e["cap"][i] -= moved
             yld = cat.land_rel[t] / cat.land_rel[best]     # same land, higher yield (A-PD-26)
+            vol = moved * e["n"][i] * e["z"][i]
+            lab_old = c["lab_unit"][s_e[i]] * c["lab_int"][g_of[i]] * cat.lab_rel[t] / e["z"][i]
+            lab_new = c["lab_unit"][s_e[i]] * c["lab_int"][g_of[i]] * cat.lab_rel[best]
+            displaced[s_e[i]] += max(0.0, vol * c["util0"][g_of[i]] * (lab_old - lab_new * yld))
             adds.append((("conv", i, best), moved * e["n"][i] * e["z"][i] * yld))
             conv_log.append({"good": cat.goods[g_of[i]], "from": cat.tech_ids[t], "to": cat.tech_ids[best], "share": round(share, 4)})
     # place new capacity
@@ -182,6 +188,13 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
             i = key
             t_new = best_tech(cat, fc_t, avail, g_of[i]) if not frozen else e["tech"][i]
             t_new = e["tech"][i] if t_new is None else t_new
+            if (not frozen and par.get("entrant_friction") and t_new != e["tech"][i] and cat.labour_saving[t_new]):
+                keep = float(np.clip(ad["union_weight"] * militancy[cat.sector_of[g_of[i]]], 0.0, 1.0))   # A-PD-31
+                if keep > 0:
+                    j0 = i
+                    e["cap"][j0] += vol * keep / max(e["n"][j0] * e["z"][j0], 1e-12)
+                    invest += vol * keep * c["kap"][cat.sector_of[g_of[i]]] * cat.cap_rel[int(e["tech"][j0])]
+                    vol = vol * (1 - keep)
         j = st.find_bin(int(g_of[i]), int(t_new), int(e["div"][i]), int(e["owner"][i]))
         if j < 0:
             j = st.add(int(g_of[i]), int(t_new), int(e["div"][i]), int(e["owner"][i]), 1.0, 0.0, 1.0, year)
@@ -205,7 +218,7 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     st.year = year
     st.W = W
     out = aggregate(st0, cat, par, q_e, vc, lab, prof, K_e, A, D, q, net, unmet, f)
-    out.update({"year": year, "conversions": conv_log, "investment_lakh": float(invest)})
+    out.update({"year": year, "conversions": conv_log, "investment_lakh": float(invest), "displaced_k": displaced})
     st.hist = {"q": q, "absorb": D, "cum_ref": ref}
     return st, out
 
@@ -223,6 +236,14 @@ def full_cost_by_tech(st, cat, par, W, A, avail, power_ok, cap_rel=None) -> np.n
     shortage = (1.0 - power_ok) * pw * 5.0              # A-PD-21 (C): an unreliable grid weighs on power-hungry techniques
     fc = A @ st.p + labc + kchg + shortage
     return np.where(avail, fc, np.inf)
+
+
+def banned_mask(cat: Catalog, banned: dict, year: int) -> np.ndarray:
+    m = np.zeros(cat.T, bool)
+    for tid, rule in banned.items():
+        if tid in cat.tech_ids and int(rule.get("from", 0)) <= year <= int(rule.get("until", 99999)):
+            m[cat.ti(tid)] = True
+    return m
 
 
 def best_tech(cat: Catalog, fc_t: np.ndarray, avail: np.ndarray, g: int):

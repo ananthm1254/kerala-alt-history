@@ -93,14 +93,20 @@ def build(cat: Catalog, par: dict, tg: dict) -> ProdState:
     est.update({k: np.zeros(0) for k in ("n", "cap", "z")})
     est["name"] = []
     st = ProdState(year=int(tg["year"]), est=est, p=np.ones(G), W=1.0)
-    dsh = np.array(par["division_share"], float)
+    dgood = par.get("division_good") or {}
+    coop = par.get("coop_share") or {}
     for g in range(G):
         if cap0[g] <= 0:
             continue
         gname = cat.goods[g]
+        dsh = np.array(dgood.get(gname, par["division_share"]), float)
+        dsh = dsh / dsh.sum()
         own = "state" if gname in STATE_GOODS else OWNER_OF_SECTOR.get(SECTORS[sec[g]], "household")
+        cs = float(coop.get(gname, 0.0))                      # A-PD-29
         for d in np.nonzero(dsh)[0]:
-            st.add(g, base_t[g], int(d), owners.index(own), 1.0, cap0[g] * dsh[d], 1.0, st.year)
+            if cs > 0:
+                st.add(g, base_t[g], int(d), owners.index("cooperative"), 1.0, cap0[g] * dsh[d] * cs, 1.0, st.year)
+            st.add(g, base_t[g], int(d), owners.index(own), 1.0, cap0[g] * dsh[d] * (1 - cs), 1.0, st.year)
     st.cum = np.zeros(T)
     st.cum[base_t] = q0 * float(par["learning"].get("base_history_years", 30))   # A-PD-11: 1958 practice has decades behind it
     st.cal = {"a_scale": a_scale, "q0": q0, "absorb0": absorb, "f0": f0, "hh0": f0 * split["hh"], "gov0": f0 * split["gov"],

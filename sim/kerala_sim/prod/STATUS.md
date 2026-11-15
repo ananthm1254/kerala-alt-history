@@ -6,9 +6,9 @@ Build mode: autonomous at the user's request (2026-11-15), shadow-only; nothing 
 ## Packets
 | Id | Packet | Done when | ✓ |
 |---|---|---|---|
-| P0 | D20, goods list (125), research dispatched (IO table, Kerala industry 1958-61, tech catalogue) | files committed | |
-| P1 | Kernel + 1958 calibration + World engine `prod` shadow 1959 + tests | 1958 sums equal approved econ.year; shadow run 1959 completes | |
-| P2 | Traditional industries | coir/cashew/handloom/beedi/tiles/fishing techniques with union friction | |
+| P0 | D20, goods list (125), research dispatched (IO table, Kerala industry 1958-61, tech catalogue) | files committed | ✓ |
+| P1 | Kernel + 1958 calibration + World engine `prod` shadow 1959 + tests | 1958 sums equal approved econ.year; shadow run 1959 completes | ✓ |
+| P2 | Traditional industries | coir/cashew/handloom/beedi/tiles/fishing techniques with union friction | ✓ |
 | P3 | Tech catalogue + adoption + diffusion backtests | S-curves vs real diffusion | |
 | P4 | Services and transport | 13-sector coverage complete | |
 | P5 | Agriculture techniques | HYV, fertiliser, tractors; tonnes consistent with agriculture | |
@@ -18,3 +18,4 @@ Build mode: autonomous at the user's request (2026-11-15), shadow-only; nothing 
 ## Log
 - 2026-11-15: P0 started. Design D20 written; goods list `params/prod/goods.csv` (125 goods). Three research packets
   dispatched (IO coefficients, Kerala industry base, technology catalogue).
+- 2026-11-15: P1 done (kernel, calibration exact to 1958, shadow 1959 World run completes, 9 tests). P2 done: division_good, co-op bins, mechanisation bans, entrant friction (A-PD-28..31). Full suite: no new failures against baseline (24 failed / 8 errors, all pre-existing data or platform issues).

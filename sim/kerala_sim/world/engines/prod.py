@@ -134,7 +134,8 @@ def publish(cat, st: ProdState, out: dict, tw: dict) -> dict:
                             "capital_lakh": round(float(out["capital_s"][j]), 2)} for j, s in enumerate(SECTORS)},
             "workers_by_tier_k": {t: round(float(v), 3) for t, v in zip(tiers, out["emp_tier"])},
             "technique_shares": {k: round(v, 4) for k, v in sorted(out["tech_share"].items())},
-            "conversions": out["conversions"][:40], "investment_lakh": round(out["investment_lakh"], 2),
+            "conversions": out["conversions"][:40],
+            "displaced_k": {s: round(float(v), 3) for s, v in zip(SECTORS, out.get("displaced_k", np.zeros(len(SECTORS)))) if v > 0}, "investment_lakh": round(out["investment_lakh"], 2),
             "co2_t": round(out["co2_t"], 1), "biomass_t": round(out["biomass_t"], 1), "establishments": st.E}
 
 

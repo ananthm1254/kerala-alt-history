@@ -185,3 +185,38 @@ land_goods: {paddy: 0.0, tapioca: 0.01, banana: 0.01, vegetables_fruit: 0.01, pu
   coconut: 0.01, rubber_sheet: 0.04, tea_leaf: 0.005, coffee: 0.01, pepper: 0.01, cardamom: 0.01, ginger_turmeric: 0.01,
   arecanut: 0.01, cocoa: 0.10, raw_cashew: 0.02, timber: 0.0, firewood: 0.0, bamboo_reeds: 0.0, forest_produce: 0.0,
   fish_marine: 0.01, prawns: 0.01, fish_inland: 0.01, mineral_sands: 0.02, china_clay: 0.02, limeshell: 0.0}
+
+# ---- P2 traditional industries
+# A-PD-28 (C): divisions where a traditional good is made, overriding division_share (Travancore, Cochin, Malabar,
+# Canara, Islands). Coir in Alleppey and the Travancore backwaters; cashew in Quilon; beedi in Cannanore and South
+# Canara; roof tiles in Feroke and Quilon; handloom in Balaramapuram and Cannanore. Real geography, stylised shares.
+division_good:
+  husk: [0.55, 0.20, 0.20, 0.05, 0.0]
+  coir_fibre: [0.65, 0.20, 0.12, 0.03, 0.0]
+  coir_yarn: [0.70, 0.18, 0.10, 0.02, 0.0]
+  coir_mats: [0.85, 0.12, 0.03, 0.0, 0.0]
+  coir_rope: [0.70, 0.18, 0.10, 0.02, 0.0]
+  cashew_kernel: [0.80, 0.08, 0.08, 0.04, 0.0]
+  cnsl: [0.80, 0.08, 0.08, 0.04, 0.0]
+  beedi: [0.10, 0.05, 0.55, 0.30, 0.0]
+  tiles: [0.30, 0.15, 0.45, 0.10, 0.0]
+  handloom_cloth: [0.45, 0.10, 0.40, 0.05, 0.0]
+  fish_marine: [0.40, 0.20, 0.30, 0.10, 0.0]
+  prawns: [0.45, 0.35, 0.15, 0.05, 0.0]
+  rubber_sheet: [0.75, 0.15, 0.10, 0.0, 0.0]
+  tea_leaf: [0.55, 0.20, 0.25, 0.0, 0.0]
+  tea_made: [0.55, 0.20, 0.25, 0.0, 0.0]
+  cardamom: [0.80, 0.10, 0.10, 0.0, 0.0]
+  pepper: [0.35, 0.15, 0.45, 0.05, 0.0]
+  arecanut: [0.15, 0.10, 0.45, 0.30, 0.0]
+# A-PD-29 (B for the counts, C for the shares): co-operative share of a good's opening bins. Coir co-operatives 329
+# societies, 95,144 members; handloom 386 societies, 48,204 members (Statistical Abstract of Kerala 1958-59,
+# prod_kerala_industry_1958_61.csv). Shares of the sector's workers, rounded.
+coop_share: {coir_yarn: 0.20, coir_mats: 0.20, coir_rope: 0.20, handloom_cloth: 0.15}
+# A-PD-30: mechanisation policy. {tech_id: {from: year, until: year}} bans a technique in Kerala in those years
+# (licence refused); empty = no ban. This is a decision for the user, the steering file or the government agent; the
+# real Kerala restricted mechanised coir defibering and cashew shelling for decades, which is the kind of choice this holds.
+banned: {}
+# A-PD-31 (C): union friction also falls on new capacity: of the capacity built in a year, the share militancy x
+# union_weight keeps the old (labour-using) technique when the best one saves labour.
+entrant_friction: true
