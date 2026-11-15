@@ -44,7 +44,7 @@ def econ_real(start: int = 1960, end: int = 1990) -> tuple[pd.DataFrame, object]
     return a.merge(extra, on="year"), m
 
 
-def run_prod(annual: pd.DataFrame, cat=None, par=None, mode: str = "real", shocks: dict | None = None):
+def run_prod(annual: pd.DataFrame, cat=None, par=None, mode: str = "real", shocks: dict | None = None, world_prices: bool = True):
     """Calibrate on the first row, step every later row. Returns (rows by year, final state, outputs by year)."""
     par = par or catalog.load_params()
     cat = cat or catalog.load(par)
@@ -56,10 +56,17 @@ def run_prod(annual: pd.DataFrame, cat=None, par=None, mode: str = "real", shock
     base["_real_index"] = 1.0
     ri = 1.0
     outs = {}
+    pb = None
+    if world_prices:                                       # A-PD-37
+        from .prices import border_index
+        cpi = annual.set_index("year").cpi
+        pb = border_index(cat, int(y0["year"]), range(int(y0["year"]), int(rows[-1]["year"]) + 1), cpi)
     for y in rows[1:]:
         ri *= 1.0 + float(y.get("real_growth_pct") or 0.0) / 100.0
         inp = world_inputs({**y, "_real_index": ri}, base, None, None, None, mode)
         inp["wage_index"] = float(y["wage_mean"]) / float(y0["wage_mean"])
+        if pb is not None:
+            inp["p_border"] = pb[int(y["year"])]
         if shocks and int(y["year"]) in shocks:
             inp.update(shocks[int(y["year"])])
         st, out = kernel.step(st, cat, par, inp)
