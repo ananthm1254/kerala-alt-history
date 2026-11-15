@@ -1,6 +1,6 @@
 # D19 — Local bodies: panchayats, municipalities, corporations (draft for the user, 2026-11-15)
 
-Status: **proposal**. Nothing here is canon until the user decides the points in section 4.
+Status: **decided** (user, 2026-11-15: D19-1 in 3a; D19-2 to D19-5 "Go with the recommendations", in 3b). Build spec in section 6.
 
 ## 1. Aim (user, 2026-11-15)
 
@@ -55,7 +55,24 @@ before the general election. Let local results and local figures feed the Assemb
   appointed after the 1951 census reports in 1957-60. The 1956 election and all approved results stay on the 1946 map.
   The 1961 census gets its own commission, whose map is in force from the 1966 election (A-PO-R5).
 
-## 4. Decisions for the user (canon)
+## 3b. Decided by the user (2026-11-15: "Go with the recommendations")
+
+- **D19-2. Seats from whole bodies.** The census rule settles the commission. From the 1961-census commission
+  (map in force at the 1966 election) seats are built from whole local bodies. The 1961 map stays the taluk
+  cake-cut already built (A-PO-R5).
+- **D19-3. The law.** One Kingdom-wide Panchayats Act, passed 1958-59, covering all four divisions. Malabar and
+  Canara were never under Madras in this history, so no Madras Act applies. It replaces the Travancore-Cochin
+  panchayat law and builds on the existing district boards and municipalities (the 1957 Municipalities and District
+  Boards (Amendment) Acts). Franchise: the Assembly roll (adults 21+). The Act title and dates are fixed in the 1958
+  and 1959 proposals. First panchayat and municipal elections: 1960.
+- **D19-4. Cycle.** Fixed five-year terms. Local elections fall a year before each general election: 1960, 1965,
+  1970 and so on. An early Assembly dissolution does not move the local cycle; if one happens, the user is asked.
+- **D19-5. Corporations.** Trivandrum is a corporation now. After each census, a city above 200,000 people is
+  promoted. On the 1961 census that means Calicut and Cochin (Ernakulam, Mattancherry and Fort Cochin merged),
+  about 1962-63. Mangalore (about 142,000 in 1961) follows when it crosses the line. Towns that pass a lower line
+  become municipalities, and panchayats swallowed by a growing town are merged into it, at the same review.
+
+## 4. Decisions for the user (canon; all settled, kept for the record)
 
 - **D19-1. Base taluk population.** Should the demography's spread over taluks be re-based to real 1951/1961 shares,
   instead of the 2011 shares it uses now (research/recount/README.md)?
@@ -77,3 +94,47 @@ before the general election. Let local results and local figures feed the Assemb
 
 D19-1 and the D19-2 tooling are small builds, inline. The local-body layer itself (units, figures, elections,
 feedback) is a long build for one Sonnet worker, after the canon points are settled.
+
+## 6. Build spec (T-0127)
+
+Hard constraint: the approved and reviewed runs do not move. Everything is gated by date (`local_bodies.from`,
+default 1959-01), so a 1957 or 1958 run is byte-identical in indicators and draws. Each step ends with its tests and
+a commit.
+
+1. **Units (data).** `sim/data/local_bodies/bodies_1961.csv`, one row per body: `body_id, name, kind
+   (panchayat|municipality|corporation), taluk_id, district, division, pop_share_in_taluk, urban_class, estimated, source`.
+   - Towns: the 28 Kerala municipal towns and the Trivandrum corporation, plus Mangalore and Udupi (section 2 and
+     research Part B), with real 1961 populations where the research has them. Otherwise estimate from the taluk's
+     urban class share in demography.
+   - Panchayats: the real 1961 count per district (Trivandrum 70, Quilon 87, Alleppey 93, Kottayam 76, Ernakulam
+     about 94 (estimated), Trichur 78, Palghat 112, Kozhikode about 85, Cannanore 197; South Kanara about 375
+     village panchayats). Spread over taluks by rural population. Names are the taluk name plus a number, marked
+     `estimated`, until real names are researched.
+   - The rural/town/city split per taluk must match demography's class shares at 1961 within each taluk.
+   - A builder script `sim/tools/build_local_bodies.py` writes the CSV, so it can be regenerated.
+2. **Figures (engine).** A new World engine `localbodies` (or a module the politics engine owns, whichever fits the
+   phase order better), active from `local_bodies.from`. Each January it slices this month's `demography.N` (taluk ×
+   class × community × sex × age) to bodies by share. It gives each body adults 21+ by community, households and mean
+   income from the household cells by class and community, and an economic tag from the taluk downscale
+   (econ/regions.py). Shares keep taluk and division totals exact. Saved in state; one small indicator set
+   (counts by kind, population in towns and cities).
+3. **Body → seat matrix.** `B (S, n_bodies)`, same contract as `rolls.pieces` F (columns sum to 1). For the 1961 map
+   it is derived from the taluk cut (a body is split across seats as its taluk is). A tool function
+   `delimit_from_bodies(bodies, seats_per_unit)` builds a map of whole bodies (contiguity by taluk order, as in
+   geography.delimit), for the 1961-census commission. It is not wired into any election before 1966.
+4. **Local elections.** In the year before each general election (first 1960; month from params, default
+   November), one contest per body, using the electorate cells and the vote model at body level (swing from the
+   seat's sentiment, local incumbency, a turnout lower than the Assembly's). Outcome per body: council control by
+   party, president's party, vote shares. Saved to the run (`local_elections_YYYY.csv`) and to a year_log summary
+   (bodies won by party by division, towns separately). Random draws use their own stream, so the other draws are
+   unchanged.
+5. **Feedback to the Assembly.** From the 1960 results, through logged assumptions with small, capped effects:
+   - `seat_org`: a party's share of the councils in a seat raises its organisation there;
+   - a local-incumbency grievance against the party that held the councils;
+   - council presidents enter the candidate pool for the seat;
+   - the poll signal: the local vote share by seat is one input to the pre-election polls.
+6. **Census review hook.** At each census year +1 (first 1962), a function promotes and merges bodies by the D19-5
+   rule (200,000 for a corporation; a lower line, from params, for a municipality). It is proposed to the user in
+   the year proposal, not applied silently: it writes a list, and `local_bodies.reviews` in params applies it.
+7. **Docs and tests.** ENGINES.md rows (assumption IDs A-LB-1 and up); tests for each step; full suite once at the
+   end (`pytest tests -q -n auto --dist loadgroup`, never single-core). A 1957 shadow rerun must match r6 exactly.
