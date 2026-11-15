@@ -751,6 +751,7 @@ class Politics(LocalBodiesMixin, BaseEngine):
         approval_val = self.pw.approval()
         approval_pct = round(100 * approval_val, 1)
         intention = self.pw.intention()
+        intention = self._lb_poll(tick, intention)               # D19 (A-LB-16): the local vote as one input to the published intention (None outside a local-election year)
         unrest = round(self.pw.unrest(), 4)
 
         world.put("politics.approval", approval_pct, self.key)
@@ -888,6 +889,7 @@ class Politics(LocalBodiesMixin, BaseEngine):
         self._roll_dev = rolls.local_factor(self.pw.E.seats, m, F, self.pw.P, w_cut)
         self._rolls_apply(world, tick, cfg)
         self._delimited = getattr(self, "_delimited", set()) | {str(y)}
+        self._lb_refresh(world, tick)                              # D19: the local-body signals on the new seats (the map changed under them)
         gone = self.pw.history[-1].get("vanished", []) if self.pw.history and self.pw.history[-1].get("kind") == "delimitation" else []
         return [{"kind": "steer", "p": 1.0, "outcome": "delimitation_in_force", "id": f"delimitation-{y}", "label": tick.label, "proposal": False,
                  "text": f"The Delimitation Commission's map ({d.get('source', d['seats_csv'])}) is in force for the {y} general election: "

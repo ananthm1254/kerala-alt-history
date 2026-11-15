@@ -315,3 +315,95 @@ def summarise(res: pd.DataFrame) -> dict:
             "no_majority": int((res.control_type != "majority").sum()),
             "wards": {c[2:]: int(res[c].sum()) for c in wcols},
             "n": res.kind.value_counts().to_dict()}
+
+
+# ---------------------------------------------------------------------------------------------------------------- 5. feedback
+FEEDBACK_DEFAULTS = {
+    "org_k": 0.30,             # A-LB-13: organisation factor per unit of (the party's share of councils in the seat minus its state-wide share)
+    "org_cap": 0.15,           # ... capped at +-15%
+    "grievance": 0.10,         # A-LB-14: utility lost by a party per unit of council share held, once the councils have been in office a year
+    "tenure_months": 12,       # ... the grievance grows linearly with months in office to this many
+    "pool_bonus": 0.04,        # A-LB-15: utility a sitting council president adds to the party's candidate (a local profile), on top of the community match
+    "poll_weight": 0.15,       # A-LB-16: weight of the state-wide local vote in the published vote intention at the local election ...
+    "poll_months": 12,         # ... fading to zero over this many months, and dropped when the Assembly election is held
+}
+
+
+def feedback_cfg(over: dict | None = None) -> dict:
+    return {**FEEDBACK_DEFAULTS, **(over or {})}
+
+
+def seat_signals(B: np.ndarray, res: pd.DataFrame, keys: list[str], pop: np.ndarray, communities: tuple) -> dict:
+    """What a local election says about each seat (S = B.shape[0]; weights are the people of each body in the seat, B x pop):
+    ``council_share`` (S, NP) the share of the seat's people living in a council held by each party; ``vote_share`` (S, NP) the local vote
+    share (weighted by electorate); ``pool`` {(s, j): community index} the president of the party's largest council in the seat;
+    ``state_vote`` {party: share} and ``state_council`` (NP,) the same for the state."""
+    NP = len(keys)
+    w = B * np.asarray(pop, float)[None, :]                                  # (S, nb)
+    tot = np.maximum(w.sum(axis=1, keepdims=True), 1e-12)
+    ctl = np.zeros((len(res), NP))
+    idx = {k: j for j, k in enumerate(keys)}
+    for i, k in enumerate(res.party_control):
+        ctl[i, idx[k]] = 1.0
+    council = (w @ ctl) / tot
+    V = np.zeros((len(res), NP))
+    for k, j in idx.items():
+        if f"v_{k}" in res.columns:
+            V[:, j] = res[f"v_{k}"].to_numpy()
+    ew = B * res.electorate.to_numpy(float)[None, :]
+    vote = (ew @ V) / np.maximum(ew.sum(axis=1, keepdims=True), 1e-12)
+    pool = {}
+    comm_of = [communities.index(c) for c in res.president_community]
+    for s in range(B.shape[0]):
+        row = w[s]
+        for j in range(NP):
+            m = np.where(ctl[:, j] > 0, row, 0.0)
+            if m.max() > 0:
+                pool[(s, j)] = comm_of[int(np.argmax(m))]
+    st_w = res.electorate.to_numpy(float)
+    return {"council_share": council, "vote_share": vote, "pool": pool,
+            "state_vote": {k: float((V[:, j] * st_w).sum() / st_w.sum()) for k, j in idx.items()},
+            "state_council": (np.asarray(pop, float)[:, None] * ctl).sum(axis=0) / max(float(np.sum(pop)), 1e-12)}
+
+
+def org_factor(sig: dict, cfg: dict) -> np.ndarray:
+    """(S, NP) the organisation factor 1 + org_k x (council share in the seat - the state's), within +-org_cap."""
+    d = sig["council_share"] - sig["state_council"][None, :]
+    return 1.0 + np.clip(cfg["org_k"] * d, -cfg["org_cap"], cfg["org_cap"])
+
+
+def grievance(sig: dict, cfg: dict, months_in_office: float) -> np.ndarray:
+    """(S, NP) utility change: minus grievance x council share x tenure (0..1 over tenure_months)."""
+    t = min(1.0, max(0.0, months_in_office) / max(cfg["tenure_months"], 1))
+    return -cfg["grievance"] * t * sig["council_share"]
+
+
+def assembly_terms(st, stand: np.ndarray, cc: dict, local: np.ndarray, inc: dict) -> np.ndarray:
+    """Called by election.prepare when the world carries local-body signals (A-LB-14, A-LB-15): adds the local-incumbency grievance to the
+    seat-party ``local`` term and lets a sitting council president be the party's candidate where there is no incumbent member."""
+    g = getattr(st, "lb_local", None)
+    if g is not None and np.shape(g) == local.shape:
+        local = local + g
+    pool = getattr(st, "lb_pool", None)
+    if pool:
+        keys = [p.key for p in st.parties]
+        bonus = float(getattr(st, "lb_pool_bonus", 0.0))
+        local = local.copy()
+        for (s, j), c in pool.items():
+            if s < stand.shape[0] and stand[s, j] and (s, j) not in inc and st.parties[j].pos is not None:
+                cc[keys[j]][s] = c
+                local[s, j] += bonus
+    return local
+
+
+def blend_intention(intention: dict, state_vote: dict, weight: float) -> dict:
+    """A-LB-16: the published vote intention with the local vote as one input."""
+    if weight <= 0 or not state_vote:
+        return intention
+    keys = list(intention)
+    loc = np.array([state_vote.get(k, 0.0) for k in keys])
+    loc = loc / loc.sum() if loc.sum() > 0 else loc
+    base = np.array([intention[k] for k in keys])
+    mix = (1 - weight) * base + weight * loc
+    mix = mix / mix.sum()
+    return {k: float(v) for k, v in zip(keys, mix)}

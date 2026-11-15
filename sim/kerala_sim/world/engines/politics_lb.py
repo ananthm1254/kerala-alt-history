@@ -101,8 +101,13 @@ class LocalBodiesMixin:
 
     def _lb_month(self, world, tick) -> None:
         """Every month from `local_bodies.from`: on a local-election month, one contest per body (A-LB-8..A-LB-12) on its own random stream."""
-        if not self._lb_active(tick.label) or not self._lb_election_year(tick):
+        if not self._lb_active(tick.label):
             return
+        if self._lb_election_year(tick):
+            self._lb_hold(world, tick)
+        self._lb_refresh(world, tick)
+
+    def _lb_hold(self, world, tick) -> None:
         if not self._lb_ensure_fig(world, tick):
             return
         bodies = self._lb_df()
@@ -134,6 +139,81 @@ class LocalBodiesMixin:
         o["proposals"].append({"engine": "politics", "kind": "local_election", "p": 1.0, "id": f"local-election-{tick.year}", "text": text,
                                "result": summ, "report_md": self._lb_report(res, summ, names)})
         o["assumptions"] = sorted(set(o["assumptions"]) | {"A-LB-8", "A-LB-9", "A-LB-10", "A-LB-11", "A-LB-12"})
+        self._lb_feedback(tick, res, B, names)
+
+    # ------------------------------------------------------------------ step 5: feedback to the Assembly
+    def _lb_fb_cfg(self) -> dict:
+        return lb.feedback_cfg(self._lb_cfg().get("feedback"))
+
+    def _lb_feedback(self, tick, res, B, names) -> None:
+        """At a local election: (A-LB-13) each party's organisation in a seat moves with its share of the seat's councils; the factor of the
+        last election is taken off first, so effects do not compound. (A-LB-16) the state-wide local vote is kept for the published intention."""
+        from ...politics.params import COMMUNITIES
+        cfg = self._lb_fb_cfg()
+        keys = [p.key for p in self.pw.parties]
+        sig = lb.seat_signals(B, res, keys, self._lb_fig["pop"], COMMUNITIES)
+        fac = lb.org_factor(sig, cfg)
+        S = fac.shape[0]
+        applied = getattr(self, "_lb_org_applied", None) or {}
+        for j, p in enumerate(self.pw.parties):
+            if p.pos is None or not p.active:
+                continue
+            cur = np.asarray(self.pw.seat_org.get(p.key, 1.0), float)
+            cur = np.full(S, float(cur)) if cur.ndim == 0 else cur.copy()
+            old = applied.get(p.key)
+            if old is not None and len(old) == S:
+                cur = cur / np.asarray(old, float)
+            self.pw.seat_org[p.key] = cur * fac[:, j]
+            applied[p.key] = fac[:, j].tolist()
+        self._lb_org_applied = applied
+        self._lb_poll_state = {"year": int(tick.year), "month": int(tick.month), "state_vote": sig["state_vote"]}
+        self._lb_out["assumptions"] = sorted(set(self._lb_out["assumptions"]) | {"A-LB-13", "A-LB-16"})
+
+    def _lb_refresh(self, world, tick) -> None:
+        """Every month once a local election has been held: the grievance against the councils' parties (A-LB-14, grows with months in office) and
+        the council presidents of each seat (A-LB-15), on the sitting seat map, set on the political world for election.prepare. Recomputed when the
+        seat map changes (the delimitation calls this too)."""
+        res = getattr(self, "_lb_last", None)
+        pw = self.pw
+        if res is None or pw is None:
+            return
+        poll = getattr(self, "_lb_poll_state", None)
+        if poll is None:
+            return
+        from ...politics.params import COMMUNITIES
+        cfg = self._lb_fb_cfg()
+        months = (tick.year - poll["year"]) * 12 + tick.month - poll["month"]
+        bodies = self._lb_df()
+        if getattr(self, "_lb_fig", None) is None or len(self._lb_fig["pop"]) != len(bodies) or len(res) != len(bodies):
+            return
+        F, ftids = self._lb_F(tick)
+        key = (len(pw.E.seats), id(F), int(res["electorate"].sum()), min(max(months, 0), int(cfg["tenure_months"])))
+        if getattr(self, "_lb_refresh_key", None) == key and getattr(pw, "lb_local", None) is not None:
+            return
+        B = lb.seat_matrix(F, ftids, bodies)
+        keys = [p.key for p in pw.parties]
+        sig = lb.seat_signals(B, res, keys, self._lb_fig["pop"], COMMUNITIES)
+        pw.lb_local = lb.grievance(sig, cfg, months)
+        pw.lb_pool = sig["pool"]
+        pw.lb_pool_bonus = cfg["pool_bonus"]
+        self._lb_refresh_key = key
+        self._lb_out["assumptions"] = sorted(set(self._lb_out["assumptions"]) | {"A-LB-14", "A-LB-15"})
+
+    def _lb_poll(self, tick, intention: dict) -> dict:
+        """A-LB-16: until the next Assembly election, the published vote intention takes the state-wide local vote as one input, fading over
+        `poll_months` (the raw intention still drives the campaign momentum)."""
+        poll = getattr(self, "_lb_poll_state", None)
+        if poll is None or not self._lb_active(tick.label) or self.pw is None:
+            return intention
+        le = self.pw.last_election
+        if le is not None and le > poll["year"]:
+            return intention
+        cfg = self._lb_fb_cfg()
+        months = (tick.year - poll["year"]) * 12 + tick.month - poll["month"]
+        if months < 0 or months > cfg["poll_months"]:
+            return intention
+        w = cfg["poll_weight"] * (1.0 - months / max(cfg["poll_months"], 1))
+        return lb.blend_intention(intention, poll["state_vote"], w)
 
     @staticmethod
     def _lb_report(res, summ, names) -> str:
@@ -188,7 +268,8 @@ class LocalBodiesMixin:
         for c in range(6):
             cols[f"class_mix{c}"] = fig["class_mix"][:, c]
         pd.DataFrame(cols).to_csv(d / "figures.csv", index=False, float_format="%.6g")
-        (d / "state.json").write_text(json.dumps({"label": fig["label"], "done": sorted(getattr(self, "_lb_done", set()))}), encoding="utf-8")
+        (d / "state.json").write_text(json.dumps({"label": fig["label"], "done": sorted(getattr(self, "_lb_done", set())),
+                                                       "org_applied": getattr(self, "_lb_org_applied", None), "poll": getattr(self, "_lb_poll_state", None)}), encoding="utf-8")
         for y, res in (getattr(self, "_lb_results", None) or {}).items():
             res.to_csv(d / f"local_elections_{y}.csv", index=False)
 
@@ -208,5 +289,7 @@ class LocalBodiesMixin:
         if "tag" not in b.columns:
             b["tag"] = t["tag"].tolist()
         self._lb_done = set(int(y) for y in st.get("done", []))
+        self._lb_org_applied = st.get("org_applied")
+        self._lb_poll_state = st.get("poll")
         self._lb_results = {int(f.stem.split("_")[-1]): pd.read_csv(f, dtype={"taluk_id": str}, keep_default_na=False) for f in sorted(d.glob("local_elections_*.csv"))}
         self._lb_last = self._lb_results[max(self._lb_results)] if self._lb_results else None

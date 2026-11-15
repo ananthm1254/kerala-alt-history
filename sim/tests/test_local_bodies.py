@@ -153,7 +153,6 @@ def test_local_election_is_reproducible_and_consistent():
     vcols = [c for c in r1.columns if c.startswith("v_")]
     assert np.allclose(r1[vcols].sum(axis=1), 1.0, atol=1e-3)
     assert ((r1.control_type == "majority") == (r1[wcols].max(axis=1) * 2 > r1.wards)).all()
-    asm = 0.0
     assert 0.3 < r1.turnout.mean() < 0.9
     s = lb.summarise(r1)
     assert sum(sum(d.values()) for d in s["panchayats"].values()) == (b.kind == "panchayat").sum()
@@ -190,9 +189,96 @@ def test_engine_month_uses_its_own_stream_and_is_dormant_off_cycle():
     assert e._lb_out["events"] == [] and not getattr(e, "_lb_results", None)       # not an election month
     e._lb_month(w, T(1959, 11))
     assert not getattr(e, "_lb_results", None)                                      # not an election year
-    state_before = np.random.default_rng(5).random()
     e._lb_month(w, T(1960, 11))
     assert 1960 in e._lb_results and len(e._lb_out["events"]) == 1 and e._lb_out["proposals"][0]["kind"] == "local_election"
     e._lb_month(w, T(1960, 11))
     assert len(e._lb_out["events"]) == 1                                            # once per election year
     assert e._lb_election_year(T(1965, 11)) and not e._lb_election_year(T(1961, 11))
+
+
+# ---------------------------------------------------------------------------------------------------------- step 5: feedback
+@needs_world
+def test_seat_signals_and_caps():
+    st, b, fig, B, *_ = _stub_state()
+    res = lb.run_local(st, b, fig, B, np.random.default_rng(7))
+    keys = [p.key for p in st.parties]
+    sig = lb.seat_signals(B, res, keys, fig["pop"], lb.__dict__.get("COMMS", ("savarna", "avarna", "bonded", "christian", "muslim")))
+    assert np.allclose(sig["council_share"].sum(axis=1), 1.0)
+    assert np.allclose(sig["vote_share"].sum(axis=1), 1.0, atol=1e-3)
+    assert abs(sum(sig["state_vote"].values()) - 1.0) < 1e-3
+    cfg = lb.feedback_cfg()
+    f = lb.org_factor(sig, cfg)
+    assert f.min() >= 1 - cfg["org_cap"] - 1e-12 and f.max() <= 1 + cfg["org_cap"] + 1e-12
+    g0, g1 = lb.grievance(sig, cfg, 0), lb.grievance(sig, cfg, 12)
+    assert (g0 == 0).all() and (g1 <= 0).all() and g1.min() >= -cfg["grievance"] - 1e-12
+    assert (lb.grievance(sig, cfg, 99) == g1).all()                                  # capped at the tenure
+    assert all(0 <= c < 5 for c in sig["pool"].values()) and len(sig["pool"]) > 0
+
+
+def test_blend_intention_is_a_small_move():
+    a = {"x": 0.5, "y": 0.3, "z": 0.2}
+    out = lb.blend_intention(a, {"x": 0.2, "y": 0.6, "z": 0.2}, 0.15)
+    assert abs(sum(out.values()) - 1) < 1e-12 and abs(out["x"] - (0.85 * 0.5 + 0.15 * 0.2)) < 1e-12
+    assert lb.blend_intention(a, {"x": 1.0}, 0.0) == a
+
+
+@needs_world
+def test_election_prepare_uses_the_signals_and_is_unchanged_without_them():
+    from kerala_sim.politics import election
+    st, b, fig, B, *_ = _stub_state()
+    rng = lambda: np.random.default_rng(3)                                           # noqa: E731
+    base = election.prepare(st, 1961, rng())
+    assert not hasattr(st, "lb_local") and not hasattr(st, "lb_pool")
+    res = lb.run_local(st, b, fig, B, np.random.default_rng(7))
+    sig = lb.seat_signals(B, res, [p.key for p in st.parties], fig["pop"], ("savarna", "avarna", "bonded", "christian", "muslim"))
+    st.lb_local = lb.grievance(sig, lb.feedback_cfg(), 12)
+    st.lb_pool, st.lb_pool_bonus = sig["pool"], 0.04
+    new = election.prepare(st, 1961, rng())
+    d = new["local"] - base["local"]
+    assert (d <= 1e-12).sum() > 0 and d.min() < 0                                    # grievance lowers holders
+    assert (new["stand"] == base["stand"]).all()
+
+
+@needs_world
+def test_engine_feedback_org_grievance_poll_and_no_compounding():
+    from kerala_sim.world.engines.politics import Politics
+    st, b, fig, B, N, slots = _stub_state()
+    e = Politics()
+    e.pw = st
+    e._lb_fig = {**fig, "label": "1960-01"}
+    e._lb_reset_out()
+
+    class W:
+        seed = 1960
+        run_id = "t"
+        def mode_of(self, *a): return "native"
+    class T:
+        def __init__(s, y, m): s.year, s.month, s.label = y, m, f"{y}-{m:02d}"
+    w = W()
+    org0 = {p.key: np.asarray(st.seat_org.get(p.key, 1.0), float) for p in st.parties}
+    e._lb_month(w, T(1960, 11))
+    cap = 0.15
+    for p in st.parties:
+        if p.pos is None or not p.active:
+            continue
+        o = np.broadcast_to(org0[p.key], (len(st.E.seats),))
+        r = (np.asarray(st.seat_org[p.key]) / np.where(o == 0, 1, o))[o != 0]
+        assert r.min() >= 1 - cap - 1e-9 and r.max() <= 1 + cap + 1e-9
+    assert st.lb_local.shape == (len(st.E.seats), len(st.parties)) and (st.lb_local == 0).all()      # no months in office yet
+    e._lb_month(w, T(1961, 11))
+    assert st.lb_local.min() < 0 and st.lb_local.min() >= -0.1 - 1e-12
+    inten = {p.key: 1.0 / sum(q.active for q in st.parties) for p in st.parties if p.active}
+    assert e._lb_poll(T(1960, 12), inten) != inten and abs(sum(e._lb_poll(T(1960, 12), inten).values()) - 1) < 1e-9
+    assert e._lb_poll(T(1962, 1), inten) == inten                                        # beyond poll_months
+    st.last_election = 1961
+    assert e._lb_poll(T(1961, 3), inten) == inten                                        # dropped after the Assembly election
+    # a second election takes the first factor off before the new one goes on: still within the cap of the original, not compounded
+    st.last_election = 1956
+    e._lb_done = set()
+    e._lb_month(w, T(1960, 11))
+    for p in st.parties:
+        if p.pos is None or not p.active:
+            continue
+        o = np.broadcast_to(org0[p.key], (len(st.E.seats),))
+        r = (np.asarray(st.seat_org[p.key]) / np.where(o == 0, 1, o))[o != 0]
+        assert r.min() >= 1 - cap - 1e-9 and r.max() <= 1 + cap + 1e-9
