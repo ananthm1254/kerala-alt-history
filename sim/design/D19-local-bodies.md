@@ -140,3 +140,12 @@ a commit.
    the year proposal, not applied silently: it writes a list, and `local_bodies.reviews` in params applies it.
 7. **Docs and tests.** ENGINES.md rows (assumption IDs A-LB-1 and up); tests for each step; full suite once at the
    end (`pytest tests -q -n auto --dist loadgroup`, never single-core). A 1957 shadow rerun must match r6 exactly.
+
+## 7. Open for the 1961 census (user, 2026-11-15)
+
+Town sizes are left as the model gives them. The Kingdom's own 1961 census decides which towns grow, so the 1962
+review works from that census, not from the real 1961 figures. The model now gives Calicut about 180,000 in 1960, under
+the 200,000 line, so it would not be promoted unless its town grows by 1961. Check at the 1962 review:
+- whether city and town sizes come from the body's own urban class or from the taluk's whole urban class. The draft
+  list included Karkal, Panthalayini and Ottapalam, which suggests the taluk's;
+- whether the 30,000 municipality line is right.
