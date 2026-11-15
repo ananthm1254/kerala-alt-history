@@ -264,3 +264,7 @@ taluk_category: {coir_fibre: mfg, coir_yarn: mfg, coir_mats: mfg, coir_rope: mfg
 # (about 58% at the start of the 1990s, prod_tech_diffusion.csv): the HYV check PD1 is in-sample. The input
 # diffusion_speed (by sector) scales k: an extension service or a sovereign technology policy.
 diffusion: {k: 0.12, mid: 15}
+
+# A-PD-36 (C): a sector with nothing at the base enters the first year econ gives it value added; its goods are
+# calibrated then (calibrate.enter) and its value added is split between them as below.
+entry_split: {software: 0.5, business_services: 0.5}

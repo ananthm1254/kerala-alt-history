@@ -53,6 +53,37 @@ def demand(st: ProdState, cat: Catalog, inp: dict) -> np.ndarray:
     return hh0 * cat_g * eng * norm + c["gov0"] * float(inp.get("gov_growth", 1.0)) + c["inv0"] * float(inp.get("inv_growth", 1.0))
 
 
+def enter_sectors(st: ProdState, cat: Catalog, par: dict, inp: dict) -> list:
+    """A-PD-36: sectors with no capacity that econ now gives value added enter (calibrate.enter), and their base
+    demand is rescaled so this year's demand equals their output at entry."""
+    es = inp.get("econ_sector")
+    if not es:
+        return []
+    from . import calibrate
+    c = st.cal
+    out = []
+    for j in range(S):
+        has = np.isin(st.est["good"], np.nonzero(cat.sector_of == j)[0]).any()
+        if has or float(es["va_real"][j]) <= 0 or float(es["workers"][j]) <= 0:
+            continue
+        gs = calibrate.enter(st, cat, par, j, float(es["va_real"][j]), float(es["workers"][j]), float(es["beta"][j]), float(es["p_level"]))
+        if not gs:
+            continue
+        ix = [cat.gi(g) for g in gs]
+        f_now = demand(st, cat, inp)[ix]
+        for key, grow in (("hh0", None), ("gov0", float(inp.get("gov_growth", 1.0))), ("inv0", float(inp.get("inv_growth", 1.0)))):
+            if grow is not None:
+                c[key][ix] = c[key][ix] / max(grow, 1e-9)
+        f_new = demand(st, cat, inp)[ix]
+        # one more pass for the household part (the Engel renormalisation depends on hh0): scale hh0 so f = f0
+        hh_part = f_new - c["gov0"][ix] * float(inp.get("gov_growth", 1.0)) - c["inv0"][ix] * float(inp.get("inv_growth", 1.0))
+        want = c["f0"][ix] - c["gov0"][ix] * float(inp.get("gov_growth", 1.0)) - c["inv0"][ix] * float(inp.get("inv_growth", 1.0))
+        c["hh0"][ix] = np.where(hh_part > 0, c["hh0"][ix] * want / np.maximum(hh_part, 1e-12), c["hh0"][ix])
+        c["pull0"][ix] = c["pull0"][ix] * np.maximum(demand(st, cat, inp)[ix], 1e-12) / np.maximum(c["f0"][ix], 1e-12)
+        out += gs
+    return out
+
+
 def unit_costs(st: ProdState, cat: Catalog, par: dict, W: float, A: np.ndarray, lu: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
     """Per establishment: variable cost and labour (thousand workers) per unit of output. `lu` = workers per unit by
     sector after the productivity drift (A-PD-33); the calibrated lab_unit when None."""
@@ -68,6 +99,11 @@ def unit_costs(st: ProdState, cat: Catalog, par: dict, W: float, A: np.ndarray, 
 
 
 def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState, dict]:
+    entered = []
+    if inp.get("econ_sector"):
+        st0 = st0.copy()
+        st0.p = np.where(cat.tradable, _vec(inp.get("p_border"), cat.G, 1.0), st0.p)
+        entered = enter_sectors(st0, cat, par, inp)      # A-PD-36, before the year so the new bins take part in it
     st = st0.copy()
     year = int(inp.get("year", st.year + 1))
     c, e = st.cal, st.est
@@ -243,7 +279,7 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     st.year = year
     st.W = W
     out = aggregate(st0, cat, par, q_e, vc, lab, prof, K_e, A, D, q, net, unmet, f)
-    out.update({"year": year, "conversions": conv_log, "investment_lakh": float(invest), "displaced_k": displaced})
+    out.update({"year": year, "entered": entered, "conversions": conv_log, "investment_lakh": float(invest), "displaced_k": displaced})
     st.hist = {"q": q, "absorb": D, "cum_ref": ref}
     return st, out
 

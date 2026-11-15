@@ -141,3 +141,16 @@ def test_kerala_first_year_caps_india_first_year():
     par = catalog.load_params()
     cat = catalog.load(par)
     assert cat.first_year("real", par)[cat.ti("fish_frozen.freeze_plant")] == 1963
+
+
+def test_a_sector_absent_at_the_base_enters_when_econ_gives_it_value_added(base):
+    par, cat, st, _ = base
+    j = SECTORS.index("it_business")
+    assert st.cal["va_s"][j] == 0
+    es = {"va_real": np.where(np.arange(len(SECTORS)) == j, 50.0, 0.0), "workers": np.where(np.arange(len(SECTORS)) == j, 5.0, 0.0),
+          "beta": np.full(len(SECTORS), 0.6), "p_level": 1.0}
+    st1, out = kernel.step(st.copy(), cat, par, {"year": st.year + 1, "mode": "sovereign", "econ_sector": es})
+    assert set(out["entered"]) == {"software", "business_services"}
+    assert abs(out["va_real_s"][j] - 50.0) < 1.0 and abs(out["emp_s"][j] - 5.0) < 0.2
+    st2, out2 = kernel.step(st1, cat, par, {"year": st.year + 2, "mode": "sovereign", "econ_sector": es})
+    assert out2["entered"] == [] and abs(out2["va_real_s"][j] - 50.0) < 2.0       # steady after entry

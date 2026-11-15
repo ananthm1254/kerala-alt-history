@@ -53,6 +53,12 @@ def world_inputs(y: dict, base: dict, labour: dict | None, hurdle: dict | None, 
         lp.append((v / e) / (v0 / e0) if min(v, e, v0, e0) > 0 else 1.0)
     inp["lab_prod"] = np.array(lp) * real_idx / max(pop_idx, 1e-9)
     cpi, cpi0 = float(y.get("cpi", 1.0)), float(base.get("cpi", 1.0))
+    # A-PD-36: econ's sector value added (real, deflated by consumer prices) and workers, for a sector's entry
+    beta = calibrate.econ_betas()
+    inp["econ_sector"] = {"va_real": np.array([float(y.get(f"va_{s}", 0.0)) / 100.0 * float(y.get("gdp_crore", 0.0)) * 100.0 / max(cpi / cpi0, 1e-9)
+                                               for s in SECTORS]),
+                          "workers": np.array([float(y.get(f"emp_{s}", 0.0)) / 100.0 * float(y.get("workers_k", 0.0)) for s in SECTORS]),
+                          "beta": np.array([beta.get(s, 0.6) for s in SECTORS]), "p_level": cpi / max(cpi0, 1e-9)}
     inp["p_border"] = cpi / max(cpi0, 1e-9)
     if labour and isinstance(labour.get("sector_wage_index"), dict) and isinstance(base.get("_wage"), dict):
         w = labour["sector_wage_index"]

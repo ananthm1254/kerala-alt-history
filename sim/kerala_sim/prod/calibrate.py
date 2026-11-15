@@ -115,3 +115,53 @@ def build(cat: Catalog, par: dict, tg: dict) -> ProdState:
               "base_t": base_t, "va_real_s": np.bincount(sec, weights=q0 * (1.0 - A.sum(axis=1)), minlength=S)}
     st.hist = {"q": q0.copy(), "absorb": absorb.copy(), "cum_ref": st.cum.copy()}
     return st
+
+
+def enter(st: ProdState, cat: Catalog, par: dict, s: int, va_real: float, workers_k: float, beta: float, p_level: float) -> list:
+    """A-PD-36: a sector with nothing at the base (it_business in 1958) enters the first year econ gives it value added.
+    Its goods are calibrated then, as build() does for the base year: real value added `va_real` (Rs lakh, 1958 prices)
+    split by prod.yaml entry_split, `workers_k` workers, labour share `beta`, a steady state at entry; the price of each
+    good starts at `p_level` (the price level of the year). Returns the goods entered."""
+    c = st.cal
+    split = par.get("entry_split", {})
+    gs = [g for g in range(cat.G) if cat.sector_of[g] == s and float(split.get(cat.goods[g], 0.0)) > 0]
+    if not gs or va_real <= 0:
+        return []
+    A = cat.A * c["a_scale"][None, :]
+    sh = np.array([float(split[cat.goods[g]]) for g in gs])
+    sh = sh / sh.sum()
+    bt = c["base_t"][gs]
+    va_unit = 1.0 - A[bt].sum(axis=1)
+    q0 = va_real * sh / va_unit
+    lab_int = c["lab_int"][gs]
+    c["lab_unit"][s] = workers_k / max(float((q0 * lab_int).sum()), 1e-12)
+    tierw = cat.tier[bt] @ np.array(par["tier_wage"], float)
+    wcost = float((q0 * c["lab_unit"][s] * lab_int * tierw).sum())
+    c["omega"][s] = beta * va_real / max(wcost, 1e-12)
+    util0 = np.where(cat.tradable[gs], par["base_util"], par["invest"]["target_util"])
+    cap0 = q0 / util0
+    labc = c["lab_unit"][s] * lab_int * tierw * c["omega"][s]
+    m0 = va_unit - labc
+    K0 = cap0 * c["kap"][s]
+    r0g = q0 * m0 / np.maximum(K0, 1e-12) - c["delta"][s]
+    fs = par["final_split"]
+    for k, g in enumerate(gs):
+        sp = fs.get(cat.goods[g]) or fs["default"]
+        x = float(cat.base.loc[cat.goods[g], "export_share"]) if cat.tradable[g] else 0.0
+        c["q0"][g], c["cap0"][g], c["util0"][g], c["m0"][g], c["r0_g"][g] = q0[k], cap0[k], util0[k], m0[k], r0g[k]
+        c["absorb0"][g] = q0[k] * (1 - x)
+        c["f0"][g] = c["absorb0"][g]
+        c["net0"][g] = q0[k] * x
+        for key in ("hh", "gov", "inv"):
+            c[f"{key}0"][g] = c["f0"][g] * float(sp.get(key, 0.0))
+        c["pull0"][g] = max(c["absorb0"][g], q0[k])
+        st.p[g] = p_level
+        dsh = np.array(par["division_share"], float)
+        own = par["owners"].index(OWNER_OF_SECTOR.get(SECTORS[s], "household"))
+        for d in np.nonzero(dsh)[0]:
+            st.add(g, int(bt[k]), int(d), own, 1.0, cap0[k] * dsh[d] / dsh.sum(), 1.0, st.year)
+    c["va_s"][s] = va_real
+    c["emp_s"][s] = workers_k
+    c["va_real_s"][s] = va_real
+    c.setdefault("entry", {})[SECTORS[s]] = {"year": st.year, "real_index": None}
+    return [cat.goods[g] for g in gs]
