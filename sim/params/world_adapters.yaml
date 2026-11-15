@@ -7,6 +7,10 @@ politics:
   # growth less natural population growth, population.vitals) against a neutral 0. Before it (the approved 1950-53 runs) they
   # read total real growth against a neutral 0.02; 1947-49 fed per head against 0.02. Approved years re-run unchanged.
   growth_per_head_from: 1954
+  # A-PO-R1..R4 (user, 2026-11-15; politics/rolls.py): from this month every January the seats' voters by community follow
+  # demography.N (ages roll_min_age+) on the same seat map. Before it W is the 1951 build (approved 1951-56 unchanged).
+  rolls_from: "1957-01"
+  roll_min_age: 21
   # General elections (A-PO-E1): the World runs one only in a month the user has set. Until then a due election
   # halts the run at January of the due year with a proposal. system: fptp | mmp (as PoliticalWorld.run_election).
   elections:

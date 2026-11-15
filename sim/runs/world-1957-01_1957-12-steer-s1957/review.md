@@ -29,13 +29,13 @@ Against world-1956-01_1956-12-steer-s1956 1956-12 against 1957-01. Limits: `jump
 | acc_current_account_lakh | 1956-12: 53.26 | 1957-01: -208.01 | 491% | 50% |
 | acc_gov_net_lending_lakh | 1956-12: -21.84 | 1957-01: -87.72 | 302% | 50% |
 
-## 3. Constant or empty indicator columns (of 228; 14 listed in flat_ok)
+## 3. Constant or empty indicator columns (of 230; 14 listed in flat_ok)
 
 - empty all year: 0 []
-- constant, but different from the previous December (annual-looking): 3 ['actors_residual_min', 'hh_kappa', 'leg_ordinances_lapsed']
+- constant, but different from the previous December (annual-looking): 5 ['actors_residual_min', 'hh_kappa', 'politics_roll_adults_m', 'politics_roll_before_m', 'leg_ordinances_lapsed']
 - constant and equal to the previous December (monthly and flat, Claude to sort): 52 ['foreign_leverage_india', 'nl_pepper_t_year', 'nl_cardamom_t_year', 'disasters_flood', 'disasters_landslides', 'agri_food_stress', 'health_epidemic_deaths', 'fp_clinics', 'fp_acceptors', 'fp_births_averted', 'fp_sterilised_stock', 'inr_per_krs', 'usd_per_krs', 'krs_par_usd_cents', 'rbk_reserves_inr_share', 'rbk_reserves_gbp_share', 'rbk_reserves_usd_share', 'rbk_fx_valuation_crore', 'xc_takeup', 'exch_crash', 'export_row_coconut_oil_lakh', 'export_row_copra_lakh', 'export_row_fish_lakh', 'export_row_coconut_other_lakh', 'dev_running_cost_lakh', 'power_supply_mw', 'power_factor', 'dev_cdr_cut_per_1000', 'dev_reimbursed_lakh', 'dev_plant_strikes', 'power_thermal_mw', 'coal_imports_t', 'coal_cost_lakh', 'works_output_lakh', 'works_jobs', 'skills_stock', 'skills_tfp_pct', 'rubber_kept_t', 'cotton_imports_t', 'cotton_cost_lakh', 'org_campaigns', 'hh_check_1', 'hh_check_2', 'hh_check_3', 'identity_fired', 'mov_tamil_taluk_demand', 'mov_canara_demand', 'boom_gap', 'bust_distress', 'charisma_cpk', 'leg_adjournment_admitted', 'acc_bop_residual_lakh']
 
-## 4. Indicators outside the kickoff 5th to 95th band (55 columns)
+## 4. Indicators outside the kickoff 5th to 95th band (57 columns)
 
 kickoff-1957-s1957: 30 seeds, 5th to 95th percentile by month.
 
@@ -81,7 +81,7 @@ kickoff-1957-s1957: 30 seeds, 5th to 95th percentile by month.
 | leg_bills_passed_assembly | 1 | 1957-06 | 3 | 0 to 1.1 |
 | leg_calling_attention | 1 | 1957-06 | 3 | 0 to 0.55 |
 | leg_divisions | 1 | 1957-06 | 7 | 0 to 2.2 |
-| ... 15 more |  |  |  |  |
+| ... 17 more |  |  |  |  |
 
 ## 5. Menu outcomes whose fact is missing from effects.facts (0)
 

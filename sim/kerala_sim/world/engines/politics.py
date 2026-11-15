@@ -98,6 +98,7 @@ class Politics(BaseEngine):
         "~econ_m.sector_month",
         "~government.plan",
         "~population.vitals",
+        "~demography.N",
     )
     handles = ("strike", "flood", "bank_failed", "load_shedding", "wage_settlement", "act_passed", "policy_adopted")      # T-0059: params/impacts/politics.yaml
     writes = ("politics.approval", "politics.intention", "politics.unrest", "politics.proposals_seen", "politics.covert_labour")
@@ -540,6 +541,7 @@ class Politics(BaseEngine):
             inp["unemployment"] = u_in
         self._c_inputs(world, tick, inp, u_in)                    # T-0089 items 3 and 4 (A-PO-C1, A-PO-C2), from 1955
         j1_events = self._j1_pre(world, tick, inp)
+        self._rolls_pre(world, tick)                            # A-PO-R1..R4: January rolls from demography (before the class shares)
         self._hh_pre(world, tick, inp)
         self._j2_pre(world, tick, inp)
         try:                                                    # T-0079 J3: the plan's fulfilment index enters approval (absent until the Planning Board is in force)
@@ -761,6 +763,9 @@ class Politics(BaseEngine):
         }
         if getattr(self, "_growth_in", None) is not None and growth_neutral is not None:
             indicators["politics_growth_per_head"] = self._growth_in          # A-EC-G1: the growth approval reads (from 1954)
+        if (getattr(self, "_roll_note", None) or {}).get("label") == tick.label:     # A-PO-R1: the January roll revision
+            indicators["politics_roll_adults_m"] = round(self._roll_note["after"] / 1e6, 4)
+            indicators["politics_roll_before_m"] = round(self._roll_note["before"] / 1e6, 4)
 
         res_draws.extend(hr["draws"])
         res_draws.extend(bridge_draws)
@@ -823,6 +828,49 @@ class Politics(BaseEngine):
             ew = None
         inp["bust_distress"] = leaders.bust_push(pw.boom, ew)
         return []
+
+    # ------------------------------------------------------------------ A-PO-R1..R4: the electoral rolls from demography
+    def _rolls_pre(self, world, tick: Tick) -> None:
+        """Every January from `rolls_from`: reweight the seats' voters by community to demography.N (politics/rolls.py). The class shares the household
+        engine applied are reset to what W now holds, so `_hh_apply_classes` re-targets them this month."""
+        cfg = _load_adapters().get("politics", {})
+        frm = cfg.get("rolls_from")
+        if frm is None or tick.month != 1 or tick.label < str(frm) or self.pw is None:
+            return
+        if world.mode_of("demography", tick.year) != "native":
+            return
+        try:
+            N = world.get("~demography.N", self.key)
+        except KeyError:
+            return
+        import numpy as np
+        from ...politics import geography, rolls
+        from .. import crosswalk
+        E = self.pw.E
+        if getattr(self, "_roll_F", None) is not None and self._roll_F.shape[0] != len(E.seats):      # a redelimitation: new pieces and local factors
+            self._roll_F, self._roll_dev = None, None
+        if getattr(self, "_roll_dev", None) is not None and self._roll_dev.shape[0] != len(E.seats):
+            self._roll_dev = None
+        if getattr(self, "_roll_F", None) is None:
+            F, tids, resid = rolls.pieces(E.seats, geography.at(tick.year))
+            if resid > 1e-6:
+                raise ValueError(f"A-PO-R1: seat pieces do not rebuild the delimitation (residual {resid:.2e})")
+            self._roll_F, self._roll_tids = F, tids
+        slots = {int(k): v for k, v in crosswalk.taluk_slots(1949).items()}
+        A = rolls.seat_adults(self._roll_F, rolls.taluk_adults(N, slots, self._roll_tids, int(cfg.get("roll_min_age", 21))))
+        before = float(E.W.sum())
+        W, self._roll_dev, sh = rolls.reweight(E.W, A, getattr(self, "_roll_dev", None))
+        E.W = W
+        E.comm_share = sh
+        ks = W.sum(axis=(1, 3))
+        E.class_share = ks / np.maximum(ks.sum(axis=1, keepdims=True), 1e-300)
+        if getattr(self, "_hh_applied", None) is not None:
+            cur = np.zeros_like(self._hh_applied)
+            for d in range(cur.shape[0]):
+                Wd = W[E.div == d].sum(axis=(0, 3))
+                cur[d] = Wd / np.maximum(Wd.sum(axis=1, keepdims=True), 1e-300)
+            self._hh_applied = cur
+        self._roll_note = {"label": tick.label, "before": round(before), "after": round(float(W.sum()))}
 
     # ------------------------------------------------------------------ T-0084 (D13): the household cells
     def _hh_pre(self, world, tick: Tick, inp: dict) -> None:
@@ -918,6 +966,8 @@ class Politics(BaseEngine):
             (folder / "u0.json").write_text(json.dumps({"u0": self._u0}), encoding="utf-8")
         if getattr(self, "_hh_applied", None) is not None:      # T-0084: no file before the household engine is native
             (folder / "hh_classes.json").write_text(json.dumps(self._hh_applied.tolist()), encoding="utf-8")
+        if getattr(self, "_roll_dev", None) is not None:        # A-PO-R3: only once the rolls follow demography, so earlier saves are unchanged
+            (folder / "rolls_dev.json").write_text(json.dumps(self._roll_dev.tolist()), encoding="utf-8")
         if self._camp_prev is not None:                         # T-0111: only inside a campaign window, so earlier saves are unchanged
             (folder / "campaign_prev.json").write_text(json.dumps(self._camp_prev), encoding="utf-8")
         (folder / "mmp_trigger.json").write_text(
@@ -948,6 +998,10 @@ class Politics(BaseEngine):
         if p_hh.is_file():
             import numpy as np
             self._hh_applied = np.array(json.loads(p_hh.read_text(encoding="utf-8")))
+        p_rd = folder / "rolls_dev.json"
+        if p_rd.is_file():
+            import numpy as np
+            self._roll_dev = np.array(json.loads(p_rd.read_text(encoding="utf-8")))
         p_cp = folder / "campaign_prev.json"
         self._camp_prev = json.loads(p_cp.read_text(encoding="utf-8")) if p_cp.is_file() else None
         p_mmp = folder / "mmp_trigger.json"
