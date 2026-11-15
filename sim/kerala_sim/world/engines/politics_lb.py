@@ -1,6 +1,6 @@
 """The politics engine's local-body layer (D19, T-0127): a mixin so the engine file stays small. Everything is gated by date
 (`politics.local_bodies.from` in params/world_adapters.yaml, default 1959-01), so a run before it is untouched: no draw, no state, no file.
-The pure functions are in kerala_sim/politics/localbodies.py; assumptions A-LB-* are registered in sim/ENGINES.md.
+The pure functions are in kerala_sim/politics/localbodies.py; assumptions A-LBD-* are registered in sim/ENGINES.md.
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ class LocalBodiesMixin:
     # ------------------------------------------------------------------ step 2: the figures, every January
     def _lb_pre(self, world, tick) -> None:
         """Called every month before the vote model runs: from `local_bodies.from`, each January slice this month's demography.N and household
-        cells to the bodies (A-LB-4..A-LB-6)."""
+        cells to the bodies (A-LBD-4..A-LBD-6)."""
         self._lb_reset_out()
         if not self._lb_active(tick.label) or tick.month != 1:
             return
@@ -70,7 +70,7 @@ class LocalBodiesMixin:
         ind["lb_pop_city_m"] = round(float(fig["pop_u"][:, 2].sum()) / 1e6, 4)
         ind["lb_adults_m"] = round(float(fig["adults_c"].sum()) / 1e6, 4)
         self._lb_out["indicators"] = ind
-        self._lb_out["assumptions"] = ["A-LB-1", "A-LB-4", "A-LB-5", "A-LB-6"]
+        self._lb_out["assumptions"] = ["A-LBD-1", "A-LBD-4", "A-LBD-5", "A-LBD-6"]
 
     # ------------------------------------------------------------------ step 4: the local elections
     def _lb_election_year(self, tick) -> bool:
@@ -88,7 +88,7 @@ class LocalBodiesMixin:
             return F, self._roll_tids
         F, tids, resid = rolls.pieces(self.pw.E.seats, geography.at(tick.year), self._cut_weights(tick.year))
         if resid > 1e-6:
-            raise ValueError(f"A-LB-7: seat pieces do not rebuild the delimitation (residual {resid:.2e})")
+            raise ValueError(f"A-LBD-7: seat pieces do not rebuild the delimitation (residual {resid:.2e})")
         return F, tids
 
     def _lb_ensure_fig(self, world, tick) -> bool:
@@ -103,7 +103,7 @@ class LocalBodiesMixin:
         return getattr(self, "_lb_fig", None) is not None
 
     def _lb_month(self, world, tick) -> None:
-        """Every month from `local_bodies.from`: on a local-election month, one contest per body (A-LB-8..A-LB-12) on its own random stream."""
+        """Every month from `local_bodies.from`: on a local-election month, one contest per body (A-LBD-8..A-LBD-12) on its own random stream."""
         if not self._lb_active(tick.label):
             return
         if self._lb_election_year(tick):
@@ -142,7 +142,7 @@ class LocalBodiesMixin:
                            "label": tick.label, "proposal": False})
         o["proposals"].append({"engine": "politics", "kind": "local_election", "p": 1.0, "id": f"local-election-{tick.year}", "text": text,
                                "result": summ, "report_md": self._lb_report(res, summ, names)})
-        o["assumptions"] = sorted(set(o["assumptions"]) | {"A-LB-8", "A-LB-9", "A-LB-10", "A-LB-11", "A-LB-12"})
+        o["assumptions"] = sorted(set(o["assumptions"]) | {"A-LBD-8", "A-LBD-9", "A-LBD-10", "A-LBD-11", "A-LBD-12"})
         self._lb_feedback(tick, res, B, fu["pop"])
 
     # ------------------------------------------------------------------ step 5: feedback to the Assembly
@@ -150,8 +150,8 @@ class LocalBodiesMixin:
         return lb.feedback_cfg(self._lb_cfg().get("feedback"))
 
     def _lb_feedback(self, tick, res, B, pop) -> None:
-        """At a local election: (A-LB-13) each party's organisation in a seat moves with its share of the seat's councils; the factor of the
-        last election is taken off first, so effects do not compound. (A-LB-16) the state-wide local vote is kept for the published intention."""
+        """At a local election: (A-LBD-13) each party's organisation in a seat moves with its share of the seat's councils; the factor of the
+        last election is taken off first, so effects do not compound. (A-LBD-16) the state-wide local vote is kept for the published intention."""
         from ...politics.params import COMMUNITIES
         cfg = self._lb_fb_cfg()
         keys = [p.key for p in self.pw.parties]
@@ -171,11 +171,11 @@ class LocalBodiesMixin:
             applied[p.key] = fac[:, j].tolist()
         self._lb_org_applied = applied
         self._lb_poll_state = {"year": int(tick.year), "month": int(tick.month), "state_vote": sig["state_vote"]}
-        self._lb_out["assumptions"] = sorted(set(self._lb_out["assumptions"]) | {"A-LB-13", "A-LB-16"})
+        self._lb_out["assumptions"] = sorted(set(self._lb_out["assumptions"]) | {"A-LBD-13", "A-LBD-16"})
 
     def _lb_refresh(self, world, tick) -> None:
-        """Every month once a local election has been held: the grievance against the councils' parties (A-LB-14, grows with months in office) and
-        the council presidents of each seat (A-LB-15), on the sitting seat map, set on the political world for election.prepare. Recomputed when the
+        """Every month once a local election has been held: the grievance against the councils' parties (A-LBD-14, grows with months in office) and
+        the council presidents of each seat (A-LBD-15), on the sitting seat map, set on the political world for election.prepare. Recomputed when the
         seat map changes (the delimitation calls this too)."""
         res = getattr(self, "_lb_last", None)
         pw = self.pw
@@ -203,10 +203,10 @@ class LocalBodiesMixin:
         pw.lb_pool = sig["pool"]
         pw.lb_pool_bonus = cfg["pool_bonus"]
         self._lb_refresh_key = key
-        self._lb_out["assumptions"] = sorted(set(self._lb_out["assumptions"]) | {"A-LB-14", "A-LB-15"})
+        self._lb_out["assumptions"] = sorted(set(self._lb_out["assumptions"]) | {"A-LBD-14", "A-LBD-15"})
 
     def _lb_poll(self, tick, intention: dict) -> dict:
-        """A-LB-16: until the next Assembly election, the published vote intention takes the state-wide local vote as one input, fading over
+        """A-LBD-16: until the next Assembly election, the published vote intention takes the state-wide local vote as one input, fading over
         `poll_months` (the raw intention still drives the campaign momentum)."""
         poll = getattr(self, "_lb_poll_state", None)
         if poll is None or not self._lb_active(tick.label) or self.pw is None:
@@ -233,7 +233,7 @@ class LocalBodiesMixin:
         return chr(10).join(lines)
 
     def _lb_review(self, tick, fig) -> None:
-        """A-LB-17 (D19-5): the January after a census (first 1962), list the promotions and mergers the rule gives. They are a proposal for the
+        """A-LBD-17 (D19-5): the January after a census (first 1962), list the promotions and mergers the rule gives. They are a proposal for the
         user, never applied silently: `local_bodies.reviews."YYYY".apply` ("all" or action ids) in params/world_adapters.yaml applies them."""
         cfg = self._lb_cfg()
         rc = cfg.get("review") or {}
@@ -250,7 +250,7 @@ class LocalBodiesMixin:
                                                  or "no body crosses a line") + (". Applied." if apply else ". Proposed; not applied."))
         o["proposals"].append({"engine": "politics", "kind": "local_review", "p": 1.0, "id": f"local-review-{tick.year}", "text": text, "actions": acts,
                                "applied": bool(apply)})
-        o["assumptions"] = sorted(set(o["assumptions"]) | {"A-LB-17"})
+        o["assumptions"] = sorted(set(o["assumptions"]) | {"A-LBD-17"})
         if apply and acts:
             self._lb_bodies = lb.apply_review(bodies, acts, apply)
             self._lb_changed = True

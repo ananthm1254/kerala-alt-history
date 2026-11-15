@@ -1,4 +1,4 @@
-"""Build sim/data/local_bodies/bodies_1961.csv, the local bodies of 1961 (D19, T-0127 step 1, A-LB-1..A-LB-3).
+"""Build sim/data/local_bodies/bodies_1961.csv, the local bodies of 1961 (D19, T-0127 step 1, A-LBD-1..A-LBD-3).
 
 One row per body (panchayat, municipality, corporation), tagged to a taluk with its share of the taluk's people. A body does not hold a
 population of its own: it holds shares of the taluk's settlement classes (rural, town, city) in demography.N, so a body's people are

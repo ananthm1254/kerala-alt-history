@@ -543,7 +543,7 @@ class Politics(LocalBodiesMixin, BaseEngine):
         self._c_inputs(world, tick, inp, u_in)                    # T-0089 items 3 and 4 (A-PO-C1, A-PO-C2), from 1955
         j1_events = self._j1_pre(world, tick, inp)
         self._rolls_pre(world, tick)                            # A-PO-R1..R4: January rolls from demography (before the class shares)
-        self._lb_pre(world, tick)                               # D19 (A-LB-*): the local bodies' January figures, from `local_bodies.from` (default 1959-01)
+        self._lb_pre(world, tick)                               # D19 (A-LBD-*): the local bodies' January figures, from `local_bodies.from` (default 1959-01)
         self._hh_pre(world, tick, inp)
         self._j2_pre(world, tick, inp)
         try:                                                    # T-0079 J3: the plan's fulfilment index enters approval (absent until the Planning Board is in force)
@@ -575,7 +575,7 @@ class Politics(LocalBodiesMixin, BaseEngine):
         hr_events = [{"date": f"1 {MONTHS[tick.month]}", "y": tick.year, "m": tick.month, "day": 1, "section": "society", "marker": "S", "importance": "high",
                       "text": t, "run_id": getattr(world, "run_id", ""), "engine": self.key} for t in hr["events"]]
 
-        self._lb_month(world, tick)                              # D19 (A-LB-8..12): the local elections, on their own random stream, from `local_bodies.from`
+        self._lb_month(world, tick)                              # D19 (A-LBD-8..12): the local elections, on their own random stream, from `local_bodies.from`
         props_seen = world.get("politics.proposals_seen", self.key)
         new_props = self.pw.proposals[props_seen:]
         res_proposals = []
@@ -751,7 +751,7 @@ class Politics(LocalBodiesMixin, BaseEngine):
         approval_val = self.pw.approval()
         approval_pct = round(100 * approval_val, 1)
         intention = self.pw.intention()
-        intention = self._lb_poll(tick, intention)               # D19 (A-LB-16): the local vote as one input to the published intention (None outside a local-election year)
+        intention = self._lb_poll(tick, intention)               # D19 (A-LBD-16): the local vote as one input to the published intention (None outside a local-election year)
         unrest = round(self.pw.unrest(), 4)
 
         world.put("politics.approval", approval_pct, self.key)

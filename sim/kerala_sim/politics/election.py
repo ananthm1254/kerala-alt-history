@@ -152,7 +152,7 @@ def prepare(st, year: int, rng, system: str = "fptp") -> dict:
     """Contest, candidates and base utilities (everything before the error draws)."""
     stand = contest(st, rng)
     cc, local, inc = choose_candidates(st, stand, rng, year)
-    if getattr(st, "lb_local", None) is not None or getattr(st, "lb_pool", None):          # D19 (A-LB-14, A-LB-15): the local elections' grievance and council presidents
+    if getattr(st, "lb_local", None) is not None or getattr(st, "lb_pool", None):          # D19 (A-LBD-14, A-LBD-15): the local elections' grievance and council presidents
         from . import localbodies
         local = localbodies.assembly_terms(st, stand, cc, local, inc)
     st.cand_comm = cc

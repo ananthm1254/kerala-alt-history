@@ -2,16 +2,16 @@
 
 Layers (each gated by date in the politics engine, `local_bodies.from` in params/world_adapters.yaml, default 1959-01)
 
-1. Units (A-LB-1..A-LB-3). ``load_bodies`` reads data/local_bodies/bodies_1961.csv (built by tools/build_local_bodies.py). A body holds
+1. Units (A-LBD-1..A-LBD-3). ``load_bodies`` reads data/local_bodies/bodies_1961.csv (built by tools/build_local_bodies.py). A body holds
    shares of its taluk's settlement classes (rural, town, city), so its people are ``N[taluk, class] x share`` and a taluk's bodies add
    back to the taluk exactly.
-2. Figures (A-LB-4..A-LB-6). ``figures`` slices demography.N each January: people and adults by community, households, mean income
+2. Figures (A-LBD-4..A-LBD-6). ``figures`` slices demography.N each January: people and adults by community, households, mean income
    per head from the household cells (division x settlement x community) and an economic tag from the taluk downscale.
-3. Body -> seat matrix (A-LB-7). ``seat_matrix`` B (S, nb), columns sum to 1: a body lies in seats as its taluk does (rolls.pieces F).
+3. Body -> seat matrix (A-LBD-7). ``seat_matrix`` B (S, nb), columns sum to 1: a body lies in seats as its taluk does (rolls.pieces F).
    ``delimit_from_bodies`` cuts a map of whole bodies (not wired into any election before 1966).
-4. Local elections (A-LB-8..A-LB-12). ``run_local`` one contest per body on the seat's cells, summed over wards.
-5. Feedback to the Assembly (A-LB-13..A-LB-16). ``seat_signals``.
-6. Census review (A-LB-17). ``review``.
+4. Local elections (A-LBD-8..A-LBD-12). ``run_local`` one contest per body on the seat's cells, summed over wards.
+5. Feedback to the Assembly (A-LBD-13..A-LBD-16). ``seat_signals``.
+6. Census review (A-LBD-17). ``review``.
 """
 from __future__ import annotations
 
@@ -68,7 +68,7 @@ def taluk_cells(N: np.ndarray, slot_of: dict, tids: list[str], min_age: int = 21
 
 
 def econ_tags(bodies: pd.DataFrame, rmap, sectors: tuple) -> list[str]:
-    """A-LB-6: each body's economic tag from the taluk downscale (econ/regions.py RegionMap: ``share`` (T, S), the taluk's share of its
+    """A-LBD-6: each body's economic tag from the taluk downscale (econ/regions.py RegionMap: ``share`` (T, S), the taluk's share of its
     region's sector output, and ``taluks.pop``). The specialisation of taluk t in sector s is share[t, s] over t's share of its region's
     people; a rural body is tagged with the most specialised farm, fishing or traditional sector, a town or city body with the most
     specialised other sector."""
@@ -90,7 +90,7 @@ def econ_tags(bodies: pd.DataFrame, rmap, sectors: tuple) -> list[str]:
 
 def figures(bodies: pd.DataFrame, N: np.ndarray, slot_of: dict, tids: list[str], cells: tuple | None, hh_size: float,
             min_age: int = 21, tags: list[str] | None = None) -> dict:
-    """A-LB-4, A-LB-5: each body's slice of demography.N (this month) and of the household cells.
+    """A-LBD-4, A-LBD-5: each body's slice of demography.N (this month) and of the household cells.
 
     Returns arrays over the nb bodies: ``pop`` (nb,), ``pop_c`` (nb, 5) by community, ``adults_c`` (nb, 5) aged min_age+, ``bands`` (nb, 3),
     ``female`` (nb,), ``households`` (nb,), ``income_head`` (nb,) Rs a month per head and ``class_mix`` (nb, 6) the owner/tenant/labourer/
@@ -122,7 +122,7 @@ def figures(bodies: pd.DataFrame, N: np.ndarray, slot_of: dict, tids: list[str],
 
 # ---------------------------------------------------------------------------------------------------------------- 3. body -> seat
 def seat_matrix(F: np.ndarray, taluk_ids: list[str], bodies: pd.DataFrame) -> np.ndarray:
-    """A-LB-7: B (S, nb), B[s, b] the share of body b's people in seat s; every column adds to 1. For the taluk cut of the sitting map a
+    """A-LBD-7: B (S, nb), B[s, b] the share of body b's people in seat s; every column adds to 1. For the taluk cut of the sitting map a
     body is split across seats as its taluk is (F from rolls.pieces: F[s, t] the share of taluk t's people in seat s), because the map was
     cut on taluks and knows nothing finer. The same contract as ``rolls.pieces``, with bodies for the units."""
     col = {str(k): i for i, k in enumerate(taluk_ids)}
@@ -130,7 +130,7 @@ def seat_matrix(F: np.ndarray, taluk_ids: list[str], bodies: pd.DataFrame) -> np
 
 
 def delimit_from_bodies(bodies: pd.DataFrame, pop: np.ndarray, seats_per_unit: dict) -> tuple[np.ndarray, pd.DataFrame]:
-    """A-LB-7b (D19-2): a map of whole bodies, for the 1961-census commission (map in force from the 1966 election; not wired into any
+    """A-LBD-7b (D19-2): a map of whole bodies, for the 1961-census commission (map in force from the 1966 election; not wired into any
     election before it). ``seats_per_unit``: {(division, district): seats}. Inside a unit the bodies run in taluk-id order (a proxy for
     contiguity, as in geography.delimit), cities and towns before their taluk's panchayats, and are cut into seats of near-equal people:
     a seat closes when adding the next body would leave it further from the unit's remaining quota than leaving it out. Every seat gets at
@@ -173,16 +173,16 @@ def delimit_from_bodies(bodies: pd.DataFrame, pop: np.ndarray, seats_per_unit: d
 
 # ---------------------------------------------------------------------------------------------------------------- 4. local elections
 LOCAL_DEFAULTS = {
-    "turnout_factor": 0.90,        # A-LB-9: local turnout as a share of the Assembly model's turnout (a lower-stakes poll)
-    "sigma_nat": 0.15,             # A-LB-10: the local swing common to the state, per party (log-share)
+    "turnout_factor": 0.90,        # A-LBD-9: local turnout as a share of the Assembly model's turnout (a lower-stakes poll)
+    "sigma_nat": 0.15,             # A-LBD-10: the local swing common to the state, per party (log-share)
     "sigma_div": 0.10,             # ... to a division
     "sigma_body": 0.30,            # ... to a body (local personalities and issues dominate)
     "sigma_ward": 0.40,            # ... to a ward inside a body
-    "incumbent_penalty": 0.12,     # A-LB-11: log-share lost by the party that held the council (the local-incumbency grievance)
+    "incumbent_penalty": 0.12,     # A-LBD-11: log-share lost by the party that held the council (the local-incumbency grievance)
     "min_share": 0.01,             # a party below this share of a body's vote fields no ward candidates
-    "stand_share": 0.03,           # A-LB-8: a party stands in a seat's bodies where it has 3% of the sincere vote or organisation 0.15
+    "stand_share": 0.03,           # A-LBD-8: a party stands in a seat's bodies where it has 3% of the sincere vote or organisation 0.15
     "stand_org": 0.15,
-    "ward_people": {"panchayat": 1500, "municipality": 2000, "corporation": 3000},      # A-LB-12: people per ward, and the limits
+    "ward_people": {"panchayat": 1500, "municipality": 2000, "corporation": 3000},      # A-LBD-12: people per ward, and the limits
     "ward_min": {"panchayat": 9, "municipality": 15, "corporation": 40},
     "ward_max": {"panchayat": 15, "municipality": 45, "corporation": 75},
     "tie_weight": 1.5,             # the president's community: body mix x exp(tie_weight x the party's tie), as for Assembly candidates
@@ -198,7 +198,7 @@ def local_cfg(over: dict | None = None) -> dict:
 
 
 def ward_counts(kind, pop: np.ndarray, cfg: dict) -> np.ndarray:
-    """A-LB-12: wards of each body, one per ward_people persons, inside the kind's limits."""
+    """A-LBD-12: wards of each body, one per ward_people persons, inside the kind's limits."""
     w = np.array([cfg["ward_people"][k] for k in kind])
     lo = np.array([cfg["ward_min"][k] for k in kind])
     hi = np.array([cfg["ward_max"][k] for k in kind])
@@ -206,7 +206,7 @@ def ward_counts(kind, pop: np.ndarray, cfg: dict) -> np.ndarray:
 
 
 def _stand(st, seat_sh: np.ndarray, cfg: dict) -> np.ndarray:
-    """(S, NP) which parties field candidates in a seat's bodies (A-LB-8): the Assembly rule without fronts (no seat sharing in local polls)."""
+    """(S, NP) which parties field candidates in a seat's bodies (A-LBD-8): the Assembly rule without fronts (no seat sharing in local polls)."""
     from .params import COMMUNITIES, DIVS
     S, NP = seat_sh.shape
     stand = np.zeros((S, NP), bool)
@@ -225,7 +225,7 @@ def _stand(st, seat_sh: np.ndarray, cfg: dict) -> np.ndarray:
 
 
 def expected_votes(st, B: np.ndarray, adults_c: np.ndarray, cfg: dict) -> dict:
-    """The vote model of the Assembly election at the level of a body (A-LB-8). Each seat's cells give, per adult of each community, the
+    """The vote model of the Assembly election at the level of a body (A-LBD-8). Each seat's cells give, per adult of each community, the
     chance of voting and the party chosen (vote.utilities with no errors and no candidate term, softmax, turnout x turnout_factor). A body
     is the mix of the seats it lies in (B) and has its own adults by community. Returns {"votes" (nb, NP), "adults" (nb,), "turnout" (nb,)}."""
     from . import vote
@@ -253,7 +253,7 @@ def expected_votes(st, B: np.ndarray, adults_c: np.ndarray, cfg: dict) -> dict:
 
 
 def run_local(st, bodies: pd.DataFrame, fig: dict, B: np.ndarray, rng, prev: pd.DataFrame | None = None, over: dict | None = None) -> pd.DataFrame:
-    """One contest per body (A-LB-8..A-LB-12), the council of its wards by plurality in each. Outcome per body: council control (a
+    """One contest per body (A-LBD-8..A-LBD-12), the council of its wards by plurality in each. Outcome per body: council control (a
     majority of wards; otherwise the largest party's plurality, marked), the president's party and community, the party shares of the
     vote and the wards each party won. ``prev``: the last local election's table (a party that held a council loses ``incumbent_penalty``
     of log-share there). All draws come from ``rng`` (the local stream)."""
@@ -319,12 +319,12 @@ def summarise(res: pd.DataFrame) -> dict:
 
 # ---------------------------------------------------------------------------------------------------------------- 5. feedback
 FEEDBACK_DEFAULTS = {
-    "org_k": 0.30,             # A-LB-13: organisation factor per unit of (the party's share of councils in the seat minus its state-wide share)
+    "org_k": 0.30,             # A-LBD-13: organisation factor per unit of (the party's share of councils in the seat minus its state-wide share)
     "org_cap": 0.15,           # ... capped at +-15%
-    "grievance": 0.10,         # A-LB-14: utility lost by a party per unit of council share held, once the councils have been in office a year
+    "grievance": 0.10,         # A-LBD-14: utility lost by a party per unit of council share held, once the councils have been in office a year
     "tenure_months": 12,       # ... the grievance grows linearly with months in office to this many
-    "pool_bonus": 0.04,        # A-LB-15: utility a sitting council president adds to the party's candidate (a local profile), on top of the community match
-    "poll_weight": 0.15,       # A-LB-16: weight of the state-wide local vote in the published vote intention at the local election ...
+    "pool_bonus": 0.04,        # A-LBD-15: utility a sitting council president adds to the party's candidate (a local profile), on top of the community match
+    "poll_weight": 0.15,       # A-LBD-16: weight of the state-wide local vote in the published vote intention at the local election ...
     "poll_months": 12,         # ... fading to zero over this many months, and dropped when the Assembly election is held
 }
 
@@ -379,7 +379,7 @@ def grievance(sig: dict, cfg: dict, months_in_office: float) -> np.ndarray:
 
 
 def assembly_terms(st, stand: np.ndarray, cc: dict, local: np.ndarray, inc: dict) -> np.ndarray:
-    """Called by election.prepare when the world carries local-body signals (A-LB-14, A-LB-15): adds the local-incumbency grievance to the
+    """Called by election.prepare when the world carries local-body signals (A-LBD-14, A-LBD-15): adds the local-incumbency grievance to the
     seat-party ``local`` term and lets a sitting council president be the party's candidate where there is no incumbent member."""
     g = getattr(st, "lb_local", None)
     if g is not None and np.shape(g) == local.shape:
@@ -397,7 +397,7 @@ def assembly_terms(st, stand: np.ndarray, cc: dict, local: np.ndarray, inc: dict
 
 
 def blend_intention(intention: dict, state_vote: dict, weight: float) -> dict:
-    """A-LB-16: the published vote intention with the local vote as one input."""
+    """A-LBD-16: the published vote intention with the local vote as one input."""
     if weight <= 0 or not state_vote:
         return intention
     keys = list(intention)
@@ -411,9 +411,9 @@ def blend_intention(intention: dict, state_vote: dict, weight: float) -> dict:
 
 # ---------------------------------------------------------------------------------------------------------------- 6. census review
 REVIEW_DEFAULTS = {
-    "corporation_line": 200000,    # A-LB-17 (D19-5): a city above this many people is promoted to a corporation ...
-    "municipality_line": 30000,    # A-LB-17 (estimated): ... a town panchayat above this becomes a municipality
-    "fringe_max": 8000,            # A-LB-17: rural panchayats smaller than this, in the town's taluks, may be swallowed by it ...
+    "corporation_line": 200000,    # A-LBD-17 (D19-5): a city above this many people is promoted to a corporation ...
+    "municipality_line": 30000,    # A-LBD-17 (estimated): ... a town panchayat above this becomes a municipality
+    "fringe_max": 8000,            # A-LBD-17: rural panchayats smaller than this, in the town's taluks, may be swallowed by it ...
     "fringe_share": 0.10,          # ... up to this share of the town's people
     "first_census": 1961,
     "census_every": 10,
@@ -479,7 +479,7 @@ def collapse(bodies: pd.DataFrame, fig: dict, B: np.ndarray | None = None):
 
 
 def review(bodies: pd.DataFrame, fig: dict, year: int, over: dict | None = None) -> list[dict]:
-    """A-LB-17 (D19-5): the review after a census. Lists, never applies: (1) a city group (demography's D9 city: Cochin is Ernakulam,
+    """A-LBD-17 (D19-5): the review after a census. Lists, never applies: (1) a city group (demography's D9 city: Cochin is Ernakulam,
     Mattancheri and Fort Cochin) whose people exceed ``corporation_line`` and that is not yet a corporation is promoted, its towns merged
     into one corporation; (2) a town panchayat above ``municipality_line`` becomes a municipality; (3) each promotion may swallow the smallest
     rural panchayats (under ``fringe_max`` people) of its taluks, up to ``fringe_share`` of its people. Each action carries an id, the bodies

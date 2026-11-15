@@ -21,10 +21,10 @@ politics:
       reserved: {travancore: 7, malabar: 4, cochin: 2, canara: 1}
       source: "the 1951 census"
   # D19 local bodies (T-0127; user 2026-11-15: Kingdom-wide Panchayats Act 1958-59, first local elections 1960, five-year cycle a year before each
-  # general election). Everything below acts only from `from`; a run before it is unchanged. A-LB-* in ENGINES.md.
+  # general election). Everything below acts only from `from`; a run before it is unchanged. A-LBD-* in ENGINES.md.
   local_bodies:
-    from: "1959-01"           # the January figures start here (A-LB-4); no draw, no file before it
-    household_size: 5.5       # A-LB-5 (estimated): persons per household, to turn a body's people into households
+    from: "1959-01"           # the January figures start here (A-LBD-4); no draw, no file before it
+    household_size: 5.5       # A-LBD-5 (estimated): persons per household, to turn a body's people into households
     first_election: 1960      # D19-3/D19-4: the first local elections; then every `period` years, always a year before a general election
     period: 5
     month: 11                 # November

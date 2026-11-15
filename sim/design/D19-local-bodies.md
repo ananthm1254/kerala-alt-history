@@ -2,6 +2,8 @@
 
 Status: **decided** (user, 2026-11-15: D19-1 in 3a; D19-2 to D19-5 "Go with the recommendations", in 3b). Build spec in section 6.
 
+Built (T-0127, 2026-11-15): `kerala_sim/politics/localbodies.py`, `kerala_sim/world/engines/politics_lb.py`, `data/local_bodies/bodies_1961.csv`, assumptions A-LBD-1 to A-LBD-17 in ENGINES.md (the prefix A-LB is the labour engine's). Choices the spec left open: body and class shares instead of a separate population; the 1962 review is a proposal that params apply; the local vote uses the seat cells without town/country differences inside a community.
+
 ## 1. Aim (user, 2026-11-15)
 
 Split each taluk into its local bodies. Give each body estimated demography, household and economic figures,
