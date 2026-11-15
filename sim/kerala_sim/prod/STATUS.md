@@ -1,0 +1,20 @@
+# Production layer (D20): status and next packet
+
+**Read this first.** Design: `sim/design/D20-production-layer.md`. Branch: `claude/brave-rubin-22qp6n`.
+Build mode: autonomous at the user's request (2026-11-15), shadow-only; nothing live without the user.
+
+## Packets
+| Id | Packet | Done when | ✓ |
+|---|---|---|---|
+| P0 | D20, goods list (125), research dispatched (IO table, Kerala industry 1958-61, tech catalogue) | files committed | |
+| P1 | Kernel + 1958 calibration + World engine `prod` shadow 1959 + tests | 1958 sums equal approved econ.year; shadow run 1959 completes | |
+| P2 | Traditional industries | coir/cashew/handloom/beedi/tiles/fishing techniques with union friction | |
+| P3 | Tech catalogue + adoption + diffusion backtests | S-curves vs real diffusion | |
+| P4 | Services and transport | 13-sector coverage complete | |
+| P5 | Agriculture techniques | HYV, fertiliser, tractors; tonnes consistent with agriculture | |
+| P6 | Setups, clusters, linkages, projects, environment | named projects become works | |
+| P7 | Real-mode backtest 1960-90, validator review, live switch proposal | REPORT written | |
+
+## Log
+- 2026-11-15: P0 started. Design D20 written; goods list `params/prod/goods.csv` (125 goods). Three research packets
+  dispatched (IO coefficients, Kerala industry base, technology catalogue).
