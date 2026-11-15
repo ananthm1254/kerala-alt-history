@@ -53,6 +53,32 @@ def demand(st: ProdState, cat: Catalog, inp: dict) -> np.ndarray:
     return hh0 * cat_g * eng * norm + c["gov0"] * float(inp.get("gov_growth", 1.0)) + c["inv0"] * float(inp.get("inv_growth", 1.0))
 
 
+def commission(st: ProdState, cat: Catalog, par: dict, new: list, close: list, year: int) -> None:
+    """A-PD-38: decisions on named works. `new`: [{work_id, good, division, owner, capacity (Rs lakh of output a year at
+    1958 prices), tech (optional, else the cheapest available now)}]; `close`: [work_id]. A commissioned work's
+    capacity is its own (it does not come out of the bins); a closed work keeps its row with no capacity."""
+    e = st.est
+    for w in new:
+        if w["work_id"] in e["name"]:
+            continue
+        g = cat.gi(w["good"])
+        t = cat.ti(w["tech"]) if w.get("tech") else int(st.cal["base_t"][g])
+        if not w.get("tech"):
+            avail = cat.available(year, w.get("mode", "sovereign"), par) & (cat.good_of == g)
+            if avail.any():
+                ix = np.nonzero(avail)[0]
+                t = int(ix[np.argmin(cat.cap_rel[ix] * cat.lab_rel[ix])])     # the newest practice: least capital and labour
+        d = [x.lower() for x in par["divisions"]].index(str(w.get("division", "travancore")).lower())
+        st.add(g, t, d, par["owners"].index(w.get("owner", "state")), 1.0, float(w["capacity"]) / st.cal["util0"][g], 1.0, year,
+               name=w["work_id"])
+        e = st.est
+        if w.get("taluk"):
+            st.cal.setdefault("works", {})[w["work_id"]] = w["taluk"]
+    for wid in close:
+        if wid in e["name"]:
+            e["cap"][e["name"].index(wid)] = 0.0
+
+
 def enter_sectors(st: ProdState, cat: Catalog, par: dict, inp: dict) -> list:
     """A-PD-36: sectors with no capacity that econ now gives value added enter (calibrate.enter), and their base
     demand is rescaled so this year's demand equals their output at entry."""
@@ -104,6 +130,9 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
         st0 = st0.copy()
         st0.p = np.where(cat.tradable, _vec(inp.get("p_border"), cat.G, 1.0), st0.p)
         entered = enter_sectors(st0, cat, par, inp)      # A-PD-36, before the year so the new bins take part in it
+    if inp.get("commission") or inp.get("close"):
+        st0 = st0.copy()
+        commission(st0, cat, par, inp.get("commission") or [], inp.get("close") or [], int(inp.get("year", st0.year + 1)))
     st = st0.copy()
     year = int(inp.get("year", st.year + 1))
     c, e = st.cal, st.est
@@ -386,6 +415,8 @@ def aggregate(st0, cat, par, q_e, vc, lab, prof, K_e, A, D, q, net, unmet, f) ->
     out["q_dg"] = np.bincount(k, weights=q_e, minlength=n).reshape(5, cat.G)
     out["emp_dg"] = np.bincount(k, weights=emp_e, minlength=n).reshape(5, cat.G)
     out["va_dg"] = np.bincount(k, weights=va_real_e, minlength=n).reshape(5, cat.G)
+    out["works"] = {nm: {"good": int(g_of[i]), "div": int(e["div"][i]), "q": float(q_e[i]), "emp": float(emp_e[i]),
+                         "va": float(va_real_e[i])} for i, nm in enumerate(e["name"]) if nm}       # A-PD-38
     return out
 
 

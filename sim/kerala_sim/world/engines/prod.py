@@ -124,7 +124,7 @@ class Prod(BaseEngine):
         world.put("prod.year", publish(self.cat, self.st, out, tw), self.key)
         world.put("prod.goods", goods_table(self.cat, self.st, out), self.key)
         tm = taluks.TalukMap(self.cat, self.par, tick.year)          # A-PD-32: rebuilt each year (geography changes)
-        world.put("prod.taluk", {"year": out["year"], "taluks": tm.table(out)}, self.key)
+        world.put("prod.taluk", {"year": out["year"], "taluks": tm.table(out, works_taluk=self.st.cal.get("works"))}, self.key)
         return Result(assumptions=["A-PD-19", "A-PD-27"])
 
     def save(self, folder: Path) -> None:

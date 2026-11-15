@@ -1,0 +1,16 @@
+work_id,name,good,taluk,division,owner,founded,workers,source
+fact,Fertilisers and Chemicals Travancore (FACT),fertiliser,Aluva,travancore,domestic_group,1947,,prod_large_works_1958.csv row 1
+tcc,Travancore-Cochin Chemicals,chemicals_basic,Aluva,travancore,domestic_group,1951,,prod_large_works_1958.csv
+trayons,Travancore Rayons,rayon_pulp,Kunnathunad,travancore,domestic_group,1950,1500,prod_large_works_1958.csv
+indal,Indian Aluminium (Alupuram smelter),aluminium,Aluva,travancore,domestic_group,1943,850,prod_large_works_1958.csv
+ire,Indian Rare Earths,rare_earths,Aluva,travancore,state,1952,328,prod_large_works_1958.csv (central)
+punalur,Punalur Paper Mills,paper,Pathanapuram,travancore,domestic_group,1931,1103,prod_large_works_1958.csv
+alind,Aluminium Industries (ALIND),conductors_cables,Kollam,travancore,domestic_group,1946,700,prod_large_works_1958.csv
+ceramics,Government Ceramic Concerns,glass_ceramics,Kollam,travancore,state,1940,300,prod_large_works_1958.csv
+plywood,Travancore Plywood Industries,plywood,Pathanapuram,travancore,state,1943,167,prod_large_works_1958.csv
+ued,United Electrical Industries,electrical,Kollam,travancore,domestic_group,1951,250,prod_large_works_1958.csv
+hc_eng,Harrison & Crosfield Engineering,machinery,Kollam,travancore,foreign,1912,400,prod_large_works_1958.csv
+ttp,Travancore Titanium Products,titanium_dioxide,Thiruvananthapuram,travancore,domestic_group,1951,300,prod_large_works_1958.csv
+sitaram,Sitaram Spinning and Weaving Mills,mill_cloth,Thrissur,cochin,domestic_group,1909,,prod_large_works_1958.csv
+jpcoats,J.P. Coates (India),cotton_yarn,Mukundapuram,cochin,foreign,1953,,prod_large_works_1958.csv
+tomco,Tata Oil Mills,soap_cosmetics,Kanayannur,cochin,domestic_group,,,prod_large_works_1958.csv

@@ -114,6 +114,7 @@ def build(cat: Catalog, par: dict, tg: dict) -> ProdState:
               "kap": kap, "delta": delta, "m0": m0, "r0": r0, "r0_g": r0_g, "pull0": np.maximum(absorb, q0), "cap0": cap0, "util0": util0, "va_s": va_s, "emp_s": emp_s,
               "base_t": base_t, "va_real_s": np.bincount(sec, weights=q0 * (1.0 - A.sum(axis=1)), minlength=S)}
     st.hist = {"q": q0.copy(), "absorb": absorb.copy(), "cum_ref": st.cum.copy()}
+    carve_works(st, cat, par, sec, lab_unit, lab_int)
     return st
 
 
@@ -165,3 +166,46 @@ def enter(st: ProdState, cat: Catalog, par: dict, s: int, va_real: float, worker
     c["va_real_s"][s] = va_real
     c.setdefault("entry", {})[SECTORS[s]] = {"year": st.year, "real_index": None}
     return [cat.goods[g] for g in gs]
+
+
+def carve_works(st: ProdState, cat: Catalog, par: dict, sec, lab_unit, lab_int) -> list:
+    """A-PD-38: named works at the base year carved out of their good's bins in their division."""
+    import pandas as pd
+    from .catalog import PDIR
+    p = PDIR / "works.csv"
+    if not p.is_file():
+        return []
+    w = pd.read_csv(p)
+    w = w[w.good.isin(cat.goods) & (w.founded.isna() | (w.founded <= st.year))]
+    divs = [d.lower() for d in par["divisions"]]
+    try:                                                   # the division of a work is its taluk's in the geography of the year
+        from ..econ import regions
+        tk = regions.build(st.year).taluks
+        tdiv = dict(zip(tk.taluk, tk.division))
+    except Exception:                                      # noqa: BLE001 - geography unavailable: the CSV's division
+        tdiv = {}
+    owners = par["owners"]
+    e = st.est
+    made, check, share_taken = [], [], {}
+    for g, grp in w.groupby("good"):
+        gi = cat.gi(g)
+        for _, r in grp.iterrows():
+            d = divs.index(str(tdiv.get(str(r.taluk), r.division)).lower())
+            k = np.nonzero((e["good"] == gi) & np.array([x == "" for x in e["name"]]))[0]     # every division: the work is the industry
+            if len(k) == 0:
+                continue
+            vol = float((e["cap"][k] * e["n"][k] * e["z"][k]).sum()) / max(1.0 - share_taken.get(gi, 0.0), 1e-9)
+            share = min(float(par.get("works_share", 0.6)) / len(grp), float(par.get("works_cap", 0.9)))
+            share_taken[gi] = share_taken.get(gi, 0.0) + share
+            emp = vol * share * par["base_util"] * lab_unit[sec[gi]] * lab_int[gi] * 1000.0
+            if pd.notna(r.workers):
+                check.append({"work": r.work_id, "workers_model": round(emp), "workers_source": int(r.workers)})
+            take = vol * share
+            left = float((e["cap"][k] * e["n"][k] * e["z"][k]).sum())
+            e["cap"][k] *= 1.0 - take / max(left, 1e-12)
+            st.add(gi, int(e["tech"][k[0]]), d, owners.index(r.owner), 1.0, take, 1.0, int(r.founded) if pd.notna(r.founded) else st.year, name=r.work_id)
+            e = st.est
+            made.append(r.work_id)
+    st.cal["works"] = {r.work_id: str(r.taluk) for _, r in w.iterrows()}
+    st.cal["works_check"] = check            # model workers against the source's: a test of base_1958's split by good
+    return made

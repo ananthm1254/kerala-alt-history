@@ -45,9 +45,30 @@ class TalukMap:
         """(5, G) by division -> (taluks, G). Division 4 (Islands) has no taluks unless econ's islands switch is on."""
         return self.share * x_dg[self.reg, :]
 
-    def table(self, out: dict, top: int = 3) -> dict:
+    def split(self, out: dict, works_taluk: dict | None = None) -> tuple:
+        """(q, emp, va) by taluk x good: bins shared by the weights; named works placed whole in their own taluk
+        (A-PD-38) when it is known and in its division."""
+        x = {k: out[k].copy() for k in ("q_dg", "emp_dg", "va_dg")}
+        placed = []
+        tid = {str(t): i for i, t in enumerate(self.taluks.taluk_id)}
+        tname = {t: i for i, t in enumerate(self.taluks.taluk)}
+        for nm, w in (out.get("works") or {}).items():
+            i = tname.get((works_taluk or {}).get(nm, ""), tid.get(str((works_taluk or {}).get(nm, "")), None))
+            if i is None or self.reg[i] != w["div"]:
+                continue
+            for k, f in (("q_dg", "q"), ("emp_dg", "emp"), ("va_dg", "va")):
+                x[k][w["div"], w["good"]] -= w[f]
+            placed.append((i, w))
+        q, emp, va = (self.downscale(np.maximum(x[k], 0.0)) for k in ("q_dg", "emp_dg", "va_dg"))
+        for i, w in placed:
+            q[i, w["good"]] += w["q"]
+            emp[i, w["good"]] += w["emp"]
+            va[i, w["good"]] += w["va"]
+        return q, emp, va
+
+    def table(self, out: dict, top: int = 3, works_taluk: dict | None = None) -> dict:
         """prod.taluk: by taluk, workers and real value added by sector, and its largest goods by output."""
-        q, emp, va = (self.downscale(out[k]) for k in ("q_dg", "emp_dg", "va_dg"))
+        q, emp, va = self.split(out, works_taluk)
         S = len(SECTORS)
         sec = self.cat.sector_of
         res = {}

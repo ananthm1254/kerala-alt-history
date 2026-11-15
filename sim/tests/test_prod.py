@@ -154,3 +154,28 @@ def test_a_sector_absent_at_the_base_enters_when_econ_gives_it_value_added(base)
     assert abs(out["va_real_s"][j] - 50.0) < 1.0 and abs(out["emp_s"][j] - 5.0) < 0.2
     st2, out2 = kernel.step(st1, cat, par, {"year": st.year + 2, "mode": "sovereign", "econ_sector": es})
     assert out2["entered"] == [] and abs(out2["va_real_s"][j] - 50.0) < 2.0       # steady after entry
+
+
+def test_named_works_match_their_staff_and_sit_in_their_taluk(base):
+    from kerala_sim.prod import taluks
+    par, cat, st, _ = base
+    for c in st.cal["works_check"]:
+        assert abs(c["workers_model"] - c["workers_source"]) <= 0.02 * c["workers_source"] + 1
+    _, out = kernel.step(st.copy(), cat, par, {"year": st.year + 1, "mode": "sovereign"})
+    assert "fact" in out["works"]
+    tm = taluks.TalukMap(cat, par, st.year + 1)
+    q, _, _ = tm.split(out, st.cal["works"])
+    j = cat.gi("aluminium")
+    top = tm.taluks.taluk.iloc[int(np.argmax(q[:, j]))]
+    assert top == "Aluva"
+    assert np.isclose(q.sum(axis=0)[j], out["q_dg"][:4, j].sum())
+
+
+def test_commission_and_close_named_works(base):
+    par, cat, st, _ = base
+    w = {"work_id": "test_refinery", "good": "petroleum", "division": "travancore", "owner": "state", "capacity": 500.0,
+         "taluk": "Kanayannur"}
+    st1, out = kernel.step(st.copy(), cat, par, {"year": st.year + 1, "mode": "sovereign", "commission": [w]})
+    assert "test_refinery" in st1.est["name"] and out["works"]["test_refinery"]["q"] > 0
+    st2, out2 = kernel.step(st1, cat, par, {"year": st.year + 2, "mode": "sovereign", "close": ["test_refinery"]})
+    assert out2["works"]["test_refinery"]["q"] == 0

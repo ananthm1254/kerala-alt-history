@@ -268,3 +268,12 @@ diffusion: {k: 0.12, mid: 15}
 # A-PD-36 (C): a sector with nothing at the base enters the first year econ gives it value added; its goods are
 # calibrated then (calibrate.enter) and its value added is split between them as below.
 entry_split: {software: 0.5, business_services: 0.5}
+
+# A-PD-38 (B for the works, C for the shares): named works (params/prod/works.csv, from prod_large_works_1958.csv)
+# existing at the base year are carved out of their good's opening bins in every division (the work is the industry):
+# its share of the good = works_share / the number of works of the good, capped at works_cap. Where the source gives
+# its workers, the model's are reported beside them (cal works_check): a check on base_1958's split by good. Their capacity changes only by decision (A-PD-8); they are placed in
+# their own taluk. Works with no year (Tata Oil Mills) are taken as existing. Hydro stations and the unverified
+# cement works are left in the state's and the bins' capacity.
+works_share: 0.6
+works_cap: 0.9
