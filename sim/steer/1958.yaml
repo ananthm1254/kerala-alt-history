@@ -1,0 +1,16 @@
+# 1958 steering file (DRAFT, pilot method: collab/pilot/1958-pilot-log.md). Status quo: no menus, pins or shocks.
+# Autonomous for the kickoff and preview; set autonomy false in the approved file. The 1957 approved decisions live in the approved 1957 World.
+year: 1958
+status: draft
+seeds: {canon: 1958, ensemble: 30}
+start_from: world-1957-01_1957-12-steer-s1957/world_approved   # the approved 1957 batch
+reseed: true
+clear_halt: true
+redraw_menus: []
+engine_state: {}
+autonomy: {autonomous: true}
+elections: {}
+directives: []
+shocks: []
+proposals: []
+decisions: []
