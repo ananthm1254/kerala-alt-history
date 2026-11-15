@@ -62,11 +62,11 @@ before the general election. Let local results and local figures feed the Assemb
 - **D19-2. Seats from whole bodies.** The census rule settles the commission. From the 1961-census commission
   (map in force at the 1966 election) seats are built from whole local bodies. The 1961 map stays the taluk
   cake-cut already built (A-PO-R5).
-- **D19-3. The law.** One Kingdom-wide Panchayats Act, passed 1958-59, covering all four divisions. Malabar and
-  Canara were never under Madras in this history, so no Madras Act applies. It replaces the Travancore-Cochin
-  panchayat law and builds on the existing district boards and municipalities (the 1957 Municipalities and District
-  Boards (Amendment) Acts). Franchise: the Assembly roll (adults 21+). The Act title and dates are fixed in the 1958
-  and 1959 proposals. First panchayat and municipal elections: 1960.
+- **D19-3. The law (corrected 2026-11-15, user: "Yes, amend 1953 Act").** The Kingdom already has the
+  [[Kerala Panchayats Act 1953]] (Act 17 of 1953, Kingdom-wide) and the [[Kerala Municipalities Act 1953]] (Act 29 of 1953).
+  The 1958-59 law **amends the 1953 Act** (and the Municipalities Act to match): it sets fixed five-year terms and calls
+  the first Kingdom-wide panchayat and municipal elections for 1960. Franchise: the Assembly roll (adults 21+). The
+  amending Act's title and dates are fixed in the 1958 and 1959 proposals.
 - **D19-4. Cycle.** Fixed five-year terms. Local elections fall a year before each general election: 1960, 1965,
   1970 and so on. An early Assembly dissolution does not move the local cycle; if one happens, the user is asked.
 - **D19-5. Corporations.** Trivandrum is a corporation now. After each census, a city above 200,000 people is

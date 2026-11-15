@@ -32,7 +32,7 @@ politics:
       cut_on: 1951
       reserved: {travancore: 7, malabar: 4, cochin: 2, canara: 1}
       source: "the 1951 census"
-  # D19 local bodies (T-0127; user 2026-11-15: Kingdom-wide Panchayats Act 1958-59, first local elections 1960, five-year cycle a year before each
+  # D19 local bodies (T-0127; user 2026-11-15: 1958-59 amendment of the Kerala Panchayats Act 1953, first local elections 1960, five-year cycle a year before each
   # general election). Everything below acts only from `from`; a run before it is unchanged. A-LBD-* in ENGINES.md.
   local_bodies:
     from: "1959-01"           # the January figures start here (A-LBD-4); no draw, no file before it
