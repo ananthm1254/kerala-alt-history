@@ -369,3 +369,53 @@ fiscal.payroll.nonwage_floor:
   by: "D21 F4"
   changes: []
   note: "the least non-wage part of a staffed head (A-PF-7, C)"
+
+# ---- D21: sub-heads of general administration and police (params/payroll.yaml split; A-PF-10) ----
+fiscal.subhead.police.nonwage_mult:
+  unit: mult
+  default: 1.0
+  by: "D21 split"
+  changes: []
+  note: "x the non-wage spending of police (the head moves with it)"
+fiscal.subhead.secretariat_and_districts.nonwage_mult:
+  unit: mult
+  default: 1.0
+  by: "D21 split"
+  changes: []
+  note: "x the non-wage spending of secretariat and district administration (the head moves with it)"
+fiscal.subhead.revenue_and_forest_departments.nonwage_mult:
+  unit: mult
+  default: 1.0
+  by: "D21 split"
+  changes: []
+  note: "x the non-wage spending of tax collection and forests (the head moves with it)"
+fiscal.subhead.justice_and_jails.nonwage_mult:
+  unit: mult
+  default: 1.0
+  by: "D21 split"
+  changes: []
+  note: "x the non-wage spending of justice and jails (the head moves with it)"
+fiscal.subhead.development_departments.nonwage_mult:
+  unit: mult
+  default: 1.0
+  by: "D21 split"
+  changes: []
+  note: "x the non-wage spending of agriculture, co-operation, industries and fisheries departments (the head moves with it)"
+fiscal.subhead.palace_civil_list_and_devaswom.nonwage_mult:
+  unit: mult
+  default: 1.0
+  by: "D21 split"
+  changes: []
+  note: "x the non-wage spending of the palace, civil list and Devaswom (the head moves with it)"
+fiscal.subhead.pensions.nonwage_mult:
+  unit: mult
+  default: 1.0
+  by: "D21 split"
+  changes: []
+  note: "x the non-wage spending of pensions (the head moves with it)"
+fiscal.subhead.other.nonwage_mult:
+  unit: mult
+  default: 1.0
+  by: "D21 split"
+  changes: []
+  note: "x the non-wage spending of stationery, printing, elections, legislature and other (the head moves with it)"

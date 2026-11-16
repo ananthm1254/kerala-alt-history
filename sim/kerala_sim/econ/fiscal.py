@@ -247,7 +247,7 @@ def step(cal: FiscalCal, fs: FiscalState, year: int, va: np.ndarray, pop: float,
             gr = g ** eps * (1 + pol.get("spend_growth", {}).get(k, 0.0)) * np.where(over, 1 - par["austerity"], 1.0)
             if W and k in W:                                          # A-PF-7: head = this year's wage bill + last year's non-wage part grown as the head grew
                 nw = np.maximum(v - float(Wp.get(k, W[k])), float(pol.get("nonwage_floor", 0.1)) * v)
-                spend[k] = float(W[k]) + nw * gr
+                spend[k] = float(W[k]) + nw * gr * float((pol.get("nonwage_mult") or {}).get(k, 1.0))     # A-PF-10: a sub-head lever's change this year
             else:
                 spend[k] = v * gr
         if gov_consumption is not None and not W:                     # A-PF-7: with live wages the budget sets G (next year's share, as the ledger does: A-LG3)

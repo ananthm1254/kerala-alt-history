@@ -68,6 +68,7 @@ class EconAnnual(BaseEngine):
         self.replay_labour: dict = {}            # A-EC-G8: year -> {pop, wpr, literacy} the year was planned with (replay.json), put back on a rebuilt model
         self._plan_year: int | None = None       # the year make_plan is planning (the gate of the replay)
         self.replay_ca: dict = {}                # A-RB-1: year -> the planned current account / GDP the year was planned with (the closure on the RBK sheet's reserves)
+        self.split_cal: dict | None = None       # A-PF-10: the split head's non-wage shares by sub-head, set in the first split year
         self.replay_wages: dict = {}             # D21 F4 (A-PF-7): year -> the payroll's wage bill by head (Rs crore) the year was planned with
         self.replay_interest: dict = {}          # A-FL-5b: year -> the budget interest (Rs crore) the year was planned with, from the government's debt service
         self.replay_debt: dict = {}              # A-FL-5: year -> the public debt (Rs crore) the year was planned with, from the ledger (replay.json "debt")
@@ -146,6 +147,9 @@ class EconAnnual(BaseEngine):
         if p.is_file():
             import json
             for y, v in json.loads(p.read_text(encoding="utf-8")).items():
+                if y == "split_cal":
+                    self.split_cal = v
+                    continue
                 if y == "ledger":
                     for ent in v:
                         self.replay_ledger.setdefault(ent["id"], ent)
@@ -314,11 +318,62 @@ class EconAnnual(BaseEngine):
         if y in self.replay_wages:
             w = dict(self.replay_wages[y])
             pol["nonwage_floor"] = float(w.pop("_floor", 0.1))           # the floor the year was planned with, kept with its wages
+            cad, m = w.pop("_cadre", None), w.pop("_m", None)
             prev = self.replay_wages.get(y - 1)
-            pol["wages"], pol["wages_prev"] = w, ({k: v for k, v in prev.items() if k != "_floor"} if prev else None)
+            pol["wages"], pol["wages_prev"] = w, ({k: v for k, v in prev.items() if not k.startswith("_")} if prev else None)
+            pm = (prev or {}).get("_m")
+            sp = self._split_cfg()
+            pol["nonwage_mult"] = {sp["head"]: float(m) / float(pm)} if (sp and m is not None and pm is not None and float(pm) > 0) else {}
         else:
             pol.pop("wages", None)
             pol.pop("wages_prev", None)
+
+    @staticmethod
+    def _split_cfg() -> dict | None:
+        from .payroll import config as _pcfg
+        return _pcfg().get("split")
+
+    def _split_levers(self, world, y: int) -> None:
+        """A-PF-10: the sub-heads' non-wage multipliers (levers fiscal.subhead.<sub>.nonwage_mult) for year y, kept with the year's wages."""
+        sp = self._split_cfg()
+        if not sp or y < int(sp["from_year"]):
+            return
+        mult = {}
+        for s in sp["shares"]:
+            try:
+                mult[s] = float(world.param(f"fiscal.subhead.{s}.nonwage_mult", f"{y}-01"))
+            except Exception:                                    # noqa: BLE001
+                mult[s] = 1.0
+        self.replay_wages[y]["_mult"] = mult
+        cal = self.split_cal
+        if cal:
+            self.replay_wages[y]["_m"] = sum(cal[s] * mult[s] for s in cal)
+        elif y - 1 not in self.replay_wages or "_m" not in self.replay_wages[y - 1]:
+            self.replay_wages[y]["_m"] = sum(mult.values()) / len(mult) if mult else 1.0      # before calibration (the first split year): the mean, replaced below
+
+    def _sub_heads(self, y: int, heads: dict) -> dict | None:
+        """A-PF-10: the split head's sub-heads (Rs lakh), summing to the head: each sub-head's staff wages + its share of the non-wage part.
+        The non-wage shares are calibrated in the first split year so each sub-head opens at its share of the head (params/payroll.yaml split)."""
+        sp = self._split_cfg()
+        rw = self.replay_wages.get(y)
+        if not sp or y < int(sp["from_year"]) or not rw or sp["head"] not in heads:
+            return None
+        H = float(heads[sp["head"]])
+        cad = rw.get("_cadre") or {}
+        wage = {s: 0.0 for s in sp["shares"]}
+        for c, mp in sp["staff"].items():
+            for s, f in mp.items():
+                wage[s] += 100.0 * float(cad.get(c, 0.0)) * float(f)
+        NW = max(H - sum(wage.values()), 0.0)
+        cal = self.split_cal
+        if cal is None:
+            raw = {s: max(float(sh) * H - wage[s], 0.0) for s, sh in sp["shares"].items()}
+            tot = sum(raw.values()) or 1.0
+            cal = self.split_cal = {s: v / tot for s, v in raw.items()}
+            rw["_m"] = sum(cal[s] * rw.get("_mult", {}).get(s, 1.0) for s in cal)
+        mult = rw.get("_mult") or {}
+        wsum = sum(cal[s] * float(mult.get(s, 1.0)) for s in cal) or 1.0
+        return {sp["labels"][s]: round(wage[s] + NW * cal[s] * float(mult.get(s, 1.0)) / wsum) for s in sp["shares"]}
 
     def _wages_from_payroll(self, world, y: int) -> None:
         """D21 F4 (A-PF-7): from params/payroll.yaml live.from_year, while the lever fiscal.payroll.live is 1, the January plan of year y takes
@@ -341,6 +396,8 @@ class EconAnnual(BaseEngine):
                     doc = None
             if doc and doc.get("by_head_lakh"):
                 self.replay_wages[y] = {h: float(v) / 100.0 for h, v in doc["by_head_lakh"].items()} | {"_floor": floor}
+                self.replay_wages[y]["_cadre"] = {c: float(v) / 100.0 for c, v in (doc.get("wage_bill_lakh") or {}).items()}
+                self._split_levers(world, y)
         self._set_wages(y)
 
     def _debt_from_ledger(self, world, y: int) -> None:
@@ -584,7 +641,7 @@ class EconAnnual(BaseEngine):
             "expenditure": round(b.expenditure_total),
             "heads": {k: round(v) for k, v in b.expenditure.items()},
             "source": "econ engine",
-        }
+        } | ({"sub_heads": {self._split_cfg()["head"]: sh}} if (sh := self._sub_heads(y, b.expenditure)) else {})
 
     def _publish(self, world, y: int) -> dict:
         sub_states = {y - 1: self.states[y - 1], y: self.states[y]} if (y - 1) in self.states else {y: self.states[y]}
@@ -613,6 +670,8 @@ class EconAnnual(BaseEngine):
             folder = Path(folder)
             folder.mkdir(parents=True, exist_ok=True)
             store = {str(y): {"crop_ratio": self.crop_ratio.get(y), "ext_labour": self.replay_labour.get(y), "debt": self.replay_debt.get(y), "interest": self.replay_interest.get(y), "ca": self.replay_ca.get(y), "invest": self.replay_invest.get(y), "oo": self.replay_oo.get(y), "wages": self.replay_wages.get(y)} for y in sorted(years | set(self.replay_wages) | set(self.replay_debt) | set(self.replay_interest) | set(self.replay_ca) | set(self.replay_invest) | set(self.replay_oo))}
+            if self.split_cal:
+                store["split_cal"] = self.split_cal
             if self.replay_ledger:
                 store["ledger"] = sorted(self.replay_ledger.values(), key=lambda e: (e["year"], e["id"]))
             (folder / "replay.json").write_text(json.dumps(store), encoding="utf-8")
@@ -632,6 +691,7 @@ class EconAnnual(BaseEngine):
         self.replay_debt = {}
         self.replay_interest = {}
         self.replay_wages = {}
+        self.split_cal = None
         self.replay_ca = {}
         self.replay_invest = {}
         self.replay_oo = {}
@@ -641,6 +701,9 @@ class EconAnnual(BaseEngine):
         p = Path(folder) / "replay.json"
         if p.is_file():
             for y, v in json.loads(p.read_text(encoding="utf-8")).items():
+                if y == "split_cal":
+                    self.split_cal = v
+                    continue
                 if y == "ledger":
                     self.replay_ledger = {e["id"]: e for e in v}
                     continue
