@@ -81,7 +81,7 @@ class Payroll(BaseEngine):
             due = pk.add_months(tick.label, int(rv["lag_months"]))
             P["commission"] = {"appointed": tick.label, "reports": due}
             events.append(self._event(tick, f"The government appoints a pay commission to revise the scales of its employees and teachers; the dearness "
-                                      f"allowance granted since the {P['last_rev'][:4]} revision has reached {100 * P['da']:.0f}% of basic pay. It is to report by {due}.",
+                                      f"allowance granted since the scales were last set in {P['last_rev'][:4]} has reached {100 * P['da']:.0f}% of basic pay. It is to report by {due}.",
                                       {"da_pct": round(100 * P["da"], 2), "months_since_revision": since}))
         c = P["commission"]
         if c is not None and tick.label >= c["reports"]:

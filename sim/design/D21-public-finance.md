@@ -10,8 +10,8 @@ plan.yaml `annual_plan`, the register's netting). The schemes pool and the split
 **F2 built (2026-11-16, shadow):** pay awards and pay commissions (A-PF-5, A-PF-6; `params/payroll.yaml` `pay`; 9 levers `payroll.award.*`,
 `payroll.revision.*`). The employees' and teachers' bargaining unit is the labour engine's existing unit `public`; from 1959-01 its settlements
 are paid as DA, and DA pressure brings a pay commission whose report merges the DA into the basic with a fitment. Events: the DA rise, the
-commission appointed, the report implemented or shelved. The last revision is put at 1958-03 (the real Pay Revision Committee order): **canon
-to confirm**. Its cost reaches the heads only when F4 makes the payroll live.
+commission appointed, the report implemented or shelved. The scales in force when the payroll opens (1956) count as the last setting; canon has no revision in 1956-58 and
+none is dated (user, 2026-11-16). Its cost reaches the heads only when F4 makes the payroll live.
 **F4 built (2026-11-16):** the live switch (A-PF-7..9; `params/payroll.yaml` `live`; levers `fiscal.payroll.live`, `fiscal.payroll.nonwage_floor`).
 From the January plan of 1959 each staffed head is the payroll's wage bill plus a non-wage part grown as the head grew, and the budget sets
 government consumption (no longer scaled to a fixed share of GDP). Capacity teachers follow filled teacher posts; revenue public works only

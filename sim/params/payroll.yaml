@@ -28,13 +28,13 @@ cadres:
 # public service, density 0.35, militancy 0.6; its rounds every 24 months or when prices rise 12%). From `from`, each of its settlements is paid
 # to every cadre as DA (award share of the settlement). DA awarded since the last revision builds the pressure for a pay commission: appointed when
 # it reaches da_trigger of the basic, or after max_years with some DA; it reports after lag_months; the revision merges merge_share of the DA into
-# the basic and adds fitment. last_revision: the real Pay Revision Committee's order, G.O.(P) 150/1958/Fin of 23 March 1958 (research/real-payroll-1950-1966.md,
-# B); whether canon has it is for the user. The numbers below are C (no source): levers payroll.award.* and payroll.revision.*.
+# the basic and adds fitment. last_revision: the scales in force when the payroll opens (its 1956 table). Canon has no pay revision in 1956-58, so none
+# is dated (user, 2026-11-16: the real March 1958 revision order is not used). The numbers below are C (no source): levers payroll.award.* and payroll.revision.*.
 pay:
   from: "1959-01"
   unit: public
   award_share: 1.0
-  last_revision: "1958-03"
+  last_revision: "1956-01"
   revision: {"on": 1, da_trigger: 0.20, max_years: 8, lag_months: 18, merge_share: 1.0, fitment: 0.05}
 # D21 F4 (A-PF-7..9): the live switch. From the January plan of from_year, while the lever fiscal.payroll.live is 1: each budget head with staff is the payroll's wage
 # bill (December's, the posts and pay of the year before) plus a non-wage part grown as the head grew (at least nonwage_floor of the head), and the budget sets
