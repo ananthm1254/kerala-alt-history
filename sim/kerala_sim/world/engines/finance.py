@@ -1,0 +1,173 @@
+"""The finance engine, phase G0 (D22 4.4, section 19): publishes the four yearly matrices of the flow of funds.
+
+Phase `close`, after the `ledger` and `accounts`. It posts nothing, draws nothing and writes only `finance.month` (every month) and
+`finance.year` (December). It reads the ledger's balances and the month's posts (the posts the ledger applied, with their financial
+legs) and keeps the months' post totals in its own state for the year (as `investment.py` keeps `roll`). Native from 1959-01
+(params/world_modes.yaml), so approved replays to 1958 are untouched; with the engine disabled the run's other channels are identical.
+
+The four matrices, all Rs lakh, stored unrounded:
+  balance_sheet   instrument x institution at December: assets +, liabilities -, each instrument row summing to zero (I-2); below it
+                  the net financial assets of each institution, its non-financial assets and its net worth.
+  transactions    the year's current flows by kind x institution, capital transfers, and the financial legs as each institution's net
+                  acquisition of each instrument (liabilities issued count negative). Each flow and each instrument row sums to zero
+                  across institutions. Each column closes when its net lending plus capital transfers equals its net acquisition of
+                  financial assets (I-3): `column_gap` is that difference, and a non-zero value is a missing leg, reported, never balanced.
+  revaluation     holding gains by instrument x institution (A-FS-2; zero while nothing calls `Ledger.revalue`), financial rows summing to zero.
+  flow_of_funds   per institution: saving (net lending plus its `investment:` outlay), investment, net lending, capital transfers and the
+                  net acquisition of each instrument.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from ..contract import BaseEngine, Result, Tick
+from ..ledger import INSTITUTIONS, INSTRUMENTS
+
+
+def _add(d: dict, key: str, inst: str, amount: float) -> None:
+    row = d.setdefault(key, {})
+    row[inst] = row.get(inst, 0.0) + amount
+
+
+class Finance(BaseEngine):
+    key = "finance"
+    cadence = frozenset({"M"})
+    phase = "close"
+    after = ("ledger", "accounts")
+    reads = ("ledger.balances",)
+    writes = ("finance.month", "finance.year")
+    posts = ()
+
+    def __init__(self) -> None:
+        self.months: list[dict] = []           # this year's month summaries, in order (cleared each December)
+
+    def load_canon(self, world, tick: Tick, canon) -> Result:
+        """An import year: nothing is published; the engine is off before 1959 (params/world_modes.yaml)."""
+        return Result()
+
+    # ---------------------------------------------------------------------------------------------------- one month
+    @staticmethod
+    def month_summary(ledger, label: str) -> dict:
+        """The month's current flows by kind, capital transfers, net acquisition by instrument and investment outlay, by institution."""
+        flows: dict[str, dict[str, float]] = {}
+        capital: dict[str, dict[str, float]] = {}
+        fin: dict[str, dict[str, float]] = {}
+        invest: dict[str, float] = {}
+        for p in ledger.posts_for(label):
+            frm, to, amt, instr = p["frm"], p["to"], float(p["amount_lakh"]), p.get("instrument")
+            if not instr:
+                if p.get("capital"):
+                    _add(capital, p["kind"], to, amt)
+                    _add(capital, p["kind"], frm, -amt)
+                else:
+                    _add(flows, p["kind"], to, amt)
+                    _add(flows, p["kind"], frm, -amt)
+                    if p["kind"].startswith("investment:"):
+                        invest[frm] = invest.get(frm, 0.0) + amt        # outlay of the payer; the seller's receipt nets against it
+                        invest[to] = invest.get(to, 0.0) - amt
+                continue
+            fs, ts = ledger.sub_pair(p)
+            side_frm, side_to = ledger.side(frm, fs, instr), ledger.side(to, ts, instr)
+            direction = p.get("direction") or ("transfer" if side_frm == side_to else "increase")
+            d_frm = {"transfer": -amt, "increase": amt, "decrease": -amt}[direction]
+            d_to = {"transfer": amt, "increase": amt, "decrease": -amt}[direction]
+            _add(fin, instr, frm, d_frm if side_frm == "asset" else -d_frm)
+            _add(fin, instr, to, d_to if side_to == "asset" else -d_to)
+        return {"label": label, "flows": flows, "capital": capital, "fin": fin, "investment": invest,
+                "reval": ledger.revaluation(label)}
+
+    @staticmethod
+    def sector_table(ledger) -> dict[str, dict[str, float]]:
+        """instrument -> institution -> signed balance (assets +, liabilities -), summed over every sub-account (A-FS-1)."""
+        table: dict[str, dict[str, float]] = {}
+        for inst in INSTITUTIONS:
+            for sub in ledger.subs(inst):
+                for instr in INSTRUMENTS:
+                    amt = ledger.balance(inst, instr, sub=sub)
+                    if amt == 0.0:
+                        continue
+                    sign = 1.0 if ledger.side(inst, sub, instr) == "asset" else -1.0
+                    _add(table, instr, inst, sign * amt)
+        return table
+
+    # ---------------------------------------------------------------------------------------------------- the year
+    @staticmethod
+    def year_matrices(ledger, months: list[dict], label: str) -> dict:
+        insts = list(INSTITUTIONS)
+        # balance sheet
+        table = Finance.sector_table(ledger)
+        bs_rows = {i: {k: table.get(i, {}).get(k, 0.0) for k in insts} for i in INSTRUMENTS}
+        nfa = {k: sum(bs_rows[i][k] for i in INSTRUMENTS) for k in insts}
+        nonfin = {k: sum(ledger.nonfin(k).values()) for k in insts}
+        balance_sheet = {"rows": bs_rows, "net_financial_assets": nfa, "nonfinancial_assets": nonfin,
+                         "net_worth": {k: nfa[k] + nonfin[k] for k in insts},
+                         "row_sums": {i: sum(r.values()) for i, r in bs_rows.items()}}
+        # transactions
+        cur: dict[str, dict[str, float]] = {}
+        cap: dict[str, dict[str, float]] = {}
+        fin: dict[str, dict[str, float]] = {}
+        inv: dict[str, float] = {}
+        rev: dict[str, dict[str, float]] = {}
+        for m in months:
+            for src, dst in ((m["flows"], cur), (m["capital"], cap), (m["fin"], fin)):
+                for kind, row in src.items():
+                    for inst, v in row.items():
+                        _add(dst, kind, inst, v)
+            for inst, v in m["investment"].items():
+                inv[inst] = inv.get(inst, 0.0) + v
+            for inst, row in m["reval"].items():
+                for instr, v in row.items():
+                    _add(rev, instr, inst, v)
+        net_lending = {k: sum(r.get(k, 0.0) for r in cur.values()) for k in insts}
+        cap_tr = {k: sum(r.get(k, 0.0) for r in cap.values()) for k in insts}
+        nafa = {k: sum(r.get(k, 0.0) for r in fin.values()) for k in insts}
+        full = lambda d: {kind: {k: row.get(k, 0.0) for k in insts} for kind, row in sorted(d.items())}   # noqa: E731
+        transactions = {"current": full(cur), "capital": full(cap), "financial": full(fin), "net_lending": net_lending,
+                        "capital_transfers": cap_tr, "net_acquisition": nafa,
+                        "column_gap": {k: net_lending[k] + cap_tr[k] - nafa[k] for k in insts},
+                        "row_sums": {"current": {kd: sum(r.values()) for kd, r in full(cur).items()},
+                                     "capital": {kd: sum(r.values()) for kd, r in full(cap).items()},
+                                     "financial": {kd: sum(r.values()) for kd, r in full(fin).items()}}}
+        # revaluation: financial instruments by instrument x institution; non-financial assets listed apart
+        fin_rev = {i: {k: rev.get(i, {}).get(k, 0.0) for k in insts} for i in INSTRUMENTS}
+        other = {a: {k: v for k, v in row.items()} for a, row in rev.items() if a not in INSTRUMENTS}
+        revaluation = {"financial": fin_rev, "nonfinancial": other,
+                       "total": {k: sum(fin_rev[i][k] for i in INSTRUMENTS) + sum(r.get(k, 0.0) for r in other.values()) for k in insts},
+                       "row_sums": {i: sum(r.values()) for i, r in fin_rev.items()}}
+        # flow of funds
+        fof = {}
+        for k in insts:
+            invest = inv.get(k, 0.0)
+            fof[k] = {"saving": net_lending[k] + invest, "investment": invest, "net_lending": net_lending[k],
+                      "capital_transfers": cap_tr[k], "net_acquisition_total": nafa[k],
+                      "net_acquisition": {kd: row.get(k, 0.0) for kd, row in sorted(fin.items())}}
+        return {"label": label, "months": [m["label"] for m in months], "unit": "Rs lakh",
+                "balance_sheet": balance_sheet, "transactions": transactions, "revaluation": revaluation, "flow_of_funds": fof}
+
+    # ---------------------------------------------------------------------------------------------------- the step
+    def step(self, world, tick: Tick, due: list, rng) -> Result:
+        eng = getattr(world, "by_key", {}).get("ledger")
+        ledger = getattr(eng, "ledger", None)
+        if ledger is None:
+            world.put("finance.month", {"label": tick.label, "active": False}, self.key)
+            return Result()
+        summary = self.month_summary(ledger, tick.label)
+        self.months.append(summary)
+        table = self.sector_table(ledger)
+        world.put("finance.month", {"label": tick.label, "active": True,
+                                    "sector_balances": {i: {k: round(v, 6) for k, v in row.items()} for i, row in table.items()}}, self.key)
+        if tick.month == 12:
+            world.put("finance.year", self.year_matrices(ledger, self.months, tick.label), self.key)
+            self.months = []
+        return Result()
+
+    def save(self, folder: Path) -> None:
+        folder = Path(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "finance.json").write_text(json.dumps({"months": self.months}), encoding="utf-8")
+
+    def load(self, folder: Path) -> None:
+        p = Path(folder) / "finance.json"
+        if p.is_file():
+            self.months = list(json.loads(p.read_text(encoding="utf-8")).get("months", []))

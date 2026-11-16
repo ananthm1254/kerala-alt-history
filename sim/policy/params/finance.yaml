@@ -1,0 +1,18 @@
+# D22 finance levers (the user, 2026-11-16: "expose as many levers as possible"). Each is a dated parameter: a steering file's
+# `directives: [{id, set_param, value, from}]`, a catalogue entry's instrument or an event changes it from a month on. Defaults are the
+# engine's calibration (sim/ENGINES.md A-FS-*). G0 holds only the two levers below; each later phase adds its own when it builds the
+# engine that reads them (the list is D22 section 21). Read by world/finance_era.py (finance.era.*) and the `finance` engine (finance.on).
+
+finance.on:
+  unit: flag
+  default: 1
+  by: "claude:D22"
+  changes: []
+  note: "A-FS-4: 1 = the finance engines may act (the switch later phases read); 0 = they stay in shadow. G0 reads nothing from it: the matrices are always published when the engine is enabled"
+
+finance.era.max_lead_years:
+  unit: years
+  default: 5
+  by: "claude:D22"
+  changes: []
+  note: "A-FS-4: the most a proposal or catalogue item may bring a gate forward of its `earliest` (the same margin principle as D17); the run review flags any gate opened early"

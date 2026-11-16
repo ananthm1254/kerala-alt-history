@@ -1,0 +1,78 @@
+# D22 section 16: the era gates. One entry per institution, instrument, rule and technology the finance engines know (A-FS-4).
+#   id        unique name
+#   kind      institution | instrument | rule | technology
+#   band      the real first dates {india, ceylon, world}: "YYYY" or "YYYY-MM", each followed by a tag [S] read in the source, [W] secondary;
+#             null where the research file says NOT FOUND or has no figure. Sources: R-CB research/real-central-banking-controls-1948-1985.md;
+#             R-MK real-markets-stock-commodity-1940-1990.md; R-BK real-banking-kerala-1930-1980.md; R-IT real-it-finance-1965-2025.md (D22 section 17).
+#   earliest  the first month Kerala may have it. Default (key omitted): the earlier of India and Ceylon. "start" = open from the start of the
+#             simulation (the item pre-dates 1947 in both). null band on both sides and no `earliest` = no band found: open, flagged band_missing.
+#   requires  preconditions in the catalogue `when` language (world/catalogue.py eval_when) over the caller's ctx; empty = none.
+#   canon     the month canon already adopted it, where it has (canon is authoritative: the gate is open from then, and it counts as opened early
+#             if before `earliest`).
+#   effects   the levers it moves when adopted (filled by the phase that builds it).
+# ctx names used by `requires` are supplied by the engine that asks (e.g. banks_in_state, towns_5000, telephones_per_1000, literacy_pct).
+version: 1
+items:
+  # ---- institutions
+  - {id: rbk, kind: institution, band: {india: "1935 [S]", ceylon: "1950-08 [S]", world: null}, earliest: start, canon: "1948-01", requires: ""}
+  - {id: nbfi_chit_firms, kind: institution, band: {india: "1931 [S]", ceylon: null, world: null}, earliest: start, requires: "", note: "Cochin Kuries Act 1107 ME (1931-32), Travancore Chitties Act 1120 ME (1944-45): R-BK"}
+  - {id: nbfi_development_finance, kind: institution, band: {india: null, ceylon: null, world: null}, canon: "1956-05", requires: "", note: "KSFC canon 1956-05; no real band set (state financial corporations: not read)"}
+  - {id: kidc, kind: institution, band: {india: null, ceylon: null, world: null}, canon: "1957-08", requires: ""}
+  - {id: plantation_finance_corp, kind: institution, band: {india: null, ceylon: null, world: null}, canon: "1954-08", requires: ""}
+  - {id: coir_export_board, kind: institution, band: {india: null, ceylon: null, world: null}, canon: "1946", earliest: start, requires: ""}
+  - {id: stock_exchange_first, kind: institution, band: {india: "1875 [S]", ceylon: "1896 [W]", world: null}, earliest: start, canon: "1955-10", requires: "", note: "Bombay 1875, Colombo share trading 1896: R-MK"}
+  - {id: stock_exchange_second, kind: institution, band: {india: "1875 [S]", ceylon: "1896 [W]", world: null}, earliest: start, canon: "1956-01", requires: ""}
+  - {id: forward_markets_commission, kind: institution, band: {india: "1953 [S]", ceylon: null, world: null}, canon: "1955-08", requires: "", note: "India: FMC set up 1953 after the Forward Contracts (Regulation) Act, assent 26 Dec 1952; canon's Act 1955-08"}
+  - {id: provident_fund, kind: institution, band: {india: null, ceylon: null, world: null}, requires: "", note: "no band read; D22 4.2 puts the provident fund behind an era gate"}
+  - {id: state_insurer, kind: institution, band: {india: "1956 [S]", ceylon: "1961 [W]", world: null}, requires: "", note: "LIC 1956 (R-MK); Ceylon state insurer 1961 (D22 section 12)"}
+  - {id: deposit_insurer, kind: institution, band: {india: "1961-12 [S]", ceylon: null, world: null}, requires: "", note: "India Act 7 Dec 1961, cover from 1 Jan 1962 (Rs 1,500); the DICGC name from 1978"}
+  - {id: cochin_stock_exchange, kind: institution, band: {india: "1978 [W]", ceylon: null, world: null}, requires: "", note: "founding date CONFLICT in R-MK (1978 in Wikipedia)"}
+  # ---- instruments
+  - {id: small_savings, kind: instrument, band: {india: null, ceylon: null, world: null}, earliest: start, requires: "", note: "post office savings pre-date 1947 in Travancore (D22 4.2); R-BK section 9 has the 1959-60 Kerala figures"}
+  - {id: chit, kind: instrument, band: {india: "1931 [S]", ceylon: null, world: null}, earliest: start, requires: ""}
+  - {id: ins_reserves, kind: instrument, band: {india: null, ceylon: null, world: null}, earliest: start, requires: "", note: "life funds always (D22 4.2)"}
+  - {id: public_deposits, kind: instrument, band: {india: null, ceylon: null, world: null}, earliest: start, requires: "", note: "always: a Kerala habit (D22 4.2)"}
+  - {id: tbills, kind: instrument, band: {india: null, ceylon: null, world: null}, requires: "", note: "era gate; no band read yet (R-CB has no treasury-bill date)"}
+  - {id: debentures, kind: instrument, band: {india: null, ceylon: null, world: null}, requires: "", note: "era gate; CCI consents list debentures from 1957 (R-MK A5)"}
+  - {id: refinance, kind: instrument, band: {india: null, ceylon: null, world: null}, requires: "rbk_exists", note: "rbk_refinance: era gate, no band read"}
+  - {id: demand_time_deposit_split, kind: instrument, band: {india: "1949 [S]", ceylon: "1951-01 [S]", world: null}, requires: ""}
+  # ---- rules (D22 section 12, in its order)
+  - {id: rule_rbk_act, kind: rule, band: {india: "1935 [S]", ceylon: "1950-08 [S]", world: null}, earliest: start, canon: "1948-01", requires: ""}
+  - {id: rule_securities_forward_contracts_act, kind: rule, band: {india: "1952-12 [S]", ceylon: null, world: null}, canon: "1955-08", requires: "", note: "India: Forward Contracts (Regulation) Act 1952; Securities Contracts (Regulation) Act 1956"}
+  - {id: rule_debt_relief_1949, kind: rule, band: {india: null, ceylon: null, world: null}, earliest: start, canon: "1949", requires: ""}
+  - {id: rule_debt_relief_1951, kind: rule, band: {india: null, ceylon: null, world: null}, earliest: start, canon: "1951", requires: ""}
+  - {id: rule_debt_relief_1953, kind: rule, band: {india: null, ceylon: null, world: null}, earliest: start, canon: "1953", requires: ""}
+  - {id: rule_debt_relief_1954, kind: rule, band: {india: null, ceylon: null, world: null}, earliest: start, canon: "1954", requires: ""}
+  - {id: rule_debt_relief_1955, kind: rule, band: {india: null, ceylon: null, world: null}, earliest: start, canon: "1955", requires: "", note: "terms open (D16 U3)"}
+  - {id: rule_foreign_investment_act, kind: rule, band: {india: "1948 [W]", ceylon: null, world: null}, canon: "1958", requires: "", note: "Act 1 of 1958; India's 1948-49 policy statements"}
+  - {id: rule_banking_companies_act, kind: rule, band: {india: "1949-03 [S]", ceylon: "1949 [W]", world: null}, requires: "rbk_exists", note: "SLR 20% from 16 Mar 1949; Ceylon Monetary Law Act 1949"}
+  - {id: rule_variable_reserve_requirement, kind: rule, band: {india: "1962-09 [S]", ceylon: "1951-01 [S]", world: null}, requires: "rbk_exists"}
+  - {id: rule_bank_resolution, kind: rule, band: {india: "1960 [S]", ceylon: null, world: null}, requires: "", note: "India 1960-61 after Palai Central; catalogue money.bank_failure_resolution exists"}
+  - {id: rule_deposit_insurance, kind: rule, band: {india: "1961-12 [S]", ceylon: null, world: null}, requires: "rbk_exists"}
+  - {id: rule_selective_credit_controls, kind: rule, band: {india: "1956-05 [S]", ceylon: "1960 [W]", world: null}, requires: "rbk_exists"}
+  - {id: rule_interest_rate_regulation, kind: rule, band: {india: "1960 [W]", ceylon: null, world: null}, requires: "rbk_exists", note: "India 1960s-1980s: year not pinned"}
+  - {id: rule_credit_authorisation, kind: rule, band: {india: "1965-11 [S]", ceylon: "1965-06 [S]", world: null}, requires: "rbk_exists"}
+  - {id: rule_moneylenders_act, kind: rule, band: {india: null, ceylon: null, world: null}, requires: "", note: "Travancore and Madras acts; Kerala 1958 (D22 section 12): no date read"}
+  - {id: rule_chitties_act, kind: rule, band: {india: "1944 [S]", ceylon: null, world: null}, requires: "", note: "Travancore Chitties Act 1120 ME (1944-45); Kerala Chitties Act 25 Aug 1975"}
+  - {id: rule_companies_act_agency_limits, kind: rule, band: {india: "1956 [S]", ceylon: null, world: null}, requires: ""}
+  - {id: rule_agency_abolition, kind: rule, band: {india: "1970 [S]", ceylon: null, world: null}, requires: ""}
+  - {id: rule_capital_issues_control, kind: rule, band: {india: "1947-04 [S]", ceylon: null, world: null}, earliest: start, requires: ""}
+  - {id: rule_monopoly_act, kind: rule, band: {india: "1969 [S]", ceylon: null, world: null}, requires: ""}
+  - {id: rule_foreign_ownership_dilution, kind: rule, band: {india: "1973-09 [S]", ceylon: null, world: null}, requires: ""}
+  - {id: rule_life_insurance_nationalisation, kind: rule, band: {india: "1956 [S]", ceylon: "1961 [W]", world: null}, requires: "insurer_exists"}
+  - {id: rule_bank_nationalisation, kind: rule, band: {india: "1969-07 [S]", ceylon: "1961 [S]", world: null}, requires: "banks_exist"}
+  - {id: rule_priority_sector_lead_bank, kind: rule, band: {india: "1969 [W]", ceylon: null, world: null}, requires: "banks_exist"}
+  - {id: rule_exchange_control, kind: rule, band: {india: "1947 [W]", ceylon: "1948 [W]", world: null}, earliest: start, requires: "", note: "India FERA 1947 (dates to verify); partly in force (the licence cut)"}
+  - {id: rule_dual_exchange_rate, kind: rule, band: {india: null, ceylon: "1968-05 [S]", world: null}, requires: "rbk_exists", note: "Ceylon FEECs from 6 May 1968"}
+  - {id: rule_gold_control, kind: rule, band: {india: "1962 [S]", ceylon: null, world: null}, requires: ""}
+  - {id: rule_commodity_price_controls, kind: rule, band: {india: "1955 [S]", ceylon: "1942 [S]", world: null}, earliest: start, canon: "1946", requires: "", note: "Coir Export Board's monopoly 1946; Commodity Stabilisation Fund 1950; India Essential Commodities Act 1955"}
+  - {id: rule_futures_bans, kind: rule, band: {india: "1960 [S]", ceylon: null, world: null}, requires: "", note: "India: mid-1960s ban on most commodities (R-MK)"}
+  # ---- technology (D22 16.2; bands to be checked in research before the dates are used)
+  - {id: tech_telegraphic_transfer_clearing, kind: technology, band: {india: null, ceylon: null, world: null}, earliest: start, requires: ""}
+  - {id: tech_mechanised_ledgers, kind: technology, band: {india: "1950 [W]", ceylon: null, world: null}, requires: "", note: "1950s-60s (D22 16.2)"}
+  - {id: tech_bank_computers, kind: technology, band: {india: "1985 [W]", ceylon: null, world: null}, requires: "", note: "India late 1980s (D22 16.2)"}
+  - {id: tech_atm_cards, kind: technology, band: {india: "1987 [W]", ceylon: null, world: null}, requires: ""}
+  - {id: tech_screen_trading, kind: technology, band: {india: "1994 [W]", ceylon: null, world: null}, requires: ""}
+  - {id: tech_dematerialised_shares, kind: technology, band: {india: "1996 [W]", ceylon: null, world: null}, requires: "tech_screen_trading_open"}
+  - {id: tech_electronic_payments, kind: technology, band: {india: "2000 [W]", ceylon: null, world: null}, requires: ""}
+  - {id: tech_mobile_payments, kind: technology, band: {india: "2010 [W]", ceylon: null, world: null}, requires: "telephones_per_1000 >= 5"}

@@ -1,3 +1,13 @@
+"""The monthly stock-flow ledger (D2) and, from D22 G0, the sub-account convention and the revaluation account.
+
+Sub-accounts (D22 4.1, A-FS-1). A named entity is a sub-account `<id>` of its institution: `firm:<id>` is written as
+institution `firm`, sub `<id>`. The bin of a sector is `bin:<sector>:<owner_class>`. `main` stays the unnamed remainder.
+A sector's balance is the sum of its subs, so naming an entity (moving a balance from `main` or a bin to a sub) changes no
+sector total and no invariant. `Ledger.sector_balance` and `Ledger.subs` read this.
+
+Revaluation (D22 4.3, A-FS-2). A holding gain is not a flow: `Ledger.revalue` moves a holding to a new value and records the
+gain under `revaluation[label][institution]`, outside net lending (I-1, I-3). Both sides of a financial instrument move.
+"""
 from __future__ import annotations
 
 import copy
@@ -13,8 +23,12 @@ from .errors import InvariantError
 LEGS_PATH = paths.SIM / "params" / "ledger_legs.yaml"
 OWNERS_PATH = paths.SIM / "params" / "stock_owners.yaml"
 
-INSTITUTIONS = ("hh", "firm", "se", "coop", "bank", "rbk", "gov", "row")
-INSTRUMENTS = ("currency", "deposits", "loans", "gov_debt_dom", "gov_debt_ext", "reserves", "equity", "fund")
+LEGACY_INSTITUTIONS = ("hh", "firm", "se", "coop", "bank", "rbk", "gov", "row")
+NEW_INSTITUTIONS = ("nbfi", "ins")                       # D22 G0: non-bank finance; insurance and provident funds
+INSTITUTIONS = LEGACY_INSTITUTIONS + NEW_INSTITUTIONS
+LEGACY_INSTRUMENTS = ("currency", "deposits", "loans", "gov_debt_dom", "gov_debt_ext", "reserves", "equity", "fund")
+NEW_INSTRUMENTS = ("small_savings", "chit", "ins_reserves", "debentures", "public_deposits", "refinance")   # D22 G0, nothing posts yet
+INSTRUMENTS = LEGACY_INSTRUMENTS + NEW_INSTRUMENTS
 
 DEFAULT_LIABILITIES: dict[str, set[str]] = {
     "currency": {"rbk"},
@@ -22,9 +36,16 @@ DEFAULT_LIABILITIES: dict[str, set[str]] = {
     "fund": {"rbk"},
     "gov_debt_dom": {"gov"},
     "gov_debt_ext": {"gov"},
-    "deposits": {"bank", "coop"},
-    "loans": {"hh", "firm", "se", "gov"},
+    "deposits": {"bank", "coop", "nbfi"},
+    "loans": {"hh", "firm", "se", "gov"},                  # D22 4.2: nbfi and ins mostly lend (asset by default) but may borrow:
+                                                           # a sub's side is set per sub (opening `side:` or a `sides` leg rule)
     "equity": {"firm", "se", "bank"},
+    "small_savings": {"gov"},
+    "chit": {"nbfi"},
+    "ins_reserves": {"ins"},
+    "debentures": {"firm", "se"},
+    "public_deposits": {"firm", "nbfi"},
+    "refinance": {"bank", "coop", "nbfi"},               # an asset of rbk
 }
 
 
@@ -42,7 +63,7 @@ class Ledger:
 
     def __init__(self, opening: dict | list | None = None) -> None:
         self._balances: dict[str, dict[str, dict[str, float]]] = {
-            inst: {} for inst in INSTITUTIONS
+            inst: {} for inst in LEGACY_INSTITUTIONS
         }
         self._sides: dict[tuple[str, str, str], str] = {}
         self._net_lending: dict[str, dict[str, float]] = {}
@@ -60,6 +81,9 @@ class Ledger:
         self._missing: dict[str, dict[str, int]] = {}
         self._leg_totals: dict[str, dict[str, float]] = {}
         self._year_posts: dict[str, dict[str, Any]] = {}     # year -> {"months": [labels], "kinds": {kind: lakh}} of econ_m
+        # D22 G0 (A-FS-2): holding gains outside the flows, and non-financial assets valued by later phases
+        self._reval: dict[str, dict[str, dict[str, float]]] = {}   # label -> institution -> instrument -> signed gain (Rs lakh)
+        self._nonfin: dict[str, dict[str, float]] = {}             # institution -> asset -> value (Rs lakh)
 
         if opening:
             self._load_opening(opening)
@@ -295,13 +319,35 @@ class Ledger:
             return float(inst_dict.get(sub, {}).get(instrument, 0.0))
         return float(sum(s_dict.get(instrument, 0.0) for s_dict in inst_dict.values()))
 
+    def posts_for(self, label: str) -> list[dict]:
+        """The posts applied for month `label`, with the financial legs `apply` added (read-only copies)."""
+        return [dict(p) for p in self._posts_by_label.get(label, [])]
+
+    @staticmethod
+    def sub_pair(post: dict) -> tuple[str, str]:
+        """(frm_sub, to_sub) of a post, as `apply` reads them."""
+        sub = post.get("sub")
+        if isinstance(sub, dict):
+            return sub.get("frm_sub", "main"), sub.get("to_sub", "main")
+        if isinstance(sub, str):
+            return "main", sub
+        return "main", "main"
+
     def net_lending(self, label: str) -> dict[str, float]:
         """Net lending (receipts - outlays from current flows) by institution for month label."""
         month_nl = self._net_lending.get(label, {})
-        return {inst: float(month_nl.get(inst, 0.0)) for inst in INSTITUTIONS}
+        return {inst: float(month_nl.get(inst, 0.0)) for inst in self._reported(month_nl)}
 
-    def net_financial_assets(self) -> dict[str, float]:
-        """Assets minus liabilities over every instrument and sub-account, by institution."""
+    def _reported(self, *dicts: dict) -> list[str]:
+        """The institutions a result dict lists: the eight of D2 always (so every existing channel and file is unchanged),
+        and `nbfi` / `ins` only once they hold a balance or a flow (D22 G0)."""
+        out = list(LEGACY_INSTITUTIONS)
+        for inst in NEW_INSTITUTIONS:
+            if self._balances.get(inst) or any(abs(float(d.get(inst, 0.0))) > 0.0 for d in dicts):
+                out.append(inst)
+        return out
+
+    def _nfa_all(self) -> dict[str, float]:
         nfa = {inst: 0.0 for inst in INSTITUTIONS}
         for inst in INSTITUTIONS:
             for sub, instrs in self._balances.get(inst, {}).items():
@@ -310,18 +356,107 @@ class Ledger:
                     nfa[inst] += sign * amt
         return nfa
 
+    def net_financial_assets(self) -> dict[str, float]:
+        """Assets minus liabilities over every instrument and sub-account, by institution."""
+        nfa = self._nfa_all()
+        return {inst: nfa[inst] for inst in self._reported()}
+
+    # --------------------------------------------------------------------------------- sub-accounts and revaluation (D22 G0)
+    def sector_balance(self, institution: str, instrument: str) -> float:
+        """A-FS-1: the sector's balance of an instrument = the sum over every sub-account (named entities, bins, main)."""
+        return float(sum(s.get(instrument, 0.0) for s in self._balances.get(institution, {}).values()))
+
+    def subs(self, institution: str, instrument: str | None = None) -> list[str]:
+        """The sub-accounts of an institution (that hold `instrument` if given), sorted."""
+        out = []
+        for sub, instrs in self._balances.get(institution, {}).items():
+            if instrument is None or instrument in instrs:
+                out.append(sub)
+        return sorted(out)
+
+    def side(self, institution: str, sub: str, instrument: str) -> str:
+        return self._get_side(institution, sub, instrument)
+
+    def set_nonfin(self, institution: str, asset: str, value: float) -> None:
+        """Set a non-financial asset (land, gold, dwellings, fixed capital, inventories) of an institution, Rs lakh."""
+        self._nonfin.setdefault(institution, {})[asset] = float(value)
+
+    def nonfin(self, institution: str | None = None) -> dict:
+        if institution is None:
+            return copy.deepcopy(self._nonfin)
+        return dict(self._nonfin.get(institution, {}))
+
+    def net_worth(self) -> dict[str, float]:
+        """Net financial assets + non-financial assets, by institution."""
+        nfa = self._nfa_all()
+        return {inst: nfa[inst] + sum(self._nonfin.get(inst, {}).values()) for inst in self._reported(
+            {i: v for i, v in self._nonfin.items() if v})}
+
+    def revaluation(self, label: str) -> dict[str, dict[str, float]]:
+        """Holding gains recorded for month `label`: institution -> instrument -> signed gain."""
+        return copy.deepcopy(self._reval.get(label, {}))
+
+    def revalue(self, institution: str, sub: str, instrument: str, new_value: float, label: str,
+                counterpart: tuple[str, str] | str | None = None) -> float:
+        """A-FS-2. Set a holding to `new_value` and record the holding gain under revaluation[label][institution]; this is not
+        a flow, so net lending (I-1) and I-3 are untouched (i3_gaps takes the gain out).
+
+        A financial instrument: the issuer's other side moves by the same amount, so I-2 holds. `counterpart` is that side,
+        `(institution, sub)` or "institution:sub"; omitting it raises. A non-financial asset (an instrument not in
+        INSTRUMENTS): the value of nonfin[institution][instrument] is set, no counterpart. Returns the signed gain of
+        `institution` (positive raises its net worth)."""
+        new_value = float(new_value)
+        if not math.isfinite(new_value):
+            raise ValueError(f"revalue: non-finite value {new_value!r}")
+        rec = self._reval.setdefault(label, {})
+        if instrument not in INSTRUMENTS:
+            old = self._nonfin.get(institution, {}).get(instrument, 0.0)
+            gain = new_value - old
+            self._nonfin.setdefault(institution, {})[instrument] = new_value
+            rec.setdefault(institution, {})
+            rec[institution][instrument] = rec[institution].get(instrument, 0.0) + gain
+            return gain
+        if counterpart is None:
+            raise ValueError(f"revalue of financial instrument {instrument!r} at {institution}/{sub} needs a counterpart "
+                             f"(the issuer's side moves by the same amount, I-2)")
+        if isinstance(counterpart, str):
+            c_inst, _, c_sub = counterpart.partition(":")
+            c_sub = c_sub or "main"
+        else:
+            c_inst, c_sub = counterpart
+        if label not in self._nfa_open:                       # the month's opening net financial assets, as `apply` does
+            self._nfa_open[label] = self._nfa_all()
+        old = self.balance(institution, instrument, sub=sub)
+        delta = new_value - old
+        side_h = self._get_side(institution, sub, instrument)
+        side_c = self._get_side(c_inst, c_sub, instrument)
+        c_old = self.balance(c_inst, instrument, sub=c_sub)
+        c_delta = delta if side_h != side_c else -delta       # opposite sides move together, the same side moves against
+        self._set_balance(institution, sub, instrument, new_value, side=side_h)
+        self._set_balance(c_inst, c_sub, instrument, c_old + c_delta, side=side_c)
+        gain = delta if side_h == "asset" else -delta
+        c_gain = c_delta if side_c == "asset" else -c_delta
+        rec.setdefault(institution, {})
+        rec[institution][instrument] = rec[institution].get(instrument, 0.0) + gain
+        rec.setdefault(c_inst, {})
+        rec[c_inst][instrument] = rec[c_inst].get(instrument, 0.0) + c_gain
+        return gain
+
     def i3_gaps(self, label: str) -> dict[str, float]:
         """I-3 (D2 §3), report only: per institution, the change in net financial assets over the month less net
         lending from current posts and capital transfers. A non-zero gap is a current flow posted without its
         financial leg (or the reverse); nothing is invented to close it."""
         if label not in self._nfa_open:
-            return {inst: 0.0 for inst in INSTITUTIONS}
-        now = self.net_financial_assets()
+            return {inst: 0.0 for inst in self._reported()}
+        now = self._nfa_all()
         nl = self.net_lending(label)
         cap = self._capital.get(label, {})
+        rev = self._reval.get(label, {})                      # holding gains are not flows (A-FS-2)
+        opened = self._nfa_open[label]
         return {
-            inst: float(now[inst] - self._nfa_open[label][inst] - nl[inst] - cap.get(inst, 0.0))
-            for inst in INSTITUTIONS
+            inst: float(now[inst] - opened.get(inst, 0.0) - nl.get(inst, 0.0) - cap.get(inst, 0.0)
+                        - sum(rev.get(inst, {}).get(i, 0.0) for i in INSTRUMENTS))
+            for inst in self._reported(nl)
         }
 
     def apply(self, posts: list[dict], label: str) -> None:
@@ -351,10 +486,10 @@ class Ledger:
         self._posts_by_label[label].extend(posts)
 
         if label not in self._nfa_open:
-            self._nfa_open[label] = self.net_financial_assets()
+            self._nfa_open[label] = self._nfa_all()
         if label not in self._net_lending:
-            self._net_lending[label] = {inst: 0.0 for inst in INSTITUTIONS}
-            self._capital[label] = {inst: 0.0 for inst in INSTITUTIONS}
+            self._net_lending[label] = {inst: 0.0 for inst in LEGACY_INSTITUTIONS}
+            self._capital[label] = {inst: 0.0 for inst in LEGACY_INSTITUTIONS}
 
         for p in posts:
             frm = p["frm"]
@@ -375,12 +510,12 @@ class Ledger:
             if not instr:
                 if p.get("capital"):
                     # Capital transfer: moves net worth, not net lending (D2 §3)
-                    self._capital[label][to] += amt
-                    self._capital[label][frm] -= amt
+                    self._capital[label][to] = self._capital[label].get(to, 0.0) + amt
+                    self._capital[label][frm] = self._capital[label].get(frm, 0.0) - amt
                 else:
                     # Current flow
-                    self._net_lending[label][to] += amt
-                    self._net_lending[label][frm] -= amt
+                    self._net_lending[label][to] = self._net_lending[label].get(to, 0.0) + amt
+                    self._net_lending[label][frm] = self._net_lending[label].get(frm, 0.0) - amt
             else:
                 # Financial flow. direction: "transfer" | "increase" | "decrease"; default is a transfer when both
                 # sides hold the instrument on the same side of the balance sheet, an increase when they differ.
@@ -528,6 +663,8 @@ class Ledger:
             "capital": copy.deepcopy(self._capital),
             "physical": copy.deepcopy(self._physical),
             "year_posts": copy.deepcopy(self._year_posts),
+            **({"revaluation": copy.deepcopy(self._reval)} if self._reval else {}),     # D22 G0: only when used, so old files are unchanged
+            **({"nonfin": copy.deepcopy(self._nonfin)} if self._nonfin else {}),
         }
 
     @classmethod
@@ -544,6 +681,8 @@ class Ledger:
         ledger._capital = copy.deepcopy(d.get("capital", {}))
         ledger._physical = copy.deepcopy(d.get("physical", {}))
         ledger._year_posts = copy.deepcopy(d.get("year_posts", {}))
+        ledger._reval = copy.deepcopy(d.get("revaluation", {}))
+        ledger._nonfin = copy.deepcopy(d.get("nonfin", {}))
         return ledger
 
 

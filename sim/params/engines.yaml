@@ -49,6 +49,7 @@
 - {key: imports,     module: kerala_sim.world.engines.imports,     class: ImportsByGood,      enabled: true, phase: social}   # T-0105: imports by good, native from 1956-01
 - {key: rbk_policy,  module: kerala_sim.world.engines.rbk_policy,  class: RBKPolicy,         enabled: true, phase: decide}   # T-0105: the RBK reserve-policy rule, native from 1956-01
 - {key: accounts,    module: kerala_sim.world.engines.accounts,    class: Accounts,           enabled: true, phase: close}   # T-0094: the national accounts, native from 1956-01
+- {key: finance,     module: kerala_sim.world.engines.finance,     class: Finance,            enabled: true, phase: close}   # T-0133: D22 G0, the four flow-of-funds matrices, native from 1959-01
 - {key: toyclock,  module: kerala_sim.world.engines.toy, class: ToyClock,  enabled: false}
 - {key: toyreader, module: kerala_sim.world.engines.toy, class: ToyReader, enabled: false}
 - {key: toyrandom, module: kerala_sim.world.engines.toy, class: ToyRandom, enabled: false}

@@ -1,6 +1,6 @@
 # D22: Banking and finance — accounts, the Reserve Bank, controls, penetration, owners, markets
 
-Status: **design approved 2026-11-16** (user: "Accept": F-U1 to F-U14 as recommended; `state/decisions.md`). Nothing built yet. Nothing here is canon and nothing is built.
+Status: **design approved 2026-11-16** (user: "Accept": F-U1 to F-U14 as recommended; `state/decisions.md`). **G0 built 2026-11-16** (T-0133, shadow; see the note under section 19); G1 onward not built. Nothing here is canon.
 Section 0 is the user's brief, kept as written. Sections 1-21 are the design. Section 20 holds the decisions for the user (F-U1 to F-U14),
 the keep, recast or replace list among them. Build nothing until they are answered.
 
@@ -957,6 +957,16 @@ exactly (design rule 4). Assumptions are logged as A-FS-* in `ENGINES.md`.
 | G7 | commodities: stocks and storage, hedgers and speculators, schemes and Salant attacks, corners, bans | storage arbitrage holds; a scheme with low stocks collapses in the test | Sonnet |
 | G8 | lifecycles: merger, nationalisation, rescue, failure, succession, dilution | each hazard fires on a synthetic case; ownership history is never rewritten | Sonnet |
 | G9 | pages and reports: generators, the RBK annual report, indicators; `sim-validator` review; real-mode backtests (section 17) | backtest bands; page lint | Sonnet + sim-validator |
+
+### G0 as built (T-0133, 2026-11-16)
+
+Shadow, no result changed: the `finance` engine is native from 1959-01 and writes only `finance.month` and `finance.year`; a 1959-01 to 1960-12 run from the approved 1958 World with and without it is identical in every channel, indicator, event and draw (report `collab/reports/T-0133.md`).
+
+- **Ledger** (`world/ledger.py`): `nbfi` and `ins`; the instruments `small_savings`, `chit`, `ins_reserves`, `debentures`, `public_deposits`, `refinance`; `sector_balance`, `subs` (A-FS-1); `revalue`, `net_worth`, `set_nonfin` (A-FS-2). `loans` at `nbfi` and `ins` default to an asset, the sub's side sets a liability. The reporting dicts list `nbfi` and `ins` only once they hold something, so existing channels and saved files are byte-for-byte as before.
+- **Matrices** (`engines/finance.py`, A-FS-3): the transactions matrix puts each institution's net acquisition of an instrument in its column, so the column check is `column_gap` = net lending + capital transfers - net acquisition (the I-3 gap), not a literal sum of every cell.
+- **Gates** (`params/finance_era.yaml`, `world/finance_era.py`, A-FS-4): 59 items; bands copied from the research files with their tags, `null` where none; a bare year in a band is read as January; ctx names used by `requires` (`rbk_exists`, `banks_exist`, `insurer_exists`, `telephones_per_1000`) are supplied by the caller.
+- **Levers**: `finance.on` and `finance.era.max_lead_years` only (`policy/params/finance.yaml`).
+- Also touched, outside the task's scope list because the runner refuses an engine whose channels are not declared: `params/schema.yaml` (`finance.month`, `finance.year`).
 
 Order: G0 → G1 → G2 → G3 → G5 → G4 → G6 → G7 → G8 → G9. G3 and G5 come before households because the banks and the RBK fix the rates the
 households face. G4 can run beside G6 and G7. Suggested first live date: 1960-01 for G0-G3 (shadow in 1959), later phases as built.

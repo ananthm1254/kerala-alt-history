@@ -9,6 +9,10 @@
 # the owner of `gov_debt_dom` in place of econ is D15 phase 1 (T-0095), because it changes what econ pays interest on.
 version: 1
 
+# T-0133 (D22 G0): the instruments `small_savings`, `chit`, `ins_reserves`, `debentures`, `public_deposits` and `refinance` have no owner
+# engine until G3 (the bank register) and G4 (households) assign them, and the institutions `nbfi` and `ins` hold nothing yet. No owner rows
+# here for them: nothing posts to them in G0.
+
 # A-LD3 (decision, not weak): the notes and reserves have one owner, `money`, because (1) the ledger's opening sheets
 # already use money's figure (state.money.month.rbk_notes_crore, Rs 49.0 crore at the end of 1951-02 and 1951-12), and
 # (2) money's figure is the one the approved month pages show: timeline/1951/03.md line 43, "Reserve Bank of Kerala notes
