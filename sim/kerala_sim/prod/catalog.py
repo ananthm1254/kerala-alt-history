@@ -66,6 +66,7 @@ class Catalog:
     cost_decline: np.ndarray     # (T,) yearly fall of the capital cost from the technique's first year (A-PD-25)
     co2: np.ndarray              # (T,) t CO2 per unit output (fossil)
     biomass: np.ndarray          # (T,) t CO2 per unit (biogenic)
+    sov_first: np.ndarray = field(default=None)   # (T,) sovereign first year by origin (A-PD-10c); 0 = use the world/India rule
     meta: pd.DataFrame = field(default=None)
 
     @property
@@ -110,6 +111,8 @@ class Catalog:
         w = np.where(self.world_first > 0, self.world_first + lag, 99999)
         i = np.where(self.india_first > 0, self.india_first, 99999)
         own = np.where((self.world_first == 0) & (self.india_first == 0), 0, np.minimum(w, i))
+        if mode == "sovereign" and self.sov_first is not None:          # A-PD-10c: arrival in Asia, not India's year (India was closed)
+            own = np.where(self.sov_first > 0, self.sov_first, own)
         return np.array([max(own[a] for a in self.ancestors[t]) if self.ancestors[t] else own[t] for t in range(self.T)])   # not before its parent
 
     @property
@@ -126,6 +129,17 @@ class Catalog:
                 anc.append(chain)
             object.__setattr__(self, "_anc", anc)
         return self._anc
+
+
+def _sov_first(r, par) -> int:
+    """A-PD-10c (sovereign mode): local origin (bred or set up inside the kingdom) -> Kerala's year (else India's); India origin -> India's
+    year (developed next door, carried by the same firms); a sourced first use in Asia outside India -> that year + adopt.asia_lag. 0 = none."""
+    o = str(r.get("origin") or "world")
+    if o in ("local", "india"):
+        return _india_first(r)
+    if pd.notna(r.get("asia_first")):
+        return int(r["asia_first"]) + int(par["adopt"].get("asia_lag", 2))
+    return 0
 
 
 def _india_first(r) -> int:
@@ -194,7 +208,7 @@ def load(par: dict | None = None, extra: Path | None = None) -> Catalog:
             base_cap = pa["cap_rel"] if pa is not None else 1.0
             rows.append(dict(tech_id=r["tech_id"], good=good, name=r.get("name", r["tech_id"]),
                              world_first=int(r["world_first"]) if pd.notna(r.get("world_first")) else 0,
-                             india_first=_india_first(r),
+                             india_first=_india_first(r), sov_first=_sov_first(r, par),
                              replaces=prev, A=A, lab_rel=base_lab * lab, tier=tier, cap_rel=base_cap * cap,
                              prereq=[x for x in str(r.get("prereq") or "").split(";") if x and x != "nan"],
                              source=r.get("source", ""), decline=float(r["cost_decline"]) if pd.notna(r.get("cost_decline")) else 0.0,
@@ -221,4 +235,5 @@ def load(par: dict | None = None, extra: Path | None = None) -> Catalog:
                    tech_ids=ids, good_of=good_of, A=A, lab_rel=lab_rel, tier=np.vstack([r["tier"] for r in rows]),
                    cap_rel=np.array([r["cap_rel"] for r in rows]), imp_k=imp_k,
                    world_first=np.array([r["world_first"] for r in rows]), india_first=np.array([r["india_first"] for r in rows]),
+                   sov_first=np.array([r.get("sov_first", 0) for r in rows]),
                    replaces=rep, prereq=[r["prereq"] for r in rows], labour_saving=ls, land_rel=np.array([r["land"] for r in rows]), cost_decline=np.array([r["decline"] for r in rows]), co2=co2, biomass=bio, meta=meta)

@@ -51,7 +51,13 @@ def world_inputs(y: dict, base: dict, labour: dict | None, hurdle: dict | None, 
     for s in SECTORS:
         v, e, v0, e0 = (float(d.get(f"{k}_{s}", 0.0) or 0.0) for d, k in ((y, "va"), (y, "emp"), (base, "va"), (base, "emp")))
         lp.append((v / e) / (v0 / e0) if min(v, e, v0, e0) > 0 else 1.0)
-    inp["lab_prod"] = np.array(lp) * real_idx / max(pop_idx, 1e-9)
+    # A-PD-33b (C): the sector's own factor is held within (1 -/+ lab_prod_rel_cap) ** years of the economy-wide drift. Econ's shares are
+    # nominal and lumpy (a capital-heavy works raises a sector's value added with few workers), and the kernel already models output per
+    # worker by technique and new capacity, so the full factor double counts (modern manufacturing 16% a year, cashew -3% a year, 1959-66).
+    n = max(int(y.get("year", 0)) - int(base.get("year", y.get("year", 0))), 0)
+    c = float(catalog.load_params().get("lab_prod_rel_cap", 0.02))
+    lp = np.clip(np.array(lp), (1.0 - c) ** n, (1.0 + c) ** n)
+    inp["lab_prod"] = lp * real_idx / max(pop_idx, 1e-9)
     cpi, cpi0 = float(y.get("cpi", 1.0)), float(base.get("cpi", 1.0))
     # A-PD-36: econ's sector value added (real, deflated by consumer prices) and workers, for a sector's entry
     beta = calibrate.econ_betas()
@@ -92,6 +98,7 @@ class Prod(BaseEngine):
         self.base: dict | None = None
         self.mode = "sovereign"
         self.years: dict = {}            # {year: {"year": prod.year, "goods": prod.goods}}, saved as years.json for reading runs
+        self.price_hist: dict = {}       # {year: (cpi, peg)} from the base year, for the border price index (A-PD-41)
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()
@@ -106,6 +113,7 @@ class Prod(BaseEngine):
         self.base.update({k: v for k, v in y.items() if k.startswith(("va_", "emp_"))})
         self.base.update({"_real_index": 1.0, "_wage": lab.get("sector_wage_index") or {}, "_hurdle": hd.get("by_sector") or {}})
         self.real_index = 1.0
+        self.price_hist = {int(y["year"]): (float(y.get("cpi", 1.0)), self._peg(world))}
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         y = _get(world, "econ.year", self.key)
@@ -120,22 +128,45 @@ class Prod(BaseEngine):
         self.real_index *= 1.0 + float(y.get("real_growth_pct", 0.0)) / 100.0
         inp = world_inputs({**y, "_real_index": self.real_index}, self.base, _get(world, "labour.month", self.key),
                            _get(world, "firms_agent.hurdle", self.key), _get(world, "development.power", self.key), self.mode)
+        self.price_hist[tick.year] = (float(y.get("cpi", 1.0)), self._peg(world))
+        inp["p_border"] = self._border(world, tick.year)
         self.st, out = kernel.step(self.st, self.cat, self.par, inp)
         self.twin, tw = kernel.step(self.twin, self.cat, self.par, {**inp, "frozen": True})
         py, pg = publish(self.cat, self.st, out, tw), goods_table(self.cat, self.st, out)
         world.put("prod.year", py, self.key)
         world.put("prod.goods", pg, self.key)
-        self.years[str(out["year"])] = {"year": {k: v for k, v in py.items() if k != "conversions"}, "goods": pg["goods"]}
+        rd = lambda a: {s: round(float(v), 4) for s, v in zip(SECTORS, a)}      # noqa: E731
+        self.years[str(out["year"])] = {"year": {k: v for k, v in py.items() if k != "conversions"}, "goods": pg["goods"],
+                                        "profit_lakh": rd(out["profit_s"]),
+                                        "inputs": {"wage_index": round(float(inp.get("wage_index", 1.0)), 4),
+                                                   "lab_prod": rd(inp.get("lab_prod", np.ones(len(SECTORS)))),
+                                                   "militancy": rd(inp.get("militancy", np.zeros(len(SECTORS)))),
+                                                   "p_level": round(float(inp["econ_sector"]["p_level"]), 4)}}
         tm = taluks.TalukMap(self.cat, self.par, tick.year)          # A-PD-32: rebuilt each year (geography changes)
         world.put("prod.taluk", {"year": out["year"], "taluks": tm.table(out, works_taluk=self.st.cal.get("works"))}, self.key)
         return Result(assumptions=["A-PD-19", "A-PD-27"])
+
+    def _peg(self, world) -> float:
+        return float((_get(world, "~rbk_policy.policy", self.key) or {}).get("peg_rate", 1.0) or 1.0)
+
+    def _border(self, world, year: int):
+        """A-PD-41: world prices per good in the kingdom's rupees (sovereign) or India's (real), with Kerala's own weight on its markets."""
+        from kerala_sim.prod.prices import WM_GOOD, Border
+        wp = self.par.get("world_prices", {})
+        if getattr(self, "_bd", None) is None:
+            b = min(int(k) for k in self.price_hist)
+            self._bd = Border(self.cat, b, wp.get(f"passthrough_{self.mode}", 0.5))
+        wm = (_get(world, "worldmarkets.year", self.key) or {}) if self.mode == "sovereign" else {}
+        delta = {WM_GOOD[k]: float(v) for k, v in (wm.get("mean_price_delta") or {}).items() if k in WM_GOOD and int(wm.get("year", 0)) >= year - 1}   # this year's if published, else last year's
+        return self._bd.index(year, self.price_hist, delta)
 
     def save(self, folder: Path) -> None:
         if self.st is None:
             return
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "prod.json").write_text(json.dumps({"st": self.st.to_json(), "twin": self.twin.to_json(), "base": self.base,
-                                                      "real_index": self.real_index}), encoding="utf-8")
+                                                      "real_index": self.real_index,
+                                                      "price_hist": {str(k): v for k, v in self.price_hist.items()}}), encoding="utf-8")
         (folder / "years.json").write_text(json.dumps(self.years), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -144,6 +175,9 @@ class Prod(BaseEngine):
             d = json.loads(p.read_text(encoding="utf-8"))
             self.st, self.twin = ProdState.from_json(d["st"]), ProdState.from_json(d["twin"])
             self.base, self.real_index = d["base"], float(d["real_index"])
+            self.price_hist = {int(k): tuple(v) for k, v in (d.get("price_hist") or {}).items()}
+            if not self.price_hist and self.base:          # a state saved before A-PD-41: the base year at par
+                self.price_hist = {int(self.base["year"]): (float(self.base.get("cpi", 1.0)), 1.0)}
         y = folder / "years.json"
         self.years = json.loads(y.read_text(encoding="utf-8")) if y.is_file() else {}
 

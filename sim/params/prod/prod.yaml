@@ -118,6 +118,7 @@ adopt:
   g0: 0.10           # the cost gain at which half of s_max converts
   entrants_best: true          # new capacity takes the cheapest available technique
   world_lag_sovereign: 6       # sovereign Kerala gets a technique world_first + this lag, or India's year if earlier (switch A-PD-10)
+  asia_lag: 2                  # A-PD-10c (C): sovereign Kerala adopts a technique this many years after its first use in Asia outside India
   world_lag_real: 99           # real mode: India's year only
   union_weight: 0.6            # friction = 1 - union_weight x militancy (labour engine, 0..1) for labour-saving switches
 
@@ -296,3 +297,14 @@ labour_targets_1958: {aluminium: 850, paper: 1103, plywood: 1637, tyres: 72, gla
 # unchanged, so the other goods' level rises. Census of Manufactures 1958: textiles Rs 1,066 a worker, chemicals 2,349.
 min_base_margin: 0.05
 min_wage_factor: 0.4      # A-PD-40: goods whose wage level falls below this are flagged (cal wfac_flag) for data
+
+# A-PD-37 / A-PD-41 (C): how much of a world price move reaches Kerala's producers. Real mode 0.5: India's export duties,
+# quotas and import controls. Sovereign 0.8: the kingdom trades at the world price less its own export duties and the
+# exporters' margins; no Indian controls. The Border class (prod/prices.py) uses these.
+world_prices:
+  passthrough_real: 0.5
+  passthrough_sovereign: 0.8
+
+# A-PD-33b (C): a sector's own labour productivity factor (econ's value added share over its worker share) may drift at most
+# this much a year either way from the economy-wide drift. 2% a year is a generous band for 1950s-80s sector differentials.
+lab_prod_rel_cap: 0.02

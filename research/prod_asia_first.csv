@@ -1,0 +1,55 @@
+tech_id,asia_first,asia_country,origin,confidence,source,note
+shipping_ports.container,1968,Japan,world,medium,https://www.marinelink.com/news/history-japans-first-containership-489120,Hakone Maru (NYK/Showa) first Japanese container service 1968; first Tokyo/Kobe container cranes end-1967 (Ducruet&Itoh https://halshs.archives-ouvertes.fr/halshs-02995835v1/file/Ducruet_Itoh_GLNMP2020_CHP1.pdf). Sea-Land/Vietnam or Okinawa services may be 1967 - unchecked. Singapore opened 23 Jun 1972 (https://www.globalpsa.com/?p=1612); Hong Kong Kwai Chung 5 Sep 1972 (https://industrialhistoryhk.org/?p=6826)
+air.jet,1952,Ceylon (Colombo); Lebanon (Beirut stop) from May 1952,world,medium,https://www.indianairmails.com/boac-comet-1-jetliner-service-london-to-colombo-august-1952.html,"BOAC Comet 1 London-Colombo weekly: 11 Aug 1952 per Indian Airmails (another source says 13 Jun 1952; unresolved). Singapore 6 Sep 1952 (RAF Museum https://www.rafmuseum.org.uk/research/research-enquiries/history-of-aviation-timeline/british-civil-aviation/1952-2/). Tokyo April 1953 (https://www.indianairmails.com/boac-comet-1-jetliner-service-london-to-tokyo-april-1953.html). Comet 1 withdrawn Apr 1954; Comet 4 returned to Asia 1959 (Hong Kong 3 Apr 1959, Singapore Jun 1959). Catalogue world_first 1952 is consistent: Asia access ~same year"
+rail.diesel,1934,Ceylon,world,medium,https://www.sundaytimes.lk/170129/plus/rolling-back-the-years/rolling-back-the-years-on-the-rails-226098.html,"Ceylon Govt Railway first diesel (shunter + two diesel-electrics, 1934, Armstrong Whitworth); S1 DMUs Colombo-Matara Feb 1938 (https://en.wikipedia.org/wiki/Ceylon_Government_Railway_S1). Malaya first diesel loco 1957, railcars 1960 (https://en.wikipedia.org/wiki/Keretapi_Tanah_Melayu). Sunday Times URL as returned by search: https://www.sundaytimes.lk/170129/plus/rolling-back-the-years-on-the-rails-226098.html"
+cashew_kernel.drum_roast,,,world,low,,"No sourced Asia-outside-India year found. Mozambique 1960 first industrial plant is Africa, not Asia (https://www.technoserve.org/mozambique/the-mozambican-cashew-industry/). Vietnam mechanised in 1990s (econlife)"
+cashew_kernel.mech_shell,,,world,low,,No sourced year found; Vietnam mechanisation drive from 1995 (https://econlife.com/2017/12/cashew-globalization/)
+rubber_sheet.clonal,1918,"Indonesia (Sumatra east coast, Dutch East Indies)",world,medium,https://springerlink.bibliotecabuap.elogim.com/content/pdf/10.1007/978-0-387-71201-7_13,First commercial planting with bud-grafted Hevea 1918 Sumatra (secondary review). Budgrafting confirmed Ceylon 1920 (Peradeniya) per Rubber Research Inst Ceylon paper https://dl.nsf.gov.lk/bitstreams/91c09b34-92c0-4ad2-875c-7e2aeef9d016/download ; Malaya Prang Besar budding 1922-23 (https://www.arabis.org/index.php/articles/articles/plantation-history/a-review-of-prang-besar-s-quest-of-improved); large-scale Malaya c.1928
+tea_made.ctc,1983,Sri Lanka,world,low,https://teasrilanka.org/history,"Ceylon: CTC machine trialled early 1970s (not successful), CTC introduced 1983 per Tea Board history; one source says 1966 (outlier). Indonesia/Bangladesh/Pakistan CTC dates NOT checked, so true Asia-first outside India may be earlier. CTC originated NE India 1931 (so world_first 1930 in catalogue is India itself)"
+paddy.hyv,1956,Taiwan,world,medium,https://www.rockefellerfoundation.org/wp-content/uploads/Breeding-History.pdf,"Taichung Native 1 (Taiwan, announced 1956; semi-dwarf sd1 gene, same source as IR8) - 'probably first widely grown semidwarf in tropics'. If the catalogue means IR8 specifically: IR8 released 28 Nov 1966, introduced Philippines Nov 1966 (https://en.wikipedia.org/wiki/IR8; https://ricetoday.irri.org/in-retrospect-irri-annual-report-1966/). Tested 1965-66 in Pakistan, Thailand, Malaysia, Philippines. TN1 commercial adoption year not pinned"
+paddy.power_tiller,,,world,low,,Not sourced. Honda F150 tiller 1959 (https://global.honda/en/powerproducts/powerproducts-history/tiller-01); Sri Lanka spread late 1960s (CGIAR chapter https://cgspace.cgiar.org/server/api/core/bitstreams/9a520e04-b3bf-44f7-8b3b-d2f3c14dc382/content). Japan hand tractors almost certainly pre-1950 but no source fetched
+paddy.combine,,,world,low,,Not researched
+rice_milled.modern_mill,,,world,low,,Not researched
+coconut.hybrid,,,local,medium,,Origin local (CPCRI Kasaragod/Kayamkulam); year not verified - search returned no release year for Chandra Sankara; catalogue says 1985
+coconut_oil.expeller,,,world,low,,Not researched; catalogue world year 1900 predates 1947 so access presumably not binding
+copra.kiln,,,world,low,,Not researched
+coir_fibre.defibering,,,world,low,,No sourced year. Sri Lanka has mechanical decorticators/defibering machines but history undated in sources found (https://www.industry.gov.lk/web/wp-content/uploads/2023/03/Sector-overview-coir-and-coir-based-products-sector.pdf)
+coir_yarn.motor_ratt,,,world,low,,Not found
+coir_yarn.auto_spin,,,world,low,,Not researched
+coir_mats.powerloom,,,world,low,,Not researched
+fish_marine.outboard,,,world,low,,Not researched
+fish_marine.purse_seine,,Japan (candidates),world,low,https://kindai.repo.nii.ac.jp/record/5234/files/AN00064044-19710315-0179.pdf,"Conflicting: Japan cotton-twine seine off Aomori 1903 / Chiba late 1800s (Iitaka 1971, not clearly purse seine); ICSF says purse-seining introduced Japan 1949 (https://demo2.icsf.net/?p=46898). Left blank"
+prawns.trawl,1961,Thailand,world,low,https://www.fao.org/4/i0300e/i0300e01a.pdf,"Thai Dept of Fisheries introduced bottom (otter-board) trawling 1961 with West German aid; not prawn-specific, and Japan/HK trawling likely earlier but unsourced. Treat 1961 as upper bound. FAO shrimp overview https://www.fao.org/docrep/pdf/field/006/X1352E/x1352e09.pdf"
+fish_frozen.freeze_plant,,,world,low,,Not researched
+rubber_sheet.rrii105,,,local,medium,,Origin local (RRII Kottayam); release year not verified in this pass (catalogue 1980)
+pepper.panniyur,1967,,local,high,https://www.aicrps.res.in/resources/Varieties/Improved Black Peper Varieties.pdf,"Origin local: Pepper Research Station Panniyur (KAU). Released 1967 per AICRPS; Wikipedia (P. K. Venugopalan Nambiar) says 1971. Catalogue says 1966 - CONFLICT. asia_first column holds the local release year here, not an Asia date"
+mill_cloth.shuttleless,,,world,low,,Air/water-jet looms Czechoslovak (water-jet shown Brussels 1955; 150 installed Semily 1959) (https://en.wikipedia.org/wiki/Water-jet_loom). No Asian install year found; Tsudakoma first water-jet 1976
+cotton_yarn.openend,1968,Japan,world,low,https://newswitch.jp/image/46974,Toyoda built BD-200 rotor machines from 1968; first Japanese commercial yarn year unclear (UNIDO doc garbled). BD-200 debut 1966/67 ITMA. Treat as approximate
+garments.industrial,,,world,low,,Not researched
+fertiliser.naphtha_ammonia,,,world,low,,Technology imported; Kerala FACT is itself the Kerala first. No Asia year researched
+cement.dry_preheater,1964,South Korea,world,low,https://koreascience.or.kr/article/JAKO201031559294286.pdf,"SP process first run in Korea 1964 at Ssangyong; Japan introduced SP from Germany 'in the 1960s' (Shimoda, https://sts.kahaku.go.jp/diversity/document/system/pdf/093.pdf). Humboldt first kiln Beckum 1953. Japan may be earlier than Korea"
+glass_ceramics.float,1965,Japan,world,medium,https://www.pilkington.com/en/nsgcom/about-nsg/nsg-group-history,"NSG Maizuru float line, Pilkington licence signed Mar 1964; molten glass into bath 15 Nov 1965 (https://the-shashi.com/en/tse/5202/). Conflicting sources (Chiba float 1971)"
+tyres.radial,1967,Japan,world,low,https://the-shashi.com/en/tse/5108/,"Bridgestone first radial (RD10) sale 1967; Yokohama Rubber developed Japan's first steel radial 1967, sold 1971 (https://the-shashi.com/en/tse/5101/). Catalogue world_first 1946 is Michelin textile radial"
+electricity.coal,,,world,low,,Not researched; catalogue 1882 predates 1947
+electricity.diesel,,,world,low,,Not researched; pre-1947 presumably
+electricity.naphtha_cc,,,world,low,,Not researched
+electricity.nuclear,1966,Japan,world,high,https://en.wikipedia.org/wiki/Tokai_Nuclear_Power_Plant,"Tokai-1 commercial operation 25 Jul 1966 (grid connection 10 Nov 1965; criticality 4 May 1965), 137 MWe UK Magnox. World Nuclear Association page https://world-nuclear.org/nuclear-reactor-database/details/TOKAI-1. Pakistan KANUPP (Canadian CANDU, c.1972) not verified. Needs licence/supplier access in alt-history"
+electricity.wind,,,world,low,,Not researched
+electricity.solar,,,world,low,,Not researched
+communications.std,,,world,low,https://eresources.nlb.gov.sg/infopedia/articles/SIP_1610_2011-03-21.html,Only found Singapore STD 1962 (later than India 1960 in catalogue). Japan/Hong Kong/Ceylon STD dates not found. Japan IDD 1973 (KDDI). Left blank
+communications.digital,,,world,low,,Not researched
+communications.cellular,1979,Japan,world,high,https://en.wikipedia.org/wiki/1G,NTT Tokyo launch 1 Dec 1979 (first commercial cellular network). Saudi Arabia 1981. Wikipedia used as pointer only - confirm with NTT primary if cited
+electronics.transistor,,,world,low,,Not researched (Sony 1950s Japan likely)
+electronics.ic,,,world,low,,Not researched
+banking.mechanised,,,world,low,,Not researched
+banking.atm,1966,Japan,world,low,https://www.atmia.com/news/50-little-known-facts-about-atms/11216/,"1966 Japanese 'Computer Loan Machine' cash dispenser tied to credit account, not a true ATM; Barclays Enfield 27 Jun 1967 is the usual world first. True bank-account ATM in Asia not found"
+banking.cbs,,,world,low,,Not researched
+construction_residential.rcc,,,world,low,,Not researched; pre-1947
+milk_dairy.cooperative,,,india,medium,,"Anand/Amul (Gujarat) model, Operation Flood - India-specific; no Asia-outside-India date needed"
+poultry_eggs.broiler,1970,Thailand,world,low,https://www.slideshare.net/slideshow/broiler-industry-development-in-thailand/85668017,"Modern broiler methods spread late 1960s; CP-Arbor Acres 1970. Japan/Philippines/Malaysia earlier dates not found, so 1970 is an upper bound"
+food_processed.modern,,,world,low,,Not researched
+printing.offset,,,world,low,,Not researched
+furniture.machine,,,world,low,,Not researched
+boats_wooden.gfrp,,,world,low,,Not researched
+matches.mech,,,world,low,,Not researched
+beedi.machine,,,world,low,,Not researched
