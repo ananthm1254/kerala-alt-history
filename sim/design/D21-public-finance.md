@@ -19,6 +19,13 @@ maintain roads (new miles from the Plan's schemes), which ends the 1959-66 road 
 `capital.ratio_of_gdp` is retired in practice: the Annual Plan replaces its line every year from 1959 (A-PF-P1). The general administration
 and police head is **not** changed: it is canon's own size (Rs 1,279 lakh of Rs 2,133 lakh in the approved 1948 budget, Rs 1,871 lakh in 1957),
 so its pay is a small share; whether to split it (palace, missions, police, secretariat) is a decision for the user.
+Non-canon 1956-66 with F2 and F4 live (`nc_f4`, against `nc_pay2`): DA rounds in 1961-01 (4.6%), 1963-01 (2.7%), 1964-07 (8.8%) and
+1965-10 (7.4%) bring DA to 25.6% of basic by 1966 against a CPI rise of 34% since 1958 (about three quarters neutralised); the DA pressure
+appoints a pay commission in October 1965 (real Kerala: the Unnithan Pay Commission, February 1965), reporting in 1967. Wage bill Rs 12.6 crore
+(1958) → Rs 19.0 crore (1966), against Rs 14.4 crore with no DA. Road stock 8,880 → 9,029 miles (the Plan's schemes only), against 19,721;
+employees 206,000 (engineering no longer doubles). Capacity teachers follow posts: 27,880 → 36,111. GDP and CPI are unchanged to the
+decimal shown. The 1956 wage bill is Rs 12.1 crore, not 10.8: the earlier runs lacked the flat DA of Rs 7 because a World loaded from 1955
+did not carry the new levers (fixed: a loaded World now gains params declared after it was saved).
 Non-canon 1956-66 with schemes (`nc_sch`), built 1960-66: 11,080 classrooms, 3,385 beds (stock 7,157 → 11,065), 212 dispensaries
 (246 → 463), 84,000 irrigated acres, 153 road miles. Found on the way: the road stock doubles 1959-66 (9,659 → 19,721) without the
 Plan, from the public works head (A-FC-*, pre-existing): to review in F4.
