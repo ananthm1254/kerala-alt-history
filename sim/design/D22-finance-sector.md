@@ -19,14 +19,20 @@ layer, D21 public finance) is done. Nothing here is canon or built.
   (part-ownership, joint ventures), group control, consolidated group accounts (assets, debt, profits, dividends, new shares), and
   how groups enter, grow, merge, are nationalised or fail. Link the register to the production layer's establishments and the 469
   groups. Set out when the engine may create a new named company itself, for example when a bin grows past a size threshold.
-- **Fictional companies for a sovereign Kerala.** Replace the real company names in the production layer, the firms engine and
-  any other register (FACT, Travancore-Cochin Chemicals, Travancore Rayons, the Alupuram smelter, Indian Rare Earths, Punalur Paper,
-  ALIND, Travancore Titanium, Sitaram Mills, J.P. Coates, Tata Oil Mills, Harrison & Crosfield and others) with fictional
-  companies and owners that fit an independent Kerala. Keep the same goods, places, founding years and sizes unless there is a
-  reason to change them. Foreign firms become plausible foreign investors in a sovereign Kerala. Names, founders and histories fit
-  their era. **This touches approved canon** (FACT is in 46 timeline and wiki files; ALIND, Indian Rare Earths and Sitaram Mills
-  in a few): propose the names, histories, the real-to-fictional mapping and the list of affected approved files; edit no approved
-  page until the user approves the mapping.
+- **Companies realistic for a sovereign Kerala** (user, revised 2026-11-16). Real companies may stay where they are plausible in a
+  sovereign Kerala; replace with fictional ones only those that are not. Test case by case, with the reason recorded:
+  - **Kerala-born companies stay** under their real names: founded in Travancore, Cochin or Malabar, by local or locally based
+    capital or the state (e.g. FACT, Travancore-Cochin Chemicals, Travancore Rayons, Punalur Paper, Travancore Titanium, Sitaram
+    Mills; ALIND to be checked). Their owners and histories may shift to fit sovereignty (for example who held FACT after 1947).
+  - **Companies of the Indian Union do not fit** as they are (e.g. Tata Oil Mills; Indian Rare Earths as a Government of India
+    concern; Indian Aluminium's Alupuram smelter to be checked). Either replace them with fictional Kerala companies, or recast
+    them as foreign investors in Kerala where that is plausible (an Indian house holding a foreign subsidiary, as in Ceylon).
+  - **Foreign firms that really operated there** (e.g. Harrison & Crosfield, J.P. Coates and the British agency houses) may stay
+    as foreign owners.
+  - New companies the engine or a proposal creates are fictional, with era-appropriate names, founders and histories.
+  Propose the list (each company: keep, recast or replace, with the reason), the fictional names and histories, and the approved
+  files each change touches (FACT alone is in 46 timeline and wiki files, so keeping it saves most edits). Edit no approved page
+  until the user approves the list.
 - **The stock market.** Canon already mentions a stock exchange (about 32 places); survey and build on it. Cover listing, share
   prices and indices, turnover, who owns shares, new issues (D16 phase 5), regulation, speculation and crashes, and the links to
   company accounts and household wealth.
@@ -47,8 +53,8 @@ layer, D21 public finance) is done. Nothing here is canon or built.
    RBK's policy rule and instruments; controls; reach and the informal sector; the stock market; commodity markets; links to
    fiscal, payroll, prod, firms and econ; backtests against real bands; build phases; a levers table (dated parameters in
    `sim/policy/params/`).
-4. Bring the user the design questions as decision points with options and a recommendation, the fictional companies and the
-   mapping among them. Build nothing until approved.
+4. Bring the user the design questions as decision points with options and a recommendation, the keep, recast or replace list
+   among them. Build nothing until approved.
 
 ## What exists to build on (to be surveyed in that session)
 - `money` engine (credit index, bank rate, lending rate, credit fill), RBK sheet (`rbk`, `rbk_policy`), deficit financing
