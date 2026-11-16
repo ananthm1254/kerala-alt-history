@@ -88,3 +88,5 @@ The user hits session limits on multi-agent runs, so spawns are capped and tiere
 - Event markers: (R) real · (◇) real but altered · (◆) alternate · (S) simulation output with run id.
 - Wikilinks: `[[Page Title]]`.
 - See `canon/style-guide.md` for page formats.
+- **Levers** (user, 2026-11-16): engines expose every number a session, proposal or event might want to move as a dated parameter in
+  `sim/policy/params/*.yaml`, steerable by a steering file's `set_param` directive, a catalogue instrument or an event. Example: D21 section 9.
