@@ -504,7 +504,12 @@ class Development(BaseEngine):
         if not hzc or self.state is None:
             return
         hz = self.state.setdefault("hz", {})
-        autonomous = bool(((getattr(world, "steer", None) or {}).get("autonomy") or {}).get("autonomous", False))
+        steer = getattr(world, "steer", None)
+        if steer is not None:
+            autonomous = bool((steer.get("autonomy") or {}).get("autonomous", False))
+        else:                                            # no steering object: the same switch politics reads (world_adapters politics.autonomous)
+            from .politics import _load_adapters
+            autonomous = bool(_load_adapters().get("politics", {}).get("autonomous", False))
         q = hzc.get("quota") or {}
         fl = out.get("flows") or {}
         west = float(((fl.get("uncapped") or {}).get("cloth") or {}).get("west", 0.0)) * 12.0
