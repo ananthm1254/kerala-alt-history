@@ -75,14 +75,31 @@ A **cadre table** replaces the lump sum for the wage part of each head.
 
 ## 6. Calibration (from the research)
 
-To fill from `research/real-budgets-1950-1966.md`:
-- wage bill share of revenue spending, Travancore-Cochin and Kerala 1950-66;
-- employees by cadre (teachers, police, others) and pay scales by grade;
-- pay revision and DA history (real Kerala);
-- Plan outlays and actuals by head (First to Third Plans);
-- capital to revenue spending, and Ceylon's ratios as the sovereign comparator.
+Source: `research/real-budgets-1950-1966.md` / `.csv` (Kerala budget speeches 1957-58 to 1969-70, grade A; Ceylon Central
+Bank reports FY1954/55-1964/65). Kerala NSDP at current prices from the econ digest (DES Kerala): Rs 432 crore 1960,
+Rs 711 crore 1965.
 
-Real mode backtest: Kerala 1957-66 budgets (totals, the capital share, the wage bill share, teachers) within stated bars.
+| measure (real Kerala) | value | share of NSDP | band for the kingdom |
+|---|---|---|---|
+| revenue expenditure 1960-61 (RE) | Rs 47.6 crore | 11.0% | 9-15% |
+| capital outlay 1960-61 / 1962-63 (RE) | Rs 8.7 / 13.9 crore | 2.0% / about 2.6% | 1.5-4% (non-Plan and Plan capital together) |
+| Plan outlay 1960-61 / 1963-64 / 1964-65 | Rs 22.1 / 36.8 / 44.4 crore | 5.1% / about 6.3% / about 6.5% | 4-8% |
+| Second Plan 1956-61: target / spent | Rs 87 / 80.2 crore | 92% fulfilled | fulfilment 75-100% |
+| Third Plan 1961-66 target by head | agriculture 43.0, irrigation and power 59.2, industries 17.2, transport 10.9, social services 37.9, other 1.8 (Rs crore of 170) | — | Plan head split starts near this unless the kingdom's own Plan says otherwise |
+| revenue balance | small deficits to 1962-63 (Rs 0.3-6.4 crore), small surpluses 1965-68 | under 1% | — |
+| DA | increases 1958, 1962, 1964, 1967-68 (central rates 1967-68: Rs 6 crore a year extra); cumulative DA by 1968-69 about Rs 10 crore on Rs 137 crore revenue spending | — | DA rises in steps under pressure, about 7% of revenue spending by the late 1960s |
+| pay of the low-paid, 1958-59 | Rs 2.25 crore a year (village officers, primary teachers, nurses...) | — | a pay revision costs a few % of revenue spending |
+
+**The kingdom.** The canon Second Plan (Rs 19,200 lakh over 1958-63, about Rs 38 crore a year) is about 5% of the
+kingdom's GDP (Rs 738 crore, 1960, run nc_lp). That matches real Kerala's ratio, so the canon Plan is in proportion. The
+engine's public capital (about 0.3% of GDP) is the outlier. Real Kerala's receipts include central transfers, and the
+kingdom has none (`sovereign.central_transfers: false`), so the kingdom must raise the same share from its own taxes,
+customs and borrowing. Resources will bind the Plan harder, which is the right tension.
+
+**Not found (calibrated by judgement, grade C, within the user's creative licence):** the wage bill share of revenue
+spending, employees by cadre, teachers, and pay by grade. F1 sets them from the 1956 capacity stocks (teachers, beds) and
+stated ratios, logged as A-PF-* (C), and flags them for a later research pass (Kerala Statistical Abstract and the 1961
+Census on government employees).
 
 ## 7. Decisions for the user (canon)
 

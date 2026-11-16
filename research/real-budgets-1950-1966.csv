@@ -1,0 +1,227 @@
+entity,year,item,value,unit,source,grade
+Travancore-Cochin,"1956-57 (Apr-Oct 1956, 7 months)",revenue_receipts_actual,1095.1,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Travancore-Cochin,"1956-57 (Apr-Oct 1956, 7 months)",revenue_expenditure_actual,1063.26,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Travancore-Cochin,"1956-57 (Apr-Oct 1956, 7 months)",capital_expenditure_outside_revenue_actual,343.01,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,"1956-57 (Nov 1956-Mar 1957, 5 months)",revenue_receipts_estimate,1304.43,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,"1956-57 (Nov 1956-Mar 1957, 5 months)",revenue_expenditure_estimate,1374.36,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,"1956-57 (Nov 1956-Mar 1957, 5 months)",capital_programme_estimate,823.27,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,"1956-57 (Nov 1956-Mar 1957, 5 months)",revenue_receipts_actual,12.96,Rs crore,https://www.niyamasabha.org/Budget/budget-1958-59-E.pdf (Accounts for 1956-57),A
+Kerala,"1956-57 (Nov 1956-Mar 1957, 5 months)",revenue_expenditure_actual,11.29,Rs crore,https://www.niyamasabha.org/Budget/budget-1958-59-E.pdf (Accounts for 1956-57),A
+Kerala,"1956-57 (Nov 1956-Mar 1957, 5 months)",capital_expenditure_outside_revenue_actual,5.55,Rs crore,https://www.niyamasabha.org/Budget/budget-1958-59-E.pdf (Accounts for 1956-57),A
+Kerala,1957-58,revenue_receipts_BE_preliminary,2650.28,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,1957-58,revenue_receipts_BE_revised_budget_before_new_taxes,2790.32,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,1957-58,revenue_receipts_BE_with_new_taxes,3022.89,Rs lakh,https://www.niyamasabha.org/Budget/budget-1959-60-E.pdf (Accounts for 1957-58),A
+Kerala,1957-58,revenue_expenditure_BE,3015.56,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,1957-58,capital_expenditure_BE,852.41,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,1957-58,loans_and_advances_by_state_BE (inside capital; incl 335.00 loan to KSEB),463.34,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,1957-58,plan_outlay_BE_gross_state_and_central,17.9,Rs crore,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,1957-58,revenue_receipts_actual,2824.63,Rs lakh,https://www.niyamasabha.org/Budget/budget-1959-60-E.pdf (Accounts for 1957-58),A
+Kerala,1957-58,revenue_expenditure_actual,2965.82,Rs lakh,https://www.niyamasabha.org/Budget/budget-1959-60-E.pdf (Accounts for 1957-58),A
+Kerala,1957-58,revenue_deficit_actual,141.19,Rs lakh,https://www.niyamasabha.org/Budget/budget-1959-60-E.pdf (Accounts for 1957-58),A
+Kerala,1957-58,revenue_expenditure_RE,29.88,Rs crore,https://www.niyamasabha.org/Budget/budget-1958-59-E.pdf (Accounts for 1956-57),A
+Kerala,1957-58,capital_expenditure_RE,748.17,Rs lakh,https://www.niyamasabha.org/Budget/budget-1958-59-E.pdf (Accounts for 1956-57),A
+Kerala,1957-58,share_of_central_excise_income_tax_estate_duty_BE,310.63,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,1957-58,grants_from_centre_BE,446.94,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,1957-58,sales_tax_BE,431.2,Rs lakh,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,1958-59,revenue_receipts_BE,33.62,Rs crore,https://www.niyamasabha.org/Budget/budget-1958-59-E.pdf (Accounts for 1956-57),A
+Kerala,1958-59,revenue_expenditure_BE,34.17,Rs crore,https://www.niyamasabha.org/Budget/budget-1958-59-E.pdf (Accounts for 1956-57),A
+Kerala,1958-59,revenue_deficit_BE_before_new_taxes,54.83,Rs lakh,https://www.niyamasabha.org/Budget/budget-1958-59-E.pdf (Accounts for 1956-57),A
+Kerala,1958-59,capital_expenditure_BE,788.73,Rs lakh,https://www.niyamasabha.org/Budget/budget-1958-59-E.pdf (Accounts for 1956-57),A
+Kerala,1958-59,revenue_receipts_actual,35.22,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1958-59,revenue_expenditure_actual,35.62,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1958-59,revenue_deficit_actual,0.4,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1958-59,revenue_receipts_RE,35.52,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1958-59,revenue_expenditure_RE,35.81,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1958-59,cost_of_pay_improvements_for_low_paid_(village_officers_State_transport_contingency_primary_teachers_panchayat_nurses)_annual_average,225,Rs lakh,https://www.niyamasabha.org/Budget/budget-1958-59-E.pdf (Accounts for 1956-57),A
+Kerala,1958-59,plan_expenditure_cumulative_to_end_1958-59 (Second Plan),45.51,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1959-60,revenue_receipts_BE,38.47,Rs crore,https://www.niyamasabha.org/Budget/budget-1959-60-E.pdf (Estimate for 1959-60),A
+Kerala,1959-60,revenue_expenditure_BE,39.25,Rs crore,https://www.niyamasabha.org/Budget/budget-1959-60-E.pdf (Estimate for 1959-60),A
+Kerala,1959-60,revenue_deficit_BE,77.77,Rs lakh,https://www.niyamasabha.org/Budget/budget-1959-60-E.pdf (Estimate for 1959-60),A
+Kerala,1959-60,capital_expenditure_BE,828.16,Rs lakh,https://www.niyamasabha.org/Budget/budget-1959-60-E.pdf (Estimate for 1959-60),A
+Kerala,1959-60,loans_and_advances_by_state_net_BE,439.49,Rs lakh,https://www.niyamasabha.org/Budget/budget-1959-60-E.pdf (Estimate for 1959-60),A
+Kerala,1959-60,revenue_receipts_RE,39.53,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1959-60,capital_expenditure_RE,877,Rs lakh,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1959-60,revenue_deficit_RE,103,Rs lakh,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1959-60,revenue_deficit_actual,2.74,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Accounts for 1959-60),A
+Kerala,1959-60,plan_BE_provision_for_plan_schemes,22.02,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1960-61,revenue_receipts_BE_March1960,42.95,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1960-61,revenue_expenditure_BE_March1960,44.94,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1960-61,revenue_deficit_BE_March1960,1.99,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1960-61,capital_expenditure_BE_March1960,9.06,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1960-61,loans_and_advances_net_BE_March1960,4.48,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1960-61,revenue_expenditure_final_budget,45.95,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1960-61,revenue_expenditure_RE,47.55,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1960-61,revenue_deficit_RE,1.34,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1960-61,capital_expenditure_final_budget,9.78,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1960-61,capital_expenditure_RE,8.65,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1960-61,revenue_deficit_actual,0.76,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Accounts 1960-61),A
+Kerala,1960-61,plan_expenditure_RE,22.05,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1956-61 (Second Plan),plan_expenditure_total_RE_to_end,80.02,Rs crore (state sector; target 87),https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1956-61 (Second Plan),plan_target_state_sector,87,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1956-61 (Second Plan),plan_ceiling_incl_centrally_sponsored,94,Rs crore,https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf (Accounts for 1958-59),A
+Kerala,1956-61 (Second Plan),plan_expenditure_to_end_1959-60,57.97,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1956-61 (Second Plan),plan_target_split_Travancore-Cochin,68,Rs crore,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,1956-61 (Second Plan),plan_target_split_Malabar_Kasargod,19,Rs crore,https://www.niyamasabha.org/Budget/budget-1957-58-E.pdf (Accounts for 1956-57; Budget Estimates 1957-58),A
+Kerala,1956-61 (Second Plan),plan_achievement_final,80.22,Rs crore (92.2% of target),1962-63 budget speech as quoted via search snippet; not verified in text,B
+Kerala,1961-62,revenue_receipts_BE_March1961,47.25,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1961-62,revenue_expenditure_BE_March1961,54.01,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1961-62,revenue_deficit_BE_March1961,6.76,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1961-62,capital_expenditure_BE_March1961,10.54,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1961-62,loans_and_advances_net_BE_March1961,6.13,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1961-62,revenue_receipts_final_budget_after_new_taxes,55.43,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Accounts 1960-61),A
+Kerala,1961-62,revenue_expenditure_final_budget,60.78,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Accounts 1960-61),A
+Kerala,1961-62,revenue_receipts_RE,54.72,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Accounts 1960-61),A
+Kerala,1961-62,revenue_expenditure_RE,60.8,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Accounts 1960-61),A
+Kerala,1961-62,capital_expenditure_RE,10.05,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Accounts 1960-61),A
+Kerala,1961-62,revenue_deficit_actual,6.41,Rs crore,https://www.niyamasabha.org/Budget/budget-1963-64-E.pdf (Accounts 1961-62),A
+Kerala,1961-62,plan_provision_gross_incl_centrally_sponsored,28.15,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1961-62,plan_RE,27.72,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Accounts 1960-61),A
+Kerala,1961-62,special_dearness_allowance_central_assistance_discontinued_approx,1.5,Rs crore p.a.,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1962-63,revenue_receipts_BE,67.66,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Budget Estimates 1962-63),A
+Kerala,1962-63,revenue_expenditure_BE,67.57,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Budget Estimates 1962-63),A
+Kerala,1962-63,capital_expenditure_BE,13.3,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Budget Estimates 1962-63),A
+Kerala,1962-63,loans_and_advances_net_BE,7.19,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Budget Estimates 1962-63),A
+Kerala,1962-63,central_taxes_share_plus_grant_in_aid_BE,15.11,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Budget Estimates 1962-63),A
+Kerala,1962-63,plan_gross_BE,34.01,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Budget Estimates 1962-63),A
+Kerala,1962-63,plan_state_sector_BE (ceiling 30.26),30.99,Rs crore,https://www.niyamasabha.org/Budget/budget-1962-63-E.pdf (Budget Estimates 1962-63),A
+Kerala,1962-63,revenue_receipts_RE,66.89,Rs crore,https://www.niyamasabha.org/Budget/budget-1963-64-E.pdf (Revised Estimates 1962-63),A
+Kerala,1962-63,revenue_expenditure_RE,65.57,Rs crore,https://www.niyamasabha.org/Budget/budget-1963-64-E.pdf (para 37),A
+Kerala,1962-63,capital_expenditure_RE,13.86,Rs crore,https://www.niyamasabha.org/Budget/budget-1963-64-E.pdf (Revised Estimates 1962-63),A
+Kerala,1962-63,revenue_deficit_actual,0.32,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Accounts 1962-63),A
+Kerala,1963-64,revenue_receipts_BE_before_new_taxes,71.67,Rs crore,https://www.niyamasabha.org/Budget/budget-1963-64-E.pdf (Revised Estimates 1962-63),A
+Kerala,1963-64,revenue_expenditure_BE,70.87,Rs crore,https://www.niyamasabha.org/Budget/budget-1963-64-E.pdf (Revised Estimates 1962-63),A
+Kerala,1963-64,capital_expenditure_BE,11.45,Rs crore,https://www.niyamasabha.org/Budget/budget-1963-64-E.pdf (Revised Estimates 1962-63),A
+Kerala,1963-64,loans_and_advances_net_BE,9.38,Rs crore,https://www.niyamasabha.org/Budget/budget-1963-64-E.pdf (Revised Estimates 1962-63),A
+Kerala,1963-64,plan_state_sector_BE (PC ceiling 32.8),32.88,Rs crore,https://www.niyamasabha.org/Budget/budget-1963-64-E.pdf (Revised Estimates 1962-63),A
+Kerala,1963-64,plan_gross_BE,36.8,Rs crore,https://www.niyamasabha.org/Budget/budget-1963-64-E.pdf (Revised Estimates 1962-63),A
+Kerala,1963-64,revenue_receipts_BE_with_new_taxes,75.22,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1963-64,revenue_receipts_RE,75.16,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1963-64,revenue_expenditure_BE_as_quoted_1964,70.93,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1963-64,revenue_expenditure_RE,70.04,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1963-64,capital_expenditure_RE,12.9,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1964-65,revenue_receipts_BE,79.58,Rs crore (OCR reads 7958 crores),https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1964-65,revenue_expenditure_BE,76,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1964-65,revenue_surplus_BE,3.58,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1964-65,capital_expenditure_BE,13.88,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1964-65,loans_and_advances_net_BE (incl 15.7 to KSEB),18.13,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1964-65,plan_outlay_agreed_with_PC,44.17,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1964-65,plan_outlay_budgeted_state_sector,44.37,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1964-65,plan_gross_incl_centrally_sponsored,50.14,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1964-65,dearness_allowance_rise_cost (Rs3 for basic<100; Rs5 for 100-200 from 1-4-1964; 2.35 lakh employees incl private teachers),1,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1961-66 (Third Plan),plan_target_state_sector,170,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1961-66 (Third Plan),plan_expenditure_by_end_1963-64_about,90,Rs crore,https://www.niyamasabha.org/Budget/budget-1964-65-E.pdf (Revised Estimates 1963-64),A
+Kerala,1961-66 (Third Plan),plan_actual_expenditure_total,18231.01,Rs lakh,NITI Aayog digital library abstract (via search snippet; underlying statement not opened) https://digitallibrary.niti.gov.in/,W
+Kerala,1961-66 (Third Plan),plan_target_by_head_agriculture_and_allied,42.97,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1961-66 (Third Plan),plan_target_by_head_irrigation_and_power,59.19,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1961-66 (Third Plan),plan_target_by_head_industries,17.2,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1961-66 (Third Plan),plan_target_by_head_transport_and_communications,10.88,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1961-66 (Third Plan),plan_target_by_head_social_services,37.93,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1961-66 (Third Plan),plan_target_by_head_miscellaneous,1.83,Rs crore,https://www.niyamasabha.org/Budget/budget-1961-62-E.pdf (Revised Estimates for 1960-61),A
+Kerala,1961-62,plan_power_outlay_provision,6.25,Rs crore,1961-62 speech para on power ('Rs.625 lakh'),B
+Kerala,1961-62,plan_expenditure_power_first_year_actual,6.36,Rs crore,https://www.niyamasabha.org/Budget/budget-1963-64-E.pdf (Revised Estimates 1962-63),A
+Kerala,1962-63,plan_expenditure_power_RE,7.73,Rs crore,https://www.niyamasabha.org/Budget/budget-1963-64-E.pdf (Revised Estimates 1962-63),A
+Kerala,1963-64,plan_outlay_power_BE,11.4,Rs crore,https://www.niyamasabha.org/Budget/budget-1963-64-E.pdf (Revised Estimates 1962-63),A
+Kerala,1965-66,revenue_deficit_BE,2.19,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1965-66,revenue_surplus_actual,0.27,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1965-66,capital_and_loans_overshoot_vs_budget,5.57,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1965-66,closing_cash_balance_incl_9.30_RBI_WMA,10.11,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1966-67,revenue_receipts_BE,103.12,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1966-67,revenue_expenditure_BE,99.31,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1966-67,capital_expenditure_BE,10.96,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1966-67,revenue_receipts_RE,105.38,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1966-67,revenue_expenditure_RE,101.19,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1966-67,capital_expenditure_RE,12.56,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1967-68,revenue_receipts_BE_interim,116.83,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1967-68,revenue_expenditure_BE_interim,110.52,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1967-68,capital_expenditure_BE_interim,23.49,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1967-68,loans_and_advances_net_BE_interim,15.78,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1967-68,plan_state_sector_provisional,50.56,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1967-68,plan_gross_BE_incl_centrally_sponsored,58.1,Rs crore,https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1967-68,extra_cost_of_central_rates_of_DA_for_state_staff_and_aided_teachers,6,Rs crore p.a. (7+ in 1967-68 with arrears),https://www.niyamasabha.org/Budget/budget-1967-68-E.pdf (interim budget March 1967),A
+Kerala,1967-68,revenue_receipts_final_budget_June1967,123.49,Rs crore,https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1967-68,revenue_surplus_final_budget,1.35,Rs crore,https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1967-68,revenue_receipts_RE,126.14,Rs crore,https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1967-68,revenue_surplus_RE,3.34,Rs crore,https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1967-68,revenue_surplus_actual,1.54,Rs crore,https://www.niyamasabha.org/Budget/budget-1969-70-E.pdf (Accounts 1967-68),A
+Kerala,1967-68,DA_increase_cost_in_year_from_1-12-1967,1,Rs crore,https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1967-68,food_subsidy_net_additional,4.64,Rs crore,https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1968-69,revenue_receipts_BE (derived: RE 132.02 less 1.02 improvement),131.0,Rs crore,https://www.niyamasabha.org/Budget/budget-1969-70-E.pdf (RE 1968-69),B
+Kerala,1968-69,revenue_expenditure_BE,144.69,Rs crore,https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1968-69,revenue_deficit_BE,13.68,Rs crore,https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1968-69,capital_expenditure_BE,18.79,Rs crore,https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1968-69,loans_and_advances_net_BE,14.42,Rs crore,https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1968-69,plan_state_sector_BE (PC suggested 44.27),50.17,Rs crore,https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1968-69,plan_power_BE (Idukki 8.00; rural electrification 1.50),15.5,Rs crore,https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1968-69,DA_cost_provided_for_enhanced_rates_govt_and_aided_school_employees,4.36,Rs crore,https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1968-69,DA_cumulative_cost_of_increases_already_allowed_per_year,8.0,Rs crore (Rs10.36 provided in 1968-69),https://www.niyamasabha.org/Budget/budget-1968-69-E.pdf (Revised Estimates 1967-68),A
+Kerala,1968-69,revenue_receipts_RE,132.02,Rs crore,"https://www.niyamasabha.org/Budget/budget-1969-70-E.pdf (RE 1968-69, BE 1969-70)",A
+Kerala,1968-69,revenue_expenditure_RE,136.56,Rs crore,"https://www.niyamasabha.org/Budget/budget-1969-70-E.pdf (RE 1968-69, BE 1969-70)",A
+Kerala,1969-70,revenue_receipts_BE,135.27,Rs crore,"https://www.niyamasabha.org/Budget/budget-1969-70-E.pdf (RE 1968-69, BE 1969-70)",A
+Kerala,1969-70,revenue_expenditure_BE,146.7,Rs crore,"https://www.niyamasabha.org/Budget/budget-1969-70-E.pdf (RE 1968-69, BE 1969-70)",A
+Kerala,1969-70,revenue_deficit_BE,11.43,Rs crore,"https://www.niyamasabha.org/Budget/budget-1969-70-E.pdf (RE 1968-69, BE 1969-70)",A
+Kerala,1969-70,capital_deficit_BE,8.63,Rs crore,"https://www.niyamasabha.org/Budget/budget-1969-70-E.pdf (RE 1968-69, BE 1969-70)",A
+Kerala,1966-71,Fourth_Finance_Commission_art_275_grant_per_year,20.82,Rs crore p.a. (OCR 20-82; 5-yr total 104.10),https://archive.org/download/dli.csl.532/532_djvu.txt,B
+Ceylon,1954/55,govt_revenue,1158.6,Rs million (Ceylon rupees; FY Oct-Sep),"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",B
+Ceylon,1954/55,recurrent_expenditure,864.9,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",W
+Ceylon,1954/55,capital_expenditure,215.5,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",W
+Ceylon,1955/56,govt_revenue,1257.2,Rs million (Ceylon rupees; FY Oct-Sep),"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",B
+Ceylon,1955/56,recurrent_expenditure,1014.4,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",W
+Ceylon,1955/56,capital_expenditure,211.0,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",W
+Ceylon,1956/57,govt_revenue,1260.5,Rs million (Ceylon rupees; FY Oct-Sep),"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",B
+Ceylon,1956/57,recurrent_expenditure,1105.2,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",W
+Ceylon,1956/57,capital_expenditure,213.3,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",W
+Ceylon,1957/58,govt_revenue,1280.0,Rs million (Ceylon rupees; FY Oct-Sep),"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",B
+Ceylon,1957/58,recurrent_expenditure_OCR_DOUBTFUL_does_not_reconcile_to_total,1280.1,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",W
+Ceylon,1957/58,capital_expenditure,282.6,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",W
+Ceylon,1958/59,govt_revenue,1330.4,Rs million (Ceylon rupees; FY Oct-Sep),"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1958/59,recurrent_expenditure,1432.2,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1958/59,capital_expenditure,303.4,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1959/60,govt_revenue,1403.8,Rs million (Ceylon rupees; FY Oct-Sep),"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1959/60,recurrent_expenditure,1511.9,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1959/60,capital_expenditure,306.6,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1960/61,govt_revenue,1513.9,Rs million (Ceylon rupees; FY Oct-Sep),"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1960/61,recurrent_expenditure,1540.8,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1960/61,capital_expenditure,419.9,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1961/62,govt_revenue,1620.6,Rs million (Ceylon rupees; FY Oct-Sep),"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1961/62,recurrent_expenditure,1580.7,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1961/62,capital_expenditure,480.6,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1962/63,govt_revenue,1593.4,Rs million (Ceylon rupees; FY Oct-Sep),"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1962/63,recurrent_expenditure,1596.4,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1962/63,capital_expenditure,402.3,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1963/64,govt_revenue,1759.0,Rs million (Ceylon rupees; FY Oct-Sep),"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1963/64,recurrent_expenditure,1834.1,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1963/64,capital_expenditure,402.5,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1964/65,govt_revenue,1816.4,Rs million (Ceylon rupees; FY Oct-Sep),"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1964/65,recurrent_expenditure,1803.6,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1964/65,capital_expenditure,467.7,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1958/59,net_cash_deficit,413.4,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1959/60,net_cash_deficit,417.5,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1960/61,net_cash_deficit,462.5,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1961/62,net_cash_deficit,456.1,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1962/63,net_cash_deficit,391.7,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1963/64,net_cash_deficit,461.7,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1964/65,net_cash_deficit,442.5,Rs million,"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)1, pp.84-85)",A
+Ceylon,1962/63,total_voted_expenditure,1998.7,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf,A
+Ceylon,1963/64,total_voted_expenditure,2236.6,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf,A
+Ceylon,1964/65,total_voted_expenditure,2271.3,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf,A
+Ceylon,1963/64,food_subsidies,375.4,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1963/64,education_current,309.3,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1963/64,health_current,147.8,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1963/64,interest_public_debt,113.7,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1963/64,pensions,130.2,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1963/64,govt_enterprises_current,234.1,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1963/64,total_current_expenditure,1753.6,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1964/65,food_subsidies,290.0,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1964/65,education_current,329.0,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1964/65,health_current,153.5,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1964/65,interest_public_debt,105.9,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1964/65,pensions,143.3,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1964/65,govt_enterprises_current,246.9,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1964/65,total_current_expenditure,1731.9,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1965/66,education_current_original_estimate,334.5,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1965/66,total_current_original_estimate,1762.8,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)4),A
+Ceylon,1965/66,total_expenditure_original_estimate,2430.8,Rs million,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/archives/en/1965_07_Part_02_e_en.pdf (Table II(E)3),A
+Ceylon,1950,ordinary_budget_surplus,160,Rs million,World Bank report quoted in search result https://documents1.worldbank.org/curated/en/180321467996662369/pdf/multi0page.pdf (not opened),W
+Ceylon,1952/53,total_expenditure,1184,Rs million,World Bank report quoted in search result (not opened),W
+Ceylon,1953/54,total_expenditure,992,Rs million,World Bank report quoted in search result (not opened),W
+Ceylon,1947/48-1952/53,development_and_social_investment_cumulative,1240,Rs million,World Bank report quoted in search result (not opened),W
