@@ -31,7 +31,8 @@ def holders(reg, eid: str, label: str) -> dict:
 
 
 def is_dispersed(reg, oid: str) -> bool:
-    return oid in reg.owners and reg.owners[oid].get("class") in DISPERSED
+    """The dispersed public (`public:*`: the Kerala public, the London float) never sells control as a block."""
+    return oid.startswith("public:") or (oid in reg.owners and reg.owners[oid].get("class") in DISPERSED)
 
 
 def transfer_control(reg, eid: str, to: str, label: str, why: dict) -> float:
@@ -80,7 +81,10 @@ def mergers(reg, an: dict, accounts: dict, hist: dict, mv: dict, groups_cash: di
         if distress == 0.0 or not acquirers:
             continue
         ctrl = (an.get("controller", {}).get(e) or {}).get("by")
-        price = (mv.get(e, book) if e in mv else book) * lev["premium"]
+        block = sum(v for o_, v in holders(reg, e, label).items() if not is_dispersed(reg, o_))
+        price = (mv.get(e, book) if e in mv else book) * lev["premium"] * block
+        if reg.owners.get(ctrl or "", {}).get("class", "").startswith("foreign"):
+            distress *= float(m["foreign_seller"])           # a foreign parent sells less readily (Indianisation was slow)
         sec = reg.entities[e].get("sector")
         best = None
         for o in acquirers:

@@ -168,3 +168,15 @@ finance.cmd.coconut_oil.floor: {unit: relative to the 36-month base, default: 0.
 finance.cmd.coconut_oil.ceiling: {unit: relative to the 36-month base, default: 1.20, by: "claude:D22", changes: [], note: "A-FS-K4: the coconut_oil scheme's ceiling"}
 finance.cmd.coconut_oil.stock_months: {unit: months of crop, default: 1.0, by: "claude:D22", changes: [], note: "A-FS-K4: the coconut_oil scheme's opening stock"}
 finance.cmd.coconut_oil.fund: {unit: Rs lakh, default: 50.0, by: "claude:D22", changes: [], note: "A-FS-K4: the coconut_oil scheme's opening fund (the Stabilisation Fund's share or bank credit)"}
+
+# ---- G8 (T-0141): lifecycles (D22 5.6)
+finance.life.merger_base: {unit: per year, default: 0.15, by: "claude:D22", changes: [], note: "A-FS-L1: yearly chance a fitting acquirer buys a distressed company (full distress, same sector)"}
+finance.life.premium: {unit: multiplier, default: 1.2, by: "claude:D22", changes: [], note: "A-FS-L1: the price over book (or market value if listed)"}
+finance.life.cash_years: {unit: years, default: 3.0, by: "claude:D22", changes: [], note: "A-FS-L1: a group's free cash for acquisitions = this many years of its members' retained profit"}
+finance.life.rescue: {unit: switch, default: 1, by: "claude:D22", changes: [], note: "A-FS-L3: the government's rescue stance (the real pattern of Sitaram Mills and Cochin Mahalakshmi)"}
+finance.life.rescue_workers: {unit: workers, default: 500, by: "claude:D22", changes: [], note: "A-FS-L3: the smallest failing works the state takes over"}
+finance.life.wage_per_worker: {unit: Rs a year, default: 1000, by: "claude:D22", changes: [], note: "A-FS-L3: workers = the accounts' wage bill / this (organised-sector wage about Rs 80-90 a month in 1959)"}
+finance.life.recovery: {unit: share, default: 0.5, by: "claude:D22", changes: [], note: "A-FS-L2: what a wound-up company's assets fetch, as a share of book"}
+finance.life.split_base: {unit: probability, default: 0.15, by: "claude:D22", changes: [], note: "A-FS-L4: p(split | head's death) per extra heir, before the community factor"}
+finance.life.foreign_cap: {unit: share, default: 0.4, by: "claude:D22", changes: [], note: "A-FS-L6: the foreign stake allowed once the dilution law is in force (FERA's 40%)"}
+finance.life.compensation: {unit: multiplier, default: 1.0, by: "claude:D22", changes: [], note: "A-FS-L5: nationalisation compensation as a multiple of the decision's basis (book or market)"}

@@ -4,10 +4,12 @@
 version: 1
 
 # A-FS-L1: merger and acquisition. Targets: named companies with two loss years running, or listed ones whose market value is under 0.7 of
-# book. Acquirers: Kerala private groups (ultimate controllers of class kerala_private) with free cash (last year's retained profit) at least
+# book. Acquirers: Kerala private groups (ultimate controllers of class kerala_private) with free cash (cash_years x retained profit) at least
 # the price. p a year = base x distress x fit (1 same sector, 0.3 otherwise). Price = book (or market if listed) x premium. The acquirer
-# takes the stakes of every non-public holder; the dispersed public keeps its shares. Hostile bids: not before an era gate (none yet).
-merger: {fit_other: 0.3, mv_line: 0.7, loss_years: 2}
+# takes the stakes of every non-public holder; the dispersed public (the Kerala public, the London float) keeps its shares; the price is
+# for the block bought. A foreign-controlled target's chance x foreign_seller (sterling companies passed to Indian owners slowly; assumption).
+# Hostile bids: not before an era gate (none yet).
+merger: {fit_other: 0.3, mv_line: 0.7, loss_years: 2, foreign_seller: 0.3}
 
 # A-FS-L2: failure: own equity below zero two years running. The entity ends; its holds links close; creditors' losses in order (secured
 # bank loans first recovered at the recovery rate, then debentures, then shareholders lose all). State rescue (L3) is tried first.

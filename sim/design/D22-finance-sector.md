@@ -1023,6 +1023,14 @@ futures positions of hedgers and speculators, the basis and corners (K3); buffer
 turns one on). Pepper, rubber and coconut oil (K1). Not built: tea auctions, cashew and rice markets (no live price series or no market in
 the band), the Coir Export Board's trading account, the speculation index's read by the RBK. Report `collab/reports/T-0140.md`.
 
+### G8 as built (T-0141, 2026-11-16)
+
+Shadow: `finance.lifecycle` each December after the accounts. `world/lifecycle.py` applies dated nationalisation decisions (A-FS-L5),
+failures and state rescues (L2, L3), acquisitions (L1), successions with splits into elder and younger branches (L4) and foreign dilution
+(L6) to the register through `change_holding` and `close_link` only, so every link ever written stays, with at most its `to` set once
+(tested). Diversification and entry by returning capital (5.6) are not built: diversification needs the sector returns over hurdle per
+group; returning capital belongs to the 1970s. Report `collab/reports/T-0141.md`.
+
 Order: G0 → G1 → G2 → G3 → G5 → G4 → G6 → G7 → G8 → G9. G3 and G5 come before households because the banks and the RBK fix the rates the
 households face. G4 can run beside G6 and G7. Suggested first live date: 1960-01 for G0-G3 (shadow in 1959), later phases as built.
 

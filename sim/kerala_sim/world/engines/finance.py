@@ -66,7 +66,7 @@ class Finance(BaseEngine):
     after = ("ledger", "accounts")
     reads = ("ledger.balances", "~money.credit")
     writes = ("finance.month", "finance.year", "finance.register", "finance.companies", "finance.banks", "finance.rbk", "finance.households",
-              "finance.market", "finance.commodities")
+              "finance.market", "finance.commodities", "finance.lifecycle")
     posts = ()
 
     def __init__(self) -> None:
@@ -81,6 +81,7 @@ class Finance(BaseEngine):
         self.bank_book: dict | None = None     # G3: world/banks.py book, opened at the first native month
         self.cdfi: dict = {}                   # G3: co-operative aggregate and DFI books
         self.rbk: dict = {}                    # G5: the domestic block's instruments, history, tranches and year-ago figures
+        self.life: dict = {}                   # G8: loss and negative-equity streaks, decisions applied, the event log
         self.cmd: dict = {}                    # G7: per commodity: price history, traders' stock, top trader share, scheme
         self.market: dict = {}                 # G6: the stock market book (world/stock_market.py)
         self.hh: dict = {}                     # G4: household balance sheets by cell (arrays as lists when saved) and the year's sums
@@ -211,7 +212,60 @@ class Finance(BaseEngine):
         self.step_households(world, tick)
         self.step_market(world, tick)
         self.step_commodities(world, tick)
+        if tick.month == 12:
+            self.step_lifecycle(world, tick)
         return Result()
+
+    # ---------------------------------------------------------------------------------------------------- G8: lifecycles
+    def life_levers(self, world, label: str) -> dict:
+        L = lambda p: float(lever(world, p, label))       # noqa: E731
+        return {"base": L("finance.life.merger_base"), "premium": L("finance.life.premium"), "cash_years": L("finance.life.cash_years"),
+                "rescue": L("finance.life.rescue") > 0.5, "rescue_workers": L("finance.life.rescue_workers"),
+                "wage": L("finance.life.wage_per_worker"), "recovery": L("finance.life.recovery"),
+                "split_base": L("finance.life.split_base"), "foreign_cap": L("finance.life.foreign_cap"),
+                "compensation": L("finance.life.compensation")}
+
+    def step_lifecycle(self, world, tick: Tick) -> None:
+        """D22 G8, each December after the year's accounts: nationalisation decisions, failures and rescues, acquisitions, successions and
+        foreign dilution, on the register (append-only). Shadow: publishes `finance.lifecycle`; the register's changes reach only the
+        other shadow phases."""
+        import numpy as np
+        from .. import finance_era
+        from .. import lifecycle as lc
+        from .. import register as rg
+        from .. import stock_market as sm
+        label = tick.label
+        if self.register is None or not self.accounts:
+            return
+        par, lev = lc.load_params(), self.life_levers(world, label)
+        rng = np.random.default_rng([int(getattr(world, "seed", 0) or 0), tick.year, 228])
+        reg = self.register
+        thr = (float(lever(world, "finance.control.threshold_listed", label)), float(lever(world, "finance.control.threshold_unlisted", label)))
+        an = rg.analyse(reg, label, *thr)
+        hist = lc.streaks(self.life.setdefault("streaks", {}), self.accounts)
+        mv = {e: s["units"] * s["price"] for e, s in (self.market.get("shares") or {}).items() if e != sm.BASKET}
+        events = []
+        done = set(self.life.setdefault("decisions_done", []))
+        for i, d in enumerate(par.get("decisions") or []):
+            key = f"{i}:{d.get('from')}:{d.get('target')}"
+            if key not in done and str(d.get("from")) <= label:
+                events += lc.nationalise(reg, d, label, self.accounts, mv, lev["compensation"])
+                done.add(key)
+        self.life["decisions_done"] = sorted(done)
+        workers = {e: float(a.get("wages", 0.0)) * 1e5 / max(lev["wage"], 1.0) for e, a in self.accounts.items()}
+        events += lc.failures(reg, self.accounts, hist, workers, par, lev, label)
+        an = rg.analyse(reg, label, *thr)
+        cash = {o: lev["cash_years"] * sum(float((self.accounts.get(m) or {}).get("retained", 0.0)) for m in g.get("members", []))
+                for o, g in self.groups.items()}
+        events += lc.mergers(reg, an, self.accounts, hist, mv, cash, par, lev, rng, label)
+        events += lc.succession(reg, label, par, lev, rng)
+        if finance_era.gate_open("rule_foreign_ownership_dilution", label):
+            events += lc.dilution(reg, label, par, lev, rng, rg.analyse(reg, label, *thr))
+        self.life["log"] = (self.life.get("log", []) + events)[-200:]
+        world.put("finance.lifecycle", {"label": label, "events": events, "n_entities": len(reg.entity_ids(label)),
+                                        "n_owners": sum(1 for o in reg.owners.values() if not o.get("end")),
+                                        "n_links": len(reg.links), "streaks": {e: h for e, h in hist.items() if h["loss"] or h["neg"]},
+                                        "dilution_law": finance_era.gate_open("rule_foreign_ownership_dilution", label)}, self.key)
 
     # ---------------------------------------------------------------------------------------------------- G7: commodity markets
     def cmd_levers(self, world, label: str, good: str) -> dict:
@@ -797,7 +851,7 @@ class Finance(BaseEngine):
                                                               "offsets": self.offsets, "accounts": self.accounts,
                                                               "prev_output": self.prev_output, "floor": self.floor,
                                                               "groups": self.groups, "bank_book": self.bank_book, "cdfi": self.cdfi,
-                                                              "rbk": self.rbk, "hh": _plain(self.hh), "market": self.market, "cmd": self.cmd}),
+                                                              "rbk": self.rbk, "hh": _plain(self.hh), "market": self.market, "cmd": self.cmd, "life": self.life}),
                                                   encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -815,4 +869,5 @@ class Finance(BaseEngine):
             self.rbk = d.get("rbk", {})
             self.market = d.get("market", {})
             self.cmd = d.get("cmd", {})
+            self.life = d.get("life", {})
             self.hh = _unplain(d.get("hh", {}))
