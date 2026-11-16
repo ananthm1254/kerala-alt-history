@@ -97,7 +97,11 @@ class Catalog:
         """(T,) capital per unit relative to the sector base in `year`: falls by cost_decline a year after the technique's first year."""
         fy = self.first_year(mode, par)
         n = np.where((fy > 0) & (fy < 99999), np.maximum(year - fy, 0), 0)
-        return self.cap_rel * (1.0 - self.cost_decline) ** n
+        mult = np.ones(self.T)
+        for tid, m in (par.get("tech_capital_mult") or {}).items():       # lever prod.tech_capital_mult.<tech>: a subsidy (<1) or a tax (>1) on its capital
+            if tid in self.tech_ids:
+                mult[self.ti(tid)] = float(m)
+        return self.cap_rel * (1.0 - self.cost_decline) ** n * mult
 
     def prereq_ok(self, ok: dict | None) -> np.ndarray:
         """(T,) bool: every prerequisite of the technique is met. `ok` maps a prerequisite to True/False; a missing key is met."""
@@ -113,6 +117,10 @@ class Catalog:
         own = np.where((self.world_first == 0) & (self.india_first == 0), 0, np.minimum(w, i))
         if mode == "sovereign" and self.sov_first is not None:          # A-PD-10c: arrival in Asia, not India's year (India was closed)
             own = np.where(self.sov_first > 0, self.sov_first, own)
+        if mode == "sovereign":
+            for tid, yr in (par.get("tech_first") or {}).items():           # lever prod.tech_first.<tech>: Kerala's own year (own research, licence, delay)
+                if tid in self.tech_ids and yr is not None and float(yr) >= 0:
+                    own[self.ti(tid)] = int(yr)
         return np.array([max(own[a] for a in self.ancestors[t]) if self.ancestors[t] else own[t] for t in range(self.T)])   # not before its parent
 
     @property

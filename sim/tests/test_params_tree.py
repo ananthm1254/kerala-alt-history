@@ -30,7 +30,7 @@ def test_load_all():
         "hazard.fact.league_mult",
     ):
         assert tree.has(fact), f"Missing hazard fact: {fact}"
-    assert len([p for p in tree.params if not p.startswith(("fiscal.", "payroll."))]) == 10 + 12 + 9 + 4 + 1    # the adapters and facts, plus the health programmes (T-0054: 4 divisions x 3), plus the tax, wage-floor and ration params (T-0068b), plus the four 1952 premises and the ration issue price (T-0078); D21's levers (fiscal.*, payroll.*) are counted in test_public_finance_levers
+    assert len([p for p in tree.params if not p.startswith(("fiscal.", "payroll.", "prod."))]) == 10 + 12 + 9 + 4 + 1    # the adapters and facts, plus the health programmes (T-0054: 4 divisions x 3), plus the tax, wage-floor and ration params (T-0068b), plus the four 1952 premises and the ration issue price (T-0078); D21's levers (fiscal.*, payroll.*) are counted in the test below; the generated production levers (prod.*) in test_prod_levers
 
 
 def test_value_by_date():
@@ -79,6 +79,21 @@ def test_roundtrip(tmp_path: Path):
     eng2 = ParamsEngine()
     eng2.load(tmp_path)
     assert eng2.tree == eng.tree
+
+
+def test_load_old_world_gains_new_params(tmp_path: Path):
+    """A World saved before a lever file existed (the approved 1958 World has no prod.*, fiscal.* or payroll.*) gains the new params on load;
+    the saved history of the params it had wins."""
+    eng = ParamsEngine()
+    old = {k: v for k, v in eng.tree.params.items() if not k.startswith(("prod.", "fiscal.", "payroll."))}
+    keep = next(iter(old))
+    eng.tree.params = old
+    eng.tree.set(keep, "2100-01", eng.tree.value(keep, "2099-12"), "test")
+    eng.save(tmp_path)
+    eng2 = ParamsEngine()
+    eng2.load(tmp_path)
+    assert eng2.tree.has("prod.adopt.k") and eng2.tree.has("fiscal.plan.on") and eng2.tree.has("payroll.da_pct")
+    assert any(c.by == "test" for c in eng2.tree.params[keep].changes)
 
 
 def test_public_finance_levers():

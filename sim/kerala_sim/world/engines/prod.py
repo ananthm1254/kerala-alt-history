@@ -31,7 +31,7 @@ def _get(world, path, key):
         return None
 
 
-def world_inputs(y: dict, base: dict, labour: dict | None, hurdle: dict | None, power: dict | None, mode: str) -> dict:
+def world_inputs(y: dict, base: dict, labour: dict | None, hurdle: dict | None, power: dict | None, mode: str, par: dict | None = None) -> dict:
     """The kernel's inputs for the year of `y` (econ.year) against the base year's record `base` (A-PD-27)."""
     real = float(base.get("_real_index", 1.0))
     g = float(y.get("real_growth_pct", 0.0)) / 100.0
@@ -55,7 +55,7 @@ def world_inputs(y: dict, base: dict, labour: dict | None, hurdle: dict | None, 
     # nominal and lumpy (a capital-heavy works raises a sector's value added with few workers), and the kernel already models output per
     # worker by technique and new capacity, so the full factor double counts (modern manufacturing 16% a year, cashew -3% a year, 1959-66).
     n = max(int(y.get("year", 0)) - int(base.get("year", y.get("year", 0))), 0)
-    c = float(catalog.load_params().get("lab_prod_rel_cap", 0.02))
+    c = float((par or catalog.load_params()).get("lab_prod_rel_cap", 0.02))
     lp = np.clip(np.array(lp), (1.0 - c) ** n, (1.0 + c) ** n)
     inp["lab_prod"] = lp * real_idx / max(pop_idx, 1e-9)
     cpi, cpi0 = float(y.get("cpi", 1.0)), float(base.get("cpi", 1.0))
@@ -125,11 +125,14 @@ class Prod(BaseEngine):
             self._calibrate(world, y)
         if tick.month != 12 or int(y.get("year", 0)) != tick.year or self.st.year >= tick.year:
             return Result()
+        self._apply_levers(world, tick)
         self.real_index *= 1.0 + float(y.get("real_growth_pct", 0.0)) / 100.0
         inp = world_inputs({**y, "_real_index": self.real_index}, self.base, _get(world, "labour.month", self.key),
-                           _get(world, "firms_agent.hurdle", self.key), _get(world, "development.power", self.key), self.mode)
+                           _get(world, "firms_agent.hurdle", self.key), _get(world, "development.power", self.key), self.mode, self.par)
         self.price_hist[tick.year] = (float(y.get("cpi", 1.0)), self._peg(world))
         inp["p_border"] = self._border(world, tick.year)
+        if self.par.get("prereq"):                                     # lever prod.prereq.<name> (1 met / 0 not): a licence, port, irrigation or power override
+            inp["prereq_ok"] = {**(inp.get("prereq_ok") or {}), **{k: bool(int(v)) for k, v in self.par["prereq"].items()}}
         self.st, out = kernel.step(self.st, self.cat, self.par, inp)
         self.twin, tw = kernel.step(self.twin, self.cat, self.par, {**inp, "frozen": True})
         py, pg = publish(self.cat, self.st, out, tw), goods_table(self.cat, self.st, out)
@@ -138,6 +141,7 @@ class Prod(BaseEngine):
         rd = lambda a: {s: round(float(v), 4) for s, v in zip(SECTORS, a)}      # noqa: E731
         self.years[str(out["year"])] = {"year": {k: v for k, v in py.items() if k != "conversions"}, "goods": pg["goods"],
                                         "profit_lakh": rd(out["profit_s"]),
+                                        "levers": list(getattr(self, "levers_applied", [])),
                                         "inputs": {"wage_index": round(float(inp.get("wage_index", 1.0)), 4),
                                                    "lab_prod": rd(inp.get("lab_prod", np.ones(len(SECTORS)))),
                                                    "militancy": rd(inp.get("militancy", np.zeros(len(SECTORS)))),
@@ -145,6 +149,24 @@ class Prod(BaseEngine):
         tm = taluks.TalukMap(self.cat, self.par, tick.year)          # A-PD-32: rebuilt each year (geography changes)
         world.put("prod.taluk", {"year": out["year"], "taluks": tm.table(out, works_taluk=self.st.cal.get("works"))}, self.key)
         return Result(assumptions=["A-PD-19", "A-PD-27"])
+
+    CATALOG_KEYS = ("adopt", "biomass", "emission", "generic_inputs", "imported_capital", "income_elasticity", "tier_mix", "tiers", "no_generic")
+    OPEN_MAPS = ("tech_first", "tech_capital_mult", "banned", "prereq")
+
+    def _apply_levers(self, world, tick) -> None:
+        """Levers (CLAUDE.md; D20 section 10): every `prod.*` dated param with a change in force overlays params/prod/prod.yaml for this year's
+        step. The catalogue is rebuilt when a lever touches a key it reads at load. The paths applied are recorded on the engine."""
+        from ..levers import overlay
+        base = getattr(self, "_par0", None)
+        if base is None:
+            base = self._par0 = self.par
+        tree = getattr(world.by_key.get("params"), "tree", None) if hasattr(world, "by_key") else None
+        par, applied = overlay(base, tree, "prod", tick.label, self.OPEN_MAPS)
+        if applied != getattr(self, "levers_applied", []):
+            touched = {p.lstrip("!").split(".")[1] for p in applied} | {p.lstrip("!").split(".")[1] for p in getattr(self, "levers_applied", [])}
+            if touched & set(self.CATALOG_KEYS):
+                self.cat = catalog.load(par)
+        self.par, self.levers_applied = par, applied
 
     def _peg(self, world) -> float:
         return float((_get(world, "~rbk_policy.policy", self.key) or {}).get("peg_rate", 1.0) or 1.0)

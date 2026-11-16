@@ -80,4 +80,8 @@ class ParamsEngine(BaseEngine):
         p = folder / "tree.json"
         if p.is_file():
             data = json.loads(p.read_text(encoding="utf-8"))
-            self.tree = ParamTree.from_plain(data)
+            saved = ParamTree.from_plain(data)
+            for path, prm in self.tree.params.items():        # a param declared in the files after the World was saved (a new engine's levers:
+                if path not in saved.params:                   # D20 prod.*, D21 fiscal.* and payroll.*) joins it; the saved history of every
+                    saved.params[path] = prm                   # param it already has wins (a resumed run keeps its own past)
+            self.tree = saved

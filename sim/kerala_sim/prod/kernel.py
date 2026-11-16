@@ -338,6 +338,8 @@ def full_cost_by_tech(st, cat, par, W, A, avail, power_ok, cap_rel=None, lu=None
 def banned_mask(cat: Catalog, banned: dict, year: int) -> np.ndarray:
     m = np.zeros(cat.T, bool)
     for tid, rule in banned.items():
+        if isinstance(rule, (int, float)):                                # lever prod.banned.<tech> = 1: banned while it is set
+            rule = {"from": 0} if rule else {"from": 99999}
         if tid in cat.tech_ids and int(rule.get("from", 0)) <= year <= int(rule.get("until", 99999)):
             m[cat.ti(tid)] = True
     return m
