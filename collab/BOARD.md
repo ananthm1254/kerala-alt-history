@@ -4,6 +4,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0136 | D22 G3: banks, runs and resolution, branches, co-operatives, DFIs (shadow) | inline (lead session) | built | ccr-4c5180d7-0ahos7 | 7 tests; 1959-60 pair unchanged; report `collab/reports/T-0136.md` |
 | T-0135 | D22 G2: company accounts, dividends, finance of investment, consolidation, promotion and naming (shadow) | inline (lead session) | built | ccr-4c5180d7-0ahos7 | 6 tests; 1959-60 pair unchanged; report `collab/reports/T-0135.md` |
 | T-0134 | D22 G1: the owner and entity register opened at 1 January 1959 (shadow) | inline (lead session, no advisor: user 2026-11-16) | built | ccr-4c5180d7-0ahos7 | 12 tests; canon shares reproduced; 1959-60 pair unchanged; report `collab/reports/T-0134.md` |
 | T-0133 | D22 G0: ledger extension, era gates, flow-of-funds matrices (shadow, no result changes) | inline (Sonnet) | merged (reviewed 2026-11-16) | ccr-a44f4427-bk97nl | 14 new tests; failing set equals the base branch in the cloud; report `collab/reports/T-0133.md` |

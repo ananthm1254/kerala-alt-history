@@ -1,0 +1,42 @@
+# D22 G3 (T-0136): the bank register opened at 1 January 1959 (D22 7.1, 15.2). Tier A banks have a monthly book that sums, with the
+# small-bank bin, to the money engine's aggregate (A-FS-B1). Shares are of Kerala-resident deposits. Every row: source or assumption.
+# Real anchors (research/real-banking-kerala-1930-1980.md, R-BK): 107 banks in Kerala in 1959 (6 scheduled, 14 class A2, 42 B, 43 C, 2 D),
+# paid-up capital Rs 331 lakh and reserves Rs 130 lakh [S]; Palai Central Bank Rs 9.8 crore of deposits in 1960, 49% of advances
+# irrecoverable in 1958 [S]. Bank-by-bank Kerala deposits for 1959 are NOT FOUND: the shares below are assumptions (A-FS-B2), ranked by
+# the real banks' known order (Palai and the scheduled banks largest) and canon (the group banks; the state's Kerala Industrial Bank).
+version: 1
+date: "1959-01"
+small_bank_share: 0.20          # A-BK-2e (the money kit's small banks' deposit share), kept: the bin is the kit's 136-bank class
+total_offices_1959: 360         # A-FS-B3: Kerala bank offices 1959; 601 (or 516) in June 1969 (R-BK 1.3 [W]); band 300-450
+rural_office_share: 0.15        # A-FS-B3: 17.6% of Kerala offices were rural in 1969 (R-BK 1.3 [W]); band 0.10-0.20
+
+# id, name, register owner link (G1 entity id where one exists), division, community affinity, deposit share (of the Kerala total),
+# capital / loans, bad-loan ratio, connected-lending share theta, founded.
+banks:
+  - {id: "bank:kib", name: "Kerala Industrial Bank", owner: "state:kerala", division: travancore, community: none, share: 0.145, cap: 0.14, bad: 0.04, theta: 0.20, founded: 1906, source: "canon (CS 6)", assumption: "A-FS-B2", note: "the state's bank: government business; theta = lending to state enterprises"}
+  - {id: "bank:tnb", name: "Travancore National Bank", owner: "group:kandathil", division: travancore, community: syrian_christian, share: 0.09, cap: 0.13, bad: 0.05, theta: 0.30, founded: 1912, source: "canon (timeline/1938.md:39)", assumption: "A-FS-B2"}
+  - {id: "bank:meenachil", name: "Meenachil Bank", owner: "group:meenachil", division: travancore, community: syrian_christian, share: 0.08, cap: 0.10, bad: 0.20, theta: 0.35, founded: 1907, source: "canon (timeline/1927.md:32); the Pala planters' bank, the counterpart of the real Palai Central Bank (D22 15.2)", assumption: "A-FS-B2", note: "bad loans 0.20: the real Palai bank had 49% of advances irrecoverable in 1958 (R-BK 2.2 [S]); canon's bank never crashed, so the book is weaker than average but not the real one's"}
+  - {id: "bank:south-indian", name: "South Indian Bank", owner: "public:kerala", division: cochin, community: syrian_christian, share: 0.06, cap: 0.14, bad: 0.05, theta: 0.10, founded: 1929, source: "D22 15.2 (keep)", assumption: "A-FS-B2"}
+  - {id: "bank:federal", name: "Federal Bank", owner: "public:kerala", division: travancore, community: syrian_christian, share: 0.05, cap: 0.14, bad: 0.05, theta: 0.10, founded: 1931, source: "D22 15.2 (keep)", assumption: "A-FS-B2"}
+  - {id: "bank:catholic-syrian", name: "Catholic Syrian Bank", owner: "public:kerala", division: cochin, community: syrian_christian, share: 0.05, cap: 0.13, bad: 0.06, theta: 0.10, founded: 1920, source: "D22 15.2 (keep)", assumption: "A-FS-B2"}
+  - {id: "bank:nedungadi", name: "Nedungadi Bank", owner: "public:kerala", division: malabar, community: nair, share: 0.03, cap: 0.14, bad: 0.05, theta: 0.10, founded: 1899, source: "D22 15.2 (keep)", assumption: "A-FS-B2"}
+  - {id: "bank:dhanalakshmi", name: "Dhanalakshmi Bank", owner: "public:kerala", division: cochin, community: nair, share: 0.02, cap: 0.14, bad: 0.05, theta: 0.10, founded: 1927, source: "D22 15.2 (keep)", assumption: "A-FS-B2"}
+  - {id: "bank:lord-krishna", name: "Lord Krishna Bank", owner: "public:kerala", division: cochin, community: ezhava, share: 0.015, cap: 0.13, bad: 0.06, theta: 0.10, founded: 1940, source: "D22 15.2 (keep)", assumption: "A-FS-B2", note: "founding year not in the research files: 1940 assumed (pre-1947 per D22 15.2)"}
+  - {id: "bank:canara", name: "Canara Bank", owner: "public:kerala", division: canara, community: konkani, share: 0.07, cap: 0.15, bad: 0.04, theta: 0.10, founded: 1906, source: "D22 15.2 (F-U4: kept as a Kerala bank)", assumption: "A-FS-B2"}
+  - {id: "bank:corporation", name: "Corporation Bank", owner: "public:kerala", division: canara, community: konkani, share: 0.03, cap: 0.15, bad: 0.04, theta: 0.10, founded: 1906, source: "D22 15.2 (F-U4)", assumption: "A-FS-B2"}
+  - {id: "bank:syndicate", name: "Syndicate Bank", owner: "public:kerala", division: canara, community: konkani, share: 0.04, cap: 0.15, bad: 0.04, theta: 0.10, founded: 1925, source: "D22 15.2 (F-U4)", assumption: "A-FS-B2"}
+  - {id: "bank:vijaya", name: "Vijaya Bank", owner: "public:kerala", division: canara, community: other, share: 0.015, cap: 0.14, bad: 0.05, theta: 0.10, founded: 1931, source: "D22 15.2 (F-U4)", assumption: "A-FS-B2", note: "community: the Bunt founders (other)"}
+  - {id: "bank:karnataka", name: "Karnataka Bank", owner: "public:kerala", division: canara, community: other, share: 0.02, cap: 0.14, bad: 0.05, theta: 0.10, founded: 1924, source: "D22 15.2 (F-U4)", assumption: "A-FS-B2"}
+  - {id: "bank:imperial", name: "Imperial Bank of India (Kerala branches)", owner: "foreign:imperial-bank", division: travancore, community: none, share: 0.05, cap: 0.15, bad: 0.03, theta: 0.0, founded: 1921, source: "D22 15.2 (recast as an Indian, foreign, bank)", assumption: "A-FS-B2"}
+  - {id: "bank:chartered", name: "Chartered Bank (Cochin)", owner: "foreign:chartered-bank", division: cochin, community: none, share: 0.015, cap: 0.15, bad: 0.02, theta: 0.0, founded: 1900, source: "D22 15.2 (British exchange bank)", assumption: "A-FS-B2"}
+  - {id: "bank:grindlays", name: "Grindlays Bank (Cochin)", owner: "foreign:grindlays", division: cochin, community: none, share: 0.015, cap: 0.15, bad: 0.02, theta: 0.0, founded: 1900, source: "D22 15.2", assumption: "A-FS-B2"}
+  - {id: "bank:mercantile", name: "Mercantile Bank of India (Cochin)", owner: "foreign:mercantile-bank", division: cochin, community: none, share: 0.01, cap: 0.15, bad: 0.02, theta: 0.0, founded: 1900, source: "D22 15.2", assumption: "A-FS-B2"}
+
+# The co-operative tiers (D22 7.6) and the development-finance bodies (7.7): opening and funding lines.
+coop:
+  overdue_ratio: 0.25             # A-FS-B6: share of co-operative loans overdue in 1959; India's primary societies had 20-30% overdues in the 1950s [W]; band 0.15-0.35
+  loans_to_deposits: 1.6          # A-FS-B6: co-ops lend more than they hold (apex borrowing); the Travancore Credit Bank 1948 had loans 41.27 vs deposits 23.05 lakh (R-BK 6 [W])
+dfi:
+  - {id: "se:pfc", name: "Plantation Finance Corporation", opening_loans: 150, line: 500, line_from: "1954-12", years: 10, rate: 0.06, source: "wiki/economy/plantation-finance-corporation.md (Rs 500 lakh line from December 1954)", assumption: "A-FS-B7"}
+  - {id: "se:kidc", name: "Kerala Industrial Development Corporation", opening_loans: 70, line: 300, line_from: "1957-08", years: 5, rate: 0.06, source: "timeline/1957/08.md:22 (Rs 300 lakh over five years)", assumption: "A-FS-B7"}
+  - {id: "se:ksfc", name: "Kerala State Financial Corporation", opening_loans: 30, line: 100, line_from: "1956-05", years: 10, rate: 0.065, source: "D22 7.7 (May 1956, Rs 28 lakh capital)", assumption: "A-FS-B7"}

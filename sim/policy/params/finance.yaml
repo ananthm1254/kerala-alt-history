@@ -50,3 +50,29 @@ finance.co.parent_share: {unit: share, default: 0.5, by: "claude:D22", changes: 
 finance.co.capex_growth_cap: {unit: per year, default: 0.15, by: "claude:D22", changes: [], note: "A-FS-C1: the most a company's fixed assets grow in a year from demand"}
 finance.named.capital_line: {unit: Rs lakh, default: 10.0, by: "claude:D22", changes: [], note: "A-FS-C3: the named-company line, paid-up capital plus reserves at 1959 prices (D22 6.1)"}
 finance.named.max_new_per_bin: {unit: count, default: 2, by: "claude:D22", changes: [], note: "A-FS-C3: the most companies one bin promotes in a year (D22 6.2)"}
+
+# ---- G3 (D22 7): banks, co-operatives, development finance
+finance.bank.k_trust: {unit: elasticity, default: 2.0, by: "claude:D22", changes: [], note: "A-FS-B4: deposit share elasticity to a bank's trust (a run halves trust -> a quarter of the share); band 1-4"}
+finance.bank.trust_recovery: {unit: per month, default: 0.05, by: "claude:D22", changes: [], note: "A-FS-B4: trust returns toward 1 at this rate a month (half-life about a year)"}
+finance.bank.spread: {unit: per year, default: 0.025, by: "claude:D22", changes: [], note: "A-FS-B5: lending rate less the deposit rate (Indian banks 1950s: advances 6-7%, fixed deposits 3-4.5%)"}
+finance.bank.r_paper: {unit: per year, default: 0.04, by: "claude:D22", changes: [], note: "A-FS-B5: yield on banks' government paper (Kerala Loans about 4% in 1959; G5 replaces it with the paper market)"}
+finance.bank.opex: {unit: share of deposits a year, default: 0.015, by: "claude:D22", changes: [], note: "A-FS-B5: banks' operating cost; band 0.01-0.025"}
+finance.bank.lgd: {unit: share, default: 0.6, by: "claude:D22", changes: [], note: "A-FS-B5: loss given default on bad loans (provision charged on new bad loans)"}
+finance.bank.cap_req: {unit: capital / loans, default: 0.12, by: "claude:D22", changes: [], note: "A-FS-B5: the capital a bank is expected to hold; the hazard rises with the gap below it"}
+finance.bank.hazard.b0: {unit: logit, default: -8.0, by: "claude:D22", changes: [], note: "A-FS-B8: base monthly failure logit of a sound tier-A bank (0.03% a month); calibrated so tier-A failures are 0.1-1 a year in 1959-60 (test_d22_g3)"}
+finance.bank.hazard.b_cap: {unit: logit, default: 3.0, by: "claude:D22", changes: [], note: "A-FS-B8: weight on the relative capital gap"}
+finance.bank.hazard.b_conn: {unit: logit, default: 4.0, by: "claude:D22", changes: [], note: "A-FS-B8: weight on connected lending x the owning group's distress (the Palai channel, D22 7.3)"}
+finance.bank.hazard.b_bad: {unit: logit, default: 6.0, by: "claude:D22", changes: [], note: "A-FS-B8: weight on the bad-loan ratio"}
+finance.bank.hazard.b_panic: {unit: logit, default: 3.0, by: "claude:D22", changes: [], note: "A-FS-B8: weight on the money kit's panic index"}
+finance.bank.contagion: {unit: share, default: 0.15, by: "claude:D22", changes: [], note: "A-FS-B4: trust lost by banks of the failed bank's community (the 1960 runs spread among Syrian Christian banks, R-BK 2.2)"}
+finance.bank.run_share: {unit: share of deposits, default: 0.15, by: "claude:D22", changes: [], note: "A-FS-B4: deposits withdrawn in a run (Palai lost 8% in 12 days in 1960, R-BK 2.2 [S]); band 0.08-0.3"}
+finance.rbk.lolr_solvent: {unit: switch, default: 1, by: "claude:D22", changes: [], note: "A-FS-B9: the RBK lends to a solvent bank in a run (Bagehot)"}
+finance.rbk.lolr_insolvent: {unit: switch, default: 0, by: "claude:D22", changes: [], note: "A-FS-B9: the RBK also lends to an insolvent one (forbearance); a proposal lever"}
+finance.rbk.lolr_penalty: {unit: per year, default: 0.08, by: "claude:D22", changes: [], note: "A-FS-B9: the penalty rate on last-resort lending"}
+finance.bank.resolution_merge: {unit: switch, default: 1, by: "claude:D22", changes: [], note: "A-FS-B9: a failed bank is merged into its division's largest bank (1 ; India's 1960-61 amalgamations) or liquidated (0)"}
+finance.branch.growth: {unit: per year, default: 0.05, by: "claude:D22", changes: [], note: "A-FS-B3: growth of bank offices (Kerala about 360 in 1959 to 516-601 in 1969, R-BK 1.3: 4-5% a year)"}
+finance.branch.rural_new: {unit: share, default: 0.15, by: "claude:D22", changes: [], note: "A-FS-B3: the rural share of new offices (the licence ratio; 1:4 after 1969 in India would be 0.8)"}
+finance.coop.deposit_ratio: {unit: share of bank deposits, default: 0.10, by: "claude:D22", changes: [], note: "A-FS-B6: co-operative deposits as a share of commercial bank deposits (NOT FOUND for 1959 Kerala; assumption, band 0.05-0.2)"}
+finance.coop.overdue: {unit: share of loans, default: 0.25, by: "claude:D22", changes: [], note: "A-FS-B6: target overdue ratio of co-operative loans"}
+finance.dfi.repay: {unit: per year, default: 0.08, by: "claude:D22", changes: [], note: "A-FS-B7: repayment rate of the DFIs' loan books"}
+finance.bank.distress_r_ref: {unit: per year, default: 0.08, by: "claude:D22", changes: [], note: "A-FS-B8: a group whose return on net assets is at or above this is not in distress; zero return is full distress"}

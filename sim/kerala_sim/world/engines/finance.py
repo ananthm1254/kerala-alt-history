@@ -41,8 +41,8 @@ class Finance(BaseEngine):
     cadence = frozenset({"M"})
     phase = "close"
     after = ("ledger", "accounts")
-    reads = ("ledger.balances",)
-    writes = ("finance.month", "finance.year", "finance.register", "finance.companies")
+    reads = ("ledger.balances", "~money.credit")
+    writes = ("finance.month", "finance.year", "finance.register", "finance.companies", "finance.banks")
     posts = ()
 
     def __init__(self) -> None:
@@ -53,6 +53,9 @@ class Finance(BaseEngine):
         self.accounts: dict = {}               # G2: entity id -> accounts (world/companies.py)
         self.prev_output: dict = {}            # G2: last year's nominal output by accounts sector (the activity index)
         self.floor: float | None = None        # G2: the bins' Pareto floor, fitted once at the opening
+        self.groups: dict = {}                 # G2: last December's group accounts (G3 reads the groups' distress)
+        self.bank_book: dict | None = None     # G3: world/banks.py book, opened at the first native month
+        self.cdfi: dict = {}                   # G3: co-operative aggregate and DFI books
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         """An import year: nothing is published; the engine is off before 1959 (params/world_modes.yaml)."""
@@ -175,7 +178,51 @@ class Finance(BaseEngine):
         self.step_register(world, tick)
         if tick.month == 12:
             self.step_companies(world, tick)
+        self.step_banks(world, tick)
         return Result()
+
+    # ---------------------------------------------------------------------------------------------------- G3: banks
+    def bank_levers(self, world, label: str) -> dict:
+        L = lambda p: float(lever(world, p, label))       # noqa: E731
+        return {"k_trust": L("finance.bank.k_trust"), "trust_recovery": L("finance.bank.trust_recovery"), "spread": L("finance.bank.spread"),
+                "r_paper": L("finance.bank.r_paper"), "opex": L("finance.bank.opex"), "lgd": L("finance.bank.lgd"),
+                "cap_req": L("finance.bank.cap_req"), "b0": L("finance.bank.hazard.b0"), "b_cap": L("finance.bank.hazard.b_cap"),
+                "b_conn": L("finance.bank.hazard.b_conn"), "b_bad": L("finance.bank.hazard.b_bad"), "b_panic": L("finance.bank.hazard.b_panic"),
+                "contagion": L("finance.bank.contagion"), "run_share": L("finance.bank.run_share"),
+                "lolr_solvent": L("finance.rbk.lolr_solvent"), "lolr_insolvent": L("finance.rbk.lolr_insolvent"),
+                "lolr_penalty": L("finance.rbk.lolr_penalty"), "resolution_merge": L("finance.bank.resolution_merge"),
+                "branch_growth": L("finance.branch.growth"), "rural_new": L("finance.branch.rural_new"),
+                "coop_dep_ratio": L("finance.coop.deposit_ratio"), "coop_overdue": L("finance.coop.overdue"),
+                "dfi_repay": L("finance.dfi.repay"), "r_ref": L("finance.bank.distress_r_ref")}
+
+    @staticmethod
+    def credit_aggregate(world) -> dict | None:
+        c = (world.state.get("money", {}) or {}).get("credit")
+        if not c:
+            return None
+        return {"deposits": float(c.get("bank_deposits_lakh", 0.0)), "loans": float(c.get("bank_loans_lakh", 0.0)),
+                "paper": float(c.get("p5_paper", 0.0) or 0.0), "small_open": c.get("small_open"), "panic": float(c.get("panic", 0.0) or 0.0),
+                "lending_rate": float(c.get("lending_rate", 0.06))}
+
+    def step_banks(self, world, tick: Tick) -> None:
+        """D22 G3, monthly: split the money engine's bank aggregate across the bank register; hazard, runs, resolution; co-ops, DFIs."""
+        import numpy as np
+        from .. import banks as bk
+        agg = self.credit_aggregate(world)
+        if agg is None:
+            return
+        label, lev, par = tick.label, self.bank_levers(world, tick.label), bk.load_params()
+        rng = np.random.default_rng([int(getattr(world, "seed", 0) or 0), tick.year, tick.month, 223])   # private stream
+        if self.bank_book is None:
+            self.bank_book = bk.open_book(par, agg)
+        events = bk.month_step(self.bank_book, agg, lev, bk.distress_from_groups(self.groups, lev["r_ref"]), rng, label)
+        if tick.month == 12:
+            events += bk.december(self.bank_book, lev, tick.year)
+        self.bank_book["events"] = (self.bank_book.get("events", []) + events)[-200:]
+        bk.coop_dfi_step(self.cdfi, par, lev, agg, tick.year, tick.month)
+        world.put("finance.banks", {"label": label, "unit": "Rs lakh", "aggregate": agg, "sums": bk.sums(self.bank_book),
+                                    "banks": self.bank_book["banks"], "failed": self.bank_book["failed"], "events": events,
+                                    "coop": self.cdfi.get("coop"), "dfi": self.cdfi.get("dfi")}, self.key)
 
     # ---------------------------------------------------------------------------------------------------- G2: company accounts
     def co_levers(self, world, label: str) -> dict:
@@ -215,6 +262,7 @@ class Finance(BaseEngine):
         res = co.year_step(reg, an, self.accounts, par, lev, activity, market, tick.year)
         events += res["events"]
         groups = co.consolidate(reg, an, self.accounts, label)
+        self.groups = groups
         events += co.promote(reg, self.bins, par, lev, rng, tick.year, self.floor, namer)
         world.put("finance.companies", {"label": label, "unit": "Rs lakh", "activity": activity, "market_open": market,
                                         "accounts": self.accounts, "groups": groups, "dividends": res["dividends_paid"],
@@ -258,7 +306,8 @@ class Finance(BaseEngine):
         if self.register is not None:
             (folder / "register.json").write_text(json.dumps({"register": self.register.to_plain(), "bins": self.bins,
                                                               "offsets": self.offsets, "accounts": self.accounts,
-                                                              "prev_output": self.prev_output, "floor": self.floor}),
+                                                              "prev_output": self.prev_output, "floor": self.floor,
+                                                              "groups": self.groups, "bank_book": self.bank_book, "cdfi": self.cdfi}),
                                                   encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -272,3 +321,4 @@ class Finance(BaseEngine):
             self.register = Register.from_plain(d["register"])
             self.bins, self.offsets = d.get("bins", {}), d.get("offsets", {})
             self.accounts, self.prev_output, self.floor = d.get("accounts", {}), d.get("prev_output", {}), d.get("floor")
+            self.groups, self.bank_book, self.cdfi = d.get("groups", {}), d.get("bank_book"), d.get("cdfi", {})

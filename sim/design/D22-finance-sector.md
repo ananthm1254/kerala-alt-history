@@ -985,6 +985,13 @@ Shadow: `finance.companies` each December from 1959. `world/companies.py`: accou
 one name generator with a real-name blocklist (A-FS-C4), chronicles from the register. Railways, harbour, power and finance bins do not promote.
 Report `collab/reports/T-0135.md`.
 
+### G3 as built (T-0136, 2026-11-16)
+
+Shadow: `finance.banks` each month from 1959. `world/banks.py` splits the money engine's bank aggregate across 18 tier-A banks and the
+small-bank bin (sums exact, A-FS-B1); trust-weighted deposit shares, bank P&L, a failure hazard tied to the owning group's G2 accounts,
+runs with community contagion, last-resort lending for solvent banks, merger or liquidation (A-FS-B2..B9), branches, the co-operative
+aggregate and the three DFIs' books. Failures here move deposits inside the fixed total and change nothing else. Report `collab/reports/T-0136.md`.
+
 Order: G0 → G1 → G2 → G3 → G5 → G4 → G6 → G7 → G8 → G9. G3 and G5 come before households because the banks and the RBK fix the rates the
 households face. G4 can run beside G6 and G7. Suggested first live date: 1960-01 for G0-G3 (shadow in 1959), later phases as built.
 
