@@ -1,4 +1,4 @@
-status: draft (refresh against T-0133 as merged before starting)
+status: open (refreshed 2026-11-16 against T-0133 as merged)
 runner: inline (one Claude Code session on Sonnet with the Opus advisor tool on, the `simulate-with-advisor` pattern; same build branch as T-0133)
 model: Sonnet + Opus advisor (four fixed calls)
 created: 2026-11-16 by Claude
@@ -22,6 +22,7 @@ how the opening is conditioned on approved totals). Those three judgements go to
 - `sim/params/finance/register_1959.yaml` (new: the opening register, every row with a source or an assumption id)
 - `sim/params/finance/register.yaml` (new: thresholds and rules)
 - `sim/params/prod/works.csv` (names only, see step 7)
+- `sim/params/schema.yaml` (the `finance.register` channel only)
 - `sim/policy/params/finance.yaml` (G1 levers)
 - `sim/tests/test_d22_g1.py` (new)
 - `sim/ENGINES.md`
@@ -29,6 +30,21 @@ how the opening is conditioned on approved totals). Those three judgements go to
 - `collab/advisor/d22-g1-log.md` (new: the advisor log)
 - `collab/reports/T-0134.md` (new)
 - `collab/BOARD.md`
+
+## What G0 left you (T-0133, merged; read `collab/reports/T-0133.md`)
+- `Ledger.sector_balance`, `Ledger.subs`, `Ledger.side`, `Ledger.sub_pair`; the sub convention (`firm:<id>` = institution `firm`, sub `<id>`;
+  bin `bin:<sector>:<owner_class>`; `main` the remainder) is in the `ledger.py` docstring. G1 posts nothing to the ledger: the register is
+  people and links, not balances (balances on named subs are G2).
+- The `finance` engine (`engines/finance.py`, phase close, native from 1959-01) already writes `finance.month` and `finance.year`. Add
+  `finance.register` to `params/schema.yaml` (the runner refuses an undeclared channel; T-0133 needed the same) and to the engine's `writes`.
+  `schema.yaml` is therefore in scope for this one line.
+- `world/finance_era.py` (`gate_open`, `lead_years`) and `policy/params/finance.yaml` (`finance.on`, `finance.era.max_lead_years`): add the G1
+  levers to that file. If the count in `tests/test_params_tree.py::test_load_all` moves, it already excludes `finance.*`; it should not.
+- **In a cloud container** the full suite has a baseline of failing tests (the large world tables, `KSIM_WORLD_DATA`, are absent;
+  `test_parity_1951`, `test_canon_parity_B` and some `test_world_*` among them). Pass means: the failing set is the same before and after
+  your change (`grep -E '^(FAILED|ERROR)'` on both runs, `diff`). The `worldtrade` shadow engine needs `sim/data/world/trade_year.csv`,
+  also absent: drop it from both runs of the no-change check, as T-0133 did, and say so. Install `pytest pytest-xdist` and `requirements.txt`
+  first if missing.
 
 ## Steps
 1. **Read** (chunked): D22 sections 5, 6.4 and 15; D14 sections on kinds and links (`sim/design/D14-named-entities.md`, about lines 60-175);
