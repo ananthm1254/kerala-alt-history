@@ -1,0 +1,85 @@
+# D22 G2 (section 5.5, 6): company accounts, finance of investment, promotion and naming. Structure and calibration; the numbers a
+# proposal may move are levers in policy/params/finance.yaml (finance.co.*, finance.named.*). Every figure has an A-FS-C* id (sim/ENGINES.md).
+version: 1
+
+# A-FS-C1: sector ratios for 1950s Indian joint-stock companies (RBI company-finance surveys of the 1950s report sales / total assets near
+# 0.8-1.2 in manufacturing, lower in plantations and utilities; wages 10-25% of sales; gross profit about 10% of sales). Bands +-30%.
+# turnover = sales / capital employed; materials and wages as shares of sales; fixed = fixed share of capital employed.
+sectors:
+  plantations:      {turnover: 0.50, materials: 0.30, wages: 0.42, fixed: 0.80, acct: plantations}
+  rubber:           {turnover: 0.50, materials: 0.30, wages: 0.38, fixed: 0.80, acct: plantations}
+  coir:             {turnover: 1.50, materials: 0.62, wages: 0.25, fixed: 0.45, acct: coconut_coir}
+  cashew:           {turnover: 2.00, materials: 0.72, wages: 0.18, fixed: 0.35, acct: cashew}
+  tiles:            {turnover: 1.00, materials: 0.42, wages: 0.32, fixed: 0.60, acct: modern_mfg}
+  textiles:         {turnover: 1.00, materials: 0.60, wages: 0.24, fixed: 0.60, acct: modern_mfg}
+  food_oil:         {turnover: 1.80, materials: 0.78, wages: 0.08, fixed: 0.45, acct: modern_mfg}
+  minerals:         {turnover: 0.60, materials: 0.35, wages: 0.30, fixed: 0.70, acct: forestry_mining}
+  paper_wood:       {turnover: 0.80, materials: 0.50, wages: 0.20, fixed: 0.70, acct: modern_mfg}
+  engineering:      {turnover: 0.90, materials: 0.55, wages: 0.22, fixed: 0.60, acct: modern_mfg}
+  chemicals_metals: {turnover: 0.60, materials: 0.52, wages: 0.15, fixed: 0.72, acct: modern_mfg}
+  railways:         {turnover: 0.25, materials: 0.30, wages: 0.45, fixed: 0.90, acct: trade_transport_tourism}
+  harbour:          {turnover: 0.20, materials: 0.25, wages: 0.40, fixed: 0.92, acct: trade_transport_tourism}
+  power:            {turnover: 0.15, materials: 0.25, wages: 0.20, fixed: 0.95, acct: construction_utilities}
+  finance:          {turnover: 0.10, materials: 0.10, wages: 0.40, fixed: 0.10, acct: finance_realestate}
+
+# A-FS-C2: opening leverage (bank loans / capital employed) by owner class of the controller; the rest is shareholders' funds.
+opening_leverage: {state: 0.20, kerala_private: 0.30, household: 0.30, public: 0.25, cooperative: 0.35, institution: 0.20,
+                   foreign_sterling: 0.15, foreign_indian: 0.20, foreign_other: 0.15}
+
+# A-FS-C3: the named-company line (D22 6.1) and the Pareto tail of the bins (6.2).
+pareto_alpha: 1.1               # Axtell (2001) near 1; 1.1 keeps the mean finite; band 1.0-1.5
+factories_1959: 2258            # working factories, Kerala 1959 (R-LF 3, SA60 Table 11.1 [S]): fixes the bins' floor size
+promotable_classes: [kerala_private, foreign_sterling, foreign_indian, foreign_other, cooperative]
+promotable_sectors: [plantations, rubber, coir, cashew, tiles, textiles, food_oil, minerals, paper_wood, engineering, chemicals_metals]   # railways, harbour, power and finance are not promoted (state utilities and the old railway companies; banks are G3)
+
+# A-FS-C4: names (D22 6.3). Product words by sector; places; dedications by community. Generated names are checked against the register
+# and the blocklist of real company names (case-insensitive), so no real firm is named by accident.
+product:
+  plantations: [Estates, Plantations, Tea Estates]
+  rubber: [Rubber Estates, Rubber Company]
+  coir: [Coir Works, Coir Mills, Mat and Matting Company]
+  cashew: [Cashew Company, Cashew Exporters, Cashew Works]
+  tiles: [Tile Works, Tile and Brick Company, Potteries]
+  textiles: [Spinning Mills, Textiles, Weaving Mills]
+  food_oil: [Oil Mills, Rice and Oil Mills, Food Products]
+  minerals: [Minerals, Mineral Sands Company]
+  paper_wood: [Timber Industries, Plywoods, Saw Mills]
+  engineering: [Engineering Works, Foundries, Iron Works]
+  chemicals_metals: [Chemicals, Chemical Industries, Metal Industries]
+  railways: [Transport Company]
+  harbour: [Shipping Company]
+  power: [Electric Supply Company]
+  finance: [Finance Company]
+places: [Kollam, Alappuzha, Kottayam, Thrissur, Kozhikode, Kannur, Mangaluru, Thalassery, Palakkad, Changanassery, Pala, Kayamkulam,
+         Aluva, Ernakulam, Udupi, Kasaragod, Tirur, Ponnani, Punalur, Kundara, Chalakudy, Irinjalakuda, Vadakara, Feroke, Thiruvalla,
+         Muvattupuzha, Kunnamkulam, Shoranur, Cherthala, Karunagappally, Nedumangad, Neyyattinkara, Attingal, Perumbavoor, Kodungallur]
+dedication:
+  christian: [St. Thomas, St. George, St. Mary's, Carmel, Bethlehem, Jubilee, Mount Zion]
+  savarna: [Sree Lakshmi, Saraswathi, Bhagavathi, Sree Krishna, Annapoorna, Sreevalsam, Mahalakshmi]
+  avarna: [Sree Lakshmi, Saraswathi, Annapoorna, Bharath, Navodaya, Prakash]
+  muslim: [Crescent, Al-Ameen, Noor, Rahmania, Hilal, Iqbal]
+  konkani: [Sree Venkataramana, Mahamaya, Shanthadurga, Kodial, Canara]
+  other: [Kerala, Malabar, Travancore, Cochin, Southern, Western Ghats]
+community_names: {syrian_christian: christian, christian: christian, nair: savarna, savarna: savarna, ezhava: avarna, avarna: avarna,
+                  muslim: muslim, konkani: konkani, other: other}
+blocklist: [MRF, Madras Rubber Factory, Premier Tyres, Gwalior Rayons, Federal Bank, South Indian Bank, Catholic Syrian Bank,
+            Dhanalakshmi Bank, Lord Krishna Bank, Nedungadi Bank, Muthoot, Manappuram, Kerala Soaps, Travancore Cements,
+            Western India Plywoods, A. V. Thomas, Malayala Manorama, Mathrubhumi, Hindustan Lever, Binny, Parry, Volkart, Aspinwall,
+            Peirce Leslie, Harrisons, Darragh Smail, Tata, Birla, Dalmia, Seshasayee, Alagappa, Chakola, Asoka Textiles, Sitaram,
+            Cochin Refineries, Cochin Shipyard, Kerala Lakshmi Mills, Vanaja Textiles, Kathayee Cotton Mills, Parvathi Mills,
+            Commonwealth Trust, Feroke Tiles, Kerala State Electronics, Keltron, Kerala Ayurveda, Kitex, Kalyan, Joyalukkas, Alukkas,
+            Bhima, KSE Ltd, V-Guard, Eastern Condiments, Malabar Cements, St. Thomas Cashew, St. George Rubber]
+
+# A-FS-C5: Lintner (1956) dividend policy by the controller's owner class: target payout p and speed of adjustment s. Lintner's US
+# estimates are p about 0.5, s about 0.3; state enterprises pay the treasury what the budget asks (here a fixed 0.3 payout, adjusting
+# fully); foreign subsidiaries remit more of their profit (p 0.7). Band +-0.15 on p and s.
+lintner:
+  state:            {payout: 0.30, speed: 1.00}
+  kerala_private:   {payout: 0.50, speed: 0.30}
+  household:        {payout: 0.50, speed: 0.30}
+  public:           {payout: 0.55, speed: 0.30}
+  cooperative:      {payout: 0.30, speed: 0.50}
+  institution:      {payout: 0.40, speed: 0.30}
+  foreign_sterling: {payout: 0.70, speed: 0.40}
+  foreign_indian:   {payout: 0.60, speed: 0.35}
+  foreign_other:    {payout: 0.70, speed: 0.40}

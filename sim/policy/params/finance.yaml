@@ -38,3 +38,15 @@ finance.agency.fee_share:
   by: "claude:D22"
   changes: []
   note: "A-FS-G1: a managing agent's commission as a share of the managed company's profit (Indian practice 10%; read from G2 when company accounts exist)"
+
+# ---- G2 (D22 5.5, 6): company accounts, finance of investment, promotion
+finance.co.delta: {unit: per year, default: 0.05, by: "claude:D22", changes: [], note: "A-FS-C1: depreciation of fixed assets (book, straight-line equivalent)"}
+finance.co.r_loan: {unit: per year, default: 0.065, by: "claude:D22", changes: [], note: "A-FS-C1: interest on bank loans to companies until G3 sets each bank's rate (India's 1950s advances rates 6-7%)"}
+finance.co.r_debenture: {unit: per year, default: 0.055, by: "claude:D22", changes: [], note: "A-FS-C1: coupon on debentures"}
+finance.co.tax: {unit: share of profit, default: 0.45, by: "claude:D22", changes: [], note: "A-FS-C1: corporate tax on profit before tax until the fiscal engine's corporate rate is read (India 1959 company income and super tax near 45%)"}
+finance.co.leverage_cap: {unit: loans / own equity, default: 1.0, by: "claude:D22", changes: [], note: "A-FS-C1: the most a bank lends a company relative to its own equity (finance of investment, D22 5.5)"}
+finance.co.issue_cap: {unit: share of own equity a year, default: 0.25, by: "claude:D22", changes: [], note: "A-FS-C1: the Controller of Capital Issues' cap on a listed company's new issue in a year"}
+finance.co.parent_share: {unit: share, default: 0.5, by: "claude:D22", changes: [], note: "A-FS-C1: the share of a private company's unfinanced capex its controlling owner puts up"}
+finance.co.capex_growth_cap: {unit: per year, default: 0.15, by: "claude:D22", changes: [], note: "A-FS-C1: the most a company's fixed assets grow in a year from demand"}
+finance.named.capital_line: {unit: Rs lakh, default: 10.0, by: "claude:D22", changes: [], note: "A-FS-C3: the named-company line, paid-up capital plus reserves at 1959 prices (D22 6.1)"}
+finance.named.max_new_per_bin: {unit: count, default: 2, by: "claude:D22", changes: [], note: "A-FS-C3: the most companies one bin promotes in a year (D22 6.2)"}

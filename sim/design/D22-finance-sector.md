@@ -978,6 +978,13 @@ Shadow: `finance.register` each January from 1959; nothing reads it. Report `col
 - Opening: state 51.3%, Kerala private and public 24.8%, foreign 22.0%; top five groups own 14.2% (12.2% in 1947); offsets Rs 771 lakh (4.2%).
 - `works.csv`: canon names; `indal` and `tomco` owner `foreign` (prod's outputs unchanged in the 1959-60 pair).
 
+### G2 as built (T-0135, 2026-11-16)
+
+Shadow: `finance.companies` each December from 1959. `world/companies.py`: accounts (A-FS-C1, C2), Lintner dividends and consolidation
+(A-FS-C5), finance of investment in 5.5's order with unfinanced capex as events, Pareto promotion with a private random stream (A-FS-C3),
+one name generator with a real-name blocklist (A-FS-C4), chronicles from the register. Railways, harbour, power and finance bins do not promote.
+Report `collab/reports/T-0135.md`.
+
 Order: G0 → G1 → G2 → G3 → G5 → G4 → G6 → G7 → G8 → G9. G3 and G5 come before households because the banks and the RBK fix the rates the
 households face. G4 can run beside G6 and G7. Suggested first live date: 1960-01 for G0-G3 (shadow in 1959), later phases as built.
 

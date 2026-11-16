@@ -42,7 +42,7 @@ class Finance(BaseEngine):
     phase = "close"
     after = ("ledger", "accounts")
     reads = ("ledger.balances",)
-    writes = ("finance.month", "finance.year", "finance.register")
+    writes = ("finance.month", "finance.year", "finance.register", "finance.companies")
     posts = ()
 
     def __init__(self) -> None:
@@ -50,6 +50,9 @@ class Finance(BaseEngine):
         self.register = None                   # G1: world.register.Register, opened at the first native month (D22 6.4)
         self.bins: dict = {}                   # G1: the unnamed remainder, sector x owner class, Rs lakh
         self.offsets: dict = {}                # G1: the logged conditioning offsets of the opening (D7)
+        self.accounts: dict = {}               # G2: entity id -> accounts (world/companies.py)
+        self.prev_output: dict = {}            # G2: last year's nominal output by accounts sector (the activity index)
+        self.floor: float | None = None        # G2: the bins' Pareto floor, fitted once at the opening
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         """An import year: nothing is published; the engine is off before 1959 (params/world_modes.yaml)."""
@@ -170,7 +173,52 @@ class Finance(BaseEngine):
             world.put("finance.year", self.year_matrices(ledger, self.months, tick.label), self.key)
             self.months = []
         self.step_register(world, tick)
+        if tick.month == 12:
+            self.step_companies(world, tick)
         return Result()
+
+    # ---------------------------------------------------------------------------------------------------- G2: company accounts
+    def co_levers(self, world, label: str) -> dict:
+        L = lambda p: float(lever(world, p, label))       # noqa: E731
+        return {"delta": L("finance.co.delta"), "r_loan": L("finance.co.r_loan"), "r_debenture": L("finance.co.r_debenture"),
+                "tax": L("finance.co.tax"), "leverage_cap": L("finance.co.leverage_cap"), "issue_cap": L("finance.co.issue_cap"),
+                "parent_share": L("finance.co.parent_share"), "capex_growth_cap": L("finance.co.capex_growth_cap"),
+                "fee_share": L("finance.agency.fee_share"), "line": L("finance.named.capital_line"),
+                "max_new": L("finance.named.max_new_per_bin")}
+
+    def step_companies(self, world, tick: Tick) -> None:
+        """D22 G2, each December: accounts, dividends, finance of investment, consolidation, promotion and naming. Shadow."""
+        import numpy as np
+        from .. import companies as co
+        from .. import finance_era
+        from .. import register as rg
+        label = tick.label
+        par, lev = co.load_params(), self.co_levers(world, label)
+        reg = self.register
+        rng = np.random.default_rng([int(getattr(world, "seed", 0) or 0), tick.year, 22])   # private: no shared stream is drawn
+        namer = co.Namer(reg, par)
+        events = []
+        if self.floor is None:
+            self.floor = co.bin_floor(self.bins, par)
+            events += co.name_pending_houses(reg, rng, namer)
+        an = rg.analyse(reg, label, float(lever(world, "finance.control.threshold_listed", label)),
+                        float(lever(world, "finance.control.threshold_unlisted", label)))
+        for eid, a in co.opening_accounts(reg, an, par, lev).items():
+            self.accounts.setdefault(eid, a)
+        out = (world.state.get("accounts", {}).get("year") or {}).get("output", {}).get("by_sector", {})
+        activity = {}
+        for sec, sp in par["sectors"].items():
+            now, prev = out.get(sp["acct"]), self.prev_output.get(sp["acct"])
+            activity[sec] = (float(now) / float(prev)) if now and prev else 1.0
+        self.prev_output = {k: float(v) for k, v in out.items()}
+        market = finance_era.gate_open("stock_exchange_first", label)
+        res = co.year_step(reg, an, self.accounts, par, lev, activity, market, tick.year)
+        events += res["events"]
+        groups = co.consolidate(reg, an, self.accounts, label)
+        events += co.promote(reg, self.bins, par, lev, rng, tick.year, self.floor, namer)
+        world.put("finance.companies", {"label": label, "unit": "Rs lakh", "activity": activity, "market_open": market,
+                                        "accounts": self.accounts, "groups": groups, "dividends": res["dividends_paid"],
+                                        "events": events, "floor": self.floor}, self.key)
 
     # ---------------------------------------------------------------------------------------------------- G1: the register
     def open_register(self) -> None:
@@ -209,7 +257,9 @@ class Finance(BaseEngine):
         (folder / "finance.json").write_text(json.dumps({"months": self.months}), encoding="utf-8")
         if self.register is not None:
             (folder / "register.json").write_text(json.dumps({"register": self.register.to_plain(), "bins": self.bins,
-                                                              "offsets": self.offsets}), encoding="utf-8")
+                                                              "offsets": self.offsets, "accounts": self.accounts,
+                                                              "prev_output": self.prev_output, "floor": self.floor}),
+                                                  encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "finance.json"
@@ -221,3 +271,4 @@ class Finance(BaseEngine):
             d = json.loads(r.read_text(encoding="utf-8"))
             self.register = Register.from_plain(d["register"])
             self.bins, self.offsets = d.get("bins", {}), d.get("offsets", {})
+            self.accounts, self.prev_output, self.floor = d.get("accounts", {}), d.get("prev_output", {}), d.get("floor")

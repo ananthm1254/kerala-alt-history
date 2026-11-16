@@ -218,7 +218,8 @@ def analyse(reg: Register, label: str, threshold_listed: float = 0.20, threshold
             wedge[e] = ctrl_r - float(U[o, k])
         else:
             wedge[e] = None
-    return {"owners": owns, "entities": ents, "U": U, "V": V, "controller": controller, "groups": groups, "wedge": wedge}
+    return {"owners": owns, "entities": ents, "D": D, "A": A, "U": U, "V": V, "controller": controller, "groups": groups,
+            "wedge": wedge}
 
 
 def concentration(reg: Register, label: str, an: dict, bins: dict) -> dict:
