@@ -85,7 +85,7 @@ def month_step(book: dict, agg: dict, lev: dict, distress: dict, rng, label: str
     grow = {b: (banks[b]["deposits"] / prev_dep[b]) if prev_dep[b] > 0 else 1.0 for b in live}
     _normalise(book, "loans", {b: banks[b]["loans"] * grow[b] for b in live}, agg["loans"])
     _normalise(book, "paper", {b: banks[b]["paper"] * grow[b] for b in live}, agg["paper"])
-    r_l, r_d = agg["lending_rate"], agg["lending_rate"] - lev["spread"]
+    r_l, r_d = agg["lending_rate"], lev["deposit_cost"]
     for b in live:
         x = banks[b]
         d_own = distress.get(x["owner"], 0.0)
@@ -164,16 +164,14 @@ def december(book: dict, lev: dict, year: int) -> list[dict]:
 def coop_dfi_step(state: dict, par: dict, lev: dict, agg: dict, year: int, month: int) -> dict:
     """Co-operative tiers (D22 7.6) as one aggregate, and the DFIs' loan books (7.7), monthly."""
     co = state.setdefault("coop", {})
-    if not co:
+    if "coop_deposits" in agg:                                 # the ledger's co-operative balances (A-FS-B6)
+        co["deposits"], co["loans"] = float(agg["coop_deposits"]), float(agg["coop_loans"])
+    else:                                                      # no ledger: a ratio to bank deposits
         co["deposits"] = lev["coop_dep_ratio"] * agg["deposits"]
         co["loans"] = co["deposits"] * float(par["coop"]["loans_to_deposits"])
-        co["overdue"] = co["loans"] * float(par["coop"]["overdue_ratio"])
-    target_dep = lev["coop_dep_ratio"] * agg["deposits"]
-    co["deposits"] += (target_dep - co["deposits"]) / 12.0
-    co["loans"] = co["deposits"] * float(par["coop"]["loans_to_deposits"])
-    target_od = lev["coop_overdue"] * co["loans"]
-    co["overdue"] += (target_od - co["overdue"]) / 12.0
-    co["apex_borrowing"] = co["loans"] - co["deposits"]
+    co.setdefault("overdue", co["loans"] * float(par["coop"]["overdue_ratio"]))
+    co["overdue"] += (lev["coop_overdue"] * co["loans"] - co["overdue"]) / 12.0
+    co["apex_borrowing"] = max(0.0, co["loans"] - co["deposits"])
     dfi = state.setdefault("dfi", {})
     for d in par["dfi"]:
         x = dfi.setdefault(d["id"], {"name": d["name"], "loans": float(d["opening_loans"]), "drawn": float(d["opening_loans"])})

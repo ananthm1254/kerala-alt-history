@@ -54,9 +54,9 @@ finance.named.max_new_per_bin: {unit: count, default: 2, by: "claude:D22", chang
 # ---- G3 (D22 7): banks, co-operatives, development finance
 finance.bank.k_trust: {unit: elasticity, default: 2.0, by: "claude:D22", changes: [], note: "A-FS-B4: deposit share elasticity to a bank's trust (a run halves trust -> a quarter of the share); band 1-4"}
 finance.bank.trust_recovery: {unit: per month, default: 0.05, by: "claude:D22", changes: [], note: "A-FS-B4: trust returns toward 1 at this rate a month (half-life about a year)"}
-finance.bank.spread: {unit: per year, default: 0.025, by: "claude:D22", changes: [], note: "A-FS-B5: lending rate less the deposit rate (Indian banks 1950s: advances 6-7%, fixed deposits 3-4.5%)"}
+finance.bank.deposit_cost: {unit: per year, default: 0.022, by: "claude:D22", changes: [], note: "A-FS-B5: average interest cost of all deposits: about 45% current and savings at 0-1.5% and 55% fixed at 3-4.5% (Indian scheduled banks, late 1950s); band 0.015-0.03"}
 finance.bank.r_paper: {unit: per year, default: 0.04, by: "claude:D22", changes: [], note: "A-FS-B5: yield on banks' government paper (Kerala Loans about 4% in 1959; G5 replaces it with the paper market)"}
-finance.bank.opex: {unit: share of deposits a year, default: 0.015, by: "claude:D22", changes: [], note: "A-FS-B5: banks' operating cost; band 0.01-0.025"}
+finance.bank.opex: {unit: share of deposits a year, default: 0.012, by: "claude:D22", changes: [], note: "A-FS-B5: banks' operating cost; band 0.008-0.02"}
 finance.bank.lgd: {unit: share, default: 0.6, by: "claude:D22", changes: [], note: "A-FS-B5: loss given default on bad loans (provision charged on new bad loans)"}
 finance.bank.cap_req: {unit: capital / loans, default: 0.12, by: "claude:D22", changes: [], note: "A-FS-B5: the capital a bank is expected to hold; the hazard rises with the gap below it"}
 finance.bank.hazard.b0: {unit: logit, default: -8.0, by: "claude:D22", changes: [], note: "A-FS-B8: base monthly failure logit of a sound tier-A bank (0.03% a month); calibrated so tier-A failures are 0.1-1 a year in 1959-60 (test_d22_g3)"}

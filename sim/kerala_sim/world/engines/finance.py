@@ -184,7 +184,7 @@ class Finance(BaseEngine):
     # ---------------------------------------------------------------------------------------------------- G3: banks
     def bank_levers(self, world, label: str) -> dict:
         L = lambda p: float(lever(world, p, label))       # noqa: E731
-        return {"k_trust": L("finance.bank.k_trust"), "trust_recovery": L("finance.bank.trust_recovery"), "spread": L("finance.bank.spread"),
+        return {"k_trust": L("finance.bank.k_trust"), "trust_recovery": L("finance.bank.trust_recovery"), "deposit_cost": L("finance.bank.deposit_cost"),
                 "r_paper": L("finance.bank.r_paper"), "opex": L("finance.bank.opex"), "lgd": L("finance.bank.lgd"),
                 "cap_req": L("finance.bank.cap_req"), "b0": L("finance.bank.hazard.b0"), "b_cap": L("finance.bank.hazard.b_cap"),
                 "b_conn": L("finance.bank.hazard.b_conn"), "b_bad": L("finance.bank.hazard.b_bad"), "b_panic": L("finance.bank.hazard.b_panic"),
@@ -197,12 +197,20 @@ class Finance(BaseEngine):
 
     @staticmethod
     def credit_aggregate(world) -> dict | None:
+        """The bank aggregate G3 splits (A-FS-B1): the ledger's bank and co-operative balances (the accounting truth, A-FS-1), with the
+        money kit's small-bank count, panic and lending rate. Without a ledger, the money kit's own deposits, loans and paper."""
         c = (world.state.get("money", {}) or {}).get("credit")
         if not c:
             return None
-        return {"deposits": float(c.get("bank_deposits_lakh", 0.0)), "loans": float(c.get("bank_loans_lakh", 0.0)),
-                "paper": float(c.get("p5_paper", 0.0) or 0.0), "small_open": c.get("small_open"), "panic": float(c.get("panic", 0.0) or 0.0),
-                "lending_rate": float(c.get("lending_rate", 0.06))}
+        agg = {"deposits": float(c.get("bank_deposits_lakh", 0.0)), "loans": float(c.get("bank_loans_lakh", 0.0)),
+               "paper": float(c.get("p5_paper", 0.0) or 0.0), "small_open": c.get("small_open"), "panic": float(c.get("panic", 0.0) or 0.0),
+               "lending_rate": float(c.get("lending_rate", 0.06)), "source": "money.credit"}
+        led = getattr(getattr(world, "by_key", {}).get("ledger"), "ledger", None)
+        if led is not None:
+            agg.update({"deposits": led.balance("bank", "deposits"), "loans": led.balance("bank", "loans"),
+                        "paper": led.balance("bank", "gov_debt_dom"), "coop_deposits": led.balance("coop", "deposits"),
+                        "coop_loans": led.balance("coop", "loans"), "source": "ledger"})
+        return agg
 
     def step_banks(self, world, tick: Tick) -> None:
         """D22 G3, monthly: split the money engine's bank aggregate across the bank register; hazard, runs, resolution; co-ops, DFIs."""
