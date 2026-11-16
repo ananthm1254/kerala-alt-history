@@ -1,0 +1,109 @@
+# D21: Public finance — the payroll and the Plan's capital budget
+
+Status: **design, proposed 2026-11-16** (user asked for it after the 1956-66 non-canon review). Nothing here is canon or built.
+Calibration figures come from `research/real-budgets-1950-1966.md` (section 6 is filled when it lands).
+
+## 1. Why
+
+The 1956-66 non-canon run (`world-1956-01_1966-12-nc_lp-s1955`) showed:
+
+| finding | number | cause |
+|---|---|---|
+| public investment is tiny | Rs 2-3 crore a year, about 0.3% of GDP | `econ_fiscal.yaml capital.ratio_of_gdp: 0.003` (C placeholder); the Plan's size is not spent |
+| the Plan has no money | canon Second Plan Rs 19,200 lakh 1958-63 (about Rs 38 crore a year) | only its sector *shares* act (`kits/plan.py`, pull on budget heads) |
+| teachers barely grow | 27,706 → 29,141 in 1957-66 (+5%) while population +22% | `kits/capacity.py` treats teachers as a stock built by real spending with depreciation, not posts on a payroll |
+| construction shrinks | output index 0.79 by 1966 | total investment fell about a third 1960-63; prod reads econ's investment share, not the register |
+| government wage bill unknown | — | budget heads are lump sums; no employees, pay scales, DA or pay revisions |
+
+## 2. What exists (keep it)
+
+- **Revenue**: tax heads levied on sector value added (A-EC23), buoyancy, effort (`econ_fiscal.yaml`).
+- **Budget**: the government agent's July budget pass: 8 spending heads, envelope from revenue and the deficit rule, policy
+  catalogue, the Plan's pull on heads (A-J3*).
+- **Development Fund**: projects (`params/projects.yaml`, development engine) with capital, running costs into the budget,
+  external loans, debt-service check (builds engine).
+- **Capacity**: teachers, beds, dispensaries, road miles from head spending (A-FC-*); power from development.
+- **Investment register** (D16 phase 5, live from 1957): every investor's capex, posted to the accounts.
+- **Labour engine**: bargaining units, strikes, wages; the DA on plantations is indexed to the CPI (canon, June 1956).
+
+## 3. Design A — the payroll
+
+A **cadre table** replaces the lump sum for the wage part of each head.
+
+- Cadres (one row each): general administration, police, revenue and land, teachers (government schools), teachers (aided
+  schools, if the State pays them), health staff, engineering (PWD, irrigation, electricity), the Kerala Defence Force, other.
+- Each cadre has **posts** (sanctioned), **filled** (lag to recruit), a **grade mix** (last grade, clerical, technical,
+  teacher, gazetted) and a **basic pay by grade**. Wage bill = Σ filled × basic × (1 + DA) + allowances.
+- **DA**: neutralises a share of CPI rise since the last pay revision (the share is a policy number).
+- **Pay revisions**: a government decision (a pay commission event) every few years or under pressure. The pressure is
+  government employees as a **bargaining unit** in the labour engine (the NGO and teachers' unions), with salience in politics.
+- **Posts**: sanctioned in the budget pass. Each cadre has a driver: pupils per teacher (from the school-age population and
+  enrolment), beds per nurse/doctor (from the beds stock), population per policeman. The government chooses the ratio (policy),
+  and the envelope caps it.
+- **Outputs**: `payroll.year` (posts, filled, wage bill by cadre, DA, pay index), public employment to the labour and econ
+  engines (public_admin/education/health workers), the wage bill as the wage part of each head, pensions later (F5).
+- **Capacity**: teachers and health staff become **filled posts**, not a depreciating stock. Buildings (classrooms, beds,
+  dispensaries, roads) stay stocks built by capital spending (design B).
+
+## 4. Design B — the Plan as a capital budget
+
+- The Plan has a **size** as well as shares. Canon Second Plan: Rs 19,200 lakh (core 15,700, reserve 3,500), 1958-63.
+- **Annual Plan** (each July budget): this year's outlay = the Plan's remaining size phased over its remaining years, cut to
+  **resources**: revenue surplus + market borrowing (within the debt rule) + external loans + Development Fund. The gap is the
+  **shortfall**; fulfilment uses it (A-J3f/g already exist for shares).
+- **Spending by head of development**: agriculture and irrigation, power, industry (the Development Fund's projects), roads and
+  transport, education, health, housing and urban, other. Each head funds:
+  - **named projects** (projects.yaml: Kayamkulam, Neriamangalam, Vizhinjam...), as now; and
+  - a **schemes pool** with unit costs that builds stocks: classrooms, beds, dispensaries, road miles, irrigated acres, minor works.
+- Plan capital goes to the **investment register** as public capex, so construction and capital-goods demand follow
+  (econ through the register; the production layer once its register link is on).
+- Plan **revenue items** (new teachers, health staff, extension workers) become posts in design A after the scheme completes
+  (the committed-expenditure tail that real Indian states carried into the next Plan).
+- `capital.ratio_of_gdp` retires. Its role passes to the Annual Plan outside named projects.
+
+## 5. Links
+
+| from | to | what |
+|---|---|---|
+| payroll | labour | government employees as a bargaining unit; public wage settlements |
+| payroll | econ / accounts | wage bill = government consumption (wages); public employment |
+| payroll | politics | pay revision and DA as issues; the employees' unions |
+| Plan | investment register | public capex by asset sector → construction, machinery, imports |
+| Plan | capacity, development | schemes build stocks; projects as now |
+| register | prod | construction demand (needs the user's decision on the prod–register link, D20 section 9) |
+| budget | both | the envelope and the debt rule bind both; the Plan's pull on heads stays |
+
+## 6. Calibration (from the research)
+
+To fill from `research/real-budgets-1950-1966.md`:
+- wage bill share of revenue spending, Travancore-Cochin and Kerala 1950-66;
+- employees by cadre (teachers, police, others) and pay scales by grade;
+- pay revision and DA history (real Kerala);
+- Plan outlays and actuals by head (First to Third Plans);
+- capital to revenue spending, and Ceylon's ratios as the sovereign comparator.
+
+Real mode backtest: Kerala 1957-66 budgets (totals, the capital share, the wage bill share, teachers) within stated bars.
+
+## 7. Decisions for the user (canon)
+
+1. **Does the Second Plan's Rs 19,200 lakh become real spending**, phased and cut to resources from the July 1959 budget?
+   Recommended: yes. Canon has adopted it, and the engine spending only its shares is a method gap, not a choice.
+2. **Government employees' DA**: indexed (like plantation DA since 1956) or discretionary, with pay commissions every 5-7 years?
+   Recommended: discretionary, with the union pressing through the labour engine.
+3. **Aided-school teachers paid directly by the State?** (Real Kerala's Education Act of 1958-59 brought this in.) It adds
+   tens of thousands of posts to the payroll and is a big political storyline. Recommended: propose it as a decision point
+   in the next year's proposal, not decided here.
+4. **Pensions**: model now or later? Recommended: later (F5). They matter from the 1970s.
+5. **Production layer ↔ investment register link** (pending from D20 section 9): needed for construction to follow public works.
+
+## 8. Build phases
+
+| phase | what | test |
+|---|---|---|
+| F1 | cadre table, wage bill, posts sanctioned in the budget pass; shadow (the heads keep their totals) | the wage bill share within the real band at the base year |
+| F2 | DA, pay revisions, government employees as a bargaining unit | DA path against CPI; a revision event fires under pressure |
+| F3 | the Plan's size: Annual Plan, resources, shortfall; schemes pool with unit costs; to the investment register | Plan actual / Plan size against real Kerala's Second Plan fulfilment |
+| F4 | live switch: heads = wage bill + non-wage; capacity teachers = filled posts; `ratio_of_gdp` retired | real-mode backtest 1957-66 (section 6); a 1959-66 non-canon run |
+| F5 | pensions, the committed tail of Plan schemes | later |
+
+Each phase logs its assumptions (A-PF-*) in `ENGINES.md`. No canon year is rerun without the user's say.
