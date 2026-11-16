@@ -53,7 +53,7 @@ class Government(BaseEngine):
     reads = ("~econ.year", "~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~money.month", "~agriculture.ration", "~disasters.ledger", "~development.month",
              "~capacity_state.index", "~identity.pressure", "~labour.month", "~firms_agent.stock", "~development.power", "~society.literacy", "~development.education")
     writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state", "government.recap", "government.plan")
-    posts = ("loan", "repay", "interest:market_loans", "interest:ways_means", "import")                 # L-1: treasury financing (loan, instrument gov_debt_dom)
+    posts = ("loan", "repay", "interest:market_loans", "interest:ways_means", "interest:external_debt", "import")                 # L-1: treasury financing (loan, instrument gov_debt_dom)
     stop_on_fork = True       # a critical fork halts the run (D5 9); tests and smoke runs may turn it off
 
     def __init__(self) -> None:
@@ -76,6 +76,8 @@ class Government(BaseEngine):
         self.financing: dict = {}
         self.mkt: dict = {"stock": 0.0, "interest_annual": 0.0}       # T-0078 item 3: the rupee market-loan stock and its yearly interest
         self.wm: dict = {"stock": 0.0}                                  # the RBK ways-and-means advance outstanding
+        self.ext: dict = {"stock": 0.0, "interest_annual": 0.0}       # D21 F3 (A-PF-P6): external Plan credits outstanding (concessional)
+        self.plan_credit_draw = 0.0                                      # the July budget's Plan credit for the coming year (A-PF-P6)
         self.equalisation_account_lakh: float = 0.0                     # T-0081 C2: food price-equalisation account stock
         self.plan: dict | None = None          # T-0079 J3: the five-year plan (None until the Planning Board is in force and a budget is passed)
         self.recap_done: list[str] = []
@@ -489,6 +491,15 @@ class Government(BaseEngine):
         from ..kits import deficit as dk
         dc = {**dk.DEFAULTS, **((self.cfg.get("financing") or {}).get("deficit") or {})}
         mk, wm = self.mkt, self.wm
+        ex = self.ext
+        if ex["stock"] > 1e-9:                                   # A-PF-P6: external Plan credits: interest and straight-line repayment to the rest of the world
+            ec = self._credit_cfg()
+            interest, amort = ex["interest_annual"] / 12.0, ex["stock"] / float(ec["term_years"]) / 12.0
+            res.posts.append({"kind": "interest:external_debt", "frm": "gov", "to": "row", "amount_lakh": round(interest, 6)})
+            res.posts.append({"kind": "repay", "frm": "gov", "to": "row", "amount_lakh": round(amort, 6), "instrument": "gov_debt_ext", "direction": "decrease",
+                              "ref": "financing:plan_credit_repayment"})
+            ex["interest_annual"] *= 1.0 - amort / ex["stock"]
+            ex["stock"] -= amort
         if mk["stock"] > 1e-9:
             interest, amort = mk["interest_annual"] / 12.0, mk["stock"] / float(dc["market_term_years"]) / 12.0
             res.posts.append({"kind": "interest:market_loans", "frm": "gov", "to": "bank", "amount_lakh": round(interest, 6)})
@@ -512,6 +523,12 @@ class Government(BaseEngine):
                 wm["leaked"] = wm.get("leaked", 0.0) + leak
         if not f or f.get("left", 0) <= 0 or tick.label < f["start"]:
             return
+        if f.get("external_m", 0.0) > 0:                         # A-PF-P6: the Plan credit is drawn in twelve instalments
+            amt = f["external_m"]
+            res.posts.append({"kind": "loan", "frm": "row", "to": "gov", "amount_lakh": round(amt, 6), "instrument": "gov_debt_ext", "direction": "increase",
+                              "ref": "financing:plan_credit"})
+            self.ext["interest_annual"] += amt * float(self._credit_cfg()["rate"])
+            self.ext["stock"] += amt
         for inst, amt, frm in (("market", f.get("market_m", 0.0), "bank"), ("ways_and_means", f.get("wm_m", 0.0), "rbk"), ("monetised", f.get("adhoc_m", 0.0), "rbk")):
             if amt > 0:
                 res.posts.append({"kind": "loan", "frm": frm, "to": "gov", "amount_lakh": round(amt, 6), "instrument": "gov_debt_dom", "direction": "increase",
@@ -533,9 +550,18 @@ class Government(BaseEngine):
         from ..kits import deficit as dk
         dc = {**dk.DEFAULTS, **((self.cfg.get("financing") or {}).get("deficit") or {})}
         mk, wm, f = copy.deepcopy(self.mkt), copy.deepcopy(self.wm), copy.deepcopy(self.financing)
+        ex, ec = copy.deepcopy(self.ext), self._credit_cfg()
         total = 0.0
         for m in range(1, 13):
             label = f"{year}-{m:02d}"
+            if ex["stock"] > 1e-9:                                # A-PF-P6
+                amort = ex["stock"] / float(ec["term_years"]) / 12.0
+                total += ex["interest_annual"] / 12.0
+                ex["interest_annual"] *= 1.0 - amort / ex["stock"]
+                ex["stock"] -= amort
+            if f and f.get("left", 0) > 0 and label >= f["start"] and f.get("external_m", 0.0) > 0:
+                ex["interest_annual"] += f["external_m"] * float(ec["rate"])
+                ex["stock"] += f["external_m"]
             if mk["stock"] > 1e-9:
                 interest, amort = mk["interest_annual"] / 12.0, mk["stock"] / float(dc["market_term_years"]) / 12.0
                 total += interest
@@ -553,6 +579,11 @@ class Government(BaseEngine):
                 f["left"] -= 1
         return total
 
+    def _credit_cfg(self) -> dict:
+        """A-PF-P6: plan.yaml annual_plan.credit (share of the phased Plan, rate, term); off (share 0) without it."""
+        c = ((plan_kit.cfg().get("annual_plan") or {}).get("credit") or {})
+        return {"share": float(c.get("share", 0.0)), "rate": float(c.get("rate", 0.03)), "term_years": float(c.get("term_years", 20.0))}
+
     def _plan_financing(self, world, tick, deficit_lakh, revenue, spending, rng, res) -> dict:
         """The year's plan (from the month after the budget, twelve monthly instalments): deposits, market loans, ways and means, unfunded."""
         from ..kits import deficit as dk
@@ -564,16 +595,19 @@ class Government(BaseEngine):
         amort = self.mkt["stock"] / float(dc["market_term_years"])            # next year's principal falls due: gross borrowing need
         service = self.mkt["interest_annual"] + self.wm["stock"] * float(dc["wm_rate"]) + self.wm.get("adhoc", 0.0) * float(dc["adhoc_rate"])
         overdraft = max(0.0, -float(sheet.get("gov_deposits_lakh") or 0.0))   # C-1: the treasury's declared overdraft is part of the year's borrowing need
-        need = max(0.0, float(deficit_lakh)) + amort + service + overdraft
+        ec = self._credit_cfg()
+        service += self.ext["interest_annual"] + self.ext["stock"] / float(ec["term_years"])      # A-PF-P6: external Plan credits are serviced too
+        ext_draw, self.plan_credit_draw = float(self.plan_credit_draw), 0.0
+        need = max(0.0, float(deficit_lakh) - ext_draw) + amort + service + overdraft
         wf = dk.waterfall_deposits(need, float(sheet.get("gov_deposits_lakh") or 0.0), sheet.get("cover_months"), revenue, spending,
                                    cap_share * float(revenue), self.wm["stock"], dc,
                                    ring_fenced_lakh=float(getattr(self, "equalisation_account_lakh", 0.0)))   # T-0081 r2 (A-EQ4)
         m = tick.month + 1
         y = tick.year + (m - 1) // 12
         m = (m - 1) % 12 + 1
-        self.financing = {"start": f"{y}-{m:02d}", "left": 12, "market_m": wf["market"] / 12.0, "wm_m": wf["ways_and_means"] / 12.0, "adhoc_m": wf.get("monetised", 0.0) / 12.0, "rate": rate,
+        self.financing = {"start": f"{y}-{m:02d}", "left": 12, "external_m": ext_draw / 12.0, "market_m": wf["market"] / 12.0, "wm_m": wf["ways_and_means"] / 12.0, "adhoc_m": wf.get("monetised", 0.0) / 12.0, "rate": rate,
                           "primary": "market" if wf["market"] >= wf["ways_and_means"] else "ways_and_means",
-                          "mix": {"market": wf["market"], "ways_and_means": wf["ways_and_means"], "monetised": wf.get("monetised", 0.0)}}
+                          "mix": {**({"external": ext_draw} if ext_draw > 0 else {}), "market": wf["market"], "ways_and_means": wf["ways_and_means"], "monetised": wf.get("monetised", 0.0)}}
         return {**self.financing, "split": wf, "need_lakh": round(need, 4), "service_lines": {"overdraft_lakh": round(overdraft, 4), "market_interest_lakh": round(self.mkt["interest_annual"], 4),
                 "ways_means_interest_lakh": round(self.wm["stock"] * float(dc["wm_rate"]), 4), "market_amortisation_lakh": round(amort, 4)}}
 
@@ -735,6 +769,7 @@ class Government(BaseEngine):
             return None
         if tick.label > plan["end"]:                       # a plan holiday: no new plan, the last Annual Plan repeats (A-PF-P1)
             T, rev_part, dev, phased, resources = float(last.get("T", 0.0)), float(last.get("rev_part", 0.0)), 0.0, None, None
+            draw = 0.0                                                     # a holiday has no new credits
             holiday = True
         else:
             holiday = False
@@ -746,6 +781,11 @@ class Government(BaseEngine):
                 plan["spent_lakh"] = size * min(max(months(plan["start"], tick.label) + 1, 0) / total, 1.0)
             years_left = max(1, int(plan["end"][:4]) - tick.year)
             phased = max(size - float(plan["spent_lakh"]), 0.0) / years_left
+            credit = self._credit_cfg()["share"] * phased                 # A-PF-P6: foreign Plan credits pledged against the phased core
+            reserve = float(plan.get("reserve_lakh") or 0.0) if apc.get("use_core", True) and plan.get("core_lakh") else 0.0
+            res_left = max(reserve - float(plan.get("reserve_spent_lakh", 0.0)), 0.0)
+            res_phase = min(res_left / years_left, credit)                 # A-PF-P6: the reserve is released only as far as the credits come
+            phased += res_phase
             dev = 0.0
             try:
                 dev_m = world.get("~development.month", self.key) or {}
@@ -753,10 +793,14 @@ class Government(BaseEngine):
             except Exception:
                 dev = 0.0
             own_need = max(phased - dev, 0.0)
-            resources = max(revenue - float(doc["spending_lakh"]), 0.0) + float(apc["borrow_share"]) * revenue      # A-PF-P2
+            resources = max(revenue - float(doc["spending_lakh"]), 0.0) + float(apc["borrow_share"]) * revenue + credit      # A-PF-P2, P6
             T = min(own_need, resources)
+            draw = min(credit, T)                                          # only what the Plan spends is drawn
+            self.plan_credit_draw = draw
+            rel = min(res_phase, max(T + dev - (phased - res_phase), 0.0))   # the reserve is spent last, out of what exceeds the core's phase
+            plan["reserve_spent_lakh"] = float(plan.get("reserve_spent_lakh", 0.0)) + rel
             rev_part = T * float(apc["revenue_share"])                                                              # A-PF-P3
-            plan["spent_lakh"] = float(plan["spent_lakh"]) + T + dev
+            plan["spent_lakh"] = float(plan["spent_lakh"]) + T + dev - rel
         cap = T - rev_part
         rev_inc = rev_part - float(last.get("rev_part", 0.0))
         rows.append({"id": f"AP-{tick.year}-cap", "year": year, "kind": "set_capital", "head": ANNUAL_PLAN_HEAD, "lakh": round(cap, 2),
@@ -777,7 +821,7 @@ class Government(BaseEngine):
         add = cap + rev_inc
         doc["spending_lakh"] = round(float(doc["spending_lakh"]) + add, 2)
         doc["deficit_lakh"] = round(float(doc["deficit_lakh"]) + add, 2)
-        rec = {"T": round(T, 2), "rev_part": round(rev_part, 2), "cap": round(cap, 2), "dev": round(dev, 2), "holiday": holiday,
+        rec = {"T": round(T, 2), "credit": round(draw, 2), "rev_part": round(rev_part, 2), "cap": round(cap, 2), "dev": round(dev, 2), "holiday": holiday,
                "phased": None if phased is None else round(phased, 2), "resources": None if resources is None else round(resources, 2),
                "spent_lakh": round(float(plan.get("spent_lakh", 0.0)), 2),
                "shortfall": None if phased is None else round(max(phased - T - dev, 0.0), 2), "year": year}
@@ -1101,7 +1145,7 @@ class Government(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "government.json").write_text(json.dumps({"in_force": self.in_force, "bills": self.bills, "s0": self.s0,
-                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, "equalisation_account_lakh": self.equalisation_account_lakh, **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
+                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ext": self.ext, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, "equalisation_account_lakh": self.equalisation_account_lakh, **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "government.json"
@@ -1114,6 +1158,7 @@ class Government(BaseEngine):
             self.bank_failed_at = d.get("bank_failed_at")
             self.pending_exec, self.financing = d.get("pending_exec", []), d.get("financing", {})
             self.mkt, self.wm = d.get("mkt", {"stock": 0.0, "interest_annual": 0.0}), d.get("wm", {"stock": 0.0})
+            self.ext = d.get("ext", {"stock": 0.0, "interest_annual": 0.0})
             self.ministry_sig = tuple(d["ministry_sig"]) if d.get("ministry_sig") is not None else None
             self.last_election, self.ministry_changes, self.platforms = d.get("last_election"), d.get("ministry_changes", 0), d.get("platforms", {})
             self.salience, self.strike_hist = d.get("salience", {}), d.get("strike_hist", [])

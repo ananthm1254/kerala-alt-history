@@ -36,4 +36,7 @@ values:
     use_core: true
     borrow_share: 0.25              # A-PF-P2 (C): the same as the market-loan capacity (government.yaml financing.market_capacity_share)
     revenue_share: 0.30             # A-PF-P3 (C)
+    credit: {share: 0.20, rate: 0.03, term_years: 20}   # A-PF-P6 (C, user's option b 2026-11-16): foreign Plan credits = share x the phased core, drawn only as spent, at a
+                                                        # concessional rate, repaid straight-line; they also release the Plan's reserve. India's external assistance
+                                                        # financed roughly a quarter of its Second and Third Plans (to be sourced in the D22 finance research pass)
     successor: {share_of_gdp: 0.05, years: 5}     # A-PF-P5 (C): with no steered Plan, the Board drafts the next one at 5% of GDP a year (real Kerala 1960-65: 5-7%)

@@ -44,18 +44,39 @@ def test_annual_plan_phases_the_core_counts_earlier_months_and_nets_the_developm
     rec = g._annual_plan(w, T("1959-07"), 2000.0, doc, rows)
     # 12 of 60 months counted on schedule: 15700 x 0.2 = 3140 spent; (15700 - 3140) / 4 budgets = 3140 phased; dev 600
     assert abs(rec["phased"] - 3140.0) < 0.01 and rec["dev"] == 600.0
-    # resources: revenue surplus 0 + 0.25 x 2000 = 500 < own need 2540
-    assert rec["T"] == 500.0 and rec["cap"] == 350.0 and rec["rev_part"] == 150.0 and rec["shortfall"] == 2040.0
+    # credit 0.2 x 3140 = 628 (no reserve in this Plan... the reserve is only in plans with a core: here core 15700 has no reserve_lakh)
+    # resources: revenue surplus 0 + 0.25 x 2000 + 628 = 1128 < own need 2540
+    assert rec["T"] == 1128.0 and rec["credit"] == 628.0 and g.plan_credit_draw == 628.0 and rec["shortfall"] == 1412.0
+    assert abs(rec["cap"] - 789.6) < 0.01 and abs(rec["rev_part"] - 338.4) < 0.01
     cap = [r for r in rows if r["kind"] == "set_capital"]
-    assert cap[0]["year"] == 1960 and cap[0]["lakh"] == 350.0
-    assert abs(sum(r["lakh"] for r in rows if r["kind"] == "add_to_head") - 150.0) < 0.02
-    assert doc["deficit_lakh"] == 500.0 and abs(g.plan["spent_lakh"] - (3140.0 + 1100.0)) < 0.01
+    assert cap[0]["year"] == 1960 and cap[0]["lakh"] == 789.6
+    assert abs(sum(r["lakh"] for r in rows if r["kind"] == "add_to_head") - 338.4) < 0.02
+    assert doc["deficit_lakh"] == 1128.0 and abs(g.plan["spent_lakh"] - (3140.0 + 1728.0)) < 0.01
+
+
+def test_the_reserve_is_released_only_as_far_as_the_credits_come():
+    g = _gov()
+    g.plan["reserve_lakh"] = 3500.0
+    w = W({"~development.month": {"spent_lakh": {}}})
+    doc = _doc()
+    doc["spending_lakh"] = 0.0                     # a large surplus: resources do not bind
+    rec = g._annual_plan(w, T("1959-07"), 4000.0, doc, [])
+    # core phase 3140; credit 628; the reserve's phase 3500 / 4 = 875 is capped at the credit: 628
+    assert abs(rec["phased"] - 3768.0) < 0.01 and rec["T"] == 3768.0 and abs(g.plan["reserve_spent_lakh"] - 628.0) < 0.01
+
+
+def test_the_plan_credit_is_drawn_monthly_and_serviced():
+    g = Government()
+    g.ext = {"stock": 0.0, "interest_annual": 0.0}
+    g.financing = {"start": "1959-08", "left": 12, "external_m": 10.0, "market_m": 0.0, "wm_m": 0.0, "adhoc_m": 0.0, "rate": 0.05}
+    # twelve draws of 10 in 1960; each month pays a month's interest at 3% on the stock before that month's draw: 10 x 66 x 0.03 / 12 = 1.65, less amortisation
+    assert abs(g.debt_service_lakh(1960) - 1.65) < 0.05
 
 
 def test_the_next_budget_adds_only_the_increase_of_plan_revenue_spending_and_a_holiday_repeats(monkeypatch):
     from kerala_sim.world.kits import plan as plan_kit
     c = plan_kit.cfg()
-    c2 = {**c, "annual_plan": {k: v for k, v in c["annual_plan"].items() if k != "successor"}}
+    c2 = {**c, "annual_plan": {k: v for k, v in c["annual_plan"].items() if k not in ("successor", "credit")}}
     monkeypatch.setattr(plan_kit, "cfg", lambda: c2)
     g = _gov()
     w = W({"~development.month": {"spent_lakh": {}}})

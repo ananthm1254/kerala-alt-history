@@ -7,6 +7,10 @@ Non-canon 1956-66 (`nc_plan5` against `nc_lp`): the Board drafts a Second Plan o
 Rs 18,873 lakh. Public investment rises from Rs 2-3 crore to Rs 9-11 crore a year (about 1.2% of GDP). Resources bind every year:
 the Second Plan is 61% fulfilled (real Kerala 92%) and Plan spending is about 2% of GDP (real band 4-8%). Construction is unchanged
 (the production layer reads econ's investment share, not the register: D20 section 9 decision).
+With the user's option (b) (A-PF-P6, run `nc_planb`): Second Plan 88% fulfilled; public investment Rs 14-18 crore a year (1.7-2.4% of GDP,
+inside the band); Plan spending about 2.7% of GDP; external Plan credits outstanding Rs 53 crore by 1966. The Plan years also raise the
+RBK's ad hoc bills (printed money) from Rs 33 crore (no Plan) to about Rs 94 crore by 1966, leaking about Rs 72 crore through imports:
+deficit financing is a live storyline and an input to D22.
 Calibration figures come from `research/real-budgets-1950-1966.md` (section 6 is filled when it lands).
 
 ## 1. Why
