@@ -31,7 +31,7 @@ decimal shown. The 1956 wage bill is Rs 12.1 crore, not 10.8: the earlier runs l
 did not carry the new levers (fixed: a loaded World now gains params declared after it was saved).
 Non-canon 1956-66 with F5 and the split (`nc_f5`; last pay revision 1956): pensioners 50,000 → 56,000, pension bill Rs 1.7 crore (1956) →
 Rs 2.6 crore (1966) with DA relief; the development departments cadre follows the Plan's committed tail, so employees reach 208,366 in 1964
-(real 235,000; band 200-270k, now in band; teachers 1957 73,700, in band). A commission appointed in 1963-64 reports in 1965 (DA merged:
+(real 235,000; band 200-270k, now in band; teachers 1957 73,700, in band). A commission appointed in January 1964 reports in July 1965 (DA merged:
 16.9% → 7.4%); wage bill Rs 12.7 crore (1956) → Rs 21.4 crore (1966). In 1966 the head is Rs 3,136 lakh: police 555, secretariat and districts
 680, tax collection and forests 371, justice and jails 154, development departments 439, palace and Devaswom 249, pensions 252 (the model's
 pension bill: 256), other 435. GDP unchanged.
