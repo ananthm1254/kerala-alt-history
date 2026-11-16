@@ -23,6 +23,12 @@ from pathlib import Path
 
 from ..contract import BaseEngine, Result, Tick
 from ..ledger import INSTITUTIONS, INSTRUMENTS
+from ..fin_levers import lever
+
+
+def rg_links_valid(reg, label: str) -> list[dict]:
+    from ..register import valid_at
+    return [ln for ln in reg.links if valid_at(ln, label)]
 
 
 def _add(d: dict, key: str, inst: str, amount: float) -> None:
@@ -36,11 +42,14 @@ class Finance(BaseEngine):
     phase = "close"
     after = ("ledger", "accounts")
     reads = ("ledger.balances",)
-    writes = ("finance.month", "finance.year")
+    writes = ("finance.month", "finance.year", "finance.register")
     posts = ()
 
     def __init__(self) -> None:
         self.months: list[dict] = []           # this year's month summaries, in order (cleared each December)
+        self.register = None                   # G1: world.register.Register, opened at the first native month (D22 6.4)
+        self.bins: dict = {}                   # G1: the unnamed remainder, sector x owner class, Rs lakh
+        self.offsets: dict = {}                # G1: the logged conditioning offsets of the opening (D7)
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         """An import year: nothing is published; the engine is off before 1959 (params/world_modes.yaml)."""
@@ -160,14 +169,55 @@ class Finance(BaseEngine):
         if tick.month == 12:
             world.put("finance.year", self.year_matrices(ledger, self.months, tick.label), self.key)
             self.months = []
+        self.step_register(world, tick)
         return Result()
+
+    # ---------------------------------------------------------------------------------------------------- G1: the register
+    def open_register(self) -> None:
+        from .. import register_opening
+        op = register_opening.build()
+        self.register, self.bins, self.offsets = op["register"], op["bins"], op["offsets"]
+
+    def step_register(self, world, tick: Tick) -> None:
+        """Open the register at the first native month; publish `finance.register` each January (D22 5, G1). Shadow: read by nobody."""
+        if self.register is None:
+            self.open_register()
+        elif tick.month != 1:
+            return
+        world.put("finance.register", self.register_view(tick.label, world), self.key)
+
+    def register_view(self, label: str, world=None) -> dict:
+        from .. import register as rg
+        reg = self.register
+        an = rg.analyse(reg, label, float(lever(world, "finance.control.threshold_listed", label)),
+                        float(lever(world, "finance.control.threshold_unlisted", label)))
+        conc = rg.concentration(reg, label, an, self.bins)
+        U = {}
+        for i, o in enumerate(an["owners"]):
+            for k, e in enumerate(an["entities"]):
+                if an["U"][i, k] > 1e-6:
+                    U.setdefault(e, {})[o] = round(float(an["U"][i, k]), 6)
+        return {"label": label, "unit": reg.meta.get("unit"), "scale": reg.meta.get("scale"),
+                "n_owners": len(reg.owners), "n_entities": len(an["entities"]),
+                "links": rg_links_valid(reg, label), "integrated": U, "controller": an["controller"],
+                "groups": an["groups"], "wedge": an["wedge"], "concentration": conc,
+                "bins": self.bins, "offsets": self.offsets}
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "finance.json").write_text(json.dumps({"months": self.months}), encoding="utf-8")
+        if self.register is not None:
+            (folder / "register.json").write_text(json.dumps({"register": self.register.to_plain(), "bins": self.bins,
+                                                              "offsets": self.offsets}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "finance.json"
         if p.is_file():
             self.months = list(json.loads(p.read_text(encoding="utf-8")).get("months", []))
+        r = Path(folder) / "register.json"
+        if r.is_file():
+            from ..register import Register
+            d = json.loads(r.read_text(encoding="utf-8"))
+            self.register = Register.from_plain(d["register"])
+            self.bins, self.offsets = d.get("bins", {}), d.get("offsets", {})

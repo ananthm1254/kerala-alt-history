@@ -1,0 +1,7 @@
+# D22 G1: the register's rules (thresholds and fees are levers in policy/params/finance.yaml; this file holds structure only).
+version: 1
+opening: params/finance/register_1959.yaml
+firms_run: runs/firms-1938-1947-s1938
+publish_month: 1                 # finance.register is written each January (and at the opening)
+owner_classes: [state, kerala_private, household, public, cooperative, institution, foreign_sterling, foreign_indian, foreign_other]
+jv_rule: "two owners at 50/50, or a state and a foreign owner each over 0.25: tagged jv, consolidated in neither (D22 5.3)"

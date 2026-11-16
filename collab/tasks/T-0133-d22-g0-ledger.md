@@ -1,4 +1,4 @@
-status: open
+status: done
 runner: inline (one Claude Code session on Sonnet; branch from `claude/brave-rubin-22qp6n`, or `main` once PR #3 is merged)
 model: Sonnet
 created: 2026-11-16 by Claude
@@ -106,4 +106,4 @@ with and without the new engine, apart from the `finance.*` channels.
 - `CLAUDE.md` (levers convention), `AGENTS.md` (tests)
 
 ## Review
-<!-- Claude fills this in: merged / rejected and why -->
+Merged 2026-11-16 (fast-forward of `ccr-a44f4427-bk97nl`). Checked: the ledger diff (new institutions reported only once they hold something, so saved files stay byte-identical; `revalue` keeps I-2); 14 G0 tests pass here; full suite in the cloud 24 failed / 1382 passed / 8 errors, the same set as the base branch (missing world tables). The out-of-scope `schema.yaml` and `test_params_tree.py` edits were needed and are accepted.

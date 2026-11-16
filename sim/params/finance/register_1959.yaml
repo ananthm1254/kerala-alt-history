@@ -1,0 +1,164 @@
+# D22 G1 (T-0134): the owner and entity register opened at 1 January 1959 (D22 6.4). Every row carries `source` (a canon page or a
+# research file with its tag) or `assumption` (an A-FS-O* id in sim/ENGINES.md, with its band). Precedence: approved canon, then the
+# research files (R-CO research/real-kerala-companies-ownership.md; R-LF research/real-kerala-large-firms-1947-1960.md; CS
+# research/d22-canon-survey.md), then D22 section 15's verdicts.
+#
+# capital: capital employed in Rs lakh at 1959 prices (fixed plus working). A pure holding body or a bank has capital 0 here: holding
+# bodies are valued through what they hold, and banks' books are sized in G3 (the firms block's modern capital has no private bank equity).
+# sector: the firms block's sectors (params/firms.yaml), so entities and bins add up to the carried 1947 table (A-FS-O1).
+# The 15 saved groups of runs/firms-1938-1947-s1938/groups_top.json are added by the loader (group_map below), each with one
+# entity per sector it holds ("the house's companies in <sector>"), sized from its 1947 capital; named entities they own are carved out.
+version: 1
+date: "1959-01"
+unit: "Rs lakh, 1959 prices"
+
+scale:                       # A-FS-O1: 1947 capital (lakh 1913 Rs) -> 1959 Rs lakh = price_factor x real_growth
+  price_factor: 4.0          # band 3.5-5.0; 1913 -> 1959 investment-goods prices; to check against an Indian wholesale-price series (open item)
+  real_growth: 1.5           # band 1.2-2.0; growth of modern capital 1947-58, no approved series after 1947 (the World carries none)
+  assumption: A-FS-O1
+
+group_map:                   # canon timeline/1947.md:35-40 lists the five houses with exactly the five largest saved groups' capital
+  - {firms_id: 4, id: "group:kandathil", name: "Kandathil group", source: "timeline/1947.md:36 (Rs 1.22 crore = saved K 121.69)"}
+  - {firms_id: 3, id: "group:meenachil", name: "Meenachil group", source: "timeline/1947.md (Rs 93 lakh = saved K 92.95)"}
+  - {firms_id: 9, id: "group:thrissur", name: "Thrissur group", source: "timeline/1947.md (Rs 81 lakh = saved K 81.44)"}
+  - {firms_id: 2, id: "group:vanchinad", name: "Vanchinad group", source: "timeline/1947.md (Rs 33 lakh = saved K 33.04)"}
+  - {firms_id: 1, id: "group:venad", name: "Venad group", source: "timeline/1947.md (Rs 29 lakh = saved K 28.64)"}
+  - {firms_id: 7, id: "group:kodial", name: "Kodial group", source: "timeline/1927.md:32 (Mangalore Konkani merchants); the only Konkani group of the saved 15", note: "A-FS-O2: canon's 1933 KIRI takeover is of the Kodial Bank; the group's industrial capital stayed private in the firms run, so it stays a private house and the 1947 state share stays 53.5%"}
+  # the other nine saved groups are loaded as `group:house-<firms_id>`, name pending (named in G2 by the company-name generator)
+
+owners:
+  - {id: "state:kerala", name: "Government of Kerala", class: state, source: "canon"}
+  - {id: "public:kerala", name: "Kerala shareholders (dispersed)", class: public, source: "D22 5.2"}
+  - {id: "public:sterling", name: "British shareholders (dispersed)", class: foreign_sterling, source: "D22 5.2 (foreign split by home)"}
+  - {id: "group:seshasayee", name: "Seshasayee Brothers", class: foreign_indian, home: "Madras", source: "timeline/1938.md:31 (FACT 49%); D22 15.1 (ALIND, a Madras investor)"}
+  - {id: "family:emcete", name: "Emcete & Sons (Travancore)", class: kerala_private, source: "R-LF 1 row 3 [S] (managing agents of Travancore Rayons)"}
+  - {id: "foreign:london-cosmopolitan", name: "London Cosmopolitan Mineral Company", class: foreign_sterling, source: "timeline/1915.md:21"}
+  - {id: "foreign:british-titan", name: "British Titan Products", class: foreign_sterling, source: "D22 15.1 (technical partner); R-CO 2.4"}
+  - {id: "foreign:mettur-chemical", name: "Mettur Chemical and Industrial Corporation", class: foreign_indian, source: "R-LF 1 row 13 [S]"}
+  - {id: "foreign:alcan", name: "Aluminium Ltd (Canada), through Indian Aluminium Co.", class: foreign_other, source: "R-CO 2.7 [S]; D22 15.1"}
+  - {id: "foreign:tata", name: "Tata group (Bombay)", class: foreign_indian, source: "R-CO 2.8 [W]; D22 15.1 (recast as a foreign investor)"}
+  - {id: "foreign:coats", name: "J. & P. Coats (Glasgow)", class: foreign_sterling, source: "R-LF 1 (J.P. Coates, Koratti, 1953) [S]"}
+  - {id: "foreign:harrisons-crosfield", name: "Harrisons & Crosfield", class: foreign_sterling, source: "R-CO 2.10 [S]; R-LF row 28 [S]"}
+  - {id: "foreign:peirce-leslie", name: "Peirce Leslie & Co.", class: foreign_sterling, source: "R-LF row 9 [S]; R-CO 3 (1,980 acres rubber)"}
+  - {id: "foreign:aspinwall", name: "Aspinwall & Co.", class: foreign_sterling, source: "R-CO 3 (1,363 acres rubber) [S]"}
+  - {id: "foreign:finlay", name: "James Finlay & Co.", class: foreign_sterling, source: "timeline/1877.md:4 (Kannan Devan); R-CO 2.11"}
+  - {id: "foreign:darragh-smail", name: "Darragh Smail (London)", class: foreign_sterling, source: "timeline/1958/04.md:21; R-LF row 20 [S]"}
+  - {id: "foreign:a-f-harvey", name: "A. & F. Harvey", class: foreign_sterling, source: "R-LF row 14 [S] (managing agents of Punalur from 5 Aug 1937)"}
+  - {id: "foreign:hopkins-williams", name: "Hopkins & Williams (London)", class: foreign_sterling, source: "R-CO 4 [S]"}
+
+entities:
+  # ---- the state's bodies (holding and finance; capital 0, see header)
+  - {id: "se:kiri", name: "Kerala Industrial Reconstruction Institute", kind: holding, sector: finance, start: "1933-01", source: "wiki/economy/kerala-industrial-reconstruction-institute.md (canon)"}
+  - {id: "bank:kib", name: "Kerala Industrial Bank", kind: bank, sector: finance, start: "1906-01", source: "CS 6 (canon, wholly state)"}
+  - {id: "se:kidc", name: "Kerala Industrial Development Corporation", kind: dfi, sector: finance, start: "1957-08", source: "timeline/1957/08.md:22"}
+  - {id: "se:pfc", name: "Plantation Finance Corporation", kind: dfi, sector: finance, start: "1954-08", source: "wiki/economy/plantation-finance-corporation.md:19"}
+  - {id: "se:ksfc", name: "Kerala State Financial Corporation", kind: dfi, sector: finance, start: "1956-05", source: "params/finance_era.yaml (canon 1956-05)"}
+  - {id: "bank:tnb", name: "Travancore National Bank", kind: bank, sector: finance, start: "1912-01", source: "timeline/1938.md:39 (canon, Kandathil group bank)"}
+  - {id: "bank:meenachil", name: "Meenachil Bank", kind: bank, sector: finance, start: "1907-01", source: "timeline/1927.md:32 (canon)"}
+  # ---- companies (operating)
+  - {id: "firm:fact", name: "Fertilisers and Chemicals Kerala (FACT)", kind: company, sector: chemicals_metals, capital: 700, listed: true, start: "1943-01", assumption: "A-FS-O3", note: "1963 fixed Rs 802 lakh + working Rs 330 lakh after the 1959-60 expansion (R-LF row 5 [S]); 1959 sized at 700 (band 500-900)"}
+  - {id: "firm:ksm", name: "Kerala State Minerals", kind: company, sector: minerals, capital: 60, start: "1915-01", assumption: "A-FS-O3", note: "band 40-100; includes the Alwaye rare-earths plant (timeline/1953/12.md:29)"}
+  - {id: "firm:travancore-titanium", name: "Kerala Titanium", kind: company, sector: chemicals_metals, capital: 110, start: "1946-01", assumption: "A-FS-O3", note: "paid-up Rs 73.11 lakh (R-LF row 27 [W]) x 1.5 for working capital; band 80-150"}
+  - {id: "firm:tcc", name: "Travancore-Cochin Chemicals", kind: company, sector: chemicals_metals, capital: 100, start: "1951-01", source: "R-LF row 13 [S] (capital raised to Rs 100 lakh)"}
+  - {id: "firm:travancore-rayons", name: "Travancore Rayons", kind: company, sector: textiles, capital: 200, listed: true, start: "1945-01", assumption: "A-FS-O3", note: "paid-up Rs 150 lakh (R-LF row 3 [S]); band 150-250"}
+  - {id: "firm:punalur-paper", name: "Punalur Paper Mills", kind: company, sector: paper_wood, capital: 45, start: "1931-01", assumption: "A-FS-O3", note: "authorised Rs 30 lakh (R-LF row 14 [S]); band 30-60"}
+  - {id: "firm:plywood", name: "Travancore Plywood Industries", kind: company, sector: paper_wood, capital: 25, start: "1943-01", assumption: "A-FS-O3", note: "band 15-40"}
+  - {id: "firm:forest-industries", name: "Forest Industries (Travancore)", kind: company, sector: paper_wood, capital: 15, start: "1946-01", assumption: "A-FS-O3", note: "band 10-25"}
+  - {id: "firm:govt-ceramic-concerns", name: "Government Ceramic Concerns", kind: company, sector: tiles, capital: 30, start: "1940-01", assumption: "A-FS-O3", note: "the Kundara ceramics unit had Rs 37 lakh invested (R-LF row 15 [S]); band 20-45"}
+  - {id: "firm:alind", name: "Aluminium Industries (ALIND)", kind: company, sector: engineering, capital: 270, listed: true, start: "1946-01", source: "R-LF row 11 (total capital invested Rs 270 lakh) [W]"}
+  - {id: "firm:indal-alupuram", name: "Indian Aluminium Company, Alupuram", kind: company, sector: chemicals_metals, capital: 150, start: "1943-01", assumption: "A-FS-O3", note: "band 100-250"}
+  - {id: "firm:tomco", name: "Tata Oil Mills, Tatapuram works", kind: company, sector: food_oil, capital: 60, start: "1917-12", assumption: "A-FS-O3", note: "the Cochin works' part of an all-India issued Rs 135 lakh (R-LF row 4 [S]); band 40-90"}
+  - {id: "firm:jpcoats", name: "J. P. Coats (Koratti)", kind: company, sector: textiles, capital: 40, start: "1953-01", assumption: "A-FS-O3", note: "band 25-60"}
+  - {id: "firm:sitaram-spinning", name: "Sitaram Spinning and Weaving Mills", kind: company, sector: textiles, capital: 40, start: "1909-01", assumption: "A-FS-O3", note: "18,764 spindles and 418 looms (R-LF row 1 [S]); band 25-60"}
+  - {id: "firm:ued", name: "United Electrical Industries", kind: company, sector: engineering, capital: 20, start: "1951-01", assumption: "A-FS-O3", note: "band 10-30"}
+  - {id: "firm:hc-eng", name: "Harrisons & Crosfield Engineering", kind: company, sector: engineering, capital: 30, start: "1912-01", assumption: "A-FS-O3", note: "band 15-45"}
+  - {id: "firm:malayala-manorama", name: "Malayala Manorama Company", kind: company, sector: paper_wood, capital: 20, start: "1888-01", assumption: "A-FS-O3", note: "band 10-30; Kandathil (CS 6, canon)"}
+  - {id: "firm:aluva-tyre", name: "Aluva tyre works", kind: company, sector: chemicals_metals, capital: 300, listed: true, start: "1957-09", assumption: "A-FS-O3", note: "listed: the 25% not held by Kandathil or KIDC is taken as a public issue (A-FS-O5); under construction from 1 Sep 1957 (timeline/1957/09.md:21); band 200-400"}
+  - {id: "firm:malayalam-plantations", name: "Malayalam Plantations", kind: company, sector: plantations, capital: 300, listed: true, start: "1907-01", assumption: "A-FS-O3", note: "band 200-400; R-CO 2.10"}
+  - {id: "firm:kannan-devan", name: "Kannan Devan Hills Produce Company", kind: company, sector: plantations, capital: 250, start: "1897-01", assumption: "A-FS-O3", note: "band 150-350; R-CO 2.11"}
+  - {id: "firm:peirce-leslie-estates", name: "Peirce Leslie estates", kind: company, sector: plantations, capital: 80, start: "1900-01", assumption: "A-FS-O3", note: "band 50-120"}
+  - {id: "firm:aspinwall-estates", name: "Aspinwall estates", kind: company, sector: plantations, capital: 60, start: "1900-01", assumption: "A-FS-O3", note: "band 40-90"}
+  - {id: "firm:chonadam-cashew", name: "Chonadam Cashew Factory", kind: company, sector: cashew, capital: 15, start: "1949-01", assumption: "A-FS-O3", note: "band 8-25; R-LF row 9 [S]"}
+  - {id: "firm:darragh-smail", name: "Darragh Smail & Co.", kind: company, sector: coir, capital: 12, start: "1859-01", assumption: "A-FS-O3", note: "paid-up Rs 8.31 lakh (R-LF row 20 [S]); band 8-20"}
+  - {id: "firm:western-india-plywoods", name: "Western India Plywoods", kind: company, sector: paper_wood, capital: 80, listed: true, start: "1945-01", assumption: "A-FS-O3", note: "1964 fixed Rs 101 lakh, working Rs 44 lakh (R-LF row 8 [S]); band 60-120"}
+  - {id: "firm:alagappa-textiles", name: "Alagappa Textiles", kind: company, sector: textiles, capital: 35, start: "1943-01", assumption: "A-FS-O3", note: "paid-up Rs 25 lakh (R-LF row 2 [S]); band 25-50"}
+  - {id: "firm:chakola-spinning", name: "Chakola Spinning and Weaving Mills", kind: company, sector: textiles, capital: 40, listed: true, start: "1947-01", assumption: "A-FS-O3", note: "paid-up Rs 30 lakh (R-LF row 7 [S]); founding year not found; band 30-55"}
+  - {id: "firm:hopkins-williams", name: "Hopkins & Williams (Travancore)", kind: company, sector: minerals, capital: 20, start: "1932-01", assumption: "A-FS-O3", note: "band 10-30"}
+  - {id: "firm:hindustan-insecticides", name: "Hindustan Insecticides", kind: company, sector: chemicals_metals, capital: 60, start: "1954-01", assumption: "A-FS-O3", note: "an Indian Union body in the real record (R-LF row 18 [S]); held by the Kerala state here (D22 15 test 3, replace); the name is an open item for the user; band 40-150"}
+
+links:
+  # ---- holdings (canon first)
+  - {type: holds, src: "state:kerala", dst: "firm:fact", share: 0.51, from: "1943-01", source: "timeline/1938.md:31 (approved)"}
+  - {type: holds, src: "group:seshasayee", dst: "firm:fact", share: 0.49, from: "1943-01", source: "timeline/1938.md:31 (approved)"}
+  - {type: holds, src: "state:kerala", dst: "firm:ksm", share: 0.60, from: "1915-01", source: "timeline/1915.md:21"}
+  - {type: holds, src: "foreign:london-cosmopolitan", dst: "firm:ksm", share: 0.40, from: "1915-01", source: "timeline/1915.md:21"}
+  - {type: holds, src: "state:kerala", dst: "firm:travancore-titanium", share: 0.52, from: "1946-01", source: "canon/proposals/first-five-year-plan-1953.md:310 (the state's 52%); R-LF row 27 Rs 38.25 of 73.11 lakh [W]"}
+  - {type: holds, src: "foreign:british-titan", dst: "firm:travancore-titanium", share: 0.24, from: "1946-01", assumption: "A-FS-O4", note: "technical partner's share not found; band 0.10-0.48"}
+  - {type: holds, src: "public:kerala", dst: "firm:travancore-titanium", share: 0.24, from: "1946-01", assumption: "A-FS-O4"}
+  - {type: holds, src: "state:kerala", dst: "firm:tcc", share: 0.533333, from: "1951-01", source: "R-LF row 13 [S]: Kerala Govt Rs 40 of 75 lakh"}
+  - {type: holds, src: "firm:fact", dst: "firm:tcc", share: 0.333333, from: "1951-01", source: "R-LF row 13 [S]: FACT Rs 25 of 75 lakh"}
+  - {type: holds, src: "foreign:mettur-chemical", dst: "firm:tcc", share: 0.133334, from: "1951-01", source: "R-LF row 13 [S]: Mettur Chemical Rs 10 of 75 lakh"}
+  - {type: holds, src: "state:kerala", dst: "se:kiri", share: 1.0, from: "1933-01", source: "wiki/economy/kerala-industrial-reconstruction-institute.md (state-owned holding company)"}
+  - {type: holds, src: "state:kerala", dst: "bank:kib", share: 1.0, from: "1906-01", source: "CS 6 (canon: wholly state)"}
+  - {type: holds, src: "state:kerala", dst: "se:kidc", share: 1.0, from: "1957-08", source: "timeline/1957/08.md:22 (state corporation)"}
+  - {type: holds, src: "state:kerala", dst: "se:pfc", share: 1.0, from: "1954-08", source: "wiki/economy/plantation-finance-corporation.md (state lending body)"}
+  - {type: holds, src: "state:kerala", dst: "se:ksfc", share: 1.0, from: "1956-05", assumption: "A-FS-O5", note: "state ownership assumed (canon names the corporation); band: the RBK may hold part"}
+  - {type: holds, src: "se:kiri", dst: "firm:punalur-paper", share: 0.90, from: "1937-01", assumption: "A-FS-O5", note: "canon: KIRI holds Punalur paper (wiki KIRI infobox); share not stated; 1947 paper and wood 91% state (timeline/1947.md); band 0.51-1.0"}
+  - {type: holds, src: "public:kerala", dst: "firm:punalur-paper", share: 0.10, from: "1937-01", assumption: "A-FS-O5"}
+  - {type: holds, src: "se:kiri", dst: "firm:plywood", share: 1.0, from: "1943-01", source: "wiki KIRI infobox (canon: paper and plywood at Punalur)"}
+  - {type: holds, src: "state:kerala", dst: "firm:forest-industries", share: 1.0, from: "1946-01", source: "R-LF row 26 [S] (Kerala Govt)"}
+  - {type: holds, src: "state:kerala", dst: "firm:govt-ceramic-concerns", share: 1.0, from: "1940-01", source: "R-LF row 16 [S]"}
+  - {type: holds, src: "state:kerala", dst: "firm:hindustan-insecticides", share: 1.0, from: "1954-01", assumption: "A-FS-O6", note: "D22 15 test 3: an Indian Union body becomes a Kerala state firm"}
+  - {type: holds, src: "se:kiri", dst: "firm:travancore-rayons", share: 0.25, from: "1945-01", assumption: "A-FS-O5", note: "State equity [W] (R-LF row 3); band 0.10-0.40"}
+  - {type: holds, src: "family:emcete", dst: "firm:travancore-rayons", share: 0.30, from: "1945-01", assumption: "A-FS-O5", note: "promoters not found (R-CO 5); the managing agents cast as the promoters; band 0.15-0.45"}
+  - {type: holds, src: "public:kerala", dst: "firm:travancore-rayons", share: 0.45, from: "1945-01", assumption: "A-FS-O5"}
+  - {type: holds, src: "group:seshasayee", dst: "firm:alind", share: 0.40, from: "1946-01", assumption: "A-FS-O5", note: "D22 15.1: owner recast as the Seshasayee group; share not found; band 0.26-0.51"}
+  - {type: holds, src: "public:kerala", dst: "firm:alind", share: 0.60, from: "1946-01", assumption: "A-FS-O5"}
+  - {type: holds, src: "foreign:alcan", dst: "firm:indal-alupuram", share: 1.0, from: "1943-01", source: "R-LF row 12 [S] (a works of Indian Aluminium Co.); D22 15.1", note: "the works is the parent's, so it is wholly held here; Alcan's share in the Calcutta company is not found (R-CO 5)"}
+  - {type: holds, src: "foreign:tata", dst: "firm:tomco", share: 1.0, from: "1917-12", source: "R-LF row 4 [S] (a works of the Bombay company); D22 15.1"}
+  - {type: holds, src: "foreign:coats", dst: "firm:jpcoats", share: 1.0, from: "1953-01", source: "R-LF 1 [S]; D22 15.1 (keep as foreign)"}
+  - {type: holds, src: "group:thrissur", dst: "firm:sitaram-spinning", share: 0.51, from: "1909-01", assumption: "A-FS-O5", note: "canon: a private Trichur group (timeline/1957/_year.md:138); share not found; band 0.26-1.0"}
+  - {type: holds, src: "public:kerala", dst: "firm:sitaram-spinning", share: 0.49, from: "1909-01", assumption: "A-FS-O5"}
+  - {type: holds, src: "public:kerala", dst: "firm:ued", share: 1.0, from: "1951-01", assumption: "A-FS-O5", note: "owners not found; a dispersed Kerala company"}
+  - {type: holds, src: "foreign:harrisons-crosfield", dst: "firm:hc-eng", share: 1.0, from: "1912-01", source: "R-LF row 28 [S] (British company)"}
+  - {type: holds, src: "group:kandathil", dst: "firm:malayala-manorama", share: 1.0, from: "1888-01", source: "CS 6 (canon: formed by Kandathil Varghese Mappillai)"}
+  - {type: holds, src: "group:kandathil", dst: "firm:aluva-tyre", share: 0.49, from: "1957-09", source: "timeline/1957/09.md:21 (approved)"}
+  - {type: holds, src: "se:kidc", dst: "firm:aluva-tyre", share: 0.26, from: "1957-09", source: "timeline/1957/09.md:21 (approved)"}
+  - {type: holds, src: "public:kerala", dst: "firm:aluva-tyre", share: 0.25, from: "1957-09", assumption: "A-FS-O5", note: "the remaining 25% is not stated in canon; a public issue assumed"}
+  - {type: holds, src: "foreign:harrisons-crosfield", dst: "firm:malayalam-plantations", share: 0.30, from: "1907-01", assumption: "A-FS-O5", note: "a sterling company under H&C's agency (R-CO 2.10); band 0.10-0.51"}
+  - {type: holds, src: "public:sterling", dst: "firm:malayalam-plantations", share: 0.70, from: "1907-01", assumption: "A-FS-O5", note: "the rest held by dispersed British shareholders (a London-registered sterling company)"}
+  - {type: holds, src: "foreign:finlay", dst: "firm:kannan-devan", share: 1.0, from: "1897-01", assumption: "A-FS-O5", note: "Kannan Devan / Finlay ownership not found (R-CO 5)"}
+  - {type: holds, src: "foreign:peirce-leslie", dst: "firm:peirce-leslie-estates", share: 1.0, from: "1900-01", source: "R-CO 3 [S] (1,980 acres)"}
+  - {type: holds, src: "foreign:aspinwall", dst: "firm:aspinwall-estates", share: 1.0, from: "1900-01", source: "R-CO 3 [S] (1,363 acres)"}
+  - {type: holds, src: "foreign:peirce-leslie", dst: "firm:chonadam-cashew", share: 1.0, from: "1949-01", source: "R-LF row 9 [S]"}
+  - {type: holds, src: "foreign:darragh-smail", dst: "firm:darragh-smail", share: 1.0, from: "1859-01", source: "R-LF row 20 [S]"}
+  - {type: holds, src: "public:kerala", dst: "firm:western-india-plywoods", share: 1.0, from: "1945-01", source: "R-LF row 8 [S] (public Ltd)"}
+  - {type: holds, src: "public:kerala", dst: "firm:alagappa-textiles", share: 1.0, from: "1943-01", assumption: "A-FS-O5", note: "owner not found (R-LF row 2)"}
+  - {type: holds, src: "public:kerala", dst: "firm:chakola-spinning", share: 1.0, from: "1947-01", source: "R-LF row 7 [S] (public Ltd)"}
+  - {type: holds, src: "foreign:hopkins-williams", dst: "firm:hopkins-williams", share: 1.0, from: "1932-01", source: "R-CO 4 [S]"}
+  - {type: holds, src: "group:kandathil", dst: "bank:tnb", share: 0.60, from: "1912-01", assumption: "A-FS-O5", note: "canon: the group's bank; share not stated; band 0.51-1.0"}
+  - {type: holds, src: "public:kerala", dst: "bank:tnb", share: 0.40, from: "1912-01", assumption: "A-FS-O5"}
+  - {type: holds, src: "group:meenachil", dst: "bank:meenachil", share: 0.60, from: "1907-01", assumption: "A-FS-O5", note: "canon: the planters' bank; share not stated; band 0.51-1.0"}
+  - {type: holds, src: "public:kerala", dst: "bank:meenachil", share: 0.40, from: "1907-01", assumption: "A-FS-O5"}
+  # ---- managing agencies (D22 5.4)
+  - {type: manages, src: "group:seshasayee", dst: "firm:tcc", from: "1951-01", source: "R-LF row 13 [S]"}
+  - {type: manages, src: "group:seshasayee", dst: "firm:alind", from: "1946-01", source: "R-LF row 11 [W]"}
+  - {type: manages, src: "family:emcete", dst: "firm:travancore-rayons", from: "1945-01", source: "R-LF row 3 [S]"}
+  - {type: manages, src: "foreign:a-f-harvey", dst: "firm:punalur-paper", from: "1937-08", source: "R-LF row 14 [S]"}
+  - {type: manages, src: "foreign:harrisons-crosfield", dst: "firm:malayalam-plantations", from: "1907-01", source: "R-CO 2.10 [S]"}
+  # ---- the production layer's works (params/prod/works.csv)
+  - {type: operates, src: "firm:fact", dst: "work:fact", from: "1947-01", source: "works.csv"}
+  - {type: operates, src: "firm:tcc", dst: "work:tcc", from: "1951-01", source: "works.csv"}
+  - {type: operates, src: "firm:travancore-rayons", dst: "work:trayons", from: "1950-01", source: "works.csv"}
+  - {type: operates, src: "firm:indal-alupuram", dst: "work:indal", from: "1943-01", source: "works.csv"}
+  - {type: operates, src: "firm:ksm", dst: "work:ire", from: "1952-01", source: "works.csv; timeline/1953/12.md:29 (the Alwaye plant is KSM's)"}
+  - {type: operates, src: "firm:punalur-paper", dst: "work:punalur", from: "1931-01", source: "works.csv"}
+  - {type: operates, src: "firm:alind", dst: "work:alind", from: "1946-01", source: "works.csv"}
+  - {type: operates, src: "firm:govt-ceramic-concerns", dst: "work:ceramics", from: "1940-01", source: "works.csv"}
+  - {type: operates, src: "firm:plywood", dst: "work:plywood", from: "1943-01", source: "works.csv"}
+  - {type: operates, src: "firm:ued", dst: "work:ued", from: "1951-01", source: "works.csv"}
+  - {type: operates, src: "firm:hc-eng", dst: "work:hc_eng", from: "1912-01", source: "works.csv"}
+  - {type: operates, src: "firm:travancore-titanium", dst: "work:ttp", from: "1951-01", source: "works.csv"}
+  - {type: operates, src: "firm:sitaram-spinning", dst: "work:sitaram", from: "1909-01", source: "works.csv"}
+  - {type: operates, src: "firm:jpcoats", dst: "work:jpcoats", from: "1953-01", source: "works.csv"}
+  - {type: operates, src: "firm:tomco", dst: "work:tomco", from: "1917-12", source: "works.csv"}

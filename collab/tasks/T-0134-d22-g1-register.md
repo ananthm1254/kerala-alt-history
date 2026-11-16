@@ -1,4 +1,4 @@
-status: open (refreshed 2026-11-16 against T-0133 as merged)
+status: done (built inline by the lead session without the advisor, user 2026-11-16)
 runner: inline (one Claude Code session on Sonnet with the Opus advisor tool on, the `simulate-with-advisor` pattern; same build branch as T-0133)
 model: Sonnet + Opus advisor (four fixed calls)
 created: 2026-11-16 by Claude

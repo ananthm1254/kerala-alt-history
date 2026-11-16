@@ -271,7 +271,7 @@ def test_early_opening_is_capped_flagged_and_canon_counts_when_before_earliest()
 def test_lever_file_has_the_two_g0_levers():
     import yaml
     d = yaml.safe_load((paths.SIM / "policy" / "params" / "finance.yaml").read_text(encoding="utf-8"))
-    assert set(d) == {"finance.on", "finance.era.max_lead_years"}
+    assert {"finance.on", "finance.era.max_lead_years"} <= set(d)     # later phases add their own (D22 section 21)
     assert d["finance.on"]["default"] == 1 and d["finance.era.max_lead_years"]["default"] == 5
     for v in d.values():
         assert {"unit", "default", "by", "changes", "note"} <= set(v)

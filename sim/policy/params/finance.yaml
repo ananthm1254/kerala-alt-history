@@ -16,3 +16,25 @@ finance.era.max_lead_years:
   by: "claude:D22"
   changes: []
   note: "A-FS-4: the most a proposal or catalogue item may bring a gate forward of its `earliest` (the same margin principle as D17); the run review flags any gate opened early"
+
+# ---- G1 (T-0134): the register (D22 5.3, 5.4)
+finance.control.threshold_listed:
+  unit: share
+  default: 0.20
+  by: "claude:D22"
+  changes: []
+  note: "A-FS-G1: the weakest-link control threshold for a listed company (La Porta et al. 1999 use 0.20 and 0.10)"
+
+finance.control.threshold_unlisted:
+  unit: share
+  default: 0.50
+  by: "claude:D22"
+  changes: []
+  note: "A-FS-G1: the control threshold for an unlisted company (a majority)"
+
+finance.agency.fee_share:
+  unit: share of profit
+  default: 0.10
+  by: "claude:D22"
+  changes: []
+  note: "A-FS-G1: a managing agent's commission as a share of the managed company's profit (Indian practice 10%; read from G2 when company accounts exist)"

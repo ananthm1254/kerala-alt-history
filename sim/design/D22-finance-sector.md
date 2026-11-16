@@ -968,6 +968,16 @@ Shadow, no result changed: the `finance` engine is native from 1959-01 and write
 - **Levers**: `finance.on` and `finance.era.max_lead_years` only (`policy/params/finance.yaml`).
 - Also touched, outside the task's scope list because the runner refuses an engine whose channels are not declared: `params/schema.yaml` (`finance.month`, `finance.year`).
 
+### G1 as built (T-0134, 2026-11-16)
+
+Shadow: `finance.register` each January from 1959; nothing reads it. Report `collab/reports/T-0134.md`.
+- `world/register.py` (U, weakest-link control, agency override yielding to a majority, groups, wedges, concentration; links append-only),
+  `world/register_opening.py` (the 1947 table carried at a logged scale; houses and named companies carved out; offsets logged),
+  `world/fin_levers.py`, `params/finance/register_1959.yaml`.
+- The five canon houses are the five largest saved groups by their exact 1947 capital; the Kodial group stays private.
+- Opening: state 51.3%, Kerala private and public 24.8%, foreign 22.0%; top five groups own 14.2% (12.2% in 1947); offsets Rs 771 lakh (4.2%).
+- `works.csv`: canon names; `indal` and `tomco` owner `foreign` (prod's outputs unchanged in the 1959-60 pair).
+
 Order: G0 → G1 → G2 → G3 → G5 → G4 → G6 → G7 → G8 → G9. G3 and G5 come before households because the banks and the RBK fix the rates the
 households face. G4 can run beside G6 and G7. Suggested first live date: 1960-01 for G0-G3 (shadow in 1959), later phases as built.
 
