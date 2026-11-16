@@ -65,7 +65,8 @@ class Finance(BaseEngine):
     phase = "close"
     after = ("ledger", "accounts")
     reads = ("ledger.balances", "~money.credit")
-    writes = ("finance.month", "finance.year", "finance.register", "finance.companies", "finance.banks", "finance.rbk", "finance.households")
+    writes = ("finance.month", "finance.year", "finance.register", "finance.companies", "finance.banks", "finance.rbk", "finance.households",
+              "finance.market")
     posts = ()
 
     def __init__(self) -> None:
@@ -80,6 +81,7 @@ class Finance(BaseEngine):
         self.bank_book: dict | None = None     # G3: world/banks.py book, opened at the first native month
         self.cdfi: dict = {}                   # G3: co-operative aggregate and DFI books
         self.rbk: dict = {}                    # G5: the domestic block's instruments, history, tranches and year-ago figures
+        self.market: dict = {}                 # G6: the stock market book (world/stock_market.py)
         self.hh: dict = {}                     # G4: household balance sheets by cell (arrays as lists when saved) and the year's sums
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
@@ -206,7 +208,91 @@ class Finance(BaseEngine):
         self.step_banks(world, tick)
         self.step_rbk(world, tick)
         self.step_households(world, tick)
+        self.step_market(world, tick)
         return Result()
+
+    # ---------------------------------------------------------------------------------------------------- G6: the stock market
+    def mkt_levers(self, world, label: str) -> dict:
+        L = lambda p: float(lever(world, p, label))       # noqa: E731
+        return {"premium": L("finance.mkt.premium"), "growth": L("finance.mkt.growth"), "bond_yield": L("finance.mkt.bond_yield"),
+                "mood": {"beta": L("finance.mkt.beta"), "sigma": L("finance.mkt.sigma")}, "crash_base": L("finance.mkt.crash_base"),
+                "controller_discount": L("finance.mkt.controller_discount"), "turnover_base": L("finance.mkt.turnover_base"),
+                "basket_float": L("finance.mkt.basket_float"), "scandal_base": L("finance.mkt.scandal_base")}
+
+    def step_market(self, world, tick: Tick) -> None:
+        """D22 G6, monthly: prices (fundamental x mood), the chain-linked index, issues from the G2 accounts in December, float, holders,
+        turnover and scandal hazards. Shadow: the exchanges kit's index stays the live one; this publishes `finance.market` only."""
+        import numpy as np
+        from .. import finance_era
+        from .. import register as rg
+        from .. import stock_market as sm
+        label = tick.label
+        if not finance_era.gate_open("stock_exchange_first", label) or self.register is None:
+            return
+        par, lev = sm.load_params(), self.mkt_levers(world, label)
+        par = dict(par, crash=dict(par["crash"], base=lev["crash_base"]))
+        rng = np.random.default_rng([int(getattr(world, "seed", 0) or 0), tick.year, tick.month, 226])
+        kit = (world.state.get("exchanges") or {}).get("month") or {}
+        kit_list = int(kit.get("listings") or 32)
+        paper = ((world.state.get("finance") or {}).get("rbk") or {}).get("paper_market") or {}
+        by = float(paper.get("yield") or lev["bond_yield"])
+        if not self.market:
+            opening = self.accounts
+            if not opening:                                    # before G2's first December: the opening balance sheets (A-FS-M2)
+                from .. import companies as co
+                an0 = rg.analyse(self.register, label, float(lever(world, "finance.control.threshold_listed", label)),
+                                 float(lever(world, "finance.control.threshold_unlisted", label)))
+                opening = co.opening_accounts(self.register, an0, co.load_params(), self.co_levers(world, label))
+            self.market = sm.open_book(self.register, opening, kit_list, float(kit.get("index") or 100.0), by, lev, par)
+        book = self.market
+        events, issues = [], []
+        controlled = finance_era.gate_open("rule_capital_issues_control", label)
+        if tick.month == 12 and self.accounts:
+            for e in book["named"]:
+                amt = float((self.accounts.get(e) or {}).get("issued") or 0.0)
+                if amt > 0:
+                    rec = sm.issue(book, e, amt, controlled, lev, par)
+                    if rec:
+                        issues.append(rec)
+            sm.set_dividends(book, self.accounts, kit_list, par)
+        rec = sm.month_step(book, by, lev, par, float(rng.standard_normal()), float(rng.random()), float(rng.random()))
+        if rec["crash"]:
+            events.append({"label": label, "kind": "crash", "text": f"Shares fall {100 * rec['fall']:.0f}% in a month on the Cochin Stock Exchange."})
+        an = rg.analyse(self.register, label, float(lever(world, "finance.control.threshold_listed", label)),
+                        float(lever(world, "finance.control.threshold_unlisted", label)))
+        integ = {}
+        for i, o in enumerate(an["owners"]):
+            for k, e in enumerate(an["entities"]):
+                if e in book["shares"] and an["U"][i, k] > 1e-9:
+                    integ.setdefault(e, {})[o] = float(an["U"][i, k])
+        floats = sm.float_shares(integ, par, lev["basket_float"])
+        to = sm.turnover(book, floats, lev["turnover_base"], float(par["turnover"]["k"]))
+        book["turnover_12m"] = (book["turnover_12m"] + [to])[-12:]
+        # scandal or corner (A-FS-M7): monthly hazard; the company is the named share with the largest float turnover x wedge
+        haz = lev["scandal_base"] / 12.0 * (1.0 + 3.0 * book["mood"]["n_c"])
+        if rng.random() < haz:
+            named = [e for e in book["named"] if e in book["shares"]]
+            w = np.array([book["shares"][e]["units"] * book["shares"][e]["price"] * (floats.get(e, 0.0) + 0.05)
+                          * (1.0 + float(an["wedge"].get(e, 0.0) if isinstance(an.get("wedge"), dict) else 0.0)) for e in named])
+            e = named[int(rng.choice(len(named), p=w / w.sum()))] if w.sum() > 0 else None
+            if e:
+                events.append({"label": label, "kind": "scandal", "entity": e,
+                               "text": f"A cornering of {book['shares'][e]['name']} shares is alleged on the Cochin exchange; the RBK opens an inquiry."})
+        book["events"] = (book["events"] + events)[-24:]
+        gdp = sum(float(v) for v in ((world.state.get("accounts") or {}).get("year") or {}).get("output", {}).get("by_sector", {}).values())
+        cap = rec["value"]
+        n_list = len(book["named"]) + book["shares"][sm.BASKET]["listings"]
+        world.put("finance.market", {
+            "label": label, "unit": "Rs lakh", "index": round(rec["index"], 4), "kit_index": kit.get("index"),
+            "cap": round(cap, 3), "cap_gdp": round(cap / gdp, 5) if gdp else None, "listings": n_list, "kit_listings": kit_list,
+            "bond_yield": by, "dividend_yield": round(sum(s["dividend"] for s in book["shares"].values()) / max(cap, 1e-9), 5),
+            "mood": {"x": round(rec["x"], 5), "trend_share": round(rec["n_c"], 4), "crash_hazard": round(rec["hazard"], 5)},
+            "drawdown_12m": round(sm.drawdown_12m(book["hist"]), 4),
+            "turnover_month": round(to, 3), "turnover_ratio_12m": round(sum(book["turnover_12m"]) / max(cap, 1e-9), 4),
+            "shares": {e: {"name": s["name"], "price": round(s["price"], 5), "value": round(s["units"] * s["price"], 3),
+                           "dividend": round(s["dividend"], 3), "float": round(floats.get(e, 0.0), 4)} for e, s in book["shares"].items()},
+            "holders": {k: round(v, 3) for k, v in sm.holders(book, integ, par, lev["basket_float"]).items()},
+            "issues": issues, "controlled_issues": controlled, "events": events}, self.key)
 
     # ---------------------------------------------------------------------------------------------------- G4: households
     def hh_levers(self, world, label: str) -> dict:
@@ -635,7 +721,7 @@ class Finance(BaseEngine):
                                                               "offsets": self.offsets, "accounts": self.accounts,
                                                               "prev_output": self.prev_output, "floor": self.floor,
                                                               "groups": self.groups, "bank_book": self.bank_book, "cdfi": self.cdfi,
-                                                              "rbk": self.rbk, "hh": _plain(self.hh)}),
+                                                              "rbk": self.rbk, "hh": _plain(self.hh), "market": self.market}),
                                                   encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -651,4 +737,5 @@ class Finance(BaseEngine):
             self.accounts, self.prev_output, self.floor = d.get("accounts", {}), d.get("prev_output", {}), d.get("floor")
             self.groups, self.bank_book, self.cdfi = d.get("groups", {}), d.get("bank_book"), d.get("cdfi", {})
             self.rbk = d.get("rbk", {})
+            self.market = d.get("market", {})
             self.hh = _unplain(d.get("hh", {}))

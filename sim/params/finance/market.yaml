@@ -1,0 +1,43 @@
+# D22 G6 (T-0139): the stock market (D22 13). Structure and calibration here; the numbers a proposal moves are levers in
+# policy/params/finance.yaml (finance.mkt.*). Every figure has an A-FS-M* id (sim/ENGINES.md). Shadow: the exchanges kit's index stays live
+# until D22 17's switch.
+version: 1
+
+# A-FS-M1: the fundamental (Campbell-Shiller, Gordon form). Price = next year's dividend / (bond yield + equity premium - dividend growth).
+# The implied dividend yield (premium + yield - growth) is calibrated to India's 1956-62 variable-dividend yields of 4.6-5.6% (D22 13.3,
+# R-MK [S]): with the RBK's 5.5% paper yield, a 4.5% premium and 5% expected nominal dividend growth give 5.0%. Bond yield: the G5 paper
+# market's yield when published, else the lever.
+fundamental: {min_spread: 0.02}
+
+# A-FS-M2: the remainder basket. The register names 7 listed companies (G1); the exchanges kit counts the rest of the listings (41 at
+# 1960-12). The rest are one basket: listings = kit listings - named; book equity per listing (Rs 60 lakh, below the kit's average market
+# value of Rs 80 lakh at index 100, A-EX2) earning a return on equity paid out at the payout ratio. Assumptions (no list of the unnamed
+# companies exists); band 40-90 lakh per listing.
+basket: {book_per_listing: 60.0, roe: 0.10, payout: 0.5, sector: mixed}
+
+# A-FS-M3: market mood (Brock-Hommes 1998, monthly). x = log(price / fundamental), common to all shares. Fundamentalists expect
+# x' = v x; trend-followers expect x' = x + gamma (x - x_prev). Each type's fitness is its smoothed negative squared forecast error; the
+# trend-following fraction is the logit of beta x (fitness difference). x' = n_f v x + n_c (x + gamma dx) + sigma e - crash. Parameters chosen
+# so 10-year runs (300 seeds) give 2.8 falls of 15% or more within 12 months a decade and an annual volatility of 11% (India 1956-57
+# -26%, 1962-63 -17%: two in eight years; sigma 0.035 and gamma 0.9 gave 4.7 a decade, rejected).
+mood: {v: 0.97, gamma: 0.75, beta: 60.0, eta: 0.7, sigma: 0.025, x_cap: 1.0}
+
+# A-FS-M4: the exogenous shock channel (D22 13.3: the kit's crash hazard A-EX5 stays as news, war or scandal, with a lower base). Hazard a
+# month = base + slope x max(0, x); a crash is a fall of 10-30% in x.
+crash: {base: 0.001, slope: 0.05, cap: 0.10, fall: [0.10, 0.30]}
+
+# A-FS-M5: issues (D22 13.4). The G2 accounts' `issued` (equity raised in the year, Rs lakh) becomes new shares. Under capital issues
+# control (era gate rule_capital_issues_control) the Controller prices at a discount to market (par plus a premium on book: modelled as a
+# discount lever) and the issue is oversubscribed by 1 / (1 - discount) x (1 + n_c); without control, a small discount (5%).
+issues: {free_discount: 0.05}
+
+# A-FS-M6: turnover and holders (D22 13.5). Turnover a year = base x float value x (1 + k x n_c). The Cochin float is the register's
+# integrated stake of `public:kerala` (the dispersed Kerala public); `public:sterling` is a London float, held abroad and not traded in
+# Cochin. Holdings by owner kind from the register's integrated ownership (the owner id's prefix). The basket's float is a lever.
+turnover: {k: 2.0}
+owner_kinds: {state: state, family: groups, group: groups, foreign: foreign, "public:kerala": kerala_public, "public:sterling": london_public}
+cochin_float: ["public:kerala"]
+
+# A-FS-M7: scandal and corner (D22 13.6). A hazard a year = base x (1 + 3 n_c) x (1 + wedge of the most-traded company); shadow events
+# only (no politics issue until D22 17).
+scandal: {base: 0.03}

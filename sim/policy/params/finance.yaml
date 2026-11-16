@@ -129,3 +129,15 @@ finance.gold.usd_oz: {unit: USD per troy ounce, default: 35.0, by: "claude:D22",
 finance.gold.duty: {unit: share, default: 0.0, by: "claude:D22", changes: [], note: "A-FS-H9: the kingdom's import duty and premium on gold over the world price (NOT FOUND; India's premium and its smuggling incentive are decision F-U9)"}
 finance.land.credit_elasticity: {unit: elasticity, default: 0.2, by: "claude:D22", changes: [], note: "A-FS-H10: land price response to formal credit growth (Kiyotaki-Moore, damped); band 0-0.5"}
 finance.land.rent_yield: {unit: per year, default: 0.04, by: "claude:D22", changes: [], note: "A-FS-H10: rent yield on land in the portfolio's return"}
+
+# ---- G6 (T-0139): the stock market (D22 13)
+finance.mkt.premium: {unit: per year, default: 0.045, by: "claude:D22", changes: [], note: "A-FS-M1: equity premium over the bond yield; with growth 0.05 and the 5.5% paper yield the dividend yield is 5.0% (India 1956-62: 4.6-5.6%); band 0.035-0.06"}
+finance.mkt.growth: {unit: per year, default: 0.05, by: "claude:D22", changes: [], note: "A-FS-M1: expected nominal dividend growth in the fundamental"}
+finance.mkt.bond_yield: {unit: per year, default: 0.055, by: "claude:D22", changes: [], note: "A-FS-M1: the bond yield when G5's paper market publishes none"}
+finance.mkt.beta: {unit: intensity, default: 60.0, by: "claude:D22", changes: [], note: "A-FS-M3: Brock-Hommes intensity of choice between fundamentalists and trend-followers"}
+finance.mkt.sigma: {unit: per month, default: 0.025, by: "claude:D22", changes: [], note: "A-FS-M3: monthly news shock to the market mood (log)"}
+finance.mkt.crash_base: {unit: per month, default: 0.001, by: "claude:D22", changes: [], note: "A-FS-M4: base monthly hazard of an exogenous crash (news, war, scandal)"}
+finance.mkt.controller_discount: {unit: share, default: 0.30, by: "claude:D22", changes: [], note: "A-FS-M5: the Controller of Capital Issues' issue price below market (par plus a premium on book); India's 1950s-70s issues were heavily oversubscribed"}
+finance.mkt.turnover_base: {unit: per year, default: 0.10, by: "claude:D22", changes: [], note: "A-FS-M6: turnover as a share of the float's value a year with no trend-followers (a thin market; band 0.05-0.3)"}
+finance.mkt.basket_float: {unit: share, default: 0.5, by: "claude:D22", changes: [], note: "A-FS-M6: the Kerala public's share of the unnamed listed companies (the named ones' float comes from the register)"}
+finance.mkt.scandal_base: {unit: per year, default: 0.03, by: "claude:D22", changes: [], note: "A-FS-M7: base yearly hazard of a cornering or insider-dealing scandal"}

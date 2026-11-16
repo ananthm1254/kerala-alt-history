@@ -1006,6 +1006,15 @@ Shadow: `finance.households` each December from 1959. `world/hh_finance.py` keep
 split by reach (H5), the distress order (H6), portfolio choice (H4), Hoff-Stiglitz informal rates (H8), kuris (H7), gold (H9) and land (H10),
 and wealth outputs. D16's phase 6A balance sheet is this. Report `collab/reports/T-0138.md`.
 
+### G6 as built (T-0139, 2026-11-16)
+
+Shadow: `finance.market` each month from the first native month (the exchange is open). `world/stock_market.py` prices the register's 7
+named listed companies and one basket for the kit's other listings (A-FS-M2) at fundamental x mood: Gordon dividends at the G5 bond yield
+plus a premium (M1), Brock-Hommes mood with an exogenous crash channel (M3, M4). The index is value-weighted and chain-linked, so issues
+(M5) and new basket listings do not move it; it opens at the kit's index. Float, holders and turnover from the register (M6); scandal
+hazard (M7). Not built: named brokers (D14 people), the takeover rule's use of market value (5.6), banks' share collateral, the RBK's stress
+index read, delistings by lifecycle (G8). Report `collab/reports/T-0139.md`.
+
 Order: G0 → G1 → G2 → G3 → G5 → G4 → G6 → G7 → G8 → G9. G3 and G5 come before households because the banks and the RBK fix the rates the
 households face. G4 can run beside G6 and G7. Suggested first live date: 1960-01 for G0-G3 (shadow in 1959), later phases as built.
 
