@@ -52,7 +52,11 @@ def test_annual_plan_phases_the_core_counts_earlier_months_and_nets_the_developm
     assert doc["deficit_lakh"] == 500.0 and abs(g.plan["spent_lakh"] - (3140.0 + 1100.0)) < 0.01
 
 
-def test_the_next_budget_adds_only_the_increase_of_plan_revenue_spending_and_a_holiday_repeats():
+def test_the_next_budget_adds_only_the_increase_of_plan_revenue_spending_and_a_holiday_repeats(monkeypatch):
+    from kerala_sim.world.kits import plan as plan_kit
+    c = plan_kit.cfg()
+    c2 = {**c, "annual_plan": {k: v for k, v in c["annual_plan"].items() if k != "successor"}}
+    monkeypatch.setattr(plan_kit, "cfg", lambda: c2)
     g = _gov()
     w = W({"~development.month": {"spent_lakh": {}}})
     g._annual_plan(w, T("1959-07"), 2000.0, _doc(), [])
@@ -68,3 +72,13 @@ def test_the_next_budget_adds_only_the_increase_of_plan_revenue_spending_and_a_h
 
 def test_off_before_the_from_month():
     assert _gov()._annual_plan(W({}), T("1958-07"), 2000.0, _doc(), []) is None
+
+
+def test_with_no_steered_successor_the_board_drafts_the_next_plan_at_a_share_of_gdp():
+    g = Government()
+    g.plan = {"id": "first", "start": "1953-08", "end": "1958-07", "outlay_lakh": 7751.0, "shares": {"social": 0.3, "industry": 0.3, "works": 0.4}}
+    res = type("R", (), {"bus": [], "assumptions": []})()
+    rec = g._annual_plan(W({}), T("1959-07"), 700.0, _doc(), [], res)
+    # GDP fallback 700 / 0.07 = 10000 lakh; outlay 0.05 x 10000 x 5 = 2500; 1958-08..1963-07
+    assert g.plan["start"] == "1958-08" and g.plan["end"] == "1963-07" and g.plan["outlay_lakh"] == 2500.0
+    assert g.plan["title"] == "Second Five-Year Plan" and rec is not None and "A-PF-P5" in res.assumptions

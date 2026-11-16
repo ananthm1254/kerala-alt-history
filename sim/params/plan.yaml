@@ -36,3 +36,4 @@ values:
     use_core: true
     borrow_share: 0.25              # A-PF-P2 (C): the same as the market-loan capacity (government.yaml financing.market_capacity_share)
     revenue_share: 0.30             # A-PF-P3 (C)
+    successor: {share_of_gdp: 0.05, years: 5}     # A-PF-P5 (C): with no steered Plan, the Board drafts the next one at 5% of GDP a year (real Kerala 1960-65: 5-7%)

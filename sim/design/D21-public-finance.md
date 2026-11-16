@@ -3,6 +3,10 @@
 Status: **design, proposed 2026-11-16** (user asked for it after the 1956-66 non-canon review). Nothing here is canon.
 **F3 built (2026-11-16, first part):** the Annual Plan (A-PF-P1..P4: `government._annual_plan`, ledger kind `set_capital`,
 plan.yaml `annual_plan`, the register's netting). Not yet built in F3: the schemes pool with unit costs, and the Plan's split by head of development.
+Non-canon 1956-66 (`nc_plan5` against `nc_lp`): the Board drafts a Second Plan of Rs 15,726 lakh (canon core: 15,700) and a Third of
+Rs 18,873 lakh. Public investment rises from Rs 2-3 crore to Rs 9-11 crore a year (about 1.2% of GDP). Resources bind every year:
+the Second Plan is 61% fulfilled (real Kerala 92%) and Plan spending is about 2% of GDP (real band 4-8%). Construction is unchanged
+(the production layer reads econ's investment share, not the register: D20 section 9 decision).
 Calibration figures come from `research/real-budgets-1950-1966.md` (section 6 is filled when it lands).
 
 ## 1. Why

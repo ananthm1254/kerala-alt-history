@@ -50,7 +50,7 @@ class Government(BaseEngine):
     key = "government"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~money.month", "~agriculture.ration", "~disasters.ledger", "~development.month",
+    reads = ("~econ.year", "~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~money.month", "~agriculture.ration", "~disasters.ledger", "~development.month",
              "~capacity_state.index", "~identity.pressure", "~labour.month", "~firms_agent.stock", "~development.power", "~society.literacy", "~development.education")
     writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state", "government.recap", "government.plan")
     posts = ("loan", "repay", "interest:market_loans", "interest:ways_means", "import")                 # L-1: treasury financing (loan, instrument gov_debt_dom)
@@ -718,7 +718,7 @@ class Government(BaseEngine):
                                   "lakh": x["lakh"], "title": f"{entry_id}: {x['param']}", "source": f"policy:{entry_id}"})
 
     # ------------------------------------------------------------------ T-0079 J3: the planning board and the plan
-    def _annual_plan(self, world, tick, revenue, doc, rows) -> dict | None:
+    def _annual_plan(self, world, tick, revenue, doc, rows, res=None) -> dict | None:
         """D21 F3: the July budget's Annual Plan (plan.yaml `annual_plan`, A-PF-P1..P4). Appends ledger rows to `rows` (a set_capital line and the
         increase of Plan revenue spending on the social and works heads) and raises doc spending and deficit. Returns the record, or None (off)."""
         pc = plan_kit.cfg()
@@ -728,8 +728,12 @@ class Government(BaseEngine):
             return None
         from ...econ.ledger import ANNUAL_PLAN_HEAD
         year = tick.year + 1
+        if tick.label > plan["end"] and apc.get("successor"):
+            plan = self._successor_plan(world, tick, apc["successor"], revenue, res)
         last = plan.get("annual") or (plan.get("previous") or {}).get("annual") or {}     # a new Plan carries the committed tail of the last
-        if tick.label > plan["end"]:                       # a plan holiday: no new plan, the last Annual Plan repeats (A-PF-P4)
+        if tick.label > plan["end"] and not last:          # nothing to repeat: the placeholder line stays
+            return None
+        if tick.label > plan["end"]:                       # a plan holiday: no new plan, the last Annual Plan repeats (A-PF-P1)
             T, rev_part, dev, phased, resources = float(last.get("T", 0.0)), float(last.get("rev_part", 0.0)), 0.0, None, None
             holiday = True
         else:
@@ -780,6 +784,44 @@ class Government(BaseEngine):
         plan["annual"] = rec
         return rec
 
+    def _successor_plan(self, world, tick, sc, revenue, res) -> dict:
+        """A-PF-P5 (C): a run with no steered successor (non-canon) has the Planning Board draft the next Plan at the first budget after the
+        old one ends: `years` long from the month after its end, outlay = `share_of_gdp` x GDP x years (real Kerala's Plans 1960-65: 5-7% of
+        NSDP, D21 section 6), core = outlay, the old Plan's shares. A steered Plan (the user's) replaces it in its adopt month as before."""
+        old = self.plan
+        gdp_lakh, src = None, "econ.year"
+        try:                                                # the last closed year's GDP at current prices (econ.year, December)
+            ey = world.get("~econ.year", self.key) or {}
+            gdp_lakh = float(ey["gdp_crore"]) * 100.0 if ey.get("gdp_crore") else None
+            src = f"econ.year {ey.get('year')}"
+        except Exception as exc:                            # noqa: BLE001
+            gdp_lakh, src = None, f"fallback ({type(exc).__name__})"
+        if not gdp_lakh:
+            gdp_lakh = float(revenue) / 0.07                # A-GV15 fallback
+        y0, m0 = int(old["end"][:4]), int(old["end"][5:7]) + 1
+        if m0 > 12:
+            y0, m0 = y0 + 1, 1
+        n = int(sc.get("years", 5))
+        y1, m1 = (y0 + n, m0 - 1) if m0 > 1 else (y0 + n - 1, 12)
+        number = int(old.get("number", 1)) + 1
+        ordinal = {2: "Second", 3: "Third", 4: "Fourth", 5: "Fifth", 6: "Sixth", 7: "Seventh"}.get(number, f"No. {number}")
+        outlay = round(float(sc["share_of_gdp"]) * gdp_lakh * n, 2)
+        shares = dict(old.get("shares") or {})
+        self.plan = {"id": f"auto-{y0}", "title": f"{ordinal} Five-Year Plan", "number": number, "start": f"{y0}-{m0:02d}", "end": f"{y1}-{m1:02d}",
+                     "drafted": tick.label, "review_year": y0 + n // 2, "reviewed": None, "shares": shares, "by": "board",
+                     "fulfilment": old.get("fulfilment"), "departure": old.get("departure"), "history": [],
+                     "outlay_lakh": outlay, "core_lakh": outlay, "reserve_lakh": 0.0, "gdp_lakh": round(gdp_lakh, 2), "gdp_source": src,
+                     "outlay_by_sector_lakh": {s: round(outlay * v, 2) for s, v in shares.items()},
+                     "previous": {k: old.get(k) for k in ("id", "start", "end", "outlay_lakh", "shares", "fulfilment", "departure", "annual")}}
+        ev = (make_event("policy_adopted", self.key, tick, size={"budget_lakh": outlay}, policy=f"plan:{self.plan['id']}",
+                                               title=f"{self.plan['title']} ({self.plan['start']}..{self.plan['end']})", instrument=[], new_params=[],
+                                               politics=None, outlay_lakh=outlay, outlay_by_sector_lakh=dict(self.plan["outlay_by_sector_lakh"]),
+                                               text=f"{self.plan['title']} drafted by the Planning Board: outlay Rs {outlay:,.0f} lakh (A-PF-P5)"))
+        if res is not None:
+            res.bus.append(ev)
+            res.assumptions.append("A-PF-P5")
+        return self.plan
+
     def _plan_pre(self, tick, heads) -> str | None:
         """With the Planning Board in force: draft the first plan at the first budget after it (or review it in the review year). Returns a note, or None (no pull)."""
         pc = plan_kit.cfg()
@@ -825,7 +867,7 @@ class Government(BaseEngine):
         pc = plan_kit.cfg()
         dep = plan_kit.departure(final_heads, self.plan, pc)
         self.plan["departure"], self.plan["fulfilment"] = round(dep, 5), round(plan_kit.fulfilment(dep, pc), 5)
-        if tick.label >= "1953-07" and self.plan.get("by") != "steer":          # A-J3j: a user-sized plan keeps the user's outlay
+        if tick.label >= "1953-07" and self.plan.get("by") not in ("steer", "board"):     # A-J3j: a user-sized plan keeps the user's outlay; A-PF-P5: so does a Board-drafted successor
             if "outlay_lakh" not in self.plan or note in ("drafted", "reviewed") or tick.label == "1953-07":
                 outlay, by_sec = plan_kit.compute_outlay(final_heads, dev_spending_lakh, self.plan["shares"], pc)
                 self.plan["outlay_lakh"] = outlay
@@ -964,7 +1006,7 @@ class Government(BaseEngine):
         if rat:                                                    # A-RT8: the subsidy is spent in the economy (econ's ledger), not only financed
             rows.append({"id": f"GB-{tick.year}-ration", "year": rows[0]["year"] if rows else (tick.year + 1 if tick.month >= 7 else tick.year), "kind": "set_head",
                          "head": RATION_HEAD, "lakh": econ_line, "title": "E2: the ration subsidy", "source": f"budget:{tick.year}"})
-        ap_doc = self._annual_plan(world, tick, revenue, doc, rows)
+        ap_doc = self._annual_plan(world, tick, revenue, doc, rows, res)
         if ap_doc is not None:
             doc["annual_plan"] = ap_doc
             res.assumptions += ["A-PF-P1", "A-PF-P2", "A-PF-P3", "A-PF-P4"]
