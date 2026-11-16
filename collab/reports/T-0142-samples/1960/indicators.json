@@ -1,0 +1,31 @@
+{
+ "fin_deposits_gdp": 0.13085,
+ "fin_credit_gdp": 0.04456,
+ "fin_credit_deposit": 0.34053,
+ "fin_bank_offices": 396.9,
+ "fin_people_per_office": 56482.13127,
+ "fin_formal_share_rural_debt": 0.18911,
+ "fin_moneylender_rate_uncapped": {
+  "Travancore": 0.1888607736591724,
+  "Cochin": 0.1746609128816058,
+  "Malabar": 0.22344142165996572,
+  "Canara": 0.16863673820118102,
+  "the islands": 0.24786681298311553
+ },
+ "fin_kuri_discount": {
+  "Travancore": 0.07999999999999999,
+  "Cochin": 0.07999999999999999,
+  "Malabar": 0.07999999999999999,
+  "Canara": 0.07999999999999999,
+  "the islands": 0.07999999999999999
+ },
+ "fin_share_index": 203.5657,
+ "fin_market_cap_gdp": 0.05031,
+ "fin_listings": 41,
+ "fin_top10_owned": 0.18517,
+ "fin_capital_state": 0.51295,
+ "fin_capital_foreign": 0.21926,
+ "fin_capital_kerala_private": 0.21845,
+ "fin_wealth_gini": 0.69144,
+ "fin_repression_revenue": 288.39806
+}

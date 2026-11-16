@@ -349,6 +349,20 @@ class Finance(BaseEngine):
                 "controller_discount": L("finance.mkt.controller_discount"), "turnover_base": L("finance.mkt.turnover_base"),
                 "basket_float": L("finance.mkt.basket_float"), "scandal_base": L("finance.mkt.scandal_base")}
 
+    def mkt_payouts(self, label: str) -> dict:
+        """Each named listed company's Lintner target payout, by its ultimate controller's owner class (A-FS-C5; dispersed -> public)."""
+        from .. import companies as co
+        from .. import register as rg
+        lint = co.load_params()["lintner"]
+        an = rg.analyse(self.register, label)
+        out = {}
+        for e, v in self.register.entities.items():
+            if v.get("listed"):
+                by = (an["controller"].get(e) or {}).get("by")
+                cls = self.register.owners.get(by, {}).get("class", "public") if by else "public"
+                out[e] = float(lint.get(cls, lint["public"])["payout"])
+        return out
+
     def step_market(self, world, tick: Tick) -> None:
         """D22 G6, monthly: prices (fundamental x mood), the chain-linked index, issues from the G2 accounts in December, float, holders,
         turnover and scandal hazards. Shadow: the exchanges kit's index stays the live one; this publishes `finance.market` only."""
@@ -373,7 +387,8 @@ class Finance(BaseEngine):
                 an0 = rg.analyse(self.register, label, float(lever(world, "finance.control.threshold_listed", label)),
                                  float(lever(world, "finance.control.threshold_unlisted", label)))
                 opening = co.opening_accounts(self.register, an0, co.load_params(), self.co_levers(world, label))
-            self.market = sm.open_book(self.register, opening, kit_list, float(kit.get("index") or 100.0), by, lev, par)
+            self.market = sm.open_book(self.register, opening, kit_list, float(kit.get("index") or 100.0), by, lev, par,
+                                       self.mkt_payouts(label))
         book = self.market
         events, issues = [], []
         controlled = finance_era.gate_open("rule_capital_issues_control", label)
@@ -384,7 +399,7 @@ class Finance(BaseEngine):
                     rec = sm.issue(book, e, amt, controlled, lev, par)
                     if rec:
                         issues.append(rec)
-            sm.set_dividends(book, self.accounts, kit_list, par)
+            sm.set_dividends(book, self.accounts, kit_list, par, self.mkt_payouts(label))
         rec = sm.month_step(book, by, lev, par, float(rng.standard_normal()), float(rng.random()), float(rng.random()))
         if rec["crash"]:
             events.append({"label": label, "kind": "crash", "text": f"Shares fall {100 * rec['fall']:.0f}% in a month on the Cochin Stock Exchange."})

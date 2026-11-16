@@ -8,6 +8,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 | T-0139 | D22 G6: the stock market (shadow) | inline (lead session) | built | ccr-4c5180d7-0ahos7 | 8 tests; 1959-60 pair unchanged; report `collab/reports/T-0139.md` |
 | T-0140 | D22 G7: commodity markets (shadow) | inline (lead session) | built | ccr-4c5180d7-0ahos7 | 12 tests; 1959-60 pair unchanged; report `collab/reports/T-0140.md` |
 | T-0141 | D22 G8: lifecycles of entities and groups (shadow) | inline (lead session) | built | ccr-4c5180d7-0ahos7 | 7 tests; 1959-60 pair unchanged; report `collab/reports/T-0141.md` |
+| T-0142 | D22 G9: finance page drafts, indicators, real-band checks, stress tests; market fundamental revised (A-FS-M1b) | inline (lead session) | built | ccr-4c5180d7-0ahos7 | 5 tests; 1959-60 pair unchanged; 1960 sample pages; report `collab/reports/T-0142.md` |
 | T-0137 | D22 G5: the RBK's domestic block, supervision, paper market, repression revenue, external lenders (shadow) | inline (lead session) | built | ccr-4c5180d7-0ahos7 | 11 tests; 1959-60 pair unchanged; report `collab/reports/T-0137.md` |
 | T-0136 | D22 G3: banks, runs and resolution, branches, co-operatives, DFIs (shadow) | inline (lead session) | built | ccr-4c5180d7-0ahos7 | 7 tests; 1959-60 pair unchanged; report `collab/reports/T-0136.md` |
 | T-0135 | D22 G2: company accounts, dividends, finance of investment, consolidation, promotion and naming (shadow) | inline (lead session) | built | ccr-4c5180d7-0ahos7 | 6 tests; 1959-60 pair unchanged; report `collab/reports/T-0135.md` |

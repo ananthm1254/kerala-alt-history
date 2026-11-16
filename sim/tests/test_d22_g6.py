@@ -18,7 +18,7 @@ class Reg:
 
 
 def book():
-    acc = {"firm:a": {"dividend": 5.0}, "firm:b": {"dividend": 12.0}}
+    acc = {"firm:a": {"profit": 10.0, "own_equity": 100.0}, "firm:b": {"profit": 24.0, "own_equity": 300.0}}
     return sm.open_book(Reg(), acc, 10, 150.0, 0.055, LEV, PAR)
 
 
@@ -109,3 +109,13 @@ def test_world_publishes_market():
     assert m["listings"] == m["kit_listings"]
     assert 0.01 <= m["cap_gdp"] <= 0.12 and 0.04 <= m["dividend_yield"] <= 0.07
     assert sum(m["holders"].values()) == pytest.approx(m["cap"], rel=1e-3)
+
+
+def test_expected_dividend_is_the_lintner_target_and_learns():
+    assert sm.expected_dividend({"profit": 20.0}, 0.5, PAR) == 10.0
+    assert sm.expected_dividend({"profit": 0.0, "own_equity": 100.0}, 0.5, PAR) == pytest.approx(5.0)   # the opening sheet
+    assert sm.expected_dividend({"profit": -5.0}, 0.5, PAR) == 0.0
+    b = book()
+    d0 = b["shares"]["firm:a"]["dividend"]
+    sm.set_dividends(b, {"firm:a": {"profit": 30.0}}, 10, PAR, {"firm:a": 0.5})
+    assert b["shares"]["firm:a"]["dividend"] == pytest.approx(d0 + 0.5 * (15.0 - d0))

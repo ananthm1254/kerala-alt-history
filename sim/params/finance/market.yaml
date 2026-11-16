@@ -7,7 +7,10 @@ version: 1
 # The implied dividend yield (premium + yield - growth) is calibrated to India's 1956-62 variable-dividend yields of 4.6-5.6% (D22 13.3,
 # R-MK [S]): with the RBK's 5.5% paper yield, a 4.5% premium and 5% expected nominal dividend growth give 5.0%. Bond yield: the G5 paper
 # market's yield when published, else the lever.
-fundamental: {min_spread: 0.02}
+# The dividend capitalised is expected, not paid: the company's Lintner target (payout by its controller's class x profit after tax, G2's
+# A-FS-C5), growing at g a month between Decembers; each December half the gap between the new target and the expectation is believed
+# (learn 0.5). G2's paid dividends start at zero in 1959 and climb; reading them made the index fall 26% and rise 20% in two Decembers.
+fundamental: {min_spread: 0.02, learn: 0.5}
 
 # A-FS-M2: the remainder basket. The register names 7 listed companies (G1); the exchanges kit counts the rest of the listings (41 at
 # 1960-12). The rest are one basket: listings = kit listings - named; book equity per listing (Rs 60 lakh, below the kit's average market

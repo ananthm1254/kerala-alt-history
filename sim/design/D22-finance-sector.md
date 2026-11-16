@@ -1031,6 +1031,17 @@ failures and state rescues (L2, L3), acquisitions (L1), successions with splits 
 (tested). Diversification and entry by returning capital (5.6) are not built: diversification needs the sector returns over hurdle per
 group; returning capital belongs to the 1970s. Report `collab/reports/T-0141.md`.
 
+### G9 as built (T-0142, 2026-11-16)
+
+`tools/finance_pages.py YYYY` runs the World to the year's end, keeps the `finance` state each month, and drafts the RBK Annual Report,
+the lists of largest companies and of banks, the stock and commodity exchanges' year pages and the flow-of-funds table, with `indicators.json`
+(section 18's indicators) and `bands.md` (section 17's bands, A-FS-P1); every prose page passes page_lint's meta check. Drafts go to
+`sim/runs/scratch/finance-pages/YYYY` (not committed); the 1960 sample is in `collab/reports/T-0142-samples/1960/`. Stress tests (17.5
+item 4) are unit tests on the pure modules. Built while checking the drafts: the market's fundamental now uses expected dividends (A-FS-M1b).
+Not done: the real-mode backtest 1952-66 (17.5 item 1) needs a real-mode World with the finance engines native from 1952 and Palai's 1960 shock
+as a test event: a separate task (the engines are native from 1959); the independent review (the user: skipped); company, bank and house
+infobox pages from the chronicle (5.7), which need the chronicle first.
+
 Order: G0 → G1 → G2 → G3 → G5 → G4 → G6 → G7 → G8 → G9. G3 and G5 come before households because the banks and the RBK fix the rates the
 households face. G4 can run beside G6 and G7. Suggested first live date: 1960-01 for G0-G3 (shadow in 1959), later phases as built.
 

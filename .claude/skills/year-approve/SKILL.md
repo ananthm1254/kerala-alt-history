@@ -36,6 +36,8 @@ checked by `python tools/year_status.py YYYY`.
    From 1956 the run's own `indicators.csv` also carries the accounts engine's `acc_*` columns (T-0094: trade
    balance, current account, government net lending, household balance, balance-of-payments residual). They are not
    columns of `state/indicators.csv`; adding them is the user's decision (D15 section 5).
+   From 1959 `python tools/finance_pages.py YYYY` writes the finance engines' `fin_*` indicators (D22 18) to `indicators.json`
+   beside its draft pages; they are shadow figures until D22 17's switch, and adding their columns is the user's decision too.
 8. **Registries** (`state/registries/`): offices (ministers, Speaker, senators, boards), memberships, foreign
    relations (each country's `next`), records (league and tournament winners). Update `state/storylines.md`: what
    moved, and each storyline's next check.

@@ -33,6 +33,16 @@ def fundamental(dividend: float, bond_yield: float, premium: float, growth: floa
     return dividend * (1.0 + growth) / k
 
 
+def expected_dividend(acc: dict, payout: float, par: dict) -> float:
+    """The dividend the fundamental capitalises (A-FS-M1): the company's Lintner target, payout x profit after tax, not the smoothed
+    dividend it pays this year (G2's dividends start at zero in 1959 and climb toward the target; that climb is not news). Before the
+    first year's profit: own equity x the basket's return on equity x payout."""
+    E = float(acc.get("profit") or 0.0)
+    if E == 0.0:                                               # the opening balance sheet: no year's profit yet
+        E = float(acc.get("own_equity") or 0.0) * float(par["basket"]["roe"])
+    return max(0.0, payout * E)
+
+
 def basket_dividend(listings: int, par: dict) -> float:
     b = par["basket"]
     return max(listings, 0) * float(b["book_per_listing"]) * float(b["roe"]) * float(b["payout"])
@@ -70,25 +80,22 @@ def new_mood() -> dict:
     return {"x": 0.0, "x_prev": 0.0, "f_f": 0.0, "f_c": 0.0, "U_f": 0.0, "U_c": 0.0, "n_c": 0.5, "hazard": 0.0, "crash": False, "fall": 0.0}
 
 
-def open_book(reg, accounts: dict, kit_listings: int, kit_index: float, bond_yield: float, lev: dict, par: dict) -> dict:
+def open_book(reg, accounts: dict, kit_listings: int, kit_index: float, bond_yield: float, lev: dict, par: dict,
+              payouts: dict | None = None) -> dict:
     """The opening book (1959-01): every named listed company and the basket, each with its fundamental; units so each share's opening
     price is its fundamental x exp(x0) with x0 = 0 (the kit's index level carried over as the base)."""
     shares = {}
     named = [e for e, v in reg.entities.items() if v.get("listed")]
     for e in named:
-        acc = accounts.get(e) or {}
-        d = float(acc.get("dividend") or 0.0)
-        if d <= 0:                                             # no year's accounts yet: own equity (or capital) x roe x payout (A-FS-M2)
-            b = par["basket"]
-            eq = float(acc.get("own_equity") or reg.entities[e].get("capital", 0.0))
-            d = eq * float(b["roe"]) * float(b["payout"])
+        acc = dict(accounts.get(e) or {"own_equity": reg.entities[e].get("capital", 0.0)})
+        d = expected_dividend(acc, (payouts or {}).get(e, float(par["basket"]["payout"])), par)
         shares[e] = {"name": reg.entities[e].get("name", e), "sector": reg.entities[e].get("sector"), "dividend": d, "units": None}
     n_basket = max(0, int(kit_listings) - len(named))
     shares[BASKET] = {"name": "Other listed companies", "sector": "mixed", "dividend": basket_dividend(n_basket, par), "units": None,
                       "listings": n_basket}
     for s in shares.values():
         s["fund"] = fundamental(s["dividend"], bond_yield, lev["premium"], lev["growth"], float(par["fundamental"]["min_spread"]))
-        s["units"] = s["fund"]                                 # price 1 a unit at the opening
+        s["units"] = max(s["fund"], 1e-9)                      # price 1 a unit at the opening
         s["price"] = 1.0
     return {"shares": shares, "mood": new_mood(), "index": float(kit_index), "hist": [float(kit_index)], "named": named,
             "issues": [], "events": [], "turnover_12m": []}
@@ -111,6 +118,9 @@ def reprice(book: dict, bond_yield: float, lev: dict, par: dict) -> None:
 def month_step(book: dict, bond_yield: float, lev: dict, par: dict, eps: float, crash_u: float, crash_size_u: float) -> dict:
     """One month: mood, prices and the chain-linked index. Returns the month's record."""
     before = {k: s["units"] * s["price"] for k, s in book["shares"].items()}
+    gm = (1.0 + lev["growth"]) ** (1.0 / 12.0)
+    for s in book["shares"].values():                          # expected dividends grow at g between Decembers
+        s["dividend"] *= gm
     book["mood"] = mood_step(book["mood"], par, eps, crash_u, crash_size_u, lev.get("mood"))
     reprice(book, bond_yield, lev, par)
     after = {k: s["units"] * s["price"] for k, s in book["shares"].items()}
@@ -122,14 +132,15 @@ def month_step(book: dict, bond_yield: float, lev: dict, par: dict, eps: float, 
             "crash": book["mood"]["crash"], "fall": book["mood"]["fall"], "hazard": book["mood"]["hazard"]}
 
 
-def set_dividends(book: dict, accounts: dict, kit_listings: int, par: dict) -> None:
-    """December: the G2 accounts' dividends become next year's dividend base; the basket follows the kit's listing count."""
+def set_dividends(book: dict, accounts: dict, kit_listings: int, par: dict, payouts: dict | None = None) -> None:
+    """December: the year's accounts give each named company's expected dividend (Lintner target); the basket follows the kit's listing
+    count. A company that issued shares this year keeps its units' claim: the new figure replaces the old for all units."""
+    lam = float(par["fundamental"]["learn"])
     for e in book["named"]:
-        if e in book["shares"]:
-            d = float((accounts.get(e) or {}).get("dividend") or 0.0)
-            if d > 0:
-                sh = book["shares"][e]
-                sh["dividend"] = d
+        if e in book["shares"] and e in accounts:
+            sh = book["shares"][e]
+            target = expected_dividend(accounts[e], (payouts or {}).get(e, float(par["basket"]["payout"])), par)
+            sh["dividend"] += lam * (target - sh["dividend"])      # adaptive: half the year's surprise is believed
     b = book["shares"][BASKET]
     n = max(0, int(kit_listings) - len(book["named"]))
     if n != b["listings"]:                                    # new basket listings enter at the current price per unit
