@@ -1,0 +1,50 @@
+# D22 G4 (T-0138): household balance sheets by cell (D22 9), informal credit (8.2), kuris (8.3), pawn and gold (8.4), land (9.4).
+# Cells are the households engine's 450 (division x settlement x community x class). Every figure has an A-FS-H* id (sim/ENGINES.md);
+# the numbers a proposal may move are levers (finance.hh.*, finance.inf.*, finance.kuri.*, finance.gold.*, finance.land.*).
+version: 1
+classes: [owner, tenant, labourer, worker, middle, business]
+divisions: [travancore, cochin, malabar, canara, islands]
+
+# A-FS-H1: opening assets. Household size 5.7 persons (assumption; band 5.2-6.2). Assets = wealth/income ratio x cell income x
+# (cell income per household / mean)^(eta-1), so richer cells hold more than in proportion. Within-cell spread is lognormal (sigma_w), used
+# only for the distribution outputs. Composition AIRDIS 1961-62 Kerala rural (R-HH-3 [W]): land 68.4, buildings 18.6, livestock 2.8,
+# implements 1.1, bullion and jewellery 4.2, durables 3.7, financial 1.2 (%); the financial part is replaced by the ledger's figures.
+hh_size: 5.7
+wealth_income: 5.0          # assets / annual income; NOT FOUND for Kerala 1959 (AIRDIS assets per household not opened); band 3-8
+eta: 1.3                    # band 1.1-1.6
+sigma_w: 1.1                # within-cell lognormal sigma of wealth; fitted so the top 10% of households hold 45-65% (AIRDIS 1961-62: 54.6%)
+composition: {land: 0.684, buildings: 0.186, livestock: 0.028, implements: 0.011, gold: 0.042, durables: 0.037}
+land_by_class: {owner: 1.6, tenant: 0.5, labourer: 0.15, worker: 0.3, middle: 0.8, business: 0.9}   # land share multipliers, renormalised (tenants operate but do not own)
+
+# A-FS-H2: opening debt. AIRDIS 1961-62 Kerala rural (R-HH-3 [W]): 64.2% of households indebted (cultivators 66.8, non-cultivators 60.5);
+# average debt per household Rs 248 (cultivators 338, non-cultivators 129). By class (Rs per household at 1959 prices, assumed equal to
+# 1961-62's) and incidence; middle and business classes assumed (no survey split).
+debt_per_hh: {owner: 400, tenant: 300, labourer: 120, worker: 140, middle: 250, business: 450}
+incidence: {owner: 0.65, tenant: 0.70, labourer: 0.60, worker: 0.60, middle: 0.55, business: 0.60}
+urban_debt_mult: 1.3        # town and city households owe more (no Kerala urban survey for 1960; AIDIS urban 1961-62 not opened); band 1.0-1.8
+
+# A-FS-H3: debt by source, AIDIS 30 June 1962 Kerala rural (R-BK 7.2 [S*]): government 4.5, co-operatives 9.1, commercial banks 4.0,
+# landlords 3.1, agriculturist moneylenders 16.2, professional moneylenders 5.6, traders 5.2, relatives 14.7, others 37.8 (others: chit
+# prizes, employers, shopkeepers; "kuri and others" here). Lenders: institutions for the first three; the owner class for landlords and
+# agriculturist moneylenders; the business class for professional moneylenders, traders and others; relatives inside the cell.
+sources:
+  government:      {share: 0.045, lender: institution}
+  coop:            {share: 0.091, lender: institution}
+  bank:            {share: 0.040, lender: institution}
+  landlord:        {share: 0.031, lender: owner}
+  agri_ml:         {share: 0.162, lender: owner}
+  prof_ml:         {share: 0.056, lender: business}
+  trader:          {share: 0.052, lender: business}
+  relatives:       {share: 0.147, lender: cell}
+  kuri_others:     {share: 0.376, lender: business}
+aidis_1972: {government: 0.047, coop: 0.253, bank: 0.132, landlord_trader: 0.076, moneylenders: 0.161, relatives: 0.230, others: 0.098}
+
+# A-FS-H4: portfolio of new financial saving by class (D22 9.2): base shares, tilted by real returns (exp(beta x (r_k - mean))) and
+# gated by access (deposits by bank reach; co-op deposits by co-op reach; shares only for middle and business classes). Assumptions.
+portfolio:
+  owner:    {deposits: 0.15, coop: 0.05, small_savings: 0.05, chit: 0.15, gold: 0.15, land: 0.35, lending: 0.10, shares: 0.0}
+  tenant:   {deposits: 0.10, coop: 0.10, small_savings: 0.05, chit: 0.30, gold: 0.25, land: 0.20, lending: 0.0, shares: 0.0}
+  labourer: {deposits: 0.05, coop: 0.10, small_savings: 0.10, chit: 0.40, gold: 0.35, land: 0.0, lending: 0.0, shares: 0.0}
+  worker:   {deposits: 0.15, coop: 0.10, small_savings: 0.15, chit: 0.30, gold: 0.25, land: 0.05, lending: 0.0, shares: 0.0}
+  middle:   {deposits: 0.30, coop: 0.05, small_savings: 0.15, chit: 0.20, gold: 0.15, land: 0.10, lending: 0.0, shares: 0.05}
+  business: {deposits: 0.30, coop: 0.0, small_savings: 0.05, chit: 0.15, gold: 0.10, land: 0.10, lending: 0.20, shares: 0.10}
