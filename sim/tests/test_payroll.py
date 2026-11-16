@@ -117,3 +117,29 @@ def test_levers_refuse_awards_and_shelve_revisions():
     assert e.pay["da"] > 0.2 and e.pay["mult"] == 1.0 and not any("pay commission" in x["text"] for x in evs)
     e, evs, _ = _run_pay([1.0] * 3, {"payroll.revision.force": 1, "payroll.revision.lag_months": 1})
     assert any("report is implemented" in x["text"] for x in evs)
+
+
+# ---- D21 F5: development staff (the Plan's committed tail) and pensions ----
+
+def test_kit_add_driver_and_pensions():
+    c = {"posts0": 8000, "driver": {"kind": "add", "of": "plan_dev_cum", "ratio": 5.0}}
+    assert pk.driver_target(c, {"plan_dev_cum": 1000.0}, {}) == 13000.0
+    p = pk.pension_step(50000.0, 100000.0, 0.033, 0.067)
+    assert abs(p - (50000 + (3300 - 3350) / 12)) < 1e-9
+    assert abs(pk.pension_bill_lakh(1000, 60.0, 0.5, 0.1) - 1000 * 33.0 * 12 / 1e5) < 1e-9
+
+
+def test_engine_plan_drives_development_staff_and_pays_pensions():
+    e = Payroll()
+    w = _world(budget={"label": "1959-07", "annual_plan": {"by_head": {"agriculture": 300.0, "industry": 200.0, "power": 999.0}}})
+    e.step(_world(), T("1959-06"), [], None)
+    p0 = e.cadres["development_staff"]["posts"]
+    e.step(w, T("1959-07"), [], None)
+    assert e.plan_cum == 500.0 and e.cadres["development_staff"]["target"] == 8000 + 5 * 500
+    doc = w.put_log["payroll.year"]
+    assert doc["pension_lakh"] > 0 and e.pensioners > 49000
+    e2 = Payroll()
+    e2.step(_world(levers={"payroll.pension.aided": 1}), T("1959-06"), [], None)
+    e3 = Payroll()
+    e3.step(_world(), T("1959-06"), [], None)
+    assert e2.pensioners > e3.pensioners and p0 == 8000.0

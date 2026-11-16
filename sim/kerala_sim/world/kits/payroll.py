@@ -24,6 +24,8 @@ def driver_target(c: dict, drivers: dict, base: dict) -> float:
         return d * float(c["driver"].get("share", 1.0)) / float(c["driver"]["ratio"])
     if kind == "per_unit":
         return d * float(c["driver"]["ratio"])
+    if kind == "add":                                                  # F5: posts0 + driver x ratio (staff per Rs lakh of Plan schemes completed)
+        return float(c["posts0"]) + d * float(c["driver"]["ratio"])
     raise ValueError(f"unknown driver kind {kind}")
 
 
@@ -80,3 +82,15 @@ def add_months(label: str, k: int) -> str:
     """'YYYY-MM' plus k months."""
     n = int(label[:4]) * 12 + int(label[5:7]) - 1 + int(k)
     return f"{n // 12:04d}-{n % 12 + 1:02d}"
+
+
+# ---- D21 F5: pensions (A-PF-11) ----
+
+def pension_step(pensioners: float, filled_pensionable: float, retire_rate: float, exit_rate: float) -> float:
+    """One month: retirements (filled pensionable posts x retire_rate a year) join the pensioners; pensioners leave at exit_rate a year."""
+    return pensioners + (filled_pensionable * float(retire_rate) - pensioners * float(exit_rate)) / 12.0
+
+
+def pension_bill_lakh(pensioners: float, avg_basic_rs_month: float, replacement: float, da_pct: float = 0.0, da_relief: float = 1.0) -> float:
+    """A year's pensions at this month's stock, Rs lakh: pensioners x replacement x average basic x (1 + DA relief share x DA) x 12 / 1e5."""
+    return pensioners * float(replacement) * float(avg_basic_rs_month) * (1.0 + float(da_relief) * float(da_pct)) * 12.0 / 1e5

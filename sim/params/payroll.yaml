@@ -23,7 +23,17 @@ cadres:
   engineering:     {posts0: 9000, basic_rs_month: 60, budget_head: "public works", driver: {kind: grow, of: roads}}
   # The Kerala Defence Force: 6,200 regulars (canon, Dec 1949). Pay NEEDS-DATA (C: Rs 50 basic + 60% allowances in kind and field pay).
   defence_force:   {posts0: 6200, basic_rs_month: 50, allowances: 0.60, budget_head: "the Kerala Defence Force", driver: {kind: fixed}}
+  development_staff: {posts0: 8000, basic_rs_month: 60, budget_head: "general administration and police", driver: {kind: add, of: plan_dev_cum, ratio: 5.0}}   # D21 F5 A-PF-12 (C): see plan_dev_heads below
+plan_dev_heads: [agriculture, industry, housing_other]   # A-PF-12: the Annual Plan heads (government.budget annual_plan.by_head) whose cumulative outlay drives development_staff
 
+# D21 F5 (A-PF-12, the committed tail of the Plan; the cadre development_staff above): development departments (agriculture, veterinary, co-operation, industries, community
+# development) grow with the Plan's schemes completed: posts0 + 5 posts per Rs lakh of cumulative Annual Plan outlay on agriculture, industry and
+# housing/community development (government.budget annual_plan.by_head, from the payroll's first budget). posts0 8,000 and 5 a lakh are C (the 1964 real
+# headcount, 2,35,000 with aided teachers, is the band: backtests/bt_payroll.py). Paid from the development departments sub-head (split.staff).
+# D21 F5 (A-PF-11): pensions. Pensionable cadres retire at retire_rate a year into a pensioner stock that leaves at exit_rate a year; a pension is replacement
+# x the cadre's average basic, with DA relief at da_relief x the DA. Aided-school teachers are not pensioned by the State (canon 1958: grant-in-aid) unless
+# lever payroll.pension.aided is 1. pensioners0 C (about the steady state of the 1956 non-aided posts); the bill is charged to the pensions sub-head.
+pensions: {pensioners0: 50000, retire_rate: 0.033, exit_rate: 0.067, replacement: 0.5, da_relief: 1.0, budget_head: "general administration and police"}
 # D21 F2 (A-PF-5, A-PF-6): pay awards and revisions. The government employees' bargaining unit is the labour engine's unit `public` (params/labour.yaml:
 # public service, density 0.35, militancy 0.6; its rounds every 24 months or when prices rise 12%). From `from`, each of its settlements is paid
 # to every cadre as DA (award share of the settlement). DA awarded since the last revision builds the pressure for a pay commission: appointed when
@@ -62,3 +72,5 @@ split:
   staff:
     police: {police: 1.0}
     administration: {secretariat_and_districts: 0.40, revenue_and_forest_departments: 0.20, justice_and_jails: 0.10, development_departments: 0.20, other: 0.10}
+    development_staff: {development_departments: 1.0}
+    pensions: {pensions: 1.0}

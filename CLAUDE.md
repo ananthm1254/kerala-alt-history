@@ -58,7 +58,7 @@ works, update the relevant file so future sessions know, and mention it to the u
 ## Subagents (usage budget)
 The user hits session limits on multi-agent runs, so spawns are capped and tiered.
 - **Hard cap** (hook `.claude/hooks/subagent-limit.js`, limits in `.claude/settings.json` `env`):
-  - 6 Sonnet or Opus spawns per session;
+  - 10 Sonnet or Opus spawns per session (raised from 6 by the user, 2026-11-16);
   - 20 Haiku spawns (`scout`, or `model: haiku`), counted separately (user, 2026-10-25);
   - at most 4 Sonnet or Opus subagents (raised from 2 by the user, 2026-11-13) and 5 Haiku subagents running at once.
   A blocked spawn means: do the work inline, or ask the user to raise the limit.

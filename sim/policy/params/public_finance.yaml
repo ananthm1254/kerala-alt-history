@@ -419,3 +419,53 @@ fiscal.subhead.other.nonwage_mult:
   by: "D21 split"
   changes: []
   note: "x the non-wage spending of stationery, printing, elections, legislature and other (the head moves with it)"
+
+# ---- D21 F5: pensions and the development departments (params/payroll.yaml pensions, cadre development_staff; A-PF-11, A-PF-12) ----
+payroll.pension.on:
+  unit: flag
+  default: 1
+  by: "D21 F5"
+  changes: []
+  note: "1 = the State pays pensions (A-PF-11)"
+payroll.pension.aided:
+  unit: flag
+  default: 0
+  by: "D21 F5"
+  changes: []
+  note: "1 = aided-school teachers are pensioned by the State (real Kerala brought them into a pension scheme in 1961-62); canon 1958 keeps grant-in-aid"
+payroll.pension.replacement:
+  unit: share of basic
+  default: 0.5
+  by: "D21 F5"
+  changes: []
+  note: "the pension as a share of the average basic (A-PF-11, C)"
+payroll.pension.da_relief:
+  unit: share
+  default: 1.0
+  by: "D21 F5"
+  changes: []
+  note: "share of the DA paid on pensions (dearness relief)"
+payroll.pension.retire_rate:
+  unit: per year
+  default: 0.033
+  by: "D21 F5"
+  changes: []
+  note: "retirements a year as a share of filled pensionable posts (C; a lower retirement age raises it)"
+payroll.pension.exit_rate:
+  unit: per year
+  default: 0.067
+  by: "D21 F5"
+  changes: []
+  note: "pensioners leaving the roll a year (deaths; C)"
+payroll.development_staff.coverage:
+  unit: mult
+  default: 1.0
+  by: "D21 F5"
+  changes: []
+  note: "x the development departments' posts asked for by the Plan's completed schemes"
+payroll.development_staff.pay_mult:
+  unit: mult
+  default: 1.0
+  by: "D21 F5"
+  changes: []
+  note: "x the development departments' basic pay"

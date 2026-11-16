@@ -396,7 +396,7 @@ class EconAnnual(BaseEngine):
                     doc = None
             if doc and doc.get("by_head_lakh"):
                 self.replay_wages[y] = {h: float(v) / 100.0 for h, v in doc["by_head_lakh"].items()} | {"_floor": floor}
-                self.replay_wages[y]["_cadre"] = {c: float(v) / 100.0 for c, v in (doc.get("wage_bill_lakh") or {}).items()}
+                self.replay_wages[y]["_cadre"] = {c: float(v) / 100.0 for c, v in ((doc.get("wage_bill_lakh") or {}) | {"pensions": doc.get("pension_lakh", 0.0) or 0.0}).items()}
                 self._split_levers(world, y)
         self._set_wages(y)
 

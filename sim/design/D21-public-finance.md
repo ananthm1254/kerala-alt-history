@@ -167,7 +167,7 @@ Calibration bars in section 6 are therefore bands, not point targets.
 | F2 | DA, pay revisions, government employees as a bargaining unit | DA path against CPI; a revision event fires under pressure |
 | F3 | the Plan's size: Annual Plan, resources, shortfall; schemes pool with unit costs; to the investment register | Plan actual / Plan size against real Kerala's Second Plan fulfilment |
 | F4 | live switch: heads = wage bill + non-wage; capacity teachers = filled posts; `ratio_of_gdp` retired | real-mode backtest 1957-66 (section 6); a 1959-66 non-canon run |
-| F5 | pensions, the committed tail of Plan schemes | later |
+| F5 | pensions, the committed tail of Plan schemes | built 2026-11-16 (A-PF-11, 12); backtests/bt_payroll.py |
 
 Each phase logs its assumptions (A-PF-*) in `ENGINES.md`. No canon year is rerun without the user's say.
 

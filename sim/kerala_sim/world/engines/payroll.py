@@ -35,6 +35,8 @@ class Payroll(BaseEngine):
         self.cadres: dict[str, dict] | None = None
         self.base: dict = {}
         self.last_budget: str | None = None
+        self.plan_cum: float = 0.0           # F5 (A-PF-12): cumulative Annual Plan outlay on the development heads, Rs lakh
+        self.pensioners: float | None = None # F5 (A-PF-11)
         self.pay: dict | None = None         # F2: {mult (the basic from revisions), da (DA awarded), last_rev, w_seen, commission, awards}
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
@@ -96,6 +98,30 @@ class Payroll(BaseEngine):
             P["mult"] *= m
             P["da"], P["last_rev"] = left, tick.label
 
+    def _pensions(self, world, tick, da_pct: float, pay_index: float) -> float:
+        """D21 F5 (A-PF-11): retirements of the pensionable cadres join the pensioner stock; the year's pension bill at this month (Rs lakh).
+        Levers: payroll.pension.on, .aided (aided teachers pensioned by the State), .replacement, .da_relief, .retire_rate, .exit_rate."""
+        pc = self.cfg.get("pensions")
+        if not pc or not int(self._lev(world, tick, "payroll.pension.on", 1)):
+            return 0.0
+        if self.pensioners is None:
+            self.pensioners = float(pc["pensioners0"])
+        aided = bool(int(self._lev(world, tick, "payroll.pension.aided", 0)))
+        filled, wsum = 0.0, 0.0
+        mult = (self.pay or {}).get("mult", 1.0)
+        for n, c in self.cfg["cadres"].items():
+            if c.get("aided") and not aided:
+                continue
+            f = float(self.cadres[n]["filled"])
+            filled += f
+            wsum += f * float(c["basic_rs_month"])
+        rr = float(self._lev(world, tick, "payroll.pension.retire_rate", pc["retire_rate"]))
+        er = float(self._lev(world, tick, "payroll.pension.exit_rate", pc["exit_rate"]))
+        self.pensioners = pk.pension_step(self.pensioners, filled, rr, er)
+        avg = (wsum / filled if filled else 0.0) * pay_index * mult
+        return pk.pension_bill_lakh(self.pensioners, avg, float(self._lev(world, tick, "payroll.pension.replacement", pc["replacement"])), da_pct,
+                                    float(self._lev(world, tick, "payroll.pension.da_relief", pc["da_relief"])))
+
     def _event(self, tick, text, causes) -> dict:
         from .labour import MN
         return {"date": f"15 {MN[tick.month]}", "y": tick.year, "m": tick.month, "day": 15, "section": "economy", "marker": "S",
@@ -123,15 +149,22 @@ class Payroll(BaseEngine):
         if tick.label < self.cfg["from"]:
             return Result()
         drv = self._drivers(world)
+        drv["plan_dev_cum"] = self.plan_cum
         if self.cadres is None:                                  # the opening table, at the first month
             self.base = dict(drv)
-            self.cadres = {n: {"posts": float(c["posts0"]), "filled": float(c["posts0"]) * float(c.get("filled0_share", 1.0))} for n, c in self.cfg["cadres"].items()}
+            self.cadres = {}
+        for n, c in self.cfg["cadres"].items():                  # a cadre added since the World was saved (F5 development_staff) opens at its posts0
+            if n not in self.cadres:
+                self.cadres[n] = {"posts": float(c["posts0"]), "filled": float(c["posts0"]) * float(c.get("filled0_share", 1.0))}
         try:
             gb = world.get("government.budget", self.key) or {}
         except KeyError:
             gb = {}
         if gb.get("label") and gb.get("label") != self.last_budget and gb.get("label") == tick.label:       # the budget month: sanction
             self.last_budget = gb["label"]
+            ap = (gb.get("annual_plan") or {}).get("by_head") or {}
+            self.plan_cum += sum(float(ap.get(h, 0.0) or 0.0) for h in self.cfg.get("plan_dev_heads", []))
+            drv["plan_dev_cum"] = self.plan_cum
             freeze = bool(int(self._lev(world, tick, "payroll.freeze", 0)))
             growth = float(self._lev(world, tick, "payroll.max_post_growth", self.cfg["max_post_growth"]))
             for n, c in self.cfg["cadres"].items():
@@ -159,6 +192,10 @@ class Payroll(BaseEngine):
                 b *= grant
             bill[n] = b
             by_head[c["budget_head"]] = by_head.get(c["budget_head"], 0.0) + b
+        pen_lakh = self._pensions(world, tick, da_pct, pay_index)
+        if pen_lakh:
+            h = self.cfg["pensions"]["budget_head"]
+            by_head[h] = by_head.get(h, 0.0) + pen_lakh
         try:
             heads = (world.get("econ.budget", self.key) or {}).get("heads") or {}
         except KeyError:
@@ -168,7 +205,7 @@ class Payroll(BaseEngine):
         rev_spend = sum(float(v) for v in heads.values()) if heads else None
         doc = {"label": tick.label, "da_pct": da_pct, "da_rs_month": da_rs, "pay_index": pay_index, "pay_revision_mult": round(P["mult"], 4), "pay": self.pay, "aided_paid_by_state": aided_direct, "freeze": frozen, "cadres": {n: {k: round(v, 1) for k, v in cd.items()} for n, cd in self.cadres.items()},
                "wage_bill_lakh": {n: round(v, 2) for n, v in bill.items()}, "by_head_lakh": {h: round(v, 2) for h, v in by_head.items()},
-               "share_of_head": share, "total_lakh": round(total, 2), "share_of_heads_total": round(total / rev_spend, 4) if rev_spend else None}
+               "share_of_head": share, "pension_lakh": round(pen_lakh, 2), "pensioners": round(self.pensioners or 0.0, 0), "plan_dev_cum_lakh": round(self.plan_cum, 1), "total_lakh": round(total, 2), "share_of_heads_total": round(total / rev_spend, 4) if rev_spend else None}
         world.put("payroll.year", doc, self.key)
         ind = {"payroll_wage_bill_lakh": round(total, 1), "payroll_employees": round(sum(cd["filled"] for cd in self.cadres.values()), 0)}
         if "teachers_govt" in self.cadres:
@@ -176,15 +213,19 @@ class Payroll(BaseEngine):
         if rev_spend:
             ind["payroll_share_of_heads"] = round(total / rev_spend, 4)
         ind["payroll_da_pct"] = round(100 * da_pct, 2)
+        if self.pensioners is not None:
+            ind["payroll_pensioners"] = round(self.pensioners, 0)
+            ind["payroll_pension_lakh"] = round(pen_lakh, 1)
         return Result(events=events, indicators=ind, assumptions=["A-PF-1", "A-PF-2", "A-PF-3", "A-PF-4"] + (["A-PF-5", "A-PF-6"] if self.pay and tick.label >= self.cfg["pay"]["from"] else []))
 
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "payroll.json").write_text(json.dumps({"cadres": self.cadres, "base": self.base, "last_budget": self.last_budget, "pay": self.pay}), encoding="utf-8")
+        (folder / "payroll.json").write_text(json.dumps({"cadres": self.cadres, "base": self.base, "last_budget": self.last_budget, "pay": self.pay, "plan_cum": self.plan_cum, "pensioners": self.pensioners}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "payroll.json"
         if p.is_file():
             d = json.loads(p.read_text(encoding="utf-8"))
             self.cadres, self.base, self.last_budget, self.pay = d.get("cadres"), d.get("base", {}), d.get("last_budget"), d.get("pay")
+            self.plan_cum, self.pensioners = float(d.get("plan_cum", 0.0)), d.get("pensioners")
