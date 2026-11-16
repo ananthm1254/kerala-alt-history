@@ -896,7 +896,15 @@ the kingdom's informal model must reach, given its denser banking.
 | concentration | canon 1947: top five groups 12% of modern capital; state 53.5%, Kerala firms 23.3%, European 16.5% | CS |
 | commodity futures | India's Forward Markets Commission from 1953; by 1969 only seven commodities open, pepper among them [S]; Cochin pepper futures from about January 1957 [W] | R-MK |
 
-### 17.4 Backtests
+### 17.4 Open data gaps: checked during the build (user, 2026-11-16)
+
+No separate research pass before the build. Each phase's builder looks up the gaps its own parameters need and logs the result with the
+assumption (A-FS-*): Kerala bank offices, deposits and credit 1956-80 (G3); household gold, chit-fund size, moneylender and chit rates,
+co-operative loans, postal savings (G4); Ceylon's money and exchange series (G5); share-index values after 1963, shareholder surveys, tea,
+rubber, copra and cashew market volumes (G6, G7); promoters of Travancore Rayons, Sitaram, Premier Tyres, Western India Plywoods (G1). Until a
+figure is found the parameter starts as a weak assumption with a wide band.
+
+### 17.5 Backtests
 
 1. **Real mode, 1952-66** (D7's real mode: drivers and policies as in the real Travancore-Cochin and Kerala record, India's rules where they
    applied): money stock ratios, the credit-deposit ratio, bank failures (with Palai Central's 1960 shock injected as a test event), bank offices,
