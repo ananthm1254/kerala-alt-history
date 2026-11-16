@@ -35,6 +35,33 @@ def targets_from_econ_year(y: dict) -> dict:
 
 
 def build(cat: Catalog, par: dict, tg: dict) -> ProdState:
+    """A-PD-40: a good whose base wage bill would leave it less than min_base_margin of its value added pays its workers
+    less than the sector's level (household and small-unit trades: the 1958 Census of Manufactures has textile wages per
+    worker at under half of chemicals'), until every good opens with at least that margin. Workers stay where they are;
+    the sector's wage bill stays beta x value added, so the other goods' wage level rises to match. A good whose level
+    falls below min_wage_factor (0.4, about the census ratio of textile to chemical wages a worker) is listed in
+    cal wfac_flag: its stylised worker count is likely too high and needs data (lowering it in the calibration does not
+    converge when such goods dominate their sector)."""
+    floor = float(par.get("min_base_margin", 0.0))
+    mult = np.ones(cat.G)
+    st = _build(cat, par, tg, mult)
+    for _ in range(80):
+        c = st.cal
+        va_u = 1.0 - (cat.A[c["base_t"]] * c["a_scale"][None, :]).sum(axis=1)
+        labc = va_u - c["m0"]                                                 # wage cost per unit
+        short = (c["q0"] > 0) & (c["m0"] < floor * va_u)
+        if floor <= 0 or not short.any():
+            break
+        mult = np.where(short, mult * np.clip((1.0 - floor) * va_u / np.maximum(labc, 1e-12), 0.5, 1.0), mult)
+        st = _build(cat, par, tg, mult)
+    st.cal["wfac"] = mult.copy()
+    wmin = float(par.get("min_wage_factor", 0.4))
+    st.cal["wfac_flag"] = [cat.goods[g] for g in range(cat.G) if st.cal["q0"][g] > 0 and mult[g] < wmin]
+    st.cal["wfac"] = mult.copy()
+    return st
+
+
+def _build(cat: Catalog, par: dict, tg: dict, mult: np.ndarray | None = None) -> ProdState:
     G, T = cat.G, cat.T
     b = cat.base.reindex(cat.goods)
     sec = cat.sector_of
@@ -72,7 +99,8 @@ def build(cat: Catalog, par: dict, tg: dict) -> ProdState:
     lw = np.bincount(sec, weights=q0 * lab_int, minlength=S)
     lab_unit = np.where(lw > 0, emp_s / np.where(lw > 0, lw, 1.0), 0.0)
     tierw = cat.tier @ tw
-    wcost_base = np.bincount(sec, weights=q0 * lab_unit[sec] * lab_int * tierw[base_t], minlength=S)
+    wf = np.ones(G) if mult is None else mult                 # A-PD-40: wage level by good (1 = the sector's)
+    wcost_base = np.bincount(sec, weights=q0 * lab_unit[sec] * lab_int * tierw[base_t] * wf, minlength=S)
     beta = np.array([tg["beta"].get(s, 0.6) for s in SECTORS])
     omega = np.where(wcost_base > 0, beta * va_s / np.where(wcost_base > 0, wcost_base, 1.0), 0.0)
     kap = np.array([float(par["capital_output"][s]) for s in SECTORS])
@@ -80,7 +108,7 @@ def build(cat: Catalog, par: dict, tg: dict) -> ProdState:
     delta = np.array([float(dep.get(s, dep["default"])) for s in SECTORS])
     util0 = np.where(cat.tradable, par["base_util"], par["invest"]["target_util"])
     cap0 = q0 / util0
-    labc0 = lab_unit[sec] * lab_int * tierw[base_t] * omega[sec]
+    labc0 = lab_unit[sec] * lab_int * tierw[base_t] * omega[sec] * wf
     m0 = 1.0 - A.sum(axis=1) - labc0                      # base variable margin per unit of output, by good
     K0 = cap0 * kap[sec]
     prof0 = np.bincount(sec, weights=q0 * m0, minlength=S)
@@ -110,7 +138,7 @@ def build(cat: Catalog, par: dict, tg: dict) -> ProdState:
     st.cum = np.zeros(T)
     st.cum[base_t] = q0 * float(par["learning"].get("base_history_years", 30))   # A-PD-11: 1958 practice has decades behind it
     st.cal = {"a_scale": a_scale, "q0": q0, "absorb0": absorb, "f0": f0, "hh0": f0 * split["hh"], "gov0": f0 * split["gov"],
-              "inv0": f0 * split["inv"], "net0": q0 - absorb, "lab_int": lab_int, "lab_unit": lab_unit, "omega": omega,
+              "inv0": f0 * split["inv"], "net0": q0 - absorb, "lab_int": lab_int, "lab_unit": lab_unit, "omega": omega, "wfac": wf.copy(),
               "kap": kap, "delta": delta, "m0": m0, "r0": r0, "r0_g": r0_g, "pull0": np.maximum(absorb, q0), "cap0": cap0, "util0": util0, "va_s": va_s, "emp_s": emp_s,
               "base_t": base_t, "va_real_s": np.bincount(sec, weights=q0 * (1.0 - A.sum(axis=1)), minlength=S)}
     st.hist = {"q": q0.copy(), "absorb": absorb.copy(), "cum_ref": st.cum.copy()}
@@ -141,7 +169,7 @@ def enter(st: ProdState, cat: Catalog, par: dict, s: int, va_real: float, worker
     c["omega"][s] = beta * va_real / max(wcost, 1e-12)
     util0 = np.where(cat.tradable[gs], par["base_util"], par["invest"]["target_util"])
     cap0 = q0 / util0
-    labc = c["lab_unit"][s] * lab_int * tierw * c["omega"][s]
+    labc = c["lab_unit"][s] * lab_int * tierw * c["omega"][s] * c.get("wfac", np.ones(cat.G))[gs]
     m0 = va_unit - labc
     K0 = cap0 * c["kap"][s]
     r0g = q0 * m0 / np.maximum(K0, 1e-12) - c["delta"][s]
@@ -195,11 +223,15 @@ def carve_works(st: ProdState, cat: Catalog, par: dict, sec, lab_unit, lab_int) 
             if len(k) == 0:
                 continue
             vol = float((e["cap"][k] * e["n"][k] * e["z"][k]).sum()) / max(1.0 - share_taken.get(gi, 0.0), 1e-9)
-            share = min(float(par.get("works_share", 0.6)) / len(grp), float(par.get("works_cap", 0.9)))
+            emp_good = vol * par["base_util"] * lab_unit[sec[gi]] * lab_int[gi] * 1000.0     # the good's workers
+            if pd.notna(r.workers) and emp_good > 0:
+                share = float(r.workers) / emp_good             # a work's share = its staff / the good's workers
+            else:
+                share = float(par.get("works_share", 0.6)) / len(grp)
+            share = min(share, float(par.get("works_cap", 0.9)), max(0.0, 1.0 - share_taken.get(gi, 0.0)))
             share_taken[gi] = share_taken.get(gi, 0.0) + share
-            emp = vol * share * par["base_util"] * lab_unit[sec[gi]] * lab_int[gi] * 1000.0
             if pd.notna(r.workers):
-                check.append({"work": r.work_id, "workers_model": round(emp), "workers_source": int(r.workers)})
+                check.append({"work": r.work_id, "workers_model": round(emp_good * share), "workers_source": int(r.workers)})
             take = vol * share
             left = float((e["cap"][k] * e["n"][k] * e["z"][k]).sum())
             e["cap"][k] *= 1.0 - take / max(left, 1e-12)
@@ -209,3 +241,32 @@ def carve_works(st: ProdState, cat: Catalog, par: dict, sec, lab_unit, lab_int) 
     st.cal["works"] = {r.work_id: str(r.taluk) for _, r in w.iterrows()}
     st.cal["works_check"] = check            # model workers against the source's: a test of base_1958's split by good
     return made
+
+
+def fit_labour(cat: Catalog, par: dict, tg: dict, path=None, rounds: int = 8) -> dict:
+    """A-PD-39: rescale base_1958.csv labour_int so each good in labour_targets_1958 has that many workers at the base
+    (the sector total stays econ's, so the other goods take up the difference). Writes the file; returns the result."""
+    import pandas as pd
+    from .catalog import PDIR, load
+    path = path or PDIR / "base_1958.csv"
+    tgt = par.get("labour_targets_1958") or {}
+    for _ in range(rounds):
+        c = load(par)
+        st = build(c, par, tg)
+        k = st.cal
+        b = pd.read_csv(path)
+        for g, n in tgt.items():
+            j = c.gi(g)
+            m = float(k["q0"][j] * k["lab_unit"][c.sector_of[j]] * k["lab_int"][j] * 1000.0)
+            if m > 0:
+                b.loc[b.good == g, "labour_int"] = b.loc[b.good == g, "labour_int"] * float(n) / m
+        b.to_csv(path, index=False)
+    b = pd.read_csv(path)
+    for g in tgt:
+        b.loc[b.good == g, "labour_int"] = b.loc[b.good == g, "labour_int"].round(5)
+        note = b.loc[b.good == g, "note"].fillna("").astype(str)
+        b.loc[b.good == g, "note"] = note.where(note.str.contains("A-PD-39"), (note + "; ").str.lstrip("; ") + "labour_int fitted to 1958 workers (A-PD-39)")
+    b.to_csv(path, index=False)
+    c = load(par)
+    k = build(c, par, tg).cal
+    return {g: round(float(k["q0"][c.gi(g)] * k["lab_unit"][c.sector_of[c.gi(g)]] * k["lab_int"][c.gi(g)] * 1000.0)) for g in tgt}

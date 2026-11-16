@@ -76,7 +76,7 @@ def test_militancy_slows_labour_saving_switches(base):
     def share(mil):
         s = st
         m = np.zeros(len(SECTORS)); m[SECTORS.index("cashew")] = mil
-        for y in range(1959, 1972):
+        for y in range(1959, 1966):                    # unions delay; the diffusion cap (A-PD-35) later binds both paths
             s, out = kernel.step(s, cat, par, {"year": y, "militancy": m, "wage_index": 1.04 ** (y - 1958), "p_border": 1.03 ** (y - 1958)})
         g = cat.gi("cashew_kernel")
         e = s.est
@@ -160,7 +160,11 @@ def test_named_works_match_their_staff_and_sit_in_their_taluk(base):
     from kerala_sim.prod import taluks
     par, cat, st, _ = base
     for c in st.cal["works_check"]:
-        assert abs(c["workers_model"] - c["workers_source"]) <= 0.02 * c["workers_source"] + 1
+        assert 0.88 * c["workers_source"] <= c["workers_model"] <= c["workers_source"] + 1     # works_cap 0.9 leaves small units
+    k = st.cal
+    for g, n in par["labour_targets_1958"].items():                                           # A-PD-39
+        j = cat.gi(g)
+        assert abs(k["q0"][j] * k["lab_unit"][cat.sector_of[j]] * k["lab_int"][j] * 1000.0 - n) <= 0.01 * n + 1
     _, out = kernel.step(st.copy(), cat, par, {"year": st.year + 1, "mode": "sovereign"})
     assert "fact" in out["works"]
     tm = taluks.TalukMap(cat, par, st.year + 1)

@@ -277,3 +277,22 @@ entry_split: {software: 0.5, business_services: 0.5}
 # cement works are left in the state's and the bins' capacity.
 works_share: 0.6
 works_cap: 0.9
+
+# A-PD-39 (B): workers in 1958 of goods made in factories, which set those goods' labour intensity (base_1958.csv
+# labour_int, fitted offline by tools in prod/calibrate.fit_labour; the sector total stays econ's). Factory goods: the
+# larger of 1958 and 1959 workers in the Annual Survey/Factories Act returns (prod_kerala_industry_1958_61.csv:
+# returning plus estimated non-returning factories); where a named work's own staff is larger, the work's staff
+# (Indal 850, Punalur 1,103). Goods without a factory return take their works' staff. Goods made largely outside
+# factories (garments, printing, soap, rubber goods, beedi, tiles, rice and oil milling) are not set this way, nor are
+# cotton yarn and machinery: the 1958 Census of Manufactures (Statistical Abstract 1959-60 table 8.1) shows textiles and
+# general engineering paying 78% and 73% of value added in wages, labour-heavy trades whose small units the factory
+# count misses, so their factory workers are not a full count.
+labour_targets_1958: {aluminium: 850, paper: 1103, plywood: 1637, tyres: 72, glass_ceramics: 300, fertiliser: 1569,
+                      chemicals_basic: 228, cement: 401, conductors_cables: 700,
+                      electrical: 250, rare_earths: 328, rayon_pulp: 1500, titanium_dioxide: 300}
+
+# A-PD-40 (C): no good opens the base year with a wage bill above (1 - min_base_margin) of its value added; the
+# wage level of such a good is set below the sector's (calibrate.build); its workers stay. The sector's wage bill is
+# unchanged, so the other goods' level rises. Census of Manufactures 1958: textiles Rs 1,066 a worker, chemicals 2,349.
+min_base_margin: 0.05
+min_wage_factor: 0.4      # A-PD-40: goods whose wage level falls below this are flagged (cal wfac_flag) for data

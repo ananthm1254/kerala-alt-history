@@ -119,7 +119,7 @@ def unit_costs(st: ProdState, cat: Catalog, par: dict, W: float, A: np.ndarray, 
     tw = np.array(par["tier_wage"], float)
     lu = c["lab_unit"] if lu is None else lu
     lab = lu[s] * c["lab_int"][g] * cat.lab_rel[t] / e["z"]
-    labc = lab * (cat.tier[t] @ tw) * c["omega"][s] * W
+    labc = lab * (cat.tier[t] @ tw) * c["omega"][s] * W * c.get("wfac", np.ones(cat.G))[g]       # A-PD-40
     mat = A[t] @ st.p
     return mat + labc, lab
 
@@ -320,7 +320,7 @@ def full_cost_by_tech(st, cat, par, W, A, avail, power_ok, cap_rel=None, lu=None
     tw = np.array(par["tier_wage"], float)
     lu = c["lab_unit"] if lu is None else lu
     lab = lu[s] * c["lab_int"][cat.good_of] * cat.lab_rel
-    labc = lab * (cat.tier @ tw) * c["omega"][s] * W
+    labc = lab * (cat.tier @ tw) * c["omega"][s] * W * c.get("wfac", np.ones(cat.G))[cat.good_of]
     cap_rel = cat.cap_rel if cap_rel is None else cap_rel
     kchg = c["kap"][s] * cap_rel * (np.maximum(c["r0"][s], 0.02) + c["delta"][s]) / c["util0"][cat.good_of]
     pw = A[:, cat.goods.index("electricity")] if "electricity" in cat.goods else 0.0

@@ -6,56 +6,56 @@ Econ real mode 1960-1990 drives the production layer (calibrated exactly on 1960
 
 | test | target | model | error | bar | unit | pass |
 |---|---|---|---|---|---|---|
-| rice_food real VA growth 1960-1990 vs econ | 1.98 | 0.97 | -1.01 | 1.5 | pts/yr | ✓ |
+| rice_food real VA growth 1960-1990 vs econ | 1.98 | 1.54 | -0.44 | 1.5 | pts/yr | ✓ |
 | plantations real VA growth 1960-1990 vs econ | 2.18 | 0.67 | -1.51 | 1.5 | pts/yr | ✗ |
-| coconut_coir real VA growth 1960-1990 vs econ | 2.04 | 3.83 | 1.79 | 1.5 | pts/yr | ✗ |
-| cashew real VA growth 1960-1990 vs econ | 1.97 | 1.81 | -0.16 | 1.5 | pts/yr | ✓ |
-| fisheries real VA growth 1960-1990 vs econ | 2.72 | 1.09 | -1.64 | 1.5 | pts/yr | ✗ |
-| forestry_mining real VA growth 1960-1990 vs econ | 2.29 | 0.81 | -1.48 | 1.5 | pts/yr | ✓ |
-| other_traditional real VA growth 1960-1990 vs econ | 3.20 | 3.00 | -0.20 | 1.5 | pts/yr | ✓ |
-| modern_mfg real VA growth 1960-1990 vs econ | 3.70 | 2.28 | -1.41 | 1.5 | pts/yr | ✓ |
-| construction_utilities real VA growth 1960-1990 vs econ | 3.54 | 3.85 | 0.30 | 1.5 | pts/yr | ✓ |
-| trade_transport_tourism real VA growth 1960-1990 vs econ | 2.60 | 2.32 | -0.28 | 1.5 | pts/yr | ✓ |
-| finance_realestate real VA growth 1960-1990 vs econ | 3.18 | 2.15 | -1.03 | 1.5 | pts/yr | ✓ |
+| coconut_coir real VA growth 1960-1990 vs econ | 2.04 | 4.23 | 2.19 | 1.5 | pts/yr | ✗ |
+| cashew real VA growth 1960-1990 vs econ | 1.97 | 1.70 | -0.27 | 1.5 | pts/yr | ✓ |
+| fisheries real VA growth 1960-1990 vs econ | 2.72 | 1.10 | -1.62 | 1.5 | pts/yr | ✗ |
+| forestry_mining real VA growth 1960-1990 vs econ | 2.29 | 0.82 | -1.48 | 1.5 | pts/yr | ✓ |
+| other_traditional real VA growth 1960-1990 vs econ | 3.20 | 3.10 | -0.10 | 1.5 | pts/yr | ✓ |
+| modern_mfg real VA growth 1960-1990 vs econ | 3.70 | 2.68 | -1.01 | 1.5 | pts/yr | ✓ |
+| construction_utilities real VA growth 1960-1990 vs econ | 3.54 | 3.85 | 0.31 | 1.5 | pts/yr | ✓ |
+| trade_transport_tourism real VA growth 1960-1990 vs econ | 2.60 | 2.47 | -0.13 | 1.5 | pts/yr | ✓ |
+| finance_realestate real VA growth 1960-1990 vs econ | 3.18 | 2.19 | -0.99 | 1.5 | pts/yr | ✓ |
 | public_admin_edu_health real VA growth 1960-1990 vs econ | 3.25 | 3.71 | 0.46 | 1.5 | pts/yr | ✓ |
 
 ## PB1: 2 of 3 pass
 
 | test | target | model | error | bar | unit | pass |
 |---|---|---|---|---|---|---|
-| real GSDP growth 1960-1970 | 3.83 | 1.64 | -2.19 | 1.0 | pts/yr | ✗ |
-| real GSDP growth 1970-1980 | 2.28 | 2.12 | -0.16 | 1.0 | pts/yr | ✓ |
-| real GSDP growth 1980-1990 | 3.25 | 3.48 | 0.23 | 1.0 | pts/yr | ✓ |
+| real GSDP growth 1960-1970 | 3.83 | 2.11 | -1.72 | 1.0 | pts/yr | ✗ |
+| real GSDP growth 1970-1980 | 2.28 | 2.20 | -0.08 | 1.0 | pts/yr | ✓ |
+| real GSDP growth 1980-1990 | 3.25 | 3.60 | 0.35 | 1.0 | pts/yr | ✓ |
 
 ## PB2: 4 of 6 pass
 
 | test | target | model | error | bar | unit | pass |
 |---|---|---|---|---|---|---|
-| primary share 1970-71 | 49.40 | 50.95 | 1.55 | 5.0 | pts | ✓ |
-| secondary share 1970-71 | 16.30 | 15.96 | -0.34 | 5.0 | pts | ✓ |
-| tertiary share 1970-71 | 34.20 | 33.09 | -1.11 | 5.0 | pts | ✓ |
-| primary share 1980-81 | 39.23 | 49.13 | 9.90 | 5.0 | pts | ✗ |
-| secondary share 1980-81 | 24.37 | 17.46 | -6.91 | 5.0 | pts | ✗ |
-| tertiary share 1980-81 | 36.40 | 33.40 | -3.00 | 5.0 | pts | ✓ |
+| primary share 1970-71 | 49.40 | 51.21 | 1.81 | 5.0 | pts | ✓ |
+| secondary share 1970-71 | 16.30 | 16.48 | 0.18 | 5.0 | pts | ✓ |
+| tertiary share 1970-71 | 34.20 | 32.31 | -1.89 | 5.0 | pts | ✓ |
+| primary share 1980-81 | 39.23 | 50.18 | 10.95 | 5.0 | pts | ✗ |
+| secondary share 1980-81 | 24.37 | 17.53 | -6.84 | 5.0 | pts | ✗ |
+| tertiary share 1980-81 | 36.40 | 32.29 | -4.11 | 5.0 | pts | ✓ |
 
 ## PB9: 2 of 6 pass
 
 | test | target | model | error | bar | unit | pass |
 |---|---|---|---|---|---|---|
-| workers in primary 1971 | 56.00 | 40.60 | -15.40 | 5.0 | pts | ✗ |
-| workers in secondary 1971 | 17.40 | 19.63 | 2.23 | 5.0 | pts | ✓ |
-| workers in tertiary 1971 | 26.60 | 39.77 | 13.17 | 5.0 | pts | ✗ |
-| workers in primary 1981 | 51.70 | 37.87 | -13.83 | 5.0 | pts | ✗ |
-| workers in secondary 1981 | 18.90 | 20.86 | 1.96 | 5.0 | pts | ✓ |
-| workers in tertiary 1981 | 29.40 | 41.28 | 11.88 | 5.0 | pts | ✗ |
+| workers in primary 1971 | 56.00 | 41.31 | -14.69 | 5.0 | pts | ✗ |
+| workers in secondary 1971 | 17.40 | 21.24 | 3.84 | 5.0 | pts | ✓ |
+| workers in tertiary 1971 | 26.60 | 37.45 | 10.85 | 5.0 | pts | ✗ |
+| workers in primary 1981 | 51.70 | 39.40 | -12.30 | 5.0 | pts | ✗ |
+| workers in secondary 1981 | 18.90 | 21.85 | 2.95 | 5.0 | pts | ✓ |
+| workers in tertiary 1981 | 29.40 | 38.76 | 9.36 | 5.0 | pts | ✗ |
 
 ## PD1: 1 of 1 pass
 
 | test | target | model | error | bar | unit | pass |
 |---|---|---|---|---|---|---|
-| HYV share of Kerala rice area 1970 (in-sample: sets A-PD-35) | 18.17 | 13.80 | -4.37 | 10.0 | pts | ✓ |
+| HYV share of Kerala rice area 1970 (in-sample: sets A-PD-35) | 18.17 | 14.74 | -3.43 | 10.0 | pts | ✓ |
 
-## PD2: 5 of 6 pass
+## PD2: 4 of 6 pass
 
 | test | target | model | error | bar | unit | pass |
 |---|---|---|---|---|---|---|
@@ -63,7 +63,7 @@ Econ real mode 1960-1990 drives the production layer (calibrated exactly on 1960
 | first use fish_frozen.freeze_plant (Kerala 1963; available 1963) | 1963.00 | 1985.00 | 22.00 | 3.0 | year | ✗ |
 | first use rubber_sheet.rrii105 (Kerala 1980; available 1980) | 1980.00 | 1981.00 | 1.00 | 3.0 | year | ✓ |
 | first use pepper.panniyur (Kerala 1966; available 1966) | 1966.00 | 1967.00 | 1.00 | 3.0 | year | ✓ |
-| first use fertiliser.naphtha_ammonia (Kerala 1971; available 1971) | 1971.00 | 1972.00 | 1.00 | 3.0 | year | ✓ |
+| first use fertiliser.naphtha_ammonia (Kerala 1971; available 1971) | 1971.00 | 1977.00 | 6.00 | 3.0 | year | ✗ |
 | first use shipping_ports.container (Kerala 1973; available 1973) | 1973.00 | 1974.00 | 1.00 | 3.0 | year | ✓ |
 
 ## Reading
@@ -104,4 +104,11 @@ pass-through is a judgement (C) and the obvious thing for the validator to probe
 
 **Speed.** One kernel year takes about 0.03 s at 600 establishments; the whole backtest (econ 1960-90 + prod) runs in
 about 5 s.
+
+**1958 split refined (A-PD-39 revised, A-PD-40).** Labour intensity of thirteen capital-heavy goods is now fitted to
+1958 factory-return workers (prod.yaml `labour_targets_1958`), not to the named works' staff. Twelve labour-heavy goods
+(rice milling, cotton yarn, mill cloth, garments, printing, rubber goods, pharmaceuticals, soap, castings, metal
+products, machinery, modern food) could not open with a 5% margin at the sector wage, so their wage level is set lower
+(A-PD-40, `wfac`), workers unchanged; these are flagged (`cal["wfac_flag"]`) for good-level wage data. Modern
+manufacturing passes PC1 again. FACT's naphtha ammonia now first produces in 1977 against 1971 (fails the 3-year bar).
 
