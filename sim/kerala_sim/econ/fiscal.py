@@ -238,13 +238,19 @@ def step(cal: FiscalCal, fs: FiscalState, year: int, va: np.ndarray, pop: float,
         ct = cal.ct_f * np.array([transfer_pool(par, year, pop, float(x)) for x in gdp])
     else:
         over = fs.debt / gdp > par["debt_ceiling"]
+        W = pol.get("wages")                                          # D21 F4 (A-PF-7): the payroll's wage bill by head, Rs crore, live
+        Wp = pol.get("wages_prev") or W
         for k, v in fs.spend.items():
             eps = par["spend_eps"].get(k, 1.0)
             if year >= int(par.get("spend_eps_scale_from", 9999)):      # T-0076 item 4 (A-FI-eps): refit against the approved ME 1126-1127 heads, native years only (the approved years must not move)
                 eps *= float(par.get("spend_eps_scale", 1.0))
             gr = g ** eps * (1 + pol.get("spend_growth", {}).get(k, 0.0)) * np.where(over, 1 - par["austerity"], 1.0)
-            spend[k] = v * gr
-        if gov_consumption is not None:
+            if W and k in W:                                          # A-PF-7: head = this year's wage bill + last year's non-wage part grown as the head grew
+                nw = np.maximum(v - float(Wp.get(k, W[k])), float(pol.get("nonwage_floor", 0.1)) * v)
+                spend[k] = float(W[k]) + nw * gr
+            else:
+                spend[k] = v * gr
+        if gov_consumption is not None and not W:                     # A-PF-7: with live wages the budget sets G (next year's share, as the ledger does: A-LG3)
             nc = set(par["non_consumption"])
             cons = sum(v for k, v in spend.items() if k not in nc)
             for k in spend:

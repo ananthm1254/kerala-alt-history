@@ -299,3 +299,73 @@ payroll.defence_force.pay_mult:
   by: "claude:D21"
   changes: []
   note: "x the basic pay of defence_force (a cadre-only revision)"
+
+# ---- D21 F2: pay awards and pay revisions (params/payroll.yaml `pay`; A-PF-5, A-PF-6). Defaults mirror the file (C). ----
+payroll.award.on:
+  unit: flag
+  default: 1
+  by: "D21 F2"
+  changes: []
+  note: "1 = each settlement of the government employees' wage round (labour unit public) is paid as DA; 0 = the government refuses the award"
+payroll.award.share:
+  unit: share
+  default: 1.0
+  by: "D21 F2"
+  changes: []
+  note: "share of the public-service settlement paid to government staff as DA (A-PF-5)"
+payroll.revision.on:
+  unit: flag
+  default: 1
+  by: "D21 F2"
+  changes: []
+  note: "1 = pay commissions are appointed and their reports implemented; 0 = no new commission, and a pending report is shelved"
+payroll.revision.force:
+  unit: flag
+  default: 0
+  by: "D21 F2"
+  changes: []
+  note: "1 = appoint a pay commission now (an event or a proposal: an election promise, a strike settlement)"
+payroll.revision.da_trigger:
+  unit: share of basic
+  default: 0.20
+  by: "D21 F2"
+  changes: []
+  note: "DA awarded since the last revision that brings a pay commission (A-PF-6, C)"
+payroll.revision.max_years:
+  unit: years
+  default: 8
+  by: "D21 F2"
+  changes: []
+  note: "a commission is appointed after this many years with some DA awarded (A-PF-6, C)"
+payroll.revision.lag_months:
+  unit: months
+  default: 18
+  by: "D21 F2"
+  changes: []
+  note: "from appointment to the report being implemented (A-PF-6, C)"
+payroll.revision.merge_share:
+  unit: share
+  default: 1.0
+  by: "D21 F2"
+  changes: []
+  note: "share of the DA merged into the basic at a revision (A-PF-6, C)"
+payroll.revision.fitment:
+  unit: share
+  default: 0.05
+  by: "D21 F2"
+  changes: []
+  note: "fitment benefit on the new basic at a revision (A-PF-6, C)"
+
+# ---- D21 F4: the live switch (params/payroll.yaml `live`; A-PF-7..9) ----
+fiscal.payroll.live:
+  unit: flag
+  default: 1
+  by: "D21 F4"
+  changes: []
+  note: "1 = from live.from_year the budget heads are the payroll's wage bill + non-wage, capacity teachers follow posts and roads are only maintained by revenue; 0 = the F1 shadow"
+fiscal.payroll.nonwage_floor:
+  unit: share of head
+  default: 0.1
+  by: "D21 F4"
+  changes: []
+  note: "the least non-wage part of a staffed head (A-PF-7, C)"

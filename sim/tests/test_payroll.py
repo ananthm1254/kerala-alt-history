@@ -71,3 +71,49 @@ def test_school_age_is_read_on_the_age_axis():
     N[0, 0, 40, :, 0] = 999.0
     e = Payroll()
     assert e._drivers(PW({"~demography.N": N}))["school_age"] == 200.0
+
+
+# ---- D21 F2: pay awards and revisions ----
+
+def test_kit_award_and_revision_keep_pay_continuous():
+    da = pk.award(0.0, 0.10)
+    assert abs(da - 0.10) < 1e-12 and abs(pk.award(0.10, 0.10) - 0.21) < 1e-12
+    m, left = pk.revise(0.21, 1.0, 0.0)
+    assert abs(m - 1.21) < 1e-12 and left == 0.0
+    m, left = pk.revise(0.20, 0.5, 0.05)
+    assert abs(m * (1 + left) - (1.10 * 1.05 + 0.10)) < 1e-12   # the merged basic gains the fitment; the DA left keeps its rupees
+    rv = {"da_trigger": 0.2, "max_years": 8}
+    assert pk.commission_due(0.2, 1, rv) and not pk.commission_due(0.1, 95, rv) and pk.commission_due(0.01, 96, rv) and pk.commission_due(0, 0, rv, True)
+    assert pk.add_months("1959-11", 18) == "1961-05" and pk.months_between("1958-03", "1959-03") == 12
+
+
+def _run_pay(W_path, levers=None):
+    """Months from 1959-01 with the public unit's wage index W_path[i]; returns the engine, the events and the last doc."""
+    e, evs = Payroll(), []
+    w = None
+    for i, Wv in enumerate(W_path):
+        y, m = 1959 + i // 12, i % 12 + 1
+        w = _world(levers=levers)
+        w.vals["~labour.month"] = {"wage_index": {"public": Wv}}
+        r = e.step(w, T(f"{y}-{m:02d}"), [], None)
+        evs += r.events
+    return e, evs, w.put_log["payroll.year"]
+
+
+def test_settlements_become_da_and_pressure_brings_a_revision():
+    path = [1.0] * 6 + [1.12] * 12 + [1.25] * 30                 # two public-service rounds: +12%, then +11.6%
+    e, evs, doc = _run_pay(path)
+    texts = " ".join(x["text"] for x in evs)
+    assert "dearness allowance rise" in texts and "appoints a pay commission" in texts and "report is implemented" in texts
+    assert abs(e.pay["mult"] - 1.25 * 1.05) < 1e-6 and e.pay["da"] == 0.0            # DA of 25% merged, fitment 5%
+    assert doc["pay_revision_mult"] > 1.3 and e.pay["last_rev"] > "1960-06"
+
+
+def test_levers_refuse_awards_and_shelve_revisions():
+    path = [1.0] * 6 + [1.12] * 12 + [1.25] * 30
+    e, evs, _ = _run_pay(path, {"payroll.award.on": 0})
+    assert e.pay["da"] == 0.0 and e.pay["mult"] == 1.0
+    e, evs, _ = _run_pay(path, {"payroll.revision.on": 0})
+    assert e.pay["da"] > 0.2 and e.pay["mult"] == 1.0 and not any("pay commission" in x["text"] for x in evs)
+    e, evs, _ = _run_pay([1.0] * 3, {"payroll.revision.force": 1, "payroll.revision.lag_months": 1})
+    assert any("report is implemented" in x["text"] for x in evs)

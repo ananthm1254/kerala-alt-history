@@ -458,7 +458,7 @@ class Model:
                 priv = np.clip(self.priv0 + sv["invest_private_slope"] * np.log(np.maximum(mac["yrel"], 1e-6)),
                                sv["invest_private_floor"], sv["invest_private_cap"])
                 self.ov["g_cons_share"] = mac["G"] / Y
-                if self.ledger_notes.get(year):            # ledger spending stays in next year's G share (A-LG3)
+                if self.ledger_notes.get(year) or (self.policy.get("fiscal") or {}).get("wages"):   # ledger spending (A-LG3) and live wages (A-PF-7) stay in next year's G share
                     self.ov["g_cons_share"] = fs.gov_consumption(self.fcal.par) / Y
                 self.ov["invest_share"] = priv + fs.capital / Y
         inv = getattr(self, "reg_invest", None)

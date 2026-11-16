@@ -45,3 +45,38 @@ def fill_step(filled: float, posts: float, recruit_months: float) -> float:
 def wage_bill_lakh(filled: float, basic_rs_month: float, da_pct: float = 0.0, allow_share: float = 0.0, da_rs_month: float = 0.0) -> float:
     """A year's pay of a cadre at this month's strength, Rs lakh: filled x (basic x (1 + DA% + allowances) + flat DA) x 12 / 1e5."""
     return filled * (float(basic_rs_month) * (1.0 + float(da_pct) + float(allow_share)) + float(da_rs_month)) * 12.0 / 1e5
+
+
+# ---- D21 F2: pay awards and pay revisions (A-PF-5, A-PF-6) ----
+
+def award(da_pct: float, w: float, share: float = 1.0) -> float:
+    """A-PF-5: a settlement of the government employees' bargaining unit (labour unit `public`) raising its wage index by `w` is paid as
+    dearness allowance: total pay basic x (1 + DA) rises by w x share, the basic stays. Returns the new DA (fraction of basic)."""
+    return (1.0 + float(da_pct)) * (1.0 + float(w) * float(share)) - 1.0
+
+
+def revise(da_pct: float, merge_share: float = 1.0, fitment: float = 0.0) -> tuple[float, float]:
+    """A-PF-6: a pay revision merges `merge_share` of the DA into the basic and adds `fitment` on the new basic. Total pay before the
+    fitment is unchanged. Returns (the basic multiplier, the DA left as a fraction of the new basic)."""
+    m = 1.0 + float(da_pct) * float(merge_share)
+    left = float(da_pct) * (1.0 - float(merge_share)) / m
+    return m * (1.0 + float(fitment)), left / (1.0 + float(fitment))
+
+
+def months_between(a: str, b: str) -> int:
+    """Whole months from label a ('YYYY-MM') to label b."""
+    return (int(b[:4]) - int(a[:4])) * 12 + int(b[5:7]) - int(a[5:7])
+
+
+def commission_due(da_award: float, months_since: int, rev: dict, force: bool = False) -> bool:
+    """A-PF-6: a pay commission is appointed when the DA awarded since the last revision reaches `da_trigger` of the basic, or
+    `max_years` have passed with some DA awarded, or an event forces one (lever payroll.revision.force)."""
+    if force:
+        return True
+    return da_award >= float(rev["da_trigger"]) or (da_award > 0 and months_since >= 12 * float(rev["max_years"]))
+
+
+def add_months(label: str, k: int) -> str:
+    """'YYYY-MM' plus k months."""
+    n = int(label[:4]) * 12 + int(label[5:7]) - 1 + int(k)
+    return f"{n // 12:04d}-{n % 12 + 1:02d}"

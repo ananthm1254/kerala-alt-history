@@ -28,7 +28,7 @@ class Capacity(BaseEngine):
     cadence = frozenset({"M"})
     phase = "public"
     after = ("econ", "development")
-    reads = ("econ.budget", "~money.month", "~disasters.ledger", "development.power", "government.budget")
+    reads = ("econ.budget", "~money.month", "~disasters.ledger", "development.power", "government.budget", "~payroll.year")
     writes = ("capacity.stocks", "capacity.index")
     posts = ()
 
@@ -39,6 +39,28 @@ class Capacity(BaseEngine):
         self.cpi0: float | None = None
         self.shedding = False
         self.schemes: dict = {"budget": None, "year": None, "by_head": {}, "queue": [], "own": {}, "built": {}}   # D21 F3 (A-PF-P8)
+        self.live0: dict | None = None       # D21 F4 (A-PF-8): {teachers stock, payroll teachers} at the first live month
+
+    def _live(self, world, tick: Tick) -> dict | None:
+        """D21 F4: params/payroll.yaml `live` when the payroll is live this month (from its from_year, lever fiscal.payroll.live), else None."""
+        from .payroll import config as _pcfg
+        lv = _pcfg().get("live") or {}
+        if not lv or tick.year < int(lv.get("from_year", 9999)):
+            return None
+        try:
+            if not int(world.param("fiscal.payroll.live", tick.label)):
+                return None
+        except Exception:                                  # noqa: BLE001  (no params engine: unit tests)
+            pass
+        return lv
+
+    def _payroll_teachers(self, world) -> float | None:
+        try:
+            cd = (world.get("~payroll.year", self.key) or {}).get("cadres") or {}
+        except KeyError:
+            return None
+        t = sum(float(v.get("filled", 0.0)) for n, v in cd.items() if n.startswith("teachers"))
+        return t if t > 0 else None
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()
@@ -64,12 +86,24 @@ class Capacity(BaseEngine):
         rel = cpi / self.cpi0
         relief = self._relief_lakh(world, tick.year)
         out, ind = {}, {}
+        lv = self._live(world, tick)
+        pt = self._payroll_teachers(world) if lv and lv.get("teachers_from_payroll") else None
         for name, h in self.cfg["heads"].items():
             spend = float(bud["heads"].get(h["budget_head"], 0.0))
             if name == self.cfg.get("exclude_relief_from"):
                 spend = max(0.0, spend - relief)
             real = spend * float(h["share"]) / rel
+            if name == "teachers" and pt is not None:           # A-PF-8: teachers are filled posts (the payroll), scaled to this stock at the first live month
+                if self.live0 is None:
+                    self.live0 = {"teachers": self.heads[name]["stock"], "payroll_teachers": pt}
+                self.heads[name]["stock"] = self.live0["teachers"] * pt / self.live0["payroll_teachers"]
+                out[name] = round(self.heads[name]["stock"], 3)
+                ind[f"cap_{name}"] = round(self.heads[name]["stock"], 1)
+                continue
+            before = self.heads[name]["stock"]
             r = ck.step(self.heads[name], real)
+            if lv and name in (lv.get("maintain_only") or []) and self.heads[name]["stock"] > before:
+                self.heads[name]["stock"] = before                # A-PF-9: revenue spending keeps the stock up; new units come from the Plan's schemes
             out[name] = round(self.heads[name]["stock"], 3)
             ind[f"cap_{name}"] = round(self.heads[name]["stock"], 1)
         sch = self._schemes(world, tick, cpi)
@@ -145,7 +179,7 @@ class Capacity(BaseEngine):
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "capacity.json").write_text(json.dumps({"heads": self.heads, "cpi0": self.cpi0, "shedding": self.shedding, "schemes": self.schemes}), encoding="utf-8")
+        (folder / "capacity.json").write_text(json.dumps({"heads": self.heads, "cpi0": self.cpi0, "shedding": self.shedding, "schemes": self.schemes, "live0": self.live0}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "capacity.json"
@@ -153,3 +187,4 @@ class Capacity(BaseEngine):
             d = json.loads(p.read_text(encoding="utf-8"))
             self.heads, self.cpi0, self.shedding = d["heads"], d["cpi0"], d["shedding"]
             self.schemes = d.get("schemes", self.schemes)
+            self.live0 = d.get("live0")

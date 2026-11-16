@@ -7,6 +7,18 @@ employees 160,000 → 213,000, teachers 72,000 → 98,500 (school-age children),
 larger than its staff explain, to resolve in F4. Engineering staff double with the road stock (the road issue below).
 **F3 built (2026-11-16, first part):** the Annual Plan (A-PF-P1..P4: `government._annual_plan`, ledger kind `set_capital`,
 plan.yaml `annual_plan`, the register's netting). The schemes pool and the split by head of development are built too (A-PF-P7, P8; unit costs C, NEEDS-DATA). F3 is complete.
+**F2 built (2026-11-16, shadow):** pay awards and pay commissions (A-PF-5, A-PF-6; `params/payroll.yaml` `pay`; 9 levers `payroll.award.*`,
+`payroll.revision.*`). The employees' and teachers' bargaining unit is the labour engine's existing unit `public`; from 1959-01 its settlements
+are paid as DA, and DA pressure brings a pay commission whose report merges the DA into the basic with a fitment. Events: the DA rise, the
+commission appointed, the report implemented or shelved. The last revision is put at 1958-03 (the real Pay Revision Committee order): **canon
+to confirm**. Its cost reaches the heads only when F4 makes the payroll live.
+**F4 built (2026-11-16):** the live switch (A-PF-7..9; `params/payroll.yaml` `live`; levers `fiscal.payroll.live`, `fiscal.payroll.nonwage_floor`).
+From the January plan of 1959 each staffed head is the payroll's wage bill plus a non-wage part grown as the head grew, and the budget sets
+government consumption (no longer scaled to a fixed share of GDP). Capacity teachers follow filled teacher posts; revenue public works only
+maintain roads (new miles from the Plan's schemes), which ends the 1959-66 road doubling and the engineering staff that followed it.
+`capital.ratio_of_gdp` is retired in practice: the Annual Plan replaces its line every year from 1959 (A-PF-P1). The general administration
+and police head is **not** changed: it is canon's own size (Rs 1,279 lakh of Rs 2,133 lakh in the approved 1948 budget, Rs 1,871 lakh in 1957),
+so its pay is a small share; whether to split it (palace, missions, police, secretariat) is a decision for the user.
 Non-canon 1956-66 with schemes (`nc_sch`), built 1960-66: 11,080 classrooms, 3,385 beds (stock 7,157 → 11,065), 212 dispensaries
 (246 → 463), 84,000 irrigated acres, 153 road miles. Found on the way: the road stock doubles 1959-66 (9,659 → 19,721) without the
 Plan, from the public works head (A-FC-*, pre-existing): to review in F4.
