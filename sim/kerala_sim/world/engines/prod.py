@@ -91,6 +91,7 @@ class Prod(BaseEngine):
         self.twin: ProdState | None = None
         self.base: dict | None = None
         self.mode = "sovereign"
+        self.years: dict = {}            # {year: {"year": prod.year, "goods": prod.goods}}, saved as years.json for reading runs
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()
@@ -121,8 +122,10 @@ class Prod(BaseEngine):
                            _get(world, "firms_agent.hurdle", self.key), _get(world, "development.power", self.key), self.mode)
         self.st, out = kernel.step(self.st, self.cat, self.par, inp)
         self.twin, tw = kernel.step(self.twin, self.cat, self.par, {**inp, "frozen": True})
-        world.put("prod.year", publish(self.cat, self.st, out, tw), self.key)
-        world.put("prod.goods", goods_table(self.cat, self.st, out), self.key)
+        py, pg = publish(self.cat, self.st, out, tw), goods_table(self.cat, self.st, out)
+        world.put("prod.year", py, self.key)
+        world.put("prod.goods", pg, self.key)
+        self.years[str(out["year"])] = {"year": {k: v for k, v in py.items() if k != "conversions"}, "goods": pg["goods"]}
         tm = taluks.TalukMap(self.cat, self.par, tick.year)          # A-PD-32: rebuilt each year (geography changes)
         world.put("prod.taluk", {"year": out["year"], "taluks": tm.table(out, works_taluk=self.st.cal.get("works"))}, self.key)
         return Result(assumptions=["A-PD-19", "A-PD-27"])
@@ -133,6 +136,7 @@ class Prod(BaseEngine):
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "prod.json").write_text(json.dumps({"st": self.st.to_json(), "twin": self.twin.to_json(), "base": self.base,
                                                       "real_index": self.real_index}), encoding="utf-8")
+        (folder / "years.json").write_text(json.dumps(self.years), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = folder / "prod.json"
@@ -140,6 +144,8 @@ class Prod(BaseEngine):
             d = json.loads(p.read_text(encoding="utf-8"))
             self.st, self.twin = ProdState.from_json(d["st"]), ProdState.from_json(d["twin"])
             self.base, self.real_index = d["base"], float(d["real_index"])
+        y = folder / "years.json"
+        self.years = json.loads(y.read_text(encoding="utf-8")) if y.is_file() else {}
 
 
 def publish(cat, st: ProdState, out: dict, tw: dict) -> dict:
