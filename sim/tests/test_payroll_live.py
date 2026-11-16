@@ -28,7 +28,8 @@ def test_sub_heads_sum_to_the_head_open_at_shares_and_follow_levers():
     e.replay_wages = {1959: {H: 6.0, "_cadre": {"police": 1.5, "administration": 4.5}, "_mult": {s: 1.0 for s in sp["shares"]}}}
     sh = e._sub_heads(1959, {H: 3000.0})
     assert abs(sum(sh.values()) - 3000.0) <= len(sh)
-    assert abs(sh["police"] - 0.18 * 3000.0) < 2 and abs(sh["pensions"] - 0.08 * 3000.0) < 2
+    S = sp["shares"]
+    assert abs(sh["police"] - S["police"] * 3000.0) < 2 and abs(sh["pensions"] - S["pensions"] * 3000.0) < 2
     e.replay_wages[1960] = {H: 6.5, "_cadre": {"police": 1.7, "administration": 4.8}, "_mult": {**{s: 1.0 for s in sp["shares"]}, "police": 2.0}}
     sh2 = e._sub_heads(1960, {H: 3300.0})
     assert abs(sum(sh2.values()) - 3300.0) <= len(sh2) and sh2["police"] > 1.5 * sh["police"]

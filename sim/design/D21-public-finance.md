@@ -21,7 +21,7 @@ and police head is **not** changed: it is canon's own size (Rs 1,279 lakh of Rs 
 so its pay is a small share. **Split (user, 2026-11-16), A-PF-10:** from the 1959 budget the head is published with eight sub-heads at canon's
 totals (police; secretariat and districts; tax collection and forests; justice and jails; development departments; the palace, civil list and Devaswom;
 pensions; other). It is canon's old "ordinary costs" line (every civil department but schools, health and works), which is why pay explains so little of
-it. Shares are C (no head-wise budget reachable; research/real-admin-heads-1950-1966.md, NEEDS-DATA); levers `fiscal.subhead.<sub>.nonwage_mult`.
+it. Shares are C derived from A tables (the real demands for grants of 1956-58 in Gazette of India appropriation acts; research/real-admin-heads-1950-1966.md): police 0.10, secretariat 0.10, tax and forests 0.12, justice 0.055, development departments 0.38, palace and Devaswom 0.04, pensions 0.07, other 0.135. The real eight groups are 36-41% of real revenue grants, canon's head about 60%: canon's head is larger than its real counterpart; levers `fiscal.subhead.<sub>.nonwage_mult`.
 Non-canon 1956-66 with F2 and F4 live (`nc_f4`, against `nc_pay2`): DA rounds in 1961-01 (4.6%), 1963-01 (2.7%), 1964-07 (8.8%) and
 1965-10 (7.4%) bring DA to 25.6% of basic by 1966 against a CPI rise of 34% since 1958 (about three quarters neutralised); the DA pressure
 appoints a pay commission in October 1965 (real Kerala: the Unnithan Pay Commission, February 1965), reporting in 1967. Wage bill Rs 12.6 crore

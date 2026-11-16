@@ -57,15 +57,16 @@ live:
   maintain_only: [roads]
 # D21 split of the canon head "general administration and police" (user, 2026-11-16: split at canon's totals from the 1959 budget). The head is canon's
 # "ordinary costs" line (periods/y1888_1947.py A-FV3: every department except schools, health institutions, public works, interest, defence, missions), so
-# its sub-heads cover the whole civil government. shares: each sub-head's share of the head in the first split year, C (judgement within the user's
-# licence: no head-wise budget of Travancore-Cochin or early Kerala was reachable, research/real-admin-heads-1950-1966.md, NEEDS-DATA). staff: which sub-heads
+# its sub-heads cover the whole civil government. shares: each sub-head's share of the head in the first split year, C derived from A tables: the
+# real demands for grants of Travancore-Cochin 1956-57 and Kerala 1956-57 and 1957-58 (Gazette of India appropriation acts), the same eight groups' shares of
+# their sum, rounded (research/real-admin-heads-1950-1966.md; replaced the earlier judgement values 2026-11-16). staff: which sub-heads
 # each payroll cadre of the head is paid from. The non-wage part of the head is shared so each sub-head opens at its share; afterwards each sub-head is its
 # staff's wage bill + its non-wage share, and lever fiscal.subhead.<sub>.nonwage_mult moves a sub-head's non-wage spending (and the head with it). A-PF-10.
 split:
   head: "general administration and police"
   from_year: 1959
-  shares: {police: 0.18, secretariat_and_districts: 0.22, revenue_and_forest_departments: 0.12, justice_and_jails: 0.05, development_departments: 0.13,
-           palace_civil_list_and_devaswom: 0.08, pensions: 0.08, other: 0.14}
+  shares: {police: 0.10, secretariat_and_districts: 0.10, revenue_and_forest_departments: 0.12, justice_and_jails: 0.055, development_departments: 0.38,
+           palace_civil_list_and_devaswom: 0.04, pensions: 0.07, other: 0.135}
   labels: {police: "police", secretariat_and_districts: "secretariat and district administration", revenue_and_forest_departments: "tax collection and forests",
            justice_and_jails: "justice and jails", development_departments: "agriculture, co-operation, industries and fisheries departments",
            palace_civil_list_and_devaswom: "the palace, civil list and Devaswom", pensions: "pensions", other: "stationery, printing, elections, legislature and other"}
