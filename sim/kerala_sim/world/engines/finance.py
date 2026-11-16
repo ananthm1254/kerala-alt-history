@@ -31,6 +31,29 @@ def rg_links_valid(reg, label: str) -> list[dict]:
     return [ln for ln in reg.links if valid_at(ln, label)]
 
 
+def _plain(x):
+    """numpy arrays to tagged lists for JSON (G4's cell arrays)."""
+    import numpy as np
+    if isinstance(x, np.ndarray):
+        return {"__nd__": x.tolist()}
+    if isinstance(x, dict):
+        return {k: _plain(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_plain(v) for v in x]
+    return x
+
+
+def _unplain(x):
+    import numpy as np
+    if isinstance(x, dict):
+        if set(x) == {"__nd__"}:
+            return np.array(x["__nd__"], dtype=float)
+        return {k: _unplain(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_unplain(v) for v in x]
+    return x
+
+
 def _add(d: dict, key: str, inst: str, amount: float) -> None:
     row = d.setdefault(key, {})
     row[inst] = row.get(inst, 0.0) + amount
@@ -42,7 +65,7 @@ class Finance(BaseEngine):
     phase = "close"
     after = ("ledger", "accounts")
     reads = ("ledger.balances", "~money.credit")
-    writes = ("finance.month", "finance.year", "finance.register", "finance.companies", "finance.banks", "finance.rbk")
+    writes = ("finance.month", "finance.year", "finance.register", "finance.companies", "finance.banks", "finance.rbk", "finance.households")
     posts = ()
 
     def __init__(self) -> None:
@@ -57,6 +80,7 @@ class Finance(BaseEngine):
         self.bank_book: dict | None = None     # G3: world/banks.py book, opened at the first native month
         self.cdfi: dict = {}                   # G3: co-operative aggregate and DFI books
         self.rbk: dict = {}                    # G5: the domestic block's instruments, history, tranches and year-ago figures
+        self.hh: dict = {}                     # G4: household balance sheets by cell (arrays as lists when saved) and the year's sums
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         """An import year: nothing is published; the engine is off before 1959 (params/world_modes.yaml)."""
@@ -181,7 +205,194 @@ class Finance(BaseEngine):
             self.step_companies(world, tick)
         self.step_banks(world, tick)
         self.step_rbk(world, tick)
+        self.step_households(world, tick)
         return Result()
+
+    # ---------------------------------------------------------------------------------------------------- G4: households
+    def hh_levers(self, world, label: str) -> dict:
+        names = {"repay": "finance.hh.repay", "reach_el": "finance.hh.reach_elasticity", "offices_ref": "finance.hh.offices_ref",
+                 "coop_reach0": "finance.hh.coop_reach0", "own_draw": "finance.hh.own_draw", "debt_line": "finance.hh.debt_line",
+                 "ltv": "finance.hh.ltv", "beta": "finance.hh.beta", "d0": "finance.inf.d0", "c0": "finance.inf.c0", "m0": "finance.inf.m0",
+                 "r_opp": "finance.inf.r_opp", "inf_cap": "finance.inf.cap", "kuri_share": "finance.kuri.share",
+                 "kuri_kappa": "finance.kuri.kappa", "kuri_cap": "finance.kuri.cap", "kuri_firms": "finance.kuri.firms",
+                 "kuri_fail": "finance.kuri.fail", "kuri_fail_slope": "finance.kuri.fail_slope", "kuri_firm_size": "finance.kuri.firm_size",
+                 "usd_oz": "finance.gold.usd_oz", "gold_duty": "finance.gold.duty", "land_el": "finance.land.credit_elasticity",
+                 "rent_yield": "finance.land.rent_yield"}
+        return {k: float(lever(world, p, label)) for k, p in names.items()}
+
+    def offices_by_division(self, P) -> "np.ndarray":
+        import numpy as np
+        from .. import hh_finance as hf
+        divs = hf.load_params()["divisions"]
+        pop = P.sum(axis=(1, 2, 3))
+        out = np.zeros(len(divs))
+        for x in (self.bank_book or {"banks": {}})["banks"].values():
+            if not x.get("alive"):
+                continue
+            if x["division"] in divs:
+                out[divs.index(x["division"])] += x["branches"]
+            else:                                              # the small-bank bin: spread by population
+                out += x["branches"] * pop / max(pop.sum(), 1e-9)
+        return out / np.maximum(pop / 1e5, 1e-9)
+
+    def step_households(self, world, tick: Tick) -> None:
+        """D22 G4. Monthly: sum the year's household saving, unmet need (with its cells) and income. December: the balance-sheet year."""
+        import numpy as np
+        from .. import finance_era
+        from .. import hh_finance as hf
+        he = getattr(world, "by_key", {}).get("households")
+        cv = getattr(he, "cells_view", None)
+        hm = (world.state.get("households", {}) or {}).get("month")
+        led = getattr(getattr(world, "by_key", {}).get("ledger"), "ledger", None)
+        if cv is None or not hm or led is None or getattr(he, "dep", None) is None:
+            return
+        P, Y = np.asarray(cv[0], float), np.asarray(cv[1], float)
+        par = hf.load_params()
+        st = self.hh
+        if "acc" not in st:
+            st["acc"] = {"saving": 0.0, "need": 0.0, "need_w": np.zeros_like(P), "income": np.zeros_like(P)}
+        acc = st["acc"]
+        acc["saving"] += float((hm.get("flows") or {}).get("saving_lakh", 0.0))
+        acc["need"] += float(hm.get("unmet_need_lakh", 0.0) or 0.0)
+        acc["need_w"] = acc["need_w"] + np.asarray(he.unmet_months, float) * P
+        acc["income"] = acc["income"] + Y
+        if "sheet" not in st:
+            st["sheet"] = hf.open_sheet(P, Y, par, np.asarray(he.dep, float), led.balance("hh", "deposits", sub="coop"),
+                                        led.balance("hh", "loans", sub="coop"))
+            st["gold_price"] = None
+        if tick.month != 12:
+            return
+        self.hh_year(world, tick, P, par, led, he, st)
+        st["acc"] = {"saving": 0.0, "need": 0.0, "need_w": np.zeros_like(P), "income": np.zeros_like(P)}
+
+    def hh_year(self, world, tick, P, par, led, he, st) -> None:
+        import numpy as np
+        from .. import drivers, finance_era
+        from .. import hh_finance as hf
+        label, lev = tick.label, self.hh_levers(world, tick.label)
+        rng = np.random.default_rng([int(getattr(world, "seed", 0) or 0), tick.year, 224])   # private stream
+        sh, acc = st["sheet"], st["acc"]
+        a, d = sh["assets"], sh["debt"]
+        sh["H"] = hf.households(P, par)
+        Yy = acc["income"]
+        # 1. revaluation: gold at the world price and the peg; land by farm output and formal credit
+        try:
+            inr = float(world.get("drivers.month", self.key)["inr_usd"])
+        except Exception:
+            inr = drivers.inr_usd(label)
+        gp = lev["usd_oz"] * inr * (1.0 + lev["gold_duty"])
+        g_ret = (gp / st["gold_price"] - 1.0) if st.get("gold_price") else 0.0
+        a["gold"] *= (1.0 + g_ret)
+        st["gold_price"] = gp
+        out = (world.state.get("accounts", {}).get("year") or {}).get("output", {}).get("by_sector", {})
+        farm = float(sum(out.get(k, 0.0) for k in ("rice_food", "plantations", "coconut_coir")))
+        credit = led.balance("bank", "loans") + led.balance("coop", "loans")
+        if st.get("farm_prev") and st.get("credit_prev"):
+            l_ret = (farm / st["farm_prev"]) * (credit / st["credit_prev"]) ** lev["land_el"] - 1.0
+            farm_fall = max(0.0, 1.0 - farm / st["farm_prev"])
+        else:
+            l_ret, farm_fall = 0.0, 0.0
+        st["farm_prev"], st["credit_prev"] = farm, credit
+        a["land"] *= (1.0 + l_ret)
+        st["land_index"] = st.get("land_index", 100.0) * (1.0 + l_ret)
+        # reach by division
+        offices = self.offices_by_division(P)
+        bank_reach = hf.access(offices, lev["offices_ref"])
+        coop_loans = led.balance("coop", "loans")
+        st.setdefault("coop_loans0", coop_loans or 1.0)
+        coop_reach = np.full(len(par["divisions"]), min(1.0, lev["coop_reach0"] * coop_loans / st["coop_loans0"]))
+        st.setdefault("bank_reach0", bank_reach.tolist())
+        st.setdefault("coop_reach0", coop_reach.tolist())
+        split = hf.source_split(par, bank_reach, coop_reach, np.array(st["bank_reach0"]), np.array(st["coop_reach0"]), lev["reach_el"])
+        # 2. informal rates by division (Hoff-Stiglitz) and kuris
+        lit = float((world.state.get("society", {}) or {}).get("literacy", 0.5) or 0.5)
+        dflt = np.full(len(par["divisions"]), lev["d0"] * (1.0 + 3.0 * farm_fall))
+        cap = lev["inf_cap"] if finance_era.gate_open("rule_moneylenders_act", label) else None
+        r_mkt = hf.informal_rate(lev["r_opp"], dflt, np.full_like(dflt, lev["c0"] * (1.0 - lit)), lev["m0"] / (1.0 + 2.0 * bank_reach))
+        r_inf = np.minimum(r_mkt, cap) if cap is not None else r_mkt
+        kcap = lev["kuri_cap"] if finance_era.gate_open("rule_chitties_act", label) else None
+        ku = hf.kuri(Yy, lev["r_opp"], r_inf, lev, rng, kcap)
+        # 3. debt: run-down, routine re-lending in step with income, distress in D22 9.3's order
+        inc_g = (Yy.sum() / st["income_prev"]) if st.get("income_prev") else 1.0
+        st["income_prev"] = float(Yy.sum())
+        routine = lev["repay"] * sum(d.values()) * inc_g        # by cell (pawn included: it is re-lent as the sources' mix)
+        need = acc["need"] * acc["need_w"] / max(acc["need_w"].sum(), 1e-12) if acc["need_w"].sum() > 0 else np.zeros_like(P)
+        land_frac = np.divide(a["land"], sum(a[k] for k in hf.REAL), out=np.zeros_like(P), where=sum(a[k] for k in hf.REAL) > 0)
+        reach_cell = ((bank_reach + coop_reach) / 2.0)[:, None, None, None] * np.where(land_frac > 0.2, 1.0, 0.5)
+        ds = hf.distress(need, sh, reach_cell, {"own_draw": lev["own_draw"], "debt_line": lev["debt_line"], "ltv": lev["ltv"]})
+        interest = {}
+        rates = {"government": 0.05, "coop": 0.06, "bank": float(((world.state.get("money", {}) or {}).get("credit") or {}).get("lending_rate", 0.06)),
+                 "landlord": None, "agri_ml": None, "prof_ml": None, "trader": None, "relatives": 0.0, "kuri_others": None, "pawn": None}
+        for src in list(d.keys()):
+            r = rates.get(src)
+            r_cell = (r_inf[:, None, None, None] * (0.8 if src == "landlord" else 1.0)) if r is None else r
+            if src == "kuri_others":
+                r_cell = ku["discount"][:, None, None, None]
+            interest[src] = float((d[src] * r_cell).sum())
+            d[src] = d[src] * (1.0 - lev["repay"])
+            sp = split.get(src)
+            if sp is not None:
+                d[src] = d[src] + routine * sp[:, None, None, None]   # each cell re-borrows in step with its income, split by its division's reach
+        f_share = {"bank": bank_reach / np.maximum(bank_reach + coop_reach, 1e-9), "coop": coop_reach / np.maximum(bank_reach + coop_reach, 1e-9)}
+        for k in ("bank", "coop"):
+            d[k] = d[k] + ds["formal"] * f_share[k][:, None, None, None]
+        inf_w = {k: split[k] for k in hf.INFORMAL}
+        iw = sum(inf_w.values())
+        for k in hf.INFORMAL:
+            d[k] = d[k] + ds["informal"] * (inf_w[k] / np.maximum(iw, 1e-9))[:, None, None, None]
+        d["pawn"] = d.get("pawn", np.zeros_like(P)) * (1.0 - lev["repay"]) + ds["pawn"]
+        a["land"] = a["land"] - ds["land_sold"]
+        owner_k = par["classes"].index("owner")
+        buyers = a["land"][:, :, :, owner_k]
+        for di in range(P.shape[0]):
+            sold = ds["land_sold"][di].sum()
+            if sold > 0 and buyers[di].sum() > 0:
+                a["land"][di, :, :, owner_k] += sold * buyers[di] / buyers[di].sum()
+        # 4. portfolio of the year's saving (deposits are the households engine's memo; the flow is reported against it)
+        pi = float(st.get("cpi_g", 0.0))
+        mm = (world.state.get("money", {}) or {}).get("month") or {}
+        cpi = float(mm.get("cpi_kerala", 0.0) or 0.0)
+        if st.get("cpi_prev"):
+            pi = cpi / st["cpi_prev"] - 1.0
+        st["cpi_prev"], st["cpi_g"] = cpi, pi
+        rr = {"deposits": lev["r_opp"] - pi, "coop": 0.05 - pi, "small_savings": 0.04 - pi, "chit": float(ku["discount"].mean()) - pi,
+              "gold": g_ret, "land": l_ret + lev["rent_yield"], "lending": float(r_inf.mean()) - lev["d0"] - pi, "shares": 0.06 - pi}
+        gates = {"deposits": float(bank_reach.mean()) / max(float(np.mean(st["bank_reach0"])), 1e-9), "coop": float(coop_reach.mean()) / max(float(np.mean(st["coop_reach0"])), 1e-9)}
+        T = hf.portfolio_targets(par, rr, lev["beta"], gates)
+        w = np.maximum(Yy, 0.0) ** 1.5
+        S_cell = acc["saving"] * w / max(w.sum(), 1e-12)
+        alloc = {}
+        for j, inst in enumerate(hf.PORT):
+            flow = S_cell * T[:, j][None, None, None, :]
+            alloc[inst] = float(flow.sum())
+            if inst in ("small_savings", "chit", "gold", "land", "coop", "shares"):
+                a[inst] = a[inst] + flow
+        a["deposits"] = np.asarray(he.dep, float).copy()
+        a["lending"] = hf.lender_holdings(sh, par)
+        # 5. outputs
+        debt_tot = sum(d.values())
+        assets_tot = sum(a[k] for k in hf.REAL + hf.FIN)
+        net = assets_tot - debt_tot
+        ws = hf.wealth_stats(np.maximum(net, 0.0), sh["H"], float(par["sigma_w"]))
+        dsum = {k: float(v.sum()) for k, v in d.items()}
+        dt = sum(dsum.values())
+        informal_hh = sum(dsum[k] for k in hf.INFORMAL if par["sources"][k]["lender"] != "institution") + dsum.get("pawn", 0.0)
+        H = sh["H"]
+        world.put("finance.households", {
+            "label": label, "unit": "Rs lakh", "households": float(H.sum()),
+            "assets": {k: float(a[k].sum()) for k in hf.REAL + hf.FIN}, "debt_by_source": dsum,
+            "debt_shares": {k: v / dt for k, v in dsum.items()} if dt else {},
+            "by_class": {"households": hf.by_class(H), "assets": hf.by_class(assets_tot), "debt": hf.by_class(debt_tot),
+                         "net_worth": hf.by_class(net), "debt_to_assets": [x / y if y else None for x, y in zip(hf.by_class(debt_tot), hf.by_class(assets_tot))]},
+            "debt_per_household_rs": dt * 1e5 / max(float(H.sum()), 1e-9),
+            "wealth": ws, "interest_paid": interest, "informal_claims": {"lent": float(a["lending"].sum()), "owed": informal_hh},
+            "rates": {"informal_by_division": r_inf.tolist(), "informal_uncapped": r_mkt.tolist(), "kuri_discount": ku["discount"].tolist(), "moneylender_cap": cap},
+            "kuri": {"turnover": ku["turnover"].tolist(), "failures": ku["failures"].tolist(), "subscriber_loss": float(ku["subscriber_loss"].sum())},
+            "reach": {"bank": bank_reach.tolist(), "coop": coop_reach.tolist(), "offices_per_lakh": offices.tolist()},
+            "distress": {k: float(v.sum()) for k, v in ds.items()}, "portfolio": alloc, "real_returns": rr,
+            "gold": {"price_rs_oz": gp, "return": g_ret}, "land": {"index": st["land_index"], "return": l_ret},
+            "ledger_gaps": {"coop_loans": led.balance("hh", "loans", sub="coop") - dsum.get("coop", 0.0),
+                            "saving_vs_deposit_flow": alloc.get("deposits", 0.0)}}, self.key)
 
     # ---------------------------------------------------------------------------------------------------- G5: the RBK and the state's paper
     def rbk_levers(self, world, label: str) -> dict:
@@ -424,7 +635,7 @@ class Finance(BaseEngine):
                                                               "offsets": self.offsets, "accounts": self.accounts,
                                                               "prev_output": self.prev_output, "floor": self.floor,
                                                               "groups": self.groups, "bank_book": self.bank_book, "cdfi": self.cdfi,
-                                                              "rbk": self.rbk}),
+                                                              "rbk": self.rbk, "hh": _plain(self.hh)}),
                                                   encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -440,3 +651,4 @@ class Finance(BaseEngine):
             self.accounts, self.prev_output, self.floor = d.get("accounts", {}), d.get("prev_output", {}), d.get("floor")
             self.groups, self.bank_book, self.cdfi = d.get("groups", {}), d.get("bank_book"), d.get("cdfi", {})
             self.rbk = d.get("rbk", {})
+            self.hh = _unplain(d.get("hh", {}))

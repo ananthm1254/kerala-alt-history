@@ -81,7 +81,10 @@ def lender_holdings(sh: dict, par: dict) -> np.ndarray:
     a, d = sh["assets"], sh["debt"]
     wealth = sum(a[k] for k in REAL)
     out = np.zeros_like(wealth)
-    for src, spec in par["sources"].items():
+    specs = dict(par["sources"])
+    if "pawn" in d:
+        specs["pawn"] = {"lender": "business"}                 # pawnbrokers and gold-loan houses (D22 8.4)
+    for src, spec in specs.items():
         lender = spec["lender"]
         if lender in ("institution", "cell"):
             if lender == "cell":

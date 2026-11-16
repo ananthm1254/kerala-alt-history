@@ -999,6 +999,13 @@ from the literature (A-FS-R1..R3), supervision (R4), the RBK's income (R5), name
 market with devolvement (R7) and repression revenue (R8). In shadow the RBK's move is a recommendation against the live settings; nothing
 accumulates until the live switch, when `fit_staff` refits E from impulse runs. Report `collab/reports/T-0137.md`.
 
+### G4 as built (T-0138, 2026-11-16)
+
+Shadow: `finance.households` each December from 1959. `world/hh_finance.py` keeps a balance sheet for each of the 450 household cells
+(assets by kind, debt by source; A-FS-H1..H3), with informal claims held by the lending classes so they sum to zero; routine re-borrowing
+split by reach (H5), the distress order (H6), portfolio choice (H4), Hoff-Stiglitz informal rates (H8), kuris (H7), gold (H9) and land (H10),
+and wealth outputs. D16's phase 6A balance sheet is this. Report `collab/reports/T-0138.md`.
+
 Order: G0 → G1 → G2 → G3 → G5 → G4 → G6 → G7 → G8 → G9. G3 and G5 come before households because the banks and the RBK fix the rates the
 households face. G4 can run beside G6 and G7. Suggested first live date: 1960-01 for G0-G3 (shadow in 1959), later phases as built.
 

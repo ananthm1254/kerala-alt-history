@@ -103,3 +103,29 @@ finance.paper.v_bank: {unit: share of new deposits, default: 0.30, by: "claude:D
 finance.paper.v_hh: {unit: share of output, default: 0.001, by: "claude:D22", changes: [], note: "A-FS-R7: households' and firms' voluntary purchases at a coupon equal to the market yield"}
 finance.paper.yield_elasticity: {unit: per point, default: 0.25, by: "claude:D22", changes: [], note: "A-FS-R7: voluntary demand rises 25% for each point the coupon exceeds the market yield (falls as it is below)"}
 finance.paper.omo: {unit: Rs lakh a year, default: 0, by: "claude:D22", changes: [], note: "A-FS-R7: the RBK's open-market purchases (a lever)"}
+
+# ---- G4 (D22 8, 9): households, informal credit, kuris, gold and land
+finance.hh.repay: {unit: share a year, default: 0.35, by: "claude:D22", changes: [], note: "A-FS-H2: share of household debt repaid each year (rural loans mostly crop-season; AIRCS borrowings Rs 406 vs outstanding Rs 625 in Malabar, R-BK 7.1 [S], imply turnover near 0.6 for cultivators; all households lower); band 0.2-0.6"}
+finance.hh.reach_elasticity: {unit: elasticity, default: 1.0, by: "claude:D22", changes: [], note: "A-FS-H5: the formal share of new household lending rises with bank and co-op reach in the division (Burgess-Pande); Kerala's bank share went 4% (1962) to 13% (1972) as offices rose about 2.5 times (R-BK 7.2, 1.3)"}
+finance.hh.offices_ref: {unit: offices per lakh persons, default: 4.0, by: "claude:D22", changes: [], note: "A-FS-H5: bank offices per lakh persons at which a division counts as fully reached (Kerala 1959 about 1.6)"}
+finance.hh.coop_reach0: {unit: index, default: 0.4, by: "claude:D22", changes: [], note: "A-FS-H5: co-operative reach at the opening (NOT FOUND; scaled with the ledger's co-op loans after)"}
+finance.hh.own_draw: {unit: share, default: 0.5, by: "claude:D22", changes: [], note: "A-FS-H6: the most of its deposits a cell draws in distress before borrowing"}
+finance.hh.debt_line: {unit: debt / assets, default: 0.25, by: "claude:D22", changes: [], note: "A-FS-H6: informal lenders stop lending to a cell above this"}
+finance.hh.ltv: {unit: share, default: 0.6, by: "claude:D22", changes: [], note: "A-FS-H6: pawn loan-to-value on gold (Indian gold loans 60-75%; band 0.5-0.8)"}
+finance.hh.beta: {unit: per point, default: 8.0, by: "claude:D22", changes: [], note: "A-FS-H4: tilt of portfolio targets toward higher real returns (exp(beta x gap)); band 4-15"}
+finance.inf.d0: {unit: share, default: 0.06, by: "claude:D22", changes: [], note: "A-FS-H8: expected default on informal loans in a normal harvest; rises with a fall in farm output"}
+finance.inf.c0: {unit: per year, default: 0.06, by: "claude:D22", changes: [], note: "A-FS-H8: screening and enforcement cost per rupee for an illiterate borrower (scaled by 1 - literacy)"}
+finance.inf.m0: {unit: per year, default: 0.12, by: "claude:D22", changes: [], note: "A-FS-H8: the moneylender's monopoly markup with no formal reach, divided by 1 + 2 x reach. Kerala moneylender rates 1950s NOT FOUND (R-BK 3.2); all-India 18-36% common; band of the result 15-36%"}
+finance.inf.r_opp: {unit: per year, default: 0.04, by: "claude:D22", changes: [], note: "A-FS-H8: the lender's opportunity return (a bank fixed deposit)"}
+finance.inf.cap: {unit: per year, default: 0.12, by: "claude:D22", changes: [], note: "A-FS-H8: the money-lenders act's rate cap (12% simple, Kerala Act 1958 as amended 1963, R-BK 3.2 [S]); applies only when the gate rule_moneylenders_act is open, which it is from the start (the Travancore and Madras acts); the pre-1963 ceiling is NOT FOUND, so 12% stands for it and the uncapped market rate is reported beside it"}
+finance.kuri.share: {unit: share of income, default: 0.15, by: "claude:D22", changes: [], note: "A-FS-H7: kuri turnover as a share of household income (Rs 150-200 crore a year in 1960-72, R-HH-3 [W] estimate); band 0.08-0.25"}
+finance.kuri.kappa: {unit: share, default: 0.5, by: "claude:D22", changes: [], note: "A-FS-H7: the kuri discount sits this far from the deposit rate toward the informal rate"}
+finance.kuri.cap: {unit: share, default: 0.30, by: "claude:D22", changes: [], note: "A-FS-H7: statutory cap on the discount once a chitties act is in force (30%, Kerala Chitties Act 1975, R-BK 4.1 [S])"}
+finance.kuri.firms: {unit: count, default: 400, by: "claude:D22", changes: [], note: "A-FS-H7: registered kuri firms (NOT FOUND; band 200-800)"}
+finance.kuri.fail: {unit: per year, default: 0.01, by: "claude:D22", changes: [], note: "A-FS-H7: a kuri firm's failure hazard at a 12% discount"}
+finance.kuri.fail_slope: {unit: per unit discount, default: 8.0, by: "claude:D22", changes: [], note: "A-FS-H7: the hazard rises exp(8 x (discount - 0.12))"}
+finance.kuri.firm_size: {unit: Rs lakh, default: 2.0, by: "claude:D22", changes: [], note: "A-FS-H7: subscribers' loss when a firm fails"}
+finance.gold.usd_oz: {unit: USD per troy ounce, default: 35.0, by: "claude:D22", changes: [], note: "A-FS-H9: the official gold price, USD 35 an ounce under Bretton Woods to 1968 (the free market later is a lever change)"}
+finance.gold.duty: {unit: share, default: 0.0, by: "claude:D22", changes: [], note: "A-FS-H9: the kingdom's import duty and premium on gold over the world price (NOT FOUND; India's premium and its smuggling incentive are decision F-U9)"}
+finance.land.credit_elasticity: {unit: elasticity, default: 0.2, by: "claude:D22", changes: [], note: "A-FS-H10: land price response to formal credit growth (Kiyotaki-Moore, damped); band 0-0.5"}
+finance.land.rent_yield: {unit: per year, default: 0.04, by: "claude:D22", changes: [], note: "A-FS-H10: rent yield on land in the portfolio's return"}
