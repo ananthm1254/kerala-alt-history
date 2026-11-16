@@ -26,8 +26,9 @@ import yaml
 
 from ..paths import SIM
 
-KINDS = ("set_head", "add_to_head", "drop_head", "add_to_revenue")
+KINDS = ("set_head", "add_to_head", "drop_head", "add_to_revenue", "set_capital")
 PATH = SIM / "params" / "policy_ledger.yaml"
+ANNUAL_PLAN_HEAD = "public capital outlay"      # D21 F3: the Annual Plan replaces the placeholder line of this name (econ_fiscal capital.ratio_of_gdp)
 
 
 @dataclass(frozen=True)
@@ -60,7 +61,7 @@ def load(path: Path | None = None) -> list[Entry]:
         if kind not in KINDS:
             raise ValueError(f"invalid kind: {kind} in entry {eid}")
 
-        if kind in ("set_head", "add_to_head", "add_to_revenue"):
+        if kind in ("set_head", "add_to_head", "add_to_revenue", "set_capital"):
             if "lakh" not in item or item["lakh"] is None:
                 raise ValueError(f"entry {eid} has kind '{kind}' but no lakh specified")
 
@@ -90,6 +91,7 @@ def apply(fs, year: int, entries: list[Entry]) -> list[dict]:
     add_to_head: old = fs.spend[head] (KeyError -> ValueError naming the entry); new = old + lakh / 100;
                  if rename_to: del fs.spend[head]; fs.spend[rename_to] = new; else fs.spend[head] = new; delta = lakh/100
     drop_head:   old = fs.spend.pop(head) (missing -> ValueError); delta = -old
+    set_capital: fs.capital_items[head] = lakh / 100 (replacing any line of that name); fs.capital follows; delta = new - old
     After all entries: fs.debt = fs.debt + total delta; fs.gap = (fs.rev_spend + fs.capital - fs.revenue) / fs.revenue.
     Return [{"id", "kind", "head", "delta_lakh": float(delta[0] * 100)}] in order. No entries -> [] and fs untouched.
     """
@@ -121,6 +123,14 @@ def apply(fs, year: int, entries: list[Entry]) -> list[dict]:
                 raise ValueError(f"entry {e.id}: head '{e.head}' not in fs.spend")
             old = fs.spend.pop(e.head)
             delta = -old
+        elif e.kind == "set_capital":                      # D21 F3 (A-PF-P1): the Annual Plan sets a capital line (replacing it if present)
+            old = fs.capital_items.get(e.head, np.zeros_like(fs.debt))
+            new = np.full(fs.debt.shape, e.lakh / 100.0)
+            fs.capital_items[e.head] = new
+            fs.capital = fs.capital - old + new
+            delta = new - old
+            if e.head == ANNUAL_PLAN_HEAD:
+                fs.notes["annual_plan"] = True                 # the investment register then takes this line as net of the Development Fund
         elif e.kind == "add_to_revenue":
             if e.head not in fs.head:
                 raise ValueError(f"entry {e.id}: head '{e.head}' not in fs.head")

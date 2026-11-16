@@ -718,6 +718,68 @@ class Government(BaseEngine):
                                   "lakh": x["lakh"], "title": f"{entry_id}: {x['param']}", "source": f"policy:{entry_id}"})
 
     # ------------------------------------------------------------------ T-0079 J3: the planning board and the plan
+    def _annual_plan(self, world, tick, revenue, doc, rows) -> dict | None:
+        """D21 F3: the July budget's Annual Plan (plan.yaml `annual_plan`, A-PF-P1..P4). Appends ledger rows to `rows` (a set_capital line and the
+        increase of Plan revenue spending on the social and works heads) and raises doc spending and deficit. Returns the record, or None (off)."""
+        pc = plan_kit.cfg()
+        apc = pc.get("annual_plan")
+        plan = self.plan
+        if not apc or tick.label < apc["from"] or plan is None or "outlay_lakh" not in plan:
+            return None
+        from ...econ.ledger import ANNUAL_PLAN_HEAD
+        year = tick.year + 1
+        last = plan.get("annual") or (plan.get("previous") or {}).get("annual") or {}     # a new Plan carries the committed tail of the last
+        if tick.label > plan["end"]:                       # a plan holiday: no new plan, the last Annual Plan repeats (A-PF-P4)
+            T, rev_part, dev, phased, resources = float(last.get("T", 0.0)), float(last.get("rev_part", 0.0)), 0.0, None, None
+            holiday = True
+        else:
+            holiday = False
+            size = float(plan["core_lakh"]) if (apc.get("use_core", True) and plan.get("core_lakh")) else float(plan["outlay_lakh"])
+            if "spent_lakh" not in plan:                   # A-PF-P4: the plan months before `from` count as spent on schedule (approved years do not move)
+                def months(a, b):
+                    return (int(b[:4]) - int(a[:4])) * 12 + int(b[5:7]) - int(a[5:7])
+                total = max(months(plan["start"], plan["end"]) + 1, 1)
+                plan["spent_lakh"] = size * min(max(months(plan["start"], tick.label) + 1, 0) / total, 1.0)
+            years_left = max(1, int(plan["end"][:4]) - tick.year)
+            phased = max(size - float(plan["spent_lakh"]), 0.0) / years_left
+            dev = 0.0
+            try:
+                dev_m = world.get("~development.month", self.key) or {}
+                dev = 12.0 * sum(float(v) for v in (dev_m.get("spent_lakh") or {}).values())
+            except Exception:
+                dev = 0.0
+            own_need = max(phased - dev, 0.0)
+            resources = max(revenue - float(doc["spending_lakh"]), 0.0) + float(apc["borrow_share"]) * revenue      # A-PF-P2
+            T = min(own_need, resources)
+            rev_part = T * float(apc["revenue_share"])                                                              # A-PF-P3
+            plan["spent_lakh"] = float(plan["spent_lakh"]) + T + dev
+        cap = T - rev_part
+        rev_inc = rev_part - float(last.get("rev_part", 0.0))
+        rows.append({"id": f"AP-{tick.year}-cap", "year": year, "kind": "set_capital", "head": ANNUAL_PLAN_HEAD, "lakh": round(cap, 2),
+                     "title": f"Annual Plan {tick.year}-{str(year)[2:]}: capital", "source": f"budget:{tick.year}"})
+        if abs(rev_inc) > 0.005:                          # the increase of Plan revenue spending, split over the social and works heads by the Plan's shares and head size
+            sh = plan.get("shares") or {}
+            sec = {s: float(sh.get(s, 0.0)) for s in ("social", "works")}
+            tot_s = sum(sec.values()) or 1.0
+            n = 0
+            for s, w in sec.items():
+                hs = [h for h in pc["sector_heads"].get(s, []) if h in doc["heads"]]
+                base = sum(max(float(doc["heads"][h]), 0.0) for h in hs)
+                for h in hs:
+                    part = rev_inc * w / tot_s * ((max(float(doc["heads"][h]), 0.0) / base) if base > 0 else 1.0 / len(hs))
+                    n += 1
+                    rows.append({"id": f"AP-{tick.year}-rev{n:02d}", "year": year, "kind": "add_to_head", "head": h, "lakh": round(part, 2),
+                                 "title": f"Annual Plan {tick.year}-{str(year)[2:]}: Plan revenue spending", "source": f"budget:{tick.year}"})
+        add = cap + rev_inc
+        doc["spending_lakh"] = round(float(doc["spending_lakh"]) + add, 2)
+        doc["deficit_lakh"] = round(float(doc["deficit_lakh"]) + add, 2)
+        rec = {"T": round(T, 2), "rev_part": round(rev_part, 2), "cap": round(cap, 2), "dev": round(dev, 2), "holiday": holiday,
+               "phased": None if phased is None else round(phased, 2), "resources": None if resources is None else round(resources, 2),
+               "spent_lakh": round(float(plan.get("spent_lakh", 0.0)), 2),
+               "shortfall": None if phased is None else round(max(phased - T - dev, 0.0), 2), "year": year}
+        plan["annual"] = rec
+        return rec
+
     def _plan_pre(self, tick, heads) -> str | None:
         """With the Planning Board in force: draft the first plan at the first budget after it (or review it in the review year). Returns a note, or None (no pull)."""
         pc = plan_kit.cfg()
@@ -751,7 +813,7 @@ class Government(BaseEngine):
                          "fulfilment": old.get("fulfilment"), "departure": old.get("departure"), "history": [],
                          "outlay_lakh": round(outlay, 2), "outlay_by_sector_lakh": by_sec,
                          "core_lakh": p.get("core_lakh"), "reserve_lakh": p.get("reserve_lakh"),
-                         "previous": {k: old.get(k) for k in ("id", "start", "end", "outlay_lakh", "shares", "fulfilment", "departure")} if old else None}
+                         "previous": {k: old.get(k) for k in ("id", "start", "end", "outlay_lakh", "shares", "fulfilment", "departure", "annual")} if old else None}
             sec_text = ", ".join(f"{s}: Rs {amt:,.0f} lakh" for s, amt in by_sec.items())
             text = p.get("text") or f"{self.plan['title']} adopted: outlay Rs {outlay:,.0f} lakh ({sec_text})"
             res.bus.append(make_event("policy_adopted", self.key, tick, size={"budget_lakh": round(outlay, 2)}, policy=f"plan:{p['id']}",
@@ -902,6 +964,10 @@ class Government(BaseEngine):
         if rat:                                                    # A-RT8: the subsidy is spent in the economy (econ's ledger), not only financed
             rows.append({"id": f"GB-{tick.year}-ration", "year": rows[0]["year"] if rows else (tick.year + 1 if tick.month >= 7 else tick.year), "kind": "set_head",
                          "head": RATION_HEAD, "lakh": econ_line, "title": "E2: the ration subsidy", "source": f"budget:{tick.year}"})
+        ap_doc = self._annual_plan(world, tick, revenue, doc, rows)
+        if ap_doc is not None:
+            doc["annual_plan"] = ap_doc
+            res.assumptions += ["A-PF-P1", "A-PF-P2", "A-PF-P3", "A-PF-P4"]
         self.ledger_rows = rows
         fin = self._plan_financing(world, tick, doc["deficit_lakh"] + (recap["amount_lakh"] if recap else 0.0), revenue, doc["spending_lakh"], rng, res)
         doc["financing"] = {"primary": fin["primary"], "mix": {k: round(v, 4) for k, v in fin["mix"].items()}, "start": fin["start"], "rate": round(fin["rate"], 5)}

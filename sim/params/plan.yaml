@@ -24,3 +24,15 @@ values:
   approval_weight: 0.03                                        # A-J3g (weak): approval target = + weight x (fulfilment - 0.5), and - weight x excess departure
   outlay_growth_rate: 0.04                                     # A-J3i (weak): projected nominal growth rate of public plan outlay (4% per year)
   projection_years: 5                                          # 5-year public outlay projection
+  # D21 F3 (A-PF-P*): the Plan's size becomes spending. From `from` (the Second Plan's first budget; approved years before it do not move), each July
+  # budget sets an Annual Plan: the Plan's remaining size (the core when the Plan has one; the reserve waits for its foreign credits) over the budgets left,
+  # less what the Development Fund spends (its projects are in the Plan), cut to the resources: the revenue surplus plus market borrowing of
+  # `borrow_share` x revenue. Of the treasury's part, `revenue_share` is Plan revenue spending (new staff and schemes) added to the social and works heads
+  # by the Plan's shares (the increase on last year's, so the committed tail carries on), the rest is the capital line `public capital outlay`.
+  # After the Plan's end with no new Plan, the last Annual Plan is repeated (a plan holiday). Real Kerala 1960-65: Plan 5-7% of NSDP, about a third of it
+  # revenue spending (D21 section 6). All C.
+  annual_plan:
+    from: "1959-07"
+    use_core: true
+    borrow_share: 0.25              # A-PF-P2 (C): the same as the market-loan capacity (government.yaml financing.market_capacity_share)
+    revenue_share: 0.30             # A-PF-P3 (C)

@@ -58,6 +58,7 @@ def month_rows(inp: dict, cfg: dict) -> list[dict]:
     treasury = float(inp.get("treasury_capital_lakh", 0.0))
     if cfg.get("treasury_net_of_posted", True):
         treasury = max(treasury - dev - state, 0.0)
+    treasury += float(inp.get("treasury_plan_lakh", 0.0))       # D21 F3: the Annual Plan's capital, already net of the Development Fund
     rows += _split("treasury", treasury, goods, dflt, asset, seller, sources=src)
     rows += _split("development_fund", dev, goods, dflt, asset, seller, sources=src)
     rows += _split("state_enterprises", state, goods, dflt, asset, seller, sources=src)

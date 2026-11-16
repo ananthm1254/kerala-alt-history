@@ -1,6 +1,8 @@
 # D21: Public finance — the payroll and the Plan's capital budget
 
-Status: **design, proposed 2026-11-16** (user asked for it after the 1956-66 non-canon review). Nothing here is canon or built.
+Status: **design, proposed 2026-11-16** (user asked for it after the 1956-66 non-canon review). Nothing here is canon.
+**F3 built (2026-11-16, first part):** the Annual Plan (A-PF-P1..P4: `government._annual_plan`, ledger kind `set_capital`,
+plan.yaml `annual_plan`, the register's netting). Not yet built in F3: the schemes pool with unit costs, and the Plan's split by head of development.
 Calibration figures come from `research/real-budgets-1950-1966.md` (section 6 is filled when it lands).
 
 ## 1. Why

@@ -1,0 +1,70 @@
+"""D21 F3: the Annual Plan (A-PF-P1..P4): the set_capital ledger line and the budget's arithmetic."""
+from __future__ import annotations
+
+import numpy as np
+
+from kerala_sim.econ import ledger
+from kerala_sim.econ.fiscal import FiscalState
+from kerala_sim.world.engines.government import Government
+from test_government_b import T, W
+
+
+def _fs():
+    z = np.zeros(1)
+    return FiscalState(year=1960, head={"land revenue": np.array([10.0]), "customs, excise and stamps": z.copy(), "income and sales taxes": z.copy(), "state enterprises": z.copy()}, spend={"a": np.array([8.0])}, interest=z.copy(), capital=np.array([2.0]),
+                       capital_items={ledger.ANNUAL_PLAN_HEAD: np.array([1.5]), "committed": np.array([0.5])}, debt=np.array([50.0]),
+                       effort=z.copy(), base={}, ct=z.copy(), gap=z.copy(), gdp=np.array([100.0]))
+
+
+def test_set_capital_replaces_the_placeholder_line_and_the_debt_takes_the_difference():
+    fs = _fs()
+    e = ledger.Entry(id="AP", year=1960, kind="set_capital", head=ledger.ANNUAL_PLAN_HEAD, lakh=400.0)
+    notes = ledger.apply(fs, 1960, [e])
+    assert np.allclose(fs.capital, [4.5]) and np.allclose(fs.capital_items[ledger.ANNUAL_PLAN_HEAD], [4.0])
+    assert np.allclose(fs.debt, [52.5]) and abs(notes[0]["delta_lakh"] - 250.0) < 1e-9
+    assert fs.notes.get("annual_plan") is True
+
+
+def _gov(spent=None):
+    g = Government()
+    g.plan = {"id": "second", "start": "1958-08", "end": "1963-07", "outlay_lakh": 19200.0, "core_lakh": 15700.0,
+              "shares": {"social": 0.33, "industry": 0.345, "works": 0.325}}
+    if spent is not None:
+        g.plan["spent_lakh"] = spent
+    return g
+
+
+def _doc():
+    return {"heads": {"schools and the university": 600.0, "public works": 400.0}, "spending_lakh": 2000.0, "deficit_lakh": 0.0}
+
+
+def test_annual_plan_phases_the_core_counts_earlier_months_and_nets_the_development_fund():
+    g, doc, rows = _gov(), _doc(), []
+    w = W({"~development.month": {"spent_lakh": {"x": 50.0}}})
+    rec = g._annual_plan(w, T("1959-07"), 2000.0, doc, rows)
+    # 12 of 60 months counted on schedule: 15700 x 0.2 = 3140 spent; (15700 - 3140) / 4 budgets = 3140 phased; dev 600
+    assert abs(rec["phased"] - 3140.0) < 0.01 and rec["dev"] == 600.0
+    # resources: revenue surplus 0 + 0.25 x 2000 = 500 < own need 2540
+    assert rec["T"] == 500.0 and rec["cap"] == 350.0 and rec["rev_part"] == 150.0 and rec["shortfall"] == 2040.0
+    cap = [r for r in rows if r["kind"] == "set_capital"]
+    assert cap[0]["year"] == 1960 and cap[0]["lakh"] == 350.0
+    assert abs(sum(r["lakh"] for r in rows if r["kind"] == "add_to_head") - 150.0) < 0.02
+    assert doc["deficit_lakh"] == 500.0 and abs(g.plan["spent_lakh"] - (3140.0 + 1100.0)) < 0.01
+
+
+def test_the_next_budget_adds_only_the_increase_of_plan_revenue_spending_and_a_holiday_repeats():
+    g = _gov()
+    w = W({"~development.month": {"spent_lakh": {}}})
+    g._annual_plan(w, T("1959-07"), 2000.0, _doc(), [])
+    rows = []
+    g._annual_plan(w, T("1960-07"), 2000.0, _doc(), rows)
+    assert not [r for r in rows if r["kind"] == "add_to_head"]      # the same T: no increase
+    rows, doc = [], _doc()
+    rec = g._annual_plan(w, T("1963-07"), 2000.0, doc, rows)       # 1963-07 is the last month; 1964-07 is a holiday
+    rows, doc = [], _doc()
+    rec2 = g._annual_plan(w, T("1964-07"), 2000.0, doc, rows)
+    assert rec2["holiday"] and rec2["T"] == rec["T"] and doc["deficit_lakh"] == rec["cap"]
+
+
+def test_off_before_the_from_month():
+    assert _gov()._annual_plan(W({}), T("1958-07"), 2000.0, _doc(), []) is None

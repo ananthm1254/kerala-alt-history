@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
+from ...econ.ledger import ANNUAL_PLAN_HEAD
 from .. import investment as inv, phase567
 from ..contract import BaseEngine, Result, Tick
 
@@ -48,9 +49,13 @@ class Investment(BaseEngine):
         dev = sum(float(p.get("amount_lakh", 0.0)) for p in posts if p.get("kind") == "gov_purchase:development")
         state = sum(float(p.get("amount_lakh", 0.0)) for p in posts if p.get("kind") == "gov_purchase:firms_agent")
         view = world.by_key["econ"].plan_view(world, tick.year)
-        treasury = 0.0
+        treasury, treasury_plan = 0.0, 0.0
         if view is not None:
             treasury = float(np.asarray(view.plan.fs.capital, float).sum()) * 100.0 / 12.0
+            ap = (getattr(view.plan.fs, "capital_items", None) or {}).get(ANNUAL_PLAN_HEAD)
+            if ap is not None and getattr(view.plan.fs, "notes", {}).get("annual_plan"):
+                treasury_plan = float(np.asarray(ap, float).sum()) * 100.0 / 12.0      # D21 F3: the Annual Plan line is already net of the Development Fund
+                treasury -= treasury_plan
         spend = (self._get(world, "firms_agent.spend") or {}).get("lakh") or {}
         large = {s: float(v) for s, v in spend.items() if s != "state_enterprises"}
         light = self._get(world, "firms_agent.light") or {}
@@ -85,7 +90,7 @@ class Investment(BaseEngine):
                 cut = inv.window_cut(ot, sheet.get("cover_nonindia_months"))
         except (OSError, ValueError):
             cut = 0.0
-        return {"window_cut": cut, "development_lakh": dev, "state_lakh": state, "treasury_capital_lakh": treasury, "large_spend": large, "light_new_units": new_units,
+        return {"window_cut": cut, "development_lakh": dev, "state_lakh": state, "treasury_capital_lakh": treasury, "treasury_plan_lakh": treasury_plan, "large_spend": large, "light_new_units": new_units,
                 "light_jobs_per_unit": 30.0, "planting_lakh": float((self._get(world, "builds.plantings") or {}).get("invest_lakh", 0.0)), "surplus": surplus,
                 "credit_rel": self._credit_rel(credit, ci),
                 "lend_rel": (float(phase567.block("phase5")["finance"]["rate_ref_lending"]) / float(credit["lending_rate"])) if credit.get("lending_rate") else 1.0, "new_persons": new_persons}
