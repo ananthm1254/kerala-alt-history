@@ -1,0 +1,31 @@
+# D22 G8 (T-0141): how named entities and groups live (D22 5.6): merger and acquisition, nationalisation, state rescue, failure,
+# succession and foreign dilution. Each is a hazard or a dated decision; every change is a closed link and a new one in the register
+# (append-only, A-FS-G2): ownership history is never rewritten. Levers: finance.life.*. Ids A-FS-L* (sim/ENGINES.md).
+version: 1
+
+# A-FS-L1: merger and acquisition. Targets: named companies with two loss years running, or listed ones whose market value is under 0.7 of
+# book. Acquirers: Kerala private groups (ultimate controllers of class kerala_private) with free cash (last year's retained profit) at least
+# the price. p a year = base x distress x fit (1 same sector, 0.3 otherwise). Price = book (or market if listed) x premium. The acquirer
+# takes the stakes of every non-public holder; the dispersed public keeps its shares. Hostile bids: not before an era gate (none yet).
+merger: {fit_other: 0.3, mv_line: 0.7, loss_years: 2}
+
+# A-FS-L2: failure: own equity below zero two years running. The entity ends; its holds links close; creditors' losses in order (secured
+# bank loans first recovered at the recovery rate, then debentures, then shareholders lose all). State rescue (L3) is tried first.
+failure: {neg_years: 2}
+
+# A-FS-L4: succession of family groups. A head's death a year: q (age about 60 at the 1960 life table; Kerala male q60 near 0.025, NOT
+# FOUND exactly, band 0.015-0.04) until D14's people give the head; p(split | death) = base x (heirs - 1) x community factor, heirs 3
+# (band 2-5). Community factors (assumption): Syrian Christian 1.0, Nair 0.6 (the taravad's joint property held longer), Muslim 1.3 (fixed
+# Islamic shares), Konkani and others 0.8. A split gives the elder branch 0.6 and the younger 0.4 of every stake; a 5% cross-holding
+# stays between branches only if the group held a holding body (none at the opening).
+succession: {head_q: 0.025, heirs: 3, elder: 0.6, community: {syrian_christian: 1.0, nair: 0.6, muslim: 1.3, konkani: 0.8, other: 0.8}}
+
+# A-FS-L6: foreign dilution, when the gate rule_foreign_ownership_dilution is open (India's FERA 1973 is the band): foreign owners above the
+# cap sell the excess within the window, to the dispersed Kerala public (the company lists) with probability p_public, else to the largest
+# Kerala private group.
+dilution: {window_months: 24, p_public: 0.6}
+
+# A-FS-L5: nationalisation is only a decision: dated entries {from, kind: nationalise, target: <entity id> | sector:<sector> | kind:<kind>,
+# basis: book | market | negotiated, note}. Empty until a proposal or catalogue act adds one. Compensation = basis value x the lever's
+# multiplier, paid in government bonds (posted when live).
+decisions: []

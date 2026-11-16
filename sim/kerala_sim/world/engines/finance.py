@@ -66,7 +66,7 @@ class Finance(BaseEngine):
     after = ("ledger", "accounts")
     reads = ("ledger.balances", "~money.credit")
     writes = ("finance.month", "finance.year", "finance.register", "finance.companies", "finance.banks", "finance.rbk", "finance.households",
-              "finance.market")
+              "finance.market", "finance.commodities")
     posts = ()
 
     def __init__(self) -> None:
@@ -81,6 +81,7 @@ class Finance(BaseEngine):
         self.bank_book: dict | None = None     # G3: world/banks.py book, opened at the first native month
         self.cdfi: dict = {}                   # G3: co-operative aggregate and DFI books
         self.rbk: dict = {}                    # G5: the domestic block's instruments, history, tranches and year-ago figures
+        self.cmd: dict = {}                    # G7: per commodity: price history, traders' stock, top trader share, scheme
         self.market: dict = {}                 # G6: the stock market book (world/stock_market.py)
         self.hh: dict = {}                     # G4: household balance sheets by cell (arrays as lists when saved) and the year's sums
 
@@ -209,7 +210,82 @@ class Finance(BaseEngine):
         self.step_rbk(world, tick)
         self.step_households(world, tick)
         self.step_market(world, tick)
+        self.step_commodities(world, tick)
         return Result()
+
+    # ---------------------------------------------------------------------------------------------------- G7: commodity markets
+    def cmd_levers(self, world, label: str, good: str) -> dict:
+        L = lambda p: float(lever(world, p, label))       # noqa: E731
+        return {"depth": L("finance.cmd.depth"), "kappa": L("finance.cmd.kappa"), "waste": L("finance.cmd.waste"),
+                "advance_rate": L("finance.cmd.advance_rate"), "storage_cost": L("finance.cmd.storage_cost"),
+                "selective_margin": L("finance.cmd.selective_margin"), "corner_mult": L("finance.cmd.corner_mult"),
+                "ban": L(f"finance.cmd.{good}.ban") > 0.5, "scheme": L(f"finance.cmd.{good}.scheme") > 0.5,
+                "floor": L(f"finance.cmd.{good}.floor"), "ceiling": L(f"finance.cmd.{good}.ceiling"),
+                "stock_months": L(f"finance.cmd.{good}.stock_months"), "fund": L(f"finance.cmd.{good}.fund")}
+
+    def step_commodities(self, world, tick: Tick) -> None:
+        """D22 G7, monthly: traders' stocks by competitive storage, futures positions and corners, buffer-stock schemes and Salant attacks,
+        commodity credit and a speculation index. Shadow: the commodities kit's prices stay live; this publishes `finance.commodities`."""
+        import numpy as np
+        from .. import commodity_market as cm
+        label = tick.label
+        par = cm.load_params()
+        drv = ((world.state.get("drivers") or {}).get("month") or {}).get("prices") or {}
+        hedge = (world.state.get("exchanges") or {}).get("hedge") or {}
+        base36 = ((world.state.get("commodities") or {}).get("month") or {}).get("base_price") or {}
+        selective = float((self.rbk.get("instruments") or {}).get("selective", 0) or 0)
+        rng = np.random.default_rng([int(getattr(world, "seed", 0) or 0), tick.year, tick.month, 227])
+        out, events, credit, spec = {}, [], 0.0, 0.0
+        for g, good in par["goods"].items():
+            p = drv.get(good["price"])
+            if p is None:
+                continue
+            p = float(p)
+            h = hedge.get(good["price"]) or {}
+            if h.get("damp"):                                  # the growers' hedged price (A-EX8), as the commodities kit applies it
+                p = float(h["ref"]) + (p - float(h["ref"])) * (1.0 - float(h["damp"]))
+            lev = self.cmd_levers(world, label, g)
+            lev["carry"] = lev["advance_rate"] + lev["storage_cost"] + lev["selective_margin"] * selective
+            st = self.cmd.setdefault(g, {"hist": [], "stock": 0.0, "top": float(par["futures"]["top_mean"]), "scheme": None,
+                                         "suspended_until": None})
+            st["hist"] = (st["hist"] + [p])[-12:]
+            ref = sum(st["hist"]) / len(st["hist"])
+            r = p / ref
+            q = float(good["crop_t"]) / 12.0
+            sto = cm.storage(st["stock"], r, q, lev, par)
+            st["stock"] = sto["stock"]
+            stock_value = sto["stock"] * good["value_per_t"] * sto["price"] / 1e5               # value per tonne is at the 12-month reference price
+            credit += stock_value * float(par["storage"]["bank_share"])
+            trend = (st["hist"][-1] / st["hist"][0] - 1.0) if len(st["hist"]) > 1 else 0.0
+            susp = bool(st["suspended_until"] and label <= st["suspended_until"])
+            fu = cm.futures(good, label, r, trend, sto["stock"] / q, lev["carry"], st["top"], lev, par,
+                            float(rng.standard_normal()), float(rng.random()), susp)
+            st["top"] = fu["top"]
+            if fu["corner"]:
+                y, m = tick.year + (tick.month // 12), tick.month % 12 + 1
+                st["suspended_until"] = f"{y:04d}-{m:02d}"
+                events.append({"label": label, "kind": "corner", "good": g,
+                               "text": f"A corner in {g.replace('_', ' ')} futures on the Cochin Commodity Exchange: one operator holds "
+                                       f"{100 * fu['top']:.0f}% of the speculative interest; the exchange suspends the contract and raises margins."})
+            spec += fu["oi_speculators"] * good["value_per_t"] / 1e5
+            # a scheme (A-FS-K4): base = the commodities kit's 36-month base where it publishes one, else the 12-month mean
+            b36 = float(base36.get(g) or ref)
+            sc_ev = {}
+            if lev["scheme"]:
+                if st["scheme"] is None:
+                    st["scheme"] = cm.new_scheme(lev, q)
+                    st["scheme"]["since"] = label
+                rb = p / b36
+                exp_b = rb * (1.0 + trend)                     # the market expects the 12-month trend to carry on a year
+                sc_ev = cm.scheme_step(st["scheme"], rb, exp_b, q, good["value_per_t"], lev, par)
+                if sc_ev:
+                    sc_ev.update({"label": label, "good": g})
+                    events.append(dict(sc_ev, text=f"The {g.replace('_', ' ')} buffer-stock scheme collapses ({sc_ev['kind'].replace('_', ' ')})."))
+            out[g] = {"price_live": p, "ref_12m": ref, "rel": r, "storage_price_rel": sto["price"], "expected_rel": sto["expected"],
+                      "stock_t": sto["stock"], "stock_months": sto["stock"] / q, "stockout": sto["stockout"],
+                      "stock_value": stock_value, "carry": lev["carry"], "futures": fu, "scheme": st["scheme"]}
+        world.put("finance.commodities", {"label": label, "unit": "Rs lakh; tonnes", "goods": out, "stock_credit": credit,
+                                          "speculative_interest": spec, "selective_step": selective, "events": events}, self.key)
 
     # ---------------------------------------------------------------------------------------------------- G6: the stock market
     def mkt_levers(self, world, label: str) -> dict:
@@ -721,7 +797,7 @@ class Finance(BaseEngine):
                                                               "offsets": self.offsets, "accounts": self.accounts,
                                                               "prev_output": self.prev_output, "floor": self.floor,
                                                               "groups": self.groups, "bank_book": self.bank_book, "cdfi": self.cdfi,
-                                                              "rbk": self.rbk, "hh": _plain(self.hh), "market": self.market}),
+                                                              "rbk": self.rbk, "hh": _plain(self.hh), "market": self.market, "cmd": self.cmd}),
                                                   encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -738,4 +814,5 @@ class Finance(BaseEngine):
             self.groups, self.bank_book, self.cdfi = d.get("groups", {}), d.get("bank_book"), d.get("cdfi", {})
             self.rbk = d.get("rbk", {})
             self.market = d.get("market", {})
+            self.cmd = d.get("cmd", {})
             self.hh = _unplain(d.get("hh", {}))

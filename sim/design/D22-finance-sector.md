@@ -1015,6 +1015,14 @@ plus a premium (M1), Brock-Hommes mood with an exogenous crash channel (M3, M4).
 hazard (M7). Not built: named brokers (D14 people), the takeover rule's use of market value (5.6), banks' share collateral, the RBK's stress
 index read, delistings by lifecycle (G8). Report `collab/reports/T-0139.md`.
 
+### G7 as built (T-0140, 2026-11-16)
+
+Shadow: `finance.commodities` each month. `world/commodity_market.py`: traders' stocks by competitive storage, solved as a monotone
+complementarity by bisection (A-FS-K2), so the RBK's selective control raises the carrying cost, releases stocks and lowers the price;
+futures positions of hedgers and speculators, the basis and corners (K3); buffer-stock schemes with Salant attacks (K4, off unless a lever
+turns one on). Pepper, rubber and coconut oil (K1). Not built: tea auctions, cashew and rice markets (no live price series or no market in
+the band), the Coir Export Board's trading account, the speculation index's read by the RBK. Report `collab/reports/T-0140.md`.
+
 Order: G0 → G1 → G2 → G3 → G5 → G4 → G6 → G7 → G8 → G9. G3 and G5 come before households because the banks and the RBK fix the rates the
 households face. G4 can run beside G6 and G7. Suggested first live date: 1960-01 for G0-G3 (shadow in 1959), later phases as built.
 

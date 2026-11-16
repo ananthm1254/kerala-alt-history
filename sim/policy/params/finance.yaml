@@ -141,3 +141,30 @@ finance.mkt.controller_discount: {unit: share, default: 0.30, by: "claude:D22", 
 finance.mkt.turnover_base: {unit: per year, default: 0.10, by: "claude:D22", changes: [], note: "A-FS-M6: turnover as a share of the float's value a year with no trend-followers (a thin market; band 0.05-0.3)"}
 finance.mkt.basket_float: {unit: share, default: 0.5, by: "claude:D22", changes: [], note: "A-FS-M6: the Kerala public's share of the unnamed listed companies (the named ones' float comes from the register)"}
 finance.mkt.scandal_base: {unit: per year, default: 0.03, by: "claude:D22", changes: [], note: "A-FS-M7: base yearly hazard of a cornering or insider-dealing scandal"}
+
+# ---- G7 (T-0140): commodity markets (D22 14)
+finance.cmd.depth: {unit: months of crop, default: 4.0, by: "claude:D22", changes: [], note: "A-FS-K2: buying one month of the crop for stock raises the price by exp(1/depth) (a demand elasticity; band 2-8)"}
+finance.cmd.kappa: {unit: per month, default: 0.10, by: "claude:D22", changes: [], note: "A-FS-K2: the expected monthly reversion of the live price to its 12-month mean"}
+finance.cmd.waste: {unit: per year, default: 0.03, by: "claude:D22", changes: [], note: "A-FS-K2: storage losses (weight, quality) a year; band 0.01-0.08"}
+finance.cmd.advance_rate: {unit: per year, default: 0.065, by: "claude:D22", changes: [], note: "A-FS-K2: banks' rate on advances against commodity stocks (India 1950s 6-7%)"}
+finance.cmd.storage_cost: {unit: per year, default: 0.02, by: "claude:D22", changes: [], note: "A-FS-K2: godown rent and insurance as a share of value a year"}
+finance.cmd.selective_margin: {unit: per year per step, default: 0.02, by: "claude:D22", changes: [], note: "A-FS-K2: each step of the RBK's selective credit control adds this to the carrying cost (higher margins on advances against stocks)"}
+finance.cmd.corner_mult: {unit: multiplier, default: 1.0, by: "claude:D22", changes: [], note: "A-FS-K3: scales every corner hazard (exchange surveillance, margin rules)"}
+finance.cmd.pepper.ban: {unit: switch, default: 0, by: "claude:D22", changes: [], note: "A-FS-K3: 1 closes pepper futures (India banned most commodity futures across the 1960s)"}
+finance.cmd.pepper.scheme: {unit: switch, default: 0, by: "claude:D22", changes: [], note: "A-FS-K4: 1 runs a pepper buffer-stock scheme (a catalogue programme)"}
+finance.cmd.pepper.floor: {unit: relative to the 36-month base, default: 0.85, by: "claude:D22", changes: [], note: "A-FS-K4: the pepper scheme's floor"}
+finance.cmd.pepper.ceiling: {unit: relative to the 36-month base, default: 1.20, by: "claude:D22", changes: [], note: "A-FS-K4: the pepper scheme's ceiling"}
+finance.cmd.pepper.stock_months: {unit: months of crop, default: 1.0, by: "claude:D22", changes: [], note: "A-FS-K4: the pepper scheme's opening stock"}
+finance.cmd.pepper.fund: {unit: Rs lakh, default: 50.0, by: "claude:D22", changes: [], note: "A-FS-K4: the pepper scheme's opening fund (the Stabilisation Fund's share or bank credit)"}
+finance.cmd.rubber.ban: {unit: switch, default: 0, by: "claude:D22", changes: [], note: "A-FS-K3: 1 closes rubber futures (India banned most commodity futures across the 1960s)"}
+finance.cmd.rubber.scheme: {unit: switch, default: 0, by: "claude:D22", changes: [], note: "A-FS-K4: 1 runs a rubber buffer-stock scheme (a catalogue programme)"}
+finance.cmd.rubber.floor: {unit: relative to the 36-month base, default: 0.85, by: "claude:D22", changes: [], note: "A-FS-K4: the rubber scheme's floor"}
+finance.cmd.rubber.ceiling: {unit: relative to the 36-month base, default: 1.20, by: "claude:D22", changes: [], note: "A-FS-K4: the rubber scheme's ceiling"}
+finance.cmd.rubber.stock_months: {unit: months of crop, default: 1.0, by: "claude:D22", changes: [], note: "A-FS-K4: the rubber scheme's opening stock"}
+finance.cmd.rubber.fund: {unit: Rs lakh, default: 50.0, by: "claude:D22", changes: [], note: "A-FS-K4: the rubber scheme's opening fund (the Stabilisation Fund's share or bank credit)"}
+finance.cmd.coconut_oil.ban: {unit: switch, default: 0, by: "claude:D22", changes: [], note: "A-FS-K3: 1 closes coconut_oil futures (India banned most commodity futures across the 1960s)"}
+finance.cmd.coconut_oil.scheme: {unit: switch, default: 0, by: "claude:D22", changes: [], note: "A-FS-K4: 1 runs a coconut_oil buffer-stock scheme (a catalogue programme)"}
+finance.cmd.coconut_oil.floor: {unit: relative to the 36-month base, default: 0.85, by: "claude:D22", changes: [], note: "A-FS-K4: the coconut_oil scheme's floor"}
+finance.cmd.coconut_oil.ceiling: {unit: relative to the 36-month base, default: 1.20, by: "claude:D22", changes: [], note: "A-FS-K4: the coconut_oil scheme's ceiling"}
+finance.cmd.coconut_oil.stock_months: {unit: months of crop, default: 1.0, by: "claude:D22", changes: [], note: "A-FS-K4: the coconut_oil scheme's opening stock"}
+finance.cmd.coconut_oil.fund: {unit: Rs lakh, default: 50.0, by: "claude:D22", changes: [], note: "A-FS-K4: the coconut_oil scheme's opening fund (the Stabilisation Fund's share or bank credit)"}

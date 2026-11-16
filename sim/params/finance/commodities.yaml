@@ -1,0 +1,33 @@
+# D22 G7 (T-0140): commodity markets (D22 14): traders' stocks and storage arbitrage, futures positions of hedgers and speculators,
+# corners and bans, buffer-stock schemes and Salant attacks. Shadow: the commodities and exchanges kits keep setting the live prices; this
+# reads them and publishes `finance.commodities`. Levers: finance.cmd.*. Every figure has an A-FS-K* id (sim/ENGINES.md).
+version: 1
+
+# A-FS-K1: the commodities and their crops. Crops in tonnes a year are the exchanges kit's (A-EX6); the futures start dates are canon
+# (A-EX1) and the kit's. Value per tonne at the 12-month reference price, Rs (1959): pepper Rs 190 a cwt at Cochin (drivers) = Rs 3,740 a
+# tonne; rubber and coconut oil NOT FOUND for Kerala 1959 (bands 2,500-4,500 and 1,800-3,200). Prices are used only relative to their
+# 12-month mean (the drivers' units change in 1960-61).
+goods:
+  pepper:      {crop_t: 20000, value_per_t: 3740, futures_from: "1955-10", price: pepper}
+  rubber:      {crop_t: 20000, value_per_t: 3500, futures_from: "1955-10", price: rubber}
+  coconut_oil: {crop_t: 60000, value_per_t: 2400, futures_from: "1957-01", price: coconut_oil}
+
+# A-FS-K2: storage (Working 1949; Deaton-Laroque 1992; D22 14.2). Each month traders hold the stock S at which the expected price next
+# month, net of waste and the carrying cost, equals today's price (S = 0 if even the first tonne loses: a stockout). Today's price rises as
+# traders buy for stock and next month's falls as they release: price x exp(dS / (depth x monthly crop)); the live price follows the
+# kit (A-EX8) and reverts to its 12-month mean at kappa a month in expectation. Carrying cost = the commodity-advance rate + the selective
+# credit margin x the RBK's selective step + storage, a year. Assumptions (bands in the levers).
+storage: {release: 0.25, max_months: 12, bank_share: 0.6}
+
+# A-FS-K3: futures (D22 14.3). Open interest ramps to max_share of the crop over ramp_months (A-EX6); hedgers' part is hedge_share of it,
+# speculators' the rest scaled by 1 + k_trend x |12-month trend| + k_basis x |basis|. The top trader's share of speculative interest is an
+# AR(1) around top_mean; a corner's monthly hazard = base x exp(k x (top - 0.3)) above 0.3. A corner suspends the contract for a month and
+# raises margins. A ban (lever) closes the contract.
+futures: {max_share: 0.25, ramp_months: 48, hedge_share: 0.6, k_trend: 3.0, k_basis: 5.0, top_mean: 0.2, top_rho: 0.9, top_sd: 0.05,
+          corner_base: 0.002, corner_k: 15.0, conv_yield: 0.04}
+
+# A-FS-K4: buffer-stock schemes (D22 14.4, Salant 1983). Off unless a lever turns one on. The scheme buys at the floor and sells at the
+# ceiling (relative to the 36-month base); each month it checks Salant's condition: if the expected price is above the ceiling and the
+# scheme's stock is below attack_months of the excess demand at the ceiling, speculators buy the whole stock and the scheme collapses.
+# A floor collapses when the fund cannot pay for the month's purchases.
+scheme: {attack_months: 3}
