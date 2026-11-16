@@ -27,8 +27,11 @@ def driver_target(c: dict, drivers: dict, base: dict) -> float:
     raise ValueError(f"unknown driver kind {kind}")
 
 
-def sanction(posts: float, target: float, max_growth: float) -> float:
-    """The July sanction: towards the target, at most `max_growth` a year up (the budget's caution); cuts are not made (posts are not abolished)."""
+def sanction(posts: float, target: float, max_growth: float, freeze: bool = False) -> float:
+    """The July sanction: towards the target, at most `max_growth` a year up (the budget's caution); cuts are not made (posts are not
+    abolished); a freeze sanctions nothing new."""
+    if freeze:
+        return posts
     return max(posts, min(target, posts * (1.0 + max_growth)))
 
 
@@ -39,6 +42,6 @@ def fill_step(filled: float, posts: float, recruit_months: float) -> float:
     return filled + (posts - filled) / max(float(recruit_months), 1.0)
 
 
-def wage_bill_lakh(filled: float, basic_rs_month: float, da: float, allow_share: float = 0.0) -> float:
-    """A year's pay of a cadre at this month's strength, Rs lakh: filled x basic x 12 x (1 + DA + other allowances) / 1e5."""
-    return filled * float(basic_rs_month) * 12.0 * (1.0 + float(da) + float(allow_share)) / 1e5
+def wage_bill_lakh(filled: float, basic_rs_month: float, da_pct: float = 0.0, allow_share: float = 0.0, da_rs_month: float = 0.0) -> float:
+    """A year's pay of a cadre at this month's strength, Rs lakh: filled x (basic x (1 + DA% + allowances) + flat DA) x 12 / 1e5."""
+    return filled * (float(basic_rs_month) * (1.0 + float(da_pct) + float(allow_share)) + float(da_rs_month)) * 12.0 / 1e5

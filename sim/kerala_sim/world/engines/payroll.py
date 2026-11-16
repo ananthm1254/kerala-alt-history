@@ -39,13 +39,20 @@ class Payroll(BaseEngine):
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()
 
+    def _lev(self, world, tick, path: str, default):
+        """A payroll lever (policy/params/public_finance.yaml payroll.*), else the params/payroll.yaml value."""
+        try:
+            return world.param(path, tick.label)
+        except Exception:                                    # noqa: BLE001  (no params engine: unit tests)
+            return default
+
     def _drivers(self, world) -> dict:
         out = {}
         try:
             N = np.asarray(world.get("~demography.N", self.key), float)
             lo, hi = self.cfg["school_age"]
             out["population"] = float(N.sum())
-            out["school_age"] = float(N[..., lo:hi + 1].sum())
+            out["school_age"] = float(N[:, :, lo:hi + 1].sum())          # demography.N[place, class, age, sex, community]
         except KeyError:
             pass
         try:
@@ -70,16 +77,28 @@ class Payroll(BaseEngine):
             gb = {}
         if gb.get("label") and gb.get("label") != self.last_budget and gb.get("label") == tick.label:       # the budget month: sanction
             self.last_budget = gb["label"]
+            freeze = bool(int(self._lev(world, tick, "payroll.freeze", 0)))
+            growth = float(self._lev(world, tick, "payroll.max_post_growth", self.cfg["max_post_growth"]))
             for n, c in self.cfg["cadres"].items():
-                tgt = pk.driver_target(c, drv, self.base)
+                tgt = pk.driver_target(c, drv, self.base) * float(self._lev(world, tick, f"payroll.{n}.coverage", 1.0))
                 self.cadres[n]["target"] = tgt
-                self.cadres[n]["posts"] = pk.sanction(self.cadres[n]["posts"], tgt, float(self.cfg["max_post_growth"]))
-        da = float(self.cfg["da"])
+                self.cadres[n]["posts"] = pk.sanction(self.cadres[n]["posts"], tgt, growth, freeze)
+        da_pct = float(self._lev(world, tick, "payroll.da_pct", 0.0))
+        da_rs = float(self._lev(world, tick, "payroll.da_rs_month", 0.0))
+        pay_index = float(self._lev(world, tick, "payroll.pay_index", 1.0))
+        recruit = float(self._lev(world, tick, "payroll.recruit_months", self.cfg["recruit_months"]))
+        frozen = bool(int(self._lev(world, tick, "payroll.freeze", 0)))
+        aided_direct = bool(int(self._lev(world, tick, "payroll.aided.paid_by_state", 0)))
+        grant = float(self._lev(world, tick, "payroll.aided.grant_share", 0.8))
         bill, by_head = {}, {}
         for n, c in self.cfg["cadres"].items():
             cd = self.cadres[n]
-            cd["filled"] = pk.fill_step(cd["filled"], cd["posts"], float(c.get("recruit_months", self.cfg["recruit_months"])))
-            b = pk.wage_bill_lakh(cd["filled"], float(c["basic_rs_month"]), da, float(c.get("allowances", 0.0)))
+            if not frozen:
+                cd["filled"] = pk.fill_step(cd["filled"], cd["posts"], recruit)
+            basic = float(c["basic_rs_month"]) * pay_index * float(self._lev(world, tick, f"payroll.{n}.pay_mult", 1.0))
+            b = pk.wage_bill_lakh(cd["filled"], basic, da_pct, float(c.get("allowances", 0.0)), da_rs)
+            if c.get("aided") and not aided_direct:            # grant-in-aid: the State pays its grant share; the management pays the rest
+                b *= grant
             bill[n] = b
             by_head[c["budget_head"]] = by_head.get(c["budget_head"], 0.0) + b
         try:
@@ -89,7 +108,7 @@ class Payroll(BaseEngine):
         share = {h: round(v / float(heads[h]), 4) for h, v in by_head.items() if float(heads.get(h, 0.0) or 0.0) > 0}
         total = sum(bill.values())
         rev_spend = sum(float(v) for v in heads.values()) if heads else None
-        doc = {"label": tick.label, "da": da, "cadres": {n: {k: round(v, 1) for k, v in cd.items()} for n, cd in self.cadres.items()},
+        doc = {"label": tick.label, "da_pct": da_pct, "da_rs_month": da_rs, "pay_index": pay_index, "aided_paid_by_state": aided_direct, "freeze": frozen, "cadres": {n: {k: round(v, 1) for k, v in cd.items()} for n, cd in self.cadres.items()},
                "wage_bill_lakh": {n: round(v, 2) for n, v in bill.items()}, "by_head_lakh": {h: round(v, 2) for h, v in by_head.items()},
                "share_of_head": share, "total_lakh": round(total, 2), "share_of_heads_total": round(total / rev_spend, 4) if rev_spend else None}
         world.put("payroll.year", doc, self.key)

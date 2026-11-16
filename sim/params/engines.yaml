@@ -21,6 +21,7 @@
 - {key: capacity_state, module: kerala_sim.world.engines.capacity_state, class: CapacityState, enabled: true, phase: public}   # T-0073: native from 1952-01
 - {key: identity, module: kerala_sim.world.engines.identity, class: Identity, enabled: true, phase: opinion}   # T-0074: native from 1952-01
 - {key: capacity, module: kerala_sim.world.engines.capacity, class: Capacity, enabled: true, phase: public}   # T-0058: teachers, beds, dispensaries, roads from ordinary spending
+- {key: payroll, module: kerala_sim.world.engines.payroll, class: Payroll, enabled: true, phase: public}   # D21 F1: the government payroll (shadow: heads keep their totals)
 - {key: transport, module: kerala_sim.world.engines.transport, class: Transport, enabled: true, phase: public}   # T-0061: travel time by mode, price wedges
 - {key: migration, module: kerala_sim.world.engines.migration, class: Migration, enabled: true, phase: physical}   # T-0063: moves between rural, town and city
 - {key: commodities, module: kerala_sim.world.engines.commodities, class: Commodities, enabled: true, phase: market}

@@ -130,3 +130,172 @@ fiscal.schemes.lag_mult:
   by: "claude:D21"
   changes: []
   note: "x every scheme's lag from money to finished unit"
+
+# ---- the payroll (D21 F1, A-PF-1..)
+payroll.pay_index:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x every basic pay: a pay revision or a pay commission award steps it up"
+
+payroll.da_rs_month:
+  unit: Rs a month
+  default: 7.0
+  by: "claude:D21"
+  changes: []
+  note: "flat dearness allowance (real Kerala: special DA Rs 7, Rs 12 from 1 Apr 1958 for basic up to Rs 100, A)"
+
+payroll.da_pct:
+  unit: share of basic
+  default: 0.0
+  by: "claude:D21"
+  changes: []
+  note: "percentage dearness allowance on basic (a CPI-linked or awarded DA)"
+
+payroll.recruit_months:
+  unit: months
+  default: 9
+  by: "claude:D21"
+  changes: []
+  note: "months to fill the vacancies (a ninth a month at 9)"
+
+payroll.max_post_growth:
+  unit: share a year
+  default: 0.08
+  by: "claude:D21"
+  changes: []
+  note: "cap on the July sanction's rise in a cadre's posts"
+
+payroll.freeze:
+  unit: flag
+  default: 0
+  by: "claude:D21"
+  changes: []
+  note: "1 = a recruitment freeze: no new posts sanctioned, vacancies not filled"
+
+payroll.aided.paid_by_state:
+  unit: flag
+  default: 0
+  by: "claude:D21"
+  changes: []
+  note: "1 = the State pays aided-school teachers directly (the Education Act question); 0 = grant-in-aid (canon 1958, decision B (b))"
+
+payroll.aided.grant_share:
+  unit: share of pay
+  default: 0.8
+  by: "claude:D21"
+  changes: []
+  note: "under grant-in-aid, the share of aided teachers' pay the State's grant covers (C)"
+
+payroll.teachers_govt.coverage:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the posts the driver asks for (teachers_govt): a better pupil-teacher ratio, a bigger force, more staff per bed"
+
+payroll.teachers_govt.pay_mult:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the basic pay of teachers_govt (a cadre-only revision)"
+
+payroll.teachers_aided.coverage:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the posts the driver asks for (teachers_aided): a better pupil-teacher ratio, a bigger force, more staff per bed"
+
+payroll.teachers_aided.pay_mult:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the basic pay of teachers_aided (a cadre-only revision)"
+
+payroll.police.coverage:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the posts the driver asks for (police): a better pupil-teacher ratio, a bigger force, more staff per bed"
+
+payroll.police.pay_mult:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the basic pay of police (a cadre-only revision)"
+
+payroll.administration.coverage:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the posts the driver asks for (administration): a better pupil-teacher ratio, a bigger force, more staff per bed"
+
+payroll.administration.pay_mult:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the basic pay of administration (a cadre-only revision)"
+
+payroll.hospital_staff.coverage:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the posts the driver asks for (hospital_staff): a better pupil-teacher ratio, a bigger force, more staff per bed"
+
+payroll.hospital_staff.pay_mult:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the basic pay of hospital_staff (a cadre-only revision)"
+
+payroll.dispensary_staff.coverage:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the posts the driver asks for (dispensary_staff): a better pupil-teacher ratio, a bigger force, more staff per bed"
+
+payroll.dispensary_staff.pay_mult:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the basic pay of dispensary_staff (a cadre-only revision)"
+
+payroll.engineering.coverage:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the posts the driver asks for (engineering): a better pupil-teacher ratio, a bigger force, more staff per bed"
+
+payroll.engineering.pay_mult:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the basic pay of engineering (a cadre-only revision)"
+
+payroll.defence_force.coverage:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the posts the driver asks for (defence_force): a better pupil-teacher ratio, a bigger force, more staff per bed"
+
+payroll.defence_force.pay_mult:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the basic pay of defence_force (a cadre-only revision)"

@@ -83,6 +83,7 @@ fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, d
   labour.offsets: {kind: blob, dims: [], unit: mixed, owner: labour, lag: 0, canon_anchor: false, description: "T-0057: A-CC-labour-<year> militancy offsets and clash records (conditioning, 1949-51)"}
   development.power: {kind: blob, dims: [], unit: MW, owner: development, lag: 0, canon_anchor: false, description: "T-0058 (W02): the share of the base load the supply cannot serve (shortfall), supply and base load in MW, the industry factor"}
   capacity.stocks: {kind: blob, dims: [], unit: mixed, owner: capacity, lag: 0, canon_anchor: false, description: "T-0058 (F01): teachers, beds, dispensaries and road miles built by ordinary spending (A-FC-1)"}
+  payroll.year: {kind: blob, dims: [], unit: mixed, owner: payroll, lag: 0, canon_anchor: false, description: "D21 F1: posts, filled posts and wage bill by cadre and budget head; shadow (the heads keep their totals)"}
   capacity.index: {kind: blob, dims: [], unit: ratio, owner: capacity, lag: 0, canon_anchor: false, description: "T-0058 (F01): each stock over its opening level (health reads beds, T-0061 roads)"}
   government.choices: {kind: blob, dims: [], unit: mixed, owner: government, lag: 0, canon_anchor: false, description: "T-0069: the month's choices (executive, legislative, votes) with probabilities and top-five alternatives"}
   government.budget: {kind: blob, dims: [], unit: Rs lakh, owner: government, lag: 0, canon_anchor: false, description: "T-0069: the July budget document (heads, envelope, deficit)"}

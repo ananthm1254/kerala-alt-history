@@ -1,0 +1,25 @@
+# D21 F1: the government payroll (engine kerala_sim/world/engines/payroll.py, kit kits/payroll.py). Shadow: the budget heads keep their totals.
+# Research: research/real-payroll-1950-1966.md. Grades: A Kerala budget speeches; B secondary; C judgement (the user's creative licence,
+# 2026-11-16). Everything a session may steer is ALSO a dated lever in policy/params/public_finance.yaml (payroll.*), which overrides these.
+from: "1956-01"
+school_age: [5, 14]
+recruit_months: 9                 # A-PF-2 (C): a ninth of the vacancies is filled each month
+max_post_growth: 0.08             # A-PF-2 (C): the July sanction raises a cadre's posts at most 8% a year
+cadres:
+  # Teachers. Real Kerala 1957: more than 65,000 primary teachers (A, 1957-58 speech: "more than 75,000" across the measures); 10,079
+  # schools, 2,120 government and 7,809 aided (B). Total 1956 taken as 72,000 (C), split by the school shares: 21% government, 79% aided.
+  # Pay (A): Rs 40-3-55-4-75-EB-5-120 (school final + training) and Rs 80-165 (B.A., B.T.) from 1957; appointments in 1958-59 were 80% on
+  # the lower scale and 14% on the higher. Average basic Rs 65 (C, a mid-scale mix).
+  teachers_govt:   {posts0: 15100, basic_rs_month: 65, budget_head: "schools and the university", driver: {kind: grow, of: school_age}}
+  teachers_aided:  {posts0: 56900, basic_rs_month: 65, budget_head: "schools and the university", driver: {kind: grow, of: school_age}, aided: true}
+  # Police: constables Rs 40-2-60, head constables Rs 55-3-85 (A, 1962-63 speech). Strength NEEDS-DATA: 18,000 (C), about one per 900 people.
+  police:          {posts0: 18000, basic_rs_month: 52, budget_head: "general administration and police", driver: {kind: grow, of: population}}
+  # General administration, revenue and land, secretariat, courts, clerical and last grade: NEEDS-DATA, 45,000 (C), average basic Rs 55 (C).
+  administration:  {posts0: 45000, basic_rs_month: 55, budget_head: "general administration and police", driver: {kind: grow, of: population}}
+  # Health: staff per bed and per dispensary NEEDS-DATA (C); registered doctors 808 (1958) to 1,451 (1962) (B) bound the doctors among them.
+  hospital_staff:  {posts0: 7000, basic_rs_month: 70, budget_head: "institutions (health, research, KIRI)", driver: {kind: per_unit, of: beds, ratio: 1.0}}
+  dispensary_staff: {posts0: 1920, basic_rs_month: 60, budget_head: "institutions (health, research, KIRI)", driver: {kind: per_unit, of: dispensaries, ratio: 8.0}}
+  # Engineering (PWD, irrigation): NEEDS-DATA, 9,000 (C), grows with the road stock.
+  engineering:     {posts0: 9000, basic_rs_month: 60, budget_head: "public works", driver: {kind: grow, of: roads}}
+  # The Kerala Defence Force: 6,200 regulars (canon, Dec 1949). Pay NEEDS-DATA (C: Rs 50 basic + 60% allowances in kind and field pay).
+  defence_force:   {posts0: 6200, basic_rs_month: 50, allowances: 0.60, budget_head: "the Kerala Defence Force", driver: {kind: fixed}}

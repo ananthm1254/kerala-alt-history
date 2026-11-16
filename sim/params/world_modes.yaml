@@ -33,6 +33,8 @@ rules:
   - {years: "1952-", engines: [identity], mode: native}
   - {years: "1947-1951", engines: [capacity], mode: "off"}   # capacity by head (T-0058): native from 1952-01 (the opening stocks are params/capacity.yaml)
   - {years: "1952-", engines: [capacity], mode: native}
+  - {years: "1947-1955", engines: [payroll], mode: "off"}   # D21 F1: the payroll from 1956-01 (params/payroll.yaml from)
+  - {years: "1956-", engines: [payroll], mode: native}
   - {years: "1947-1951", engines: [transport], mode: "off"}   # travel time and price wedges (T-0061): native from 1952-01
   - {years: "1952-", engines: [transport], mode: native}
   - {years: "1947-1951", engines: [migration], mode: "off"}   # moves between settlement classes (T-0063): native from 1952-01

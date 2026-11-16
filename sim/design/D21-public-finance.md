@@ -1,6 +1,10 @@
 # D21: Public finance — the payroll and the Plan's capital budget
 
 Status: **design, proposed 2026-11-16** (user asked for it after the 1956-66 non-canon review). Nothing here is canon.
+**F1 built (2026-11-16, shadow):** payroll engine (A-PF-1..4, `params/payroll.yaml`, 24 `payroll.*` levers). Non-canon 1956-66 (`nc_pay2`):
+employees 160,000 → 213,000, teachers 72,000 → 98,500 (school-age children), wage bill Rs 10.8 → 14.4 crore. Pay is 59% of the schools head,
+41-42% of health and public works, but only 16% of general administration and police (Rs 5 crore of Rs 31 crore in 1966): that head is far
+larger than its staff explain, to resolve in F4. Engineering staff double with the road stock (the road issue below).
 **F3 built (2026-11-16, first part):** the Annual Plan (A-PF-P1..P4: `government._annual_plan`, ledger kind `set_capital`,
 plan.yaml `annual_plan`, the register's netting). The schemes pool and the split by head of development are built too (A-PF-P7, P8; unit costs C, NEEDS-DATA). F3 is complete.
 Non-canon 1956-66 with schemes (`nc_sch`), built 1960-66: 11,080 classrooms, 3,385 beds (stock 7,157 → 11,065), 212 dispensaries
@@ -169,6 +173,11 @@ never rewritten). Current levers:
 | `fiscal.plan.tilt.<head>` | 1.0 | weight of education, health, housing_other, industry, agriculture, irrigation, power, transport |
 | `fiscal.schemes.cost_mult` | 1.0 | every scheme's unit cost (waste, leakage, cheaper designs) |
 | `fiscal.schemes.lag_mult` | 1.0 | every scheme's building time |
-| `payroll.*` | F1 | posts ratios, recruitment, freeze, DA, pay index, aided-teacher direct payment (added with F1) |
+| `payroll.pay_index` | 1.0 | every basic pay (a pay revision or commission award) |
+| `payroll.da_rs_month`, `payroll.da_pct` | 7, 0 | flat and percentage dearness allowance |
+| `payroll.recruit_months`, `payroll.max_post_growth` | 9, 0.08 | how fast vacancies fill and posts may grow |
+| `payroll.freeze` | 0 | a recruitment freeze |
+| `payroll.aided.paid_by_state`, `payroll.aided.grant_share` | 0, 0.80 | direct payment of aided-school teachers; the grant's share of their pay |
+| `payroll.<cadre>.coverage`, `payroll.<cadre>.pay_mult` | 1.0 | per cadre (teachers_govt, teachers_aided, police, administration, hospital_staff, dispensary_staff, engineering, defence_force): posts against the driver, and a cadre-only pay change |
 
 The Plan itself (size, shares, period) stays the user's through the steering file's `plans` list (A-J3j).
