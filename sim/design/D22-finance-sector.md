@@ -1,6 +1,6 @@
 # D22: Banking and finance — accounts, the Reserve Bank, controls, penetration, owners, markets
 
-Status: **design, proposed 2026-11-16** (written in its own session as the brief below asked). Nothing here is canon and nothing is built.
+Status: **design approved 2026-11-16** (user: "Accept": F-U1 to F-U14 as recommended; `state/decisions.md`). Nothing built yet. Nothing here is canon and nothing is built.
 Section 0 is the user's brief, kept as written. Sections 1-21 are the design. Section 20 holds the decisions for the user (F-U1 to F-U14),
 the keep, recast or replace list among them. Build nothing until they are answered.
 
@@ -954,6 +954,8 @@ Order: G0 → G1 → G2 → G3 → G5 → G4 → G6 → G7 → G8 → G9. G3 and
 households face. G4 can run beside G6 and G7. Suggested first live date: 1960-01 for G0-G3 (shadow in 1959), later phases as built.
 
 ## 20. Decisions for the user
+
+**Decided 2026-11-16 (user: "Accept"): every row as recommended.**
 
 | # | question | options | recommendation |
 |---|---|---|---|
