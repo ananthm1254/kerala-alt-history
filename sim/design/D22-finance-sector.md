@@ -914,7 +914,7 @@ figure is found the parameter starts as a weak assumption with a wide band.
    explained by a named channel.
 4. **Stress tests** (the RAMSI idea): a group failure, a share crash, a rubber price collapse, a devaluation and a run, one at a time and together;
    the losses and who bears them are reported, and the RBK's response is checked against its rule.
-5. **Independent review**: `sim-validator` after G3 and after G5.
+5. **Independent review**: `sim-validator` after G3 and after G5. *(User, 2026-11-16: no independent review for this build; skipped.)*
 
 ## 18. Outputs: what the encyclopaedia gets
 
