@@ -42,7 +42,7 @@ class Finance(BaseEngine):
     phase = "close"
     after = ("ledger", "accounts")
     reads = ("ledger.balances", "~money.credit")
-    writes = ("finance.month", "finance.year", "finance.register", "finance.companies", "finance.banks")
+    writes = ("finance.month", "finance.year", "finance.register", "finance.companies", "finance.banks", "finance.rbk")
     posts = ()
 
     def __init__(self) -> None:
@@ -56,6 +56,7 @@ class Finance(BaseEngine):
         self.groups: dict = {}                 # G2: last December's group accounts (G3 reads the groups' distress)
         self.bank_book: dict | None = None     # G3: world/banks.py book, opened at the first native month
         self.cdfi: dict = {}                   # G3: co-operative aggregate and DFI books
+        self.rbk: dict = {}                    # G5: the domestic block's instruments, history, tranches and year-ago figures
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         """An import year: nothing is published; the engine is off before 1959 (params/world_modes.yaml)."""
@@ -179,7 +180,114 @@ class Finance(BaseEngine):
         if tick.month == 12:
             self.step_companies(world, tick)
         self.step_banks(world, tick)
+        self.step_rbk(world, tick)
         return Result()
+
+    # ---------------------------------------------------------------------------------------------------- G5: the RBK and the state's paper
+    def rbk_levers(self, world, label: str) -> dict:
+        L = lambda p: float(lever(world, p, label))       # noqa: E731
+        return {"rule": L("finance.rbk.rule"), "target": L("finance.rbk.inflation_target"), "cover_target": L("finance.rbk.cover_target"),
+                "stance": L("finance.rbk.stance"), "inspect_years": L("finance.rbk.inspect_years"), "detect_p": L("finance.rbk.detect_p"),
+                "conn_line": L("finance.rbk.conn_line"), "min_capital": L("finance.rbk.min_capital"),
+                "foreign_yield": L("finance.rbk.foreign_yield"), "cost_share": L("finance.rbk.cost_share"),
+                "lolr_penalty": L("finance.rbk.lolr_penalty"), "coop_stat": L("finance.paper.coop_stat"),
+                "ins_pf_flow": L("finance.paper.ins_pf_flow"), "small_savings": L("finance.paper.small_savings"),
+                "v_bank": L("finance.paper.v_bank"), "v_hh": L("finance.paper.v_hh"),
+                "yield_elasticity": L("finance.paper.yield_elasticity"), "omo": L("finance.paper.omo")}
+
+    def step_rbk(self, world, tick: Tick) -> None:
+        """D22 G5. Monthly: keep the year-ago figures. Quarterly: the domestic block's move. December: supervision, the paper market,
+        repression revenue, the RBK's income statement and the external lenders. Shadow: publishes `finance.rbk` each quarter."""
+        import numpy as np
+        from .. import rbk_block as rb
+        led = getattr(getattr(world, "by_key", {}).get("ledger"), "ledger", None)
+        mm = (world.state.get("money", {}) or {}).get("month")
+        sheet = (world.state.get("rbk", {}) or {}).get("sheet")
+        if led is None or not mm or not sheet:
+            return
+        label, par, lev = tick.label, rb.load_params(), self.rbk_levers(world, tick.label)
+        st = self.rbk
+        if not st:
+            ext0 = led.balance("gov", "gov_debt_ext")
+            st.update({"inst": dict(par["opening"]), "hist": [], "moves": [], "last_paper": None,
+                       "tranches": [{"lender": "row:legacy", "year": tick.year - 1, "amount": ext0, "outstanding": ext0, "rate": 0.045,
+                                     "years": 25, "grace": 0, "grant": False}] if ext0 > 0 else []})
+        # shadow: each quarter's move is a recommendation against the live settings (the RBK engine's bank rate); nothing accumulates,
+        # because the World does not answer a shadow move (A-FS-R3)
+        st["inst"]["bank_rate"] = float(mm.get("bank_rate", st["inst"]["bank_rate"]))
+        out_now = (world.state.get("accounts", {}).get("year") or {}).get("output", {}).get("by_sector", {})
+        snap = {"label": label, "cpi": float(mm["cpi_kerala"]), "loans": led.balance("bank", "loans"),
+                "deposits": led.balance("bank", "deposits"), "coop_deposits": led.balance("coop", "deposits"),
+                "output": float(sum(out_now.values())) if out_now else None}
+        st["hist"] = (st["hist"] + [snap])[-13:]
+        if tick.month % 3:
+            return
+        ago = st["hist"][0] if len(st["hist"]) == 13 else None
+        infl = (snap["cpi"] / ago["cpi"] - 1.0) if ago else 0.0
+        outs = [h["output"] for h in st["hist"] if h["output"]]
+        out_g = (outs[-1] / outs[0] - 1.0) if len(outs) >= 2 and outs[0] and outs[-1] != outs[0] else st.get("out_g", 0.0)
+        st["out_g"] = out_g
+        credit_g = (snap["loans"] / ago["loans"] - 1.0) if ago and ago["loans"] else 0.0
+        bb = self.bank_book or {"banks": {}}
+        dep = sum(x["deposits"] for x in bb["banks"].values() if x.get("alive")) or 1.0
+        hz = sum(x.get("hazard", 0.0) * 12 * x["deposits"] for x in bb["banks"].values() if x.get("alive")) / dep
+        gb = (world.state.get("government", {}) or {}).get("budget") or {}
+        mix = (gb.get("financing") or {}).get("mix") or {}
+        monetised = float(mix.get("monetised", 0.0)) + float(mix.get("ways_and_means", 0.0))
+        x = {"inflation": infl, "cover": float(sheet.get("cover_months", 0.0)), "credit_gap": credit_g - out_g,
+             "stress": min(1.0, hz / 0.05), "financing": (st["last_paper"] or {}).get("shortfall_share", 0.0), "speculation": 0.0}
+        gaps = rb.gaps_from(x, lev["target"], lev["cover_target"])
+        options = rb.menu(par, st["inst"], label)
+        w = rb.weights(par, monetised, lev["stance"])
+        if lev["rule"] >= 0.5:
+            move, scored = rb.choose_loss(gaps, options, par, w)
+        else:
+            move, scored = rb.choose_ladder(x, gaps, options, par), []
+        year_moves = [m for m in st["moves"] if m["label"][:4] == label[:4]]
+        fork = rb.is_fork(move, [m["move"] for m in year_moves])
+        recommended = rb.apply(st["inst"], move)
+        st["moves"] = (st["moves"] + [{"label": label, "move": move, "fork": fork}])[-40:]
+        pub = {"label": label, "rule": "loss" if lev["rule"] >= 0.5 else "ladder", "inputs": x, "gaps": gaps, "weights": w,
+               "menu": [m["id"] for m in options], "scored": scored, "move": move["id"], "fork": fork, "instruments": st["inst"],
+               "recommended": recommended}
+        if tick.month == 12:
+            pub.update(self.rbk_december(world, tick, led, sheet, gb, mix, x, lev, par, st, ago))
+        st["last_pub"] = pub
+        world.put("finance.rbk", pub, self.key)
+
+    def rbk_december(self, world, tick, led, sheet, gb, mix, x, lev, par, st, ago) -> dict:
+        import numpy as np
+        from .. import rbk_block as rb
+        label = tick.label
+        rng = np.random.default_rng([int(getattr(world, "seed", 0) or 0), tick.year, 225])     # private stream
+        sup = rb.supervise(self.bank_book, lev, rng, tick.year) if self.bank_book else []
+        output = float(sum(((world.state.get("accounts", {}).get("year") or {}).get("output", {}).get("by_sector", {})).values()) or 0.0)
+        lend = float(((world.state.get("money", {}) or {}).get("credit") or {}).get("lending_rate", 0.06))
+        coupon = float((gb.get("financing") or {}).get("rate", 0.04))
+        hist0 = ago or st["hist"][0]
+        f = {"ask": float(mix.get("market", 0.0)), "coupon": coupon, "yield": lend, "bank_deposits": led.balance("bank", "deposits"),
+             "d_bank_deposits": led.balance("bank", "deposits") - hist0["deposits"], "bank_paper": led.balance("bank", "gov_debt_dom"),
+             "d_coop_deposits": led.balance("coop", "deposits") - hist0["coop_deposits"], "output": output,
+             "deficit": float(gb.get("deficit_lakh", 0.0) or 0.0)}
+        paper = rb.paper_market(f, lev, st["inst"], label)
+        gov = (world.state.get("accounts", {}).get("year") or {}).get("government", {})
+        paper["actual"] = {"borrowing": gov.get("borrowing"), "monetised_in_budget": float(mix.get("monetised", 0.0))}
+        st["last_paper"] = paper
+        revenue = float(sum(v for v in (gov.get("revenue") or {}).values() if isinstance(v, (int, float))))
+        rep = rb.repression({"yield": lend, "coupon": coupon, "paper_outside_rbk": led.balance("bank", "gov_debt_dom"),
+                             "bank_reserves": led.balance("bank", "reserves"), "inflation": x["inflation"],
+                             "currency": led.balance("rbk", "currency"), "revenue": revenue, "output": output})
+        lolr = sum(b.get("lolr", 0.0) for b in (self.bank_book or {"banks": {}})["banks"].values())
+        inc = rb.rbk_income({"coupon": coupon, "rbk_paper": led.balance("rbk", "gov_debt_dom"), "rbk_reserves": led.balance("rbk", "reserves"),
+                             "lolr": lolr}, lev)
+        rel = (world.state.get("foreign", {}) or {}).get("relations") or {}
+        draw = float((gov.get("borrowing") or {}).get("row", 0.0) or 0.0)       # the year's realised foreign borrowing (accounts)
+        ext = rb.external_year(st["tranches"], par, draw, rel, tick.year)
+        ext["budget_external"] = float(mix.get("external", 0.0))
+        ext["ledger_gap"] = led.balance("gov", "gov_debt_ext") - ext["outstanding"]
+        plan = (gb.get("annual_plan") or {}).get("T")
+        ext["plan_share_abroad"] = (ext["draw"] / float(plan)) if plan else None
+        return {"supervision": sup, "paper_market": paper, "repression": rep, "rbk_income": inc, "external": ext}
 
     # ---------------------------------------------------------------------------------------------------- G3: banks
     def bank_levers(self, world, label: str) -> dict:
@@ -315,7 +423,8 @@ class Finance(BaseEngine):
             (folder / "register.json").write_text(json.dumps({"register": self.register.to_plain(), "bins": self.bins,
                                                               "offsets": self.offsets, "accounts": self.accounts,
                                                               "prev_output": self.prev_output, "floor": self.floor,
-                                                              "groups": self.groups, "bank_book": self.bank_book, "cdfi": self.cdfi}),
+                                                              "groups": self.groups, "bank_book": self.bank_book, "cdfi": self.cdfi,
+                                                              "rbk": self.rbk}),
                                                   encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -330,3 +439,4 @@ class Finance(BaseEngine):
             self.bins, self.offsets = d.get("bins", {}), d.get("offsets", {})
             self.accounts, self.prev_output, self.floor = d.get("accounts", {}), d.get("prev_output", {}), d.get("floor")
             self.groups, self.bank_book, self.cdfi = d.get("groups", {}), d.get("bank_book"), d.get("cdfi", {})
+            self.rbk = d.get("rbk", {})

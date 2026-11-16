@@ -76,3 +76,30 @@ finance.coop.deposit_ratio: {unit: share of bank deposits, default: 0.10, by: "c
 finance.coop.overdue: {unit: share of loans, default: 0.25, by: "claude:D22", changes: [], note: "A-FS-B6: target overdue ratio of co-operative loans"}
 finance.dfi.repay: {unit: per year, default: 0.08, by: "claude:D22", changes: [], note: "A-FS-B7: repayment rate of the DFIs' loan books"}
 finance.bank.distress_r_ref: {unit: per year, default: 0.08, by: "claude:D22", changes: [], note: "A-FS-B8: a group whose return on net assets is at or above this is not in distress; zero return is full distress"}
+
+# ---- G5 (D22 10, 11): the RBK's domestic block, supervision, the paper market, repression revenue, external lenders
+finance.rbk.rule: {unit: switch, default: 1, by: "claude:D22", changes: [], note: "A-FS-R3: 0 = the fixed priority ladder (step 1 of D22 10.3), 1 = the loss rule with the staff model (step 2)"}
+finance.rbk.inflation_target: {unit: per year, default: 0.03, by: "claude:D22", changes: [], note: "A-FS-R2: the inflation the mandate aims at (a pegged economy: India's trend of the 1950s, 2-4%)"}
+finance.rbk.cover_target:
+  unit: months of imports
+  default: 9
+  by: "canon:reserve-rule-2026-11-11"
+  changes:
+    - from: "1961-01"
+      value: 12
+      by: "canon:reserve-rule-2026-11-11"
+  note: "D22 10.1: the approved reserve rule's target, 9 months, 12 from 1961"
+finance.rbk.stance: {unit: multiplier, default: 1.0, by: "claude:D22", changes: [], note: "A-FS-R2: the Governor's weight on inflation (D14's A-NE5 hook moves it; 1 = the Act's mandate)"}
+finance.rbk.inspect_years: {unit: years, default: 4, by: "claude:D22", changes: [], note: "A-FS-R4: each bank inspected once in this many years on average (no banking companies act yet; India's RBI inspected about every 2-3 years after 1949); band 2-6"}
+finance.rbk.detect_p: {unit: probability, default: 0.5, by: "claude:D22", changes: [], note: "A-FS-R4: an inspection finds connected lending above the line (the quality of supervision); band 0.3-0.8"}
+finance.rbk.conn_line: {unit: share of loans, default: 0.15, by: "claude:D22", changes: [], note: "A-FS-R4: the connected-lending line an order enforces"}
+finance.rbk.min_capital: {unit: capital / loans, default: 0.06, by: "claude:D22", changes: [], note: "A-FS-R4: below this the RBK takes prompt action (dividend ban, growth cap)"}
+finance.rbk.foreign_yield: {unit: per year, default: 0.03, by: "claude:D22", changes: [], note: "A-FS-R5: yield on the RBK's sterling and dollar reserves (UK Treasury bills about 3-4.5% in 1958-60); band 0.02-0.045"}
+finance.rbk.cost_share: {unit: share of assets a year, default: 0.002, by: "claude:D22", changes: [], note: "A-FS-R5: the RBK's operating cost (note printing, staff)"}
+finance.paper.coop_stat: {unit: share, default: 0.25, by: "claude:D22", changes: [], note: "A-FS-R7: the share of new co-operative deposits that must go into government paper"}
+finance.paper.ins_pf_flow: {unit: Rs lakh a year, default: 100, by: "claude:D22", changes: [], note: "A-FS-R7: the insurers' and provident fund's mandated purchases (NOT FOUND for the kingdom; band 50-250)"}
+finance.paper.small_savings: {unit: share of output, default: 0.006, by: "claude:D22", changes: [], note: "A-FS-R7: small savings collections (India's Second Plan aimed at about Rs 100 crore a year, roughly 0.7% of national income); band 0.003-0.01"}
+finance.paper.v_bank: {unit: share of new deposits, default: 0.30, by: "claude:D22", changes: [], note: "A-FS-R7: banks' voluntary purchases of paper out of new deposits at a coupon equal to the market yield"}
+finance.paper.v_hh: {unit: share of output, default: 0.001, by: "claude:D22", changes: [], note: "A-FS-R7: households' and firms' voluntary purchases at a coupon equal to the market yield"}
+finance.paper.yield_elasticity: {unit: per point, default: 0.25, by: "claude:D22", changes: [], note: "A-FS-R7: voluntary demand rises 25% for each point the coupon exceeds the market yield (falls as it is below)"}
+finance.paper.omo: {unit: Rs lakh a year, default: 0, by: "claude:D22", changes: [], note: "A-FS-R7: the RBK's open-market purchases (a lever)"}

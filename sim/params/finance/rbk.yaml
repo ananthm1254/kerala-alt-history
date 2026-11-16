@@ -1,0 +1,73 @@
+# D22 G5 (T-0137): the Reserve Bank of Kerala's domestic block (10.3), supervision (10.4), its accounts (10.5), the government paper
+# market (11.2), repression revenue (11.3) and named external lenders (11.4). Structure and calibration here; the numbers a proposal moves
+# are levers in policy/params/finance.yaml (finance.rbk.*, finance.paper.*). Every figure has an A-FS-R* id (sim/ENGINES.md).
+version: 1
+
+# The menu (10.3), in tie-break order (hold first). Each move: instrument, step, the era gate that must be open (finance_era.yaml) and the
+# legal range. A move whose gate is shut or that leaves the range is not on the menu that quarter.
+menu:
+  - {id: hold, instrument: none, step: 0}
+  - {id: suasion, instrument: suasion, step: 1, note: "a letter to the banks: weak effect, no cost"}
+  - {id: rate_up_half, instrument: bank_rate, step: 0.005, gate: rbk, range: [0.02, 0.12]}
+  - {id: rate_down_half, instrument: bank_rate, step: -0.005, gate: rbk, range: [0.02, 0.12]}
+  - {id: rate_up_one, instrument: bank_rate, step: 0.01, gate: rbk, range: [0.02, 0.12]}
+  - {id: rate_down_one, instrument: bank_rate, step: -0.01, gate: rbk, range: [0.02, 0.12]}
+  - {id: crr_up_one, instrument: reserve_ratio, step: 0.01, gate: rule_variable_reserve_requirement, range: [0.03, 0.15]}
+  - {id: crr_down_one, instrument: reserve_ratio, step: -0.01, gate: rule_variable_reserve_requirement, range: [0.03, 0.15]}
+  - {id: crr_up_two, instrument: reserve_ratio, step: 0.02, gate: rule_variable_reserve_requirement, range: [0.03, 0.15]}
+  - {id: slr_up_two, instrument: liquidity_ratio, step: 0.02, gate: rule_banking_companies_act, range: [0.20, 0.40]}
+  - {id: slr_down_two, instrument: liquidity_ratio, step: -0.02, gate: rule_banking_companies_act, range: [0.20, 0.40]}
+  - {id: selective_tighten, instrument: selective, step: 1, gate: rule_selective_credit_controls, range: [0, 3]}
+  - {id: selective_ease, instrument: selective, step: -1, gate: rule_selective_credit_controls, range: [0, 3]}
+  - {id: ceiling_tighten, instrument: ceiling, step: 1, gate: rule_credit_authorisation, range: [0, 3]}
+  - {id: refinance_ease, instrument: refinance, step: 1, gate: refinance, range: [0, 3]}
+
+# Opening instrument settings (1959-01). Bank rate 3% since 1948 (canon CS; D22 10.1). Reserve ratio: the RBK Act's statutory floor on
+# the Indian 1935 model, about 3.5% of all deposits (5% demand, 2% time, with 45% demand; R-CB A2 [S]). No liquidity ratio until a
+# banking companies act (era gate rule_banking_companies_act; India's 20% from 1949 is the band).
+opening: {bank_rate: 0.03, reserve_ratio: 0.035, liquidity_ratio: 0.0, selective: 0, ceiling: 0, refinance: 0}
+
+# A-FS-R1: the staff model E, one-year response of each target (rows) to one step of each instrument (columns). Until the RBK's moves
+# are live (D22 17), the World cannot answer an impulse, so E is the literature's: a 1-point bank-rate rise cuts inflation 0.3-0.6
+# points and credit growth 2-4 points within a year in 1950s-60s India (RBI credit-planning era, qualitative, R-CB D); a pegged
+# small economy gains reserves through the trade channel. `rbk_block.fit_staff` refits it from impulse runs once the block is live.
+# Units: inflation, credit_gap, financing as points (0.01 = 1 point); cover in months; stress index (0-1).
+staff:
+  bank_rate:       {inflation: -0.45, cover: 2.0, credit_gap: -3.0, stress: 0.6, financing: 1.0, speculation: -2.0}   # per 1 point (0.01)
+  reserve_ratio:   {inflation: -0.20, cover: 0.8, credit_gap: -1.5, stress: 0.3, financing: 0.0, speculation: -1.0}   # per 1 point
+  liquidity_ratio: {inflation: -0.05, cover: 0.2, credit_gap: -1.0, stress: 0.1, financing: -6.0, speculation: 0.0}   # per 1 point
+  selective:       {inflation: -0.10, cover: 0.0, credit_gap: -0.3, stress: 0.0, financing: 0.0, speculation: -15.0}  # per step
+  ceiling:         {inflation: -0.30, cover: 0.5, credit_gap: -4.0, stress: 0.1, financing: 0.0, speculation: -5.0}   # per step
+  refinance:       {inflation: 0.05, cover: -0.1, credit_gap: 1.0, stress: -5.0, financing: 0.0, speculation: 0.0}    # per step
+  suasion:         {inflation: -0.02, cover: 0.0, credit_gap: -0.5, stress: 0.0, financing: 0.0, speculation: -2.0}   # per letter
+
+# A-FS-R2: the mandate (the RBK Act; D22 10.3). Each target's gap is divided by its scale (a 3-point inflation miss, a 3-month cover
+# shortfall, a 10-point credit gap, a stress index of 0.5, a financing shortfall of 20% of the deficit, a speculation index of 1 each count
+# 1) and squared, times its weight; `move` prices the size of a move in instrument points (lambda).
+weights: {inflation: 1.0, cover: 1.0, credit_gap: 1.0, stress: 1.0, financing: 1.0, speculation: 1.0, move: 0.05}
+scales: {inflation: 0.03, cover: 3.0, credit_gap: 0.10, stress: 0.5, financing: 0.20, speculation: 1.0}
+fiscal_dominance: {deficit_cap_lakh: 500, w_f_mult: 3.0, note: "w_f x 3 when the money financing exceeds the canon cap of Rs 500 lakh a year (canon 1958)"}
+
+# A-FS-R3: the ladder (step 1 of 10.3), tried in order; the first rule whose condition holds names the move.
+ladder:                     # each rule: every condition must hold; a move off the menu (gate shut, out of range) passes to the next rule
+  - {when: [[cover, "<", 4]], move: rate_up_one}
+  - {when: [[inflation_gap, ">", 0.03]], move: rate_up_half}
+  - {when: [[stress, ">", 0.5]], move: refinance_ease}
+  - {when: [[credit_gap, ">", 0.08]], move: suasion}
+  - {when: [[inflation_gap, "<", -0.02], [cover, ">", 9]], move: rate_down_half}
+
+# A-FS-R6: named external lenders (11.4). Terms from R-CB E/C and R-XF: IBRD 5-6% 15-20 yr; IDA about 0.75% 50 yr from its founding
+# (24 Sept 1960); US 2.5-3.5% 33-40 yr with 7-10 years' grace (Development Loan Fund / PL 480 type); UK, Germany, Japan, Canada:
+# exporters' credits 5-6.5% 15-25 yr (assumed, NOT FOUND per lender); USSR 2.5% 12 yr (Bhilai credit 1955). Base shares are India's
+# Third-Plan pledges 1961-66 (R-CB C [S]: US 45%, IBRD+IDA 23%, Germany 13%, UK 10%, Japan 6%, Canada 3%), adjusted by the kingdom's
+# relations (foreign.relations): share proportional to base x max(0, 0.5 + relation). The Colombo Plan grants are Canada's and Britain's.
+lenders:
+  - {id: "row:ibrd", name: "World Bank (IBRD)", country: null, base: 0.13, rate: 0.0575, years: 20, grace: 4, from: "1948-01", source: "R-CB C, R-XF 1"}
+  - {id: "row:ida", name: "International Development Association", country: null, base: 0.10, rate: 0.0075, years: 50, grace: 10, from: "1960-09", source: "R-CB E (IDA about 0% over 50 yr); founded 24 Sept 1960"}
+  - {id: "row:usa", name: "United States (DLF, PL 480)", country: usa, base: 0.45, rate: 0.03, years: 35, grace: 8, from: "1951-01", source: "R-CB E (US 2.5%, 33 yr, 7-8 yr grace)"}
+  - {id: "row:britain", name: "United Kingdom (Commonwealth credits, Colombo Plan)", country: britain, base: 0.10, rate: 0.06, years: 25, grace: 3, from: "1950-07", source: "R-CB C (pledge share); terms assumed"}
+  - {id: "row:germany", name: "West Germany", country: null, base: 0.13, rate: 0.0575, years: 20, grace: 3, from: "1958-01", source: "R-CB C (pledge share); terms assumed"}
+  - {id: "row:japan", name: "Japan", country: japan, base: 0.06, rate: 0.0575, years: 15, grace: 3, from: "1958-01", source: "R-CB C (pledge share); terms assumed"}
+  - {id: "row:canada", name: "Canada (Colombo Plan)", country: null, base: 0.03, rate: 0.0, years: 0, grace: 0, grant: true, from: "1951-01", source: "canon: Canada's Sengulam grant; Colombo Plan grants"}
+  - {id: "row:ussr", name: "Soviet Union (rupee-trade credit)", country: ussr, base: 0.05, rate: 0.025, years: 12, grace: 1, from: "1955-01", source: "R-XF (Bhilai credit 1955: 2.5%, 12 yr)"}
+  - {id: "row:cdfc", name: "Commonwealth Development Finance Company", country: britain, base: 0.02, rate: 0.065, years: 15, grace: 2, from: "1954-01", source: "canon (1954)"}

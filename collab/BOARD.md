@@ -4,6 +4,7 @@ Protocol: `collab/PROTOCOL.md`. Claude keeps this table current.
 
 | Task | Title | Runner | Status | Branch | Notes |
 |---|---|---|---|---|---|
+| T-0137 | D22 G5: the RBK's domestic block, supervision, paper market, repression revenue, external lenders (shadow) | inline (lead session) | built | ccr-4c5180d7-0ahos7 | 11 tests; 1959-60 pair unchanged; report `collab/reports/T-0137.md` |
 | T-0136 | D22 G3: banks, runs and resolution, branches, co-operatives, DFIs (shadow) | inline (lead session) | built | ccr-4c5180d7-0ahos7 | 7 tests; 1959-60 pair unchanged; report `collab/reports/T-0136.md` |
 | T-0135 | D22 G2: company accounts, dividends, finance of investment, consolidation, promotion and naming (shadow) | inline (lead session) | built | ccr-4c5180d7-0ahos7 | 6 tests; 1959-60 pair unchanged; report `collab/reports/T-0135.md` |
 | T-0134 | D22 G1: the owner and entity register opened at 1 January 1959 (shadow) | inline (lead session, no advisor: user 2026-11-16) | built | ccr-4c5180d7-0ahos7 | 12 tests; canon shares reproduced; 1959-60 pair unchanged; report `collab/reports/T-0134.md` |

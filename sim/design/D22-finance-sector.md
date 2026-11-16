@@ -992,6 +992,13 @@ small-bank bin (sums exact, A-FS-B1); trust-weighted deposit shares, bank P&L, a
 runs with community contagion, last-resort lending for solvent banks, merger or liquidation (A-FS-B2..B9), branches, the co-operative
 aggregate and the three DFIs' books. Failures here move deposits inside the fixed total and change nothing else. Report `collab/reports/T-0136.md`.
 
+### G5 as built (T-0137, 2026-11-16)
+
+Shadow: `finance.rbk` each quarter from 1959. `world/rbk_block.py`: the era-gated menu, the ladder and the loss rule with a staff model
+from the literature (A-FS-R1..R3), supervision (R4), the RBK's income (R5), named external lenders on realised borrowing (R6), the paper
+market with devolvement (R7) and repression revenue (R8). In shadow the RBK's move is a recommendation against the live settings; nothing
+accumulates until the live switch, when `fit_staff` refits E from impulse runs. Report `collab/reports/T-0137.md`.
+
 Order: G0 → G1 → G2 → G3 → G5 → G4 → G6 → G7 → G8 → G9. G3 and G5 come before households because the banks and the RBK fix the rates the
 households face. G4 can run beside G6 and G7. Suggested first live date: 1960-01 for G0-G3 (shadow in 1959), later phases as built.
 
