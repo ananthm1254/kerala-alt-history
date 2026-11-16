@@ -86,6 +86,13 @@ Real mode backtest: Kerala 1957-66 budgets (totals, the capital share, the wage 
 
 ## 7. Decisions for the user (canon)
 
+**User, 2026-11-16: "We can take some creative liberties from the real scenarios."** The real Travancore-Cochin, Kerala and
+Ceylon records set the plausible ranges (bands, orders of magnitude, the kind of events). The kingdom's own choices need not
+copy them. Working choices adopted on that basis (provisional; the user can overrule): 1 yes, 2 discretionary with pay
+commissions, 4 later. Item 3 stays a decision point for a year proposal. Item 5 is decided with the D20 live switch.
+Calibration bars in section 6 are therefore bands, not point targets.
+
+
 1. **Does the Second Plan's Rs 19,200 lakh become real spending**, phased and cut to resources from the July 1959 budget?
    Recommended: yes. Canon has adopted it, and the engine spending only its shares is a method gap, not a choice.
 2. **Government employees' DA**: indexed (like plantation DA since 1956) or discretionary, with pay commissions every 5-7 years?
