@@ -103,3 +103,29 @@ def test_with_no_steered_successor_the_board_drafts_the_next_plan_at_a_share_of_
     # GDP fallback 700 / 0.07 = 10000 lakh; outlay 0.05 x 10000 x 5 = 2500; 1958-08..1963-07
     assert g.plan["start"] == "1958-08" and g.plan["end"] == "1963-07" and g.plan["outlay_lakh"] == 2500.0
     assert g.plan["title"] == "Second Five-Year Plan" and rec is not None and "A-PF-P5" in res.assumptions
+
+
+def test_the_capital_line_is_split_by_head_of_development_and_sums_to_it():
+    g = _gov()
+    rec = g._annual_plan(W({"~development.month": {"spent_lakh": {}}}), T("1959-07"), 2000.0, _doc(), [])
+    assert abs(sum(rec["by_head"].values()) - rec["cap"]) < 0.05
+    assert rec["by_head"]["transport"] > 0 and rec["by_head"]["education"] > rec["by_head"]["housing_other"]
+
+
+def test_schemes_buy_units_at_unit_cost_and_add_them_after_the_lag():
+    from kerala_sim.world.engines.capacity import Capacity
+    c = Capacity()
+    beds0 = c.heads["beds"]["stock"]
+    bud = {"label": "1959-07", "annual_plan": {"year": 1960, "by_head": {"health": 120.0, "transport": 12.0, "education": 0.0}}}
+    w = W({"government.budget": bud})
+    for mth in range(1, 13):
+        c._schemes(w, T(f"1960-{mth:02d}"), 430.0)
+    # roads: 12 / 12 per month x 1.0 / 1.0 = 1 mile a month, 18-month lag: none yet; beds: 120/12 x 0.6 / 0.08 = 75 a month, 24-month lag
+    assert c.schemes["built"] == {} and abs(c.schemes["queue"][0]["units"] - 75.0) < 1e-9
+    for mth in range(1, 13):
+        c._schemes(w, T(f"1961-{mth:02d}"), 430.0)
+    for mth in range(1, 13):
+        c._schemes(w, T(f"1962-{mth:02d}"), 430.0)
+    assert abs(c.schemes["built"]["road_miles"] - 12.0) < 1e-6 and abs(c.schemes["built"]["beds"] - 900.0) < 1e-6
+    assert abs(c.heads["beds"]["stock"] - beds0 - 900.0) < 1e-6
+    assert abs(c.schemes["built"]["dispensaries"] - 120 * 0.4 / 1.0) < 1e-6

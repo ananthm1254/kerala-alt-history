@@ -2,7 +2,10 @@
 
 Status: **design, proposed 2026-11-16** (user asked for it after the 1956-66 non-canon review). Nothing here is canon.
 **F3 built (2026-11-16, first part):** the Annual Plan (A-PF-P1..P4: `government._annual_plan`, ledger kind `set_capital`,
-plan.yaml `annual_plan`, the register's netting). Not yet built in F3: the schemes pool with unit costs, and the Plan's split by head of development.
+plan.yaml `annual_plan`, the register's netting). The schemes pool and the split by head of development are built too (A-PF-P7, P8; unit costs C, NEEDS-DATA). F3 is complete.
+Non-canon 1956-66 with schemes (`nc_sch`), built 1960-66: 11,080 classrooms, 3,385 beds (stock 7,157 → 11,065), 212 dispensaries
+(246 → 463), 84,000 irrigated acres, 153 road miles. Found on the way: the road stock doubles 1959-66 (9,659 → 19,721) without the
+Plan, from the public works head (A-FC-*, pre-existing): to review in F4.
 Non-canon 1956-66 (`nc_plan5` against `nc_lp`): the Board drafts a Second Plan of Rs 15,726 lakh (canon core: 15,700) and a Third of
 Rs 18,873 lakh. Public investment rises from Rs 2-3 crore to Rs 9-11 crore a year (about 1.2% of GDP). Resources bind every year:
 the Second Plan is 61% fulfilled (real Kerala 92%) and Plan spending is about 2% of GDP (real band 4-8%). Construction is unchanged

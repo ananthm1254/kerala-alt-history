@@ -40,3 +40,22 @@ values:
                                                         # concessional rate, repaid straight-line; they also release the Plan's reserve. India's external assistance
                                                         # financed roughly a quarter of its Second and Third Plans (to be sourced in the D22 finance research pass)
     successor: {share_of_gdp: 0.05, years: 5}     # A-PF-P5 (C): with no steered Plan, the Board drafts the next one at 5% of GDP a year (real Kerala 1960-65: 5-7%)
+    # A-PF-P7 (C): the Annual Plan's capital outside the named projects (the `cap` line) is split by the Plan's sector shares and then by head of
+    # development. The works split follows real Kerala's Third Plan (agriculture 43.0, irrigation and power 59.2 split half and half, transport 10.9,
+    # Rs crore; D21 section 6); the social split is judgement.
+    heads_of_development:
+      social: {education: 0.55, health: 0.35, housing_other: 0.10}
+      industry: {industry: 1.0}
+      works: {agriculture: 0.38, irrigation: 0.26, power: 0.26, transport: 0.10}
+    # A-PF-P8 (C, NEEDS-DATA): the schemes pool builds stocks at unit costs (Rs lakh a unit at cpi_ref, the CPI 1939=100 of about 1960; the cost
+    # follows the CPI). Only the road mile has a source: a single-lane black-topped road cost Rs 1.12 lakh a mile in Bihar (Lok Sabha answer,
+    # 1 Dec 1955, poor scan); the rest are judgement within the user's creative licence. `capacity`: the capacity engine's stock it adds to;
+    # otherwise the stock is the Plan's own (with depreciation `delta` a year). `share`: the part of the head's money that builds this stock.
+    schemes:
+      cpi_ref: 430.0
+      stocks:
+        classrooms:      {head: education,  share: 0.80, unit_lakh: 0.06,  lag: 12, delta: 0.02}
+        beds:            {head: health,     share: 0.60, unit_lakh: 0.08,  lag: 24, capacity: beds}
+        dispensaries:    {head: health,     share: 0.40, unit_lakh: 1.00,  lag: 12, capacity: dispensaries}
+        road_miles:      {head: transport,  share: 1.00, unit_lakh: 1.00,  lag: 18, capacity: roads}
+        irrigated_acres: {head: irrigation, share: 1.00, unit_lakh: 0.004, lag: 24, delta: 0.02}

@@ -28,7 +28,7 @@ class Capacity(BaseEngine):
     cadence = frozenset({"M"})
     phase = "public"
     after = ("econ", "development")
-    reads = ("econ.budget", "~money.month", "~disasters.ledger", "development.power")
+    reads = ("econ.budget", "~money.month", "~disasters.ledger", "development.power", "government.budget")
     writes = ("capacity.stocks", "capacity.index")
     posts = ()
 
@@ -38,6 +38,7 @@ class Capacity(BaseEngine):
                                        for k, h in self.cfg["heads"].items()}
         self.cpi0: float | None = None
         self.shedding = False
+        self.schemes: dict = {"budget": None, "year": None, "by_head": {}, "queue": [], "own": {}, "built": {}}   # D21 F3 (A-PF-P8)
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()
@@ -71,9 +72,14 @@ class Capacity(BaseEngine):
             r = ck.step(self.heads[name], real)
             out[name] = round(self.heads[name]["stock"], 3)
             ind[f"cap_{name}"] = round(self.heads[name]["stock"], 1)
+        sch = self._schemes(world, tick, cpi)
+        for n, v in sch.get("own", {}).items():
+            out[n] = round(v, 3)
+            ind[f"cap_{n}"] = round(v, 1)
         index = {n: self.heads[n]["stock"] / self.heads[n]["s0"] for n in self.heads}
         world.put("capacity.stocks", {"label": tick.label, "stocks": out, "units": {n: h["unit"] for n, h in self.cfg["heads"].items()}, "relief_excluded_lakh": relief,
-                                         "pipeline": {n: round(sum(self.heads[n]["queue"]), 4) for n in self.heads}}, self.key)
+                                         "pipeline": {n: round(sum(self.heads[n]["queue"]), 4) for n in self.heads},
+                                         **({"plan_schemes": sch} if sch else {})}, self.key)
         world.put("capacity.index", index, self.key)
         bus = []
         try:
@@ -89,13 +95,55 @@ class Capacity(BaseEngine):
             self.shedding = s >= thr
         return Result(indicators=ind, bus=bus, assumptions=["A-FC-1", "A-FC-2", "A-FC-3", "A-FC-4", "A-EM-W02"])
 
+    def _schemes(self, world, tick: Tick, cpi: float) -> dict:
+        """D21 F3 (A-PF-P8): the Annual Plan's capital by head of development (government.budget annual_plan.by_head, for the calendar year `year`)
+        is spent evenly over that year's months and buys units at the scheme unit costs (scaled by the CPI); units arrive after the lag and are
+        added to the capacity stock named, or to the Plan's own stock (classrooms, irrigated acres) that depreciates at `delta`."""
+        from ..kits import plan as plan_kit
+        sc = ((plan_kit.cfg().get("annual_plan") or {}).get("schemes") or {})
+        if not sc:
+            return {}
+        st = self.schemes
+        try:
+            bud = world.get("government.budget", self.key) or {}
+        except KeyError:
+            bud = {}
+        ap = bud.get("annual_plan") or {}
+        if ap.get("by_head") and bud.get("label") != st["budget"]:
+            st["budget"], st["year"], st["by_head"] = bud.get("label"), int(ap["year"]), dict(ap["by_head"])
+        price = cpi / float(sc["cpi_ref"])
+        y, m = tick.year, tick.month
+        for name, c in sc["stocks"].items():
+            if c.get("delta") is not None and name in st["own"]:
+                st["own"][name] *= 1.0 - float(c["delta"]) / 12.0
+            if st["year"] == y:
+                units = float(st["by_head"].get(c["head"], 0.0)) / 12.0 * float(c["share"]) / (float(c["unit_lakh"]) * price)
+                if units > 0:
+                    k = (y * 12 + m - 1) + int(c["lag"])
+                    st["queue"].append({"due": f"{k // 12}-{k % 12 + 1:02d}", "stock": name, "units": units})
+        keep = []
+        for q in st["queue"]:
+            if q["due"] <= tick.label:
+                c = sc["stocks"][q["stock"]]
+                if c.get("capacity") in self.heads:
+                    self.heads[c["capacity"]]["stock"] += q["units"]
+                else:
+                    st["own"][q["stock"]] = st["own"].get(q["stock"], 0.0) + q["units"]
+                st["built"][q["stock"]] = st["built"].get(q["stock"], 0.0) + q["units"]
+            else:
+                keep.append(q)
+        st["queue"] = keep
+        return {"own": dict(st["own"]), "built": {k: round(v, 2) for k, v in st["built"].items()},
+                "pipeline": {n: round(sum(q["units"] for q in keep if q["stock"] == n), 2) for n in sc["stocks"]}}
+
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "capacity.json").write_text(json.dumps({"heads": self.heads, "cpi0": self.cpi0, "shedding": self.shedding}), encoding="utf-8")
+        (folder / "capacity.json").write_text(json.dumps({"heads": self.heads, "cpi0": self.cpi0, "shedding": self.shedding, "schemes": self.schemes}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "capacity.json"
         if p.is_file():
             d = json.loads(p.read_text(encoding="utf-8"))
             self.heads, self.cpi0, self.shedding = d["heads"], d["cpi0"], d["shedding"]
+            self.schemes = d.get("schemes", self.schemes)

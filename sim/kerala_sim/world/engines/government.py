@@ -825,6 +825,15 @@ class Government(BaseEngine):
                "phased": None if phased is None else round(phased, 2), "resources": None if resources is None else round(resources, 2),
                "spent_lakh": round(float(plan.get("spent_lakh", 0.0)), 2),
                "shortfall": None if phased is None else round(max(phased - T - dev, 0.0), 2), "year": year}
+        hod = apc.get("heads_of_development") or {}
+        if hod:                                            # A-PF-P7: the capital line by head of development
+            sh = plan.get("shares") or {}
+            tot = sum(float(sh.get(k, 0.0)) for k in hod) or 1.0
+            by = {}
+            for sec, split in hod.items():
+                for h, w in split.items():
+                    by[h] = by.get(h, 0.0) + cap * float(sh.get(sec, 0.0)) / tot * float(w)
+            rec["by_head"] = {h: round(v, 2) for h, v in by.items()}
         plan["annual"] = rec
         return rec
 
