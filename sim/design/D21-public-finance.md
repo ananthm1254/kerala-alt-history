@@ -144,3 +144,31 @@ Calibration bars in section 6 are therefore bands, not point targets.
 | F5 | pensions, the committed tail of Plan schemes | later |
 
 Each phase logs its assumptions (A-PF-*) in `ENGINES.md`. No canon year is rerun without the user's say.
+
+## 9. Levers (user, 2026-11-16: "expose as many levers or params as possible")
+
+Every number a session, a proposal or an event may want to move is a **dated parameter** in `policy/params/public_finance.yaml`
+(read through the params engine each month). To steer one, add to a year's steering file:
+
+```yaml
+directives:
+  - {id: plan-pause-1962, set_param: fiscal.plan.pace, value: 0.6, from: "1962-07"}
+```
+
+A catalogue entry can set the same paths through its `instrument` list, and an engine event can too. Changes are appended (history is
+never rewritten). Current levers:
+
+| lever | default | what it moves |
+|---|---|---|
+| `fiscal.plan.on` | 1 | the Annual Plan at all (0 = the old placeholder line) |
+| `fiscal.plan.pace` | 1.0 | the year's phased Plan amount (push or pause) |
+| `fiscal.plan.borrow_share` | 0.25 | market borrowing counted as Plan resources (share of revenue) |
+| `fiscal.plan.revenue_share` | 0.30 | Plan revenue spending (staff, schemes) against capital |
+| `fiscal.plan.credit_share`, `credit_rate`, `credit_term_years` | 0.20, 0.03, 20 | foreign Plan credits (0 = no aid) and their terms |
+| `fiscal.plan.successor_share_of_gdp` | 0.05 | size of a Board-drafted successor Plan |
+| `fiscal.plan.tilt.<head>` | 1.0 | weight of education, health, housing_other, industry, agriculture, irrigation, power, transport |
+| `fiscal.schemes.cost_mult` | 1.0 | every scheme's unit cost (waste, leakage, cheaper designs) |
+| `fiscal.schemes.lag_mult` | 1.0 | every scheme's building time |
+| `payroll.*` | F1 | posts ratios, recruitment, freeze, DA, pay index, aided-teacher direct payment (added with F1) |
+
+The Plan itself (size, shares, period) stays the user's through the steering file's `plans` list (A-J3j).

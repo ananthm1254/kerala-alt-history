@@ -111,7 +111,13 @@ class Capacity(BaseEngine):
         ap = bud.get("annual_plan") or {}
         if ap.get("by_head") and bud.get("label") != st["budget"]:
             st["budget"], st["year"], st["by_head"] = bud.get("label"), int(ap["year"]), dict(ap["by_head"])
-        price = cpi / float(sc["cpi_ref"])
+        cost_mult, lag_mult = 1.0, 1.0                     # levers fiscal.schemes.cost_mult / lag_mult (policy/params/public_finance.yaml)
+        try:
+            cost_mult = float(world.param("fiscal.schemes.cost_mult", tick.label))
+            lag_mult = float(world.param("fiscal.schemes.lag_mult", tick.label))
+        except Exception:                                  # noqa: BLE001  (no params engine: unit tests)
+            pass
+        price = cpi / float(sc["cpi_ref"]) * cost_mult
         y, m = tick.year, tick.month
         for name, c in sc["stocks"].items():
             if c.get("delta") is not None and name in st["own"]:
@@ -119,7 +125,7 @@ class Capacity(BaseEngine):
             if st["year"] == y:
                 units = float(st["by_head"].get(c["head"], 0.0)) / 12.0 * float(c["share"]) / (float(c["unit_lakh"]) * price)
                 if units > 0:
-                    k = (y * 12 + m - 1) + int(c["lag"])
+                    k = (y * 12 + m - 1) + int(round(float(c["lag"]) * lag_mult))
                     st["queue"].append({"due": f"{k // 12}-{k % 12 + 1:02d}", "stock": name, "units": units})
         keep = []
         for q in st["queue"]:

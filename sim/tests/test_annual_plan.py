@@ -129,3 +129,17 @@ def test_schemes_buy_units_at_unit_cost_and_add_them_after_the_lag():
     assert abs(c.schemes["built"]["road_miles"] - 12.0) < 1e-6 and abs(c.schemes["built"]["beds"] - 900.0) < 1e-6
     assert abs(c.heads["beds"]["stock"] - beds0 - 900.0) < 1e-6
     assert abs(c.schemes["built"]["dispensaries"] - 120 * 0.4 / 1.0) < 1e-6
+
+
+def test_levers_pause_the_plan_and_tilt_its_heads():
+    g = _gov()
+    g._lev = {"fiscal.plan.pace": 0.5, "fiscal.plan.tilt.transport": 3.0, "fiscal.plan.credit_share": 0.0}
+    doc = _doc()
+    doc["spending_lakh"] = 0.0
+    rec = g._annual_plan(W({"~development.month": {"spent_lakh": {}}}), T("1959-07"), 10000.0, doc, [])
+    assert abs(rec["phased"] - 1570.0) < 0.01 and rec["credit"] == 0.0
+    base = _gov()._annual_plan(W({"~development.month": {"spent_lakh": {}}}), T("1959-07"), 10000.0, {**_doc(), "spending_lakh": 0.0}, [])
+    assert rec["by_head"]["transport"] / rec["cap"] > base["by_head"]["transport"] / base["cap"]
+    g2 = _gov()
+    g2._lev = {"fiscal.plan.on": 0}
+    assert g2._annual_plan(W({}), T("1959-07"), 10000.0, _doc(), []) is None

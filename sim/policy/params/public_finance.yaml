@@ -1,0 +1,132 @@
+# D21 public finance levers (the user, 2026-11-16: "expose as many levers as possible"). Each is a dated parameter: a steering file's
+# `directives: [{id, set_param, value, from}]`, a catalogue entry's instrument or an event can change it from a month on. Defaults are the
+# engine's calibration (sim/ENGINES.md A-PF-*). Read by government._annual_plan (fiscal.plan.*), capacity._schemes (fiscal.schemes.*) and
+# the payroll engine (payroll.*).
+
+# ---- the Annual Plan (A-PF-P1..P8)
+fiscal.plan.on:
+  unit: flag
+  default: 1
+  by: "claude:D21"
+  changes: []
+  note: "1 = the Annual Plan spends the Plan's size from plan.yaml annual_plan.from; 0 = the old 0.3% placeholder line"
+
+fiscal.plan.pace:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x the phased amount each July: above 1 front-loads the Plan (a push), below 1 slows it (a pause, austerity)"
+
+fiscal.plan.borrow_share:
+  unit: share of revenue
+  default: 0.25
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P2: market borrowing counted as Plan resources"
+
+fiscal.plan.revenue_share:
+  unit: share
+  default: 0.3
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P3: share of the treasury's Plan money that is revenue spending (staff, schemes)"
+
+fiscal.plan.credit_share:
+  unit: share of the phased core
+  default: 0.2
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P6: foreign Plan credits pledged each year (0 = no aid; a donor cut-off)"
+
+fiscal.plan.credit_rate:
+  unit: rate a year
+  default: 0.03
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P6: interest on new Plan credits"
+
+fiscal.plan.credit_term_years:
+  unit: years
+  default: 20
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P6: repayment term of Plan credits (new and outstanding)"
+
+fiscal.plan.successor_share_of_gdp:
+  unit: share of GDP a year
+  default: 0.05
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P5: size of a Board-drafted successor Plan"
+
+fiscal.plan.tilt.education:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P7: weight of education in the Plan's capital (renormalised within its sector)"
+
+fiscal.plan.tilt.health:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P7: weight of health in the Plan's capital (renormalised within its sector)"
+
+fiscal.plan.tilt.housing_other:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P7: weight of housing_other in the Plan's capital (renormalised within its sector)"
+
+fiscal.plan.tilt.industry:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P7: weight of industry in the Plan's capital (renormalised within its sector)"
+
+fiscal.plan.tilt.agriculture:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P7: weight of agriculture in the Plan's capital (renormalised within its sector)"
+
+fiscal.plan.tilt.irrigation:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P7: weight of irrigation in the Plan's capital (renormalised within its sector)"
+
+fiscal.plan.tilt.power:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P7: weight of power in the Plan's capital (renormalised within its sector)"
+
+fiscal.plan.tilt.transport:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "A-PF-P7: weight of transport in the Plan's capital (renormalised within its sector)"
+
+# ---- the schemes pool (A-PF-P8)
+fiscal.schemes.cost_mult:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x every scheme unit cost (above 1: waste, leakage, dearer materials; below 1: cheaper standard designs)"
+
+fiscal.schemes.lag_mult:
+  unit: mult
+  default: 1.0
+  by: "claude:D21"
+  changes: []
+  note: "x every scheme's lag from money to finished unit"

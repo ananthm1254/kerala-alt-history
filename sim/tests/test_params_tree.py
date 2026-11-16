@@ -30,7 +30,7 @@ def test_load_all():
         "hazard.fact.league_mult",
     ):
         assert tree.has(fact), f"Missing hazard fact: {fact}"
-    assert len(tree.params) == 10 + 12 + 9 + 4 + 1    # the adapters and facts, plus the health programmes (T-0054: 4 divisions x 3), plus the tax, wage-floor and ration params (T-0068b), plus the four 1952 premises and the ration issue price (T-0078)
+    assert len([p for p in tree.params if not p.startswith(("fiscal.", "payroll."))]) == 10 + 12 + 9 + 4 + 1    # the adapters and facts, plus the health programmes (T-0054: 4 divisions x 3), plus the tax, wage-floor and ration params (T-0068b), plus the four 1952 premises and the ration issue price (T-0078); D21's levers (fiscal.*, payroll.*) are counted in test_public_finance_levers
 
 
 def test_value_by_date():
@@ -79,3 +79,9 @@ def test_roundtrip(tmp_path: Path):
     eng2 = ParamsEngine()
     eng2.load(tmp_path)
     assert eng2.tree == eng.tree
+
+
+def test_public_finance_levers():
+    tree = ParamTree.load()
+    for k in ("fiscal.plan.on", "fiscal.plan.pace", "fiscal.plan.credit_share", "fiscal.plan.tilt.education", "fiscal.schemes.cost_mult"):
+        assert tree.has(k), k

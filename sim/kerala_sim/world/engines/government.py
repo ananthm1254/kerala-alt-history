@@ -579,10 +579,26 @@ class Government(BaseEngine):
                 f["left"] -= 1
         return total
 
+    LEVER_PREFIXES = ("fiscal.plan.",)
+
+    def _refresh_levers(self, world, tick) -> None:
+        """D21 levers: this month's values of the fiscal.plan.* dated params (policy/params/public_finance.yaml), which steering directives,
+        catalogue instruments and events can change. Without a params engine (unit tests) the plan.yaml values stand."""
+        eng = getattr(world, "by_key", {}).get("params") if hasattr(world, "by_key") else None
+        tree = getattr(eng, "tree", None)
+        if tree is None:
+            return
+        self._lev = {pth: tree.value(pth, tick.label) for pth in tree.params if pth.startswith(self.LEVER_PREFIXES)}
+
+    def _lever(self, path: str, default):
+        lev = getattr(self, "_lev", None) or {}
+        return lev.get(path, default)
+
     def _credit_cfg(self) -> dict:
-        """A-PF-P6: plan.yaml annual_plan.credit (share of the phased Plan, rate, term); off (share 0) without it."""
+        """A-PF-P6: plan.yaml annual_plan.credit (share of the phased Plan, rate, term), overridden by the levers fiscal.plan.credit_*."""
         c = ((plan_kit.cfg().get("annual_plan") or {}).get("credit") or {})
-        return {"share": float(c.get("share", 0.0)), "rate": float(c.get("rate", 0.03)), "term_years": float(c.get("term_years", 20.0))}
+        return {"share": float(self._lever("fiscal.plan.credit_share", c.get("share", 0.0))), "rate": float(self._lever("fiscal.plan.credit_rate", c.get("rate", 0.03))),
+                "term_years": float(self._lever("fiscal.plan.credit_term_years", c.get("term_years", 20.0)))}
 
     def _plan_financing(self, world, tick, deficit_lakh, revenue, spending, rng, res) -> dict:
         """The year's plan (from the month after the budget, twelve monthly instalments): deposits, market loans, ways and means, unfunded."""
@@ -758,7 +774,7 @@ class Government(BaseEngine):
         pc = plan_kit.cfg()
         apc = pc.get("annual_plan")
         plan = self.plan
-        if not apc or tick.label < apc["from"] or plan is None or "outlay_lakh" not in plan:
+        if not apc or tick.label < apc["from"] or plan is None or "outlay_lakh" not in plan or not int(self._lever("fiscal.plan.on", 1)):
             return None
         from ...econ.ledger import ANNUAL_PLAN_HEAD
         year = tick.year + 1
@@ -780,7 +796,7 @@ class Government(BaseEngine):
                 total = max(months(plan["start"], plan["end"]) + 1, 1)
                 plan["spent_lakh"] = size * min(max(months(plan["start"], tick.label) + 1, 0) / total, 1.0)
             years_left = max(1, int(plan["end"][:4]) - tick.year)
-            phased = max(size - float(plan["spent_lakh"]), 0.0) / years_left
+            phased = max(size - float(plan["spent_lakh"]), 0.0) / years_left * float(self._lever("fiscal.plan.pace", 1.0))   # lever: push or pause
             credit = self._credit_cfg()["share"] * phased                 # A-PF-P6: foreign Plan credits pledged against the phased core
             reserve = float(plan.get("reserve_lakh") or 0.0) if apc.get("use_core", True) and plan.get("core_lakh") else 0.0
             res_left = max(reserve - float(plan.get("reserve_spent_lakh", 0.0)), 0.0)
@@ -793,13 +809,13 @@ class Government(BaseEngine):
             except Exception:
                 dev = 0.0
             own_need = max(phased - dev, 0.0)
-            resources = max(revenue - float(doc["spending_lakh"]), 0.0) + float(apc["borrow_share"]) * revenue + credit      # A-PF-P2, P6
+            resources = max(revenue - float(doc["spending_lakh"]), 0.0) + float(self._lever("fiscal.plan.borrow_share", apc["borrow_share"])) * revenue + credit      # A-PF-P2, P6
             T = min(own_need, resources)
             draw = min(credit, T)                                          # only what the Plan spends is drawn
             self.plan_credit_draw = draw
             rel = min(res_phase, max(T + dev - (phased - res_phase), 0.0))   # the reserve is spent last, out of what exceeds the core's phase
             plan["reserve_spent_lakh"] = float(plan.get("reserve_spent_lakh", 0.0)) + rel
-            rev_part = T * float(apc["revenue_share"])                                                              # A-PF-P3
+            rev_part = T * float(self._lever("fiscal.plan.revenue_share", apc["revenue_share"]))                                                              # A-PF-P3
             plan["spent_lakh"] = float(plan["spent_lakh"]) + T + dev - rel
         cap = T - rev_part
         rev_inc = rev_part - float(last.get("rev_part", 0.0))
@@ -830,9 +846,11 @@ class Government(BaseEngine):
             sh = plan.get("shares") or {}
             tot = sum(float(sh.get(k, 0.0)) for k in hod) or 1.0
             by = {}
-            for sec, split in hod.items():
-                for h, w in split.items():
-                    by[h] = by.get(h, 0.0) + cap * float(sh.get(sec, 0.0)) / tot * float(w)
+            for sec, split in hod.items():                 # levers fiscal.plan.tilt.<head> reweight the heads within their sector
+                ws = {h: float(w) * float(self._lever(f"fiscal.plan.tilt.{h}", 1.0)) for h, w in split.items()}
+                wt = sum(ws.values()) or 1.0
+                for h, w in ws.items():
+                    by[h] = by.get(h, 0.0) + cap * float(sh.get(sec, 0.0)) / tot * w / wt
             rec["by_head"] = {h: round(v, 2) for h, v in by.items()}
         plan["annual"] = rec
         return rec
@@ -858,7 +876,7 @@ class Government(BaseEngine):
         y1, m1 = (y0 + n, m0 - 1) if m0 > 1 else (y0 + n - 1, 12)
         number = int(old.get("number", 1)) + 1
         ordinal = {2: "Second", 3: "Third", 4: "Fourth", 5: "Fifth", 6: "Sixth", 7: "Seventh"}.get(number, f"No. {number}")
-        outlay = round(float(sc["share_of_gdp"]) * gdp_lakh * n, 2)
+        outlay = round(float(self._lever("fiscal.plan.successor_share_of_gdp", sc["share_of_gdp"])) * gdp_lakh * n, 2)
         shares = dict(old.get("shares") or {})
         self.plan = {"id": f"auto-{y0}", "title": f"{ordinal} Five-Year Plan", "number": number, "start": f"{y0}-{m0:02d}", "end": f"{y1}-{m1:02d}",
                      "drafted": tick.label, "review_year": y0 + n // 2, "reviewed": None, "shares": shares, "by": "board",
@@ -1086,6 +1104,7 @@ class Government(BaseEngine):
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
         res = Result()
+        self._refresh_levers(world, tick)
         if tick.label < self.cfg["active_from"]:
             return res
         if not self.in_force:
