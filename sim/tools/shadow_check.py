@@ -3,7 +3,7 @@ for shadow and live checks (D22 section 19, D23 section 4, D24 section 7).
 
     python tools/shadow_check.py 1959-01 1960-12 TAG [--drop prod,finance] [--from RUN] [--set lever=value@YYYY-MM ...]
 
-Writes runs/world-<span>-<TAG>-s<seed>. Compare two with `python -m kerala_sim.world diff A B --tol 0`.
+Writes runs/scratch/world-<span>-<TAG> (ignored by git: non-canon checks). Compare two with `python -m kerala_sim.world diff A B --tol 0`.
 `worldtrade` is dropped by default when its tables are absent (cloud checkout).
 """
 from __future__ import annotations
@@ -57,7 +57,8 @@ def main(argv=None):
         st["autonomy"] = dict(st.get("autonomy") or {}, autonomous=True)
         world.steer = st
     run(world, a.start, a.end, canon_source=None)
-    out = write_run(world, period=f"{a.start}_{a.end}", tag=a.tag, log=False)
+    out = write_run(world, period=f"{a.start}_{a.end}", tag=a.tag, log=False,
+                    folder=paths.RUNS / "scratch" / f"world-{a.start}_{a.end}-{a.tag}")
     if world.halt:
         print(f"HALT at {world.halt['label']} ({world.halt['engine']}): {world.halt['reason']}")
     print(out)
