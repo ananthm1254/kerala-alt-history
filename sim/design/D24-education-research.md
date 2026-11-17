@@ -1,6 +1,6 @@
 # D24 — Education and research engine
 
-Status: **proposed 2026-11-17, for review with the user. Nothing built.** Not canon. Assumptions will be logged as A-ED-* (education)
+Status: **proposed 2026-11-17, for review with the user; section 4 revised the same day after the user's note on research. Nothing built.** Not canon. Assumptions will be logged as A-ED-* (education)
 and A-RS-* (research) in `sim/ENGINES.md`.
 Feeds D23 link L3 (skills) through the interface in D23 section 5. Next after D24: the D9 update for migration between taluks and
 divisions (D23 U6).
@@ -107,32 +107,80 @@ levers here), sport in schools (sport engine).
 
 ## 4. The research engine
 
-### 4.1 Institutions and people
-- Research institutes are rows in the same institution register: field (rice, coconut, rubber, pepper, cashew, tapioca, fisheries,
-  coir, ceramics, chemicals, medicine, later physics, space, electronics, IT), owner (state, university, board, foreign-aided,
-  firm), budget, scientists, year.
-- **Scientists** stock from postgraduate outturn, less brain drain (to India and abroad, by the pay gap and openness, lever).
-  Directors and notable scientists are named through the people register when an event needs them.
+Revised 2026-11-17 after the user's note: research raises productivity **incrementally and realistically**; it is done by
+**companies as well as the government**; and it needs **research workers and institutes**.
 
-### 4.2 What research produces
-Grounded in what research in a small developing country mostly did: **adapt** what exists abroad, and occasionally make
-something local first.
-- **Adaptation**: for each production technique not yet available in Kerala (D20 catalogue), an institute in its field cuts the
-  wait: the technique's Kerala first year arrives earlier by an amount rising with the institute's scientists × years of funding
-  (a hazard; lever). This is the D20 `tech_first` lever moved by research instead of by hand.
-- **Kerala-first variants**: a small yearly hazard per funded institute of a local variant of a technique in its field (a new
-  row in the catalogue with `origin: local`), with a productivity gain drawn from a capped range taken from the catalogue's own
-  local techniques (Panniyur-1 pepper, HYV rice adaptations: research). Only crops and goods the kingdom grows or makes.
-- **Extension**: the diffusion speed of a technique (D20 A-PD-35) rises with extension staff (payroll's development staff) and
-  farmers' literacy (education stock).
-- **Firm research**: off by era gate (D22 style) until the economy has firms that do it; then a share of large firms' profits
-  (lever).
-- Outputs: `research.year` (institutes, scientists, spending, adaptations and variants made, techniques brought forward),
-  named results as (S) events for the month pages.
+### 4.1 Who does research
+- **Performers**, each a row in the institution register with field, owner, place, budget and staff:
+  - government institutes and research stations (agricultural, fisheries, industrial, medical; later physics, space,
+    electronics);
+  - universities and colleges (research share of faculty time, lever);
+  - commodity boards and co-operatives (rubber, coir, cashew, coconut; levies fund them);
+  - **company laboratories**: a firm or group (D22 register, D20 named works) opens an R&D unit when its R&D spending passes a
+    threshold; below it the spending is in-house development with no named lab;
+  - foreign-aided and foreign-owned labs (aid programmes, foreign affiliates).
+- **Fields** are the D20 good families (rice, coconut and coir, rubber, pepper and spices, cashew, tea, tapioca, fisheries,
+  ceramics, chemicals and fertiliser, engineering, textiles, medicine, power, later electronics and IT), so every result lands on
+  named goods.
 
-### 4.3 Opening (1959)
-The canon institution list plus the real research stations that existed in the territory by 1958, kept where realistic for a
-sovereign Kerala (D22's rule for real entities), each checked in research before it enters.
+### 4.2 Research workers
+- A **research labour market**: scientists and engineers (degree and postgraduate stock), technicians (diploma and ITI) and
+  support staff. Each performer's spending buys staff and equipment in a fixed mix by field (lever); staff is the binding input.
+- Supply: the education stock and outturn by field (section 3), less those in production's technical and managerial tiers
+  (D23 L3: the same people), less brain drain to India and abroad (the pay gap and openness, lever).
+- Price: research pay = the technical/managerial tier wage × a premium that rises when posts outrun the supply. When staff
+  is short, a budget buys less research (real research = spending ÷ research cost index), so money alone cannot buy results.
+- Named directors and notable scientists come from the people register when an event needs them.
+
+### 4.3 How firms decide to spend
+Each year, per firm group and named works (D22 G2 accounts), and per sector for the small-unit bins:
+`R&D / sales = base_s × size term × competition term × appropriability term × (1 + tax credit) × finance term`
+- **size**: larger firms spend a larger share up to a ceiling (fixed costs of a lab);
+- **competition**: exposure to imports and export markets (tariff, export share) raises it; a protected monopoly spends less;
+- **appropriability**: patent and licensing regime (lever), and how easily rivals copy (field);
+- **policy**: R&D tax credit, grants and matching funds (levers, catalogue instruments);
+- **finance**: cash flow and the cost of capital (D22 company accounts), so a slump cuts R&D.
+The base by sector is calibrated so that in the base years Kerala's company R&D sits in the band of real Indian company R&D
+for that period (research; India's R&D was mostly government in the 1950s–70s). Government research is a budget head
+(development and the research heads), set by the budget and by decisions.
+
+### 4.4 What research produces (incremental)
+1. **Knowledge stock by field**: `K_f(t) = (1 - δ) K_f(t-1) + R_f(t)`, with `R_f` the real research of every performer in the field
+   (government, universities, boards, firms) and δ the obsolescence rate (lever; the literature's 15% a year is the default to check).
+2. **Productivity**: each year the efficiency `z` of establishments making goods in field `f` (D20's per-unit efficiency, which
+   already carries learning by doing, A-PD-11) rises by
+   `Δln z = ε_f × Δln K_f`, with ε_f the output elasticity of research capital (lever by field; literature range for
+   developing-country and agricultural research, research to set). Small, steady, cumulative: tenths of a point a year,
+   not jumps.
+   - **Own and spillover**: a firm's own research gives the full ε to its own establishments; a share (lever) spills to every
+     establishment in the field; public research is all spillover, delivered by extension (step 5).
+   - **Absorptive capacity**: own research also raises how fast the firm takes up foreign techniques (D20 adoption).
+3. **Adaptation**: for a technique not yet available in Kerala, `K_f` above a threshold brings its first year forward (a
+   hazard; D20 `tech_first` moved by research, not by hand).
+4. **Kerala-first variants (rare)**: a small yearly hazard rising with `K_f` of a local variant of a technique in its field, a
+   new catalogue row with `origin: local` and a gain drawn from a capped range taken from real local techniques (research).
+   Only goods the kingdom makes or grows.
+5. **Extension and diffusion**: public research reaches small units and farms through extension staff (payroll's development
+   staff) and farmers' literacy (education stock); it raises the spillover share and the D20 diffusion speed (A-PD-35).
+6. **Agriculture** gets the same: yields in the agriculture engine rise with the knowledge stock of the crop's field
+   (an explicit term, D20 joins the tonnes).
+
+### 4.5 No double counting
+Econ's catch-up TFP (A-EC16) and production's drift (A-PD-33) already produce growth with no research in the model. From the live
+date the existing productivity growth is **split, not added to**: at the base, the knowledge stocks grow at their calibrated
+1959 research levels, and the catch-up or drift term is reduced by exactly what research gives at those levels (a logged
+decomposition, A-RS). So the baseline path is unchanged; only research above or below its base level moves growth. The
+frontier catch-up keeps the part that comes from abroad.
+
+### 4.6 Outputs
+`research.year`: performers, spending by performer type and field, research workers by type, pay, the knowledge stocks,
+productivity added by field, adaptations and variants, brain drain. R&D share of GDP and the government/company split are
+indicators compared with India and Ceylon. Named labs and results become (S) events for the month pages.
+
+### 4.7 Opening (1959)
+The canon institution list plus the real research stations and boards that existed in the territory by 1958, kept where
+realistic for a sovereign Kerala (D22's rule for real entities), each checked in research before it enters. Company R&D opens
+small, from the calibrated base, with named labs only where research shows a real one existed.
 
 ## 5. Decisions, laws and levers
 Catalogue instruments and year-proposal decisions, each with levers in `policy/params/education.yaml` and `research.yaml`:
@@ -163,8 +211,8 @@ pass rates; live registers by education; district fertility and IMR by female li
 | E2 | colleges, technical, professional; applications rule; outturn | outturn by field in band 1961–71 | shadow |
 | E3 | links: L3 stock, labour, econ, society, payroll driver | replay identical with switches at 9999 | **1961 with D23 L3** |
 | E4 | demography links (fertility, child mortality), households, politics | district transition backtest | 1962 |
-| E5 | research engine: institutes, scientists, adaptation, variants, extension | real lags of the catalogue reproduced in real mode | 1962 |
-| E6 | firm research and later-era institutes by era gate | — | by era |
+| E5 | research engine: performers (government, universities, boards, companies), research workers and pay, knowledge stocks, incremental productivity, adaptation, variants, extension; the TFP split (4.5) | baseline path unchanged at base research; R&D share and government/company split in the India band; agricultural research returns in the literature band (real mode) | 1962 |
+| E6 | later-era fields (electronics, space, IT) and company labs by era gate | — | by era |
 
 A 1959–66 non-canon check against `nc_f5` before each live date shows what moves.
 
@@ -177,7 +225,9 @@ A 1959–66 non-canon check against `nc_f5` before each live date shows what mov
 | E-U3 | New schools and colleges | (a) management applications by rule + government decisions for universities and major institutions; (b) all by decision | **(a)**: that is how Kerala's colleges actually came (church, NSS, SNDP, MES) |
 | E-U4 | Opening stock | real 1961 level ratios as the shape, scaled to canon's 63.8% literacy | **yes**, logged |
 | E-U5 | Mothers' education → fertility and child mortality | (a) yes, from E4; (b) no | **(a)**: it is the centre of Kerala's real demographic story |
-| E-U6 | Research output | (a) adaptation (earlier first years) + rare capped Kerala-first variants in fields the kingdom works in; (b) adaptation only | **(a)** |
+| E-U6 | Research output | incremental productivity from knowledge stocks (own, spillover, extension) + adaptation + rare capped Kerala-first variants (section 4.4) | **yes** (user, 2026-11-17: incremental, realistic) |
+| E-U10 | Who does research | government, universities, commodity boards, companies and foreign labs from 1959; company R&D by the rule in 4.3 | **yes** (user, 2026-11-17) |
+| E-U11 | No double counting | split existing TFP and drift into research and catch-up at the base (4.5), so only research above or below its base moves growth | **yes** |
 | E-U7 | Live dates | shadow from 1959; schools and links 1961 (with D23 L3); demography links and research 1962 | **yes** |
 | E-U8 | Research before the build | (a) one researcher pass for the opening and backtest data (section 6) before E0; (b) check during the build, as for D22 | **(a)**: the opening stock and the backtest both depend on it |
 | E-U9 | Order with D23 | build D23 L2, L1, L4 first, then D24 E0–E3 (so L3 has its supply), then the D9 migration update | **yes** |
