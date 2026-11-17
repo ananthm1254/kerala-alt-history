@@ -121,7 +121,7 @@ class Households(BaseEngine):
     phase = "social"
     after = ("econ_m", "demography", "money", "agriculture", "investment")
     reads = ("econ_m.sector_month", "money.month", "agriculture.food", "~phase4.month", "~prod.dist")   # ~prod.dist: D23 L1, only when links.hh_income is live
-    writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view")
+    writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view", "households.demand_year")
     posts = ("consumption:", "profit:drawings")        # T-0095: from params/households.yaml flow_posts_from, native only
 
     pov_ring: list = []                                       # T-0112 G5: the last twelve monthly poverty headcounts (percent), from 1956
@@ -516,6 +516,7 @@ class Households(BaseEngine):
         food_g = [cfg["goods"].index(g) for g in cfg["food_goods"]]
         spend_g = gam[None, :] * p[None, :] * (s_cell[:, None] / (gam * p).sum() / 1.0) + shares_b[cls_index] * extra[:, None]
         food_share = float((spend_g[:, food_g].sum(axis=1) * Pf).sum() / max((spend_g.sum(axis=1) * Pf).sum(), 1e-300))
+        self._demand_year(world, tick, spend_g, Pf, p, idx, Y, cls_index)               # D23 L4: nothing unless links.hh_demand is live
         # ---- T-0095 (D15 phase 1): the flow posts the cells' aggregates imply, from the switch month and native only
         flow_on = flows_on(cfg, tick.label, native)
         res_posts: list[dict] = []
@@ -587,6 +588,26 @@ class Households(BaseEngine):
             ind["hh_saving_lakh"] = round(flows["saving_lakh"], 3)
             ind["hh_cons_posted_lakh"] = round(flows["consumption_posted_lakh"], 3)
         return Result(indicators=ind, posts=res_posts, assumptions=["A-HH-1", "A-HH-2", "A-HH-3", "A-HH-5", "A-HH-7"])
+
+    def _demand_year(self, world, tick: Tick, spend_g, Pf, p, idx, Y, cls_index) -> None:
+        """D23 L4 (A-PL-9): while links.hh_demand is live, add up the year's real spending by class x LES good (spending / the good's
+        price index) and real income and persons by class; in December publish households.demand_year for the production layer."""
+        from .. import links
+        if not links.live(world, "hh_demand", tick.label):
+            return
+        K, G = self.K, len(self.cfg["goods"])
+        acc = getattr(self, "l4_acc", None)
+        if not acc or acc.get("year") != tick.year:
+            acc = self.l4_acc = {"year": tick.year, "spend": np.zeros((K, G)).tolist(), "income": [0.0] * K, "persons": [0.0] * K, "months": 0}
+        real = spend_g * Pf[:, None] / np.maximum(p[None, :], 1e-12)
+        sp = np.array(acc["spend"]) + np.vstack([real[cls_index == k].sum(axis=0) for k in range(K)])
+        inc = np.array(acc["income"]) + np.bincount(cls_index, weights=Y.reshape(-1) / max(idx, 1e-12), minlength=K)
+        per = np.array(acc["persons"]) + np.bincount(cls_index, weights=Pf, minlength=K)
+        acc.update({"spend": sp.tolist(), "income": inc.tolist(), "persons": per.tolist(), "months": acc["months"] + 1})
+        if tick.month == 12:
+            world.put("households.demand_year", {"year": tick.year, "classes": list(self.cfg["class_order"]), "goods": list(self.cfg["goods"]),
+                                                 "real_spend": sp.tolist(), "real_income": inc.tolist(), "persons": per.tolist(),
+                                                 "months": acc["months"]}, self.key)
 
     # ------------------------------------------------------------------ helpers
     def _ledger_deposits(self, world, default=None):
@@ -735,6 +756,8 @@ class Households(BaseEngine):
             data["pov_ring"] = self.pov_ring
         if self.l1_base:                                       # D23 L1, only once the link has acted
             data["l1_base"] = self.l1_base
+        if getattr(self, "l4_acc", None):                     # D23 L4, only once the link has acted
+            data["l4_acc"] = self.l4_acc
         (folder / "households.json").write_text(json.dumps(data), encoding="utf-8")
 
     def load(self, folder) -> None:
@@ -751,6 +774,7 @@ class Households(BaseEngine):
         self.last_transition = d.get("last_transition", {})
         self.pov_ring = list(d.get("pov_ring", []))
         self.l1_base = d.get("l1_base", {})
+        self.l4_acc = d.get("l4_acc")
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()

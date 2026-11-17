@@ -131,6 +131,7 @@ class Prod(BaseEngine):
                            _get(world, "firms_agent.hurdle", self.key), _get(world, "development.power", self.key), self.mode, self.par)
         self.price_hist[tick.year] = (float(y.get("cpi", 1.0)), self._peg(world))
         inp["p_border"] = self._border(world, tick.year)
+        self._hh_demand(world, tick, inp)                                  # D23 L4: nothing unless links.hh_demand is live
         if self.par.get("prereq"):                                     # lever prod.prereq.<name> (1 met / 0 not): a licence, port, irrigation or power override
             inp["prereq_ok"] = {**(inp.get("prereq_ok") or {}), **{k: bool(int(v)) for k, v in self.par["prereq"].items()}}
         self.st, out = kernel.step(self.st, self.cat, self.par, inp)
@@ -153,6 +154,34 @@ class Prod(BaseEngine):
         tm = taluks.TalukMap(self.cat, self.par, tick.year, _regions.build(tick.year, taluk_pop=tpop) if tpop else None)   # A-PD-32: rebuilt each year
         world.put("prod.taluk", {"year": out["year"], "taluks": tm.table(out, works_taluk=self.st.cal.get("works"))}, self.key)
         return Result(assumptions=["A-PD-19", "A-PD-27"])
+
+    def _hh_demand(self, world, tick, inp: dict) -> None:
+        """D23 L4 (A-PL-9, A-PL-10): household demand from the households engine's year (households.demand_year). Econ's household
+        growth stays the total; the mix across the LES categories follows households' real spending shares against the first year the
+        link acted, and the Engel index is econ's income per head at that year moved by the spending-weighted mean of each class's
+        real income per head since then, so a shift of income between classes changes what is bought."""
+        from .. import links
+        if not links.live(world, "hh_demand", tick.label):
+            return
+        try:
+            d = world.get("households.demand_year", self.key)
+        except (KeyError, ShadowLeak):
+            return
+        if not d or int(d.get("year", 0)) != tick.year:
+            return
+        sp = np.array(d["real_spend"], float)                       # (K, G)
+        share = sp.sum(axis=0) / max(sp.sum(), 1e-12)
+        per = np.maximum(np.array(d["persons"], float), 1e-9)
+        y_k = np.array(d["real_income"], float) / per
+        b = getattr(self, "l4_base", None)
+        if not b:
+            b = self.l4_base = {"year": tick.year, "share": share.tolist(), "y_k": y_k.tolist(), "income_pc": float(inp.get("income_pc", 1.0))}
+        s0, y0 = np.array(b["share"], float), np.array(b["y_k"], float)
+        allg = float((inp.get("hh_growth") or {}).get("all", 1.0))
+        inp["hh_growth"] = {"all": allg, **{g: allg * (share[i] / s0[i] if s0[i] > 0 else 1.0) for i, g in enumerate(d["goods"])}}
+        w = sp.sum(axis=1) / max(sp.sum(), 1e-12)
+        ratio = np.where((y0 > 0) & (y_k > 0), y_k / np.where(y0 > 0, y0, 1.0), 1.0)
+        inp["income_pc"] = float(b["income_pc"]) * float(np.exp((w * np.log(ratio)).sum()))
 
     CATALOG_KEYS = ("adopt", "biomass", "emission", "generic_inputs", "imported_capital", "income_elasticity", "tier_mix", "tiers", "no_generic")
     OPEN_MAPS = ("tech_first", "tech_capital_mult", "banned", "prereq")
@@ -194,6 +223,8 @@ class Prod(BaseEngine):
                                                       "real_index": self.real_index,
                                                       "price_hist": {str(k): v for k, v in self.price_hist.items()}}), encoding="utf-8")
         (folder / "years.json").write_text(json.dumps(self.years), encoding="utf-8")
+        if getattr(self, "l4_base", None):                                  # D23 L4, only once the link has acted
+            (folder / "links.json").write_text(json.dumps({"l4_base": self.l4_base}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = folder / "prod.json"
@@ -204,6 +235,8 @@ class Prod(BaseEngine):
             self.price_hist = {int(k): tuple(v) for k, v in (d.get("price_hist") or {}).items()}
             if not self.price_hist and self.base:          # a state saved before A-PD-41: the base year at par
                 self.price_hist = {int(self.base["year"]): (float(self.base.get("cpi", 1.0)), 1.0)}
+        lk = folder / "links.json"
+        self.l4_base = json.loads(lk.read_text(encoding="utf-8")).get("l4_base") if lk.is_file() else None
         y = folder / "years.json"
         self.years = json.loads(y.read_text(encoding="utf-8")) if y.is_file() else {}
 

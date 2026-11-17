@@ -108,3 +108,36 @@ def test_l1_class_rows_unchanged_when_the_link_starts_and_move_with_skills():
 
 def test_l1_off_reads_nothing():
     assert links.read(None, "prod.dist", "households", "1965-01", "hh_income") is None
+
+
+# ---------------------------------------------------------------- L4 (household demand by class)
+class _W:
+    def __init__(self, d):
+        self.d = d
+    def get(self, path, key):
+        return self.d
+
+
+def _demand(year, spend, income):
+    return {"year": year, "classes": ["a", "b"], "goods": ["rice", "other"], "real_spend": spend, "real_income": income,
+            "persons": [10.0, 10.0], "months": 12}
+
+
+class _T:
+    def __init__(self, y):
+        self.year, self.month, self.label = y, 12, f"{y}-12"
+
+
+def test_l4_first_year_changes_nothing_then_mix_and_income_move(monkeypatch):
+    from kerala_sim.world.engines.prod import Prod
+    monkeypatch.setattr(links, "live", lambda w, n, l: True)
+    p = Prod.__new__(Prod)
+    p.l4_base = None
+    inp = {"hh_growth": {"all": 1.05}, "income_pc": 1.02}
+    p._hh_demand(_W(_demand(1960, [[50, 10], [30, 10]], [100, 300])), _T(1960), inp)
+    assert inp["hh_growth"]["rice"] == pytest.approx(1.05) and inp["hh_growth"]["other"] == pytest.approx(1.05)
+    assert inp["income_pc"] == pytest.approx(1.02)
+    inp = {"hh_growth": {"all": 1.10}, "income_pc": 1.06}
+    p._hh_demand(_W(_demand(1961, [[50, 20], [30, 20]], [100, 400])), _T(1961), inp)    # spending shifts to `other`; class b richer
+    assert inp["hh_growth"]["other"] > 1.10 > inp["hh_growth"]["rice"]
+    assert inp["income_pc"] > 1.02

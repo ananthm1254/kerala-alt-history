@@ -418,7 +418,7 @@ class Finance(BaseEngine):
         if rng.random() < haz:
             named = [e for e in book["named"] if e in book["shares"]]
             w = np.array([book["shares"][e]["units"] * book["shares"][e]["price"] * (floats.get(e, 0.0) + 0.05)
-                          * (1.0 + float(an["wedge"].get(e, 0.0) if isinstance(an.get("wedge"), dict) else 0.0)) for e in named])
+                          * (1.0 + float((an["wedge"].get(e) or 0.0) if isinstance(an.get("wedge"), dict) else 0.0)) for e in named])
             e = named[int(rng.choice(len(named), p=w / w.sum()))] if w.sum() > 0 else None
             if e:
                 events.append({"label": label, "kind": "scandal", "entity": e,
