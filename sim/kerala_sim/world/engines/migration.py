@@ -61,7 +61,7 @@ class Migration(BaseEngine):
         N = core.N
         w = mk.age_weights(N.shape[2], aw["lo"], aw["hi"], aw["off_peak"])
         moved = {}
-        fac_slot = self._division_factors(world, tick, cfg, N.shape[0])                # D23 L1b (A-PL-8): None unless live
+        fac_slot = self._division_factors(world, tick, cfg, N.shape[0])                # D23 L1b (A-LK-8): None unless live
         for name, (frm, to) in (("rural_to_town", (0, 1)), ("town_to_city", (1, 2))):
             if fac_slot is None:
                 rate = mk.monthly_rate(cfg["rates"][name], factor)
@@ -83,7 +83,7 @@ class Migration(BaseEngine):
                       assumptions=["A-MG-1", "A-MG-2", "A-MG-3"])
 
     def _division_factors(self, world, tick: Tick, cfg: dict, n_slots: int):
-        """D23 L1b (A-PL-8): the job-chance factor of each taluk slot from its division's unemployment (labour.month by_division) against
+        """D23 L1b (A-LK-8): the job-chance factor of each taluk slot from its division's unemployment (labour.month by_division) against
         the division's rate in the first month the link acted; None while links.migration_pull is off or the rates are missing."""
         from .. import links
         if not links.live(world, "migration_pull", tick.label):

@@ -1,0 +1,51 @@
+# D24 levers (generated from params/education.yaml, 2026-11-17). A dated change overrides params/education.yaml from its month;
+# the default mirrors that file and is informational. Read by kerala_sim/world/engines/education.py.
+
+education.years_of_schooling:
+  unit: list
+  default: [0, 1, 4, 7, 10, 12, 12, 15, 17]
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml years_of_schooling"
+
+education.opening.min_age:
+  unit: number
+  default: 5
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml opening.min_age"
+
+education.opening.ramp_to_age:
+  unit: number
+  default: 8
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml opening.ramp_to_age"
+
+education.opening.cohort_logit_slope:
+  unit: number
+  default: 0.0352
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml opening.cohort_logit_slope"
+
+education.opening.literate_split:
+  unit: list
+  default: [0.2, 0.3, 0.25, 0.19, 0.025, 0.02, 0.012, 0.003]
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml opening.literate_split"
+
+education.opening.min_age_level:
+  unit: list
+  default: [0, 5, 9, 12, 15, 17, 18, 20, 22]
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml opening.min_age_level"
+
+education.opening.level_cohort_slope:
+  unit: number
+  default: 0.02
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml opening.level_cohort_slope"

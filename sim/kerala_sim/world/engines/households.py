@@ -253,7 +253,7 @@ class Households(BaseEngine):
         return T if T.sum() > 0 else None
 
     def _prod_adjust(self, which: str, s: str, row: dict | None, dist: dict, lp: dict) -> tuple:
-        """D23 L1 (A-PL-2, A-PL-3 revised 2026-11-17): (lam, factor). lam: the sector's division shares from production (wage bill for E,
+        """D23 L1 (A-LK-2, A-LK-3 revised 2026-11-17): (lam, factor). lam: the sector's division shares from production (wage bill for E,
         household, group and co-operative surplus for O). factor (D, U, K): production's class mix now over its mix when the link first
         acted (stored), so the households engine's own class rows (E, O, which also pay family labour to owners and tenants) hold at the
         start and move only as production's skill and ownership mix moves. (None, None) when production has nothing for the sector."""
@@ -590,7 +590,7 @@ class Households(BaseEngine):
         return Result(indicators=ind, posts=res_posts, assumptions=["A-HH-1", "A-HH-2", "A-HH-3", "A-HH-5", "A-HH-7"])
 
     def _demand_year(self, world, tick: Tick, spend_g, Pf, p, idx, Y, cls_index) -> None:
-        """D23 L4 (A-PL-9): while links.hh_demand is live, add up the year's real spending by class x LES good (spending / the good's
+        """D23 L4 (A-LK-9): while links.hh_demand is live, add up the year's real spending by class x LES good (spending / the good's
         price index) and real income and persons by class; in December publish households.demand_year for the production layer."""
         from .. import links
         if not links.live(world, "hh_demand", tick.label):
@@ -713,7 +713,7 @@ class Households(BaseEngine):
         self.last_transition = {k: round(v, 1) for k, v in moved.items()} | {"g_workers": round(g_w, 5), "g_white_collar": round(g_m, 5)}
 
     def _displaced(self, world, tick: Tick, N3, ko) -> float:
-        """D23 L1 (A-PL-6): workers production displaced last year (labour-saving switches) pull their households from the worker class
+        """D23 L1 (A-LK-6): workers production displaced last year (labour-saving switches) pull their households from the worker class
         to the labourer class in their division: displaced_to_labourer x displaced workers x persons per worker, spread over the
         division's worker-class persons by settlement and community. Persons moved; 0 unless links.hh_income is live."""
         from .. import links

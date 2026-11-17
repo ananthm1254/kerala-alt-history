@@ -150,7 +150,7 @@ default 0.3) is placed by a logit over divisions (later taluks):
 | 5 | L5 location | large | research (ports, power by division, district factory series), transport | after a backtest, 1963+ |
 
 Each is built in shadow with tests, then a 1959–66 non-canon check against `nc_f5` shows what moves (GDP, CPI, budget,
-unemployment, class shares, divisional incomes) before the user sets a live date. Assumptions as A-PL-* in `ENGINES.md`.
+unemployment, class shares, divisional incomes) before the user sets a live date. Assumptions as A-LK-* (renamed from A-PL-*, which plantations T-0060 already uses) in `ENGINES.md`.
 
 **Tests**
 - L1: at the 1958 calibration, production's `wage_div` equals `sector_division` within the A-HH-1 band; HH-1/2/3 hold every month

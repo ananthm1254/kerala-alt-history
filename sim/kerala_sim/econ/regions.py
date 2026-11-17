@@ -108,7 +108,7 @@ def build(year: int = 1948, n: int = 5, islands: bool = False, changes: list | N
     div_tot = base.groupby("division").pop2011.sum()
     t["pop"] = np.where(t.taluk_id.isin(base.taluk_id), t.pop2011, t.weight * t.division.map(div_tot))
     if taluk_pop:
-        # D23 L2 (A-PL-1): the simulated persons of the year where given; a taluk without one keeps its 2011 figure scaled by its
+        # D23 L2 (A-LK-1): the simulated persons of the year where given; a taluk without one keeps its 2011 figure scaled by its
         # division's ratio of simulated to 2011 persons over the taluks that have both (so missing taluks keep their 2011 weight)
         sim = t.taluk_id.map(taluk_pop)
         have = sim.notna() & (sim > 0)

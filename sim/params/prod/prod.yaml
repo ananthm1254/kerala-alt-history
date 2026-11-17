@@ -176,7 +176,7 @@ final_split:
 # the islands unit is off). Goods with a known home (coir in Alleppey, cashew in Quilon, beedi in Malabar and
 # Canara, tiles in Feroke and Quilon) get their own split in P2.
 division_share: [0.40, 0.18, 0.35, 0.07, 0.0]
-# D23 A-PL-2b: fit each sector's opening division split to the households engine's user-accepted table (households.yaml
+# D23 A-LK-2b: fit each sector's opening division split to the households engine's user-accepted table (households.yaml
 # sector_division, A-HH-1) by iterative proportional fitting over its goods, so production and households open on the same map.
 division_target: households
 base_util: 0.90           # A-PD-17 (C): tradable capacity at base = output / 0.90; non-tradables / target_util

@@ -122,7 +122,7 @@ def _build(cat: Catalog, par: dict, tg: dict, mult: np.ndarray | None = None) ->
     est["name"] = []
     st = ProdState(year=int(tg["year"]), est=est, p=np.ones(G), W=1.0)
     coop = par.get("coop_share") or {}
-    dtab = division_table(cat, par, q0 * lab_unit[sec] * lab_int)     # D23 A-PL-2b
+    dtab = division_table(cat, par, q0 * lab_unit[sec] * lab_int)     # D23 A-LK-2b
     for g in range(G):
         if cap0[g] <= 0:
             continue
@@ -147,7 +147,7 @@ def _build(cat: Catalog, par: dict, tg: dict, mult: np.ndarray | None = None) ->
 
 def division_table(cat, par: dict, workers: np.ndarray, iters: int = 50) -> np.ndarray:
     """(G, 5) opening division shares by good. Each good starts from its own split (division_good, A-PD-28) or the default
-    (division_share). D23 A-PL-2b: where params/prod/prod.yaml `division_target` is "households", every sector in the
+    (division_share). D23 A-LK-2b: where params/prod/prod.yaml `division_target` is "households", every sector in the
     households engine's user-accepted table (households.yaml sector_division, A-HH-1: 1950s persons by district) is fitted to
     it by iterative proportional fitting over its goods weighted by their 1958 workers, so production and households open
     with the same map; goods keep their relative geography. Sectors not in that table keep their goods' own splits."""

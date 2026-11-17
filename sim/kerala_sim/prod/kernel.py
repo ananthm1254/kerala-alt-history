@@ -231,7 +231,7 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     # adoption: conversion of existing capacity (D20 step 7)
     conv_log = []
     displaced = np.zeros(S)
-    displaced_d = np.zeros((5, S))                      # D23 L1 (A-PL-6): by division too
+    displaced_d = np.zeros((5, S))                      # D23 L1 (A-LK-6): by division too
     if not frozen:
         for i in range(len(q_e)):
             if named[i] or e["cap"][i] <= 0:
@@ -420,7 +420,7 @@ def aggregate(st0, cat, par, q_e, vc, lab, prof, K_e, A, D, q, net, unmet, f) ->
     out["q_dg"] = np.bincount(k, weights=q_e, minlength=n).reshape(5, cat.G)
     out["emp_dg"] = np.bincount(k, weights=emp_e, minlength=n).reshape(5, cat.G)
     out["va_dg"] = np.bincount(k, weights=va_real_e, minlength=n).reshape(5, cat.G)
-    # D23 L1 (A-PL-2..5): wage bill (tier-weighted workers, relative units), workers by tier, and operating surplus by owner type, each by
+    # D23 L1 (A-LK-2..5): wage bill (tier-weighted workers, relative units), workers by tier, and operating surplus by owner type, each by
     # division x sector, for households and labour (prod.dist). Shares only: econ keeps the totals.
     ds = e["div"] * S + s_e
     wage_e = emp_e * (cat.tier[e["tech"]] @ tw)

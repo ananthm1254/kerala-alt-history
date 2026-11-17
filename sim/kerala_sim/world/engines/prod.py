@@ -150,13 +150,13 @@ class Prod(BaseEngine):
                                                    "p_level": round(float(inp["econ_sector"]["p_level"]), 4)}}
         from .. import links
         from ...econ import regions as _regions
-        tpop = links.sim_taluk_pop(world, tick.year, self.key) if links.live(world, "taluk_pop", tick.label) else None   # D23 L2 (A-PL-1)
+        tpop = links.sim_taluk_pop(world, tick.year, self.key) if links.live(world, "taluk_pop", tick.label) else None   # D23 L2 (A-LK-1)
         tm = taluks.TalukMap(self.cat, self.par, tick.year, _regions.build(tick.year, taluk_pop=tpop) if tpop else None)   # A-PD-32: rebuilt each year
         world.put("prod.taluk", {"year": out["year"], "taluks": tm.table(out, works_taluk=self.st.cal.get("works"))}, self.key)
         return Result(assumptions=["A-PD-19", "A-PD-27"])
 
     def _hh_demand(self, world, tick, inp: dict) -> None:
-        """D23 L4 (A-PL-9, A-PL-10): household demand from the households engine's year (households.demand_year). Econ's household
+        """D23 L4 (A-LK-9, A-LK-10): household demand from the households engine's year (households.demand_year). Econ's household
         growth stays the total; the mix across the LES categories follows households' real spending shares against the first year the
         link acted, and the Engel index is econ's income per head at that year moved by the spending-weighted mean of each class's
         real income per head since then, so a shift of income between classes changes what is bought."""

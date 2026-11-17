@@ -1353,3 +1353,42 @@ Shadow from 1959-01; nothing reads it. Design `sim/design/D20-production-layer.m
 | A-PD-38 | Named works: 15 works existing at the base (params/prod/works.csv from prod_large_works_1958.csv: FACT, Indal, TCC, Travancore Rayons, IRE, Punalur Paper, ALIND, TTP...) carved out of their good's bins (works_share 0.6 / works of the good), division from the taluk's geography, placed whole in their taluk; capacity changes only by decision (kernel input commission / close) | B works / C shares | calibrate.carve_works; kernel.commission |
 | A-PD-39 | labour_int of thirteen capital-heavy goods fitted (calibrate.fit_labour) so 1958 workers by good equal the factory returns (prod.yaml labour_targets_1958: aluminium 850, paper 1,103, rayon pulp 1,500...); cotton yarn and machinery left out (wages 78% and 73% of value added, Census of Manufactures 1958, Stat. Abstract 1959-60 t.8.1). A named work's share of its good = its staff ÷ the good's workers. The sector total stays econ's | B | base_1958.csv, prod.yaml |
 | A-PD-40 | wage level by good (wfac, 0.4-1): a good that cannot open with a 5% margin at the sector wage pays less (small-scale and unorganised workers); workers unchanged. Goods below 0.4 or adjusted are flagged (cal wfac_flag) for good-level wage data | C | prod.yaml min_base_margin, min_wage_factor |
+
+## D23: production links (T-0142 P1-P3; builder Claude, 2026-11-17)
+Ids A-LK-* (A-PL-* is plantations', T-0060). Every link has a dated switch `live_from` (9999 = off) in `params/links.yaml`,
+levers `links.*` in `policy/params/links.yaml`. With every switch off the 1959-60 run equals the baseline exactly (diff tol 0).
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-LK-0 | A live link reads production's shadow channels from the lag table directly (the dated switch is the permission); nothing is read at 9999 | design | world/links.py read |
+| A-LK-1 | L2: production's taluk weights and econ's regions use the simulated January population by taluk (demography.N via crosswalk.taluk_slots) instead of the 2011 Census; a taluk with no slot keeps its 2011 figure scaled by its division's sim/2011 ratio | B | links.py sim_taluk_pop; econ/regions.py build |
+| A-LK-2 | L1: households' sector-by-division weights blend production's division shares (wage bill for earnings, household, group and co-op surplus for profits) with the A-HH-1 table, weight `blend` 1 | C | households._prod_adjust |
+| A-LK-2b | Production's opening division split of each sector is fitted by IPF to households' A-HH-1 table (`division_target: households`), so both engines agree at the base | C | prod/calibrate.division_table |
+| A-LK-3 | Households keep their own sector x class earnings rows; production moves them by the *change* in its tier and owner mix since the link's first year (tier -> class map by settlement, weak). The first version, which paid wages by tier alone, starved owners and tenants of farm family labour (deprivation 10% -> 38%) and was dropped | C (weak map) | links.yaml hh_income.tier_class; households._class_mix |
+| A-LK-4 | Co-operative surplus to members: worker 0.5, labourer 0.3, tenant 0.2 | C weak | links.yaml coop_members |
+| A-LK-5 | Profit drawings by owner type: household establishments to owners and business half each, domestic groups to business; state and foreign surplus stays out of household income (econ's) | C | links.yaml owner_class |
+| A-LK-6 | 60% of the year's displaced workers (production, by division) fall from worker to labourer in January | C | households._displaced |
+| A-LK-7 | Unemployment by division: the state labour force shared by working-age persons (demography.N), jobs by production's workers by division; both sum to the state figures | C | labour._by_division |
+| A-LK-8 | L1b: migration's job-chance factor uses the division's unemployment against its value at the link's start | C | migration._division_factors |
+| A-LK-9 | L4: production's household demand by good moves with households' real spending by class x LES good (share against the first year's) | C | prod._hh_demand |
+| A-LK-10 | Production's Engel income index = base income x exp(sum of class spending weights x ln real income growth by class) | C | prod._hh_demand |
+| A-LK-11..13 | L3 (P6): level -> tier offer shares; tier wage = base x max(1, D/S)^(1/epsilon), epsilon 2; on-the-job upgrade 2% a year | C | links.yaml skills |
+| A-LK-14..16 | L5 (P9): 30% of an expansion placed afresh by a logit on wage, unemployment, power, port, travel, cluster; power shares until a grid | C | links.yaml location |
+
+## D24: education (T-0142 P4-; builder Claude, 2026-11-17)
+Engine `world/engines/education.py`, kernel `education/stock.py`, params `params/education.yaml` (levers `education.*`),
+register `params/education_register.yaml`. Shadow from 1959-01; nothing reads it until the E3 links. Replay 1959-60 unchanged.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-ED-1 | Canon's "adult literacy" (society's rows, 63.8% Dec 1958) is applied as literacy of persons aged 5+, as demography's A-DM2-3 does; the stock matches society's rows by division x sex exactly (5+), by community before that scaling; women's rates by community = men's x the division's women/men ratio. Opening 1959-01: 63.91% (society 63.97%). Real Kerala: 55.08% (5+, 1961 Census) | canon / C | stock.opening |
+| A-ED-2 | Literacy reaches a cohort's rate linearly between ages 5 and 8 (a slower ramp cannot reach society's 94% for savarna men aged 5+) | C | education.yaml opening.ramp_to_age |
+| A-ED-3 | Cohort gradient: logit literacy falls 0.0352 per year of age, from real Kerala 5+ literacy 12.85% (1901) to 55.08% (1961), Census 1971 Portrait of Population p.103 | B | opening.cohort_logit_slope |
+| A-ED-4 | Years of schooling by level: 0, 1, 4, 7, 10, 12, 12, 15, 17 | C | years_of_schooling |
+| A-ED-5 | Split of the literate over the eight levels: .20 / .30 / .25 / .19 / .025 / .02 / .012 / .003, summing to A-DM2-3's placeholder groups; the 1961 Census table by level is a research gap | weak | opening.literate_split |
+| A-ED-6 | Levels from secondary up rise for younger cohorts by exp(0.02 x (birth year - 1934)); a level opens at its minimum age (SSLC 15, degree 20, ...) | weak | opening.level_cohort_slope, min_age_level |
+| A-ED-7 | Opening institution register: 26 rows from canon (state/world-state.md, timeline, wiki) extracted 2026-11-17; places and divisions blank where canon names none | canon | params/education_register.yaml |
+| A-ED-8 | Each month the stock ages like the cohort kit (1/12 of each age moves up) and is rescaled cell by cell to demography.N: deaths and moves equal across levels; movers take the destination cell's mix (until migration publishes flows) | C | stock.age_month, rescale |
+| A-ED-9 | A cell empty last month and filled now takes its division's shares for that age, sex and community | C | stock.rescale |
+| A-ED-10 | The islands take Malabar's rates (society has no islands row) | C | stock.ROW_FOR |
+| E0 gap | Until E1 (schools) no child gains literacy, so 5+ literacy drifts down about 2 points a year in E0-only runs (63.9 -> 59.9, 1959-60); shadow only | — | — |

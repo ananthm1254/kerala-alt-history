@@ -1,0 +1,30 @@
+# Education and research institution register, draft (canon up to 1958).
+# Built from grep of state/world-state.md, timeline/ (to 1958) and wiki/ for college, university,
+# polytechnic, institute, training college, research station, laboratory, medical school, law class,
+# engineering college, school of. Only what the files state. Blank = not stated.
+# Merged: Maharaja's College = Raja's Free School = Raja's College. Law class kept as its own row.
+# Please review the unsure rows before this is used as a register.
+- {name: "Maharaja's College (Raja's Free School / Raja's College)", kind: arts_college, place: "Thiruvananthapuram", division: travancore, management: '', opened: 1836, status: open, source: "timeline/1836.md:18; timeline/1866.md:18; timeline/1873.md:18; wiki/institutions/maharaja-s-college.md:9"}
+- {name: "CMS College, Kottayam", kind: arts_college, place: "Kottayam", division: '', management: private, opened: null, status: open, source: "timeline/1838.md:37; timeline/1857.md:19; wiki/institutions/education-in-kerala.md:108"}
+- {name: "Calicut college", kind: arts_college, place: "Calicut", division: malabar, management: '', opened: 1855, status: open, source: "timeline/1855.md:18; timeline/1857.md:19; wiki/institutions/university-of-kerala.md:56"}
+- {name: "Mangalore college", kind: arts_college, place: "Mangalore", division: canara, management: '', opened: 1857, status: open, source: "timeline/1857.md:19; wiki/institutions/university-of-kerala.md:56"}
+- {name: "Ernakulam college", kind: arts_college, place: "Ernakulam", division: cochin, management: '', opened: 1875, status: open, source: "timeline/1875.md:24; timeline/1877.md:58"}
+- {name: "St Aloysius College", kind: arts_college, place: "Mangalore", division: canara, management: private, opened: 1880, status: open, source: "timeline/1880.md:22; wiki/institutions/university-of-kerala.md:74"}
+- {name: "Women's College, Thiruvananthapuram", kind: arts_college, place: "Thiruvananthapuram", division: travancore, management: government, opened: 1886, status: open, source: "timeline/1886.md:19; wiki/people/moolam-thirunal.md:47"}
+- {name: "Sanskrit College, Thiruvananthapuram", kind: sanskrit, place: "Thiruvananthapuram", division: travancore, management: government, opened: 1885, status: open, source: "timeline/1885.md:20; wiki/institutions/sanskrit-college-thiruvananthapuram.md"}
+- {name: "Medical School, Thiruvananthapuram", kind: medical, place: "Thiruvananthapuram", division: travancore, management: government, opened: 1883, status: open, source: "timeline/1883.md:18; wiki/institutions/medical-school-thiruvananthapuram.md:27"}
+- {name: "Law class at Raja's College", kind: law, place: "Thiruvananthapuram", division: travancore, management: '', opened: 1875, status: open, source: "timeline/1875.md:24; wiki/institutions/university-of-kerala.md:66"}
+- {name: "University of Kerala", kind: university, place: '', division: '', management: '', opened: 1857, status: open, source: "timeline/1857.md:18; timeline/1937.md:21; wiki/institutions/university-of-kerala.md:46"}
+- {name: "Normal school for vernacular teachers", kind: teacher_training, place: "Thiruvananthapuram", division: travancore, management: '', opened: 1841, status: open, source: "wiki/institutions/education-in-kerala.md:105; wiki/people/subba-rao-dewan.md:47"}
+- {name: "Technical Institute, Thiruvananthapuram", kind: other, place: "Thiruvananthapuram", division: travancore, management: '', opened: 1893, status: open, source: "timeline/1893.md:21; wiki/economy/udyoga-programme.md:38"}
+- {name: "Kerala Industrial Reconstruction Institute", kind: other, place: '', division: '', management: '', opened: 1933, status: open, source: "timeline/1928.md:30; wiki/people/chithira-thirunal.md:39"}
+- {name: "Kottayam Seminary", kind: other, place: "Kottayam", division: '', management: '', opened: 1815, status: open, source: "wiki/institutions/kottayam-seminary.md:28"}
+- {name: "Alwaye Polytechnic", kind: polytechnic, place: "Alwaye", division: '', management: '', opened: 1953, status: open, source: "timeline/1953/12.md:23; timeline/1953/12.md:47; timeline/1951/08.md:48"}
+- {name: "Quilon Polytechnic", kind: polytechnic, place: "Quilon", division: '', management: '', opened: 1954, status: open, source: "timeline/1954/05.md:44; timeline/1951/08.md:49"}
+- {name: "Calicut Polytechnic", kind: polytechnic, place: "Calicut", division: malabar, management: '', opened: 1954, status: open, source: "timeline/1954/05.md:44; timeline/1951/08.md:50"}
+- {name: "teacher training colleges (unnamed, N not stated)", kind: teacher_training, place: '', division: '', management: '', opened: 1953, status: open, source: "timeline/1953/12.md:23; timeline/1953/12.md:47; timeline/1952/01.md:19"}
+- {name: "Trivandrum Medical College", kind: medical, place: "Thiruvananthapuram", division: travancore, management: '', opened: 1954, status: open, source: "timeline/1954/11.md:54; timeline/1958/08.md:44; timeline/1951/08.md:19"}
+- {name: "Calicut Medical College", kind: medical, place: "Calicut", division: malabar, management: '', opened: 1956, status: open, source: "timeline/1956/10.md:51; wiki/institutions/calicut-medical-college.md:19"}
+- {name: "Kerala Engineering College (also 'Malabar engineering college' in 1958)", kind: engineering, place: '', division: malabar, management: '', opened: null, status: under_construction, source: "timeline/1954/08.md:60; timeline/1957/12.md:64; timeline/1958/08.md:47; state/world-state.md:210"}
+- {name: "Industrial training institute, Kalamassery", kind: iti, place: "Kalamassery", division: '', management: '', opened: null, status: under_construction, source: "state/world-state.md:209; timeline/1957/10.md:53; timeline/1957/_year.md:86"}
+- {name: "Industrial training institute, Quilon", kind: iti, place: "Quilon", division: '', management: '', opened: null, status: under_construction, source: "state/world-state.md:209; timeline/1957/10.md:53; timeline/1957/_year.md:86"}

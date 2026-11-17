@@ -311,7 +311,7 @@ class Labour(BaseEngine):
         return res
 
     def _by_division(self, world, tick: Tick, lf: float, emp: float) -> dict | None:
-        """D23 L1 (A-PL-7): unemployment by division while links.labour_div is live. The force is the state force shared by the
+        """D23 L1 (A-LK-7): unemployment by division while links.labour_div is live. The force is the state force shared by the
         division's working-age persons (demography.N); jobs are the state's employed shared by production's workers by division
         (prod.dist emp_div x sector workers). Both sum to the state figures, so the state rate is unchanged."""
         from .. import links

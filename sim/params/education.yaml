@@ -1,0 +1,61 @@
+# D24 education engine (sim/design/D24-education-research.md). Phase E0: register and attainment stock, shadow from 1959-01.
+# Levers: policy/params/education.yaml mirrors every number here (links-style overlay, prefix "education").
+levels: [none, literate, primary, upper_primary, secondary, higher_secondary, technical, degree, postgraduate]
+years_of_schooling: [0, 1, 4, 7, 10, 12, 12, 15, 17]      # A-ED-4: years by level (Kerala stages: primary I-IV, upper primary V-VII, SSLC X, pre-degree/HS XII)
+opening:
+  # A-ED-1: canon's "adult literacy" (society.rows, 63.8% in Dec 1958) is applied as the literacy of persons aged 5+, as demography's
+  # placeholder A-DM2-3 already does; the stock matches society's rows by division x sex exactly and by community approximately.
+  min_age: 5
+  ramp_to_age: 8                     # A-ED-2: literacy reaches the cohort's rate linearly between ages 5 and 8 (a lower ramp cannot reach
+                                     # society's 94% for savarna men aged 5+)
+  # A-ED-3 (B): the cohort gradient in logit literacy per year of birth, from real Kerala's 5+ literacy 12.85% (1901) and
+  # 55.08% (1961), Census 1971 Portrait of Population p.103 (grade A): (logit .5508 - logit .1285) / 60 = 0.0352.
+  cohort_logit_slope: 0.0352
+  # A-ED-5 (weak, placeholder): the split of the literate aged 25+ over the eight levels above none. It sums to demography's
+  # A-DM2-3 placeholder groups (no-school .20; primary .55 = primary .30 + upper primary .25; secondary .19; HS .045 = HS .025 +
+  # technical .02; degree .015 = degree .012 + postgraduate .003). The 1961 Census table of educated persons by level is a
+  # research gap (research/real-education-kerala-1950-1991.md).
+  literate_split: [0.20, 0.30, 0.25, 0.19, 0.025, 0.02, 0.012, 0.003]
+  # the highest level reachable at each age (a level's minimum age): younger cohorts hold the remainder at the highest level open
+  min_age_level: [0, 5, 9, 12, 15, 17, 18, 20, 22]
+  # A-ED-6 (weak): younger adult cohorts hold more of the higher levels: the share at secondary and above among the literate
+  # multiplies by exp(level_cohort_slope x (birth year - 1934)), renormalised (school expansion since the 1930s)
+  level_cohort_slope: 0.02
+register:
+  # A-ED-7: the opening institution register from canon (D24 section 1); rows added by events and by E2's applications rule
+  file: params/education_register.yaml
+# ---- E1-E2: the school and college year (kerala_sim/education/schools.py), each June
+# A-ED-11: a stage's completion age (Kerala: std II literate by 8, lower primary IV at 10, upper primary VII at 13, SSLC X at 16,
+# pre-degree at 18, technical (ITI, polytechnic) at 19, degree at 21, postgraduate at 23); `span`: the ages counted as its pupils
+# (A-ED-12; literate's span is lower primary I-IV); `places`: which places ration it (A-ED-13).
+stages:
+  literate:         {age: 8,  span: [6, 9],   places: schools}
+  primary:          {age: 10, span: null,     places: schools}
+  upper_primary:    {age: 13, span: [10, 12], places: schools}
+  secondary:        {age: 16, span: [13, 15], places: schools}
+  higher_secondary: {age: 18, span: [16, 17], places: colleges}
+  technical:        {age: 19, span: [16, 18], places: technical}
+  degree:           {age: 21, span: [18, 20], places: colleges}
+  postgraduate:     {age: 23, span: [21, 22], places: colleges}
+places:
+  # A-ED-13 (C): places against the pupils the base continuation would bring, each over its opening value; below 1 it cuts
+  # the odds of every stage it rations by ratio^eta. Schools: payroll's filled teacher posts (teachers_govt + teachers_aided).
+  # Colleges and technical: register seat units (seat_units by kind) of institutions open.
+  eta: 1.0
+  teacher_cadres: [teachers_govt, teachers_aided]
+  seat_units:
+    colleges: {arts_college: 1.0, medical: 0.3, engineering: 0.5, law: 0.2, sanskrit: 0.2, teacher_training: 0.3}
+    technical: {polytechnic: 1.0, iti: 1.0}
+policy:
+  # A-ED-14: odds multipliers by stage and by community (1 = the opening trend). Catalogue instruments and year decisions move
+  # these (free meals, fee abolition, scholarships, reservation) through levers education.policy.*.
+  stage_odds: {literate: 1.0, primary: 1.0, upper_primary: 1.0, secondary: 1.0, higher_secondary: 1.0, technical: 1.0, degree: 1.0, postgraduate: 1.0}
+  community_odds: {savarna: 1.0, avarna: 1.0, bonded: 1.0, christian: 1.0, muslim: 1.0}
+applications:
+  # A-ED-15 (C, E2): when the college places ratio is below `threshold` in June, managements apply for new arts colleges:
+  # number = ceil(shortfall x opening colleges); placed in the division with the largest unmet demand, management by the
+  # community with the largest unmet demand there (christian, savarna and muslim bodies: aided; avarna and bonded: aided via
+  # SNDP-type societies; none: government); `sanction` is the share the government grants (lever).
+  threshold: 0.95
+  sanction: 1.0
+  technical_threshold: 0.95

@@ -2,7 +2,7 @@
 
     live(world, "hh_income", tick)  -> bool        the link acts in this month
     par(world, tick)                -> dict        params/links.yaml with every `links.*` change in force applied
-    sim_taluk_pop(world, year)      -> {taluk_id: persons} or None   (L2, A-PL-1)
+    sim_taluk_pop(world, year)      -> {taluk_id: persons} or None   (L2, A-LK-1)
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def live(world, name: str, label: str) -> bool:
 
 
 def sim_taluk_pop(world, year: int, key: str = "links") -> dict | None:
-    """A-PL-1: persons by taluk id from the January demography array (all ages), via crosswalk.taluk_slots(year). None if absent."""
+    """A-LK-1: persons by taluk id from the January demography array (all ages), via crosswalk.taluk_slots(year). None if absent."""
     from .crosswalk import taluk_slots
     from .errors import ShadowLeak
     try:
@@ -49,7 +49,7 @@ def sim_taluk_pop(world, year: int, key: str = "links") -> dict | None:
 
 
 def read(world, path: str, reader: str, label: str, name: str):
-    """A-PL-0: the lagged value of `path` (a prod channel) for a reader whose link `name` is live at `label`, else None.
+    """A-LK-0: the lagged value of `path` (a prod channel) for a reader whose link `name` is live at `label`, else None.
     The production engine runs in shadow mode (params/world_modes.yaml) and the World's guard stops native engines reading shadow
     channels; a live D23 switch is the deliberate, dated permission, so the lag table is read directly. Nothing is read while the
     switch is at 9999."""
