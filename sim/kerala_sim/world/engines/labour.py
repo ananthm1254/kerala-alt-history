@@ -308,6 +308,11 @@ class Labour(BaseEngine):
         bd = self._by_division(world, tick, lf, emp)
         if bd is not None:
             res["by_division"] = bd
+        from .. import links                            # D23 L3 (A-LK-11..13): educated unemployment by tier, reported while links.skills is live
+        sk = (links.read(world, "prod.dist", self.key, tick.label, "skills") or {}).get("skills")
+        if sk:
+            res["educated_unemployed_k"] = dict(zip(sk["tiers"], sk["educated_unemployed_k"]))
+            res["educated_unemployed_year"] = sk["year"]
         return res
 
     def _by_division(self, world, tick: Tick, lf: float, emp: float) -> dict | None:

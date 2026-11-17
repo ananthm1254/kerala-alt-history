@@ -36,6 +36,37 @@ def par(world, label: str) -> dict:
     return p
 
 
+def live(world, name: str, label: str) -> bool:
+    """E3: the link `name` (params/education.yaml links) acts at `label`."""
+    v = ((par(world, label).get("links") or {}).get(name) or {}).get("live_from", 9999)
+    return int(label[:4]) >= int(float(v))
+
+
+def read(world, path: str, label: str, name: str):
+    """A-ED-16..18 (as A-LK-0): the lagged value of an education channel for a reader whose link `name` is live, else None."""
+    if not live(world, name, label):
+        return None
+    return getattr(world, "lag", {}).get(path.lstrip("~"))
+
+
+def edu6(C: np.ndarray) -> np.ndarray:
+    """demography.edu's layout (80, 21, 2, 5, 6) from the stock: 5-year age groups (100+ last), grades none, literate without
+    schooling, primary (primary and upper primary), secondary, higher secondary (with technical), degree (with postgraduate)."""
+    G = np.array([0, 1, 2, 2, 3, 4, 4, 5, 5])
+    X = C.sum(axis=1)                                        # (80, 101, 2, 5, 9)
+    Y = np.zeros(X.shape[:-1] + (6,))
+    for lv, g in enumerate(G):
+        Y[..., g] += X[..., lv]
+    Z = np.zeros((X.shape[0], 21) + X.shape[2:4] + (6,))
+    for g in range(20):
+        Z[:, g] = Y[:, 5 * g:5 * g + 5].sum(axis=1)
+    Z[:, 20] = Y[:, 100]
+    t = Z.sum(axis=-1, keepdims=True)
+    out = np.where(t > 0, Z / np.where(t > 0, t, 1.0), 0.0)
+    out[..., 0] = np.where(t[..., 0] > 0, out[..., 0], 1.0)
+    return out
+
+
 def register(p: dict) -> list[dict]:
     f = (p.get("register") or {}).get("file")
     if not f:
@@ -50,7 +81,7 @@ class Education(BaseEngine):
     phase = "social"
     after = ("demography", "society")
     reads = ("demography.N", "society.rows", "payroll.year")
-    writes = ("education.stock", "education.register", "education.year")
+    writes = ("education.stock", "education.register", "education.year", "education.edu6")
 
     def __init__(self) -> None:
         self.C: np.ndarray | None = None
@@ -59,6 +90,7 @@ class Education(BaseEngine):
         self.base: dict = {}             # E1-E2 opening: enrolment by stage, teachers, seat units, colleges (A-ED-13)
         self.added: list[dict] = []      # E2: institutions added by the applications rule (A-ED-15)
         self.year_log: dict = {}
+        self.lit_mult: np.ndarray | None = None  # the school year's literacy odds (A-ED-11c), set each June
 
     # ---- E1-E2
     def _teachers(self, world, p) -> float | None:
@@ -112,6 +144,7 @@ class Education(BaseEngine):
         eta = float(p["places"]["eta"])
         mult = {name: pmult[name] * min(1.0, ratio.get(st.get("places"), 1.0)) ** eta for name, st in stages.items()}
         self.C, out = schools.june(self.C, y, K, op, y0, stages, mult)
+        self.lit_mult = np.asarray(mult["literate"], float)
         E = schools.enrolment(self.C, y, K, op, y0, stages, mult)
         new = self._applications(p, y, ratio, Eb, sd)
         T = self._teachers(world, p) or self.base["teachers"]
@@ -178,10 +211,14 @@ class Education(BaseEngine):
             self.C, self.ks = stock.opening(N, sd, rows, p["opening"], tick.year, len(p["levels"]))
             self.opened = tick.label
             self._open_base(world, p, tick.year, sd)
+            self.lit_mult = np.ones((len(sd), 2, 5))
             assumptions += ["A-ED-1", "A-ED-2", "A-ED-3", "A-ED-5", "A-ED-6", "A-ED-10"]
         else:
             self.C = stock.rescale(stock.age_month(self.C), N, sd)
             assumptions += ["A-ED-8", "A-ED-9"]
+            if self.lit_mult is not None and tick.month != 6:          # A-ED-11c: literacy accrues through the school year
+                self.C, _ = schools.june(self.C, tick.year, schools.k_array(self.ks, sd), p["opening"], int(self.base["year0"]),
+                                         p["stages"], {"literate": self.lit_mult}, only=("literate",))
         ind_y = {}
         if tick.month == 6 and tick.label != self.opened:
             rec = self._june(world, tick, p, sd)
@@ -200,6 +237,7 @@ class Education(BaseEngine):
         S = stock.summary(self.C, sd, p["levels"], p["years_of_schooling"])
         S.update({"year": tick.year, "month": tick.month, "opened": self.opened})
         world.put("education.stock", S, self.key)
+        world.put("education.edu6", edu6(self.C), self.key)
         if tick.month == 1 or tick.label == self.opened:
             world.put("education.register", register(p) + self.added, self.key)
         ind = {"edu_lit_5plus_pct": round(100 * S["lit_5plus"], 2), "edu_lit_15plus_pct": round(100 * S["lit_15plus"], 2),
@@ -212,7 +250,8 @@ class Education(BaseEngine):
         if self.C is None:
             return
         folder.mkdir(parents=True, exist_ok=True)
-        np.savez_compressed(folder / "education_stock.npz", C=self.C.astype(np.float32))
+        np.savez_compressed(folder / "education_stock.npz", C=self.C.astype(np.float32),
+                            **({"lit_mult": self.lit_mult} if self.lit_mult is not None else {}))
         (folder / "education.json").write_text(json.dumps({"opened": self.opened, "ks": self.ks, "base": self.base,
                                                                          "added": self.added, "year_log": self.year_log}, indent=1), encoding="utf-8")
 
@@ -221,6 +260,7 @@ class Education(BaseEngine):
         if z.exists():
             with np.load(z) as npz:
                 self.C = np.array(npz["C"], dtype=float)
+                self.lit_mult = np.array(npz["lit_mult"], dtype=float) if "lit_mult" in npz.files else None
             meta = json.loads((folder / "education.json").read_text(encoding="utf-8"))
             self.opened, self.ks = meta.get("opened"), meta.get("ks", {})
             self.base, self.added, self.year_log = meta.get("base", {}), meta.get("added", []), meta.get("year_log", {})

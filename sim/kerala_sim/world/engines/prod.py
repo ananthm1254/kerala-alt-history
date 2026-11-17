@@ -86,7 +86,8 @@ class Prod(BaseEngine):
     key = "prod"
     cadence = frozenset({"M"})
     phase = "close"
-    reads = ("econ.year", "labour.month", "firms_agent.hurdle", "development.power")
+    reads = ("econ.year", "labour.month", "firms_agent.hurdle", "development.power",
+             "~education.stock")       # D23 L3 (A-LK-11..13): only while links.skills is live
     writes = ("prod.year", "prod.goods", "prod.taluk", "prod.dist")
     posts = ()
 
@@ -134,12 +135,17 @@ class Prod(BaseEngine):
         self._hh_demand(world, tick, inp)                                  # D23 L4: nothing unless links.hh_demand is live
         if self.par.get("prereq"):                                     # lever prod.prereq.<name> (1 met / 0 not): a licence, port, irrigation or power override
             inp["prereq_ok"] = {**(inp.get("prereq_ok") or {}), **{k: bool(int(v)) for k, v in self.par["prereq"].items()}}
-        self.st, out = kernel.step(self.st, self.cat, self.par, inp)
-        self.twin, tw = kernel.step(self.twin, self.cat, self.par, {**inp, "frozen": True})
+        par_y = self._skills(world, tick)                                  # D23 L3: tier wages from the education stock, else self.par
+        self.st, out = kernel.step(self.st, self.cat, par_y, inp)
+        self.twin, tw = kernel.step(self.twin, self.cat, par_y, {**inp, "frozen": True})
+        self.last_emp_tier = np.asarray(out["emp_tier"], float).tolist()
         py, pg = publish(self.cat, self.st, out, tw), goods_table(self.cat, self.st, out)
         world.put("prod.year", py, self.key)
         world.put("prod.goods", pg, self.key)
-        world.put("prod.dist", dist_table(self.par, out), self.key)                     # D23 L1
+        dt = dist_table(self.par, out)                                                 # D23 L1
+        if getattr(self, "l3_year", None) and self.l3_year.get("year") == tick.year:
+            dt["skills"] = self.l3_year                                                # D23 L3
+        world.put("prod.dist", dt, self.key)
         rd = lambda a: {s: round(float(v), 4) for s, v in zip(SECTORS, a)}      # noqa: E731
         self.years[str(out["year"])] = {"year": {k: v for k, v in py.items() if k != "conversions"}, "goods": pg["goods"],
                                         "profit_lakh": rd(out["profit_s"]),
@@ -154,6 +160,52 @@ class Prod(BaseEngine):
         tm = taluks.TalukMap(self.cat, self.par, tick.year, _regions.build(tick.year, taluk_pop=tpop) if tpop else None)   # A-PD-32: rebuilt each year
         world.put("prod.taluk", {"year": out["year"], "taluks": tm.table(out, works_taluk=self.st.cal.get("works"))}, self.key)
         return Result(assumptions=["A-PD-19", "A-PD-27"])
+
+    def _skills(self, world, tick) -> dict:
+        """D23 L3 (A-LK-11..13), while links.skills is live: the supply of each skill tier from the education stock (persons 15-59 by
+        level, offered to tiers by links.yaml level_tier, then on-the-job upgrading: a share 1-(1-u)^10 of each tier moves up one,
+        ten years being the assumed mean experience), against production's workers by tier last year. The tier wage multiplies by
+        max(1, (D/S) / (D/S at the link's first year))^(1/epsilon), so the base is unchanged and a skill gap raises the cost of
+        skill-heavy techniques. Educated unemployment (skilled, technical, managerial) = supply x the first year's absorption -
+        demand, where positive. Returns the params for this year's step."""
+        from .. import links
+        if not links.live(world, "skills", tick.label):
+            return self.par
+        if not getattr(self, "last_emp_tier", None):                   # after a load: last year's record
+            wt = ((self.years.get(str(tick.year - 1)) or {}).get("year") or {}).get("workers_by_tier_k") or {}
+            if not wt:
+                return self.par
+            self.last_emp_tier = [float(wt.get(t, 0.0)) for t in self.par["tiers"]]
+        es = getattr(world, "lag", {}).get("education.stock")
+        if not es or not es.get("persons_k_15_59_div_level"):
+            return self.par
+        lp = links.par(world, tick.label)["skills"]
+        tiers = list(self.par["tiers"])
+        sup = np.zeros(len(tiers))
+        for d, lv in es["persons_k_15_59_div_level"].items():
+            for level, persons in lv.items():
+                for t, sh in (lp["level_tier"].get(level) or {}).items():
+                    sup[tiers.index(t)] += float(persons) * float(sh)
+        f = 1.0 - (1.0 - float(lp["upgrade_rate"])) ** 10
+        up = sup.copy()
+        for k in range(len(tiers) - 1):
+            up[k] -= sup[k] * f
+            up[k + 1] += sup[k] * f
+        dem = np.asarray(self.last_emp_tier, float)
+        b = getattr(self, "l3_base", None)
+        if not b:
+            b = self.l3_base = {"year": tick.year, "sup": up.tolist(), "dem": dem.tolist()}
+        s0, d0 = np.array(b["sup"], float), np.array(b["dem"], float)
+        rel = np.where((s0 > 0) & (up > 0) & (d0 > 0), (dem / np.where(d0 > 0, d0, 1)) / (up / np.where(s0 > 0, s0, 1)), 1.0)
+        mult = np.maximum(1.0, rel) ** (1.0 / float(lp["epsilon"]))
+        absorb = np.where(s0 > 0, d0 / np.where(s0 > 0, s0, 1), 0.0)
+        ue = np.maximum(0.0, up * absorb - dem)
+        ue[:2] = 0.0
+        self.l3_year = {"year": tick.year, "tiers": tiers, "supply_k": up.round(3).tolist(), "demand_k": dem.round(3).tolist(),
+                        "tier_wage_mult": mult.round(5).tolist(), "educated_unemployed_k": ue.round(3).tolist()}
+        par = dict(self.par)
+        par["tier_wage"] = (np.asarray(self.par["tier_wage"], float) * mult).tolist()
+        return par
 
     def _hh_demand(self, world, tick, inp: dict) -> None:
         """D23 L4 (A-LK-9, A-LK-10): household demand from the households engine's year (households.demand_year). Econ's household
@@ -223,8 +275,9 @@ class Prod(BaseEngine):
                                                       "real_index": self.real_index,
                                                       "price_hist": {str(k): v for k, v in self.price_hist.items()}}), encoding="utf-8")
         (folder / "years.json").write_text(json.dumps(self.years), encoding="utf-8")
-        if getattr(self, "l4_base", None):                                  # D23 L4, only once the link has acted
-            (folder / "links.json").write_text(json.dumps({"l4_base": self.l4_base}), encoding="utf-8")
+        lk = {k: getattr(self, k) for k in ("l4_base", "l3_base") if getattr(self, k, None)}   # D23 L4, L3: only once a link has acted
+        if lk:
+            (folder / "links.json").write_text(json.dumps(lk), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = folder / "prod.json"
@@ -236,7 +289,8 @@ class Prod(BaseEngine):
             if not self.price_hist and self.base:          # a state saved before A-PD-41: the base year at par
                 self.price_hist = {int(self.base["year"]): (float(self.base.get("cpi", 1.0)), 1.0)}
         lk = folder / "links.json"
-        self.l4_base = json.loads(lk.read_text(encoding="utf-8")).get("l4_base") if lk.is_file() else None
+        lkd = json.loads(lk.read_text(encoding="utf-8")) if lk.is_file() else {}
+        self.l4_base, self.l3_base = lkd.get("l4_base"), lkd.get("l3_base")
         y = folder / "years.json"
         self.years = json.loads(y.read_text(encoding="utf-8")) if y.is_file() else {}
 

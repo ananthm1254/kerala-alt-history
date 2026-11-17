@@ -99,3 +99,49 @@ def test_split_q_chain():
     q = schools.split_q(1945, CFG["opening"])
     assert all(0 < q[s] < 1 for s in range(2, 9))
     assert schools.split_q(1960, CFG["opening"])[4] > q[4]        # A-ED-6: later cohorts go further
+
+
+# ---- E3 links (T-0142 P6)
+from kerala_sim.world.engines import education as edeng
+
+
+class _FakeWorld:
+    def __init__(self, lag):
+        self.lag = lag
+        self.by_key = {}
+
+
+def test_edu6_layout(opened):
+    N, rows, sd, C = opened
+    e = edeng.edu6(C)
+    assert e.shape == (80, 21, 2, 5, 6)
+    assert np.allclose(e.sum(axis=-1), 1.0)
+    assert np.allclose(e[:, 0, ..., 0], 1.0)                     # under-5s hold no schooling
+
+
+def test_links_off_by_default():
+    w = _FakeWorld({"education.stock": {"x": 1}, "education.year": {"enrol_k": {"literate": 1.0}}})
+    for name in ("demography_edu", "payroll_driver", "society_literacy"):
+        assert not edeng.live(w, name, "1965-01")
+        assert edeng.read(w, "~education.stock", "1965-01", name) is None
+
+
+def test_payroll_driver_is_chained(monkeypatch):
+    from kerala_sim.world.engines.payroll import Payroll
+    from kerala_sim.world.contract import Tick
+    real_par = edeng.par
+
+    def par_live(world, label):
+        p = real_par(None, label)
+        p = {**p, "links": {**p["links"], "payroll_driver": {**p["links"]["payroll_driver"], "live_from": 1961}}}
+        return p
+    monkeypatch.setattr(edeng, "par", par_live)
+    pr = Payroll.__new__(Payroll)
+    pr._edu_cadres = set()
+    w = _FakeWorld({"education.year": {"enrol_k": {"literate": 2000.0, "upper_primary": 600.0, "secondary": 300.0, "degree": 15.0}}})
+    d1 = pr._enrol_driver(w, Tick(1961, 4), {"school_age": 5.0e6})
+    assert d1["school_age"] == pytest.approx(5.0e6)              # no jump at the switch
+    w.lag["education.year"]["enrol_k"]["literate"] = 2290.0      # pupils +10% (2900 -> 3190)
+    d2 = pr._enrol_driver(w, Tick(1962, 4), {"school_age": 5.0e6})
+    assert d2["school_age"] == pytest.approx(5.5e6)
+    assert pr._edu_cadres == {"teachers_govt", "teachers_aided"}

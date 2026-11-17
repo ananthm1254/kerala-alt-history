@@ -562,6 +562,9 @@ class EconAnnual(BaseEngine):
         lit_ref = float(prev["lit_dem_ref"]) if prev and prev.get("lit_dem_ref") is not None else lit_dem
         own_lit = float(pipeline.literacy(self.model.mode, y, self.model.pp, self.model.par))
         own_ref = float(prev["own_lit_ref"]) if prev and prev.get("own_lit_ref") is not None else own_lit
+        src = getattr(dem, "edu_source", "placeholder")             # D24 E3 (A-ED-16): demography's grades now come from the education stock
+        if prev and src != prev.get("edu_source", "placeholder"):    # re-anchor at the switch: econ's literacy carries on from last year's, then moves with the stock
+            lit_ref, own_ref = lit_dem, float(prev.get("literacy", own_ref))
         lit = min(max(own_ref + lit_dem - lit_ref, 0.0), 1.0)       # econ's level frozen at the handover; only demography's change moves it
         self.model.ext_labour[y] = {"pop": pop_k, "wpr": wpr, "literacy": lit}
         self.replay_labour[y] = dict(self.model.ext_labour[y])
@@ -572,6 +575,8 @@ class EconAnnual(BaseEngine):
             "own_literacy": round(own_lit, 5), "demography_literacy": lit_dem, "lit_dem_ref": lit_ref, "own_lit_ref": own_ref,
             "wa_share": round(wa_share, 6), "wa_share_ref": ref,
             "source": "demography core N and edu at the end of the month before (A-EC43b)"}
+        if src != "placeholder":
+            check["labour"]["edu_source"] = src
         world.put("econ.check", check, self.key)
 
     def plan_view(self, world, y: int, replan: bool = False):

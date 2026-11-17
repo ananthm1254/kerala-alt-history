@@ -61,7 +61,8 @@ class Society(BaseEngine):
 
     key = "society"
     cadence = frozenset({"M"})
-    reads = ("population.groups", "~development.education")
+    reads = ("population.groups", "~development.education",
+             "~education.stock")         # D24 E3 (A-ED-18): only while education links.society_literacy is live
     writes = ("society.literacy", "society.rows", "society.agitations")
 
     def __init__(self) -> None:
@@ -112,6 +113,32 @@ class Society(BaseEngine):
             sp = params.society()
             rng_soc = np.random.default_rng(y * 10 + 7)
             rows, sev = pk.society_year(sp, self.st, y, g, policy, rng_soc)
+            from . import education as _ed           # D24 E3 (A-ED-18): literacy from the education stock while the link is live
+            es = _ed.read(world, "~education.stock", tick.label, "society_literacy")
+            if es and es.get("lit_5plus_div_sex"):
+                # anchored at the switch (as econ, A-ED-16): society keeps its own level of that January and then moves with the
+                # stock's change since, by division x sex and by community x sex; its stratum state follows
+                anc = getattr(self, "edu_anchor", None)
+                if not anc:
+                    anc = self.edu_anchor = {"stock": es["lit_5plus_div_sex"],
+                                             "own": {r["division"]: {k: r[k] for k in r if k.startswith("lit_")} for r in rows},
+                                             "own_st": {d: dict(v) for d, v in self.st["lit"].items()}, "year": y}
+                for r in rows:
+                    d = r["division"]
+                    v, v0, o = es["lit_5plus_div_sex"].get(d), anc["stock"].get(d), anc["own"].get(d)
+                    if not v or not v0 or not o or "by_community" not in v:
+                        continue
+                    cl = lambda x: min(max(x, 0.0), 0.995)                              # noqa: E731
+                    r["lit_male"] = cl(o["lit_male"] + v["male"] - v0["male"])
+                    r["lit_female"] = cl(o["lit_female"] + v["female"] - v0["female"])
+                    r["lit_total"] = cl(o["lit_total"] + v["total"] - v0["total"])
+                    for key, val in v["by_community"].items():
+                        c, sx = key.split("|")
+                        dv = float(val) - float(v0["by_community"].get(key, val))
+                        if sx == "m" and f"lit_m_{c}" in o:
+                            r[f"lit_m_{c}"] = cl(o[f"lit_m_{c}"] + dv)
+                        if d in self.st["lit"] and key in anc["own_st"].get(d, {}):
+                            self.st["lit"][d][key] = cl(anc["own_st"][d][key] + dv)
             pop = sum(sum(v.values()) for v in g.values())
             lit = sum(r["lit_total"] * sum(g[r["division"]].values()) for r in rows) / pop
 
@@ -159,6 +186,8 @@ class Society(BaseEngine):
             "last_rows": self.last_rows,
             "last_agitations": self.last_agitations,
         }
+        if getattr(self, "edu_anchor", None):                      # D24 E3 (A-ED-18): only once the link has acted
+            data["edu_anchor"] = self.edu_anchor
         (folder / "society.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -169,6 +198,8 @@ class Society(BaseEngine):
             self.st = data.get("st")
             self.years_done = set(data.get("years_done", []))
             self.literacy = {int(k): v for k, v in data.get("literacy", {}).items()}
+            if data.get("edu_anchor"):
+                self.edu_anchor = data["edu_anchor"]
             self.last_lit = data.get("last_lit")
             self.last_rows = data.get("last_rows", [])
             self.last_agitations = data.get("last_agitations", [])

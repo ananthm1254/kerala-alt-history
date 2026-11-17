@@ -112,12 +112,16 @@ def _chain_q(level: int, birth: int, K, op, year0) -> np.ndarray:
     return p[:, None]
 
 
-def june(C: np.ndarray, year: int, K: np.ndarray, op: dict, year0: int, stages: dict, mult: dict) -> tuple[np.ndarray, np.ndarray]:
-    """The year's completions. Returns the new C and the outturn (80, 3, 2, 5, 9) in persons."""
+def june(C: np.ndarray, year: int, K: np.ndarray, op: dict, year0: int, stages: dict, mult: dict,
+         only: tuple | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """The year's completions. Returns the new C and the outturn (80, 3, 2, 5, 9) in persons. `only`: the stage names to run
+    (the monthly literacy top-up, A-ED-11c, runs ("literate",))."""
     C = C.copy()
     out = np.zeros(C.shape[:2] + C.shape[3:])
     ramp_lo, ramp_hi = int(op["min_age"]), int(op["ramp_to_age"])
     for name, st in stages.items():
+        if only is not None and name not in only:
+            continue
         s = LEVELS.index(name)
         pa = PARENT[s]
         cu = int(op.get("catch_up", 3))                    # A-ED-11b

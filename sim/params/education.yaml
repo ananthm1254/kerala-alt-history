@@ -24,6 +24,8 @@ opening:
   # A-ED-11b: each June top-up applies at the completion age and the next `catch_up` ages: the cohort kit ages 1/12 of an age a
   # month (exponential), so many children pass a single year of age between two Junes. The top-up is idempotent.
   catch_up: 3
+  # A-ED-11c: the literacy top-up (none -> literate, ages 5-11) also runs every month with the June odds, so literacy accrues
+  # through the school year instead of jumping each June (a seasonal 1.3-point swing in 5+ literacy otherwise)
 register:
   # A-ED-7: the opening institution register from canon (D24 section 1); rows added by events and by E2's applications rule
   file: params/education_register.yaml
@@ -62,3 +64,14 @@ applications:
   # professional colleges come by government decision (year proposals, catalogue), not by this rule.
   threshold: 0.95
   sanction: 1.0
+# ---- E3: links out (T-0142 P6). Each has a dated switch (9999 = off); with all at 9999 approved years replay unchanged.
+# A live link reads the education engine's shadow channels from the lag table directly (the dated switch is the permission, as A-LK-0).
+links:
+  demography_edu:
+    live_from: 9999           # A-ED-16: demography.edu (the 6-grade table econ's literacy reads, A-EC43b) from the stock each January
+  payroll_driver:
+    live_from: 9999           # A-ED-17: teacher posts follow school enrolment (chained to the school-age driver at the switch)
+    cadres: [teachers_govt, teachers_aided]
+    ptr_mult: 1.0             # pupils per teacher against the switch year's (below 1: more teachers per pupil)
+  society_literacy:
+    live_from: 9999           # A-ED-18: society's literacy rows and stratum state from the stock each January

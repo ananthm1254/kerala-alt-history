@@ -176,6 +176,9 @@ def summary(C: np.ndarray, slot_div: np.ndarray, levels: list[str], years: list[
             continue
         Cd = C[idx][:, :, 5:].sum(axis=(0, 1, 2))               # (2, 5, L)
         by_div[dname] = {sx: float(1.0 - Cd[s, :, 0].sum() / max(Cd[s].sum(), 1e-9)) for s, sx in ((1, "male"), (0, "female"))}
+        by_div[dname]["total"] = float(1.0 - Cd[..., 0].sum() / max(Cd.sum(), 1e-9))
+        by_div[dname]["by_community"] = {f"{c}|{sx}": float(1.0 - Cd[s, i, 0] / max(Cd[s, i].sum(), 1e-9))
+                                         for i, c in enumerate(COMMUNITIES) for s, sx in ((1, "m"), (0, "f"))}
         by_div_level[dname] = {lv: float(v) / 1e3 for lv, v in zip(levels, C[idx][:, :, 15:].sum(axis=(0, 1, 2, 3, 4)))}
         by_div_level_wa[dname] = {lv: float(v) / 1e3 for lv, v in zip(levels, C[idx][:, :, 15:60].sum(axis=(0, 1, 2, 3, 4)))}
     out["lit_5plus_div_sex"] = by_div

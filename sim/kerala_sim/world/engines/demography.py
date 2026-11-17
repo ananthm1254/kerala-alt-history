@@ -550,7 +550,8 @@ class Demography(BaseEngine):
     after = ("population",)
     handles = ("flood", "landslide", "cyclone")           # T-0055 X03: the dead of a disaster come out of the taluks (native months only)
     reads = ("population.groups", "population.vitals", "society.rows", "~flows.year", "health.mort_mult",
-             "~agriculture.mort_mult")         # T-0053 item 7 (A06): the food-stress channel, from 1952-01 (lagged: no read cycle)
+             "~agriculture.mort_mult",         # T-0053 item 7 (A06): the food-stress channel, from 1952-01 (lagged: no read cycle)
+             "~education.edu6")                # D24 E3 (A-ED-16): only while education links.demography_edu is live
     writes = ("demography.N", "demography.edu", "demography.act", "demography.offsets", "demography.clashes", "demography.vitals")
 
     def __init__(self) -> None:
@@ -753,6 +754,12 @@ class Demography(BaseEngine):
         assumptions: list[str] = []
         if m == 1 or self.off is None or y not in self.year_log:
             assumptions = self._solve_year(world, tick)
+            from . import education as _ed                 # D24 E3 (A-ED-16): the grades from the education stock while the link is live
+            e6 = _ed.read(world, "~education.edu6", tick.label, "demography_edu")
+            if e6 is not None and np.shape(e6) == np.shape(self._edu):
+                self._edu = np.asarray(e6, float)
+                self.edu_source = "education"
+                assumptions.append("A-ED-16")
             world.put("demography.edu", self._edu, self.key)
             world.put("demography.act", self._act, self.key)
             world.put("demography.offsets", self.offsets, self.key)
@@ -824,6 +831,8 @@ class Demography(BaseEngine):
             "off": None if self.off is None else {"mort": self.off.mort.tolist(), "fert": self.off.fert.tolist(),
                                                   "scope": self.off.scope},
         }
+        if getattr(self, "edu_source", None):                   # D24 E3 (A-ED-16): only once the link has acted
+            data["edu_source"] = self.edu_source
         (folder / "demography.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
         if self.core is not None and self.core.N is not None:
             np.savez_compressed(folder / "demography_N.npz", N=self.core.N, edu=self._edu, act=self._act)
@@ -835,6 +844,8 @@ class Demography(BaseEngine):
             return
         data = json.loads(p.read_text(encoding="utf-8"))
         self.start_month = data.get("start_month")
+        if data.get("edu_source"):
+            self.edu_source = data["edu_source"]
         self.offsets = {int(k): v for k, v in data.get("offsets", {}).items()}
         self.clashes = list(data.get("clashes", []))
         self.month_log = dict(data.get("month_log", {}))

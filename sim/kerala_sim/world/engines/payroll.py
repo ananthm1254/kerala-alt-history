@@ -26,7 +26,8 @@ class Payroll(BaseEngine):
     cadence = frozenset({"M"})
     phase = "public"
     after = ("capacity", "econ")
-    reads = ("~demography.N", "capacity.stocks", "econ.budget", "government.budget", "~labour.month")
+    reads = ("~demography.N", "capacity.stocks", "econ.budget", "government.budget", "~labour.month",
+             "~education.year")          # D24 E3 (A-ED-17): only while education links.payroll_driver is live
     writes = ("payroll.year",)
     posts = ()
 
@@ -34,6 +35,7 @@ class Payroll(BaseEngine):
         self.cfg = config()
         self.cadres: dict[str, dict] | None = None
         self.base: dict = {}
+        self._edu_cadres: set = set()
         self.last_budget: str | None = None
         self.plan_cum: float = 0.0           # F5 (A-PF-12): cumulative Annual Plan outlay on the development heads, Rs lakh
         self.pensioners: float | None = None # F5 (A-PF-11)
@@ -127,6 +129,25 @@ class Payroll(BaseEngine):
         return {"date": f"15 {MN[tick.month]}", "y": tick.year, "m": tick.month, "day": 15, "section": "economy", "marker": "S",
                 "importance": "medium", "text": text, "run_id": "", "engine": self.key, "causes": causes}
 
+    def _enrol_driver(self, world, tick: Tick, drv: dict) -> dict | None:
+        """D24 E3 (A-ED-17): while education links.payroll_driver is live, teacher cadres grow with school enrolment (the education
+        engine's June pupils, lower primary to high school) instead of the school-age population, chained at the first live budget
+        so posts do not jump: school_age' = school_age at the switch x pupils / pupils at the switch / ptr_mult."""
+        from . import education as _ed
+        ey = _ed.read(world, "~education.year", tick.label, "payroll_driver")
+        if not ey or "school_age" not in drv:
+            return None
+        lp = (_ed.par(world, tick.label).get("links") or {}).get("payroll_driver") or {}
+        self._edu_cadres = set(lp.get("cadres") or [])
+        stages = _ed.par(world, tick.label)["stages"]
+        pupils = sum(float(v) for k, v in (ey.get("enrol_k") or {}).items() if (stages.get(k) or {}).get("places") == "schools")
+        if pupils <= 0:
+            return None
+        a = getattr(self, "edu_anchor", None)
+        if not a:
+            a = self.edu_anchor = {"school_age": float(drv["school_age"]), "pupils_k": pupils, "label": tick.label}
+        return {**drv, "school_age": a["school_age"] * pupils / a["pupils_k"] / max(float(lp.get("ptr_mult", 1.0)), 1e-6)}
+
     def _drivers(self, world) -> dict:
         out = {}
         try:
@@ -167,8 +188,10 @@ class Payroll(BaseEngine):
             drv["plan_dev_cum"] = self.plan_cum
             freeze = bool(int(self._lev(world, tick, "payroll.freeze", 0)))
             growth = float(self._lev(world, tick, "payroll.max_post_growth", self.cfg["max_post_growth"]))
+            edrv = self._enrol_driver(world, tick, drv)
             for n, c in self.cfg["cadres"].items():
-                tgt = pk.driver_target(c, drv, self.base) * float(self._lev(world, tick, f"payroll.{n}.coverage", 1.0))
+                d_use = edrv if (edrv is not None and n in self._edu_cadres) else drv
+                tgt = pk.driver_target(c, d_use, self.base) * float(self._lev(world, tick, f"payroll.{n}.coverage", 1.0))
                 self.cadres[n]["target"] = tgt
                 self.cadres[n]["posts"] = pk.sanction(self.cadres[n]["posts"], tgt, growth, freeze)
         events: list = []
@@ -221,11 +244,14 @@ class Payroll(BaseEngine):
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "payroll.json").write_text(json.dumps({"cadres": self.cadres, "base": self.base, "last_budget": self.last_budget, "pay": self.pay, "plan_cum": self.plan_cum, "pensioners": self.pensioners}), encoding="utf-8")
+        (folder / "payroll.json").write_text(json.dumps({"cadres": self.cadres, "base": self.base, "last_budget": self.last_budget, "pay": self.pay, "plan_cum": self.plan_cum, "pensioners": self.pensioners,
+                                                             **({"edu_anchor": self.edu_anchor} if getattr(self, "edu_anchor", None) else {})}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "payroll.json"
         if p.is_file():
             d = json.loads(p.read_text(encoding="utf-8"))
             self.cadres, self.base, self.last_budget, self.pay = d.get("cadres"), d.get("base", {}), d.get("last_budget"), d.get("pay")
+            if d.get("edu_anchor"):
+                self.edu_anchor = d["edu_anchor"]
             self.plan_cum, self.pensioners = float(d.get("plan_cum", 0.0)), d.get("pensioners")

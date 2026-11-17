@@ -1,5 +1,5 @@
-# D24 levers (generated from params/education.yaml, 2026-11-17). A dated change overrides params/education.yaml from its month;
-# the default mirrors that file and is informational. Read by kerala_sim/world/engines/education.py.
+# Levers generated from params/education.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
 
 education.years_of_schooling:
   unit: list
@@ -234,7 +234,7 @@ education.places.eta:
 
 education.places.teacher_cadres:
   unit: list
-  default: ['teachers_govt', 'teachers_aided']
+  default: [teachers_govt, teachers_aided]
   by: "claude:D24"
   changes: []
   note: "params/education.yaml places.teacher_cadres"
@@ -399,3 +399,38 @@ education.applications.sanction:
   by: "claude:D24"
   changes: []
   note: "params/education.yaml applications.sanction"
+
+education.links.demography_edu.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml links.demography_edu.live_from"
+
+education.links.payroll_driver.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml links.payroll_driver.live_from"
+
+education.links.payroll_driver.cadres:
+  unit: list
+  default: [teachers_govt, teachers_aided]
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml links.payroll_driver.cadres"
+
+education.links.payroll_driver.ptr_mult:
+  unit: number
+  default: 1.0
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml links.payroll_driver.ptr_mult"
+
+education.links.society_literacy.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml links.society_literacy.live_from"
