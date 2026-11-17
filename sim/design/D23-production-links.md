@@ -1,6 +1,6 @@
 # D23 — Production layer links: households, labour, demography and regions
 
-Status: **proposed 2026-11-17, for review with the user. Nothing built.** Not canon.
+Status: **design approved 2026-11-17** (user: "Take as recommended": U1-U7 as recommended; `state/decisions.md`). Nothing built. Not canon.
 Builds on D20 (`sim/design/D20-production-layer.md`). The education and research engine (D24, next) supplies the education stock
 that link L3 reads; section 5 sets the interface D24 must meet.
 
