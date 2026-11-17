@@ -17,7 +17,7 @@ import numpy as np
 LEVELS = ("none", "literate", "primary", "upper_primary", "secondary", "higher_secondary", "technical", "degree", "postgraduate")
 GE = {1: [1, 2, 3, 4, 5, 6, 7, 8], 2: [2, 3, 4, 5, 6, 7, 8], 3: [3, 4, 5, 6, 7, 8], 4: [4, 5, 6, 7, 8], 5: [5, 7, 8], 6: [6],
       7: [7, 8], 8: [8]}
-PARENT = {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 4, 7: 5, 8: 7}
+from .stock import PARENT
 COMMS = ("savarna", "avarna", "bonded", "christian", "muslim")
 
 
@@ -120,7 +120,8 @@ def june(C: np.ndarray, year: int, K: np.ndarray, op: dict, year0: int, stages: 
     for name, st in stages.items():
         s = LEVELS.index(name)
         pa = PARENT[s]
-        ages = range(ramp_lo, ramp_hi + 1) if s == 1 else [int(st["age"])]
+        cu = int(op.get("catch_up", 3))                    # A-ED-11b
+        ages = range(ramp_lo, ramp_hi + 1 + cu) if s == 1 else range(int(st["age"]), int(st["age"]) + 1 + cu)
         for a in ages:
             q = stage_q(s, year - a, K, op, year0)
             if name in mult:

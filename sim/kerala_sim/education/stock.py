@@ -13,6 +13,7 @@ import numpy as np
 COMMUNITIES = ("savarna", "avarna", "bonded", "christian", "muslim")
 DIVS4 = ("travancore", "cochin", "malabar", "canara")
 ROW_FOR = {"islands": "malabar"}
+PARENT = {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 4, 7: 5, 8: 7}     # the level a stage is entered from (technical from secondary)
 
 
 def _sigmoid(x):
@@ -69,9 +70,20 @@ def level_split(year: int, cfg: dict, n_levels: int) -> np.ndarray:
     for a in range(101):
         w = base.copy()
         w[sec:] *= np.exp(float(cfg["level_cohort_slope"]) * ((year - a) - 1934))
-        w[min_age > a] = 0.0
-        s = w.sum()
-        out[a] = w / s if s > 0 else 0.0
+        w /= w.sum()
+        # A-ED-6b: a level the cohort is too young to hold passes its mass down to its nearest open ancestor (pupils on the way
+        # hold the highest level reached so far), from the top so chains collapse fully
+        full = np.concatenate([[0.0], w])
+        for lv in range(n_levels - 1, 0, -1):
+            if min_age[lv - 1] > a and full[lv] > 0:
+                anc = PARENT[lv]
+                while anc > 0 and min_age[anc - 1] > a:
+                    anc = PARENT[anc]
+                if anc > 0:
+                    full[anc] += full[lv]
+                full[lv] = 0.0
+        s = full[1:].sum()
+        out[a] = full[1:] / s if s > 0 else 0.0
     return out
 
 

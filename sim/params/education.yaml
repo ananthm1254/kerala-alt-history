@@ -16,11 +16,14 @@ opening:
   # technical .02; degree .015 = degree .012 + postgraduate .003). The 1961 Census table of educated persons by level is a
   # research gap (research/real-education-kerala-1950-1991.md).
   literate_split: [0.20, 0.30, 0.25, 0.19, 0.025, 0.02, 0.012, 0.003]
-  # the highest level reachable at each age (a level's minimum age): younger cohorts hold the remainder at the highest level open
-  min_age_level: [0, 5, 9, 12, 15, 17, 18, 20, 22]
+  # the age from which a level can be held: younger cohorts' literate split renormalises over the levels open
+  min_age_level: [0, 5, 10, 13, 16, 18, 19, 21, 23]   # = the stages' completion ages (A-ED-11), so the opening and the June flows agree
   # A-ED-6 (weak): younger adult cohorts hold more of the higher levels: the share at secondary and above among the literate
   # multiplies by exp(level_cohort_slope x (birth year - 1934)), renormalised (school expansion since the 1930s)
   level_cohort_slope: 0.02
+  # A-ED-11b: each June top-up applies at the completion age and the next `catch_up` ages: the cohort kit ages 1/12 of an age a
+  # month (exponential), so many children pass a single year of age between two Junes. The top-up is idempotent.
+  catch_up: 3
 register:
   # A-ED-7: the opening institution register from canon (D24 section 1); rows added by events and by E2's applications rule
   file: params/education_register.yaml
@@ -38,7 +41,7 @@ stages:
   degree:           {age: 21, span: [18, 20], places: colleges}
   postgraduate:     {age: 23, span: [21, 22], places: colleges}
 places:
-  # A-ED-13 (C): places against the pupils the base continuation would bring, each over its opening value; below 1 it cuts
+  # A-ED-13 (C): places against the pupils the base continuation would bring, each over its value at the first June; below 1 it cuts
   # the odds of every stage it rations by ratio^eta. Schools: payroll's filled teacher posts (teachers_govt + teachers_aided).
   # Colleges and technical: register seat units (seat_units by kind) of institutions open.
   eta: 1.0
@@ -55,7 +58,7 @@ applications:
   # A-ED-15 (C, E2): when the college places ratio is below `threshold` in June, managements apply for new arts colleges:
   # number = ceil(shortfall x opening colleges); placed in the division with the largest unmet demand, management by the
   # community with the largest unmet demand there (christian, savarna and muslim bodies: aided; avarna and bonded: aided via
-  # SNDP-type societies; none: government); `sanction` is the share the government grants (lever).
+  # SNDP-type societies; bonded: government); `sanction` is the share the government grants (lever). Polytechnics, ITIs and
+  # professional colleges come by government decision (year proposals, catalogue), not by this rule.
   threshold: 0.95
   sanction: 1.0
-  technical_threshold: 0.95

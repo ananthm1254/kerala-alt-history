@@ -31,6 +31,8 @@ def main(argv=None):
     ap.add_argument("--drop", default="")
     ap.add_argument("--from", dest="from_run", default=APPROVED)
     ap.add_argument("--set", action="append", default=[], help="lever=value@YYYY-MM (dated param change)")
+    ap.add_argument("--autonomous", action="store_true",
+                    help="non-canon: no halt for decisions canon has not made (a due general election is skipped); for checks past 1960")
     a = ap.parse_args(argv)
     drop = {k.strip() for k in a.drop.split(",") if k.strip()}
     if not (paths.SIM / "data" / "world" / "trade_year.csv").is_file():
@@ -49,6 +51,10 @@ def main(argv=None):
             dirs.append({"id": f"shadow_check_{i}", "set_param": k, "value": float(v), "from": at})
         st = dict(getattr(world, "steer", None) or {})
         st["directives"] = list(st.get("directives") or []) + dirs
+        world.steer = st
+    if a.autonomous:
+        st = dict(getattr(world, "steer", None) or {})
+        st["autonomy"] = dict(st.get("autonomy") or {}, autonomous=True)
         world.steer = st
     run(world, a.start, a.end, canon_source=None)
     out = write_run(world, period=f"{a.start}_{a.end}", tag=a.tag, log=False)

@@ -62,3 +62,40 @@ def test_modes_and_levers():
     lev = yaml.safe_load((paths.SIM / "policy" / "params" / "education.yaml").read_text(encoding="utf-8"))
     assert lev["education.opening.cohort_logit_slope"]["default"] == CFG["opening"]["cohort_logit_slope"]
     assert all(not v["changes"] for v in lev.values())
+
+
+# ---- E1-E2 (T-0142 P5)
+from kerala_sim.education import schools
+
+
+def _setup(opened):
+    N, rows, sd, C = opened
+    _, ks = stock.opening(N, sd, rows, CFG["opening"], 1959, len(CFG["levels"]))
+    K = schools.k_array(ks, sd)
+    one = {n: np.ones((len(sd), 2, 5)) for n in CFG["stages"]}
+    return C, sd, K, one
+
+
+def test_june_is_idempotent_and_conserves(opened):
+    C, sd, K, one = _setup(opened)
+    C1, out1 = schools.june(C, 1960, K, CFG["opening"], 1959, CFG["stages"], one)
+    assert C1.sum(axis=-1) == pytest.approx(C.sum(axis=-1))
+    assert out1[..., 4].sum() > 0                                  # SSLC passes
+    C2, out2 = schools.june(C1, 1960, K, CFG["opening"], 1959, CFG["stages"], one)
+    assert out2.sum() < 1e-6 * out1.sum()                          # the top-up does not repeat
+
+
+def test_rationing_cuts_outturn(opened):
+    C, sd, K, one = _setup(opened)
+    half = {n: v * 0.5 for n, v in one.items()}
+    _, full = schools.june(C, 1962, K, CFG["opening"], 1959, CFG["stages"], one)
+    _, cut = schools.june(C, 1962, K, CFG["opening"], 1959, CFG["stages"], half)
+    assert cut[..., 4].sum() < full[..., 4].sum()
+    E = schools.enrolment(C, 1962, K, CFG["opening"], 1959, CFG["stages"])
+    assert E["literate"] > E["upper_primary"] > E["secondary"] > E["degree"] > 0
+
+
+def test_split_q_chain():
+    q = schools.split_q(1945, CFG["opening"])
+    assert all(0 < q[s] < 1 for s in range(2, 9))
+    assert schools.split_q(1960, CFG["opening"])[4] > q[4]        # A-ED-6: later cohorts go further
