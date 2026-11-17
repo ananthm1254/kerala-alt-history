@@ -1,7 +1,7 @@
 """D24 education engine in the World (sim/design/D24-education-research.md). Phase `social`, every month, after demography and
 society. Off to 1958, shadow from 1959-01 (params/world_modes.yaml): nothing reads it.
 
-E0 (T-0142 P4):
+E0 (T-0143 P4):
   * the first month it runs, it builds the attainment stock on demography's grid (kerala_sim/education/stock.py) from society's
     rows for the year (A-ED-1..6, A-ED-10): literacy by division x sex exactly as society's, by cohort with the real 1901-61
     gradient, split over nine levels;

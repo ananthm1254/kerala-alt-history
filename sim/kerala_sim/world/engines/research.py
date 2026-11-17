@@ -1,4 +1,4 @@
-"""D24 E5 research engine in the World (sim/design/D24-education-research.md section 4; T-0142 P8). Phase `social`, acts each January.
+"""D24 E5 research engine in the World (sim/design/D24-education-research.md section 4; T-0143 P8). Phase `social`, acts each January.
 Off to 1958, shadow from 1959-01 (params/world_modes.yaml).
 
 Each January it takes last year's budget (econ.budget heads), economy (econ.year) and education stock and works out:

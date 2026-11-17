@@ -1,4 +1,4 @@
-"""D24 E5 (T-0142 P8): the research engine (params/research.yaml, kerala_sim/world/engines/research.py)."""
+"""D24 E5 (T-0143 P8): the research engine (params/research.yaml, kerala_sim/world/engines/research.py)."""
 import numpy as np
 import pytest
 

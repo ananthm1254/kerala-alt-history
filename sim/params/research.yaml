@@ -1,4 +1,4 @@
-# D24 E5 (T-0142 P8): the research engine (sim/design/D24-education-research.md section 4; engine kerala_sim/world/engines/research.py).
+# D24 E5 (T-0143 P8): the research engine (sim/design/D24-education-research.md section 4; engine kerala_sim/world/engines/research.py).
 # Money in Rs lakh a year. Assumptions A-RS-* in sim/ENGINES.md. Real data: research/real-research-rd-1950-1990.md (partial; no Kerala
 # R&D series found). Every number below that is not marked with a source is judgement (C) and a lever (policy/params/research.yaml).
 

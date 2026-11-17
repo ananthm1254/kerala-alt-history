@@ -1,4 +1,4 @@
-"""D23 production links (sim/design/D23-production-links.md; T-0142)."""
+"""D23 production links (sim/design/D23-production-links.md; T-0143)."""
 import numpy as np
 import pytest
 
@@ -143,7 +143,7 @@ def test_l4_first_year_changes_nothing_then_mix_and_income_move(monkeypatch):
     assert inp["income_pc"] > 1.02
 
 
-# ---- L5 (T-0142 P9)
+# ---- L5 (T-0143 P9)
 def test_l5_place_conserves_and_stays_without_p():
     from kerala_sim.prod import kernel
     assert kernel.place(10.0, 2, None, 0.3) == [(2, 10.0)]

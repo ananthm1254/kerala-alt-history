@@ -1,4 +1,4 @@
-"""D24 E0 (T-0142 P4): the attainment stock's opening and monthly tie to demography."""
+"""D24 E0 (T-0143 P4): the attainment stock's opening and monthly tie to demography."""
 import json
 
 import numpy as np
@@ -64,7 +64,7 @@ def test_modes_and_levers():
     assert all(not v["changes"] for v in lev.values())
 
 
-# ---- E1-E2 (T-0142 P5)
+# ---- E1-E2 (T-0143 P5)
 from kerala_sim.education import schools
 
 
@@ -101,7 +101,7 @@ def test_split_q_chain():
     assert schools.split_q(1960, CFG["opening"])[4] > q[4]        # A-ED-6: later cohorts go further
 
 
-# ---- E3 links (T-0142 P6)
+# ---- E3 links (T-0143 P6)
 from kerala_sim.world.engines import education as edeng
 
 
@@ -147,7 +147,7 @@ def test_payroll_driver_is_chained(monkeypatch):
     assert pr._edu_cadres == {"teachers_govt", "teachers_aided"}
 
 
-# ---- E4 (T-0142 P7)
+# ---- E4 (T-0143 P7)
 def _live(monkeypatch, name, year=1961, **kw):
     real_par = edeng.par
 

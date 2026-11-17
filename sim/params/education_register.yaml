@@ -3,7 +3,7 @@
 # polytechnic, institute, training college, research station, laboratory, medical school, law class,
 # engineering college, school of. Only what the files state. Blank = not stated.
 # Merged: Maharaja's College = Raja's Free School = Raja's College. Law class kept as its own row.
-# Adopted as the E0 opening register (T-0142 P4, A-ED-7); unsure rows noted in collab/tasks/T-0142. Divisions left blank where canon names none.
+# Adopted as the E0 opening register (T-0143 P4, A-ED-7); unsure rows noted in collab/tasks/T-0143. Divisions left blank where canon names none.
 - {name: "Maharaja's College (Raja's Free School / Raja's College)", kind: arts_college, place: "Thiruvananthapuram", division: travancore, management: '', opened: 1836, status: open, source: "timeline/1836.md:18; timeline/1866.md:18; timeline/1873.md:18; wiki/institutions/maharaja-s-college.md:9"}
 - {name: "CMS College, Kottayam", kind: arts_college, place: "Kottayam", division: '', management: private, opened: null, status: open, source: "timeline/1838.md:37; timeline/1857.md:19; wiki/institutions/education-in-kerala.md:108"}
 - {name: "Calicut college", kind: arts_college, place: "Calicut", division: malabar, management: '', opened: 1855, status: open, source: "timeline/1855.md:18; timeline/1857.md:19; wiki/institutions/university-of-kerala.md:56"}

@@ -1354,7 +1354,7 @@ Shadow from 1959-01; nothing reads it. Design `sim/design/D20-production-layer.m
 | A-PD-39 | labour_int of thirteen capital-heavy goods fitted (calibrate.fit_labour) so 1958 workers by good equal the factory returns (prod.yaml labour_targets_1958: aluminium 850, paper 1,103, rayon pulp 1,500...); cotton yarn and machinery left out (wages 78% and 73% of value added, Census of Manufactures 1958, Stat. Abstract 1959-60 t.8.1). A named work's share of its good = its staff ÷ the good's workers. The sector total stays econ's | B | base_1958.csv, prod.yaml |
 | A-PD-40 | wage level by good (wfac, 0.4-1): a good that cannot open with a 5% margin at the sector wage pays less (small-scale and unorganised workers); workers unchanged. Goods below 0.4 or adjusted are flagged (cal wfac_flag) for good-level wage data | C | prod.yaml min_base_margin, min_wage_factor |
 
-## D23: production links (T-0142 P1-P3; builder Claude, 2026-11-17)
+## D23: production links (T-0143 P1-P3; builder Claude, 2026-11-17)
 Ids A-LK-* (A-PL-* is plantations', T-0060). Every link has a dated switch `live_from` (9999 = off) in `params/links.yaml`,
 levers `links.*` in `policy/params/links.yaml`. With every switch off the 1959-60 run equals the baseline exactly (diff tol 0).
 
@@ -1377,7 +1377,7 @@ levers `links.*` in `policy/params/links.yaml`. With every switch off the 1959-6
 | A-LK-17 | Sea access for tradables: Cochin 1 (the major port), Travancore, Malabar and Canara 0.5 (minor ports: Alleppey, Quilon, Calicut, Mangalore), islands 0; real ports and dates to research | C | links.yaml location.port |
 | A-LK-18 | Placement policy levers by division (industrial estates, backward-area subsidies); islands -5 (no factories placed there by the rule) | C | links.yaml location.policy |
 
-## D24: education (T-0142 P4-; builder Claude, 2026-11-17)
+## D24: education (T-0143 P4-; builder Claude, 2026-11-17)
 Engine `world/engines/education.py`, kernel `education/stock.py`, params `params/education.yaml` (levers `education.*`),
 register `params/education_register.yaml`. Shadow from 1959-01; nothing reads it until the E3 links. Replay 1959-60 unchanged.
 
@@ -1411,7 +1411,7 @@ register `params/education_register.yaml`. Shadow from 1959-01; nothing reads it
 | A-LK-11..13 (as built) | L3 `skills`: tier supply = persons 15-59 by level x level_tier, then 1-(1-0.02)^10 of each tier moves up one (ten years' assumed experience); demand = production's workers by tier last year; tier wage x max(1, (D/S)/(D/S at the first year))^(1/2); educated unemployment (skilled and above) = supply x first-year absorption - demand, reported in prod.dist skills and labour.month (no feed to the unemployment rate yet) | C | engines/prod.py _skills, labour.py |
 | E1 note | 1959-64 shadow (non-canon past 1960): 5+ literacy 64.1 -> 67.1%; lower primary pupils 1.74 -> 2.10 M; SSLC passes about 90-110 thousand a year; degrees about 5 thousand; pupils per teacher 36 -> 38; school places 0.94 by 1962 because payroll's teacher posts follow the school-age population, not enrolment (the E3 driver); one new college (1962). Real bands not yet set: the 1961 level table, SSLC passes and college outturn are research gaps (real Kerala primary enrolment 2.49 M in 1956, grade C, a gross figure for a smaller territory) | — | — |
 
-## D24 E5: research (T-0142 P8; builder Claude, 2026-11-17)
+## D24 E5: research (T-0143 P8; builder Claude, 2026-11-17)
 Engine `kerala_sim/world/engines/research.py`, params `params/research.yaml`, levers `policy/params/research.yaml`; off to 1958, shadow from
 1959-01; acts each January on last year's budget (econ.budget), economy (econ.year) and education stock; publishes `research.year`. Every
 link is behind a dated switch (9999). No Kerala R&D series was found (research/real-research-rd-1950-1990.md), so the opening is judgement
