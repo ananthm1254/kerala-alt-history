@@ -156,6 +156,7 @@ class Education(BaseEngine):
                "places_ratio": ratio, "pupils_per_teacher": sch / max(T, 1.0), "teachers": T,
                "outturn_k": {lv: float(out[..., i].sum()) / 1e3 for i, lv in enumerate(p["levels"]) if i > 0},
                "outturn_k_div": out_div,
+               "graduates_k_div_set_comm": [(out[sd == d][..., 7:9].sum(axis=(0, 2, 4)) / 1e3).round(4).tolist() for d in range(5)],   # A-ED-21
                "outturn_women_share": {lv: float(out[..., 0, :, i].sum() / max(out[..., i].sum(), 1e-9))
                                        for i, lv in enumerate(p["levels"]) if i > 0},
                "new_institutions": new}

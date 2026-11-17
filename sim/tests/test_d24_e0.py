@@ -145,3 +145,75 @@ def test_payroll_driver_is_chained(monkeypatch):
     d2 = pr._enrol_driver(w, Tick(1962, 4), {"school_age": 5.0e6})
     assert d2["school_age"] == pytest.approx(5.5e6)
     assert pr._edu_cadres == {"teachers_govt", "teachers_aided"}
+
+
+# ---- E4 (T-0142 P7)
+def _live(monkeypatch, name, year=1961, **kw):
+    real_par = edeng.par
+
+    def par_live(world, label):
+        p = real_par(None, label)
+        return {**p, "links": {**p["links"], name: {**p["links"][name], "live_from": year, **kw}}}
+    monkeypatch.setattr(edeng, "par", par_live)
+
+
+def _wl(lit):
+    return {"lit_women_15_49_div_comm": {d: {c: lit for c in stock.COMMUNITIES} | {"_weights": [1, 1, 1, 1, 1]}
+                                         for d in ("travancore", "cochin", "malabar", "canara")}}
+
+
+def test_e4_links_off_by_default():
+    w = _FakeWorld({"education.stock": _wl(0.5), "education.year": {"year": 1960}})
+    for name in ("fertility", "child_mortality", "graduates_middle"):
+        assert not edeng.live(w, name, "1965-01")
+
+
+def test_fertility_factor_anchored_and_falls(monkeypatch):
+    from kerala_sim.world.engines.demography import Demography
+    from kerala_sim.world.contract import Tick
+    _live(monkeypatch, "fertility")
+    dm = Demography.__new__(Demography)
+    dm.edu_anchor = {"fertility": {"L": [[50.0] * 3] * 4, "label": "1961-01", "tfr0": [[5.0] * 3] * 4}}
+    w = _FakeWorld({"education.stock": _wl(0.5)})
+    assert np.allclose(dm._edu_fertility(w, Tick(1961, 1), None), 1.0)       # no jump at the switch
+    w.lag["education.stock"] = _wl(0.6)                                       # +10 points
+    f = dm._edu_fertility(w, Tick(1962, 1), None)
+    assert np.allclose(f, 1.0 + CFG["links"]["fertility"]["tfr_per_point"] * 10 / 5.0)
+    assert (f < 1.0).all()
+
+
+def test_child_mortality_zero_slope_is_inert(monkeypatch):
+    from kerala_sim.world.engines.demography import Demography
+    from kerala_sim.world.contract import Tick
+    _live(monkeypatch, "child_mortality")
+    dm = Demography.__new__(Demography)
+    dm.edu_anchor = {"child_mortality": {"L": [[50.0] * 3] * 4, "label": "1961-01"}}
+    w = _FakeWorld({"education.stock": _wl(0.6)})
+    w.get = lambda *a, **k: (_ for _ in ()).throw(KeyError(a[0]))
+    assert dm.mort_extra(w, Tick(1962, 1)) is None                            # slope 0 until sourced
+    _live(monkeypatch, "child_mortality", slope_per_point=-0.02)
+    m = dm.mort_extra(w, Tick(1962, 1))
+    assert m[0, 0] == pytest.approx(np.exp(-0.2)) and m[0, 10] == 1.0
+
+
+def test_graduates_move_into_middle_class(monkeypatch):
+    from kerala_sim.world.engines.households import Households
+    from kerala_sim.world.contract import Tick
+    hh = Households()
+    g = np.zeros((5, 3, 5))
+    g[0, 1, 0] = 2.0                                                          # 2,000 graduates, Travancore towns, savarna
+    w = _FakeWorld({"education.year": {"year": 1961, "graduates_k_div_set_comm": g.tolist()}})
+    assert hh._graduates(w, Tick(1962, 1)) is None                            # off by default
+    _live(monkeypatch, "graduates_middle")
+    assert hh._graduates(w, Tick(1963, 1)) is None                            # stale year
+    grads, repl = hh._graduates(w, Tick(1962, 1))
+    assert grads[0, 1, 0] == pytest.approx(2000.0) and not repl
+    ko = {k: i for i, k in enumerate(hh.cfg["class_order"])}
+    hh.cs = np.full((hh.D, hh.U, hh.C, hh.K), 1.0 / hh.K)
+    N3 = np.full((hh.D, hh.U, hh.C), 100000.0)
+    before = hh.cs[0, 1, 0, ko["middle"]]
+    moved = hh._graduates_to_middle(grads, N3, ko, hh.cfg["transitions"])
+    assert moved == pytest.approx(2000.0)
+    assert hh.cs[0, 1, 0, ko["middle"]] * 1e5 == pytest.approx(before * 1e5 + 2000.0)
+    assert np.allclose(hh.cs.sum(axis=-1), 1.0)
+    assert hh.cs[1, 1, 0, ko["middle"]] == before                             # other cells untouched

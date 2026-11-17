@@ -181,6 +181,14 @@ def summary(C: np.ndarray, slot_div: np.ndarray, levels: list[str], years: list[
                                          for i, c in enumerate(COMMUNITIES) for s, sx in ((1, "m"), (0, "f"))}
         by_div_level[dname] = {lv: float(v) / 1e3 for lv, v in zip(levels, C[idx][:, :, 15:].sum(axis=(0, 1, 2, 3, 4)))}
         by_div_level_wa[dname] = {lv: float(v) / 1e3 for lv, v in zip(levels, C[idx][:, :, 15:60].sum(axis=(0, 1, 2, 3, 4)))}
+    wl = {}
+    for d, dname in enumerate(DIVS4 + ("islands",)):
+        idx = np.where(slot_div == d)[0]
+        if len(idx):
+            W = C[idx][:, :, 15:50, 0].sum(axis=(0, 1, 2))           # (5, L) women 15-49
+            wl[dname] = {c: float(1.0 - W[i, 0] / max(W[i].sum(), 1e-9)) for i, c in enumerate(COMMUNITIES)}
+            wl[dname]["_weights"] = [float(W[i].sum()) for i in range(5)]
+    out["lit_women_15_49_div_comm"] = wl                          # E4 (A-ED-19, 20)
     out["lit_5plus_div_sex"] = by_div
     out["persons_k_15plus_div_level"] = by_div_level
     out["persons_k_15_59_div_level"] = by_div_level_wa

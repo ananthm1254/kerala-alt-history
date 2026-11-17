@@ -551,7 +551,8 @@ class Demography(BaseEngine):
     handles = ("flood", "landslide", "cyclone")           # T-0055 X03: the dead of a disaster come out of the taluks (native months only)
     reads = ("population.groups", "population.vitals", "society.rows", "~flows.year", "health.mort_mult",
              "~agriculture.mort_mult",         # T-0053 item 7 (A06): the food-stress channel, from 1952-01 (lagged: no read cycle)
-             "~education.edu6")                # D24 E3 (A-ED-16): only while education links.demography_edu is live
+             "~education.edu6",                # D24 E3 (A-ED-16): only while education links.demography_edu is live
+             "~education.stock")               # D24 E4 (A-ED-19, 20): only while education links.fertility / child_mortality are live
     writes = ("demography.N", "demography.edu", "demography.act", "demography.offsets", "demography.clashes", "demography.vitals")
 
     def __init__(self) -> None:
@@ -606,6 +607,44 @@ class Demography(BaseEngine):
         return out
 
     # ---- helpers
+    def _women_lit(self, world, tick: Tick, name: str) -> tuple[np.ndarray, dict] | None:
+        """(4, 3) women's (15-49) literacy in points by division x religious group (hindu = savarna + avarna + bonded, weighted) from
+        the education stock, while education links.<name> is live; and the anchor taken at the link's first use."""
+        from . import education as _ed
+        es = _ed.read(world, "~education.stock", tick.label, name)
+        wl = (es or {}).get("lit_women_15_49_div_comm")
+        if not wl:
+            return None
+        L = np.zeros((4, 3))
+        for d, dn in enumerate(DIVS):
+            v = wl.get(dn) or {}
+            w = np.asarray(v.get("_weights") or [1, 1, 1, 1, 1], float)
+            lit = np.array([float(v.get(c, 0.0)) for c in ("savarna", "avarna", "bonded", "christian", "muslim")])
+            L[d, 0] = 100 * (lit[:3] * w[:3]).sum() / max(w[:3].sum(), 1e-9)
+            L[d, 1], L[d, 2] = 100 * lit[3], 100 * lit[4]
+        anc = getattr(self, "edu_anchor", None) or {}
+        if name not in anc:
+            anc[name] = {"L": L.tolist(), "label": tick.label}
+            self.edu_anchor = anc
+        return L, anc[name]
+
+    def _edu_fertility(self, world, tick: Tick, off) -> np.ndarray | None:
+        """A-ED-19: the fertility offset x (1 + tfr_per_point x (women's literacy now - at the switch) / the cell's TFR at the switch)."""
+        from . import education as _ed
+        r = self._women_lit(world, tick, "fertility")
+        if r is None:
+            return None
+        L, anc = r
+        lp = _ed.par(world, tick.label)["links"]["fertility"]
+        if "tfr0" not in anc:
+            asfr = base_rates(self.core.cfg)[0]                              # (7, 5)
+            g_of = [[0, 1, 2], [3], [4]]
+            anc["tfr0"] = [[5.0 * float(asfr[:, g].sum(axis=0).mean()) * float(np.asarray(off.fert)[d, j]) for j, g in enumerate(g_of)]
+                           for d in range(4)]
+        tfr0 = np.maximum(np.asarray(anc["tfr0"], float), 0.5)
+        dL = L - np.asarray(anc["L"], float)
+        return np.maximum(1.0 + float(lp["tfr_per_point"]) * dL / tfr0, float(lp["floor"]))
+
     def mort_extra(self, world, tick: Tick) -> np.ndarray | None:
         """The product of the `mort_inputs` of params/demography_v2.yaml (T-0054 item 4, H01; A06 later) that are in force at
         `tick`: each a channel with (division, age) values, multiplying the base mortality from its `from` month. Before that
@@ -620,6 +659,16 @@ class Demography(BaseEngine):
                 continue
             arr = np.asarray(v, float)
             extra = arr.copy() if extra is None else extra * arr
+        from . import education as _ed                     # D24 E4 (A-ED-20): under-5 mortality with women's literacy
+        r = self._women_lit(world, tick, "child_mortality")
+        if r is not None:
+            L, anc = r
+            slope = float(_ed.par(world, tick.label)["links"]["child_mortality"]["slope_per_point"])
+            if slope != 0.0:
+                Ld = (L - np.asarray(anc["L"], float)).mean(axis=1)            # by division (the channel is division x age)
+                f = np.ones((4, A))
+                f[:, :5] = np.exp(slope * Ld)[:, None]
+                extra = f if extra is None else extra * f
         return extra
 
     def anchors(self) -> dict:
@@ -704,6 +753,11 @@ class Demography(BaseEngine):
             self.offsets[y] = {**off.to_plain(), "from_month": m}
             if y > max(cond_years) and self.core.cond.get("native_fertility_level", {}).get("enabled"):
                 assumptions.append("A-DM-C")
+        ef = self._edu_fertility(world, tick, off)                  # D24 E4 (A-ED-19)
+        if ef is not None:
+            off = Offsets(off.mort, off.fert * ef, off.scope)
+            self.offsets[y]["edu_fert_factor"] = ef.round(5).tolist()
+            assumptions.append("A-ED-19")
         self.off = off
         self.year_log[y] = {"births": np.zeros(4), "deaths": np.zeros(4), "from_month": m}
         return assumptions
@@ -833,6 +887,8 @@ class Demography(BaseEngine):
         }
         if getattr(self, "edu_source", None):                   # D24 E3 (A-ED-16): only once the link has acted
             data["edu_source"] = self.edu_source
+        if getattr(self, "edu_anchor", None):                   # D24 E4 (A-ED-19, 20)
+            data["edu_anchor"] = self.edu_anchor
         (folder / "demography.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
         if self.core is not None and self.core.N is not None:
             np.savez_compressed(folder / "demography_N.npz", N=self.core.N, edu=self._edu, act=self._act)
@@ -846,6 +902,8 @@ class Demography(BaseEngine):
         self.start_month = data.get("start_month")
         if data.get("edu_source"):
             self.edu_source = data["edu_source"]
+        if data.get("edu_anchor"):
+            self.edu_anchor = data["edu_anchor"]
         self.offsets = {int(k): v for k, v in data.get("offsets", {}).items()}
         self.clashes = list(data.get("clashes", []))
         self.month_log = dict(data.get("month_log", {}))

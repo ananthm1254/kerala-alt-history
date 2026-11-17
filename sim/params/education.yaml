@@ -75,3 +75,21 @@ links:
     ptr_mult: 1.0             # pupils per teacher against the switch year's (below 1: more teachers per pupil)
   society_literacy:
     live_from: 9999           # A-ED-18: society's literacy rows and stratum state from the stock each January
+  # E4 (T-0142 P7): mothers' education into demography
+  fertility:
+    live_from: 9999           # A-ED-19: fertility by division x religious group moves with women's (15-49) literacy since the switch
+    # (B/C) births per woman per point of women's literacy: Dreze and Murthi (2001, Population and Development Review 27(1)), district
+    # panel 1981-91: literacy 22% -> 65% lowers the TFR by about one child (as summarised; the table coefficient is unread: the PDF
+    # hosts refused, 2026-11-17) -> -1/43
+    tfr_per_point: -0.0233
+    floor: 0.3                # the factor never falls below this
+  child_mortality:
+    live_from: 9999           # A-ED-20: under-5 mortality by division x exp(slope x change in women's literacy, points)
+    # research gap: Murthi, Guio and Dreze (1995, PDR 21(4), 1981 district cross-section) give the coefficient; not read (host 503).
+    # 0 until it is sourced: the mechanism is built, the effect is off.
+    slope_per_point: 0.0
+  # E4 (T-0142 P7): degree holders into the middle class (D24 section 5; households' A-HH-9 rule)
+  graduates_middle:
+    live_from: 9999           # A-ED-21: each January, last June's degree and postgraduate outturn moves persons into households' middle class
+    persons_per_graduate: 1.0 # the graduate alone (their parents' household stays in its class); a household reading would be about 4-5
+    replace_hh9: 0            # 0: added to A-HH-9's white-collar-growth rule; 1: replaces it (the design's intent; changes 1959+ middle-class growth)

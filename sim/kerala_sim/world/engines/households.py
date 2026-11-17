@@ -120,7 +120,7 @@ class Households(BaseEngine):
     cadence = frozenset({"M"})
     phase = "social"
     after = ("econ_m", "demography", "money", "agriculture", "investment")
-    reads = ("econ_m.sector_month", "money.month", "agriculture.food", "~phase4.month", "~prod.dist")   # ~prod.dist: D23 L1, only when links.hh_income is live
+    reads = ("econ_m.sector_month", "money.month", "agriculture.food", "~phase4.month", "~prod.dist", "~education.year")   # ~prod.dist: D23 L1, only when links.hh_income is live; ~education.year: A-ED-21
     writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view", "households.demand_year")
     posts = ("consumption:", "profit:drawings")        # T-0095: from params/households.yaml flow_posts_from, native only
 
@@ -680,6 +680,9 @@ class Households(BaseEngine):
             except (KeyError, AttributeError):
                 pass
         cs = self.cs
+        grads = self._graduates(world, tick)                     # A-ED-21: None unless education's graduates_middle link is live
+        if grads is not None and grads[1]:
+            g_m = 0.0                                              # replace_hh9: graduates take over A-HH-9's white-collar rule
         moved = {"labourer_to_worker": 0.0, "to_middle": 0.0, "distress_sales": 0.0}
         for d in range(D):
             for u in range(U):
@@ -706,11 +709,48 @@ class Households(BaseEngine):
                             r[ko[dst]] += sell * wt
                         moved["distress_sales"] += sell * N3[d, u, c]
                     cs[d, u, c] = np.maximum(r, 0.0) / max(np.maximum(r, 0.0).sum(), 1e-300)
+        if grads is not None:
+            gm = self._graduates_to_middle(grads[0], N3, ko, cfg)
+            if gm:
+                moved["graduates_to_middle"] = gm
         dl = self._displaced(world, tick, N3, ko)
         if dl:                                                     # D23 L1: recorded only when the link moved anyone (saves unchanged otherwise)
             moved["displaced_to_labourer"] = dl
         self.unmet_months[:] = 0.0
         self.last_transition = {k: round(v, 1) for k, v in moved.items()} | {"g_workers": round(g_w, 5), "g_white_collar": round(g_m, 5)}
+
+    def _graduates(self, world, tick: Tick):
+        """A-ED-21 (D24 E4): (persons (D, U, C) to move into the middle class, replace_hh9) from last June's degree and postgraduate
+        outturn by division, settlement and community x persons_per_graduate; None unless education's graduates_middle is live."""
+        from . import education
+        yr = education.read(world, "~education.year", tick.label, "graduates_middle")
+        if not yr or int(yr.get("year", 0)) != tick.year - 1 or "graduates_k_div_set_comm" not in yr:
+            return None
+        lp = (education.par(world, tick.label).get("links") or {}).get("graduates_middle") or {}
+        g = np.zeros((self.D, self.U, self.C))
+        src = np.asarray(yr["graduates_k_div_set_comm"], float)          # (5, 3, 5) thousands
+        n = min(self.D, src.shape[0])
+        g[:n] = src[:n, : self.U, : self.C] * 1000.0 * float(lp.get("persons_per_graduate", 1.0))
+        return g, bool(float(lp.get("replace_hh9", 0)))
+
+    def _graduates_to_middle(self, g, N3, ko, cfg) -> float:
+        """Moves g[d, u, c] persons into the middle class of their cell, taken from the classes A-HH-9 draws on (middle_from),
+        at most half of each source class. Persons moved."""
+        total = 0.0
+        mi = ko["middle"]
+        for d, u, c in zip(*np.nonzero(g)):
+            n = float(N3[d, u, c])
+            if n <= 0:
+                continue
+            r = self.cs[d, u, c]
+            want = g[d, u, c] / n
+            for src, wt in cfg["middle_from"].items():
+                take = min(want * wt, r[ko[src]] * 0.5)
+                r[ko[src]] -= take
+                r[mi] += take
+                total += take * n
+            self.cs[d, u, c] = np.maximum(r, 0.0) / max(np.maximum(r, 0.0).sum(), 1e-300)
+        return total
 
     def _displaced(self, world, tick: Tick, N3, ko) -> float:
         """D23 L1 (A-LK-6): workers production displaced last year (labour-saving switches) pull their households from the worker class

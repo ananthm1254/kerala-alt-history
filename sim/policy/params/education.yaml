@@ -434,3 +434,59 @@ education.links.society_literacy.live_from:
   by: "claude:D24"
   changes: []
   note: "params/education.yaml links.society_literacy.live_from"
+
+education.links.fertility.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml links.fertility.live_from"
+
+education.links.fertility.tfr_per_point:
+  unit: number
+  default: -0.0233
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml links.fertility.tfr_per_point"
+
+education.links.fertility.floor:
+  unit: number
+  default: 0.3
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml links.fertility.floor"
+
+education.links.child_mortality.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml links.child_mortality.live_from"
+
+education.links.child_mortality.slope_per_point:
+  unit: number
+  default: 0.0
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml links.child_mortality.slope_per_point"
+
+education.links.graduates_middle.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml links.graduates_middle.live_from"
+
+education.links.graduates_middle.persons_per_graduate:
+  unit: number
+  default: 1.0
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml links.graduates_middle.persons_per_graduate"
+
+education.links.graduates_middle.replace_hh9:
+  unit: number
+  default: 0
+  by: "claude:D24"
+  changes: []
+  note: "params/education.yaml links.graduates_middle.replace_hh9"
