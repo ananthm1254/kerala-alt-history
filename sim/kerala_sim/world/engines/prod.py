@@ -87,7 +87,8 @@ class Prod(BaseEngine):
     cadence = frozenset({"M"})
     phase = "close"
     reads = ("econ.year", "labour.month", "firms_agent.hurdle", "development.power",
-             "~education.stock")       # D23 L3 (A-LK-11..13): only while links.skills is live
+             "~education.stock",       # D23 L3 (A-LK-11..13): only while links.skills is live
+             "~research.year")         # D24 E5 (A-RS-7, A-RS-10): only while research links.prod_z / prod_adapt are live
     writes = ("prod.year", "prod.goods", "prod.taluk", "prod.dist")
     posts = ()
 
@@ -136,6 +137,7 @@ class Prod(BaseEngine):
         if self.par.get("prereq"):                                     # lever prod.prereq.<name> (1 met / 0 not): a licence, port, irrigation or power override
             inp["prereq_ok"] = {**(inp.get("prereq_ok") or {}), **{k: bool(int(v)) for k, v in self.par["prereq"].items()}}
         par_y = self._skills(world, tick)                                  # D23 L3: tier wages from the education stock, else self.par
+        par_y = self._research(world, tick, inp, par_y)                    # D24 E5: research factor and adaptations, behind their switches
         self.st, out = kernel.step(self.st, self.cat, par_y, inp)
         self.twin, tw = kernel.step(self.twin, self.cat, par_y, {**inp, "frozen": True})
         self.last_emp_tier = np.asarray(out["emp_tier"], float).tolist()
@@ -235,6 +237,26 @@ class Prod(BaseEngine):
         ratio = np.where((y0 > 0) & (y_k > 0), y_k / np.where(y0 > 0, y0, 1.0), 1.0)
         inp["income_pc"] = float(b["income_pc"]) * float(np.exp((w * np.log(ratio)).sum()))
 
+    def _research(self, world, tick, inp: dict, par_y: dict) -> dict:
+        """D24 E5. prod_z (A-RS-10): labour productivity by sector x the research factor, unless econ_tfp is live (econ's output per worker,
+        which A-PD-33 already passes on, then carries it). prod_adapt (A-RS-7): techniques research brought forward come in their new
+        first year (a tech_first lever set by a decision wins). The input record shows the factor."""
+        from . import research
+        rec = research.read(world, tick.label, "prod_z")
+        if rec and not research.live(world, "econ_tfp", tick.label):
+            f = research.factor(rec, list(SECTORS), research.live(world, "variants", tick.label))
+            inp["lab_prod"] = np.asarray(inp.get("lab_prod", np.ones(len(SECTORS))), float) * f
+        ra = research.read(world, tick.label, "prod_adapt")
+        if ra:
+            acc = getattr(self, "rs_adapt", None) or {}
+            for a in ra.get("adaptations") or []:
+                acc[a["tech"]] = min(int(acc.get(a["tech"], 99999)), int(a["to_year"]))
+            self.rs_adapt = acc
+        if getattr(self, "rs_adapt", None):
+            par_y = dict(par_y)
+            par_y["tech_first"] = {**self.rs_adapt, **(par_y.get("tech_first") or {})}
+        return par_y
+
     CATALOG_KEYS = ("adopt", "biomass", "emission", "generic_inputs", "imported_capital", "income_elasticity", "tier_mix", "tiers", "no_generic")
     OPEN_MAPS = ("tech_first", "tech_capital_mult", "banned", "prereq")
 
@@ -275,7 +297,7 @@ class Prod(BaseEngine):
                                                       "real_index": self.real_index,
                                                       "price_hist": {str(k): v for k, v in self.price_hist.items()}}), encoding="utf-8")
         (folder / "years.json").write_text(json.dumps(self.years), encoding="utf-8")
-        lk = {k: getattr(self, k) for k in ("l4_base", "l3_base") if getattr(self, k, None)}   # D23 L4, L3: only once a link has acted
+        lk = {k: getattr(self, k) for k in ("l4_base", "l3_base", "rs_adapt") if getattr(self, k, None)}   # D23 L4, L3: only once a link has acted
         if lk:
             (folder / "links.json").write_text(json.dumps(lk), encoding="utf-8")
 
@@ -291,6 +313,7 @@ class Prod(BaseEngine):
         lk = folder / "links.json"
         lkd = json.loads(lk.read_text(encoding="utf-8")) if lk.is_file() else {}
         self.l4_base, self.l3_base = lkd.get("l4_base"), lkd.get("l3_base")
+        self.rs_adapt = lkd.get("rs_adapt") or {}
         y = folder / "years.json"
         self.years = json.loads(y.read_text(encoding="utf-8")) if y.is_file() else {}
 

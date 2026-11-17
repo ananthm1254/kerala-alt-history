@@ -1,0 +1,522 @@
+# Levers generated from params/research.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+research.fields:
+  unit: list
+  default: [rice_food, plantations, coconut_coir, cashew, fisheries, forestry_mining, other_traditional,
+  modern_mfg, construction_utilities, trade_transport_tourism, finance_realestate,
+  public_admin_edu_health, it_business]
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml fields"
+
+research.agri_fields:
+  unit: list
+  default: [rice_food, plantations, coconut_coir, cashew, fisheries, forestry_mining]
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml agri_fields"
+
+research.performers.government_institutes.head:
+  unit: text
+  default: institutions (health, research, KIRI)
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.government_institutes.head"
+
+research.performers.government_institutes.share:
+  unit: number
+  default: 0.15
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.government_institutes.share"
+
+research.performers.government_institutes.fields.public_admin_edu_health:
+  unit: number
+  default: 0.5
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.government_institutes.fields.public_admin_edu_health"
+
+research.performers.government_institutes.fields.modern_mfg:
+  unit: number
+  default: 0.3
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.government_institutes.fields.modern_mfg"
+
+research.performers.government_institutes.fields.coconut_coir:
+  unit: number
+  default: 0.1
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.government_institutes.fields.coconut_coir"
+
+research.performers.government_institutes.fields.forestry_mining:
+  unit: number
+  default: 0.1
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.government_institutes.fields.forestry_mining"
+
+research.performers.agricultural_stations.head:
+  unit: text
+  default: general administration and police
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.agricultural_stations.head"
+
+research.performers.agricultural_stations.sub_head:
+  unit: text
+  default: agriculture, co-operation, industries and fisheries departments
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.agricultural_stations.sub_head"
+
+research.performers.agricultural_stations.fallback_share:
+  unit: number
+  default: 0.38
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.agricultural_stations.fallback_share"
+
+research.performers.agricultural_stations.share:
+  unit: number
+  default: 0.04
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.agricultural_stations.share"
+
+research.performers.agricultural_stations.fields.rice_food:
+  unit: number
+  default: 0.45
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.agricultural_stations.fields.rice_food"
+
+research.performers.agricultural_stations.fields.plantations:
+  unit: number
+  default: 0.15
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.agricultural_stations.fields.plantations"
+
+research.performers.agricultural_stations.fields.coconut_coir:
+  unit: number
+  default: 0.2
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.agricultural_stations.fields.coconut_coir"
+
+research.performers.agricultural_stations.fields.cashew:
+  unit: number
+  default: 0.05
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.agricultural_stations.fields.cashew"
+
+research.performers.agricultural_stations.fields.fisheries:
+  unit: number
+  default: 0.15
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.agricultural_stations.fields.fisheries"
+
+research.performers.universities.head:
+  unit: text
+  default: schools and the university
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.universities.head"
+
+research.performers.universities.share:
+  unit: number
+  default: 0.015
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.universities.share"
+
+research.performers.universities.fields:
+  unit: text
+  default: va
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.universities.fields"
+
+research.performers.boards.head:
+  unit: text
+  default: Commodity boards and export cess (new)
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.boards.head"
+
+research.performers.boards.share:
+  unit: number
+  default: 0.25
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.boards.share"
+
+research.performers.boards.fields.plantations:
+  unit: number
+  default: 0.6
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.boards.fields.plantations"
+
+research.performers.boards.fields.coconut_coir:
+  unit: number
+  default: 0.25
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.boards.fields.coconut_coir"
+
+research.performers.boards.fields.cashew:
+  unit: number
+  default: 0.15
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml performers.boards.fields.cashew"
+
+research.companies.intensity.modern_mfg:
+  unit: number
+  default: 0.001
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml companies.intensity.modern_mfg"
+
+research.companies.intensity.plantations:
+  unit: number
+  default: 0.0005
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml companies.intensity.plantations"
+
+research.companies.intensity.coconut_coir:
+  unit: number
+  default: 0.0002
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml companies.intensity.coconut_coir"
+
+research.companies.intensity.cashew:
+  unit: number
+  default: 0.0002
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml companies.intensity.cashew"
+
+research.companies.intensity.construction_utilities:
+  unit: number
+  default: 0.0003
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml companies.intensity.construction_utilities"
+
+research.companies.tax_credit:
+  unit: number
+  default: 0.0
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml companies.tax_credit"
+
+research.companies.competition:
+  unit: number
+  default: 1.0
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml companies.competition"
+
+research.companies.appropriability:
+  unit: number
+  default: 1.0
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml companies.appropriability"
+
+research.companies.finance_elasticity:
+  unit: number
+  default: 1.0
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml companies.finance_elasticity"
+
+research.extension.head:
+  unit: text
+  default: general administration and police
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml extension.head"
+
+research.extension.sub_head:
+  unit: text
+  default: agriculture, co-operation, industries and fisheries departments
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml extension.sub_head"
+
+research.extension.fallback_share:
+  unit: number
+  default: 0.38
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml extension.fallback_share"
+
+research.extension.share:
+  unit: number
+  default: 0.1
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml extension.share"
+
+research.extension.fields.rice_food:
+  unit: number
+  default: 0.5
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml extension.fields.rice_food"
+
+research.extension.fields.plantations:
+  unit: number
+  default: 0.1
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml extension.fields.plantations"
+
+research.extension.fields.coconut_coir:
+  unit: number
+  default: 0.25
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml extension.fields.coconut_coir"
+
+research.extension.fields.cashew:
+  unit: number
+  default: 0.05
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml extension.fields.cashew"
+
+research.extension.fields.fisheries:
+  unit: number
+  default: 0.1
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml extension.fields.fisheries"
+
+research.staff.staff_share:
+  unit: number
+  default: 0.6
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml staff.staff_share"
+
+research.staff.cost_per_worker_lakh:
+  unit: number
+  default: 0.036
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml staff.cost_per_worker_lakh"
+
+research.staff.mix.scientists:
+  unit: number
+  default: 0.4
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml staff.mix.scientists"
+
+research.staff.mix.technicians:
+  unit: number
+  default: 0.3
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml staff.mix.technicians"
+
+research.staff.mix.support:
+  unit: number
+  default: 0.3
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml staff.mix.support"
+
+research.staff.supply_levels.scientists:
+  unit: list
+  default: [degree, postgraduate]
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml staff.supply_levels.scientists"
+
+research.staff.supply_levels.technicians:
+  unit: list
+  default: [technical, higher_secondary]
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml staff.supply_levels.technicians"
+
+research.staff.supply_levels.support:
+  unit: list
+  default: [secondary]
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml staff.supply_levels.support"
+
+research.staff.available_share.scientists:
+  unit: number
+  default: 0.05
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml staff.available_share.scientists"
+
+research.staff.available_share.technicians:
+  unit: number
+  default: 0.03
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml staff.available_share.technicians"
+
+research.staff.available_share.support:
+  unit: number
+  default: 0.01
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml staff.available_share.support"
+
+research.staff.brain_drain:
+  unit: number
+  default: 0.0
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml staff.brain_drain"
+
+research.staff.pay_elasticity:
+  unit: number
+  default: 0.5
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml staff.pay_elasticity"
+
+research.knowledge.delta:
+  unit: number
+  default: 0.15
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml knowledge.delta"
+
+research.knowledge.extension_delta:
+  unit: number
+  default: 0.33
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml knowledge.extension_delta"
+
+research.knowledge.opening_growth:
+  unit: number
+  default: 0.04
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml knowledge.opening_growth"
+
+research.knowledge.hold_at_base:
+  unit: number
+  default: 0
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml knowledge.hold_at_base"
+
+research.returns.irr_agri:
+  unit: number
+  default: 0.7
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml returns.irr_agri"
+
+research.returns.irr_other:
+  unit: number
+  default: 0.36
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml returns.irr_other"
+
+research.returns.irr_extension:
+  unit: number
+  default: 0.61
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml returns.irr_extension"
+
+research.adaptation.window:
+  unit: number
+  default: 10
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml adaptation.window"
+
+research.adaptation.hazard:
+  unit: number
+  default: 0.5
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml adaptation.hazard"
+
+research.variants.base_hazard:
+  unit: number
+  default: 0.02
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml variants.base_hazard"
+
+research.variants.gain_min:
+  unit: number
+  default: 0.005
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml variants.gain_min"
+
+research.variants.gain_max:
+  unit: number
+  default: 0.02
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml variants.gain_max"
+
+research.seed:
+  unit: number
+  default: 24005
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml seed"
+
+research.links.econ_tfp.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml links.econ_tfp.live_from"
+
+research.links.prod_z.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml links.prod_z.live_from"
+
+research.links.prod_adapt.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml links.prod_adapt.live_from"
+
+research.links.agri_yield.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml links.agri_yield.live_from"
+
+research.links.variants.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D24"
+  changes: []
+  note: "params/research.yaml links.variants.live_from"

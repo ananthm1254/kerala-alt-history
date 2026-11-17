@@ -84,6 +84,8 @@ rules:
   - {years: "1959-", engines: [prod], mode: shadow}
   - {years: "1947-1958", engines: [education], mode: "off"}   # D24: the education engine, shadow from 1959-01; nothing reads it until its links go live (params/education.yaml)
   - {years: "1959-", engines: [education], mode: shadow}
+  - {years: "1947-1958", engines: [research], mode: "off"}   # D24 E5 (T-0142 P8): the research engine, shadow from 1959-01; read only behind params/research.yaml links
+  - {years: "1959-", engines: [research], mode: shadow}
   - {years: "1947-1956", engines: [investment], mode: "off"}   # T-0113: D16 phase 5, the investment register: shadow from 1957 (params/phase567.yaml), live from phase5.live_from
   - {years: "1957-", engines: [investment], mode: native}
   - {years: "1947-1956", engines: [worldresponse], mode: "off"}   # D17 W6/W7: labour, tier response, promotion (its own switch), shadow from 1957-01; nothing reads it

@@ -54,7 +54,7 @@ class EconAnnual(BaseEngine):
     key = "econ"
     cadence = frozenset({"A"})
     calendar_keys = ("econ", "macro", "fiscal", "trade", "firms", "labour", "migration")
-    reads = ("~payroll.year", "~rbk.sheet", "~investment.trailing", "effects.ledger", "development.ledger", "disasters.ledger", "disasters.capital", "government.ledger_rows", "builds.ledger")
+    reads = ("~payroll.year", "~research.year", "~rbk.sheet", "~investment.trailing", "effects.ledger", "development.ledger", "disasters.ledger", "disasters.capital", "government.ledger_rows", "builds.ledger")
     writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check", "econ.plan")
 
     def __init__(self) -> None:
@@ -72,6 +72,7 @@ class EconAnnual(BaseEngine):
         self.replay_wages: dict = {}             # D21 F4 (A-PF-7): year -> the payroll's wage bill by head (Rs crore) the year was planned with
         self.replay_interest: dict = {}          # A-FL-5b: year -> the budget interest (Rs crore) the year was planned with, from the government's debt service
         self.replay_debt: dict = {}              # A-FL-5: year -> the public debt (Rs crore) the year was planned with, from the ledger (replay.json "debt")
+        self.replay_rd: dict = {}                # D24 E5 (A-RS-9): year -> research's TFP change by sector the year was planned with (only while econ_tfp is live)
         self.replay_oo: dict = {}                # T-0128 (one owner per number): year -> {R: RBK reserves (Rs crore) the year's model was synced to, link: the World's consumer-price growth it was planned with}
         self.replay_invest: dict = {}            # D16 4.3 (A-IN-10): year -> {weights, k_share, share} the year was planned with from the register (replay.json "invest"), put back on a rebuilt model
         self.replay_ledger: dict = {}            # A-EC-G8: id -> the ledger entry the model took in (replay.json "ledger"), put back before a rebuilt model advances
@@ -118,6 +119,10 @@ class EconAnnual(BaseEngine):
                 self.model.ov["ca_gdp"] = np.full(self.model.D, self.replay_ca[nxt])
             if nxt in self.replay_oo and self._plan_year is not None and self._plan_year >= int(_load_adapters().get("econ", {}).get("replay_plan_from", 9999)):
                 self._apply_one_owner(nxt, self.replay_oo[nxt])      # T-0128: the owners' figures that year was planned with
+            if nxt in self.replay_rd:
+                self.model.ov["research_dlnA"] = np.asarray(self.replay_rd[nxt], float)    # A-RS-9
+            else:
+                self.model.ov.pop("research_dlnA", None)
             self._set_wages(nxt)
             if nxt in self.replay_interest and self._plan_year is not None and self._plan_year >= int(_load_adapters().get("econ", {}).get("replay_plan_from", 9999)):
                 self.model.policy.setdefault("fiscal", {})["interest_crore"] = self.replay_interest[nxt]
@@ -291,6 +296,7 @@ class EconAnnual(BaseEngine):
         self._debt_from_ledger(world, y)
         self._closure_from_rbk(world, y)
         self._one_owner(world, y)
+        self._research_tfp(world, y)
         self._wages_from_payroll(world, y)
         split = world.mode_of("econ_m", y) == "native"
         if hasattr(world, "v2") and world.v2(self.key, f"{y}-01"):
@@ -468,6 +474,29 @@ class EconAnnual(BaseEngine):
             ex.notes = np.asarray(ex.notes, float) + shift
         if v.get("link") is not None:
             self.model.ov["cpi_link"] = float(v["link"])
+
+    def _research_tfp(self, world, y: int) -> None:
+        """D24 E5 (A-RS-9): while research links.econ_tfp is live, the plan of year y adds the latest change in research's productivity term
+        by sector (research.year, lagged: last January's figures for the year before); nothing is set otherwise, so replays are unchanged.
+        The value is kept in the replay store."""
+        if self.model is None:
+            return
+        rp = self.replay_rd
+        if y in rp:
+            self.model.ov["research_dlnA"] = np.asarray(rp[y], float)
+            return
+        self.model.ov.pop("research_dlnA", None)
+        from . import research
+        rec = research.read(world, f"{y}-01", "econ_tfp")
+        if not rec:
+            return
+        from ...econ.state import SECTORS
+        v = [float((rec.get("dlnZ") or {}).get(s, 0.0)) + (float((rec.get("dlnV") or {}).get(s, 0.0)) if research.live(world, "variants", f"{y}-01") else 0.0)
+             for s in SECTORS]
+        if research.live(world, "agri_yield", f"{y}-01"):                     # A-RS-11: rice's research gain then comes through agriculture's tonnes
+            v[SECTORS.index("rice_food")] = 0.0
+        self.model.ov["research_dlnA"] = np.asarray(v, float)
+        rp[y] = v
 
     def _one_owner(self, world, y: int) -> None:
         """T-0128 (D15 phase 0, user 2026-11-15: one owner per number), from `one_owner_from` (1958) in world_adapters.yaml:
@@ -670,11 +699,13 @@ class EconAnnual(BaseEngine):
         """Pickle is not allowed; econ.year etc. are in World state. The replay store (A-EC-G8) keeps what a rebuilt model needs:
         per year the crop ratios (A-EC-G5b) and the demography inputs the year was planned with."""
         years = set(self.crop_ratio) | set(self.replay_labour)
-        if years or self.replay_wages or self.replay_ledger or self.replay_debt or self.replay_interest or self.replay_ca or self.replay_invest or self.replay_oo:
+        if years or self.replay_wages or self.replay_ledger or self.replay_debt or self.replay_interest or self.replay_ca or self.replay_invest or self.replay_oo or self.replay_rd:
             import json
             folder = Path(folder)
             folder.mkdir(parents=True, exist_ok=True)
             store = {str(y): {"crop_ratio": self.crop_ratio.get(y), "ext_labour": self.replay_labour.get(y), "debt": self.replay_debt.get(y), "interest": self.replay_interest.get(y), "ca": self.replay_ca.get(y), "invest": self.replay_invest.get(y), "oo": self.replay_oo.get(y), "wages": self.replay_wages.get(y)} for y in sorted(years | set(self.replay_wages) | set(self.replay_debt) | set(self.replay_interest) | set(self.replay_ca) | set(self.replay_invest) | set(self.replay_oo))}
+            for y, v in self.replay_rd.items():                 # A-RS-9: only years planned with the research link live (saves unchanged otherwise)
+                store.setdefault(str(y), {})["rd"] = v
             if self.split_cal:
                 store["split_cal"] = self.split_cal
             if self.replay_ledger:
@@ -700,6 +731,7 @@ class EconAnnual(BaseEngine):
         self.replay_ca = {}
         self.replay_invest = {}
         self.replay_oo = {}
+        self.replay_rd = {}
         p = Path(folder) / "crop_ratio.json"
         if p.is_file():                                          # old Worlds: the realised harvests of the years before the load
             self.crop_ratio = {int(y): v for y, v in json.loads(p.read_text(encoding="utf-8")).items()}
@@ -716,6 +748,8 @@ class EconAnnual(BaseEngine):
                     self.replay_ca[int(y)] = v["ca"]
                 if v.get("oo") is not None:
                     self.replay_oo[int(y)] = v["oo"]
+                if v.get("rd") is not None:
+                    self.replay_rd[int(y)] = v["rd"]
                 if v.get("invest") is not None:
                     self.replay_invest[int(y)] = v["invest"]
                 if v.get("interest") is not None:

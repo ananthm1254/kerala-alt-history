@@ -63,6 +63,7 @@
 - {key: worldtrade, module: kerala_sim.world.engines.worldtrade, class: WorldTrade, enabled: true, phase: close}   # D17 W3: trade partners by exact hat algebra, yearly, shadow from 1957-01
 - {key: prod,        module: kerala_sim.world.engines.prod,        class: Prod,             enabled: true, phase: close}   # D20: the production layer (goods, techniques, establishments); shadow from 1959-01
 - {key: education,   module: kerala_sim.world.engines.education,   class: Education,        enabled: true, phase: social}   # D24 E0: attainment stock on the demography grid and the institution register; shadow from 1959-01
+- {key: research,    module: kerala_sim.world.engines.research,    class: Research,         enabled: true, phase: social}   # D24 E5 (T-0142 P8): research spending, workers, knowledge stocks, productivity term; shadow from 1959-01
 - {key: investment,  module: kerala_sim.world.engines.investment,  class: Investment,        enabled: true, phase: public}   # T-0113: D16 phase 5, the investment register (shadow 1957, live phase567.yaml)
 
 - {key: worldresponse, module: kerala_sim.world.engines.worldresponse, class: WorldResponse, enabled: true, phase: close}   # D17 W6/W7: labour substitution, tier 1 and 2 response, promotion; yearly shadow from 1957-01

@@ -1,0 +1,102 @@
+# D24 E5 (T-0142 P8): the research engine (sim/design/D24-education-research.md section 4; engine kerala_sim/world/engines/research.py).
+# Money in Rs lakh a year. Assumptions A-RS-* in sim/ENGINES.md. Real data: research/real-research-rd-1950-1990.md (partial; no Kerala
+# R&D series found). Every number below that is not marked with a source is judgement (C) and a lever (policy/params/research.yaml).
+
+# A-RS-1: fields are econ's thirteen sectors (the D20 good families map onto them); later-era fields (electronics, space, IT) are E6.
+fields: [rice_food, plantations, coconut_coir, cashew, fisheries, forestry_mining, other_traditional, modern_mfg, construction_utilities,
+         trade_transport_tourism, finance_realestate, public_admin_edu_health, it_business]
+agri_fields: [rice_food, plantations, coconut_coir, cashew, fisheries, forestry_mining]
+
+# A-RS-2: performers. Public performers spend a share of a budget head (econ.budget heads, last budget); `fields` splits it ("va" = by the
+# fields' value added). The shares are judgement (C): the budget documents give no research sub-head.
+performers:
+  government_institutes:        # industrial, medical and other state institutes (the head that carries KIRI and the research institutions)
+    head: "institutions (health, research, KIRI)"
+    share: 0.15
+    fields: {public_admin_edu_health: 0.5, modern_mfg: 0.3, coconut_coir: 0.1, forestry_mining: 0.1}
+  agricultural_stations:        # rice, coconut, pepper, fisheries research stations inside the departments' sub-head
+    head: "general administration and police"
+    sub_head: "agriculture, co-operation, industries and fisheries departments"
+    fallback_share: 0.38        # before econ splits the head (A-PF-10): the sub-head's opening share (params/payroll.yaml split)
+    share: 0.04
+    fields: {rice_food: 0.45, plantations: 0.15, coconut_coir: 0.2, cashew: 0.05, fisheries: 0.15}
+  universities:                 # the university's research time: about a tenth of the head is the university, 15% of its staff time research
+    head: "schools and the university"
+    share: 0.015
+    fields: va
+  boards:                       # commodity boards (levies): rubber, coir, cashew, coconut
+    head: "Commodity boards and export cess (new)"
+    share: 0.25
+    fields: {plantations: 0.6, coconut_coir: 0.25, cashew: 0.15}
+# A-RS-3 (design 4.3): company R&D = intensity x value added x (1 + tax_credit) x competition x appropriability x finance, finance =
+# (1 + the sector's real value-added growth last year)^finance_elasticity. Intensity: India's industrial R&D was 0.67% of sales in 1976-77
+# (DST via L. Singh, EPW 2001, grade B); 1959 company R&D in India was a small part of a mostly government total (UNU, grade C), so the
+# opening intensity of value added is set at about a third of the 1976-77 sales ratio in modern manufacturing and lower elsewhere (C).
+companies:
+  intensity: {modern_mfg: 0.001, plantations: 0.0005, coconut_coir: 0.0002, cashew: 0.0002, construction_utilities: 0.0003}
+  tax_credit: 0.0
+  competition: 1.0
+  appropriability: 1.0
+  finance_elasticity: 1.0
+# Extension (design 4.4 step 5): a share of the departments' sub-head is extension staff, a separate stock for the agricultural fields.
+extension:
+  head: "general administration and police"
+  sub_head: "agriculture, co-operation, industries and fisheries departments"
+  fallback_share: 0.38
+  share: 0.10
+  fields: {rice_food: 0.5, plantations: 0.1, coconut_coir: 0.25, cashew: 0.05, fisheries: 0.1}
+
+# A-RS-4: research workers. Spending buys staff (staff_share) and equipment; the staff by type come from the education stock (persons 15-59)
+# times the share the research labour market can draw on, less brain drain. When posts outrun supply the unfilled share buys nothing.
+staff:
+  staff_share: 0.6
+  cost_per_worker_lakh: 0.036   # Rs 300 a month in 1959 prices (a gazetted scientist's pay, C), moved with consumer prices
+  mix: {scientists: 0.4, technicians: 0.3, support: 0.3}
+  supply_levels: {scientists: [degree, postgraduate], technicians: [technical, higher_secondary], support: [secondary]}
+  available_share: {scientists: 0.05, technicians: 0.03, support: 0.01}
+  brain_drain: 0.0              # share of the research-qualified who leave (lever; no series)
+  pay_elasticity: 0.5           # reported research pay index = max(1, posts / supply)^(1 / pay_elasticity)
+
+# A-RS-5: knowledge stocks K_f = (1 - delta) K_f + R_f (real research, 1959 prices); opening K_f = R_f / (delta + growth).
+knowledge:
+  delta: 0.15                   # the usual R&D capital depreciation convention (Hall et al.); unsourced here (research file: NOT FOUND), C
+  extension_delta: 0.33         # Rosegrant and Evenson (1995) assume a 3-year extension lag (B form), C value
+  opening_growth: 0.04
+  hold_at_base: 0               # 1: research held at its base path (the E5 baseline test)
+
+# A-RS-6: returns. epsilon_f = IRR_f x K_f / Y_f at the opening, so a lakh more of research capital earns the literature's marginal return.
+# Rosegrant and Evenson (1995, IFPRI EPTD DP 7, Table 7, India 1956-87, grade B): public agricultural research 70%, extension 61%,
+# domestic private research 36% (used for the non-agricultural fields, C).
+returns:
+  irr_agri: 0.70
+  irr_other: 0.36
+  irr_extension: 0.61
+
+# A-RS-7: adaptation. For a production technique of the field not yet in Kerala whose first year is within `window` years, a yearly hazard
+# hazard x ln(K_f / K_base_f) (0 at base research) brings its first year to next year.
+adaptation:
+  window: 10
+  hazard: 0.5
+
+# A-RS-8: Kerala-first variants (rare): a yearly hazard per agricultural field, base_hazard x K_f / K_f at the opening, of a local variant with a
+# productivity gain drawn from [gain_min, gain_max]; the expected gain at the base hazard is netted off every year, so at base research the
+# path is unchanged in expectation. Real local examples (Panniyur-1 pepper, about 1967-71, grade C) set the order of magnitude, not the values.
+variants:
+  base_hazard: 0.02
+  gain_min: 0.005
+  gain_max: 0.02
+
+seed: 24005
+
+# Links behind dated switches (shadow first; 9999 = off).
+links:
+  econ_tfp:
+    live_from: 9999             # A-RS-9: econ's TFP by sector + the year's change in research's productivity term (design 4.5: the split)
+  prod_z:
+    live_from: 9999             # A-RS-10: production's labour productivity by sector x the research factor
+  prod_adapt:
+    live_from: 9999             # A-RS-7: adaptations move production's technique first years
+  agri_yield:
+    live_from: 9999             # A-RS-11: the agriculture engine's rice yield x the rice_food research factor
+  variants:
+    live_from: 9999             # A-RS-8: variants' gains enter the factor (otherwise recorded only)

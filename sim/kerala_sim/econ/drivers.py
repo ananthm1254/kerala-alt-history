@@ -88,6 +88,7 @@ class Drivers:
     ca_gdp: float | None = None          # current account surplus / GDP (absorption = income x (1 + remittances - ca)) (external.py)
     remit_gdp: float | None = None       # remittances / GDP (migration.py)
     cpi_link: float | None = None        # one owner (T-0128): the year's gross consumer-price growth the World's price level sets; econ keeps its relative prices
+    research_dlnA: object = None         # D24 E5 (A-RS-9): the year's change in research's productivity term by sector (S,); None = off
 
 
 

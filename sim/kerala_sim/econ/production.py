@@ -247,8 +247,10 @@ def step(core: Core, cal: Calib, par: dict, rng: np.random.Generator, drv: Drive
     for y0, v in tp.get("trend_add_steps") or []:                                                       # A-EC-G4: the refit with the smoothed frontier, from its year
         if year >= int(y0):
             add = float(v)
-    dlnA = np.where(act, gF + conv + eps + add, 0.0)
-    lnA, gap = core.lnA + dlnA, core.gap + np.where(act, conv + eps, 0.0)
+    rd = getattr(drv, "research_dlnA", None)                    # D24 E5 (A-RS-9): research above or below its base level; it closes the gap like any
+    rd = np.zeros(S) if rd is None else np.asarray(rd, float)    # domestic gain, so catch-up slows as it does
+    dlnA = np.where(act, gF + conv + eps + add + rd[None, :], 0.0)
+    lnA, gap = core.lnA + dlnA, core.gap + np.where(act, conv + eps + rd[None, :], 0.0)
     # factors
     Ltot = drv.pop * drv.wpr / 100
     sh = np.where(act, core.L * (core.v / cal.v0) ** mob["labour_mu"], 0.0)

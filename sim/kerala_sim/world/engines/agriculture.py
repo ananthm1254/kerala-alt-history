@@ -111,7 +111,7 @@ def prev_label(label: str) -> str:
 class Agriculture(BaseEngine):
     key = "agriculture"
     cadence = frozenset({"M"})
-    reads = ("population.total", "effects.import_cap_mult", "climate.month", "~demography.N", "~development.irrigation")
+    reads = ("population.total", "effects.import_cap_mult", "climate.month", "~demography.N", "~development.irrigation", "~research.year")
     writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t", "agriculture.output", "agriculture.value",
               "agriculture.labour_demand", "agriculture.mort_mult", "agriculture.value_base", "agriculture.ration")
     posts = ("import", "sales:ration", "trade:ration_procurement")
@@ -181,6 +181,10 @@ class Agriculture(BaseEngine):
         except KeyError:
             works = None
         self._irr_mult = fp.rice_multiplier(works, ck.crop_table()["rice"]["area_ha"])
+        from . import research as _rs                         # D24 E5 (A-RS-11): rice yield x research's rice_food factor, while agri_yield is live
+        _rr = _rs.read(world, tick.label, "agri_yield")
+        if _rr:
+            self._irr_mult *= float(_rs.factor(_rr, ["rice_food"], _rs.live(world, "variants", tick.label))[0])
         self._flood_left = fp.flood_loss_factor(works)
         need = self._need_t(world, pop)
         tap = ck.tapioca_month_rice_eq()
