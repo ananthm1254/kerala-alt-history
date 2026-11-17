@@ -34,3 +34,4 @@ Build mode: autonomous at the user's request (2026-11-15), shadow-only; nothing 
   4. Join World prices in sovereign mode via worldmarkets.year and the RBK exchange rate.
   5. Map projects.yaml to commissions.
   6. Run one sim-validator spawn if the user wants an independent review.
+- 2026-11-17: audit of links (user request): prod reads econ.year, labour, firms_agent, development.power only; nothing reads prod; no link to households, demography or migration; taluk weights are 2011 Census. Design of the links proposed in `sim/design/D23-production-links.md` (L1 incomes and jobs by place, L2 simulated taluk population, L3 skills from the education stock, L4 demand by class, L5 location of new capacity), with the user for review. Next: D24 education and research engine.
