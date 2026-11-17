@@ -1,6 +1,6 @@
 # D24 — Education and research engine
 
-Status: **proposed 2026-11-17, for review with the user; section 4 revised the same day after the user's note on research. Nothing built.** Not canon. Assumptions will be logged as A-ED-* (education)
+Status: **design approved 2026-11-17** (user: "Take the recommended": E-U1 to E-U11; `state/decisions.md`). Section 4 revised the same day after the user's note on research. Not canon. Assumptions will be logged as A-ED-* (education)
 and A-RS-* (research) in `sim/ENGINES.md`.
 Feeds D23 link L3 (skills) through the interface in D23 section 5. Next after D24: the D9 update for migration between taluks and
 divisions (D23 U6).
