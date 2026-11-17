@@ -1,0 +1,443 @@
+# D23 levers (generated from params/links.yaml by hand, 2026-11-17). A dated change overrides params/links.yaml from its month;
+# the default mirrors that file and is informational. Read by kerala_sim/world/links.py.
+
+links.taluk_pop.live_from:
+  unit: year
+  default: 9999
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml taluk_pop.live_from"
+
+links.hh_income.live_from:
+  unit: year
+  default: 9999
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.live_from"
+
+links.hh_income.blend:
+  unit: number
+  default: 1.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.blend"
+
+links.hh_income.tier_class.rural.unskilled.labourer:
+  unit: number
+  default: 0.85
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.rural.unskilled.labourer"
+
+links.hh_income.tier_class.rural.unskilled.worker:
+  unit: number
+  default: 0.15
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.rural.unskilled.worker"
+
+links.hh_income.tier_class.rural.semiskilled.worker:
+  unit: number
+  default: 0.8
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.rural.semiskilled.worker"
+
+links.hh_income.tier_class.rural.semiskilled.labourer:
+  unit: number
+  default: 0.2
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.rural.semiskilled.labourer"
+
+links.hh_income.tier_class.rural.skilled.worker:
+  unit: number
+  default: 0.6
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.rural.skilled.worker"
+
+links.hh_income.tier_class.rural.skilled.middle:
+  unit: number
+  default: 0.4
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.rural.skilled.middle"
+
+links.hh_income.tier_class.rural.technical.middle:
+  unit: number
+  default: 1.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.rural.technical.middle"
+
+links.hh_income.tier_class.rural.managerial.middle:
+  unit: number
+  default: 0.6
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.rural.managerial.middle"
+
+links.hh_income.tier_class.rural.managerial.business:
+  unit: number
+  default: 0.4
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.rural.managerial.business"
+
+links.hh_income.tier_class.urban.unskilled.worker:
+  unit: number
+  default: 0.7
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.urban.unskilled.worker"
+
+links.hh_income.tier_class.urban.unskilled.labourer:
+  unit: number
+  default: 0.3
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.urban.unskilled.labourer"
+
+links.hh_income.tier_class.urban.semiskilled.worker:
+  unit: number
+  default: 1.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.urban.semiskilled.worker"
+
+links.hh_income.tier_class.urban.skilled.worker:
+  unit: number
+  default: 0.6
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.urban.skilled.worker"
+
+links.hh_income.tier_class.urban.skilled.middle:
+  unit: number
+  default: 0.4
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.urban.skilled.middle"
+
+links.hh_income.tier_class.urban.technical.middle:
+  unit: number
+  default: 1.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.urban.technical.middle"
+
+links.hh_income.tier_class.urban.managerial.middle:
+  unit: number
+  default: 0.6
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.urban.managerial.middle"
+
+links.hh_income.tier_class.urban.managerial.business:
+  unit: number
+  default: 0.4
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.tier_class.urban.managerial.business"
+
+links.hh_income.coop_members.worker:
+  unit: number
+  default: 0.5
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.coop_members.worker"
+
+links.hh_income.coop_members.labourer:
+  unit: number
+  default: 0.3
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.coop_members.labourer"
+
+links.hh_income.coop_members.tenant:
+  unit: number
+  default: 0.2
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.coop_members.tenant"
+
+links.hh_income.owner_class.household.owner:
+  unit: number
+  default: 0.5
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.owner_class.household.owner"
+
+links.hh_income.owner_class.household.business:
+  unit: number
+  default: 0.5
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.owner_class.household.business"
+
+links.hh_income.owner_class.domestic_group.business:
+  unit: number
+  default: 1.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.owner_class.domestic_group.business"
+
+links.hh_income.displaced_to_labourer:
+  unit: number
+  default: 0.6
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_income.displaced_to_labourer"
+
+links.labour_div.live_from:
+  unit: year
+  default: 9999
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml labour_div.live_from"
+
+links.migration_pull.live_from:
+  unit: year
+  default: 9999
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml migration_pull.live_from"
+
+links.hh_demand.live_from:
+  unit: year
+  default: 9999
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml hh_demand.live_from"
+
+links.skills.live_from:
+  unit: year
+  default: 9999
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.live_from"
+
+links.skills.epsilon:
+  unit: number
+  default: 2.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.epsilon"
+
+links.skills.upgrade_rate:
+  unit: number
+  default: 0.02
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.upgrade_rate"
+
+links.skills.level_tier.none.unskilled:
+  unit: number
+  default: 1.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.none.unskilled"
+
+links.skills.level_tier.literate.unskilled:
+  unit: number
+  default: 1.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.literate.unskilled"
+
+links.skills.level_tier.primary.unskilled:
+  unit: number
+  default: 0.6
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.primary.unskilled"
+
+links.skills.level_tier.primary.semiskilled:
+  unit: number
+  default: 0.4
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.primary.semiskilled"
+
+links.skills.level_tier.upper_primary.semiskilled:
+  unit: number
+  default: 0.8
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.upper_primary.semiskilled"
+
+links.skills.level_tier.upper_primary.unskilled:
+  unit: number
+  default: 0.2
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.upper_primary.unskilled"
+
+links.skills.level_tier.secondary.skilled:
+  unit: number
+  default: 0.6
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.secondary.skilled"
+
+links.skills.level_tier.secondary.semiskilled:
+  unit: number
+  default: 0.4
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.secondary.semiskilled"
+
+links.skills.level_tier.higher_secondary.skilled:
+  unit: number
+  default: 0.7
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.higher_secondary.skilled"
+
+links.skills.level_tier.higher_secondary.technical:
+  unit: number
+  default: 0.3
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.higher_secondary.technical"
+
+links.skills.level_tier.technical.technical:
+  unit: number
+  default: 0.8
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.technical.technical"
+
+links.skills.level_tier.technical.skilled:
+  unit: number
+  default: 0.2
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.technical.skilled"
+
+links.skills.level_tier.degree.technical:
+  unit: number
+  default: 0.5
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.degree.technical"
+
+links.skills.level_tier.degree.managerial:
+  unit: number
+  default: 0.3
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.degree.managerial"
+
+links.skills.level_tier.degree.skilled:
+  unit: number
+  default: 0.2
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.degree.skilled"
+
+links.skills.level_tier.postgraduate.managerial:
+  unit: number
+  default: 0.5
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.postgraduate.managerial"
+
+links.skills.level_tier.postgraduate.technical:
+  unit: number
+  default: 0.5
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml skills.level_tier.postgraduate.technical"
+
+links.location.live_from:
+  unit: year
+  default: 9999
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.live_from"
+
+links.location.mobile_share:
+  unit: number
+  default: 0.3
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.mobile_share"
+
+links.location.beta.wage:
+  unit: number
+  default: -1.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.beta.wage"
+
+links.location.beta.unemp:
+  unit: number
+  default: 2.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.beta.unemp"
+
+links.location.beta.power:
+  unit: number
+  default: 1.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.beta.power"
+
+links.location.beta.port:
+  unit: number
+  default: 0.5
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.beta.port"
+
+links.location.beta.travel:
+  unit: number
+  default: -0.5
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.beta.travel"
+
+links.location.beta.cluster:
+  unit: number
+  default: 1.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.beta.cluster"
+
+links.location.power_share.travancore:
+  unit: number
+  default: 0.45
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.power_share.travancore"
+
+links.location.power_share.cochin:
+  unit: number
+  default: 0.25
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.power_share.cochin"
+
+links.location.power_share.malabar:
+  unit: number
+  default: 0.2
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.power_share.malabar"
+
+links.location.power_share.canara:
+  unit: number
+  default: 0.1
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.power_share.canara"
+
+links.location.power_share.islands:
+  unit: number
+  default: 0.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.power_share.islands"

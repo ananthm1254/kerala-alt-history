@@ -97,7 +97,7 @@ class RegionMap:
         return M
 
 
-def build(year: int = 1948, n: int = 5, islands: bool = False, changes: list | None = None) -> RegionMap:
+def build(year: int = 1948, n: int = 5, islands: bool = False, changes: list | None = None, taluk_pop: dict | None = None) -> RegionMap:
     if n not in (1, 5):
         raise ValueError("n must be 1 or 5")
     m = geography.at(year, changes=changes)
@@ -107,6 +107,13 @@ def build(year: int = 1948, n: int = 5, islands: bool = False, changes: list | N
     # made by a split or new-taluk edit gets its within-division weight x the division's base 2011 total (A-EC4)
     div_tot = base.groupby("division").pop2011.sum()
     t["pop"] = np.where(t.taluk_id.isin(base.taluk_id), t.pop2011, t.weight * t.division.map(div_tot))
+    if taluk_pop:
+        # D23 L2 (A-PL-1): the simulated persons of the year where given; a taluk without one keeps its 2011 figure scaled by its
+        # division's ratio of simulated to 2011 persons over the taluks that have both (so missing taluks keep their 2011 weight)
+        sim = t.taluk_id.map(taluk_pop)
+        have = sim.notna() & (sim > 0)
+        ratio = (sim.where(have).groupby(t.division).sum() / t["pop"].where(have).groupby(t.division).sum()).fillna(1.0)
+        t["pop"] = np.where(have, sim, t["pop"] * t.division.map(ratio).fillna(1.0))
     t = t.drop(columns=["weight", "pop2011"])
     t["district"] = t.district_2011.map(DISTRICT_NAME).fillna(t.district_2011.astype(str))
     t["region"] = t.division.map(DIVISION_TO_REGION) if n == 5 else 0

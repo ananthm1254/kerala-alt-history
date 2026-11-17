@@ -120,7 +120,7 @@ class Households(BaseEngine):
     cadence = frozenset({"M"})
     phase = "social"
     after = ("econ_m", "demography", "money", "agriculture", "investment")
-    reads = ("econ_m.sector_month", "money.month", "agriculture.food", "~phase4.month")
+    reads = ("econ_m.sector_month", "money.month", "agriculture.food", "~phase4.month", "~prod.dist")   # ~prod.dist: D23 L1, only when links.hh_income is live
     writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view")
     posts = ("consumption:", "profit:drawings")        # T-0095: from params/households.yaml flow_posts_from, native only
 
@@ -141,6 +141,7 @@ class Households(BaseEngine):
         self.emp_prev: dict | None = None
         self.last_transition: dict = {}
         self.pub: dict = {}                        # this month's values for politics (D-HH-4/5), set before the opinion phase
+        self.l1_base: dict = {}                    # D23 L1: production's class mix by sector when the link first acted
 
     # ------------------------------------------------------------------ inputs
     def _pop(self, world, year: int):
@@ -189,8 +190,9 @@ class Households(BaseEngine):
                 self.cs[d, :, c, :] = x / np.maximum(x.sum(1, keepdims=True), 1e-300)
 
     # ------------------------------------------------------------------ weights
-    def _sector_weights(self, which: str, P: np.ndarray, sectors) -> np.ndarray:
-        """(S, D, U, C, K) allocation weights of each sector's flow, summing to 1 over the cells (E: wages, O: surplus)."""
+    def _sector_weights(self, which: str, P: np.ndarray, sectors, dist: dict | None = None, lp: dict | None = None) -> np.ndarray:
+        """(S, D, U, C, K) allocation weights of each sector's flow, summing to 1 over the cells (E: wages, O: surplus).
+        With `dist` (prod.dist, D23 L1 live) a sector production reports is placed by production's composition instead (_prod_adjust)."""
         cfg = self.cfg
         mat = cfg[which]
         D, U, C, K = self.D, self.U, self.C, self.K
@@ -203,6 +205,13 @@ class Households(BaseEngine):
             cw = _vec(cfg["sector_community"].get(s, cfg["sector_community"]["default"]), cfg["community_order"])
             row = _vec(mat.get(s, mat["default"]), cfg["class_order"])
             w = uw[None, :, None, None] * cw[None, None, :, None] * row[None, None, None, :] * P
+            if dist is not None:                                          # D23 L1
+                plam, fac = self._prod_adjust(which, s, (dist.get("sectors") or {}).get(s), dist, lp or {})
+                if plam is not None:
+                    b = float((lp or {}).get("blend", 1.0))
+                    lam = b * plam + (1.0 - b) * lam / max(lam.sum(), 1e-300)
+                    if fac is not None:
+                        w = w * fac[:, :, None, :]
             dsum = w.reshape(D, -1).sum(axis=1)
             lam = np.where(dsum > 0, lam, 0.0)                         # a division with nobody to receive the flow gives its share to the others
             if lam.sum() <= 0 or dsum.sum() <= 0:
@@ -212,6 +221,68 @@ class Households(BaseEngine):
             w = w / np.maximum(dsum, 1e-300)[:, None, None, None] * (lam / lam.sum())[:, None, None, None]
             out[i] = w / w.sum()
         return out
+
+    def _class_mix(self, which: str, row: dict, dist: dict, lp: dict) -> np.ndarray | None:
+        """(D, U, K) production's class mix of a sector's flow: E from workers by skill tier x the tier wage through
+        links.hh_income.tier_class (rural / urban); O from surplus by owner type through owner_class and coop_members. None if empty."""
+        cfg = self.cfg
+        D, U, K = self.D, self.U, self.K
+        classes = cfg["class_order"]
+        T = np.zeros((D, U, K))
+        if which == "E":
+            tiers = dist.get("tiers") or []
+            tdk = np.array(row.get("tier_div_k") or np.zeros((D, len(tiers))), float)
+            from ...prod import catalog
+            tw = np.array(catalog.load_params()["tier_wage"], float)[: tdk.shape[1]]
+            tc = lp.get("tier_class") or {}
+            for u, uname in enumerate(cfg["settlement_order"]):
+                m = tc.get("rural" if uname == "rural" else "urban") or {}
+                for j, t in enumerate(tiers):
+                    for k, v in (m.get(t) or {}).items():
+                        T[:, u, classes.index(k)] += tdk[:, j] * tw[j] * float(v)
+        else:
+            sdo = row.get("surplus_div_owner")
+            if not sdo:
+                return None
+            sdo = np.array(sdo, float)
+            oc = dict(lp.get("owner_class") or {})
+            oc["cooperative"] = lp.get("coop_members") or {}
+            for j, o in enumerate(dist.get("owners") or []):
+                for k, v in (oc.get(o) or {}).items():
+                    T[:, :, classes.index(k)] += sdo[:, j][:, None] * float(v)
+        return T if T.sum() > 0 else None
+
+    def _prod_adjust(self, which: str, s: str, row: dict | None, dist: dict, lp: dict) -> tuple:
+        """D23 L1 (A-PL-2, A-PL-3 revised 2026-11-17): (lam, factor). lam: the sector's division shares from production (wage bill for E,
+        household, group and co-operative surplus for O). factor (D, U, K): production's class mix now over its mix when the link first
+        acted (stored), so the households engine's own class rows (E, O, which also pay family labour to owners and tenants) hold at the
+        start and move only as production's skill and ownership mix moves. (None, None) when production has nothing for the sector."""
+        if not row:
+            return None, None
+        if which == "E":
+            lam = np.array(row.get("wage_div") or [], float)
+        else:
+            sdo = row.get("surplus_div_owner")
+            if not sdo:
+                return None, None
+            sdo = np.array(sdo, float)
+            hh_own = [j for j, o in enumerate(dist.get("owners") or []) if o in ("household", "domestic_group", "cooperative")]
+            lam = sdo[:, hh_own].sum(axis=1) if hh_own else np.zeros(self.D)
+        if lam.size != self.D or lam.sum() <= 0:
+            return None, None
+        T = self._class_mix(which, row, dist, lp)
+        if T is None:
+            return lam / lam.sum(), None
+        base = self.l1_base.setdefault(which, {})
+        if s not in base:
+            base[s] = T.tolist()
+        T0 = np.array(base[s], float)
+        def norm(x):
+            t = x.sum(axis=2, keepdims=True)
+            return np.where(t > 0, x / np.where(t > 0, t, 1.0), 0.0)
+        n, n0 = norm(T), norm(T0)
+        factor = np.where(n0 > 0, n / np.where(n0 > 0, n0, 1.0), 1.0)
+        return lam / lam.sum(), factor
 
     # ------------------------------------------------------------------ prices
     def _prices(self, world, first: bool):
@@ -273,8 +344,11 @@ class Households(BaseEngine):
         first = self.dep is None
 
         # ---- income map
-        Ew = self._sector_weights("E", P, sectors)
-        Ow = self._sector_weights("O", P, sectors)
+        from .. import links
+        dist = links.read(world, "prod.dist", self.key, tick.label, "hh_income")       # D23 L1: None unless live
+        lp = links.par(world, tick.label).get("hh_income") if dist else None
+        Ew = self._sector_weights("E", P, sectors, dist, lp)
+        Ow = self._sector_weights("O", P, sectors, dist, lp)
         posts = getattr(world, "month_record", {}).get("posts", [])
         wage = np.zeros(P.shape)
         other_inc = np.zeros(P.shape)
@@ -611,8 +685,43 @@ class Households(BaseEngine):
                             r[ko[dst]] += sell * wt
                         moved["distress_sales"] += sell * N3[d, u, c]
                     cs[d, u, c] = np.maximum(r, 0.0) / max(np.maximum(r, 0.0).sum(), 1e-300)
+        dl = self._displaced(world, tick, N3, ko)
+        if dl:                                                     # D23 L1: recorded only when the link moved anyone (saves unchanged otherwise)
+            moved["displaced_to_labourer"] = dl
         self.unmet_months[:] = 0.0
         self.last_transition = {k: round(v, 1) for k, v in moved.items()} | {"g_workers": round(g_w, 5), "g_white_collar": round(g_m, 5)}
+
+    def _displaced(self, world, tick: Tick, N3, ko) -> float:
+        """D23 L1 (A-PL-6): workers production displaced last year (labour-saving switches) pull their households from the worker class
+        to the labourer class in their division: displaced_to_labourer x displaced workers x persons per worker, spread over the
+        division's worker-class persons by settlement and community. Persons moved; 0 unless links.hh_income is live."""
+        from .. import links
+        dist = links.read(world, "prod.dist", self.key, tick.label, "hh_income")
+        if not dist or int(dist.get("year", 0)) != tick.year - 1:
+            return 0.0
+        lp = links.par(world, tick.label).get("hh_income") or {}
+        sec = dist.get("sectors") or {}
+        workers = sum(float(v.get("workers_k") or 0.0) for v in sec.values()) * 1000.0
+        if workers <= 0:
+            return 0.0
+        ppw = float(N3.sum()) / workers
+        disp = np.zeros(self.D)
+        for v in sec.values():
+            disp += np.array(v.get("displaced_div_k") or np.zeros(self.D), float)[: self.D] * 1000.0
+        share = float(lp.get("displaced_to_labourer", 0.0))
+        wi, li = ko["worker"], ko["labourer"]
+        total = 0.0
+        for d in range(self.D):
+            wp = N3[d] * self.cs[d, :, :, wi]                       # (U, C) worker-class persons
+            if disp[d] <= 0 or wp.sum() <= 0:
+                continue
+            persons = min(share * disp[d] * ppw, 0.5 * float(wp.sum()))
+            f = persons / float(wp.sum())                            # the same share of every worker cell
+            mv = f * self.cs[d, :, :, wi]
+            self.cs[d, :, :, wi] -= mv
+            self.cs[d, :, :, li] += mv
+            total += persons
+        return total
 
     # ------------------------------------------------------------------ persistence
     def save(self, folder) -> None:
@@ -624,6 +733,8 @@ class Households(BaseEngine):
                 "base_cap": self.base_cap, "ring": [r.tolist() for r in self.ring], "refs": self.refs, "last_transition": self.last_transition}
         if self.pov_ring:                                      # T-0112 G5: saved only once it exists, so earlier saves are unchanged
             data["pov_ring"] = self.pov_ring
+        if self.l1_base:                                       # D23 L1, only once the link has acted
+            data["l1_base"] = self.l1_base
         (folder / "households.json").write_text(json.dumps(data), encoding="utf-8")
 
     def load(self, folder) -> None:
@@ -639,6 +750,7 @@ class Households(BaseEngine):
         self.refs = d["refs"]
         self.last_transition = d.get("last_transition", {})
         self.pov_ring = list(d.get("pov_ring", []))
+        self.l1_base = d.get("l1_base", {})
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()

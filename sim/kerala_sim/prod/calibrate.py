@@ -121,14 +121,13 @@ def _build(cat: Catalog, par: dict, tg: dict, mult: np.ndarray | None = None) ->
     est.update({k: np.zeros(0) for k in ("n", "cap", "z")})
     est["name"] = []
     st = ProdState(year=int(tg["year"]), est=est, p=np.ones(G), W=1.0)
-    dgood = par.get("division_good") or {}
     coop = par.get("coop_share") or {}
+    dtab = division_table(cat, par, q0 * lab_unit[sec] * lab_int)     # D23 A-PL-2b
     for g in range(G):
         if cap0[g] <= 0:
             continue
         gname = cat.goods[g]
-        dsh = np.array(dgood.get(gname, par["division_share"]), float)
-        dsh = dsh / dsh.sum()
+        dsh = dtab[g]
         own = "state" if gname in STATE_GOODS else OWNER_OF_SECTOR.get(SECTORS[sec[g]], "household")
         cs = float(coop.get(gname, 0.0))                      # A-PD-29
         for d in np.nonzero(dsh)[0]:
@@ -144,6 +143,39 @@ def _build(cat: Catalog, par: dict, tg: dict, mult: np.ndarray | None = None) ->
     st.hist = {"q": q0.copy(), "absorb": absorb.copy(), "cum_ref": st.cum.copy()}
     carve_works(st, cat, par, sec, lab_unit, lab_int)
     return st
+
+
+def division_table(cat, par: dict, workers: np.ndarray, iters: int = 50) -> np.ndarray:
+    """(G, 5) opening division shares by good. Each good starts from its own split (division_good, A-PD-28) or the default
+    (division_share). D23 A-PL-2b: where params/prod/prod.yaml `division_target` is "households", every sector in the
+    households engine's user-accepted table (households.yaml sector_division, A-HH-1: 1950s persons by district) is fitted to
+    it by iterative proportional fitting over its goods weighted by their 1958 workers, so production and households open
+    with the same map; goods keep their relative geography. Sectors not in that table keep their goods' own splits."""
+    dgood = par.get("division_good") or {}
+    base = np.array([np.array(dgood.get(g, par["division_share"]), float) for g in cat.goods])
+    base = base / base.sum(axis=1, keepdims=True)
+    if par.get("division_target") != "households":
+        return base
+    import yaml
+    from .. import paths
+    tgt = (yaml.safe_load((paths.SIM / "params" / "households.yaml").read_text(encoding="utf-8")) or {}).get("sector_division") or {}
+    out = base.copy()
+    for s, row in tgt.items():
+        if s not in SECTORS:
+            continue
+        gs = np.nonzero((cat.sector_of == SECTORS.index(s)) & (workers > 0))[0]
+        if len(gs) == 0:
+            continue
+        t = np.array(row, float)
+        t = t / t.sum()
+        x = out[gs] * workers[gs, None]
+        for _ in range(iters):
+            col = x.sum(axis=0)
+            f = np.where(col > 0, t * x.sum() / np.where(col > 0, col, 1.0), 0.0)
+            x = x * f[None, :]
+            x = x / x.sum(axis=1, keepdims=True) * workers[gs, None]
+        out[gs] = x / workers[gs, None]
+    return out
 
 
 def enter(st: ProdState, cat: Catalog, par: dict, s: int, va_real: float, workers_k: float, beta: float, p_level: float) -> list:

@@ -231,6 +231,7 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     # adoption: conversion of existing capacity (D20 step 7)
     conv_log = []
     displaced = np.zeros(S)
+    displaced_d = np.zeros((5, S))                      # D23 L1 (A-PL-6): by division too
     if not frozen:
         for i in range(len(q_e)):
             if named[i] or e["cap"][i] <= 0:
@@ -256,7 +257,9 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
             vol = moved * e["n"][i] * e["z"][i]
             lab_old = lu[s_e[i]] * c["lab_int"][g_of[i]] * cat.lab_rel[t] / e["z"][i]
             lab_new = lu[s_e[i]] * c["lab_int"][g_of[i]] * cat.lab_rel[best]
-            displaced[s_e[i]] += max(0.0, vol * c["util0"][g_of[i]] * (lab_old - lab_new * yld))
+            _dk = max(0.0, vol * c["util0"][g_of[i]] * (lab_old - lab_new * yld))
+            displaced[s_e[i]] += _dk
+            displaced_d[int(e["div"][i]), s_e[i]] += _dk
             adds.append((("conv", i, best), moved * e["n"][i] * e["z"][i] * yld))
             conv_log.append({"good": cat.goods[g_of[i]], "from": cat.tech_ids[t], "to": cat.tech_ids[best], "share": round(share, 4)})
     # place new capacity
@@ -308,7 +311,7 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     st.year = year
     st.W = W
     out = aggregate(st0, cat, par, q_e, vc, lab, prof, K_e, A, D, q, net, unmet, f)
-    out.update({"year": year, "entered": entered, "conversions": conv_log, "investment_lakh": float(invest), "displaced_k": displaced})
+    out.update({"year": year, "entered": entered, "conversions": conv_log, "investment_lakh": float(invest), "displaced_k": displaced, "displaced_ds": displaced_d})
     st.hist = {"q": q, "absorb": D, "cum_ref": ref}
     return st, out
 
@@ -417,6 +420,16 @@ def aggregate(st0, cat, par, q_e, vc, lab, prof, K_e, A, D, q, net, unmet, f) ->
     out["q_dg"] = np.bincount(k, weights=q_e, minlength=n).reshape(5, cat.G)
     out["emp_dg"] = np.bincount(k, weights=emp_e, minlength=n).reshape(5, cat.G)
     out["va_dg"] = np.bincount(k, weights=va_real_e, minlength=n).reshape(5, cat.G)
+    # D23 L1 (A-PL-2..5): wage bill (tier-weighted workers, relative units), workers by tier, and operating surplus by owner type, each by
+    # division x sector, for households and labour (prod.dist). Shares only: econ keeps the totals.
+    ds = e["div"] * S + s_e
+    wage_e = emp_e * (cat.tier[e["tech"]] @ tw)
+    out["wage_ds"] = np.bincount(ds, weights=wage_e, minlength=5 * S).reshape(5, S)
+    out["emp_ds"] = np.bincount(ds, weights=emp_e, minlength=5 * S).reshape(5, S)
+    out["tier_dsk"] = np.stack([np.bincount(ds, weights=tiers[:, k], minlength=5 * S).reshape(5, S) for k in range(tiers.shape[1])], axis=2)
+    no = len(par.get("owners") or ["household", "domestic_group", "state", "foreign", "cooperative"])
+    dso = (e["div"] * S + s_e) * no + e["owner"]
+    out["surplus_dso"] = np.bincount(dso, weights=np.maximum(prof, 0.0), minlength=5 * S * no).reshape(5, S, no)
     out["works"] = {nm: {"good": int(g_of[i]), "div": int(e["div"][i]), "q": float(q_e[i]), "emp": float(emp_e[i]),
                          "va": float(va_real_e[i])} for i, nm in enumerate(e["name"]) if nm}       # A-PD-38
     return out

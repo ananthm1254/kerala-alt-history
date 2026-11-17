@@ -111,7 +111,7 @@ class Labour(BaseEngine):
     key = "labour"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~money.month", "~econ_m.sector_month", "~agriculture.labour_demand", "~demography.N", "~econ.year", "~politics.covert_labour", "~firms_agent.light", "~phase4.month")
+    reads = ("~money.month", "~econ_m.sector_month", "~agriculture.labour_demand", "~demography.N", "~econ.year", "~politics.covert_labour", "~firms_agent.light", "~phase4.month", "~prod.dist")   # ~prod.dist: D23 L1, only when links.labour_div is live
     writes = ("labour.month", "labour.offsets")
     posts = ()
 
@@ -302,9 +302,43 @@ class Labour(BaseEngine):
             idx[s] = wsum + (1.0 - org) * cpi_rel if org > 0.0 else cpi_rel
             gap[s] = idx[s] / cpi_rel
         U, lf, emp = self._unemployment(world, view, tick.label)
-        return {"label": tick.label, "active": True, "unemployment_rate": U, "labour_force_k": lf, "employed_k": emp,
-                "wage_index": {n: round(self.units[n]["W"], 6) for n in self.units}, "sector_wage_index": idx, "real_wage_gap": gap,
-                "agri_wage_index": self.agri_w, "agri_tightness": tight, "striking": bool(struck_now), "cpi_rel": cpi_rel}
+        res = {"label": tick.label, "active": True, "unemployment_rate": U, "labour_force_k": lf, "employed_k": emp,
+               "wage_index": {n: round(self.units[n]["W"], 6) for n in self.units}, "sector_wage_index": idx, "real_wage_gap": gap,
+               "agri_wage_index": self.agri_w, "agri_tightness": tight, "striking": bool(struck_now), "cpi_rel": cpi_rel}
+        bd = self._by_division(world, tick, lf, emp)
+        if bd is not None:
+            res["by_division"] = bd
+        return res
+
+    def _by_division(self, world, tick: Tick, lf: float, emp: float) -> dict | None:
+        """D23 L1 (A-PL-7): unemployment by division while links.labour_div is live. The force is the state force shared by the
+        division's working-age persons (demography.N); jobs are the state's employed shared by production's workers by division
+        (prod.dist emp_div x sector workers). Both sum to the state figures, so the state rate is unchanged."""
+        from .. import links
+        dist = links.read(world, "prod.dist", self.key, tick.label, "labour_div")
+        if not dist or lf <= 0:
+            return None
+        try:
+            N = np.asarray(world.get("~demography.N", self.key), float)
+        except KeyError:
+            return None
+        from ..crosswalk import slot_division
+        divs = list(dist.get("divisions") or ["travancore", "cochin", "malabar", "canara", "islands"])
+        sd = np.asarray(slot_division(tick.year))
+        lo, hi = self.cfg["labour_force"]["working_ages"]
+        wa_slot = N[:, :, lo:hi].sum(axis=(1, 2, 3, 4))
+        wa = np.array([wa_slot[sd == d].sum() for d in range(len(divs))])
+        jobs = np.zeros(len(divs))
+        for v in (dist.get("sectors") or {}).values():
+            if v.get("emp_div"):
+                jobs += float(v.get("workers_k") or 0.0) * np.array(v["emp_div"], float)[: len(divs)]
+        if wa.sum() <= 0 or jobs.sum() <= 0:
+            return None
+        lf_d = lf * wa / wa.sum()
+        emp_d = emp * jobs / jobs.sum()
+        return {d: {"labour_force_k": round(float(lf_d[i]), 3), "employed_k": round(float(emp_d[i]), 3),
+                    "unemployment_rate": round(float(bg.unemployment_rate(lf_d[i], emp_d[i])) if lf_d[i] > 0 else 0.0, 5)}
+                for i, d in enumerate(divs)}
 
     def _working_age(self, world) -> float | None:
         try:

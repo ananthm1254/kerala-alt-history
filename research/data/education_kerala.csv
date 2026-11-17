@@ -1,0 +1,38 @@
+series,year,geo,breakdown,value,unit,source,grade
+literacy_effective_5plus,1961,Kerala,persons,55.08,percent,"Census of Kerala 1971 'Portrait of Population of Kerala' (archive.org 52043-1971-por) p.103",A
+literacy_effective_5plus,1971,Kerala,persons,69.75,percent,"Portrait of Population of Kerala 1971 p.103",A
+literacy_effective_5plus,1901,Kerala,persons,12.85,percent,"Portrait of Population of Kerala 1971 p.103",A
+literacy_crude_allages,1971,Kerala,persons,60.42,percent,"Portrait of Population of Kerala 1971 p.94",A
+literacy_crude_allages,1971,India,persons,29.45,percent,"Portrait of Population of Kerala 1971 p.94",A
+literacy_crude_allages,1971,Tamil Nadu,persons,39.46,percent,"Portrait of Population of Kerala 1971 p.94",A
+literacy_crude_allages,1971,Kerala,male,66.62,percent,"Portrait of Population of Kerala 1971 p.97",A
+literacy_crude_allages,1971,Kerala,female,54.31,percent,"Portrait of Population of Kerala 1971 p.97",A
+literacy_crude_allages,1971,Kerala,rural,59.28,percent,"Portrait of Population of Kerala 1971 map p.100",A
+literacy_crude_allages,1971,Kerala,urban,66.31,percent,"Portrait of Population of Kerala 1971 map p.101",A
+literacy_crude_allages,1971,Alleppey district,persons,70.44,percent,"Portrait of Population of Kerala 1971 p.98 (highest district)",A
+literacy_crude_allages,1971,Palghat district,persons,45.69,percent,"Portrait of Population of Kerala 1971 p.98 (lowest district)",A
+literacy_crude_allages,1971,Thiruvalla taluk,persons,78.29,percent,"Portrait of Population of Kerala 1971 p.102 (highest taluk)",A
+literacy_crude_allages,1971,Mannarghat taluk,persons,38.47,percent,"Portrait of Population of Kerala 1971 p.102 (lowest taluk)",A
+illiterates_5plus,1951,Kerala,persons,6.14,million,"Portrait of Population of Kerala 1971 p.103 (61.4 lakh)",A
+illiterates_5plus,1961,Kerala,persons,6.46,million,"Portrait of Population of Kerala 1971 p.103 (64.6 lakh)",A
+illiterates_5plus,1971,Kerala,persons,5.59,million,"Portrait of Population of Kerala 1971 p.103 (55.9 lakh)",A
+literacy_5plus,1961,Kerala,male,64.89,percent,"search-summary of thrissurkerala.com census table; not checked against Census volume",C
+literacy_5plus,1961,Kerala,female,45.56,percent,"as above",C
+literacy_5plus,1971,Kerala,male,77.13,percent,"as above",C
+literacy_5plus,1971,Kerala,female,62.53,percent,"as above",C
+literacy_7plus,1991,Kerala,persons,89.81,percent,"RBI Handbook table 'State-wise literacy rate' (search summary); 1991 is 7+ rate",B
+literacy_7plus,1981,Kerala,persons,78.85,percent,"RBI Handbook table; another site gives 83.28 - CONFLICT unresolved",C
+live_register,1971,Kerala,all job seekers,0.367,million,"Portrait of Population of Kerala 1971 p.161 (31 Dec 1971)",A
+live_register,1971,Kerala,SSLC and above share,55,percent,"Portrait of Population of Kerala 1971 p.161",A
+live_register,1972,Kerala,all job seekers,0.454,million,"Portrait of Population of Kerala 1971 p.161 (31 Dec 1972)",A
+live_register,1972,Kerala,educated (SSLC+) job seekers,0.259,million,"Portrait of Population of Kerala 1971 p.161 (57 percent)",A
+live_register,1972,Kerala,medical graduates,654,persons,"Portrait of Population of Kerala 1971 p.161",A
+live_register,1972,Kerala,engineering graduates,2014,persons,"Portrait of Population of Kerala 1971 p.161",A
+live_register,1972,Kerala,engineering diploma holders,4163,persons,"Portrait of Population of Kerala 1971 p.161",A
+live_register,1972,Kerala,ITI certificate holders,11540,persons,"Portrait of Population of Kerala 1971 p.161",A
+unemployment_estimate,1970,Kerala,total unemployed,0.9,million,"Committee on Unemployment in Kerala 1971, as quoted in Portrait of Population p.161",B
+unemployment_estimate,1970,Kerala,underemployed,1.778,million,"as above",B
+enrolment,1956,Kerala,primary,2.49,million,"educationaltrendsindia.blogspot.com 2018 (no original source cited)",C
+enrolment,1956,Kerala,secondary,0.22,million,"as above",C
+enrolment,1991,Kerala,primary,4.35,million,"as above",C
+enrolment,1991,Kerala,secondary,1.56,million,"as above",C

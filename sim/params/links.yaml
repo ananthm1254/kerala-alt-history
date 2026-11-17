@@ -1,0 +1,68 @@
+# D23 (sim/design/D23-production-links.md, approved 2026-11-17): the production layer's links to households, labour, demography,
+# migration and regions. Every switch is a year from which the link acts (9999 = shadow: the link's figures are computed and
+# published but nothing reads them). Each value here is also a lever `links.<path>` in policy/params/links.yaml: a dated change there
+# (steering `set_param`, catalogue instrument, event) overrides this file from its month. Read through kerala_sim/world/links.py.
+# Assumptions A-PL-* in sim/ENGINES.md.
+
+# L2 (A-PL-1): taluk weights from the simulated January population (demography.N by taluk slot) instead of the 2011 Census, in the
+# production layer's taluk table and the econ regions the World builds each year (politics_lb's economic tags). 2011 is the fallback.
+taluk_pop:
+  live_from: 9999
+
+# L1 (A-PL-2..6): production's composition by division, tier and owner (prod.dist) for households and labour.
+hh_income:
+  live_from: 9999
+  blend: 1.0                  # A-PL-2: weight on production's division shares (1 = production's; 0 = the fixed A-HH-1 table)
+  # A-PL-3 (weak, D23 U3): workers of each skill tier counted in each household class, by settlement (rows sum to 1)
+  tier_class:
+    rural:
+      unskilled:   {labourer: 0.85, worker: 0.15}
+      semiskilled: {worker: 0.80, labourer: 0.20}
+      skilled:     {worker: 0.60, middle: 0.40}
+      technical:   {middle: 1.0}
+      managerial:  {middle: 0.6, business: 0.4}
+    urban:
+      unskilled:   {worker: 0.70, labourer: 0.30}
+      semiskilled: {worker: 1.0}
+      skilled:     {worker: 0.60, middle: 0.40}
+      technical:   {middle: 1.0}
+      managerial:  {middle: 0.6, business: 0.4}
+  # A-PL-4 (weak, D23 U3): co-operative surplus to members by class
+  coop_members: {worker: 0.5, labourer: 0.3, tenant: 0.2}
+  # A-PL-5: profit drawings by owner type of the establishment; state and foreign surplus is not a household flow (econ's)
+  owner_class:
+    household: {owner: 0.5, business: 0.5}
+    domestic_group: {business: 1.0}
+  displaced_to_labourer: 0.6  # A-PL-6 (C): share of the year's displaced workers who fall from worker to labourer in January
+labour_div:
+  live_from: 9999             # A-PL-7: unemployment by division (labour force from demography.N, jobs placed by prod.dist)
+migration_pull:
+  live_from: 9999             # A-PL-8 (L1b): the job-chance factor reads the division's unemployment, not the state's
+
+# L4 (A-PL-9, 10): household demand for goods from the households engine's consumption by LES good and class
+hh_demand:
+  live_from: 9999
+
+# L3 (A-PL-11..13): skills supply from the education stock; tier wages; educated unemployment
+skills:
+  live_from: 9999
+  epsilon: 2.0                # A-PL-12 (C): tier wage = tier_wage x max(1, D/S)^(1/epsilon); research sets the band
+  upgrade_rate: 0.02          # A-PL-13 (C): share of a tier's workers moving up one tier a year on the job
+  # A-PL-11: education level -> tier (shares of each level's working-age persons offered to each tier)
+  level_tier:
+    none:            {unskilled: 1.0}
+    literate:        {unskilled: 1.0}
+    primary:         {unskilled: 0.6, semiskilled: 0.4}
+    upper_primary:   {semiskilled: 0.8, unskilled: 0.2}
+    secondary:       {skilled: 0.6, semiskilled: 0.4}
+    higher_secondary: {skilled: 0.7, technical: 0.3}
+    technical:       {technical: 0.8, skilled: 0.2}
+    degree:          {technical: 0.5, managerial: 0.3, skilled: 0.2}
+    postgraduate:    {managerial: 0.5, technical: 0.5}
+
+# L5 (A-PL-14..16): where new capacity goes
+location:
+  live_from: 9999
+  mobile_share: 0.3           # A-PL-14 (C): share of an expansion that is placed afresh (the rest stays in its division)
+  beta: {wage: -1.0, unemp: 2.0, power: 1.0, port: 0.5, travel: -0.5, cluster: 1.0}   # A-PL-15 (C): logit weights
+  power_share: {travancore: 0.45, cochin: 0.25, malabar: 0.20, canara: 0.10, islands: 0.0}   # A-PL-16 (C): power until a grid

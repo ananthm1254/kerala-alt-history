@@ -1,0 +1,32 @@
+series,year,geo,breakdown,value,unit,source,grade
+industrial_RD_to_sales,1976,India,total industry,0.67,percent,"Singh L (2001) EPW 4 Aug pp2920-24 Table 4; DST 'R&D in Indian Industry'; MPRA 6222",B
+industrial_RD_to_sales,1976,India,public sector,0.64,percent,"as above",B
+industrial_RD_to_sales,1976,India,private sector,0.71,percent,"as above",B
+industrial_RD_to_sales,1980,India,total industry,0.77,percent,"as above (1980-81)",B
+industrial_RD_to_sales,1980,India,public sector,0.72,percent,"as above",B
+industrial_RD_to_sales,1980,India,private sector,0.83,percent,"as above",B
+industrial_RD_to_sales,1985,India,total industry,0.63,percent,"as above (1985-86)",B
+industrial_RD_to_sales,1985,India,public sector,0.56,percent,"as above",B
+industrial_RD_to_sales,1985,India,private sector,0.70,percent,"as above",B
+industrial_RD_to_sales,1990,India,total industry,0.52,percent,"as above (1990-91)",B
+industrial_RD_to_sales,1990,India,public sector,0.45,percent,"as above",B
+industrial_RD_to_sales,1990,India,private sector,0.61,percent,"as above",B
+industrial_RD_industry_share_1976,1976,India,electrical and electronics,16.26,percent of industrial R&D,"Singh 2001 Table 5 (from Batalvi 2000)",B
+industrial_RD_industry_share_1976,1976,India,chemicals,14.70,percent of industrial R&D,"as above",B
+industrial_RD_industry_share_1976,1976,India,defence industries,12.18,percent of industrial R&D,"as above",B
+industrial_RD_industry_share_1976,1976,India,drugs and pharmaceuticals,9.64,percent of industrial R&D,"as above",B
+industrial_RD_industry_share_1976,1976,India,telecommunications,7.18,percent of industrial R&D,"as above",B
+industrial_RD_industry_share_1976,1976,India,metallurgical,4.51,percent of industrial R&D,"as above",B
+industrial_RD_industry_share_1976,1976,India,fertilisers,3.43,percent of industrial R&D,"as above",B
+industrial_RD_industry_share_1976,1976,India,textiles,1.85,percent of industrial R&D,"as above",B
+industrial_RD_industry_share_1976,1976,India,rubber goods,1.87,percent of industrial R&D,"as above",B
+GERD_to_GNP,1970,India,national,0.42,percent of GNP,"UNU book (uu04te Table 15) per search summary; NOT opened (site offline)",C
+GERD_to_GNP,1970,India,national,0.48,percent of GNP,"UNIDO doc 4691425 per search summary; scan poor; CONFLICTS with 0.42",C
+agri_research_marginal_IRR,1956,India,public research 1956-66,97,percent,"Rosegrant & Evenson IFPRI EPTD DP 7 Table 7",B
+agri_research_marginal_IRR,1966,India,public research 1966-77,67,percent,"as above",B
+agri_research_marginal_IRR,1978,India,public research 1978-87,53,percent,"as above",B
+agri_research_marginal_IRR,1956,India,public research 1956-87,70,percent,"as above",B
+agri_extension_marginal_IRR,1956,India,extension 1956-87,61,percent,"as above",B
+agri_private_RD_marginal_IRR,1956,India,domestic private R&D 1956-87,36,percent,"as above (24/74/0 by sub-period)",B
+agri_private_RD_marginal_IRR,1956,India,foreign private R&D 1956-87,13,percent,"as above",B
+agri_research_lag,1956,India,estimated research lag,27,years,"as above (lag process of 27 years estimated; extension 3 years assumed)",B

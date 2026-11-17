@@ -87,7 +87,7 @@ class Prod(BaseEngine):
     cadence = frozenset({"M"})
     phase = "close"
     reads = ("econ.year", "labour.month", "firms_agent.hurdle", "development.power")
-    writes = ("prod.year", "prod.goods", "prod.taluk")
+    writes = ("prod.year", "prod.goods", "prod.taluk", "prod.dist")
     posts = ()
 
     def __init__(self) -> None:
@@ -138,6 +138,7 @@ class Prod(BaseEngine):
         py, pg = publish(self.cat, self.st, out, tw), goods_table(self.cat, self.st, out)
         world.put("prod.year", py, self.key)
         world.put("prod.goods", pg, self.key)
+        world.put("prod.dist", dist_table(self.par, out), self.key)                     # D23 L1
         rd = lambda a: {s: round(float(v), 4) for s, v in zip(SECTORS, a)}      # noqa: E731
         self.years[str(out["year"])] = {"year": {k: v for k, v in py.items() if k != "conversions"}, "goods": pg["goods"],
                                         "profit_lakh": rd(out["profit_s"]),
@@ -146,7 +147,10 @@ class Prod(BaseEngine):
                                                    "lab_prod": rd(inp.get("lab_prod", np.ones(len(SECTORS)))),
                                                    "militancy": rd(inp.get("militancy", np.zeros(len(SECTORS)))),
                                                    "p_level": round(float(inp["econ_sector"]["p_level"]), 4)}}
-        tm = taluks.TalukMap(self.cat, self.par, tick.year)          # A-PD-32: rebuilt each year (geography changes)
+        from .. import links
+        from ...econ import regions as _regions
+        tpop = links.sim_taluk_pop(world, tick.year, self.key) if links.live(world, "taluk_pop", tick.label) else None   # D23 L2 (A-PL-1)
+        tm = taluks.TalukMap(self.cat, self.par, tick.year, _regions.build(tick.year, taluk_pop=tpop) if tpop else None)   # A-PD-32: rebuilt each year
         world.put("prod.taluk", {"year": out["year"], "taluks": tm.table(out, works_taluk=self.st.cal.get("works"))}, self.key)
         return Result(assumptions=["A-PD-19", "A-PD-27"])
 
@@ -217,6 +221,33 @@ def publish(cat, st: ProdState, out: dict, tw: dict) -> dict:
             "conversions": out["conversions"][:40],
             "displaced_k": {s: round(float(v), 3) for s, v in zip(SECTORS, out.get("displaced_k", np.zeros(len(SECTORS)))) if v > 0}, "investment_lakh": round(out["investment_lakh"], 2),
             "co2_t": round(out["co2_t"], 1), "biomass_t": round(out["biomass_t"], 1), "establishments": st.E}
+
+
+DIVS5 = ("travancore", "cochin", "malabar", "canara", "islands")
+
+
+def _shares(x: np.ndarray) -> list:
+    t = float(x.sum())
+    return [round(float(v) / t, 6) for v in x] if t > 0 else None
+
+
+def dist_table(par: dict, out: dict) -> dict:
+    """prod.dist (D23 L1): by econ sector, shares over the five divisions of the wage bill, workers and displaced workers; workers by
+    tier (thousand) by division; operating surplus shares by division x owner type. None where the sector has nothing."""
+    tiers = list(par["tiers"])
+    owners = list(par.get("owners") or ["household", "domestic_group", "state", "foreign", "cooperative"])
+    res = {"year": out["year"], "divisions": list(DIVS5), "tiers": tiers, "owners": owners, "sectors": {}}
+    for j, s in enumerate(SECTORS):
+        sur = out["surplus_dso"][:, j, :]
+        res["sectors"][s] = {
+            "wage_div": _shares(out["wage_ds"][:, j]),
+            "emp_div": _shares(out["emp_ds"][:, j]),
+            "workers_k": round(float(out["emp_ds"][:, j].sum()), 4),
+            "tier_div_k": [[round(float(v), 4) for v in out["tier_dsk"][d, j, :]] for d in range(5)],
+            "surplus_div_owner": [[round(float(v) / float(sur.sum()), 6) for v in sur[d]] for d in range(5)] if sur.sum() > 0 else None,
+            "displaced_div_k": [round(float(v), 4) for v in out.get("displaced_ds", np.zeros((5, len(SECTORS))))[:, j]],
+        }
+    return res
 
 
 def goods_table(cat, st: ProdState, out: dict) -> dict:
