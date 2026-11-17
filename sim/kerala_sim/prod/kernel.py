@@ -124,6 +124,36 @@ def unit_costs(st: ProdState, cat: Catalog, par: dict, W: float, A: np.ndarray, 
     return mat + labc, lab
 
 
+def place(vol: float, d0: int, P, frac: float) -> list[tuple[int, float]]:
+    """D23 L5 (A-LK-14): an addition of `vol` from a unit in division d0: (1 - frac) stays in d0, frac is spread over the divisions by P
+    (expected shares, no draws). Without P or with frac 0 everything stays in place."""
+    if P is None or frac <= 0:
+        return [(d0, vol)]
+    P = np.asarray(P, float)
+    P = P / max(P.sum(), 1e-12)
+    out = {d0: vol * (1.0 - frac)}
+    for d in np.nonzero(P > 0)[0]:
+        out[int(d)] = out.get(int(d), 0.0) + vol * frac * float(P[d])
+    return [(d, v) for d, v in out.items() if v > 0]
+
+
+def location_probs(beta: dict, wage_d, unemp_d, power_d, port_dg, cluster_dg, travel_d=None, policy_dg=None) -> np.ndarray:
+    """D23 L5 (A-LK-15): (5, G) logit placement probabilities over divisions for each good:
+    a = b_w ln(wage) + b_u unemp + b_pow ln(power) + b_port port + b_t travel + b_c ln(cluster) + policy."""
+    D, G = np.asarray(cluster_dg).shape
+    a = (float(beta.get("wage", 0.0)) * np.log(np.maximum(np.asarray(wage_d, float), 1e-9))[:, None]
+         + float(beta.get("unemp", 0.0)) * np.asarray(unemp_d, float)[:, None]
+         + float(beta.get("power", 0.0)) * np.log(np.maximum(np.asarray(power_d, float), 1e-9))[:, None]
+         + float(beta.get("port", 0.0)) * np.asarray(port_dg, float)
+         + float(beta.get("travel", 0.0)) * (np.zeros(D) if travel_d is None else np.asarray(travel_d, float))[:, None]
+         + float(beta.get("cluster", 0.0)) * np.log(np.maximum(np.asarray(cluster_dg, float), 1e-3)))
+    if policy_dg is not None:
+        a = a + np.asarray(policy_dg, float)
+    a = a - a.max(axis=0, keepdims=True)
+    w = np.exp(a)
+    return w / w.sum(axis=0, keepdims=True)
+
+
 def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState, dict]:
     entered = []
     if inp.get("econ_sector"):
@@ -209,6 +239,9 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     pull = np.where(Cg > 0, c["cap0"] * pull_D / np.maximum(c["pull0"], 1e-12) / np.maximum(Cg, 1e-12) - 1.0, 0.0)   # market growth since 1958
     invest = 0.0
     adds = []
+    loc = inp.get("location") if not frozen else None    # D23 L5: {"P": (5, G) placement probabilities, "mobile_share"}; None = in place
+    mob_frac: dict = {}
+    moved_d = np.zeros((5, 5))                            # D23 L5: from division x to division, Rs lakh of output capacity
     land = par.get("land_goods") or {}
     named = np.array([x != "" for x in e["name"]])
     for i in range(len(q_e)):
@@ -224,6 +257,8 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
         e["cap"][i] = max(cap[i] - dep, 0.0) / max(e["n"][i] * e["z"][i], 1e-12)       # scrap the year's depreciation
         if gross > 0:
             adds.append((i, gross))
+            if loc is not None and lg is None:              # D23 L5 (A-LK-14): the mobile part of growth (replacement and land-tied goods stay)
+                mob_frac[i] = float(loc["mobile_share"]) * max(gr, 0.0) * cap[i] / gross
     # loss years and exit
     e["loss"] = np.where(prof < 0, e["loss"] + 1, 0)
     ex = (e["loss"] >= iv["exit_after_loss_years"]) & ~named
@@ -288,11 +323,16 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
                     e["cap"][j0] += vol * keep / max(e["n"][j0] * e["z"][j0], 1e-12)
                     invest += vol * keep * c["kap"][cat.sector_of[g_of[i]]] * cat.cap_rel[int(e["tech"][j0])]
                     vol = vol * (1 - keep)
-        j = st.find_bin(int(g_of[i]), int(t_new), int(e["div"][i]), int(e["owner"][i]))
-        if j < 0:
-            j = st.add(int(g_of[i]), int(t_new), int(e["div"][i]), int(e["owner"][i]), 1.0, 0.0, 1.0, year)
-            e = st.est
-        e["cap"][j] += vol / max(e["n"][j] * e["z"][j], 1e-12)
+        d0 = int(e["div"][i])
+        fm = mob_frac.get(i, 0.0) if not isinstance(key, tuple) else 0.0
+        for d, v in place(vol, d0, loc["P"][:, g_of[i]] if fm > 0 else None, fm):
+            j = st.find_bin(int(g_of[i]), int(t_new), d, int(e["owner"][i]))
+            if j < 0:
+                j = st.add(int(g_of[i]), int(t_new), d, int(e["owner"][i]), 1.0, 0.0, 1.0, year)
+                e = st.est
+            e["cap"][j] += v / max(e["n"][j] * e["z"][j], 1e-12)
+            if d != d0:
+                moved_d[d0, d] += v
         invest += vol * c["kap"][cat.sector_of[g_of[i]]] * cat.cap_rel[int(t_new)]
     # learning by doing (A-PD-11)
     t_e = st0.est["tech"]
@@ -311,6 +351,8 @@ def step(st0: ProdState, cat: Catalog, par: dict, inp: dict) -> tuple[ProdState,
     st.year = year
     st.W = W
     out = aggregate(st0, cat, par, q_e, vc, lab, prof, K_e, A, D, q, net, unmet, f)
+    if loc is not None:
+        out["location_moved"] = moved_d
     out.update({"year": year, "entered": entered, "conversions": conv_log, "investment_lakh": float(invest), "displaced_k": displaced, "displaced_ds": displaced_d})
     st.hist = {"q": q, "absorb": D, "cum_ref": ref}
     return st, out

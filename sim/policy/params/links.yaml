@@ -1,15 +1,15 @@
-# D23 levers (generated from params/links.yaml by hand, 2026-11-17). A dated change overrides params/links.yaml from its month;
-# the default mirrors that file and is informational. Read by kerala_sim/world/links.py.
+# Levers generated from params/links.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
 
 links.taluk_pop.live_from:
-  unit: year
+  unit: number
   default: 9999
   by: "claude:D23"
   changes: []
   note: "params/links.yaml taluk_pop.live_from"
 
 links.hh_income.live_from:
-  unit: year
+  unit: number
   default: 9999
   by: "claude:D23"
   changes: []
@@ -191,28 +191,28 @@ links.hh_income.displaced_to_labourer:
   note: "params/links.yaml hh_income.displaced_to_labourer"
 
 links.labour_div.live_from:
-  unit: year
+  unit: number
   default: 9999
   by: "claude:D23"
   changes: []
   note: "params/links.yaml labour_div.live_from"
 
 links.migration_pull.live_from:
-  unit: year
+  unit: number
   default: 9999
   by: "claude:D23"
   changes: []
   note: "params/links.yaml migration_pull.live_from"
 
 links.hh_demand.live_from:
-  unit: year
+  unit: number
   default: 9999
   by: "claude:D23"
   changes: []
   note: "params/links.yaml hh_demand.live_from"
 
 links.skills.live_from:
-  unit: year
+  unit: number
   default: 9999
   by: "claude:D23"
   changes: []
@@ -352,7 +352,7 @@ links.skills.level_tier.postgraduate.technical:
   note: "params/links.yaml skills.level_tier.postgraduate.technical"
 
 links.location.live_from:
-  unit: year
+  unit: number
   default: 9999
   by: "claude:D23"
   changes: []
@@ -441,3 +441,73 @@ links.location.power_share.islands:
   by: "claude:D23"
   changes: []
   note: "params/links.yaml location.power_share.islands"
+
+links.location.port.travancore:
+  unit: number
+  default: 0.5
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.port.travancore"
+
+links.location.port.cochin:
+  unit: number
+  default: 1.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.port.cochin"
+
+links.location.port.malabar:
+  unit: number
+  default: 0.5
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.port.malabar"
+
+links.location.port.canara:
+  unit: number
+  default: 0.5
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.port.canara"
+
+links.location.port.islands:
+  unit: number
+  default: 0.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.port.islands"
+
+links.location.policy.travancore:
+  unit: number
+  default: 0.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.policy.travancore"
+
+links.location.policy.cochin:
+  unit: number
+  default: 0.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.policy.cochin"
+
+links.location.policy.malabar:
+  unit: number
+  default: 0.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.policy.malabar"
+
+links.location.policy.canara:
+  unit: number
+  default: 0.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.policy.canara"
+
+links.location.policy.islands:
+  unit: number
+  default: -5.0
+  by: "claude:D23"
+  changes: []
+  note: "params/links.yaml location.policy.islands"

@@ -138,9 +138,14 @@ class Prod(BaseEngine):
             inp["prereq_ok"] = {**(inp.get("prereq_ok") or {}), **{k: bool(int(v)) for k, v in self.par["prereq"].items()}}
         par_y = self._skills(world, tick)                                  # D23 L3: tier wages from the education stock, else self.par
         par_y = self._research(world, tick, inp, par_y)                    # D24 E5: research factor and adaptations, behind their switches
+        self._location(world, tick, inp)                                   # D23 L5: where growth is placed, behind links.location
         self.st, out = kernel.step(self.st, self.cat, par_y, inp)
         self.twin, tw = kernel.step(self.twin, self.cat, par_y, {**inp, "frozen": True})
         self.last_emp_tier = np.asarray(out["emp_tier"], float).tolist()
+        if "location_moved" in out:                                    # D23 L5: kept only while the link acts (saves unchanged otherwise)
+            wd, ed = np.asarray(out["wage_ds"], float).sum(axis=1), np.asarray(out["emp_ds"], float).sum(axis=1)
+            self.l5_prev = {"year": tick.year, "wage_pw": (wd / np.maximum(ed, 1e-9)).tolist(), "emp_share": (ed / max(ed.sum(), 1e-9)).tolist(),
+                            "moved_lakh": np.round(out["location_moved"], 3).tolist()}
         py, pg = publish(self.cat, self.st, out, tw), goods_table(self.cat, self.st, out)
         world.put("prod.year", py, self.key)
         world.put("prod.goods", pg, self.key)
@@ -237,6 +242,36 @@ class Prod(BaseEngine):
         ratio = np.where((y0 > 0) & (y_k > 0), y_k / np.where(y0 > 0, y0, 1.0), 1.0)
         inp["income_pc"] = float(b["income_pc"]) * float(np.exp((w * np.log(ratio)).sum()))
 
+    def _location(self, world, tick, inp: dict) -> None:
+        """D23 L5 (A-LK-14..18): while links.location is live, the logit placement probabilities by division x good for the mobile part of
+        growth: wage per worker by division (production's last year, relative to the mean), unemployment by division (labour.month,
+        while labour_div is live; else 0), power per worker (power_share / production's employment share), sea access for tradables,
+        the good's capacity share (cluster) and policy levers."""
+        from .. import links
+        if not links.live(world, "location", tick.label):
+            return
+        lp = links.par(world, tick.label).get("location") or {}
+        e = self.st.est
+        G = self.cat.G
+        C = np.zeros((5, G))
+        np.add.at(C, (e["div"].astype(int), e["good"].astype(int)), self.st.capacity())
+        tot = C.sum(axis=0)
+        cluster = np.where(tot > 0, C / np.where(tot > 0, tot, 1.0), 0.2)
+        prev = getattr(self, "l5_prev", None) or {}
+        wage = np.asarray(prev.get("wage_pw") or np.ones(5), float)
+        wage = wage / max(float(np.mean(wage[wage > 0])) if (wage > 0).any() else 1.0, 1e-9)
+        emp_sh = np.asarray(prev.get("emp_share") or (C.sum(axis=1) / max(C.sum(), 1e-9)), float)
+        un = np.zeros(5)
+        bd = (_get(world, "labour.month", self.key) or {}).get("by_division") or {}
+        for i, d in enumerate(DIVS5):
+            un[i] = float((bd.get(d) or {}).get("unemployment_rate", 0.0) or 0.0)
+        ps = np.array([float((lp.get("power_share") or {}).get(d, 0.0)) for d in DIVS5])
+        power = np.where(emp_sh > 0, ps / np.maximum(emp_sh, 1e-9), 1e-3)
+        port = np.array([float((lp.get("port") or {}).get(d, 0.0)) for d in DIVS5])[:, None] * self.cat.tradable[None, :].astype(float)
+        pol = np.repeat(np.array([float((lp.get("policy") or {}).get(d, 0.0)) for d in DIVS5])[:, None], G, axis=1)
+        P = kernel.location_probs(lp.get("beta") or {}, np.where(wage > 0, wage, 1.0), un, power, port, cluster, None, pol)
+        inp["location"] = {"P": P, "mobile_share": float(lp.get("mobile_share", 0.0))}
+
     def _research(self, world, tick, inp: dict, par_y: dict) -> dict:
         """D24 E5. prod_z (A-RS-10): labour productivity by sector x the research factor, unless econ_tfp is live (econ's output per worker,
         which A-PD-33 already passes on, then carries it). prod_adapt (A-RS-7): techniques research brought forward come in their new
@@ -297,7 +332,7 @@ class Prod(BaseEngine):
                                                       "real_index": self.real_index,
                                                       "price_hist": {str(k): v for k, v in self.price_hist.items()}}), encoding="utf-8")
         (folder / "years.json").write_text(json.dumps(self.years), encoding="utf-8")
-        lk = {k: getattr(self, k) for k in ("l4_base", "l3_base", "rs_adapt") if getattr(self, k, None)}   # D23 L4, L3: only once a link has acted
+        lk = {k: getattr(self, k) for k in ("l4_base", "l3_base", "rs_adapt", "l5_prev") if getattr(self, k, None)}   # D23 L4, L3: only once a link has acted
         if lk:
             (folder / "links.json").write_text(json.dumps(lk), encoding="utf-8")
 
@@ -314,6 +349,7 @@ class Prod(BaseEngine):
         lkd = json.loads(lk.read_text(encoding="utf-8")) if lk.is_file() else {}
         self.l4_base, self.l3_base = lkd.get("l4_base"), lkd.get("l3_base")
         self.rs_adapt = lkd.get("rs_adapt") or {}
+        self.l5_prev = lkd.get("l5_prev")
         y = folder / "years.json"
         self.years = json.loads(y.read_text(encoding="utf-8")) if y.is_file() else {}
 

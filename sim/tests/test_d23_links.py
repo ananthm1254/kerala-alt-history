@@ -141,3 +141,28 @@ def test_l4_first_year_changes_nothing_then_mix_and_income_move(monkeypatch):
     p._hh_demand(_W(_demand(1961, [[50, 20], [30, 20]], [100, 400])), _T(1961), inp)    # spending shifts to `other`; class b richer
     assert inp["hh_growth"]["other"] > 1.10 > inp["hh_growth"]["rice"]
     assert inp["income_pc"] > 1.02
+
+
+# ---- L5 (T-0142 P9)
+def test_l5_place_conserves_and_stays_without_p():
+    from kerala_sim.prod import kernel
+    assert kernel.place(10.0, 2, None, 0.3) == [(2, 10.0)]
+    parts = dict(kernel.place(10.0, 2, [0.5, 0.5, 0, 0, 0], 0.3))
+    assert sum(parts.values()) == pytest.approx(10.0)
+    assert parts[2] == pytest.approx(7.0) and parts[0] == pytest.approx(1.5)
+
+
+def test_l5_cluster_only_reproduces_capacity_shares():
+    from kerala_sim.prod import kernel
+    rng = np.random.default_rng(1)
+    cl = rng.random((5, 7))
+    cl /= cl.sum(axis=0)
+    P = kernel.location_probs({"cluster": 1.0}, np.full(5, 1.3), rng.random(5), rng.random(5) + 0.5, rng.random((5, 7)), cl)
+    assert np.allclose(P, cl)                                   # design L5 test: beta 0 except clustering = placement as today
+    P2 = kernel.location_probs({"cluster": 1.0, "unemp": 2.0}, np.ones(5), np.array([0.2, 0, 0, 0, 0]), np.ones(5), np.zeros((5, 7)), cl)
+    assert (P2[0] > cl[0]).all()                                 # higher unemployment draws growth
+
+
+def test_l5_off_by_default():
+    from kerala_sim.world import links
+    assert not links.live(None, "location", "1990-01")

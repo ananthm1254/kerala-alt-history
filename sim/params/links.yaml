@@ -66,3 +66,7 @@ location:
   mobile_share: 0.3           # A-LK-14 (C): share of an expansion that is placed afresh (the rest stays in its division)
   beta: {wage: -1.0, unemp: 2.0, power: 1.0, port: 0.5, travel: -0.5, cluster: 1.0}   # A-LK-15 (C): logit weights
   power_share: {travancore: 0.45, cochin: 0.25, malabar: 0.20, canara: 0.10, islands: 0.0}   # A-LK-16 (C): power until a grid
+  # A-LK-17 (C): sea access for tradable goods, 1 = a major port in the division (Cochin), 0.5 = working minor ports (Alleppey, Quilon,
+  # Calicut, Mangalore); real ports and dates to research (design L5). Travel by division waits for the transport engine (beta travel acts on 0).
+  port: {travancore: 0.5, cochin: 1.0, malabar: 0.5, canara: 0.5, islands: 0.0}
+  policy: {travancore: 0.0, cochin: 0.0, malabar: 0.0, canara: 0.0, islands: -5.0}   # A-LK-18: industrial estates, backward-area subsidies (levers); the islands take no factories
