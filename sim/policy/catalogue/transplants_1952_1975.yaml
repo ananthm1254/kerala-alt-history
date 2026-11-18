@@ -427,9 +427,9 @@
   real: {kerala: "S.R.O. 474/73 of 26 Jul 1973: machines banned in Trivandrum, Quilon and Alleppey (282 of 414 units); upheld in M.A. Rasheed (AIR 1974 SC 2249)", india: null}
   available: {from: "1952-01", requires: [labour.minimum_wages_act], when: "param.labour.coir.defibring_machines_present == 1 and g_wages > 0.04"}
   new_params:
-    - {param: labour.coir.defibring_machines_banned, value: true, unit: bool, source: "R-C-P2 row 3 [S], confirmed at source (T-0071: husks and work move north, a firm-flight channel)"}
+    - {param: prod.banned.coir_fibre.defibering, value: 1, unit: flag, source: "R-C-P2 row 3 [S], confirmed at source (T-0071: husks and work move north, a firm-flight channel); D28: the production engine's ban on the technique (A-PD-30) in place of a flag nothing read"}
   instrument:
-    - {param: labour.coir.defibring_machines_banned, value: true}
+    - {param: prod.banned.coir_fibre.defibering, value: 1}
   importance: major
   politics: industrial_relations_act
   controversy: 0.5
@@ -475,9 +475,9 @@
   real: {kerala: "Kerala Education Bill 1957: introduced 13 Jul 1957, passed 2 Sep 1957, Supreme Court opinion 22 May 1958 (AIR 1958 SC 956), repassed 28 Nov 1958, Act 6 of 1959 in force 1 Jun 1959; the ministry dismissed 31 Jul 1959", india: null}
   available: {from: "1952-01", requires: [education.chapter_secular_state_aided_schools], when: "g_religion > 0.015 and literacy < 0.70"}
   new_params:
-    - {param: education.aided_teachers.paid_by_treasury, value: true, unit: bool, source: "R-C-P2 row 9 [S]: pay and service clauses took effect 1959"}
+    - {param: payroll.aided.paid_by_state, value: 1, unit: flag, source: "R-C-P2 row 9 [S]: pay and service clauses took effect 1959; D28: the payroll lever for direct payment of aided teachers (D21) in place of a flag nothing read"}
   instrument:
-    - {param: education.aided_teachers.paid_by_treasury, value: true}
+    - {param: payroll.aided.paid_by_state, value: 1}
   cost: {lead_months: {draft: 6, implement: 21}}
   importance: major
   politics: state_control_of_schools

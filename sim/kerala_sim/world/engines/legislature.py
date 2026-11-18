@@ -278,10 +278,52 @@ class LegislatureMonthly(BaseEngine):
             div = (b.divisions[-1] if b.divisions else {})
             vf, va = int(div.get("ayes", div.get("for", 0)) or 0), int(div.get("noes", div.get("against", 0)) or 0)
             a["catalogue"], a["posted"] = cid, True
+            if tick.label >= self._contract_from(world):          # D28: the act records the effects it carried
+                from ..acts_contract import effects_of
+                a["effects"] = [{k: v for k, v in f.items() if k in ("type", "param", "link", "name", "id", "value", "delta")} for f in effects_of(e)]
             out.append(make_event("act_passed", "legislature", tick, size={"votes_for": vf, "votes_against": va}, policy=cid, title=e.get("title"),
                                   instrument=[i for i in (e.get("instrument") or []) if isinstance(i, dict) and i.get("param")],
                                   new_params=[n for n in (e.get("new_params") or []) if isinstance(n, dict)], politics=e.get("politics"),
                                   act_no=a.get("title")))
+        return out
+
+    @staticmethod
+    def _contract_from(world) -> str:
+        tree = getattr(world.by_key.get("params"), "tree", None)
+        return str(tree.value("acts.contract_from", world.tick.label)) if tree is not None and tree.has("acts.contract_from") else "9999-12"
+
+    def _pinned_acts(self, world, tick: Tick) -> list:
+        """D28: a pinned bill (the user's act, T-0089) that carries `catalogue: <id>` or its own `effects` is posted once as `act_passed`
+        when it becomes an Act, so the acts engine carries out its effects (and the params engine the catalogue entry's instrument)."""
+        from ..events import make_event
+        out = []
+        if tick.label < self._contract_from(world):
+            return out
+        done = set(getattr(self, "pinned_posted", []))
+        for sh in self._pinned_shocks(world):
+            v = sh["value"]
+            if not (v.get("catalogue") or v.get("effects")) or sh["id"] in done:
+                continue
+            b = self.leg.bills.get(v.get("existing") or f"pinned-{sh['id']}")
+            if b is None or b.status != "act":
+                continue
+            div = (b.divisions[-1] if b.divisions else {})
+            vf, va = int(div.get("ayes", div.get("for", 0)) or 0), int(div.get("noes", div.get("against", 0)) or 0)
+            fields = {"policy": v.get("catalogue") or f"pinned:{sh['id']}", "title": b.act_title, "act_no": b.act_no, "politics": None}
+            if v.get("catalogue"):
+                from ..catalogue import Catalogue
+                e = Catalogue.load().by_id.get(v["catalogue"], {})
+                fields.update(instrument=[i for i in (e.get("instrument") or []) if isinstance(i, dict) and i.get("param")],
+                              new_params=[n for n in (e.get("new_params") or []) if isinstance(n, dict)], politics=e.get("politics"))
+            else:
+                fields.update(effects=list(v["effects"]), commence=v.get("commence"), new_params=list(v.get("new_params") or []), instrument=[])
+            out.append(make_event("act_passed", "legislature", tick, size={"votes_for": vf, "votes_against": va}, **fields))
+            done.add(sh["id"])
+            for a in self.leg.acts:
+                if a.get("bill") == b.key:
+                    a["effects"] = [{k: f.get(k) for k in ("type", "param", "link", "name", "id") if f.get(k) is not None}
+                                    for f in (v.get("effects") or [])] or [{"catalogue": v.get("catalogue")}]
+        self.pinned_posted = sorted(done)
         return out
 
     def step(self, world, tick: Tick, due: list, rng) -> Result:
@@ -357,7 +399,7 @@ class LegislatureMonthly(BaseEngine):
         )
 
         return Result(
-            bus=self._catalogue_acts(world, tick),
+            bus=self._catalogue_acts(world, tick) + self._pinned_acts(world, tick),
             draws=steer_draws,
             events=r["events"],
             proposals=[{"engine": "legislature", **p} for p in r["proposals"]],
@@ -380,6 +422,9 @@ class LegislatureMonthly(BaseEngine):
         if self.pinned_done:
             import json
             (folder / "pinned_done.json").write_text(json.dumps(self.pinned_done), encoding="utf-8")
+        if getattr(self, "pinned_posted", None):
+            import json
+            (folder / "pinned_posted.json").write_text(json.dumps(self.pinned_posted), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         folder = Path(folder)
@@ -390,3 +435,7 @@ class LegislatureMonthly(BaseEngine):
         if p_pin.is_file():
             import json
             self.pinned_done = json.loads(p_pin.read_text(encoding="utf-8"))
+        p_post = folder / "pinned_posted.json"
+        if p_post.is_file():
+            import json
+            self.pinned_posted = json.loads(p_post.read_text(encoding="utf-8"))

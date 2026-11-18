@@ -30,7 +30,7 @@ def test_load_all():
         "hazard.fact.league_mult",
     ):
         assert tree.has(fact), f"Missing hazard fact: {fact}"
-    assert len([p for p in tree.params if not p.startswith(("fiscal.", "payroll.", "prod.", "finance."))]) == 10 + 12 + 9 + 4 + 1    # the adapters and facts, plus the health programmes (T-0054: 4 divisions x 3), plus the tax, wage-floor and ration params (T-0068b), plus the four 1952 premises and the ration issue price (T-0078); D21's levers (fiscal.*, payroll.*) are counted in the test below; D22's (finance.*, T-0133) in test_d22_g0; the generated production levers (prod.*) in test_prod_levers
+    assert len([p for p in tree.params if not p.startswith(("fiscal.", "payroll.", "prod.", "finance.", "acts."))]) == 10 + 12 + 9 + 4 + 1    # the adapters and facts, plus the health programmes (T-0054: 4 divisions x 3), plus the tax, wage-floor and ration params (T-0068b), plus the four 1952 premises and the ration issue price (T-0078); D21's levers (fiscal.*, payroll.*) are counted in the test below; D22's (finance.*, T-0133) in test_d22_g0; the generated production levers (prod.*) in test_prod_levers
 
 
 def test_value_by_date():

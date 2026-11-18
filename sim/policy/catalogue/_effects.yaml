@@ -1,0 +1,214 @@
+# Effects of catalogue entries written before the act effects contract (D28, P1-U6). The loader merges these into the entries
+# (acts_contract.merge_effects); an entry's own `effects` win, and new entries carry `effects` inline.
+#   since_in_force: true  -> the approved 1958 World already has the entry in force (adopted as paper in 1952-58): its effects act only
+#                            from a month the user sets with the lever acts.catch_up.<id> (P1-U2), never retroactively.
+#   Costs: an effect's own setup_lakh/annual_lakh, else the entry's cost block (with the catalogue prior where the entry has none, P1-U5).
+#   build: behaviour no engine has yet (policy/builds.yaml); a non-autonomous run halts at commencement while it is open.
+# Written by Claude 2026-11-18 from each entry's title and evidence; no new numbers except where noted.
+entries:
+  # ------------------------------------------------------------ in force in the 1958 World (paper until the user dates them)
+  trade.kerala_export_promotion_board:
+    since_in_force: true
+    effects:
+      - {type: institution, name: "Kerala Export Promotion Board", head: "Kerala Export Promotion Board (act)"}
+  planning.kerala_planning_board:
+    since_in_force: true
+    effects:
+      - {type: institution, name: "Kerala Planning Board", head: "Kerala Planning Board (act)"}
+  labour.agricultural_minimum_wage_notification:
+    since_in_force: true
+    effects: [{type: build, id: B-agri-labour}]
+  money.bank_failure_resolution:
+    since_in_force: true
+    effects: [{type: build, id: B-bank-resolution}]
+  land.stay_of_eviction_proceedings:
+    since_in_force: true
+    effects: [{type: build, id: B-land-rent}]
+  transport.state_road_transport_corporation:
+    since_in_force: true
+    effects:
+      - {type: institution, name: "State Road Transport Corporation", head: "State Road Transport Corporation (act)"}
+      - {type: build, id: B-road-transport}
+  money.cooperative_societies_code:
+    since_in_force: true
+    effects: [{type: build, id: B-state-credit}]
+  labour.plantation_welfare_rules:
+    since_in_force: true
+    effects: [{type: build, id: B-plantation-labour}]
+  language.official_languages_legislation_act:
+    since_in_force: true
+    effects: [{type: build, id: B-official-language}]
+  food.paddy_levy_graduated:
+    since_in_force: true
+    effects: [{type: build, id: B-paddy-levy}]
+  land.kudikidappu_homestead_protection_1955:
+    since_in_force: true
+    effects: [{type: build, id: B-land-ceiling}]
+  land.tenants_improvements_compensation_1958:
+    since_in_force: true
+    effects: [{type: build, id: B-land-purchase}]
+  land.fair_rent_revision_1954:
+    since_in_force: true
+    effects: [{type: build, id: B-land-rent}]
+  social.panchayat_code:
+    since_in_force: true
+    effects: [{type: build, id: B-local-government}]
+  social.municipalities_code:
+    since_in_force: true
+    effects: [{type: build, id: B-local-government}]
+  labour.provident_fund_extension:
+    since_in_force: true
+    effects: [{type: build, id: B-welfare-funds}]
+  industry.travancore_cochin_chemicals:
+    since_in_force: true
+    effects:
+      - {type: institution, name: "Travancore-Cochin Chemicals", head: "Travancore-Cochin Chemicals (act)"}
+      - {type: build, id: B-state-enterprise}
+  defence.police_counter_intelligence_branch:
+    since_in_force: true
+    effects:
+      - {type: institution, name: "Police counter-intelligence branch", head: "Police counter-intelligence branch (act)"}
+  trade.raw_rubber_statutory_price_revision:
+    since_in_force: true
+    effects: [{type: build, id: B-commodity-fund}]
+  money.state_financial_corporation:
+    since_in_force: true
+    effects:
+      - {type: institution, name: "State Financial Corporation", head: "State Financial Corporation (act)"}
+      - {type: build, id: B-state-credit}
+  labour.plantation_da_indexation:
+    since_in_force: true
+    effects: [{type: build, id: B-plantation-labour}]
+  food.universal_ration_cards:
+    since_in_force: true
+    effects: [{type: build, id: B-ration-channel}]
+  labour.agricultural_workers_act_1974:
+    since_in_force: true
+    effects: [{type: build, id: B-agri-labour}]
+  industry.industrial_policy_statement_1957:
+    since_in_force: true
+    effects: [{type: build, id: B-industrial-policy}]
+  industry.kerala_industrial_development_corporation:
+    since_in_force: true
+    # its capital already flows through the government's `kidc` transfers (T-0125); the institution head is the running cost only
+    effects:
+      - {type: institution, name: "Kerala Industrial Development Corporation", head: "Kerala Industrial Development Corporation (act)"}
+
+  # ------------------------------------------------------------ open to the government agent after 1958
+  science.three_stage_nuclear_programme:
+    effects:
+      - {type: programme, name: "Atomic energy programme", head: "Atomic energy programme (act)", build_up_years: 10}
+      - {type: build, id: B-nuclear-programme}
+  food.concessional_grain_imports_pl480:
+    effects: [{type: build, id: B-food-aid}]
+  foreign.iaea_membership:
+    effects: [{type: build, id: B-nuclear-programme}]
+  food.four_year_pl480_agreement:
+    effects: [{type: build, id: B-food-aid}]
+  money.devaluation_1966:
+    effects: [{type: build, id: B-devaluation-duties}]
+  foreign.refuse_npt:
+    effects: [{type: build, id: B-nuclear-programme}]
+  land.agrarian_relations_act_1960:
+    # the instrument's ceilings and purchase price stay (set_param via instrument); K1 reads them once built
+    effects:
+      - {type: institution, name: "Land Tribunals", head: "Land Tribunals (act)"}
+      - {type: build, id: B-land-rent}
+      - {type: build, id: B-land-purchase}
+      - {type: build, id: B-land-ceiling}
+  land.land_reforms_act_1963:
+    effects:
+      - {type: build, id: B-land-rent}
+      - {type: build, id: B-land-ceiling}
+  land.land_reforms_amendment_1969:
+    effects:
+      - {type: institution, name: "Land Board (vesting and purchase)", head: "Land Board (act)"}
+      - {type: build, id: B-land-purchase}
+      - {type: build, id: B-land-ceiling}
+  land.anti_evasion_amendment_1971:
+    effects: [{type: build, id: B-land-ceiling}]
+  land.taluk_land_boards_1972:
+    effects:
+      - {type: institution, name: "Taluk Land Boards", head: "Taluk Land Boards (act)"}
+      - {type: build, id: B-land-ceiling}
+  land.private_forests_vesting_1971:
+    effects: [{type: build, id: B-forest-vesting}]
+  science.thumba_equatorial_rocket_station:
+    effects:
+      - {type: institution, name: "Thumba Equatorial Rocket Launching Station", head: "Thumba rocket station (act)"}
+  industry.cochin_shipyard:
+    effects:
+      - {type: institution, name: "Cochin Shipyard", head: "Cochin Shipyard (act)"}
+      - {type: build, id: B-state-enterprise}
+  industry.keltron:
+    effects:
+      - {type: institution, name: "Keltron", head: "Keltron (act)"}
+      - {type: build, id: B-state-enterprise}
+  land.tribal_land_restoration_1975:
+    effects: [{type: build, id: B-tribal-land}]
+  labour.state_insurance_extension:
+    effects:
+      - {type: programme, name: "Employees' State Insurance", head: "Employees' State Insurance (act)", build_up_years: 5}
+      - {type: build, id: B-social-insurance}
+  labour.toddy_workers_welfare_board:
+    effects:
+      - {type: institution, name: "Toddy Workers' Welfare Board", head: "Toddy Workers' Welfare Board (act)"}
+      - {type: build, id: B-welfare-funds}
+  labour.cashew_corporation:
+    effects:
+      - {type: institution, name: "Cashew Development Corporation", head: "Cashew Development Corporation (act)"}
+      - {type: build, id: B-state-enterprise}
+  education.university_act_state_nominees:
+    effects: [{type: build, id: B-university-governance}]
+  education.regional_university_northern_districts:
+    effects:
+      - {type: institution, name: "A second university (northern districts)", head: "Northern university (act)"}
+      - {type: build, id: B-university-governance}
+  education.private_college_direct_payment:
+    effects:
+      - {type: programme, name: "Direct payment of aided-college staff", head: "Aided colleges direct payment (act)", build_up_years: 1}
+  education.school_midday_meal:
+    # cost only: the meal's effect on enrolment needs a sourced elasticity (education.policy.stage_odds is the lever when one is found)
+    effects:
+      - {type: programme, name: "School midday meal", head: "School midday meal (act)", build_up_years: 3}
+  health.health_service_expansion:
+    effects:
+      - {type: programme, name: "Health service expansion", head: "Health service expansion (act)", build_up_years: 5}
+      - {type: build, id: B-health-targets}
+  health.family_planning_camps:
+    effects:
+      - {type: programme, name: "Family planning camps", head: "Family planning camps (act)", build_up_years: 2}
+      - {type: build, id: B-health-family-planning}
+  tax.end_prohibition_unify_abkari:
+    # the excise schedule is read (the government's tax rows); the shops, auctions and the end of prohibition are C2's
+    effects: [{type: build, id: B-alcohol-licensing}]
+  tax.state_lotteries:
+    effects:
+      - {type: institution, name: "Directorate of State Lotteries", head: "State lotteries (act)"}
+      - {type: build, id: B-lotteries}
+  industry.state_industrial_development_corporation:
+    effects:
+      - {type: institution, name: "State Industrial Development Corporation", head: "State Industrial Development Corporation (act)"}
+      - {type: build, id: B-state-credit}
+  power.state_electricity_board:
+    effects:
+      - {type: institution, name: "State Electricity Board", head: "State Electricity Board (act)"}
+      - {type: build, id: B-power-board}
+  community.backward_classes_commission:
+    effects:
+      - {type: institution, name: "Backward Classes Commission", head: "Backward Classes Commission (act)"}
+  community.reservation_quota_in_posts:
+    effects: [{type: build, id: B-reservation}]
+  community.sebc_income_ceiling:
+    effects: [{type: build, id: B-reservation}]
+  social.rural_housing_scheme:
+    effects:
+      - {type: programme, name: "Rural housing scheme", head: "Rural housing scheme (act)", build_up_years: 3}
+      - {type: build, id: B-housing-scheme}
+  education.industrial_training_institutes_1957:
+    effects:
+      - {type: programme, name: "Industrial training institutes and fellowships", head: "Industrial training institutes (act)", build_up_years: 1}
+  trade.india_import_rules_1957:
+    effects: [{type: build, id: B-import-rules}]
+  industry.foreign_investment_act_1957:
+    effects: [{type: build, id: B-industrial-policy}]

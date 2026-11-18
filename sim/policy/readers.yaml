@@ -1,0 +1,53 @@
+# Who reads each lever (D28 section 3). An act's `set_param` effect counts only when an engine below reads its path.
+#   engines.<engine>: file (the code that reads; `also` lists further files that name a path), paths (exact), prefixes (any path that starts with one)
+#   overlay.<prefix>: an engine that overlays every `<prefix>.*` lever onto its own params file (world/levers.py); a path counts
+#                     when it names a key of that file (or of an open map), the test levers.overlay applies.
+# Two tests keep this honest (tests/test_acts_contract.py): every path and prefix appears in its file, and a traced run reads no
+# lever outside the register. When an engine starts reading a new lever, add its line here in the same commit.
+engines:
+  agriculture:
+    file: kerala_sim/world/engines/agriculture.py
+    paths: [food.ration.share, food.ration.issue_price]
+  politics:
+    file: kerala_sim/world/engines/politics.py
+    paths: [food.ration.issue_price, covert.law.disclosure, covert.law.foreign_contributions,
+            adapter.politics.food_premium_weight, adapter.politics.union, adapter.politics.lang_status]
+  health:
+    file: kerala_sim/world/engines/health.py
+    paths: [hazard.fact.h2_drive]
+    prefixes: [health.spray_coverage., health.vaccination_coverage., health.sanitation_index.]
+  labour:
+    file: kerala_sim/world/engines/labour.py
+    prefixes: [labour.min_wage.]
+    paths: [labour.toddy.workforce_k]
+    also: [params/labour.yaml]     # the toddy unit's workforce_param
+  payroll:
+    file: kerala_sim/world/engines/payroll.py
+    prefixes: [payroll.]
+  econ:
+    file: kerala_sim/world/engines/econ.py
+    paths: [fiscal.payroll.live, fiscal.payroll.nonwage_floor]
+    prefixes: [fiscal.subhead.]
+  capacity:
+    file: kerala_sim/world/engines/capacity.py
+    paths: [fiscal.schemes.cost_mult, fiscal.schemes.lag_mult, fiscal.payroll.live]
+  government:
+    file: kerala_sim/world/engines/government.py
+    prefixes: [fiscal.plan.]
+  government_tax:
+    # the government's tax rows (T-0068b): an instrument on a tax head of params/government.yaml `tax_effect` posts its revenue
+    file: params/government.yaml
+    paths: [tax.sales.rate, tax.excise.schedule, tax.plantation.rs_per_acre, tax.surcharge.yield_lakh, tax.agri_income.schedule]
+  finance:
+    # D22: every finance lever is read through world/fin_levers.py (the finance engine is shadow until K3)
+    file: kerala_sim/world/fin_levers.py
+    prefixes: [finance.]
+  acts:
+    file: kerala_sim/world/engines/acts.py
+    paths: [acts.contract_from]
+    prefixes: [acts.catch_up.]
+overlay:
+  education: {file: kerala_sim/world/engines/education.py, params: params/education.yaml}
+  research: {file: kerala_sim/world/engines/research.py, params: params/research.yaml}
+  links: {file: kerala_sim/world/links.py, params: params/links.yaml}
+  prod: {file: kerala_sim/world/engines/prod.py, params: params/prod/prod.yaml, open_maps: [tech_first, tech_capital_mult, banned, prereq]}

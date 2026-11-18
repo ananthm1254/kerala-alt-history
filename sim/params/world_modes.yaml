@@ -82,6 +82,8 @@ rules:
   - {years: "1957-", engines: [worldtrade], mode: shadow}
   - {years: "1947-1958", engines: [prod], mode: "off"}   # D20: the production layer, shadow from 1959-01; nothing reads it until the user switches a live link (params/prod/prod.yaml)
   - {years: "1959-", engines: [prod], mode: shadow}
+  - {years: "1947-1958", engines: [acts], mode: "off"}   # D28 (P1): the act effects contract binds from 1959-01 (acts.contract_from); approved years replay without it
+  - {years: "1959-", engines: [acts], mode: native}
   - {years: "1947-1958", engines: [education], mode: "off"}   # D24: the education engine, shadow from 1959-01; nothing reads it until its links go live (params/education.yaml)
   - {years: "1959-", engines: [education], mode: shadow}
   - {years: "1947-1958", engines: [research], mode: "off"}   # D24 E5 (T-0143 P8): the research engine, shadow from 1959-01; read only behind params/research.yaml links

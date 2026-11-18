@@ -1,0 +1,159 @@
+# Act effects contract levers (D28). acts.contract_from: when the contract binds. acts.catch_up.<id>: an entry the approved World has in
+# force as paper; a change to 1 from a month carries out its effects from that month (P1-U2).
+
+acts.contract_from:
+  unit: label
+  default: 1959-01
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U1: from this month every entry the government or the user enacts must carry effects (acts_contract.must_carry); the approved years are history'
+acts.catch_up.defence.police_counter_intelligence_branch:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: defence.police_counter_intelligence_branch is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.food.paddy_levy_graduated:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: food.paddy_levy_graduated is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.food.universal_ration_cards:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: food.universal_ration_cards is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.industry.industrial_policy_statement_1957:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: industry.industrial_policy_statement_1957 is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.industry.kerala_industrial_development_corporation:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: industry.kerala_industrial_development_corporation is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.industry.travancore_cochin_chemicals:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: industry.travancore_cochin_chemicals is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.labour.agricultural_minimum_wage_notification:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: labour.agricultural_minimum_wage_notification is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.labour.agricultural_workers_act_1974:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: labour.agricultural_workers_act_1974 is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.labour.plantation_da_indexation:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: labour.plantation_da_indexation is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.labour.plantation_welfare_rules:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: labour.plantation_welfare_rules is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.labour.provident_fund_extension:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: labour.provident_fund_extension is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.land.fair_rent_revision_1954:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: land.fair_rent_revision_1954 is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.land.kudikidappu_homestead_protection_1955:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: land.kudikidappu_homestead_protection_1955 is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.land.stay_of_eviction_proceedings:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: land.stay_of_eviction_proceedings is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.land.tenants_improvements_compensation_1958:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: land.tenants_improvements_compensation_1958 is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.language.official_languages_legislation_act:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: language.official_languages_legislation_act is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.money.bank_failure_resolution:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: money.bank_failure_resolution is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.money.cooperative_societies_code:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: money.cooperative_societies_code is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.money.state_financial_corporation:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: money.state_financial_corporation is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.planning.kerala_planning_board:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: planning.kerala_planning_board is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.social.municipalities_code:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: social.municipalities_code is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.social.panchayat_code:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: social.panchayat_code is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.trade.kerala_export_promotion_board:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: trade.kerala_export_promotion_board is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.trade.raw_rubber_statutory_price_revision:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: trade.raw_rubber_statutory_price_revision is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'
+acts.catch_up.transport.state_road_transport_corporation:
+  unit: flag
+  default: 0
+  by: claude:D28
+  changes: []
+  note: 'D28 P1-U2: transport.state_road_transport_corporation is in force in the 1958 World as paper; set to 1 from a month to carry out its effects (policy/catalogue/_effects.yaml) from then'

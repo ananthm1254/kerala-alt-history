@@ -1430,3 +1430,19 @@ on the budget heads, checked against the order of India's figures.
 | A-RS-9 | Link `econ_tfp`: econ's plan of year y adds research's latest dlnZ by sector (+ dlnV when `variants` is live) to dlnA and to the gap (research closes the gap like any domestic gain, so catch-up slows); kept in econ's replay store (`rd`, only for years planned with the link live). research.year is read lagged, so research in year t moves TFP in t+2 | C | econ.py _research_tfp, econ/production.py |
 | A-RS-10 | Link `prod_z`: production's labour productivity by sector x exp(lnZ), only while `econ_tfp` is off (econ's output per worker, which A-PD-33 passes to production, otherwise carries it) | C | prod.py _research |
 | A-RS-11 | Link `agri_yield`: agriculture's rice yield multiplier x exp(lnZ rice_food); while it is live econ's research term for rice_food is 0 (rice's gain comes through the tonnes) | C | agriculture.py, econ.py |
+
+## D28: the act effects contract (P1 of D27; builder Claude, 2026-11-18)
+Engine `kerala_sim/world/engines/acts.py` (exo phase, after `params`; off to 1958, native from 1959-01), contract module
+`kerala_sim/world/acts_contract.py`, registers `policy/readers.yaml` (who reads each lever) and `policy/builds.yaml` (behaviour no engine has
+yet), effects of older entries `policy/catalogue/_effects.yaml`, levers `policy/params/acts.yaml` (`acts.contract_from`, `acts.catch_up.<id>`).
+From 1959-01 every enactment (act_passed, policy_adopted, a pinned bill with `catalogue` or `effects`) goes on the register and its effects are
+carried out when due; institution and programme costs reach econ's January plan as `set_head` rows (`acts.ledger`). The catalogue check fails
+on any entry still open to the government that changes nothing. Tests `tests/test_acts_contract.py`.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-AC-1 | An act commences in the month its enactment is handled (the month after assent, as instruments always did) unless `commence` moves it; an effect's `at` counts from commencement | B (convention) | acts_contract.effect_label |
+| A-AC-2 | A switch effect sets `<link>.live_from` to the year of its month; the lever change is dated to that month | B | acts._apply |
+| A-AC-3 | A new body's cost is paid from the next planned year when it starts after January (econ plans annually); the first part-year is not paid | C | acts._ledger |
+| A-AC-4 | A programme's spending rises linearly to its full rate over `build_up_years`; a driven lever moves in the same yearly steps | C | acts._ledger, acts._drive |
+| A-AC-5 | In an autonomous run a missing build skips every effect of the entry not marked `independent`, and logs a draw | B (method) | acts.step |

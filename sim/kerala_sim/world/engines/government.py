@@ -335,8 +335,27 @@ class Government(BaseEngine):
             e_ = self._cat().get(i)
             if e_.get("origin") in self.cfg.get("executive_exclude_origins", []) and e_.get("domain") == "spending" and not e_.get("relief"):
                 continue                    # T-0068b: the budget pass owns the spending families; tax and wage-floor steps go through the executive pass
+            if i in self._paper(tick):
+                continue                    # D28: from acts.contract_from an entry that changes nothing in the World cannot be introduced or adopted
             out.append(i)
         return out
+
+    def _paper(self, tick) -> set:
+        """D28: ids of entries under the act effects contract that carry no substantive effect (empty before acts.contract_from). The
+        catalogue check fails on any such entry, so in a clean catalogue this is empty; the gate keeps the rule if an entry slips in."""
+        cf = getattr(self, "_contract_from", None)
+        if cf is None:
+            from ..params_tree import ParamTree
+            t = ParamTree.load()
+            cf = self._contract_from = str(t.value("acts.contract_from", "9999-12")) if t.has("acts.contract_from") else "9999-12"
+        if tick.label < cf:
+            return set()
+        if getattr(self, "_paper_ids", None) is None:
+            from .. import acts_contract as ac
+            rd = ac.Readers.load()
+            self._paper_ids = {e["id"] for e in self._cat().entries
+                               if e.get("origin") != "family" and ac.must_carry(e, cf) and not ac.substantive(e, None, rd)}
+        return self._paper_ids
 
     def _log_pick(self, tick, pick, entry, terms_ctx, label_kind) -> tuple[dict, dict | None]:
         fork = ag.fork_flag(pick, entry, self.cfg)

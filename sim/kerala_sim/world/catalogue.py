@@ -313,6 +313,8 @@ class Catalogue:
                     e = dict(e)
                     e["_file"] = f.name
                     entries.append(e)
+        from . import acts_contract
+        acts_contract.merge_effects(entries, folder / "_effects.yaml")   # D28 (P1-U6): effects of entries written before the contract
         rows = india_calendar.load()
         for e in entries:   # a mirror entry opens on the real India date of its calendar row
             if e.get("mirror") and e["mirror"] in rows:
@@ -440,6 +442,23 @@ class Catalogue:
             if e.get("controversy") is not None and not (0 <= float(e["controversy"]) <= 1):
                 errs.append(f"{i}: controversy {e['controversy']} outside 0..1")
             errs.extend(_check_stances(i, e.get("stances")))
+        if self.folder is not None:          # D28 applies to a loaded catalogue (an in-memory one is a test fixture)
+            errs.extend(self.contract_errors(tree))
+        return errs
+
+    def contract_errors(self, tree: ParamTree | None = None, contract_from: str | None = None) -> list[str]:
+        """D28: the act effects contract. Every declared effect is checked; every entry that can still be enacted (acts_contract.must_carry)
+        carries at least one effect that changes the World. contract_from: the lever acts.contract_from (default 1959-01)."""
+        from . import acts_contract as ac
+        tree = tree if tree is not None else ParamTree.load()
+        if contract_from is None:
+            contract_from = str(tree.value("acts.contract_from", "9999-12")) if tree.has("acts.contract_from") else "1959-01"
+        readers, register = ac.Readers.load(), ac.builds()
+        errs = [f"_effects.yaml: '{i}' names no catalogue entry" for i in ac.unknown_effect_ids(self.entries, Path(self.folder) / "_effects.yaml")]
+        for e in self.entries:
+            if e.get("origin") == "family":
+                continue
+            errs.extend(ac.check_entry(e, tree, readers, register, contract_from))
         return errs
 
 

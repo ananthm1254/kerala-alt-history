@@ -6,11 +6,16 @@ the status quo (`canon_1947_1951.yaml`). Code: `kerala_sim/world/catalogue.py`.
 ## Files
 - `*.yaml` (not starting with `_`): lists of entries. Ids must be unique across all files.
 - `_families.yaml`: parametric families generated on load (`origin: family`); weak assumptions A-CT1..3 in ENGINES.md.
+- `_effects.yaml`: effects of entries written before the act effects contract (D28), merged on load; an entry's own `effects` win.
 
 ## Fields
 `id`, `title`, `domain`, `kind`, `origin`, `importance` are required. Others: `real`, `available`
 (`from`, `until`, `requires`, `excludes`, `when`), `instrument`, `new_params`, `cost`, `shift`, `controversy`,
-`stances`, `politics`, `matrix`, `evidence`, `decoy`.
+`stances`, `politics`, `matrix`, `evidence`, `decoy`, `effects`, `commence`, `since_in_force`.
+- **`effects` (D28, from 1959-01):** a list of `set_param` (param, value or delta, read by an engine in `policy/readers.yaml`),
+  `switch` (link), `institution` and `programme` (name, head, setup_lakh, annual_lakh, build_up_years, drives), `build` (an id of
+  `policy/builds.yaml`), each with an optional `at`; `commence` moves the whole act. Every entry still open to the government must carry
+  one effect that changes the World, or `catalogue check` fails.
 - kind: act, money_measure, executive, institution, treaty_initiative, programme
 - origin: canon, transplant, mirror, analogue, user, family
 - importance: minor, normal, major, critical

@@ -1,0 +1,133 @@
+# Build requests (D28 section 4): behaviour an act needs that no engine has yet. An entry whose effects include `{type: build, id: X}`
+# halts a non-autonomous run at its commencement while X is `open`. When the packet is built and tested, set `status: done` with the
+# engine and the test, in the same commit as the code, its levers and its line in policy/readers.yaml.
+#   packet: the D25/D27 packet that builds it (unassigned: none yet; the user places it)
+builds:
+  B-land-rent:
+    title: "Fair rent, fixity of tenure, evictions and stays on the household grid"
+    packet: "K1 (D26 L1)"
+    status: open
+  B-land-purchase:
+    title: "Tenant purchase, vesting of landlords' rights, land tribunals and compensation"
+    packet: "K1 (D26 L2)"
+    status: open
+  B-land-ceiling:
+    title: "Ceilings, evasion, surplus land, homesteads and hutment purchase"
+    packet: "K1 (D26 L3)"
+    status: open
+  B-tribal-land:
+    title: "Tribal land: transfers to non-tribals voided and alienated land restored"
+    packet: "K1 (D26 L3) with K4"
+    status: open
+  B-forest-vesting:
+    title: "Private forests vested in the state and assigned to the landless"
+    packet: "X2 (environment, forests and water)"
+    status: open
+  B-paddy-levy:
+    title: "Paddy procurement levied by size of holding"
+    packet: "K1 (holdings by size) with agriculture"
+    status: open
+  B-alcohol-licensing:
+    title: "Abkari: toddy and arrack shops, licence auctions, prohibition and the illicit market"
+    packet: "C2 (alcohol and tobacco)"
+    status: open
+  B-ration-channel:
+    title: "Ration cards and ration shops as a distribution channel (universal or targeted)"
+    packet: "D1 (distribution and retail)"
+    status: open
+  B-reservation:
+    title: "Reservation of posts and admissions by community, and its income ceiling"
+    packet: "K4 (society v2)"
+    status: open
+  B-local-government:
+    title: "Panchayats and municipalities: councils, local taxes, local elections"
+    packet: "unassigned (D10 G-9)"
+    status: open
+  B-welfare-funds:
+    title: "Welfare boards and provident funds: contributions, benefits and members"
+    packet: "X7 (social security and welfare boards)"
+    status: open
+  B-social-insurance:
+    title: "Employees' state insurance: contributions, medical care and sickness benefit by town"
+    packet: "X7 (social security and welfare boards)"
+    status: open
+  B-plantation-labour:
+    title: "Plantation labour standards: dearness allowance indexation, hours, housing"
+    packet: "unassigned (labour links)"
+    status: open
+  B-agri-labour:
+    title: "Agricultural workers: job preference, hours, provident fund, the harvest share and tribunals"
+    packet: "unassigned (labour links) with K1"
+    status: open
+  B-power-board:
+    title: "An electricity board: generation, transmission and the takeover of private licensees"
+    packet: "I1 (infrastructure: power)"
+    status: open
+  B-road-transport:
+    title: "A state road transport corporation and nationalised bus routes"
+    packet: "I1 (infrastructure: roads and urban transport)"
+    status: open
+  B-state-credit:
+    title: "State lenders (financial corporations, development corporations, co-operative credit) lending to firms and farmers"
+    packet: "K3 (finance live)"
+    status: open
+  B-health-targets:
+    title: "Hospital beds and primary health centres built to a target"
+    packet: "K7 (health links)"
+    status: open
+  B-health-family-planning:
+    title: "Family planning: camps, incentives and their take-up"
+    packet: "K7 (health links) with demography"
+    status: open
+  B-university-governance:
+    title: "University and college governance: nominees, takeover powers, a second university"
+    packet: "unassigned (education v2)"
+    status: open
+  B-state-enterprise:
+    title: "A state enterprise taken over or built as a project (capacity, jobs, losses) through the project kit"
+    packet: "I1 (the K6 project kit)"
+    status: open
+  B-border-permit:
+    title: "The Kerala-India travel permit: validity, stays and the flows it allows"
+    packet: "K2 (international migration)"
+    status: open
+  B-nuclear-programme:
+    title: "A nuclear power programme (thorium) as a long project"
+    packet: "I1 (infrastructure: power)"
+    status: open
+  B-commodity-fund:
+    title: "Export windfall duties, statutory prices and a stabilisation fund by commodity"
+    packet: "T1 (trade)"
+    status: open
+  B-devaluation-duties:
+    title: "A devaluation with specific export duties by commodity"
+    packet: "T1 (trade)"
+    status: open
+  B-official-language:
+    title: "Official languages in legislation, courts and minority pockets"
+    packet: "unassigned (D10 G-11)"
+    status: open
+  B-housing-scheme:
+    title: "Subsidised rural houses for the landless (houses built, households moved)"
+    packet: "C1 (consumption: housing) with K1"
+    status: open
+  B-food-aid:
+    title: "Concessional food-aid imports: quantities, payment in local currency, counterpart funds"
+    packet: "T1 (trade) with agriculture"
+    status: open
+  B-industrial-policy:
+    title: "Industrial policy and foreign investment rules acting on firms' entry, ownership and tax holidays"
+    packet: "unassigned (firms links, D23 L5)"
+    status: open
+  B-bank-resolution:
+    title: "Bank failures resolved by winding up or merger into a stronger bank"
+    packet: "K3 (finance live)"
+    status: open
+  B-import-rules:
+    title: "Import rules on goods bound for India (no re-export of barred goods)"
+    packet: "T1 (trade)"
+    status: open
+  B-lotteries:
+    title: "State lotteries: tickets sold, prizes and the revenue they leave"
+    packet: "unassigned (fiscal)"
+    status: open
