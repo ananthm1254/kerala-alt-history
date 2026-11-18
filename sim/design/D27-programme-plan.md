@@ -1,6 +1,6 @@
-# D27. Programme plan: new engines and links, in phases (proposed, 2026-11-18)
+# D27. Programme plan: new engines and links, in phases (approved 2026-11-18)
 
-*Status: **proposed**, for the user's review. Asked by the user on 2026-11-18, after approving D26: crime, police and justice; a
+*Status: **approved 2026-11-18** (user: "take the recommended": Q-U1 to Q-U7; `state/decisions.md`). Asked by the user on 2026-11-18, after approving D26: crime, police and justice; a
 parliamentary sessions engine with a halt at each sitting and the user acting as a minister or the Speaker, where acts have real
 effects (levers, switches and, if needed, engine changes in the year they come into force; "a core change"); a dynamic household
 consumption engine; an infrastructure engine; alcohol and tobacco; goods movement and retail; a detailed trade engine fed by real world
