@@ -14,6 +14,7 @@ import numpy as np
 import yaml
 
 from .. import paths
+from kerala_sim import yamlcache
 
 PATH = paths.SIM / "params" / "senate.yaml"
 DIVS = ("travancore", "cochin", "malabar", "canara")
@@ -21,7 +22,7 @@ DIVS = ("travancore", "cochin", "malabar", "canara")
 
 @lru_cache(maxsize=1)
 def load() -> dict:
-    return dict(yaml.safe_load(PATH.read_text(encoding="utf-8"))["values"])
+    return dict(yamlcache.load(PATH)["values"])
 
 
 def _move(pool, active, pos, k, amt, stay, C):

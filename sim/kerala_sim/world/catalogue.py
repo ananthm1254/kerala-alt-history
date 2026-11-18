@@ -152,10 +152,10 @@ def spending_heads(ledger_path: Path | None = None, fiscal_path: Path | None = N
     ledger_path = Path(ledger_path) if ledger_path else paths.SIM / "params" / "policy_ledger.yaml"
     heads: list[str] = []
     if fiscal_path.exists():
-        data = yaml.safe_load(fiscal_path.read_text(encoding="utf-8")) or {}
+        data = yamlcache.load(fiscal_path) or {}
         heads = list((data.get("spend_eps") or {}).keys())
     if ledger_path.exists():
-        data = yaml.safe_load(ledger_path.read_text(encoding="utf-8")) or {}
+        data = yamlcache.load(ledger_path) or {}
         rows = sorted(data.get("entries") or [], key=lambda e: (e.get("year", 0), str(e.get("id"))))
         for e in rows:
             k, h = e.get("kind"), e.get("head")
@@ -234,7 +234,7 @@ def apply_priors(entries: list[dict], cfg: dict | None = None) -> None:
     params/catalogue_priors.yaml by a rule on domain, kind, importance and the sign of the instrument (A-CT6..A-CT9). A field the
     entry sets is never changed; filled fields are listed in `prior_fields`. Canon entries are untouched (A-CT4)."""
     if cfg is None:
-        cfg = yaml.safe_load(PRIORS_PATH.read_text(encoding="utf-8")) if PRIORS_PATH.exists() else None
+        cfg = yamlcache.load(PRIORS_PATH) if PRIORS_PATH.exists() else None
     if not cfg:
         return
     for e in entries:
@@ -320,7 +320,7 @@ class Catalogue:
         counts: dict = {}
         fam_file = folder / "_families.yaml"
         if fam_file.exists():
-            fam = (yaml.safe_load(fam_file.read_text(encoding="utf-8")) or {}).get("families") or {}
+            fam = (yamlcache.load(fam_file) or {}).get("families") or {}
             tree = tree if tree is not None else ParamTree.load()
             gen, counts = generate_family_entries(fam, tree, heads if heads is not None else spending_heads())
             for e in gen:
@@ -373,7 +373,7 @@ class Catalogue:
                  matrix_ids: set | None = None, root: Path | None = None) -> list[str]:
         tree = tree if tree is not None else ParamTree.load()
         if politics_keys is None:
-            politics_keys = set((yaml.safe_load(POLITICS_POLICIES.read_text(encoding="utf-8")) or {}).keys()) \
+            politics_keys = set((yamlcache.load(POLITICS_POLICIES) or {}).keys()) \
                 if POLITICS_POLICIES.exists() else set()
         if matrix_ids is None:
             matrix_ids = set()

@@ -13,6 +13,7 @@ import numpy as np
 import yaml
 
 from ... import paths
+from kerala_sim import yamlcache
 
 AXES = ("econ", "social", "identity", "crown", "india", "bloc")
 CONFIG_PATH = paths.SIM / "params" / "government.yaml"
@@ -21,12 +22,12 @@ TERMS = ("ideo", "vote", "press", "crisis", "for", "cost", "veto", "ally", "lead
 
 
 def load_config(path: Path | None = None) -> dict:
-    return yaml.safe_load(Path(path or CONFIG_PATH).read_text(encoding="utf-8"))
+    return yamlcache.load(Path(path or CONFIG_PATH))
 
 
 def load_politics_policies(path: Path | None = None) -> dict:
     p = Path(path or POLICIES_PATH)
-    return yaml.safe_load(p.read_text(encoding="utf-8")) or {} if p.is_file() else {}
+    return yamlcache.load(p) or {} if p.is_file() else {}
 
 
 def family_of(party_name: str, cfg: dict) -> str:

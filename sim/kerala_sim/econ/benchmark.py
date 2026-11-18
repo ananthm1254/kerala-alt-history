@@ -29,6 +29,7 @@ import yaml
 from ..paths import MANUAL, RUNS, SIM
 from . import accounts, regions
 from .state import COMMUNITIES, INSTITUTIONS, QUINTILES, SECTORS, Dims, EconState
+from kerala_sim import yamlcache
 
 PARAMS = SIM / "params" / "econ_benchmark_1948.yaml"
 BUDGET = RUNS / "month-1947-1948-s1948" / "budget_1124.json"
@@ -46,7 +47,7 @@ H, F, SE, B, G, W = range(6)
 
 
 def _p() -> dict:
-    return yaml.safe_load(PARAMS.read_text(encoding="utf-8"))
+    return yamlcache.load(PARAMS)
 
 
 def canon() -> dict:
@@ -59,7 +60,7 @@ def canon() -> dict:
     fl = fl[fl.year == fl.year.max()].set_index("unit")
     comm = {d: fl.loc[d, ["hindu", "christian", "muslim"]].to_numpy(float) / fl.loc[d, "total"] for d in DIVS}
     st = json.loads(FIRMS.read_text(encoding="utf-8"))
-    lab = yaml.safe_load(FIRMS_P.read_text(encoding="utf-8"))["sectors"]
+    lab = yamlcache.load(FIRMS_P)["sectors"]
     emp = {s: sum(v.values()) * lab[s]["labour"] for s, v in st.items()}
     ind = pd.read_csv(MONTH_IND)
     rice_t = ind[ind.period.str.startswith("1948")].rice_imports_t.sum()

@@ -6,6 +6,7 @@ import yaml
 
 from .contract import BaseEngine, PHASES
 from .errors import OwnershipError, WorldError
+from kerala_sim import yamlcache
 
 
 def check_ownership(engines: list[BaseEngine]) -> dict[str, str]:
@@ -45,7 +46,7 @@ def load_engines(path: Path, only: list[str] | None = None, include_disabled: bo
     """Read the YAML list; import `module`, take attribute `class`, instantiate with no arguments.
     Skip entries with enabled: false unless include_disabled or the key is in `only`.
     If `only` is given, return only those keys (in file order). Then call check_ownership(engines)."""
-    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    raw = yamlcache.load(path) or []
     engines: list[BaseEngine] = []
 
     for entry in raw:

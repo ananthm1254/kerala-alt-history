@@ -27,12 +27,13 @@ import yaml
 
 from .. import paths
 from . import register as rg
+from kerala_sim import yamlcache
 
 PARAMS_PATH = paths.SIM / "params" / "finance" / "companies.yaml"
 
 
 def load_params() -> dict:
-    return yaml.safe_load(PARAMS_PATH.read_text(encoding="utf-8"))
+    return yamlcache.load(PARAMS_PATH)
 
 
 # ------------------------------------------------------------------------------------------------------------- opening

@@ -16,6 +16,7 @@ from pathlib import Path
 import yaml
 
 from .. import paths
+from kerala_sim import yamlcache
 
 KINDS = ("person", "office", "org", "firm", "institution", "agency", "group")
 SOURCES = ("real", "transplant", "engine", "story")
@@ -38,7 +39,7 @@ def norm_name(text: str) -> str:
 
 def params() -> dict:
     """params/entities.yaml `values` (tier caps, thresholds)."""
-    return dict(yaml.safe_load(PARAMS_PATH.read_text(encoding="utf-8"))["values"])
+    return dict(yamlcache.load(PARAMS_PATH)["values"])
 
 
 @dataclass

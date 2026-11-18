@@ -19,6 +19,7 @@ import yaml
 
 from .. import paths
 from .errors import InvariantError
+from kerala_sim import yamlcache
 
 LEGS_PATH = paths.SIM / "params" / "ledger_legs.yaml"
 OWNERS_PATH = paths.SIM / "params" / "stock_owners.yaml"
@@ -52,7 +53,7 @@ DEFAULT_LIABILITIES: dict[str, set[str]] = {
 def load_leg_spec(path: Path | None = None) -> dict:
     """params/ledger_legs.yaml (T-0052): the leg rules, the sides of the settlement sub-accounts, the A-LD2 cash share
     and the balances allowed to run below zero."""
-    return yaml.safe_load(Path(path or LEGS_PATH).read_text(encoding="utf-8"))
+    return yamlcache.load(Path(path or LEGS_PATH))
 
 
 class Ledger:
@@ -693,7 +694,7 @@ I6_KEYS = {"wage:private": "wage", "wage:public": "wage_public", "tax:direct": "
 
 def load_owners(path: Path | None = None) -> dict:
     """params/stock_owners.yaml (T-0052): the owner of each stock, the other figures, the known I-5 and I-6 conflicts."""
-    return yaml.safe_load(Path(path or OWNERS_PATH).read_text(encoding="utf-8"))
+    return yamlcache.load(Path(path or OWNERS_PATH))
 
 
 def audit_read(world, path: str):

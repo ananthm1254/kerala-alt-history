@@ -13,6 +13,7 @@ from ... import paths
 from ...monthly import kits
 from ..contract import BaseEngine, Result, Tick
 from ..errors import ModeError
+from kerala_sim import yamlcache
 
 MN = {
     1: "January", 2: "February", 3: "March", 4: "April", 5: "May", 6: "June",
@@ -94,7 +95,7 @@ class Sport(BaseEngine):
     def _load_cfg(self) -> dict:
         if self.cfg is None:
             p = self.CONFIG_PATH or (paths.SIM / "params" / "sport.yaml")
-            self.cfg = yaml.safe_load(p.read_text(encoding="utf-8")) if p.is_file() else {}
+            self.cfg = yamlcache.load(p) if p.is_file() else {}
         return self.cfg
 
     def load_canon(self, world, tick: Tick, canon) -> Result:

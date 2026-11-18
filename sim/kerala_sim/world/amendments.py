@@ -14,6 +14,7 @@ from functools import lru_cache
 import yaml
 
 from .. import paths
+from kerala_sim import yamlcache
 
 PATH = paths.SIM / "params" / "canon_amendments.yaml"
 REAL_RUNS = paths.SIM / "runs"          # the approved runs are read-only canon inputs: never a test's temporary RUNS
@@ -25,7 +26,7 @@ KICKOFF_1949 = REAL_RUNS / "kickoff-1949-preview-s1949" / "kickoff.json"
 def load() -> dict:
     if not PATH.is_file():
         return {}
-    return yaml.safe_load(PATH.read_text(encoding="utf-8")) or {}
+    return yamlcache.load(PATH) or {}
 
 
 def _approved_run() -> str:

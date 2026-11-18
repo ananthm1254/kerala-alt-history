@@ -8,6 +8,7 @@ import yaml
 
 from .. import paths
 from .contract import parse_label
+from kerala_sim import yamlcache
 
 PATH = paths.SIM / "params" / "fx.yaml"
 
@@ -18,7 +19,7 @@ def load(path: Path | None = None) -> dict:
     p = Path(path) if path is not None else PATH
     if not p.is_file():
         raise ValueError(f"Config file not found: {p}")
-    data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    data = yamlcache.load(p) or {}
     if not isinstance(data, dict):
         raise ValueError("fx config must be a mapping")
 

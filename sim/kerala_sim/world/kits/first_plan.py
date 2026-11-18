@@ -8,13 +8,14 @@ import math
 import yaml
 
 from ... import paths
+from kerala_sim import yamlcache
 
 ACRES_PER_HA = 1.0 / 0.404686
 
 
 @functools.lru_cache(maxsize=None)
 def cfg() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "first_plan_builds.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "first_plan_builds.yaml"))
 
 
 def month_index(label: str) -> int:
@@ -129,7 +130,7 @@ def draw_outcome(weights: dict, u: float) -> str:
 def police_restraint() -> float:
     """P3, read from hazards.yaml (the firing hazard's 'police restraint (P3)' rule); the yaml's own fallback otherwise."""
     try:
-        h = yaml.safe_load((paths.SIM / "params" / "hazards.yaml").read_text(encoding="utf-8"))
+        h = yamlcache.load((paths.SIM / "params" / "hazards.yaml"))
         items = h.get("hazards", h) if isinstance(h, dict) else h
         for it in items:
             if isinstance(it, dict) and it.get("key") == "firing":

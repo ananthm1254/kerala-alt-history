@@ -24,6 +24,7 @@ import yaml
 
 from ..paths import SIM
 from . import movements, parties
+from kerala_sim import yamlcache
 
 CFG_PATH = SIM / "params" / "regional_movements.yaml"
 _CFG: dict | None = None
@@ -32,7 +33,7 @@ _CFG: dict | None = None
 def cfg() -> dict:
     global _CFG
     if _CFG is None:
-        _CFG = yaml.safe_load(CFG_PATH.read_text(encoding="utf-8")) or {}
+        _CFG = yamlcache.load(CFG_PATH) or {}
     return _CFG
 
 

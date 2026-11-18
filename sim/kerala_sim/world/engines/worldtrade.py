@@ -19,12 +19,13 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
 from .. import tradebase as TB, tradepartners as TP
+from kerala_sim import yamlcache
 
 CFG = paths.SIM / "params" / "world_trade.yaml"
 
 
 def load_cfg() -> dict:
-    return yaml.safe_load(CFG.read_text(encoding="utf-8"))
+    return yamlcache.load(CFG)
 
 
 def kerala_change(worlddelta_month: dict | None):

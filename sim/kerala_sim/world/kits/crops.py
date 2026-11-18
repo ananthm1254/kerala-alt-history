@@ -20,6 +20,7 @@ import yaml
 
 from ... import paths
 from ...monthly import economy_m as eco
+from kerala_sim import yamlcache
 
 DIVS = ("travancore", "cochin", "malabar", "canara")
 STAGES = ("sow", "vegetative", "flower", "harvest")
@@ -31,7 +32,7 @@ MONTHS_IN_YEAR = 12
 
 @functools.lru_cache(maxsize=None)
 def params() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "agriculture_v2.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "agriculture_v2.yaml"))
 
 
 @functools.lru_cache(maxsize=None)

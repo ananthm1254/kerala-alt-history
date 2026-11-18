@@ -33,6 +33,7 @@ from .. import shocks as shk
 from . import geography, report
 from .params import DIVS, ISSUES
 from .world import PoliticalWorld
+from kerala_sim import yamlcache
 
 CURRENT = RUNS / "politics_current.txt"
 SCRATCH = RUNS / "scratch" / "politics"
@@ -62,7 +63,7 @@ def politics_shocks(include_proposed: bool) -> list:
 def write_shock(rec: dict) -> dict:
     """Append a politics shock to shocks/politics_proposed.yaml (approved: false)."""
     rec = {"engine": "politics", "kind": rec.pop("kind", "alternate"), "approved": False, **rec}
-    have = yaml.safe_load(PROPOSED.read_text(encoding="utf-8")) if PROPOSED.exists() else []
+    have = yamlcache.load(PROPOSED) if PROPOSED.exists() else []
     have = have or []
     ids = {s["id"] for s in shk.load()}
     base, n = rec["id"], 1
@@ -80,7 +81,7 @@ def write_shock(rec: dict) -> dict:
 def load_inputs(path: str | None) -> dict:
     if not path:
         return {}
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    return yamlcache.load(Path(path)) or {}
 
 
 def inputs_for(inp: dict, year: int) -> dict:
@@ -271,7 +272,7 @@ def cmd_whatif(a):
         pw = base.copy()
         extra = []
         if opt:
-            extra = yaml.safe_load(Path(opt).read_text(encoding="utf-8")) or []
+            extra = yamlcache.load(Path(opt)) or []
             for s in extra:
                 s.setdefault("engine", "politics")
                 s["approved"] = True

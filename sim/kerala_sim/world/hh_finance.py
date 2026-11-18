@@ -24,6 +24,7 @@ import numpy as np
 import yaml
 
 from .. import paths
+from kerala_sim import yamlcache
 
 PARAMS_PATH = paths.SIM / "params" / "finance" / "households.yaml"
 REAL = ("land", "buildings", "livestock", "implements", "gold", "durables")
@@ -34,7 +35,7 @@ INFORMAL = ("landlord", "agri_ml", "prof_ml", "trader", "relatives", "kuri_other
 
 
 def load_params(path: Path = PARAMS_PATH) -> dict:
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return yamlcache.load(Path(path))
 
 
 def class_vec(par: dict, table: str) -> np.ndarray:

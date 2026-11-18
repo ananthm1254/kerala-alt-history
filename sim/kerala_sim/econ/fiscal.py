@@ -23,6 +23,7 @@ from ..paths import SIM
 from . import benchmark, inputs
 from .. import me_calendar
 from .state import SECTORS
+from kerala_sim import yamlcache
 
 PARAMS = SIM / "params" / "econ_fiscal.yaml"
 IX = {s: j for j, s in enumerate(SECTORS)}
@@ -32,7 +33,7 @@ LEASE = "Periyar lease"
 
 
 def load_params() -> dict:
-    return yaml.safe_load(PARAMS.read_text(encoding="utf-8"))
+    return yamlcache.load(PARAMS)
 
 
 def bases(par: dict, va: np.ndarray, state_share: float = 1.0) -> dict:

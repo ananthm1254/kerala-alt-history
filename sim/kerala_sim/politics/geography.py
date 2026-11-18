@@ -51,6 +51,7 @@ import yaml
 
 from ..paths import DATA
 from . import systems
+from kerala_sim import yamlcache
 
 GEO = DATA / "politics" / "geography"
 MIXCOLS = ("hindu", "muslim", "christian", "other_rel", "sc", "urban", "literacy", "malayalam",
@@ -102,7 +103,7 @@ def load_changes(path: Path | None = None) -> list:
     p = path or GEO / "changes.yaml"
     if not p.exists():
         return []
-    return yaml.safe_load(p.read_text(encoding="utf-8")) or []
+    return yamlcache.load(p) or []
 
 
 def save_changes(changes: list, path: Path | None = None):

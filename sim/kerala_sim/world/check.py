@@ -5,6 +5,7 @@ from pathlib import Path
 import yaml
 
 from .. import paths
+from kerala_sim import yamlcache
 
 
 def load_rules(path: Path | None = None) -> list[dict]:
@@ -13,7 +14,7 @@ def load_rules(path: Path | None = None) -> list[dict]:
     path = Path(path)
     if not path.is_file():
         return []
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = yamlcache.load(path)
     return data if isinstance(data, list) else []
 
 
@@ -190,7 +191,7 @@ def check(run_folder: Path, rules: list[dict] | None = None, offices_path: Path 
             offices_file = offices_path if offices_path is not None else (paths.STATE / "registries" / "offices.yaml")
             terms = []
             if offices_file.is_file():
-                offices_data = yaml.safe_load(offices_file.read_text(encoding="utf-8"))
+                offices_data = yamlcache.load(offices_file)
                 terms = _extract_terms(offices_data)
 
             person_deaths: dict[str, str] = {}
@@ -313,7 +314,7 @@ def coupling_report(world, matrix_path: Path | None = None, map_path: Path | Non
     "rows_without_writer": [id, ...], "counts": {...}}."""
     matrix_path = Path(matrix_path) if matrix_path else paths.SIM / "design" / "interaction_matrix.csv"
     map_path = Path(map_path) if map_path else paths.SIM / "params" / "matrix_map.yaml"
-    mapping = yaml.safe_load(map_path.read_text(encoding="utf-8")) or {}
+    mapping = yamlcache.load(map_path) or {}
     mapped = mapping.get("rows", {})
     tests_dir = paths.SIM / "tests" / "channels"
     rows = _matrix_rows(matrix_path)

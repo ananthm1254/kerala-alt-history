@@ -15,13 +15,14 @@ import numpy as np
 import yaml
 
 from ..paths import SIM
+from kerala_sim import yamlcache
 
 PARAMS = SIM / "params" / "econ_firms_migration.yaml"
 DESTS = ("ceylon", "malaya_burma")
 
 
 def load_params() -> dict:
-    return yaml.safe_load(PARAMS.read_text(encoding="utf-8"))["migration"]
+    return yamlcache.load(PARAMS)["migration"]
 
 
 @dataclass

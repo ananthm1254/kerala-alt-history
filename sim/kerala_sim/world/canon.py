@@ -9,6 +9,7 @@ import yaml
 
 from .. import paths
 from .contract import labels
+from kerala_sim import yamlcache
 
 CANON_RUNS = paths.SIM / "params" / "canon_runs.yaml"
 
@@ -99,7 +100,7 @@ class CanonSource:
         self.runs_root = Path(runs_root)
         self.path = Path(path)
 
-        data = yaml.safe_load(self.path.read_text(encoding="utf-8")) or []
+        data = yamlcache.load(self.path) or []
         self._runs: list[CanonRun] = []
         self._label_to_run: dict[str, CanonRun] = {}
 

@@ -25,6 +25,7 @@ import numpy as np
 import yaml
 
 from ..paths import SIM
+from kerala_sim import yamlcache
 
 KINDS = ("set_head", "add_to_head", "drop_head", "add_to_revenue", "set_capital")
 PATH = SIM / "params" / "policy_ledger.yaml"
@@ -46,7 +47,7 @@ class Entry:
 def load(path: Path | None = None) -> list[Entry]:
     """Read the YAML (utf-8). Raise ValueError if a kind is not in KINDS, an id repeats, or set/add has no lakh."""
     p = Path(path) if path is not None else PATH
-    raw = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    raw = yamlcache.load(p) or {}
     items = raw.get("entries", [])
     seen_ids: set[str] = set()
     entries: list[Entry] = []

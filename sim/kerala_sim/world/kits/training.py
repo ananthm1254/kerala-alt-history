@@ -9,13 +9,14 @@ from functools import lru_cache
 import yaml
 
 from ... import paths
+from kerala_sim import yamlcache
 
 PATH = paths.SIM / "params" / "training.yaml"
 
 
 @lru_cache(maxsize=1)
 def cfg() -> dict:
-    return yaml.safe_load(PATH.read_text(encoding="utf-8"))
+    return yamlcache.load(PATH)
 
 
 def _add_months(label: str, n: int) -> str:

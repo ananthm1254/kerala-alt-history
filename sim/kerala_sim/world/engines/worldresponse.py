@@ -22,12 +22,13 @@ from ... import paths
 from .. import response as RS
 from .. import tradebase as TB
 from ..contract import BaseEngine, Result, Tick
+from kerala_sim import yamlcache
 
 CFG = paths.SIM / "params" / "world_response.yaml"
 
 
 def load_cfg() -> dict:
-    return yaml.safe_load(CFG.read_text(encoding="utf-8"))
+    return yamlcache.load(CFG)
 
 
 def load_tot_goods() -> dict:

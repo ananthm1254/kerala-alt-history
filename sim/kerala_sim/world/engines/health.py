@@ -26,6 +26,7 @@ from ..contract import BaseEngine, Result, Tick
 from ..errors import ShadowLeak
 from ..events import make_event
 from ..kits import disease as dk
+from kerala_sim import yamlcache
 
 DIVS = ("travancore", "cochin", "malabar", "canara")
 DIV_NAMES = {"travancore": "Travancore", "cochin": "Cochin", "malabar": "Malabar", "canara": "Canara"}
@@ -35,11 +36,11 @@ WEEKS_PER_MONTH = 365.25 / 12 / 7
 
 def load_cfg(path: Path | None = None) -> dict:
     p = path or (paths.SIM / "params" / "health.yaml")
-    return yaml.safe_load(Path(p).read_text(encoding="utf-8"))
+    return yamlcache.load(Path(p))
 
 
 def load_conditioning() -> dict:
-    d = yaml.safe_load((paths.SIM / "params" / "conditioning.yaml").read_text(encoding="utf-8"))
+    d = yamlcache.load((paths.SIM / "params" / "conditioning.yaml"))
     return d.get("health") or {}
 
 
@@ -50,7 +51,7 @@ def policy_defaults() -> dict:
     """{path: default} of sim/policy/params/health.yaml: the programmes' status quo (canon, 1952)."""
     global _POLICY
     if _POLICY is None:
-        d = yaml.safe_load((paths.SIM / "policy" / "params" / "health.yaml").read_text(encoding="utf-8"))
+        d = yamlcache.load((paths.SIM / "policy" / "params" / "health.yaml"))
         _POLICY = {k: v["default"] for k, v in d.items()}
     return _POLICY
 

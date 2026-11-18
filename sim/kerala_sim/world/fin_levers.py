@@ -11,13 +11,14 @@ from functools import lru_cache
 import yaml
 
 from .. import paths
+from kerala_sim import yamlcache
 
 LEVERS_PATH = paths.SIM / "policy" / "params" / "finance.yaml"
 
 
 @lru_cache(maxsize=1)
 def defaults() -> dict:
-    d = yaml.safe_load(LEVERS_PATH.read_text(encoding="utf-8")) or {}
+    d = yamlcache.load(LEVERS_PATH) or {}
     return {k: v.get("default") for k, v in d.items() if isinstance(v, dict)}
 
 

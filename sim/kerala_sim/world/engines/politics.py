@@ -15,6 +15,7 @@ from ...politics.world import PoliticalWorld
 from .. import news
 from .agriculture import prev_label
 from .politics_lb import LocalBodiesMixin
+from kerala_sim import yamlcache
 
 
 SYSTEM_OF_OPTION = {
@@ -63,14 +64,14 @@ def _load_adapters(path: Path | None = None) -> dict:
     p = path or Politics.ADAPTERS_PATH or (paths.SIM / "params" / "world_adapters.yaml")
     p = Path(p)
     if p.is_file():
-        return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        return yamlcache.load(p) or {}
     return {}
 
 
 def _load_trigger() -> dict:
     p = paths.SIM / "params" / "mmp_trigger.yaml"
     if p.is_file():
-        return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        return yamlcache.load(p) or {}
     return {}
 
 
@@ -227,7 +228,7 @@ class Politics(LocalBodiesMixin, BaseEngine):
     def _impacts(self) -> dict:
         if getattr(self, "_imp", None) is None:
             import yaml
-            self._imp = yaml.safe_load((paths.SIM / "params" / "impacts" / "politics.yaml").read_text(encoding="utf-8"))
+            self._imp = yamlcache.load((paths.SIM / "params" / "impacts" / "politics.yaml"))
         return self._imp
 
     def _enactment(self, tick: Tick, event: dict) -> Result:

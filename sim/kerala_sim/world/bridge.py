@@ -13,6 +13,7 @@ import yaml
 from .. import paths
 from .errors import EventError
 from .events import make_event
+from kerala_sim import yamlcache
 
 EVENT_MAP = paths.SIM / "params" / "event_map.yaml"
 _MAP_CACHE: dict | None = None
@@ -22,9 +23,9 @@ def load_event_map(path=None) -> dict:
     """The hazard key -> mapping dict of params/event_map.yaml (cached for the default path)."""
     global _MAP_CACHE
     if path is not None:
-        return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+        return yamlcache.load(Path(path)) or {}
     if _MAP_CACHE is None:
-        _MAP_CACHE = yaml.safe_load(EVENT_MAP.read_text(encoding="utf-8")) or {}
+        _MAP_CACHE = yamlcache.load(EVENT_MAP) or {}
     return _MAP_CACHE
 
 

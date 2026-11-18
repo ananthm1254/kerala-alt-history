@@ -32,6 +32,7 @@ from ... import paths
 from ..contract import BaseEngine, Result, Tick
 from ..kits import les
 from ..ledger import load_leg_spec, rebase_hh_money
+from kerala_sim import yamlcache
 
 PARAMS = paths.SIM / "params" / "households.yaml"
 BASELINE = paths.SIM / "params" / "households_baseline.json"
@@ -43,7 +44,7 @@ class HouseholdInvariantError(RuntimeError):
 
 @functools.lru_cache(maxsize=None)
 def config() -> dict:
-    return yaml.safe_load(PARAMS.read_text(encoding="utf-8"))
+    return yamlcache.load(PARAMS)
 
 
 def _vec(d: dict, order) -> np.ndarray:

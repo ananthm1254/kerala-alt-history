@@ -9,6 +9,7 @@ import copy
 import yaml
 
 from ..paths import SIM
+from kerala_sim import yamlcache
 
 COMMUNITIES = ("savarna", "avarna", "bonded", "christian", "muslim")
 CLASSES = ("owner", "tenant", "labourer", "worker", "middle", "business")
@@ -106,11 +107,11 @@ def load() -> dict:
     p = copy.deepcopy(DEFAULTS)
     f = SIM / "params" / "politics.yaml"
     if f.exists():
-        doc = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+        doc = yamlcache.load(f) or {}
         p.update(doc.get("values", {}))
     reg = SIM.parent / "state" / "registries" / "offices.yaml"       # the calendar registry owns the term length
     if reg.exists():
-        a = ((yaml.safe_load(reg.read_text(encoding="utf-8")) or {}).get("legislature") or {}).get("assembly") or {}
+        a = ((yamlcache.load(reg) or {}).get("legislature") or {}).get("assembly") or {}
         if a.get("term_years"):
             p["term_years"] = int(a["term_years"])
     return p
@@ -118,7 +119,7 @@ def load() -> dict:
 
 def load_policies() -> dict:
     f = SIM / "params" / "politics_policies.yaml"
-    return (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.exists() else {}
+    return (yamlcache.load(f) or {}) if f.exists() else {}
 
 
 def interp(table: dict, year: float) -> float:
@@ -141,5 +142,5 @@ def c_params() -> dict:
     """The T-0089 (1955 builds) politics constants, sim/params/politics_1955.yaml (A-PO-C1..C5, G3). Cached."""
     global _C
     if _C is None:
-        _C = yaml.safe_load((SIM / "params" / "politics_1955.yaml").read_text(encoding="utf-8"))
+        _C = yamlcache.load((SIM / "params" / "politics_1955.yaml"))
     return _C

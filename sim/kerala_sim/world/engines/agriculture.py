@@ -18,7 +18,7 @@ from ..kits import first_plan as fp
 def private_rice_share(label: str) -> float:
     """The private (overland, India) share of the rice imports from `rice_private.from` (A-TR-2b); 0 before it."""
     import yaml
-    cfg = (yaml.safe_load((paths.SIM / "params" / "trade_india.yaml").read_text(encoding="utf-8")) or {}).get("rice_private") or {}
+    cfg = (yamlcache.load((paths.SIM / "params" / "trade_india.yaml")) or {}).get("rice_private") or {}
     return float(cfg["share"]) if cfg and label >= str(cfg["from"]) else 0.0
 
 
@@ -65,7 +65,7 @@ RICE_BASE_LABEL = "1948-07"       # the 1948 annual average (A-DR2 places a "yea
 def import_cost_lakh_per_tonne() -> float:
     """A-FB4: the landed cost of imported rice in the 1948 benchmark year, from params/econ_benchmark_1948.yaml (Rs per
     tonne), in Rs lakh."""
-    bench = yaml.safe_load((paths.SIM / "params" / "econ_benchmark_1948.yaml").read_text(encoding="utf-8"))
+    bench = yamlcache.load((paths.SIM / "params" / "econ_benchmark_1948.yaml"))
     return float(bench["accounts"]["rice_import_cost_rs_t"]) / 1e5
 
 
@@ -86,7 +86,7 @@ def rice_import_posts(label: str, cost_lakh: float) -> list[dict]:
     if cost_lakh <= 0:
         return []
     import yaml
-    cfg = (yaml.safe_load((paths.SIM / "params" / "trade_india.yaml").read_text(encoding="utf-8")) or {}).get("rice_private") or {}
+    cfg = (yamlcache.load((paths.SIM / "params" / "trade_india.yaml")) or {}).get("rice_private") or {}
     if not cfg or label < str(cfg["from"]):
         return [{"kind": "import", "frm": "gov", "to": "row", "amount_lakh": cost_lakh}]
     share = float(cfg["share"])

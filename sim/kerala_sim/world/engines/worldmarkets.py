@@ -25,6 +25,7 @@ from ... import paths
 from ..contract import BaseEngine, Result, Tick
 from ..markets import Good, blend, good_price_delta
 from ..twin import Twin
+from kerala_sim import yamlcache
 
 CFG = paths.SIM / "params" / "world_markets.yaml"
 SHARES = paths.DATA / "world" / "kerala_export_shares.csv"
@@ -36,7 +37,7 @@ PERIODS = [(1969, "1961-69"), (1979, "1970s"), (1989, "1980s"), (1999, "1990s"),
 
 
 def load_cfg() -> dict:
-    return yaml.safe_load(CFG.read_text(encoding="utf-8"))
+    return yamlcache.load(CFG)
 
 
 def goods(cfg: dict | None = None) -> dict[str, Good]:

@@ -15,6 +15,7 @@ import numpy as np
 import yaml
 
 from ... import paths
+from kerala_sim import yamlcache
 
 PARAMS = paths.SIM / "params" / "disasters.yaml"
 DIVS = ("travancore", "cochin", "malabar", "canara")
@@ -26,9 +27,9 @@ _CFG: dict | None = None
 def load(path: Path | None = None) -> dict:
     global _CFG
     if path is not None:
-        return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+        return yamlcache.load(Path(path))
     if _CFG is None:
-        _CFG = yaml.safe_load(PARAMS.read_text(encoding="utf-8"))
+        _CFG = yamlcache.load(PARAMS)
     return _CFG
 
 

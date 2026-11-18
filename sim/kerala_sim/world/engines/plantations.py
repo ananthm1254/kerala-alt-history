@@ -23,6 +23,7 @@ from .. import drivers
 from ..contract import BaseEngine, Result, Tick
 from ..kits import commodity, crops as ck, vintage as vt
 from ..kits.first_plan import cfg as fp_cfg
+from kerala_sim import yamlcache
 
 CROPS = ("rubber", "tea", "coffee")
 PRICE_NAME = {"rubber": "rubber", "tea": "tea", "coffee": "coffee"}
@@ -30,7 +31,7 @@ PRICE_NAME = {"rubber": "rubber", "tea": "tea", "coffee": "coffee"}
 
 @functools.lru_cache(maxsize=None)
 def config() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "plantations.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "plantations.yaml"))
 
 
 def spec_of(name: str, cfg: dict | None = None) -> vt.Spec:
@@ -111,8 +112,8 @@ class Plantations(BaseEngine):
 
     def _unit_values(self) -> dict[str, float]:
         cfg = config()
-        com = yaml.safe_load((paths.SIM / "params" / "commodities.yaml").read_text(encoding="utf-8"))["commodities"]
-        prod = yaml.safe_load((paths.SIM / "params" / "econ_production.yaml").read_text(encoding="utf-8"))["price_source"]["plantations"]
+        com = yamlcache.load((paths.SIM / "params" / "commodities.yaml"))["commodities"]
+        prod = yamlcache.load((paths.SIM / "params" / "econ_production.yaml"))["price_source"]["plantations"]
         y = cfg["start_year"]
         q = {c: vt.potential_t(self.models[c].spec, self.models[c].area, y, self.models[c].scale) for c in CROPS}
         u = {c: com[c]["base_crore"] * 1.0e7 / q[c] for c in ("rubber", "tea")}

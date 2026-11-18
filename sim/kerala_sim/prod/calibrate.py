@@ -15,6 +15,7 @@ import yaml
 from ..paths import SIM
 from .catalog import SECTORS, Catalog
 from .state import ProdState
+from kerala_sim import yamlcache
 
 # A-PD-20 (C): the owner of the opening bins by sector (named works carry their own owner).
 OWNER_OF_SECTOR = {"modern_mfg": "domestic_group", "trade_transport_tourism": "household", "finance_realestate": "domestic_group",
@@ -23,7 +24,7 @@ STATE_GOODS = ("electricity", "water_supply", "rail", "communications", "public_
 
 
 def econ_betas() -> dict:
-    p = yaml.safe_load((SIM / "params" / "econ_production.yaml").read_text(encoding="utf-8"))
+    p = yamlcache.load((SIM / "params" / "econ_production.yaml"))
     return {s: float(v[1]) for s, v in p["factor_shares"].items()}
 
 
@@ -44,7 +45,8 @@ def build(cat: Catalog, par: dict, tg: dict) -> ProdState:
     converge when such goods dominate their sector)."""
     floor = float(par.get("min_base_margin", 0.0))
     mult = np.ones(cat.G)
-    st = _build(cat, par, tg, mult)
+    memo: dict = {}                                       # 2026-11-18: lookups the wage loop does not change, made once per build
+    st = _build(cat, par, tg, mult, memo)
     for _ in range(80):
         c = st.cal
         va_u = 1.0 - (cat.A[c["base_t"]] * c["a_scale"][None, :]).sum(axis=1)
@@ -53,7 +55,7 @@ def build(cat: Catalog, par: dict, tg: dict) -> ProdState:
         if floor <= 0 or not short.any():
             break
         mult = np.where(short, mult * np.clip((1.0 - floor) * va_u / np.maximum(labc, 1e-12), 0.5, 1.0), mult)
-        st = _build(cat, par, tg, mult)
+        st = _build(cat, par, tg, mult, memo)
     st.cal["wfac"] = mult.copy()
     wmin = float(par.get("min_wage_factor", 0.4))
     st.cal["wfac_flag"] = [cat.goods[g] for g in range(cat.G) if st.cal["q0"][g] > 0 and mult[g] < wmin]
@@ -61,7 +63,7 @@ def build(cat: Catalog, par: dict, tg: dict) -> ProdState:
     return st
 
 
-def _build(cat: Catalog, par: dict, tg: dict, mult: np.ndarray | None = None) -> ProdState:
+def _build(cat: Catalog, par: dict, tg: dict, mult: np.ndarray | None = None, memo: dict | None = None) -> ProdState:
     G, T = cat.G, cat.T
     b = cat.base.reindex(cat.goods)
     sec = cat.sector_of
@@ -122,7 +124,13 @@ def _build(cat: Catalog, par: dict, tg: dict, mult: np.ndarray | None = None) ->
     est["name"] = []
     st = ProdState(year=int(tg["year"]), est=est, p=np.ones(G), W=1.0)
     coop = par.get("coop_share") or {}
-    dtab = division_table(cat, par, q0 * lab_unit[sec] * lab_int)     # D23 A-LK-2b
+    wk = q0 * lab_unit[sec] * lab_int
+    key = ("division_table", wk.tobytes())                   # the workers do not depend on the wage factor: the same table every round
+    if memo is None or key not in memo:
+        dtab = division_table(cat, par, wk)                  # D23 A-LK-2b
+        if memo is not None:
+            memo[key] = dtab
+    dtab = memo[key].copy() if memo is not None else dtab
     for g in range(G):
         if cap0[g] <= 0:
             continue
@@ -141,7 +149,7 @@ def _build(cat: Catalog, par: dict, tg: dict, mult: np.ndarray | None = None) ->
               "kap": kap, "delta": delta, "m0": m0, "r0": r0, "r0_g": r0_g, "pull0": np.maximum(absorb, q0), "cap0": cap0, "util0": util0, "va_s": va_s, "emp_s": emp_s,
               "base_t": base_t, "va_real_s": np.bincount(sec, weights=q0 * (1.0 - A.sum(axis=1)), minlength=S)}
     st.hist = {"q": q0.copy(), "absorb": absorb.copy(), "cum_ref": st.cum.copy()}
-    carve_works(st, cat, par, sec, lab_unit, lab_int)
+    carve_works(st, cat, par, sec, lab_unit, lab_int, memo)
     return st
 
 
@@ -158,7 +166,7 @@ def division_table(cat, par: dict, workers: np.ndarray, iters: int = 50) -> np.n
         return base
     import yaml
     from .. import paths
-    tgt = (yaml.safe_load((paths.SIM / "params" / "households.yaml").read_text(encoding="utf-8")) or {}).get("sector_division") or {}
+    tgt = (yamlcache.load((paths.SIM / "params" / "households.yaml")) or {}).get("sector_division") or {}
     out = base.copy()
     for s, row in tgt.items():
         if s not in SECTORS:
@@ -228,7 +236,7 @@ def enter(st: ProdState, cat: Catalog, par: dict, s: int, va_real: float, worker
     return [cat.goods[g] for g in gs]
 
 
-def carve_works(st: ProdState, cat: Catalog, par: dict, sec, lab_unit, lab_int) -> list:
+def carve_works(st: ProdState, cat: Catalog, par: dict, sec, lab_unit, lab_int, memo: dict | None = None) -> list:
     """A-PD-38: named works at the base year carved out of their good's bins in their division."""
     import pandas as pd
     from .catalog import PDIR
@@ -238,12 +246,18 @@ def carve_works(st: ProdState, cat: Catalog, par: dict, sec, lab_unit, lab_int) 
     w = pd.read_csv(p)
     w = w[w.good.isin(cat.goods) & (w.founded.isna() | (w.founded <= st.year))]
     divs = [d.lower() for d in par["divisions"]]
-    try:                                                   # the division of a work is its taluk's in the geography of the year
-        from ..econ import regions
-        tk = regions.build(st.year).taluks
-        tdiv = dict(zip(tk.taluk, tk.division))
-    except Exception:                                      # noqa: BLE001 - geography unavailable: the CSV's division
-        tdiv = {}
+    key = ("taluk_division", st.year)                     # build()'s wage rounds share the geography of the year
+    if memo is not None and key in memo:
+        tdiv = memo[key]
+    else:
+        try:                                               # the division of a work is its taluk's in the geography of the year
+            from ..econ import regions
+            tk = regions.build(st.year).taluks
+            tdiv = dict(zip(tk.taluk, tk.division))
+        except Exception:                                  # noqa: BLE001 - geography unavailable: the CSV's division
+            tdiv = {}
+        if memo is not None:
+            memo[key] = tdiv
     owners = par["owners"]
     e = st.est
     made, check, share_taken = [], [], {}

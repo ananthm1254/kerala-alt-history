@@ -15,11 +15,12 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
 from ..kits import migration as mk
+from kerala_sim import yamlcache
 
 
 @functools.lru_cache(maxsize=None)
 def config() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "migration.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "migration.yaml"))
 
 
 def urban_shares(N: np.ndarray) -> dict:

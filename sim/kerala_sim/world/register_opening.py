@@ -24,6 +24,7 @@ import yaml
 
 from .. import paths
 from .register import FIRMS_OWNER_MAP, OWNER_CLASSES, Register, analyse
+from kerala_sim import yamlcache
 
 OPENING_PATH = paths.SIM / "params" / "finance" / "register_1959.yaml"
 RULES_PATH = paths.SIM / "params" / "finance" / "register.yaml"
@@ -31,7 +32,7 @@ FIRMS_RUN = paths.SIM / "runs" / "firms-1938-1947-s1938"
 
 
 def load_yaml(p: Path) -> dict:
-    return yaml.safe_load(Path(p).read_text(encoding="utf-8"))
+    return yamlcache.load(Path(p))
 
 
 def carried_table(firms_dir: Path = FIRMS_RUN) -> dict:

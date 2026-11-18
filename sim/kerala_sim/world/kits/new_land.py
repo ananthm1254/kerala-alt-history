@@ -13,13 +13,14 @@ import yaml
 
 from ... import paths
 from . import first_plan as fp
+from kerala_sim import yamlcache
 
 CROPS = ("tapioca", "hill_paddy", "pepper", "cardamom")
 
 
 @functools.lru_cache(maxsize=None)
 def cfg() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "new_land.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "new_land.yaml"))
 
 
 def ramp(crop: str, months_since_planting: int, c: dict | None = None) -> float:

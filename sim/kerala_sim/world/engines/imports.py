@@ -10,16 +10,17 @@ import yaml
 
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
+from kerala_sim import yamlcache
 
 PARTNERS = ("india", "ceylon", "gulf", "rest_of_world")
 
 
 def load_cfg() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "imports_by_good.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "imports_by_good.yaml"))
 
 
 def load_policy() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "trade_policy.yaml").read_text(encoding="utf-8")) or {}
+    return yamlcache.load((paths.SIM / "params" / "trade_policy.yaml")) or {}
 
 
 def apply_policy(good: str, amt: float, pol: dict) -> tuple[float, float]:

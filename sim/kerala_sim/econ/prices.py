@@ -18,6 +18,7 @@ import numpy as np
 
 from .drivers import Drivers
 from .state import SECTORS
+from kerala_sim import yamlcache
 
 S = len(SECTORS)
 
@@ -28,7 +29,7 @@ def world_exposure(params: dict, year: int | None = None) -> dict:
     (econ_external.yaml, A-EC28/29). Sales to India are interstate and priced at India's domestic level (A-EC50)."""
     import yaml
     from ..paths import SIM
-    ext = yaml.safe_load((SIM / "params" / "econ_external.yaml").read_text(encoding="utf-8"))
+    ext = yamlcache.load((SIM / "params" / "econ_external.yaml"))
     num, den = {}, {}
     late = ext.get("late") or {}
     for c, d in ext["commodities"].items():

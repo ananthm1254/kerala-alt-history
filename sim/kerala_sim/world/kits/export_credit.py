@@ -16,13 +16,14 @@ from functools import lru_cache
 import yaml
 
 from ... import paths
+from kerala_sim import yamlcache
 
 PATH = paths.SIM / "params" / "export_credit.yaml"
 
 
 @lru_cache(maxsize=1)
 def cfg() -> dict:
-    return dict(yaml.safe_load(PATH.read_text(encoding="utf-8")))
+    return dict(yamlcache.load(PATH))
 
 
 def months_since(label: str, start: str) -> int:

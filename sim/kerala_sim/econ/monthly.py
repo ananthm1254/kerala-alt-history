@@ -26,7 +26,7 @@ LAKH_PER_CRORE = 100.0
 
 
 def load(path: Path | None = None) -> dict:
-    return yaml.safe_load(Path(path or PATH).read_text(encoding="utf-8")) or {}
+    return yamlcache.load(Path(path or PATH)) or {}
 
 
 def flat_profiles() -> np.ndarray:
@@ -299,7 +299,7 @@ def paddy_share(cfg: dict | None = None) -> float:
     spec = (cfg.get("rice_food_paddy_share") or {})
     if not spec:
         return 1.0
-    bench = yaml.safe_load((SIM / "params" / "econ_benchmark_1948.yaml").read_text(encoding="utf-8"))["crops_1961"]
+    bench = yamlcache.load((SIM / "params" / "econ_benchmark_1948.yaml"))["crops_1961"]
     area = {c: float(bench[c][1]) for c in spec["crops"]}
     return area[spec["paddy"]] / sum(area.values())
 

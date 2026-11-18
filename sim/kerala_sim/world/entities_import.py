@@ -21,6 +21,7 @@ import yaml
 
 from .. import paths
 from . import entities as E
+from kerala_sim import yamlcache
 
 MARK = {"real": "R", "altered-real": "◇", "alternate": "◆"}
 
@@ -34,7 +35,7 @@ class Importer:
 
     # --- helpers
     def _yaml(self, rel: str):
-        return yaml.safe_load((self.root / rel).read_text(encoding="utf-8")) or {}
+        return yamlcache.load((self.root / rel)) or {}
 
     def _page(self, folder: str, title: str) -> str | None:
         slug = E.slugify(title)
@@ -144,7 +145,7 @@ class Importer:
     def import_people(self) -> int:
         n = 0
         for f in sorted((self.root / "sim" / "params" / "people").glob("*.yaml")):
-            for spec in (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("people", []):
+            for spec in (yamlcache.load(f) or {}).get("people", []):
                 name = spec.get("name")
                 if not name:
                     continue

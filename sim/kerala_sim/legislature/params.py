@@ -9,6 +9,7 @@ from functools import lru_cache
 import yaml
 
 from ..paths import REGISTRIES, SIM
+from kerala_sim import yamlcache
 
 AXES = ("econ", "social", "identity", "crown", "india", "bloc")
 PARAMS_FILE = SIM / "params" / "legislature.yaml"
@@ -18,12 +19,12 @@ MONTHS = ("January", "February", "March", "April", "May", "June", "July", "Augus
 
 @lru_cache(maxsize=1)
 def _frozen() -> dict:
-    doc = yaml.safe_load(PARAMS_FILE.read_text(encoding="utf-8")) or {}
+    doc = yamlcache.load(PARAMS_FILE) or {}
     p = dict(doc.get("values", {}))
     reg = REGISTRIES / "offices.yaml"
     p["assembly_seats"], p["term_years"], p["last_general_election"] = 160, 5, "1946-02"
     if reg.exists():
-        leg = (yaml.safe_load(reg.read_text(encoding="utf-8")) or {}).get("legislature") or {}
+        leg = (yamlcache.load(reg) or {}).get("legislature") or {}
         a, c = leg.get("assembly") or {}, leg.get("state_council") or {}
         p["assembly_seats"] = int(a.get("seats", 160))
         p["term_years"] = int(a.get("term_years", 5))

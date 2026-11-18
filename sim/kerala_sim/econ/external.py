@@ -28,13 +28,14 @@ import yaml
 from ..paths import SIM
 from . import benchmark
 from .state import COMMODITIES, PARTNERS, SECTORS
+from kerala_sim import yamlcache
 
 PARAMS = SIM / "params" / "econ_external.yaml"
 IX = {s: j for j, s in enumerate(SECTORS)}
 
 
 def load_params() -> dict:
-    return yaml.safe_load(PARAMS.read_text(encoding="utf-8"))
+    return yamlcache.load(PARAMS)
 
 
 @dataclass

@@ -204,7 +204,7 @@ def wpi_anchors(cfg: dict | None = None) -> dict[str, float]:
     w_cfg = cfg["wpi_india"]
 
     p_anchors = paths.SIM / "params" / "wpi_anchors.yaml"
-    canon_raw = yaml.safe_load(p_anchors.read_text(encoding="utf-8")) or {}
+    canon_raw = yamlcache.load(p_anchors) or {}
     canon_pts = {k: float(v) for k, v in canon_raw.items() if k <= canon_end}
 
     # A-DR3, and A-DR6 (T-0126): the later bases (1961-62=100, 1970-71=100) chained at their overlap fiscal years

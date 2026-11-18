@@ -15,6 +15,7 @@ from .registry import check_ownership
 from .entities import Registry
 from .rng import Streams
 from .. import paths
+from kerala_sim import yamlcache
 
 if TYPE_CHECKING:
     from .schema import Schema
@@ -28,7 +29,7 @@ def load_versions(path: Path | None = None) -> dict:
     p = Path(path) if path is not None else ENGINE_VERSIONS
     if not p.is_file():
         return {}
-    return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    return yamlcache.load(p) or {}
 
 
 def is_plain(v) -> bool:

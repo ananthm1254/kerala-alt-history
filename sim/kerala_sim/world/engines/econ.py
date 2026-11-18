@@ -13,6 +13,7 @@ from ...econ import feeds, ledger, pipeline
 from ...econ.pipeline import Model
 from ...econ.state import SECTORS
 from .agriculture import prev_label
+from kerala_sim import yamlcache
 
 
 def _realised_all_from() -> int:
@@ -23,7 +24,7 @@ def _realised_all_from() -> int:
 def _load_adapters() -> dict:
     p = paths.SIM / "params" / "world_adapters.yaml"
     if p.is_file():
-        return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        return yamlcache.load(p) or {}
     return {}
 
 
@@ -235,7 +236,7 @@ class EconAnnual(BaseEngine):
         if EconAnnual.WIRE_OVERRIDE is not None:        # tests and the report of T-0069b compare wired and unwired runs
             return bool(EconAnnual.WIRE_OVERRIDE)
         import yaml
-        cfg = yaml.safe_load((paths.SIM / "params" / "government.yaml").read_text(encoding="utf-8"))
+        cfg = yamlcache.load((paths.SIM / "params" / "government.yaml"))
         return bool(cfg["budget"].get("wire_econ"))
 
     def _ledger_read(self, world, pre: str, path: str) -> list:
@@ -446,7 +447,7 @@ class EconAnnual(BaseEngine):
         """A-RB-1 (T-0105 step 6): from the reserve policy's year the planned current account of the year is the currency-board rule on the RBK sheet's
         reserves at the December close (`~rbk.sheet`, Rs lakh / 100), not the annual model's own `R` (which becomes a check value); kept in the replay store."""
         import yaml
-        pol = yaml.safe_load((paths.SIM / "params" / "reserve_policy.yaml").read_text(encoding="utf-8"))
+        pol = yamlcache.load((paths.SIM / "params" / "reserve_policy.yaml"))
         if y < int(pol["from"]) or self.model is None or self.model.core.year != y - 1 or getattr(self.model, "_ex_last", None) is None:
             return
         if y in self.replay_ca:                      # as for the debt: January's decision stands for a re-plan after a load

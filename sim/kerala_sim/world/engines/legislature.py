@@ -10,6 +10,7 @@ from ..errors import ModeError
 from ...legislature.constitution import apply_decision as apply_constitution_decision
 from ...legislature.engine import Legislature
 from .agriculture import prev_label
+from kerala_sim import yamlcache
 
 CABINET_PATH = paths.SIM / "params" / "cabinet.yaml"
 MN = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
@@ -84,7 +85,7 @@ class LegislatureMonthly(BaseEngine):
             if mb is not None:
                 ev(f"{mb.name} resigns as minister for {mb.minister}.")
                 mb.minister = ""
-        cfg = yaml.safe_load(CABINET_PATH.read_text(encoding="utf-8")) if CABINET_PATH.is_file() else {}
+        cfg = yamlcache.load(CABINET_PATH) if CABINET_PATH.is_file() else {}
         for a in (cfg or {}).get("appointments", []):
             if a["from"] > tick.label or any(mb.minister == a["portfolio"] for mb in house.members):
                 continue
@@ -224,7 +225,7 @@ class LegislatureMonthly(BaseEngine):
     @staticmethod
     def _pin_cfg() -> dict:
         p = paths.SIM / "params" / "legislature_1955.yaml"
-        return yaml.safe_load(p.read_text(encoding="utf-8"))["pinned_bill"]
+        return yamlcache.load(p)["pinned_bill"]
 
     def _pinned_post(self, world, tick: Tick):
         """When a pinned bill has become an Act, apply its effect once: the reserved SC seats by division on the politics world (the February 1956 election

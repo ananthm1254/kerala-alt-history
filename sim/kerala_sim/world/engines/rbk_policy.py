@@ -20,10 +20,11 @@ import yaml
 from ... import paths
 from .. import entities
 from ..contract import BaseEngine, Result, Tick
+from kerala_sim import yamlcache
 
 
 def load_pol() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "reserve_policy.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "reserve_policy.yaml"))
 
 
 class RBKPolicy(BaseEngine):

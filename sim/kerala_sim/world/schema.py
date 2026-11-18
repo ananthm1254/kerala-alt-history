@@ -9,6 +9,7 @@ import yaml
 
 from .. import paths
 from .errors import SchemaError
+from kerala_sim import yamlcache
 
 SCHEMA_PATH = paths.SIM / "params" / "schema.yaml"
 KINDS = ("array", "blob")
@@ -53,7 +54,7 @@ class Schema:
         - a dim's labels are given and their count is not its size.
         """
         p = Path(path or SCHEMA_PATH)
-        data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        data = yamlcache.load(p) or {}
 
         raw_dims = data.get("dims", {})
         dims: dict[str, Dim] = {}

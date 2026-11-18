@@ -18,13 +18,14 @@ from pathlib import Path
 import yaml
 
 from .. import paths
+from kerala_sim import yamlcache
 
 PARAMS_PATH = paths.SIM / "params" / "finance" / "market.yaml"
 BASKET = "basket:other-listings"
 
 
 def load_params(path: Path = PARAMS_PATH) -> dict:
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return yamlcache.load(Path(path))
 
 
 def fundamental(dividend: float, bond_yield: float, premium: float, growth: float, min_spread: float) -> float:

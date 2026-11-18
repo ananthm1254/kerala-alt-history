@@ -9,6 +9,7 @@ import yaml
 
 from ...paths import SIM
 from .. import drivers
+from kerala_sim import yamlcache
 
 PATH = SIM / "params" / "commodities.yaml"
 
@@ -16,7 +17,7 @@ PATH = SIM / "params" / "commodities.yaml"
 def load(path: Path | None = None) -> dict:
     """The YAML as a dict. ValueError if rate is not in (0, 1], release_after < 1, or a commodity lacks base_crore."""
     p = Path(path) if path is not None else PATH
-    data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    data = yamlcache.load(p) or {}
     rate = data.get("rate")
     if rate is None or not (0.0 < float(rate) <= 1.0):
         raise ValueError(f"rate must be in (0, 1], got {rate}")

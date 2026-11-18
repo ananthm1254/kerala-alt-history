@@ -23,6 +23,7 @@ from ... import paths
 from ...econ import monthly
 from ...econ.state import COMMODITIES, SECTORS
 from ..contract import BaseEngine, Result, Tick
+from kerala_sim import yamlcache
 
 IMPACTS = paths.SIM / "params" / "impacts" / "econ_m.yaml"
 MULTIPLIERS = ("power", "labour_days", "damage", "demand")
@@ -31,7 +32,7 @@ BASE_READS = ("~econ.year", "~econ.plan", "~commodities.month", "~rbk_policy.pol
 
 def load_impacts(path=None) -> dict:
     p = path or IMPACTS
-    return (yaml.safe_load(p.read_text(encoding="utf-8")) if p.is_file() else None) or {}
+    return (yamlcache.load(p) if p.is_file() else None) or {}
 
 
 def eco_crops() -> tuple:

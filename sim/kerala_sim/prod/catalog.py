@@ -18,6 +18,7 @@ import pandas as pd
 import yaml
 
 from ..paths import SIM
+from kerala_sim import yamlcache
 
 PDIR = SIM / "params" / "prod"
 SECTORS = ("rice_food", "plantations", "coconut_coir", "cashew", "fisheries", "forestry_mining",
@@ -27,7 +28,7 @@ TIERS = 5
 
 
 def load_params(path: Path | None = None) -> dict:
-    return yaml.safe_load(Path(path or PDIR / "prod.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load(Path(path or PDIR / "prod.yaml"))
 
 
 def _pairs(s) -> dict:

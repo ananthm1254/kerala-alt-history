@@ -9,6 +9,7 @@ from pathlib import Path
 import yaml
 
 from ...paths import SIM
+from kerala_sim import yamlcache
 
 PATH = SIM / "params" / "development.yaml"
 PROJECTS_PATH = SIM / "params" / "projects.yaml"
@@ -48,8 +49,8 @@ def load(path: Path | None = None, projects_path: Path | None = None) -> dict:
     p_dev = Path(path) if path is not None else PATH
     p_proj = Path(projects_path) if projects_path is not None else PROJECTS_PATH
 
-    dev_data = yaml.safe_load(p_dev.read_text(encoding="utf-8")) or {}
-    proj_data = yaml.safe_load(p_proj.read_text(encoding="utf-8")) or {}
+    dev_data = yamlcache.load(p_dev) or {}
+    proj_data = yamlcache.load(p_proj) or {}
 
     data = copy.deepcopy(dev_data)
     projects = proj_data.get("projects", [])

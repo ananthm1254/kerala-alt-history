@@ -17,13 +17,14 @@ from ... import paths
 from ..contract import BaseEngine, Result, Tick
 from ..kits import crops as ck
 from ..kits import network as nw
+from kerala_sim import yamlcache
 
 ROAD_ELASTICITY = 0.3          # A-TT-9 (weak): speed on roads x roads capacity index ** 0.3
 
 
 @functools.lru_cache(maxsize=None)
 def config() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "transport.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "transport.yaml"))
 
 
 def node_weights(cfg: dict) -> dict[str, float]:

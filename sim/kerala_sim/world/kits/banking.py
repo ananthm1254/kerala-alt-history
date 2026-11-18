@@ -19,12 +19,13 @@ from pathlib import Path
 import yaml
 
 from ... import paths
+from kerala_sim import yamlcache
 
 PARAMS = paths.SIM / "params" / "banking.yaml"
 
 
 def load(path: Path | None = None) -> dict:
-    return yaml.safe_load(Path(path or PARAMS).read_text(encoding="utf-8"))
+    return yamlcache.load(Path(path or PARAMS))
 
 
 @dataclass

@@ -29,6 +29,7 @@ from .. import entities as E
 from ..contract import BaseEngine, Result, Tick
 from ..entities_import import Importer
 from ..events import make_event
+from kerala_sim import yamlcache
 
 MN = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
       "November", "December"]
@@ -36,11 +37,11 @@ SECTORS = ("modern_mfg", "plantations", "cashew", "coconut_coir", "light_mfg")
 
 
 def cfg() -> dict:
-    return dict(yaml.safe_load((paths.SIM / "params" / "actors.yaml").read_text(encoding="utf-8"))["values"])
+    return dict(yamlcache.load((paths.SIM / "params" / "actors.yaml"))["values"])
 
 
 def candidates(name: str) -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "actors" / f"candidates_{name}.yaml").read_text(encoding="utf-8")) or {}
+    return yamlcache.load((paths.SIM / "params" / "actors" / f"candidates_{name}.yaml")) or {}
 
 
 def alive(e: E.Entity, label: str) -> bool:
@@ -61,7 +62,7 @@ def real_deaths() -> dict:
     global _REAL_DEATHS
     if _REAL_DEATHS is None:
         p = paths.SIM / "params" / "actors" / "real_deaths.yaml"
-        _REAL_DEATHS = {str(k): str(v) for k, v in ((yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("deaths") or {}).items()} if p.is_file() else {}
+        _REAL_DEATHS = {str(k): str(v) for k, v in ((yamlcache.load(p) or {}).get("deaths") or {}).items()} if p.is_file() else {}
     return _REAL_DEATHS
 
 
@@ -776,7 +777,7 @@ class Actors(BaseEngine):
         p = paths.STATE / "registries" / "stories.yaml"
         if not p.is_file():
             return
-        for st in (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("stories", []):
+        for st in (yamlcache.load(p) or {}).get("stories", []):
             when = st.get("when")
             whens = [when] if isinstance(when, str) else list(when or [])
             if int(st.get("year", 0)) != tick.year or tick.label not in whens or str(st.get("status", "")).split(":")[0] not in ("approved",):

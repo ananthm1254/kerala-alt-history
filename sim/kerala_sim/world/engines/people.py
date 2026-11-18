@@ -12,6 +12,7 @@ import yaml
 
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
+from kerala_sim import yamlcache
 
 MN = {
     1: "January", 2: "February", 3: "March", 4: "April", 5: "May", 6: "June",
@@ -41,7 +42,7 @@ class People(BaseEngine):
         folder = self.FOLDER or (paths.SIM / "params" / "people")
         p = folder / f"{year}.yaml"
         if p.is_file():
-            data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+            data = yamlcache.load(p) or {}
             specs = data.get("people", [])
             self.people_by_year[year] = specs
             for person in specs:

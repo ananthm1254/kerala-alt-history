@@ -29,6 +29,7 @@ from pathlib import Path
 import yaml
 
 from .paths import SHOCKS
+from kerala_sim import yamlcache
 
 
 def load(names: list[str] | None = None, directory: Path = SHOCKS) -> list[dict]:
@@ -36,7 +37,7 @@ def load(names: list[str] | None = None, directory: Path = SHOCKS) -> list[dict]
     for f in sorted(directory.glob("*.yaml")):
         if names and f.stem not in names:
             continue
-        out.extend(yaml.safe_load(f.read_text(encoding="utf-8")) or [])
+        out.extend(yamlcache.load(f) or [])
     ids = [s["id"] for s in out]
     dup = {i for i in ids if ids.count(i) > 1}
     if dup:

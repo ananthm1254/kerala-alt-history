@@ -28,6 +28,7 @@ from . import accounts, benchmark, external, firms2, fiscal, households, inputs,
 from . import ledger as ledger_mod
 from .drivers import _ser, _trend, drivers
 from .state import SECTORS, EconState
+from kerala_sim import yamlcache
 
 PARAMS = SIM / "params" / "econ_pipeline.yaml"
 IX = {s: j for j, s in enumerate(SECTORS)}
@@ -41,7 +42,7 @@ class PlanError(Exception):
 
 
 def load_params() -> dict:
-    return yaml.safe_load(PARAMS.read_text(encoding="utf-8"))
+    return yamlcache.load(PARAMS)
 
 
 def literacy(mode: str, year: int, pp: dict, par: dict) -> float:

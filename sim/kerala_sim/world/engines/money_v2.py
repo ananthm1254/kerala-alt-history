@@ -22,10 +22,11 @@ from .. import drivers
 from ..canon import CanonSource
 from ..contract import BaseEngine, Result, Tick
 from .labour import canon_cpi
+from kerala_sim import yamlcache
 
 
 def conditioning_bounds() -> tuple[float, float]:
-    cond = yaml.safe_load((paths.SIM / "params" / "conditioning.yaml").read_text(encoding="utf-8")) or {}
+    cond = yamlcache.load((paths.SIM / "params" / "conditioning.yaml")) or {}
     lo, hi = (cond.get("money") or {}).get("bounds", cond.get("default_bounds", [0.75, 1.25]))
     return float(lo), float(hi)
 
@@ -81,7 +82,7 @@ def india_dom(label: str, now: dict, base: dict, cfg: dict) -> float | None:
     after = cfg.get("dom_passthrough_after")
     if not after:
         return None
-    pp = yaml.safe_load((paths.SIM / "params" / "econ_pipeline.yaml").read_text(encoding="utf-8")) or {}
+    pp = yamlcache.load((paths.SIM / "params" / "econ_pipeline.yaml")) or {}
     y0 = int(((pp.get("sovereign") or {}).get("india_prices") or {}).get("from", 9999))
     if int(label[:4]) < y0:
         return None

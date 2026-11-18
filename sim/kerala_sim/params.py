@@ -4,6 +4,7 @@ from __future__ import annotations
 import yaml
 
 from .paths import SIM
+from kerala_sim import yamlcache
 
 PARAMS = SIM / "params"
 
@@ -15,7 +16,7 @@ def save(name: str, values: dict, meta: dict | None = None) -> None:
 
 
 def load(name: str) -> dict:
-    return yaml.safe_load((PARAMS / f"{name}.yaml").read_text(encoding="utf-8"))["values"]
+    return yamlcache.load((PARAMS / f"{name}.yaml"))["values"]
 
 
 def demography():

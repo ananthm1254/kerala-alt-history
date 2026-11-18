@@ -18,12 +18,13 @@ import yaml
 from ..engines import firms
 from ..paths import SIM
 from . import benchmark
+from kerala_sim import yamlcache
 
 PARAMS = SIM / "params" / "econ_firms_migration.yaml"
 
 
 def load_params() -> dict:
-    return yaml.safe_load(PARAMS.read_text(encoding="utf-8"))
+    return yamlcache.load(PARAMS)
 
 
 def _run_dir():

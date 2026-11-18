@@ -15,10 +15,11 @@ import yaml
 from ... import paths
 from .. import entities
 from ..contract import BaseEngine, Result, Tick
+from kerala_sim import yamlcache
 
 
 def config() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "capacity_state.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "capacity_state.yaml"))
 
 
 def scale_lead(lead_months: float, index: float) -> int:

@@ -12,13 +12,14 @@ import yaml
 
 from .. import paths
 from .register import valid_at
+from kerala_sim import yamlcache
 
 PARAMS_PATH = paths.SIM / "params" / "finance" / "lifecycle.yaml"
 DISPERSED = ("public",)
 
 
 def load_params(path: Path = PARAMS_PATH) -> dict:
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return yamlcache.load(Path(path))
 
 
 def holders(reg, eid: str, label: str) -> dict:

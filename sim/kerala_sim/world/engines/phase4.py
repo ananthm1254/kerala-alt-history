@@ -21,6 +21,7 @@ from ...econ import monthly
 from ...econ.state import SECTORS
 from .. import phase34, phase567
 from ..contract import BaseEngine, Result, Tick
+from kerala_sim import yamlcache
 
 FARM = ("rice_food", "plantations", "coconut_coir", "cashew", "fisheries")
 AGRI_ALLIED = ("rice_food", "plantations", "coconut_coir", "fisheries")
@@ -129,7 +130,7 @@ class Phase4(BaseEngine):
             extra["modern_mfg"] = extra.get("modern_mfg", 0.0) + float(dfw["skills_tfp"]) * float(sectors["modern_mfg"]["value_lakh"])
         try:
             stock = world.get("~firms_agent.stock", self.key) or {}
-            fcfg = yaml.safe_load((paths.SIM / "params" / "firms_agent.yaml").read_text(encoding="utf-8"))["sectors"]
+            fcfg = yamlcache.load((paths.SIM / "params" / "firms_agent.yaml"))["sectors"]
             for s, spec in fcfg.items():
                 if phase567.live("phase5", y):         # D16 4.4 (A-IN-10): from phase 5 live the large firms' capex is capital in K (the register), so 0.7 x capex of output is not added here as well;
                     break                              # light units keep their per-job output (their capital is not added to K: investment.NOT_IN_K)
@@ -159,7 +160,7 @@ class Phase4(BaseEngine):
             self.share_ref = nonfarm
         agri_val = sum(float(sectors[s]["value_lakh"]) for s in AGRI_ALLIED if s in sectors)
         agri_share = sum(bill[s] for s in AGRI_ALLIED if s in bill) / agri_val if agri_val > 0 else None
-        htr = yaml.safe_load((paths.SIM / "params" / "households.yaml").read_text(encoding="utf-8"))["transitions"]
+        htr = yamlcache.load((paths.SIM / "params" / "households.yaml"))["transitions"]
         if self.emp_ref is None:
             self.emp_ref = dict(emp)
         self.emp_now = dict(emp)

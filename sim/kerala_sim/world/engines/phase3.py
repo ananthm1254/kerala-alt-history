@@ -21,6 +21,7 @@ from ... import paths
 from ...econ.state import SECTORS
 from .. import phase34, phase567
 from ..contract import BaseEngine, Result, Tick
+from kerala_sim import yamlcache
 
 
 class Phase3(BaseEngine):
@@ -97,7 +98,7 @@ class Phase3(BaseEngine):
                         h.append(float(v))
                         del h[:-n]
                         inv_by[k] = sum(h) / len(h)
-        io = yaml.safe_load((paths.SIM / "params" / "econ_io.yaml").read_text(encoding="utf-8"))["sales"]
+        io = yamlcache.load((paths.SIM / "params" / "econ_io.yaml"))["sales"]
         nt = list(p3["nontraded"])
         uses: dict[str, dict] = {}
         for s in nt:

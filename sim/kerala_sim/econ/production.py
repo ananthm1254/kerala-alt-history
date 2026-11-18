@@ -23,6 +23,7 @@ from ..paths import SIM
 from . import benchmark, inputs, prices
 from .drivers import Drivers, drivers
 from .state import SECTORS, Dims, EconState
+from kerala_sim import yamlcache
 
 PARAMS = SIM / "params" / "econ_production.yaml"
 S = len(SECTORS)
@@ -31,7 +32,7 @@ CONSUMER_TRADABLES = ("rice_food", "fisheries", "coconut_coir", "other_tradition
 
 
 def load_params() -> dict:
-    return yaml.safe_load(PARAMS.read_text(encoding="utf-8"))
+    return yamlcache.load(PARAMS)
 
 
 def _vec(d: dict, default: float = 0.0) -> np.ndarray:

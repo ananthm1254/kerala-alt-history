@@ -23,6 +23,7 @@ from .. import paths
 from .contract import parse_label
 from .rng import Streams
 from .state import World
+from kerala_sim import yamlcache
 
 STEER_DIR = paths.SIM / "steer"
 STATUSES = ("draft", "proposed", "approved")
@@ -265,7 +266,7 @@ def bridged(steer: dict, engine: str | None = None) -> list[dict]:
 
 
 def load_file(path: Path, year: int | None = None) -> dict:
-    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    data = yamlcache.load(Path(path))
     return validate(data, year)
 
 

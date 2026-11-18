@@ -15,10 +15,11 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
 from ..kits import payroll as pk
+from kerala_sim import yamlcache
 
 
 def config() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "payroll.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "payroll.yaml"))
 
 
 class Payroll(BaseEngine):

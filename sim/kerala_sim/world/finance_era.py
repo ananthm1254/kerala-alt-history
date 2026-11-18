@@ -23,6 +23,7 @@ import yaml
 
 from .. import paths
 from .catalogue import eval_when
+from kerala_sim import yamlcache
 
 ERA_PATH = paths.SIM / "params" / "finance_era.yaml"
 LEVERS_PATH = paths.SIM / "policy" / "params" / "finance.yaml"
@@ -46,7 +47,7 @@ def _label(ym: tuple[int, int]) -> str:
 
 @lru_cache(maxsize=4)
 def _load(path: str) -> dict[str, dict]:
-    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    data = yamlcache.load(Path(path))
     items: dict[str, dict] = {}
     for it in data["items"]:
         if it["id"] in items:
@@ -62,7 +63,7 @@ def items(path: Path | None = None) -> dict[str, dict]:
 
 
 def default_max_lead_years() -> float:
-    d = yaml.safe_load(LEVERS_PATH.read_text(encoding="utf-8"))
+    d = yamlcache.load(LEVERS_PATH)
     return float(d["finance.era.max_lead_years"]["default"])
 
 

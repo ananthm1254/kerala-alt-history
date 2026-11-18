@@ -16,6 +16,7 @@ import numpy as np
 from ...econ.ledger import ANNUAL_PLAN_HEAD
 from .. import investment as inv, phase567
 from ..contract import BaseEngine, Result, Tick
+from kerala_sim import yamlcache
 
 
 class Investment(BaseEngine):
@@ -84,7 +85,7 @@ class Investment(BaseEngine):
         try:                                                        # D16 4.5: the over-target lever (off by default)
             import yaml
             from ... import paths
-            ot = yaml.safe_load((paths.SIM / "params" / "reserve_policy.yaml").read_text(encoding="utf-8")).get("over_target")
+            ot = yamlcache.load((paths.SIM / "params" / "reserve_policy.yaml")).get("over_target")
             if ot and ot.get("mode", "none") != "none":
                 sheet = self._get(world, "~rbk.sheet") or {}
                 cut = inv.window_cut(ot, sheet.get("cover_nonindia_months"))

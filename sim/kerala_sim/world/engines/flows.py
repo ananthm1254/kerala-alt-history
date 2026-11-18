@@ -11,6 +11,7 @@ import yaml
 
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
+from kerala_sim import yamlcache
 
 MN = {
     1: "January", 2: "February", 3: "March", 4: "April", 5: "May", 6: "June",
@@ -43,7 +44,7 @@ class Flows(BaseEngine):
             folder = self.FOLDER or (paths.SIM / "params" / "flows")
             p = folder / f"{y}.yaml"
             if p.is_file():
-                data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+                data = yamlcache.load(p) or {}
                 specs = data.get("flows", [])
                 self.flow_specs[y] = specs
                 year_amounts = {}

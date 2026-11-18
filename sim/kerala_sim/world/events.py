@@ -5,6 +5,7 @@ import yaml
 
 from .. import paths
 from .errors import EventError
+from kerala_sim import yamlcache
 
 REQUIRED = ("id", "kind", "date", "source")
 
@@ -31,10 +32,10 @@ def load_taxonomy(path=None) -> dict:
     global _TAXONOMY_CACHE
     if path is not None:
         p = Path(path)
-        return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        return yamlcache.load(p) or {}
     if _TAXONOMY_CACHE is None:
         p = paths.SIM / "params" / "events.yaml"
-        _TAXONOMY_CACHE = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        _TAXONOMY_CACHE = yamlcache.load(p) or {}
     return _TAXONOMY_CACHE
 
 

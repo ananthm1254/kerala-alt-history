@@ -10,6 +10,7 @@ import yaml
 from ...paths import SIM
 from ...monthly import kits
 from .. import effects
+from kerala_sim import yamlcache
 
 FOLDER: Path | None = None
 
@@ -45,7 +46,7 @@ def load(year: str, folder: Path | None = None) -> MenuFile | None:
     if not path.is_file():
         return None
 
-    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    raw = yamlcache.load(path) or {}
     year_str = str(raw.get("year", year))
     seed_offset = int(raw.get("seed_offset", 2))
     menus_data = raw.get("menus") or []

@@ -7,6 +7,7 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
 from ..ledger import Ledger, audit_read, check_totals, load_leg_spec, load_owners, rebase_posts, deposit_gaps, square_deposit_posts
+from kerala_sim import yamlcache
 
 
 OPENING = paths.SIM / "params" / "ledger_opening.yaml"
@@ -139,7 +140,7 @@ class LedgerEngine(BaseEngine):
         """Open the books from params/ledger_opening.yaml: the latest dated sheet at or before the first tick (none: stay shut)."""
         if self.ledger is not None:
             return
-        raw = yaml.safe_load(OPENING.read_text(encoding="utf-8"))["opening"]
+        raw = yamlcache.load(OPENING)["opening"]
         dates = sorted(d for d in raw if d <= tick.label)
         if not dates:
             return          # before the first sheet the books are not open: the engine stays inactive

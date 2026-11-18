@@ -13,13 +13,14 @@ import numpy as np
 import yaml
 
 from ... import paths
+from kerala_sim import yamlcache
 
 GROUPS = ("hindu", "christian", "muslim")
 
 
 @lru_cache(maxsize=1)
 def cfg() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "family_planning.yaml").read_text(encoding="utf-8")) or {}
+    return yamlcache.load((paths.SIM / "params" / "family_planning.yaml")) or {}
 
 
 def _by_year(table: dict, y: int) -> float:

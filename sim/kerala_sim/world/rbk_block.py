@@ -19,6 +19,7 @@ import yaml
 
 from .. import paths
 from . import finance_era
+from kerala_sim import yamlcache
 
 PARAMS_PATH = paths.SIM / "params" / "finance" / "rbk.yaml"
 POINT = ("bank_rate", "reserve_ratio", "liquidity_ratio")   # instruments measured in rate points (0.01)
@@ -26,7 +27,7 @@ TARGETS = ("inflation", "cover", "credit_gap", "stress", "financing", "speculati
 
 
 def load_params(path: Path = PARAMS_PATH) -> dict:
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return yamlcache.load(Path(path))
 
 
 def units(move: dict) -> float:

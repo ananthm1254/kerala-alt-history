@@ -17,12 +17,13 @@ import yaml
 from ... import paths
 from ..contract import BaseEngine, Result, Tick
 from ..engines.community import _months_between
+from kerala_sim import yamlcache
 
 MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
 def config() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "exchanges.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "exchanges.yaml"))
 
 
 def damp_prices(world, prices: dict, who: str) -> dict:

@@ -11,11 +11,12 @@ import functools
 import yaml
 
 from .. import paths
+from kerala_sim import yamlcache
 
 
 @functools.lru_cache(maxsize=None)
 def config() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "econ_io.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "econ_io.yaml"))
 
 
 def demand_factor(supplier: str, utilisation: dict, cfg: dict | None = None) -> float:

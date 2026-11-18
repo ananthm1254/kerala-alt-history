@@ -17,13 +17,14 @@ from ... import paths
 from ...monthly import economy_m as eco
 from ..contract import BaseEngine, Result, Tick
 from ..kits import crops as ck
+from kerala_sim import yamlcache
 
 HORIZON = 4                    # A-AG6: the import projection looks four months ahead (economy_m.food_month)
 IMPORT_CAP_T = 60000.0         # A-AG6: the ports' and shipping limit a month
 
 
 def load_conditioning_bounds() -> tuple[float, float]:
-    cond = yaml.safe_load((paths.SIM / "params" / "conditioning.yaml").read_text(encoding="utf-8"))
+    cond = yamlcache.load((paths.SIM / "params" / "conditioning.yaml"))
     lo, hi = cond.get("default_bounds", [0.75, 1.25])
     return float(lo), float(hi)
 

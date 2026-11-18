@@ -4,6 +4,7 @@ from pathlib import Path
 import yaml
 
 from .errors import ModeError
+from kerala_sim import yamlcache
 
 VALID = ("import", "native", "shadow", "off")
 
@@ -36,7 +37,7 @@ class Modes:
 
     @classmethod
     def from_yaml(cls, path: Path) -> Modes:
-        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        data = yamlcache.load(path) or {}
         rules = data.get("rules", [])
         default = data.get("default", "off")
         return cls(rules, default=default)

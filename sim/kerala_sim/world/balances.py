@@ -11,6 +11,7 @@ from __future__ import annotations
 import yaml
 
 from ..paths import SIM
+from kerala_sim import yamlcache
 
 SPEC_PATH = SIM / "params" / "commodity_balances.yaml"
 EXTERNAL_PATH = SIM / "params" / "econ_external.yaml"
@@ -18,8 +19,8 @@ EXTERNAL_PATH = SIM / "params" / "econ_external.yaml"
 
 def load_spec(path=None, external_path=None) -> dict:
     """The goods map plus, for each export line, its sector weight inputs read from econ_external.yaml."""
-    spec = yaml.safe_load((path or SPEC_PATH).read_text(encoding="utf-8"))
-    ext = yaml.safe_load((external_path or EXTERNAL_PATH).read_text(encoding="utf-8"))
+    spec = yamlcache.load((path or SPEC_PATH))
+    ext = yamlcache.load((external_path or EXTERNAL_PATH))
     lines = {**ext["commodities"], **(ext.get("extra_commodities") or {})}
     late = ext.get("late") or {}
     spec["_lines"] = {k: {"sector": v["sector"], "w": float(v["sector_share"]) * float(v["export_share"]),

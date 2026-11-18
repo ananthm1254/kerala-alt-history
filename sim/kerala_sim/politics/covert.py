@@ -19,13 +19,14 @@ import numpy as np
 import yaml
 
 from .. import paths
+from kerala_sim import yamlcache
 
 PATH = paths.SIM / "params" / "covert.yaml"
 
 
 @lru_cache(maxsize=1)
 def cfg() -> dict:
-    return dict(yaml.safe_load(PATH.read_text(encoding="utf-8"))["values"])
+    return dict(yamlcache.load(PATH)["values"])
 
 
 def active(label: str) -> bool:

@@ -14,6 +14,7 @@ import yaml
 
 from ..paths import SIM
 from .params import DIVS
+from kerala_sim import yamlcache
 
 PATH = SIM / "params" / "politics_campaign.yaml"
 _CFG: dict | None = None
@@ -22,7 +23,7 @@ _CFG: dict | None = None
 def cfg() -> dict:
     global _CFG
     if _CFG is None:
-        _CFG = yaml.safe_load(PATH.read_text(encoding="utf-8")) or {}
+        _CFG = yamlcache.load(PATH) or {}
     return _CFG
 
 

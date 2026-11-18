@@ -7,16 +7,17 @@ from pathlib import Path
 import yaml
 
 from ... import paths
+from kerala_sim import yamlcache
 
 TEMPLATES = paths.SIM / "params" / "negotiations" / "templates"
 
 
 def load_config() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "foreign.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "foreign.yaml"))
 
 
 def load_impacts() -> dict:
-    return yaml.safe_load((paths.SIM / "params" / "impacts" / "foreign.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((paths.SIM / "params" / "impacts" / "foreign.yaml"))
 
 
 def clip(x: float) -> float:
@@ -45,7 +46,7 @@ def k7_weights(options: dict, features: dict, betas: dict) -> dict:
 
 
 def load_template(kind: str, folder: Path | None = None) -> dict:
-    return yaml.safe_load((Path(folder or TEMPLATES) / f"{kind}.yaml").read_text(encoding="utf-8"))
+    return yamlcache.load((Path(folder or TEMPLATES) / f"{kind}.yaml"))
 
 
 def instantiate(template: dict, key: str, request_label: str, counterparty: str, subject: str, features: dict, betas: dict) -> dict:
