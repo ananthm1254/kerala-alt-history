@@ -1446,3 +1446,16 @@ on any entry still open to the government that changes nothing. Tests `tests/tes
 | A-AC-3 | A new body's cost is paid from the next planned year when it starts after January (econ plans annually); the first part-year is not paid | C | acts._ledger |
 | A-AC-4 | A programme's spending rises linearly to its full rate over `build_up_years`; a driven lever moves in the same yearly steps | C | acts._ledger, acts._drive |
 | A-AC-5 | In an autonomous run a missing build skips every effect of the entry not marked `independent`, and logs a draw | B (method) | acts.step |
+
+## D29: the floor, the user in the House (P2 of D27; builder Claude, 2026-11-18)
+A layer on the Legislature (`kerala_sim/legislature/floor.py`, hooks in `legislature/engine.py`, adapter `world/engines/legislature.py`), built from
+the steering file's `parliament` block each month; levers `policy/params/parliament.yaml`; tool `tools/order_paper.py`; tests
+`tests/test_parliament_floor.py`. Without the block the House runs exactly as before (1959-01..06 identical).
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-PA-1 | A halt inside a month is resolved by rerunning on the same seed: the draws before the halt point are the same, so the decision acts where it was taken (the A-PO-E4 method); a directive overrides an outcome after its draw | B (method) | engine._floor_* |
+| A-PA-2 | Added sittings take the weekdays after the last planned sitting, in the window's last month only | C | engine._floor_open |
+| A-PA-3 | A concession lowers a bill's controversy by 0.15 and adds 0.10 dilution (cap 0.3); act effects are unchanged until an engine reads dilution | C (judgement; levers) | engine._floor_mark |
+| A-PA-4 | The Speaker's casting vote follows Denison's rule (against) unless the user casts it for the motion; the departure is recorded in the division | B | engine._floor_casting |
+| A-PA-5 | Canon outranks the order paper: canon-timed and pinned bills keep their place and cannot be withdrawn or deferred | B (method) | engine._floor_deferred, _floor_mark |

@@ -8,7 +8,8 @@ A steering object is the plain dict that `load(year)` returns. Keys (all optiona
 - reseed (bool), clear_halt (bool), redraw_menus ([year strings]), engine_state ({engine: {attr: value}});
 - autonomy {autonomous: bool, stop_at, list_from} and elections {"YYYY": {month, system, cutoff, mmp_rule}}, which
   replace world_adapters.yaml's politics settings when the steering object is given to the World;
-- directives (list), shocks (list), proposals (list), decisions (list of {target, run, proposal, approved, value}).
+- directives (list), shocks (list), proposals (list), decisions (list of {target, run, proposal, approved, value});
+- parliament {role, sessions}: the user's role in the House (D29, legislature/floor.py).
 """
 from __future__ import annotations
 
@@ -29,7 +30,7 @@ STEER_DIR = paths.SIM / "steer"
 STATUSES = ("draft", "proposed", "approved")
 TOP_KEYS = {
     "year", "status", "seeds", "start_from", "reseed", "clear_halt", "redraw_menus", "engine_state", "autonomy",
-    "elections", "directives", "shocks", "proposals", "decisions", "bridge", "plans",
+    "elections", "directives", "shocks", "proposals", "decisions", "bridge", "plans", "parliament",
 }
 PLAN_KEYS = {"id", "item", "title", "start", "end", "adopt", "review_year", "outlay_lakh", "core_lakh", "reserve_lakh", "shares", "text", "heads", "note"}
 PLAN_SECTORS = {"social", "industry", "works"}
@@ -165,6 +166,11 @@ def validate(data, year: int | None = None) -> dict:
         if not (isinstance(sh, dict) and set(sh) == PLAN_SECTORS and all(isinstance(v, (int, float)) and v > 0 for v in sh.values())
                 and abs(sum(sh.values()) - 1.0) < 1e-6):
             raise SteerError(f"plan {p['id']}: shares must give social, industry and works, positive, summing to 1")
+    if "parliament" in data:                     # D29: the user's role in the House
+        from ..legislature.floor import validate as _floor_validate
+        errs = _floor_validate(data["parliament"])
+        if errs:
+            raise SteerError(errs[0])
     if "bridge" in data and not isinstance(data["bridge"], bool):
         raise SteerError("bridge must be true or false")
     if bridge_active(data):

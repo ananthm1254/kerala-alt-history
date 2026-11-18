@@ -1,0 +1,14 @@
+# The floor (D29, P2): levers of the user's role in the House. Judgement (A-PA-3), both changeable by set_param.
+
+parliament.concede_controversy:
+  unit: share
+  default: 0.15
+  by: claude:D29
+  changes: []
+  note: 'D29 A-PA-3: a concession (opposition amendments accepted at a marked stage) lowers the bill controversy by this much'
+parliament.concede_dilution:
+  unit: share
+  default: 0.10
+  by: claude:D29
+  changes: []
+  note: 'D29 A-PA-3: a concession adds this to the bill dilution (capped at 0.3, the engine cap); effects weaken only when an engine reads dilution'

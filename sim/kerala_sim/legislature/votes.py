@@ -160,7 +160,8 @@ def describe(div: dict, house) -> str:
     if wk:
         extra.append(", ".join(wk) + " walked out")
     if div.get("casting_vote"):
-        extra.append("the Speaker's casting vote against")
+        extra.append("the Speaker's casting vote for the motion, departing from Denison's rule" if div.get("casting_for")
+                     else "the Speaker's casting vote against")
     if div.get("rebels"):
         names = [f"{r['name']} ({house.short(r['party'])}, {r['vote']})" for r in div["rebels"][:6]]
         more = len(div["rebels"]) - len(names)

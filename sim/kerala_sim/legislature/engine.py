@@ -42,6 +42,7 @@ from . import votes as V
 from .house import House
 from .params import AXES, MONTHS, interp, load
 
+STAGE_OF_F = {"agenda": "introduce", "introduced": "consider", "reported": "consider", "considered": "clauses", "third": "third"}
 LINKS = {"assembly": "Popular Assembly of Kerala", "council": "State Council of Kerala", "senate": "Senate of Kerala",
          "crown": "Chithira Thirunal", "act1932": "Kerala Constitution Act"}
 SECTION_LAW, SECTION_POL, SECTION_DRAW = "law", "politics", "draws"
@@ -88,6 +89,9 @@ def chingam_1(year: int) -> str:
 class Legislature:
     """State and behaviour of the legislature. Build with ``from_politics``; drive with ``step`` (monthly) or
     ``run_session`` (one whole session)."""
+
+    _floor = None                 # D29: the user's floor (legislature/floor.py), set by the World adapter each month; never saved
+    _floor_halt = None            # D29: a halt the floor asks for this month
 
     def __init__(self, house: House, run_id: str = "leg-demo", P_over: dict | None = None,
                  start_iso: str = "1947-08-16", first_budget_year: int = 1948):
@@ -148,6 +152,7 @@ class Legislature:
     def step(self, when: tuple, rng, shocks: list | None = None) -> dict:
         y, m = when
         mark = getattr(self, "_props_mark", 0)
+        self._floor_halt = None                      # D29: a halt the floor asks for this month
         self._month_stats = {k: 0 for k in ("sittings", "bills_introduced", "bills_passed_assembly", "acts",
                                             "acts_major", "ordinances", "ordinances_lapsed", "divisions", "walkouts",
                                             "adjournment_notices", "adjournment_admitted", "questions_notices",
@@ -164,9 +169,13 @@ class Legislature:
         if self.session is not None:
             for i, iso in enumerate(self.session["dates"]):
                 if i >= self.session["i"] and iso[:7] == f"{y:04d}-{m:02d}":
+                    if self._floor_stop(i, iso):
+                        break                        # D29: the House sits no further this month (the run halts)
                     self._sitting(i, rng)
+                    if self._floor_halt:
+                        break
                     self.session["i"] = i + 1
-            if self.session["i"] >= len(self.session["dates"]):
+            if not self._floor_halt and self.session["i"] >= len(self.session["dates"]):
                 self._prorogue(rng)
         if self.session is None and not self._window(m):
             self._ordinance_month(y, m, rng)
@@ -307,6 +316,7 @@ class Legislature:
                 txt += f"; the session opens with an address by [[{LINKS['crown']}|the Maharaja]]"
             self._ev(dates[0], SECTION_POL, txt + f". Government of {pr}: {self.house.gov_seats()} of "
                      f"{self.house.size()} seats.", "medium", [LINKS["assembly"]])
+        self._floor_open(s, y, m)
 
     def _reserve(self, s: dict, y: int, rng):
         """Reserve sittings for the address, the budget and supplementary demands."""
@@ -503,7 +513,7 @@ class Legislature:
             mover = self._member_of(party, rng)
             topic = keys[int(rng.choice(len(keys), p=list(topics.values())))]
             subj = ADJ_SUBJECTS.get(topic, "a matter of urgent public importance")
-            if rng.random() < P["adjournment_admit"]:
+            if rng.random() < self._floor_admit(P["adjournment_admit"]):
                 self._month_stats["adjournment_admitted"] += 1
                 s["stats"]["adj_admitted"] += 1
                 motion = B.Bill(key="adj", title="adjournment motion", kind="private", tags=[topic],
@@ -512,6 +522,7 @@ class Legislature:
                                  government_motion=False,
                                  line_override={k: ("no" if v["gov"] else "aye") for k, v in self.house.parties.items()
                                                 if v.get("pos") is not None})
+                self._floor_casting(div)
                 self._count_div(div)
                 self._ev(iso, SECTION_POL, f"The Speaker admits an adjournment motion by {self._pl(mover)} "
                          f"({self.house.short(party)}) on {subj}; after a debate of two and a half hours it is "
@@ -549,8 +560,11 @@ class Legislature:
             txt = (f"Disorderly scenes in the Assembly: {self.house.pname(party)} members crowd the well of the House"
                    f" over {self._hot_topic()}; the Speaker adjourns the House for half an hour")
             if rng.random() < P["suspension_given_disorder"]:
-                self._month_stats["suspensions"] += 1
-                txt += f" and later suspends {self._pl(mover)} for the rest of the day"
+                if self._floor_speaker().get("suspend", True) is False:          # D29: the user's Speaker warns rather than suspends
+                    txt += f" and later warns {self._pl(mover)} but does not suspend the member"
+                else:
+                    self._month_stats["suspensions"] += 1
+                    txt += f" and later suspends {self._pl(mover)} for the rest of the day"
             self._ev(iso, SECTION_POL, txt + ".", "medium", [mover])
 
     def _hot_topic(self) -> str:
@@ -611,8 +625,10 @@ class Legislature:
             canon_here = bool(b.canon_session) and self._canon_in_session(b, sid)
             if self._pinned(b) and b.stage != "agenda" and b.canon_session and not self._pin_reached(b, iso):
                 continue                      # T-0089 (A-LG-P1): introduced at its month, but considered and passed only from the pinned month on
-            out.append((0 if canon_here else 1, b.priority, -b.urgency, self.order.index(k), b))
-        out.sort(key=lambda t: t[:4])
+            if self._floor_deferred(b, iso):
+                continue                      # D29: deferred by the user's office-holder for this session
+            out.append((0 if canon_here else 1, self._floor_rank(b, i, iso), b.priority, -b.urgency, self.order.index(k), b))
+        out.sort(key=lambda t: t[:5])
         return [t[-1] for t in out]
 
     def _canon_in_session(self, b, sid: str) -> bool:
@@ -623,7 +639,7 @@ class Legislature:
     def _government_business(self, i: int, iso: str, hours: float, rng):
         self._maybe_guillotine(i, iso, rng)
         for b in self._bill_queue(i, iso):
-            if hours <= 0.05:
+            if hours <= 0.05 or self._floor_halt:
                 break
             while hours > 0.05 and b.status == "open" and b.stage in ("agenda", "introduced", "reported", "considered",
                                                                      "third"):
@@ -632,6 +648,8 @@ class Legislature:
                 hours -= use
                 if b.hours_left <= 1e-6:
                     self._complete_stage(b, i, iso, rng)
+                    if self._floor_held(b, iso):
+                        break
                 else:
                     break
 
@@ -650,6 +668,8 @@ class Legislature:
         hours = float(self.P.get("pinned_hours", 2.0))
         for k in self.order:
             b = self.bills[k]
+            if self._floor_halt:
+                break
             if not self._pinned(b) or b.status != "open" or not b.canon_session or not self._pin_reached(b, iso):
                 continue
             while hours > 0.05 and b.status == "open" and b.stage in ("agenda", "introduced", "reported", "considered", "third"):
@@ -658,6 +678,8 @@ class Legislature:
                 hours -= use
                 if b.hours_left <= 1e-6:
                     self._complete_stage(b, i, iso, rng)
+                    if self._floor_held(b, iso):
+                        break
                 else:
                     break
 
@@ -676,6 +698,8 @@ class Legislature:
 
     def _complete_stage(self, b, i: int, iso: str, rng):
         P = self.P
+        if self._floor_mark(b, i, iso):
+            return                            # D29: halted at a marked stage, or withdrawn or deferred there by the user
         if b.stage == "agenda":
             self._introduce(b, i, iso, rng)
         elif b.stage in ("introduced", "reported"):
@@ -723,6 +747,7 @@ class Legislature:
         x = P["select_committee"]
         z = x["a"] + x["controversy"] * b.controversy + x["long"] * (b.clauses > 30) + x["urgency"] * b.urgency
         sc = (b.kind == "government" or b.kind == "constitutional") and not self._pinned(b) and rng.random() < 1 / (1 + math.exp(-z))
+        sc = self._floor_sc(b, sc, iso)
         sp = f" by {self._pl(b.sponsor)}" if b.sponsor else ""
         if b.kind == "resolution":
             b.stage, b.hours_left = "introduced", self._stage_hours(b, "resolution")
@@ -860,6 +885,7 @@ class Legislature:
             if not div["carried"]:
                 div["carried"] = True
                 self._draw(iso, f"Pinned bill {b.title}: the division lost on all retakes; carried by the steering pin", 1.0, "pinned")
+        self._floor_casting(div)
         b.divisions.append({"iso": iso, **{k: v for k, v in div.items() if k != "by_party"}, "by_party": div["by_party"]})
         self._count_div(div)
         return div
@@ -1115,16 +1141,24 @@ class Legislature:
             drawn = rng.random() < p
             self._draw(iso, f"Guillotine (allocation of time) on the {b.title}", p, drawn,
                        "A-LG-B9" + ("; canon fixes this session, so the government must finish it" if canon_here else ""))
+            if drawn and not canon_here and self._floor_speaker().get("guillotine") == "refuse":     # D29: the user's Speaker
+                drawn = False
+                self._ev(iso, SECTION_LAW, f"The Speaker, {self._pl(self.house.speaker_name() or 'the Speaker')}, refuses to accept the "
+                         f"government's allocation-of-time motion on the {self._lk(b)}: the rights of the minority to debate it are "
+                         f"upheld.", "medium", [b.link])
             if drawn:
                 b.guillotined = True
                 b.hours_left = min(b.hours_left, 1.0)
                 motion = B.Bill(key="alloc", title="allocation of time motion", kind="government", tags=b.tags,
                                 shift=b.shift, controversy=b.controversy)
                 div = V.division(self.house, motion, self.sq, P, rng, "allocation of time motion", major=True)
+                self._floor_casting(div)
                 self._count_div(div)
                 self._ev(iso, SECTION_LAW, f"The government moves an allocation-of-time motion (the guillotine) on the "
                          f"{self._lk(b)}: {V.describe(div, self.house)}. Its remaining stages must finish within the "
                          f"session.", "medium", [b.link])
+
+        self._floor_guillotines(i, iso, rng)
 
     def _resolution_vote(self, b, iso, rng):
         div = self._maybe_divide(b, iso, rng, "the resolution", major=b.priority == 1)
@@ -1417,6 +1451,215 @@ class Legislature:
         return pr
 
     # ================================================================================================ persistence
+    # ================================================================================================ the floor (D29)
+    def _fl(self, iso: str | None = None):
+        """(floor, session id, label, role) when the user has a role in the open session, else None."""
+        fl = getattr(self, "_floor", None)
+        s = self.session
+        if fl is None or s is None:
+            return None
+        label = (iso or (s["dates"][0] if s["dates"] else f"{s['year']}-01"))[:7]
+        role = fl.role(s["id"], label)
+        return (fl, s["id"], label, role) if role else None
+
+    def _floor_who(self, fl, role) -> str:
+        return f"{fl.office(role)} ({self._pl(fl.office_holder(self, role))})"
+
+    def _floor_log(self, entry: dict) -> None:
+        if not hasattr(self, "floor_log"):
+            self.floor_log = []
+        self.floor_log.append(entry)
+
+    def _floor_logged(self, **kw) -> bool:
+        return any(all(e.get(k) == v for k, v in kw.items()) for e in getattr(self, "floor_log", []))
+
+    def _floor_open(self, s: dict, y: int, m: int) -> None:
+        """At the opening: the Leader's added sittings, the withdrawals, then the session halt with the order paper (D29 sections 3 and 5)."""
+        fl = getattr(self, "_floor", None)
+        if fl is None:
+            return
+        label = f"{y:04d}-{m:02d}"
+        sid = s["id"]
+        role = fl.role(sid, label)
+        if role is None:
+            return
+        from . import floor as F
+        who = self._floor_who(fl, role)
+        iso0 = s["dates"][0] if s["dates"] else f"{label}-01"
+        n = fl.sittings_add(sid, label)
+        added = 0
+        if n and s["dates"]:
+            last_m = (self.P["session_months"].get(s["kind"]) or [m])[-1] if not s["special"] else m
+            d = dt.date.fromisoformat(s["dates"][-1]) + dt.timedelta(days=1)
+            end = dt.date(y, last_m, _cal.monthrange(y, last_m)[1])
+            while added < n and d <= end:                   # A-PA-2: weekdays after the last planned sitting, in the window
+                if d.weekday() < 5:
+                    s["dates"].append(d.isoformat())
+                    added += 1
+                d += dt.timedelta(days=1)
+            if added:
+                self._ev(iso0, SECTION_POL, f"On the motion of {who}, the House agrees to sit {added} more day{'s' if added > 1 else ''} in the "
+                         f"{s['name']} (to {fmt(s['dates'][-1])}).", "medium", [LINKS["assembly"]])
+        for key in fl.withdrawn(sid, label):
+            b = self.bills.get(key)
+            if b is None or b.status != "open" or not fl.can(b, role, self) or self._pinned(b) or b.canon_session:
+                continue                                    # A-PA-5: canon-timed and pinned bills stay
+            b.status = "withdrawn"
+            b.log(iso0, "withdrawn", f"withdrawn by {who}")
+            self._floor_log({"sid": sid, "bill": key, "stage": STAGE_OF_F.get(b.stage, b.stage), "decision": "withdraw", "iso": iso0})
+            self._ev(iso0, SECTION_LAW, f"The {self._lk(b)} is withdrawn by {who}.", "medium", [b.link])
+        if fl.opening_halt(sid, label):
+            self._floor_halt = {"kind": "session", "iso": iso0, "sid": sid, "label": label,
+                                "reason": f"parliament: the {s['name']} opens with the user as {fl.office(role)} ({fl.office_holder(self, role)}); "
+                                          f"the order paper waits for the user's directions (parliament.sessions.{sid}, then accepted: true)",
+                                "brief": {"session": s["name"], "sid": sid, "role": role, "office_holder": fl.office_holder(self, role),
+                                          "sittings": len(s["dates"]), "first": s["dates"][0] if s["dates"] else None,
+                                          "last": s["dates"][-1] if s["dates"] else None, "added_sittings": added,
+                                          "reserved": dict(s["reserved"]), "no_confidence_sitting": s["nc_sitting"] + 1 if s["nc_sitting"] >= 0 else None,
+                                          "order_paper": F.order_paper(self, sid)}}
+
+    def _floor_stop(self, i: int, iso: str) -> bool:
+        if self._floor_halt:
+            return True
+        f = self._fl(iso)
+        if f is None:
+            return False
+        fl, sid, label, role = f
+        if fl.sitting_halt(sid, label, i + 1):
+            from . import floor as F
+            self._floor_halt = {"kind": "sitting", "iso": iso, "sid": sid, "label": label, "sitting": i + 1,
+                                "reason": f"parliament: sitting {i + 1} of the {self.session['name']} ({fmt(iso)}) waits for the user's directions "
+                                          f"(parliament.sessions.{sid}.sittings.{i + 1})",
+                                "brief": {"session": self.session["name"], "sid": sid, "sitting": i + 1, "iso": iso,
+                                          "reserved": self.session["reserved"].get(str(i), "government business"),
+                                          "order_paper": F.order_paper(self, sid)}}
+            return True
+        return False
+
+    def _floor_held(self, b, iso: str) -> bool:
+        return bool(self._floor_halt) or self._floor_deferred(b, iso)
+
+    def _floor_rank(self, b, i: int, iso: str) -> int:
+        f = self._fl(iso)
+        if f is None:
+            return 0
+        fl, sid, label, role = f
+        order = [k for k in fl.order(sid, label, sitting=i + 1) if k in self.bills and fl.can(self.bills[k], role, self)]
+        return order.index(b.key) if b.key in order else len(order)
+
+    def _floor_deferred(self, b, iso: str) -> bool:
+        f = self._fl(iso)
+        if f is None:
+            return False
+        fl, sid, label, role = f
+        if self._pinned(b) or b.canon_session:
+            return False                                    # A-PA-5
+        if b.key in fl.deferred(sid, label) and fl.can(b, role, self):
+            return True
+        return self._floor_logged(sid=sid, bill=b.key, decision="defer")
+
+    def _floor_mark(self, b, i: int, iso: str) -> bool:
+        """A marked stage: halt before its division until the steering file holds the decision; then proceed, concede (and proceed),
+        withdraw or defer. True when the stage is not to be completed now."""
+        if self._floor_halt:
+            return True
+        f = self._fl(iso)
+        if f is None:
+            return False
+        fl, sid, label, role = f
+        from . import floor as F
+        stage = F.STAGE_OF.get(b.stage)
+        if stage is None:
+            return False
+        marked, dec = fl.mark(sid, label, b.key, stage)
+        if not marked:
+            return False
+        if dec is None:
+            if fl.autonomous:
+                return False
+            self._floor_halt = {"kind": "mark", "iso": iso, "sid": sid, "label": label, "bill": b.key, "stage": stage,
+                                "reason": f"parliament: the {b.title} reaches its marked stage ({stage}) on {fmt(iso)}; the House waits for the "
+                                          f"user's decision (parliament.sessions.{sid}.decisions['{b.key}:{stage}']: proceed, concede, withdraw or defer)",
+                                "brief": F.mark_brief(self, b)}
+            return True
+        done = [e for e in getattr(self, "floor_log", []) if e.get("sid") == sid and e.get("bill") == b.key and e.get("stage") == stage]
+        if done:                                             # already taken (the stage is re-entered): act on what was logged
+            return done[-1]["decision"] in ("withdraw", "defer")
+        who = self._floor_who(fl, role)
+        allowed = fl.can(b, role, self) and not self._pinned(b) and not (b.canon_session and dec in ("withdraw", "defer"))
+        if dec != "proceed" and not allowed:
+            self._draw(iso, f"{fl.office(role)} cannot {dec} the {b.title} (not theirs to direct, or fixed by canon); it proceeds", 1.0, False,
+                       "D29 P2-U3, A-PA-5")
+            dec = "proceed"
+        self._floor_log({"sid": sid, "bill": b.key, "stage": stage, "decision": dec, "iso": iso})
+        if dec == "withdraw":
+            b.status = "withdrawn"
+            b.log(iso, "withdrawn", f"withdrawn at the {stage} stage by {who}")
+            self._ev(iso, SECTION_LAW, f"{self._cap(who)} withdraws the {self._lk(b)} before the {stage} stage.", "high", [b.link])
+            return True
+        if dec == "defer":
+            b.log(iso, "deferred", f"set aside for the rest of the session by {who}")
+            self._ev(iso, SECTION_LAW, f"The {self._lk(b)} is set aside for the rest of the {self.session['name']} on the decision of {who}.",
+                     "medium", [b.link])
+            return True
+        if dec == "concede":                                 # A-PA-3
+            c0 = b.controversy
+            b.controversy = max(0.0, b.controversy - fl.concede_controversy)
+            b.dilution = min(0.3, b.dilution + fl.concede_dilution)
+            b.log(iso, "concession", f"opposition amendments accepted by {who} (controversy {c0:.2f} -> {b.controversy:.2f})")
+            self._ev(iso, SECTION_LAW, f"{self._cap(who)} accepts opposition amendments to the {self._lk(b)} before the {stage} stage, "
+                     f"to win support.", "medium", [b.link])
+        return False
+
+    def _floor_sc(self, b, sc: bool, iso: str) -> bool:
+        f = self._fl(iso)
+        if f is None:
+            return sc
+        fl, sid, label, role = f
+        forced = fl.select_committee(sid, label, b.key)
+        if forced is None or not fl.can(b, role, self) or self._pinned(b) or forced == sc:
+            return sc
+        self._draw(iso, f"Select committee on the {b.title}: {self._floor_who(fl, role)} decides", 1.0, bool(forced),
+                   "D29 floor directive; the drawn referral was " + ("yes" if sc else "no"))
+        return bool(forced)
+
+    def _floor_speaker(self) -> dict:
+        f = self._fl()
+        return f[0].speaker(f[1], f[2]) if f else {}
+
+    def _floor_admit(self, p: float) -> float:
+        a = self._floor_speaker().get("adjournment_admit")
+        return float(a) if a is not None else p
+
+    def _floor_casting(self, div: dict) -> None:
+        """A-PA-4: the user's Speaker may give a tie to the motion (a departure from Denison's rule, recorded)."""
+        if div.get("casting_vote") and not div["carried"] and self._floor_speaker().get("casting") == "for":
+            div["carried"], div["casting_for"] = True, True
+
+    def _floor_guillotines(self, i: int, iso: str, rng) -> None:
+        """The Leader's allocation-of-time motions (once a session per bill); the division is taken and may be lost."""
+        f = self._fl(iso)
+        if f is None:
+            return
+        fl, sid, label, role = f
+        for key in fl.guillotine(sid, label):
+            b = self.bills.get(key)
+            if (b is None or b.status != "open" or b.guillotined or b.kind == "resolution" or not fl.can(b, role, self)
+                    or b.stage not in ("introduced", "reported", "considered", "third") or self._floor_logged(sid=sid, bill=key, decision="guillotine")):
+                continue
+            who = self._floor_who(fl, role)
+            motion = B.Bill(key="alloc", title="allocation of time motion", kind="government", tags=b.tags, shift=b.shift, controversy=b.controversy)
+            div = V.division(self.house, motion, self.sq, self.P, rng, "allocation of time motion", major=True)
+            self._floor_casting(div)
+            self._count_div(div)
+            self._floor_log({"sid": sid, "bill": key, "decision": "guillotine", "iso": iso, "carried": bool(div["carried"])})
+            if div["carried"]:
+                b.guillotined = True
+                b.hours_left = min(b.hours_left, 1.0)
+            self._ev(iso, SECTION_LAW, f"{self._cap(who)} moves an allocation-of-time motion (the guillotine) on the {self._lk(b)}: "
+                     f"{V.describe(div, self.house)}." + (" Its remaining stages must finish within the session." if div["carried"] else ""),
+                     "medium", [b.link])
+
     def to_dict(self) -> dict:
         d = {k: v for k, v in self.__dict__.items() if not k.startswith("_") and k not in ("P", "house", "bills")}
         d["house"] = self.house.to_dict()

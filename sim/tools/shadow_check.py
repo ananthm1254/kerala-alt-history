@@ -1,7 +1,7 @@
 """Run the World from the approved 1958 World (or another saved World) over a span, with engines removed or levers set,
 for shadow and live checks (D22 section 19, D23 section 4, D24 section 7).
 
-    python tools/shadow_check.py 1959-01 1960-12 TAG [--drop prod,finance] [--from RUN] [--set lever=value@YYYY-MM ...]
+    python tools/shadow_check.py 1959-01 1960-12 TAG [--drop prod,finance] [--from RUN] [--set lever=value@YYYY-MM ...] [--parliament FILE]
 
 Writes runs/scratch/world-<span>-<TAG> (ignored by git: non-canon checks). Compare two with `python -m kerala_sim.world diff A B --tol 0`.
 `worldtrade` is dropped by default when its tables are absent (cloud checkout).
@@ -33,6 +33,7 @@ def main(argv=None):
     ap.add_argument("--set", action="append", default=[], help="lever=value@YYYY-MM (dated param change)")
     ap.add_argument("--autonomous", action="store_true",
                     help="non-canon: no halt for decisions canon has not made (a due general election is skipped); for checks past 1960")
+    ap.add_argument("--parliament", default=None, help="a YAML file holding a steering `parliament` block (D29)")
     a = ap.parse_args(argv)
     drop = {k.strip() for k in a.drop.split(",") if k.strip()}
     if not (paths.SIM / "data" / "world" / "trade_year.csv").is_file():
@@ -51,6 +52,17 @@ def main(argv=None):
             dirs.append({"id": f"shadow_check_{i}", "set_param": k, "value": float(v), "from": at})
         st = dict(getattr(world, "steer", None) or {})
         st["directives"] = list(st.get("directives") or []) + dirs
+        world.steer = st
+    if a.parliament:
+        import yaml
+        from kerala_sim.legislature.floor import validate as fv
+        blk = yaml.safe_load(Path(a.parliament).read_text(encoding="utf-8"))
+        blk = blk.get("parliament", blk)
+        errs = fv(blk)
+        if errs:
+            raise SystemExit("; ".join(errs))
+        st = dict(getattr(world, "steer", None) or {})
+        st["parliament"] = blk
         world.steer = st
     if a.autonomous:
         st = dict(getattr(world, "steer", None) or {})

@@ -24,7 +24,7 @@ class LegislatureMonthly(BaseEngine):
     cadence = frozenset({"M"})
     calendar_keys = ("legislature", "legislation")
     reads = ("politics.approval", "politics.unrest", "econ.budget", "government.budget")
-    writes = ("legislature.stats", "legislature.constitution")
+    writes = ("legislature.stats", "legislature.constitution", "legislature.order_paper")
     handles = ("bill_introduced",)          # T-0069b (G01): the government's bills enter the Legislature's agenda
 
     def __init__(self) -> None:
@@ -355,7 +355,9 @@ class LegislatureMonthly(BaseEngine):
                 self.leg.fiscal[str(y)]["heads"] = sh
 
         steer_draws = self._pinned_pre(world, tick)
+        self.leg._floor = self._floor(world, tick)
         r = self.leg.step((y, m), rng, [])
+        floor_props = self._floor_post(world, tick)
         pinned_events, pinned_draws, pinned_ind = self._pinned_post(world, tick)
         steer_draws += pinned_draws
         r["events"] = house_events + r["events"] + pinned_events
@@ -402,9 +404,51 @@ class LegislatureMonthly(BaseEngine):
             bus=self._catalogue_acts(world, tick) + self._pinned_acts(world, tick),
             draws=steer_draws,
             events=r["events"],
-            proposals=[{"engine": "legislature", **p} for p in r["proposals"]],
+            proposals=[{"engine": "legislature", **p} for p in r["proposals"]] + floor_props,
             indicators=r["indicators"],
         )
+
+    # ------------------------------------------------------------------ D29: the user in the House
+    @staticmethod
+    def _autonomous(world) -> bool:
+        steer = getattr(world, "steer", None)
+        if steer is not None:
+            return bool((steer.get("autonomy") or {}).get("autonomous", False))
+        from .politics import _load_adapters
+        return bool(_load_adapters().get("politics", {}).get("autonomous", False))
+
+    def _floor(self, world, tick: Tick):
+        """The Floor for this month from the steering file's `parliament` block (None without one: the House runs as before)."""
+        blk = (getattr(world, "steer", None) or {}).get("parliament")
+        if not blk:
+            return None
+        from ...legislature.floor import Floor
+        tree = getattr(world.by_key.get("params"), "tree", None)
+        def lever(path, d):
+            return float(tree.value(path, tick.label)) if tree is not None and tree.has(path) else d
+        return Floor(blk, autonomous=self._autonomous(world),
+                     concede=(lever("parliament.concede_controversy", 0.15), lever("parliament.concede_dilution", 0.10)))
+
+    def _floor_post(self, world, tick: Tick) -> list:
+        """The floor's halt becomes the World's (A-PA-1), with a `parliament_halt` proposal carrying the brief; the order paper is published
+        while the user has a role in the open session."""
+        fl = self.leg._floor
+        if fl is None:
+            return []
+        from ...legislature.floor import order_paper
+        s = self.leg.session
+        if s is not None and fl.role(s["id"], tick.label):
+            world.put("legislature.order_paper", {"sid": s["id"], "session": s["name"], "label": tick.label,
+                                                  "bills": order_paper(self.leg, s["id"])}, self.key)
+        h = self.leg._floor_halt
+        if not h:
+            return []
+        if not getattr(world, "halt", None):
+            world.halt = {"label": tick.label, "engine": self.key, "reason": h["reason"]}
+        pid = f"parliament-{h['sid']}-{h['kind']}" + (f"-{h['bill']}-{h['stage']}" if h["kind"] == "mark" else "") + \
+              (f"-{h['sitting']}" if h["kind"] == "sitting" else "")
+        return [{"engine": self.key, "kind": "parliament_halt", "label": tick.label, "id": pid, "halt": h["kind"], "iso": h["iso"],
+                 "sid": h["sid"], "p": 1.0, "text": h["reason"], "brief": h["brief"]}]
 
     def apply_decision(self, world, decision: dict) -> None:
         """An approved decision (T-0042, `approve`): decision = {"shock": the proposal's shock with approved True and

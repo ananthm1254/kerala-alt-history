@@ -175,6 +175,7 @@ fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, d
   politics.covert_labour: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "T-0079 J2: density and militancy multipliers from covert funding (absent before 1952)"}
   politics.proposals_seen: {kind: blob, dims: [], unit: mixed, owner: politics, lag: 0, canon_anchor: false, description: "count of political proposals reviewed"}
   legislature.stats: {kind: blob, dims: [], unit: mixed, owner: legislature, lag: 0, canon_anchor: false, description: "legislative votes and session statistics"}
+  legislature.order_paper: {kind: blob, dims: [], unit: mixed, owner: legislature, lag: 0, canon_anchor: false, description: "D29: the order paper of the open session when the user has a role in the House"}
   legislature.constitution: {kind: blob, dims: [], unit: mixed, owner: legislature, lag: 0, canon_anchor: false, description: "constitutional status and amendments in force"}
   demography.N: {kind: array, dims: [t, u, a, s, c], unit: persons, owner: demography, lag: 1, canon_anchor: true, description: "population by taluk slot, settlement class, single age, sex and community (shadow)"}
   demography.edu: {kind: array, dims: [t, g, s, c, e], unit: share, owner: demography, lag: 1, canon_anchor: false, description: "education shares by taluk, age group, sex, community and grade"}
