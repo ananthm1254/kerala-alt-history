@@ -1,6 +1,6 @@
-# D26. Land and tenure engine (D25 packet K1) (proposed, 2026-11-18)
+# D26. Land and tenure engine (D25 packet K1) (approved 2026-11-18)
 
-*Status: **proposed**, for the user's review. The first packet of D25 (approved 2026-11-18: K1 first, built the D23/D24 way, with the
+*Status: **approved 2026-11-18** (user: "Approve as recommended": L-U1 to L-U10; `state/decisions.md`). The first packet of D25 (approved 2026-11-18: K1 first, built the D23/D24 way, with the
 interaction-matrix refresh). Nothing here is built. Real-world facts tagged [W] are from the Gemini intakes and are checked at build;
 [VERIFY] marks facts I am not sure of and will look up before they are used.*
 
