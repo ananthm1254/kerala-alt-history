@@ -14,6 +14,8 @@ Base (A-EC21):        real Kerala 1960-61 (NSDP at current prices, Census 1961 w
 """
 from __future__ import annotations
 
+import functools
+
 from dataclasses import dataclass
 
 import numpy as np
@@ -155,7 +157,7 @@ def calibrate(year: int, D: int, par: dict) -> tuple[Calib, Core]:
     Yn = va.sum()
     G = base.govt_share * dm["govt_consumption_of_revenue_spending"] * Yn
     I = base.invest_share * Yn
-    return _finish(year, D, par, va, L, base, G, I, parts["construction"], lambda y: drivers(y, par, ypl))
+    return _finish(year, D, par, va, L, base, G, I, parts["construction"], functools.partial(drivers, params=par, years_per_lit=ypl))   # picklable (resume)
 
 
 def calibrate_benchmark(D: int, par: dict, bm=None, over: dict | None = None) -> tuple[Calib, Core]:
@@ -170,7 +172,7 @@ def calibrate_benchmark(D: int, par: dict, bm=None, over: dict | None = None) ->
     m = bm.state.meta
     constr = float(va[IX["construction_utilities"]])
     cal, core = _finish(1948, D, par, va, L, base, m["Gc"], m["I"], constr,
-                        lambda y: drivers(y, par, ypl, over))
+                        functools.partial(drivers, params=par, years_per_lit=ypl, over=over))      # picklable (resume)
     cal.mode = "sovereign"
     return cal, core
 

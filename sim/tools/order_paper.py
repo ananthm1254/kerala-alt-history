@@ -2,7 +2,7 @@
 
     python tools/order_paper.py RUN            # RUN: a run folder or id under runs/ (or runs/scratch/)
 
-Answer it in the steering file's `parliament.sessions.<sid>` block (D29 section 4), archive the halted run, and run again on the same seed.
+Answer it in the steering file's `parliament.sessions.<sid>` block (D29 section 4), then `python -m kerala_sim.world resume YYYY` (A-RS-1).
 """
 from __future__ import annotations
 

@@ -171,24 +171,7 @@ class Model:
         _base_pw = dict(cal.base.pw)
         _flat_defl = float(cal.base.deflator_india)        # WDI's 1960 level, held for every year before 1960
 
-        def drv_fn(y, _m=m, _base=base_fn):
-            over = dict(_m.ov)
-            if "pop_path" in _m.static_over:
-                p0, g_ = _m.static_over["pop_path"]
-                over["pop"] = p0 * (1 + g_) ** (y - 1948)
-            ypl = _m.par["tfp"]["years_per_lit"]
-            ext = getattr(_m, "ext_labour", {}).get(y)       # T-0051 item 7: pop and wpr from demography, from 1952
-            if ext:
-                over["pop"], over["wpr"] = ext["pop"], ext["wpr"]
-            d = drivers(y, _m.par, ypl, over)
-            if _m.mode == "sovereign" and _m.pp.get("sovereign", {}).get("real_world_prices_from") is not None:
-                world_link.apply(d, _base_pw, y, int(_m.pp["sovereign"]["real_world_prices_from"]))
-            ip = _m.pp.get("sovereign", {}).get("india_prices") or {}          # A-EC-P1 (T-0116): India's prices move from 1957
-            if _m.mode == "sovereign" and y >= int(ip.get("from", 9999)):
-                from .drivers import india_deflator_chained
-                d.deflator_india = india_deflator_chained(y, _flat_defl, ip)
-            return d
-        cal.drv_fn = drv_fn
+        cal.drv_fn = _SovereignDrivers(m, base_fn, _base_pw, _flat_defl)   # a class, not a closure, so a World pickles (resume)
         m.pop0 = core.macro["pop"]
         m.base_Y = float(core.macro["Yn"][0])
         m._init_base(va)
@@ -537,3 +520,30 @@ def annual(states: dict) -> pd.DataFrame:
             "wage_mean": float(((s["wage"][:, 0] * s["employment"][:, 0]).sum(1) / s["employment"][:, 0].sum(1)).mean()),
         })
     return base.merge(pd.DataFrame(rows), on="year")
+
+
+class _SovereignDrivers:
+    """year -> Drivers for a Model: the calibration's drivers with the model's overrides (population and work rate from demography, world and
+    India prices). Was a closure in Model.new; a class so the World can be pickled for pause and resume (runner.resume_steer)."""
+
+    def __init__(self, m, base_fn, base_pw, flat_defl):
+        self._m, self._base, self._base_pw, self._flat_defl = m, base_fn, base_pw, flat_defl
+
+    def __call__(self, y):
+        _m = self._m
+        over = dict(_m.ov)
+        if "pop_path" in _m.static_over:
+            p0, g_ = _m.static_over["pop_path"]
+            over["pop"] = p0 * (1 + g_) ** (y - 1948)
+        ypl = _m.par["tfp"]["years_per_lit"]
+        ext = getattr(_m, "ext_labour", {}).get(y)       # T-0051 item 7: pop and wpr from demography, from 1952
+        if ext:
+            over["pop"], over["wpr"] = ext["pop"], ext["wpr"]
+        d = drivers(y, _m.par, ypl, over)
+        if _m.mode == "sovereign" and _m.pp.get("sovereign", {}).get("real_world_prices_from") is not None:
+            world_link.apply(d, self._base_pw, y, int(_m.pp["sovereign"]["real_world_prices_from"]))
+        ip = _m.pp.get("sovereign", {}).get("india_prices") or {}          # A-EC-P1 (T-0116): India's prices move from 1957
+        if _m.mode == "sovereign" and y >= int(ip.get("from", 9999)):
+            from .drivers import india_deflator_chained
+            d.deflator_india = india_deflator_chained(y, self._flat_defl, ip)
+        return d

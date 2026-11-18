@@ -28,5 +28,12 @@ settings in `world_adapters.yaml` and elsewhere. Design: `sim/design/D6-steering
   (`sim/tests/test_world_steer.py`) checks that `run 1951` and `approve 1951` reproduce the approved 1951 runs.
 
 ## Commands
-`python -m kerala_sim.world kickoff|propose|run|approve|rollback …` (see D6 §2). A new year starts with a new file;
+`python -m kerala_sim.world kickoff|propose|run|resume|approve|rollback …` (see D6 §2).
+
+**Resume after a halt (A-RS-1).** A steering run pickles its whole World before each month (`runs/<run>/pause.pkl`, ~40 MB, not committed,
+deleted when the run ends without a halt). Answer the halt in this file (an election's `accepted`, a parliament block's `accepted`,
+`decisions` or `sittings`, a later `stop_at`, a build) and run `python -m kerala_sim.world resume YYYY`: the halted run is archived as
+`_archive_world-YYYY-steer-sN-rK` and the World steps the halted month again under the edited file, then on to the end. The result equals a
+full rerun on the same seed (tests/test_resume.py). Resume refuses when the code or parameters changed since the halt or a kickoff key
+(`start_from`, `seeds`, `reseed`, `clear_halt`, `redraw_menus`, `engine_state`) changed; then run the year again. A new year starts with a new file;
 approved years are not edited (their settings are canon once approved).

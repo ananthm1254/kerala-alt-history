@@ -38,8 +38,9 @@ The events name the office-holder ("on the motion of the Leader of the House, Pa
 canon's person does it. When a session has no role, the House runs exactly as before.
 
 ## 3. Halts (D27 Q-U4)
-Halts happen inside a month. They work like the election halt (A-PO-E4): the halted run is archived, and the same seed is run again with the decision
-in the steering file. Every draw before the halt point is the same, so the rerun reaches the same point and then follows the decision.
+Halts happen inside a month. They work like the election halt (A-PO-E4): the halted run is archived and the year carries on with the decision
+in the steering file. `world resume YYYY` (A-RS-1) restores the World pickled before the halted month and steps it again, which equals a rerun
+on the same seed: every draw before the halt point is the same, so the run reaches the same point and then follows the decision.
 
 1. **Session halt (default).** The run halts at the opening of a session in which the user has a role, unless that session's block is
    `accepted`. The House sits no further that month. The halt's proposal carries the **order paper**: each bill before the House with its stage, sponsor,

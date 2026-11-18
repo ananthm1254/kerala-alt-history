@@ -44,6 +44,7 @@ it, and update this file and its constituent skills when you do. Earlier eras us
 | Generated proposal section | `-m kerala_sim.world propose YYYY [--write]` |
 | The steering run | `-m kerala_sim.world run YYYY` → `runs/world-YYYY-01_YYYY-12-steer-sYYYY` |
 | Checks / diff / rollback | `-m kerala_sim.world check RUN`; `diff A B`; `rollback YYYY-MM --run RUN --with ID` |
+| Resume a halted run | `-m kerala_sim.world resume YYYY [--run RUN]` after answering the halt in the steering file (A-RS-1) |
 | By-elections | Held inside the World from 1956 (actors engine, A-NE-B1); before that `periods/byelections_YYYY.py` (one row per death the run drew) |
 | Month digests | `python ../tools/month_digest.py RUN` → `collab/scratch/YYYY-months/` |
 | Annual table | `python ../tools/year_annual.py YYYY` |
@@ -137,8 +138,8 @@ The user takes part in these three as a member of the body, inline, in a session
    outlay, shares, projects with start dates; election: events, alliances, candidates, each as a steering shock) and a summary
    for `state/decisions.md`. It edits nothing else.
 4. Back in the main session: check the file, put it into the steer (`budget`, `plan` or `shocks` entries), record the
-   decisions, archive the halted run as `_archive_world-YYYY-steer-sYYYY-rN` and run `world run YYYY` again (same seed), as for an
-   accepted election (A-PO-E4). Check the rerun's budget, plan or campaign matches the decisions, then go on to the next stop.
+   decisions, and run `world resume YYYY`: it archives the halted run as `_archive_world-YYYY-steer-sYYYY-rN` and carries the
+   World on from the halted month (A-RS-1), the same result as `world run YYYY` again on the same seed (A-PO-E4) at the cost of the months from the halt. Check the rerun's budget, plan or campaign matches the decisions, then go on to the next stop.
 5. The election itself, when polling comes: counting by rounds (division by division, leads and results through the day), then
    the usual acceptance stop.
 
@@ -169,7 +170,9 @@ Until then, the budget and plan are shaped only in the year proposal, and the el
 ## Mechanics that cost time to rediscover (1956 cycle)
 - **Getting past an accepted mid-year stop.** A non-autonomous steering run halts at the election (and at splits and other
   major draws). After the user accepts the result, add `accepted: "<run> rN: <result>"` to the steer's `elections."YYYY"`
-  entry (A-PO-E4), archive the halted run as `_archive_world-YYYY-steer-sYYYY-rN` and run `world run YYYY` again: the same
+  entry (A-PO-E4) and run `world resume YYYY` (A-RS-1: archives the halted run as `_archive_world-YYYY-steer-sYYYY-rN` and steps on
+  from the halted month; every halt works this way: elections, `stop_at`, act builds, parliament sessions, sittings and marks). If resume
+  refuses (the code or parameters changed since the halt, or a kickoff key changed), archive the run and `world run YYYY` again: the same
   seed reproduces the election and the run goes on to the next stop. Check the rerun's election table matches the accepted one.
 - **Other major draws don't halt.** Read `proposals.json` at every stop, not only the halt line (a covert-funding exposure
   in September 1956 passed without a halt).

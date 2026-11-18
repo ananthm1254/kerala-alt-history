@@ -1454,7 +1454,8 @@ the steering file's `parliament` block each month; levers `policy/params/parliam
 
 | Id | Assumption | Grade | Where |
 |---|---|---|---|
-| A-PA-1 | A halt inside a month is resolved by rerunning on the same seed: the draws before the halt point are the same, so the decision acts where it was taken (the A-PO-E4 method); a directive overrides an outcome after its draw | B (method) | engine._floor_* |
+| A-PA-1 | A halt inside a month is resolved by stepping the halted month again under the edited file, from the World before it (A-RS-1; equal to a rerun on the same seed, the A-PO-E4 method): the draws before the halt point are the same, so the decision acts where it was taken; a directive overrides an outcome after its draw | B (method) | engine._floor_* |
+| A-RS-1 | **Pause and resume** (2026-11-18): a steering run pickles the whole World before each month (`runs/<run>/pause.pkl`; `World.save` keeps only what each engine saves, so a World loaded from a mid-year snapshot drifts: 1959-02 poverty 49.93% against 49.66%); `world resume YYYY` restores the pause of the halted month, applies the edited steering file, and runs on. Refused when the code or parameters changed (a fingerprint of kerala_sim, params, policy) or a kickoff key changed. Three closures became classes so the World pickles (econ `_SovereignDrivers`, production `functools.partial`, actors `_RoleReader`) | B (method) | world/runner.py |
 | A-PA-2 | Added sittings take the weekdays after the last planned sitting, in the window's last month only | C | engine._floor_open |
 | A-PA-3 | A concession lowers a bill's controversy by 0.15 and adds 0.10 dilution (cap 0.3); act effects are unchanged until an engine reads dilution | C (judgement; levers) | engine._floor_mark |
 | A-PA-4 | The Speaker's casting vote follows Denison's rule (against) unless the user casts it for the motion; the departure is recorded in the division | B | engine._floor_casting |

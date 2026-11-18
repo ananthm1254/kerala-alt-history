@@ -286,6 +286,17 @@ def cmd_rollback(args):
     print(f"Rollback completed: {out_dir}")
 
 
+def cmd_resume(args):
+    from .runner import resume_steer
+    steer = steer_mod.load(int(args.year))
+    world, out_dir, src = resume_steer(steer, run_dir=(paths.RUNS / args.run) if args.run else None,
+                                       snapshots=not args.no_snapshots, log=not args.no_log)
+    print(f"Resumed from the halt (halted run archived as {src.name})")
+    if world.halt:
+        print(f"HALT at {world.halt['label']} ({world.halt['engine']}): {world.halt['reason']}")
+    print(f"Run completed: {out_dir}")
+
+
 def cmd_catalogue(args):
     from .catalogue import Catalogue
     cat = Catalogue.load()
@@ -371,6 +382,12 @@ def main(argv=None):
     p_roll.add_argument("--no-snapshots", action="store_true", help="Rollback run: no monthly snapshots")
     p_roll.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
 
+    p_res = sub.add_parser("resume", help="Carry on a halted steering run from its halt with the edited steering file (A-RS-1)")
+    p_res.add_argument("year", type=str, help="The steering year (steer/YYYY.yaml)")
+    p_res.add_argument("--run", type=str, default=None, help="The halted run id (default: the year's steering run)")
+    p_res.add_argument("--no-snapshots", action="store_true", help="No monthly snapshots")
+    p_res.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
+
     # kickoff
     p_kick = sub.add_parser("kickoff", help="Ensemble of the year from its steering file (N seeds in parallel)")
     p_kick.add_argument("year", type=int, help="Year (steer/<year>.yaml)")
@@ -425,6 +442,8 @@ def main(argv=None):
         cmd_propose(args)
     elif args.subcommand == "rollback":
         cmd_rollback(args)
+    elif args.subcommand == "resume":
+        cmd_resume(args)
     elif args.subcommand == "ref":
         cmd_ref(args)
 

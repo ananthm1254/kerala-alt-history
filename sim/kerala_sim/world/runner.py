@@ -428,14 +428,18 @@ def run(
     canon_source=None,
     calendar_fn: Callable[[int, int], list] | None = None,
     snapshot_dir: Path | None = None,
+    pause_file: Path | None = None,
 ) -> World:
     """For each label in contract.labels(start, end): step_month(world, Tick(y, m), canon_source,
     dues=calendar_fn(y, m) if calendar_fn else None). Return world. (calendar_fn lets tests avoid the real calendar.)
-    With snapshot_dir, each month is snapshotted after its step to snapshot_dir/<label> (see snapshot)."""
+    With snapshot_dir, each month is snapshotted after its step to snapshot_dir/<label> (see snapshot). With pause_file, the whole World is
+    pickled there before each month (write_pause), so a halt can be resumed (resume_steer)."""
     for lbl in labels(start, end):
         y, m = parse_label(lbl)
         tick = Tick(y, m)
         dues = calendar_fn(y, m) if calendar_fn is not None else None
+        if pause_file is not None:
+            write_pause(world, pause_file, lbl)          # the World before this month: a halt in it resumes from here
         step_month(world, tick, canon_source=canon_source, dues=dues)
         if snapshot_dir is not None:
             snapshot(world, Path(snapshot_dir) / lbl)
@@ -570,11 +574,123 @@ def run_steer(steer: dict, start: str | None = None, end: str | None = None, sna
         raise FileExistsError(f"run {run_id} exists; steering runs are never overwritten")
     w.run_id = "world-run"                    # write_run stamps the real run id on events made during the run
     snap_root = paths.RUNS / run_id / "snapshots" if snapshots else None
-    run(w, start, end, canon_source=CanonSource(), snapshot_dir=snap_root)
+    pause = paths.RUNS / run_id / PAUSE
+    run(w, start, end, canon_source=CanonSource(), snapshot_dir=snap_root, pause_file=pause)
     out = write_run(w, period=period, tag="steer", log=log,
                     summary=f"{steer['year']} steering run, {start} to {end} (steer/{steer['year']}.yaml, "
                             f"start_from {steer.get('start_from')})")
+    _end_pause(w, out)
     return w, out
+
+
+# ---------------------------------------------------------------------------------------------- pause and resume (A-RS-1)
+PAUSE = "pause.pkl"
+KICKOFF_KEYS = ("start_from", "seeds", "reseed", "clear_halt", "redraw_menus", "engine_state")
+_FINGERPRINT_DIRS = (("kerala_sim", "*.py"), ("params", "*.yaml"), ("params", "*.csv"), ("policy", "*.yaml"))
+
+
+def code_fingerprint() -> str:
+    """A hash of the code and parameter files a run reads (kerala_sim/**.py, params/**, policy/**): a pause is resumed only under the same."""
+    import hashlib
+    h = hashlib.sha256()
+    for d, pat in _FINGERPRINT_DIRS:
+        for f in sorted((paths.SIM / d).rglob(pat)):
+            if "__pycache__" in f.parts:
+                continue
+            h.update(str(f.relative_to(paths.SIM)).encode())
+            h.update(f.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def write_pause(world: World, path: Path, label: str) -> None:
+    """Pickle the whole World (every engine's attributes, the streams, the history and the steering object) before month `label`: unlike
+    World.save, which keeps what each engine chooses to save, the pickle restores the World exactly, so a resumed month equals a rerun's."""
+    import pickle
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fp = getattr(world, "_fingerprint", None) or code_fingerprint()
+    world._fingerprint = fp
+    tmp = path.with_suffix(".tmp")
+    with open(tmp, "wb") as f:
+        pickle.dump({"label": label, "fingerprint": fp, "world": world}, f, protocol=5)
+    tmp.replace(path)
+
+
+def _end_pause(world: World, folder: Path) -> None:
+    """A run that did not halt needs no pause; a halted run keeps it (runs/*/pause.pkl is not committed)."""
+    p = Path(folder) / PAUSE
+    if not world.halt and p.is_file():
+        p.unlink()
+
+
+def archive_folder(run_dir: Path) -> Path:
+    """Move a run to runs/_archive_world-YYYY-steer-sN-rK (the next free K, the year-cycle convention) and return the new path."""
+    import re
+    run_dir = Path(run_dir)
+    m = re.match(r"world-(\d{4})-\d{2}_\d{4}-\d{2}-steer-s(\d+)$", run_dir.name)
+    stem = f"_archive_world-{m.group(1)}-steer-s{m.group(2)}" if m else f"_archive_{run_dir.name}"
+    k = 1
+    while (run_dir.parent / f"{stem}-r{k}").exists():
+        k += 1
+    dest = run_dir.parent / f"{stem}-r{k}"
+    shutil.move(str(run_dir), str(dest))
+    return dest
+
+
+def resume_steer(steer: dict, run_dir: Path | None = None, snapshots: bool = True, log: bool = True) -> tuple[World, Path, Path]:
+    """`resume <year>`: carry a halted steering run on from its halt, instead of running the year again (A-RS-1).
+
+    The run pickled the whole World before each month (pause.pkl); a halt keeps the one before the halted month. Resume archives the halted run
+    (`_archive_world-YYYY-steer-sN-rK`, without its pause), restores that World with its random streams and history, gives it the steering
+    file as edited at the halt (`accepted`, decisions, pins, the parliament block), steps the halted month again and goes on to the run's end,
+    under the original run id. Every draw before the halt point is the same, so the result is the one a full rerun with the edited file gives
+    (tests/test_resume.py), at the cost of the months from the halt only. Resume refuses when the code or parameters changed since the halt
+    (the earlier months would not be what the new code makes) or a kickoff key (start_from, seeds, reseed, clear_halt, redraw_menus,
+    engine_state) changed: run the year again then. Returns (world, run folder, archived halted run)."""
+    import copy
+    import pickle
+    import re
+    steer = S.validate(copy.deepcopy(steer))
+    run_dir = Path(run_dir) if run_dir is not None else paths.RUNS / S.run_id_for(steer)
+    pause = run_dir / PAUSE
+    if not pause.is_file():
+        raise S.SteerError(f"resume: {run_dir.name} has no pause (it did not halt, or was made before pause and resume): run the year again")
+    with open(pause, "rb") as f:
+        saved = pickle.load(f)
+    if saved["fingerprint"] != code_fingerprint():
+        raise S.SteerError("resume: the code or parameters changed since the halt (kerala_sim, params, policy); the months before it would "
+                           "differ under the new code, so run the year again")
+    w = saved["world"]
+    old = w.steer or {}
+    changed = [k for k in KICKOFF_KEYS if json.dumps(_plain(old.get(k)), sort_keys=True, default=str)
+               != json.dumps(_plain(steer.get(k)), sort_keys=True, default=str)]
+    if changed:
+        raise S.SteerError(f"resume: {', '.join(changed)} changed since the halted run; they act at the start, so run the year again")
+    halt = json.loads((run_dir / "world" / "world.json").read_text(encoding="utf-8")).get("halt") or {}
+    label = saved["label"]
+    m = re.match(r"world-(\d{4}-\d{2})_(\d{4}-\d{2})-", run_dir.name)
+    start = m.group(1) if m else min(w.history or {label: 0})
+    end = m.group(2) if m else S.default_end(steer)
+    src = archive_folder(run_dir)
+    (src / PAUSE).unlink()                               # 38 MB; the archived run keeps its records
+    w.steer = steer
+    S.apply_pins(w, S.pins_of(steer))
+    w.halt = None
+    w.run_id = "world-run"
+    snap_root = None
+    if snapshots:
+        snap_root = run_dir / "snapshots"
+        snap_root.mkdir(parents=True, exist_ok=True)
+        for d in sorted((src / "snapshots").glob("*")) if (src / "snapshots").is_dir() else []:
+            if d.name < label:
+                shutil.copytree(d, snap_root / d.name)
+    run(w, label, end, canon_source=CanonSource(), snapshot_dir=snap_root, pause_file=run_dir / PAUSE)
+    out = write_run(w, period=f"{start}_{end}", tag="steer", log=log,
+                    summary=f"{steer['year']} steering run, {start} to {end}, resumed at {label} from the halted run (archived as {src.name}: "
+                            f"halt by {halt.get('engine')}: {halt.get('reason')})")
+    _end_pause(w, out)
+    (out / "resumed.json").write_text(json.dumps({"from": src.name, "at": label, "halt": halt}, indent=1), encoding="utf-8")
+    return w, out, src
 
 
 def _prev_label(label: str) -> str:

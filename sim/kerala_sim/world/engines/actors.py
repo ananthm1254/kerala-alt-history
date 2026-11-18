@@ -359,16 +359,7 @@ class Actors(BaseEngine):
             return
         reg = world.entities
 
-        def reader(pkey: str):
-            p = self._party_head_holder(world, f"office:party-head-{E.slugify(pkey)}")
-            if p is None or not alive(p, world.tick.label if world.tick else tick.label):
-                return None
-            pid = next((k for k in p.aka if _re.fullmatch(r"P\d+", k)), None)
-            if pid is None:
-                return None
-            return {"name": p.name, "pid": pid, "born": int(str(p.start)[:4]) if p.start else None,
-                    "charisma": None, "role": "named by the registry"}
-        pw.role_reader = reader
+        pw.role_reader = _RoleReader(self, world, tick.label)     # a class, not a closure, so the World pickles (resume)
         ap = c["appoint"]
         for pkey in sorted(pw.leaders):
             off = reg.get(f"office:party-head-{E.slugify(pkey)}")
@@ -858,3 +849,22 @@ class Actors(BaseEngine):
         q = mean([i.state.get("quality") for i in reg.by_kind("institution")], 0.5)
         mod["output_mult"] = 1.0 + clip((q - 0.5) * 0.2, "A-NE7") if on and fb["A-NE7"]["enabled"] else 1.0
         return mod
+
+class _RoleReader:
+    """pw.role_reader (T-0110): the holder of office:party-head-<party> from the registry, as the politics world wants it. Was a closure in
+    Actors._heads; a class so the World can be pickled for pause and resume."""
+
+    def __init__(self, actors, world, label: str):
+        self.actors, self.world, self.label = actors, world, label
+
+    def __call__(self, pkey: str):
+        import re as _re
+        world = self.world
+        p = self.actors._party_head_holder(world, f"office:party-head-{E.slugify(pkey)}")
+        if p is None or not alive(p, world.tick.label if world.tick else self.label):
+            return None
+        pid = next((k for k in p.aka if _re.fullmatch(r"P\d+", k)), None)
+        if pid is None:
+            return None
+        return {"name": p.name, "pid": pid, "born": int(str(p.start)[:4]) if p.start else None,
+                "charisma": None, "role": "named by the registry"}

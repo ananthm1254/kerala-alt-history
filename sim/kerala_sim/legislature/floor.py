@@ -5,8 +5,8 @@ A `Floor` is built each month from the steering file's `parliament` block (world
 select-committee referral, and the Speaker's business (admission, suspension, casting vote, guillotine). Every hook is a no-op without a
 Floor, so a run without the block replays exactly.
 
-A halt the Floor asks for (`leg._floor_halt`) stops the month's remaining sittings; the adapter makes it `world.halt`. The run is archived and
-rerun on the same seed with the decision in the file (A-PA-1): every draw before the halt point is the same, so the decision acts there.
+A halt the Floor asks for (`leg._floor_halt`) stops the month's remaining sittings; the adapter makes it `world.halt`. `world resume YYYY` steps the
+halted month again with the decision in the file (A-PA-1, A-RS-1): every draw before the halt point is the same, so the decision acts there.
 
 Decisions the floor takes at marks are logged in `leg.floor_log` (saved with the Legislature's state, created on first use), so a deferral
 holds for the rest of its session across months.
