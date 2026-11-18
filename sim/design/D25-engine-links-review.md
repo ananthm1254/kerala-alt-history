@@ -1,6 +1,6 @@
-# D25. Engine links review: which engines to link or deepen next (proposed, 2026-11-18)
+# D25. Engine links review: which engines to link or deepen next (approved 2026-11-18)
 
-*Status: **proposed**, for the user's review. Asked by the user: "go through the full engine list and determine if any of those can be
+*Status: **approved 2026-11-18** (user: "Yes take recommended": D25-U1 to U4 as recommended; `state/decisions.md`). Proposed the same day; asked by the user: "go through the full engine list and determine if any of those can be
 interlinked or enhanced like the new production or finance engines". Nothing here is built.*
 
 ## 1. How the review was done
