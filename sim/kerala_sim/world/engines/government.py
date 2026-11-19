@@ -50,7 +50,7 @@ class Government(BaseEngine):
     key = "government"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~econ.year", "~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~money.month", "~agriculture.ration", "~disasters.ledger", "~development.month",
+    reads = ("~econ.year", "~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~abkari.month", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~money.month", "~agriculture.ration", "~disasters.ledger", "~development.month",
              "~capacity_state.index", "~identity.pressure", "~labour.month", "~firms_agent.stock", "~development.power", "~society.literacy", "~development.education")
     writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state", "government.recap", "government.plan")
     posts = ("loan", "repay", "interest:market_loans", "interest:ways_means", "interest:external_debt", "import")                 # L-1: treasury financing (loan, instrument gov_debt_dom)
@@ -792,6 +792,23 @@ class Government(BaseEngine):
                 gain += step_gain
         return gain
 
+    def _abkari_row(self, world, tick, doc) -> None:
+        """C2 (A-AB-10): while abkari.links.revenue is live, the July budget adds to the customs, excise and stamps head the change in the
+        gap between the abkari engine's last-12-months revenue and A-TX3's take, as an add_to_revenue row for next year (rows carry
+        forward with the head's buoyancy, so only the change since the last row is posted)."""
+        from . import abkari
+        am = abkari.read(world, tick.label, "revenue")
+        if not am or am.get("gap_12m_lakh") is None:
+            return
+        applied = float(getattr(self, "abkari_applied", 0.0) or 0.0)
+        delta = float(am["gap_12m_lakh"]) - applied
+        if abs(delta) < 1e-6:
+            return
+        self.tax_rows.append({"id": f"GT-abkari-{tick.year}", "year": tick.year + 1, "kind": "add_to_revenue", "head": "customs, excise and stamps",
+                              "lakh": round(delta, 3), "title": f"Abkari revenue against A-TX3 ({tick.year})", "source": "abkari"})
+        self.abkari_applied = applied + delta
+        doc["abkari"] = {"revenue_12m_lakh": am.get("revenue_12m_lakh"), "atx3_take_lakh": am.get("atx3_take_lakh"), "row_lakh": round(delta, 3)}
+
     def _post_tax_rows(self, world, tick, entry_id, instrument, ramp: float = 1.0) -> None:
         for x in self._tax_effect(world, tick, instrument, ramp):
             self.tax_rows.append({"id": f"GT-{entry_id}-{x['param']}", "year": tick.year + 1, "kind": "add_to_revenue", "head": x["head"],
@@ -1107,6 +1124,7 @@ class Government(BaseEngine):
         if rat:                                                    # A-RT8: the subsidy is spent in the economy (econ's ledger), not only financed
             rows.append({"id": f"GB-{tick.year}-ration", "year": rows[0]["year"] if rows else (tick.year + 1 if tick.month >= 7 else tick.year), "kind": "set_head",
                          "head": RATION_HEAD, "lakh": econ_line, "title": "E2: the ration subsidy", "source": f"budget:{tick.year}"})
+        self._abkari_row(world, tick, doc)                          # C2 (D32): nothing unless abkari.links.revenue is live
         ap_doc = self._annual_plan(world, tick, revenue, doc, rows, res)
         if ap_doc is not None:
             doc["annual_plan"] = ap_doc
@@ -1207,7 +1225,7 @@ class Government(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "government.json").write_text(json.dumps({"in_force": self.in_force, "bills": self.bills, "s0": self.s0,
-                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ext": self.ext, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, "equalisation_account_lakh": self.equalisation_account_lakh, **({"f9_paper": self.f9_paper} if getattr(self, "f9_paper", None) else {}), **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
+                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ext": self.ext, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, "equalisation_account_lakh": self.equalisation_account_lakh, **({"f9_paper": self.f9_paper} if getattr(self, "f9_paper", None) else {}), **({"abkari_applied": self.abkari_applied} if getattr(self, "abkari_applied", None) else {}), **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "government.json"
@@ -1219,6 +1237,7 @@ class Government(BaseEngine):
             self.tax_rows = d.get("tax_rows", [])
             if d.get("f9_paper"):
                 self.f9_paper = d["f9_paper"]
+            self.abkari_applied = float(d.get("abkari_applied", 0.0) or 0.0)
             self.bank_failed_at = d.get("bank_failed_at")
             self.pending_exec, self.financing = d.get("pending_exec", []), d.get("financing", {})
             self.mkt, self.wm = d.get("mkt", {"stock": 0.0, "interest_annual": 0.0}), d.get("wm", {"stock": 0.0})

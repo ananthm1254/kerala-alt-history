@@ -66,6 +66,7 @@
 - {key: education,   module: kerala_sim.world.engines.education,   class: Education,        enabled: true, phase: social}   # D24 E0: attainment stock on the demography grid and the institution register; shadow from 1959-01
 - {key: research,    module: kerala_sim.world.engines.research,    class: Research,         enabled: true, phase: social}   # D24 E5 (T-0143 P8): research spending, workers, knowledge stocks, productivity term; shadow from 1959-01
 - {key: land,        module: kerala_sim.world.engines.land,        class: Land,             enabled: true, phase: social}   # K1 (D26): land and tenure on the household grid; shadow from 1959-01, read behind params/land.yaml links
+- {key: abkari,      module: kerala_sim.world.engines.abkari,      class: Abkari,           enabled: true, phase: social}   # C2 (D32): toddy, arrack, foreign liquor and tobacco; shadow from 1959-01, read behind params/abkari.yaml links
 - {key: investment,  module: kerala_sim.world.engines.investment,  class: Investment,        enabled: true, phase: public}   # T-0113: D16 phase 5, the investment register (shadow 1957, live phase567.yaml)
 
 - {key: worldresponse, module: kerala_sim.world.engines.worldresponse, class: WorldResponse, enabled: true, phase: close}   # D17 W6/W7: labour substitution, tier 1 and 2 response, promotion; yearly shadow from 1957-01

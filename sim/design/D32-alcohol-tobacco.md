@@ -93,3 +93,35 @@ shops, revenue, workers) and its revenue gap against A-TX3. When live, the abkar
 | C2-U6 | Health and crime | (a) published now, read by K7 and J1 when built; (b) left for those packets | **(a)** |
 | C2-U7 | Order inside phase 2 | (a) after C1 (it needs the consumption groups); a shadow version on the old LES "other" share first; (b) wait for C1 | **(a)** |
 | C2-U8 | Live date | (a) shadow 1959-60, live with C1 (1961-01, C1-U6); (b) earlier | **(a)** |
+
+## 10. As built (2026-11-19)
+Built as sections 3-8 with the recommended answers (C2-U1 to U8, approved 2026-11-19); A-AB-1..11 in ENGINES.md; levers `abkari.*`
+(66; the `live_from` of section 6 is `abkari.links.<revenue|workforce>.live_from`). Engine `abkari`, shadow from 1959-01, links 9999.
+Data from the R-C2 sweep (`research/abkari/R-C2-abkari-data.md`).
+
+Not built, for later packets or data:
+- **The goods split in production** (section 2: arrack, foreign liquor, illicit, cigarettes, leaf as goods.csv rows with chains and
+  techniques). The engine works on its own quantities and money; production keeps `toddy` and `beedi`. Beedi rollers are not counted
+  (no Malabar or Canara headcount found, R-C2 gap 4).
+- **Community and sex in demand** (section 3.1): households' C1 groups are by division and class, not community; no 1950s source on
+  drinking by community was found.
+- **Politics** (section 4): no grievance input yet (shops near temples, churches and schools need taluk shop maps; a hooch tragedy is
+  published as `hooch_deaths` for politics and J1 to read later).
+- **Health** (section 3.7): arrack proof gallons per 1,000 persons are published; toddy has no volume (no litres per tree with a usable unit).
+
+**Canon note for the user:** real Malabar and South Canara were dry from 1 October 1947 (Madras), and six Travancore taluks from
+August 1948, with Cochin's Chittur from 1947; the Travancore-Cochin Prohibition Act of 1950 had made 14 of 36 taluks dry by 1954-55.
+Canon premise A1 has Kerala wet everywhere, so the engine starts with `dry` 0 in every division and scales Malabar and Canara from
+Travancore's per-head yield (A-AB-1). That is consistent with A1, but it is an alternate difference worth stating on the wiki (◆).
+
+**Shadow report, 1959-60 (non-canon):**
+- Revenue Rs 450-480 lakh a year (rentals about 75%, tobacco 13%, tree tax and arrack duty about 5% each) against A-TX3's take of
+  Rs 315-399 lakh: the A-TX3 30% understates the abkari take by Rs 45-165 lakh a year (the gap narrows in 1960 as the budget's revenue
+  grows faster than drinking). The base year's yield is carried to 1959 at `base_to_open` 1 (no price or volume index for 1947-59,
+  NEEDS-DATA): the gap's size depends on it.
+- Tappers 30,000-40,000 (seasonal, about 37,000 on the year) against the 40,000 placeholder; workers with shops and distilleries
+  about 41,000-43,000. Shops about 2,150 toddy and 900 arrack (Malabar and Canara scaled).
+- No hooch incident drawn in 24 months (hazard about 1.2% a month); illicit trade about 4,000-5,000 proof gallons a month (the 3% wet share).
+- Live trial (both links from 1959, not shipped): the July 1959 budget adds Rs 127 lakh a year to the customs, excise and stamps head;
+  government net lending in December 1960 improves by Rs 10.6 lakh, bank loans 2.5% lower; the toddy unit's workforce follows the engine.
+- Proposed live date 1961-01 with C1 (C2-U8), after the user's review of the revenue gap and `base_to_open`.

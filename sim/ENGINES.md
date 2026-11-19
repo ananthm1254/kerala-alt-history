@@ -1538,3 +1538,24 @@ cells' basket (food share, the D23 L4 route). Tests `tests/test_c1_consumption.p
 | A-C1-8 | Community diet shifters on the intercepts (savarna less meat and fish, more milk; Christian and Muslim more meat and fish), rice takes the balance | C | c1_spend.system |
 | A-C1-9 | Habit: spending moves half-way to its target each month | C | c1_spend.C1.step |
 | A-C1-10 | A 12-month calibration window passes the LES's spending through and then fixes each cell's ratio as the window's mean spending over mean income, so a harvest month does not set it | B (continuity) | c1_spend.C1.step |
+## D32: alcohol and tobacco, C2 abkari (builder Claude, 2026-11-19)
+Engine `world/engines/abkari.py` (phase social, after households; off to 1958, shadow from 1959-01), parameters `params/abkari.yaml`
+(levers `abkari.*`, 66), channels `abkari.month` and `abkari.year`. Dated links (9999): `revenue` (government `_abkari_row`: an
+add_to_revenue row on the customs, excise and stamps head each July for the change in the gap between the engine's 12-month revenue and
+A-TX3's take) and `workforce` (labour's toddy unit takes the engine's tappers instead of `labour.toddy.workforce_k`, re-set each January).
+The premise lever `excise.prohibition` is a floor under every division's dry share. Draws (ring, hooch) use the engine's own generator
+seeded by the month. Tests `tests/test_abkari.py`. 1959-60 with the links off replay exactly.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-AB-1 | Wet base: Travancore 1947-48 (1123 ME) revenue, 1946-47 shops and licensed trees; Cochin 1948-49 (1124 ME); Malabar, Canara and the islands from Travancore's per head x 0.8, 0.5, 0 (canon is wet where real Malabar was dry from 1947); the base year's yield is the opening month's (`base_to_open` 1, NEEDS-DATA) | A sources, C splits and scaling | params/abkari.yaml base |
+| A-AB-2 | Alcohol and tobacco money from C1's groups by division (else 0.77% and 2.84% of consumption, Alleppey 1958-59); alcohol split 78/18/4 toddy/arrack/foreign (Madras 1945-46) | B/C | Abkari._money |
+| A-AB-3 | Own-price elasticities of licensed quantity: toddy -0.8, arrack -1.0, foreign liquor -1.2, tobacco -0.5 | C | month_model |
+| A-AB-4 | Duty is a third of the retail price for toddy and arrack (PEC 1955: "Rs 3 for every rupee of duty"), 0.4 foreign liquor, 0.2 tobacco; a duty multiple m raises the price by share x (m - 1) | A Madras, C Kerala | month_model |
+| A-AB-5 | Rentals set at the August auction for the year at the base rental x the last 12 months' licensed sales x prices; a ring (10% a year a division) cuts bids 20% | C | Abkari.step |
+| A-AB-6 | Prohibition removes licensed sales by the dry share; a quarter of the lost demand goes illicit (PEC 1955); 3% illicit where wet, x relative price^2; illicit / enforcement^0.5 | B/C | month_model |
+| A-AB-7 | Methanol incidents: 0.0115 a month x (licensed arrack + 3 x illicit proof gallons) against the opening licensed arrack (Kerala 1981-2010: 4 in 29 years); deaths lognormal, median 35 | C | month_model |
+| A-AB-8 | Tappers = licensed trees / 15.5 (T-C licensed trees 1946-49 over the 1951 census's 24,738 toddy drawers); 2 workers a shop; 1 distillery worker per 1,000 proof gallons a year | B/C | month_model |
+| A-AB-9 | Excise offences 5 per 1,000 illicit proof gallons; arrack proof gallons per 1,000 persons published for health | C | month_model |
+| A-AB-10 | The revenue link posts only the change in the gap each July (add_to_revenue rows carry forward with the head's buoyancy) | B (method) | government._abkari_row |
+| A-AB-11 | The demand index (1 at the opening month) re-bases once after 12 months to the year's mean real money; and again to 1 if its source changes (C1 begins publishing) | B (continuity) | Abkari.step |

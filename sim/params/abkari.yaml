@@ -1,0 +1,102 @@
+# C2 abkari: alcohol and tobacco (sim/design/D32-alcohol-tobacco.md, approved 2026-11-19 as recommended). Assumptions A-AB-* in
+# sim/ENGINES.md; data research/abkari/R-C2-abkari-data.md (R-C2). Levers abkari.* (policy/params/abkari.yaml). Change a number here or its
+# lever, never an output.
+#
+# shadow_from: the engine runs from this month and publishes abkari.month (and abkari.year in December); nothing reads them.
+# links: dated switches (9999 = off). revenue: the abkari revenue replaces A-TX3's 30%-of-the-head take in the budget (an add_to_revenue
+#   row each July for the change in the gap). workforce: the tappers the engine counts replace labour.toddy.workforce_k (the 40,000
+#   placeholder) in the toddy unit's share. Proposed live date 1961-01 with C1 (C2-U8).
+shadow_from: "1959-01"
+links:
+  revenue:   {live_from: 9999}
+  workforce: {live_from: 9999}
+
+divisions: [travancore, cochin, malabar, canara, islands]
+
+# ---- the base (A-AB-1). The wet base year is 1947-48 for Travancore (1123 ME, the last year before the six-taluk prohibition) and
+# 1948-49 for Cochin (1124 ME, the only Cochin year read; Chittur taluk dry). Canon (premise A1) is wet everywhere, so Malabar and
+# Canara, really dry from 1 Oct 1947, have no wet-era figures read (R-C2 gap 2): they take Travancore's per-head base times
+# `per_head_vs_travancore` (C, Claude's judgement: the coconut belt is thinner in Canara; the islands are taken as near-dry).
+# Rupee figures are Rs lakh a year at base-year prices, moved to the opening month by `base_to_open` (NEEDS-DATA: no Travancore or
+# Cochin consumer index for 1947-59 was read, nor volume growth 1948-59; 1.0 means the base year's yield is the opening month's).
+base_to_open: 1.0
+base:
+  travancore:
+    # 1123 ME, TCAR-1124 receipts table (A): abkari 207.65 (incl. ganja and opium), tobacco 37.54. Split inside abkari (C): tree tax 10.40
+    # (1122 ME, TAR-1122), arrack duty 11.96 (Rs 7 a proof gallon x 170,864 PG, 1123), drugs 4.0 (1114-15 opium and ganja 3.6-4.1), the
+    # rest shop rentals 181.29.
+    rental_lakh: 181.29
+    tree_tax_lakh: 10.40
+    arrack_duty_lakh: 11.96
+    imfl_lakh: 0.0           # inside rentals in Travancore's licence-fee system
+    drugs_lakh: 4.0
+    tobacco_lakh: 37.54
+    toddy_shops: 1089        # 1122 ME (TAR-1122, A)
+    arrack_shops: 433
+    trees: 295949            # 1122 ME licensed: coconut 164,502, palmyra 80,869, choondappana 50,578 (A)
+    arrack_pg: 170864        # 1123 ME proof gallons (A)
+  cochin:
+    # 1124 ME, TCAR-1124 Cochin Excise (A, rentals OCR B): toddy rental 26.85, arrack rental 15.7, arrack duty 3.70 + 1.53, tree tax
+    # 82,392 coconut x Rs 12 + 2,199 sago x Rs 24 + 4,060 palmyra x Rs 4 = 10.57 (computed), foreign liquor 0.32 + 0.64; tobacco not read
+    # (C: Travancore's tobacco per head of abkari, 37.54 / 207.65, times Cochin's abkari).
+    rental_lakh: 42.55
+    tree_tax_lakh: 10.57
+    arrack_duty_lakh: 5.23
+    imfl_lakh: 0.96
+    drugs_lakh: 0.0
+    tobacco_lakh: 10.88
+    toddy_shops: 328
+    arrack_shops: 178
+    trees: 88651
+    arrack_pg: 74726         # computed (C): duty 3.70 lakh / Rs 11.0 + 1.53 lakh / Rs 7.0 a proof gallon
+per_head_vs_travancore: {malabar: 0.8, canara: 0.5, islands: 0.0}
+
+# ---- demand (A-AB-2). The alcohol money is households' "toddy and arrack" and "foreign liquor and beer" groups (C1, households.c1,
+# by division), tobacco its "tobacco" group; before C1 publishes, `fallback_share` of the cells' consumption. Within alcohol the base
+# money shares are Madras residuary 1945-46 (PEC 1955, A for Madras): toddy 18.64, arrack 4.39, imported spirits 0.86 crore.
+fallback_share: {alcohol: 0.0077, tobacco: 0.0284}       # Alleppey 1958-59 workers (R-C1 2.1): alcohol 0.74, pan and tobacco 2.72 of 95.94
+alcohol_split: {toddy: 0.780, arrack: 0.184, imfl: 0.036}
+# A-AB-3 (C): own-price elasticities of the licensed quantity to its retail price relative to other prices (no 1950s Indian estimate)
+elasticity: {toddy: -0.8, arrack: -1.0, imfl: -1.2, tobacco: -0.5}
+# A-AB-4 (A for Madras, C for Kerala): duty's share of the retail price ("for every rupee of excise duties the consumer pays about Rs 3",
+# PEC 1955); the same for toddy (rentals and tree tax) and arrack (duty and rentals); IMFL and tobacco (C)
+duty_share: {toddy: 0.33, arrack: 0.33, imfl: 0.40, tobacco: 0.20}
+# duty levers: multiples of the base rates (1 = the base year's). A rise raises the retail price by duty_share x (multiple - 1).
+duty: {toddy: 1.0, arrack: 1.0, imfl: 1.0, tobacco: 1.0}
+tree_tax: 1.0             # multiple of the base tree tax
+
+# ---- auctions (A-AB-5): shops are auctioned each abkari year (from 1 Chingam, mid-August; annual from 1122 ME, TAR-1122, A); the
+# rental for the year = the base rental x the year's expected sales (the last 12 months, opening = 1) x prices; a contractors' ring
+# (C hazard: no data) cuts a division's bids.
+auction_month: 8
+ring_hazard: 0.10         # C: chance a division's auction is rung in a year
+ring_cut: 0.20            # C: share of the bids a ring takes
+
+# ---- prohibition and the illicit market (A-AB-6, A-AB-7). dry: the share of a division's area dry (0 wet, 1 dry); the premise lever
+# excise.prohibition (0 wet, 1 dry everywhere) sets a floor under every division. Licensed sales fall by the dry share; illicit supply
+# takes `illicit_take` of the lost demand (PEC 1955: about a quarter of former drinkers "remain to be reclaimed" in Bombay and Madras,
+# B) scaled down by enforcement; in wet areas a small illicit trade grows with the licensed price.
+dry: {travancore: 0.0, cochin: 0.0, malabar: 0.0, canara: 0.0, islands: 0.0}
+illicit_take: 0.25
+illicit_wet: 0.03         # C: illicit share of alcohol where wet, at base prices
+illicit_gap_elasticity: 2.0   # C: the wet illicit share x (licensed price relative)^this
+enforcement: 1.0          # multiple of the base excise staff; illicit supply / enforcement^enforcement_elasticity
+enforcement_elasticity: 0.5   # C
+# A-AB-7 (C): methanol (hooch) incidents a month = base_rate x (arrack + 3 x illicit volume, relative to the opening licensed arrack).
+# Kerala 1981-2010: 4 incidents in 29 years, 17-79 deaths each (R-C2 7, B/C; licensed arrack in the 1980s); none found 1950-80.
+hooch:
+  base_rate: 0.0115
+  illicit_weight: 3.0
+  deaths_median: 35
+  deaths_sd_log: 0.5
+
+# ---- workers (A-AB-8). Tappers = trees tapped / trees_per_tapper; trees move with toddy volume. trees_per_tapper: Travancore 1122 and
+# Cochin 1124 licensed trees (384,600) over the 1951 census's 24,738 toddy drawers in Travancore-Cochin (premise A2, T-0077) = 15.5
+# (B: years differ by 3, and the census counts principal livelihood only). Shop workers and distillery workers: C.
+trees_per_tapper: 15.5
+workers_per_shop: 2.0
+distillery_workers_per_1000pg: 1.0
+
+# ---- health and crime (A-AB-9, published for K7 and J1; C): litres of pure alcohol a head from the volumes; excise offences rise with
+# illicit volume
+offences_per_1000pg_illicit: 5.0

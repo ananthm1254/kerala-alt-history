@@ -90,6 +90,8 @@ rules:
   - {years: "1959-", engines: [research], mode: shadow}
   - {years: "1947-1958", engines: [land], mode: "off"}   # K1 (D26): land and tenure, shadow from 1959-01; read only behind params/land.yaml links
   - {years: "1959-", engines: [land], mode: shadow}
+  - {years: "1947-1958", engines: [abkari], mode: "off"}   # C2 (D32): alcohol and tobacco, shadow from 1959-01; read only behind params/abkari.yaml links
+  - {years: "1959-", engines: [abkari], mode: shadow}
   - {years: "1947-1956", engines: [investment], mode: "off"}   # T-0113: D16 phase 5, the investment register: shadow from 1957 (params/phase567.yaml), live from phase5.live_from
   - {years: "1957-", engines: [investment], mode: native}
   - {years: "1947-1956", engines: [worldresponse], mode: "off"}   # D17 W6/W7: labour, tier response, promotion (its own switch), shadow from 1957-01; nothing reads it

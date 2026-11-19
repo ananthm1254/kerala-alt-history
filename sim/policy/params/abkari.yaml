@@ -1,0 +1,464 @@
+# Levers generated from params/abkari.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+abkari.shadow_from:
+  unit: text
+  default: 1959-01
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml shadow_from"
+
+abkari.links.revenue.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml links.revenue.live_from"
+
+abkari.links.workforce.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml links.workforce.live_from"
+
+abkari.base_to_open:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base_to_open"
+
+abkari.base.travancore.rental_lakh:
+  unit: number
+  default: 181.29
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.travancore.rental_lakh"
+
+abkari.base.travancore.tree_tax_lakh:
+  unit: number
+  default: 10.4
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.travancore.tree_tax_lakh"
+
+abkari.base.travancore.arrack_duty_lakh:
+  unit: number
+  default: 11.96
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.travancore.arrack_duty_lakh"
+
+abkari.base.travancore.imfl_lakh:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.travancore.imfl_lakh"
+
+abkari.base.travancore.drugs_lakh:
+  unit: number
+  default: 4.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.travancore.drugs_lakh"
+
+abkari.base.travancore.tobacco_lakh:
+  unit: number
+  default: 37.54
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.travancore.tobacco_lakh"
+
+abkari.base.travancore.toddy_shops:
+  unit: number
+  default: 1089
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.travancore.toddy_shops"
+
+abkari.base.travancore.arrack_shops:
+  unit: number
+  default: 433
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.travancore.arrack_shops"
+
+abkari.base.travancore.trees:
+  unit: number
+  default: 295949
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.travancore.trees"
+
+abkari.base.travancore.arrack_pg:
+  unit: number
+  default: 170864
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.travancore.arrack_pg"
+
+abkari.base.cochin.rental_lakh:
+  unit: number
+  default: 42.55
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.cochin.rental_lakh"
+
+abkari.base.cochin.tree_tax_lakh:
+  unit: number
+  default: 10.57
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.cochin.tree_tax_lakh"
+
+abkari.base.cochin.arrack_duty_lakh:
+  unit: number
+  default: 5.23
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.cochin.arrack_duty_lakh"
+
+abkari.base.cochin.imfl_lakh:
+  unit: number
+  default: 0.96
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.cochin.imfl_lakh"
+
+abkari.base.cochin.drugs_lakh:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.cochin.drugs_lakh"
+
+abkari.base.cochin.tobacco_lakh:
+  unit: number
+  default: 10.88
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.cochin.tobacco_lakh"
+
+abkari.base.cochin.toddy_shops:
+  unit: number
+  default: 328
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.cochin.toddy_shops"
+
+abkari.base.cochin.arrack_shops:
+  unit: number
+  default: 178
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.cochin.arrack_shops"
+
+abkari.base.cochin.trees:
+  unit: number
+  default: 88651
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.cochin.trees"
+
+abkari.base.cochin.arrack_pg:
+  unit: number
+  default: 74726
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml base.cochin.arrack_pg"
+
+abkari.per_head_vs_travancore.malabar:
+  unit: number
+  default: 0.8
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml per_head_vs_travancore.malabar"
+
+abkari.per_head_vs_travancore.canara:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml per_head_vs_travancore.canara"
+
+abkari.per_head_vs_travancore.islands:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml per_head_vs_travancore.islands"
+
+abkari.fallback_share.alcohol:
+  unit: number
+  default: 0.0077
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml fallback_share.alcohol"
+
+abkari.fallback_share.tobacco:
+  unit: number
+  default: 0.0284
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml fallback_share.tobacco"
+
+abkari.alcohol_split.toddy:
+  unit: number
+  default: 0.78
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml alcohol_split.toddy"
+
+abkari.alcohol_split.arrack:
+  unit: number
+  default: 0.184
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml alcohol_split.arrack"
+
+abkari.alcohol_split.imfl:
+  unit: number
+  default: 0.036
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml alcohol_split.imfl"
+
+abkari.elasticity.toddy:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml elasticity.toddy"
+
+abkari.elasticity.arrack:
+  unit: number
+  default: -1.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml elasticity.arrack"
+
+abkari.elasticity.imfl:
+  unit: number
+  default: -1.2
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml elasticity.imfl"
+
+abkari.elasticity.tobacco:
+  unit: number
+  default: -0.5
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml elasticity.tobacco"
+
+abkari.duty_share.toddy:
+  unit: number
+  default: 0.33
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml duty_share.toddy"
+
+abkari.duty_share.arrack:
+  unit: number
+  default: 0.33
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml duty_share.arrack"
+
+abkari.duty_share.imfl:
+  unit: number
+  default: 0.4
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml duty_share.imfl"
+
+abkari.duty_share.tobacco:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml duty_share.tobacco"
+
+abkari.duty.toddy:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml duty.toddy"
+
+abkari.duty.arrack:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml duty.arrack"
+
+abkari.duty.imfl:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml duty.imfl"
+
+abkari.duty.tobacco:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml duty.tobacco"
+
+abkari.tree_tax:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml tree_tax"
+
+abkari.auction_month:
+  unit: number
+  default: 8
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml auction_month"
+
+abkari.ring_hazard:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml ring_hazard"
+
+abkari.ring_cut:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml ring_cut"
+
+abkari.dry.travancore:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml dry.travancore"
+
+abkari.dry.cochin:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml dry.cochin"
+
+abkari.dry.malabar:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml dry.malabar"
+
+abkari.dry.canara:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml dry.canara"
+
+abkari.dry.islands:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml dry.islands"
+
+abkari.illicit_take:
+  unit: number
+  default: 0.25
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml illicit_take"
+
+abkari.illicit_wet:
+  unit: number
+  default: 0.03
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml illicit_wet"
+
+abkari.illicit_gap_elasticity:
+  unit: number
+  default: 2.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml illicit_gap_elasticity"
+
+abkari.enforcement:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml enforcement"
+
+abkari.enforcement_elasticity:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml enforcement_elasticity"
+
+abkari.hooch.base_rate:
+  unit: number
+  default: 0.0115
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml hooch.base_rate"
+
+abkari.hooch.illicit_weight:
+  unit: number
+  default: 3.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml hooch.illicit_weight"
+
+abkari.hooch.deaths_median:
+  unit: number
+  default: 35
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml hooch.deaths_median"
+
+abkari.hooch.deaths_sd_log:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml hooch.deaths_sd_log"
+
+abkari.trees_per_tapper:
+  unit: number
+  default: 15.5
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml trees_per_tapper"
+
+abkari.workers_per_shop:
+  unit: number
+  default: 2.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml workers_per_shop"
+
+abkari.distillery_workers_per_1000pg:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml distillery_workers_per_1000pg"
+
+abkari.offences_per_1000pg_illicit:
+  unit: number
+  default: 5.0
+  by: "claude"
+  changes: []
+  note: "params/abkari.yaml offences_per_1000pg_illicit"

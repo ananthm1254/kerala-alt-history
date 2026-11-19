@@ -21,6 +21,10 @@ engines:
     prefixes: [labour.min_wage.]
     paths: [labour.toddy.workforce_k]
     also: [params/labour.yaml]     # the toddy unit's workforce_param
+  abkari_premise:
+    # C2 (D32, A-AB-6): the premise lever sets a prohibition floor under every division
+    file: kerala_sim/world/engines/abkari.py
+    paths: [excise.prohibition]
   payroll:
     file: kerala_sim/world/engines/payroll.py
     prefixes: [payroll.]
@@ -57,4 +61,5 @@ overlay:
   links: {file: kerala_sim/world/links.py, params: params/links.yaml}
   finance_links: {file: kerala_sim/world/fin_links.py, params: params/finance_links.yaml}
   households_v2: {file: kerala_sim/world/kits/c1_spend.py, params: params/households_v2.yaml}
+  abkari: {file: kerala_sim/world/engines/abkari.py, params: params/abkari.yaml}
   prod: {file: kerala_sim/world/engines/prod.py, params: params/prod/prod.yaml, open_maps: [tech_first, tech_capital_mult, banned, prereq]}

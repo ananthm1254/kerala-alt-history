@@ -111,7 +111,7 @@ class Labour(BaseEngine):
     key = "labour"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~money.month", "~econ_m.sector_month", "~agriculture.labour_demand", "~demography.N", "~econ.year", "~politics.covert_labour", "~firms_agent.light", "~phase4.month", "~prod.dist")   # ~prod.dist: D23 L1, only when links.labour_div is live
+    reads = ("~abkari.month", "~money.month", "~econ_m.sector_month", "~agriculture.labour_demand", "~demography.N", "~econ.year", "~politics.covert_labour", "~firms_agent.light", "~phase4.month", "~prod.dist")   # ~prod.dist: D23 L1, only when links.labour_div is live
     writes = ("labour.month", "labour.offsets")
     posts = ()
 
@@ -238,11 +238,18 @@ class Labour(BaseEngine):
     def _late_units(self, world, tick, sectors, emp_sector) -> None:
         """T-0078 item 7 (A-LB-11): units that open after the handover. The unit's members are the premise's workforce (thousand) in the sector's
         workers, so its share is workforce / the sector's workers in the plan. Added to this engine's unit table once, after the 1949-51 conditioning."""
+        from . import abkari
         for name, u in (self.cfg.get("late_units") or {}).items():
+            ab = abkari.read(world, tick.label, "workforce") if name == "toddy" else None     # C2 (A-AB-8): the engine's tappers, while live
+            if ab and ab.get("tappers_k") is not None and name in self.cfg["units"] and emp_sector is not None and tick.month == 1:
+                n = float(emp_sector[sectors.index(u["sector"])])
+                if n > 0:
+                    self.cfg["units"][name]["share"] = round(min(1.0, float(ab["tappers_k"]) * 1000.0 / n), 4)
+                continue
             if name in self.cfg["units"] or tick.label < u["from"] or emp_sector is None:
                 continue
             try:
-                wf = float(world.param(u["workforce_param"], tick.label))
+                wf = float(ab["tappers_k"]) if (ab and ab.get("tappers_k") is not None) else float(world.param(u["workforce_param"], tick.label))
             except Exception:
                 wf = 0.0
             n = float(emp_sector[sectors.index(u["sector"])])
