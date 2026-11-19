@@ -31,7 +31,7 @@ channels, not monthly indicators.
 | society_v2 (K4) | public posts ratio, dalit | 0.0 | 0.79 | **check 2** |
 | sport_talent (K9) | medals | 0 | 0 | |
 | trade (T1) | current account, Rs lakh a month | -107 | +187 | seasonal (export season); re-exports 0 (India's wedge 0) |
-| worlddelta (D17) | population above the real record | 2.71 m | 3.15 m | **check 3** |
+| worlddelta (D17) | population above the real record | 2.71 m | 3.15 m | **check 3**: the real series is flat |
 
 ## To check before any live date
 1. **K2 NRI deposits start from zero in January 1959** and rise by about Rs 15 lakh a month (a quarter of formal remittances, A-K2-13).
@@ -39,8 +39,8 @@ channels, not monthly indicators.
    stock or a relabel.
 2. **K4's public-posts ratios are 0 in January** and about 0.78 (dalit) and 0.60 (Muslim) from February: the first month is not filled.
    An opening fault, shadow only.
-3. **D17's population gap grows by 0.44 million in one year** (2.71 m to 3.15 m, about 40,000 a month). That is a gap in growth rates of
-   roughly 2.5 points a year between alternate Kerala and the real record. It may be the real series' interpolation between censuses, or a
-   real divergence; it is not a new engine, but worth a look in the 1959 review.
+3. **D17's population gap grows by 0.44 million in one year** (2.71 m to 3.15 m), and the canon population rises by the same amount
+   (21.495 m to 21.938 m, +0.444 m, about 2.1%). So the real-record side of the comparison is flat through 1959 (held between censuses or
+   not interpolated). This is a fault in `worlddelta`'s comparison series, not a divergence of alternate Kerala's growth.
 4. Abkari revenue drifting down 8% over the year with tappers back near January's level: check against the excise head before C2's
    revenue link is dated.
