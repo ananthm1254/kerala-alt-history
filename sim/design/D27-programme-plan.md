@@ -88,3 +88,12 @@ The lever sweep (D25 U2) goes with each packet: every engine a packet touches ge
 | Q-U5 | The year cycle while this is built | (a) pause after 1958 until phase 1 is built; (b) run 1959 on today's engines | **(a)**: 1959's land question needs K1 and acts with effects |
 | Q-U6 | Which extra engines (section 4) | | **X1 fisheries and X2 environment** into phase 5 first; the rest when their years come |
 | Q-U7 | Consumption granularity | (a) about 25 groups of production's goods; (b) all 126 | **(a)**: enough for alcohol, tobacco and durables, with stable estimates |
+
+## 7. Build progress (user direction 2026-11-19: phases 3-5 without stopping between them)
+| Phase | Research | Design | Build | Notes |
+|---|---|---|---|---|
+| 1 | done | D28, D26, D29 | done | |
+| 2 | done | D30, D31, D32 | done | pilot fixes 2026-11-19 |
+| 3 | in progress | | | I1 infrastructure, D1 distribution, K2 migration |
+| 4 | | | | T1 trade, K4 society v2, J1 crime and justice |
+| 5 | | | | X1 fisheries, X2 environment (Q-U6 first); K7, K8, K9; X3-X7 when their years need them |

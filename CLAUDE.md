@@ -76,6 +76,12 @@ The user hits session limits on multi-agent runs, so spawns are capped and tiere
   - Opus: `architect` (engine design/build, hard causality), `sim-validator`. Use sparingly.
 - Prefer one well-briefed agent over several overlapping ones; small tasks stay inline.
 
+## Programme phases (user, 2026-11-19)
+D27 phases 3-5 are built in order without stopping for approval between phases. For each phase: research the real data if needed
+(`researcher`), then one Opus `architect` at high effort writes the design notes with no research of its own, then Claude builds them
+taking the notes' recommended decisions, tests, commits and moves to the next phase. Live dates remain proposals for the user. Progress:
+`sim/design/D27-programme-plan.md` section 7.
+
 ## The year cycle (1952 onward)
 - Skill `simulate` (`.claude/skills/simulate/`) runs a year end to end. Its constituent skills hold the judgement steps:
   `year-research`, `year-proposal`, `run-review`, `month-pages`, `year-annual`, `year-approve`.
