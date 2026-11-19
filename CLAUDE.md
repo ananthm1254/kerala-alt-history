@@ -79,7 +79,7 @@ The user hits session limits on multi-agent runs, so spawns are capped and tiere
 ## Programme phases (user, 2026-11-19)
 D27 phases 3-5 are built in order without stopping for approval between phases. For each phase: research the real data if needed
 (`researcher`), then the design notes, then Claude builds them taking the notes' recommended decisions, tests, commits and moves to the next phase.
-From phase 5 on (user, 2026-11-19) Claude writes the design notes itself in the main session, with no separate design agent. Live dates remain proposals for the user. Progress:
+After the phase 5 notes (D39-D41, already with the design agent) Claude writes design notes itself in the main session, with no separate design agent (user, 2026-11-19). Live dates remain proposals for the user. Progress:
 `sim/design/D27-programme-plan.md` section 7.
 
 ## The year cycle (1952 onward)
