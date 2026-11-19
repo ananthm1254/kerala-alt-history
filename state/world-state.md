@@ -9,6 +9,10 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
     A-TD-14); the 1959 run from the approved 1958 World runs the whole year. Local setup fixes: abroad reads `country_year.csv` from
     `paths.WORLD_DATA`; tests link canon runs by junction on Windows; `tools/gen_levers.py` writes LF.
   - Method: D27 section 8, going live and retiring old engines (user).
+  - Link check 2026-11-19 (`sim/backtests/pilot-1959-shadow/REPORT.md`): two dead links fixed (K2 `remittance`, D1 `ration_qty`:
+    undeclared lag reads; `tests/test_link_reads.py`). **Production cannot go live:** `prod.live.*` has no reader (D20's going-live step
+    is unbuilt), so the D23 links into production act only in shadow. Ten switches have no reader. All-links 1959-61 runs clean; C1's
+    saving (5x from 1960) and F1's bank lending (-35%) are the first things to check before live dates.
   - This branch does not hold the 1959 work on `adv/1959-spending` (approved 1959 proposal, T-0133/T-0134 Plan spending and budget
     pins, the signed Soviet credit); both branches use ids T-0133 and T-0134 for different tasks. Joining them is open.
 - **Phases 1 and 2 of the engine programme built 2026-11-19 (D30-D32 approved as recommended; not canon). Every new link is OFF (9999) until the user dates it:**
