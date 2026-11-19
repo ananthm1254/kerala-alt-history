@@ -225,7 +225,7 @@ def _stub_world(state: dict):
 def test_empty_registry_has_no_inputs():
     eng = EconMonthly(inputs=[], impacts={})
     assert eng.handles == () and eng.reads == ("~econ.year", "~econ.plan", "~commodities.month", "~rbk_policy.policy", "~phase3.month", "~phase4.month",
-                                         "~builds.new_land", "~money.month", "~development.flows")
+                                         "~builds.new_land", "~money.month", "~development.flows", "~abroad.month")
     mult, applied = eng._channel_multipliers(_stub_world({}))
     assert applied == {} and all(np.all(v == 1.0) for v in mult.values())
 

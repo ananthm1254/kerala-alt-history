@@ -27,7 +27,8 @@ from kerala_sim import yamlcache
 
 IMPACTS = paths.SIM / "params" / "impacts" / "econ_m.yaml"
 MULTIPLIERS = ("power", "labour_days", "damage", "demand")
-BASE_READS = ("~econ.year", "~econ.plan", "~commodities.month", "~rbk_policy.policy", "~phase3.month", "~phase4.month", "~builds.new_land", "~money.month", "~development.flows")
+BASE_READS = ("~econ.year", "~econ.plan", "~commodities.month", "~rbk_policy.policy", "~phase3.month", "~phase4.month", "~builds.new_land", "~money.month", "~development.flows",
+              "~abroad.month")   # D35 A-K2-11: K2's month for the remittance link (lag store; read only while abroad.links.remittance is live)
 
 
 def load_impacts(path=None) -> dict:

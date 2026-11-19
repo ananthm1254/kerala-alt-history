@@ -1,5 +1,5 @@
 """Pilot (sim/backtests/pilot-1959-1978/REPORT.md). Run from sim/: python tools/pilot_run.py out.json 1978 off|live; env PILOT_GUARDS=1 adds the pilot-only probes, PILOT_ONLY=prefix,... limits the live links.
-Pilot: run the World from the approved end-1958 state, year by year, to an end year, autonomous. argv: out.json end_year scenario(off|live)
+Pilot: run the World from the approved end-1958 state, year by year, to an end year, autonomous. argv: out.json end_year scenario(off|live|p3live|all; all = every live_from lever from 1959)
 Writes after every year: indicators by month, December snapshots of key channels, errors, timing."""
 import sys, json, time, traceback
 from pathlib import Path
@@ -21,6 +21,16 @@ if scen in ("live", "p3live"):   # the proposed dates (D26 9, D30 F3-U2, D31 C1-
     if only:
         sets = {k: v for k, v in sets.items() if any(k.startswith(p) for p in only.split(","))}
     dirs = [{"id": f"P{i}", "set_param": k, "value": v, "from": "1959-01", "reason": "pilot"} for i, (k, v) in enumerate(sets.items())]
+elif scen == "all":     # experiment (user 2026-11-19): every live_from lever in the tree from 1959, I1 approving its own proposals by rule
+    from kerala_sim.world.params_tree import ParamTree
+    _t = ParamTree.load()
+    sets = {k: 1959 for k in _t.params if k.endswith("live_from")}
+    sets["infra.projects.origination.autonomous"] = 1
+    import os as _os
+    if _os.environ.get("PILOT_EXACT"):   # one-link check: only these exact levers (comma-separated)
+        want = set(_os.environ["PILOT_EXACT"].split(","))
+        sets = {k: v for k, v in sets.items() if k in want}
+    dirs = [{"id": f"P{i}", "set_param": k, "value": v, "from": "1959-01", "reason": "pilot all"} for i, (k, v) in enumerate(sets.items())]
 st = S.validate({"year": 1959, "seeds": {"canon": 1959}, "start_from": "world-1958-01_1958-12-steer-s1958/world_approved", "reseed": True,
                  "clear_halt": True, "autonomy": {"autonomous": True}, "directives": dirs})
 w = S.load_world(st); w.steer = st

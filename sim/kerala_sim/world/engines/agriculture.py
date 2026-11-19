@@ -111,7 +111,8 @@ def prev_label(label: str) -> str:
 class Agriculture(BaseEngine):
     key = "agriculture"
     cadence = frozenset({"M"})
-    reads = ("population.total", "effects.import_cap_mult", "climate.month", "~demography.N", "~development.irrigation", "~research.year")
+    reads = ("population.total", "effects.import_cap_mult", "climate.month", "~demography.N", "~development.irrigation", "~research.year",
+             "~distribution.pds")   # D34 A-DB-14: D1's offtake for the ration_qty link (lag store; read only while it is live)
     writes = ("agriculture.food", "agriculture.harvests", "agriculture.stock_t", "agriculture.output", "agriculture.value",
               "agriculture.labour_demand", "agriculture.mort_mult", "agriculture.value_base", "agriculture.ration")
     posts = ("import", "sales:ration", "trade:ration_procurement")
