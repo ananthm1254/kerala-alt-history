@@ -62,4 +62,5 @@ overlay:
   finance_links: {file: kerala_sim/world/fin_links.py, params: params/finance_links.yaml}
   households_v2: {file: kerala_sim/world/kits/c1_spend.py, params: params/households_v2.yaml}
   abkari: {file: kerala_sim/world/engines/abkari.py, params: params/abkari.yaml}
+  trade: {file: kerala_sim/world/engines/trade.py, params: params/trade.yaml}
   prod: {file: kerala_sim/world/engines/prod.py, params: params/prod/prod.yaml, open_maps: [tech_first, tech_capital_mult, banned, prereq]}

@@ -44,14 +44,17 @@ def demand_vector(world, reader: str) -> np.ndarray:
     return out
 
 
-def now_point(world, reader: str, label: str, inr_per_krs: float) -> dict:
+def now_point(world, reader: str, label: str, inr_per_krs: float, peg: float = 1.0) -> dict:
     """The drivers' month as the price block reads it (the World's `drivers.month`, the function's value when the path is not there): WPI in
-    Kerala rupees (A-MO6), INR/USD and the border prices."""
+    Kerala rupees (A-MO6), INR/USD and the border prices. `peg` (A-TD-3b, trade link `fx_prices`): the RBK's peg factor (1.0 = par, 1.1 =
+    the Kerala rupee 10% cheaper), applied to both the India-priced WPI and the rupee price of the dollar, so a devaluation raises home
+    prices of what is bought from India and abroad. 1.0 leaves every price as before."""
     try:
         m = world.get("drivers.month", reader)
     except KeyError:
         m = drivers.month(label)
-    return {"wpi": float(m["wpi_india"]) / float(inr_per_krs), "inr_usd": float(m["inr_usd"]), "prices": dict(m["prices"])}
+    g = float(peg)
+    return {"wpi": float(m["wpi_india"]) * g / float(inr_per_krs), "inr_usd": float(m["inr_usd"]) * g, "prices": dict(m["prices"])}
 
 
 def cost_push(world, reader: str, label: str, view) -> np.ndarray | None:
@@ -92,13 +95,13 @@ def india_dom(label: str, now: dict, base: dict, cfg: dict) -> float | None:
     return (w_sw / float(base["wpi"])) ** lam * (float(now["wpi"]) / w_sw) ** float(after["value"])
 
 
-def price_month(world, reader: str, tick: Tick, base: dict, premium: float, inr_per_krs: float, view=None) -> dict | None:
+def price_month(world, reader: str, tick: Tick, base: dict, premium: float, inr_per_krs: float, view=None, peg: float = 1.0) -> dict | None:
     """One month's basket prices relative to `base` ({"wpi", "inr_usd", "prices", "premium"}). None if the year has no plan."""
     view = view if view is not None else world.by_key["econ"].plan_view(world, tick.year, replan=True)
     if view is None:
         return None
     cfg = monthly.money_config()
-    now = now_point(world, reader, tick.label, inr_per_krs)
+    now = now_point(world, reader, tick.label, inr_per_krs, peg)
     premium_rel = (1.0 + float(premium)) / (1.0 + float(base["premium"]))
     demand = demand_vector(world, reader)
     P = monthly.sector_prices(view.par, view.cal.nt, now, base, premium_rel, demand, cfg, push=cost_push(world, reader, tick.label, view),

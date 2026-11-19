@@ -252,6 +252,16 @@ imports, rbk_policy, abroad; off to 1958, shadow from 1959-01), parameters `para
 volumes (1959-60 held at 1961), the Armington share for the differentiated lines (sigma 3.8), import quotas with the licence premium solved
 by bisection (every quota 0 = open, so nothing binds until a session sets one), the balance of payments with K2's remittances. Link
 `channels` only. **Not built yet:** the partner split and `trade_demand.csv`, the cashew raw-nut rule, links `exports`, `imports`,
-`fx_prices` (the devaluation bug stands until it is built: money's CPI ignores the peg), `econ_supply`, `prod_export`, `c1_prices`,
-`duties`, `border`, `port_cost`, `informal`, `revenue`, `rbk_licences`, `world`, `politics`, `clearing`; the T4 backtests. Assumptions
+`econ_supply`, `prod_export`, `c1_prices`, `duties`, `port_cost`, `informal`, `revenue`, `rbk_licences`, `world`, `politics`,
+`clearing`; the T4 backtests.
+
+**2026-11-19, after the handover (user: fix the devaluation bug and the 1959 halt first):**
+- **`fx_prices` built (A-TD-3b).** Money's price block multiplies India's WPI in Kerala rupees and the rupee price of the dollar by the
+  RBK's effective peg while the link is live, so a devaluation now reaches home prices. Money reads `~rbk_policy.policy` itself (it runs
+  before trade). The link stays 9999 until the user dates it.
+- **`border` first cut built; build `B-import-rules` done (A-TD-14).** `trade.reexports` gives re-exports to India by good;
+  `trade.india_import_rules_1957` now carries `set_param trade.border.rules_in_force = 1`, so barred goods are not re-exported from its
+  commencement. India's wedge is 0 by default (NEEDS-DATA), so the series is 0; the foreign engine's reader is not built. The 1959 run
+  from the approved 1958 World no longer halts in June (`tests/test_d22_g0.py`).
+- Tests `tests/test_trade_fx_border.py`. Assumptions
 A-TD-* in `sim/ENGINES.md`.

@@ -11,9 +11,11 @@ Each month (A-TD-*, sim/ENGINES.md):
             it; the licence premium solves the Armington import share to the quota (bisection) (A-TD-11, 12)
   bop       exports (econ_m), imports (imports engine + the RBK sheet's imports), remittances (K2 when it runs), current account (A-TD-17)
 
-Links (params/trade.yaml): `channels`. Not built yet (D36 section 9): the partner split, the cashew raw-nut supply rule, the links
-`exports`, `imports`, `fx_prices` (the devaluation fix: money's CPI does not see the peg), `econ_supply`, `prod_export`, `c1_prices`,
-`duties`, `border`, `port_cost`, `informal`, `revenue`, `rbk_licences`, `world`, `politics`, `clearing`.
+  border    re-exports to India by good from India's wedge, the border cost and the 1957 import rules (A-TD-14, build B-import-rules)
+
+Links (params/trade.yaml): `channels`; `fx_prices` (read by money's price block, A-TD-3b); `border` (the series; its reader in foreign is
+not built). Not built yet (D36 section 9): the partner split, the cashew raw-nut supply rule, the links `exports`, `imports`,
+`econ_supply`, `prod_export`, `c1_prices`, `duties`, `port_cost`, `informal`, `revenue`, `rbk_licences`, `world`, `politics`, `clearing`.
 """
 from __future__ import annotations
 
@@ -89,6 +91,24 @@ def import_premium(m0: float, sigma: float, demand_ratio: float, quota_ratio: fl
     return 0.5 * (lo + hi)
 
 
+def reexports(imports_lakh: dict, border: dict) -> dict:
+    """A-TD-14 (D36 3.2 step 7, build B-import-rules): re-exports to India by good, Rs lakh a month. No tariff either way (the treaty);
+    gap = max(0, India's wedge on the good - Kerala's (0: no tariff schedule yet) - the border cost); enforcement = 1 for a good India
+    bars while `rules_in_force` (trade.india_import_rules_1957), else `enforcement_other`; re-exports = reexport_k x gap x the month's
+    imports of the good x (1 - enforcement). First cut: the scale is Kerala's own imports of the good, not India's demand for it."""
+    barred = set(border.get("barred") or [])
+    on = bool(int(float(border.get("rules_in_force", 0) or 0)))
+    cost, k = float(border.get("cost", 0.0)), float(border.get("reexport_k", 0.0))
+    other = float(border.get("enforcement_other", 0.0))
+    wedge = border.get("india_wedge") or {}
+    out = {}
+    for g, v in imports_lakh.items():
+        gap = max(0.0, float(wedge.get(g, 0.0) or 0.0) - cost)
+        enf = 1.0 if (on and g in barred) else other
+        out[g] = round(k * gap * float(v) * (1.0 - enf), 4)
+    return out
+
+
 def _get(world, key, who, default=None):
     try:
         v = world.get(key, who)
@@ -103,7 +123,7 @@ class Trade(BaseEngine):
     phase = "social"
     after = ("econ_m", "imports", "rbk_policy", "abroad")
     reads = ("~econ_m.exports", "imports.month", "~rbk_policy.policy", "~econ.year", "~rbk.sheet", "abroad.month")
-    writes = ("trade.fx", "trade.exports", "trade.imports", "trade.bop")
+    writes = ("trade.fx", "trade.exports", "trade.imports", "trade.bop", "trade.border")
     posts = ()
 
     def __init__(self) -> None:
@@ -147,6 +167,10 @@ class Trade(BaseEngine):
             prem = import_premium(float(ip["opening_share"]), float(ip["sigma_m"]), float(v) / v0 if v0 > 0 else 1.0, q) if v0 > 0 else 0.0
             goods[g] = {"lakh": round(float(v), 3), "quota_share": q, "premium": round(prem, 5)}
         world.put("trade.imports", {"label": tick.label, "goods": goods}, self.key)
+        bd = p.get("border") or {}
+        rex = reexports({g: x["lakh"] for g, x in goods.items()}, bd)
+        world.put("trade.border", {"label": tick.label, "rules_in_force": int(float(bd.get("rules_in_force", 0) or 0)),
+                                   "reexport_lakh": rex, "reexport_total_lakh": round(sum(rex.values()), 3)}, self.key)
         exp = float(ex.get("total_lakh", 0.0) or 0.0)
         imp = float(((_get(world, "~rbk.sheet", self.key, {}) or {}).get("imports_lakh")) or im.get("total_lakh", 0.0) or 0.0)
         rem = float((_get(world, "abroad.month", self.key, {}) or {}).get("remittance_lakh", 0.0) or 0.0)
@@ -157,8 +181,9 @@ class Trade(BaseEngine):
         world.put("trade.bop", bop, self.key)
         prem_max = max([x["premium"] for x in goods.values()] or [0.0])
         return Result(indicators={"td_inr_usd_index": round(fx, 4), "td_usd_price_index": round(usd_price, 4), "td_licence_premium_max": round(prem_max, 4),
-                                  "td_cashew_volume_index": (lines.get("cashew") or {}).get("volume_index"), "td_ca_lakh": round(ca, 1)},
-                      assumptions=["A-TD-1", "A-TD-3", "A-TD-4", "A-TD-9", "A-TD-11", "A-TD-12", "A-TD-17"])
+                                  "td_cashew_volume_index": (lines.get("cashew") or {}).get("volume_index"), "td_ca_lakh": round(ca, 1),
+                                  "td_reexport_lakh": round(sum(rex.values()), 2)},
+                      assumptions=["A-TD-1", "A-TD-3", "A-TD-4", "A-TD-9", "A-TD-11", "A-TD-12", "A-TD-14", "A-TD-17"])
 
     def save(self, folder: Path) -> None:
         if self.st is not None:

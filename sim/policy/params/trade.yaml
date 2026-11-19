@@ -15,6 +15,20 @@ trade.links.channels.live_from:
   changes: []
   note: "params/trade.yaml links.channels.live_from"
 
+trade.links.fx_prices.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml links.fx_prices.live_from"
+
+trade.links.border.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml links.border.live_from"
+
 trade.faostat.pepper:
   unit: text
   default: pepper
@@ -203,3 +217,101 @@ trade.imports.quota_share.other_consumer:
   by: "claude"
   changes: []
   note: "params/trade.yaml imports.quota_share.other_consumer"
+
+trade.border.rules_in_force:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.rules_in_force"
+
+trade.border.barred:
+  unit: list
+  default: [sugar, other_food, cloth, other_consumer]
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.barred"
+
+trade.border.cost:
+  unit: number
+  default: 0.02
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.cost"
+
+trade.border.reexport_k:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.reexport_k"
+
+trade.border.enforcement_other:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.enforcement_other"
+
+trade.border.india_wedge.sugar:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.india_wedge.sugar"
+
+trade.border.india_wedge.other_food:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.india_wedge.other_food"
+
+trade.border.india_wedge.cloth:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.india_wedge.cloth"
+
+trade.border.india_wedge.kerosene_fuel:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.india_wedge.kerosene_fuel"
+
+trade.border.india_wedge.fuel_inputs:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.india_wedge.fuel_inputs"
+
+trade.border.india_wedge.raw_cashew:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.india_wedge.raw_cashew"
+
+trade.border.india_wedge.machinery:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.india_wedge.machinery"
+
+trade.border.india_wedge.intermediates:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.india_wedge.intermediates"
+
+trade.border.india_wedge.other_consumer:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml border.india_wedge.other_consumer"

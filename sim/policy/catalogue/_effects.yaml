@@ -209,6 +209,8 @@ entries:
     effects:
       - {type: programme, name: "Industrial training institutes and fellowships", head: "Industrial training institutes (act)", build_up_years: 1}
   trade.india_import_rules_1957:
-    effects: [{type: build, id: B-import-rules}]
+    effects:
+      - {type: build, id: B-import-rules}
+      - {type: set_param, param: trade.border.rules_in_force, value: 1}   # A-TD-14: barred goods are not re-exported from commencement
   industry.foreign_investment_act_1957:
     effects: [{type: build, id: B-industrial-policy}]

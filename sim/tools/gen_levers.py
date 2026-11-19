@@ -36,7 +36,7 @@ def main(argv=None):
                           f'  by: "{a.by}"', f"  changes: {yaml.safe_dump(ch, default_flow_style=True).strip() if ch else '[]'}",
                           f'  note: "params/{a.name}.yaml {".".join(pre + [str(k)])}"', ""])
     walk(src, [])
-    out_p.write_text("\n".join(lines), encoding="utf-8")
+    out_p.write_text("\n".join(lines), encoding="utf-8", newline="\n")   # LF on Windows too (text mode wrote CRLF)
     print(f"{out_p}: {sum(1 for l in lines if l.startswith(a.name + '.'))} levers")
 
 

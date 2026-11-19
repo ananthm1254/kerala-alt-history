@@ -4,6 +4,13 @@
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
+- **After the handover, 2026-11-19 (this machine, branch `claude/brave-rubin-22qp6n`):** handover `state/handover-2026-11-19.md`.
+  - Fixed: the devaluation bug (trade link `fx_prices`, A-TD-3b, 9999 until dated) and the 1959-06 halt (build `B-import-rules` done,
+    A-TD-14); the 1959 run from the approved 1958 World runs the whole year. Local setup fixes: abroad reads `country_year.csv` from
+    `paths.WORLD_DATA`; tests link canon runs by junction on Windows; `tools/gen_levers.py` writes LF.
+  - Method: D27 section 8, going live and retiring old engines (user).
+  - This branch does not hold the 1959 work on `adv/1959-spending` (approved 1959 proposal, T-0133/T-0134 Plan spending and budget
+    pins, the signed Soviet credit); both branches use ids T-0133 and T-0134 for different tasks. Joining them is open.
 - **Phases 1 and 2 of the engine programme built 2026-11-19 (D30-D32 approved as recommended; not canon). Every new link is OFF (9999) until the user dates it:**
   - K1 land (D26): engine `land`, shadow from 1959; links `land.links.*` (9). Proposed live 1960-01; the households rent link shifts the level (poverty -0.55 points).
   - K3 finance live (D30): links `finance_links.F1..F9`. **Two findings need the user before going live:** F1 (the RBK's rule takes the bank rate from 3% to 7% by end-1960, loans -20%) and F9 (the paper market raises Rs 233 lakh, not Rs 1,109, so monetised financing doubles).

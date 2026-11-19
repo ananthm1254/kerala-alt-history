@@ -132,7 +132,7 @@ builds:
   B-import-rules:
     title: "Import rules on goods bound for India (no re-export of barred goods)"
     packet: "T1 (trade)"
-    status: open
+    status: done   # 2026-11-19: trade.border (A-TD-14), lever trade.border.rules_in_force set by the act; tests/test_trade_fx_border.py
   B-lotteries:
     title: "State lotteries: tickets sold, prizes and the revenue they leave"
     packet: "unassigned (fiscal)"

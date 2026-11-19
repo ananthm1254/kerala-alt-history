@@ -160,6 +160,17 @@ class Money(BaseEngine):
         return Result(indicators=indicators, events=events, assumptions=assumptions, posts=posts)
 
     # ------------------------------------------------------------------------------------------------ v2 (T-0056)
+    def _fx_peg(self, world, label: str) -> float:
+        """A-TD-3b (D36 TD03, trade link `fx_prices`): while the link is live the price block reads the RBK's effective peg (`~rbk_policy.policy`,
+        the month before, the value trade.fx publishes; money runs before trade, so it reads the RBK directly). 1.0 while the link is off."""
+        from . import trade
+        if not trade.live(world, "fx_prices", label):
+            return 1.0
+        try:
+            return float((world.get("~rbk_policy.policy", self.key) or {}).get("peg_rate", 1.0) or 1.0)
+        except KeyError:
+            return 1.0
+
     def _inr_for(self, label: str) -> float:
         """A-MO6: Indian rupees per Kerala rupee at `label` (1.0 until the par is declared)."""
         if self.par_usd is None or self.fx is None:
@@ -262,7 +273,8 @@ class Money(BaseEngine):
         premium = float(food["open_market_premium"])
 
         # prices
-        out = price_month(world, self.key, tick, v["base"], premium, inr_per_krs)
+        peg = self._fx_peg(world, label)                   # A-TD-3b: 1.0 unless trade's fx_prices link is live
+        out = price_month(world, self.key, tick, v["base"], premium, inr_per_krs, peg=peg)
         if out is None:                                    # no plan for the year (not expected): the price level holds
             cpi, quint = float(self.ms.cpi), list(v["q"])
             now_wpi = float(self.ms.wpi_prev)
@@ -417,7 +429,7 @@ class Money(BaseEngine):
                                    "deposit_loss_lakh": loss_total,                       # K3 F6: households spread it over the cells
                                    **({"credit_fill": fill, **{"p5_" + k: x for k, x in v["p5"].items()}} if fill is not None else {})}, self.key)
         reserves = self._ledger_bal(world, "rbk", "reserves")
-        mo = {"wpi_india": now_wpi, "cpi_kerala": cpi, "bank_rate": rate, "peg_inr_per_krs": 1.0, "rbk_notes_crore": notes,
+        mo = {"wpi_india": now_wpi, "cpi_kerala": cpi, "bank_rate": rate, "peg_inr_per_krs": round(1.0 / peg, 6), "rbk_notes_crore": notes,
               "rbk_reserves_crore": reserves / 100.0, "cpi_quintile": quint}
         world.put("money.month", mo, self.key)
 
@@ -431,7 +443,7 @@ class Money(BaseEngine):
                       "bank_loans_lakh": round(L1, 1), "bank_credit_index": round(ci, 4), "bank_failures": len(failures)}
         if self.par_usd is not None:
             indicators["usd_per_krs"] = round(self.par_usd, 5)
-            indicators["inr_per_krs"] = round(inr_per_krs, 4)
+            indicators["inr_per_krs"] = round(inr_per_krs / peg, 4)
             indicators["krs_par_usd_cents"] = round(100 * self.par_usd, 3)
             cur_shares = fx.reserve_shares(self.fx, label, self.par_label)
             indicators["rbk_reserves_inr_share"] = round(cur_shares.get("INR", 0.0), 3)

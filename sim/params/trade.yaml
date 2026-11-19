@@ -5,6 +5,8 @@
 shadow_from: "1959-01"
 links:                          # each 9999 = shadow until the user sets a year (D36 section 3.4)
   channels: {live_from: 9999}
+  fx_prices: {live_from: 9999}   # A-TD-3b (D36 TD03): money's price block reads the RBK peg; the devaluation fix
+  border: {live_from: 9999}      # A-TD-14 (D36 TD08): re-exports to India into foreign's India relation (the reader is not built; the series is shadow)
 faostat:                        # A-TD-4: econ_m's export line -> world_export_year.csv good (world volume from 1961; 1959-60 held at 1961)
   pepper: pepper
   coconut_oil: coconut oil
@@ -22,6 +24,22 @@ imports:                        # A-TD-11, A-TD-12
   sigma_m: 2.0                  # (C): substitution between landed imports and home goods
   opening_share: 0.3            # (C): the import share of home absorption of each good at the opening
   quota_share:                  # quota as a share of the opening month's imports of the good at world prices; 0 = open (no quota)
+    sugar: 0
+    other_food: 0
+    cloth: 0
+    kerosene_fuel: 0
+    fuel_inputs: 0
+    raw_cashew: 0
+    machinery: 0
+    intermediates: 0
+    other_consumer: 0
+border:                         # A-TD-14 (D36 3.2 step 7, build B-import-rules): re-exports to India of goods imported from abroad
+  rules_in_force: 0             # 1 from the commencement of trade.india_import_rules_1957 (the act's set_param): barred goods are not re-exported
+  barred: [sugar, other_food, cloth, other_consumer]   # (C) goods India's 1957 import cuts barred: the RBK's consumer goods less kerosene
+  cost: 0.02                    # (C) the border cost, as world_trade.yaml's
+  reexport_k: 1.0               # (C) re-exports a month per unit of wedge gap, as a share of the month's imports of the good
+  enforcement_other: 0.0        # enforcement on goods India does not bar (0 = none)
+  india_wedge:                  # India's protection on the good above Kerala's (ad valorem); NEEDS-DATA before 1990, 0 = no gap, no re-export
     sugar: 0
     other_food: 0
     cloth: 0

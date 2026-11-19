@@ -1645,8 +1645,8 @@ Engine `world/engines/abroad.py` (phase physical, after demography; off to 1958,
 | A-K2-13 | Formal share 0.6; a quarter of formal remittances kept as NRI deposits (indicator only, KR-U10) | C | params/abroad.yaml |
 
 ## D36: trade, T1 first cut (builder Claude, 2026-11-19)
-Engine `world/engines/trade.py` (phase social; off to 1958, shadow from 1959-01), parameters `params/trade.yaml` (levers `trade.*`). Link
-`channels` only (9999). Tests `tests/test_trade.py`.
+Engine `world/engines/trade.py` (phase social; off to 1958, shadow from 1959-01), parameters `params/trade.yaml` (levers `trade.*`). Links
+`channels`, `fx_prices` (A-TD-3b) and `border` (A-TD-14), all 9999. Tests `tests/test_trade.py`, `tests/test_trade_fx_border.py`.
 
 | Id | Assumption | Grade | Where |
 |---|---|---|---|
@@ -1656,6 +1656,8 @@ Engine `world/engines/trade.py` (phase social; off to 1958, shadow from 1959-01)
 | A-TD-9 | Armington elasticity 3.8 (meta-analysis median, range 2.5-5.1); opening share 0.5 | S, C | trade.armington_share |
 | A-TD-11, 12 | Import quotas as a share of the opening month's value (0 = open); the licence premium solves the import share to the quota | C | trade.import_premium |
 | A-TD-17 | Balance of payments: econ_m exports, imports engine + RBK sheet imports, K2 remittances | B | Trade.step |
+| A-TD-3b | (2026-11-19, link `fx_prices`, 9999) The devaluation fix. While the link is live, money's price block multiplies both India's WPI in Kerala rupees and the rupee price of the dollar by the RBK's effective peg (`~rbk_policy.policy` peg_rate, the month before), so a devaluation raises India-priced and world-priced sector prices and the CPI. Money reads the RBK directly because it runs before trade (the same value trade.fx publishes). No renormalisation: the 1952 price base and the approved 1958 World both have peg 1.0, so going live in 1959 changes nothing at the switch; a link switched on after a devaluation would show the cumulative devaluation at once, as the prices then catch up. Export receipts (econ_m A-RB-2) and import values (imports A-RB-2) keep their own peg terms: different flows, no double count (D27 section 8) | B | money.Money._fx_peg, money_v2.now_point |
+| A-TD-14 | (2026-11-19, build B-import-rules done, link `border`, 9999) Re-exports to India by good = reexport_k x max(0, India's wedge - the border cost) x the month's imports of the good x (1 - enforcement); enforcement 1 for goods India bars while `trade.border.rules_in_force` (set to 1 by trade.india_import_rules_1957 at commencement), else 0. First cut: Kerala's tariff on the good is 0 (no schedule yet) and the scale is Kerala's own imports, not India's demand. Barred goods sugar, other food, cloth and other consumer goods (C: India's 1957 cuts on consumer goods). India's wedge is 0 by default (NEEDS-DATA before 1990), so the series is 0 until the wedge is set; the rule's effect is tested with a non-zero wedge | C | trade.reexports, params/trade.yaml border |
 
 ## D37: society v2, K4 first cut (builder Claude, 2026-11-19)
 Engine `world/engines/society_v2.py` (phase social; off to 1958, shadow from 1959-01), parameters `params/society_v2.yaml` (levers
