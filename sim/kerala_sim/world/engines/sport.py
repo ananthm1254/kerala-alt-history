@@ -172,6 +172,10 @@ class Sport(BaseEngine):
         if m == 5:
             champ_cfg = cfg.get("championship", {})
             elo = champ_cfg.get("elo", {})
+            from . import sport_talent as _sg                # D41 SG01: the divisions' Elo drift with their football talent while sport_talent.links.championship is live
+            _sy = _sg.read(world, tick.label, "championship", "sport_talent.year")
+            if _sy:
+                elo = {k: v + float(_sy["championship_elo_delta"].get(k.lower(), 0.0)) for k, v in elo.items()}
             rot = champ_cfg.get("rotation", {}).get(y) or champ_cfg.get("rotation", {}).get(str(y))
             if not rot:
                 rot = {"semis": [["Travancore", "Malabar"], ["Cochin", "Canara"]], "venue": "Thrissur"}

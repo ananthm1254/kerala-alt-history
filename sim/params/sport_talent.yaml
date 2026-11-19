@@ -1,0 +1,29 @@
+# K9 sport talent (sim/design/D41 section 3C, phase 5 of D27; built 2026-11-19, first cut G0 plus the championship link). Off to 1958,
+# shadow from 1959-01. Every leaf a lever `sport_talent.<path>`. Assumptions A-SG-* in sim/ENGINES.md. C = calibration; all C here.
+shadow_from: "1959-01"
+links:
+  championship: {live_from: 9999}  # SG01: sport's inter-division Elo = A-SP3 + beta_elo x ln(T_football,d / open)
+  games: {live_from: 9999}         # SG02: NOT BUILT as events in the first cut; the Games results are records only
+  actors_life: {live_from: 9999}   # SG03: NOT BUILT in the first cut
+  budget: {live_from: 9999}        # SG04: NOT BUILT
+  channels: {live_from: 9999}      # SG05
+  proposals: {live_from: 9999}     # SG06
+youth_share: 0.27                  # of the population aged 15-29 (C; demography's array is shadow: A-SG-2b)
+div_share: {travancore: 0.38, cochin: 0.17, malabar: 0.37, canara: 0.08}   # youth by division (C)
+talent:                            # A-SG-2
+  participation: {athletics: 0.010, football: 0.020, hockey: 0.004, swimming: 0.002}
+  a_school: 0.5                    # on literacy over the opening
+  b_income: 0.3                    # on real income per head over the opening
+  c_health: 0.5                    # on 1 / health mort_mult mean over the opening
+  g_programme: 0.3                 # on (1 + programme units / open_units)
+  beta_elo: 40                     # Elo points a log unit of talent
+programme: {units: 0.0, open_units: 10.0, cost_lakh_per_unit: 1.0}
+games:                             # A-SG-3
+  entry: {olympics_summer: 1, asian_games: 1, commonwealth_games: 1}
+  entrants: {athletics: 4, football: 0, hockey: 1, swimming: 2}
+  w_drift: 5                       # the world medal level rises this many Elo a year
+  p_medal_open:                    # P(medal) an entrant at 1959 (athletics 1 in 100, A-SPG9; others C)
+    olympics_summer: {athletics: 0.01, football: 0.01, hockey: 0.03, swimming: 0.005}
+    asian_games: {athletics: 0.08, football: 0.10, hockey: 0.15, swimming: 0.04}
+    commonwealth_games: {athletics: 0.03, football: 0.0, hockey: 0.0, swimming: 0.01}
+proposals: {medals_none_years: 8}  # no medal in this many years of Games: propose a sports body (the 1954 council is a template)

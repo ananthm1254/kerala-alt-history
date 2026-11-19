@@ -1,0 +1,317 @@
+# Levers generated from params/sport_talent.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+sport_talent.shadow_from:
+  unit: text
+  default: 1959-01
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml shadow_from"
+
+sport_talent.links.championship.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml links.championship.live_from"
+
+sport_talent.links.games.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml links.games.live_from"
+
+sport_talent.links.actors_life.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml links.actors_life.live_from"
+
+sport_talent.links.budget.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml links.budget.live_from"
+
+sport_talent.links.channels.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml links.channels.live_from"
+
+sport_talent.links.proposals.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml links.proposals.live_from"
+
+sport_talent.youth_share:
+  unit: number
+  default: 0.27
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml youth_share"
+
+sport_talent.div_share.travancore:
+  unit: number
+  default: 0.38
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml div_share.travancore"
+
+sport_talent.div_share.cochin:
+  unit: number
+  default: 0.17
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml div_share.cochin"
+
+sport_talent.div_share.malabar:
+  unit: number
+  default: 0.37
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml div_share.malabar"
+
+sport_talent.div_share.canara:
+  unit: number
+  default: 0.08
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml div_share.canara"
+
+sport_talent.talent.participation.athletics:
+  unit: number
+  default: 0.01
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml talent.participation.athletics"
+
+sport_talent.talent.participation.football:
+  unit: number
+  default: 0.02
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml talent.participation.football"
+
+sport_talent.talent.participation.hockey:
+  unit: number
+  default: 0.004
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml talent.participation.hockey"
+
+sport_talent.talent.participation.swimming:
+  unit: number
+  default: 0.002
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml talent.participation.swimming"
+
+sport_talent.talent.a_school:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml talent.a_school"
+
+sport_talent.talent.b_income:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml talent.b_income"
+
+sport_talent.talent.c_health:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml talent.c_health"
+
+sport_talent.talent.g_programme:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml talent.g_programme"
+
+sport_talent.talent.beta_elo:
+  unit: number
+  default: 40
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml talent.beta_elo"
+
+sport_talent.programme.units:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml programme.units"
+
+sport_talent.programme.open_units:
+  unit: number
+  default: 10.0
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml programme.open_units"
+
+sport_talent.programme.cost_lakh_per_unit:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml programme.cost_lakh_per_unit"
+
+sport_talent.games.entry.olympics_summer:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.entry.olympics_summer"
+
+sport_talent.games.entry.asian_games:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.entry.asian_games"
+
+sport_talent.games.entry.commonwealth_games:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.entry.commonwealth_games"
+
+sport_talent.games.entrants.athletics:
+  unit: number
+  default: 4
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.entrants.athletics"
+
+sport_talent.games.entrants.football:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.entrants.football"
+
+sport_talent.games.entrants.hockey:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.entrants.hockey"
+
+sport_talent.games.entrants.swimming:
+  unit: number
+  default: 2
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.entrants.swimming"
+
+sport_talent.games.w_drift:
+  unit: number
+  default: 5
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.w_drift"
+
+sport_talent.games.p_medal_open.olympics_summer.athletics:
+  unit: number
+  default: 0.01
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.p_medal_open.olympics_summer.athletics"
+
+sport_talent.games.p_medal_open.olympics_summer.football:
+  unit: number
+  default: 0.01
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.p_medal_open.olympics_summer.football"
+
+sport_talent.games.p_medal_open.olympics_summer.hockey:
+  unit: number
+  default: 0.03
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.p_medal_open.olympics_summer.hockey"
+
+sport_talent.games.p_medal_open.olympics_summer.swimming:
+  unit: number
+  default: 0.005
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.p_medal_open.olympics_summer.swimming"
+
+sport_talent.games.p_medal_open.asian_games.athletics:
+  unit: number
+  default: 0.08
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.p_medal_open.asian_games.athletics"
+
+sport_talent.games.p_medal_open.asian_games.football:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.p_medal_open.asian_games.football"
+
+sport_talent.games.p_medal_open.asian_games.hockey:
+  unit: number
+  default: 0.15
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.p_medal_open.asian_games.hockey"
+
+sport_talent.games.p_medal_open.asian_games.swimming:
+  unit: number
+  default: 0.04
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.p_medal_open.asian_games.swimming"
+
+sport_talent.games.p_medal_open.commonwealth_games.athletics:
+  unit: number
+  default: 0.03
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.p_medal_open.commonwealth_games.athletics"
+
+sport_talent.games.p_medal_open.commonwealth_games.football:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.p_medal_open.commonwealth_games.football"
+
+sport_talent.games.p_medal_open.commonwealth_games.hockey:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.p_medal_open.commonwealth_games.hockey"
+
+sport_talent.games.p_medal_open.commonwealth_games.swimming:
+  unit: number
+  default: 0.01
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml games.p_medal_open.commonwealth_games.swimming"
+
+sport_talent.proposals.medals_none_years:
+  unit: number
+  default: 8
+  by: "claude"
+  changes: []
+  note: "params/sport_talent.yaml proposals.medals_none_years"
