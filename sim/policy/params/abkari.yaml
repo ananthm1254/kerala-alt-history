@@ -12,14 +12,14 @@ abkari.links.revenue.live_from:
   unit: number
   default: 9999
   by: "claude"
-  changes: []
+  changes: [{from: "1961-01", value: 1961, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/abkari.yaml links.revenue.live_from"
 
 abkari.links.workforce.live_from:
   unit: number
   default: 9999
   by: "claude"
-  changes: []
+  changes: [{from: "1961-01", value: 1961, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/abkari.yaml links.workforce.live_from"
 
 abkari.base_to_open:

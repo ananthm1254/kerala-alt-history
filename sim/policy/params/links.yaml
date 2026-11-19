@@ -5,7 +5,7 @@ links.taluk_pop.live_from:
   unit: number
   default: 9999
   by: "claude:D23"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/links.yaml taluk_pop.live_from"
 
 links.hh_income.live_from:
@@ -194,28 +194,28 @@ links.labour_div.live_from:
   unit: number
   default: 9999
   by: "claude:D23"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/links.yaml labour_div.live_from"
 
 links.migration_pull.live_from:
   unit: number
   default: 9999
   by: "claude:D23"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/links.yaml migration_pull.live_from"
 
 links.hh_demand.live_from:
   unit: number
   default: 9999
   by: "claude:D23"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/links.yaml hh_demand.live_from"
 
 links.skills.live_from:
   unit: number
   default: 9999
   by: "claude:D23"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/links.yaml skills.live_from"
 
 links.skills.epsilon:
@@ -355,7 +355,7 @@ links.location.live_from:
   unit: number
   default: 9999
   by: "claude:D23"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/links.yaml location.live_from"
 
 links.location.mobile_share:
@@ -516,7 +516,7 @@ links.k8.capacity_payroll.live_from:
   unit: number
   default: 9999
   by: "claude:D41"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/links.yaml k8.capacity_payroll.live_from"
 
 links.k8.foreign_dependence.live_from:
@@ -530,14 +530,14 @@ links.k8.world_price.live_from:
   unit: number
   default: 9999
   by: "claude:D41"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/links.yaml k8.world_price.live_from"
 
 links.k8.channels.live_from:
   unit: number
   default: 9999
   by: "claude:D41"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/links.yaml k8.channels.live_from"
 
 links.k8.cadres.administration:

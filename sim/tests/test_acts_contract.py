@@ -178,7 +178,7 @@ def test_set_param_and_at():
 def test_delta_and_switch():
     w, eng = _World(), Acts()
     old = w.tree.value("food.ration.issue_price", "1959-01")
-    links = [p[:-len(".live_from")] for p in w.tree.params if p.endswith(".live_from")]
+    links = [p[:-len(".live_from")] for p in w.tree.params if p.endswith(".live_from") and not w.tree.params[p].changes]   # a lever with a later dated change (D42 section 8) refuses an earlier one
     ev = _ev("pinned:t2", effects=[{"type": "set_param", "param": "food.ration.issue_price", "delta": 0.5, "relative": True}]
              + ([{"type": "switch", "link": links[0]}] if links else []))
     _run(eng, w, ["1960-04"], {"1960-04": [ev]})

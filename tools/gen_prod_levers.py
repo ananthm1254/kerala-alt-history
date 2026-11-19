@@ -33,10 +33,14 @@ def main():
            "# Only a lever with a dated change acts (set it with a steering directive `set_param`, a catalogue instrument or an event);",
            "# the default mirrors params/prod/prod.yaml or techniques.csv when generated.", ""]
     n = 0
+    import yaml
+    lev = ROOT / "sim" / "policy" / "params" / "prod_levers.yaml"
+    kept = {k: v.get("changes") for k, v in ((yaml.safe_load(lev.read_text(encoding="utf-8")) or {}).items() if lev.exists() else []) if isinstance(v, dict) and v.get("changes")}   # dated changes survive a rerun
 
     def add(path, default, unit, note):
         nonlocal n
-        out.extend([f"{path}:", f"  unit: {unit}", f"  default: {default}", '  by: "generated:prod.yaml"', "  changes: []", f'  note: "{note}"', ""])
+        ch = yaml.safe_dump(kept[path], default_flow_style=True, width=10**6).strip() if path in kept else "[]"
+        out.extend([f"{path}:", f"  unit: {unit}", f"  default: {default}", '  by: "generated:prod.yaml"', f"  changes: {ch}", f'  note: "{note}"', ""])
         n += 1
     for k, v in par.items():
         if k in SKIP_TOP:

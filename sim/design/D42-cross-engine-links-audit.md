@@ -146,3 +146,29 @@ Each item is dated from 1959 by a parameter; the 1958 replay is unchanged to the
 - **O03 follow-up:** money's annual mean in December's record is the year just ending (econ.year describes it from January), so the January readers of infra and distribution no longer deflate a year's GDP by the year before's prices. The 1960 pilot (links off) runs clean; 1959 is unchanged.
 - **X3 not built** in this pass (emigrants leaving demography, behind `abroad.links.demography` at 9999): left for the next build, as the brief allowed when the budget ran short.
 - **Full suite** after O10: 1722 passed, 2 failed, both known before (test_params_tree::test_load_all, test_world_big::test_handover_mid_span_refused). The third known failure, test_world_demography_v2::test_no_canon_reads_shadow, now passes (O01).
+
+## 8. Live dates (lead, 2026-11-20; user: "if needed to have live data movement between engines then do that", "take the recommended")
+Dated as `changes` on the levers in `sim/policy/params/*.yaml` (`by: "claude (D42 section 8 ...)"`): the params files keep 9999, so
+deleting a change undoes a date. 1947-1959 are untouched. `tools/gen_prod_levers.py` now keeps dated changes when it regenerates.
+
+**Live from 1960 (56 levers with abkari):** K2 `remittance`, `politics`; X2 `kuttanad`, `flood`, `landslide`; X1 `econ_output`; K7 `staffing`,
+`sanitation`, `research`; K8 `world_price`, `capacity_payroll`; K1 `hh_rent`, `agri_tenure`, `finance_price`, `budget`, `tribunals`,
+`organisation`; D24 `fertility`, `graduates_middle`, `payroll_driver`, `society_literacy`, `demography_edu`; research `agri_yield`,
+`econ_tfp`, `prod_z`, `prod_adapt`, `variants`; I1 `irrigation`, `plan_heads`, `health_water`, `power`, `import_cap`, `budget`; D23
+`taluk_pop`, `labour_div`, `migration_pull`, `hh_demand`, `skills`, `location`; production `index_to_econ_m`, `labour_tiers`; T1
+`fx_prices`; every `channels` link; K9 `championship`. **From 1961:** C2 `revenue`, `workforce` (the world-state proposal).
+
+**Left at 9999, with the reason:**
+| Link | Why not |
+|---|---|
+| C1 `households_v2.live_from` | household saving five times the links-off level from 1960 (`pilot-1959-shadow` REPORT): check C1's saving first |
+| K3 `finance_links.F1`-`F9` | bank lending 35% lower by 1961; world-state: K3 waits on the F1 and F9 findings |
+| K1 `hh_class`, `politics` | acts passed jump (2 to 13 in December 1961): look at which acts before reading it as behaviour |
+| K7 `poverty` | the mortality factor swings to 0.976 each June (households' seasonal deprivation): one-link pilot first (handover) |
+| D23 `hh_income` | deprivation max +44% from 1960 |
+| D1 `ration_qty` | first suspect for the food share reaching 70% by 1978 (handover 3.1) |
+| production `retire_trend_add`, `investment_posts` | (b) retires a negative addition (A-PD-L2); (d) not built (A-PD-L4) |
+| no reader | `education.child_mortality`, `environment.proposals`, `fisheries.proposals`, `infra.air`, `infra.network`, `k8.foreign_dependence`, `trade.border`, `sport_talent.games` / `actors_life` / `proposals` / `budget` |
+
+Tests that assumed no lever has a dated change now allow only these (`test_acts_contract`, `test_d24_e0`, `test_prod_levers`).
+`tools/pilot_run.py`: `off` now runs the dated set; `nolinks` forces every switch to 9999; `all` switches everything on.

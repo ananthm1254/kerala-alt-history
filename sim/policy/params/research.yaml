@@ -490,33 +490,33 @@ research.links.econ_tfp.live_from:
   unit: number
   default: 9999
   by: "claude:D24"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/research.yaml links.econ_tfp.live_from"
 
 research.links.prod_z.live_from:
   unit: number
   default: 9999
   by: "claude:D24"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/research.yaml links.prod_z.live_from"
 
 research.links.prod_adapt.live_from:
   unit: number
   default: 9999
   by: "claude:D24"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/research.yaml links.prod_adapt.live_from"
 
 research.links.agri_yield.live_from:
   unit: number
   default: 9999
   by: "claude:D24"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/research.yaml links.agri_yield.live_from"
 
 research.links.variants.live_from:
   unit: number
   default: 9999
   by: "claude:D24"
-  changes: []
+  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
   note: "params/research.yaml links.variants.live_from"

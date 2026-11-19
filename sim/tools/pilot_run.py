@@ -21,6 +21,11 @@ if scen in ("live", "p3live"):   # the proposed dates (D26 9, D30 F3-U2, D31 C1-
     if only:
         sets = {k: v for k, v in sets.items() if any(k.startswith(p) for p in only.split(","))}
     dirs = [{"id": f"P{i}", "set_param": k, "value": v, "from": "1959-01", "reason": "pilot"} for i, (k, v) in enumerate(sets.items())]
+elif scen == "nolinks":   # every live_from and prod.live lever forced to 9999 from 1959 (undoes the dated changes of D42 section 8)
+    from kerala_sim.world.params_tree import ParamTree
+    _t = ParamTree.load()
+    dirs = [{"id": f"N{i}", "set_param": k, "value": 9999, "from": "1959-01", "reason": "pilot nolinks"}
+            for i, k in enumerate(k for k in _t.params if k.endswith("live_from") or k.startswith("prod.live."))]
 elif scen == "all":     # experiment (user 2026-11-19): every live_from lever in the tree from 1959, I1 approving its own proposals by rule
     from kerala_sim.world.params_tree import ParamTree
     _t = ParamTree.load()
@@ -34,6 +39,11 @@ elif scen == "all":     # experiment (user 2026-11-19): every live_from lever in
 st = S.validate({"year": 1959, "seeds": {"canon": 1959}, "start_from": "world-1958-01_1958-12-steer-s1958/world_approved", "reseed": True,
                  "clear_halt": True, "autonomy": {"autonomous": True}, "directives": dirs})
 w = S.load_world(st); w.steer = st
+if scen in ("all", "nolinks"):   # the scenario sets these levers from 1959-01: clear their dated changes (D42 section 8) in memory first,
+    _tree = getattr(w.by_key.get("params"), "tree", None)   # or the tree refuses an earlier change ("cannot rewrite history")
+    for _d in dirs:
+        if _tree is not None and _d["set_param"] in _tree.params:
+            _tree.params[_d["set_param"]].changes = []
 gov = w.by_key.get("government")
 if gov is not None:
     gov.stop_on_fork = False     # a pilot records critical forks and lets the model's choice stand (as gate_c and phasec_smoke do)

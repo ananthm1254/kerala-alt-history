@@ -58,4 +58,5 @@ def test_generated_levers_load_and_cover_every_technique():
     for t in cat.tech_ids:
         for k in ("tech_first", "tech_capital_mult", "banned"):
             assert f"prod.{k}.{t}" in tree.params
-    assert all(not p.changes for k, p in tree.params.items() if k.startswith("prod."))     # nothing acts until a session sets it
+    assert all(not p.changes or (k.startswith("prod.live.") and all(c.by.startswith("claude (D42") for c in p.changes))
+               for k, p in tree.params.items() if k.startswith("prod."))     # nothing acts until a session sets it, but the D42 live dates
