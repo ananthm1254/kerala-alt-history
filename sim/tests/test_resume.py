@@ -16,11 +16,12 @@ pytestmark = pytest.mark.skipif(not (paths.RUNS / APPROVED / "world_approved" / 
 END = "1959-03"
 
 
+from conftest import link_runs
+
+
 @pytest.fixture()
 def runs(tmp_path, monkeypatch):
-    for d in paths.RUNS.iterdir():               # the engines read other canon runs; new runs are written here, not in runs/
-        if d.name not in ("scratch", "LOG.md"):
-            (tmp_path / d.name).symlink_to(d)
+    link_runs(paths.RUNS, tmp_path)               # the engines read other canon runs; new runs are written here, not in runs/
     monkeypatch.setattr(paths, "RUNS", tmp_path)
     monkeypatch.setattr(runlog, "RUNS", tmp_path)
     return tmp_path

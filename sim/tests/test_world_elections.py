@@ -154,6 +154,8 @@ def test_election_autonomous(tmp_path):
 
 
 def test_reports_written(tmp_path, monkeypatch):
+    from conftest import link_runs
+    link_runs(paths.RUNS, tmp_path)              # the 1951 run reads canon runs (kickoff-1948-preview-s1948)
     monkeypatch.setattr(paths, "RUNS", tmp_path)
     monkeypatch.setattr(runlog, "RUNS", tmp_path)
     world = _get_election_halt_world(tmp_path)

@@ -20,7 +20,7 @@ def gcc_series() -> tuple[dict, dict]:
     """({year: GCC employment, persons}, {year: GCC population}) from data/world/country_year.csv."""
     emp: dict[int, dict] = {}
     pop: dict[int, dict] = {}
-    with open(paths.SIM / "data" / "world" / "country_year.csv", encoding="utf-8") as f:
+    with open(paths.WORLD_DATA / "world" / "country_year.csv", encoding="utf-8") as f:   # outside the tree (paths.WORLD_DATA), as fate.py
         for r in csv.DictReader(f):
             if r["country"] in GCC and r["series"] in ("emp", "SP.POP.TOTL") and r["value"]:
                 (emp if r["series"] == "emp" else pop).setdefault(int(r["year"]), {})[r["country"]] = float(r["value"])
