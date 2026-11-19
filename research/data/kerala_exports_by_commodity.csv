@@ -1,0 +1,63 @@
+year,value,unit,source,tag
+1960-61,19.7,kt coffee India exports,Economic Survey 1999-2000 App 7.3(A) Principal Exports (DGCI&S) https://indiabudget.gov.in/budget_archive/es2000-01/app7.3-A.pdf,P
+1970-71,32.2,kt coffee,same,P
+1980-81,87.3,kt coffee,same,P
+1990-91,86.5,kt coffee,same,P
+2000-01,184.9,kt coffee,Economic Survey 2007-08 tab73a https://indiabudget.gov.in/budget_archive/es2007-08/chapt2008/tab73a.pdf,P
+1960-61,7,Rs crore coffee,ES 1999-2000 App 7.3(A),P
+1970-71,25,Rs crore coffee,same,P
+1980-81,214,Rs crore coffee,same,P
+1990-91,252,Rs crore coffee,same,P
+2000-01,1185,Rs crore coffee,ES 2007-08 tab73a,P
+1960-61,199.2,kt tea and mate,ES 1999-2000 App 7.3(A),P
+1970-71,199.1,kt tea and mate,same,P
+1980-81,229.2,kt tea and mate,same,P
+1990-91,199.1,kt tea and mate,same,P
+2000-01,202.4,kt tea and mate,ES 2007-08 tab73a,P
+1960-61,124,Rs crore tea and mate,ES 1999-2000 App 7.3(A),P
+1970-71,148,Rs crore tea and mate,same,P
+1980-81,426,Rs crore tea and mate,same,P
+1990-91,1070,Rs crore tea and mate,same,P
+2000-01,1976,Rs crore tea and mate,ES 2007-08 tab73a,P
+1960-61,43.6,kt cashew kernels,ES 1999-2000 App 7.3(A),P
+1970-71,60.6,kt cashew kernels,same,P
+1980-81,32.3,kt cashew kernels,same,P
+1990-91,55.5,kt cashew kernels,same,P
+2000-01,83.8,kt cashew kernels,ES 2007-08 tab73a,P
+1960-61,19,Rs crore cashew kernels,ES 1999-2000 App 7.3(A),P
+1970-71,57,Rs crore cashew kernels,same,P
+1980-81,140,Rs crore cashew kernels,same,P
+1990-91,447,Rs crore cashew kernels,same,P
+2000-01,1883,Rs crore cashew kernels,ES 2007-08 tab73a,P
+1960-61,47.2,kt spices (all spices not only pepper),ES 1999-2000 App 7.3(A),P
+1970-71,46.9,kt spices,same,P
+1980-81,84.2,kt spices (value in same table Rs 11 crore looks like a printing error - NEEDS-DATA),same,P
+1990-91,103.3,kt spices,same,P
+2000-01,244.9,kt spices,ES 2007-08 tab73a,P
+1960-61,17,Rs crore spices,ES 1999-2000 App 7.3(A),P
+1970-71,39,Rs crore spices,same,P
+1980-81,11,Rs crore spices (suspect as printed),same,P
+1990-91,239,Rs crore spices,same,P
+2000-01,1619,Rs crore spices,ES 2007-08 tab73a,P
+1960-61,19.9,kt fish and fish preparations,ES 1999-2000 App 7.3(A),P
+1970-71,32.6,kt fish and fish preparations,same,P
+1980-81,69.4,kt fish and fish preparations,same,P
+1990-91,158.9,kt fish and fish preparations,same,P
+2000-01,502.6,kt fish and fish preparations,ES 2007-08 tab73a,P
+1960-61,5,Rs crore fish,ES 1999-2000 App 7.3(A),P
+1970-71,31,Rs crore fish,same,P
+1980-81,217,Rs crore fish,same,P
+1990-91,960,Rs crore fish,same,P
+2000-01,6367,Rs crore fish,ES 2007-08 tab73a,P
+1960-61,6,Rs crore coir yarn and manufactures,ES 1999-2000 App 7.3(A),P
+1970-71,13,Rs crore coir yarn and manufactures,same,P
+1980-81,17,Rs crore coir yarn and manufactures,same,P
+1990-91,48,Rs crore coir yarn and manufactures,same,P
+2000-01,221,Rs crore coir yarn and manufactures,ES 2007-08 tab73a,P
+1970-71,52211,tonnes coir products+fibre+yarn exports (Coir Board via conference paper; via search summary - verify),https://ccriindia.org/trade_and_market_or_coir.html,S
+1986-87,23214,tonnes coir exports (same source),same,S
+1990-91,27926,tonnes coir exports (same source),same,S
+1960-61,642,Rs crore India total merchandise exports,ES 1999-2000 App 7.3(A),P
+1970-71,1535,Rs crore India total exports,same,P
+1980-81,6711,Rs crore India total exports,same,P
+1990-91,32553,Rs crore India total exports,same,P

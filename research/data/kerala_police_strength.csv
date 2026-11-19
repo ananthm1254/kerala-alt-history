@@ -1,0 +1,13 @@
+year,value,unit,source,tag
+2005,35216,Kerala civil police actual strength 31 Dec,MoSPI Statistical Abstract India 2006 Table 31.15 (NCRB),P
+2005,7878,Kerala armed police actual,same,P
+2005,43094,Kerala total police actual,Table 31.16,P
+2005,110.9,Kerala policemen per 100 sq km,Table 31.16,P
+2005,1.3,Kerala policemen per 1000 population,Table 31.16,P
+2005,3.9,Kerala IPC cases (for investigation incl pending 135763) per civil policeman,Table 31.16,P
+1991,1152586,India total police actual (civil 903849 armed 248737),Table 31.16,P
+2000,1296763,India total police,Table 31.16,P
+2005,1342858,India total police,Table 31.16,P
+1991,1.4,India policemen per 1000 pop,Table 31.16,P
+2005,1.2,India policemen per 1000 pop,Table 31.16,P
+c.2022,62618,Kerala sanctioned strength (BPRD via Wikipedia Kerala Police; exact date NEEDS-DATA),https://en.wikipedia.org/wiki/Kerala_Police,W

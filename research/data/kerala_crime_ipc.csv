@@ -1,0 +1,30 @@
+year,value,unit,source,tag
+2005,104350,Kerala IPC cognizable crimes total,MoSPI Statistical Abstract India 2006 Table 31.1 (NCRB) https://www.mospi.gov.in/sites/default/files/reports_and_publication/cso_research_and_publication_unit/Statistical_Abstract%20_India/2006/sa_06_crime_statistics.pdf,P
+2005,388,Kerala murder,same,P
+2005,110,Kerala dacoity,same,P
+2005,621,Kerala robbery,same,P
+2005,4110,Kerala burglary,same,P
+2005,5454,Kerala theft,same,P
+2005,6535,Kerala riots,same,P
+2005,87132,Kerala other IPC,same,P
+1991,1678375,India IPC total,same Table 31.1,P
+1996,1709576,India IPC total,same,P
+2000,1771084,India IPC total,same,P
+2005,1822602,India IPC total,same,P
+1991,39174,India murder,same,P
+2000,37399,India murder,same,P
+2005,32719,India murder,same,P
+1951,650000,India IPC total (SATP Chakraborty),https://www.satp.org/satporgtp/publication/faultlines/volume14/Article5.htm,S
+1961,625000,India IPC total,same,S
+1971,953000,India IPC total,same,S
+1981,1386000,India IPC total,same,S
+1951,179.9,India IPC per lakh,same,S
+1961,142.9,India IPC per lakh,same,S
+1971,172.8,India IPC per lakh,same,S
+1981,200.8,India IPC per lakh,same,S
+1990,230.5,Kerala all-crime rate per lakh (opinion column citing NCRB; verify),https://swaminomics.org/kerala-debate-its-crime-data-does-tell-a-grim-story-2/,W
+2009,341.5,Kerala IPC rate per lakh (highest among states),NCRB Crime in India 2009 Figures at a Glance https://www.latestlaws.com/wp-content/uploads/2018/07/National-Crime-Record-Bureau-Report-NCRB-2009.pdf,P
+2009,181.4,India IPC rate per lakh,same,P
+2012,455.8,Kerala crime rate per lakh,Wikipedia Crime in India / swaminomics (verify NCRB),W
+2022,661,Kerala IPC rate per lakh,Onmanorama 2023-12-04 citing NCRB 2022,W
+2022,258.1,India IPC rate per lakh,same,W
