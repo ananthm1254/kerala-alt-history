@@ -106,7 +106,7 @@ class Justice(BaseEngine):
     phase = "social"
     after = ("households", "labour", "community", "society_v2", "abkari", "land", "payroll", "society")
     reads = ("population.total", "~demography.N", "~econ.year", "households.month", "~abkari.month", "~society_v2.month", "~society.literacy",
-             "payroll.year")
+             "payroll.year", "~labour.month")
     writes = ("justice.month", "justice.year")
     posts = ()
     handles = ("strike", "hartal", "protest", "riot")
@@ -123,7 +123,15 @@ class Justice(BaseEngine):
             self.queue.append({"kind": event.get("kind"), "id": event.get("id"), "size": n, "division": event.get("division")})
         return Result()
 
-    def _x(self, world) -> dict:
+    def _unemployment(self, world, p, year: int, ey: dict):
+        """A-D42-O04: from `unemployment_from_labour` the owner's rate (`~labour.month unemployment_rate`, in per cent); econ.year's own
+        unemployment_pct before (econ's labour force is 3.5% larger: 7.67% against 5.09% in December 1958)."""
+        if int(year) >= int(float(p.get("unemployment_from_labour", 9999))):
+            u = (_get(world, "~labour.month", self.key, {}) or {}).get("unemployment_rate")
+            return None if u is None else 100.0 * float(u)
+        return ey.get("unemployment_pct")
+
+    def _x(self, world, p=None, year: int = 0) -> dict:
         ey = _get(world, "~econ.year", self.key, {}) or {}
         hm = _get(world, "households.month", self.key, {}) or {}
         ab = _get(world, "~abkari.month", self.key, {}) or {}
@@ -132,7 +140,7 @@ class Justice(BaseEngine):
         tot = ab.get("totals") if isinstance(ab.get("totals"), dict) else ab
         pg = float(tot.get("arrack_pg", 0.0) or 0.0) + float(tot.get("illicit_pg", 0.0) or 0.0)
         lit = _get(world, "~society.literacy", self.key, None)
-        x = {"unemployment": ey.get("unemployment_pct"), "poverty": hm.get("poverty_pct"),
+        x = {"unemployment": self._unemployment(world, p or {}, year, ey), "poverty": hm.get("poverty_pct"),
              "alcohol": math.log(pg / max(pop, 1.0)) if pg > 0 else None,
              "tension": float(sv["tension_index"].get("hindu_muslim", 1.0)) - 1.0 if sv.get("tension_index") else None,
              "literacy": lit}
@@ -169,7 +177,7 @@ class Justice(BaseEngine):
             self.queue = []
             return Result()
         pop = float(_get(world, "population.total", self.key, 0.0) or 0.0)
-        x = self._x(world)
+        x = self._x(world, p, tick.year)
         police = self._police(world)
         if self.st is None:
             self.st = self._open(world, p, pop, x, police)

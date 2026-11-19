@@ -8,6 +8,13 @@ justice.shadow_from:
   changes: []
   note: "params/justice.yaml shadow_from"
 
+justice.unemployment_from_labour:
+  unit: number
+  default: 1959
+  by: "claude"
+  changes: []
+  note: "params/justice.yaml unemployment_from_labour"
+
 justice.links.channels.live_from:
   unit: number
   default: 9999

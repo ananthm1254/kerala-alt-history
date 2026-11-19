@@ -48,3 +48,17 @@ def test_l01_remittance_scales_by_the_peg_from_1959():
     assert eng._peg(w, p, 1959) == pytest.approx(1.1)
     assert eng._peg(FakeWorld({}), p, 1960) == 1.0
     assert "~rbk_policy.policy" in AB.Abroad.reads and "~money.month" in AB.Abroad.reads
+
+
+def test_o04_justice_reads_labours_unemployment_from_1959():
+    """A-D42-O04: justice's unemployment driver is labour's rate (per cent) from unemployment_from_labour (1959); econ.year's own before."""
+    from kerala_sim.world.engines import justice as JU
+    p = JU.par(None, "1959-01")
+    assert int(p["unemployment_from_labour"]) == 1959
+    eng = JU.Justice() if hasattr(JU, "Justice") else next(c for c in vars(JU).values() if isinstance(c, type) and getattr(c, "key", "") == "justice")()
+    w = FakeWorld({"~labour.month": {"unemployment_rate": 0.0509}})
+    ey = {"unemployment_pct": 7.67}
+    assert eng._unemployment(w, p, 1958, ey) == 7.67
+    assert eng._unemployment(w, p, 1959, ey) == pytest.approx(5.09)
+    assert eng._unemployment(FakeWorld({}), p, 1959, ey) is None          # not published yet: the driver waits, as for the other sources
+    assert "~labour.month" in type(eng).reads

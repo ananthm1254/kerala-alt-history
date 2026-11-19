@@ -138,3 +138,4 @@ exactly as it is. The 1959 run is not approved, so 1959 is a safe date to start 
 Each item is dated from 1959 by a parameter; the 1958 replay is unchanged to the last digit after each. Assumption rows in sim/ENGINES.md, section D42.
 - **O06 done** (A-D42-O06): deposits on the ledger's figure for failures, runs, panic, interest and `money.credit`.
 - **O03 and L01 done** (A-D42-O03, A-D42-L01): `world/prices_link.py` gives money's CPI on econ's scale (monthly, and the closed year's mean for annual GDP); abroad's remittance also scales by the peg. Shadow outputs move in 1959, the canon run does not.
+- **O04 done** (A-D42-O04): justice reads `~labour.month unemployment_rate`.

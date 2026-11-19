@@ -2,6 +2,7 @@
 # first cut by division (the taluk grid is not built; section 9 "As built"). Off to 1958, shadow from 1959-01. Every leaf a lever
 # `justice.<path>`. Assumptions A-CJ-* in sim/ENGINES.md. C = calibration (judgement); NEEDS-DATA = waiting for a source.
 shadow_from: "1959-01"
+unemployment_from_labour: 1959   # A-D42-O04: the unemployment driver reads labour's rate (the owner), not econ.year's own
 links:
   channels: {live_from: 9999}
 types: [murder, violent, property, robbery, riots, women, other]
