@@ -1,0 +1,15 @@
+year,value,unit,source,tag
+1940,NEEDS-DATA,Pallivasal (Muthirapuzha R.) first unit inaugurated Mar 1940; 3 units by Feb 1942; 3x4.5 MW raised to 3x5 MW 1950 (15 MW); later 3x7.5 MW stage -> 37.5 MW; extension dates not stated,https://en.wikipedia.org/wiki/Pallivasal_Hydro_Electric_Project,W
+1954,48,"MW Sengulam (Muthirapuzha R.) project 1954, dam 1957; wiki lead 48 MW, history says uprated to 51.2 MW in 2002 (4x12.8); storage 0.71 Mm3 at FRL (doubtful)",https://en.wikipedia.org/wiki/Sengulam_Dam,W
+1957,36,MW Poringalkuthu (Chalakudy R.) commissioned 1957; 16 MW left-bank extension 1999 (per KSEB table on wiki),https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board,W
+1961,77.5,MW Neriamangalam (Periyar) 1961 per wiki table; another source gives 1963; expert-eyes lists 52.65 MW; CONFLICT,https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board,W
+1963,32,MW Panniar (Muthirapuzha tributary) commissioned 29 Dec 1963 per KSEB; wiki table 32 MW; expert-eyes 30 MW; CONFLICT,https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board,W
+1966,54,"MW Sholayar (Chalakudy R.) 3x18 MW; power station 1966 per KSEB table (Sholayar Dam article says dam 1965, powerhouse 1961 - conflict); gross storage 153.6 Mm3 (5.42 tmc ft)",https://en.wikipedia.org/wiki/Sholayar_Dam,W
+1966,300,"MW Sabarigiri (Pamba & Kakki R.) original; Pamba dam work began 1962, Kakki/Pamba dams 1966, Anathodu 1967; uprated to 340 MW 2005-09; effective storage Pamba 31.45 + Kakki 447.76 Mm3",https://en.wikipedia.org/wiki/Sabarigiri_Hydro_Electric_Project,W
+1972,225,MW Kuttiyadi (Kuttiyadi R.) 1972 per KSEB wiki table; CEA/expert-eyes list 75 MW (probably original stage only); CONFLICT unresolved,https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board,W
+1976,780,"MW Idukki (Periyar) 6x130 MW; stage I 3 units 390 MW: first unit trial run 4 Oct 1975, commercial 12 Feb 1976; stage II 390 MW 1986 (secondary summary); gross storage 1.996 km3, active 1.460 km3; cost NEEDS-DATA",https://en.wikipedia.org/wiki/Idukki_Dam,W
+1987,75,"MW Idamalayar (Idamalayar R., Periyar trib.) 2x37.5; dam opened 1985; units commissioned Feb 1987 (KSEB milestone 03.02.1987; wiki table says 1985); gross storage 1,089 Mm3; cost NEEDS-DATA (wiki Rs 539.5 crore is a 2007 irrigation figure, scope unclear)",https://en.wikipedia.org/wiki/Idamalayar_Dam,W
+1997,180,MW Lower Periyar 1997 (wiki KSEB table),https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board,W
+1999,50,MW Kakkad 1999 (wiki KSEB table),https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board,W
+1997,106.6,MW Brahmapuram Diesel Power Plant (Kochi) opened 1997 (wiki KSEB table); NEEDS-DATA check vs BSES/other dates,https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board,W
+1998,359.58,"MW Kayamkulam (Rajiv Gandhi CCPP, NTPC) opened 1998 (wiki KSEB table)",https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board,W
