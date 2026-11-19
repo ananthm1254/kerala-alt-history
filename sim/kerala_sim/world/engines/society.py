@@ -61,7 +61,7 @@ class Society(BaseEngine):
 
     key = "society"
     cadence = frozenset({"M"})
-    reads = ("population.groups", "~development.education",
+    reads = ("population.groups", "~demography.N", "~demography.vitals", "~development.education",
              "~education.stock")         # D24 E3 (A-ED-18): only while education links.society_literacy is live
     writes = ("society.literacy", "society.rows", "society.agitations")
 
@@ -72,6 +72,26 @@ class Society(BaseEngine):
         self.last_lit: float | None = None
         self.last_rows: list[dict] = []
         self.last_agitations: list[dict] = []
+
+    def _groups_from_demography(self, world, y: int, raw: dict, g: dict) -> dict:
+        """A-D42-O01: from world_adapters.yaml population.groups_from_demography (1959) the rows' persons are demography's (the owner) at 1
+        January (`~demography.N`, last month's), carried to the year's end (the point in the year the rows have always used, the legacy
+        `next`) by demography's own natural increase of the last year (`~demography.vitals` of December: births less deaths over the
+        population), the same rate for every cell. Before, or if demography has not published, the legacy `next` as approved."""
+        from . import demography as dm
+        if y < dm.society_groups_from_demography():
+            return g
+        try:
+            N = world.get("~demography.N", self.key)
+            dv = world.get("~demography.vitals", self.key) or {}
+        except KeyError:
+            N, dv = None, {}
+        if N is None:
+            return g
+        rate = 0.0
+        if dv.get("pop"):
+            rate = (float(dv["births_ytd"]) - float(dv["deaths_ytd"])) * 12.0 / max(int(dv.get("months") or 12), 1) / float(dv["pop"])
+        return {d: {k: v * (1.0 + rate) for k, v in row.items()} for d, row in dm.division_groups(N).items()}
 
     def _load_handover(self) -> None:
         path = paths.RUNS / "kickoff-1949-preview-s1949" / "society.json"
@@ -104,6 +124,7 @@ class Society(BaseEngine):
                 self._load_handover()
             raw_groups = world.get("population.groups", self.key)
             g = raw_groups["next"] if isinstance(raw_groups, dict) and "next" in raw_groups else raw_groups
+            g = self._groups_from_demography(world, y, raw_groups, g)
             try:
                 v = world.get("~development.education", self.key)
             except KeyError:

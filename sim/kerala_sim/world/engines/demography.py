@@ -73,6 +73,33 @@ def population_from_demography() -> int:
     cfg = (_y.safe_load(p.read_text(encoding="utf-8")) or {}) if p.is_file() else {}
     return int((cfg.get("population") or {}).get("from_demography", 9999))
 
+def society_groups_from_demography() -> int:
+    """A-D42-O01: from this year society's population rows (division x hindu/christian/muslim) are demography's, not the legacy population
+    engine's projection. world_adapters.yaml population.groups_from_demography; 9999 = never."""
+    import yaml as _y
+    p = paths.SIM / "params" / "world_adapters.yaml"
+    cfg = (_y.safe_load(p.read_text(encoding="utf-8")) or {}) if p.is_file() else {}
+    return int((cfg.get("population") or {}).get("groups_from_demography", 9999))
+
+
+_SLOT_DIV = None
+
+
+def division_groups(N) -> dict:
+    """A-D42-O01: persons by division x (hindu, christian, muslim) from a published demography.N array (slot, class, age, sex, community),
+    the same sums as DemographyCore.group_totals (the three Hindu communities together)."""
+    global _SLOT_DIV
+    if _SLOT_DIV is None:
+        _SLOT_DIV = np.asarray(Geo().slot_div)
+    N = np.asarray(N, dtype=float)
+    per_slot = N.sum(axis=(1, 2, 3))                                       # (80, 5)
+    out = {}
+    for i, d in enumerate(DIVS):
+        t = per_slot[_SLOT_DIV == i].sum(axis=0)
+        out[d] = {"hindu": float(t[0] + t[1] + t[2]), "christian": float(t[3]), "muslim": float(t[4])}
+    return out
+
+
 class Geo:
     """The 76 taluks of the base map in slot order (crosswalk.taluk_slots(1949)) with the columns the build needs."""
 

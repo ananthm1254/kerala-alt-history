@@ -62,3 +62,31 @@ def test_o04_justice_reads_labours_unemployment_from_1959():
     assert eng._unemployment(w, p, 1959, ey) == pytest.approx(5.09)
     assert eng._unemployment(FakeWorld({}), p, 1959, ey) is None          # not published yet: the driver waits, as for the other sources
     assert "~labour.month" in type(eng).reads
+
+
+def test_o01_society_rows_on_demography_from_1959():
+    """A-D42-O01: from world_adapters population.groups_from_demography (1959) society's division x community persons are demography's
+    (1 January, from ~demography.N) carried a year by demography's natural increase; before, population.groups' own `next`."""
+    import numpy as np
+    from kerala_sim import paths
+    from kerala_sim.world.engines import demography as dm, society as so
+    assert dm.society_groups_from_demography() == 1959
+    z = np.load(paths.RUNS / "world-1958-01_1958-12-steer-s1958" / "world_approved" / "arrays.npz", allow_pickle=True)
+    N = z["nstate:demography|N"]
+    dg = dm.division_groups(N)
+    assert sum(sum(r.values()) for r in dg.values()) == pytest.approx(float(N.sum()))
+    core = dm.DemographyCore()
+    core.N = np.asarray(N, dtype=float)
+    gt = core.group_totals()
+    for i, d in enumerate(dm.DIVS):
+        assert [dg[d][k] for k in dm.GROUPS] == pytest.approx(list(gt[i]))
+    legacy = {d: {k: 1.0 for k in dm.GROUPS} for d in dm.DIVS}
+    raw = {"jan": legacy, "next": legacy}
+    vit = {"pop": 2.0e7, "births_ytd": 8.0e5, "deaths_ytd": 4.0e5, "months": 12}
+    w = FakeWorld({"~demography.N": N, "~demography.vitals": vit})
+    eng = so.Society()
+    assert eng._groups_from_demography(w, 1958, raw, legacy) is legacy
+    got = eng._groups_from_demography(w, 1959, raw, legacy)
+    assert got["malabar"]["muslim"] == pytest.approx(dg["malabar"]["muslim"] * 1.02)
+    assert eng._groups_from_demography(FakeWorld({}), 1959, raw, legacy) is legacy
+    assert "~demography.N" in so.Society.reads and "~demography.vitals" in so.Society.reads

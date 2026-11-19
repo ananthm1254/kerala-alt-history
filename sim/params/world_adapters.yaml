@@ -73,3 +73,7 @@ econ:
 # population engine's own projection (CBR about 43, the A-DM-C table) only supplies the community groups. Before it the approved years are untouched.
 population:
   from_demography: 1957
+  # A-D42-O01 (D42 O01, 2026-11-20): from this year society's population rows by division x community are demography's (summed from
+  # demography.N at 1 January, carried to the year's end by the legacy projection's cell growth), not population.groups' own `next`
+  # (+4.8% on demography's total at 1959-01). The legacy projection still runs: demography conditions on it for 1949-51.
+  groups_from_demography: 1959
