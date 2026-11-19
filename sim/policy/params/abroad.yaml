@@ -8,6 +8,13 @@ abroad.shadow_from:
   changes: []
   note: "params/abroad.yaml shadow_from"
 
+abroad.peg_from:
+  unit: number
+  default: 1959
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml peg_from"
+
 abroad.links.remittance.live_from:
   unit: number
   default: 9999

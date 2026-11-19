@@ -24,6 +24,7 @@ from pathlib import Path
 from ... import paths, yamlcache
 from ..contract import BaseEngine, Result, Tick
 from ..levers import overlay
+from .. import prices_link
 
 FILE = paths.SIM / "params" / "distribution.yaml"
 
@@ -90,7 +91,7 @@ class Distribution(BaseEngine):
     cadence = frozenset({"M"})
     phase = "social"
     after = ("agriculture", "households", "infra")
-    reads = ("agriculture.food", "agriculture.ration", "population.total", "~econ.year", "~infra.network", "~distribution.month")
+    reads = ("agriculture.food", "agriculture.ration", "population.total", "~econ.year", "~infra.network", "~distribution.month", "~money.month")
     writes = ("distribution.month", "distribution.pds")
     posts = ()
 
@@ -122,7 +123,7 @@ class Distribution(BaseEngine):
         rat = _get(world, "agriculture.ration", self.key, {}) or {}
         pop = float(_get(world, "population.total", self.key, 0.0) or 0.0)
         ey = _get(world, "~econ.year", self.key, {}) or {}
-        inc = (float(ey.get("gdp_crore", 0.0) or 0.0) / max(float(ey.get("cpi", 1.0) or 1.0), 1e-9)) / max(pop, 1.0)
+        inc = (float(ey.get("gdp_crore", 0.0) or 0.0) / max(prices_link.cpi_year(world, self.key, tick.year, ey, 1.0), 1e-9)) / max(pop, 1.0)      # A-D42-O03
         if self.st is None:
             self.st = self._open(world, p, food, rat, pop, inc)
         st, d = self.st, p["pds"]

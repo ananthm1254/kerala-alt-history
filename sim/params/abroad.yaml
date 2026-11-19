@@ -3,6 +3,7 @@
 # Every leaf is a lever `abroad.<path>` (policy/params/abroad.yaml, tools/gen_levers.py abroad). Assumptions A-K2-* in sim/ENGINES.md.
 # C = calibration (judgement); NEEDS-DATA = an explicit parameter waiting for a source; F = fitted in tools/k2_gulf_backtest.py.
 shadow_from: "1959-01"
+peg_from: 1959                  # A-D42-L01: from this year the rupee remittance per emigrant scales by the RBK's effective peg (1.0 = par)
 links:                          # each 9999 = shadow until the user sets a year (D35 section 3.3)
   remittance: {live_from: 9999}       # econ_m's transfer:remittance post = K2's remittances (instead of remit_gdp x Y / 12)
   politics: {live_from: 9999}         # channels for government's `when` and politics

@@ -26,6 +26,7 @@ import numpy as np
 from ... import paths, yamlcache
 from ..contract import BaseEngine, Result, Tick
 from ..levers import overlay
+from .. import prices_link
 
 FILE = paths.SIM / "params" / "fisheries.yaml"
 DIVS = ("travancore", "cochin", "malabar", "canara")
@@ -104,7 +105,7 @@ class Fisheries(BaseEngine):
     cadence = frozenset({"M"})
     phase = "physical"
     after = ("climate",)
-    reads = ("climate.month", "~econ.year", "~fisheries.index")   # ~fisheries.index: so econ_m finds it in the lag (FH01)
+    reads = ("climate.month", "~econ.year", "~fisheries.index", "~money.month")   # ~fisheries.index: so econ_m finds it in the lag (FH01)
     writes = ("fisheries.month", "fisheries.index", "fisheries.year")
     posts = ()
 
@@ -203,7 +204,7 @@ class Fisheries(BaseEngine):
             st["B"][g] = schaefer(st["B"][g], st["K"][g], float(p["stocks"]["r"][g]), st["z"][g], by_g[g])
         # prices and exports (A-FH-4, A-FH-5)
         ey = _get(world, "~econ.year", self.key, {}) or {}
-        cpi = float(ey.get("cpi", 1.0) or 1.0)
+        cpi = prices_link.cpi(world, self.key, tick.year, ey, 1.0)        # A-D42-O03: money's CPI from 1959
         if st.get("cpi0") is None:
             st["cpi0"] = cpi
         cpi_r = cpi / st["cpi0"]

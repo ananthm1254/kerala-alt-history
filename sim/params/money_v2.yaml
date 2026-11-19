@@ -75,3 +75,7 @@ loans_follow_deposits: {from: 1956, speed: 0.25, assumption: A-BK-9c}
 # bank_deposits_lakh are on the ledger's deposits (hh + firm), the owner, not the engine's own base D (Dec 1958: 6,337 against 9,915 lakh, 36% low).
 # D itself still moves as A-BK-9b says (the legacy loan rules chain on it). The approved years 1947-1958 keep D.
 deposits_ledger_scale: {from: 1959, assumption: A-D42-O06}
+# A-D42-O03 (D42 O03, 2026-11-20): from this year abroad, fisheries, environment, infra and distribution read money's CPI (kerala_sim/world/prices_link.py)
+# instead of econ.year's own annual CPI, and money.month carries cpi_mean_last_year. The chain puts money's 1939 = 100 index on econ's scale: econ.year
+# cpi 1958 and the mean of money's twelve 1958 months, both from the approved World (runs/world-1958-01_1958-12-steer-s1958/world_approved).
+cpi_for_readers: {from: 1959, chain: {year: 1958, econ_cpi: 1.11930822197055, money_cpi_mean: 405.5518558371869}, assumption: A-D42-O03}

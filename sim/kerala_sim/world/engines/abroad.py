@@ -21,6 +21,7 @@ from ... import paths, yamlcache
 from ..contract import BaseEngine, Result, Tick
 from ..kits import abroad as ka
 from ..levers import overlay
+from .. import prices_link
 
 FILE = paths.SIM / "params" / "abroad.yaml"
 SHOCKS = paths.SIM / "params" / "abroad_shocks.yaml"
@@ -91,14 +92,14 @@ class Abroad(BaseEngine):
     cadence = frozenset({"M"})
     phase = "physical"
     after = ("demography",)
-    reads = ("population.total", "~econ.year")
+    reads = ("population.total", "~econ.year", "~money.month", "~rbk_policy.policy")   # D42: money's CPI (A-D42-O03), the peg (A-D42-L01)
     writes = ("abroad.month", "abroad.year")
     posts = ()
 
     def __init__(self) -> None:
         self.st: dict | None = None
 
-    def _open(self, world, p) -> dict:
+    def _open(self, world, p, year: int = 0) -> dict:
         stock = {d: float(p["opening"][d]) for d in DESTS}
         leg, leg_remit = legacy(world)
         stock.update(leg)
@@ -111,7 +112,15 @@ class Abroad(BaseEngine):
         old_raw = sum(stock[d] for d in OLD) * float(r["india"]) / 1e5
         scale = max(0.0, (leg_remit - gulf) / max(rest + old_raw, 1e-9)) if int(r["old_solve"]) else 1.0
         return {"stock": stock, "start": dict(stock), "end": dict(stock), "flows": {}, "year": None, "scale": scale, "legacy_remit_lakh": leg_remit,
-                "cpi0": float(ey.get("cpi", 1.0) or 1.0), "nri": 0.0, "by_div": {}}
+                "cpi0": prices_link.cpi(world, self.key, year, ey, 1.0), "nri": 0.0, "by_div": {}}
+
+    def _peg(self, world, p, year: int) -> float:
+        """A-D42-L01: foreign earnings are converted at the rupee rate, so from `peg_from` the rupee remittance per emigrant scales by the RBK's
+        effective peg (`~rbk_policy.policy` peg_rate, 1.0 = par, higher after a devaluation; the month before, as money's A-TD-3b reads it, not
+        trade.fx, which reads abroad.month in the same month). 1.0 before."""
+        if int(year) < int(float(p.get("peg_from", 9999))):
+            return 1.0
+        return float((_get(world, "~rbk_policy.policy", self.key, {}) or {}).get("peg_rate", 1.0) or 1.0)
 
     def _per(self, p, d) -> float:
         r = p["remit"]
@@ -124,7 +133,7 @@ class Abroad(BaseEngine):
         if tick.label < str(p.get("shadow_from", "1959-01")):
             return Result()
         if self.st is None:
-            self.st = self._open(world, p)
+            self.st = self._open(world, p, tick.year)
         st = self.st
         if st["year"] != tick.year:
             st["start"] = dict(st["end"])
@@ -134,7 +143,7 @@ class Abroad(BaseEngine):
         f = tick.month / 12.0
         st["stock"] = {d: st["start"][d] + f * (st["end"][d] - st["start"][d]) for d in DESTS}
         ey = _get(world, "~econ.year", self.key, {}) or {}
-        cpi_r = float(ey.get("cpi", st["cpi0"]) or st["cpi0"]) / st["cpi0"]
+        cpi_r = prices_link.cpi_rel(world, self.key, tick.year, ey, st["cpi0"]) * self._peg(world, p, tick.year)
         by_dest = {d: st["stock"][d] * self._per(p, d) * cpi_r / 12.0 / 1e5 for d in DESTS}      # Rs lakh this month
         remit = sum(by_dest.values())
         formal = remit * float(p["remit"]["formal_share"])

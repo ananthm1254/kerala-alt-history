@@ -22,6 +22,7 @@ from pathlib import Path
 from ... import paths, yamlcache
 from ..contract import BaseEngine, Result, Tick
 from ..levers import overlay
+from .. import prices_link
 from ...monthly import economy_m as eco
 
 FILE = paths.SIM / "params" / "environment.yaml"
@@ -126,7 +127,7 @@ class Environment(BaseEngine):
     phase = "physical"
     after = ("climate", "plantations", "builds")
     reads = ("climate.month", "plantations.area", "population.total", "~econ.year", "~econ_m.sector_month", "~infra.power",
-             "~environment.hazard", "~environment.month")    # the last two: so disasters and agriculture find them in the lag (EV01-EV03)
+             "~environment.hazard", "~environment.month", "~money.month")    # the last two: so disasters and agriculture find them in the lag (EV01-EV03)
     writes = ("environment.month", "environment.hazard", "environment.year")
 
     def __init__(self) -> None:
@@ -144,7 +145,7 @@ class Environment(BaseEngine):
         h0 = float(o["clearing_km2_year"]) * float(o["encroach_share"]) * 100.0 / float(p["encroach"]["ha_per_settler"]) / 12.0
         return {"F": F, "F0": dict(F), "planted0": {c: float((area.get(c) or {}).get("planted_ha", 0.0)) for c in CROPS},
                 "planted_prev": {c: float((area.get(c) or {}).get("planted_ha", 0.0)) for c in CROPS},
-                "cpi0": float(ey.get("cpi", 1.0) or 1.0), "pop0": float(_get(world, "population.total", self.key, 1.0) or 1.0),
+                "cpi0": prices_link.cpi(world, self.key, tick.year, ey, 1.0), "pop0": float(_get(world, "population.total", self.key, 1.0) or 1.0),
                 "h0": h0, "mw0": None, "D": float(p["degradation"]["d0"]), "out0": {}, "sand_cum": 0.0,
                 "rain_jn": {d: v for d, v in rain.items()}, "S": 1.0, "k": 1.0, "cleared": {c: 0.0 for c in ("plantation", "colony", "encroachment", "reservoir")},
                 "settlers": 0.0, "hist": [], "year_acc": {}}
@@ -163,7 +164,7 @@ class Environment(BaseEngine):
         st, F = self.st, self.st["F"]
         pf = float(p["private_first"])
         ey = _get(world, "~econ.year", self.key, {}) or {}
-        cpi_r = float(ey.get("cpi", st["cpi0"]) or st["cpi0"]) / st["cpi0"]
+        cpi_r = prices_link.cpi_rel(world, self.key, tick.year, ey, st["cpi0"])      # A-D42-O03: money's CPI from 1959
         cl = {c: 0.0 for c in st["cleared"]}
         # plantations (A-EV-1)
         area = _get(world, "plantations.area", self.key, {}) or {}

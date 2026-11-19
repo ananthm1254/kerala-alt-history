@@ -436,6 +436,9 @@ class Money(BaseEngine):
         reserves = self._ledger_bal(world, "rbk", "reserves")
         mo = {"wpi_india": now_wpi, "cpi_kerala": cpi, "bank_rate": rate, "peg_inr_per_krs": round(1.0 / peg, 6), "rbk_notes_crore": notes,
               "rbk_reserves_crore": reserves / 100.0, "cpi_quintile": quint}
+        from .. import prices_link
+        if prices_link.live(tick.year):                     # A-D42-O03: the deflator for readers of econ.year's annual figures
+            mo["cpi_mean_last_year"] = prices_link.mean_last_year(self.cpi_history, tick.month)
         world.put("money.month", mo, self.key)
 
         try:

@@ -32,6 +32,7 @@ from ... import paths, yamlcache
 from ..contract import BaseEngine, Result, Tick
 from ..kits import projects as pk
 from ..levers import overlay
+from .. import prices_link
 
 FILE = paths.SIM / "params" / "infra.yaml"
 SITES = paths.SIM / "params" / "infra" / "sites.csv"
@@ -78,7 +79,8 @@ class Infra(BaseEngine):
     phase = "public"
     after = ("development", "capacity", "government")
     reads = ("development.power", "development.irrigation", "climate.month", "~econ_m.sector_month", "~econ.year", "government.budget", "population.total",
-             "~infra.power", "~infra.irrigation", "~infra.water", "~infra.network", "~infra.air", "~infra.month", "~infra.ledger")
+             "~infra.power", "~infra.irrigation", "~infra.water", "~infra.network", "~infra.air", "~infra.month", "~infra.ledger",
+             "~money.month")
     writes = ("infra.power", "infra.month", "infra.network", "infra.irrigation", "infra.water", "infra.air", "infra.proposals", "infra.ledger")
     posts = ()
 
@@ -102,7 +104,7 @@ class Infra(BaseEngine):
             "rain": {d: [1.0] * int(p["power"]["hydro"]["storage_window_months"]) for d in p["divisions"]},
             "roads_km": roads, "roads0": sum(roads.values()),
             "cochin_mt": float(p["ports"]["cochin_mt_open"]), "cochin_mt0": float(p["ports"]["cochin_mt_open"]),
-            "gdp0": float(ey.get("gdp_crore", 0.0) or 0.0) / max(float(ey.get("cpi", 1.0) or 1.0), 1e-9),
+            "gdp0": float(ey.get("gdp_crore", 0.0) or 0.0) / max(prices_link.cpi_year(world, self.key, tick.year, ey, 1.0), 1e-9),
             "phone_lines": float(p["telecom"]["lines_open"]), "seats": {"gulf": float(p["air"]["gulf_seats_week_open"]), "other": float(p["air"]["other_seats_week_open"])},
             "water": {"safe": float(p["water"]["safe_open"]), "latrine": float(p["water"]["latrine_open"])},
             "irr_extra_ha": 0.0, "dev_irr_acres0": float(irr.get("irrigated_acres", 0.0)),
@@ -136,11 +138,12 @@ class Infra(BaseEngine):
         # demand (A-IF-1, A-IF-2)
         dm = p["power"]["demand"]
         ey = _get(world, "~econ.year", self.key, {}) or {}
-        cpi = max(float(ey.get("cpi", 1.0) or 1.0), 1e-9)
+        cpi = max(prices_link.cpi(world, self.key, tick.year, ey, 1.0), 1e-9)          # A-D42-O03: the month's values by money's CPI from 1959
+        cpi_y = max(prices_link.cpi_year(world, self.key, tick.year, ey, 1.0), 1e-9)   # the annual GDP by money's mean over the same year
         sm = (_get(world, "~econ_m.sector_month", self.key, {}) or {}).get("sectors") or {}
         va = sum(float((sm.get(s) or {}).get("value_lakh", 0.0)) for s in dm["sectors"]) / cpi
         pop = float(_get(world, "population.total", self.key, 0.0) or 0.0)
-        inc = (float(ey.get("gdp_crore", 0.0) or 0.0) / cpi) / max(pop, 1.0)
+        inc = (float(ey.get("gdp_crore", 0.0) or 0.0) / cpi_y) / max(pop, 1.0)
         if st["va0"] is None and va > 0:
             st["va0"] = va
         if st["inc0"] is None and inc > 0:
@@ -180,14 +183,14 @@ class Infra(BaseEngine):
             for sub, sh in split.items():
                 st["env"][sub] = st["env"].get(sub, 0.0) + amt * float(sh)
 
-    def _cpi_mult(self, world, p) -> float:
+    def _cpi_mult(self, world, p, year: int) -> float:
         ey = _get(world, "~econ.year", self.key, {}) or {}
-        return max(float(ey.get("cpi", p["cpi_ref"]) or p["cpi_ref"]), 1e-9) / float(p["cpi_ref"])
+        return max(prices_link.cpi(world, self.key, year, ey, float(p["cpi_ref"])), 1e-9) / float(p["cpi_ref"])     # A-D42-O03
 
     def _originate(self, world, tick, p, power, rng, res) -> None:
         """July (A-IF-14): the power gap in the horizon year orders the candidates; at most max_starts_year new projects a year."""
         st, o = self.st, p["projects"]["origination"]
-        cm = self._cpi_mult(world, p)
+        cm = self._cpi_mult(world, p, tick.year)
         dh = st["demand_hist"]
         g = 0.0
         if len(dh) >= 24:
@@ -237,12 +240,12 @@ class Infra(BaseEngine):
         """Cochin: use grows with real GDP; a berth starts in July when use over capacity passes 1 - reserve and the ports envelope can pay."""
         st = self.st
         ey = _get(world, "~econ.year", self.key, {}) or {}
-        gdp = float(ey.get("gdp_crore", 0.0) or 0.0) / max(float(ey.get("cpi", 1.0) or 1.0), 1e-9)
+        gdp = float(ey.get("gdp_crore", 0.0) or 0.0) / max(prices_link.cpi_year(world, self.key, tick.year, ey, 1.0), 1e-9)
         use = float(p["ports"]["use_share_open"]) * st["cochin_mt0"] * ((gdp / st["gdp0"]) ** float(p["ports"]["gdp_elasticity"]) if st["gdp0"] > 0 and gdp > 0 else 1.0)
         cong = use / max(st["cochin_mt"], 1e-9)
         if tick.month == 7 and cong > 1.0 - float(p["projects"]["origination"]["reserve_margin"]["ports"]):
             building = any(r["kind"] == "berth" and r["status"] == "building" for r in st["reg"].values())
-            cost = float(p["projects"]["berth_cost_lakh"]) * self._cpi_mult(world, p)
+            cost = float(p["projects"]["berth_cost_lakh"]) * self._cpi_mult(world, p, tick.year)
             if not building:
                 st["seq"] += 1
                 pid = f"infra:berth-{st['seq']}"
@@ -254,7 +257,7 @@ class Infra(BaseEngine):
 
     def _minor(self, world, tick, p) -> None:
         """December (A-IF-10): envelope money not committed to the next six months of building projects buys minor works at unit cost."""
-        st, cm, u = self.st, self._cpi_mult(world, p), p["projects"]["minor_unit_lakh"]
+        st, cm, u = self.st, self._cpi_mult(world, p, tick.year), p["projects"]["minor_unit_lakh"]
         pop = float(_get(world, "population.total", self.key, 0.0) or 0.0)
         for sub in list(st["env"]):
             keep = 6.0 * pk.committed_month(st["reg"], sub)
@@ -337,7 +340,7 @@ class Infra(BaseEngine):
         pop = float(_get(world, "population.total", self.key, 0.0) or 0.0)
         inc_r = 1.0
         if st["inc0"]:
-            inc_r = ((float(ey.get("gdp_crore", 0.0) or 0.0) / max(float(ey.get("cpi", 1.0) or 1.0), 1e-9)) / max(pop, 1.0)) / st["inc0"]
+            inc_r = ((float(ey.get("gdp_crore", 0.0) or 0.0) / max(prices_link.cpi_year(world, self.key, tick.year, ey, 1.0), 1e-9)) / max(pop, 1.0)) / st["inc0"]
         demand_lines = float(p["telecom"]["lines_open"]) * max(inc_r, 0.0) ** float(p["telecom"]["income_elasticity"]) * (pop / max(st.get("pop0") or pop, 1.0))
         st.setdefault("pop0", pop)
         phone_wait = max(0.0, demand_lines - st["phone_lines"])
