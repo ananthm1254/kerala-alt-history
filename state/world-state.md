@@ -17,6 +17,11 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
     `prod.live.index_to_econ_m`, `retire_trend_add`, `labour_tiers` work (all 9999); `investment_posts` not built (two owners). Recommended:
     date (a) and (c), keep (b) off (it retires a negative addition). Rice's colony food was counted twice in 1957-58 (0.24 and 0.40
     crore, about 0.05% of GDP; approved figures stand); fixed from 1959 (A-EM-X1, user 2026-11-20).
+  - **D42 cross-engine audit and build, 2026-11-20 (user: autonomous, "take the recommended"; review pending):** audit
+    `sim/design/D42-cross-engine-links-audit.md`; one-owner fixes O01, O03+L01, O04, O06, O08, O10 built from 1959 (1958 replay exact);
+    X3 (emigrants out of demography) deferred; O02 not built (user kept the budget GDP proxy). **56 links dated live from 1960** (C2
+    1961) as lever changes, the rest off with reasons (D42 section 8). 20-year runs: `sim/backtests/links-1959-78/REPORT.md`
+    (stable dated set; mid-1960s stall in every run; C1 saving oscillates; remittances near 1% of GDP, to check).
   - This branch does not hold the 1959 work on `adv/1959-spending` (approved 1959 proposal, T-0133/T-0134 Plan spending and budget
     pins, the signed Soviet credit); both branches use ids T-0133 and T-0134 for different tasks. Joining them is open.
 - **Phases 1 and 2 of the engine programme built 2026-11-19 (D30-D32 approved as recommended; not canon). Every new link is OFF (9999) until the user dates it:**
