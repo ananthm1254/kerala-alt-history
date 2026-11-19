@@ -316,6 +316,10 @@ class Money(BaseEngine):
             D = v["dep"] + (0.0 if prev_dep is None else led_dep - float(prev_dep))
             v["ledger_dep_prev"] = led_dep
         L = v["loans"]
+        Ds = D                                                  # the deposit scale of failures, runs, panic and interest
+        led_scale = tick.year >= int((cfg.get("deposits_ledger_scale") or {}).get("from", 9999))
+        if led_scale:                                           # A-D42-O06: the ledger's deposits (hh + firm), one owner
+            Ds = max(0.0, self._ledger_bal(world, "hh", "deposits") + self._ledger_bal(world, "firm", "deposits"))
         bk.decay_panic(book, bcfg)
         sb = bcfg["small_banks"]
         small_loans = L * bk.share(book, bcfg)
@@ -326,12 +330,12 @@ class Money(BaseEngine):
         runs: list[tuple[float, bool]] = []
         for kind, size in self.pending:
             if kind == "failed":
-                failures.append((float(size) if size is not None else bk.mean_small_liabilities(bcfg, D, book), False))
+                failures.append((float(size) if size is not None else bk.mean_small_liabilities(bcfg, Ds, book), False))
             else:
-                runs.append((float(size) if size is not None else float(sb["run_share_default"]) * D, False))
+                runs.append((float(size) if size is not None else float(sb["run_share_default"]) * Ds, False))
         self.pending = []
         for _ in range(n_own):
-            liab = bk.mean_small_liabilities(bcfg, D, book)
+            liab = bk.mean_small_liabilities(bcfg, Ds, book)
             if tick.year >= 1952:                     # A-BK-5f (weak, Claude 2026-11-01): sizes vary, lognormal with sigma 0.6 and mean 1 (they were all the mean)
                 liab *= float(np.exp(0.6 * float(rng.standard_normal()) - 0.18))
             failures.append((liab, True))
@@ -343,20 +347,21 @@ class Money(BaseEngine):
             bk.fail_banks(book, bcfg, 1)                   # the survivors keep their own capital and share (T-0065 item 1)
             book.failed_total += 1
             book.lost_total_lakh += loss
-            bk.add_panic(book, bcfg, liab / max(D, 1e-9))
+            bk.add_panic(book, bcfg, liab / max(Ds, 1e-9))
             if own:
                 bus.append(make_event("bank_failed", self.key, tick, day=15, size={"liabilities_lakh": round(liab, 2)}))
                 ev_lines.append(self._event(tick, f"A small bank fails: Rs {liab:,.1f} lakh of liabilities; depositors lose Rs {loss:,.1f} lakh.", "low"))
                 if float(rng.random()) < float(sb["run_prob_after_failure"]["value"]):     # a failure sets off a run on the neighbours (A-BK-5d, weak)
-                    runs.append((float(sb["run_share_default"]) * D, True))
+                    runs.append((float(sb["run_share_default"]) * Ds, True))
         run_total = 0.0
         for amount, own in runs:
             run_total += amount
-            bk.add_panic(book, bcfg, amount / max(D, 1e-9))
+            bk.add_panic(book, bcfg, amount / max(Ds, 1e-9))
             if own:
                 bus.append(make_event("bank_run", self.key, tick, day=20, size={"deposits_withdrawn_lakh": round(amount, 2)}))
                 ev_lines.append(self._event(tick, f"A run on the banks: Rs {amount:,.0f} lakh of deposits withdrawn; the Reserve Bank of Kerala meets it."))
         D_eff = max(0.0, D - loss_total)
+        Ds_eff = max(0.0, Ds - loss_total) if led_scale else D_eff       # A-D42-O06: the deposits interest is paid on and money.credit publishes
         if loss_total > 0.0:
             posts.append({"kind": "bank_failure_loss", "frm": "bank", "to": "hh", "amount_lakh": loss_total, "instrument": "deposits", "direction": "decrease"})
             posts.append({"kind": "bank_failure_loss", "frm": "hh", "to": "bank", "amount_lakh": loss_total, "capital": True})
@@ -390,8 +395,8 @@ class Money(BaseEngine):
             posts.append({"kind": "bank_repay", "frm": "bank", "to": "firm", "amount_lakh": L - L1, "instrument": "loans", "direction": "decrease"})
         if L > 0.0:
             posts.append({"kind": "interest:bank_loans", "frm": "firm", "to": "bank", "amount_lakh": L * lend / 12.0})
-        if D_eff > 0.0:
-            posts.append({"kind": "interest:bank_deposits", "frm": "bank", "to": "hh", "amount_lakh": D_eff * dep_rate / 12.0})
+        if Ds_eff > 0.0:
+            posts.append({"kind": "interest:bank_deposits", "frm": "bank", "to": "hh", "amount_lakh": Ds_eff * dep_rate / 12.0})
         bk.step_capital(book, bcfg, L * bk.share(book, bcfg), lend)      # the depositors' loss is not charged to the survivors' capital
         ci = bk.credit_index(L1, D_eff, bcfg)
         if fill is not None:
@@ -424,7 +429,7 @@ class Money(BaseEngine):
         ucc_lag3 = float(v["ucc"][-4]) if len(v["ucc"]) >= 4 else float(v["ucc"][0])
         gf = self._india_growth_factor(label, cfg)
         world.put("money.credit", {"label": label, "user_cost_lag3": ucc_lag3, "lending_rate": lend, "credit_index": ci,
-                                   "india_growth_factor": gf, "bank_loans_lakh": L1, "bank_deposits_lakh": D_eff,
+                                   "india_growth_factor": gf, "bank_loans_lakh": L1, "bank_deposits_lakh": Ds_eff,
                                    "small_open": book.n_small_open, "panic": book.panic, "failed_total": book.failed_total,
                                    "deposit_loss_lakh": loss_total,                       # K3 F6: households spread it over the cells
                                    **({"credit_fill": fill, **{"p5_" + k: x for k, x in v["p5"].items()}} if fill is not None else {})}, self.key)

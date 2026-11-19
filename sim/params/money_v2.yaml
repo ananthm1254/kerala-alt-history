@@ -71,3 +71,7 @@ deposit_from_ledger: {from: 1956, assumption: A-BK-9b}
 # applied to LAST month's deposits, at `speed` of the gap a month (the same 0.25 as A-BK-1b). So a deposit fall cannot reach the loans in the month it happens, and
 # credit created this month cannot raise the deposits the same month's loans are set on.
 loans_follow_deposits: {from: 1956, speed: 0.25, assumption: A-BK-9c}
+# A-D42-O06 (D42 O06, 2026-11-20): from this year the size of a failed bank, a run, the panic each adds, the deposit interest and money.credit's
+# bank_deposits_lakh are on the ledger's deposits (hh + firm), the owner, not the engine's own base D (Dec 1958: 6,337 against 9,915 lakh, 36% low).
+# D itself still moves as A-BK-9b says (the legacy loan rules chain on it). The approved years 1947-1958 keep D.
+deposits_ledger_scale: {from: 1959, assumption: A-D42-O06}

@@ -1751,3 +1751,9 @@ K7 in `health` via `world/engines/health_links.py` and `params/health_links.yaml
 | Id | Assumption | Grade | Where |
 |---|---|---|---|
 | A-LD-28b | K1's saving growth for the land price is measured against the larger of last year's absolute saving and half this year's, bounded to [-1, 2] (a year of near-zero saving gave 147 and the price index x148 in the p3live pilot, 1964) | C | land.py |
+
+## D42: cross-engine links and one owner (builder Claude, 2026-11-20)
+Fixes from sim/design/D42-cross-engine-links-audit.md section 6. Each is dated from 1959 by a parameter, so the approved years 1947-1958 replay exactly (1958 GDP 629.3183859929626 crore).
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-D42-O06 | From 1959 (`money_v2.yaml` `deposits_ledger_scale.from`) money sizes a failed small bank, a run, the panic each adds and the deposit interest on the ledger's household and firm deposits, the owner, and `money.credit` `bank_deposits_lakh` publishes that figure less the month's failure loss; the engine's own base D (36% below the ledger in December 1958) still moves as A-BK-9b says, because the legacy loan rules chain on it. 1959 (links off): deposit interest about +70 lakh a year, GDP +0.55 crore | B | money.py |

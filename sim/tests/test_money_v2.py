@@ -487,3 +487,35 @@ def test_a_fresh_run_to_1952_and_the_loaded_approved_world_hand_over_the_same_cp
     # January itself still differs a little: the fresh run carries its own open-market premium and plan into the month (measured: 337.9 against 344.1,
     # 1.8%); the base the month starts from is the same
     assert fresh["month"]["cpi_kerala"] == pytest.approx(loaded["month"]["cpi_kerala"], rel=0.03)
+
+
+def test_d42_o06_deposit_scale_is_the_ledgers_from_1959_only():
+    """A-D42-O06: from deposits_ledger_scale.from (1959) failures, runs, panic, deposit interest and money.credit's deposits are on the ledger's
+    hh + firm deposits; before it (the approved years) on the engine's own base D. Checked on a 1952 month with the date moved to 1952."""
+    cfg0 = yaml.safe_load((paths.SIM / "params" / "money_v2.yaml").read_text(encoding="utf-8"))
+    assert int(cfg0["deposits_ledger_scale"]["from"]) == 1959
+    import kerala_sim.econ.monthly as mm
+    orig = mm.money_config
+    out = {}
+    for frm in (9999, 1952):
+        cfg = dict(cfg0, deposits_ledger_scale={"from": frm})
+        mm.money_config = lambda path=None, c=cfg: c
+        try:
+            w, _ = _w1952()
+            eng = w.by_key["money"]
+            seen, lb = {}, eng._ledger_bal
+            def spy(world, inst, instrument, sub="main", lb=lb, seen=seen):
+                x = lb(world, inst, instrument, sub)
+                seen.setdefault((inst, instrument), x)               # the balance at the start of the step
+                return x
+            eng._ledger_bal = spy
+            _step(w, 1)
+            led = seen.get(("hh", "deposits"), 0.0) + seen.get(("firm", "deposits"), 0.0)
+        finally:
+            mm.money_config = orig
+        c = w.state["money"]["credit"]
+        out[frm] = (float(c["bank_deposits_lakh"]), led - float(c.get("deposit_loss_lakh", 0.0)), float(eng.v2["dep"]))
+    assert out[1952][0] == pytest.approx(out[1952][1])          # the ledger's figure, less this month's failure loss
+    assert out[9999][0] == pytest.approx(out[9999][2])          # the engine's own D (as approved)
+    assert abs(out[1952][0] - out[9999][0]) > 1.0
+    assert out[1952][2] == pytest.approx(out[9999][2])           # D itself moves as before

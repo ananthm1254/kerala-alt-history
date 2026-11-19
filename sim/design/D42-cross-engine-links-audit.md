@@ -133,3 +133,7 @@ exactly as it is. The 1959 run is not approved, so 1959 is a safe date to start 
   remittance), O04, O01, O08, O10 (reads check), then X3 (emigrants out of demography). Later as the audit says: L02-L07, X5, O09.
 - Live dates: links that pilot clean are dated 1960 (user, 2026-11-20: "if needed to have live data movement between engines then do
   that"); the rest stay 9999 with the reason.
+
+## 7. Build log (builder Claude, 2026-11-20)
+Each item is dated from 1959 by a parameter; the 1958 replay is unchanged to the last digit after each. Assumption rows in sim/ENGINES.md, section D42.
+- **O06 done** (A-D42-O06): deposits on the ledger's figure for failures, runs, panic, interest and `money.credit`.
