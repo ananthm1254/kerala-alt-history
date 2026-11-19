@@ -8,7 +8,23 @@ live:
   index_to_econ_m: 9999    # (a) prod.index enters econ_m by output_from / mode index
   retire_trend_add: 9999   # (b) A-EC-G3/G4 set to zero for live sectors
   labour_tiers: 9999       # (c) labour demand by tier to the labour engine
-  investment_posts: 9999   # (d) expansions and switches to the investment register
+  investment_posts: 9999   # (d) expansions and switches to the investment register (not built: kerala_sim/world/prod_live.py)
+# A-PD-L1/L2 (D20 section 9, proposal 2): the sectors links (a) and (b) act on, 1 = on. Primary sectors and services keep econ's own
+# growth (finding 4). One list for both links (kerala_sim/world/prod_live.py).
+live_sectors:
+  rice_food: 0
+  plantations: 0
+  coconut_coir: 0
+  cashew: 1
+  fisheries: 0
+  forestry_mining: 0
+  other_traditional: 1
+  modern_mfg: 1
+  construction_utilities: 0
+  trade_transport_tourism: 0
+  finance_realestate: 0
+  public_admin_edu_health: 0
+  it_business: 0
 
 tiers: [unskilled, semiskilled, skilled, technical, managerial]
 divisions: [Travancore, Cochin, Malabar, Canara, Islands]

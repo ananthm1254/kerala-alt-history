@@ -89,6 +89,7 @@ class Drivers:
     remit_gdp: float | None = None       # remittances / GDP (migration.py)
     cpi_link: float | None = None        # one owner (T-0128): the year's gross consumer-price growth the World's price level sets; econ keeps its relative prices
     research_dlnA: object = None         # D24 E5 (A-RS-9): the year's change in research's productivity term by sector (S,); None = off
+    trend_add_off: object = None         # D20 (b), A-PD-L2: (S,) 1 where the A-EC-G3/G4 addition is retired (production's index carries it); None = off
 
 
 

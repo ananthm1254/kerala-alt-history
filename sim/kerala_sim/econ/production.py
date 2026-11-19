@@ -253,7 +253,9 @@ def step(core: Core, cal: Calib, par: dict, rng: np.random.Generator, drv: Drive
     rd = getattr(drv, "research_dlnA", None)                    # D24 E5 (A-RS-9): research above or below its base level; it closes the gap like any
     rd = np.zeros(S) if rd is None else np.asarray(rd, float)    # domestic gain, so catch-up slows as it does
     dlnA = np.where(act, gF + conv + eps + add + rd[None, :], 0.0)
-    lnA, gap = core.lnA + dlnA, core.gap + np.where(act, conv + eps + rd[None, :], 0.0)
+    off = getattr(drv, "trend_add_off", None)                    # D20 (b), A-PD-L2: the retired sectors' addition leaves output (lnA), not the prices below
+    dlnA_out = dlnA if off is None else np.where(act, dlnA - add * np.asarray(off, float)[None, :], 0.0)
+    lnA, gap = core.lnA + dlnA_out, core.gap + np.where(act, conv + eps + rd[None, :], 0.0)
     # factors
     Ltot = drv.pop * drv.wpr / 100
     sh = np.where(act, core.L * (core.v / cal.v0) ** mob["labour_mu"], 0.0)

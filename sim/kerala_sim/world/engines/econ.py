@@ -74,6 +74,7 @@ class EconAnnual(BaseEngine):
         self.replay_interest: dict = {}          # A-FL-5b: year -> the budget interest (Rs crore) the year was planned with, from the government's debt service
         self.replay_debt: dict = {}              # A-FL-5: year -> the public debt (Rs crore) the year was planned with, from the ledger (replay.json "debt")
         self.replay_rd: dict = {}                # D24 E5 (A-RS-9): year -> research's TFP change by sector the year was planned with (only while econ_tfp is live)
+        self.replay_ta: dict = {}                # D20 (b), A-PD-L2: year -> the sectors whose trend addition was retired (only while prod.live.retire_trend_add acts)
         self.replay_oo: dict = {}                # T-0128 (one owner per number): year -> {R: RBK reserves (Rs crore) the year's model was synced to, link: the World's consumer-price growth it was planned with}
         self.replay_invest: dict = {}            # D16 4.3 (A-IN-10): year -> {weights, k_share, share} the year was planned with from the register (replay.json "invest"), put back on a rebuilt model
         self.replay_ledger: dict = {}            # A-EC-G8: id -> the ledger entry the model took in (replay.json "ledger"), put back before a rebuilt model advances
@@ -124,6 +125,7 @@ class EconAnnual(BaseEngine):
                 self.model.ov["research_dlnA"] = np.asarray(self.replay_rd[nxt], float)    # A-RS-9
             else:
                 self.model.ov.pop("research_dlnA", None)
+            self._set_trend_off(self.replay_ta.get(nxt))                                    # A-PD-L2
             self._set_wages(nxt)
             if nxt in self.replay_interest and self._plan_year is not None and self._plan_year >= int(_load_adapters().get("econ", {}).get("replay_plan_from", 9999)):
                 self.model.policy.setdefault("fiscal", {})["interest_crore"] = self.replay_interest[nxt]
@@ -301,6 +303,7 @@ class EconAnnual(BaseEngine):
         self._closure_from_rbk(world, y)
         self._one_owner(world, y)
         self._research_tfp(world, y)
+        self._prod_trend(world, y)
         self._wages_from_payroll(world, y)
         split = world.mode_of("econ_m", y) == "native"
         if hasattr(world, "v2") and world.v2(self.key, f"{y}-01"):
@@ -501,6 +504,28 @@ class EconAnnual(BaseEngine):
             v[SECTORS.index("rice_food")] = 0.0
         self.model.ov["research_dlnA"] = np.asarray(v, float)
         rp[y] = v
+
+    def _set_trend_off(self, secs) -> None:
+        if not secs:
+            self.model.ov.pop("trend_add_off", None)
+            return
+        from ...econ.state import SECTORS
+        self.model.ov["trend_add_off"] = np.asarray([1.0 if s in secs else 0.0 for s in SECTORS], float)
+
+    def _prod_trend(self, world, y: int) -> None:
+        """D20 (b), A-PD-L2: while prod.live.retire_trend_add is live and production's index acts on a sector in year y (world/prod_live.py),
+        the plan of year y gives that sector no A-EC-G3/G4 addition; nothing is set otherwise, so replays are unchanged. Kept in the replay
+        store."""
+        if self.model is None:
+            return
+        if y in self.replay_ta:
+            self._set_trend_off(self.replay_ta[y])
+            return
+        from .. import prod_live
+        secs = prod_live.retired(world, y)
+        self._set_trend_off(secs)
+        if secs:
+            self.replay_ta[y] = secs
 
     def _one_owner(self, world, y: int) -> None:
         """T-0128 (D15 phase 0, user 2026-11-15: one owner per number), from `one_owner_from` (1958) in world_adapters.yaml:
@@ -703,13 +728,15 @@ class EconAnnual(BaseEngine):
         """Pickle is not allowed; econ.year etc. are in World state. The replay store (A-EC-G8) keeps what a rebuilt model needs:
         per year the crop ratios (A-EC-G5b) and the demography inputs the year was planned with."""
         years = set(self.crop_ratio) | set(self.replay_labour)
-        if years or self.replay_wages or self.replay_ledger or self.replay_debt or self.replay_interest or self.replay_ca or self.replay_invest or self.replay_oo or self.replay_rd:
+        if years or self.replay_wages or self.replay_ledger or self.replay_debt or self.replay_interest or self.replay_ca or self.replay_invest or self.replay_oo or self.replay_rd or self.replay_ta:
             import json
             folder = Path(folder)
             folder.mkdir(parents=True, exist_ok=True)
             store = {str(y): {"crop_ratio": self.crop_ratio.get(y), "ext_labour": self.replay_labour.get(y), "debt": self.replay_debt.get(y), "interest": self.replay_interest.get(y), "ca": self.replay_ca.get(y), "invest": self.replay_invest.get(y), "oo": self.replay_oo.get(y), "wages": self.replay_wages.get(y)} for y in sorted(years | set(self.replay_wages) | set(self.replay_debt) | set(self.replay_interest) | set(self.replay_ca) | set(self.replay_invest) | set(self.replay_oo))}
             for y, v in self.replay_rd.items():                 # A-RS-9: only years planned with the research link live (saves unchanged otherwise)
                 store.setdefault(str(y), {})["rd"] = v
+            for y, v in self.replay_ta.items():                 # A-PD-L2: only years planned with production's trend link acting
+                store.setdefault(str(y), {})["ta"] = v
             if self.split_cal:
                 store["split_cal"] = self.split_cal
             if self.replay_ledger:
@@ -736,6 +763,7 @@ class EconAnnual(BaseEngine):
         self.replay_invest = {}
         self.replay_oo = {}
         self.replay_rd = {}
+        self.replay_ta = {}
         p = Path(folder) / "crop_ratio.json"
         if p.is_file():                                          # old Worlds: the realised harvests of the years before the load
             self.crop_ratio = {int(y): v for y, v in json.loads(p.read_text(encoding="utf-8")).items()}
@@ -754,6 +782,8 @@ class EconAnnual(BaseEngine):
                     self.replay_oo[int(y)] = v["oo"]
                 if v.get("rd") is not None:
                     self.replay_rd[int(y)] = v["rd"]
+                if v.get("ta") is not None:
+                    self.replay_ta[int(y)] = v["ta"]
                 if v.get("invest") is not None:
                     self.replay_invest[int(y)] = v["invest"]
                 if v.get("interest") is not None:

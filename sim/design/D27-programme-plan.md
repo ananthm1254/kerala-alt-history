@@ -133,6 +133,8 @@ old engine is retired by date, in four stages:
 | `land.links.*` (K1) | households' fixed rent shares (A-HH-4), finance G4's land price | rents, class moves, one land price | 2 |
 | `distribution.links.ration_qty` | agriculture (`kits/ration.month_line`, need × `food.ration.share`) | the ration channel's quantity | 2 |
 | `abroad.links.remittance` | `econ/migration.py` (legacy stocks, `remit_gdp`) | the `transfer:remittance` flow | 3 for the migration block |
+| `prod.live.index_to_econ_m` (+ `retire_trend_add`) | econ's TFP path for `prod.live_sectors` (A-EC-G3/G4) | technique growth of cashew, other traditional, modern manufacturing | 2 (econ_m stays the core) |
+| `prod.live.investment_posts` | firms_agent's spend and light units in the investment register | not built: one owner first | - |
 
 Rows are checked against each design's section 3 when the link is built; a row that turns out wrong is corrected here and noted in
 `state/decisions.md`.

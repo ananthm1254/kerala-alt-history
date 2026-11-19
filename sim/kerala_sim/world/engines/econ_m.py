@@ -28,7 +28,7 @@ from kerala_sim import yamlcache
 IMPACTS = paths.SIM / "params" / "impacts" / "econ_m.yaml"
 MULTIPLIERS = ("power", "labour_days", "damage", "demand")
 BASE_READS = ("~econ.year", "~econ.plan", "~commodities.month", "~rbk_policy.policy", "~phase3.month", "~phase4.month", "~builds.new_land", "~money.month", "~development.flows",
-              "~abroad.month")   # D35 A-K2-11: K2's month for the remittance link (lag store; read only while abroad.links.remittance is live)
+              "~abroad.month", "~prod.year")   # D35 A-K2-11: K2's month for the remittance link (lag store; read only while abroad.links.remittance is live); ~prod.year: D20 (a) (prod.live.index_to_econ_m)
 
 
 def load_impacts(path=None) -> dict:
@@ -181,7 +181,7 @@ class EconMonthly(BaseEngine):
             applied[inp["name"]] = {s: round(factor, 6) for s in sectors}
         return mult, applied
 
-    def _output_overrides(self, world, view, plan_value, m: int) -> tuple[dict, dict]:
+    def _output_overrides(self, world, view, plan_value, m: int, extra_value: dict | None = None) -> tuple[dict, dict]:
         """T-0053 item 5 (A02, the output_from form), an index (review round 2, A-AG-v2-10 and -11). For each crop sector:
             r = 1 + farm_share x (V_season / V0_season - 1)
         V_season is agriculture's harvested value over the months of the season so far; V0_season the same months at the handover baseline
@@ -247,6 +247,13 @@ class EconMonthly(BaseEngine):
             j = SECTORS.index("fisheries")
             overrides[j] = float(plan_value[j]) * float(_fi["fisheries"])
             applied.setdefault("fisheries_index", {})["fisheries"] = round(float(_fi["fisheries"]), 6)
+        if world.tick is not None:                         # D20 (a), A-PD-L1: a live sector = plan x production's technique index (world/prod_live.py)
+            from .. import prod_live as _pl
+            for sector, r in _pl.index_factors(world, world.tick.year).items():
+                j = SECTORS.index(sector)       # on the plan's own output: another override (cashew's crop index) is kept and scaled; the firms'
+                own = overrides.get(j, float(plan_value[j]) - float((extra_value or {}).get(j, 0.0)))   # extra output is added after, by sector_month
+                overrides[j] = float(own) * float(r)
+                applied.setdefault("prod_index", {})[sector] = round(float(r), 6)
         return overrides, applied
 
     def save(self, folder) -> None:
@@ -496,7 +503,7 @@ class EconMonthly(BaseEngine):
         xf, xdetail = self._export_factor(world, tick)
         extra_x = self._works_exports(world, tick, xf, xdetail)
         base = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, export_factor=xf, extra_value=extra_value, extra_export=extra_x)
-        overrides, out_applied = self._output_overrides(world, view, base["value"][0], m)
+        overrides, out_applied = self._output_overrides(world, view, base["value"][0], m, extra_value)
         applied.update(out_applied)
         mo = monthly.sector_month(plan, view, m, self._season, mult, self._release, rice_lakh, self._flows, overrides=overrides, export_factor=xf, extra_value=extra_value, wage_factor=wage_factor, extra_export=extra_x)
         if "export_by_cp" in mo:

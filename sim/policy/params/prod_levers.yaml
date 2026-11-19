@@ -37,6 +37,97 @@ prod.live.investment_posts:
   changes: []
   note: "prod.yaml live.investment_posts"
 
+prod.live_sectors.rice_food:
+  unit: number
+  default: 0
+  by: "generated:prod.yaml"
+  changes: []
+  note: "prod.yaml live_sectors.rice_food"
+
+prod.live_sectors.plantations:
+  unit: number
+  default: 0
+  by: "generated:prod.yaml"
+  changes: []
+  note: "prod.yaml live_sectors.plantations"
+
+prod.live_sectors.coconut_coir:
+  unit: number
+  default: 0
+  by: "generated:prod.yaml"
+  changes: []
+  note: "prod.yaml live_sectors.coconut_coir"
+
+prod.live_sectors.cashew:
+  unit: number
+  default: 1
+  by: "generated:prod.yaml"
+  changes: []
+  note: "prod.yaml live_sectors.cashew"
+
+prod.live_sectors.fisheries:
+  unit: number
+  default: 0
+  by: "generated:prod.yaml"
+  changes: []
+  note: "prod.yaml live_sectors.fisheries"
+
+prod.live_sectors.forestry_mining:
+  unit: number
+  default: 0
+  by: "generated:prod.yaml"
+  changes: []
+  note: "prod.yaml live_sectors.forestry_mining"
+
+prod.live_sectors.other_traditional:
+  unit: number
+  default: 1
+  by: "generated:prod.yaml"
+  changes: []
+  note: "prod.yaml live_sectors.other_traditional"
+
+prod.live_sectors.modern_mfg:
+  unit: number
+  default: 1
+  by: "generated:prod.yaml"
+  changes: []
+  note: "prod.yaml live_sectors.modern_mfg"
+
+prod.live_sectors.construction_utilities:
+  unit: number
+  default: 0
+  by: "generated:prod.yaml"
+  changes: []
+  note: "prod.yaml live_sectors.construction_utilities"
+
+prod.live_sectors.trade_transport_tourism:
+  unit: number
+  default: 0
+  by: "generated:prod.yaml"
+  changes: []
+  note: "prod.yaml live_sectors.trade_transport_tourism"
+
+prod.live_sectors.finance_realestate:
+  unit: number
+  default: 0
+  by: "generated:prod.yaml"
+  changes: []
+  note: "prod.yaml live_sectors.finance_realestate"
+
+prod.live_sectors.public_admin_edu_health:
+  unit: number
+  default: 0
+  by: "generated:prod.yaml"
+  changes: []
+  note: "prod.yaml live_sectors.public_admin_edu_health"
+
+prod.live_sectors.it_business:
+  unit: number
+  default: 0
+  by: "generated:prod.yaml"
+  changes: []
+  note: "prod.yaml live_sectors.it_business"
+
 prod.capital_output.rice_food:
   unit: number
   default: 0.9

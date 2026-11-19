@@ -55,7 +55,7 @@ def main():
     pre = sorted({x for pr in cat.prereq for x in pr})
     for x in pre:
         add(f"prod.prereq.{x}", 1, "flag", f"override of the prerequisite {x}: 1 met, 0 not (e.g. a licence refused, a port not built)")
-    (ROOT / "sim" / "policy" / "params" / "prod_levers.yaml").write_text("\n".join(out), encoding="utf-8")
+    (ROOT / "sim" / "policy" / "params" / "prod_levers.yaml").write_text("\n".join(out), encoding="utf-8", newline="\n")   # LF on Windows too
     print(f"{n} levers")
 
 

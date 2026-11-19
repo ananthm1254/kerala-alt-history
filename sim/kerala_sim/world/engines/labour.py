@@ -320,6 +320,14 @@ class Labour(BaseEngine):
         if sk:
             res["educated_unemployed_k"] = dict(zip(sk["tiers"], sk["educated_unemployed_k"]))
             res["educated_unemployed_year"] = sk["year"]
+        from .. import prod_live                        # D20 (c), A-PD-L3: employment by skill tier, production's tier shares of labour's employed
+        if prod_live.live(world, "labour_tiers", tick.label):
+            py = (getattr(world, "lag", {}) or {}).get("prod.year") or {}
+            wt = py.get("workers_by_tier_k") or {}
+            tot = sum(float(v) for v in wt.values())
+            if tot > 0:
+                res["employed_by_tier_k"] = {t: round(float(emp) * float(v) / tot, 3) for t, v in wt.items()}
+                res["tier_year"] = py.get("year")
         return res
 
     def _by_division(self, world, tick: Tick, lf: float, emp: float) -> dict | None:

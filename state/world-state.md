@@ -13,6 +13,10 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
     undeclared lag reads; `tests/test_link_reads.py`). **Production cannot go live:** `prod.live.*` has no reader (D20's going-live step
     is unbuilt), so the D23 links into production act only in shadow. Ten switches have no reader. All-links 1959-61 runs clean; C1's
     saving (5x from 1960) and F1's bank lending (-35%) are the first things to check before live dates.
+  - **Production going live built 2026-11-19** (D20 section 9 addition; `sim/backtests/prod-live-1959-65/REPORT.md`): switches
+    `prod.live.index_to_econ_m`, `retire_trend_add`, `labour_tiers` work (all 9999); `investment_posts` not built (two owners). Recommended:
+    date (a) and (c), keep (b) off (it retires a negative addition). Open for the user: rice's colony food appears counted twice since
+    1957 (the same override fault, in approved code).
   - This branch does not hold the 1959 work on `adv/1959-spending` (approved 1959 proposal, T-0133/T-0134 Plan spending and budget
     pins, the signed Soviet credit); both branches use ids T-0133 and T-0134 for different tasks. Joining them is open.
 - **Phases 1 and 2 of the engine programme built 2026-11-19 (D30-D32 approved as recommended; not canon). Every new link is OFF (9999) until the user dates it:**

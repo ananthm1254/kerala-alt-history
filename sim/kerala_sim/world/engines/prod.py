@@ -147,6 +147,9 @@ class Prod(BaseEngine):
             self.l5_prev = {"year": tick.year, "wage_pw": (wd / np.maximum(ed, 1e-9)).tolist(), "emp_share": (ed / max(ed.sum(), 1e-9)).tolist(),
                             "moved_lakh": np.round(out["location_moved"], 3).tolist()}
         py, pg = publish(self.cat, self.st, out, tw), goods_table(self.cat, self.st, out)
+        hist = {y: {s: v["sectors"][s]["tech_index"] for s in v["sectors"]} for y, v in ((k, r["year"]) for k, r in self.years.items())}
+        hist[str(out["year"])] = {s: v["tech_index"] for s, v in py["sectors"].items()}
+        py["tech_index_by_year"] = hist                                 # A-PD-L1: econ_m's index link needs the base year E-2 (world/prod_live.py)
         world.put("prod.year", py, self.key)
         world.put("prod.goods", pg, self.key)
         dt = dist_table(self.par, out)                                                 # D23 L1
@@ -154,7 +157,7 @@ class Prod(BaseEngine):
             dt["skills"] = self.l3_year                                                # D23 L3
         world.put("prod.dist", dt, self.key)
         rd = lambda a: {s: round(float(v), 4) for s, v in zip(SECTORS, a)}      # noqa: E731
-        self.years[str(out["year"])] = {"year": {k: v for k, v in py.items() if k != "conversions"}, "goods": pg["goods"],
+        self.years[str(out["year"])] = {"year": {k: v for k, v in py.items() if k not in ("conversions", "tech_index_by_year")}, "goods": pg["goods"],
                                         "profit_lakh": rd(out["profit_s"]),
                                         "levers": list(getattr(self, "levers_applied", [])),
                                         "inputs": {"wage_index": round(float(inp.get("wage_index", 1.0)), 4),
