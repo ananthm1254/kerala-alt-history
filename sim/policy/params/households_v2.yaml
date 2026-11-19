@@ -1,0 +1,996 @@
+# Levers generated from params/households_v2.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+households_v2.shadow_from:
+  unit: text
+  default: 1959-01
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml shadow_from"
+
+households_v2.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml live_from"
+
+households_v2.x0_rs_head:
+  unit: number
+  default: 17.49
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml x0_rs_head"
+
+households_v2.groups.rice.base_rs:
+  unit: number
+  default: 27.0
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.rice.base_rs"
+
+households_v2.groups.rice.e:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.rice.e"
+
+households_v2.groups.rice.own:
+  unit: number
+  default: -0.4
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.rice.own"
+
+households_v2.groups.rice.les:
+  unit: text
+  default: rice
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.rice.les"
+
+households_v2.groups.other_cereals.base_rs:
+  unit: number
+  default: 3.12
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.other_cereals.base_rs"
+
+households_v2.groups.other_cereals.e:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.other_cereals.e"
+
+households_v2.groups.other_cereals.own:
+  unit: number
+  default: -0.5
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.other_cereals.own"
+
+households_v2.groups.other_cereals.les:
+  unit: text
+  default: other_food
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.other_cereals.les"
+
+households_v2.groups.pulses.base_rs:
+  unit: number
+  default: 0.39
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.pulses.base_rs"
+
+households_v2.groups.pulses.e:
+  unit: number
+  default: 0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.pulses.e"
+
+households_v2.groups.pulses.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.pulses.own"
+
+households_v2.groups.pulses.les:
+  unit: text
+  default: other_food
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.pulses.les"
+
+households_v2.groups.fish.base_rs:
+  unit: number
+  default: 3.4
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.fish.base_rs"
+
+households_v2.groups.fish.e:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.fish.e"
+
+households_v2.groups.fish.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.fish.own"
+
+households_v2.groups.fish.les:
+  unit: text
+  default: other_food
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.fish.les"
+
+households_v2.groups.meat_eggs.base_rs:
+  unit: number
+  default: 0.91
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.meat_eggs.base_rs"
+
+households_v2.groups.meat_eggs.e:
+  unit: number
+  default: 1.2
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.meat_eggs.e"
+
+households_v2.groups.meat_eggs.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.meat_eggs.own"
+
+households_v2.groups.meat_eggs.les:
+  unit: text
+  default: other_food
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.meat_eggs.les"
+
+households_v2.groups.milk.base_rs:
+  unit: number
+  default: 2.16
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.milk.base_rs"
+
+households_v2.groups.milk.e:
+  unit: number
+  default: 1.3
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.milk.e"
+
+households_v2.groups.milk.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.milk.own"
+
+households_v2.groups.milk.les:
+  unit: text
+  default: other_food
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.milk.les"
+
+households_v2.groups.edible_oils.base_rs:
+  unit: number
+  default: 0.95
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.edible_oils.base_rs"
+
+households_v2.groups.edible_oils.e:
+  unit: number
+  default: 0.7
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.edible_oils.e"
+
+households_v2.groups.edible_oils.own:
+  unit: number
+  default: -0.4
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.edible_oils.own"
+
+households_v2.groups.edible_oils.les:
+  unit: text
+  default: other_food
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.edible_oils.les"
+
+households_v2.groups.veg_fruit.base_rs:
+  unit: number
+  default: 3.66
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.veg_fruit.base_rs"
+
+households_v2.groups.veg_fruit.e:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.veg_fruit.e"
+
+households_v2.groups.veg_fruit.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.veg_fruit.own"
+
+households_v2.groups.veg_fruit.les:
+  unit: text
+  default: other_food
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.veg_fruit.les"
+
+households_v2.groups.sugar.base_rs:
+  unit: number
+  default: 2.5
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.sugar.base_rs"
+
+households_v2.groups.sugar.e:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.sugar.e"
+
+households_v2.groups.sugar.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.sugar.own"
+
+households_v2.groups.sugar.les:
+  unit: text
+  default: other_food
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.sugar.les"
+
+households_v2.groups.spices.base_rs:
+  unit: number
+  default: 2.54
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.spices.base_rs"
+
+households_v2.groups.spices.e:
+  unit: number
+  default: 0.7
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.spices.e"
+
+households_v2.groups.spices.own:
+  unit: number
+  default: -0.4
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.spices.own"
+
+households_v2.groups.spices.les:
+  unit: text
+  default: other_food
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.spices.les"
+
+households_v2.groups.tea_coffee.base_rs:
+  unit: number
+  default: 1.05
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.tea_coffee.base_rs"
+
+households_v2.groups.tea_coffee.e:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.tea_coffee.e"
+
+households_v2.groups.tea_coffee.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.tea_coffee.own"
+
+households_v2.groups.tea_coffee.les:
+  unit: text
+  default: other_food
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.tea_coffee.les"
+
+households_v2.groups.prepared_food.base_rs:
+  unit: number
+  default: 11.43
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.prepared_food.base_rs"
+
+households_v2.groups.prepared_food.e:
+  unit: number
+  default: 1.1
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.prepared_food.e"
+
+households_v2.groups.prepared_food.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.prepared_food.own"
+
+households_v2.groups.prepared_food.les:
+  unit: text
+  default: other_food
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.prepared_food.les"
+
+households_v2.groups.toddy_arrack.base_rs:
+  unit: number
+  default: 0.7
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.toddy_arrack.base_rs"
+
+households_v2.groups.toddy_arrack.e:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.toddy_arrack.e"
+
+households_v2.groups.toddy_arrack.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.toddy_arrack.own"
+
+households_v2.groups.toddy_arrack.les:
+  unit: text
+  default: other
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.toddy_arrack.les"
+
+households_v2.groups.imfl_beer.base_rs:
+  unit: number
+  default: 0.04
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.imfl_beer.base_rs"
+
+households_v2.groups.imfl_beer.e:
+  unit: number
+  default: 2.0
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.imfl_beer.e"
+
+households_v2.groups.imfl_beer.own:
+  unit: number
+  default: -1.2
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.imfl_beer.own"
+
+households_v2.groups.imfl_beer.les:
+  unit: text
+  default: other
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.imfl_beer.les"
+
+households_v2.groups.tobacco.base_rs:
+  unit: number
+  default: 2.72
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.tobacco.base_rs"
+
+households_v2.groups.tobacco.e:
+  unit: number
+  default: 0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.tobacco.e"
+
+households_v2.groups.tobacco.own:
+  unit: number
+  default: -0.5
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.tobacco.own"
+
+households_v2.groups.tobacco.les:
+  unit: text
+  default: other
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.tobacco.les"
+
+households_v2.groups.clothing.base_rs:
+  unit: number
+  default: 5.36
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.clothing.base_rs"
+
+households_v2.groups.clothing.e:
+  unit: number
+  default: 1.4
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.clothing.e"
+
+households_v2.groups.clothing.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.clothing.own"
+
+households_v2.groups.clothing.les:
+  unit: text
+  default: clothing
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.clothing.les"
+
+households_v2.groups.fuel_light.base_rs:
+  unit: number
+  default: 4.58
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.fuel_light.base_rs"
+
+households_v2.groups.fuel_light.e:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.fuel_light.e"
+
+households_v2.groups.fuel_light.own:
+  unit: number
+  default: -0.4
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.fuel_light.own"
+
+households_v2.groups.fuel_light.les:
+  unit: text
+  default: fuel_light
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.fuel_light.les"
+
+households_v2.groups.housing.base_rs:
+  unit: number
+  default: 5.13
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.housing.base_rs"
+
+households_v2.groups.housing.e:
+  unit: number
+  default: 1.1
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.housing.e"
+
+households_v2.groups.housing.own:
+  unit: number
+  default: -0.4
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.housing.own"
+
+households_v2.groups.housing.les:
+  unit: text
+  default: housing_services
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.housing.les"
+
+households_v2.groups.durables.base_rs:
+  unit: number
+  default: 1.27
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.durables.base_rs"
+
+households_v2.groups.durables.e:
+  unit: number
+  default: 1.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.durables.e"
+
+households_v2.groups.durables.own:
+  unit: number
+  default: -1.2
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.durables.own"
+
+households_v2.groups.durables.les:
+  unit: text
+  default: other
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.durables.les"
+
+households_v2.groups.household_goods.base_rs:
+  unit: number
+  default: 2.75
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.household_goods.base_rs"
+
+households_v2.groups.household_goods.e:
+  unit: number
+  default: 1.2
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.household_goods.e"
+
+households_v2.groups.household_goods.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.household_goods.own"
+
+households_v2.groups.household_goods.les:
+  unit: text
+  default: other
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.household_goods.les"
+
+households_v2.groups.medical.base_rs:
+  unit: number
+  default: 3.93
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.medical.base_rs"
+
+households_v2.groups.medical.e:
+  unit: number
+  default: 1.2
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.medical.e"
+
+households_v2.groups.medical.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.medical.own"
+
+households_v2.groups.medical.les:
+  unit: text
+  default: other
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.medical.les"
+
+households_v2.groups.education.base_rs:
+  unit: number
+  default: 0.83
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.education.base_rs"
+
+households_v2.groups.education.e:
+  unit: number
+  default: 1.5
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.education.e"
+
+households_v2.groups.education.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.education.own"
+
+households_v2.groups.education.les:
+  unit: text
+  default: other
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.education.les"
+
+households_v2.groups.transport_comm.base_rs:
+  unit: number
+  default: 1.12
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.transport_comm.base_rs"
+
+households_v2.groups.transport_comm.e:
+  unit: number
+  default: 1.6
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.transport_comm.e"
+
+households_v2.groups.transport_comm.own:
+  unit: number
+  default: -1.2
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.transport_comm.own"
+
+households_v2.groups.transport_comm.les:
+  unit: text
+  default: other
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.transport_comm.les"
+
+households_v2.groups.entertainment_religion.base_rs:
+  unit: number
+  default: 5.51
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.entertainment_religion.base_rs"
+
+households_v2.groups.entertainment_religion.e:
+  unit: number
+  default: 1.5
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.entertainment_religion.e"
+
+households_v2.groups.entertainment_religion.own:
+  unit: number
+  default: -1.2
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.entertainment_religion.own"
+
+households_v2.groups.entertainment_religion.les:
+  unit: text
+  default: other
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.entertainment_religion.les"
+
+households_v2.groups.other_services.base_rs:
+  unit: number
+  default: 2.89
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.other_services.base_rs"
+
+households_v2.groups.other_services.e:
+  unit: number
+  default: 1.3
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.other_services.e"
+
+households_v2.groups.other_services.own:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.other_services.own"
+
+households_v2.groups.other_services.les:
+  unit: text
+  default: other
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml groups.other_services.les"
+
+households_v2.community_shift.savarna.meat_eggs:
+  unit: number
+  default: -0.004
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml community_shift.savarna.meat_eggs"
+
+households_v2.community_shift.savarna.fish:
+  unit: number
+  default: -0.006
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml community_shift.savarna.fish"
+
+households_v2.community_shift.savarna.milk:
+  unit: number
+  default: 0.006
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml community_shift.savarna.milk"
+
+households_v2.community_shift.savarna.veg_fruit:
+  unit: number
+  default: 0.004
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml community_shift.savarna.veg_fruit"
+
+households_v2.community_shift.christian.meat_eggs:
+  unit: number
+  default: 0.006
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml community_shift.christian.meat_eggs"
+
+households_v2.community_shift.christian.fish:
+  unit: number
+  default: 0.004
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml community_shift.christian.fish"
+
+households_v2.community_shift.muslim.meat_eggs:
+  unit: number
+  default: 0.008
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml community_shift.muslim.meat_eggs"
+
+households_v2.community_shift.muslim.fish:
+  unit: number
+  default: 0.004
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml community_shift.muslim.fish"
+
+households_v2.calibrate_months:
+  unit: number
+  default: 12
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml calibrate_months"
+
+households_v2.perm_weight:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml perm_weight"
+
+households_v2.habit:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml habit"
+
+households_v2.infl_speed:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml infl_speed"
+
+households_v2.infl_sens:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml infl_sens"
+
+households_v2.rate_sens:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml rate_sens"
+
+households_v2.remit_save:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml remit_save"
+
+households_v2.hh_size:
+  unit: number
+  default: 5.5
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml hh_size"
+
+households_v2.durables_adjust:
+  unit: number
+  default: 0.05
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables_adjust"
+
+households_v2.durables_max_share:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables_max_share"
+
+households_v2.credit_sens:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml credit_sens"
+
+households_v2.durables.radio.own_at_x0:
+  unit: number
+  default: 0.017
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.radio.own_at_x0"
+
+households_v2.durables.radio.omax:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.radio.omax"
+
+households_v2.durables.radio.spread:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.radio.spread"
+
+households_v2.durables.radio.unit_rs:
+  unit: number
+  default: 250
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.radio.unit_rs"
+
+households_v2.durables.radio.scrap:
+  unit: number
+  default: 0.08
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.radio.scrap"
+
+households_v2.durables.bicycle.own_at_x0:
+  unit: number
+  default: 0.017
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.bicycle.own_at_x0"
+
+households_v2.durables.bicycle.omax:
+  unit: number
+  default: 0.7
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.bicycle.omax"
+
+households_v2.durables.bicycle.spread:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.bicycle.spread"
+
+households_v2.durables.bicycle.unit_rs:
+  unit: number
+  default: 150
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.bicycle.unit_rs"
+
+households_v2.durables.bicycle.scrap:
+  unit: number
+  default: 0.08
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.bicycle.scrap"
+
+households_v2.durables.sewing_machine.own_at_x0:
+  unit: number
+  default: 0.008
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.sewing_machine.own_at_x0"
+
+households_v2.durables.sewing_machine.omax:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.sewing_machine.omax"
+
+households_v2.durables.sewing_machine.spread:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.sewing_machine.spread"
+
+households_v2.durables.sewing_machine.unit_rs:
+  unit: number
+  default: 250
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.sewing_machine.unit_rs"
+
+households_v2.durables.sewing_machine.scrap:
+  unit: number
+  default: 0.05
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.sewing_machine.scrap"
+
+households_v2.durables.wrist_watch.own_at_x0:
+  unit: number
+  default: 0.05
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.wrist_watch.own_at_x0"
+
+households_v2.durables.wrist_watch.omax:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.wrist_watch.omax"
+
+households_v2.durables.wrist_watch.spread:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.wrist_watch.spread"
+
+households_v2.durables.wrist_watch.unit_rs:
+  unit: number
+  default: 60
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.wrist_watch.unit_rs"
+
+households_v2.durables.wrist_watch.scrap:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/households_v2.yaml durables.wrist_watch.scrap"

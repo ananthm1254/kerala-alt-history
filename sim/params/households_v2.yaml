@@ -1,0 +1,86 @@
+# C1 household consumption v2 (sim/design/D31-consumption-v2.md, approved 2026-11-19 as recommended). Assumptions A-C1-* in sim/ENGINES.md.
+# Change a number here (or its lever, policy/params/households_v2.yaml), never an output.
+#
+# shadow_from: from this month the v2 branch runs beside the LES and publishes households.c1 (nothing reads it).
+# live_from: from this month (and only where the cells set consumption, phase 3-4 live) v2's total spending replaces the LES's and its
+#   group split feeds the D23 L4 demand route. 9999 = off. Proposed 1961-01 after the user reviews a shadow report (C1-U6).
+shadow_from: "1959-01"
+live_from: 9999
+
+# ---- what to spend it on: QUAIDS over 25 groups (A-C1-1). Base point: Rs 17.49 per head per month (Alleppey 1958-59, industrial-worker
+# families, Labour Bureau Family Living Survey Table 5.3; R-C1 2.1, grade A for that population, C as a Kerala mean), prices 1 at the month
+# v2 opens. base_rs: the All column of Table 5.7, Rs per family per month (sums to 95.94). Splits inside a Labour Bureau line are C
+# (Claude's judgement): cereals 30.12 into rice 27.00 and other cereals and tapioca 3.12 (quantities 48.8 kg rice, 11.8 kg tapioca);
+# meat-fish-egg 4.31 into fish 3.40 and meat and eggs 0.91 (6.3 kg fresh fish, 1.5 kg beef); condiments-spices-sugar 5.04 into sugar 2.50
+# and spices 2.54; alcohol 0.74 into toddy and arrack 0.70 and foreign liquor 0.04; tobacco 1.99 + pan-supari 0.73; recreation (illegible
+# in the scan) 0.46 from Table 5.2's 0.48% + subscriptions and ceremonials 5.05 = entertainment and religion. The sample is urban workers:
+# its prepared-meals share (11.9%) is high for the rural mass (NEEDS-DATA: NSS state tables, R-C1 gap 1).
+# e: expenditure elasticity at the base (C, shaped by Radhakrishna-Murty 1980 LES marginal shares, R-C1 1.4: cereals low, milk and
+# non-food high); rescaled so the budget-weighted mean is 1 (Engel aggregation).
+# own: uncompensated own-price elasticity at the base (C: staples -0.4, others -0.8, luxuries -1.2; no 1950s Indian estimate, R-C1 gap 4).
+# les: the old LES good the group adds to (the D23 L4 route and the collapse test).
+x0_rs_head: 17.49
+groups:
+  rice:                   {base_rs: 27.00, e: 0.50, own: -0.40, les: rice}
+  other_cereals:          {base_rs: 3.12,  e: 0.30, own: -0.50, les: other_food}
+  pulses:                 {base_rs: 0.39,  e: 0.80, own: -0.80, les: other_food}
+  fish:                   {base_rs: 3.40,  e: 0.90, own: -0.80, les: other_food}
+  meat_eggs:              {base_rs: 0.91,  e: 1.20, own: -0.80, les: other_food}
+  milk:                   {base_rs: 2.16,  e: 1.30, own: -0.80, les: other_food}
+  edible_oils:            {base_rs: 0.95,  e: 0.70, own: -0.40, les: other_food}
+  veg_fruit:              {base_rs: 3.66,  e: 1.00, own: -0.80, les: other_food}
+  sugar:                  {base_rs: 2.50,  e: 0.90, own: -0.80, les: other_food}
+  spices:                 {base_rs: 2.54,  e: 0.70, own: -0.40, les: other_food}
+  tea_coffee:             {base_rs: 1.05,  e: 0.90, own: -0.80, les: other_food}
+  prepared_food:          {base_rs: 11.43, e: 1.10, own: -0.80, les: other_food}
+  toddy_arrack:           {base_rs: 0.70,  e: 0.90, own: -0.80, les: other}
+  imfl_beer:              {base_rs: 0.04,  e: 2.00, own: -1.20, les: other}
+  tobacco:                {base_rs: 2.72,  e: 0.80, own: -0.50, les: other}
+  clothing:               {base_rs: 5.36,  e: 1.40, own: -0.80, les: clothing}
+  fuel_light:             {base_rs: 4.58,  e: 0.60, own: -0.40, les: fuel_light}
+  housing:                {base_rs: 5.13,  e: 1.10, own: -0.40, les: housing_services}
+  durables:               {base_rs: 1.27,  e: 1.80, own: -1.20, les: other}
+  household_goods:        {base_rs: 2.75,  e: 1.20, own: -0.80, les: other}
+  medical:                {base_rs: 3.93,  e: 1.20, own: -0.80, les: other}
+  education:              {base_rs: 0.83,  e: 1.50, own: -0.80, les: other}
+  transport_comm:         {base_rs: 1.12,  e: 1.60, own: -1.20, les: other}
+  entertainment_religion: {base_rs: 5.51,  e: 1.50, own: -1.20, les: other}
+  other_services:         {base_rs: 2.89,  e: 1.30, own: -0.80, les: other}
+# the quadratic terms (A-C1-1): 0 until NSS shares by class are found (R-C1 gap 1); QUAIDS is then AIDS. A lever per group.
+lam: {}
+# A-C1-8 (C): community diet shifters on the intercepts, share points at the base, taken from or given to rice so each row sums to 0
+# (C1-U7 (a), graded by the evidence: Alleppey beef by 17% of families, no community cross-tab; modern NSS beef incidence by religion).
+community_shift:
+  savarna:   {meat_eggs: -0.004, fish: -0.006, milk: 0.006, veg_fruit: 0.004}
+  avarna:    {}
+  dalit:     {}
+  christian: {meat_eggs: 0.006, fish: 0.004}
+  muslim:    {meat_eggs: 0.008, fish: 0.004}
+
+# ---- how much to spend (A-C1-2, A-C1-3, A-C1-9): target real spending per head = ratio x (permanent income - remit_save x permanent
+# remittances) x (1 + infl_sens x (expected inflation - its opening value)) x (1 - rate_sens x (real bank rate - its opening value));
+# spending moves toward the target by (1 - habit) a month. `ratio` is fixed per cell after the calibration window so v2 spends what the
+# LES spent over the calibration window (continuity, D31 5).
+calibrate_months: 12      # A-C1-10: v2 passes the LES's spending through for this many months, then fixes each cell's ratio as the
+                          # window's mean spending over its mean income (so a seasonal month does not set it) and permanent income at the mean
+perm_weight: 0.3          # A-C1-2 (C): weight of this year's income in permanent income, a year
+habit: 0.5                # A-C1-9 (C): monthly weight of last month's spending (partial adjustment)
+infl_speed: 0.5           # A-C1-3 (B method, C value): adaptive expectations, share of the error corrected in a year
+infl_sens: 0.1            # A-C1-3 (C): +1 point of expected inflation raises spending 0.1%
+rate_sens: 0.2            # A-C1-3 (C): +1 point of the real bank rate lowers spending 0.2% (weak evidence for poor households)
+remit_save: 0.1           # A-C1-5 (C): share of remittance income saved beyond other income (weak before the 1970s)
+
+# ---- durables in lumps (A-C1-4, C). Ownership share of households in a cell moves toward a logistic target in log permanent spending per
+# head; purchases close `adjust` of the gap a month plus replacement at `scrap` a year; spending = purchases x households x unit price x the
+# durables price index, taken out of the cell's total before the QUAIDS split and capped at max_share of it. own_at_x0: ownership at the
+# base point (Alleppey 1958-59: wrist watch 5.0%, sewing machine 0.8%; Alwaye: radio 1.7%, bicycle 1.7%; R-C1 4, grade B, workers).
+# unit_rs: price in 1958-59 rupees, NEEDS-DATA (Claude's placeholder). omax and spread: C.
+hh_size: 5.5              # persons per household (Alleppey families 5.4-5.7, Table 3.2)
+durables_adjust: 0.05
+durables_max_share: 0.3
+credit_sens: 0.0          # NEEDS-DATA: purchases x (1 + credit_sens x (money's credit index - 1))
+durables:
+  radio:          {own_at_x0: 0.017, omax: 0.9, spread: 0.6, unit_rs: 250, scrap: 0.08}
+  bicycle:        {own_at_x0: 0.017, omax: 0.7, spread: 0.6, unit_rs: 150, scrap: 0.08}
+  sewing_machine: {own_at_x0: 0.008, omax: 0.6, spread: 0.6, unit_rs: 250, scrap: 0.05}
+  wrist_watch:    {own_at_x0: 0.050, omax: 0.9, spread: 0.6, unit_rs: 60,  scrap: 0.10}

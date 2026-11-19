@@ -111,3 +111,29 @@ to 6 and the QUAIDS terms set to the LES equivalents, v2 gives the LES's numbers
 | C1-U5 | Research first | (a) a researcher sweep of NSS budget shares before calibration; (b) calibrate on judgement now | **(a)** |
 | C1-U6 | Live date | (a) shadow in 1959 and 1960, live 1961-01 after the user reviews a shadow report; (b) live from 1960-01 | **(a)** |
 | C1-U7 | Community diet shifters | (a) yes (fish, meat, beef by community, from survey evidence); (b) no | **(a)**, graded by the evidence found |
+
+## 10. As built (2026-11-19)
+Built as sections 2-7 with the recommended answers (C1-U1 to U7, approved 2026-11-19). A-C1-1..10 in ENGINES.md; levers
+`households_v2.*` (the file is `households_v2.yaml`, so the prefix is `households_v2` rather than section 2's `hh.c1`). Shadow from
+1959-01, live 9999. The research sweep (R-C1, `research/consumption/R-C1-consumption-data.md`) found no 1950s NSS state tables, so the
+base shares are the Alleppey 1958-59 industrial-worker budget (urban; prepared meals 11.9%), and the quadratic terms are 0 (AIDS).
+
+Changes from the design, for the record:
+- **A calibration window (A-C1-10).** The first trial fixed each cell's ratio in January, a harvest month; v2 then over-spent through the
+  lean season and the 1959 saving rate fell from 6.7% to about 0. v2 now passes the LES through for 12 months (1959), then fixes the
+  ratio on the year's means. With all switches as shipped, 1959 and 1960 replay exactly.
+- **Cross-price construction (A-C1-7).** The Slutsky matrix is built negative semi-definite at the base; the own-price targets are hit
+  exactly. Negativity holds from about Rs 8 to Rs 30 a head a month and fails far from the base (an AIDS property): shares are clipped there.
+- The demographic shifter (children's share) is not built: no data (NEEDS-DATA). Durables' unit prices are placeholders (NEEDS-DATA).
+- Group prices: production's December good prices (lagged `prod.goods`), equal weights inside a group, times the cells' index; rice
+  carries the households' own open-market premium. Foreign liquor, arrack, cigarettes and entertainment have no production good yet.
+
+**Shadow report, 1959-60 (non-canon):**
+- 1959: v2 equals the LES (calibration). Food share 56-60% on the QUAIDS split against 54-57% from the LES's b shares; radios and
+  bicycles 3.1 per 100 households, sewing machines 1.5, wrist watches 8.7; durables about Rs 7 lakh a month.
+- 1960 shadow: v2 spends 2.3% less than the LES in the year (Rs 61,772 against 63,229 lakh): income grew about 9% and permanent income
+  (weight 0.3 a year) follows slowly, so the saving rate rises (about 9% of income on the year against 7%). Expected inflation 2.5% by December.
+- **Live trial from 1960-01 (not shipped):** December 1960 food share 53.7% to 57.6%, the 12-month poverty headcount 49.9% to 50.8%, Gini
+  0.357 to 0.368, household saving in December Rs 169 to 859 lakh, bank loans 10% lower, imports Rs 61 lakh lower. Findings for the user
+  before a live date: the food share shift (the urban worker base) and the slower spending growth (permanent income's weight). Levers:
+  `households_v2.perm_weight`, `households_v2.groups.*`. Proposed live date stays 1961-01 (C1-U6) after the user's review.

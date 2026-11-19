@@ -1518,3 +1518,23 @@ declares its own channels as lagged reads so `world.lag` holds them. Readers: mo
 | A-FL-6 | A class's yearly change in debt and its interest (by its debt share), a twelfth a month, into spending; formal shares (bank, co-op, government) post to the ledger, informal debt is lent by the owner class (sums to zero); needs two Decembers of finance.households, so it acts from 1961 | C | households._fin_flows |
 | A-FL-8 | Bank failures (deposit share lost, by division) x 0.5 and a class's debt-to-assets above 0.05 x 1.0 add to the "prices" (economic distress) issue | C | sentiment.fin_hurts |
 | A-FL-9 | The paper market's December capacity and yield replace the waterfall's 25%-of-revenue market capacity and the loan rate at the next budget | B (D22 F-U7) | government._plan_financing |
+
+## D31: household consumption v2, C1 (builder Claude, 2026-11-19)
+Kits `world/kits/quaids.py` (QUAIDS: shares, calibration, the restrictions, negativity) and `world/kits/c1_spend.py` (the saving decision,
+durables, the 25-group split); households `_c1` / `_c1_publish` behind `params/households_v2.yaml` (levers `households_v2.*`, 142):
+shadow from 1959-01 (publishes `households.c1`, read by nobody), live 9999. Groups map production goods in `params/hh_groups.csv`. Live
+needs phase 3-4 (the cells set consumption): v2's total replaces the LES's and its groups, added into the six LES goods, become the
+cells' basket (food share, the D23 L4 route). Tests `tests/test_c1_consumption.py`. 1959-60 in shadow equal the run before C1 exactly.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-C1-1 | QUAIDS over 25 groups at a base point of Rs 17.49 a head a month, shares = Alleppey 1958-59 industrial workers' All column (Labour Bureau, R-C1 2.1) with Claude's splits inside its lines; quadratic terms 0 until NSS class tables are found (so AIDS) | B method, C values | kits/quaids, params/households_v2.yaml |
+| A-C1-2 | Permanent income: an exponential average of real income, weight 0.3 a year | C | c1_spend.C1.step |
+| A-C1-3 | Adaptive inflation expectations (half the error a year) on the 12-month change of the cells' price index; spending x (1 + 0.1 x change in expected inflation) x (1 - 0.2 x change in the real bank rate), both from their values at calibration | B method, C values | c1_spend.C1.step |
+| A-C1-4 | Durables (radio, bicycle, sewing machine, wrist watch): ownership moves 5% a month toward a logistic target in log real spending a head (set to the Alleppey/Alwaye ownership at the base point), plus replacement; unit prices are placeholders (NEEDS-DATA); lumps capped at 30% of a cell's month | C | c1_spend.durables_target, C1.step |
+| A-C1-5 | 10% of remittance income saved beyond other income | C (weak before the 1970s) | c1_spend.C1.step |
+| A-C1-6 | Expenditure elasticities (rice 0.5 to foreign liquor 2.0) shaped by Radhakrishna-Murty's LES marginal shares; own-price -0.4 staples, -0.8 others, -1.2 luxuries | C | params/households_v2.yaml |
+| A-C1-7 | Cross-price effects not estimated: the base Slutsky matrix is -(diag(s) - s s'/sum s), negative semi-definite by construction, its diagonal fitted to the own-price targets. Negativity holds from about Rs 8 to Rs 30 a head; far from the base (below Rs 5, above Rs 60) shares can go negative and are cut to 0 and renormalised | B | quaids.calibrate, quaids.shares |
+| A-C1-8 | Community diet shifters on the intercepts (savarna less meat and fish, more milk; Christian and Muslim more meat and fish), rice takes the balance | C | c1_spend.system |
+| A-C1-9 | Habit: spending moves half-way to its target each month | C | c1_spend.C1.step |
+| A-C1-10 | A 12-month calibration window passes the LES's spending through and then fixes each cell's ratio as the window's mean spending over mean income, so a harvest month does not set it | B (continuity) | c1_spend.C1.step |

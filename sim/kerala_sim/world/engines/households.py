@@ -121,8 +121,8 @@ class Households(BaseEngine):
     cadence = frozenset({"M"})
     phase = "social"
     after = ("econ_m", "demography", "money", "agriculture", "investment")
-    reads = ("econ_m.sector_month", "money.month", "agriculture.food", "~phase4.month", "~prod.dist", "~education.year")   # ~prod.dist: D23 L1, only when links.hh_income is live; ~education.year: A-ED-21
-    writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view", "households.demand_year")
+    reads = ("econ_m.sector_month", "money.month", "agriculture.food", "~phase4.month", "~prod.dist", "~education.year", "~prod.goods")   # ~prod.dist: D23 L1, only when links.hh_income is live; ~education.year: A-ED-21
+    writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view", "households.demand_year", "households.c1")
     posts = ("consumption:", "profit:drawings", "hh_credit", "hh_repay", "interest:hh_debt")        # T-0095: from params/households.yaml flow_posts_from, native only
 
     pov_ring: list = []                                       # T-0112 G5: the last twelve monthly poverty headcounts (percent), from 1956
@@ -144,6 +144,7 @@ class Households(BaseEngine):
         self.last_transition: dict = {}
         self.pub: dict = {}                        # this month's values for politics (D-HH-4/5), set before the opinion phase
         self.l1_base: dict = {}                    # D23 L1: production's class mix by sector when the link first acted
+        self.c1 = None                             # C1 (D31): the v2 consumption state, from params/households_v2.yaml shadow_from
 
     # ------------------------------------------------------------------ inputs
     def _pop(self, world, year: int):
@@ -355,6 +356,7 @@ class Households(BaseEngine):
         posts = getattr(world, "month_record", {}).get("posts", [])
         wage = np.zeros(P.shape)
         other_inc = np.zeros(P.shape)
+        remit = np.zeros(P.shape)                                     # C1 (A-C1-5): the remittance part of other income
         tax_total = 0.0
         inc_total_posts = 0.0
         unclassified: dict = {}
@@ -378,6 +380,7 @@ class Households(BaseEngine):
                     wage += amt * w
                 elif kind.startswith("transfer:remittance"):
                     other_inc += amt * rw
+                    remit += amt * rw
                 elif kind.startswith("transfer:"):
                     other_inc += amt * tw
                 elif kind.startswith("interest:"):
@@ -473,6 +476,10 @@ class Households(BaseEngine):
             else:
                 clipped = True
         cons = prot + kappa * disc                                     # Rs lakh by cell
+        c1 = self._c1(world, tick, native, income, remit, Pf, cons, prot, idx, p, P.shape)     # C1 (D31): shadow beside the LES; None before shadow_from
+        c1_live = c1 is not None and c_econ is None and c1["live"]
+        if c1_live:                                                    # v2 sets the cells' spending (D31 2.2)
+            cons = c1["cons"]
         fin = self._fin_flows(world, tick, cons, P.shape) if c_econ is None else None   # K3 F4-F6: only where the cells set consumption (D30 3)
         if fin is not None:
             cons = np.maximum(cons + fin["cons_add"], prot)
@@ -525,6 +532,12 @@ class Households(BaseEngine):
         extra = np.maximum(Chead - s_cell, 0.0)
         food_g = [cfg["goods"].index(g) for g in cfg["food_goods"]]
         spend_g = gam[None, :] * p[None, :] * (s_cell[:, None] / (gam * p).sum() / 1.0) + shares_b[cls_index] * extra[:, None]
+        if c1 is not None:
+            les_v2 = self.c1.to_les(c1["spend"], list(cfg["goods"])) * 1e5 / np.maximum(Pf, 1e-9)[:, None]
+            c1["summary"]["food_share_les_v1"] = float((spend_g[:, food_g].sum(axis=1) * Pf).sum() / max((spend_g.sum(axis=1) * Pf).sum(), 1e-300))
+            if c1_live:                                                # the group spending, added up into the six LES goods, is the cells' basket
+                spend_g = les_v2
+            self._c1_publish(world, tick, c1, P.shape)
         food_share = float((spend_g[:, food_g].sum(axis=1) * Pf).sum() / max((spend_g.sum(axis=1) * Pf).sum(), 1e-300))
         self._demand_year(world, tick, spend_g, Pf, p, idx, Y, cls_index)               # D23 L4: nothing unless links.hh_demand is live
         # ---- T-0095 (D15 phase 1): the flow posts the cells' aggregates imply, from the switch month and native only
@@ -620,6 +633,54 @@ class Households(BaseEngine):
             world.put("households.demand_year", {"year": tick.year, "classes": list(self.cfg["class_order"]), "goods": list(self.cfg["goods"]),
                                                  "real_spend": sp.tolist(), "real_income": inc.tolist(), "persons": per.tolist(),
                                                  "months": acc["months"]}, self.key)
+
+    # ------------------------------------------------------------------ C1 consumption v2 (D31)
+    def _c1(self, world, tick: Tick, native: bool, income, remit, Pf, cons, prot, idx, p, shape) -> dict | None:
+        """The v2 month from params/households_v2.yaml shadow_from (native months only): the saving decision, durables and the QUAIDS
+        split, computed beside the LES. `live` says whether v2 replaces the LES's spending (live_from; the caller also needs phase 3-4)."""
+        from ..kits import c1_spend
+        cp = c1_spend.par(world, tick.label)
+        if not native or not c1_spend.on_from(cp.get("shadow_from", 9999), tick.label):
+            return None
+        if self.c1 is None:
+            self.c1 = c1_spend.C1(cp, list(self.cfg["community_order"]))
+        self.c1.set_cfg(cp)
+        D, U, C, K = shape
+        try:
+            money = world.get("money.month", self.key)
+            rate = float(money.get("bank_rate", 0.0))
+        except KeyError:
+            rate = 0.0
+        credit = ((world.state.get("money") or {}).get("credit") or {}).get("credit_index", 1.0) if hasattr(world, "state") else 1.0
+        goods = (getattr(world, "lag", {}).get("prod.goods") or {}).get("goods")
+        les_rel = {g: float(p[i]) / max(float(idx), 1e-12) for i, g in enumerate(self.cfg["goods"])}
+        comm_idx = np.tile(np.repeat(np.arange(C), K), D * U)
+        out = self.c1.step(label=tick.label, income=np.asarray(income, float), remit=remit.reshape(-1), persons=Pf, cons_v1=np.asarray(cons, float),
+                           protected=np.asarray(prot, float), idx=float(idx), bank_rate=rate, comm_idx=comm_idx, goods=goods,
+                           deposits=None if self.dep is None else self.dep.reshape(-1), credit_index=float(credit or 1.0), les_rel=les_rel)
+        out["live"] = c1_spend.on_from(cp.get("live_from", 9999), tick.label)
+        return out
+
+    def _c1_publish(self, world, tick: Tick, c1: dict, shape) -> None:
+        """households.c1: the month's v2 summary, spending by group x class and by group x division, saving rate by class, durables per
+        100 households by class (nothing reads it while shadow)."""
+        D, U, C, K = shape
+        sp = c1["spend"].reshape(D, U, C, K, -1)
+        names = self.c1.sys["names"]
+        own = c1["own"].reshape(D, U, C, K, -1)
+        inc = c1["income"].reshape(D, U, C, K).sum(axis=(0, 1, 2))
+        con = c1["cons"].reshape(D, U, C, K).sum(axis=(0, 1, 2))
+        summ = dict(c1["summary"])
+        summ.update({"live": bool(c1["live"]), "groups": names, "classes": list(self.cfg["class_order"]),
+                     "spend_group_class_lakh": np.round(sp.sum(axis=(0, 1, 2)).T, 4).tolist(),
+                     "spend_group_division_lakh": np.round(sp.sum(axis=(1, 2, 3)).T, 4).tolist(),
+                     "durables": list(self.c1.cfg["durables"]),
+                     "saving_rate_by_class": np.round(1.0 - con / np.maximum(inc, 1e-12), 4).tolist()})
+        Pc = np.asarray(c1.get("persons_cells", []), float)
+        if Pc.size:
+            w = Pc.reshape(D, U, C, K)
+            summ["owners_per_100hh_by_class"] = (100 * (own * w[..., None]).sum(axis=(0, 1, 2)) / np.maximum(w.sum(axis=(0, 1, 2))[:, None], 1e-12)).round(3).tolist()
+        world.put("households.c1", summ, self.key)
 
     # ------------------------------------------------------------------ K1 land links (D26 3.3)
     def _fin_flows(self, world, tick: Tick, cons: np.ndarray, shape) -> dict | None:
@@ -911,6 +972,8 @@ class Households(BaseEngine):
             data["l4_acc"] = self.l4_acc
         if self.fin_hist:                                      # K3 F4/F5: the last two Decembers of finance.households
             data["fin_hist"] = self.fin_hist
+        if self.c1 is not None and self.c1.st is not None:   # C1: only once v2 has opened
+            data["c1"] = self.c1.to_plain()
         (folder / "households.json").write_text(json.dumps(data), encoding="utf-8")
 
     def load(self, folder) -> None:
@@ -929,6 +992,11 @@ class Households(BaseEngine):
         self.l1_base = d.get("l1_base", {})
         self.l4_acc = d.get("l4_acc")
         self.fin_hist = list(d.get("fin_hist", []))
+        self.c1 = None
+        if d.get("c1"):
+            from ..kits.c1_spend import C1
+            self.c1 = C1(communities=list(self.cfg["community_order"]))
+            self.c1.from_plain(d["c1"])
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()
