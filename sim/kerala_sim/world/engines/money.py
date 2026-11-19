@@ -438,7 +438,7 @@ class Money(BaseEngine):
               "rbk_reserves_crore": reserves / 100.0, "cpi_quintile": quint}
         from .. import prices_link
         if prices_link.live(tick.year):                     # A-D42-O03: the deflator for readers of econ.year's annual figures
-            mo["cpi_mean_last_year"] = prices_link.mean_last_year(self.cpi_history, tick.month)
+            mo["cpi_year_mean_of"], mo["cpi_year_mean"] = prices_link.closed_year_mean(self.cpi_history, tick.year, tick.month, cpi)
         world.put("money.month", mo, self.key)
 
         try:

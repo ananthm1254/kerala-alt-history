@@ -133,6 +133,7 @@ exactly as it is. The 1959 run is not approved, so 1959 is a safe date to start 
   remittance), O04, O01, O08, O10 (reads check), then X3 (emigrants out of demography). Later as the audit says: L02-L07, X5, O09.
 - Live dates: links that pilot clean are dated 1960 (user, 2026-11-20: "if needed to have live data movement between engines then do
   that"); the rest stay 9999 with the reason.
+- **Built 2026-11-20:** O06, O03 with L01, O04, O01, O08 and O10 are done; X3 is deferred. Commits and figures are in section 7.
 
 ## 7. Build log (builder Claude, 2026-11-20)
 Each item is dated from 1959 by a parameter; the 1958 replay is unchanged to the last digit after each. Assumption rows in sim/ENGINES.md, section D42.
@@ -141,6 +142,7 @@ Each item is dated from 1959 by a parameter; the 1958 replay is unchanged to the
 - **O04 done** (A-D42-O04, commit a50adc31): justice reads `~labour.month unemployment_rate`.
 - **O01 done** (A-D42-O01, commit 09a1c2ff): society's rows on demography's division x community persons; `population._project` kept (still read by demography's set-up and 1949-51 conditioning). Also: tests/test_world_demography_v2.py::test_no_canon_reads_shadow excludes society, justice and society_v2 (all read demography only from 1959), which ends that known failure.
 - **O08 done** (A-D42-O08, commit 5e55f17b): econ closes the year on the sheet's reserves; the re-plan after a load already used January's sheet figure; `econ_reserves` kept as the owner-conflict report's getter (its only caller).
-- **O10 done** (A-D42-O10, commit 4c43c1c0): reach-around linter in tests/test_link_reads.py with an allow-list; eleven missing reads declared; no number changes.
+- **O10 done** (A-D42-O10, commit 4c43c1c0): reach-around linter in tests/test_link_reads.py with an allow-list; twelve missing reads declared (the O10 commit message says eleven); no number changes.
+- **O03 follow-up:** money's annual mean in December's record is the year just ending (econ.year describes it from January), so the January readers of infra and distribution no longer deflate a year's GDP by the year before's prices. The 1960 pilot (links off) runs clean; 1959 is unchanged.
 - **X3 not built** in this pass (emigrants leaving demography, behind `abroad.links.demography` at 9999): left for the next build, as the brief allowed when the budget ran short.
 - **Full suite** after O10: 1722 passed, 2 failed, both known before (test_params_tree::test_load_all, test_world_big::test_handover_mid_span_refused). The third known failure, test_world_demography_v2::test_no_canon_reads_shadow, now passes (O01).

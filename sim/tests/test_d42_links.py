@@ -20,14 +20,15 @@ def test_o03_money_cpi_from_1959_on_econs_scale():
     assert int(PL.cfg()["from"]) == 1959
     k = PL.factor()
     assert k == pytest.approx(1.11930822197055 / 405.5518558371869)
-    w = FakeWorld({"~money.month": {"cpi_kerala": 424.0, "cpi_mean_last_year": 405.5518558371869}})
-    ey = {"cpi": 1.2}
+    w = FakeWorld({"~money.month": {"cpi_kerala": 424.0, "cpi_year_mean": 405.5518558371869, "cpi_year_mean_of": 1958}})
+    ey = {"cpi": 1.2, "year": 1958.0}
     assert PL.cpi(w, "x", 1958, ey) == 1.2 and PL.cpi_year(w, "x", 1958, ey) == 1.2
     assert PL.cpi_rel(w, "x", 1958, {}, 1.1) == pytest.approx(1.0)                # no econ cpi: base / base, as before
     assert PL.cpi(w, "x", 1959, ey) == pytest.approx(424.0 * k)
     assert PL.cpi_year(w, "x", 1959, ey) == pytest.approx(1.11930822197055)    # money's 1958 mean on econ's scale = econ's 1958 cpi
     assert PL.cpi_rel(w, "x", 1959, ey, 2.0) == pytest.approx(424.0 * k / 2.0)
     assert PL.cpi(FakeWorld({}), "x", 1959, ey) == 1.2                          # money not published: the old figure
+    assert PL.cpi_year(w, "x", 1960, {"cpi": 1.2, "year": 1959.0}) == 1.2      # a mean of another year than econ.year's: not used
 
 
 def test_o03_mean_last_year():
@@ -35,6 +36,9 @@ def test_o03_mean_last_year():
     assert PL.mean_last_year(h, 1) == pytest.approx(sum(range(13, 25)) / 12)    # January: the last twelve
     assert PL.mean_last_year(h + [100, 101], 3) == pytest.approx(sum(range(13, 25)) / 12)   # March: skips Jan and Feb
     assert PL.mean_last_year([1.0] * 5, 1) is None
+    # December: this year's mean (eleven months in the history and December's), the year econ.year will describe next month
+    assert PL.closed_year_mean(h + list(range(100, 111)), 1960, 12, 111.0) == (1960, pytest.approx(sum(range(100, 112)) / 12))
+    assert PL.closed_year_mean(h + [100, 101], 1960, 3, 102.0) == (1959, pytest.approx(sum(range(13, 25)) / 12))
 
 
 def test_l01_remittance_scales_by_the_peg_from_1959():
