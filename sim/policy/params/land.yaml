@@ -1,0 +1,681 @@
+# Levers generated from params/land.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+land.settlement_land.rural:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml settlement_land.rural"
+
+land.settlement_land.town:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/land.yaml settlement_land.town"
+
+land.settlement_land.city:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml settlement_land.city"
+
+land.persons_per_household:
+  unit: number
+  default: 5.5
+  by: "claude"
+  changes: []
+  note: "params/land.yaml persons_per_household"
+
+land.avg_holding_acres.travancore:
+  unit: number
+  default: 1.54
+  by: "claude"
+  changes: []
+  note: "params/land.yaml avg_holding_acres.travancore"
+
+land.avg_holding_acres.cochin:
+  unit: number
+  default: 1.54
+  by: "claude"
+  changes: []
+  note: "params/land.yaml avg_holding_acres.cochin"
+
+land.avg_holding_acres.malabar:
+  unit: number
+  default: 2.18
+  by: "claude"
+  changes: []
+  note: "params/land.yaml avg_holding_acres.malabar"
+
+land.avg_holding_acres.canara:
+  unit: number
+  default: 2.18
+  by: "claude"
+  changes: []
+  note: "params/land.yaml avg_holding_acres.canara"
+
+land.avg_holding_acres.islands:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/land.yaml avg_holding_acres.islands"
+
+land.leased_share.travancore:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/land.yaml leased_share.travancore"
+
+land.leased_share.cochin:
+  unit: number
+  default: 0.4
+  by: "claude"
+  changes: []
+  note: "params/land.yaml leased_share.cochin"
+
+land.leased_share.malabar:
+  unit: number
+  default: 0.775
+  by: "claude"
+  changes: []
+  note: "params/land.yaml leased_share.malabar"
+
+land.leased_share.canara:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/land.yaml leased_share.canara"
+
+land.leased_share.islands:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/land.yaml leased_share.islands"
+
+land.lessor_weight.savarna:
+  unit: number
+  default: 3.0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml lessor_weight.savarna"
+
+land.lessor_weight.avarna:
+  unit: number
+  default: 0.7
+  by: "claude"
+  changes: []
+  note: "params/land.yaml lessor_weight.avarna"
+
+land.lessor_weight.dalit:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/land.yaml lessor_weight.dalit"
+
+land.lessor_weight.christian:
+  unit: number
+  default: 1.5
+  by: "claude"
+  changes: []
+  note: "params/land.yaml lessor_weight.christian"
+
+land.lessor_weight.muslim:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml lessor_weight.muslim"
+
+land.bin_household_share:
+  unit: list
+  default: [0.662, 0.251, 0.057, 0.026, 0.004]
+  by: "claude"
+  changes: []
+  note: "params/land.yaml bin_household_share"
+
+land.bin_area_share:
+  unit: list
+  default: [0.118, 0.364, 0.212, 0.171, 0.135]
+  by: "claude"
+  changes: []
+  note: "params/land.yaml bin_area_share"
+
+land.protected_share.travancore:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/land.yaml protected_share.travancore"
+
+land.protected_share.cochin:
+  unit: number
+  default: 0.4
+  by: "claude"
+  changes: []
+  note: "params/land.yaml protected_share.cochin"
+
+land.protected_share.malabar:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml protected_share.malabar"
+
+land.protected_share.canara:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml protected_share.canara"
+
+land.protected_share.islands:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml protected_share.islands"
+
+land.wet_share.travancore:
+  unit: number
+  default: 0.35
+  by: "claude"
+  changes: []
+  note: "params/land.yaml wet_share.travancore"
+
+land.wet_share.cochin:
+  unit: number
+  default: 0.45
+  by: "claude"
+  changes: []
+  note: "params/land.yaml wet_share.cochin"
+
+land.wet_share.malabar:
+  unit: number
+  default: 0.35
+  by: "claude"
+  changes: []
+  note: "params/land.yaml wet_share.malabar"
+
+land.wet_share.canara:
+  unit: number
+  default: 0.4
+  by: "claude"
+  changes: []
+  note: "params/land.yaml wet_share.canara"
+
+land.wet_share.islands:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml wet_share.islands"
+
+land.kudikidappu_share_of_labourers:
+  unit: number
+  default: 0.35
+  by: "claude"
+  changes: []
+  note: "params/land.yaml kudikidappu_share_of_labourers"
+
+land.fair_rent.wet:
+  unit: number
+  default: 0.1833
+  by: "claude"
+  changes: []
+  note: "params/land.yaml fair_rent.wet"
+
+land.fair_rent.dry:
+  unit: number
+  default: 0.125
+  by: "claude"
+  changes: []
+  note: "params/land.yaml fair_rent.dry"
+
+land.fair_rent.in_force.travancore:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml fair_rent.in_force.travancore"
+
+land.fair_rent.in_force.cochin:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml fair_rent.in_force.cochin"
+
+land.fair_rent.in_force.malabar:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/land.yaml fair_rent.in_force.malabar"
+
+land.fair_rent.in_force.canara:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/land.yaml fair_rent.in_force.canara"
+
+land.fair_rent.in_force.islands:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml fair_rent.in_force.islands"
+
+land.calibrate_opening:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml calibrate_opening"
+
+land.surplus_to_gross:
+  unit: number
+  default: 0.7
+  by: "claude"
+  changes: []
+  note: "params/land.yaml surplus_to_gross"
+
+land.compliance.base:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/land.yaml compliance.base"
+
+land.compliance.k_tribunal:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/land.yaml compliance.k_tribunal"
+
+land.compliance.k_org:
+  unit: number
+  default: 2.0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml compliance.k_org"
+
+land.compliance.max:
+  unit: number
+  default: 0.95
+  by: "claude"
+  changes: []
+  note: "params/land.yaml compliance.max"
+
+land.eviction.stay:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml eviction.stay"
+
+land.eviction.at_will_rate:
+  unit: number
+  default: 0.03
+  by: "claude"
+  changes: []
+  note: "params/land.yaml eviction.at_will_rate"
+
+land.eviction.protected_rate:
+  unit: number
+  default: 0.002
+  by: "claude"
+  changes: []
+  note: "params/land.yaml eviction.protected_rate"
+
+land.eviction.k_price:
+  unit: number
+  default: 2.0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml eviction.k_price"
+
+land.eviction.k_bill:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml eviction.k_bill"
+
+land.tenant.purchase_multiple_of_fair_rent:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml tenant.purchase_multiple_of_fair_rent"
+
+land.tenant.instalments:
+  unit: number
+  default: 16
+  by: "claude"
+  changes: []
+  note: "params/land.yaml tenant.instalments"
+
+land.tenant.apply_rate:
+  unit: number
+  default: 0.02
+  by: "claude"
+  changes: []
+  note: "params/land.yaml tenant.apply_rate"
+
+land.tenant.k_org:
+  unit: number
+  default: 5.0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml tenant.k_org"
+
+land.vesting.landlord_rights_to_state:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml vesting.landlord_rights_to_state"
+
+land.vesting.compensation_multiple:
+  unit: number
+  default: 16
+  by: "claude"
+  changes: []
+  note: "params/land.yaml vesting.compensation_multiple"
+
+land.tribunals.capacity_cases_month:
+  unit: number
+  default: 3000
+  by: "claude"
+  changes: []
+  note: "params/land.yaml tribunals.capacity_cases_month"
+
+land.tribunals.cases_per_post_month:
+  unit: number
+  default: 15
+  by: "claude"
+  changes: []
+  note: "params/land.yaml tribunals.cases_per_post_month"
+
+land.tribunals.cost_per_case_rs:
+  unit: number
+  default: 40
+  by: "claude"
+  changes: []
+  note: "params/land.yaml tribunals.cost_per_case_rs"
+
+land.ceiling.cap_acres:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml ceiling.cap_acres"
+
+land.ceiling.double_crop_paddy_acres:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml ceiling.double_crop_paddy_acres"
+
+land.ceiling.family_std_acres:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml ceiling.family_std_acres"
+
+land.ceiling.single_adult_std_acres:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml ceiling.single_adult_std_acres"
+
+land.ceiling.exemptions_plantations_trusts:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/land.yaml ceiling.exemptions_plantations_trusts"
+
+land.ceiling.exempt_share:
+  unit: number
+  default: 0.35
+  by: "claude"
+  changes: []
+  note: "params/land.yaml ceiling.exempt_share"
+
+land.ceiling.lead_default_months:
+  unit: number
+  default: 6
+  by: "claude"
+  changes: []
+  note: "params/land.yaml ceiling.lead_default_months"
+
+land.ceiling.surplus_lag_months:
+  unit: number
+  default: 12
+  by: "claude"
+  changes: []
+  note: "params/land.yaml ceiling.surplus_lag_months"
+
+land.ceiling.assign_acres:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml ceiling.assign_acres"
+
+land.evasion.e_max:
+  unit: number
+  default: 0.95
+  by: "claude"
+  changes: []
+  note: "params/land.yaml evasion.e_max"
+
+land.evasion.tau_months:
+  unit: number
+  default: 20.3
+  by: "claude"
+  changes: []
+  note: "params/land.yaml evasion.tau_months"
+
+land.evasion.k_boards:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/land.yaml evasion.k_boards"
+
+land.evasion.share:
+  unit: number
+  default: 0.92
+  by: "claude"
+  changes: []
+  note: "params/land.yaml evasion.share"
+
+land.evasion.use_fixed:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml evasion.use_fixed"
+
+land.boards.active:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml boards.active"
+
+land.homestead.protected:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/land.yaml homestead.protected"
+
+land.hutment.purchase_share_of_market_value:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml hutment.purchase_share_of_market_value"
+
+land.hutment.apply_rate:
+  unit: number
+  default: 0.03
+  by: "claude"
+  changes: []
+  note: "params/land.yaml hutment.apply_rate"
+
+land.hutment.plot_acres:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/land.yaml hutment.plot_acres"
+
+land.private_forests.vested:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml private_forests.vested"
+
+land.private_forests.assigned_share:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/land.yaml private_forests.assigned_share"
+
+land.price.discount_rate:
+  unit: number
+  default: 0.08
+  by: "claude"
+  changes: []
+  note: "params/land.yaml price.discount_rate"
+
+land.price.k_saving:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/land.yaml price.k_saving"
+
+land.price.reform_discount:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/land.yaml price.reform_discount"
+
+land.price.adjust:
+  unit: number
+  default: 0.15
+  by: "claude"
+  changes: []
+  note: "params/land.yaml price.adjust"
+
+land.organisation.strength_fallback:
+  unit: number
+  default: 0.03
+  by: "claude"
+  changes: []
+  note: "params/land.yaml organisation.strength_fallback"
+
+land.links.hh_rent.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/land.yaml links.hh_rent.live_from"
+
+land.links.hh_class.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/land.yaml links.hh_class.live_from"
+
+land.links.agri_tenure.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/land.yaml links.agri_tenure.live_from"
+
+land.links.agri_tenure.k_yield:
+  unit: number
+  default: 0.05
+  by: "claude"
+  changes: []
+  note: "params/land.yaml links.agri_tenure.k_yield"
+
+land.links.finance_price.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/land.yaml links.finance_price.live_from"
+
+land.links.politics.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/land.yaml links.politics.live_from"
+
+land.links.politics.k_land:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/land.yaml links.politics.k_land"
+
+land.links.politics.k_landlord:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/land.yaml links.politics.k_landlord"
+
+land.links.budget.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/land.yaml links.budget.live_from"
+
+land.links.channels.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/land.yaml links.channels.live_from"
+
+land.links.tribunals.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/land.yaml links.tribunals.live_from"
+
+land.links.organisation.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/land.yaml links.organisation.live_from"

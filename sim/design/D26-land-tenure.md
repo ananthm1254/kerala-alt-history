@@ -138,3 +138,28 @@ tenure form, stays of eviction and of arrears, the purchase window, tribunal cap
 | L-U8 | The 1959 Land Reforms Commission | the engine's opening figures (tenancy by division, potential surplus by ceiling level) are offered to the 1959 cycle as the Commission's numbers; what it recommends stays a canon decision | **yes** |
 | L-U9 | Live dates | proposed after the all-links check (L5), as D23 and D24 | **yes** |
 | L-U10 | The tenants' organisation | the community engine has no peasant body (NSS, SNDP, the churches, the League, Samastha, Dalit bodies, the Brahmana Sabha); canon names the CPK's Karshaka Sangham organising tenants from 1948. (a) add `org:karshaka-sangham` to the community engine (membership among tenant and labourer cells, ally CPK), its strength driving take-up and compliance; (b) use the CPK's vote share as a stand-in | **(a)**: it is already in canon, and it then also mobilises against the acts' delays like the other organisations |
+
+## 9. As built (2026-11-19)
+Phases L0-L4 are built (`kerala_sim/land/core.py`, `world/engines/land.py`, `params/land.yaml`, 97 levers; assumptions A-LD-1..36 in
+ENGINES.md; interaction rows LD01-LD10). `B-land-rent`, `B-land-purchase` and `B-land-ceiling` are done, so the land acts no longer halt a
+run; their instruments (`land.ceiling.*`, `land.tenant.purchase_multiple_of_fair_rent`, `land.eviction.stay`, `land.homestead.protected`, ...)
+act through the levers. Private forests (`B-forest-vesting`) and tribal land (`B-tribal-land`) stay open.
+
+**Opening (1 January 1959, from the approved 1958 World):** operated area 3.93 M acres (1970-71 census 3.95 M [W]); 1.08 M tenant households
+(836,000 protected, 242,000 at will; 1.27-1.35 M purchase certificates in the 1970s [W]); 1.08 M owner households; 298,000 kudikidappukar;
+secure share 0.92; leased shares Travancore 0.30, Cochin 0.40, Malabar 0.77, Canara 0.60. Shadow 1959: about 140 households evicted a month;
+land price index flat at 100; Rs 1,700 an acre in Travancore, 2,110 Cochin, 710 Malabar, 660 Canara (NEEDS-DATA: 1950s sale prices).
+
+**L5, the links check (1959, each link live alone from 1959-01, against land off; 12 months):**
+
+| Link | Indicators changed | December effect | Proposed live date |
+|---|---|---|---|
+| hh_rent | 416 | poverty -0.55 pt, deprived -0.75 pt, Gini -0.006, saving -Rs 5 lakh: the canon Malabar fair rent reaches the household accounts for the first time (A-LD-36) | 1960-01 (with the user's sight of this level shift) |
+| hh_class | 117 | negligible without reform (evictions only) | 1960-01 |
+| politics | 3 | negligible | 1960-01 |
+| agri_tenure, channels, tribunals, organisation, budget | 0 | nothing until a reform acts (no purchases, ceiling or vesting in the 1959 baseline) | 1960-01 |
+| finance_price | 0 | finance is shadow until K3 (D30) | with K3 (1960-01) |
+
+With every link live and a purchase right at 12 x fair rent from 1959-01 (a test, not canon): 3,000 cases decided a month (tribunal
+capacity), 204,000 filed in a year, 36,000 households become owners, the price index falls to 91, and the 1960 budget gets a Rs 14.4 lakh head.
+The run covered only 1959 (the container's world tables lack UN WPP, Voeten and IMF rows); 1960-66 waits for the next cycle's runs.

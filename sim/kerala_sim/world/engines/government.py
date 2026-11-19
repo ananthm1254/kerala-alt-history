@@ -204,6 +204,11 @@ class Government(BaseEngine):
                 out[f"g_{i}"] = float((pw.griev[i] * W).sum() / tot)
                 out[f"m_{i}"] = sum(float(m.national(W)) * float(m.radicalism) for m in pw.movements if m.active and m.issue == i)
             out["tenant_share"] = float(W.sum(axis=(0, 1, 3))[1] / tot)
+        from . import land as _ld                             # K1 (D26 3.3): tenure channels for the catalogue's `when`, while land.links.channels is live
+        _lm = _ld.read(world, tick.label, "channels")
+        for k, v in ((_lm or {}).get("channels") or {}).items():
+            if v is not None and k != "tenant_share":
+                out[k] = float(v)
         cv = getattr(pw, "covert", None)
         if cv:                                                            # T-0079 J2 (A-J2j): public exposures of covert funding in the last 36 months
             out["covert_exposed_36m"] = float(sum(1 for e in cv["exposures"] if e["label"] >= _add(tick.label, -36)))

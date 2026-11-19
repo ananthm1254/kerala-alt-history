@@ -1460,3 +1460,42 @@ the steering file's `parliament` block each month; levers `policy/params/parliam
 | A-PA-3 | A concession lowers a bill's controversy by 0.15 and adds 0.10 dilution (cap 0.3); act effects are unchanged until an engine reads dilution | C (judgement; levers) | engine._floor_mark |
 | A-PA-4 | The Speaker's casting vote follows Denison's rule (against) unless the user casts it for the motion; the departure is recorded in the division | B | engine._floor_casting |
 | A-PA-5 | Canon outranks the order paper: canon-timed and pinned bills keep their place and cannot be withdrawn or deferred | B (method) | engine._floor_deferred, _floor_mark |
+
+## D26: land and tenure, K1 (builder Claude, 2026-11-19)
+Pure model `kerala_sim/land/core.py` (expected values, no draws); engine `world/engines/land.py` (social phase, after households; off to
+1958, shadow from 1959-01); parameters `params/land.yaml`, levers `policy/params/land.yaml` (97, overlaid each month); tests
+`tests/test_land.py`. Nine dated links (`land.links.*.live_from`, all 9999); readers in households (`_land_rent`, `_land_moves`),
+agriculture (rice yield), finance (G4 land index), politics (`sentiment.land_hurts`), government (channels), econ (the ledger), community
+(an org with `link: land.organisation`). 1959 with land in shadow equals land off exactly (all indicators, 12 months).
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-LD-1 | Share of a settlement's owner and tenant households that hold farm land: rural 1, town 0.3, city 0 | C | land.yaml settlement_land |
+| A-LD-2 | 5.5 persons a household (NEEDS-DATA: 1961 Census household size) | C | persons_per_household |
+| A-LD-3 | Average operational holding: T-C 1.54, Malabar 2.18 acres (NSS 8th round 1953-54 [W]); Canara as Malabar, islands 0.5 | B/C | avg_holding_acres |
+| A-LD-4 | Leased share of operated area: Malabar 0.775 [W]; Travancore 0.30, Cochin 0.40, Canara 0.60, islands 0.50 (judgement) | B/C | leased_share |
+| A-LD-5 | Lessors drawn from owner households weighted by community (savarna 3, Christian 1.5, Muslim 1, avarna 0.7, Dalit 0.1) | C | lessor_weight |
+| A-LD-6 | Size bins from the T-C NSS 8th-round table, used for every division (no Malabar table) | B [W] | size_bins |
+| A-LD-7 | Protected share of leased land at the opening: Malabar and Canara 1 (canon 1948/1953 Acts), Travancore 0.5, Cochin 0.4 [VERIFY], islands 0 | C | protected_share |
+| A-LD-8 | Wet (paddy) share of farm land by division | C | wet_share |
+| A-LD-9 | Kudikidappukar are 35% of labourer households (NEEDS-DATA; 284,000 titles in the 1970s [W]) | C | kudikidappu_share_of_labourers |
+| A-LD-10 | Fair rent wet 0.1833, dry 0.125 of gross produce (the Malabar 1954 analogue, D26 L-U2) in force in Malabar and Canara | B [W] | fair_rent |
+| A-LD-11 | Gross surplus is 0.70 of gross produce (turns a produce share into a surplus share) | C | surplus_to_gross |
+| A-LD-12 | Fair-rent compliance 0.5 + 0.3 x tribunal reach + 2 x org strength, max 0.95 | C | compliance |
+| A-LD-13/14 | Yearly evictions: 3% of at-will tenancies, 0.2% of protected | C | eviction |
+| A-LD-15/16 | Evictions x (1 + 2 x the land price's 12-month rise) x 2 while a land bill is before the House | C | eviction.k_price, k_bill |
+| A-LD-17 | 2% of eligible protected tenants apply a month once the purchase right opens, x (1 + 5 x org strength) | C | tenant.apply_rate, k_org |
+| A-LD-18 | Compensation under vesting: 16 x fair rent | C | vesting.compensation_multiple |
+| A-LD-19..21 | Tribunals decide 3,000 cases a month (or 15 a revenue post when payroll is linked), Rs 40 a case | C | tribunals |
+| A-LD-22 | 35% of land above a ceiling is exempt (plantations, trusts, religious land) | C | ceiling.exempt_share |
+| A-LD-23/24 | Declared surplus is taken 12 months after the ceiling acts; 1 acre to each landless household | C | ceiling |
+| A-LD-25 | Evasion = 0.95 x (1 - exp(-lead / 20.3)) x (1 - 0.5 x boards): 0.92 at the real 70-month lead (D26 L-U5) | B (calibrated) | evasion |
+| A-LD-26 | 3% of protected kudikidappukar buy their plot a month once the right opens; the state pays the rest of 10 cents' market value | C | hutment |
+| A-LD-27..29 | Land price = the rent to owners capitalised at 8%, x (1 + 0.5 x saving growth), less 10% while a bill is pending or a purchase right open; closes 15% of the gap a month; base = the first full year's rent | C | price |
+| A-LD-30 | Rice yield x (1 + 0.05 x the rise in secure tenure's share since the opening) (D26 L-U6) | C | links.agri_tenure |
+| A-LD-31 | Land hurt in politics: tenants and labourers 0.3 x grievance, owners who let land 0.2 x grievance (grievance from the at-will share, evictions, rent burden, landlessness, pending reform) | C | links.politics; sentiment.land_hurts |
+| A-LD-32 | Household moves (tenant to owner, tenant to labourer, labourer to owner) change households' class cells at persons per household | C | households._land_moves |
+| A-LD-33 | Next year's budget head "Land reform: compensation and tribunals (K1)" = the last 12 months' costs, posted in December | C | land._ledger |
+| A-LD-34 | Finance's land index follows land's price (mean of the four mainland divisions) once finance_price is live | C | finance.step_households |
+| A-LD-35 | The Karshaka Sangham in the community engine: avarna, membership 0.05, cohesion 0.6, ally Communist, active only behind land.links.organisation | C | params/community.yaml |
+| A-LD-36 | Households' rent shares are the customary pre-Act rates (A-HH-4), so the fair rent lowers Malabar and Canara rent once hh_rent is live (Malabar 0.55 to about 0.36); `calibrate_opening: 1` would instead make the switch neutral (implies a 0.9 customary rate, rejected) | C | calibrate_opening |

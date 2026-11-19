@@ -64,7 +64,8 @@ class Finance(BaseEngine):
     cadence = frozenset({"M"})
     phase = "close"
     after = ("ledger", "accounts")
-    reads = ("ledger.balances", "~money.credit")
+    reads = ("ledger.balances", "~money.credit",
+             "~finance.rbk", "~finance.banks", "~finance.households", "~finance.companies")   # K3: its own channels, lagged, for the fin_links readers
     writes = ("finance.month", "finance.year", "finance.register", "finance.companies", "finance.banks", "finance.rbk", "finance.households",
               "finance.market", "finance.commodities", "finance.lifecycle")
     posts = ()
@@ -525,6 +526,13 @@ class Finance(BaseEngine):
             l_ret, farm_fall = 0.0, 0.0
         st["farm_prev"], st["credit_prev"] = farm, credit
         a["land"] *= (1.0 + l_ret)
+        from . import land as _ld                             # K1 (D26 L-U7, A-LD-34): one land price, while land.links.finance_price is live
+        _lm = _ld.read(world, tick.label, "finance_price")
+        if _lm and _lm.get("price"):
+            li = float(np.mean(_lm["price"]["index"][:4]))
+            if st.get("land_k1_prev"):
+                l_ret = li / st["land_k1_prev"] - 1.0
+            st["land_k1_prev"] = li
         st["land_index"] = st.get("land_index", 100.0) * (1.0 + l_ret)
         # reach by division
         offices = self.offices_by_division(P)

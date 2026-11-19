@@ -22,3 +22,7 @@ orgs:
   org:samastha:              {name: "Samastha", community: muslim, membership: 0.08, cohesion: 0.6, ally: League, issue: religion}
   org:dalit-bodies:          {name: "Pulaya and other Dalit bodies", community: bonded, membership: 0.08, cohesion: 0.5, ally: Communist, issue: caste}
   org:kerala-brahmana-sabha: {name: "Kerala Brahmana Sabha", community: savarna, membership: 0.01, cohesion: 0.7, ally: Loyalist, issue: caste}
+  # K1 (D26 L-U10, A-LD-35, C): the tenants' organisation, active only while land.links.organisation is live (`link`); mostly Ezhava and Thiyya
+  # tenants in Malabar, so filed under avarna for tension. Its strength (membership x cohesion x (1 + mobilisation)) sets the land engine's
+  # purchase applications and rent compliance.
+  org:karshaka-sangham:      {name: "Karshaka Sangham", community: avarna, membership: 0.05, cohesion: 0.6, ally: Communist, issue: land, link: land.organisation}

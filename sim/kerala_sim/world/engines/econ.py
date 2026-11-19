@@ -265,6 +265,8 @@ class EconAnnual(BaseEngine):
         dis_ledger = self._ledger_read(world, pre, "disasters.ledger")            # relief and repair after a flood (T-0055 X02)
         bld_ledger = self._ledger_read(world, pre, "builds.ledger")               # T-0087: the land sales, the export cess and the High Range Colonisation Scheme's grants
         act_ledger = self._ledger_read(world, pre, "acts.ledger")                 # D28 (A-AC-3): the budget heads of bodies set up by acts; empty before the contract
+        from . import land as _ld                                                 # K1 (A-LD-33): the land-reform head, while land.links.budget is live
+        act_ledger = act_ledger + list(_ld.read(world, f"{y}-01", "budget", "land.ledger") or [])
         gov_ledger = []
         if self._wire_government(y):         # T-0069b item 5: the agent's budget (government.ledger_rows) from the ME 1128 budget
             gov_ledger = self._ledger_read(world, pre, "government.ledger_rows")

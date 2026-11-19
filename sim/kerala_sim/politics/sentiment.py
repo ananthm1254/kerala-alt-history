@@ -130,6 +130,8 @@ def hurts(st, inp: dict, P: dict) -> dict:
     if inp.get("deprivation") is not None:                    # T-0084 (D13, A-HH-10): hardship from the household cells, by division x community x class
         for iss, v in deprivation_hurts(st, inp["deprivation"]).items():
             h[iss] += v
+    if inp.get("land_hurt") is not None:                      # K1 (A-LD-31): the land engine's tenure grievance, by division x community x class
+        h["land"] += land_hurts(st, inp["land_hurt"])
     for ev in inp.get("events", []):
         m = filt(st, ev.get("target"))
         for iss, size in ev.get("grievance", {}).items():
@@ -191,6 +193,17 @@ def deprivation_hurts(st, dep) -> dict:
     for cls in ("owner", "tenant"):
         put(ld, cls, c["k_land"])
     return {"wages": w, "jobs": j, "prices": pr, "land": ld}
+
+
+def land_hurts(st, lh: dict) -> np.ndarray:
+    """K1 (A-LD-31): hurt on the land issue from land.month's grievance (D, C, K; divisions 0-3 map to politics' divisions), tenants and
+    labourers at k_land, owners (landlords) at k_landlord."""
+    g = np.asarray(lh["grievance"], float)[:4][st.E.div]                  # (S, C, K)
+    ki = {k: i for i, k in enumerate(CLASSES)}
+    out = np.zeros(st.X.shape[:4])
+    for cls, k in (("tenant", lh["k_land"]), ("labourer", lh["k_land"]), ("owner", lh["k_landlord"])):
+        out[:, :, ki[cls], :] += (k * g[:, :, ki[cls]])[..., None]
+    return out
 
 
 def salience(st, P: dict, events: list | None = None) -> np.ndarray:

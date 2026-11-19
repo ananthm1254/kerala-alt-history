@@ -338,6 +338,7 @@ class Households(BaseEngine):
             self._init_classes(base, N3)
         if tick.month == 1:
             self._january(world, tick, N3)
+        land_moved = self._land_moves(world, tick)                    # K1: None while land.links.hh_class is shadow
         sectors = list(sectors_m.keys())
         P = N3[..., None] * self.cs                                   # persons by cell
         Pf = P.reshape(-1)
@@ -397,8 +398,10 @@ class Households(BaseEngine):
         # rent: a share of the tenants' gross surplus goes to the owner cells of the same division
         ti, oi = cfg["class_order"].index("tenant"), cfg["class_order"].index("owner")
         rent = np.zeros(P.shape)
+        self.land_inputs = {"tenant_surplus": surp[:, :, :, ti].copy(), "persons": P.copy(), "label": tick.label, "moved": land_moved}      # K1 (D26): the tenants' gross surplus, read by the land engine
+        land_rs = self._land_rent(world, tick)                                 # K1 L1 (A-LD-10): rent shares by cell while land.links.hh_rent is live
         for d in range(D):
-            rs = float(cfg["rent_share"][cfg["division_order"][d]])
+            rs = float(cfg["rent_share"][cfg["division_order"][d]]) if land_rs is None else land_rs[d]
             pay = rs * surp[d, :, :, ti]
             owner_pop = P[d, :, :, oi]
             if owner_pop.sum() > 0:
@@ -609,6 +612,40 @@ class Households(BaseEngine):
             world.put("households.demand_year", {"year": tick.year, "classes": list(self.cfg["class_order"]), "goods": list(self.cfg["goods"]),
                                                  "real_spend": sp.tolist(), "real_income": inc.tolist(), "persons": per.tolist(),
                                                  "months": acc["months"]}, self.key)
+
+    # ------------------------------------------------------------------ K1 land links (D26 3.3)
+    def _land_rent(self, world, tick: Tick):
+        """(D, U, C) rent shares from the land engine (last month's), or None while land.links.hh_rent is shadow."""
+        from . import land
+        r = land.read(world, tick.label, "hh_rent", "land.month")
+        if not r or r.get("rent_share") is None:
+            return None
+        return np.asarray(r["rent_share"], float)
+
+    def _land_moves(self, world, tick: Tick) -> dict | None:
+        """K1 L2-L3 (A-LD-32): last month's tenure moves from the land engine, applied to the class shares while land.links.hh_class is
+        live: tenant to owner (purchase), tenant to labourer (eviction), labourer to owner (surplus land). Persons moved."""
+        from . import land
+        r = land.read(world, tick.label, "hh_class", "land.month")
+        if not r or not r.get("moves") or self.cs is None:
+            return None
+        N3 = self._pop(world, tick.year)
+        if N3 is None:
+            return None
+        ko = {k: i for i, k in enumerate(self.cfg["class_order"])}
+        pph = float(r.get("persons_per_household", 5.5))
+        out = {}
+        for name, (src, dst) in {"tenant_to_owner": ("tenant", "owner"), "tenant_to_labourer": ("tenant", "labourer"),
+                                 "labourer_to_owner": ("labourer", "owner")}.items():
+            hh = np.asarray(r["moves"].get(name, 0.0), float)
+            if not np.any(hh):
+                continue
+            share = np.where(N3 > 0, hh * pph / np.maximum(N3, 1e-9), 0.0)
+            take = np.minimum(share, self.cs[..., ko[src]])
+            self.cs[..., ko[src]] -= take
+            self.cs[..., ko[dst]] += take
+            out[name] = float((take * N3).sum())
+        return out
 
     # ------------------------------------------------------------------ helpers
     def _ledger_deposits(self, world, default=None):

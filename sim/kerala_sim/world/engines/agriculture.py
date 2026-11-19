@@ -185,6 +185,10 @@ class Agriculture(BaseEngine):
         _rr = _rs.read(world, tick.label, "agri_yield")
         if _rr:
             self._irr_mult *= float(_rs.factor(_rr, ["rice_food"], _rs.live(world, "variants", tick.label))[0])
+        from . import land as _ld                             # K1 (A-LD-30): rice yield x the tenure factor, while land.links.agri_tenure is live
+        _lm = _ld.read(world, tick.label, "agri_tenure")
+        if _lm and _lm.get("tenure_factor"):
+            self._irr_mult *= float(_lm["tenure_factor"])
         self._flood_left = fp.flood_loss_factor(works)
         need = self._need_t(world, pop)
         tap = ck.tapioca_month_rice_eq()

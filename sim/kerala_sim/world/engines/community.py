@@ -68,6 +68,22 @@ class Community(BaseEngine):
                     out[org] = out.get(org, 0.0) - float(v)
         return out
 
+    def _orgs(self, world, tick: Tick) -> dict:
+        """The orgs acting this month: an org with `link: <engine>.<name>` acts only while that engine's link is live (K1: the Karshaka
+        Sangham behind land.links.organisation), so a run with every link off replays exactly."""
+        out = {}
+        for org, o in self.cfg["orgs"].items():
+            lk = o.get("link")
+            if lk:
+                eng, name = lk.split(".", 1)
+                if eng != "land":
+                    continue
+                from . import land as _ld
+                if not _ld.live(world, name, tick.label):
+                    continue
+            out[org] = o
+        return out
+
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()      # off in the approved years: nothing to import
 
@@ -80,8 +96,9 @@ class Community(BaseEngine):
         hurt = self.hurt(recent + queued)
         opp = self._opposition(world)
         camps = []
-        for org, o in c["orgs"].items():
-            s = self.stock[org] * c["mobilisation_decay"] + hurt.get(org, 0.0)
+        orgs = self._orgs(world, tick)
+        for org, o in orgs.items():
+            s = self.stock.get(org, 0.0) * c["mobilisation_decay"] + hurt.get(org, 0.0)
             self.stock[org] = s
             strength = float(o["membership"]) * float(o["cohesion"])
             allied_out = any(o["ally"].lower() in n.lower() for n in opp)
@@ -97,10 +114,10 @@ class Community(BaseEngine):
                 camps.append({"org": org, "kind": kind["kind"], "stock": round(s, 4)})
                 self.stock[org] = s * c["mobilisation_after_campaign"]
         tension: dict[str, float] = {}
-        for org, o in c["orgs"].items():
+        for org, o in orgs.items():
             tension[o["community"]] = tension.get(o["community"], 0.0) + c["tension_scale"] * self.stock[org]
         world.put("community.pressure", {o: round(v, 6) for o, v in self.stock.items()}, self.key)
-        world.put("community.endorse", {o: v["ally"] for o, v in c["orgs"].items()}, self.key)
+        world.put("community.endorse", {o: v["ally"] for o, v in orgs.items()}, self.key)
         world.put("community.tension", {k: round(v, 6) for k, v in tension.items()}, self.key)
         world.put("community.campaigns", camps, self.key)
         res.indicators = {"org_campaigns": len(camps), "org_mobilisation_max": round(max(self.stock.values()), 4)}

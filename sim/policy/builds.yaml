@@ -6,15 +6,21 @@ builds:
   B-land-rent:
     title: "Fair rent, fixity of tenure, evictions and stays on the household grid"
     packet: "K1 (D26 L1)"
-    status: open
+    status: done
+    engine: kerala_sim/world/engines/land.py (kerala_sim/land/core.py)
+    test: tests/test_land.py
   B-land-purchase:
     title: "Tenant purchase, vesting of landlords' rights, land tribunals and compensation"
     packet: "K1 (D26 L2)"
-    status: open
+    status: done
+    engine: kerala_sim/world/engines/land.py (kerala_sim/land/core.py)
+    test: tests/test_land.py
   B-land-ceiling:
     title: "Ceilings, evasion, surplus land, homesteads and hutment purchase"
     packet: "K1 (D26 L3)"
-    status: open
+    status: done
+    engine: kerala_sim/world/engines/land.py (kerala_sim/land/core.py)
+    test: tests/test_land.py
   B-tribal-land:
     title: "Tribal land: transfers to non-tribals voided and alienated land restored"
     packet: "K1 (D26 L3) with K4"

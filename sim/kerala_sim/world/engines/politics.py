@@ -965,6 +965,11 @@ class Politics(LocalBodiesMixin, BaseEngine):
                 dep = [[[0.0] * len(CLASSES) for _ in range(len(COMMUNITIES))] for _ in range(4)]
             inp["deprivation"] = dep
             inp["bust_distress"] = 0.0
+        from . import land as _ld                             # K1 (A-LD-31): land hurt by division x community x class, while land.links.politics is live
+        _lm = _ld.read(world, tick.label, "politics")
+        if _lm and _lm.get("grievance") is not None:
+            lk = (_ld.par(world, tick.label).get("links") or {}).get("politics") or {}
+            inp["land_hurt"] = {"grievance": _lm["grievance"], "k_land": float(lk.get("k_land", 0.3)), "k_landlord": float(lk.get("k_landlord", 0.2))}
 
     def _hh_apply_classes(self, target) -> None:
         import numpy as np

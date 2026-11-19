@@ -263,9 +263,10 @@ def test_done_build_does_not_halt(monkeypatch):
 def test_bill_introduced_files_build_request():
     w, eng = _World(), Acts()
     t = Tick(1959, 3)
-    r = eng.handle(w, t, _ev("land.agrarian_relations_act_1960", kind="bill_introduced"), None)
+    r = eng.handle(w, t, _ev("land.private_forests_vesting_1971", kind="bill_introduced"), None)   # B-land-* are built (K1)
     assert [p["kind"] for p in r.proposals] == ["build_request"]
-    assert "land.agrarian_relations_act_1960" in eng.requests["B-land-ceiling"]
+    assert "land.private_forests_vesting_1971" in eng.requests["B-forest-vesting"]
+    assert eng.handle(w, t, _ev("land.agrarian_relations_act_1960", kind="bill_introduced"), None).proposals == []
     assert eng.register == []
 
 

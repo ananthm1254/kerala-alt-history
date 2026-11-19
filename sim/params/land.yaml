@@ -1,0 +1,119 @@
+# K1 land and tenure (sim/design/D26-land-tenure.md, approved 2026-11-18). Every leaf is a lever `land.<path>` (policy/params/land.yaml,
+# tools/gen_levers.py), read through levers.overlay each month, so the catalogue's land acts (instruments land.ceiling.*, land.tenant.*,
+# land.eviction.stay, land.homestead.*, land.hutment.*, land.vesting.*, land.boards.*) act through the same dated parameters.
+# Sources: R-HH-3 (research/gemini/R-HH-3-land-wealth-emigrants.md, condensed Gemini intake, user-accepted 2026-11-03; [W] = not source-checked).
+# Grades: A strong, B fair, C judgement. Assumptions A-LD-* in sim/ENGINES.md. Change a number here, never an output.
+
+# ------------------------------------------------------------------------------------------------------------- grid and opening
+division_order: [travancore, cochin, malabar, canara, islands]
+settlement_land: {rural: 1.0, town: 0.3, city: 0.0}       # A-LD-1 (C): share of a settlement's cultivator households that hold farm land
+persons_per_household: 5.5                                  # A-LD-2 (C, NEEDS-DATA: 1961 Census household size for Kerala): persons to households
+# A-LD-3 [W] average operational holding, acres (NSS 8th round 1953-54: T-C 1.54, Malabar 2.18); Canara takes Malabar's, islands judgement (C)
+avg_holding_acres: {travancore: 1.54, cochin: 1.54, malabar: 2.18, canara: 2.18, islands: 0.5}
+# A-LD-4: share of operated area leased in. Malabar 75-80% [W]; the rest judgement (C) from the tenure split 42.9/14.3/42.8 (1960-61 [W])
+leased_share: {travancore: 0.30, cochin: 0.40, malabar: 0.775, canara: 0.60, islands: 0.50}
+# A-LD-5 (C, D26 L-U1): weight of a community's owner households among lessors (Nair and Namboodiri landlords; Dalit owners rarely lease out)
+lessor_weight: {savarna: 3.0, avarna: 0.7, dalit: 0.1, christian: 1.5, muslim: 1.0}
+# A-LD-6 [W] NSS 8th round 1953-54, T-C rural ownership by size (<1, 1-5, 5-10, 10-25, 25+ acres): households and area shares. Used for every
+# division (no Malabar table, R-HH-3 gap); bins' mean holdings follow from area / households.
+size_bins: ["<1", "1-5", "5-10", "10-25", "25+"]
+bin_household_share: [0.662, 0.251, 0.057, 0.026, 0.004]
+bin_area_share: [0.118, 0.364, 0.212, 0.171, 0.135]
+# A-LD-7 (C, [VERIFY] pre-1947 Travancore and Cochin tenancy laws): share of leased land with fixity of tenure at the opening.
+# Malabar and Canara: all classes of cultivating tenant protected by the 1948 Act and its 1953 amendment (canon).
+protected_share: {travancore: 0.50, cochin: 0.40, malabar: 1.0, canara: 1.0, islands: 0.0}
+wet_share: {travancore: 0.35, cochin: 0.45, malabar: 0.35, canara: 0.40, islands: 0.0}   # A-LD-8 (C): paddy (wet) share of farm land
+# A-LD-9 (C, NEEDS-DATA): kudikidappukar households as a share of labourer households; 284,000 got title in the 1970s [W]
+kudikidappu_share_of_labourers: 0.35
+
+# ------------------------------------------------------------------------------------------------------------- rent (L1)
+# A-LD-10 (D26 L-U2, approved): fair rent as a share of gross produce, the Malabar 1954 analogue: wet a fifth to a sixth, dry an eighth
+# [W, VERIFY at source]; in force where `fair_rent.in_force` is 1 (Malabar and Canara from the 1953 amendment, canon).
+fair_rent:
+  wet: 0.1833
+  dry: 0.125
+  in_force: {travancore: 0, cochin: 0, malabar: 1, canara: 1, islands: 0}
+# A-LD-36: households' rent_share (A-HH-4) is the customary, pre-Act rate (Malabar verumpattam 50-75%, taken at 0.55), so by default it is the
+# customary rate here and the canon fair rent (Malabar and Canara, 1953) lowers the blended rent once hh_rent is live: the Act's first
+# effect in the household accounts (Malabar 0.55 -> about 0.36 at the opening). 1 = solve the customary rate so the opening's blended rent
+# equals households' instead (a neutral switch; implies a customary rate near 0.9 in Malabar, implausible).
+calibrate_opening: 0
+surplus_to_gross: 0.70             # A-LD-11 (C): the cells' gross surplus over gross produce, to turn a produce share into a surplus share
+# A-LD-12 (C): compliance with the fair rent on protected land: a base, raised by tribunal reach (decided / filed) and the tenants' organisation
+compliance: {base: 0.5, k_tribunal: 0.3, k_org: 2.0, max: 0.95}
+
+# ------------------------------------------------------------------------------------------------------------- evictions (L1, D26 L-U4)
+eviction:
+  stay: 0                          # catalogue land.eviction.stay (a stay of eviction proceedings): 1 = no evictions of tenants at will
+  at_will_rate: 0.03               # A-LD-13 (C): yearly share of at-will tenancies ended (resumption, re-letting)
+  protected_rate: 0.002            # A-LD-14 (C): yearly share of protected tenancies ended for arrears or small-owner resumption
+  k_price: 2.0                     # A-LD-15 (C): x (1 + k_price x the land price's 12-month rise)
+  k_bill: 1.0                      # A-LD-16 (C): x (1 + k_bill) while a land bill is before the House (owners clear tenants ahead of a law, [W])
+
+# ------------------------------------------------------------------------------------------------------------- purchase, vesting, tribunals (L2)
+tenant:
+  purchase_multiple_of_fair_rent: 0    # catalogue instrument (KARB 1957: 12 [W]); > 0 opens the tenants' right to buy
+  instalments: 16                      # [W] 16 annual instalments (KLRA 1969); judgement for earlier acts
+  apply_rate: 0.02                     # A-LD-17 (C): monthly share of eligible protected tenants who apply; x (1 + k_org x org strength)
+  k_org: 5.0
+vesting:
+  landlord_rights_to_state: 0          # catalogue instrument (the 1969 amendment): 1 = landlords' rights vest in the state; rent stops; the state pays
+  compensation_multiple: 16            # A-LD-18 (C): the state's compensation to landlords as a multiple of fair rent
+tribunals:
+  capacity_cases_month: 3000           # A-LD-19 (C): cases decided a month across the kingdom (until land.links.tribunals reads payroll)
+  cases_per_post_month: 15             # A-LD-20 (C): cases a revenue post decides a month when the payroll link is live
+  cost_per_case_rs: 40                 # A-LD-21 (C): tribunal cost per decided case, Rs (budget link)
+
+# ------------------------------------------------------------------------------------------------------------- ceilings and homesteads (L3)
+ceiling:
+  cap_acres: 0                         # catalogue instrument (KARB: 25 [S]); 0 = no ceiling
+  double_crop_paddy_acres: 0
+  family_std_acres: 0
+  single_adult_std_acres: 0
+  exemptions_plantations_trusts: 1     # 1 = plantations, trusts and religious land exempt (the share below)
+  exempt_share: 0.35                   # A-LD-22 (C): share of land above the ceiling that is plantation, trust or religious land
+  lead_default_months: 6               # months between a bill and its force when no bill was seen on the order paper
+  surplus_lag_months: 12               # A-LD-23 (C): declared surplus is taken this long after the ceiling acts
+  assign_acres: 1.0                    # A-LD-24 (C): acres given to each landless household from surplus land
+evasion:
+  # A-LD-25 (D26 L-U5): evasion = e_max x (1 - exp(-lead / tau)) x (1 - k_boards x boards); tau set so that the real 1957-64 ladder
+  # (a lead of about 70 months) gives 0.92, the instrument's value (1 - 145,000 declared / 1.75 M estimated acres [W])
+  e_max: 0.95
+  tau_months: 20.3
+  k_boards: 0.5
+  share: 0.92                          # catalogue instrument; used only when use_fixed is 1
+  use_fixed: 0
+boards:
+  active: 0                            # catalogue instrument (the 1972 Taluk Land Boards)
+homestead:
+  protected: 1                         # canon: the Kudikidappukars Act 1953
+hutment:
+  purchase_share_of_market_value: 0    # catalogue instrument; > 0 opens the hut-dwellers' right to buy their plot
+  apply_rate: 0.03                     # A-LD-26 (C): monthly share of protected kudikidappukar who buy once the right is open
+  plot_acres: 0.1                      # [W] 10 cents in panchayats
+private_forests:
+  vested: 0
+  assigned_share: 0
+
+# ------------------------------------------------------------------------------------------------------------- land price (L4)
+price:
+  discount_rate: 0.08                  # A-LD-27 (C): the rent to owners capitalised at this rate gives Rs per acre
+  k_saving: 0.5                        # A-LD-28 (C): elasticity of the price to household saving's growth (and remittances, K2)
+  reform_discount: 0.10                # A-LD-29 (C): the price falls this much while a land bill is pending or a purchase right is open
+  adjust: 0.15                         # monthly share of the gap to the target price closed
+
+# ------------------------------------------------------------------------------------------------------------- the tenants' organisation (D26 L-U10)
+organisation:
+  strength_fallback: 0.03              # membership x cohesion of the Karshaka Sangham when the community engine's org is not active
+
+# ------------------------------------------------------------------------------------------------------------- links (D26 3.3): a year each acts from; 9999 = shadow
+links:
+  hh_rent: {live_from: 9999}
+  hh_class: {live_from: 9999}
+  agri_tenure: {live_from: 9999, k_yield: 0.05}     # A-LD-30 (C, D26 L-U6): yield x (1 + k_yield x the rise in secure tenure's share since the opening)
+  finance_price: {live_from: 9999}
+  politics: {live_from: 9999, k_land: 0.3, k_landlord: 0.2}   # A-LD-31 (C): land hurt on tenants and labourers; landlords' hurt from acts
+  budget: {live_from: 9999}
+  channels: {live_from: 9999}
+  tribunals: {live_from: 9999}
+  organisation: {live_from: 9999}     # the Karshaka Sangham in the community engine (D26 L-U10)
