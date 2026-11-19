@@ -673,6 +673,7 @@ class EconAnnual(BaseEngine):
         self.model.reg_invest = reg                    # read by pipeline.close (not in `realised`: its consumers sum arrays)
         s = self.model.close(self.model.last_plan, realised)
         self.model.reg_invest = None
+        self._reserves_at_close(world, y, s)
         if reg:
             Y = float(np.asarray(self.model.last_plan.Y, float).ravel()[0])
             self.replay_invest[y + 1] = {"weights": reg["weights"], "k_share": reg["k_share"], "share": reg["total_crore"] / Y}
@@ -681,6 +682,26 @@ class EconAnnual(BaseEngine):
         self._apply_losses(y)
         self.pending = None
         return self._publish(world, y)
+
+    def _reserves_at_close(self, world, y: int, s) -> None:
+        """A-D42-O08: from `reserves_close_from` (world_adapters.yaml econ, 1959) the year closes on the RBK sheet's reserves (the owner; the
+        last sheet econ can read in December, November's): econ's own balance of payments moves them through the year, so they drifted from
+        the sheet (7,213 against 6,934 lakh at the end of 1958). The closing state, the published econ.year reserves and the external state
+        the next plan starts from all take the sheet's figure, notes by the same step (the currency-board rule, as T-0128's January reset).
+        The January reset (T-0128) still runs and takes the December sheet. Before 1959 nothing changes."""
+        if y < int(_load_adapters().get("econ", {}).get("reserves_close_from", 9999)):
+            return
+        try:
+            sheet = world.get("~rbk.sheet", self.key)
+        except (KeyError, ShadowLeak):
+            sheet = None
+        if not sheet or not sheet.get("active") or sheet.get("reserves_lakh") is None:
+            return
+        R = float(sheet["reserves_lakh"]) / 100.0
+        shift = R - np.asarray(s["reserves"], float)
+        s["reserves"] = np.asarray(s["reserves"], float) + shift
+        s["notes"] = np.asarray(s["notes"], float) + shift
+        self._apply_one_owner(y + 1, {"R": R})                   # the model's external state (`_ex_last`), which the next year steps from
 
     def _register_inputs(self, world, y: int) -> dict | None:
         """D16 4.3 (A-IN-10): from `phase5.live_from` the investment register's last twelve months (to November: December's is not yet published when econ_m closes the year)

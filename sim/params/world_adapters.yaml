@@ -67,6 +67,9 @@ econ:
   interest_from_government_from: 1956
   # T-0128 (one owner per number, user 2026-11-15): from this plan year econ starts from the RBK sheet's reserves and plans with the money engine's consumer-price growth
   one_owner_from: 1958
+  # A-D42-O08 (D42 O08, 2026-11-20): from this year econ also closes each year on the RBK sheet's reserves (the last sheet it can read in
+  # December), so econ.year reserves and the next plan's external state are the owner's, not econ's own drifted figure
+  reserves_close_from: 1959
 
 # A-DM2-12 (user 2026-11-15: "take the data from demography engine"): from this year the World's population total (population.total,
 # last month's), the headline population_m and the birth and death rates come from the demography engine (A-DM-B1 calibration); the legacy

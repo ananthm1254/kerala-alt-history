@@ -90,3 +90,25 @@ def test_o01_society_rows_on_demography_from_1959():
     assert got["malabar"]["muslim"] == pytest.approx(dg["malabar"]["muslim"] * 1.02)
     assert eng._groups_from_demography(FakeWorld({}), 1959, raw, legacy) is legacy
     assert "~demography.N" in so.Society.reads and "~demography.vitals" in so.Society.reads
+
+
+def test_o08_econ_closes_on_the_sheets_reserves_from_1959():
+    """A-D42-O08: from world_adapters econ.reserves_close_from (1959) econ's closing reserves (and notes, the same step) and its external
+    state are the RBK sheet's; before, its own figure. ledger's econ_reserves getter stays: it is the owner-conflict report (stock_owners)."""
+    import types
+    import numpy as np
+    from kerala_sim.econ.state import EconState
+    from kerala_sim.world.engines import econ as EC
+    assert int(EC._load_adapters()["econ"]["reserves_close_from"]) == 1959
+    eng = EC.EconAnnual.__new__(EC.EconAnnual)
+    eng.key = "econ"
+    w = FakeWorld({"~rbk.sheet": {"active": True, "reserves_lakh": 6934.0}})
+    for y, want in ((1958, 72.13), (1959, 69.34)):
+        s = EconState.zeros(y)
+        s["reserves"] = np.full(s["reserves"].shape, 72.13)
+        s["notes"] = np.full(s["notes"].shape, 75.0)
+        eng.model = types.SimpleNamespace(_ex_last=types.SimpleNamespace(reserves=np.array([72.13]), notes=np.array([75.0])), ov={})
+        eng._reserves_at_close(w, y, s)
+        assert float(s["reserves"].mean()) == pytest.approx(want)
+        assert float(s["notes"].mean()) == pytest.approx(75.0 + want - 72.13)
+        assert float(eng.model._ex_last.reserves[0]) == pytest.approx(want)
