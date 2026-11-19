@@ -96,4 +96,4 @@ The lever sweep (D25 U2) goes with each packet: every engine a packet touches ge
 | 2 | done | D30, D31, D32 | done | pilot fixes 2026-11-19 |
 | 3 | done | D33, D34, D35 | first cuts done (shadow, links 9999) | I1 infrastructure, D1 distribution, K2 migration; K2 Gulf backtest; phase-3 pilot found the K1 land price explosion (A-LD-28b) |
 | 4 | done | D36, D37, D38 | first cuts done (shadow, links 9999) | T1 trade, K4 society v2, J1 crime and justice; each As-built lists what is not built |
-| 5 | in progress | | | X1 fisheries, X2 environment (Q-U6 first); K7, K8, K9; X3-X7 when their years need them |
+| 5 | done | D39, D40, D41 | first cuts done (shadow, links 9999) | X1 fisheries, X2 environment, K7 health links, K8 (SL01, SL03), K9 sport talent; X3-X7 when their years need them. Handover: `state/handover-2026-11-19.md` |

@@ -187,3 +187,17 @@ inland fisheries, the backtest's FishStat leg if the raw file is missing.
 | FH-U9 | Live dates | proposed after F4 | **yes** |
 
 ## 9. As built
+First cut F0-F2, 2026-11-19 (builder Claude in the main session, every recommended decision taken). Engine `world/engines/fisheries.py`
+(phase physical, after climate; off to 1958, shadow from 1959-01; every draw on its own hashed generator, tested), parameters
+`params/fisheries.yaml` (levers `fisheries.*`, 114), tests `tests/test_fisheries.py` (7). Built: three stocks (pelagic, prawn, demersal)
+with Schaefer dynamics and an AR(1) recruitment shock drawn each January, K and q solved so 1959 is at the opening landings (195,000 t x
+1.1 for Canara); three fleets by division with season shares and storm days (country craft, May-November only, A-FH-1); the monsoon ban
+and the inshore zone; the home fish price by landings (elasticity -0.8, smoothed 3 months); prawn exports capped by cold-chain capacity;
+profit per boat and January entry and exit of mechanised boats against the opening year's profit, berths and the licence cap; trawler
+clashes as Poisson with memory; proposals `trawl_regulation_demanded` and `harbour_programme`; `fisheries.index` (1.0 in January 1959) and
+the `econ_output` link in econ_m (the fisheries sector = plan x index while live). Smoke 1959-1963: landings 21-23 thousand t a month, the
+index 0.97-1.06, mechanised boats 20 to 23, no clashes (overlap is tiny at 20 trawlers); prawn exports sit at the cold-chain cap from the
+start (the cap is 1.1 x the opening, so any good season binds: lever `cold_chain.add_t_month`).
+**Deviations:** the prawn export price follows the CPI (drivers has no shrimp series, A-FH-4b); motorised craft are 0 at the opening and
+their q is 1.5 x country craft's (C). **Not built yet:** links `exports` (econ_m's export lines), `c1_price`, `justice`, `politics`,
+`research`, `x2_brackish`, `labour`; inland fisheries; the real-mode backtest; named harbours. Assumptions A-FH-* in `sim/ENGINES.md`.

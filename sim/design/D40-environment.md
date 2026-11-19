@@ -170,3 +170,18 @@ February 1973, the bund in 1974-76), never fitted:
 | EV-U9 | Live dates | proposed after V3 | **yes** |
 
 ## 9. As built
+First cut V0-V2, 2026-11-19 (builder Claude in the main session, every recommended decision taken). Engine
+`world/engines/environment.py` (phase physical, after climate, plantations and builds; off to 1958, shadow from 1959-01; deterministic),
+parameters `params/environment.yaml` (levers `environment.*`, 79), tests `tests/test_environment.py` (7). Built in one module (not the
+`kerala_sim/environment/` package of section 3, to keep it small): the opening cover (29.4% of the real state's land, split by division,
+zone and tenure); plantation clearing from `plantations.area` increments; a colony lever; encroachment; reservoirs from I1's own storage
+hydro; degradation from forestry output; Kuttanad salinity and the puncha factor with the barrage lever; sand from construction output;
+`environment.hazard` multipliers. Links built: `landslide` and `flood` (disasters: the landslide p and the flood rain ratio; the draws are
+unchanged, `damage.landslide_month` takes `mult`), `kuttanad` (agriculture's puncha tonnes in Travancore and Cochin), `channels`,
+`proposals` (`forest_encroachment`, `kuttanad_barrage`, `sand_regulation`). Smoke 1959-1964: about 6.5 km2 cleared a month, forest share
+29.4% to 28.1% (0.22 points a year, near the 1905-65 pace of 0.27), Travancore's landslide multiplier 1.04 by 1964.
+**Deviations:** h0 is set from a lever share of the opening loss (`opening.encroach_share` 0.5, A-EV-3b), not solved against the
+plantation pace; hunger = CPI x population over the opening (households' class shares not read); colonies are a lever, `builds.new_land`
+is not read (A-EV-2b); the recorded area moves with reserved cover (no acts yet); Canara's land and cover are C. **Not built yet:**
+`hydro_silt`, `timber`, `fisheries` (FH09), `land`, `politics`, `infra_sites`, `health`; eviction draws; tribal land; coastal erosion;
+the real-mode backtest; the `reservoir_in_forest` proposal. Assumptions A-EV-* in `sim/ENGINES.md`.

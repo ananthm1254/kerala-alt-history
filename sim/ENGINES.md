@@ -1686,6 +1686,60 @@ Engine `world/engines/justice.py` (phase social; off to 1958, shadow from 1959-0
 | A-CJ-10 | Opening recorded rate 165.8 per lakh = India 142.9 (1961) [S] x 1.16 | C | params opening |
 | A-CJ-11 | Type mix: all-India 1991 heads [P]; reporting r0 by type | C, NEEDS-DATA | params opening |
 
+## D39: fisheries, X1 first cut (builder Claude, 2026-11-19)
+Engine `world/engines/fisheries.py` (phase physical; off to 1958, shadow from 1959-01; own hashed generator), parameters
+`params/fisheries.yaml` (levers `fisheries.*`). Links `econ_output` (econ_m), `channels`, `proposals`. Tests `tests/test_fisheries.py`.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-FH-1 | Effort = boats x base days x the month's season share; mechanised days lost to the ban; country craft lose storm_k x (rain ratio - 1, capped at 1) in May-November | C | `effort` |
+| A-FH-2 | Catch = q x effort x biomass by group, fleet and division; an inshore zone moves mechanised prawn and demersal effort offshore at offshore_q_mult | C | `catch` |
+| A-FH-3 | Schaefer surplus production, monthly, with an AR(1) recruitment shock drawn each January; K and q solved so 1959 is at equilibrium at beta0 0.8 | C | `schaefer`, `_open` |
+| A-FH-4 | Home fish price = CPI x (home landings over the opening same month)^(1/-0.8), smoothed 3 months | C | `step` |
+| A-FH-4b | The prawn export price follows the CPI: drivers has no shrimp series | gap | `step` |
+| A-FH-5 | Prawn exports = min(prawn catch x the export share solved from 2,170 t a year, cold-chain capacity 1.1 x the opening) | B/C | `step` |
+| A-FH-6 | Profit per boat = revenue at home and export prices - days x cost per day x CPI | C | `step` |
+| A-FH-7 | January entry of mechanised boats kappa x boats x (profit ratio - 1) + programme boats, exit chi below half the opening profit, capped by berths and the licence cap; country craft drift with chi_country | C | `_jan` |
+| A-FH-8 | Trawler clashes by division Poisson(c0 x overlap x (1 + CPUE fall) x (1 + alpha H)), H decaying with tau 12 months; deaths capped | C | `step` |
+| A-FH-9 | Opening: landings 195,000 t (CMFRI 1950-60, snippet) x 1.1 for Canara; 63,000 fishers from econ; 20 INP trawlers | B/C | `_open` |
+| A-FH-10 | econ_m's fisheries sector = plan x fisheries.index (lagged) while `econ_output` is live | C | `econ_m._output_overrides` |
+
+## D40: environment, X2 first cut (builder Claude, 2026-11-19)
+Engine `world/engines/environment.py` (phase physical; off to 1958, shadow from 1959-01; deterministic), parameters
+`params/environment.yaml` (levers `environment.*`). Links `landslide`, `flood` (disasters), `kuttanad` (agriculture), `channels`,
+`proposals`. Tests `tests/test_environment.py`.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-EV-1 | New tea, coffee and rubber planting since 1959 x the forest share (0.9, 0.8, 0.3), split by division and zone, 70% from private forest first | C | `step` |
+| A-EV-2b | Colony clearing is a lever (`colony_ha_month`); builds.new_land is not read in the first cut | C | `step` |
+| A-EV-3 | Settlers a month = h0 x hunger^a x (1 - enforcement) / (1 - enforcement0), 2 ha each, to the High Range and Wayanad | C | `step` |
+| A-EV-3b | h0 = the opening loss (108 km2 a year) x encroach_share 0.5; hunger = CPI x population over the opening | C | `_open` |
+| A-EV-4 | Reservoir submergence = new own storage hydro MW x 0.077 km2 per MW x 0.8 forest | C (one point) | `step` |
+| A-EV-6 | Degradation moves toward d0 x forestry real output over the opening, recovery 10 years | C | `step` |
+| A-EV-7 | Kuttanad salinity Dec-May = (1 / mean Jun-Nov rain ratio of Travancore and Cochin)^b x (1 - barrage x 0.8); puncha factor 1 - 0.3 (S - 1) + barrage gain, in [0.3, 1.5]; agriculture applies it to half the Travancore and Cochin puncha while live | C | `salinity`, agriculture `_v2_tonnes` |
+| A-EV-8 | Sand = 2 million t a year x construction real output over the opening; riverbed index = cumulative / 50 million t | C, NEEDS-DATA | `step` |
+| A-EV-9 | Opening cover 29.4% of 38,863 km2 (KAU map series interpolated, snippet), division weights, hill and private shares | C | `opening` |
+| A-EV-10 | Hazard: landslide p x (F_hill,0 / F_hill)^1.0; flood rain ratio x (1 + 0.2 (1 - F/F0)); the draws are unchanged | C | `hazard`, disasters, `damage.landslide_month` |
+
+## D41: health links, small links, sport (K7, K8, K9 first cut; builder Claude, 2026-11-19)
+K7 in `health` via `world/engines/health_links.py` and `params/health_links.yaml`; K8 in `capacity_state` and `drivers_m` via
+`params/links.yaml` `k8`; K9 engine `world/engines/sport_talent.py` and `params/sport_talent.yaml`. Every switch at 9999.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-HL-0 | Each K7 term is 1 in its switch's first live month (the opening captured then and saved) | rule | `health_links.factor` |
+| A-HL-1 | Poverty: 1 + 0.5 x (deprived share - opening) / 100 by division, weighted by band (children 1.5, adults 1, old 1.2); one month lag | C | `factor` |
+| A-HL-2 | Staffing: (filled / posts of hospital and dispensary staff over the opening)^(-theta x the beds elasticity) | C | `factor` |
+| A-HL-3 | Sanitation: 1 - 0.3 x (sanitation index - opening), floor 0.1 | C | `factor` |
+| A-HL-4 | Medical research: exp(-0.5 x (lnZ public_admin_edu_health - opening)) | C | `factor` |
+| A-SL-1 | capacity_state's department stock = its stock at the first live month x its payroll cadres' filled posts over the same then; real pay = pay then x (pay_index x (1 + DA) / CPI) over the same then; the budget target is skipped while live | C | `capacity_state._k8` |
+| A-SL-3 | drivers' price = real x (1 + worldmarkets' lagged delta) for pepper, tea and copra (coconut oil) where Kerala's decade share is over the line; rubber never | C | `drivers_m.world_price` |
+| A-SG-1 | Talent by sport (athletics, football, hockey, swimming) and division; ratings beta 40 Elo a log unit | C | `sport_talent` |
+| A-SG-2 | Talent = youth x participation x literacy^0.5 x real income^0.3 x (1/mortality)^0.5 x programme^0.3, all over the opening | C | `_talent` |
+| A-SG-2b | Youth = 27% of population, split by a division lever (demography's array is shadow) | C | `_talent` |
+| A-SG-3 | Each entrant medals with P = logistic(logit(P_open) + (rating change - 5 Elo a year since 1959) / 100); the Games from calendar/real | C | `step` |
+
 ## Phase-3 pilot fixes (builder Claude, 2026-11-19)
 | Id | Assumption | Grade | Where |
 |---|---|---|---|

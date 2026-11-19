@@ -167,3 +167,22 @@ and revisions; fixed by SL01 when live; until then the drift stands in the appro
 programme levers in `policy/params/health.yaml`; never run it on `health`); SG-B1 (sport rotation table ends 1952).
 
 ## 9. As built
+First cut, 2026-11-19 (builder Claude in the main session, every recommended decision taken).
+- **K7 (H0 without HL05):** module `world/engines/health_links.py`, parameters `params/health_links.yaml` (levers `health_links.*`, 13; the
+  canon `policy/params/health.yaml` untouched). Health multiplies a (division x band) factor into `health.mort_mult` from 1959-01; each
+  term is 1 in its switch's first live month (the openings are saved in health.json as `k7_open`); health.month carries `k7` while a
+  switch is live. Tests `tests/test_health_links.py`. **Finding:** with every K7 switch live from 1959 the mean mortality factor swings
+  0.93 to 0.976 each June (the poverty term follows households' seasonal deprivation): check in a one-link pilot before a live date.
+  **Not built:** HL05 (demography's IMR indicator), the `channels` records beyond health.month.
+- **K8 (SL01, SL03):** block `k8` in `params/links.yaml` (levers `links.k8.*`). SL01 in `capacity_state` (stock from payroll's filled
+  posts, real pay from pay_index x DA / CPI; fixes SL-B1 once live; the opening saved as `k8_open`); SL03 in `drivers_m` (prices x (1 +
+  worldmarkets' lagged delta) for pepper, tea and copra (coconut oil) where the decade is over the line; `prices_real` kept; rubber never).
+  Tests `tests/test_k8_links.py`. Smoke 1959-1962 with both live: the capacity index stays near 1.21-1.25 instead of drifting to 1.33.
+  **Not built:** SL02 (trade and emigrants into foreign dependence), SL04 channels; cardamom, cashew and coir have no drivers price series.
+- **K9 (G0 plus `championship`):** engine `world/engines/sport_talent.py` (phase social; off to 1958, shadow from 1959-01; own hashed
+  generator), parameters `params/sport_talent.yaml` (levers `sport_talent.*`, 45), tests `tests/test_sport_talent.py`. Talent by sport and
+  division from youth (a lever share of population, A-SG-2b), literacy, real income, health and a programme lever; ratings; the Games from
+  `calendar/real` (Olympics, Asian, Commonwealth) with medal draws as records; `sport` adds the divisions' Elo drift while `championship`
+  is live. Smoke 1959-1962: talent +8% by 1962 (income and literacy); one shadow medal at Rome 1960 (a record only, never canon).
+  **Not built:** `games` as events, `actors_life`, `budget`, cricket, named athletes (proposals), SG-B1's rotation table.
+Assumptions A-HL-*, A-SL-*, A-SG-* in `sim/ENGINES.md`.
