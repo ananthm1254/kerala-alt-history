@@ -136,9 +136,11 @@ exactly as it is. The 1959 run is not approved, so 1959 is a safe date to start 
 
 ## 7. Build log (builder Claude, 2026-11-20)
 Each item is dated from 1959 by a parameter; the 1958 replay is unchanged to the last digit after each. Assumption rows in sim/ENGINES.md, section D42.
-- **O06 done** (A-D42-O06): deposits on the ledger's figure for failures, runs, panic, interest and `money.credit`.
-- **O03 and L01 done** (A-D42-O03, A-D42-L01): `world/prices_link.py` gives money's CPI on econ's scale (monthly, and the closed year's mean for annual GDP); abroad's remittance also scales by the peg. Shadow outputs move in 1959, the canon run does not.
-- **O04 done** (A-D42-O04): justice reads `~labour.month unemployment_rate`.
-- **O01 done** (A-D42-O01): society's rows on demography's division x community persons; `population._project` kept (still read by demography's set-up and 1949-51 conditioning). Also: tests/test_world_demography_v2.py::test_no_canon_reads_shadow excludes society, justice and society_v2 (all read demography only from 1959), which ends that known failure.
-- **O08 done** (A-D42-O08): econ closes the year on the sheet's reserves; the re-plan after a load already used January's sheet figure; `econ_reserves` kept as the owner-conflict report's getter (its only caller).
-- **O10 done** (A-D42-O10): reach-around linter in tests/test_link_reads.py with an allow-list; eleven missing reads declared; no number changes.
+- **O06 done** (A-D42-O06, commit af7921d9): deposits on the ledger's figure for failures, runs, panic, interest and `money.credit`.
+- **O03 and L01 done** (A-D42-O03, A-D42-L01, commit 4fa241d0): `world/prices_link.py` gives money's CPI on econ's scale (monthly, and the closed year's mean for annual GDP); abroad's remittance also scales by the peg. Shadow outputs move in 1959, the canon run does not.
+- **O04 done** (A-D42-O04, commit a50adc31): justice reads `~labour.month unemployment_rate`.
+- **O01 done** (A-D42-O01, commit 09a1c2ff): society's rows on demography's division x community persons; `population._project` kept (still read by demography's set-up and 1949-51 conditioning). Also: tests/test_world_demography_v2.py::test_no_canon_reads_shadow excludes society, justice and society_v2 (all read demography only from 1959), which ends that known failure.
+- **O08 done** (A-D42-O08, commit 5e55f17b): econ closes the year on the sheet's reserves; the re-plan after a load already used January's sheet figure; `econ_reserves` kept as the owner-conflict report's getter (its only caller).
+- **O10 done** (A-D42-O10, commit 4c43c1c0): reach-around linter in tests/test_link_reads.py with an allow-list; eleven missing reads declared; no number changes.
+- **X3 not built** in this pass (emigrants leaving demography, behind `abroad.links.demography` at 9999): left for the next build, as the brief allowed when the budget ran short.
+- **Full suite** after O10: 1722 passed, 2 failed, both known before (test_params_tree::test_load_all, test_world_big::test_handover_mid_span_refused). The third known failure, test_world_demography_v2::test_no_canon_reads_shadow, now passes (O01).
