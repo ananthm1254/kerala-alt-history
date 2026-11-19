@@ -90,6 +90,12 @@ imports_by_good_from: 1956
 # cardamom the 1956 base plus the new land's tonnes (params/new_land.yaml). The rest of the sector keeps the plan. The colony plots' food crops add to
 # `colony_food_to` as output the plan does not hold (A-NL-7). The crop sectors (rice, coconut, cashew) keep the plan's trend: their physical engines have
 # no area or yield trend (coconut and cashew are the 1955-56 table values), so a physical lead would freeze them (open, A-PH-4).
+# A-EM-X1 (user 2026-11-20, "Yes, from 1959"): an output override (crop value, plantations index, fisheries index, production's index) is
+# built on the plan's own month value, less the extra output sector_month adds after it (firms' units, the colony plots' food). Before
+# this year the extra was in both, so rice's colony food was counted twice (0.24 crore in 1957, 0.40 crore in 1958, about 0.05% of GDP;
+# sim/backtests/prod-live-1959-65/REPORT.md). Approved years 1957-58 keep their figures.
+override_net_extra_from: 1959
+
 physical_lead:
   from: 1957
   sector: plantations

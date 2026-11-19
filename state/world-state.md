@@ -15,8 +15,8 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
     saving (5x from 1960) and F1's bank lending (-35%) are the first things to check before live dates.
   - **Production going live built 2026-11-19** (D20 section 9 addition; `sim/backtests/prod-live-1959-65/REPORT.md`): switches
     `prod.live.index_to_econ_m`, `retire_trend_add`, `labour_tiers` work (all 9999); `investment_posts` not built (two owners). Recommended:
-    date (a) and (c), keep (b) off (it retires a negative addition). Open for the user: rice's colony food appears counted twice since
-    1957 (the same override fault, in approved code).
+    date (a) and (c), keep (b) off (it retires a negative addition). Rice's colony food was counted twice in 1957-58 (0.24 and 0.40
+    crore, about 0.05% of GDP; approved figures stand); fixed from 1959 (A-EM-X1, user 2026-11-20).
   - This branch does not hold the 1959 work on `adv/1959-spending` (approved 1959 proposal, T-0133/T-0134 Plan spending and budget
     pins, the signed Soviet credit); both branches use ids T-0133 and T-0134 for different tasks. Joining them is open.
 - **Phases 1 and 2 of the engine programme built 2026-11-19 (D30-D32 approved as recommended; not canon). Every new link is OFF (9999) until the user dates it:**

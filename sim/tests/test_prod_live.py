@@ -96,3 +96,28 @@ def test_labour_tiers_add_detail_and_keep_the_total(monkeypatch):
     emp = 6800.0
     out = {t: emp * v / sum(wt.values()) for t, v in wt.items()}
     assert sum(out.values()) == pytest.approx(emp)
+
+
+def test_an_override_leaves_out_the_extra_from_1959_only(monkeypatch):
+    """A-EM-X1 (user 2026-11-20): from override_net_extra_from (1959) an override is built on the plan's own month value, less the extra
+    sector_month adds after it; before, the extra was in both (rice's colony food counted twice in 1957-58, kept as approved)."""
+    import types
+    from kerala_sim.world.engines import econ_m as EM, fisheries as FH
+    eng = EM.EconMonthly(inputs=[], impacts={})
+    eng._share = {}                                                   # no crop baseline needed
+    assert int(eng._config()["override_net_extra_from"]) == 1959
+    monkeypatch.setattr(FH, "read", lambda world, label, name, path: {"fisheries": 1.1})
+    j = SECTORS.index("fisheries")
+    pv = [5.0] * len(SECTORS)
+    pv[j] = 10.0
+
+    class W:
+        lag = {}
+        def __init__(self, y):
+            self.tick = types.SimpleNamespace(year=y, label=f"{y}-06")
+        def get(self, key, who):
+            raise KeyError(key)
+    o58, _ = eng._output_overrides(W(1958), None, pv, 6, {j: 1.0})
+    o59, _ = eng._output_overrides(W(1959), None, pv, 6, {j: 1.0})
+    assert o58[j] == pytest.approx(11.0)                               # approved years as they were
+    assert o59[j] == pytest.approx(9.9)                                # (10 - 1) x 1.1; sector_month adds the 1.0 after

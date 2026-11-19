@@ -206,6 +206,10 @@ class EconMonthly(BaseEngine):
                 self._share[j] = min(1.0, float(v) / max(float(plan_annual[j]), 1e-300))
         overrides, applied = {}, {}
         base = world.get("agriculture.value_base", self.key) if self._share else {}
+        yr = world.tick.year if getattr(world, "tick", None) is not None else 0      # A-EM-X1: from override_net_extra_from (1959) an override is built
+        netted = bool(extra_value) and yr >= int(self._config().get("override_net_extra_from", 9999))
+        if netted:   # on the plan's own output: the firms' and colony extra
+            plan_value = [float(v) - float(extra_value.get(j, 0.0)) for j, v in enumerate(plan_value)]   # is added after it by sector_month (it was counted twice)
         for inp in self.inputs:
             if inp.get("form") != "output_from":
                 continue
@@ -251,7 +255,7 @@ class EconMonthly(BaseEngine):
             from .. import prod_live as _pl
             for sector, r in _pl.index_factors(world, world.tick.year).items():
                 j = SECTORS.index(sector)       # on the plan's own output: another override (cashew's crop index) is kept and scaled; the firms'
-                own = overrides.get(j, float(plan_value[j]) - float((extra_value or {}).get(j, 0.0)))   # extra output is added after, by sector_month
+                own = overrides.get(j, float(plan_value[j]) - (0.0 if netted else float((extra_value or {}).get(j, 0.0))))   # extra output is added after, by sector_month
                 overrides[j] = float(own) * float(r)
                 applied.setdefault("prod_index", {})[sector] = round(float(r), 6)
         return overrides, applied

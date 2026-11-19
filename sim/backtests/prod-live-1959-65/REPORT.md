@@ -46,8 +46,16 @@ GDP 1965: off 978.2 crore, (a) 981.2, (a)+(b) 985.4. Real growth 1965: 0.42%, 0.
 (d) `prod.live.investment_posts`: the investment register already counts manufacturing investment from firms_agent; production's
 expansions would be a second owner. Needs the projects mapping and a one-owner rule (D20 9.5, D27 section 8).
 
-## For the user (existing behaviour, not changed)
-The same override fault exists in approved code for **rice**: since the colony plots' food (T-0122, A-NL-7, from 1957) goes in as
-`extra_value` to rice_food, and rice has agriculture's crop override built from the month value that already holds it, the colony food
-is counted twice in rice output from 1957 (read from the code in `econ_m.step` and `_output_overrides`; the size is not yet measured).
-Fixing it changes approved years' figures, so it waits for the user.
+## Rice's colony food counted twice: measured and fixed from 1959 (user, 2026-11-20)
+The same override fault was in approved code for **rice**: the colony plots' food (T-0122, A-NL-7, from 1957) goes in as `extra_value` to
+rice_food, and rice's crop override was built from the month value that already held it, so sector_month added it a second time.
+Measured by replaying the approved years with a probe on `econ_m._output_overrides` (the replay gives 1958 GDP 629.318 crore, as approved):
+
+| Year | colony food in rice | counted twice | share of rice output | share of GDP |
+|---|---|---|---|---|
+| 1957 | 0.23 crore | 0.24 crore | about 0.2% | 0.04% (602 crore) |
+| 1958 | 0.39 crore | 0.40 crore | about 0.3% (131 crore) | 0.06% (629 crore) |
+
+Fixed from 1959 only (A-EM-X1, `override_net_extra_from: 1959`): 1957-58 replay unchanged to the last digit. From 1959, links off:
+GDP 682.31 to 681.61 crore (1959), 739.77 to 739.05 (1960), 750.77 to 749.90 (1961); 1959 real growth 4.82% to 4.71%. The run files in
+this folder predate the fix (their 1959-65 levels are about 0.1% high; the differences between runs stand).
