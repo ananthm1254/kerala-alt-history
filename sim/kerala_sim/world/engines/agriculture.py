@@ -158,7 +158,13 @@ class Agriculture(BaseEngine):
         return v if v is not None else ck.table_ratio(d, y, mo)
 
     def _v2_tonnes(self, season: str, y: int) -> float:
-        return ck.rice_season_by_division(season, y, ratio_at=self._ratio_at)["total"] * self._irr_mult
+        r = ck.rice_season_by_division(season, y, ratio_at=self._ratio_at)
+        k = getattr(self, "_kut_k", None)
+        if season == "puncha" and k is not None and r["total"] > 0:      # D40 (EV03): Kuttanad's salt and barrage, while environment.links.kuttanad is live
+            sh = self._kut_sh
+            tc = sum(r["div"].get(d, 0.0) for d in ("travancore", "cochin"))
+            return (r["total"] + tc * sh * (k - 1.0)) * self._irr_mult
+        return r["total"] * self._irr_mult
 
     def _need_t(self, world, pop: float) -> float:
         """Rice need of the month (t): by single age from demography's array when it has one (A-AG-v2-3), else the legacy per head."""
@@ -192,6 +198,10 @@ class Agriculture(BaseEngine):
         if _lm and _lm.get("tenure_factor"):
             self._irr_mult *= float(_lm["tenure_factor"])
         self._flood_left = fp.flood_loss_factor(works)
+        from . import environment as _ev
+        _em = _ev.read(world, tick.label, "kuttanad", "environment.month")
+        self._kut_k = float(_em["puncha_factor"]) if _em else None
+        self._kut_sh = float(_ev.par(world, tick.label)["kuttanad"]["share_of_puncha"]) if _em else 0.0
         need = self._need_t(world, pop)
         tap = ck.tapioca_month_rice_eq()
         # the handover month: the twin's stock (F12 rules) replaces the legacy stock of December 1951. The difference is posted by the

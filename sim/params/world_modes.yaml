@@ -107,6 +107,8 @@ rules:
   - {years: "1959-", engines: [justice], mode: shadow}
   - {years: "1947-1958", engines: [fisheries], mode: "off"}   # X1 (D39): shadow from 1959-01; read only behind params/fisheries.yaml links
   - {years: "1959-", engines: [fisheries], mode: shadow}
+  - {years: "1947-1958", engines: [environment], mode: "off"}   # X2 (D40): shadow from 1959-01; read only behind params/environment.yaml links
+  - {years: "1959-", engines: [environment], mode: shadow}
   - {years: "1947-1956", engines: [investment], mode: "off"}   # T-0113: D16 phase 5, the investment register: shadow from 1957 (params/phase567.yaml), live from phase5.live_from
   - {years: "1957-", engines: [investment], mode: native}
   - {years: "1947-1956", engines: [worldresponse], mode: "off"}   # D17 W6/W7: labour, tier response, promotion (its own switch), shadow from 1957-01; nothing reads it

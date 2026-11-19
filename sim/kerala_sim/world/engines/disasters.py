@@ -98,11 +98,17 @@ class Disasters(BaseEngine):
         native = world.mode_of(self.key, y) == "native"
         ratios_all = self._ratios(world, y, m)
         flood_ratios = ratios_all if m in self.cfg["flood"]["months"] else {}
+        from . import environment as _ev                    # D40 (EV01, EV02): forest-loss multipliers while environment.links.landslide/flood are live
+        _hf = _ev.read(world, tick.label, "flood", "environment.hazard")
+        if _hf and flood_ratios:
+            flood_ratios = {d: r * float((_hf.get(d) or {}).get("flood_mult", 1.0)) for d, r in flood_ratios.items()}
+        _hl = _ev.read(world, tick.label, "landslide", "environment.hazard")
+        _lmult = {d: float(v.get("landslide_mult", 1.0)) for d, v in _hl.items()} if _hl else None
         draws = {d: (float(rng.random()), float(rng.random()), float(rng.standard_normal())) for d in HILL_DIVS}
         pop, classes = self._people(world)
         fl = dk.flood_month(self.ex, flood_ratios, pop, classes, cfg=self.cfg, rice_value_per_ha_lakh=self.rice_value_per_ha, x_prev=self.x_prev)
         self.x_prev = {d: dk.severity(float(flood_ratios.get(d, 0.0)), self.cfg) for d in dk.DIVS}
-        slides = dk.landslide_month(self.ex, ratios_all, m, draws, self.cfg)
+        slides = dk.landslide_month(self.ex, ratios_all, m, draws, self.cfg, mult=_lmult)
         month = {"label": tick.label, "active": True, "native": native, "ratios": {d: round(r, 3) for d, r in ratios_all.items()},
                  "flood": None if fl is None else {k: v for k, v in fl.items() if k not in ("deaths_by_taluk", "taluks")},
                  "flood_taluks": [] if fl is None else fl["taluks"], "landslides": slides}

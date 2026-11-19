@@ -1,0 +1,51 @@
+# X2 environment, forests and water (sim/design/D40-environment.md, phase 5 of D27; built 2026-11-19 taking every recommended decision,
+# first cut V0-V2; section 9 "As built" lists what is not built). Off to 1958, shadow from 1959-01. Every leaf a lever `environment.<path>`.
+# Assumptions A-EV-* in sim/ENGINES.md. C = calibration (judgement); NEEDS-DATA = waiting for a source. Most research figures are snippets.
+shadow_from: "1959-01"
+links:
+  landslide: {live_from: 9999}    # EV01: disasters' landslide p x (F_hill,0 / F_hill)^kappa; the draws are unchanged
+  flood: {live_from: 9999}        # EV02: disasters' flood rain ratio x (1 + phi (1 - F/F0))
+  kuttanad: {live_from: 9999}     # EV03: agriculture's puncha tonnes in Travancore and Cochin x (1 + share (k - 1))
+  proposals: {live_from: 9999}    # EV09: the records are published in every run; the link marks them for the year's proposal
+  channels: {live_from: 9999}     # EV10
+opening:                          # A-EV-9 (3.4)
+  cover_share_1959: 0.294         # of the real state's land (38,863 km2); KAU map series 1905-65 interpolated (snippet, C)
+  land_km2: {travancore: 19800, cochin: 3900, malabar: 15163, canara: 4000}   # the three sum to 38,863; Canara's part is C, NEEDS-DATA
+  cover_weight: {travancore: 0.36, cochin: 0.30, malabar: 0.22, canara: 0.30} # relative forest share by division before scaling (C)
+  hill_share: {travancore: 0.85, cochin: 0.80, malabar: 0.85, canara: 0.80}   # of cover in the hill zone (C)
+  private_share: {travancore: 0.10, cochin: 0.10, malabar: 0.70, canara: 0.50} # Malabar's forest was mostly private (C, NEEDS-DATA)
+  recorded_km2: 9400              # the 1973 Resource Survey [W], held back to 1959 (C); split by reserved cover
+  clearing_km2_year: 108          # the 1905-65 mean loss (C)
+  encroach_share: 0.5             # share of that opening loss that is encroachment (C; A-EV-3b replaces D40's solve)
+from_forest: {tea: 0.9, coffee: 0.8, rubber: 0.3, colony: 0.9}    # A-EV-1 (C, NEEDS-DATA)
+zone_hill: {tea: 1.0, coffee: 0.8, rubber: 0.2}
+crop_div:                          # where new planting goes (C)
+  tea: {travancore: 0.6, cochin: 0.0, malabar: 0.4, canara: 0.0}
+  coffee: {travancore: 0.3, cochin: 0.0, malabar: 0.7, canara: 0.0}
+  rubber: {travancore: 0.7, cochin: 0.1, malabar: 0.2, canara: 0.0}
+private_first: 0.7                 # share of plantation clearing taken from private forest while any is left (C)
+encroach:                          # A-EV-3
+  a_hunger: 1.0
+  enforcement: 0.3                 # lever; the opening value
+  enforcement0: 0.3                # the opening, for the ratio
+  ha_per_settler: 2.0              # (C, NEEDS-DATA)
+  dest_share: {travancore: 0.55, cochin: 0.05, malabar: 0.40, canara: 0.0}   # the High Range and Wayanad (C)
+  reserved_share: 0.6              # share taken from reserved forest (C)
+colony_ha_month: 0.0               # High Range colony plots a month from builds (lever; builds.new_land not read in the first cut, A-EV-2b)
+reservoir: {km2_per_mw: 0.077, forest_share: 0.8}               # A-EV-4: Idukki about 60 km2 for 780 MW [W], one point (C)
+regrowth: {natural_rate: 0.0, plant_ha_year: 0.0}               # A-EV-5
+degradation: {d0: 0.2, logging_k: 1.0, recover_years: 10}       # A-EV-6 (C)
+kuttanad:                          # A-EV-7
+  b: 1.0
+  barrage: 0                       # 0/1 lever (the real bund 1974-76, a template, not a date)
+  barrage_cut: 0.8
+  salt_loss: 0.3
+  barrage_crop_gain: 0.0           # NEEDS-DATA (C 0 until sourced)
+  share_of_puncha: 0.5             # Kuttanad's share of the Travancore and Cochin puncha (C, NEEDS-DATA)
+  k_min: 0.3
+  k_max: 1.5
+sand:                              # A-EV-8
+  t0_year: 2000000                 # extraction at the opening (C, NEEDS-DATA: no history before 2001)
+  bed_ref_t: 50000000              # cumulative tonnes for riverbed index 1 (C)
+hazard: {kappa_landslide: 1.0, phi_flood: 0.2}                   # (C, NEEDS-DATA R-X2-E)
+proposals: {settlers_12m: 2000, protect_km2: 20, salinity: 1.3, riverbed: 0.5}

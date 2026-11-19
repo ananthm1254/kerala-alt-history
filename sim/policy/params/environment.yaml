@@ -1,0 +1,555 @@
+# Levers generated from params/environment.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+environment.shadow_from:
+  unit: text
+  default: 1959-01
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml shadow_from"
+
+environment.links.landslide.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml links.landslide.live_from"
+
+environment.links.flood.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml links.flood.live_from"
+
+environment.links.kuttanad.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml links.kuttanad.live_from"
+
+environment.links.proposals.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml links.proposals.live_from"
+
+environment.links.channels.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml links.channels.live_from"
+
+environment.opening.cover_share_1959:
+  unit: number
+  default: 0.294
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.cover_share_1959"
+
+environment.opening.land_km2.travancore:
+  unit: number
+  default: 19800
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.land_km2.travancore"
+
+environment.opening.land_km2.cochin:
+  unit: number
+  default: 3900
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.land_km2.cochin"
+
+environment.opening.land_km2.malabar:
+  unit: number
+  default: 15163
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.land_km2.malabar"
+
+environment.opening.land_km2.canara:
+  unit: number
+  default: 4000
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.land_km2.canara"
+
+environment.opening.cover_weight.travancore:
+  unit: number
+  default: 0.36
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.cover_weight.travancore"
+
+environment.opening.cover_weight.cochin:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.cover_weight.cochin"
+
+environment.opening.cover_weight.malabar:
+  unit: number
+  default: 0.22
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.cover_weight.malabar"
+
+environment.opening.cover_weight.canara:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.cover_weight.canara"
+
+environment.opening.hill_share.travancore:
+  unit: number
+  default: 0.85
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.hill_share.travancore"
+
+environment.opening.hill_share.cochin:
+  unit: number
+  default: 0.8
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.hill_share.cochin"
+
+environment.opening.hill_share.malabar:
+  unit: number
+  default: 0.85
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.hill_share.malabar"
+
+environment.opening.hill_share.canara:
+  unit: number
+  default: 0.8
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.hill_share.canara"
+
+environment.opening.private_share.travancore:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.private_share.travancore"
+
+environment.opening.private_share.cochin:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.private_share.cochin"
+
+environment.opening.private_share.malabar:
+  unit: number
+  default: 0.7
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.private_share.malabar"
+
+environment.opening.private_share.canara:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.private_share.canara"
+
+environment.opening.recorded_km2:
+  unit: number
+  default: 9400
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.recorded_km2"
+
+environment.opening.clearing_km2_year:
+  unit: number
+  default: 108
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.clearing_km2_year"
+
+environment.opening.encroach_share:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml opening.encroach_share"
+
+environment.from_forest.tea:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml from_forest.tea"
+
+environment.from_forest.coffee:
+  unit: number
+  default: 0.8
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml from_forest.coffee"
+
+environment.from_forest.rubber:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml from_forest.rubber"
+
+environment.from_forest.colony:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml from_forest.colony"
+
+environment.zone_hill.tea:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml zone_hill.tea"
+
+environment.zone_hill.coffee:
+  unit: number
+  default: 0.8
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml zone_hill.coffee"
+
+environment.zone_hill.rubber:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml zone_hill.rubber"
+
+environment.crop_div.tea.travancore:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml crop_div.tea.travancore"
+
+environment.crop_div.tea.cochin:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml crop_div.tea.cochin"
+
+environment.crop_div.tea.malabar:
+  unit: number
+  default: 0.4
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml crop_div.tea.malabar"
+
+environment.crop_div.tea.canara:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml crop_div.tea.canara"
+
+environment.crop_div.coffee.travancore:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml crop_div.coffee.travancore"
+
+environment.crop_div.coffee.cochin:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml crop_div.coffee.cochin"
+
+environment.crop_div.coffee.malabar:
+  unit: number
+  default: 0.7
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml crop_div.coffee.malabar"
+
+environment.crop_div.coffee.canara:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml crop_div.coffee.canara"
+
+environment.crop_div.rubber.travancore:
+  unit: number
+  default: 0.7
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml crop_div.rubber.travancore"
+
+environment.crop_div.rubber.cochin:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml crop_div.rubber.cochin"
+
+environment.crop_div.rubber.malabar:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml crop_div.rubber.malabar"
+
+environment.crop_div.rubber.canara:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml crop_div.rubber.canara"
+
+environment.private_first:
+  unit: number
+  default: 0.7
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml private_first"
+
+environment.encroach.a_hunger:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml encroach.a_hunger"
+
+environment.encroach.enforcement:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml encroach.enforcement"
+
+environment.encroach.enforcement0:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml encroach.enforcement0"
+
+environment.encroach.ha_per_settler:
+  unit: number
+  default: 2.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml encroach.ha_per_settler"
+
+environment.encroach.dest_share.travancore:
+  unit: number
+  default: 0.55
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml encroach.dest_share.travancore"
+
+environment.encroach.dest_share.cochin:
+  unit: number
+  default: 0.05
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml encroach.dest_share.cochin"
+
+environment.encroach.dest_share.malabar:
+  unit: number
+  default: 0.4
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml encroach.dest_share.malabar"
+
+environment.encroach.dest_share.canara:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml encroach.dest_share.canara"
+
+environment.encroach.reserved_share:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml encroach.reserved_share"
+
+environment.colony_ha_month:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml colony_ha_month"
+
+environment.reservoir.km2_per_mw:
+  unit: number
+  default: 0.077
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml reservoir.km2_per_mw"
+
+environment.reservoir.forest_share:
+  unit: number
+  default: 0.8
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml reservoir.forest_share"
+
+environment.regrowth.natural_rate:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml regrowth.natural_rate"
+
+environment.regrowth.plant_ha_year:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml regrowth.plant_ha_year"
+
+environment.degradation.d0:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml degradation.d0"
+
+environment.degradation.logging_k:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml degradation.logging_k"
+
+environment.degradation.recover_years:
+  unit: number
+  default: 10
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml degradation.recover_years"
+
+environment.kuttanad.b:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml kuttanad.b"
+
+environment.kuttanad.barrage:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml kuttanad.barrage"
+
+environment.kuttanad.barrage_cut:
+  unit: number
+  default: 0.8
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml kuttanad.barrage_cut"
+
+environment.kuttanad.salt_loss:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml kuttanad.salt_loss"
+
+environment.kuttanad.barrage_crop_gain:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml kuttanad.barrage_crop_gain"
+
+environment.kuttanad.share_of_puncha:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml kuttanad.share_of_puncha"
+
+environment.kuttanad.k_min:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml kuttanad.k_min"
+
+environment.kuttanad.k_max:
+  unit: number
+  default: 1.5
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml kuttanad.k_max"
+
+environment.sand.t0_year:
+  unit: number
+  default: 2000000
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml sand.t0_year"
+
+environment.sand.bed_ref_t:
+  unit: number
+  default: 50000000
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml sand.bed_ref_t"
+
+environment.hazard.kappa_landslide:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml hazard.kappa_landslide"
+
+environment.hazard.phi_flood:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml hazard.phi_flood"
+
+environment.proposals.settlers_12m:
+  unit: number
+  default: 2000
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml proposals.settlers_12m"
+
+environment.proposals.protect_km2:
+  unit: number
+  default: 20
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml proposals.protect_km2"
+
+environment.proposals.salinity:
+  unit: number
+  default: 1.3
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml proposals.salinity"
+
+environment.proposals.riverbed:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/environment.yaml proposals.riverbed"

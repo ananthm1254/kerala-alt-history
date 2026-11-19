@@ -158,7 +158,7 @@ def age_weights(cfg: dict | None = None, ages: int = 101) -> np.ndarray:
     return np.where(a < 15, float(w["child_0_14"]), np.where(a < 60, float(w["adult_15_59"]), float(w["elderly_60_plus"])))
 
 
-def landslide_month(ex: Exposure, ratios: dict, month: int, draws: dict, cfg: dict | None = None) -> list[dict]:
+def landslide_month(ex: Exposure, ratios: dict, month: int, draws: dict, cfg: dict | None = None, mult: dict | None = None) -> list[dict]:
     """A-DS-9: the landslides of the month. `draws` holds, for each hill division, three numbers in [0, 1) (fire, which hill taluk, the size) and
     the normal deviate for the size ("z_<div>"); fixed draws, so the stream moves the same whatever fires."""
     cfg = cfg or load()
@@ -174,7 +174,7 @@ def landslide_month(ex: Exposure, ratios: dict, month: int, draws: dict, cfg: di
         x = severity(float(ratios.get(name, 0.0)), cfg)
         if x <= 0.0:
             continue
-        p = min(0.9, float(ls["p_per_x"]) * x)
+        p = min(0.9, float(ls["p_per_x"]) * x * (float(mult.get(name, 1.0)) if mult else 1.0))   # D40 (EV01): forest loss, when live
         u, v, z = draws[name]
         if u >= p:
             continue
