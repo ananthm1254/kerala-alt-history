@@ -1,0 +1,60 @@
+# J1 crime, police and justice (sim/design/D38-crime-justice.md, phase 4 of D27; built 2026-11-19 taking every recommended decision, as a
+# first cut by division (the taluk grid is not built; section 9 "As built"). Off to 1958, shadow from 1959-01. Every leaf a lever
+# `justice.<path>`. Assumptions A-CJ-* in sim/ENGINES.md. C = calibration (judgement); NEEDS-DATA = waiting for a source.
+shadow_from: "1959-01"
+links:
+  channels: {live_from: 9999}
+types: [murder, violent, property, robbery, riots, women, other]
+opening:                          # A-CJ-10, A-CJ-11
+  recorded_per_lakh_year: 165.8   # India 142.9 (1961) [S] x Kerala/India 1.16 (C, from about 1990; NEEDS-DATA Kerala 1953-1990)
+  mix: {murder: 0.023, violent: 0.20, property: 0.295, robbery: 0.022, riots: 0.063, women: 0.04, other: 0.357}   # all-India 1991 heads [P] as C
+  reporting: {murder: 0.95, violent: 0.55, property: 0.45, robbery: 0.65, riots: 0.70, women: 0.20, other: 0.50}    # r0 (C, NEEDS-DATA)
+crime:                            # A-CJ-2: lambda = base x pop x exp(sum beta (x - x0)) x (D / D0)^-eps; all C with ranges, NEEDS-DATA (R-J1-E)
+  beta:
+    unemployment: {murder: 0.0, violent: 0.01, property: 0.03, robbery: 0.03, riots: 0.01, women: 0.0, other: 0.01}    # per point of unemployment
+    poverty: {murder: 0.005, violent: 0.005, property: 0.01, robbery: 0.01, riots: 0.0, women: 0.0, other: 0.005}     # per point of poverty
+    alcohol: {murder: 0.2, violent: 0.3, property: 0.0, robbery: 0.0, riots: 0.1, women: 0.2, other: 0.05}           # per log of proof gallons per head
+    tension: {murder: 0.1, violent: 0.2, property: 0.0, robbery: 0.0, riots: 0.8, women: 0.0, other: 0.0}            # per unit of K4's tension index above 1
+    literacy: {murder: -0.5, violent: -0.5, property: 0.0, robbery: -0.5, riots: 0.0, women: 0.0, other: 0.0}        # per unit of literacy share
+  eps: {murder: 0.1, violent: 0.2, property: 0.4, robbery: 0.4, riots: 0.1, women: 0.1, other: 0.2}
+  delta: 0.5                      # deterrence's exponent on 1 / (1 + delay years)
+reporting:                        # A-CJ-3
+  a_access: 0.3                   # x police per head against the opening
+  b_literacy: 0.5
+  c_trust: 0.5
+  registration: 1.0               # the practice of registering every complaint (a Police Act or circular moves it)
+  k_abuse: 0.05                   # trust = exp(-k x force and custodial deaths in the abuse record per million)
+police:                           # A-CJ-4
+  armed_share: 0.18               # Kerala 2005, 7,878 armed of 43,094 [P], applied as C
+  clearance0: 0.7                 # C
+  theta: 0.7
+  skill: 1.0
+force:                            # A-CJ-5
+  kinds: {strike: 1.0, hartal: 1.0, protest: 1.0, riot: 1.5}   # crowd scale by event kind (C)
+  size_ref: 10000                 # persons
+  size_exp: 0.3
+  armed_exp: 0.5
+  orders: 1.0                     # the government's standing instruction
+  restraint: 0.6                  # P3 (hazards.yaml firing rule 0.6)
+  base_weights: {dispersal: 0.55, lathi_charge: 0.30, firing: 0.15}   # A-LD5
+  repression: {dispersal: 0.0, lathi_charge: 0.3, firing: 0.6}        # A-LD2
+  deaths_mean: 4.0                # firing deaths, a capped negative binomial (C; Liberation Day drew 2-9)
+  deaths_cap: 15
+  deaths_dispersion: 2.0
+  custodial_rate: 0.5             # deaths a year per 1,000 in custody (C, NEEDS-DATA)
+  overcrowd_exp: 1.0
+  abuse_tau_months: 36
+political_violence:               # A-CJ-7: a Hawkes process by division; mu0 C (Kannur about 216 deaths 1969-2016 [W], statewide 172 in 2000-2017 [W])
+  mu0: {travancore: 0.5, cochin: 0.3, malabar: 2.0, canara: 0.2}      # killings a year at the opening organisation
+  alpha: 0.4                      # branching ratio (each killing's expected offspring)
+  tau_months: 6
+courts:                           # A-CJ-8 (all NEEDS-DATA)
+  delay0_years: 1.5
+  judges: 150                     # subordinate criminal and civil benches (C)
+  conviction0: 0.5
+  delay_conviction: 0.1           # conviction falls by this share per year of delay above the opening
+  civil_per_lakh_year: 400.0
+  civil_income_exp: 0.5
+prisons:                          # A-CJ-9
+  remand_share: 0.3
+  sentence_months: 18.0

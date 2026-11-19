@@ -198,3 +198,17 @@ act, reservation in admissions, a community development corporation.
 | K4-U11 | Live dates | proposed after S4 | **yes** |
 
 ## 9. As built
+First cut, 2026-11-19 (builder Claude, every recommended decision taken). Engine `world/engines/society_v2.py` (phase social, after
+households, community, payroll, society; off to 1958, shadow from 1959-01), parameters `params/society_v2.yaml` (levers `society_v2.*`),
+tests `tests/test_society_v2.py`. Statewide by community (savarna, avarna, dalit, christian, muslim; no division dimension yet).
+Built: income ratios by community from households; exclusion X for avarna and dalit (1 at the opening, falls with literacy gains and
+enforcement, rises with savarna's threat); caste hurt split at the opening into today's terms (dalit 0.25 exclusion + 0.12 gap, avarna
+0.10 + 0.06) so the opening reproduces the legacy sentiment, the gap term moving with the change in the smoothed gap; religion hurt =
+0.02 x the tension index; tension by pair (hindu-muslim, hindu-christian, christian-muslim) opening at the steady state of today's
+organisation pressure (index 1), with riot memory; `communal_mult` published; public posts by community from payroll's cadres, recruitment
+by quota (every quota 0, cap 0.5) then an open merit pool. **Found on build:** households' dalit income per head (27.7) is above the
+community mean (about 26.8) at 1959, so a gap ratio to the opening is undefined; the gap term uses the change from the opening instead
+(`hurt.gap_ref`). That income figure itself looks wrong for 1959 and is a households calibration question for the user (K4-B1).
+**Not built yet:** the division dimension, education and land gaps, links `politics`, `endorse`, `tension_hazards`, `org_hurt`,
+`org_membership`, `agitation`, `reservation`, `edu_admissions`, `firms_tension`, `j1`; new-organisation proposals. Assumptions A-CS-* in
+`sim/ENGINES.md`.

@@ -118,7 +118,10 @@ class Land(BaseEngine):
         # saving growth (12 months) for the price
         hm = getattr(world, "lag", {}).get("households.month") or {}
         self.sav_ring = (self.sav_ring + [float((hm.get("flows") or {}).get("saving_lakh", 0.0) or 0.0)])[-24:]
-        sg = (sum(self.sav_ring[-12:]) / sum(self.sav_ring[:12]) - 1.0) if len(self.sav_ring) == 24 and sum(self.sav_ring[:12]) > 0 else 0.0
+        s0, s1 = sum(self.sav_ring[:12]), sum(self.sav_ring[-12:])
+        # A-LD-28b (2026-11-19, phase-3 pilot: a year of near-zero saving gave a growth of 147 and the price index x148): the growth is
+        # measured against the larger of last year's |saving| and half this year's, and bounded to [-1, 2]; unchanged for ordinary growth
+        sg = min(2.0, max(-1.0, (s1 - s0) / max(abs(s0), 0.5 * abs(s1)))) if len(self.sav_ring) == 24 and max(abs(s0), abs(s1)) > 0 else 0.0
         pr = self.price_ring
         rise = float(np.mean(st["price_index"]) / pr[0] - 1.0) if len(pr) >= 12 and pr[0] > 0 else 0.0
         customary = np.array([float(hcfg["rent_share"][d]) for d in divs])

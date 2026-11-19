@@ -211,3 +211,15 @@ court buildings are `build` effects on existing capital heads; compensation to v
 | CJ-U10 | Live dates | proposed after J4 | **yes** |
 
 ## 9. As built
+First cut, 2026-11-19 (builder Claude, every recommended decision taken). Engine `world/engines/justice.py` (phase social; off to 1958,
+shadow from 1959-01), parameters `params/justice.yaml` (levers `justice.*`), tests `tests/test_justice.py`. By division (the taluk grid is
+not built). Every draw is on the engine's own hashed generator (tested: the World's generator is untouched). Built: true crime by type with
+the opening solved to 165.8 recorded per lakh (drivers open at their first published value, so only changes carry beta); reporting with
+access, literacy, trust and registration; police from payroll's filled posts (posts0 18,000 until payroll first publishes), clearance and
+deterrence; force on the bus's strikes, hartals, protests and riots (the engine `handles` them; dispersal, lathi charge, firing; capped
+negative-binomial deaths); custodial deaths and the abuse record; inter-party killings as a Hawkes process by division (branching ratio
+0.4); courts (disposals solved = filings at the opening, delay 1.5 years) and prisons (occupancy 1.0 at the opening). Smoke 1959-1963: the
+recorded rate holds 152-167, clearance about 0.70, delay rises 1.5 to 1.8 years because judges are fixed while population grows (the lever
+`justice.courts.judges` is the answer a session would use). **Not built yet:** the taluk grid, `politics.movements` and movement actions,
+links `repression`, `abuse_grievance`, `order_approval`, `firing`, `firms_order`, `payroll_cadres` (judges and jail staff are still inside
+administration), `proposals`, `k4`, `labour`; preventive detention; the J4 real-mode backtests. Assumptions A-CJ-* in `sim/ENGINES.md`.

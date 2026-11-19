@@ -72,6 +72,7 @@
 - {key: abroad,      module: kerala_sim.world.engines.abroad,      class: Abroad,           enabled: true, phase: physical}   # K2 (D35): Kerala nationals abroad, remittances; shadow from 1959-01, read behind params/abroad.yaml links
 - {key: trade,       module: kerala_sim.world.engines.trade,       class: Trade,            enabled: true, phase: social}   # T1 (D36): exchange rate, export demand, licences, balance of payments; shadow from 1959-01, read behind params/trade.yaml links
 - {key: society_v2,  module: kerala_sim.world.engines.society_v2,  class: SocietyV2,        enabled: true, phase: social}   # K4 (D37): caste exclusion, gaps, hurt, communal tension, posts by community; shadow from 1959-01
+- {key: justice,     module: kerala_sim.world.engines.justice,     class: Justice,          enabled: true, phase: social}   # J1 (D38): crime, police, force, political killings, courts, prisons; shadow from 1959-01
 - {key: investment,  module: kerala_sim.world.engines.investment,  class: Investment,        enabled: true, phase: public}   # T-0113: D16 phase 5, the investment register (shadow 1957, live phase567.yaml)
 
 - {key: worldresponse, module: kerala_sim.world.engines.worldresponse, class: WorldResponse, enabled: true, phase: close}   # D17 W6/W7: labour substitution, tier 1 and 2 response, promotion; yearly shadow from 1957-01

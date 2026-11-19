@@ -1643,3 +1643,50 @@ Engine `world/engines/abroad.py` (phase physical, after demography; off to 1958,
 | A-K2-11 | Non-Gulf remittance per emigrant scaled once at the opening so the first month equals the legacy flow; all amounts x econ's CPI over the opening | B (continuity) | Abroad._open |
 | A-K2-12 | Gulf remittance Rs 5,060 a year an emigrant at 1960 prices: KMS Rs 13,652 crore / 1.36 M (1998) deflated by India's CPI 1998/1960 (WDI, 19.75); Nangia's Rs 25,000 conflicts and is not used | B | params/abroad.yaml |
 | A-K2-13 | Formal share 0.6; a quarter of formal remittances kept as NRI deposits (indicator only, KR-U10) | C | params/abroad.yaml |
+
+## D36: trade, T1 first cut (builder Claude, 2026-11-19)
+Engine `world/engines/trade.py` (phase social; off to 1958, shadow from 1959-01), parameters `params/trade.yaml` (levers `trade.*`). Link
+`channels` only (9999). Tests `tests/test_trade.py`.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-TD-1 | Differentiated export lines (cashew, coir, fish, traditional and modern manufactures) follow an Armington share; the rest are price-takers | C | params/trade.yaml differentiated |
+| A-TD-3 | The rupee-dollar index is the RBK peg rate (money's basket par = 1.0) | B | Trade.step |
+| A-TD-4 | World demand by line = the FAOSTAT world export volume of the good over the opening (1959-60 held at 1961) | B data | trade.world_index |
+| A-TD-9 | Armington elasticity 3.8 (meta-analysis median, range 2.5-5.1); opening share 0.5 | S, C | trade.armington_share |
+| A-TD-11, 12 | Import quotas as a share of the opening month's value (0 = open); the licence premium solves the import share to the quota | C | trade.import_premium |
+| A-TD-17 | Balance of payments: econ_m exports, imports engine + RBK sheet imports, K2 remittances | B | Trade.step |
+
+## D37: society v2, K4 first cut (builder Claude, 2026-11-19)
+Engine `world/engines/society_v2.py` (phase social; off to 1958, shadow from 1959-01), parameters `params/society_v2.yaml` (levers
+`society_v2.*`). Link `channels` only. Tests `tests/test_society_v2.py`.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-CS-3 | Exclusion X (avarna, dalit) opens at 1; each year X falls by (2.0 x literacy gain + 0.02 x enforcement 0.3) x X and rises by 0.5 x savarna's threat (the fall in its income ratio over five years) | C (no measurement) | SocietyV2.step |
+| A-CS-4 | Public posts by community: separations 3% a year; recruitment by quota (levers, 0) then an open pool weighted by population share x income ratio^2; quotas capped at 0.5 (PSC Rule 15) | C | merit_pool |
+| A-CS-5 | Communal tension by pair: decays over 24 months, rises with 5.0 x both sides' organisation pressure and riot memory (3-year half-life), floor 0.01; opens at the steady state (index 1); `communal_mult` = index^1 | C | tension_step, steady |
+| A-CS-7 | Caste hurt: dalit 0.25 x X + 0.12 x (1 + change in the 12-month smoothed gap / 0.2), avarna 0.10 / 0.06 (the opening split of today's 0.6 x 0.2 + 0.25 and 0.3 x 0.2 + 0.4 x 0.25); savarna 0.5 x threat | C (reproduces today at the opening) | SocietyV2.step |
+| A-CS-8 | Religion hurt = 0.02 x the mean tension index (today's constant at the opening) | C | SocietyV2.step |
+| A-CS-9 | No reservation act in force at 1959 (every quota 0) [VERIFY the 1957 Kerala Education and Services Review] | canon question | params quota |
+
+## D38: crime, police and justice, J1 first cut (builder Claude, 2026-11-19)
+Engine `world/engines/justice.py` (phase social; off to 1958, shadow from 1959-01; own hashed generator), parameters `params/justice.yaml`
+(levers `justice.*`). Link `channels` only. Tests `tests/test_justice.py`.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-CJ-2 | True crime by type = opening base x population x exp(sum beta (x - x0)) x (deterrence / opening)^-eps; drivers unemployment, poverty, alcohol, K4 tension, literacy; x0 = each driver's first published value | C, NEEDS-DATA (R-J1-E) | Justice.step |
+| A-CJ-3 | Recorded ~ Poisson(true x r0 x access^0.3 x literacy^0.5 x trust^0.5 x registration); trust = exp(-0.05 x abuse deaths per million) | C | Justice.step |
+| A-CJ-4 | Civil police = payroll's filled police x 0.82 (armed 0.18, Kerala 2005 [P]); clearance = min(1, capacity / inflow)^0.7 x skill, 0.7 at the opening | C | Justice.step |
+| A-CJ-5 | Force on bus strikes, hartals, protests, riots: base weights 0.55/0.30/0.15 (A-LD5), firing x restraint/0.6 x (size/10,000)^0.3 x armed^0.5 x orders; firing deaths negative binomial mean 4, cap 15; custodial deaths 0.5 a year per 1,000 in custody x occupancy | C, NEEDS-DATA | response_weights |
+| A-CJ-7 | Political killings: Hawkes by division, mu0 0.5/0.3/2.0/0.2 a year (Travancore, Cochin, Malabar, Canara), branching ratio 0.4, decay 6 months | C (Kannur about 216 deaths 1969-2016 [W]) | hawkes_step |
+| A-CJ-8 | Courts: 150 benches, disposals = filings at the opening, delay 1.5 years; conviction 0.5 x exp(-0.1 x (delay - 1.5)); civil filings 400 per lakh a year x income^0.5 | C, NEEDS-DATA | Justice.step |
+| A-CJ-9 | Prisons: undertrials = cleared x 0.3 x 12 x delay; convicts with an 18-month mean sentence; capacity = the opening's prisoners | C | Justice.step |
+| A-CJ-10 | Opening recorded rate 165.8 per lakh = India 142.9 (1961) [S] x 1.16 | C | params opening |
+| A-CJ-11 | Type mix: all-India 1991 heads [P]; reporting r0 by type | C, NEEDS-DATA | params opening |
+
+## Phase-3 pilot fixes (builder Claude, 2026-11-19)
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-LD-28b | K1's saving growth for the land price is measured against the larger of last year's absolute saving and half this year's, bounded to [-1, 2] (a year of near-zero saving gave 147 and the price index x148 in the p3live pilot, 1964) | C | land.py |

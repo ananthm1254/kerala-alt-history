@@ -246,3 +246,12 @@ K2's informal remittance).
 | TD-U11 | Live dates | proposed after T4 | **yes** |
 
 ## 9. As built
+First cut, 2026-11-19 (builder Claude, every recommended decision taken). Engine `world/engines/trade.py` (phase social, after econ_m,
+imports, rbk_policy, abroad; off to 1958, shadow from 1959-01), parameters `params/trade.yaml` (levers `trade.*`), tests
+`tests/test_trade.py`. Built: the fx block (the RBK peg as the rupee-dollar index), export demand by econ_m line from FAOSTAT world export
+volumes (1959-60 held at 1961), the Armington share for the differentiated lines (sigma 3.8), import quotas with the licence premium solved
+by bisection (every quota 0 = open, so nothing binds until a session sets one), the balance of payments with K2's remittances. Link
+`channels` only. **Not built yet:** the partner split and `trade_demand.csv`, the cashew raw-nut rule, links `exports`, `imports`,
+`fx_prices` (the devaluation bug stands until it is built: money's CPI ignores the peg), `econ_supply`, `prod_export`, `c1_prices`,
+`duties`, `border`, `port_cost`, `informal`, `revenue`, `rbk_licences`, `world`, `politics`, `clearing`; the T4 backtests. Assumptions
+A-TD-* in `sim/ENGINES.md`.

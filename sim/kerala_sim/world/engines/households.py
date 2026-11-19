@@ -366,7 +366,7 @@ class Households(BaseEngine):
         rw = (P * _vec(cfg["remit_class"], cfg["class_order"]) * _vec(cfg["remit_community"], cfg["community_order"])[None, None, :, None]
               * _vec(cfg["remit_division"], cfg["division_order"])[:, None, None, None])
         rw = rw / rw.sum()
-        if self.dep is None:
+        if self.dep is None or getattr(self, "_wealth_shape", None) is None:      # also after a load (the 1966 phase-3 pilot crash)
             ww = (P * _vec(cfg["wealth_weight"], cfg["class_order"]) * _vec(cfg["settlement_wealth"], cfg["settlement_order"])[None, :, None, None])
             self._wealth_shape = ww / ww.sum()
         dw = (self.dep / self.dep.sum()) if (self.dep is not None and self.dep.sum() > 0) else self._wealth_shape

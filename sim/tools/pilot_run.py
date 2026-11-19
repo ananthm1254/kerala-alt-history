@@ -48,7 +48,7 @@ if os.environ.get("PILOT_DEBUG"):
             return _m.exp(max(-700, min(700, x)))
     _fa.math = _M()
 res = {"scenario": scen, "years": {}, "errors": [], "timing": {}}
-CH = ("infra.power", "infra.month", "distribution.pds", "distribution.month", "abroad.month", "finance.banks", "rbk_policy.policy", "rbk.sheet", "households.month", "money.month", "econ.year", "land.month", "abkari.month", "households.c1", "finance.rbk", "labour.month", "politics.approval")
+CH = ("infra.power", "infra.month", "distribution.pds", "distribution.month", "abroad.month", "trade.bop", "society_v2.month", "justice.year", "finance.banks", "rbk_policy.policy", "rbk.sheet", "households.month", "money.month", "econ.year", "land.month", "abkari.month", "households.c1", "finance.rbk", "labour.month", "politics.approval")
 def snap():
     d = {}
     for c in CH:
