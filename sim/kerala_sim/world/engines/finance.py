@@ -64,7 +64,7 @@ class Finance(BaseEngine):
     cadence = frozenset({"M"})
     phase = "close"
     after = ("ledger", "accounts")
-    reads = ("ledger.balances", "~money.credit",
+    reads = ("ledger.balances", "~money.credit", "drivers.month",       # drivers.month: D42 O10, declared (finance.py:512)
              "~finance.rbk", "~finance.banks", "~finance.households", "~finance.companies")   # K3: its own channels, lagged, for the fin_links readers
     writes = ("finance.month", "finance.year", "finance.register", "finance.companies", "finance.banks", "finance.rbk", "finance.households",
               "finance.market", "finance.commodities", "finance.lifecycle")

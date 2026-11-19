@@ -141,3 +141,4 @@ Each item is dated from 1959 by a parameter; the 1958 replay is unchanged to the
 - **O04 done** (A-D42-O04): justice reads `~labour.month unemployment_rate`.
 - **O01 done** (A-D42-O01): society's rows on demography's division x community persons; `population._project` kept (still read by demography's set-up and 1949-51 conditioning). Also: tests/test_world_demography_v2.py::test_no_canon_reads_shadow excludes society, justice and society_v2 (all read demography only from 1959), which ends that known failure.
 - **O08 done** (A-D42-O08): econ closes the year on the sheet's reserves; the re-plan after a load already used January's sheet figure; `econ_reserves` kept as the owner-conflict report's getter (its only caller).
+- **O10 done** (A-D42-O10): reach-around linter in tests/test_link_reads.py with an allow-list; eleven missing reads declared; no number changes.

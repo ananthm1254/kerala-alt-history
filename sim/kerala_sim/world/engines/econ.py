@@ -55,7 +55,8 @@ class EconAnnual(BaseEngine):
     key = "econ"
     cadence = frozenset({"A"})
     calendar_keys = ("econ", "macro", "fiscal", "trade", "firms", "labour", "migration")
-    reads = ("~payroll.year", "~research.year", "~rbk.sheet", "~investment.trailing", "effects.ledger", "development.ledger", "disasters.ledger", "disasters.capital", "government.ledger_rows", "builds.ledger", "~acts.ledger")
+    reads = ("~payroll.year", "~research.year", "~rbk.sheet", "~investment.trailing", "effects.ledger", "development.ledger", "disasters.ledger", "disasters.capital", "government.ledger_rows", "builds.ledger", "~acts.ledger",
+             "~ledger.balances")   # D42 O10: declared (the closure reads it, econ.py:431)
     writes = ("econ.year", "econ.politics_inputs", "econ.budget", "econ.check", "econ.plan")
 
     def __init__(self) -> None:

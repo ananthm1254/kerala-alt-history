@@ -101,6 +101,7 @@ class Politics(LocalBodiesMixin, BaseEngine):
         "~government.plan",
         "~population.vitals",
         "demography.N",                 # A-PO-R1: this month's (demography runs in `physical`, after its January re-base)
+        "~finance.households",          # D42 O10: declared (the K3 link, politics.py:977)
     )
     handles = ("strike", "flood", "bank_failed", "load_shedding", "wage_settlement", "act_passed", "policy_adopted")      # T-0059: params/impacts/politics.yaml
     writes = ("politics.approval", "politics.intention", "politics.unrest", "politics.proposals_seen", "politics.covert_labour")

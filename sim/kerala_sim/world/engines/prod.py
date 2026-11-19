@@ -88,7 +88,8 @@ class Prod(BaseEngine):
     phase = "close"
     reads = ("econ.year", "labour.month", "firms_agent.hurdle", "development.power",
              "~education.stock",       # D23 L3 (A-LK-11..13): only while links.skills is live
-             "~research.year")         # D24 E5 (A-RS-7, A-RS-10): only while research links.prod_z / prod_adapt are live
+             "~research.year",         # D24 E5 (A-RS-7, A-RS-10): only while research links.prod_z / prod_adapt are live
+             "households.demand_year", "worldmarkets.year", "~rbk_policy.policy")   # D42 O10: declared (prod runs after both owners)
     writes = ("prod.year", "prod.goods", "prod.taluk", "prod.dist")
     posts = ()
 

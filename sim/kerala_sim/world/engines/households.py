@@ -121,7 +121,8 @@ class Households(BaseEngine):
     cadence = frozenset({"M"})
     phase = "social"
     after = ("econ_m", "demography", "money", "agriculture", "investment")
-    reads = ("econ_m.sector_month", "money.month", "agriculture.food", "~phase4.month", "~prod.dist", "~education.year", "~prod.goods")   # ~prod.dist: D23 L1, only when links.hh_income is live; ~education.year: A-ED-21
+    reads = ("econ_m.sector_month", "money.month", "agriculture.food", "~phase4.month", "~prod.dist", "~education.year", "~prod.goods",
+             "money.credit", "~finance.households", "~finance.banks")   # D42 O10: declared (money.credit is read through world.state; the K3 links)   # ~prod.dist: D23 L1, only when links.hh_income is live; ~education.year: A-ED-21
     writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view", "households.demand_year", "households.c1")
     posts = ("consumption:", "profit:drawings", "hh_credit", "hh_repay", "interest:hh_debt")        # T-0095: from params/households.yaml flow_posts_from, native only
 

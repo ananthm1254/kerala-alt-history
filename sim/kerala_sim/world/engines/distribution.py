@@ -91,7 +91,8 @@ class Distribution(BaseEngine):
     cadence = frozenset({"M"})
     phase = "social"
     after = ("agriculture", "households", "infra")
-    reads = ("agriculture.food", "agriculture.ration", "population.total", "~econ.year", "~infra.network", "~distribution.month", "~money.month")
+    reads = ("agriculture.food", "agriculture.ration", "population.total", "~econ.year", "~infra.network", "~distribution.month", "~money.month",
+             "~infra.month")   # D42 O10: declared (the import cap link reads it, distribution.py:168)
     writes = ("distribution.month", "distribution.pds")
     posts = ()
 
