@@ -83,7 +83,7 @@ class Health(BaseEngine):
     key = "health"
     cadence = frozenset({"M"})
     phase = "physical"
-    reads = ("~climate.month", "~development.health", "~agriculture.food", "~capacity.index")
+    reads = ("~climate.month", "~development.health", "~agriculture.food", "~capacity.index", "~households.month", "~research.year")   # the last two: K7 (D41)
     writes = ("health.mort_mult", "health.month")
     handles = ("epidemic_outbreak",)
 
@@ -94,6 +94,7 @@ class Health(BaseEngine):
         self.r0: np.ndarray | None = None                # (4,) its level at the status-quo programmes, normal rain
         self.focus: dict[str, dict] = {}                 # "<disease>/<division index>" -> {"S","E","I","R": [B], "cases","deaths","outbreak","beta_mult","months"}
         self.pending: list[dict] = []                    # canon outbreaks waiting to be conditioned (shadow years)
+        self.k7_open: dict = {}                           # K7 (D41): each health_links term's opening value
         self.offsets: dict[str, dict] = {}               # A-CC-health-<year> -> {"outbreaks": [...], "bounds": [...]}
         self.clashes: list[dict] = []
         self._omega: np.ndarray | None = None
@@ -337,6 +338,11 @@ class Health(BaseEngine):
         mal_m = dk.malaria_mult(self._omega, self.r, self.r0)
         epi_m = dk.epidemic_mult(epi_deaths, n_band, mx_band)
         mm_b = dk.mort_mult(mal_m, other, epi_m)
+        k7 = {}
+        if tick.label >= "1959-01":                          # K7 (D41, A-HL-1..4): 1 everywhere until a health_links switch is live
+            from . import health_links as _hl
+            _f, k7 = _hl.factor(world, tick.label, self.k7_open, san, cfg["other_causes"]["capacity_elasticity"], mm_b.shape[1])
+            mm_b = mm_b * _f
         mm = dk.expand_bands(mm_b, cfg["band_ages"])
         world.put("health.mort_mult", mm, self.key)
         world.put("health.month", {
@@ -347,7 +353,7 @@ class Health(BaseEngine):
             "transmission": {"rain_ratio": ratio, "cholera_beta": {DIVS[i]: self._beta("cholera", i, m, ratio, san, 1.0) for i in range(4)}},
             "new_outbreaks": new_outbreaks,
             "offsets": dict(self.offsets),
-            "clashes": list(self.clashes)}, self.key)
+            "clashes": list(self.clashes), **({"k7": k7} if k7 else {})}, self.key)
         ind = {
             "health_epidemic_deaths": round(float(sum(sum(v.values()) for v in deaths_m.values())), 1),
             "health_malaria_r_mean": round(float(np.average(self.r / self.r0, weights=self._endemic())), 4),
@@ -419,7 +425,8 @@ class Health(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         doc = {"r": None if self.r is None else self.r.tolist(), "r0": None if self.r0 is None else self.r0.tolist(),
-               "focus": self.focus, "pending": self.pending, "offsets": self.offsets, "clashes": self.clashes}
+               "focus": self.focus, "pending": self.pending, "offsets": self.offsets, "clashes": self.clashes,
+               **({"k7_open": self.k7_open} if getattr(self, "k7_open", None) else {})}
         (folder / "health.json").write_text(json.dumps(doc), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
@@ -433,5 +440,6 @@ class Health(BaseEngine):
         self.pending = doc.get("pending", [])
         self.offsets = doc.get("offsets", {})
         self.clashes = doc.get("clashes", [])
+        self.k7_open = doc.get("k7_open", {})
         if self.r0 is not None:
             self._omega = dk.malaria_weights(np.array(self.cfg["malaria"]["band_share"], float), self._endemic(), self.r0)

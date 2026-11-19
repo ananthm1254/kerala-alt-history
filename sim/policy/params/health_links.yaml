@@ -1,0 +1,93 @@
+# Levers generated from params/health_links.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+health_links.links.poverty.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/health_links.yaml links.poverty.live_from"
+
+health_links.links.staffing.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/health_links.yaml links.staffing.live_from"
+
+health_links.links.sanitation.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/health_links.yaml links.sanitation.live_from"
+
+health_links.links.research.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/health_links.yaml links.research.live_from"
+
+health_links.links.channels.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/health_links.yaml links.channels.live_from"
+
+health_links.poverty.k_pov:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/health_links.yaml poverty.k_pov"
+
+health_links.poverty.band_w.child:
+  unit: number
+  default: 1.5
+  by: "claude"
+  changes: []
+  note: "params/health_links.yaml poverty.band_w.child"
+
+health_links.poverty.band_w.adult:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/health_links.yaml poverty.band_w.adult"
+
+health_links.poverty.band_w.old:
+  unit: number
+  default: 1.2
+  by: "claude"
+  changes: []
+  note: "params/health_links.yaml poverty.band_w.old"
+
+health_links.staffing.theta:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/health_links.yaml staffing.theta"
+
+health_links.sanitation.k_san:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/health_links.yaml sanitation.k_san"
+
+health_links.research.k_res:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/health_links.yaml research.k_res"
+
+health_links.research.field:
+  unit: text
+  default: public_admin_edu_health
+  by: "claude"
+  changes: []
+  note: "params/health_links.yaml research.field"

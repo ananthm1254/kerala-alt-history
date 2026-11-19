@@ -1,0 +1,13 @@
+# K7 health links (sim/design/D41 section 3A, phase 5 of D27; built 2026-11-19, first cut H0 without HL05). Levers `health_links.<path>`
+# (tools/gen_levers.py health_links; never run gen_levers on `health`: policy/params/health.yaml holds the canon programme levers, SL-B3).
+# Each term is 1 in its switch's first live month (A-HL-0): the opening is captured then. Assumptions A-HL-* in sim/ENGINES.md. C = calibration.
+links:
+  poverty: {live_from: 9999}      # HL01
+  staffing: {live_from: 9999}     # HL02
+  sanitation: {live_from: 9999}   # HL03
+  research: {live_from: 9999}     # HL04
+  channels: {live_from: 9999}     # HL06
+poverty: {k_pov: 0.5, band_w: {child: 1.5, adult: 1.0, old: 1.2}}   # a 10-point rise in the deprived share: +5% other-causes mortality (C, NEEDS-DATA R-K7-E)
+staffing: {theta: 1.0}            # beds_eff = beds x (filled/posts over the opening)^theta (C)
+sanitation: {k_san: 0.3}          # (C, NEEDS-DATA)
+research: {k_res: 0.5, field: public_admin_edu_health}   # (C)
