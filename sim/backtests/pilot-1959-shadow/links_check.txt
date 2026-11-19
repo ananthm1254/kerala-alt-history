@@ -1,0 +1,110 @@
+# One link at a time, 1959-61, against the links-off run (canon indicators that move in any month; first month; largest December moves)
+
+  74  abkari.links.revenue.live_from                    from 1960-01: firms_light_entries 26->35; politics_growth_per_head -0.0089->-0.0081; econ_growth_per_head 0.01171->0.01246
+  48  abkari.links.workforce.live_from                  from 1960-03: firms_light_entries 26->36; politics_growth_per_head -0.0089->-0.0088; inv_total_lakh 554.9->560.9
+   0  abroad.links.politics.live_from                   
+  87  abroad.links.remittance.live_from                 from 1959-02: politics_growth_per_head -0.0089->-0.0069; econ_growth_per_head 0.01171->0.01372; firms_light_entries 26->22
+   0  distribution.links.channels.live_from             
+  90  distribution.links.ration_qty.live_from           from 1959-03: ration_procurement_lakh 425.4->442.3; equalisation_account_lakh 308.6->298.6; ration_subsidy_lakh 27.13->27.99
+   0  education.links.child_mortality.live_from         
+   0  education.links.demography_edu.live_from          
+  62  education.links.fertility.live_from               from 1961-01: politics_growth_per_head -0.0089->-0.0088; econ_growth_per_head 0.01171->0.01162; hh_saving_lakh 146->147
+  38  education.links.graduates_middle.live_from        from 1960-01: hh_deprivation_wl 0.00772->0.00765; hh_deprivation_max 0.0362->0.0359; hh_unmet_lakh 25.79->25.81
+  41  education.links.payroll_driver.live_from          from 1960-07: payroll_teachers 7.745e+04->7.782e+04; cap_teachers 2.992e+04->3.005e+04; payroll_employees 1.772e+05->1.775e+05
+   2  education.links.society_literacy.live_from        from 1961-01: unrest 0.0305->0.0306
+   0  environment.links.channels.live_from              
+  51  environment.links.flood.live_from                 from 1961-07: econ_growth_per_head 0.01171->0.01167; labour_unemployment_pct 4.1->4.102; phase4_unemployment_pct 4.181->4.183
+  69  environment.links.kuttanad.live_from              from 1959-03: politics_growth_per_head -0.0089->-0.0088; econ_growth_per_head 0.01171->0.01183; hh_deprivation_max 0.0362->0.0361
+   0  environment.links.landslide.live_from             
+   0  environment.links.proposals.live_from             
+ 106  finance_links.F1.live_from                        from 1959-04: news_active 3->5; politics_growth_per_head -0.0089->-0.0036; firms_spend_lakh 10.08->5.417
+  74  finance_links.F2.live_from                        from 1959-02: firms_light_entries 26->22; firms_spend_lakh 10.08->9.417; firms_hurdle 0.1282->0.1334
+   0  finance_links.F3.live_from                        
+  55  finance_links.F4.live_from                        from 1961-01: politics_growth_per_head -0.0089->-0.0098; econ_growth_per_head 0.01171->0.01077; hh_deprivation_max 0.0362->0.0369
+  68  finance_links.F5.live_from                        from 1961-01: politics_growth_per_head -0.0089->-0.003; econ_growth_per_head 0.01171->0.01768; hh_saving_lakh 146->111.7
+  44  finance_links.F6.live_from                        from 1959-01: hh_money_drift_lakh 103.2->48.9; hh_money_lakh 1.398e+04->1.393e+04; labour_unemployment_pct 4.1->4.101
+   0  finance_links.F8.live_from                        
+  64  finance_links.F9.live_from                        from 1960-08: politics_growth_per_head -0.0089->-0.0111; econ_growth_per_head 0.01171->0.009467; hh_deprivation_max 0.0362->0.0377
+   0  fisheries.links.channels.live_from                
+  87  fisheries.links.econ_output.live_from             from 1959-03: firms_light_entries 26->22; politics_growth_per_head -0.0089->-0.0097; hh_deprivation_max 0.0362->0.039
+   0  fisheries.links.proposals.live_from               
+   0  health_links.links.channels.live_from             
+ 108  health_links.links.poverty.live_from              from 1959-02: politics_growth_per_head -0.0089->-0.0086; hh_saving_lakh 146->149.6; acc_hh_balance_lakh 148.3->151.9
+  27  health_links.links.research.live_from             from 1960-10: imports_goods_lakh 1155->1155; acc_hh_balance_lakh 148.3->148.3; health_mort_mult_mean 0.9273->0.9272
+   0  health_links.links.sanitation.live_from           
+  78  health_links.links.staffing.live_from             from 1959-08: politics_growth_per_head -0.0089->-0.0088; health_mort_mult_mean 0.9273->0.9293; hh_saving_lakh 146->146.4
+ 106  households_v2.live_from                           from 1959-01: hh_saving_lakh 146->640.2; acc_hh_balance_lakh 148.3->642.4; hh_money_drift_lakh 103.2->160
+   0  infra.links.air.live_from                         
+   0  infra.links.budget.live_from                      
+   0  infra.links.channels.live_from                    
+   1  infra.links.health_water.live_from                from 1961-07: health_epidemic_deaths 0->0
+   0  infra.links.import_cap.live_from                  
+  76  infra.links.irrigation.live_from                  from 1960-01: politics_growth_per_head -0.0089->-0.0081; rice_imports_t 3.378e+04->3.142e+04; econ_growth_per_head 0.01171->0.01249
+   0  infra.links.network.live_from                     
+   1  infra.links.plan_heads.live_from                  from 1961-08: cap_roads 8895->8880
+   0  infra.links.power.live_from                       
+   0  justice.links.channels.live_from                  
+   0  land.links.agri_tenure.live_from                  
+   0  land.links.budget.live_from                       
+   0  land.links.channels.live_from                     
+   0  land.links.finance_price.live_from                
+  63  land.links.hh_class.live_from                     from 1959-02: leg_divisions 0->1; leg_acts 2->7; leg_adjournment_notices 6->0
+  79  land.links.hh_rent.live_from                      from 1959-02: hh_unmet_lakh 25.79->20.39; hh_deprived_k 2380->2208; hh_deprived_pct 10.39->9.644
+   0  land.links.organisation.live_from                 
+  23  land.links.politics.live_from                     from 1959-05: leg_acts 2->6; leg_questions_notices 935->0; leg_questions_oral 102->0
+   0  land.links.tribunals.live_from                    
+   0  links.hh_demand.live_from                         
+  58  links.hh_income.live_from                         from 1960-01: hh_deprivation_max 0.0362->0.0524; hh_deprivation_wl 0.00772->0.01106; hh_unmet_lakh 25.79->24.5
+   2  links.k8.capacity_payroll.live_from               from 1959-02: cap_state_mean 1.31->1.236; cap_state_corruption 0.3685->0.3561
+   0  links.k8.channels.live_from                       
+   0  links.k8.foreign_dependence.live_from             
+  88  links.k8.world_price.live_from                    from 1959-01: fund_release_lakh 1.99->3.39; boom_gap 0.0033->0.0014; stabilisation_fund_lakh 84.6->65.6
+   0  links.labour_div.live_from                        
+   0  links.location.live_from                          
+   0  links.migration_pull.live_from                    
+   0  links.skills.live_from                            
+   0  links.taluk_pop.live_from                         
+   0  prod.live_from                                    
+  36  research.links.agri_yield.live_from               from 1960-03: econ_growth_per_head 0.01171->0.0117; rice_imports_t 3.378e+04->3.383e+04; acc_current_account_lakh -258->-258.2
+  34  research.links.econ_tfp.live_from                 from 1961-01: econ_growth_per_head 0.01171->0.01172; imports_goods_lakh 1155->1155; export_row_mineral_sands_lakh 21.98->21.98
+   0  research.links.prod_adapt.live_from               
+   0  research.links.prod_z.live_from                   
+   0  research.links.variants.live_from                 
+   0  society_v2.links.channels.live_from               
+   0  sport_talent.links.actors_life.live_from          
+   0  sport_talent.links.budget.live_from               
+   0  sport_talent.links.championship.live_from         
+   0  sport_talent.links.channels.live_from             
+   0  sport_talent.links.games.live_from                
+   0  sport_talent.links.proposals.live_from            
+   0  trade.links.border.live_from                      
+   0  trade.links.channels.live_from                    
+   0  trade.links.fx_prices.live_from                   
+no effect in 1959: 48  errors: 0
+
+# Production's switches alone, against off
+   0  prod.live.index_to_econ_m                         
+   0  prod.live.retire_trend_add                        
+   0  prod.live.labour_tiers                            
+   0  prod.live.investment_posts                        
+
+no effect in 1959: 4  errors: 0
+
+# D23 links with prod.live.index_to_econ_m, against that switch alone
+   0  prod.live.index_to_econ_m,links.taluk_pop.live_from  
+  58  prod.live.index_to_econ_m,links.hh_income.live_from  from 1960-01: hh_deprivation_max 0.0362->0.0524; hh_deprivation_wl 0.00772->0.01106; hh_unmet_lakh 25.79->24.5
+   0  prod.live.index_to_econ_m,links.labour_div.live_from  
+   0  prod.live.index_to_econ_m,links.migration_pull.live_from  
+   0  prod.live.index_to_econ_m,links.hh_demand.live_from  
+   0  prod.live.index_to_econ_m,links.skills.live_from  
+   0  prod.live.index_to_econ_m,links.location.live_from  
+   0  prod.live.index_to_econ_m,research.links.prod_z.live_from  
+   0  prod.live.index_to_econ_m,research.links.prod_adapt.live_from  
+
+no effect in 1959: 8  errors: 0
+
+# labour_div with and without migration_pull, against off
+  22  links.labour_div.live_from,links.migration_pull.live_from  from 1960-02: migrants_town_city 4144->4085; migrants_rural_town 4457->4412; hh_deprivation_wl 0.00772->0.00771
+   0  links.labour_div.live_from                        
+
+no effect in 1959: 1  errors: 0

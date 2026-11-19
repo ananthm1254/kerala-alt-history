@@ -17,6 +17,7 @@ PATTERNS = (
     re.compile(r'\.read\(world,[^,]+,\s*"(\w+)",\s*"([\w.]+)"\)'),
     re.compile(r'lag", \{\}\)\.get\("([\w.]+)"\)'),
     re.compile(r'\.lag\.get\("([\w.]+)"\)'),
+    re.compile(r'\b(?:links|fl|fin_links|_lk|lk)\.read\(world, "~?([\w.]+)"'),   # links.read / fin_links.read: the path first
 )
 
 
@@ -40,7 +41,7 @@ def _lag_reads() -> list[tuple[str, str]]:
 
 def test_the_scan_finds_the_link_reads():
     found = {path for path, _ in _lag_reads()}
-    assert {"abroad.month", "distribution.pds", "infra.power", "land.month"} <= found
+    assert {"abroad.month", "distribution.pds", "infra.power", "land.month", "prod.dist", "finance.rbk"} <= found
 
 
 def test_every_lagged_link_read_is_declared():

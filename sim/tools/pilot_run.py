@@ -24,7 +24,7 @@ if scen in ("live", "p3live"):   # the proposed dates (D26 9, D30 F3-U2, D31 C1-
 elif scen == "all":     # experiment (user 2026-11-19): every live_from lever in the tree from 1959, I1 approving its own proposals by rule
     from kerala_sim.world.params_tree import ParamTree
     _t = ParamTree.load()
-    sets = {k: 1959 for k in _t.params if k.endswith("live_from")}
+    sets = {k: 1959 for k in _t.params if k.endswith("live_from") or k.startswith("prod.live.")}   # prod's links are prod.live.<name> (D20 4)
     sets["infra.projects.origination.autonomous"] = 1
     import os as _os
     if _os.environ.get("PILOT_EXACT"):   # one-link check: only these exact levers (comma-separated)
