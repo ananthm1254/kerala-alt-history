@@ -244,6 +244,10 @@ class Government(BaseEngine):
             out["literacy"] = float(lit)
         out["edu_spend_lakh"] = float((self._get(world, "~development.education", {}) or {}).get("spend_lakh", 0.0))
         ps = (self._get(world, "~development.power", {}) or {}).get("shortfall")
+        from . import infra as _if                          # D33: I1's shortfall while infra.links.power is live
+        _ip = _if.read(world, tick.label, "power", "infra.power")
+        if _ip:
+            ps = _ip.get("shortfall")
         if ps is not None:
             out["power_shortfall"] = float(ps)
         rc = (self._get(world, "~rbk.sheet", {}) or {}).get("cover_months")

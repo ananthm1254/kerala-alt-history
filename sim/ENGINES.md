@@ -1586,3 +1586,60 @@ Every fix is dated from 1959-01 (`portfolio.from`, `credit_room_from`, `bank_pap
 Open, not faults of a mechanism:
 - Real growth is weak in the 1970s (0–2% a year) and poverty drifts up.
 - C1 live adds about 3 points to the food share at the switch (Alleppey base 56.7% against the LES's 54.4%). After that, the share follows real income and relative food prices.
+
+## D33: infrastructure, I1 (builder Claude, 2026-11-19)
+Engine `world/engines/infra.py` (phase public, after development, capacity, government; off to 1958, shadow from 1959-01), kit
+`world/kits/projects.py`, parameters `params/infra.yaml` (levers `infra.*`) and `params/infra/sites.csv`. Links 9999 (D33 section 9).
+The `transport` engine is off from 1959-01 (IF-U9). Tests `tests/test_infra.py`.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-IF-1 | Industrial power demand (84% of the opening) x real value added of modern mfg, construction and utilities, plantations and other traditional over the opening, elasticity 1 | B share (1951, 1956 sales), C elasticity | Infra._power |
+| A-IF-2 | Domestic demand (16%) x connections over the opening x real income per head over the opening^1.2 | C | Infra._power |
+| A-IF-3 | Thermal availability 1.0 (a lever); India import 0 MW (IF-U7) | C | params/infra.yaml |
+| A-IF-4 | Hydro availability = rain ratio^1.2 clipped 0.4-1.15: storage plants on the 12-month mean of Travancore, Cochin and Malabar, run-of-river on 3 months; the window starts full at 1.0 | C | Infra._avail |
+| A-IF-5 | Development's canon plants are read each month (hydro = supply - thermal) and counted once; I1's own plants add | B (continuity) | Infra._power |
+| A-IF-6 | Shortfall = max(0, 1 - firm supply / demand), development's meaning; opening demand = development's base load + Fund need | B (continuity) | Infra._power |
+| A-IF-7 | A domestic connection costs Rs 400 at 1958-59 prices from the distribution envelope; 60,000 connections at the opening | C, NEEDS-DATA | params/infra.yaml |
+| A-IF-10 | The Annual Plan's heads fill envelopes by sub-sector (power 65/35; transport 60/20/0/5/15; irrigation 60/40; housing_other water 50, sanitation 30); envelope money not needed by the next six months of building projects buys minor works each December at unit costs | C | Infra._envelopes, _minor |
+| A-IF-11 | Hydro cost Rs 12.5 lakh a MW x (MW/50)^-0.15 x 1.3 for storage x CPI/1.16; thermal Rs 10 lakh a MW | B (Sengulam, Poringalkuthu, Koyna), C | kits/projects.hydro_cost |
+| A-IF-12 | Build months 36 x (MW/50)^0.3 (hydro), 48 thermal, 30 a berth; delay and overrun lognormal by kind (A-51o) | C | kits/projects |
+| A-IF-13 | A Cochin berth Rs 56 lakh (1955-59 wharf berths) adds 0.35 Mt a year; a two-berth extension starts in July when use passes 80% of capacity and none is building | B cost, C capacity | Infra._ports |
+| A-IF-14 | July origination: gap = peak demand x (1 + growth over 5 years)^6 x 1.15 - (firm + pipeline); candidates by cost a MW, at most 3 starts a year; over Rs 500 lakh (1958-59 prices), hydro over 50 MW, are proposals (IF-U1 b), approved by lever or, when autonomous, after 12 months | C | Infra._originate, _decide |
+| A-IF-16 | Rice import cap = 60,000 t x Cochin capacity / opening (so 60,000 at the opening) | C | Infra.step |
+| A-IF-17 | Sanitation index = 0.30 + mean change in safe water and latrine coverage since the opening (weak, IF-U8); health adds the change to its programme level | C (weak) | Infra.step, health |
+| A-IF-18 | O&M = 2% a year of the cost of assets opened since 1959, a December set_head row (published; read when `budget` is live) | C | Infra.step |
+| A-IF-19 | Water and latrine coverage open at 0.30 (health's status quo read as coverage) | C | params/infra.yaml |
+
+## D34: distribution, D1 first cut (builder Claude, 2026-11-19)
+Engine `world/engines/distribution.py` (phase social, after agriculture, households, infra; off to 1958, shadow from 1959-01), parameters
+`params/distribution.yaml` (levers `distribution.*`). Links 9999: `ration_qty`, `channels`. Tests `tests/test_distribution.py`.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-DB-1 | Places are the 11 network nodes; a division's price is the population-weighted mean of its nodes (transport's node weights) | C | Distribution.step |
+| A-DB-5 | Rice price by node = national price x freight wedge from the port (infra.network, else the 1951 network) | B (method) | Distribution.step |
+| A-DB-6 | Storage rule on the national stock: the price rises at (9%/12 + 0.5% + 0.3%) a month from the last month whose arrivals exceed open-market demand, x (1 + 0.6 x shortfall below the 1.5-month floor / floor); normalised to the 12-month mean | C | distribution.seasonal |
+| A-DB-7 | Uptake = logistic(a + 4 x price gap - 1 x log real income per head ratio) x (1 - 0.5 x share without a shop in reach); a solved so uptake is 0.90 at the opening gap | C | distribution.uptake |
+| A-DB-8 | Leakage 10% of allotment | C | params/distribution.yaml |
+| A-DB-9 | Shops = card households / 400, at most 40 opened a month | C (real c. 1996 about 400) | Distribution.step |
+| A-DB-13 | Card share 0.95 (canon: universal cards since January 1957); 5.2 persons a household, 0.62 adults a person | C | params/distribution.yaml |
+| A-DB-14 | Entitlement solved at the opening so offtake = 0.6 x need (the universal-cards instrument); with `ration_qty` live agriculture's ration share = offtake / need | B (continuity) | Distribution._open, agriculture |
+
+## D35: international migration, K2 first cut (builder Claude, 2026-11-19)
+Engine `world/engines/abroad.py` (phase physical, after demography; off to 1958, shadow from 1959-01), kit `world/kits/abroad.py`, parameters
+`params/abroad.yaml` (levers `abroad.*`), shocks `params/abroad_shocks.yaml`, backtest `tools/k2_gulf_backtest.py`. Links 9999:
+`remittance`, `politics`. Tests `tests/test_abroad.py`.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-K2-2 | Old destinations (Ceylon, Malaya-Singapore, Burma): returns 4% a year (legacy A-EC40), replacement inflow x access (0.3, 0.3, 0) | C | kits/abroad.old_year |
+| A-K2-3 | Gulf foreign jobs = 0.75 x GCC employment (PWT emp, six states; before 1970 scaled by population); openings = growth + jobs / 6 years | B data, C shares | kits/abroad.gulf_openings |
+| A-K2-4 | Kerala's share of openings = 0.01 x access x (1 + 80 x Kerala stock / foreign jobs); returns = stock / 10 years; deaths 0.3% | F (1980-1990), misses the 1990s composition shift | kits/abroad.gulf_year |
+| A-K2-5 | India, UK, North America, other: constant inflows a year at access 1 (6,000, 600, 300, 800), returns 3%, 3%, 2%, 5%; `access.india` 0.5 (KR-U3) | C, NEEDS-DATA | kits/abroad.const_year |
+| A-K2-6 | Origin division of the stock: Gulf 40/17/40/3, others 45/20/30/5 (Travancore, Cochin, Malabar, Canara) | C (KMS 1998 prior) | Abroad.step |
+| A-K2-9 | Kuwait 1990: a forced return of 88,000 (half of about 176,000 Indians evacuated) | B | params/abroad_shocks.yaml |
+| A-K2-10 | Ceylon and Malaya-Singapore open at the legacy engine's end-1958 stocks | B (continuity) | Abroad._open |
+| A-K2-11 | Non-Gulf remittance per emigrant scaled once at the opening so the first month equals the legacy flow; all amounts x econ's CPI over the opening | B (continuity) | Abroad._open |
+| A-K2-12 | Gulf remittance Rs 5,060 a year an emigrant at 1960 prices: KMS Rs 13,652 crore / 1.36 M (1998) deflated by India's CPI 1998/1960 (WDI, 19.75); Nangia's Rs 25,000 conflicts and is not used | B | params/abroad.yaml |
+| A-K2-13 | Formal share 0.6; a quarter of formal remittances kept as NRI deposits (indicator only, KR-U10) | C | params/abroad.yaml |

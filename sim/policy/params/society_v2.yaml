@@ -1,0 +1,205 @@
+# Levers generated from params/society_v2.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+society_v2.shadow_from:
+  unit: text
+  default: 1959-01
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml shadow_from"
+
+society_v2.links.channels.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml links.channels.live_from"
+
+society_v2.communities:
+  unit: list
+  default: [savarna, avarna, dalit, christian, muslim]
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml communities"
+
+society_v2.exclusion.k_edu:
+  unit: number
+  default: 2.0
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml exclusion.k_edu"
+
+society_v2.exclusion.k_law:
+  unit: number
+  default: 0.02
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml exclusion.k_law"
+
+society_v2.exclusion.enforcement:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml exclusion.enforcement"
+
+society_v2.exclusion.k_back:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml exclusion.k_back"
+
+society_v2.hurt.dalit.exclusion:
+  unit: number
+  default: 0.25
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml hurt.dalit.exclusion"
+
+society_v2.hurt.dalit.gap:
+  unit: number
+  default: 0.12
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml hurt.dalit.gap"
+
+society_v2.hurt.avarna.exclusion:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml hurt.avarna.exclusion"
+
+society_v2.hurt.avarna.gap:
+  unit: number
+  default: 0.06
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml hurt.avarna.gap"
+
+society_v2.hurt.gap_ref:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml hurt.gap_ref"
+
+society_v2.hurt.gap_smooth_months:
+  unit: number
+  default: 12
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml hurt.gap_smooth_months"
+
+society_v2.hurt.savarna_threat:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml hurt.savarna_threat"
+
+society_v2.hurt.religion_open:
+  unit: number
+  default: 0.02
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml hurt.religion_open"
+
+society_v2.tension.tau_months:
+  unit: number
+  default: 24
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml tension.tau_months"
+
+society_v2.tension.a_org:
+  unit: number
+  default: 5.0
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml tension.a_org"
+
+society_v2.tension.a_mem:
+  unit: number
+  default: 0.05
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml tension.a_mem"
+
+society_v2.tension.floor:
+  unit: number
+  default: 0.01
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml tension.floor"
+
+society_v2.tension.memory_years:
+  unit: number
+  default: 3.0
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml tension.memory_years"
+
+society_v2.tension.k_haz:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml tension.k_haz"
+
+society_v2.posts.separation_rate:
+  unit: number
+  default: 0.03
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml posts.separation_rate"
+
+society_v2.posts.pool_exponent:
+  unit: number
+  default: 2.0
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml posts.pool_exponent"
+
+society_v2.posts.cap:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml posts.cap"
+
+society_v2.posts.quota.savarna:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml posts.quota.savarna"
+
+society_v2.posts.quota.avarna:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml posts.quota.avarna"
+
+society_v2.posts.quota.dalit:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml posts.quota.dalit"
+
+society_v2.posts.quota.christian:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml posts.quota.christian"
+
+society_v2.posts.quota.muslim:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/society_v2.yaml posts.quota.muslim"

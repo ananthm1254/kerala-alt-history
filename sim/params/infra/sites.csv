@@ -1,0 +1,10 @@
+id,name,river,division,kind,mw,storage,canon_gate,real_start,real_open,source
+panniar,Panniar,Muthirapuzha (Panniar),travancore,hydro,32,0,,,1963,research/data/kerala_hydro_projects.csv [W] (30 vs 32 MW conflict)
+sholayar,Sholayar,Chalakudy,cochin,hydro,54,1,,,1966,research/data/kerala_hydro_projects.csv [W]
+sabarigiri,Sabarigiri,Pamba and Kakki,travancore,hydro,300,1,,1962,1966,research/data/kerala_hydro_projects.csv [W]
+kuttiyadi,Kuttiyadi,Kuttiyadi,malabar,hydro,75,1,,,1972,research/data/kerala_hydro_projects.csv [W] (first stage 75 MW per CEA; 225 MW is later)
+idukki_1,Idukki stage I,Periyar,travancore,hydro,390,1,,,1976,research/data/kerala_hydro_projects.csv [W]
+idukki_2,Idukki stage II,Periyar,travancore,hydro,390,1,idukki_1,,1986,research/data/kerala_hydro_projects.csv [W]
+idamalayar,Idamalayar,Idamalayar (Periyar),cochin,hydro,75,1,,,1987,research/data/kerala_hydro_projects.csv [W]
+lower_periyar,Lower Periyar,Periyar,travancore,hydro,180,0,,,1997,research/data/kerala_hydro_projects.csv [W]
+kakkad,Kakkad,Kakkad (Pamba),travancore,hydro,50,0,,,1999,research/data/kerala_hydro_projects.csv [W]

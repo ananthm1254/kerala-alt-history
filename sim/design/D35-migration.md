@@ -201,3 +201,30 @@ fault 6.
 | KR-U12 | Live dates | proposed after K2-4 | **yes** |
 
 ## 9. As built
+
+Built 2026-11-19 (D27 phase 3) as a **first cut**, taking KR-U1 (destinations; the cell grid deferred), U2 (a), U3 (a, `access.india` 0.5),
+U4 (a, `access.gulf` 1.0), U5 (a, the informal share counted), U8 (a, quotas 0, not yet built), U10 (a, NRI deposits an indicator), U11 (a);
+U6 and U7 (retiring `population`, emigration in demography) wait for the K2-3 step; live dates (U12) stay proposals. Engine
+`kerala_sim/world/engines/abroad.py`, kit `kits/abroad.py`, parameters `params/abroad.yaml` (levers `abroad.*`, 54), shocks
+`params/abroad_shocks.yaml`, backtest `tools/k2_gulf_backtest.py` (output `backtests/k2-gulf-1972-2010/run.json`), channels `abroad.month`,
+`abroad.year`. Off to 1958, shadow from 1959-01. Tests `tests/test_abroad.py`. Assumptions A-K2-2..12 in ENGINES.md.
+`research/real-gulf-migration-1970-2025.md` carries the KR-U2 correction note.
+
+**Gulf model as built (A-K2-3, A-K2-4).** The GCC's employment (PWT `emp` for the six states, 1970-2019, scaled back to 1959 by their
+population) x a foreign share 0.75 = foreign jobs; openings = their growth + replacement (stay 6 years); Kerala's share = k0 x access x
+(1 + network x Kerala's stock / foreign jobs). Fitted on 1980, 1985, 1990 (survey stocks read as at the start of the year): k0 0.01,
+network 80, stay 10 years, both at the grid's edge. **Backtest (real mode, Kuwait 1990 as a forced return of 88,000):** log errors in
+sample 1980 +0.14 (against the band's middle, 130,000), 1985 +0.10, 1990 -0.21; out of sample 1995 -0.67, 2000 -0.74, 2005 -0.58,
+2009 -0.30. **The model misses the 1990s boom**: Kerala's stock doubled in 1990-95 while GCC employment grew 13%; the cause is a
+change of composition (South Asians replacing Arab and other workers after 1990), which GCC employment cannot show. A composition term
+(the South Asian share of foreign workers, from UN DESA stocks) is the next step; it is not tuned in now.
+
+**Not built** (later steps): the cell grid (community, sex, age band, skill), the links `hh_cells`, `return_capital`, `land_saving`,
+`demography`, `population_adapter` (D25-U4; `population` still runs), `labour`, `worldresponse`; immigration quotas and registration;
+passports; the air-seat factor (I1 publishes seats, K2 does not read them yet); the ledger lines. Links built: `remittance` (econ_m's
+`transfer:remittance` post) and `politics` (channels). `B-border-permit` is not yet done.
+
+**Opening and shadow report, 1959-60 (non-canon):** the legacy end-1958 stocks (Ceylon 110,000, Malaya-Singapore 196,000) plus India
+60,000 and small Western and Gulf stocks (NEEDS-DATA); the non-Gulf remittance per emigrant is scaled so the opening equals the legacy
+flow: Rs 96 lakh a month against the legacy post of Rs 102 lakh for 1959 (the legacy figure grows with income during 1959). Emigrants
+376,000 falling to 367,000 by end-1960 as the old destinations shrink; Gulf 2,000 to 4,900; households with an emigrant 7.9% to 7.4%.

@@ -1,0 +1,387 @@
+{
+ "params": {
+  "foreign_share": 0.75,
+  "foreign_stay_years": 6.0,
+  "k0": 0.01,
+  "network": 80.0,
+  "stay_years": 10.0,
+  "death_rate": 0.003
+ },
+ "rows": [
+  {
+   "year": 1959,
+   "stock": 3427,
+   "departures": 1633,
+   "share": 0.012,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1960,
+   "stock": 4898,
+   "departures": 1823,
+   "share": 0.0133,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1961,
+   "stock": 6891,
+   "departures": 2498,
+   "share": 0.0146,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1962,
+   "stock": 9084,
+   "departures": 2903,
+   "share": 0.0162,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1963,
+   "stock": 11491,
+   "departures": 3343,
+   "share": 0.0178,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1964,
+   "stock": 14126,
+   "departures": 3819,
+   "share": 0.0195,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1965,
+   "stock": 17002,
+   "departures": 4331,
+   "share": 0.0211,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1966,
+   "stock": 20139,
+   "departures": 4888,
+   "share": 0.0228,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1967,
+   "stock": 23566,
+   "departures": 5501,
+   "share": 0.0246,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1968,
+   "stock": 27386,
+   "departures": 6248,
+   "share": 0.0262,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1969,
+   "stock": 31666,
+   "departures": 7100,
+   "share": 0.0279,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1970,
+   "stock": 36372,
+   "departures": 7967,
+   "share": 0.0297,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1971,
+   "stock": 44199,
+   "departures": 11573,
+   "share": 0.03,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1972,
+   "stock": 54662,
+   "departures": 15016,
+   "share": 0.0308,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1973,
+   "stock": 65939,
+   "departures": 16907,
+   "share": 0.0326,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1974,
+   "stock": 73202,
+   "departures": 14055,
+   "share": 0.0363,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1975,
+   "stock": 84262,
+   "departures": 18600,
+   "share": 0.037,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1976,
+   "stock": 100343,
+   "departures": 24761,
+   "share": 0.0372,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1977,
+   "stock": 114230,
+   "departures": 24222,
+   "share": 0.0401,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1978,
+   "stock": 129810,
+   "departures": 27345,
+   "share": 0.0418,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1979,
+   "stock": 149148,
+   "departures": 32709,
+   "share": 0.0429,
+   "anchor_next_jan": 130000.0
+  },
+  {
+   "year": 1980,
+   "stock": 168522,
+   "departures": 34736,
+   "share": 0.045,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1981,
+   "stock": 196905,
+   "departures": 45741,
+   "share": 0.045,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1982,
+   "stock": 211828,
+   "departures": 35204,
+   "share": 0.0503,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1983,
+   "stock": 234176,
+   "departures": 44167,
+   "share": 0.0511,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1984,
+   "stock": 266106,
+   "departures": 56050,
+   "share": 0.0514,
+   "anchor_next_jan": 242000.0
+  },
+  {
+   "year": 1985,
+   "stock": 302074,
+   "departures": 63377,
+   "share": 0.0528,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1986,
+   "stock": 329444,
+   "departures": 58483,
+   "share": 0.0567,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1987,
+   "stock": 348887,
+   "departures": 53376,
+   "share": 0.0619,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1988,
+   "stock": 386914,
+   "departures": 73963,
+   "share": 0.0613,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1989,
+   "stock": 411154,
+   "departures": 64092,
+   "share": 0.0663,
+   "anchor_next_jan": 509000.0
+  },
+  {
+   "year": 1990,
+   "stock": 364395,
+   "departures": 83590,
+   "share": 0.0663,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1991,
+   "stock": 405702,
+   "departures": 78840,
+   "share": 0.0565,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1992,
+   "stock": 439314,
+   "departures": 75399,
+   "share": 0.0601,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1993,
+   "stock": 464460,
+   "departures": 70395,
+   "share": 0.0641,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1994,
+   "stock": 493631,
+   "departures": 77010,
+   "share": 0.0666,
+   "anchor_next_jan": 963000.0
+  },
+  {
+   "year": 1995,
+   "stock": 522011,
+   "departures": 79224,
+   "share": 0.0697,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1996,
+   "stock": 561133,
+   "departures": 92889,
+   "share": 0.0713,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1997,
+   "stock": 600161,
+   "departures": 96825,
+   "share": 0.0743,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1998,
+   "stock": 641153,
+   "departures": 102809,
+   "share": 0.0772,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 1999,
+   "stock": 672888,
+   "departures": 97774,
+   "share": 0.0817,
+   "anchor_next_jan": 1411000.0
+  },
+  {
+   "year": 2000,
+   "stock": 718510,
+   "departures": 114929,
+   "share": 0.0833,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 2001,
+   "stock": 764794,
+   "departures": 120291,
+   "share": 0.0866,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 2002,
+   "stock": 818208,
+   "departures": 132187,
+   "share": 0.0891,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 2003,
+   "stock": 893467,
+   "departures": 159535,
+   "share": 0.0895,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 2004,
+   "stock": 978996,
+   "departures": 177555,
+   "share": 0.0912,
+   "anchor_next_jan": 1752000.0
+  },
+  {
+   "year": 2005,
+   "stock": 1078502,
+   "departures": 200343,
+   "share": 0.0924,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 2006,
+   "stock": 1199903,
+   "departures": 232487,
+   "share": 0.0927,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 2007,
+   "stock": 1330447,
+   "departures": 254134,
+   "share": 0.0943,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 2008,
+   "stock": 1467100,
+   "departures": 273689,
+   "share": 0.0963,
+   "anchor_next_jan": 1973000.0
+  },
+  {
+   "year": 2009,
+   "stock": 1602616,
+   "departures": 286627,
+   "share": 0.0991,
+   "anchor_next_jan": null
+  },
+  {
+   "year": 2010,
+   "stock": 1773409,
+   "departures": 335863,
+   "share": 0.0993,
+   "anchor_next_jan": null
+  }
+ ],
+ "log_error_in": {
+  "1980": 0.137404657129252,
+  "1985": 0.0949572360671658,
+  "1990": -0.2134804926298675
+ },
+ "log_error_out": {
+  "1995": -0.6682649927231846,
+  "2000": -0.7404746179889217,
+  "2005": -0.5819861655676104,
+  "2009": -0.29626759698771293
+ }
+}

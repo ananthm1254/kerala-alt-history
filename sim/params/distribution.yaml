@@ -1,0 +1,28 @@
+# D1 distribution (sim/design/D34-distribution.md, phase 3 of D27; built 2026-11-19 taking every recommended decision, as a first cut: rice
+# and the ration system; section 9 "As built" lists what is not built yet). Off to 1958, shadow from 1959-01 (params/world_modes.yaml).
+# Every leaf is a lever `distribution.<path>` (policy/params/distribution.yaml, tools/gen_levers.py distribution). Assumptions A-DB-* in
+# sim/ENGINES.md. C = calibration (judgement); NEEDS-DATA = an explicit parameter waiting for a source.
+shadow_from: "1959-01"
+links:                          # each 9999 = shadow until the user sets a year (D34 section 3.3)
+  ration_qty: {live_from: 9999}       # agriculture's ration quantity = D1's offtake share of need instead of food.ration.share (row DB01)
+  channels: {live_from: 9999}         # distribution.month channels for the catalogue's `when`
+divisions: [travancore, cochin, malabar, canara]
+storage:                        # A-DB-6 (C): the competitive storage rule, reduced to the national stock
+  interest_rate: 0.09           # a year: traders' cost of money (C; the bazaar rate is NEEDS-DATA)
+  loss_rate: 0.005              # a month: rice stored loses this share (C)
+  rent_rate: 0.003              # a month: rent and handling as a share of value (C)
+  scarcity_weight: 0.6          # (C): the price index x (1 + weight x the stock's shortfall below the floor / floor)
+  floor_months: 1.5             # agriculture's A-AG6 floor (the same number; not a second rule)
+  surplus_reset: 1.0            # a month whose arrivals exceed this x open-market demand restarts the carry (a harvest)
+pds:
+  card_share: 0.95              # A-DB-13 (C): canon's universal cards (January 1957); a calibration parameter
+  hh_size: 5.2                  # persons a household (C; census 1961 Kerala 5.6 [NEEDS-DATA check])
+  adult_share: 0.62             # adults (ration units) a person (C)
+  uptake_open: 0.90             # A-DB-7 (C): the share of entitlement drawn at the opening price gap
+  uptake_gap_weight: 4.0        # (C): logit weight on the open-market over issue price gap
+  uptake_income_weight: 1.0     # (C): logit weight on log real income per head over the opening
+  open_offtake_share: 0.60      # A-DB-14: the entitlement is solved so that the opening offtake = need x this (canon's universal-cards instrument)
+  leak_share: 0.10              # A-DB-8 (C): allotment that never reaches a card
+  hh_per_shop: 400              # A-DB-9 (C): households a fair price shop serves (real c. 1996 about 400 [P3])
+  shop_build_per_month: 40      # (C): the most shops opened in a month
+  distance_weight: 0.5          # (C): uptake x (1 - weight x the share of card households without a shop in reach)

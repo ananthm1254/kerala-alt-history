@@ -251,3 +251,31 @@ New `policy/readers.yaml` lines: `overlay.infra` (engine infra) and the `infra.p
 | IF-U10 | Live dates | proposed after I4 | **yes** |
 
 ## 9. As built
+
+Built 2026-11-19 (D27 phase 3) taking every recommended decision (IF-U1 b, U2 a, U3, U4, U7 a, U8 a, U9 a; live dates IF-U10 stay
+proposals). Engine `kerala_sim/world/engines/infra.py`, kit `kits/projects.py`, parameters `params/infra.yaml` (levers `infra.*`, 107),
+sites `params/infra/sites.csv`, channels `infra.power`, `infra.month`, `infra.network`, `infra.irrigation`, `infra.water`, `infra.air`,
+`infra.proposals`, `infra.ledger`. Off to 1958, shadow from 1959-01; the `transport` engine is off from 1959-01 (IF-U9). Tests
+`tests/test_infra.py`. Assumptions A-IF-1..19 in ENGINES.md.
+
+**Links built** (each 9999): `power` (capacity's load-shedding bus, firms' `power_ok`, government's issue), `plan_heads` (capacity's
+`road_miles` and `irrigated_acres` schemes stop), `irrigation` (agriculture's yield multiplier), `import_cap` (agriculture, both paths),
+`health_water` (health's sanitation index + I1's change), `budget` and `channels` (published; the econ ledger reader is not yet wired:
+nothing reads `infra.ledger` until the link is live, so the wiring waits for the live date), `network` and `air` (published for D1 and
+K2; D1 reads `infra.network` in shadow).
+
+**Simplifications against the note** (each a later step, none changes the opening):
+- **Approvals** are one lever per site (`infra.projects.approve.<site>`: 1, 0, or -1 undecided) plus `thermal` and `berth` for template
+  projects, because the param tree has no open maps.
+- **Not built:** the credit offers (IF-U5, A-IF-15), `location`, `salience`, `hh_electric`, `prod_demand`, the regional weight in the
+  origination order, rail and telecom projects (telecom and air are bought as minor works only), road condition decay.
+- **Demand** follows the real value added of the electricity-using sectors and domestic connections x income per head, from an opening
+  equal to development's base load + need. Development's canon plants are read each month and counted once.
+
+**Shadow report, 1959-1975 (autonomous approvals, non-canon):** opening supply 86.5 MW = development's; firm supply moves with rain
+(storage window 12 months); demand 69 MW (1959) to 125 MW (1975), about 4% a year, because the electricity-using sectors grow slowly in the
+pilot economy (fault 4 of the pilot); real Kerala's demand grew much faster. With the Plan's power head at about Rs 93 lakh a year, the
+generation envelope pays about Rs 60 lakh a year, so the projects started (Lower Periyar 1965; a 30 MW thermal unit; a Cochin berth
+extension) build at the money's pace: the thermal unit opened about 1971, the berth about 1972 (Cochin 2.0 to 2.7 Mt, import cap
+60,000 to 81,000 t a month). No shortfall in any month. Connections 60,000 to 291,000; roads +4%; safe water 0.30 to 0.33. **The binding
+constraint is the Plan's money, not the rule**: a proposal for the user is the size of the power head (or IF-U5's credit offers).

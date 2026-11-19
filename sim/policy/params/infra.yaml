@@ -1,0 +1,751 @@
+# Levers generated from params/infra.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+infra.shadow_from:
+  unit: text
+  default: 1959-01
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml shadow_from"
+
+infra.links.power.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml links.power.live_from"
+
+infra.links.plan_heads.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml links.plan_heads.live_from"
+
+infra.links.irrigation.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml links.irrigation.live_from"
+
+infra.links.network.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml links.network.live_from"
+
+infra.links.import_cap.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml links.import_cap.live_from"
+
+infra.links.health_water.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml links.health_water.live_from"
+
+infra.links.air.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml links.air.live_from"
+
+infra.links.budget.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml links.budget.live_from"
+
+infra.links.channels.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml links.channels.live_from"
+
+infra.divisions:
+  unit: list
+  default: [travancore, cochin, malabar, canara]
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml divisions"
+
+infra.cpi_ref:
+  unit: number
+  default: 1.16
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml cpi_ref"
+
+infra.power.demand.industrial_share:
+  unit: number
+  default: 0.84
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.demand.industrial_share"
+
+infra.power.demand.va_elasticity:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.demand.va_elasticity"
+
+infra.power.demand.sectors:
+  unit: list
+  default: [modern_mfg, construction_utilities, plantations, other_traditional]
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.demand.sectors"
+
+infra.power.demand.hh_income_elasticity:
+  unit: number
+  default: 1.2
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.demand.hh_income_elasticity"
+
+infra.power.hydro.rain_elasticity:
+  unit: number
+  default: 1.2
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.hydro.rain_elasticity"
+
+infra.power.hydro.storage_window_months:
+  unit: number
+  default: 12
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.hydro.storage_window_months"
+
+infra.power.hydro.ror_window_months:
+  unit: number
+  default: 3
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.hydro.ror_window_months"
+
+infra.power.hydro.avail_floor:
+  unit: number
+  default: 0.4
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.hydro.avail_floor"
+
+infra.power.hydro.avail_cap:
+  unit: number
+  default: 1.15
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.hydro.avail_cap"
+
+infra.power.thermal.availability:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.thermal.availability"
+
+infra.power.india_import_mw:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.india_import_mw"
+
+infra.power.connection_cost_lakh:
+  unit: number
+  default: 0.004
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.connection_cost_lakh"
+
+infra.power.connection_freeze:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.connection_freeze"
+
+infra.power.connections_open:
+  unit: number
+  default: 60000
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml power.connections_open"
+
+infra.projects.origination.autonomous:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.origination.autonomous"
+
+infra.projects.origination.approval_threshold_lakh:
+  unit: number
+  default: 500.0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.origination.approval_threshold_lakh"
+
+infra.projects.origination.big_hydro_mw:
+  unit: number
+  default: 50.0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.origination.big_hydro_mw"
+
+infra.projects.origination.decision_lag_months:
+  unit: number
+  default: 12
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.origination.decision_lag_months"
+
+infra.projects.origination.horizon_years.power:
+  unit: number
+  default: 6
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.origination.horizon_years.power"
+
+infra.projects.origination.horizon_years.ports:
+  unit: number
+  default: 5
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.origination.horizon_years.ports"
+
+infra.projects.origination.growth_window_years:
+  unit: number
+  default: 5
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.origination.growth_window_years"
+
+infra.projects.origination.reserve_margin.power:
+  unit: number
+  default: 0.15
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.origination.reserve_margin.power"
+
+infra.projects.origination.reserve_margin.ports:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.origination.reserve_margin.ports"
+
+infra.projects.origination.thermal_unit_mw:
+  unit: number
+  default: 30.0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.origination.thermal_unit_mw"
+
+infra.projects.origination.max_starts_year:
+  unit: number
+  default: 3
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.origination.max_starts_year"
+
+infra.projects.plan_split.power.generation:
+  unit: number
+  default: 0.65
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.plan_split.power.generation"
+
+infra.projects.plan_split.power.distribution:
+  unit: number
+  default: 0.35
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.plan_split.power.distribution"
+
+infra.projects.plan_split.transport.roads:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.plan_split.transport.roads"
+
+infra.projects.plan_split.transport.ports:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.plan_split.transport.ports"
+
+infra.projects.plan_split.transport.rail:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.plan_split.transport.rail"
+
+infra.projects.plan_split.transport.air:
+  unit: number
+  default: 0.05
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.plan_split.transport.air"
+
+infra.projects.plan_split.transport.telecom:
+  unit: number
+  default: 0.15
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.plan_split.transport.telecom"
+
+infra.projects.plan_split.irrigation.major:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.plan_split.irrigation.major"
+
+infra.projects.plan_split.irrigation.minor:
+  unit: number
+  default: 0.4
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.plan_split.irrigation.minor"
+
+infra.projects.plan_split.housing_other.water:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.plan_split.housing_other.water"
+
+infra.projects.plan_split.housing_other.sanitation:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.plan_split.housing_other.sanitation"
+
+infra.projects.hydro_cost_lakh_mw:
+  unit: number
+  default: 12.5
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.hydro_cost_lakh_mw"
+
+infra.projects.scale_exponent:
+  unit: number
+  default: -0.15
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.scale_exponent"
+
+infra.projects.storage_cost_mult:
+  unit: number
+  default: 1.3
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.storage_cost_mult"
+
+infra.projects.thermal_cost_lakh_mw:
+  unit: number
+  default: 10.0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.thermal_cost_lakh_mw"
+
+infra.projects.build_months.base:
+  unit: number
+  default: 36
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.build_months.base"
+
+infra.projects.build_months.exponent:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.build_months.exponent"
+
+infra.projects.build_months.thermal:
+  unit: number
+  default: 48
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.build_months.thermal"
+
+infra.projects.berth_cost_lakh:
+  unit: number
+  default: 56.0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.berth_cost_lakh"
+
+infra.projects.berth_mt_year:
+  unit: number
+  default: 0.35
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.berth_mt_year"
+
+infra.projects.berth_months:
+  unit: number
+  default: 30
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.berth_months"
+
+infra.projects.risk.hydro.delay_median:
+  unit: number
+  default: 1.4
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.risk.hydro.delay_median"
+
+infra.projects.risk.hydro.delay_sigma:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.risk.hydro.delay_sigma"
+
+infra.projects.risk.hydro.overrun_median:
+  unit: number
+  default: 1.3
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.risk.hydro.overrun_median"
+
+infra.projects.risk.hydro.overrun_sigma:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.risk.hydro.overrun_sigma"
+
+infra.projects.risk.thermal.delay_median:
+  unit: number
+  default: 1.05
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.risk.thermal.delay_median"
+
+infra.projects.risk.thermal.delay_sigma:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.risk.thermal.delay_sigma"
+
+infra.projects.risk.thermal.overrun_median:
+  unit: number
+  default: 1.15
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.risk.thermal.overrun_median"
+
+infra.projects.risk.thermal.overrun_sigma:
+  unit: number
+  default: 0.15
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.risk.thermal.overrun_sigma"
+
+infra.projects.risk.berth.delay_median:
+  unit: number
+  default: 1.1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.risk.berth.delay_median"
+
+infra.projects.risk.berth.delay_sigma:
+  unit: number
+  default: 0.15
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.risk.berth.delay_sigma"
+
+infra.projects.risk.berth.overrun_median:
+  unit: number
+  default: 1.1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.risk.berth.overrun_median"
+
+infra.projects.risk.berth.overrun_sigma:
+  unit: number
+  default: 0.12
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.risk.berth.overrun_sigma"
+
+infra.projects.minor_unit_lakh.road_km:
+  unit: number
+  default: 0.7
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.minor_unit_lakh.road_km"
+
+infra.projects.minor_unit_lakh.irrigated_ha_major:
+  unit: number
+  default: 0.012
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.minor_unit_lakh.irrigated_ha_major"
+
+infra.projects.minor_unit_lakh.irrigated_ha_minor:
+  unit: number
+  default: 0.008
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.minor_unit_lakh.irrigated_ha_minor"
+
+infra.projects.minor_unit_lakh.water_person:
+  unit: number
+  default: 0.0006
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.minor_unit_lakh.water_person"
+
+infra.projects.minor_unit_lakh.sanitation_person:
+  unit: number
+  default: 0.0003
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.minor_unit_lakh.sanitation_person"
+
+infra.projects.minor_unit_lakh.phone_line:
+  unit: number
+  default: 0.03
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.minor_unit_lakh.phone_line"
+
+infra.projects.minor_unit_lakh.air_seat_week:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.minor_unit_lakh.air_seat_week"
+
+infra.projects.approve.panniar:
+  unit: number
+  default: -1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.approve.panniar"
+
+infra.projects.approve.sholayar:
+  unit: number
+  default: -1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.approve.sholayar"
+
+infra.projects.approve.sabarigiri:
+  unit: number
+  default: -1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.approve.sabarigiri"
+
+infra.projects.approve.kuttiyadi:
+  unit: number
+  default: -1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.approve.kuttiyadi"
+
+infra.projects.approve.idukki_1:
+  unit: number
+  default: -1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.approve.idukki_1"
+
+infra.projects.approve.idukki_2:
+  unit: number
+  default: -1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.approve.idukki_2"
+
+infra.projects.approve.idamalayar:
+  unit: number
+  default: -1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.approve.idamalayar"
+
+infra.projects.approve.lower_periyar:
+  unit: number
+  default: -1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.approve.lower_periyar"
+
+infra.projects.approve.kakkad:
+  unit: number
+  default: -1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.approve.kakkad"
+
+infra.projects.approve.thermal:
+  unit: number
+  default: -1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.approve.thermal"
+
+infra.projects.approve.berth:
+  unit: number
+  default: -1
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.approve.berth"
+
+infra.projects.om_share:
+  unit: number
+  default: 0.02
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml projects.om_share"
+
+infra.roads.km_open.travancore:
+  unit: number
+  default: 9000
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml roads.km_open.travancore"
+
+infra.roads.km_open.cochin:
+  unit: number
+  default: 3100
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml roads.km_open.cochin"
+
+infra.roads.km_open.malabar:
+  unit: number
+  default: 6500
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml roads.km_open.malabar"
+
+infra.roads.km_open.canara:
+  unit: number
+  default: 2500
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml roads.km_open.canara"
+
+infra.roads.delta:
+  unit: number
+  default: 0.02
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml roads.delta"
+
+infra.roads.speed_elasticity:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml roads.speed_elasticity"
+
+infra.ports.cochin_mt_open:
+  unit: number
+  default: 2.0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml ports.cochin_mt_open"
+
+infra.ports.use_share_open:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml ports.use_share_open"
+
+infra.ports.gdp_elasticity:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml ports.gdp_elasticity"
+
+infra.ports.import_cap_t_open:
+  unit: number
+  default: 60000.0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml ports.import_cap_t_open"
+
+infra.telecom.lines_open:
+  unit: number
+  default: 12000
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml telecom.lines_open"
+
+infra.telecom.income_elasticity:
+  unit: number
+  default: 1.5
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml telecom.income_elasticity"
+
+infra.air.gulf_seats_week_open:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml air.gulf_seats_week_open"
+
+infra.air.other_seats_week_open:
+  unit: number
+  default: 300
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml air.other_seats_week_open"
+
+infra.water.safe_open:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml water.safe_open"
+
+infra.water.latrine_open:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml water.latrine_open"
+
+infra.water.k_index:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml water.k_index"
+
+infra.irrigation.ha_per_acre:
+  unit: number
+  default: 0.4047
+  by: "claude"
+  changes: []
+  note: "params/infra.yaml irrigation.ha_per_acre"

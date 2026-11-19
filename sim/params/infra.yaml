@@ -1,0 +1,94 @@
+# I1 infrastructure (sim/design/D33-infrastructure.md, phase 3 of D27; built 2026-11-19 taking every recommended decision).
+# Off to 1958, shadow from 1959-01 (params/world_modes.yaml). Every leaf is a lever `infra.<path>` (policy/params/infra.yaml,
+# tools/gen_levers.py infra), read through levers.overlay each month; a proposal is decided by its lever infra.projects.approve.<site> (1 approve, 0 reject, -1 undecided;
+# `thermal` and `berth` decide every template project of that kind).
+# Assumptions A-IF-* in sim/ENGINES.md. C = calibration (judgement); NEEDS-DATA = an explicit parameter waiting for a source.
+shadow_from: "1959-01"
+links:                         # each 9999 = shadow until the user sets a year (D33 section 3.5)
+  power: {live_from: 9999}           # infra.power replaces development.power for capacity's load-shedding bus, firms' power_ok and government's issue
+  plan_heads: {live_from: 9999}      # the Plan's power/transport/irrigation/water money becomes projects; capacity's road and irrigation schemes stop
+  irrigation: {live_from: 9999}      # infra.irrigation replaces development.irrigation for agriculture
+  network: {live_from: 9999}         # infra.network (hours and rice wedges) for D1 and K2
+  import_cap: {live_from: 9999}      # agriculture's rice import cap follows the ports' grain capacity (A-IF-16)
+  health_water: {live_from: 9999}    # health's sanitation index from safe water and latrine coverage (A-IF-17)
+  air: {live_from: 9999}             # Gulf seats into K2 (abroad) travel access
+  budget: {live_from: 9999}          # O&M of assets opened since 1959 as a budget head (A-IF-18)
+  channels: {live_from: 9999}        # infra.month channels for the catalogue's `when`
+divisions: [travancore, cochin, malabar, canara]
+cpi_ref: 1.16                  # econ.year cpi at 1959 (1959 = 1.16 on econ's scale): project costs below are at 1958-59 prices and follow econ's CPI
+power:
+  demand:
+    industrial_share: 0.84     # A-IF-1 [S, research/real-power-travancore-cochin-1948-1956.md]: industrial 84.7% (1951) and 83.4% (1956) of sales
+    va_elasticity: 1.0         # A-IF-1 (C): industrial demand x (real value added of the electricity-using sectors / opening)^elasticity
+    sectors: [modern_mfg, construction_utilities, plantations, other_traditional]
+    hh_income_elasticity: 1.2  # A-IF-2 (C): domestic demand x (connections / opening) x (real income per head / opening)^elasticity
+  hydro:
+    rain_elasticity: 1.2       # A-IF-4 (C): availability x rain ratio^1.2
+    storage_window_months: 12  # A-IF-5/6 (C): storage plants follow the mean rain ratio over the window (the reservoir smooths a season)
+    ror_window_months: 3       # run-of-river plants follow the last three months
+    avail_floor: 0.4
+    avail_cap: 1.15
+  thermal: {availability: 1.0}  # A-IF-3 (C): 1.0 keeps the opening shortfall equal to development's; a lever
+  india_import_mw: 0.0         # IF-U7 (a): no power agreement with India in canon; a proposal can set it
+  connection_cost_lakh: 0.004  # A-IF-7 (C, NEEDS-DATA): Rs 400 a connection at 1958 prices, from the distribution envelope's minor works
+  connection_freeze: 0.10      # A-IF-7: no new domestic connections while the shortfall is above this (a waiting list builds)
+  connections_open: 60000      # NEEDS-DATA (C): domestic connections at 1959 (1956 domestic sales 14.2 MU [S] / an assumed 240 kWh a connection)
+projects:
+  origination:
+    autonomous: 0              # IF-U1 (b): 0 = large or new-kind projects wait as proposals; 1 (pilots, ensembles) = approved by rule after the lag
+    approval_threshold_lakh: 500.0   # at 1958-59 prices
+    big_hydro_mw: 50.0         # a hydro scheme above this is a proposal whatever its cost
+    decision_lag_months: 12
+    horizon_years: {power: 6, ports: 5}
+    growth_window_years: 5
+    reserve_margin: {power: 0.15, ports: 0.20}
+    thermal_unit_mw: 30.0      # the generic template when no site is left or the gap is small
+    max_starts_year: 3
+  plan_split:                  # A-IF-10 (C): the Annual Plan's heads (plan.yaml heads_of_development) by sub-sector
+    power: {generation: 0.65, distribution: 0.35}
+    transport: {roads: 0.60, ports: 0.20, rail: 0.0, air: 0.05, telecom: 0.15}
+    irrigation: {major: 0.6, minor: 0.4}
+    housing_other: {water: 0.5, sanitation: 0.3}
+  hydro_cost_lakh_mw: 12.5     # A-IF-11 [S]: Sengulam Rs 600 lakh for 48 MW (canon); Poringalkuthu 399/32; Koyna 3,322/240 (research/real-project-costs-1945-1960.md)
+  scale_exponent: -0.15        # A-IF-11 (C): cost a MW x (MW / 50)^-0.15
+  storage_cost_mult: 1.3       # (C): a storage scheme's dam costs more a MW than run-of-river
+  thermal_cost_lakh_mw: 10.0   # [S] development.yaml A-TH5: Rs 10 lakh a MW
+  build_months: {base: 36, exponent: 0.3, thermal: 48}   # A-IF-12 (C): checked against Sengulam 36 and Neriamangalam 72 months (canon)
+  berth_cost_lakh: 56.0        # A-IF-13 [S]: Cochin's four wharf berths Rs 224 lakh in 1955-59 (research/real-project-costs-1945-1960.md)
+  berth_mt_year: 0.35          # (C, NEEDS-DATA): capacity a berth adds, Mt a year
+  berth_months: 30
+  risk:                        # lognormal delay and overrun multipliers by kind (A-51o's values, development.yaml)
+    hydro: {delay_median: 1.4, delay_sigma: 0.3, overrun_median: 1.3, overrun_sigma: 0.2}
+    thermal: {delay_median: 1.05, delay_sigma: 0.10, overrun_median: 1.15, overrun_sigma: 0.15}
+    berth: {delay_median: 1.10, delay_sigma: 0.15, overrun_median: 1.10, overrun_sigma: 0.12}
+  minor_unit_lakh:             # A-IF-10 (C, NEEDS-DATA): what a lakh of left-over envelope buys, at 1958-59 prices
+    road_km: 0.70              # capacity's road mile at Rs 1 lakh (plan.yaml A-PF-P8) is Rs 0.62 lakh a km; with bridges 0.70
+    irrigated_ha_major: 0.012  # plan.yaml's irrigated acre Rs 0.004 lakh = Rs 0.0099 lakh a ha; major works dearer
+    irrigated_ha_minor: 0.008
+    water_person: 0.0006       # Rs 60 a person served (NEEDS-DATA)
+    sanitation_person: 0.0003  # Rs 30 a person (NEEDS-DATA)
+    phone_line: 0.03           # Rs 3,000 a line (NEEDS-DATA)
+    air_seat_week: 0.5         # Rs 50,000 of airport and route a seat a week (NEEDS-DATA)
+  approve: {panniar: -1, sholayar: -1, sabarigiri: -1, kuttiyadi: -1, idukki_1: -1, idukki_2: -1, idamalayar: -1, lower_periyar: -1, kakkad: -1, thermal: -1, berth: -1}   # IF-U1 (b)
+  om_share: 0.02               # A-IF-18 (C): O&M a year as a share of the cost of assets opened since 1959
+roads:
+  km_open: {travancore: 9000, cochin: 3100, malabar: 6500, canara: 2500}   # T-C from capacity's 7,500 miles (x 1.609, split by area, C); Malabar and Canara NEEDS-DATA (C)
+  delta: 0.02                  # condition decay a year without maintenance (C)
+  speed_elasticity: 0.3        # A-TT-9: road speed x (road km index)^0.3, the transport engine's rule
+ports:
+  cochin_mt_open: 2.0          # [S]: Cochin crossed 2 million t in 1959-60
+  use_share_open: 0.90         # (C): use at the opening as a share of capacity
+  gdp_elasticity: 1.0          # (C): traffic x real GDP ratio^elasticity until T1 publishes tonnes
+  import_cap_t_open: 60000.0   # A-IF-16: the opening rice import cap equals agriculture's A-AG6 60,000 t a month; it scales with Cochin's capacity
+telecom:
+  lines_open: 12000            # NEEDS-DATA (C)
+  income_elasticity: 1.5       # A-IF-9 (C)
+air:
+  gulf_seats_week_open: 0      # NEEDS-DATA: no Gulf route in canon at 1959
+  other_seats_week_open: 300   # (C)
+water:
+  safe_open: 0.30              # A-IF-19 (C): health's sanitation_status_quo read as coverage, so the link starts neutral
+  latrine_open: 0.30
+  k_index: 1.0                 # A-IF-17 (weak): sanitation index = 0.30 + k_index x mean coverage change since the opening
+irrigation:
+  ha_per_acre: 0.4047

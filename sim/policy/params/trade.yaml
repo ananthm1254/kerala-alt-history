@@ -1,0 +1,205 @@
+# Levers generated from params/trade.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+trade.shadow_from:
+  unit: text
+  default: 1959-01
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml shadow_from"
+
+trade.links.channels.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml links.channels.live_from"
+
+trade.faostat.pepper:
+  unit: text
+  default: pepper
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml faostat.pepper"
+
+trade.faostat.coconut_oil:
+  unit: text
+  default: coconut oil
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml faostat.coconut_oil"
+
+trade.faostat.copra:
+  unit: text
+  default: copra
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml faostat.copra"
+
+trade.faostat.tea:
+  unit: text
+  default: tea
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml faostat.tea"
+
+trade.faostat.rubber:
+  unit: text
+  default: natural rubber
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml faostat.rubber"
+
+trade.faostat.cashew:
+  unit: text
+  default: cashew shelled
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml faostat.cashew"
+
+trade.faostat.coir:
+  unit: text
+  default: coir (raw)
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml faostat.coir"
+
+trade.faostat.cardamom:
+  unit: text
+  default: cardamom (with nutmeg and mace)
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml faostat.cardamom"
+
+trade.differentiated.cashew:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml differentiated.cashew"
+
+trade.differentiated.coir:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml differentiated.coir"
+
+trade.differentiated.fish:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml differentiated.fish"
+
+trade.differentiated.traditional_mfg:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml differentiated.traditional_mfg"
+
+trade.differentiated.manufactures:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml differentiated.manufactures"
+
+trade.sigma.default:
+  unit: number
+  default: 3.8
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml sigma.default"
+
+trade.opening_share:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml opening_share"
+
+trade.income_elasticity:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml income_elasticity"
+
+trade.imports.sigma_m:
+  unit: number
+  default: 2.0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml imports.sigma_m"
+
+trade.imports.opening_share:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml imports.opening_share"
+
+trade.imports.quota_share.sugar:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml imports.quota_share.sugar"
+
+trade.imports.quota_share.other_food:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml imports.quota_share.other_food"
+
+trade.imports.quota_share.cloth:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml imports.quota_share.cloth"
+
+trade.imports.quota_share.kerosene_fuel:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml imports.quota_share.kerosene_fuel"
+
+trade.imports.quota_share.fuel_inputs:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml imports.quota_share.fuel_inputs"
+
+trade.imports.quota_share.raw_cashew:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml imports.quota_share.raw_cashew"
+
+trade.imports.quota_share.machinery:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml imports.quota_share.machinery"
+
+trade.imports.quota_share.intermediates:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml imports.quota_share.intermediates"
+
+trade.imports.quota_share.other_consumer:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/trade.yaml imports.quota_share.other_consumer"

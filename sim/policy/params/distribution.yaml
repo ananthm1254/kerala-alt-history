@@ -1,0 +1,149 @@
+# Levers generated from params/distribution.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+distribution.shadow_from:
+  unit: text
+  default: 1959-01
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml shadow_from"
+
+distribution.links.ration_qty.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml links.ration_qty.live_from"
+
+distribution.links.channels.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml links.channels.live_from"
+
+distribution.divisions:
+  unit: list
+  default: [travancore, cochin, malabar, canara]
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml divisions"
+
+distribution.storage.interest_rate:
+  unit: number
+  default: 0.09
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml storage.interest_rate"
+
+distribution.storage.loss_rate:
+  unit: number
+  default: 0.005
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml storage.loss_rate"
+
+distribution.storage.rent_rate:
+  unit: number
+  default: 0.003
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml storage.rent_rate"
+
+distribution.storage.scarcity_weight:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml storage.scarcity_weight"
+
+distribution.storage.floor_months:
+  unit: number
+  default: 1.5
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml storage.floor_months"
+
+distribution.storage.surplus_reset:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml storage.surplus_reset"
+
+distribution.pds.card_share:
+  unit: number
+  default: 0.95
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml pds.card_share"
+
+distribution.pds.hh_size:
+  unit: number
+  default: 5.2
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml pds.hh_size"
+
+distribution.pds.adult_share:
+  unit: number
+  default: 0.62
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml pds.adult_share"
+
+distribution.pds.uptake_open:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml pds.uptake_open"
+
+distribution.pds.uptake_gap_weight:
+  unit: number
+  default: 4.0
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml pds.uptake_gap_weight"
+
+distribution.pds.uptake_income_weight:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml pds.uptake_income_weight"
+
+distribution.pds.open_offtake_share:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml pds.open_offtake_share"
+
+distribution.pds.leak_share:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml pds.leak_share"
+
+distribution.pds.hh_per_shop:
+  unit: number
+  default: 400
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml pds.hh_per_shop"
+
+distribution.pds.shop_build_per_month:
+  unit: number
+  default: 40
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml pds.shop_build_per_month"
+
+distribution.pds.distance_weight:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/distribution.yaml pds.distance_weight"

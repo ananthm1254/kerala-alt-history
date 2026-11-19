@@ -1,0 +1,33 @@
+# T1 trade (sim/design/D36-trade.md, phase 4 of D27; built 2026-11-19 taking every recommended decision, as a first cut: the exchange rate,
+# world demand and Armington export volumes by line, import licences with a premium solve, and the balance of payments; section 9 "As built"
+# lists what is not built yet). Off to 1958, shadow from 1959-01. Every leaf is a lever `trade.<path>` (tools/gen_levers.py trade).
+# Assumptions A-TD-* in sim/ENGINES.md. C = calibration (judgement); NEEDS-DATA = an explicit parameter waiting for a source.
+shadow_from: "1959-01"
+links:                          # each 9999 = shadow until the user sets a year (D36 section 3.4)
+  channels: {live_from: 9999}
+faostat:                        # A-TD-4: econ_m's export line -> world_export_year.csv good (world volume from 1961; 1959-60 held at 1961)
+  pepper: pepper
+  coconut_oil: coconut oil
+  copra: copra
+  tea: tea
+  rubber: natural rubber
+  cashew: cashew shelled
+  coir: coir (raw)
+  cardamom: cardamom (with nutmeg and mace)
+differentiated: {cashew: 1, coir: 1, fish: 1, traditional_mfg: 1, manufactures: 1}   # A-TD-1: Armington goods; the rest are price-takers
+sigma: {default: 3.8}           # A-TD-9 [S]: Armington meta-analysis median 3.8 (range 2.5-5.1); a lever by good when needed
+opening_share: 0.5              # A-TD-9 (C): Kerala's share of the market it sells into (only its curvature matters at small changes)
+income_elasticity: 1.0          # A-TD-6 (C): goods without a FAOSTAT line (not built: their world demand is held at 1)
+imports:                        # A-TD-11, A-TD-12
+  sigma_m: 2.0                  # (C): substitution between landed imports and home goods
+  opening_share: 0.3            # (C): the import share of home absorption of each good at the opening
+  quota_share:                  # quota as a share of the opening month's imports of the good at world prices; 0 = open (no quota)
+    sugar: 0
+    other_food: 0
+    cloth: 0
+    kerosene_fuel: 0
+    fuel_inputs: 0
+    raw_cashew: 0
+    machinery: 0
+    intermediates: 0
+    other_consumer: 0

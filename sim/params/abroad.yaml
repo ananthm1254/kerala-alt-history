@@ -1,0 +1,53 @@
+# K2 international migration (sim/design/D35-migration.md, phase 3 of D27; built 2026-11-19 taking every recommended decision, as a first cut:
+# stocks by destination and origin division; section 9 "As built" lists what is not built yet). Off to 1958, shadow from 1959-01.
+# Every leaf is a lever `abroad.<path>` (policy/params/abroad.yaml, tools/gen_levers.py abroad). Assumptions A-K2-* in sim/ENGINES.md.
+# C = calibration (judgement); NEEDS-DATA = an explicit parameter waiting for a source; F = fitted in tools/k2_gulf_backtest.py.
+shadow_from: "1959-01"
+links:                          # each 9999 = shadow until the user sets a year (D35 section 3.3)
+  remittance: {live_from: 9999}       # econ_m's transfer:remittance post = K2's remittances (instead of remit_gdp x Y / 12)
+  politics: {live_from: 9999}         # channels for government's `when` and politics
+access:                         # canon-facing levers (KR-U3, KR-U4); acts move them with set_param
+  india: 0.5                    # KR-U3 (a): half the real flows (work permits needed; the 1947 stock grandfathered)
+  ceylon: 0.3                   # the legacy A-EC41 steps at 1959
+  malaya_singapore: 0.3
+  burma: 0.0
+  gulf: 1.0                     # KR-U4 (a): the real Indian level until an act (decision point 7) moves it
+  uk: 1.0
+  north_america: 1.0
+  other: 1.0
+opening:                        # persons at 1959-01; ceylon and malaya_singapore are replaced by the legacy engine's end-1958 stocks
+  ceylon: 90000
+  malaya_singapore: 100000
+  burma: 0
+  india: 60000                  # NEEDS-DATA (C): the grandfathered 1947 stock (1951 Indian census, T-C- and Malabar-born in other states)
+  gulf: 2000                    # NEEDS-DATA (C)
+  uk: 3000                      # NEEDS-DATA (C)
+  north_america: 1000           # NEEDS-DATA (C)
+  other: 5000                   # NEEDS-DATA (C)
+old: {inflow_share: 1.0, return_rate: 0.04}    # A-K2-2: the legacy return rate; replacement inflow x access
+const:                          # A-K2-5 (C): inflow a year at access 1, return rate a year
+  india: {inflow: 6000, return_rate: 0.03}
+  uk: {inflow: 600, return_rate: 0.03}
+  north_america: {inflow: 300, return_rate: 0.02}
+  other: {inflow: 800, return_rate: 0.05}
+gulf:                           # A-K2-3, A-K2-4
+  foreign_share: 0.75           # (C): foreign workers' share of GCC employment
+  foreign_stay_years: 6.0       # (C): replacement of all foreign workers
+  k0: 0.01                      # F (tools/k2_gulf_backtest.py, 1980-1990): Kerala's base share of the openings
+  network: 80.0                 # F: share x (1 + network x Kerala stock / foreign jobs); at the grid's edge
+  stay_years: 10.0              # F (the NFHS 6.2 is a duration of those present, not a completed stay); at the grid's edge
+  death_rate: 0.003             # (C)
+air: {seats_ref: 0}             # air seats (I1 `air`) are not read yet: the factor is 1
+remit:                          # A-K2-11, A-K2-12: Rs a year an emigrant at 1960 prices, x econ's CPI over the opening
+  gulf: 5060                    # [S]: KMS Rs 13,652 crore / 1.36 M emigrants (1998) = about Rs 1 lakh, / India CPI 1998 over 1960 (WDI, 19.75)
+  india: 1200                   # (C)
+  uk: 4000                      # (C)
+  north_america: 5000           # (C)
+  other: 2000                   # (C)
+  old_solve: 1                  # Ceylon and Malaya-Singapore: solved so the opening remittance equals the legacy flow (A-K2-10)
+  formal_share: 0.6             # KR-U5 (C): the rest comes informally (hawala, gold), counted in households' income
+  deposit_share: 0.25           # KR-U10 (C): formal remittances kept as NRI deposits (indicator only)
+division:                       # A-K2-6 (C): departures by origin division (KMS 1998 Malappuram 22% of emigrants; prior)
+  gulf: {travancore: 0.40, cochin: 0.17, malabar: 0.40, canara: 0.03}
+  other: {travancore: 0.45, cochin: 0.20, malabar: 0.30, canara: 0.05}
+households: {emigrants_per_household: 1.15, hh_size: 5.2}   # (C)

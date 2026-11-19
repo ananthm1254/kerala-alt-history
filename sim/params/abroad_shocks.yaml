@@ -1,0 +1,4 @@
+# K2 dated shocks (sim/design/D35-migration.md section 3.2 step 3, A-K2-9). Exogenous real-world events the world event table lacks; each
+# row is a logged forced return in persons in that year. Data, not levers.
+forced_returns:
+  - {year: 1990, dest: gulf, persons: 88000, source: "Kuwait, August 1990: about 176,000 Indians evacuated, about half from Kerala [W, research/real-phase3-infra-distribution-migration.md]"}

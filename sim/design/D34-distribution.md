@@ -174,3 +174,29 @@ Both are part of the food subsidy the budget already holds: with the link live, 
 | DB-U8 | Live dates | proposed after D3 | **yes** |
 
 ## 9. As built
+
+Built 2026-11-19 (D27 phase 3) as a **first cut**: decisions DB-U1 (a, the 11 nodes), U3 (a), U4 (a), U5 (a), U6 (a), U7 (a); live dates
+DB-U8 stay proposals. Engine `kerala_sim/world/engines/distribution.py`, parameters `params/distribution.yaml` (levers `distribution.*`, 21),
+channels `distribution.month`, `distribution.pds`. Off to 1958, shadow from 1959-01. Tests `tests/test_distribution.py`. Assumptions
+A-DB-1..14 in ENGINES.md (the built subset).
+
+**D0 diagnosis (pilot 1959-1978, off run, from `backtests/pilot-1959-1978/off.json`).** Rice imports reach the 60,000 t cap in 5 months of
+1959, 7 of 1963-65, 9-11 of 1969-71 and every month from 1972 (720,000 t a year). The stock holds 2.5-3.2 months while the cap binds part of
+the year and runs down from 1973 (2.6, 2.0, 1.3, 0.7, 0.6 months) once it binds all year: **the cap is the cause**, as the note expected;
+the issue price and production are not needed to explain it. The premium rises from 0.02 to 0.36 in 1976-78. I1's `import_cap` link is the
+logged way to move the cap (Cochin's berth extension raises it to 81,000 t in the I1 shadow run).
+
+**Built:** places (the 11 nodes, rice price by division from the freight wedge of `infra.network`, else the 1951 network); the storage
+rule reduced to the national stock (A-DB-6: the price rises at the carrying cost from the last surplus month, plus a scarcity term below
+agriculture's floor); the ration system (cards 0.95, shops at 400 households, entitlement solved so the opening offtake = 0.6 x need,
+uptake logit on the price gap, income and reach, leakage 10%); `import_cap_binding` in every run; links `ration_qty` (agriculture's
+ration quantity) and `channels`.
+
+**Not built** (later steps): goods other than rice and the gravity flows, margins and their continuity with the trade sector (A-DB-12),
+private and depot stocks by node, the islands' sea link, links `food_need`, `hh_prices`, `c1_prices`, `prod_margins`, `location` and
+the two ledger posts. D1's own `import_cap` link is not needed: agriculture reads I1's cap directly behind `infra.links.import_cap`.
+`B-ration-channel` is **not** marked done until the shop network and entitlement are catalogue `programme` rows.
+
+**Shadow report, 1959-60:** offtake share 0.60 (opening) moving 0.57-0.62 with the price gap; about 9,800 shops rising to 10,200
+(households / 400; real Kerala had about 12,000 by 1973); lean-season rise about 4.5-4.8%; rice price dispersion across divisions 1.5%
+(freight is a small part of the rice price on the 1951 network).

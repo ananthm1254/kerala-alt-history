@@ -1,0 +1,32 @@
+# K4 society v2 (sim/design/D37-society-v2.md, phase 4 of D27; built 2026-11-19 taking every recommended decision, as a first cut: exclusion,
+# gaps, caste and religion hurt solved to today's values at the opening, communal tension and memory, public posts by community with
+# reservation levers at 0; section 9 "As built" lists what is not built). Off to 1958, shadow from 1959-01. Levers `society_v2.<path>`.
+# Assumptions A-CS-* in sim/ENGINES.md. C = calibration (judgement); NEEDS-DATA = an explicit parameter waiting for a source.
+shadow_from: "1959-01"
+links:
+  channels: {live_from: 9999}
+communities: [savarna, avarna, dalit, christian, muslim]
+exclusion:                      # A-CS-3 (C): there is no measurement; X opens at 1 and only its change carries information
+  k_edu: 2.0                    # a year: x the rise in literacy (national, society.literacy) over the year
+  k_law: 0.02                   # a year: x enforcement
+  enforcement: 0.3              # the Constitution's untouchability bar as an offence (C)
+  k_back: 0.5                   # a year: x savarna's threat (the fall in its income ratio over five years)
+hurt:                           # A-CS-7, A-CS-8: the opening splits today's sentiment.hurts terms (lit_gap 0.2, caste_discrimination 0.25)
+  dalit: {exclusion: 0.25, gap: 0.12}
+  avarna: {exclusion: 0.10, gap: 0.06}
+  gap_ref: 0.2                  # the gap term doubles when the income gap widens by 0.2 (C; households' dalit income is above the mean at 1959, so a ratio to the opening gap is undefined)
+  gap_smooth_months: 12        # the gap is smoothed over the seasons
+  savarna_threat: 0.5           # backlash on savarna cells x threat
+  religion_open: 0.02           # today's constant
+tension:                        # A-CS-5 (C)
+  tau_months: 24                # decay
+  a_org: 5.0                    # x the product of both sides' organisation pressure (community.pressure)
+  a_mem: 0.05                   # x riot memory
+  floor: 0.01                   # a background tension with no organised pressure (C)
+  memory_years: 3.0             # half-life of riot memory
+  k_haz: 1.0                    # communal_mult = (T / T0)^k_haz (published; hazards do not read it until the link is built)
+posts:                          # A-CS-4, A-CS-9
+  separation_rate: 0.03         # a year (C; payroll's exit rates when wired)
+  pool_exponent: 2.0            # open merit pool w_c = population share x income ratio^k (attainment by community not yet read)
+  cap: 0.5                      # Kerala PSC Rule 15: reservation at most half a year's vacancies
+  quota: {savarna: 0, avarna: 0, dalit: 0, christian: 0, muslim: 0}   # canon: no reservation act in force at 1959 [VERIFY the 1957 Review Bill]

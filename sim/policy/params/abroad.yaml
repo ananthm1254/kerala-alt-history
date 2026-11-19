@@ -1,0 +1,380 @@
+# Levers generated from params/abroad.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+abroad.shadow_from:
+  unit: text
+  default: 1959-01
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml shadow_from"
+
+abroad.links.remittance.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml links.remittance.live_from"
+
+abroad.links.politics.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml links.politics.live_from"
+
+abroad.access.india:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml access.india"
+
+abroad.access.ceylon:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml access.ceylon"
+
+abroad.access.malaya_singapore:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml access.malaya_singapore"
+
+abroad.access.burma:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml access.burma"
+
+abroad.access.gulf:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml access.gulf"
+
+abroad.access.uk:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml access.uk"
+
+abroad.access.north_america:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml access.north_america"
+
+abroad.access.other:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml access.other"
+
+abroad.opening.ceylon:
+  unit: number
+  default: 90000
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml opening.ceylon"
+
+abroad.opening.malaya_singapore:
+  unit: number
+  default: 100000
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml opening.malaya_singapore"
+
+abroad.opening.burma:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml opening.burma"
+
+abroad.opening.india:
+  unit: number
+  default: 60000
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml opening.india"
+
+abroad.opening.gulf:
+  unit: number
+  default: 2000
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml opening.gulf"
+
+abroad.opening.uk:
+  unit: number
+  default: 3000
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml opening.uk"
+
+abroad.opening.north_america:
+  unit: number
+  default: 1000
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml opening.north_america"
+
+abroad.opening.other:
+  unit: number
+  default: 5000
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml opening.other"
+
+abroad.old.inflow_share:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml old.inflow_share"
+
+abroad.old.return_rate:
+  unit: number
+  default: 0.04
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml old.return_rate"
+
+abroad.const.india.inflow:
+  unit: number
+  default: 6000
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml const.india.inflow"
+
+abroad.const.india.return_rate:
+  unit: number
+  default: 0.03
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml const.india.return_rate"
+
+abroad.const.uk.inflow:
+  unit: number
+  default: 600
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml const.uk.inflow"
+
+abroad.const.uk.return_rate:
+  unit: number
+  default: 0.03
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml const.uk.return_rate"
+
+abroad.const.north_america.inflow:
+  unit: number
+  default: 300
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml const.north_america.inflow"
+
+abroad.const.north_america.return_rate:
+  unit: number
+  default: 0.02
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml const.north_america.return_rate"
+
+abroad.const.other.inflow:
+  unit: number
+  default: 800
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml const.other.inflow"
+
+abroad.const.other.return_rate:
+  unit: number
+  default: 0.05
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml const.other.return_rate"
+
+abroad.gulf.foreign_share:
+  unit: number
+  default: 0.75
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml gulf.foreign_share"
+
+abroad.gulf.foreign_stay_years:
+  unit: number
+  default: 6.0
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml gulf.foreign_stay_years"
+
+abroad.gulf.k0:
+  unit: number
+  default: 0.01
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml gulf.k0"
+
+abroad.gulf.network:
+  unit: number
+  default: 80.0
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml gulf.network"
+
+abroad.gulf.stay_years:
+  unit: number
+  default: 10.0
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml gulf.stay_years"
+
+abroad.gulf.death_rate:
+  unit: number
+  default: 0.003
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml gulf.death_rate"
+
+abroad.air.seats_ref:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml air.seats_ref"
+
+abroad.remit.gulf:
+  unit: number
+  default: 5060
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml remit.gulf"
+
+abroad.remit.india:
+  unit: number
+  default: 1200
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml remit.india"
+
+abroad.remit.uk:
+  unit: number
+  default: 4000
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml remit.uk"
+
+abroad.remit.north_america:
+  unit: number
+  default: 5000
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml remit.north_america"
+
+abroad.remit.other:
+  unit: number
+  default: 2000
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml remit.other"
+
+abroad.remit.old_solve:
+  unit: number
+  default: 1
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml remit.old_solve"
+
+abroad.remit.formal_share:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml remit.formal_share"
+
+abroad.remit.deposit_share:
+  unit: number
+  default: 0.25
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml remit.deposit_share"
+
+abroad.division.gulf.travancore:
+  unit: number
+  default: 0.4
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml division.gulf.travancore"
+
+abroad.division.gulf.cochin:
+  unit: number
+  default: 0.17
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml division.gulf.cochin"
+
+abroad.division.gulf.malabar:
+  unit: number
+  default: 0.4
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml division.gulf.malabar"
+
+abroad.division.gulf.canara:
+  unit: number
+  default: 0.03
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml division.gulf.canara"
+
+abroad.division.other.travancore:
+  unit: number
+  default: 0.45
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml division.other.travancore"
+
+abroad.division.other.cochin:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml division.other.cochin"
+
+abroad.division.other.malabar:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml division.other.malabar"
+
+abroad.division.other.canara:
+  unit: number
+  default: 0.05
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml division.other.canara"
+
+abroad.households.emigrants_per_household:
+  unit: number
+  default: 1.15
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml households.emigrants_per_household"
+
+abroad.households.hh_size:
+  unit: number
+  default: 5.2
+  by: "claude"
+  changes: []
+  note: "params/abroad.yaml households.hh_size"

@@ -256,6 +256,11 @@ class Health(BaseEngine):
         cov = self._programme(world, "spray_coverage")
         vacc = self._programme(world, "vaccination_coverage")
         san = self._programme(world, "sanitation_index")
+        from . import infra as _if                          # D33 A-IF-17: + the change in I1's water and latrine index while infra.links.health_water is live
+        _w = _if.read(world, tick.label, "health_water", "infra.water")
+        if _w:
+            _o = float(_if.par(world, tick.label)["water"]["safe_open"])
+            san = san + np.array([float(_w["sanitation_index"].get(d, _o)) - _o for d in DIVS])
         n_band, mx_band = self._tables(world)
         shares = n_band / np.maximum(n_band.sum(axis=1, keepdims=True), 1.0)
 

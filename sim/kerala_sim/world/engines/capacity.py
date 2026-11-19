@@ -121,6 +121,8 @@ class Capacity(BaseEngine):
             pw = world.get("development.power", self.key)
         except KeyError:
             pw = None
+        from . import infra as _if                          # D33 (A-IF-1..7): I1's power balance, lagged, while infra.links.power is live
+        pw = _if.read(world, tick.label, "power", "infra.power") or pw
         if pw:
             thr = float(self.cfg["power"]["load_shedding_threshold"])
             s = float(pw["shortfall"])
@@ -154,7 +156,11 @@ class Capacity(BaseEngine):
             pass
         price = cpi / float(sc["cpi_ref"]) * cost_mult
         y, m = tick.year, tick.month
+        from . import infra as _if                          # D33 IF-U3: while infra.links.plan_heads is live the Plan's road and irrigation money is I1's
+        i1 = _if.live(world, "plan_heads", tick.label)
         for name, c in sc["stocks"].items():
+            if i1 and name in ("road_miles", "irrigated_acres"):
+                continue
             if c.get("delta") is not None and name in st["own"]:
                 st["own"][name] *= 1.0 - float(c["delta"]) / 12.0
             if st["year"] == y:

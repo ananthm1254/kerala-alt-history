@@ -36,7 +36,8 @@ rules:
   - {years: "1947-1955", engines: [payroll], mode: "off"}   # D21 F1: the payroll from 1956-01 (params/payroll.yaml from)
   - {years: "1956-", engines: [payroll], mode: native}
   - {years: "1947-1951", engines: [transport], mode: "off"}   # travel time and price wedges (T-0061): native from 1952-01
-  - {years: "1952-", engines: [transport], mode: native}
+  - {years: "1952-1958", engines: [transport], mode: native}
+  - {years: "1959-", engines: [transport], mode: "off"}   # IF-U9: I1 republishes the network (infra.network) from 1959-01; nothing read transport.*
   - {years: "1947-1951", engines: [migration], mode: "off"}   # moves between settlement classes (T-0063): native from 1952-01
   - {years: "1952-", engines: [migration], mode: native}
   - {years: "1947-1951", engines: [households], mode: "off"}   # household cells v2 (T-0083, D13): shadow 1952-53 (nothing reads it), native from 1954-01
@@ -92,6 +93,16 @@ rules:
   - {years: "1959-", engines: [land], mode: shadow}
   - {years: "1947-1958", engines: [abkari], mode: "off"}   # C2 (D32): alcohol and tobacco, shadow from 1959-01; read only behind params/abkari.yaml links
   - {years: "1959-", engines: [abkari], mode: shadow}
+  - {years: "1947-1958", engines: [infra], mode: "off"}   # I1 (D33): infrastructure, shadow from 1959-01; read only behind params/infra.yaml links
+  - {years: "1959-", engines: [infra], mode: shadow}
+  - {years: "1947-1958", engines: [distribution], mode: "off"}   # D1 (D34): distribution, shadow from 1959-01; read only behind params/distribution.yaml links
+  - {years: "1959-", engines: [distribution], mode: shadow}
+  - {years: "1947-1958", engines: [abroad], mode: "off"}   # K2 (D35): international migration, shadow from 1959-01; read only behind params/abroad.yaml links
+  - {years: "1959-", engines: [abroad], mode: shadow}
+  - {years: "1947-1958", engines: [trade], mode: "off"}   # T1 (D36): trade, shadow from 1959-01; read only behind params/trade.yaml links
+  - {years: "1959-", engines: [trade], mode: shadow}
+  - {years: "1947-1958", engines: [society_v2], mode: "off"}   # K4 (D37): shadow from 1959-01; read only behind params/society_v2.yaml links
+  - {years: "1959-", engines: [society_v2], mode: shadow}
   - {years: "1947-1956", engines: [investment], mode: "off"}   # T-0113: D16 phase 5, the investment register: shadow from 1957 (params/phase567.yaml), live from phase5.live_from
   - {years: "1957-", engines: [investment], mode: native}
   - {years: "1947-1956", engines: [worldresponse], mode: "off"}   # D17 W6/W7: labour, tier response, promotion (its own switch), shadow from 1957-01; nothing reads it

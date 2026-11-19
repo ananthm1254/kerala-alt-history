@@ -180,6 +180,8 @@ class Agriculture(BaseEngine):
             works = world.get("~development.irrigation", self.key)
         except KeyError:
             works = None
+        from . import infra as _if                          # D33: development's works plus I1's minor irrigation while infra.links.irrigation is live
+        works = _if.read(world, tick.label, "irrigation", "infra.irrigation") or works
         self._irr_mult = fp.rice_multiplier(works, ck.crop_table()["rice"]["area_ha"])
         from . import research as _rs                         # D24 E5 (A-RS-11): rice yield x research's rice_food factor, while agri_yield is live
         _rr = _rs.read(world, tick.label, "agri_yield")
@@ -210,7 +212,10 @@ class Agriculture(BaseEngine):
         flood_flag = bool(world.get("climate.month", self.key).get("flood", False))
         if flood_flag and loss > 0.0:                       # the double count rule (params/impacts/agriculture.yaml, flood)
             loss = max(0.0, loss - float(av2_impacts()["flood"]["climate_flag_loss"]))
-        rec = av2.month_balance(self.fs, y, m, need, self._v2_tonnes, tapioca_t=tap, arrival_loss=loss)
+        from . import infra as _if                          # D33 A-IF-16: the import cap follows Cochin's grain capacity while infra.links.import_cap is live
+        _im = _if.read(world, tick.label, "import_cap", "infra.month")
+        rec = av2.month_balance(self.fs, y, m, need, self._v2_tonnes, tapioca_t=tap, arrival_loss=loss,
+                                **({"import_cap_t": float(_im["import_cap_t"])} if _im else {}))
         self._pending_loss, self._pending_log = 0.0, []
         # T-0065 item 5: the kit never lets the stock go below 0 and reports the part of the month's need that stock, arrivals and imports could not
         # meet as `clamped_t`. That rice was not eaten, so consumption_t is net of it (the ledger's rice account then closes in a famine month: the
@@ -271,6 +276,10 @@ class Agriculture(BaseEngine):
             share = float(world.param("food.ration.share", tick.label))
         except Exception:
             share = self.fs.ration_share
+        from . import distribution as _db                   # D34 (A-DB-14): the ration quantity = D1's offtake share of need while distribution.links.ration_qty is live
+        _pds = _db.read(world, tick.label, "ration_qty", "distribution.pds")
+        if _pds:
+            share = float(_pds["offtake_share"])
         issue = float(world.param("food.ration.issue_price", tick.label))
         rp_from = rt_cfg().get("repricing_from")
         if rp_from and tick.label >= str(rp_from):          # A-RT9b (T-0105 8a): cost recovery, as A-RT1 intended: the issue price is re-set each January to that month's economic cost
@@ -333,7 +342,10 @@ class Agriculture(BaseEngine):
                 self.fs.ration_share = float(world.param("food.ration.share", tick.label))
             except Exception:
                 pass
-        food = eco.food_month(self.fs, tick.year, tick.month, pop, self.hv, import_cap_t=60000.0 * mult)
+        from . import infra as _if                          # D33 A-IF-16 (legacy path)
+        _im = _if.read(world, tick.label, "import_cap", "infra.month")
+        _cap = float(_im["import_cap_t"]) if _im else 60000.0
+        food = eco.food_month(self.fs, tick.year, tick.month, pop, self.hv, import_cap_t=_cap * mult)
         world.put("agriculture.food", food, self.key)
         world.put("agriculture.stock_t", self.fs.stock_t, self.key)
         world.put("agriculture.harvests", {f"{c}-{s}": v for (c, s), v in self.hv.items()}, self.key)

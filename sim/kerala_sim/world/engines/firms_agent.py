@@ -77,6 +77,8 @@ class FirmsAgent(BaseEngine):
 
     def risks(self, world, tick) -> dict:
         pw = self._get(world, "~development.power", {}) or {}
+        from . import infra as _if                          # D33: I1's power balance while infra.links.power is live
+        pw = _if.read(world, tick.label, "power", "infra.power") or pw
         credit = self._get(world, "~money.credit", {}) or {}
         tension = self._get(world, "~community.tension", {}) or {}
         gov = world.by_key.get("government")

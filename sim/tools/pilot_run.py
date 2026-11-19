@@ -8,12 +8,15 @@ from kerala_sim.world import steer as S
 from kerala_sim.world.runner import run, CanonSource
 out, end_year, scen = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 dirs = []
-if scen == "live":   # the proposed dates (D26 9, D30 F3-U2, D31 C1-U6, D32 C2-U8)
+if scen in ("live", "p3live"):   # the proposed dates (D26 9, D30 F3-U2, D31 C1-U6, D32 C2-U8)
     sets = {**{f"land.links.{k}.live_from": 1960 for k in ("hh_rent", "hh_class", "agri_tenure", "finance_price", "politics", "budget", "channels", "tribunals", "organisation")},
             **{f"finance_links.{k}.live_from": 1960 for k in ("F1", "F2", "F3", "F9")},
             **{f"finance_links.{k}.live_from": 1961 for k in ("F4", "F5", "F6", "F8")},
             "households_v2.live_from": 1961, "abkari.links.revenue.live_from": 1961, "abkari.links.workforce.live_from": 1961}
     import os
+    if scen == "p3live":   # phase 3 (D33-D35): every built link from 1960, I1 approving its own proposals by rule
+        sets.update({**{f"infra.links.{k}.live_from": 1960 for k in ("power", "plan_heads", "irrigation", "import_cap", "health_water")},
+                     "infra.projects.origination.autonomous": 1, "distribution.links.ration_qty.live_from": 1960, "abroad.links.remittance.live_from": 1960})
     only = os.environ.get("PILOT_ONLY")
     if only:
         sets = {k: v for k, v in sets.items() if any(k.startswith(p) for p in only.split(","))}
@@ -45,7 +48,7 @@ if os.environ.get("PILOT_DEBUG"):
             return _m.exp(max(-700, min(700, x)))
     _fa.math = _M()
 res = {"scenario": scen, "years": {}, "errors": [], "timing": {}}
-CH = ("finance.banks", "rbk_policy.policy", "rbk.sheet", "households.month", "money.month", "econ.year", "land.month", "abkari.month", "households.c1", "finance.rbk", "labour.month", "politics.approval")
+CH = ("infra.power", "infra.month", "distribution.pds", "distribution.month", "abroad.month", "finance.banks", "rbk_policy.policy", "rbk.sheet", "households.month", "money.month", "econ.year", "land.month", "abkari.month", "households.c1", "finance.rbk", "labour.month", "politics.approval")
 def snap():
     d = {}
     for c in CH:
@@ -67,6 +70,7 @@ for y in range(1959, end_year + 1):
         json.dump(res, open(out, "w"), sort_keys=True, default=str); break
     res["timing"][y] = round(time.time() - t, 1)
     res["years"][y] = {"ind": {k: v.get("indicators") for k, v in w.history.items() if k.startswith(str(y))}, "dec": snap(),
+                       "shadow_ind": {k: {e: (r or {}).get("indicators") for e, r in (v.get("shadow") or {}).items()} for k, v in w.history.items() if k.startswith(str(y))},
                        "halt": getattr(w, "halt", None), "forks": [f for k, v in w.history.items() if k.startswith(str(y)) for f in (v.get("proposals") or []) if f.get("kind") == "fork"]}
     json.dump(res, open(out, "w"), sort_keys=True, default=str)
     print(y, res["timing"][y], flush=True)

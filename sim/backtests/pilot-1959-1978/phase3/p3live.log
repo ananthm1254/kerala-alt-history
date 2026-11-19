@@ -1,0 +1,13 @@
+1959 30.0
+1960 21.9
+1961 18.9
+1962 17.3
+1963 18.2
+1964 14.8
+/home/user/kerala-alt-history/sim/kerala_sim/world/hh_finance.py:165: RuntimeWarning: overflow encountered in exp
+  T[i, j] = float(par["portfolio"][k][inst]) * np.exp(beta * (real_returns[inst] - rbar)) * gates.get(inst, 1.0)
+/home/user/kerala-alt-history/sim/kerala_sim/world/hh_finance.py:166: RuntimeWarning: invalid value encountered in divide
+  T[i] /= max(T[i].sum(), 1e-12)
+/home/user/kerala-alt-history/sim/kerala_sim/world/hh_finance.py:165: RuntimeWarning: invalid value encountered in scalar multiply
+  T[i, j] = float(par["portfolio"][k][inst]) * np.exp(beta * (real_returns[inst] - rbar)) * gates.get(inst, 1.0)
+1965 16.4

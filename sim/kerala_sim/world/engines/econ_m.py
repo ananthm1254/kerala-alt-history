@@ -502,6 +502,10 @@ class EconMonthly(BaseEngine):
         self._months[m - 1] = mo
         self._posted.add(m - 1)
         posts = monthly.sector_posts(mo)
+        from . import abroad as _ab                         # D35 (A-K2-11): the remittance post = K2's month while abroad.links.remittance is live
+        _am = _ab.read(world, tick.label, "remittance", "abroad.month")
+        if _am:
+            posts = [p for p in posts if p["kind"] != "transfer:remittance"] + [{"kind": "transfer:remittance", "frm": "row", "to": "hh", "amount_lakh": float(_am["remittance_lakh"])}]
         duty = self._duty_by_sector(world, view)
         sector_month = {}
         for j, s in enumerate(SECTORS):

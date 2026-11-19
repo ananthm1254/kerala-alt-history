@@ -13,6 +13,7 @@ Compiled 2026-10-21 by Antigravity for the 1949–2025 outline. Tags: [S] [W] [C
     * 1972–1975: Estimated ~25,000 to 50,000 Malayalis in the Gulf prior to the first oil shock.
     * 1977–1978: Gulati and Mody (1983) estimated ~186,000 emigrants; annual remittances ~₹350 to ₹400 crore.
     * 1980–1981: Estimated ~300,000 emigrants; annual remittances ~₹700 to ₹800 crore.
+      **Correction (2026-11-19, D35 KR-U2):** the ~300,000 figure has no traceable source. The sourced Gulf stocks for 1980-81 are 79,000 (Kannan and Hari, 1980), about 100,000 (Zachariah and Rajan, 1981) and 186,000 (Kerala DES, 1980); see `research/real-phase3-infra-distribution-migration.md`. The K2 engine calibrates to that band, with the anchors 5.3 lakh (1990) and the KMS series from 1998.
     * 1986: P. R. Gopinathan Nair (1986) estimated ~450,000 emigrants.
     * 1992: Ministry of External Affairs / CDS estimated ~650,000 emigrants.
 * **Kerala Migration Survey (KMS) Benchmarks (1998–2023):** [W]
