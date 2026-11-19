@@ -1,0 +1,66 @@
+# X1 fisheries and the coast (sim/design/D39-fisheries.md, phase 5 of D27; built 2026-11-19 taking every recommended decision, first cut
+# F0-F2; section 9 "As built" lists what is not built). Off to 1958, shadow from 1959-01. Every leaf a lever `fisheries.<path>`.
+# Assumptions A-FH-* in sim/ENGINES.md. C = calibration (judgement); NEEDS-DATA = waiting for a source. Most research figures are snippets.
+shadow_from: "1959-01"
+links:
+  econ_output: {live_from: 9999}  # FH01: econ_m's fisheries sector month output = plan x fisheries.index
+  channels: {live_from: 9999}     # FH07
+  proposals: {live_from: 9999}    # FH06: the proposal records are published in every run; the link only marks them for the year's proposal
+opening:                          # A-FH-9
+  landings_t: 195000              # a year; CMFRI 1950-60 average 195,426 t (snippet, C)
+  canara_add_share: 0.10          # South Canara's coast added (C, NEEDS-DATA)
+  beta0: 0.8                      # opening biomass over carrying capacity (C: lightly fished before mechanisation)
+  workers_fallback: 63000         # fishers when econ has not published (econ's 1959 fisheries employment is about 63,000)
+  mechanised_boats: {travancore: 15, cochin: 5, malabar: 0, canara: 0}   # the INP's boats (C, NEEDS-DATA; Neendakara is in Travancore)
+  coast_share: {travancore: 0.40, cochin: 0.15, malabar: 0.35, canara: 0.10}   # country craft and crew by division (C)
+  group_share: {pelagic: 0.55, prawn: 0.10, demersal: 0.35}                  # oil sardine "about half" (snippet); prawns C
+  fleet_share: {country: 0.97, motorised: 0.0, mechanised: 0.03}
+stocks:                           # A-FH-3: Schaefer, monthly; shocks AR(1) drawn each January on the engine's own generator
+  r: {pelagic: 1.0, prawn: 1.5, demersal: 0.5}
+  sigma: {pelagic: 0.5, prawn: 0.3, demersal: 0.2}
+  ar1: {pelagic: 0.3, prawn: 0.2, demersal: 0.5}
+season:                           # A-FH-1 (C05): share of base days fished by month
+  country: {m1: 1.0, m2: 1.0, m3: 1.0, m4: 1.0, m5: 0.9, m6: 0.3, m7: 0.2, m8: 0.4, m9: 0.8, m10: 1.0, m11: 1.0, m12: 1.0}
+  motorised: {m1: 1.0, m2: 1.0, m3: 1.0, m4: 1.0, m5: 0.9, m6: 0.5, m7: 0.4, m8: 0.6, m9: 0.9, m10: 1.0, m11: 1.0, m12: 1.0}
+  mechanised: {m1: 1.0, m2: 1.0, m3: 1.0, m4: 1.0, m5: 1.0, m6: 0.8, m7: 0.8, m8: 0.9, m9: 1.0, m10: 1.0, m11: 1.0, m12: 1.0}
+storm_k: 0.5                      # country craft lose this x the rain ratio above normal (capped at 1) in the storm months
+storm_months: [5, 6, 7, 8, 9, 10, 11]
+fleet:                            # A-FH-6, A-FH-7
+  crew_per_boat: {country: 4, motorised: 5, mechanised: 6}
+  days_base: {country: 20, motorised: 20, mechanised: 22}
+  mech_pelagic_q_mult: 0.2        # trawls catch pelagics at a fifth of the rate (C)
+  kappa: 0.3
+  chi: 0.2
+  chi_country: 0.05
+  pi_min_share: 0.5               # exit below this share of the opening profit
+  cost_per_day_rs: {country: 2.0, motorised: 15.0, mechanised: 60.0}   # (C, NEEDS-DATA)
+  owner_share: 0.35               # the share system (C)
+  outsider_share: 0.5
+programme:
+  boats: {travancore: 0, cochin: 0, malabar: 0, canara: 0}             # boats added each January (a programme or the INP's continuation)
+harbour:
+  berth_mult: 2.0                 # berths at the opening = this x the opening mechanised boats (min 10 a division) (C)
+  add: {travancore: 0, cochin: 0, malabar: 0, canara: 0}              # berths added by a harbour project (cumulative lever)
+regulation:
+  monsoon_ban_days: 0
+  ban_start_month: 6
+  inshore_km: 0                   # > 0 moves mechanised effort offshore
+  offshore_q_mult: 0.5
+  inshore_effort_share: 0.3       # mechanised effort left inshore under a zone (C)
+  licence_cap: 1000000
+cold_chain:
+  exports0_t: 2170                # a year; 1955-56, 42,731 cwt and Rs 31.85 lakh (research partB)
+  capacity_mult: 1.1
+  add_t_month: 0.0
+prices:
+  fish_rs_t: 400.0                # home price per tonne at the opening (C, NEEDS-DATA)
+  prawn_rs_t: 1468.0              # Rs 31.85 lakh / 2,170 t (partB)
+  home_elasticity: -0.80          # households_v2's own price (C there)
+  home_smooth_months: 3
+conflict:                         # A-FH-8
+  c0: 0.5                         # clashes a month at full overlap (C; "more than 50 killed 1970-85" is a shape check)
+  alpha: 0.3
+  tau_months: 12
+  deaths_mean: 1.0
+  deaths_cap: 6
+proposals: {clashes_12m: 5, cpue_fall: 0.2}

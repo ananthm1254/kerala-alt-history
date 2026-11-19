@@ -240,6 +240,12 @@ class EconMonthly(BaseEngine):
                 pv = float(plan_value[j])
                 overrides[j] = pv * r
                 applied.setdefault(inp["name"], {})[sector] = round(r, 6)
+        from . import fisheries as _fh                      # D39 (FH01, A-FH-10): the fisheries sector = plan x fisheries.index while fisheries.links.econ_output is live
+        _fi = _fh.read(world, world.tick.label if world.tick is not None else "1947-01", "econ_output", "fisheries.index")
+        if _fi:
+            j = SECTORS.index("fisheries")
+            overrides[j] = float(plan_value[j]) * float(_fi["fisheries"])
+            applied.setdefault("fisheries_index", {})["fisheries"] = round(float(_fi["fisheries"]), 6)
         return overrides, applied
 
     def save(self, folder) -> None:

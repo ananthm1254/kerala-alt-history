@@ -1,0 +1,800 @@
+# Levers generated from params/fisheries.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+fisheries.shadow_from:
+  unit: text
+  default: 1959-01
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml shadow_from"
+
+fisheries.links.econ_output.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml links.econ_output.live_from"
+
+fisheries.links.channels.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml links.channels.live_from"
+
+fisheries.links.proposals.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml links.proposals.live_from"
+
+fisheries.opening.landings_t:
+  unit: number
+  default: 195000
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.landings_t"
+
+fisheries.opening.canara_add_share:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.canara_add_share"
+
+fisheries.opening.beta0:
+  unit: number
+  default: 0.8
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.beta0"
+
+fisheries.opening.workers_fallback:
+  unit: number
+  default: 63000
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.workers_fallback"
+
+fisheries.opening.mechanised_boats.travancore:
+  unit: number
+  default: 15
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.mechanised_boats.travancore"
+
+fisheries.opening.mechanised_boats.cochin:
+  unit: number
+  default: 5
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.mechanised_boats.cochin"
+
+fisheries.opening.mechanised_boats.malabar:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.mechanised_boats.malabar"
+
+fisheries.opening.mechanised_boats.canara:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.mechanised_boats.canara"
+
+fisheries.opening.coast_share.travancore:
+  unit: number
+  default: 0.4
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.coast_share.travancore"
+
+fisheries.opening.coast_share.cochin:
+  unit: number
+  default: 0.15
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.coast_share.cochin"
+
+fisheries.opening.coast_share.malabar:
+  unit: number
+  default: 0.35
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.coast_share.malabar"
+
+fisheries.opening.coast_share.canara:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.coast_share.canara"
+
+fisheries.opening.group_share.pelagic:
+  unit: number
+  default: 0.55
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.group_share.pelagic"
+
+fisheries.opening.group_share.prawn:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.group_share.prawn"
+
+fisheries.opening.group_share.demersal:
+  unit: number
+  default: 0.35
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.group_share.demersal"
+
+fisheries.opening.fleet_share.country:
+  unit: number
+  default: 0.97
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.fleet_share.country"
+
+fisheries.opening.fleet_share.motorised:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.fleet_share.motorised"
+
+fisheries.opening.fleet_share.mechanised:
+  unit: number
+  default: 0.03
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml opening.fleet_share.mechanised"
+
+fisheries.stocks.r.pelagic:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml stocks.r.pelagic"
+
+fisheries.stocks.r.prawn:
+  unit: number
+  default: 1.5
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml stocks.r.prawn"
+
+fisheries.stocks.r.demersal:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml stocks.r.demersal"
+
+fisheries.stocks.sigma.pelagic:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml stocks.sigma.pelagic"
+
+fisheries.stocks.sigma.prawn:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml stocks.sigma.prawn"
+
+fisheries.stocks.sigma.demersal:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml stocks.sigma.demersal"
+
+fisheries.stocks.ar1.pelagic:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml stocks.ar1.pelagic"
+
+fisheries.stocks.ar1.prawn:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml stocks.ar1.prawn"
+
+fisheries.stocks.ar1.demersal:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml stocks.ar1.demersal"
+
+fisheries.season.country.m1:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.country.m1"
+
+fisheries.season.country.m2:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.country.m2"
+
+fisheries.season.country.m3:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.country.m3"
+
+fisheries.season.country.m4:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.country.m4"
+
+fisheries.season.country.m5:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.country.m5"
+
+fisheries.season.country.m6:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.country.m6"
+
+fisheries.season.country.m7:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.country.m7"
+
+fisheries.season.country.m8:
+  unit: number
+  default: 0.4
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.country.m8"
+
+fisheries.season.country.m9:
+  unit: number
+  default: 0.8
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.country.m9"
+
+fisheries.season.country.m10:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.country.m10"
+
+fisheries.season.country.m11:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.country.m11"
+
+fisheries.season.country.m12:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.country.m12"
+
+fisheries.season.motorised.m1:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.motorised.m1"
+
+fisheries.season.motorised.m2:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.motorised.m2"
+
+fisheries.season.motorised.m3:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.motorised.m3"
+
+fisheries.season.motorised.m4:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.motorised.m4"
+
+fisheries.season.motorised.m5:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.motorised.m5"
+
+fisheries.season.motorised.m6:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.motorised.m6"
+
+fisheries.season.motorised.m7:
+  unit: number
+  default: 0.4
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.motorised.m7"
+
+fisheries.season.motorised.m8:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.motorised.m8"
+
+fisheries.season.motorised.m9:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.motorised.m9"
+
+fisheries.season.motorised.m10:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.motorised.m10"
+
+fisheries.season.motorised.m11:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.motorised.m11"
+
+fisheries.season.motorised.m12:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.motorised.m12"
+
+fisheries.season.mechanised.m1:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.mechanised.m1"
+
+fisheries.season.mechanised.m2:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.mechanised.m2"
+
+fisheries.season.mechanised.m3:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.mechanised.m3"
+
+fisheries.season.mechanised.m4:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.mechanised.m4"
+
+fisheries.season.mechanised.m5:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.mechanised.m5"
+
+fisheries.season.mechanised.m6:
+  unit: number
+  default: 0.8
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.mechanised.m6"
+
+fisheries.season.mechanised.m7:
+  unit: number
+  default: 0.8
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.mechanised.m7"
+
+fisheries.season.mechanised.m8:
+  unit: number
+  default: 0.9
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.mechanised.m8"
+
+fisheries.season.mechanised.m9:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.mechanised.m9"
+
+fisheries.season.mechanised.m10:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.mechanised.m10"
+
+fisheries.season.mechanised.m11:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.mechanised.m11"
+
+fisheries.season.mechanised.m12:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml season.mechanised.m12"
+
+fisheries.storm_k:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml storm_k"
+
+fisheries.storm_months:
+  unit: list
+  default: [5, 6, 7, 8, 9, 10, 11]
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml storm_months"
+
+fisheries.fleet.crew_per_boat.country:
+  unit: number
+  default: 4
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.crew_per_boat.country"
+
+fisheries.fleet.crew_per_boat.motorised:
+  unit: number
+  default: 5
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.crew_per_boat.motorised"
+
+fisheries.fleet.crew_per_boat.mechanised:
+  unit: number
+  default: 6
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.crew_per_boat.mechanised"
+
+fisheries.fleet.days_base.country:
+  unit: number
+  default: 20
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.days_base.country"
+
+fisheries.fleet.days_base.motorised:
+  unit: number
+  default: 20
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.days_base.motorised"
+
+fisheries.fleet.days_base.mechanised:
+  unit: number
+  default: 22
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.days_base.mechanised"
+
+fisheries.fleet.mech_pelagic_q_mult:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.mech_pelagic_q_mult"
+
+fisheries.fleet.kappa:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.kappa"
+
+fisheries.fleet.chi:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.chi"
+
+fisheries.fleet.chi_country:
+  unit: number
+  default: 0.05
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.chi_country"
+
+fisheries.fleet.pi_min_share:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.pi_min_share"
+
+fisheries.fleet.cost_per_day_rs.country:
+  unit: number
+  default: 2.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.cost_per_day_rs.country"
+
+fisheries.fleet.cost_per_day_rs.motorised:
+  unit: number
+  default: 15.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.cost_per_day_rs.motorised"
+
+fisheries.fleet.cost_per_day_rs.mechanised:
+  unit: number
+  default: 60.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.cost_per_day_rs.mechanised"
+
+fisheries.fleet.owner_share:
+  unit: number
+  default: 0.35
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.owner_share"
+
+fisheries.fleet.outsider_share:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml fleet.outsider_share"
+
+fisheries.programme.boats.travancore:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml programme.boats.travancore"
+
+fisheries.programme.boats.cochin:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml programme.boats.cochin"
+
+fisheries.programme.boats.malabar:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml programme.boats.malabar"
+
+fisheries.programme.boats.canara:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml programme.boats.canara"
+
+fisheries.harbour.berth_mult:
+  unit: number
+  default: 2.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml harbour.berth_mult"
+
+fisheries.harbour.add.travancore:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml harbour.add.travancore"
+
+fisheries.harbour.add.cochin:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml harbour.add.cochin"
+
+fisheries.harbour.add.malabar:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml harbour.add.malabar"
+
+fisheries.harbour.add.canara:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml harbour.add.canara"
+
+fisheries.regulation.monsoon_ban_days:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml regulation.monsoon_ban_days"
+
+fisheries.regulation.ban_start_month:
+  unit: number
+  default: 6
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml regulation.ban_start_month"
+
+fisheries.regulation.inshore_km:
+  unit: number
+  default: 0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml regulation.inshore_km"
+
+fisheries.regulation.offshore_q_mult:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml regulation.offshore_q_mult"
+
+fisheries.regulation.inshore_effort_share:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml regulation.inshore_effort_share"
+
+fisheries.regulation.licence_cap:
+  unit: number
+  default: 1000000
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml regulation.licence_cap"
+
+fisheries.cold_chain.exports0_t:
+  unit: number
+  default: 2170
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml cold_chain.exports0_t"
+
+fisheries.cold_chain.capacity_mult:
+  unit: number
+  default: 1.1
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml cold_chain.capacity_mult"
+
+fisheries.cold_chain.add_t_month:
+  unit: number
+  default: 0.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml cold_chain.add_t_month"
+
+fisheries.prices.fish_rs_t:
+  unit: number
+  default: 400.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml prices.fish_rs_t"
+
+fisheries.prices.prawn_rs_t:
+  unit: number
+  default: 1468.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml prices.prawn_rs_t"
+
+fisheries.prices.home_elasticity:
+  unit: number
+  default: -0.8
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml prices.home_elasticity"
+
+fisheries.prices.home_smooth_months:
+  unit: number
+  default: 3
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml prices.home_smooth_months"
+
+fisheries.conflict.c0:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml conflict.c0"
+
+fisheries.conflict.alpha:
+  unit: number
+  default: 0.3
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml conflict.alpha"
+
+fisheries.conflict.tau_months:
+  unit: number
+  default: 12
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml conflict.tau_months"
+
+fisheries.conflict.deaths_mean:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml conflict.deaths_mean"
+
+fisheries.conflict.deaths_cap:
+  unit: number
+  default: 6
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml conflict.deaths_cap"
+
+fisheries.proposals.clashes_12m:
+  unit: number
+  default: 5
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml proposals.clashes_12m"
+
+fisheries.proposals.cpue_fall:
+  unit: number
+  default: 0.2
+  by: "claude"
+  changes: []
+  note: "params/fisheries.yaml proposals.cpue_fall"
