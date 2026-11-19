@@ -511,3 +511,115 @@ links.location.policy.islands:
   by: "claude:D23"
   changes: []
   note: "params/links.yaml location.policy.islands"
+
+links.k8.capacity_payroll.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.capacity_payroll.live_from"
+
+links.k8.foreign_dependence.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.foreign_dependence.live_from"
+
+links.k8.world_price.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.world_price.live_from"
+
+links.k8.channels.live_from:
+  unit: number
+  default: 9999
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.channels.live_from"
+
+links.k8.cadres.administration:
+  unit: list
+  default: [administration, police]
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.cadres.administration"
+
+links.k8.cadres.revenue:
+  unit: list
+  default: [administration]
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.cadres.revenue"
+
+links.k8.cadres.education:
+  unit: list
+  default: [teachers_govt, teachers_aided]
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.cadres.education"
+
+links.k8.cadres.health:
+  unit: list
+  default: [hospital_staff, dispensary_staff]
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.cadres.health"
+
+links.k8.cadres.works:
+  unit: list
+  default: [engineering]
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.cadres.works"
+
+links.k8.cadres.food:
+  unit: list
+  default: [development_staff]
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.cadres.food"
+
+links.k8.w_trade:
+  unit: number
+  default: 0.5
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.w_trade"
+
+links.k8.w_mig:
+  unit: number
+  default: 0.3
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.w_mig"
+
+links.k8.dep_floor:
+  unit: number
+  default: 0.01
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.dep_floor"
+
+links.k8.price_goods.pepper:
+  unit: text
+  default: pepper
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.price_goods.pepper"
+
+links.k8.price_goods.tea:
+  unit: text
+  default: tea
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.price_goods.tea"
+
+links.k8.price_goods.copra:
+  unit: text
+  default: coconut_oil
+  by: "claude:D41"
+  changes: []
+  note: "params/links.yaml k8.price_goods.copra"

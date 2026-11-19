@@ -69,6 +69,7 @@ class CapacityState(BaseEngine):
             self.cpi0 = float(cpi)
         infl = float(cpi) / self.cpi0 if (cpi is not None and self.cpi0) else 1.0
         cor = c["corruption"]
+        k8 = self._k8(world, tick, cpi)                     # D41 SL01 (A-SL-1): payroll owns headcount and pay while links.k8.capacity_payroll is live
         index_dom: dict[str, float] = {}
         eff: dict[str, float] = {}
         for k, d in c["departments"].items():
@@ -77,10 +78,15 @@ class CapacityState(BaseEngine):
                 self.head0[k] = float(h)
             real = (float(h) / self.head0[k] / infl) if (h is not None and k in self.head0) else 1.0
             target = max(0.1, real ** float(c["real_budget_elasticity"]))
-            vacancy = max(0.0, target - self.stock[k])
-            self.stock[k] = max(0.05, self.stock[k] * (1.0 - float(c["attrition"])) + float(c["recruit_share_of_vacancy"]) * vacancy)
-            filled = min(1.0, self.stock[k] / target)
-            pay = 1.0 / infl                                     # pay is fixed in money: real pay falls with prices (A-SC4)
+            if k8 and k in k8["stock"]:
+                self.stock[k] = k8["stock"][k]
+                filled = k8["filled"].get(k, 1.0)
+                pay = k8["pay"]
+            else:
+                vacancy = max(0.0, target - self.stock[k])
+                self.stock[k] = max(0.05, self.stock[k] * (1.0 - float(c["attrition"])) + float(c["recruit_share_of_vacancy"]) * vacancy)
+                filled = min(1.0, self.stock[k] / target)
+                pay = 1.0 / infl                                 # pay is fixed in money: real pay falls with prices (A-SC4)
             pressure = float(cor["pay_beta"]) * max(0.0, 1.0 - pay) + float(cor["vacancy_beta"]) * (1.0 - filled)
             self.corr[k] += float(cor["speed"]) * (float(cor["base"]) + pressure - self.corr[k])
             self.corr[k] = max(0.0, min(1.0, self.corr[k]))
@@ -98,13 +104,41 @@ class CapacityState(BaseEngine):
         res.assumptions = ["A-SC1", "A-SC2", "A-SC3", "A-SC4", "A-SC5", "A-SC6"]
         return res
 
+    def _k8(self, world, tick: Tick, cpi) -> dict | None:
+        """SL01: each department's stock = its stock at the first live month x the filled posts of its payroll cadres over the same then;
+        real pay = the pay then x (pay_index x (1 + DA) / CPI) over the same then. None while the switch is off or payroll is silent."""
+        from .. import links as _lk
+        kp = _lk.par(world, tick.label).get("k8") or {}
+        if tick.year < int(float((kp.get("capacity_payroll") or {}).get("live_from", 9999))) or cpi is None:
+            return None
+        py = self._get(world, "payroll.year", None)
+        if not py or not py.get("cadres"):
+            return None
+        cad = py["cadres"]
+        money = float(py.get("pay_index", 1.0) or 1.0) * (1.0 + float(py.get("da_pct", 0.0) or 0.0) / 100.0) / float(cpi)
+        o = getattr(self, "k8_open", None)
+        if not o:
+            infl = float(cpi) / self.cpi0 if self.cpi0 else 1.0
+            o = self.k8_open = {"stock": dict(self.stock), "money": money, "pay": 1.0 / infl, "filled": {}}
+        out = {"stock": {}, "filled": {}, "pay": o["pay"] * money / max(o["money"], 1e-12)}
+        for k, names in (kp.get("cadres") or {}).items():
+            f = sum(float((cad.get(n) or {}).get("filled", 0.0) or 0.0) for n in names)
+            pst = sum(float((cad.get(n) or {}).get("posts", 0.0) or 0.0) for n in names)
+            if f <= 0:
+                continue
+            o["filled"].setdefault(k, f)
+            out["stock"][k] = max(0.05, o["stock"].get(k, 1.0) * f / o["filled"][k])
+            out["filled"][k] = min(1.0, f / pst) if pst > 0 else 1.0
+        return out
+
     def save(self, folder: Path) -> None:
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "capacity_state.json").write_text(json.dumps({"stock": self.stock, "corr": self.corr, "head0": self.head0, "cpi0": self.cpi0}), encoding="utf-8")
+        (folder / "capacity_state.json").write_text(json.dumps({"stock": self.stock, "corr": self.corr, "head0": self.head0, "cpi0": self.cpi0, **({"k8_open": self.k8_open} if getattr(self, "k8_open", None) else {})}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "capacity_state.json"
         if p.is_file():
             d = json.loads(p.read_text(encoding="utf-8"))
             self.stock, self.corr, self.head0, self.cpi0 = d["stock"], d["corr"], d["head0"], d["cpi0"]
+            self.k8_open = d.get("k8_open")

@@ -70,3 +70,23 @@ location:
   # Calicut, Mangalore); real ports and dates to research (design L5). Travel by division waits for the transport engine (beta travel acts on 0).
   port: {travancore: 0.5, cochin: 1.0, malabar: 0.5, canara: 0.5, islands: 0.0}
   policy: {travancore: 0.0, cochin: 0.0, malabar: 0.0, canara: 0.0, islands: -5.0}   # A-LK-18: industrial estates, backward-area subsidies (levers); the islands take no factories
+
+# K8 (sim/design/D41 section 3B, phase 5 of D27; built 2026-11-19, first cut SL01 and SL03; SL02 not built). Assumptions A-SL-* in
+# sim/ENGINES.md. Each switch is a year (9999 = off).
+k8:
+  capacity_payroll: {live_from: 9999}    # SL01 (A-SL-1): capacity_state's stock and real pay from payroll; fixes SL-B1 once live
+  foreign_dependence: {live_from: 9999}  # SL02 (A-SL-2): NOT BUILT in the first cut
+  world_price: {live_from: 9999}         # SL03 (A-SL-3): drivers' prices x (1 + worldmarkets' delta) for price_goods
+  channels: {live_from: 9999}            # SL04
+  cadres:                                # SL01: payroll cadres behind each capacity_state department (C)
+    administration: [administration, police]
+    revenue: [administration]
+    education: [teachers_govt, teachers_aided]
+    health: [hospital_staff, dispensary_staff]
+    works: [engineering]
+    food: [development_staff]
+  w_trade: 0.5
+  w_mig: 0.3
+  dep_floor: 0.01
+  price_goods: {pepper: pepper, tea: tea, copra: coconut_oil}   # worldmarkets good -> drivers price key (rubber excluded: a price-taker;
+                                                                # cardamom, cashew and coir have no drivers price series: gaps)
