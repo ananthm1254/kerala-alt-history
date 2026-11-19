@@ -97,3 +97,42 @@ The lever sweep (D25 U2) goes with each packet: every engine a packet touches ge
 | 3 | done | D33, D34, D35 | first cuts done (shadow, links 9999) | I1 infrastructure, D1 distribution, K2 migration; K2 Gulf backtest; phase-3 pilot found the K1 land price explosion (A-LD-28b) |
 | 4 | done | D36, D37, D38 | first cuts done (shadow, links 9999) | T1 trade, K4 society v2, J1 crime and justice; each As-built lists what is not built |
 | 5 | done | D39, D40, D41 | first cuts done (shadow, links 9999) | X1 fisheries, X2 environment, K7 health links, K8 (SL01, SL03), K9 sport talent; X3-X7 when their years need them. Handover: `state/handover-2026-11-19.md` |
+
+## 8. Going live and retiring the old engines (user, 2026-11-19)
+A new engine never switches itself on. Each link has its own `live_from` (9999 = off). A date is proposed in a year proposal after the
+link's one-link pilot (`PILOT_ONLY`) and the all-links check, and takes effect only once the user approves it; an act's `switch` effect
+(D28) can date a link from the act's commencement. Approved years must keep replaying exactly, and nothing is deleted (CLAUDE.md), so an
+old engine is retired by date, in four stages:
+
+| Stage | When | What the old engine does |
+|---|---|---|
+| 1. live | before the new link's date | everything, as today |
+| 2. partly replaced | from the date of a link that takes over one of its flows | still runs, but skips each flow a live link now owns; one owner per flow (test below) |
+| 3. replay only | once every flow it owned has moved | a `params/world_modes.yaml` row turns it off from that year; it still runs for the years before, so the approved years replay |
+| 4. archived | once the years it ran are covered by saved approved Worlds (`world_approved`) and its replay tests start from those | the code moves to an archive folder with a note of the years it produced; never deleted |
+
+**Rules.**
+- **Each go-live proposal says what it retires:** the old engine, the flow or channel, and the stage it reaches.
+- **One owner per flow:** for every ledger kind and every channel, exactly one engine posts or writes it in a month. A new link that
+  takes a flow over silences the old poster from the same month (the D36 `imports` pattern). A test checks this over a month in which
+  the link is live; it is built with the first such link.
+- **The date switch lives in the old engine**, as `money`'s legacy/v2 split (`world.v2(key, label)`), not in a copy of it.
+- **`econ_m` stays the sector core.** It shrinks as pieces leave it, but it does not retire wholesale while production, trade and
+  consumption still plug into it.
+
+**Replacement map** (what each new link takes from what; updated as links are built):
+
+| New link | Old owner | What moves | Old engine's stage after |
+|---|---|---|---|
+| `trade.links.imports` | `imports` | every import post (rice stays agriculture's) | 3 |
+| `trade.links.exports` | `econ_m` `_export_factor` (A-TR-1) | the export volume factor and partner split; the export posts stay econ_m's | 2 |
+| `trade.links.fx_prices` | money's price block | nothing retires: money reads the peg in its prices | 1 |
+| `trade.links.rbk_licences` | `imports` licence truncation (A-TR-5) | the import cut becomes T1's quotas | 2, then 3 with `imports` |
+| `households_v2.live_from` | `households`' LES spending | total spending and group shares | 2 |
+| `abkari.links.revenue` | econ's A-TX3 excise take | the gap row on the excise head (A-AB-10); the head stays | 1 |
+| `land.links.*` (K1) | households' fixed rent shares (A-HH-4), finance G4's land price | rents, class moves, one land price | 2 |
+| `distribution.links.ration_qty` | agriculture (`kits/ration.month_line`, need × `food.ration.share`) | the ration channel's quantity | 2 |
+| `abroad.links.remittance` | `econ/migration.py` (legacy stocks, `remit_gdp`) | the `transfer:remittance` flow | 3 for the migration block |
+
+Rows are checked against each design's section 3 when the link is built; a row that turns out wrong is corrected here and noted in
+`state/decisions.md`.
