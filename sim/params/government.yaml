@@ -106,6 +106,10 @@ financing:                       # L-1 (D12 4): the budget deficit is financed b
   temperature: 0.01
   primary_share: 0.70
   market_capacity_share: 0.25     # A-DF5 (T-0078 item 3, weak): the rupee market takes at most this share of a year's revenue in new loans before ways and means
+  bank_paper_cap_from: "1959-01"   # A-DF5b applies from this month (approved years 1952-58 replay unchanged)
+  bank_paper_cap: 0.45            # A-DF5b (pilot 2026-11-19, C): and the banks take new paper only up to this share of their deposits (paper held / deposits was 0.41 at
+                                  #   the end of 1959; India's statutory liquidity ratio was 20-25% in the 1960s, the banks held more); the rollover of maturing loans
+                                  #   is always taken. Without it the paper grew Rs 1,700 lakh in 1959-61 on falling deposits and crowded bank lending to zero.
   deficit:                        # A-DF1..A-DF6 (kits/deficit.py), from 1952-08: deposits first (while RBK cover >= floor_months), market loans, ways and means, unfunded
     floor_months: 6.0             # A-DF1 (approved): a monetary limit on drawing the treasury's deposits, not a claim on the reserves
     spread: 0.01                  # A-DF2 (weak): market-loan rate = bank rate + spread

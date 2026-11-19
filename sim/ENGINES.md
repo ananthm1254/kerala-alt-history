@@ -1559,3 +1559,30 @@ seeded by the month. Tests `tests/test_abkari.py`. 1959-60 with the links off re
 | A-AB-9 | Excise offences 5 per 1,000 illicit proof gallons; arrack proof gallons per 1,000 persons published for health | C | month_model |
 | A-AB-10 | The revenue link posts only the change in the gap each July (add_to_revenue rows carry forward with the head's buoyancy) | B (method) | government._abkari_row |
 | A-AB-11 | The demand index (1 at the opening month) re-bases once after 12 months to the year's mean real money; and again to 1 if its source changes (C1 begins publishing) | B (continuity) | Abkari.step |
+
+## Pilot fixes 1959-1978 (builder Claude, 2026-11-19)
+The first 20-year pilot (`backtests/pilot-1959-1978/REPORT.md`) failed in both scenarios. The causes were found by bisection and by tracing ledger
+flows. Each fix below is a logged mechanism change, not an output edit.
+
+| Id | Where | Change | Why |
+|---|---|---|---|
+| A-BK-13 | `money.py` `_portfolio`, `params/money_v2.yaml` `portfolio`, ledger kinds `currency_firm`/`repay_firm` | Each month households and firms each move 25% of the gap between their notes and their own opening share of notes plus deposits, swapping notes for deposits. | Treasury payments go out 61% in notes (A-LD2, A-FL-10). After A-RB-4 (1956) nothing returned surplus notes to the banks, so the treasury pumped deposits into notes: notes +37% in 1959-61, firms overdrawn, the banks' balance at the RBK negative. |
+| A-DF5b | `government._plan_financing`, `params/government.yaml` `financing.bank_paper_cap` 0.45 | New market loans are capped at the rollover plus the banks' room, 0.45 × deposits − paper held. | Paper rose Rs 1,700 lakh in 1959-61 on falling deposits and crowded out bank lending. |
+| A-BK-12e | `kits/banking.loan_supply` | Panic, the capital shortfall and the rate scale the room left after paper, not gross capacity. | Scaling gross capacity and then subtracting paper in full put the whole cut on loans: a 0.3 panic cut supply by about three quarters. |
+| A-HH-2c | `households._liquidity_retention`, `params/households.yaml` `firm_liquidity` | Firms retain 25% a month of the shortfall of their notes plus deposits below their own opening ratio to private value, and pay out any excess. | Firms paid out all value added as wages and drawings while households saved, so their deposits drained about Rs 1,300 lakh a year into overdraft and bank loans were repaid. |
+| A-FL-2b | `firms_agent.credit_premium`, `params/finance_links.yaml` `F2.max_premium` 0.10 | Bad loans ÷ loans is capped at 1; the premium is capped at 0.10. | As loans went to zero the ratio ran to 100, giving an infinite hurdle, an `exp()` overflow in 1965 and an exchange `log(0)`. The logistic is also made numerically safe. |
+| A-FI-L5b | `firms_agent._light_step`, `params/firms_agent.yaml` `light_mfg.real_from` | The light-manufacturing income index is real (deflated by the CPI, continuous at the switch). | It was nominal, so inflation alone raised the return by about 16 points by 1975. |
+| A-FI-L11 | same, `light_mfg.crowd_k` 0.30 (C) | Return falls by `crowd_k` × ln(units ÷ (units at switch × real-income market index)). | Entry is proportional to the stock, with no crowding, so the stock compounded (5,000 entries a month by 1972). Machinery imports then drained the reserves and the production fixed point diverged in 1977. |
+| A-EX3b | `exchanges.step`, `params/exchanges.yaml` `index.anchor` (kappa 0.5) | The share index is a level: log index closes kappa a year of its distance to a fair value (the index at the switch × exp(drift × years) × exp(beta_gap × gap − beta_rate × rate gap)). | It integrated the returns-over-hurdle gap, so a lasting gap compounded for ever: the live index fell 237 → 0.11 by 1978. |
+
+Result, links off, one seed: 20 years with no error.
+- Bank deposits rise from Rs 10,000 to 67,000 lakh and loans from 2,900 to 12,000.
+- The RBK rule (A-RB-2), no longer overwhelmed, tightens in 1964 and 1967 and devalues in 1968 and 1976; cover stays 2.3–19 months.
+- Modern manufacturing stays at 1.6–3% of value added.
+- Labour's unemployment is back in step with econ's.
+
+Every fix is dated from 1959-01 (`portfolio.from`, `credit_room_from`, `bank_paper_cap_from`, `firm_liquidity.from`, `light_mfg.real_from`, `index.anchor.from`; A-FL-2b acts only when F2 is live), so the approved years 1952-58 replay unchanged. Second pass, both scenarios, no guards: 20 years with no error (`backtests/pilot-1959-1978/REPORT.md`; first pass archived in `first-pass/`). Tests: `tests/test_pilot_fixes.py`.
+
+Open, not faults of a mechanism:
+- Real growth is weak in the 1970s (0–2% a year) and poverty drifts up.
+- C1 live adds about 3 points to the food share at the switch (Alleppey base 56.7% against the LES's 54.4%). After that, the share follows real income and relative food prices.

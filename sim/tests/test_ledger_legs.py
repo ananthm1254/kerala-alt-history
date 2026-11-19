@@ -209,7 +209,7 @@ def test_every_declared_post_kind_has_a_rule():
         for declared in eng.posts:
             if declared.endswith(":") or declared == "dev_deposit":
                 continue                                       # a prefix: the kinds under it are in the list above
-            instrument = {"currency": "currency", "loan": "gov_debt_ext", "repay": "gov_debt_ext"}.get(declared)
+            instrument = {"currency": "currency", "loan": "gov_debt_ext", "repay": "gov_debt_ext", "currency_firm": "currency", "repay_firm": "currency"}.get(declared)
             post = _post(declared, "gov", "row", 1.0, **({"instrument": instrument} if instrument else {}))
             assert led._match_rule(post) is not None, (eng.key, declared)
 

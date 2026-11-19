@@ -13,6 +13,7 @@ F2:                       # bank credit supply into the firms' hurdle (A-FL-2, C
   bad_ref: 0.05
   k_bad: 0.5
   failure_add: 0.01
+  max_premium: 0.10       # A-FL-2b (pilot 2026-11-19, C): the ceiling on the premium; bad/loans is capped at 1 (as loans shrank to 0 the ratio ran to 100)
 F3:                       # finance of investment (A-FL-5, C): the firms' capex x the named companies' financed share (1 - unfinanced / capex)
   live_from: 9999
   floor: 0.5              # the financed share never falls below this (the register is 25 companies, not every firm)

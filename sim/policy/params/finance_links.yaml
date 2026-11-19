@@ -64,6 +64,13 @@ finance_links.F2.failure_add:
   changes: []
   note: "params/finance_links.yaml F2.failure_add"
 
+finance_links.F2.max_premium:
+  unit: number
+  default: 0.1
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F2.max_premium"
+
 finance_links.F3.live_from:
   unit: number
   default: 9999

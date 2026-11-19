@@ -395,7 +395,8 @@ class Households(BaseEngine):
         surplus = {s: float(v["surplus_lakh"]) for s, v in sectors_m.items() if s != "public_admin_edu_health"}      # A-HH-2b
         retained = float(cfg["retained_share_of_value"]) * sum(v for s, v in value.items() if s != "public_admin_edu_health")
         surp_total = sum(max(v, 0.0) for v in surplus.values())
-        keep = max(0.0, 1.0 - retained / surp_total) if surp_total > 0 else 0.0
+        retained += self._liquidity_retention(world, tick, cfg, value)        # A-HH-2c: firms keep more profit when their cash runs down
+        keep = min(1.0, max(0.0, 1.0 - retained / surp_total)) if surp_total > 0 else 0.0
         surp = np.zeros(P.shape)
         for s, v in surplus.items():
             surp += max(v, 0.0) * keep * Ow[sidx[s]]
@@ -782,6 +783,24 @@ class Households(BaseEngine):
         return out
 
     # ------------------------------------------------------------------ helpers
+    def _liquidity_retention(self, world, tick, cfg, value) -> float:
+        """A-HH-2c (params/households.yaml firm_liquidity): the firms' notes plus deposits at the last close against `ratio0` x the month's private
+        value (ratio0: their own ratio in the first month from `from`); `speed` of the shortfall is retained from the drawings this month, an
+        excess is paid out. Without it the firms paid out every rupee of value added while households saved, and ran into overdraft (1959-61 pilot)."""
+        fl = cfg.get("firm_liquidity") or {}
+        if not fl or tick.label < str(fl.get("from", "9999-99")):
+            return 0.0
+        lg = getattr(world.by_key.get("ledger"), "ledger", None)
+        if lg is None:
+            return 0.0
+        m = lg.balance("firm", "currency", "main") + lg.balance("firm", "deposits", "main")
+        pv = sum(v for s, v in value.items() if s != "public_admin_edu_health")
+        if pv <= 0:
+            return 0.0
+        if getattr(self, "liq0", None) is None:
+            self.liq0 = max(0.0, m / pv)
+        return float(fl.get("speed", 1.0 / 12.0)) * (self.liq0 * pv - m)
+
     def _ledger_deposits(self, world, default=None):
         led = getattr(world.by_key.get("ledger"), "ledger", None)
         if led is None:
@@ -974,6 +993,8 @@ class Households(BaseEngine):
             data["fin_hist"] = self.fin_hist
         if self.c1 is not None and self.c1.st is not None:   # C1: only once v2 has opened
             data["c1"] = self.c1.to_plain()
+        if getattr(self, "liq0", None) is not None:           # A-HH-2c: only once the rule has opened
+            data["liq0"] = self.liq0
         (folder / "households.json").write_text(json.dumps(data), encoding="utf-8")
 
     def load(self, folder) -> None:
@@ -992,6 +1013,7 @@ class Households(BaseEngine):
         self.l1_base = d.get("l1_base", {})
         self.l4_acc = d.get("l4_acc")
         self.fin_hist = list(d.get("fin_hist", []))
+        self.liq0 = d.get("liq0")
         self.c1 = None
         if d.get("c1"):
             from ..kits.c1_spend import C1

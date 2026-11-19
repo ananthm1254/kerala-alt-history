@@ -60,3 +60,8 @@ light_mfg:
   strike_sector: modern_mfg    # the strike climate is that of modern manufacturing (A-FI6 matches unit labels to sectors; there is no light-industry unit)
   export_share: 0.15           # A-FI-X1 (weak)
   issue_relief_mult: 0.6       # A-FI-L10: a new share issue lowers the light hurdle by this x the large sectors' (A-EX7)
+  real_from: "1959-01"         # A-FI-L5b (pilot 2026-11-19): from this month the income index is real (GDP per head over the CPI, continuous at the switch); it was
+                               #   nominal, so inflation alone raised the return (prices 2.6x by 1975: +16 points) and light units multiplied without limit
+  crowd_k: 0.30                # A-FI-L11 (pilot 2026-11-19, C): the return falls by crowd_k x ln(units / (units at the switch x the real-income market index)): more units
+                               #   share the same market. Entry was proportional to the stock with no crowding, so growth compounded (pilot: 5,000 entries a month by 1972).
+                               #   At 0.30 the stock settles about 1.9x the market-scaled level at the base gap (entry 0.15 vs exit 0.03 a unit-year)

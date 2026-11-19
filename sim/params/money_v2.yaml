@@ -14,6 +14,16 @@ kappa: 0.3
 # Low-high 0.5 to 1.0. NEEDS-DATA: notes in circulation, Travancore-Cochin or India by month, 1952-56 (R-B-X part 2: NOT FOUND).
 note_elasticity: {value: 1.0, low_high: [0.5, 1.0], assumption: A-BK-7, weak: true}
 
+# A-BK-13 (T-pilot 2026-11-19, C): the public's note/deposit portfolio. The ledger's payment legs (A-LD2, A-FL-10) issue 61% of every treasury
+# payment to households and growers in notes, but nothing returned surplus notes to the banks once the price-level rule stopped setting notes
+# (A-RB-4, 1956): the treasury became a pump from deposits to notes (1959-61 pilot: notes +37%, firms' deposits overdrawn, the banks' balance
+# at the RBK negative, bank lending squeezed to zero). Each month households and firms each move `speed` of the gap between their notes and
+# `share` x (notes + deposits) by swapping notes for deposits (kinds currency/repay, currency_firm/repay_firm). `share` is each holder's own
+# ratio in the month before `from` (calibrated, as A-C1-10), plus drift_year a year (0: NEEDS-DATA, India's currency/M3 fell over 1960-80,
+# financial deepening, not modelled until a Kerala series is read).
+credit_room_from: "1959-01"   # A-BK-12e: from this month panic, capital and the rate scale the room after paper (kits/banking.loan_supply)
+portfolio: {from: "1959-01", speed: 0.25, drift_year: {hh: 0.0, firm: 0.0}, assumption: A-BK-13}
+
 # M04 (A-EC31, monthly): reserves over the last `window` months' imports, in months. Under `crisis_below` months the RBK sheet raises
 # a proposal (kind reserve_crisis), never canon.
 reserve_cover: {window: 3, crisis_below: 1.5, assumption: A-EC31}

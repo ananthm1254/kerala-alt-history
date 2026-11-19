@@ -151,15 +151,21 @@ def loan_demand(fin: dict, output_annual_lakh: float, term_stock_lakh: float, le
     return wc + max(float(term_stock_lakh), 0.0)
 
 
-def loan_supply(fin: dict, cfg: dict, deposits: float, panic: float, small_share: float, cap_ratio: float, bank_rate: float, treasury_paper: float) -> float:
+def loan_supply(fin: dict, cfg: dict, deposits: float, panic: float, small_share: float, cap_ratio: float, bank_rate: float, treasury_paper: float,
+                room_scaled: bool = True) -> float:
     """Loans the banks can make: deposits x `ceiling` (loans plus treasury paper, of deposits), less the panic effect (A-BK-5's panic_k), the small banks' capital shortfall
     (their share x the shortfall of capital against the reference ratio), the Reserve Bank's rate (`rate_k` per unit of rate above `rate_ref_bank`), less what the banks hold of
-    the treasury's paper."""
+    the treasury's paper. A-BK-12e: the factors scale the room left after the paper."""
     ref = float(cfg["small_banks"]["capital_ratio_ref"]["value"])
     short = max(0.0, 1.0 - float(cap_ratio) / ref) if ref > 0 else 0.0
     f = max(0.0, 1.0 - float(cfg["panic_k"]["value"]) * float(panic)) * max(0.0, 1.0 - float(small_share) * short)
     f *= max(0.0, 1.0 - float(fin["rate_k"]) * max(0.0, float(bank_rate) - float(fin["rate_ref_bank"])))
-    return max(0.0, float(fin["ceiling"]) * float(deposits) * f - max(float(treasury_paper), 0.0))
+    # A-BK-12e (pilot 2026-11-19): panic, capital and the rate scale the banks' room for loans (deposits x ceiling less the paper held), not the gross
+    # ceiling: scaling the gross figure and then taking the paper off in full put the whole cut on loans (a panic of 0.3 cut supply by three quarters).
+    # `room_scaled` False is the pre-1959 rule, kept so the approved years replay (the caller passes the switch, money_v2.yaml credit_room_from).
+    if not room_scaled:
+        return max(0.0, float(fin["ceiling"]) * float(deposits) * f - max(float(treasury_paper), 0.0))
+    return max(0.0, (float(fin["ceiling"]) * float(deposits) - max(float(treasury_paper), 0.0)) * f)
 
 
 def next_term_stock(stock: float, new_bank_financed: float, fin: dict) -> float:

@@ -33,7 +33,7 @@ class Money(BaseEngine):
     cadence = frozenset({"M"})
     reads = ("~rbk_policy.policy", "agriculture.food", "drivers.month", "effects.facts", "~ledger.balances", "~econ_m.sector_month", "~labour.month", "~investment.month")
     writes = ("money.month", "money.credit")
-    posts = ("currency", "repay", "bank_credit", "bank_repay", "bank_failure_loss", "interest:bank_loans", "interest:bank_deposits")
+    posts = ("currency", "repay", "currency_firm", "repay_firm", "bank_credit", "bank_repay", "bank_failure_loss", "interest:bank_loans", "interest:bank_deposits")
     handles = ("bank_failed", "bank_run")                  # T-0056: v2 only; the legacy path ignores them
     FX_PATH: Path | None = None
 
@@ -165,6 +165,31 @@ class Money(BaseEngine):
         if self.par_usd is None or self.fx is None:
             return 1.0
         return self.par_usd / fx.anchor_usd(self.fx, "INR", label)
+
+    def _portfolio(self, world, tick, cfg, v) -> list:
+        """A-BK-13 (params/money_v2.yaml portfolio): households and firms each move `speed` of the gap between their notes and their own
+        opening share of notes plus deposits, swapping notes for deposits. The share is fixed in the month before `from` (plus drift_year)."""
+        pc = cfg.get("portfolio") or {}
+        if not pc or tick.label < str(pc.get("from", "9999-99")):
+            return []
+        sh0 = v.setdefault("c_share0", {})
+        out = []
+        for who, up, down in (("hh", "currency", "repay"), ("firm", "currency_firm", "repay_firm")):
+            c, d = self._ledger_bal(world, who, "currency"), self._ledger_bal(world, who, "deposits")
+            tot = c + d
+            if tot <= 0.0:
+                continue
+            if who not in sh0:
+                sh0[who] = [c / tot, tick.year]
+            share = min(0.95, max(0.0, float(sh0[who][0]) + float((pc.get("drift_year") or {}).get(who, 0.0)) * (tick.year - int(sh0[who][1]))))
+            move = float(pc.get("speed", 0.25)) * (share * tot - c)
+            if move > 1e-6:
+                out.append({"kind": up, "frm": "rbk", "to": who, "amount_lakh": move, "instrument": "currency", "direction": "increase",
+                            "ref": "portfolio"})
+            elif move < -1e-6:
+                out.append({"kind": down, "frm": "rbk", "to": who, "amount_lakh": -move, "instrument": "currency", "direction": "decrease",
+                            "ref": "portfolio"})
+        return out
 
     def _ledger_bal(self, world, inst: str, instrument: str, sub: str = "main") -> float:
         """The ledger's balance at the last close (`~ledger.balances`; the engine's own books on a World whose lag store is empty)."""
@@ -334,7 +359,8 @@ class Money(BaseEngine):
             demand = bk.loan_demand(fin, out_ann, v["term"], lend)
             paper = self._ledger_bal(world, "bank", "gov_debt_dom")
             dep_led = max(0.0, self._ledger_bal(world, "hh", "deposits") + self._ledger_bal(world, "firm", "deposits") - loss_total)      # the ledger's deposit stock: what the banks can lend against (the engine's D is a base of its own, 4,500 against 8,200)
-            supply = bk.loan_supply(fin, bcfg, dep_led, book.panic, bk.share(book, bcfg), bk.capital_ratio(book, L * bk.share(book, bcfg)), rate, paper)
+            supply = bk.loan_supply(fin, bcfg, dep_led, book.panic, bk.share(book, bcfg), bk.capital_ratio(book, L * bk.share(book, bcfg)), rate, paper,
+                                  room_scaled=tick.label >= str(cfg.get("credit_room_from", "9999-99")))
             tgt = min(demand, supply)
             L1 = L + float(fin["speed"]) * (tgt - L)
             fill = 1.0 if demand <= 0.0 else min(1.0, L1 / demand)
@@ -378,6 +404,7 @@ class Money(BaseEngine):
         if abs(delta_lakh) > 1e-9:
             posts.append({"kind": "currency" if delta_lakh > 0 else "repay", "frm": "rbk", "to": "hh", "amount_lakh": abs(delta_lakh),
                           "instrument": "currency", "direction": "increase" if delta_lakh > 0 else "decrease"})
+        posts.extend(self._portfolio(world, tick, cfg, v))           # A-BK-13: surplus notes go back to the banks
         v["book"] = book.to_plain()
         v["dep"], v["loans"], v["cpi_prev"] = D_eff, L1, cpi
 

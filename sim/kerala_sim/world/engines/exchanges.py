@@ -95,7 +95,16 @@ class Exchanges(BaseEngine):
                 lend = float((world.get("~money.credit", self.key) or {}).get("lending_rate", ix["rate_ref"]))
             except KeyError:
                 lend = float(ix["rate_ref"])
-            mu = (float(ix["drift_year"]) + float(ix["beta_gap"]) * ((gap if gap is not None else float(ix["gap_ref"])) - float(ix["gap_ref"])) - float(ix["beta_rate"]) * (lend - float(ix["rate_ref"]))) / 12.0
+            g = (gap if gap is not None else float(ix["gap_ref"])) - float(ix["gap_ref"])
+            mu = (float(ix["drift_year"]) + float(ix["beta_gap"]) * g - float(ix["beta_rate"]) * (lend - float(ix["rate_ref"]))) / 12.0
+            an = ix.get("anchor") or {}
+            if an and label >= str(an.get("from", "9999-99")):
+                # A-EX3b: the index is a level, not an integral of the gap. Log index moves at kappa a year towards a fair value: the index at the
+                # switch, grown at drift_year, times exp(beta_gap x gap - beta_rate x rate gap). A lasting gap moves the level once, not for ever.
+                a0 = s.setdefault("anchor0", [s["index"], tick.year * 12 + tick.month])
+                yrs = (tick.year * 12 + tick.month - int(a0[1])) / 12.0
+                fair = float(a0[0]) * math.exp(float(ix["drift_year"]) * yrs + float(ix["beta_gap"]) * g - float(ix["beta_rate"]) * (lend - float(ix["rate_ref"])))
+                mu = (float(ix["drift_year"]) + float(an.get("kappa", 0.5)) * (math.log(fair) - math.log(s["index"]))) / 12.0
             ni = s["index"] * math.exp(mu + float(ix["sigma_month"]) * float(rng.standard_normal()))
             cr = c["crash"]
             h = s["hist"][-int(cr["window"]):]

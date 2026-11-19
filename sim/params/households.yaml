@@ -57,6 +57,10 @@ rice_rs_per_kg_1952: 0.45         # NEEDS-DATA (weak); only converts unmet Rs to
 tax_exemption: 45.0
 # A-EC38: retained profit as share of private sector value (econ_labour_households.yaml households.retained_profit_share)
 retained_share_of_value: 0.03
+# A-HH-2c (pilot 2026-11-19, C): the firms' liquidity. Retention rises by `speed` of the shortfall of the firms' notes plus deposits below their own
+# opening ratio to a month's private value (fixed in the first month from `from`), and falls when they hold more; the share kept stays in [0, 1].
+# Without it firms paid out all value added while households saved, and their deposits ran to an overdraft by 1961 (pilot 1959-78).
+firm_liquidity: {from: "1959-01", speed: 0.25}
 
 # Poverty line: the old engine's own line (econ households.poverty_line x survey_ratio, base-year Rs) moved with Kerala CPI from the engine's first month (A-HH-18)
 poverty_line_scale: 1.0

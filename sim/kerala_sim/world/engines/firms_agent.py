@@ -174,7 +174,23 @@ class FirmsAgent(BaseEngine):
         if L["ref"] is None and inc is not None:
             L["ref"] = inc
         idx = (inc / L["ref"]) if (inc and L["ref"]) else 1.0
-        ret = float(c["ret"]) - float(c["treaty_competition"]) + float(c["market_k"]) * (idx - 1.0)
+        crowd = 0.0
+        if c.get("real_from") and tick.label >= str(c["real_from"]) and inc:          # A-FI-L5b / A-FI-L11 (pilot 2026-11-19)
+            try:
+                cpi = float((world.get("~money.month", self.key) or {}).get("cpi_kerala") or 0.0)
+                N = world.get("~demography.N", self.key)
+                import numpy as np
+                pop = float(np.asarray(N, float).sum())
+            except KeyError:
+                cpi, pop = 0.0, 0.0
+            if cpi > 0 and pop > 0:
+                if L.get("sw") is None:                            # the switch: the nominal index so far, then real growth from here
+                    L["sw"] = {"idx": idx, "real": inc / cpi, "mkt": inc * pop / cpi, "n": max(L["n"], 1.0)}
+                sw = L["sw"]
+                idx = sw["idx"] * (inc / cpi) / sw["real"]           # A-FI-L5b: income per head in real terms (the nominal index rose with prices alone)
+                mkt = (inc * pop / cpi) / sw["mkt"]                  # A-FI-L11: the market (real income) against the switch
+                crowd = float(c.get("crowd_k", 0.0)) * math.log(max(L["n"], 1.0) / (sw["n"] * max(mkt, 1e-6)))
+        ret = float(c["ret"]) - float(c["treaty_competition"]) + float(c["market_k"]) * (idx - 1.0) - crowd
         rk = self._credit_for("light_mfg", tick.label, risks, c["export_share"])
         relief = 0.0
         try:
@@ -230,7 +246,7 @@ class FirmsAgent(BaseEngine):
         if tick.month == int(c["decision_month"]):
             for s, v in c["sectors"].items():
                 gap = float(v["ret"]) - hurdles[s] + entities.mod(world, "firm_return_add", 0.0)      # A-NE2 (T-0110, default off)
-                p_inv = 1.0 / (1.0 + math.exp(-c["logistic_k"] * gap))
+                p_inv = 1.0 / (1.0 + math.exp(min(700.0, -c["logistic_k"] * gap)))      # numerically safe: 0 for a gap far below the hurdle
                 firms = int(round(self.n[s]))
                 inv = int(rng.binomial(firms, p_inv)) if firms > 0 else 0
                 exits = int(rng.binomial(firms, c["exit_prob"])) if gap < -c["exit_margin"] and firms > 0 else 0
@@ -296,10 +312,11 @@ def credit_premium(world, label: str) -> float:
     s = b.get("sums") or {}
     dep, loans = float(s.get("deposits") or 0.0), float(s.get("loans") or 0.0)
     prem = float(p["k_ad"]) * max(0.0, (loans / dep if dep > 0 else 0.0) - float(p["ad_ref"]))
-    prem += float(p["k_bad"]) * max(0.0, (float(s.get("bad") or 0.0) / loans if loans > 0 else 0.0) - float(p["bad_ref"]))
+    bad = min(1.0, float(s.get("bad") or 0.0) / loans) if loans > 0 else 0.0      # A-FL-2b: bad loans are a share of loans, at most all of them
+    prem += float(p["k_bad"]) * max(0.0, bad - float(p["bad_ref"]))
     if b.get("failures_12m"):
         prem += float(p["failure_add"])
-    return prem
+    return min(prem, float(p.get("max_premium", 0.10)))                         # A-FL-2b: the premium has a ceiling
 
 
 def financed_share(world, label: str) -> float:

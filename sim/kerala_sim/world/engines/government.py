@@ -50,7 +50,7 @@ class Government(BaseEngine):
     key = "government"
     cadence = frozenset({"M"})
     phase = "decide"
-    reads = ("~econ.year", "~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~abkari.month", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~money.month", "~agriculture.ration", "~disasters.ledger", "~development.month",
+    reads = ("~econ.year", "~ledger.balances", "~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~abkari.month", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~money.month", "~agriculture.ration", "~disasters.ledger", "~development.month",
              "~capacity_state.index", "~identity.pressure", "~labour.month", "~firms_agent.stock", "~development.power", "~society.literacy", "~development.education")
     writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state", "government.recap", "government.plan")
     posts = ("loan", "repay", "interest:market_loans", "interest:ways_means", "interest:external_debt", "import")                 # L-1: treasury financing (loan, instrument gov_debt_dom)
@@ -639,6 +639,14 @@ class Government(BaseEngine):
             mkt_cap = float(f9["capacity"])
             rate = float(f9.get("yield") or rate)
         amort = self.mkt["stock"] / float(dc["market_term_years"])            # next year's principal falls due: gross borrowing need
+        fcfg = self.cfg.get("financing") or {}
+        pcap = fcfg.get("bank_paper_cap")
+        if pcap is not None and tick.label >= str(fcfg.get("bank_paper_cap_from", "9999-99")):                                   # A-DF5b: the banks' room for new paper, against their deposits at the last close
+            bal = self._get(world, "~ledger.balances", {}) or {}
+            bmain = (bal.get("bank") or {}).get("main") or {}
+            if bmain:                                          # no ledger close yet (a stub world): no cap
+                room = max(0.0, float(pcap) * float(bmain.get("deposits", 0.0)) - float(bmain.get("gov_debt_dom", 0.0)))
+                mkt_cap = min(mkt_cap, amort + room)
         service = self.mkt["interest_annual"] + self.wm["stock"] * float(dc["wm_rate"]) + self.wm.get("adhoc", 0.0) * float(dc["adhoc_rate"])
         overdraft = max(0.0, -float(sheet.get("gov_deposits_lakh") or 0.0))   # C-1: the treasury's declared overdraft is part of the year's borrowing need
         ec = self._credit_cfg()
