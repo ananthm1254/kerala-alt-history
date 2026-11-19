@@ -1,0 +1,156 @@
+# Levers generated from params/finance_links.yaml by tools/gen_levers.py. A dated change overrides the params file from its
+# month; the default mirrors that file and is informational.
+
+finance_links.F1.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F1.live_from"
+
+finance_links.F1.min_rate:
+  unit: number
+  default: 0.02
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F1.min_rate"
+
+finance_links.F1.max_rate:
+  unit: number
+  default: 0.12
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F1.max_rate"
+
+finance_links.F2.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F2.live_from"
+
+finance_links.F2.ad_ref:
+  unit: number
+  default: 0.6
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F2.ad_ref"
+
+finance_links.F2.k_ad:
+  unit: number
+  default: 0.05
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F2.k_ad"
+
+finance_links.F2.bad_ref:
+  unit: number
+  default: 0.05
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F2.bad_ref"
+
+finance_links.F2.k_bad:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F2.k_bad"
+
+finance_links.F2.failure_add:
+  unit: number
+  default: 0.01
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F2.failure_add"
+
+finance_links.F3.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F3.live_from"
+
+finance_links.F3.floor:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F3.floor"
+
+finance_links.F4.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F4.live_from"
+
+finance_links.F4.borrow_share:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F4.borrow_share"
+
+finance_links.F4.service_share:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F4.service_share"
+
+finance_links.F5.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F5.live_from"
+
+finance_links.F5.wealth_effect:
+  unit: number
+  default: 0.02
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F5.wealth_effect"
+
+finance_links.F6.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F6.live_from"
+
+finance_links.F8.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F8.live_from"
+
+finance_links.F8.k_fail:
+  unit: number
+  default: 0.5
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F8.k_fail"
+
+finance_links.F8.k_debt:
+  unit: number
+  default: 1.0
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F8.k_debt"
+
+finance_links.F8.debt_ref:
+  unit: number
+  default: 0.05
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F8.debt_ref"
+
+finance_links.F9.live_from:
+  unit: number
+  default: 9999
+  by: "claude"
+  changes: []
+  note: "params/finance_links.yaml F9.live_from"

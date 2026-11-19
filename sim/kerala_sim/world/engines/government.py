@@ -632,6 +632,12 @@ class Government(BaseEngine):
         bank_rate = float((self._get(world, "~money.month", {}) or {}).get("bank_rate", 0.03))
         rate = dk.loan_rate(bank_rate, dc)
         cap_share = float((self.cfg.get("financing") or {}).get("market_capacity_share", 0.25))
+        from .. import fin_links as fl                        # K3 F9 (A-FL-9): the RBK's paper market sets the market's capacity and the yield
+        f9 = getattr(self, "f9_paper", None) if fl.live(world, "F9", tick.label) else None
+        mkt_cap = cap_share * float(revenue)
+        if f9 and f9.get("capacity") is not None:
+            mkt_cap = float(f9["capacity"])
+            rate = float(f9.get("yield") or rate)
         amort = self.mkt["stock"] / float(dc["market_term_years"])            # next year's principal falls due: gross borrowing need
         service = self.mkt["interest_annual"] + self.wm["stock"] * float(dc["wm_rate"]) + self.wm.get("adhoc", 0.0) * float(dc["adhoc_rate"])
         overdraft = max(0.0, -float(sheet.get("gov_deposits_lakh") or 0.0))   # C-1: the treasury's declared overdraft is part of the year's borrowing need
@@ -640,7 +646,7 @@ class Government(BaseEngine):
         ext_draw, self.plan_credit_draw = float(self.plan_credit_draw), 0.0
         need = max(0.0, float(deficit_lakh) - ext_draw) + amort + service + overdraft
         wf = dk.waterfall_deposits(need, float(sheet.get("gov_deposits_lakh") or 0.0), sheet.get("cover_months"), revenue, spending,
-                                   cap_share * float(revenue), self.wm["stock"], dc,
+                                   mkt_cap, self.wm["stock"], dc,
                                    ring_fenced_lakh=float(getattr(self, "equalisation_account_lakh", 0.0)))   # T-0081 r2 (A-EQ4)
         m = tick.month + 1
         y = tick.year + (m - 1) // 12
@@ -1133,6 +1139,10 @@ class Government(BaseEngine):
             return res
         if not self.in_force:
             self.in_force = sorted(self._cat().in_force(tick.label))
+        from .. import fin_links as fl                        # K3 F9: keep the RBK's last paper market (published each December) while F9 is live
+        rb = fl.read(world, "finance.rbk", tick.label, "F9")
+        if rb and rb.get("paper_market"):
+            self.f9_paper = {k: rb["paper_market"].get(k) for k in ("capacity", "yield", "ask", "devolvement")}
         self._abias = dict(entities.mod_raw(world, "gov_bias", {}) or {})
         choices: list[dict] = []
         forks: list[dict] = []
@@ -1197,7 +1207,7 @@ class Government(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "government.json").write_text(json.dumps({"in_force": self.in_force, "bills": self.bills, "s0": self.s0,
-                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ext": self.ext, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, "equalisation_account_lakh": self.equalisation_account_lakh, **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
+                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ext": self.ext, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, "equalisation_account_lakh": self.equalisation_account_lakh, **({"f9_paper": self.f9_paper} if getattr(self, "f9_paper", None) else {}), **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "government.json"
@@ -1207,6 +1217,8 @@ class Government(BaseEngine):
             self.bias, self.ledger_rows, self.family = d["bias"], d["ledger_rows"], d["family"]
             self.adopted_at = d.get("adopted_at", {})
             self.tax_rows = d.get("tax_rows", [])
+            if d.get("f9_paper"):
+                self.f9_paper = d["f9_paper"]
             self.bank_failed_at = d.get("bank_failed_at")
             self.pending_exec, self.financing = d.get("pending_exec", []), d.get("financing", {})
             self.mkt, self.wm = d.get("mkt", {"stock": 0.0, "interest_annual": 0.0}), d.get("wm", {"stock": 0.0})

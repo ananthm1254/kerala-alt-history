@@ -970,6 +970,20 @@ class Politics(LocalBodiesMixin, BaseEngine):
         if _lm and _lm.get("grievance") is not None:
             lk = (_ld.par(world, tick.label).get("links") or {}).get("politics") or {}
             inp["land_hurt"] = {"grievance": _lm["grievance"], "k_land": float(lk.get("k_land", 0.3)), "k_landlord": float(lk.get("k_landlord", 0.2))}
+        from .. import fin_links as _fl                       # K3 F8 (A-FL-8): bank failures by division and debt by class, while finance_links.F8 is live
+        _fb = _fl.read(world, "finance.banks", tick.label, "F8")
+        if _fb is not None:
+            _fp = _fl.par(world, tick.label)["F8"]
+            _fh = getattr(world, "lag", {}).get("finance.households") or {}
+            _divs = ("travancore", "cochin", "malabar", "canara")
+            fail = [0.0] * 4
+            dep = float((_fb.get("sums") or {}).get("deposits") or 0.0) or 1.0
+            for f in _fb.get("failures_12m") or []:
+                if f.get("division") in _divs:
+                    fail[_divs.index(f["division"])] += float(f.get("deposits") or 0.0) / dep
+            dta = list((_fh.get("by_class") or {}).get("debt_to_assets") or [])
+            inp["fin_hurt"] = {"fail": fail, "debt_to_assets": dta, "k_fail": float(_fp["k_fail"]), "k_debt": float(_fp["k_debt"]),
+                               "debt_ref": float(_fp["debt_ref"])}
 
     def _hh_apply_classes(self, target) -> None:
         import numpy as np

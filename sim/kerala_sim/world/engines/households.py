@@ -123,7 +123,7 @@ class Households(BaseEngine):
     after = ("econ_m", "demography", "money", "agriculture", "investment")
     reads = ("econ_m.sector_month", "money.month", "agriculture.food", "~phase4.month", "~prod.dist", "~education.year")   # ~prod.dist: D23 L1, only when links.hh_income is live; ~education.year: A-ED-21
     writes = ("households.month", "households.class_share", "households.deprivation", "households.econ_view", "households.demand_year")
-    posts = ("consumption:", "profit:drawings")        # T-0095: from params/households.yaml flow_posts_from, native only
+    posts = ("consumption:", "profit:drawings", "hh_credit", "hh_repay", "interest:hh_debt")        # T-0095: from params/households.yaml flow_posts_from, native only
 
     pov_ring: list = []                                       # T-0112 G5: the last twelve monthly poverty headcounts (percent), from 1956
 
@@ -134,6 +134,7 @@ class Households(BaseEngine):
         self.D, self.U, self.C, self.K = (len(c["division_order"]), len(c["settlement_order"]), len(c["community_order"]), len(c["class_order"]))
         self.cs: np.ndarray | None = None          # (D, U, C, K) class share inside each (division, settlement, community)
         self.dep: np.ndarray | None = None         # (D, U, C, K) deposits memo, Rs lakh
+        self.fin_hist: list = []                   # K3: the last two Decembers of finance.households by class (debt, net worth, interest)
         self.unmet_months = np.zeros((self.D, self.U, self.C, self.K))
         self.base_m: np.ndarray | None = None      # (12, D, C, K) baseline deprived share (3-month mean) by calendar month
         self.base_cap: dict = {}                   # captured while no baseline file exists
@@ -472,11 +473,16 @@ class Households(BaseEngine):
             else:
                 clipped = True
         cons = prot + kappa * disc                                     # Rs lakh by cell
+        fin = self._fin_flows(world, tick, cons, P.shape) if c_econ is None else None   # K3 F4-F6: only where the cells set consumption (D30 3)
+        if fin is not None:
+            cons = np.maximum(cons + fin["cons_add"], prot)
         hh2 = float(cons.sum() - c_econ) if c_econ is not None else 0.0
         if clipped:
             hh2 = 0.0 if c_econ is None else hh2
         # deposits memo: saving = income - consumption; the draw is inside consumption
         sav = (income - cons).reshape(P.shape)
+        if fin is not None:                                            # K3: credit received less interest paid (A-FL-6); depositors' losses (A-FL-3)
+            sav = sav + fin["sav_add"].reshape(P.shape) - fin["loss"].reshape(P.shape)
         hh_invest = float(sum(float(p.get("amount_lakh", 0.0)) for p in posts if p.get("frm") == "hh" and ((str(p.get("kind", "")).startswith("investment:") and "instrument" not in p) or p.get("kind") == "share_issue")))
         if hh_invest > 0.0:                                            # T-0113 (D16 phase 5, live): housing and reinvested surplus are paid from the cells' saving (pro rata to positive saving, else to income)
             wgt = np.maximum(sav, 0.0)
@@ -531,6 +537,8 @@ class Households(BaseEngine):
                                      and "instrument" not in p and not p.get("capital")))
             good_totals = {g: float((spend_g[:, i] * Pf).sum()) for i, g in enumerate(cfg["goods"])}
             res_posts = flow_posts(float(cons.sum()), good_totals, float(surp.sum()), already_paid, cfg["goods_to_sector"])
+            if fin is not None:
+                res_posts += fin["posts"]
             flows = {"consumption_posted_lakh": round(float(sum(p["amount_lakh"] for p in res_posts
                                                                if p["kind"].startswith("consumption:"))), 3),
                      "already_paid_lakh": round(already_paid, 3),
@@ -614,6 +622,71 @@ class Households(BaseEngine):
                                                  "months": acc["months"]}, self.key)
 
     # ------------------------------------------------------------------ K1 land links (D26 3.3)
+    def _fin_flows(self, world, tick: Tick, cons: np.ndarray, shape) -> dict | None:
+        """K3 F4-F6 (D30): the cells' finance flows this month, Rs lakh by flattened cell, or None while all three are shadow.
+        F4 (A-FL-6): a class's yearly change in debt (finance.households, December to December) and its interest, a twelfth a month:
+        spending gains borrow_share x the new debt and loses service_share x the interest; the cells receive the debt and pay the
+        interest. Formal debt (bank, co-operative, government) is a ledger post (`hh_credit` / `hh_repay`, `interest:hh_debt`);
+        informal debt is lent by the owner class (inside households; it sums to zero). F5 (A-FL-4): wealth_effect x the class's
+        change in net worth, a twelfth a month. F6 (A-FL-3): money's depositors' loss this month falls on the cells' deposits in
+        the divisions of the banks finance shows failing, else on all cells by deposits. Classes spread over cells by consumption."""
+        from .. import fin_links as fl
+        lab = tick.label
+        fh = getattr(world, "lag", {}).get("finance.households")          # kept whatever the switches say (a memo: no output reads it while shadow)
+        if fh and fh.get("by_class") and fh.get("label") != (self.fin_hist[-1]["label"] if self.fin_hist else None):
+            self.fin_hist = (list(self.fin_hist) + [{"label": fh["label"], "debt": list(fh["by_class"]["debt"]),
+                             "net_worth": list(fh["by_class"]["net_worth"]), "interest": float(sum((fh.get("interest_paid") or {}).values())),
+                             "shares": dict(fh.get("debt_shares") or {})}])[-2:]
+        on = {k: fl.live(world, k, lab) for k in ("F4", "F5", "F6")}
+        if not any(on.values()):
+            return None
+        D, U, C, K = shape
+        n = D * U * C * K
+        out = {"cons_add": np.zeros(n), "sav_add": np.zeros(n), "loss": np.zeros(n), "posts": []}
+        kidx = np.tile(np.arange(K), D * U * C)
+        hist = getattr(self, "fin_hist", None) or []
+        p = fl.par(world, lab)
+        w_cls = np.zeros((K, n))
+        for k in range(K):
+            m = (kidx == k) * np.maximum(cons, 0.0)
+            w_cls[k] = m / m.sum() if m.sum() > 0 else 0.0
+        if len(hist) == 2:
+            a, b = hist
+            dD = (np.asarray(b["debt"], float) - np.asarray(a["debt"], float))[:K]
+            debt = np.asarray(b["debt"], float)[:K]
+            I = b["interest"] * debt / max(debt.sum(), 1e-12)
+            formal = sum(float(b["shares"].get(s, 0.0)) for s in ("bank", "coop", "government"))
+            if on["F4"]:
+                add = (float(p["F4"]["borrow_share"]) * dD - float(p["F4"]["service_share"]) * I) / 12.0
+                out["cons_add"] += add @ w_cls
+                recv = (dD - I) / 12.0
+                out["sav_add"] += recv @ w_cls
+                inf_net = float((dD.sum() - I.sum()) * (1 - formal)) / 12.0   # the informal lenders (owners) pay out the net informal flow
+                out["sav_add"] -= inf_net * w_cls[0]
+                f_debt, f_int = float(dD.sum() * formal) / 12.0, float(I.sum() * formal) / 12.0
+                if f_debt > 0:
+                    out["posts"].append({"kind": "hh_credit", "frm": "bank", "to": "hh", "amount_lakh": round(f_debt, 6)})
+                elif f_debt < 0:
+                    out["posts"].append({"kind": "hh_repay", "frm": "hh", "to": "bank", "amount_lakh": round(-f_debt, 6)})
+                if f_int > 0:
+                    out["posts"].append({"kind": "interest:hh_debt", "frm": "hh", "to": "bank", "amount_lakh": round(f_int, 6)})
+            if on["F5"]:
+                dW = (np.asarray(b["net_worth"], float) - np.asarray(a["net_worth"], float))[:K]
+                out["cons_add"] += (float(p["F5"]["wealth_effect"]) * dW / 12.0) @ w_cls
+        if on["F6"]:
+            loss = float(((world.state.get("money") or {}).get("credit") or {}).get("deposit_loss_lakh") or 0.0)
+            if loss > 0 and self.dep is not None:
+                dep = np.maximum(self.dep.reshape(-1), 0.0)
+                fb = getattr(world, "lag", {}).get("finance.banks") or {}
+                divs = [self.cfg["division_order"].index(f.get("division")) for f in (fb.get("failures_12m") or [])
+                        if f.get("label") == fb.get("label") and f.get("division") in self.cfg["division_order"]]
+                if divs:
+                    dix = np.repeat(np.arange(D), U * C * K)
+                    dep = dep * np.isin(dix, divs)
+                if dep.sum() > 0:
+                    out["loss"] = loss * dep / dep.sum()
+        return out
+
     def _land_rent(self, world, tick: Tick):
         """(D, U, C) rent shares from the land engine (last month's), or None while land.links.hh_rent is shadow."""
         from . import land
@@ -836,6 +909,8 @@ class Households(BaseEngine):
             data["l1_base"] = self.l1_base
         if getattr(self, "l4_acc", None):                     # D23 L4, only once the link has acted
             data["l4_acc"] = self.l4_acc
+        if self.fin_hist:                                      # K3 F4/F5: the last two Decembers of finance.households
+            data["fin_hist"] = self.fin_hist
         (folder / "households.json").write_text(json.dumps(data), encoding="utf-8")
 
     def load(self, folder) -> None:
@@ -853,6 +928,7 @@ class Households(BaseEngine):
         self.pov_ring = list(d.get("pov_ring", []))
         self.l1_base = d.get("l1_base", {})
         self.l4_acc = d.get("l4_acc")
+        self.fin_hist = list(d.get("fin_hist", []))
 
     def load_canon(self, world, tick: Tick, canon) -> Result:
         return Result()

@@ -788,7 +788,18 @@ class Finance(BaseEngine):
         bk.coop_dfi_step(self.cdfi, par, lev, agg, tick.year, tick.month)
         world.put("finance.banks", {"label": label, "unit": "Rs lakh", "aggregate": agg, "sums": bk.sums(self.bank_book),
                                     "banks": self.bank_book["banks"], "failed": self.bank_book["failed"], "events": events,
-                                    "coop": self.cdfi.get("coop"), "dfi": self.cdfi.get("dfi")}, self.key)
+                                    "coop": self.cdfi.get("coop"), "dfi": self.cdfi.get("dfi"),
+                                    "failures_12m": self._failures_12m(label)}, self.key)
+
+    def _failures_12m(self, label: str) -> list:
+        """K3 F2, F8: tier-A failures (merged or liquidated) in the twelve months to `label`, with the bank's division and deposits."""
+        y, m = int(label[:4]), int(label[5:7])
+        ago = f"{y - 1:04d}-{m:02d}"
+        banks = (self.bank_book or {}).get("banks") or {}
+        return [{"label": e["label"], "bank": e.get("bank"), "division": (banks.get(e.get("bank")) or {}).get("division"),
+                 "deposits": float(e.get("deposits") or 0.0), "kind": e["kind"]}
+                for e in (self.bank_book or {}).get("events", []) if isinstance(e, dict) and e.get("kind") in ("merged", "liquidated")
+                and str(e.get("label", "")) > ago]
 
     # ---------------------------------------------------------------------------------------------------- G2: company accounts
     def co_levers(self, world, label: str) -> dict:

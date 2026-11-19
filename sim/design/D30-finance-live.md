@@ -76,3 +76,21 @@ source of truth) → **F2, F3** (firms) → **F4, F5, F6** (households) → **F8
 | F3-U4 | Depositors' losses (F6) | (a) lost as the bank's shares say; (b) the RBK pays out at a haircut; (c) no losses | **(a)** until a deposit insurance act (D22 F-U6) |
 | F3-U5 | The government paper market (F9) replaces the waterfall's market-capacity number | (a) yes from its live date; (b) keep both, shadow F9 | **(a)**, as D22 F-U7 approved |
 | F3-U6 | Order | as section 2 | **as section 2** |
+
+## 9. As built (2026-11-19)
+All links built as section 2 (A-FL-1..9 in ENGINES.md; levers `finance_links.*`: the prefix differs from section 5's `finance.links.*`
+so it cannot clash with D22's `finance.*` register). F7 is K1's `land.links.finance_price`. With every switch at 9999, 1959 equals the
+run before K3 exactly.
+
+**Check (1959-60, non-canon, every link live from 1959-01, against all off):**
+- **F1 finding:** the RBK's loss rule, answered for the first time, raises the bank rate 3% to 7% by end-1960 (six steps up, one down),
+  chiefly to defend reserve cover (6.4 months against the 9-month target, `finance.rbk.cover_target`). Bank loans end 1960 20% lower
+  (Rs 2,399 against 3,000 lakh), GDP 0.4% lower. In shadow the moves never accumulated (A-FS-R3). For the user before F1 goes live:
+  accept, lower the cover target, or cap the rate (`finance_links.F1.max_rate`).
+- **F9 finding:** the paper market raises Rs 233 lakh at an 8% yield against the old rule's Rs 1,109 lakh, so monetised financing
+  doubles (Rs 920 to 1,811 lakh in the 1961 plan). That is D22's paper market saying the 1959 market cannot hold the debt; it needs the
+  user's sight with F1, since the two together decide the 1960s' money.
+- F2: premium near zero (advances/deposits 0.30); 1959 GDP -0.02%. F6: Rs 5-10 lakh of losses spread over cells. F3: the companies were fully
+  financed in 1959 (share 1). F4, F5 and F8 need finance.households' December figures (first published December 1959): F8 acts from 1960,
+  F4 and F5 from 1961, matching the approved live date.
+- Proposed live dates stand as F3-U2 (F1, F9, F2, F3 1960-01; F4-F6, F8 1961-01), **with the F1 and F9 findings put to the user first**.

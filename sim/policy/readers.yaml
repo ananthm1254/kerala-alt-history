@@ -55,4 +55,5 @@ overlay:
   research: {file: kerala_sim/world/engines/research.py, params: params/research.yaml}
   land: {file: kerala_sim/world/engines/land.py, params: params/land.yaml}
   links: {file: kerala_sim/world/links.py, params: params/links.yaml}
+  finance_links: {file: kerala_sim/world/fin_links.py, params: params/finance_links.yaml}
   prod: {file: kerala_sim/world/engines/prod.py, params: params/prod/prod.yaml, open_maps: [tech_first, tech_capital_mult, banned, prereq]}

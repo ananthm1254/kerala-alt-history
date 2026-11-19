@@ -130,6 +130,8 @@ def hurts(st, inp: dict, P: dict) -> dict:
     if inp.get("deprivation") is not None:                    # T-0084 (D13, A-HH-10): hardship from the household cells, by division x community x class
         for iss, v in deprivation_hurts(st, inp["deprivation"]).items():
             h[iss] += v
+    if inp.get("fin_hurt") is not None:                       # K3 F8 (A-FL-8): bank failures and debt, on the economic-distress issue
+        h["prices"] += fin_hurts(st, inp["fin_hurt"])
     if inp.get("land_hurt") is not None:                      # K1 (A-LD-31): the land engine's tenure grievance, by division x community x class
         h["land"] += land_hurts(st, inp["land_hurt"])
     for ev in inp.get("events", []):
@@ -203,6 +205,18 @@ def land_hurts(st, lh: dict) -> np.ndarray:
     out = np.zeros(st.X.shape[:4])
     for cls, k in (("tenant", lh["k_land"]), ("labourer", lh["k_land"]), ("owner", lh["k_landlord"])):
         out[:, :, ki[cls], :] += (k * g[:, :, ki[cls]])[..., None]
+    return out
+
+
+def fin_hurts(st, fh: dict) -> np.ndarray:
+    """K3 F8 (A-FL-8): k_fail x the deposit share lost to failures in a division over the last year (every class there), plus
+    k_debt x a class's debt-to-assets above debt_ref (every division)."""
+    out = np.zeros(st.X.shape[:4])
+    fail = np.asarray(fh.get("fail") or [0.0] * 4, float)[:4][st.E.div]                # (S,)
+    out += (fh["k_fail"] * fail)[:, None, None, None]
+    dta = np.asarray(fh.get("debt_to_assets") or [], float)
+    for k in range(min(len(dta), out.shape[2])):
+        out[:, :, k, :] += fh["k_debt"] * max(0.0, dta[k] - fh["debt_ref"])
     return out
 
 

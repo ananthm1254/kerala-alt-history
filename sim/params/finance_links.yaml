@@ -1,0 +1,34 @@
+# K3: the finance links (sim/design/D30-finance-live.md, approved 2026-11-19, F3-U1..U6). Each link is a switch `live_from` (a year;
+# 9999 = shadow: the reader ignores finance and the World replays exactly). Every leaf is a lever `finance_links.<path>`
+# (policy/params/finance_links.yaml, tools/gen_levers.py), read through levers.overlay. Assumptions A-FL-* in sim/ENGINES.md.
+# F7 (land and gold prices out) is carried by K1: land.links.finance_price makes finance's land index follow the land engine's price.
+F1:                       # the RBK's recommended bank rate becomes money's bank rate (A-FL-1)
+  live_from: 9999
+  min_rate: 0.02          # money's bounds on the rate (C)
+  max_rate: 0.12
+F2:                       # bank credit supply into the firms' hurdle (A-FL-2, C): premium = k_ad x max(0, advances/deposits - ad_ref)
+  live_from: 9999         #   + k_bad x max(0, bad loans/loans - bad_ref) + failure_add while a tier-A bank failed in the last 12 months
+  ad_ref: 0.60
+  k_ad: 0.05
+  bad_ref: 0.05
+  k_bad: 0.5
+  failure_add: 0.01
+F3:                       # finance of investment (A-FL-5, C): the firms' capex x the named companies' financed share (1 - unfinanced / capex)
+  live_from: 9999
+  floor: 0.5              # the financed share never falls below this (the register is 25 companies, not every firm)
+F4:                       # household credit and debt service into the cells' spending (A-FL-6, C)
+  live_from: 9999
+  borrow_share: 1.0       # share of a class's net new debt (the year's rise) spent
+  service_share: 1.0      # share of a class's interest paid out of spending
+F5:                       # wealth into spending (A-FL-4): D22's 0.02 on the change in a class's net worth over the year
+  live_from: 9999
+  wealth_effect: 0.02
+F6:                       # depositors' losses by cell (A-FL-3): money's bank_failure_loss falls on the cells of the failed banks' divisions
+  live_from: 9999
+F8:                       # bank failures and debt into politics (A-FL-8, C)
+  live_from: 9999
+  k_fail: 0.5             # hurt on every class in a division where a bank failed in the last 12 months (x its deposit share lost)
+  k_debt: 1.0             # hurt on a class by its debt-to-assets above debt_ref
+  debt_ref: 0.05
+F9:                       # the government paper market replaces the waterfall's market-capacity number (A-FL-9, D22 F-U7)
+  live_from: 9999

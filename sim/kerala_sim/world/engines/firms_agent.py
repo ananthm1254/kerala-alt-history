@@ -216,6 +216,7 @@ class FirmsAgent(BaseEngine):
         if tick.label < c["active_from"]:
             return res
         risks = self.risks(world, tick)
+        risks["credit"] = risks["credit"] + credit_premium(world, tick.label)     # K3 F2 (A-FL-2): 0 while finance_links.F2 is shadow
         self._xc = self._export_credit(world, tick, risks)          # T-0112 C1: nothing before 1956-07
         relief = 0.0
         if tick.label >= c["light_mfg"]["active_from"]:        # T-0089: new issues on the exchange lower the large sectors' hurdle (A-EX7); nothing before 1955
@@ -234,7 +235,7 @@ class FirmsAgent(BaseEngine):
                 inv = int(rng.binomial(firms, p_inv)) if firms > 0 else 0
                 exits = int(rng.binomial(firms, c["exit_prob"])) if gap < -c["exit_margin"] and firms > 0 else 0
                 self.n[s] = max(0.0, self.n[s] - exits)
-                self.annual[s] = inv * float(v["capex_lakh"])
+                self.annual[s] = inv * float(v["capex_lakh"]) * financed_share(world, tick.label)   # K3 F3 (A-FL-5): 1 while shadow
                 res.draws.append({"engine": self.key, "label": tick.label, "what": f"invest {s}", "p": round(p_inv, 4), "value": inv})
         entries = 0
         for s, v in c["sectors"].items():
@@ -283,3 +284,33 @@ class FirmsAgent(BaseEngine):
             self.n, self.annual, self.strikes = d["n"], d["annual"], d.get("strikes", [])
             self.light = d.get("light")
             self.row_ring = list(d.get("row_ring", []))
+
+
+def credit_premium(world, label: str) -> float:
+    """K3 F2 (A-FL-2): the banks' credit premium on the lending rate in the hurdle, from last month's finance.banks; 0 while shadow."""
+    from .. import fin_links as fl
+    b = fl.read(world, "finance.banks", label, "F2")
+    if not b:
+        return 0.0
+    p = fl.par(world, label)["F2"]
+    s = b.get("sums") or {}
+    dep, loans = float(s.get("deposits") or 0.0), float(s.get("loans") or 0.0)
+    prem = float(p["k_ad"]) * max(0.0, (loans / dep if dep > 0 else 0.0) - float(p["ad_ref"]))
+    prem += float(p["k_bad"]) * max(0.0, (float(s.get("bad") or 0.0) / loans if loans > 0 else 0.0) - float(p["bad_ref"]))
+    if b.get("failures_12m"):
+        prem += float(p["failure_add"])
+    return prem
+
+
+def financed_share(world, label: str) -> float:
+    """K3 F3 (A-FL-5): the named companies' financed share of capex (built / capex) in the last finance.companies, floored; 1 while shadow."""
+    from .. import fin_links as fl
+    c = fl.read(world, "finance.companies", label, "F3")
+    if not c:
+        return 1.0
+    acc = (c.get("accounts") or {}).values()
+    capex = sum(float(a.get("capex") or 0.0) for a in acc)
+    built = sum(float(a.get("built") or 0.0) for a in acc)
+    if capex <= 0:
+        return 1.0
+    return max(float(fl.par(world, label)["F3"]["floor"]), min(1.0, built / capex))

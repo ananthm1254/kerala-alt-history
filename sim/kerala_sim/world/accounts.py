@@ -52,6 +52,8 @@ KIND_BLOCK: dict[str, tuple[str, ...]] = {
     "repay:private_credit": ("financial_other",),
     "bank_credit": ("financial_other",),
     "bank_repay": ("financial_other",),
+    "hh_credit": ("financial_other",),       # K3 F4: households' formal borrowing
+    "hh_repay": ("financial_other",),
     "bank_failure_loss": ("financial_other",),
     "currency": ("financial_other",),
     "default:private_credit": ("financial_other",),

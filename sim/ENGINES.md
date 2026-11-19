@@ -1499,3 +1499,22 @@ agriculture (rice yield), finance (G4 land index), politics (`sentiment.land_hur
 | A-LD-34 | Finance's land index follows land's price (mean of the four mainland divisions) once finance_price is live | C | finance.step_households |
 | A-LD-35 | The Karshaka Sangham in the community engine: avarna, membership 0.05, cohesion 0.6, ally Communist, active only behind land.links.organisation | C | params/community.yaml |
 | A-LD-36 | Households' rent shares are the customary pre-Act rates (A-HH-4), so the fair rent lowers Malabar and Canara rent once hh_rent is live (Malabar 0.55 to about 0.36); `calibrate_opening: 1` would instead make the switch neutral (implies a 0.9 customary rate, rejected) | C | calibrate_opening |
+
+## D30: finance live links, K3 (builder Claude, 2026-11-19)
+Switches `params/finance_links.yaml` (levers `finance_links.*`, 22), module `world/fin_links.py` (read/live/par, the D23 pattern); finance
+declares its own channels as lagged reads so `world.lag` holds them. Readers: money (F1), firms_agent `credit_premium` (F2) and
+`financed_share` (F3), households `_fin_flows` (F4-F6, with ledger kinds `hh_credit`, `hh_repay`, `interest:hh_debt`), politics and
+`sentiment.fin_hurts` (F8), government `_plan_financing` (F9). F7 is K1's `land.links.finance_price`. Finance now publishes
+`finance.banks.failures_12m` and money `money.credit.deposit_loss_lakh`. Tests `tests/test_finance_live.py`. 1959 with every switch at
+9999 equals the run before K3 exactly.
+
+| Id | Assumption | Grade | Where |
+|---|---|---|---|
+| A-FL-1 | The RBK's recommended bank rate (finance.rbk, quarterly) becomes money's rate, held between 2% and 12%; it replaces money's schedule and rbk_policy's add while F1 is live | B (method) | money._step_v2 |
+| A-FL-2 | Credit premium in the hurdle = 0.05 x max(0, advances/deposits - 0.6) + 0.5 x max(0, bad/loans - 0.05) + 0.01 while a tier-A bank failed in 12 months | C | firms_agent.credit_premium |
+| A-FL-3 | Money's depositors' loss falls on the cells' deposits of the divisions of finance's failures that month, else on every cell by deposits | B | households._fin_flows |
+| A-FL-4 | Wealth effect 0.02 on a class's yearly change in net worth, a twelfth a month | C | households._fin_flows |
+| A-FL-5 | Firms' capex x the named companies' financed share (built / capex), floored at 0.5 | C | firms_agent.financed_share |
+| A-FL-6 | A class's yearly change in debt and its interest (by its debt share), a twelfth a month, into spending; formal shares (bank, co-op, government) post to the ledger, informal debt is lent by the owner class (sums to zero); needs two Decembers of finance.households, so it acts from 1961 | C | households._fin_flows |
+| A-FL-8 | Bank failures (deposit share lost, by division) x 0.5 and a class's debt-to-assets above 0.05 x 1.0 add to the "prices" (economic distress) issue | C | sentiment.fin_hurts |
+| A-FL-9 | The paper market's December capacity and yield replace the waterfall's 25%-of-revenue market capacity and the loan rate at the next budget | B (D22 F-U7) | government._plan_financing |

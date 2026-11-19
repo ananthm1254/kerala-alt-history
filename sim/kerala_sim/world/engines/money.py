@@ -254,6 +254,14 @@ class Money(BaseEngine):
             rate += float(world.get("~rbk_policy.policy", self.key).get("bank_rate_add", 0.0)) / 100.0
         except (KeyError, AttributeError):
             pass
+        from .. import fin_links as fl                        # K3 F1 (A-FL-1): the RBK's recommended bank rate, within bounds, while F1 is live
+        rb = fl.read(world, "finance.rbk", label, "F1")
+        if rb and (rb.get("recommended") or {}).get("bank_rate") is not None:
+            if rb.get("label") != v.get("f1_label"):
+                v["f1_label"], v["f1_rate"] = rb.get("label"), float(rb["recommended"]["bank_rate"])
+        if v.get("f1_rate") is not None and fl.live(world, "F1", label):
+            b1 = fl.par(world, label)["F1"]
+            rate = min(max(float(v["f1_rate"]), float(b1["min_rate"])), float(b1["max_rate"]))
         self.ms.bank_rate = rate
         lend, dep_rate = bk.lending_rate(rate, bcfg), bk.deposit_rate(rate, bcfg)
         v["ucc"].append(lend)
@@ -379,6 +387,7 @@ class Money(BaseEngine):
         world.put("money.credit", {"label": label, "user_cost_lag3": ucc_lag3, "lending_rate": lend, "credit_index": ci,
                                    "india_growth_factor": gf, "bank_loans_lakh": L1, "bank_deposits_lakh": D_eff,
                                    "small_open": book.n_small_open, "panic": book.panic, "failed_total": book.failed_total,
+                                   "deposit_loss_lakh": loss_total,                       # K3 F6: households spread it over the cells
                                    **({"credit_fill": fill, **{"p5_" + k: x for k, x in v["p5"].items()}} if fill is not None else {})}, self.key)
         reserves = self._ledger_bal(world, "rbk", "reserves")
         mo = {"wpi_india": now_wpi, "cpi_kerala": cpi, "bank_rate": rate, "peg_inr_per_krs": 1.0, "rbk_notes_crore": notes,
