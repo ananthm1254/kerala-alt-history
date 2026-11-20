@@ -17,6 +17,7 @@ aliases: [Essential Commodities (Control) Act 1959, Kerala Essential Commodities
 | | |
 |---|---|
 | Act | 14 of 1959 |
+| Text | [[The Kerala Essential Commodities (Control) Act, 1959 (text)|Authorised English text]] |
 | Preceded by | the (No. 2) and (No. 3) Bills, withdrawn 5 November 1959 by [[Pattom Thanu Pillai]] |
 | Assent | 1 December 1959, by [[Chithira Thirunal]] |
 | Subject | Hoarding and the retail price of rice and paddy |

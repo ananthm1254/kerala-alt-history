@@ -17,6 +17,7 @@ aliases: [Municipalities (Amendment) Act 1959]
 | | |
 |---|---|
 | Act | 8 of 1959 |
+| Text | [[The Kerala Municipalities (Amendment) Act, 1959 (text)|Authorised English text]] |
 | Assent | 18 November 1959, by [[Chithira Thirunal]] |
 | Amends | [[Kerala Municipalities Act 1953]] |
 | Companion | [[Kerala Village Panchayats (Amendment) Act 1959]] (Act 12) |

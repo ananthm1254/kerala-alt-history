@@ -17,6 +17,7 @@ aliases: [Agriculturists' Debt Relief Act 1959, Debt Relief Act 1959]
 | | |
 |---|---|
 | Act | 17 of 1959 |
+| Text | [[The Kerala Agriculturists' Debt Relief Act, 1959 (text)|Authorised English text]] |
 | Assent | 4 December 1959, by [[Chithira Thirunal]] |
 | Covers | farmers with under 5 acres |
 | Debts | contracted before 1 January 1958 |

@@ -17,6 +17,7 @@ aliases: [Village Panchayats (Amendment) Act 1959, Village Panchayats (Amendment
 | | |
 |---|---|
 | Act | 12 of 1959 |
+| Text | [[The Kerala Village Panchayats (Amendment) Act, 1959 (text)|Authorised English text]] |
 | Introduced | 11 February 1959, by [[C. Kesavan]] |
 | Select committee | 15 members; reported 7 July 1959 |
 | Assent | 27 November 1959, by [[Chithira Thirunal]] |

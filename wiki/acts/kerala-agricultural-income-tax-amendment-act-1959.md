@@ -17,6 +17,7 @@ aliases: [Agricultural Income Tax (Amendment) Act 1959]
 | | |
 |---|---|
 | Act | 2 of 1959 |
+| Text | [[The Kerala Agricultural Income Tax (Amendment) Act, 1959 (text)|Authorised English text]] |
 | Assent | 2 March 1959, by [[Chithira Thirunal]] |
 | Effect | from 1 July 1959 |
 | Applies to | plantations and holdings over 15 acres |
