@@ -30,6 +30,8 @@ build happens during the year session: a fault that needs code goes to the build
 | R12 | **Real people:** no deaths, no early deaths. Registry death dates missing (the check's warning). | Accept |
 
 ## R1 for the user
+**Answer (2026-11-20, user: "take this year as canon now and keep the data"): (a)**: 1959 stands as run; the cuts take effect from January 1960; A2 in `collab/BUILDS-BEFORE-1960.md`.
+
 - **(a) Defer the fix to the build session (recommended).** Canon for 1959: the two cuts are announced (February, the Government; March, its answer
   in the prices debate) and take effect **with the January 1960 repricing**. The build makes the lever act as an offset to the repricing from
   1960. 1959 stands as run, and the halts' answers stand.

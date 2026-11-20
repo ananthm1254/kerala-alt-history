@@ -43,7 +43,7 @@ Gather from canon, never from the engine's internals:
    - **The enacting formula** (proposed 2026-11-20, for the user's approval at the first paper): "BE it enacted by the Maharaja and
      Parliament of Kerala in the ninth year of the Constitution as follows:—". The year of the Constitution runs from 25 July: 1959-60 is the
      ninth.
-   - The Constitution says Acts are enacted in Malayalam and English, the Malayalam prevailing (Art. at the end of Part IX). The paper is
+   - The Constitution says Acts are enacted in Malayalam and English, the Malayalam prevailing (Article 143, by analogy for Acts). The paper is
      the authorised English text; say so in a one-line note under the title.
    - Money: "Rs", lakh and crore as the pages use them. Dates in English, with the Malayalam Era only where the timeline gives it.
 5. **Path:** `wiki/acts/texts/<slug>-bill.md` or `<slug>-act.md`, with front matter (title, type: act-text, date, status: alternate, related:

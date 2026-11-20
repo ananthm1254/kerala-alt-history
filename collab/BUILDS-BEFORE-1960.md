@@ -1,0 +1,51 @@
+# Builds and fixes before the 1960 year
+
+The user asked for this on 2026-11-20: the fixes and builds found while running 1959 (the halt pilot) go in one list, to be picked up in a
+build session **before the 1960 year starts**.
+- The detail and history of each item: `collab/pilot/1959-builds-queue.md` (Q-numbers) and `collab/pilot/1959-run-review.md` (R-numbers).
+- The method: `collab/pilot/1959-halt-format.md`.
+- A build session works down this file. For each item it marks the status here and in the queue, logs any assumption in `sim/ENGINES.md`,
+  adds a test, and runs the full suite once at the end.
+
+## A. Must be done before the 1960 run
+| Item | What | Why it matters in 1960 | Source |
+|---|---|---|---|
+| A1 | **Taxation engine** (user, halt 2): taxes as schedules with bands, thresholds, exemptions and who pays; feeding households, firms, prices, the budget and politics; set by the government at the budget and tax-bill halts | the agricultural income tax on plantations and holdings over 15 acres is uniform today; canon has had paper amendments of a tax the engine never levied (A-PA-TX2) | Q9 |
+| A2 | **Ration lever:** a ration price cut or rise acts as an offset to the January repricing (A-RT9b) from its month; the 1959 cuts (Rs 2 a maund) take effect from January 1960 | every ration price step since 1956 has been paper; the 1959 canon says the cuts start in January 1960 | Q15, R1 |
+| A3 | **Election campaign stop and counting rounds,** with seat tables saved in the run | the first local elections, November 1960 (campaign from about August) | Q2 |
+| A4 | **Local-government law with effects** (`B-local-government`): the Election Commissioner, single-member wards, SC/ST seats and a women's seat, the 10% land-revenue grant from April 1961 | the Panchayats and Municipalities (Amendment) Acts 1959 (Acts 12 and 8) govern the 1960 polls | Q12 |
+| A5 | **Industry recapitalisation as a dated lever** | Kayamkulam unit 1 and the export mill stalled for want of it; the user chose Rs 350 lakh | Q11, R10 |
+| A6 | **The Plan's sector heads:** take the food department's handling head out of works, or rename it as food storage | Rs 213.5 lakh of 1959-60 Plan money landed there, booked to 1960 | Q16, R4 |
+| A7 | **The budget speech's revenue includes the year's tax measures;** the Finance Bill's division text; marks reach finance bills | the 1960 budget halt needs a true draft deficit | Q14, R2, R5, R6 |
+| A8 | **Rice import policy as a lever** | stocks fell to 1.5 months in November 1959 with no steerable answer | Q13 |
+| A9 | **A signed foreign credit moves money** (the Soviet credit for Kayamkulam unit 2, Rs 248 lakh); for now it runs through the Plan's credit share (0.23) | unit 2 starts in 1960 | Q3 |
+
+## B. Halt machinery (the next year's halts depend on them)
+| Item | What | Source |
+|---|---|---|
+| B1 | A `declined` answer in the steering file for drawn party foundings, splits and other major draws | Q10 |
+| B2 | Apply the steer's `forbid` and `bias` directives (validated but read by nothing) | Q5 |
+| B3 | Pinned bills that carry D28 effects (set_param, switch, institution, programme), applied on assent | Q8 |
+| B4 | Routine bills under the act-effects contract: titles with a lever get one, the rest stay paper and are labelled so on the order paper | Q6 |
+| B5 | A functional test that a budget pin reaches the July budget | Q4 |
+| B6 | A look-ahead command: a scratch copy of a halted run carried to a later month (junctioned runs folder, as at halt 4) for the halt card's draft budget and order paper | halt 4 |
+| B7 | `world propose` and the halt cards show the budget, the Annual Plan, the financing mix and the links in force | lesson list |
+
+## C. Smaller and later
+| Item | What | Source |
+|---|---|---|
+| C1 | Bank resolution (`B-bank-resolution`) | Q7 |
+| C2 | One owner each for unemployment and poverty (labour 4.8% against econ 8.0%; cells 50.1% against econ 46.2%) | R8 |
+| C3 | Seed variation does not reach the economy (identical bands) | proposal G1 |
+| C4 | Registry death dates, so the office-dead check runs | R12 |
+| C5 | Project text: a stalled project is not "finished" the next month without a resumption event | R9 |
+
+## D. Method and housekeeping (user, 2026-11-20)
+- **D1. Rewrite the year-cycle skills** from the 1959 method: `simulate` and year-research, year-proposal, run-review, month-pages,
+  year-annual, year-approve. Fold in `collab/pilot/1959-halt-format.md` (the halts, halt cards with data-led bills and their contents, no
+  builds in the year session, look-aheads, checking the law in force) and its lessons list. Add a **build skill** that works this file.
+  Retire the old versions to an archive folder.
+- **D2. Merge this branch into `main`.** `claude/brave-rubin-22qp6n` is 150 commits ahead and 0 behind, so it fast-forwards. Before
+  merging, the user's own uncommitted edits in the main checkout stay untouched. The set-aside branches `adv/1959-spending` and
+  `adv/1959-kickoff` are left as they are (the useful parts were ported, T-0145).
+- **D3.** Bill and Act papers (skill bill-paper) for the five 1959 Acts with settled contents, once the enacting formula is approved.
