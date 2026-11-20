@@ -178,3 +178,75 @@ passed without their contents being settled. Proposed contents, for the pages an
   - in force from 1 July.
   - Options: (a) as above; (b) a flat step on all assessees; (c) your changes.
 - **Recommended: (a) and (a).**
+
+**Answer (2026-11-20):** "All as recommended", then "Drop the bill". The 1959 Foreign Contributions bill duplicated Act 13 of 1957 (Claude's
+error), so it was removed and the year rerun from January (the February archive kept no pause). The rerun went differently in the House:
+- the government lost three party-line votes in February: Entertainment Tax 73-73 (casting vote), Court Fees 72-74, Electricity Supply 63-63.
+  The run carried on, and the defeated bills came back as ordinances in April-May;
+- the Agricultural Income Tax (Amendment) Act became Act 2 of 1959;
+- the Soviet credit was signed in May;
+- in May the run drew a **split of the KSC** (p 0.002).
+
+## Halt 3: the KSC split (1959-05, unscheduled)
+**Answer (2026-11-20):** "Drop the party split". There is no steer form that declines a drawn split, so the KSC's split hazard was multiplied
+by 0.001 for May only (`ksc-split-declined-1959-05`; builds queue Q10). Resumed from the May pause; archived as `_archive_world-1959-steer-s1959-r4`.
+
+## Halt 4: June: the Planning Board, the budget and the July session (1959-06, planned)
+A scratch look-ahead to July (a copy, not canon: scratchpad `look/runs`) shows what the engine would do on its own.
+
+**Since May.**
+- Approval 32.3%; KSC 37.7%, CPK 30.2%.
+- **Prices have slowed:** +2.1% on the year in June, +0.8% by July in the look-ahead.
+- Poverty (12-month) 51.2%; unemployment 4.8%.
+- Reserve Bank cover back to **6.3 months**.
+- **Rice stocks are falling:** 2.5 months, 2.2 by July.
+- **The industry account is overdrawn by Rs 300 lakh.** In the look-ahead, work on Kayamkulam unit 1 and the Vizhinjam fishing harbour
+  stalls on 1 July for want of money.
+
+**The engine's own July budget (look-ahead):**
+- Revenue Rs 3,770 lakh, expenditure Rs 5,690 lakh, a **deficit of Rs 1,920 lakh**.
+- Financing: market loans Rs 943 lakh, foreign Plan credit Rs 628 lakh, Reserve Bank Rs 913 lakh.
+- **Check before quoting:** the printed revenue is the same figure as before this year's tax measures. The year's measures add **Rs 524 lakh**
+  in the ledger: sales tax to 3% (+330), abkari (+131), excise (+34), agricultural income tax (+22) and plantation tax (+7).
+  So the deficit actually financed may be nearer Rs 1,400 lakh (run review).
+- Ration line: a margin of Rs 286 lakh to the treasury, even after the two cuts.
+- Recapitalisation of the industry account: Rs 100 lakh.
+
+**The Annual Plan 1959-60 (the Board's tranche, engine):**
+- **Rs 1,570 lakh,** limited by resources, against Rs 3,768 lakh on the Plan's pace: a shortfall of Rs 1,904 lakh.
+- Capital Rs 1,099 lakh and revenue Rs 471 lakh, including Rs 628 lakh of foreign credit.
+- By head: education 200, health 127, housing 36, **industry 379**, agriculture 136, irrigation 93, power 93, transport 36.
+- **Nothing of the Rs 3,500 lakh reserve list is released.** The Soviet credit is signed but not counted (Q3).
+
+**The July-August session.** 21 sittings, 7 July to 4 August.
+- **The Finance Bill:** in the look-ahead the record reads "passes the Finance Bill, lost 75-76". Either the engine's text is wrong, or the
+  money bill was lost by one vote (run review).
+- Replacement bills for four ordinances: District Boards, Court Fees (Second Amendment), Industrial Disputes (Third Amendment) and
+  Electricity Supply (Second Amendment).
+- The Village Panchayats and Industrial Disputes bills come back from select committee.
+
+**Suggestions (recommended first).**
+- **J1. The Plan's size this year:**
+  - (a) **Borrow more:** the market-borrowing share 0.25 → 0.35 (`fiscal.plan.borrow_share`). This lifts the tranche by about Rs 380 lakh, to
+    about Rs 1,950 lakh, without more money from the Reserve Bank.
+  - (b) The engine's Rs 1,570 lakh.
+  - (c) A pause: pace 0.8.
+- **J2. Unstall Kayamkulam and Vizhinjam:**
+  - (a) the industry recapitalisation head from Rs 100 to **Rs 350 lakh** (budget pin), which clears the overdraft;
+  - (b) the engine's Rs 100 lakh: the works stay stalled into 1960.
+- **J3. The Soviet credit's money:** (a) the foreign-credit share 0.20 → 0.23 from July (`fiscal.plan.credit_share`), about Rs 100 lakh a year
+  while unit 2 is built at 2.5% (Q3's interim route).
+- **J4. Jobs, the promise made in March:** (a) public works +Rs 75 lakh (budget pin), a works programme in the lean months; (b) +Rs 40 lakh; (c) none.
+- **J5. Taxes:** (a) **no new tax this budget.** Sales tax went to 3% in April, excise up 10% in May, and the agricultural income tax step comes
+  in July. (b) A further sales-tax step.
+- **J6. The Finance Bill:** (a) **mark its third reading** for a halt, so a one-vote defeat comes to you; (b) let it run.
+- **J7. Bill contents** (rule of halt 2). The session's bills are routine and stay on paper unless you give one substance. Candidate: the
+  **Village Panchayats (Amendment) Bill**, which sets the rules for the 1960 local elections. Its effects need build `B-local-government`
+  (open), so the contents would be canon text only. (a) Leave it on paper; (b) settle its contents now (reserved seats, the franchise age,
+  the election month).
+- **J8. The three February defeats:** (a) **confirm the ministry carried on** (as 1958; the run already did); (b) a confidence motion in the
+  July session (a pinned debate).
+
+**Recommended:** J1 (a), J2 (a), J3 (a), J4 (a), J5 (a), J6 (a), J7 (a), J8 (a).
+Together J1-J4 add about Rs 700 lakh of spending. Most of it is borrowed from the market or comes from the Soviet credit, and the reserve
+cover stays above six months in the look-ahead's path. Watch it at the November halt.
