@@ -40,9 +40,11 @@ Gather from canon, never from the engine's internals:
      Memorandum and a Memorandum regarding delegated legislation. Then the clauses. A money bill also carries the Speaker's certificate.
    - **Act:** the Act number, the long title and the date of assent. Then the enacting formula (below), the sections and any Schedule.
      "Assented to by the Maharaja on ..." appears under the title.
-   - **The enacting formula** (proposed 2026-11-20, for the user's approval at the first paper): "BE it enacted by the Maharaja and
-     Parliament of Kerala in the ninth year of the Constitution as follows:—". The year of the Constitution runs from 25 July: 1959-60 is the
-     ninth.
+   - **The enacting formula** (approved by the user 2026-11-21): "BE it enacted by the Maharaja and Parliament of Kerala in the
+     <ordinal> year of the Constitution as follows:—". The year of the Constitution runs from 25 July (adopted 25 July 1951): 25 July 1959
+     to 24 July 1960 is the ninth, so an Act assented before 25 July takes the previous ordinal (Act 2 of 1959, 2 March: "eighth").
+   - **Rates the halt settled only as a step** (no figure): write the step in legal form (e.g. "at the rate specified for the next
+     higher slab"), never an invented figure.
    - The Constitution says Acts are enacted in Malayalam and English, the Malayalam prevailing (Article 143, by analogy for Acts). The paper is
      the authorised English text; say so in a one-line note under the title.
    - Money: "Rs", lakh and crore as the pages use them. Dates in English, with the Malayalam Era only where the timeline gives it.

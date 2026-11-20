@@ -1,5 +1,7 @@
 # 1959 pilot: the year run with halts (user, 2026-11-20)
 
+**Folded into the skills 2026-11-21** (D1): `simulate`, its constituent skills and the new `year-builds`. This file is the record.
+
 A trial of a new shape for the year cycle (skill `simulate`). Same phases as before; what changes is the run itself.
 
 ## Rules

@@ -42,7 +42,7 @@ build session **before the 1960 year starts**.
 | C6 | **Senate duplicate seats:** at the 1959 half-renewal four people (A. Chathan, O. G. Kunjan, M. George Pothen, A. V. Usman Haji) took a 1959-65 seat while still holding a 1956-62 one (same person id). Bar a sitting senator from the renewal draw; settle the four in canon (the pages name no senator) | approval 1959 |
 
 ## D. Method and housekeeping (user, 2026-11-20)
-- **D1. Rewrite the year-cycle skills** from the 1959 method: `simulate` and year-research, year-proposal, run-review, month-pages,
+- **D1 (done 2026-11-21).** Rewrite the year-cycle skills from the 1959 method: `simulate` and year-research, year-proposal, run-review, month-pages,
   year-annual, year-approve. Fold in `collab/pilot/1959-halt-format.md` (the halts, halt cards with data-led bills and their contents, no
   builds in the year session, look-aheads, checking the law in force) and its lessons list. Add a **build skill** that works this file.
   Retire the old versions to an archive folder.

@@ -84,10 +84,15 @@ After the phase 5 notes (D39-D41, already with the design agent) Claude writes d
 
 ## The year cycle (1952 onward)
 - Skill `simulate` (`.claude/skills/simulate/`) runs a year end to end. Its constituent skills hold the judgement steps:
-  `year-research`, `year-proposal`, `run-review`, `month-pages`, `year-annual`, `year-approve`.
+  `year-research`, `year-proposal`, `run-review`, `month-pages`, `year-annual`, `year-approve`, `bill-paper`.
+- **The halt method (from 1960; user, 2026-11-21, after the 1959 pilot):** the run halts at each parliamentary session, the June
+  budget and Plan, any campaign and every major draw; the user acts for or above the body, from Claude's halt card (data-led bills and
+  proposals, bill contents settled at the halt). No builds during the year: new needs go to `collab/BUILDS-BEFORE-<next year>.md`,
+  worked by skill `year-builds` between years. Levers and links reference: `.claude/skills/simulate/levers-and-links.md` and
+  `tools/lever_index.py`. The 1952-58 skills are archived in `collab/archive/skills-pre-1960/`.
 - Skill `simulate-with-advisor` is a separate, cheaper way to run the same cycle (user, 2026-11-15). One Sonnet session does
   all the work and consults the Opus advisor four times a year. In the 1958 trial it cost about a quarter of 1957.
-  Use it when asked; `/simulate` stays the standing method.
+  Use it when asked; `/simulate` stays the standing method. It predates the halt method (not yet rewritten for it).
 - `python tools/year_status.py YYYY` shows where a year stands.
 
 ## Conventions in use (change them if you find better ones)

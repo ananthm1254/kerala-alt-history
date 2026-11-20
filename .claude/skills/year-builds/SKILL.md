@@ -1,0 +1,51 @@
+---
+name: year-builds
+description: The build session between two years — work down collab/BUILDS-BEFORE-YYYY.md (the fixes and builds the last year's run, halts and review found): for each item a short design if needed, the build, its levers as dated parameters, a logged assumption, a test and a status mark; then the full test suite, a short backtest of the effects, and a commit, so the next year (skill simulate) starts on finished engines. Use when the user asks to start the builds, "/year-builds 1960", or "work the builds file".
+argument-hint: <the year the builds are for, e.g. 1960>
+---
+
+# The build session (between years)
+
+Since 1959 the year session builds nothing (skill simulate): everything new it needs goes to `collab/BUILDS-BEFORE-YYYY.md`, written
+during the year and finalised at approval. This session empties that file before the YYYY kickoff. The user may run it in its own
+session. Model: `collab/BUILDS-BEFORE-1960.md` (sections A must-do, B halt machinery, C smaller, D method), with each item's history in
+`collab/pilot/1959-builds-queue.md` (Q-numbers) and `collab/pilot/1959-run-review.md` (R-numbers).
+
+## Before starting
+- Read the builds file and the items' sources. Check with the user which items are in scope (default: all of A and B; C as time allows;
+  D are method items, usually Claude's own) and the order (default: the file's).
+- Working copy: commit nothing the user has left uncommitted; stage exact files only. Prefer a worktree or branch per large item.
+- **The approved World is canon.** A build changes how future months run; it never edits an approved run or an approved year's pages.
+  Every new behaviour is **off or shadow until a dated lever turns it on** (from YYYY-01 at the earliest), so replaying an approved year
+  stays exact (the 1947-51 and approved-year parity tests).
+
+## For each item
+1. **Design, if needed.** A short note in `sim/design/` (the D-series) when the item adds an engine or changes how engines talk (A1
+   taxation, A3 counting rounds); a paragraph in the builds file is enough for a lever or a fix. Take the recommended options and say so;
+   canon choices inside a build (the shape of an institution, a rate) go to the user.
+2. **Build.** Small changes inline. Long builds to one well-briefed Sonnet worker (continued via SendMessage), mechanical pieces to Haiku
+   or Antigravity (memories "Lean dispatch briefs", "Offload to Antigravity", "Watch agy usage", "opencode dispatch method"; CLAUDE.md
+   spawn caps). Workers read only what they need.
+3. **Levers, not constants.** Every number a session, proposal or halt might move is a dated parameter in `sim/policy/params/*.yaml`
+   (unit, default, `changes`, note), registered in `sim/policy/readers.yaml` for the engine that reads it, steerable by `set_param`,
+   a catalogue instrument or an Act's D28 effect (CLAUDE.md "Levers"). A new halt form gets its steer key in
+   `sim/kerala_sim/world/steer.py` (validation) and a line in `sim/steer/README.md`. A new link is `*.links.<name>.live_from` at 9999
+   until the user dates it.
+4. **Log** an assumption row in `sim/ENGINES.md` (`A-xx`: what, source, range, weak or firm).
+5. **Test** the behaviour (a functional test that the lever, pin or halt reaches the World, not only that it validates: 1959's budget
+   pins needed B5).
+6. **Mark** the item's status in the builds file and its queue (done, with the commit, assumption ids and test name; or deferred, with why).
+7. **Reference docs:** update `.claude/skills/simulate/levers-and-links.md` for any lever or link a halt or proposal will use, and the
+   simulate skill's "How an answer reaches the engines" table when a route changes (e.g. A2 makes ration cuts act; B1 gives a
+   `declined` answer).
+
+## At the end
+- The **full test suite** once (from `sim/`: `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup`; ask first if the user
+  is running tests elsewhere). Never loosen a test to pass.
+- A **short backtest** of the effects from the last approved World (e.g. `sim/tools/pilot_run.py` or a 2-year steering run into a scratch
+  `KSIM_RUNS`), compared with the same run before the builds: say what each build changes in the headline figures.
+- `python tools/lever_index.py --links --month YYYY-01` and the reference file agree.
+- Commit by item or by group, then push. Report to the user in a few lines: built, deferred, what changes for the YYYY proposal (new
+  levers and halt forms, links proposed to go live), and any canon question the builds raised.
+- Close the file with a dated line ("worked …; next: the YYYY kickoff") and start `collab/BUILDS-BEFORE-<YYYY+1>.md` empty, with the same
+  sections, for the next year session to fill.

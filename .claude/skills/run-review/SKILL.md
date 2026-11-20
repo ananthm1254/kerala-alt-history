@@ -1,82 +1,61 @@
 ---
 name: run-review
-description: Review a year's World steering run before any page is written — hunt anomalies (dead or impossible people, implausible institutions, data gaps, indicators out of band or mislabelled, comparisons against India and the real record), triage each into a method fix with a logged assumption and test, a canon decision for the user, or acceptance, then archive and rerun until clean. Use in phase 4 of the year cycle (skill simulate), after any rerun, or when a figure in a draft looks wrong.
-argument-hint: <run id or year>
+description: Review a year's World steering run before any page is written — hunt anomalies (dead or impossible people, implausible institutions, halt answers that did not take, data gaps, indicators out of band or mislabelled, comparisons against India and the real record), and triage each into a bug fix with a rerun from January, an item for next year's builds file, a canon choice for the user, or acceptance with page wording. Use in phase 4 of the year cycle (skill simulate), after any rerun, or when a figure in a draft looks wrong.
 ---
 
 # Reviewing a steering run
 
-The engines are good at consistency and bad at plausibility. A run is not canon material until someone has read it
-as a sceptical historian would. In 1953 the review found:
-- a Senate rejecting 18 of 25 bills;
-- the high ranges as Malayalam-speaking;
-- Pattom killed by the life table;
-- a member dead since 1952 moving a bill;
-- a growth figure that was not what its name said.
+The engines are good at consistency and bad at plausibility. A run is not canon material until someone has read it as a sceptical
+historian would. Model: `collab/pilot/1959-run-review.md` (findings R1-R12 with triage). The 1952-58 version is in
+`collab/archive/skills-pre-1960/`.
 
 ## Read
-- `summary.md`, the halts, `proposals.json`.
+- `summary.md`, the halts file and `proposals.json`.
+- `python -m kerala_sim.world check RUN` (from `sim/`) first: it writes `review.md` beside `check.md` with the mechanical items (the dead
+  in later events, December-to-January jumps, flat columns, the kickoff band, menu facts). Read it, then hunt the rest.
 - `python ../tools/month_digest.py RUN`: one file a month, hidden items left out.
 - `indicators.csv`: every column, January against December, and against the previous year.
-- `python ../tools/year_annual.py YYYY`: the annual engines.
-- `python -m kerala_sim.world check RUN`.
+- `PYTHONIOENCODING=utf-8 python ../tools/year_annual.py YYYY`.
 
 ## Hunt (a checklist; add to it when something new turns up)
-**Run `python -m kerala_sim.world check RUN` first** (T-0107; from `sim/`): it writes `review.md` beside `check.md` with the mechanical
-items (the dead in later events, December-to-January jumps, flat columns, the kickoff band, menu facts). Read it, then hunt the rest.
-
-1. **People.**
-   - Is anyone named after their death? Grep the digests for every registry `status: died` name.
-   - Is a real person dead before their real date, or alive after it?
-   - Is a minister or senator also an Assembly member where the rules forbid it?
-   - Is a name duplicated, or does it break the community naming conventions?
-2. **Institutions.**
-   - Does the legislature pass and reject bills at plausible rates?
-   - Do the senate, the ordinances, sessions and sittings match the calendar?
-   - Do budgets match the speech, and do the Act count and titles match the catalogue labels?
-3. **Numbers.**
-   - Look for level jumps between December and January.
-   - Check bands against the kickoff ensemble.
-   - Check the signs: prices against wages, the reserves, the Fund.
-   - Does a ratio or index mean what its name says? Read the code that writes it before quoting it.
-4. **Against reality.**
-   - Kerala against India and Ceylon on one consistent series: income per head, growth, prices, harvests.
-   - The real Travancore-Cochin figures, where the premise says they should be close.
-   - A gap that grows or shrinks fast needs a cause.
-5. **Data gaps.** Sudden fallbacks: a 0.98 default, a constant across years, an empty column. A movement or engine
-   that behaves oddly often sits on missing input data.
-6. **Draws.**
-   - Is every alternate event (death, riot, failure) recorded with its p, and is it plausible for its place?
-   - Is anything major that should stop for the user mid-year (an election, a crisis)?
-7. **Menus and facts.** Every negotiation draw with effects has its fact in `effects.facts`, carried-over menus included (A-NG6). No two engines decide the same thing (the development kit timed out Canada's Sengulam share that a menu had granted). An outcome drawn in one year must not be drawn again later.
-8. **Hidden items.** Covert actors must never reach a digest or page unless exposed.
-9. **Continuity.** Compare against approved canon: the previous "State at 1 January", earlier pages, the Constitution.
+1. **The halts took.** Every answer in the steer reached the World: each forced measure, set_param, budget pin, shock and session order
+   (check the bill's stage, the budget head's figure, the lever's value in the month:
+   `python tools/lever_index.py --run RUN --changed YYYY` lists every lever the year moved, by whom). A lever that moved but whose effect did not
+   (1959: the ration cuts, overridden by A-RT9b) is a finding.
+2. **People.** Anyone named after their death (grep the digests for registry `died` names); a real person dead before their real date;
+   a minister or senator who is also a member where the rules forbid; one person holding two seats (1959: four senators in both halves);
+   duplicate names or broken naming conventions.
+3. **Institutions.** Bill pass and defeat rates; ordinances and their lapse; sessions and sittings against the calendar; the Act count
+   (`leg_acts`) and titles; budget speech against the accounts (the speech leaves out the year's tax measures until A7; budgets book to
+   the next ledger year).
+4. **Numbers.** December-to-January jumps (most are by design: the ration margin reset, the January stock import, the yearly investment
+   decision, the family-planning schedule); bands against the kickoff; signs (prices against wages, the reserves, the Fund); a ratio or
+   index that may not mean what its name says (read the code that writes it); annual-rate indicators summed by mistake; two owners for
+   one number (C2).
+5. **Projects.** A project that stalls and "finishes" the next month without a resumption (C5); money short in a Development Fund account.
+6. **Against reality.** Kerala against India and Ceylon on one consistent series; a gap that grows or shrinks fast needs a cause.
+7. **Data gaps.** Sudden fallbacks: a 0.98 default, a constant across years, an empty column.
+8. **Draws.** Every alternate event recorded with its p and plausible for its place; nothing major that should have halted and did not.
+9. **Menus and facts.** Every negotiation draw with effects has its fact; no two engines decide the same thing; nothing drawn twice.
+10. **Hidden items** never reach a digest or page unless exposed.
+11. **Continuity** with approved canon: the previous "State at 1 January", earlier pages, the Constitution, decisions already taken.
 
 ## Triage each finding
-- **Method fault**:
-  1. fix the engine or the data;
-  2. log an assumption in `sim/ENGINES.md` (`A-xx`, with source and range);
-  3. add a test;
-  4. run the full suite;
-  5. archive the run (`runs/_archive_world-YYYY-steer-sYYYY-rN`), rerun, and add a `LOG.md` row.
-     Archiving is a **move** (the runner refuses to overwrite a run). `world diff A B` writes `diff_A.md` into B, so
-     drop that file before comparing folders. Then regenerate the digests (`tools/month_digest.py RUN_ID`, the run id
-     only, not a path).
+- **Bug** (the code is wrong): fix it; log an assumption in `sim/ENGINES.md`; add a test; run the full suite (ask first if the user is
+  running tests elsewhere); archive the run (a move: `runs/_archive_world-YYYY-steer-sYYYY-rN`) and **rerun from January** on the same
+  seed. The halts' answers are in the steer as `accepted`, so the rerun passes them; check that each earlier outcome held and take any that
+  moved back to the user. Regenerate the digests. Add a `LOG.md` row. A fix that would reshuffle the year is put to the user first
+  (rerun, or defer and write the canon around it: 1959 R1).
+- **New need** (a missing lever, engine or halt form): no build in the year. Add it to `collab/BUILDS-BEFORE-<YYYY+1>.md` with its source
+  (R-number) and why it matters next year; decide with the user how the pages describe the gap (e.g. "takes effect from January 1960").
+- **Canon choice:** a fork the user should decide, in proposal form with a recommendation. Record the answer in `state/decisions.md` and
+  the steering file; rerun only if it changes the run's data.
+- **Accept, with page wording:** plausible though surprising, or a text fault in the engine's own wording (1959: "passes … lost 75-76",
+  a stall "finished" next month). Note the wording the pages use in the month-pages brief.
+- **Open:** a real issue not blocking this year; log it open in `ENGINES.md` or the builds file.
 
-  Never edit an output, and never loosen a test to pass. Refit to a real target instead.
-- **Canon question**: a fork the user should decide, such as the shape of an institution or a reservation policy. Put
-  it to the user in the proposal form (skill year-proposal), with a recommendation. Record the answer in
-  `state/decisions.md` and the steering file, then rerun.
-- **Accept**: plausible though surprising. Note it for the batch's "Decisions for you", as an alternate draw for the
-  user.
-- **Open**: a real issue not blocking this year (e.g. A-EC-G2, the growth trend). Log it as open in `ENGINES.md` and
-  raise it with the user before the next year.
-- **Too late for the run**: the data has to change after it (e.g. seating by-election winners). Correct the page
-  with a dated note under Draws and decisions, fix the engine, and do the rest at approval.
+Never edit an output, and never loosen a test to pass.
 
 ## Done when
-A full pass of the checklist finds nothing new. Report to the user in a few lines:
-- the faults fixed, with their assumption ids;
-- the decisions taken;
-- what was accepted;
-- the open items.
+A full pass finds nothing new. Write the review file (`collab/pilot/YYYY-run-review.md` or the year's folder) and report to the user in a
+few lines: bugs fixed (with assumption ids), decisions needed, what was accepted with its page wording, and what went to the builds file.

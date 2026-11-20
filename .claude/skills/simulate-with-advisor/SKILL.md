@@ -10,6 +10,9 @@ First written 2026-11-15 as the pilot method for 1958 (skill `simulate-pilot`). 
 and kept it **separate** from skill `simulate`: both stay available, and this file never changes `simulate` or its
 constituent skills. Fixes to this method go here.
 
+> **Note (2026-11-21):** this method predates the halt method that `simulate` uses from 1960 (halts at each session, June and
+> major draws; no builds in the year; `collab/BUILDS-BEFORE-<year>.md` and skill `year-builds`). Fold those in before using it.
+
 1958 result (`collab/pilot/1958-pilot-log.md`, review 2026-11-15):
 - about a quarter of 1957's cost-weighted tokens;
 - one spawn and four advisor calls;

@@ -8,7 +8,9 @@ argument-hint: <year>
 
 The real world is the baseline the alternate history bends. A wrong real fact poisons every page that cites it, so
 this step is slow on purpose. Guides: `research/real/LOOKUP.md` (sources by domain and era), `research/real/_template.md`,
-and the approved examples `research/real/1952.md` and `1953.md`.
+and the approved examples `research/real/1952.md`, `1953.md` and `1959.md`. Unchanged by the 1959 halt method, except that a real
+event a halt may need (a neighbour's crisis, a commodity price, a death abroad that calls for condolence) is flagged in the open questions
+with its month, so the halt card can use it.
 
 ## Who does it
 - A **`researcher`** subagent (Sonnet) writes the file; give it the brief below. Don't hand Gemini prompts to the user.

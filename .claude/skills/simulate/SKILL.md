@@ -1,212 +1,174 @@
 ---
 name: simulate
-description: Simulate the next period of Independent Kerala's history — from 1952 a full year cycle on the World engine (kickoff ensembles, real-world research, the year proposal, builds, the steering run and its review, month pages, annual figures, wiki pages, the batch for approval, and the approval itself). Use for "/simulate 1954", "run the next year", "continue the simulation", or to resume a year part-way. Orchestrates the constituent skills year-research, year-proposal, run-review, month-pages, year-annual and year-approve.
-argument-hint: <year, e.g. 1954> (or a month to resume, e.g. 1954-07)
+description: Simulate the next year of Independent Kerala's history on the World engine with the user in the loop — kickoff ensembles and real-world research, the year proposal, a steering run that halts at each parliamentary session, the June budget and Plan, the election campaign and every major draw (the user acts for or above the body; Claude brings a halt card with data-led bills and proposals), the run review, month pages, annual figures, wiki pages, the batch, the approval with Act papers, and the list of builds for the separate build session. Use for "/simulate 1960", "run the next year", "continue the simulation", or to resume a year part-way. Orchestrates year-research, year-proposal, run-review, month-pages, year-annual, year-approve and bill-paper; the builds go to skill year-builds.
+argument-hint: <year, e.g. 1960> (or a month to resume, e.g. 1960-07)
 ---
 
-# Simulating a year (1952 onward)
+# Simulating a year (from 1960; the 1959 halt method)
 
-The method that produced the approved years 1952 and 1953. It is a guide, not a cage (CLAUDE.md, "How to work"): improve
-it, and update this file and its constituent skills when you do. Earlier eras used other methods, now finished:
-- 1757–1947: autonomous annual/decadal runs (`timeline/1757.md`–`1947.md`);
-- 1947–51: period scripts (`sim/periods/y1947_1948.py`, `y1949.py`, the 1950–51 World runs).
-
-`sim/MONTHLY.md` keeps the calendar layers, the real-world lookup and the month-file rules; this skill owns the cycle.
+Written from the 1959 pilot (user, 2026-11-20/21; record in `collab/pilot/1959-halt-format.md`, `1959-halts.md`, `1959-run-review.md`).
+The 1952-58 version is archived in `collab/archive/skills-pre-1960/`. A guide, not a cage (CLAUDE.md, "How to work"): improve it, and
+update this file and its constituent skills when you do. `sim/MONTHLY.md` keeps the calendar layers and month-file rules.
 
 ## Firm points
-- **The year is the unit of approval.** Two stops for the user each year: the **proposal** (phase 2) and the **batch**
-  (phase 6). Stop mid-year too for an election, a crisis or any draw that would set major canon. The budget, the
-  Planning Board and the election campaign get their own **working sessions** (below).
-- **Canon is the user's.** Engines and Claude propose. Record every user decision in `state/decisions.md` and in the
-  steering file. Never change approved canon silently.
-- **Don't fudge.** A result that looks wrong is fixed by a logged assumption (`sim/ENGINES.md`), a test, and a rerun
-  with the old run archived (`sim/runs/_archive_world-YYYY-steer-sYYYY-rN`). Never edit an output.
-- **Resumable.**
-  - `python tools/year_status.py YYYY` says which phase the year is in.
-  - Keep the world-state status line current.
-  - Commit at the end of each phase, staging only this cycle's files. Never stage the user's own uncommitted edits.
-- **Agents** (CLAUDE.md caps):
-  - Haiku `scout`: mechanical work.
-  - `researcher`: real-world research.
-  - `fact-checker`: before real facts become canon.
-  - `writer`: pages from a brief.
-  - Sonnet: longer builds. Antigravity: research and mechanical code (`collab/PROTOCOL.md`).
-  - Small code changes stay inline.
-- **Tests** from `sim/`: `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup` (6-12 minutes as of November 2026, depending on machine load; it was about 3 when this skill was written; must pass
-  before every commit that touches code).
+- **Canon is the user's.** Engines and Claude propose; the user decides at the proposal, at each halt and at the batch. Record every
+  answer in `state/decisions.md` and in the steering file. Never change approved canon silently.
+- **No builds during the year.** The year session only **fixes** code that is wrong (a bug: fix, logged assumption, test, rerun). Anything
+  new the year needs (a lever, an engine, a halt the steer cannot express) goes to `collab/BUILDS-BEFORE-<YYYY+1>.md` for the build
+  session (skill **year-builds**), which runs between the approval and the next kickoff.
+- **The year starts only when its builds file is done** (or the user waives an item).
+- **Don't fudge.** A wrong result is changed by an explicit, logged assumption or shock, never by editing an output.
+- **Resumable.** `python tools/year_status.py YYYY` says where the year stands. Keep the world-state status line current. Commit at
+  the end of each phase and after each halt, staging exact files only (the main checkout holds the user's own edits).
+- **Agents** (CLAUDE.md caps): `researcher` (real world), `fact-checker`, `writer` (pages from a brief), Haiku `scout` (mechanical) and
+  `bill-drafter` (Act papers). Halts, the proposal, the review and the briefs are Claude's own work in the main session.
+- **Tests:** a fix that touches code runs the full suite before its commit (from `sim/`:
+  `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup`). A phase that touches no code needs none. If the user is
+  profiling or running tests elsewhere, ask before running the suite.
 
 ## Commands (from `sim/`, prefix `PYTHONPATH=.`, Python `../.venv/Scripts/python`)
 | Step | Command |
 |---|---|
-| Skeletons (year page, real-world file, schedule) | `python ../tools/month_plan.py --year YYYY`; months `python ../tools/month_plan.py YYYY-MM` |
+| Skeletons | `python ../tools/month_plan.py --year YYYY`; months `python ../tools/month_plan.py YYYY-MM` |
 | Kickoff ensemble (bands) | `-m kerala_sim.world kickoff YYYY --mc 30` → `runs/kickoff-YYYY-sYYYY` |
-| Preview (choices, senate, election) | `-m kerala_sim.world.gate_c ensemble runs/_pYYYY_preview 30 10 --steer steer/YYYY.yaml --end YYYY+1-12` (3rd number = processes; `--end` added 2026-11-14, the default 1956-12 broke later years; an election past 1960 needs a steering entry until the ten-year-test fix) |
+| Preview (choices, budget, senate, election) | `-m kerala_sim.world.gate_c ensemble runs/_pYYYY_preview 30 10 --steer steer/YYYY.yaml --end YYYY+1-12` |
 | Generated proposal section | `-m kerala_sim.world propose YYYY [--write]` |
 | The steering run | `-m kerala_sim.world run YYYY` → `runs/world-YYYY-01_YYYY-12-steer-sYYYY` |
-| Checks / diff / rollback | `-m kerala_sim.world check RUN`; `diff A B`; `rollback YYYY-MM --run RUN --with ID` |
-| Resume a halted run | `-m kerala_sim.world resume YYYY [--run RUN]` after answering the halt in the steering file (A-RS-1) |
-| By-elections | Held inside the World from 1956 (actors engine, A-NE-B1); before that `periods/byelections_YYYY.py` (one row per death the run drew) |
-| Month digests | `python ../tools/month_digest.py RUN` → `collab/scratch/YYYY-months/` |
-| Annual table | `python ../tools/year_annual.py YYYY` |
-| Approve | `-m kerala_sim.world approve YYYY`, then `periods/seat_byelections.py YYYY` |
+| Resume after a halt | `-m kerala_sim.world resume YYYY` (archives the halted run as `_archive_world-YYYY-steer-sYYYY-rN`) |
+| Order paper at a session halt | `python ../tools/order_paper.py RUN` |
+| Checks / diff | `-m kerala_sim.world check RUN` (writes `review.md`); `diff A B` |
+| Month digests | `python ../tools/month_digest.py RUN` (run id, not a path) → `collab/scratch/YYYY-months/` |
+| Annual table | `PYTHONIOENCODING=utf-8 python ../tools/year_annual.py YYYY` |
+| Page lint | `python ../tools/page_lint.py YYYY` |
+| Approve | `-m kerala_sim.world approve YYYY` |
 | Where am I | `python ../tools/year_status.py YYYY` |
+| Levers and links in force | `python ../tools/lever_index.py --run RUN --month YYYY-MM [--grep RX \| --links \| --changed YYYY]` |
 
 ## The cycle
-Run `tools/year_status.py` first; start at the first unfinished phase.
+**Phase 0: Builds done.** `collab/BUILDS-BEFORE-YYYY.md` is worked (skill year-builds), the previous year is approved
+(`world_approved` exists), and no open `A-` item in `sim/ENGINES.md` blocks the year.
 
-**Phase 1: Kickoff** (deterministic, then research)
-1. Check the previous year is approved (`world_approved` exists, its winners are seated). Check that no open `A-` item
-   in `sim/ENGINES.md` blocks the year, and fix or raise it.
-2. Write the draft steering file `sim/steer/YYYY.yaml`, copying the last year's. It sets:
-   - `start_from` the previous `world_approved`;
-   - `status: draft`;
-   - the status quo, with no menus, pins or shocks.
-3. Run the skeletons, then the kickoff ensemble and the preview to the next general election.
-4. Real world: **skill `year-research`** → `research/real/YYYY.md`. It needs search-level facts with sources, the
-   correlation table, and each real event's fate in this world.
+**Phase 1: Kickoff**
+1. Draft `sim/steer/YYYY.yaml` from last year's: `start_from` the previous `world_approved`, `status: draft`,
+   **`autonomy: {autonomous: true}`**, and no parliament block or `stop_at` (otherwise every seed halts).
+2. Skeletons, kickoff ensemble, preview to the next general election.
+3. Real world: skill **year-research** → `research/real/YYYY.md`.
 
-**Phase 2: Proposal** (judgement) → **skill `year-proposal`**: proposal part 1 in `timeline/YYYY/_year.md`. Commit.
-**Stop for the user.**
+**Phase 2: Proposal** → skill **year-proposal**. Commit. **Stop for the user.**
 
 **Phase 3: After the proposal**
-1. Record the decisions:
-   - `state/decisions.md`;
-   - the steering file: `status: approved`, proposals, pins, decisions, engine_state;
-   - negotiation menus in `sim/params/negotiations/YYYY.yaml`.
-2. Fact-check `research/real/YYYY.md` with the `fact-checker` agent. Corrections that change a decision go back to the user.
-3. Builds the proposal needs: a task in `collab/tasks/` (template `_TEMPLATE.md`).
-   - Who: Sonnet for long builds, Antigravity for mechanical ones.
-   - Review each build, then run the full test suite and a short ensemble to see the effect.
-   - Merge, and update `collab/BOARD.md`.
+1. Record the decisions (`state/decisions.md`; the steering file `status: approved`; menus in `sim/params/negotiations/YYYY.yaml`).
+2. Make the steer non-autonomous and add the halts (below): the `parliament` block with the user's role, and `stop_at` for June and any
+   other planned stop.
+3. Fact-check `research/real/YYYY.md` (`fact-checker`; apply its corrections yourself, it cannot write). A correction that changes a
+   decision goes back to the user.
 
-**Phase 4: The run**
-1. Run the steering run with the canon seed. Read `summary.md` and the halts. At a budget, Planning Board or campaign
-   halt, hold the working session (section below) and rerun with its decisions before going on.
-2. **Skill `run-review`**: hunt anomalies, decide fix versus canon proposal versus accept, archive and rerun. Mid-year
-   stops for the user's decisions go here. Loop until the run is clean.
-3. Run the discrete events the run drew: by-elections and any event run, each with its own seed and run id.
-4. If canon changed (the user's decisions), bring every document that states it into line: Constitution pages and
-   their PDFs, earlier year pages with a dated note, wiki pages. Ask the user before any change to approved text
-   beyond a dated note.
-5. Write `sim/runs/LOG.md` rows. Commit.
+**Phase 4: The run with halts** (section below). Run, halt, card, answer, resume, until December. Commit after each halt.
+Then skill **run-review**.
 
-**Phase 5: Pages** (judgement)
-1. **Skill `month-pages`**: digests, the writers' brief with the fixed points, the twelve drafts and their review.
-2. **Skill `year-annual`**: the "Annual engines" and "Progress against neighbours" sections, with comparators
-   sourced from one consistent series.
+**Phase 5: Pages** → skill **month-pages** (digests, brief, writers, review), then skill **year-annual**.
 
 **Phase 6: Wiki and the batch**
-1. Wiki pages for every new institution, election, Act, party, plan or organisation the year created.
-   - Use one `writer` with a page list, or the `article` command.
-   - Review them for meta phrasing (run, digest, user, engine), hidden items, sourcing to timeline pages and run ids,
-     and TODOs for anything unsourced.
-2. In `_year.md`, write "## The YYYY month batch (draft, for the user)":
-   - what changed after the proposal;
-   - method fixes;
-   - the year in brief, by domain;
-   - "Decisions for you" (numbered, each with a recommendation).
-3. Update the world-state status line. Commit and push. **Stop for the user.**
+1. Wiki pages for every new Act with effects, institution, election, plan, treaty or party (one `writer` with a page list, or inline).
+   Review them for meta phrasing and hidden items.
+2. In `_year.md`, "## The YYYY month batch (draft, for the user)": what changed since the proposal, the halts' outcomes, the year in
+   brief by domain, open points, and numbered "Decisions for you", each with a recommendation (include which Act papers to write).
+3. World-state status line. Commit and push. **Stop for the user.**
 
-**Phase 7: Approval** → **skill `year-approve`**:
-- pages approved;
-- `world approve`;
-- by-election winners seated;
-- indicators;
-- registries;
-- "State at 1 January YYYY+1";
-- decisions;
-- tests, commit, push.
-Then the next year starts at phase 1.
+**Phase 7: Approval** → skill **year-approve** (pages, `world approve`, indicators, registries, storylines, State at 1 January,
+decisions, Act papers via skill **bill-paper**, commit, push). The builds file for next year is then final: tell the user what is in it.
+The build session (skill **year-builds**) comes next.
 
-## Working sessions at the budget, the Planning Board and the election (user, 2026-11-14)
-> **Trial from 1959 (user, 2026-11-20):** `collab/pilot/1959-halt-format.md`. No builds during the year session (fixes only;
-> new needs go to `collab/pilot/1959-builds-queue.md` for a separate build session); halts held inline in the main session
-> with a halt card of numbered suggestions; parliament session openings are halts (user as Leader of the House). If the
-> trial holds, fold it into this section.
+## The halts (the heart of the year)
+The user acts on behalf of, or above, the body in question. Halts are held **inline in this session**, one card at a time.
 
-The user takes part in these three as a member of the body, inline, in a session of their own. Phase 4 pauses for each.
-
-| Stop | When the run halts | The user acts as | The session's draft to discuss |
+**Scheduled**
+| Halt | Steer | The user acts as | On the card |
 |---|---|---|---|
-| Budget | June, before the July budget, every year | Finance Minister / the Cabinet | the engine's draft budget: revenue by tax, spending heads, the ration subsidy, the Development Fund, borrowing, the deficit and reserve cover |
-| Planning Board | when a plan is prepared (the Second Plan from August 1958) and at each mid-term review | a Board member | the draft plan: outlay, sector shares, the project list with costs, jobs and power, the waiting items (e.g. U7, Kayamkulam unit 2, Vizhinjam) |
-| Election | the start of the campaign, about three months before polling | a campaign strategist / party leadership | standings by division and party, issues, movements, alliances, candidates |
+| Each parliamentary session's opening (spring Feb, budget Jul, winter Nov) | `parliament.sessions."YYYY-<spring\|budget\|winter>"` | the role in `parliament.role` (minister, Leader of the House or Speaker; 1959: Leader of the House) | the order paper (`tools/order_paper.py`), bills with effects, contested votes, marks |
+| June: the budget and the Planning Board | `autonomy.stop_at` `{month: "YYYY-06", name: budget}` | the Cabinet and the Board | the draft budget, the Annual Plan tranche (D21: pace, borrowing and credit shares), budget-head pins, taxes, the July session's order paper |
+| A marked bill stage | `parliament.sessions.<s>.marks` | the House | the stage and its vote (finance bills do not halt yet: A7) |
+| Election campaign, about three months before polling | `stop_at` (the campaign stop itself is build A3) | the party leadership | standings, issues, alliances, candidates as shocks |
 
-**How a stop runs**
-1. The steering run halts at the stop month (`autonomy.stop_at` in the steer). Archive nothing yet; the halted run is the record.
-2. Start a separate session (`start_session`, initiation `user_asked`: the user asked for these sessions; context `fresh`) with a
-   brief: the halted run's id, the draft (from the engine's draft output), the year proposal's decisions that bind it, the
-   relevant engine assumptions, and the output format below. In the session the user adds, changes, agrees or disagrees inline;
-   the session argues with figures from the run, and says when something breaks a constraint (the reserve rule, the
-   Constitution, money the Fund does not have) or needs a real-world fact it must check.
-3. The session ends by writing `collab/scratch/YYYY-<stop>-decisions.yaml` (budget: heads, tax rates, subsidy, borrowing; plan:
-   outlay, shares, projects with start dates; election: events, alliances, candidates, each as a steering shock) and a summary
-   for `state/decisions.md`. It edits nothing else.
-4. Back in the main session: check the file, put it into the steer (`budget`, `plan` or `shocks` entries), record the
-   decisions, and run `world resume YYYY`: it archives the halted run as `_archive_world-YYYY-steer-sYYYY-rN` and carries the
-   World on from the halted month (A-RS-1), the same result as `world run YYYY` again on the same seed (A-PO-E4) at the cost of the months from the halt. Check the rerun's budget, plan or campaign matches the decisions, then go on to the next stop.
-5. The election itself, when polling comes: counting by rounds (division by division, leads and results through the day), then
-   the usual acceptance stop.
+A session whose paper has only routine bills may be accepted without a full card: say so in one line and resume.
 
-**Not built yet (do not use these stops until they are):**
-- `autonomy.stop_at` is recorded but not acted on: the halt at a chosen month is a build.
-- The government engine writes its own budget and plan; the steer's `set_param`/`force` directives are validated but not
-  applied. The engines need user pins for budget heads, tax rates, plan shares and projects, and a draft readout before the
-  halt. **Build in the 1958 cycle** (with the factory-expansion work), before the Second Plan's preparation in August 1958.
-  *Built (T-0132, A-J3j):* a user-sized plan enters as a steer `plans` entry (period, adopt month, outlay, core/reserve, shares, review year); only its
-  shares act, through the budget pull. Still to build: the plan's project list, reserve triggers, budget-head pins, spending against outlay.
-- Election: campaign events already enter as politics shocks. Counting rounds and a constitution-scheduled election (the
-  ten-year-test fault 2) are builds **before the 1961 election**.
-Until then, the budget and plan are shaped only in the year proposal, and the election stop comes after the result.
+**Unscheduled** (a non-autonomous run halts on them): a government fall, a party split or founding, a covert exposure, a foreign credit or
+quota offer, the external-debt ceiling, an election result, an Act whose behaviour is not built. Also read `proposals.json` at every halt:
+some major draws do not halt.
 
-## Things that went wrong before (check for them)
-- Annual engine output never reached the year page (1950–53): phase 5 step 2 exists for this.
-- A dead member named as a bill mover. By-elections ran outside the World and its winners were never seated (A-LG-D2).
-- A real party head killed by the life table (A-J1i).
-- A data gap that made the high ranges Malayalam-speaking (A-RG13). Check the regional data when a movement misbehaves.
-- An India comparison against the wrong national-accounts series: use one series for every year.
-- An indicator whose name did not match its content (`econ_growth_per_head` is total growth, A-EC-G1). Check what a
-  number is before writing it in prose.
-- A carried-over menu lost its effects after a World save and load, so Canada's 1952 Sengulam grant never reached the
-  development engine, which then had Canada decline in 1953 (A-NG6). Check facts against draws.
-- Writers' meta phrasing ("the run records", "the digest", "the user's decision") and one hidden-actor mention in the
-  pages.
+**The halt card** (kept in a year halts file, e.g. `collab/pilot/1959-halts.md`; then put to the user):
+1. **Since the last halt:** the months in brief; approval, vote intention, prices, poverty (12-month mean), unemployment, reserve cover,
+   rice stocks; anything outside the kickoff band.
+2. **The agenda** from the engines: the order paper (bill, stage, expected support, controversy, minister), the draft budget, the Plan
+   tranche, with the proposal's binding decisions.
+3. **New proposals** (user, 1959): bills or measures Claude brings, grounded in the data since the last halt, each with its real engine
+   effect and its route (below). The user adds their own. An autogenerated bill may be given effects here; the rest stay paper.
+4. **Bill contents** for every impactful bill (with effects, pinned or contested): scope, rates, exemptions, who pays, who administers,
+   penalties, cost, commencement, as a real House would settle them. The user settles them; they become canon text (and later the Act
+   paper). The engine carries the bill through its stages and votes; it does not decide what the bill says.
+5. **Suggestions:** numbered, options with figures, a recommendation each; the constraints that bite (the reserve floor, the
+   Constitution, money the Fund lacks). End with one line "Recommended: 1 (a), 2 (a) …" so the user can answer "all as recommended".
+6. **Not possible without a build:** listed, and added to the builds file if the user wants them.
 
-## Mechanics that cost time to rediscover (1956 cycle)
-- **Getting past an accepted mid-year stop.** A non-autonomous steering run halts at the election (and at splits and other
-  major draws). After the user accepts the result, add `accepted: "<run> rN: <result>"` to the steer's `elections."YYYY"`
-  entry (A-PO-E4) and run `world resume YYYY` (A-RS-1: archives the halted run as `_archive_world-YYYY-steer-sYYYY-rN` and steps on
-  from the halted month; every halt works this way: elections, `stop_at`, act builds, parliament sessions, sittings and marks). If resume
-  refuses (the code or parameters changed since the halt, or a kickoff key changed), archive the run and `world run YYYY` again: the same
-  seed reproduces the election and the run goes on to the next stop. Check the rerun's election table matches the accepted one.
-- **Other major draws don't halt.** Read `proposals.json` at every stop, not only the halt line (a covert-funding exposure
-  in September 1956 passed without a halt).
-- **The draft steer must be autonomous** (`autonomy: {autonomous: true}`) for the kickoff and preview, or every seed halts
-  at the election; set it back to false in the approved file.
-- **New calendar entries** (`sim/calendar/recurring.yaml`, e.g. a storyline) need a `from:` year, or they appear in the
-  1947–51 replay and break `test_canon_parity_B`.
-- **Menu news effects** (`params/negotiations/YYYY.yaml`) need `approval` or `grievance`; salience alone fails validation.
-  News targets accept community, class, division, language, seats, age, literate and kannada (A-RG20).
-- **Builder worktrees** may be cut from an older main. Brief builders to branch from current main
-  (`git checkout -b sn/T-NNNN main`), and expect line-ending churn in merges (`git diff -w --ignore-cr-at-eol` shows the real change).
-- **The fact-checker has no write tools**: apply its table of corrections to the research file yourself and set
-  `status: fact-checked`.
-- **Steering runs are never overwritten**: archive the old folder before any rerun, or `world run` refuses.
-- **January jumps that are by design** (1956 review): `ration_margin_lakh` resets to 0 each January (A-RT9b repricing);
-  `rice_stock_months` rises each January (60,000 t import months, as 1955); `firms_spend_lakh` steps in January (the yearly
-  investment decision, `decision_month: 1`); `rbk_cover_months` (G4); monthly `hh_poverty_pct` swings (publish the mean, G5).
-- **The Acts count is `leg_acts`** (sum the months). `gov_acts_passed` is a stale column that is always 0.
-- **Accounts revenue is gross**: `accounts.year` government revenue includes ration sales (about 3,700 lakh in 1956).
-  Quote taxes and the food account's net, not the total.
-- **By-elections need no script from 1956**: the actors engine mirrors a member's death (the month after) and holds the
-  by-election 4 months later inside the World (A-NE-B1). A death late in the year is held by the next year's run. The
-  government's seat count (`pw.gov`) does not drop for a vacancy; say "N of 159" on the pages.
-- **`month_digest.py` takes the run name**, not a `runs/` path; digests land in `collab/scratch/YYYY-months/`.
-- **Seat-level election votes are not saved** (2026-11-14): runs keep only the party totals (`reports/election-YYYY.md`) and
-  the winners (`politics/state.json` `members`). To recover a seat table, replay the year into a scratch `KSIM_RUNS` folder (copy in the
-  start world and whichever old runs it asks for) with `PoliticalWorld._apply_election` wrapped to dump `res["seats_table"]` (votes
-  in `v_<party>`). Do not wrap `election.run`: the opinion polls call it too. 1956: `collab/scratch/election-viewer/seats_1956_votes.csv`.
-  Saving the seat table in the run is part of the counting-rounds build.
-- **Annual-rate indicators** (2026-11-14): `works_output_lakh` is the yearly rate published each month (`development.py`, x12), so
-  take its mean or last value, never the sum (summing overstated the new works twelvefold, Rs 46.8 crore for Rs 3.9 crore). Check
-  an indicator's code before summing it over a year.
+**Before proposing a bill, check the law in force:** the acts register, the timeline (grep the subject across `timeline/`) and the
+lever's dated changes. Check too that a question was not already decided (1959: a Foreign Contributions Bill duplicated the 1957 Act and
+was dropped, forcing a rerun; a proposal reopened the user's delimitation decision).
+
+**Levers and links:** [levers-and-links.md](levers-and-links.md) is the reference (where each lever lives, the routes, the
+catalogue families, the levers halts use most, the links in force and why some are off). On every card give each lever's value in force
+(`python tools/lever_index.py --run RUN --month YYYY-MM --grep …`) and the proposed one.
+
+**How an answer reaches the engines (no build)**
+| Measure | Route |
+|---|---|
+| An executive or money measure in the catalogue | steer `force` directive in the halt month (its D28 effects) |
+| A lever change once a bill has passed | steer `set_param` with `from` at or after the halt month (a steer cannot predate the halt or an existing dated change) |
+| A budget head | steer `budget` pin `{id, head, from, set\|add\|growth}`; only heads in `catalogue.spending_heads()` |
+| A signed foreign credit | steer `soviet` (or the offer's own key) with `decision: signed`; the money runs through the Plan's credit share until A9 |
+| An opinion event, a debate, an inquiry | a `shocks` politics event: `grievance` on an ISSUE (land, wages, prices, jobs, caste, language, religion, corruption, crown, india); `salience` takes only AXES (econ, social, identity, crown, india, bloc) |
+| Declining a drawn split | a one-month `party_split_hazard_mult` story shock (until B1 gives a `declined` answer) |
+| A session's order, deferrals, withdrawals, select committees, marks | `parliament.sessions.<s>` keys |
+| Anything else (an institution, a programme, a recapitalisation, imports) | the builds file; the canon text says what was decided and when it takes effect |
+
+After the answer: write it into the steer (`accepted` on the session or stop, with the date and the user's words), `state/decisions.md`
+and the halts file; then `world resume YYYY`. Check on resume that the outcome took (the budget head, the bill's stage, the lever).
+
+**Look-ahead** (until build B6): to show the user a later draft (the July budget on a June card), copy the halted run into a scratch
+runs folder, junction the canon runs into it (`New-Item -ItemType Junction`), set `KSIM_RUNS` to the scratch folder and call
+`runner.resume_steer(modified_steer, log=False)` to the month needed. Never write a scratch result into canon.
+
+**A fix during the year** means a rerun from January on the same seed (resume refuses after a code or parameter change). Earlier halts'
+answers are in the steer as `accepted`, so the rerun passes them; check that each earlier outcome held, and take any that moved back to
+the user. The draws may reshuffle (1959: dropping one bill brought three defeats and a split draw). An archived halted run may have no
+pause, so a rerun from January is the fallback.
+
+## Mechanics that cost time (check these first)
+- **Resume refuses** when the code, the parameters or a kickoff key (`start_from`, `seeds`, `reseed`, `clear_halt`, `redraw_menus`,
+  `engine_state`) changed since the halt: archive the run (a move) and run the year again.
+- **"Cannot rewrite history":** to bring a dated link or lever earlier, edit the dated change in `sim/policy/params/*.yaml` itself (with
+  `by:` naming the user's words); a steer `set_param` cannot predate it.
+- **Budgets book to the next ledger year:** the July budget's rows go to ledger year YYYY+1 (the ME year runs July to June). Until A7 the
+  speech's revenue leaves out the year's new tax measures: give the deficit before and after them.
+- **Ration price changes** were overridden by the January repricing (A-RT9b) until build A2; check that a cut moved the ration price,
+  not only the lever.
+- **Event shocks** take `grievance` or `approval`, never `salience` on an issue (the resume crashes).
+- **Routine bills are paper** unless their catalogue entry has effects; say so on the card.
+- **Two owners** for unemployment (labour engine against econ) and poverty (the cells' 12-month mean against econ) until C2; pages use the
+  labour engine and the 12-month mean.
+- **Seed variation does not reach the economy** (C3): read politics from the bands and the economy from one run.
+- **The Acts count is `leg_acts`** (sum the months); `gov_acts_passed` is always 0.
+- **Annual-rate indicators** (e.g. `works_output_lakh`) publish the yearly rate each month: take the last value, never the sum.
+- **Mixed line endings** in many repo files: Edit and Python text rewrites can flip a whole file. Check `git diff --stat` against
+  `--ignore-cr-at-eol` and restore the endings (memory "Mixed CRLF line endings").
+- **`year_annual.py` output** needs `PYTHONIOENCODING=utf-8` when redirected.
+- **Steering runs are never overwritten:** archive before a rerun, or `world run` refuses.
+- **New calendar entries** need a `from:` year, or they break the 1947-51 replay test.
+- **Seat-level votes are not saved** (until A3): replay into a scratch `KSIM_RUNS` with `PoliticalWorld._apply_election` wrapped.
+
+## Things that went wrong before
+- 1950-58: annual engine output never reached the year page; a dead member named as a bill mover; a real party head killed by the life
+  table; a data gap that made the high ranges Malayalam-speaking; an India comparison on the wrong series; an indicator whose name did
+  not match its content (`econ_growth_per_head` is total growth).
+- 1959: a proposal reopened a decision the user had taken; a halt proposal duplicated an Act in force; writers put void "Indian state of
+  Kerala" lines and meta "open points" into page bodies; a project "stalled" one month and "finished" the next (C5); the engine seated one
+  person in both Senate halves (C6).

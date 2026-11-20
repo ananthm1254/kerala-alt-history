@@ -48,6 +48,15 @@ pages missed it until the user asked.
    pages.
 6. Carry the headline numbers into "The year in brief" and, at approval, into "State at 1 January".
 
+## Conventions since 1959
+- Run the tool with `PYTHONIOENCODING=utf-8` when its output is redirected.
+- **Poverty** on the pages is the household cells' **12-month mean**; the table's econ headcount is the other owner (C2). Say which.
+- **Unemployment** is the labour engine's figure; econ's is higher (C2).
+- **The budget:** calendar-year accounts reflect the previous July's budget (rows book to the next ledger year); until A7 the speech's
+  deficit leaves out the year's new tax measures, so give it before and after them.
+- Give each comparator's source in the table and keep India on one series across years (1959: Kerala/India 1.03 on the old-series
+  per capita NNP).
+
 ## Checks
 - Population in the table matches `indicators.csv` (`population_m`). The birth and death rates come from the
   population engine for both years: don't mix the demography engine's `demog_*` with the population engine's

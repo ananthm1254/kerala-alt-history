@@ -1,59 +1,57 @@
 ---
 name: month-pages
-description: Turn a reviewed steering run into the twelve draft month pages timeline/YYYY/01–12 — digests, a writers' brief with the fixed points (Act titles, names, figures, canon decisions), writer subagents, and a review for meta phrasing, hidden items, the dead, missing events, figures against the run, and front matter. Use in phase 5 of the year cycle (skill simulate) or to redraft a month after a rerun.
+description: Turn a reviewed steering run into the twelve draft month pages timeline/YYYY/01–12 — digests, a writers' brief whose fixed points carry the halts' answers and the settled contents of each impactful bill (Act titles, names, figures, canon decisions, what never happens), writer subagents, and a review (page lint, meta phrasing, void real-Kerala lines, hidden items, the dead, missing events, figures against the run, front matter), with open points kept out of the page bodies. Use in phase 5 of the year cycle (skill simulate) or to redraft a month after a rerun.
 argument-hint: <year>
 ---
 
 # Month pages from a run
 
-The run is the authority for simulated items; the fact-checked `research/real/YYYY.md` is the authority for real ones.
-The writer adds prose, not facts. Models: `timeline/1952/07.md` and `11.md`, and the 1953 months; brief model
-`collab/scratch/1953-months/BRIEF.md`.
+The run is the authority for simulated items; the fact-checked `research/real/YYYY.md` for real ones; the halts' answers and the
+review's page wording for what the user decided. The writer adds prose, not facts. Models: `timeline/1959/` and the brief
+`collab/scratch/1959-months/BRIEF.md`. The 1952-58 version is in `collab/archive/skills-pre-1960/`.
 
 ## Steps
 1. **Skeletons:** `python tools/month_plan.py YYYY-MM` for each month, if missing.
-2. **Digests:** `python tools/month_digest.py RUN` → `collab/scratch/YYYY-months/YYYY-MM.md`. These cover events,
-   government decisions, draws, proposals and key indicators, with hidden items left out. Add any lists the writers
-   need, such as the Senate roster.
-3. **The brief** (`collab/scratch/YYYY-months/BRIEF.md`). Sources, and only these:
-   - the digests;
-   - approved canon (`_year.md` and the steering file);
-   - the real-world file;
-   - the discrete event runs.
-
-   Fixed points are Claude's decisions, written down so writers don't invent:
-   - **Act short titles** for catalogue labels (e.g. "Panchayat code …" → [[Kerala Panchayats Act 1953]]) and the year's
-     Act count;
-   - **names:** people come only from the run, the registry, approved canon and the research file;
-   - **numbers** that must match (the budget line, plan outlays, election results);
-   - the **user's decisions**, as facts of the world, not as "the user decided";
-   - what the real-world items' fates are (void, news only, kept);
-   - hidden items never appear;
-   - unsure details are left out and listed as open points.
-4. **Writers:** `writer` subagents, each with a block of months (about 4 months each, or 12 for a quiet year).
-   - Brief them to stop and report at about 150k tokens.
-   - Reply format: the months written and the open points, in under 30 lines.
-   - Every simulated item is cited `(S: RUN, Mon)`. Use `(R)` only for `[S]` lines in the real-world file.
+2. **Digests:** `python tools/month_digest.py RUN` (the run id) → `collab/scratch/YYYY-months/YYYY-MM.md`.
+3. **The brief** (`collab/scratch/YYYY-months/BRIEF.md`). Sources, and only these: the digests, approved canon (`_year.md`, the steering
+   file, `state/decisions.md`, the halts file), the real-world file, the run review. The **fixed points** are Claude's, written so writers
+   don't invent:
+   - **Government:** the head of state, the PM, the ministers named, the Speaker, the seat count, deaths and by-elections (or none).
+   - **Each halt's answers as facts of the world**, never as "the user decided": the measures and their dates, debates held, bills
+     withdrawn or deferred, budget figures.
+   - **The settled contents of each impactful Act** (scope, rates, thresholds, who administers, penalties, commencement) and its Act
+     number and assent date. Routine Acts: titles only.
+   - **Act short titles** for catalogue labels and the year's Act and Ordinance count.
+   - **Numbers that must match:** the budget line (give a deficit before and after the year's new taxes until A7), the Annual Plan by
+     head, election results, year-end indicators (poverty as the 12-month mean, unemployment from the labour engine).
+   - **The review's page wording** for engine text faults (a vote misreported, a stall "finished" next month).
+   - **The real-world items' fates** (kept, altered, void, news only). Void real-Kerala events never appear as happening; never write
+     "the Indian state of Kerala" or a Travancore-Cochin or Madras ministry as this world's.
+   - **Never written as happening:** a list (draws the user declined, real events that are void here, measures that take effect later).
+   - Names come only from the run, the registries, approved canon and the research file. Unsure details are left out and listed as
+     open points.
+   - **Words never used in the body** (only under "Draws and decisions"): run, digest, engine, simulation, seed, draw, halt, steer,
+     lever, parameter, user, Claude, proposal, and the hidden-actor terms (covert, CIA, KGB, Soviet funds).
+4. **Writers:** `writer` subagents, about four months each (A Jan-Apr, B May-Aug, C Sep-Dec). Each reads only the brief, its digests,
+   its months of the real-world file and its correlation table, one model page and its skeletons. Stop and report at about 150k tokens.
+   Reply in under 30 lines: the months written and the **open points**, which go to `collab/scratch/YYYY-months/OPEN-POINTS.md`, never into
+   the page bodies. Every simulated item is cited `(S: RUN, Mon)`; `(R)` only for `[S]` lines of the real-world file.
 5. **Review** (Claude):
-   - **Run `python tools/page_lint.py YYYY` first** (T-0107): it does the mechanical greps below (meta phrases, hidden terms,
-     the dead, front matter, `(S: run, Mon)` figures, wikilinks) and only reports; read its findings, then do the judgement items.
-   - **Meta phrasing** in the body: "the run", "the digest", "the engine", "the government agent", "the user". These
-     belong only under Draws and decisions.
-   - **Hidden items**: grep for covert, CIA, KGB, Soviet funds and similar.
-   - **The dead**: no registry `died` name after the death; Assembly members dead before the year must not appear.
-   - **Missing events**: each death has its by-election in the right month, each proposal and draw appears in its
-     month, and nothing is announced as "set for August" and then never happens.
-   - **Timing**: a decision month is not an introduction month (check the bill history).
-   - **Figures**: numbers checked against the digest and indicators (approval, prices, subsidies, the Fund, Acts,
-     banks).
-   - **Front matter**: parse every page's YAML. Set `status: draft`, `sim_runs`, `real_sources`, `decisions` and
-     `storylines`.
-   - **Links**: titles agree with the wiki pages and the brief's Act titles.
+   - `python tools/page_lint.py YYYY` first (meta phrases, hidden terms, the dead, front matter, figures against indicators, wikilinks).
+   - Grep for void real-Kerala lines ("Indian state", "Travancore-Cochin government", "EMS ministry" as this world's) and for "Open
+     points" or editorial notes in bodies; move them out.
+   - **Missing events:** each halt answer, each impactful Act's assent, each draw and decision appears in its month; nothing announced
+     "for August" that never happens.
+   - **Timing:** a decision month is not an introduction month (check the bill history).
+   - **Figures** against the digest and the brief.
+   - **Front matter:** parse every page's YAML: `title`, `status: draft`, `sim_runs`, `real_sources`, `decisions`, `storylines`.
+   - **Links:** titles agree with the wiki pages and the brief's Act titles.
 
    Fix inline; re-brief a writer only for a whole month.
-6. **Commit** ("YYYY month pages drafted (01–12, status draft) from RUN …").
+6. **"Draws and decisions"** closes each page: the month's alternate draws with their p, and the decisions taken that month, "a proposal
+   for the user, approved DATE" (year-approve rewords these at approval).
+7. **Commit** ("YYYY month pages drafted (01-12, status draft) from RUN …").
 
 ## Notes
-- The approval wording comes later (skill year-approve): pages say "a proposal for the user" until then.
-- The batch overview and "Decisions for you" in `_year.md` are Claude's own, written after the review (skill simulate,
-  phase 6).
+- The batch overview and "Decisions for you" in `_year.md` are Claude's own (skill simulate, phase 6).
+- Act papers (skill bill-paper) come at approval, not here.
