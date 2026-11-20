@@ -137,6 +137,7 @@ def test_engine_is_off_before_1957():
 @pytest.mark.skipif(not HAVE, reason="needs the approved 1955 World and the scratch 1956 steering file")
 @pytest.mark.xdist_group("worlddelta")
 def test_v2_the_shadow_changes_no_indicator():
+    from conftest import d17_on
     def arm(off):
         st = S.load_file(STEER)
         st["start_from"] = str(paths.RUNS / W1955)
@@ -157,7 +158,7 @@ def test_v2_the_shadow_changes_no_indicator():
             R.step_month = orig
         return recs
 
-    on, off = arm(False), arm(True)
+    on, off = d17_on("worldresponse", last="1957-03"), arm(True)
     assert on.keys() == off.keys() and all(on[l][:2] == off[l][:2] for l in on)
     assert all(on[l][2] == "off" for l in on if l < "1957-01") and all(on[l][2] == "shadow" for l in on if l >= "1957-01")
 

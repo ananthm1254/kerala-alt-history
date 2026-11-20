@@ -101,6 +101,7 @@ def test_persons_in_office():
 @pytest.mark.skipif(not HAVE, reason="needs the approved 1955 World and the scratch 1956 steering file")
 @pytest.mark.xdist_group("worlddelta")
 def test_v2_the_shadow_changes_no_indicator_and_1956_is_untouched():
+    from conftest import d17_on
     def arm(off: bool):
         st = S.load_file(STEER)
         st["start_from"] = str(paths.RUNS / W1955)
@@ -122,7 +123,7 @@ def test_v2_the_shadow_changes_no_indicator_and_1956_is_untouched():
             R.step_month = orig
         return recs
 
-    on, off = arm(False), arm(True)
+    on, off = d17_on("worlddelta", "month", last="1957-03"), arm(True)
     assert on.keys() == off.keys()
     for lab in on:
         assert on[lab][0] == off[lab][0] and on[lab][1] == off[lab][1], lab     # indicators and posts, month by month
