@@ -16,7 +16,7 @@ from kerala_sim.world.runner import run, snapshot
 from test_phase5_world import HAVE, run_arm
 from test_econ_replay import reload, start_world
 
-pytestmark = [pytest.mark.skipif(not HAVE, reason="needs the approved 1955 World"), pytest.mark.xdist_group("phase5")]
+pytestmark = [pytest.mark.skipif(not HAVE, reason="needs the approved 1955 World")]
 
 
 def test_close_inputs_weights_sum_to_one_include_planting_exclude_light():

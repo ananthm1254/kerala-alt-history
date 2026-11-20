@@ -15,12 +15,12 @@ W1955 = "world-1955-01_1955-12-steer-s1955/world_approved"
 STEER = paths.SIM / "tests" / "fixtures" / "steer-1956-test.yaml"
 HAVE = (paths.RUNS / W1955).is_dir() and STEER.is_file()
 NT = phase34.cfg()["phase3"]["nontraded"]
-pytestmark = [pytest.mark.skipif(not HAVE, reason="needs the approved 1955 World and the scratch 1956 steering file"), pytest.mark.xdist_group("phase34")]
+pytestmark = [pytest.mark.skipif(not HAVE, reason="needs the approved 1955 World and the scratch 1956 steering file")]
 
 _cache: dict = {}
 
 
-def run_arm(tag: str, gov: float = 0.0, live_from: int | None = None, last: str = "1957-12", india_prices_off: bool = False) -> dict:
+def _run_arm(tag: str, gov: float = 0.0, live_from: int | None = None, last: str = "1957-12", india_prices_off: bool = False) -> dict:
     """1956-01 to `last` from the approved 1955 World, seed 1956. `gov`: a share added to the government's budget purchases in 1957 (posts scaled in sector_posts)."""
     if tag in _cache:
         return _cache[tag]
@@ -70,6 +70,12 @@ def run_arm(tag: str, gov: float = 0.0, live_from: int | None = None, last: str 
     out["crop_ratio"] = {y: np.asarray(v).shape for y, v in w.by_key["econ"].crop_ratio.items()}
     _cache[tag] = out
     return out
+
+
+def run_arm(tag: str, *a, **k) -> dict:
+    """Each arm is computed once per session by whichever xdist worker asks first (conftest.shared_once); the arms run in parallel on different workers."""
+    from conftest import shared_once
+    return shared_once(f"phase34:{tag}", lambda: _run_arm(tag, *a, **k))
 
 
 def test_1956_is_unchanged_whatever_the_switch():

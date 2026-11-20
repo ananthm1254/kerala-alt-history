@@ -29,41 +29,55 @@ _D17_ON: dict = {}
 D17_ON_END = "1957-12"
 
 
-def d17_on_arm():
-    """{label: {"indicators", "n_posts", "modes": {engine: mode}, "shadow": {engine: deep copy of world.shadow[engine]}}} for the default-modes run.
-    Computed once per pytest session, not per xdist worker: the first worker to arrive takes an exclusive lock file in the session's shared temp
-    folder and writes a pickle; the others wait for it. (Sharing is per session, so a code change can never meet a stale result.)"""
-    if "recs" in _D17_ON:
-        return _D17_ON["recs"]
-    import os, pickle, tempfile, time
-    shared = Path(os.environ.get("PYTEST_XDIST_TESTRUNUID") and (Path(tempfile.gettempdir()) / f"kerala_d17_{os.environ['PYTEST_XDIST_TESTRUNUID']}") or "")
-    if os.environ.get("PYTEST_XDIST_TESTRUNUID"):
-        shared.mkdir(exist_ok=True)
-        done, lock = shared / "on.pkl", shared / "on.lock"
-        try:
-            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            os.close(fd)
-            mine = True
-        except FileExistsError:
-            mine = False
-        if not mine:
-            t0 = time.time()
-            while not done.exists() and time.time() - t0 < 900:
-                time.sleep(2)
-            if done.exists():
-                time.sleep(0.5)
-                _D17_ON["recs"] = pickle.loads(done.read_bytes())
-                return _D17_ON["recs"]
-            mine = True                                   # the computing worker died or timed out: compute here
-    else:
-        done = None
-    recs = _d17_compute()
-    if done is not None:
+def shared_once(key: str, compute):
+    """Compute `compute()` once per pytest session across all xdist workers and return it. The first caller takes an exclusive lock file in a
+    temp folder named for the session (PYTEST_XDIST_TESTRUNUID, so a code change never meets a stale result), writes a pickle; later callers
+    wait for it. Falls back to computing locally when not under xdist, on a pickling failure, or if the computing worker dies (15 min)."""
+    import os, pickle, re, tempfile, time
+    if key in _SHARED:
+        return _SHARED[key]
+    uid = os.environ.get("PYTEST_XDIST_TESTRUNUID")
+    if not uid:
+        _SHARED[key] = compute()
+        return _SHARED[key]
+    d = Path(tempfile.gettempdir()) / f"kerala_shared_{uid}"
+    d.mkdir(exist_ok=True)
+    name = re.sub(r"[^A-Za-z0-9_.-]", "_", key)
+    done, fail, lock = d / f"{name}.pkl", d / f"{name}.fail", d / f"{name}.lock"
+    try:
+        os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+        mine = True
+    except FileExistsError:
+        mine = False
+    if not mine:
+        t0 = time.time()
+        while not done.exists() and not fail.exists() and time.time() - t0 < 900:
+            time.sleep(2)
+        if done.exists():
+            try:
+                _SHARED[key] = pickle.loads(done.read_bytes())
+                return _SHARED[key]
+            except Exception:
+                pass
+        _SHARED[key] = compute()                         # failed, timed out or unreadable: compute here
+        return _SHARED[key]
+    out = compute()
+    try:
         tmp = done.with_suffix(".tmp")
-        tmp.write_bytes(pickle.dumps(recs))
+        tmp.write_bytes(pickle.dumps(out))
         os.replace(tmp, done)
-    _D17_ON["recs"] = recs
-    return recs
+    except Exception:
+        fail.write_text("unpicklable", encoding="utf-8")
+    _SHARED[key] = out
+    return out
+
+
+_SHARED: dict = {}
+
+
+def d17_on_arm():
+    """{label: {"indicators", "n_posts", "modes": {engine: mode}, "shadow": {engine: deep copy of world.shadow[engine]}}} for the default-modes run."""
+    return shared_once("d17_on", _d17_compute)
 
 
 def _d17_compute():

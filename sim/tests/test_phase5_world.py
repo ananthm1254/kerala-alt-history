@@ -12,12 +12,12 @@ from kerala_sim.world.canon import CanonSource
 W1955 = "world-1955-01_1955-12-steer-s1955/world_approved"
 STEER = paths.SIM / "tests" / "fixtures" / "steer-1956-test.yaml"
 HAVE = (paths.RUNS / W1955).is_dir() and STEER.is_file()
-pytestmark = [pytest.mark.skipif(not HAVE, reason="needs the approved 1955 World and the scratch 1956 steering file"), pytest.mark.xdist_group("phase5")]
+pytestmark = [pytest.mark.skipif(not HAVE, reason="needs the approved 1955 World and the scratch 1956 steering file")]
 
 _cache: dict = {}
 
 
-def run_arm(tag: str, patch: dict, last: str = "1957-12", hook=None, overrides: dict | None = None) -> dict:
+def _run_arm(tag: str, patch: dict, last: str = "1957-12", hook=None, overrides: dict | None = None) -> dict:
     if tag in _cache:
         return _cache[tag]
     orig_read = Path.read_text
@@ -55,6 +55,12 @@ def run_arm(tag: str, patch: dict, last: str = "1957-12", hook=None, overrides: 
         yamlcache.clear()
     _cache[tag] = out
     return out
+
+
+def run_arm(tag: str, *a, **k) -> dict:
+    """Each arm is computed once per session by whichever xdist worker asks first (conftest.shared_once); the arms run in parallel on different workers."""
+    from conftest import shared_once
+    return shared_once(f"phase5:{tag}", lambda: _run_arm(tag, *a, **k))
 
 
 def _same(a, b):
