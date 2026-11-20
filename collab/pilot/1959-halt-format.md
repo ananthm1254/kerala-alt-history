@@ -76,3 +76,7 @@ User, 2026-11-20: the proposal stage and any other stage may change to suit the 
   session halt sets out its substance as a real House would: scope, rates, exemptions, penalties, who administers it, cost. The user settles
   the contents, which become canon text and size the effect. The engine carries the bill through its stages and votes; it does not decide
   what the bill says. Routine paper bills keep their titles only.
+- **Check the law in force before proposing a bill** (halt 2): N2 proposed a Foreign Contributions Bill although canon passed the Foreign
+  Contributions (Regulation) Act in June 1957 (Act 13). A halt proposal is checked against the acts register, the timeline and the lever's
+  dated changes first.
+- **An archived halted run may have no pause** (`_archive_world-1959-steer-s1959-r3` has none), so a rerun from January is the fallback.
