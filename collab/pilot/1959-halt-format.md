@@ -55,3 +55,14 @@ A steer `set_param` cannot set a lever earlier than its existing dated change (t
 If 1959 goes well: retire skill `simulate` and its constituent skills (year-research, year-proposal, run-review, month-pages,
 year-annual, year-approve) and replace them with skills written from this method and what was learned running it; add a new
 **build skill** for the post-year build session (works the builds queue).
+
+## Lessons for the skills rebuild (running list)
+User, 2026-11-20: the proposal stage and any other stage may change to suit the new engines and links.
+- **Proposal inputs:** `world propose` shows no budget, Annual Plan or financing mix. The preview's `digest_seeds.json` has them
+  (`deficits`, `financing_mix`, `rbk`). The rebuilt proposal tool should print them, with the D21 Annual Plan's tranche and the link set in force.
+- **Decisions can wait for halts:** with halts at the session openings and June, a proposal question can say "decide at the halt"
+  (1959: D1 budget, E delimitation, B3 the House programme). The proposal gets shorter, and the halts carry the decisions that need the run's
+  own months first.
+- **Lever dates:** to move a dated link or lever earlier, edit the dated change in `policy/params`. A steer `set_param` cannot predate it.
+- **Draft steers stay autonomous** for the kickoff and preview. The parliament block and `stop_at` go in only at approval.
+- **Narrow bands:** the economy is the same in every seed (G1). A proposal reads politics from the bands and the economy from one run.
