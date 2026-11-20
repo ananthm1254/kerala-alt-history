@@ -13,7 +13,7 @@ engine_state: {}
 autonomy:
   autonomous: false   # B1 (a): a halt card at each major draw
   stop_at:            # T-0130: halts at the end of the month; the June halt also answers the July session's order paper
-    - {month: "1959-06", name: budget, why: "D1 (a): the June halt: the Planning Board's annual tranche of the Second Plan, the Cabinet's July budget (levers fiscal.plan.*, budget pins, a sales tax) and the July-August session's order paper"}
+    - {month: "1959-06", name: budget, accepted: "halt 4 answered 2026-11-20 (user: all as recommended; collab/pilot/1959-halts.md)", why: "D1 (a): the June halt: the Planning Board's annual tranche of the Second Plan, the Cabinet's July budget (levers fiscal.plan.*, budget pins, a sales tax) and the July-August session's order paper"}
 parliament:           # D29: the user is Leader of the House for 1959; each session halts at its opening
   role: {as: leader_of_house, from: "1959-01"}
   sessions:
@@ -21,11 +21,21 @@ parliament:           # D29: the user is Leader of the House for 1959; each sess
       accepted: true
       order: [kerala_village_panchayats_amendment_bill_1959, kerala_buildings_lease_and_rent_control_bill_1959, kerala_agricultural_income_tax_amendment_bill_1959]
       select_committee: {kerala_industrial_disputes_amendment_bill_1959: true}
+    "1959-budget":     # halt 4 J6 (a): the July-August session runs; the run halts before the Finance Bill's third reading
+      accepted: true
+      marks: [{bill: kerala_finance_bill_1959, stage: third}]
 elections: {}
 plans: []
+budget:               # halt 4 J4 (a): public works +Rs 75 lakh in the July budget (the March promise on jobs)
+  - {id: works-jobs-1959, head: "public works", from: "1959-07", add: 75, note: "a works programme in the lean months, promised in the March prices debate"}
 soviet:               # halt 2 S1 (a), user 2026-11-20: the Soviet credit for Kayamkulam unit 2 signed (A-J3p record; money through the Annual Plan's credit levers at the June halt, S3 a; Q3)
   - {id: kayamkulam-2-credit-1959, label: "1959-05", decision: signed, credit_lakh: 248, note: "55% of unit 2's Rs 450 lakh (Claude's sizing, weak); 2.5% over 12 years, repayable in tea, rubber and cashew; unit 2 off the reserve list, start 1960; the line: state credits yes, party money no (S2 a)"}
 directives:
+  # Halt 4 (June, user 2026-11-20, all as recommended): J1 (a) the Annual Plan's market-borrowing share 0.25 -> 0.35; J3 (a) the foreign-credit share
+  # 0.20 -> 0.23 (the Soviet credit for Kayamkulam unit 2, Q3's interim route). J2 (a) (industry recapitalisation Rs 350 lakh) is not steerable:
+  # the amount is a fixed parameter (params/government.yaml recap), builds queue Q11.
+  - {id: plan-borrow-1959-07, set_param: fiscal.plan.borrow_share, value: 0.35, from: "1959-07", reason: "halt 4 J1 (a)"}
+  - {id: plan-credit-1959-07, set_param: fiscal.plan.credit_share, value: 0.23, from: "1959-07", reason: "halt 4 J3 (a): the Soviet credit"}
   - {id: agri-income-1959-07, set_param: tax.agri_income.schedule, value: 0.1, from: "1959-07", reason: "halt 1 N1 (a) and halt 2 S4 (a): Agricultural Income Tax (Amendment) Act 1959, one step (A-CT1b: a tenth of the T-C schedule) from 1 July"}
   # Halt 1, P2 (a): the Government answers the prices debate by cutting the ration issue price by Rs 1 a maund from March (catalogue family step, D28 effect).
   - {id: ration-cut-1959-03, force: family.ration_issue_price_step.food.ration.issue_price.cut, month: "1959-03"}
@@ -57,6 +67,7 @@ proposals:
   - {id: delimitation-1959, item: E, value: "(c) decided at the November halt"}
   - {id: ceylon-bandaranaike-1959, item: F, value: "(a) a message of condolence and a delegation to the funeral (September); the Kerala-nationals talks wait"}
 decisions:
+  - {date: "2026-11-20", by: user, text: "Halt 4 (June): All as recommended: J1 (a) borrowing share 0.35; J2 (a) industry recapitalisation Rs 350 lakh (not steerable; Q11); J3 (a) credit share 0.23; J4 (a) public works +Rs 75 lakh; J5 (a) no new tax; J6 (a) mark the Finance Bill's third reading; J7: the Village Panchayats (Amendment) Bill's contents to be settled (canon text); J8 (a) the ministry carried on after the February defeats"}
   - {date: "2026-11-20", by: user, text: "Halt 3 (May): 'Drop the party split': the drawn KSC split is rejected. "}
   - {date: "2026-11-20", by: claude, text: "Pending the user's confirmation at the June halt: after the three February defeats (Entertainment Tax 73-73, Court Fees 72-74, Electricity Supply 63-63) the ministry carries on, as the run did (its recommended branch, as in 1958)"}
   - {date: "2026-11-20", by: user, text: "Halt 2 (Soviet offer, May): All as recommended: S1 (a) sign, about Rs 248 lakh for Kayamkulam unit 2; S2 (a) state credits yes, party money no; S3 (a) funding at the June halt; S4 (a) the Agricultural Income Tax (Amendment) Act's contents (plantations and holdings over 15 acres, from 1 July); both ration cuts kept. Then 'Drop the bill': the 1959 Foreign Contributions bill duplicated Act 13 of 1957 and is removed"}

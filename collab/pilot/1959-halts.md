@@ -250,3 +250,51 @@ A scratch look-ahead to July (a copy, not canon: scratchpad `look/runs`) shows w
 **Recommended:** J1 (a), J2 (a), J3 (a), J4 (a), J5 (a), J6 (a), J7 (a), J8 (a).
 Together J1-J4 add about Rs 700 lakh of spending. Most of it is borrowed from the market or comes from the Soviet credit. The look-ahead
 (without them) has the cover at 6.2 months in July; their effect on the cover is not yet run, so it is checked when the run resumes.
+
+**Answer (2026-11-20):** "All as recommended", with the Panchayats bill to get proper contents. Applied: J1, J3, J4, J6, J8 (steer). J2 is
+not steerable (the recapitalisation is a fixed Rs 100 lakh parameter): builds queue Q11, so Kayamkulam unit 1 and Vizhinjam may stall.
+
+### The Kerala Village Panchayats (Amendment) Bill, 1959: contents to settle
+**What is already law (canon):**
+- The **Kerala Panchayats Act 1953** (Act 17 of 1953) set up village councils with local taxes and reserved seats.
+- The **Panchayats (Amendment) Act 1958** (Act 14) gave **five-year terms** and called the **first Kingdom-wide local elections for 1960** on the
+  Assembly roll (adults 21 and over); November 1960 in the engine.
+- The 1959 Bill makes the 1958 Act workable for the 1960 polls. It fills what the 1953 and 1958 Acts left open, without repeating them.
+
+**Real context (for flavour, not fact-checked yet):**
+- India's Balwantrai Mehta report (late 1957) proposed three tiers: panchayat, block and district. Rajasthan began in October 1959.
+- Real Kerala's unified Panchayats Act came only in 1960, with first elections in 1963.
+
+**Clauses (recommended first):**
+- **P-1. Who runs the elections:**
+  - (a) a **Local Bodies Election Commissioner**, appointed by the Maharaja on the Government's advice for five years, removable only as a
+    High Court judge is;
+  - (b) the Assembly's Chief Electoral Officer.
+- **P-2. Wards and council size:**
+  - (a) **single-member wards; 8 to 15 members by population** (about one for every 1,000-1,500 people). Wards are drawn by each district
+    collector and published by 30 June 1960, with objections heard by the Commissioner;
+  - (b) multi-member wards.
+- **P-3. Reserved seats** (the 1953 Act's reserved seats, made precise):
+  - (a) Scheduled Castes and Tribes in proportion to their share of the panchayat's people, rotated between wards at each election;
+  - (b) as (a), **plus one seat for women in every panchayat**;
+  - (c) as (a), plus a woman co-opted where none is elected.
+- **P-4. Tiers:**
+  - (a) **village panchayats only for 1960**; a committee to report on block and district councils by 1962 (the Mehta question);
+  - (b) three tiers now, the district councils replacing the district boards.
+- **P-5. Money:**
+  - (a) panchayats keep the 1953 local taxes (house tax, profession tax) and receive a **grant of 10% of the land revenue collected in their
+    area**, from 1 April 1961;
+  - (b) local taxes only.
+- **P-6. The president:**
+  - (a) elected by the members from among themselves, for the council's term; a no-confidence motion needs two-thirds;
+  - (b) directly elected.
+- **P-7. Officials and supervision:** (a) an executive officer for every panchayat (a Government servant); the Government may dissolve a
+  failing panchayat only after an inquiry, with elections within six months.
+
+**Recommended:** P-1 (a), P-2 (a), P-3 (b), P-4 (a), P-5 (a), P-6 (a), P-7 (a).
+- The cost of P-5 (a) is set from the land revenue figure in the 1961 budget.
+- Women's seats (P-3 b) are a clear choice for a Kingdom with 64% adult literacy, and cost nothing.
+- Three tiers now (P-4 b) would mean rebuilding the district boards a year before the polls.
+
+None of these clauses has an engine effect until the local-government build (Q12). The 1960 elections run on the D19 local-bodies engine
+as built. Once settled, the Act gets a paper (skill bill-paper) when it passes.
