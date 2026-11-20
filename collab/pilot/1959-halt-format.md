@@ -1,0 +1,44 @@
+# 1959 pilot: the year run with halts (user, 2026-11-20)
+
+A trial of a new shape for the year cycle (skill `simulate`). Same phases as before; what changes is the run itself.
+
+## Rules
+- **No builds during the year session.** Only fixes to code that is wrong (a bug, with a test and a logged assumption).
+  Anything new the run needs goes to the **builds queue** (`collab/pilot/1959-builds-queue.md`) for a separate build session.
+- **A fix means a rerun from January** on the same seed (`world resume` refuses after a code change). Earlier halts' answers
+  are in the steer as `accepted`, so the rerun passes them; check each earlier outcome still matches, and bring any that moved back to the user.
+- **Halts are held inline in this session**, not in separate working sessions (a change from the skill's 2026-11-14 method).
+  The user acts on behalf of, or above, the body in question. Claude brings a halt card with numbered suggestions and a
+  recommendation for each; the user picks, changes or adds.
+- **The older 1959 work is set aside** (user: "re-run it, ignore the older run"): branch `adv/1959-spending`, its proposal
+  and run, kickoff `kickoff-1959-s1959` and the halted run `world-1959-01_1959-12-steer-s1959` (all made before the engine
+  programme and D42) are archived, not deleted.
+
+## Settings chosen (2026-11-20)
+| Item | Choice |
+|---|---|
+| Links | the D42 dated set live from **1959-01** (steer `set_param`), not 1960; C1 consumption stays shadow (1959 is its calibration window); land K1 as its own proposal |
+| Parliament role | **Leader of the House**, standing for the year (a session may override) |
+| Planning Board | folded into the **June** halt (the Plan was adopted December 1958; review 1961) |
+| Autonomy | not autonomous: major draws halt |
+
+## The halts of 1959
+Scheduled (three sittings with the user):
+1. **Spring session opening** (February): order paper, bills, marks on stages you want to see.
+2. **June**: the Planning Board's annual tranche (project starts, reserve releases), the Cabinet's budget (heads, taxes,
+   ration subsidy, borrowing), and the July-August budget session's order paper, answered together.
+3. **Winter session opening** (November).
+
+Election campaign: **none in 1959**. The first is the local elections of November 1960 (campaign from about August 1960);
+the general election is 1961.
+
+Unscheduled (each a halt card when drawn): government fall, party split, covert exposure, a foreign credit or quota offer,
+the external-debt ceiling, a bill stage you marked, and an act whose behaviour is not built (choices: defer commencement, or
+commence on paper and queue the build).
+
+## The halt card (what Claude brings)
+1. Since the last halt: the months in brief, key indicators against the band.
+2. The agenda: the draft from the engines (order paper, draft budget, Plan tranche), with the binding decisions of the proposal.
+3. Suggestions: numbered, options with figures, a recommendation each; constraints that bite (reserve rule, Constitution, money the Fund lacks).
+4. Not possible without a build: listed, and added to the builds queue if you want them.
+After the answers: write them into the steer (`accepted`, `parliament.sessions`, `stop_at`, pins), `state/decisions.md`, resume.

@@ -119,6 +119,11 @@ Run `tools/year_status.py` first; start at the first unfinished phase.
 Then the next year starts at phase 1.
 
 ## Working sessions at the budget, the Planning Board and the election (user, 2026-11-14)
+> **Trial from 1959 (user, 2026-11-20):** `collab/pilot/1959-halt-format.md`. No builds during the year session (fixes only;
+> new needs go to `collab/pilot/1959-builds-queue.md` for a separate build session); halts held inline in the main session
+> with a halt card of numbered suggestions; parliament session openings are halts (user as Leader of the House). If the
+> trial holds, fold it into this section.
+
 The user takes part in these three as a member of the body, inline, in a session of their own. Phase 4 pauses for each.
 
 | Stop | When the run halts | The user acts as | The session's draft to discuss |
