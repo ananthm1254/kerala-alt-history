@@ -101,3 +101,61 @@ so a debate you want is entered as a politics `event` (opinion, salience), and a
   - (c) both (a) and the promise in (b).
 - **Recommended: P1 (a) and P2 (c).** The cut answers the CPK's strongest point at no cost to the deficit this year, and the June halt can
   take up jobs.
+
+**Answer (2026-11-20):** "All as recommended". In the steer (parliament.sessions.1959-spring; shock foreign-contributions-1959; event
+prices-debate-1959; directive ration-cut-1959-03). The first resume crashed on the event: an event's `salience` takes the axes (econ, social,
+identity ...), not issues, so it became `grievance: {prices: 0.03}`. The crashed run was archived as `_archive_world-1959-steer-s1959-r4-crashed`
+and the year was run again (same seed). Lesson: after a crashed resume, `world resume 1959 --run <archived halted run>` saves the earlier months.
+
+## Halt 2: a Soviet credit offer (1959-05, unscheduled; D2 (a))
+**What the spring session did** (run `world-1959-01_1959-12-steer-s1959`, rerun after halt 1):
+- **Acts 1-8 of 1959:**
+  - Buildings (Lease and Rent Control) (23 Feb);
+  - Village Panchayats (Amendment) (1 Mar);
+  - Agricultural Income Tax (Amendment) (5 Mar);
+  - Entertainment Tax (Amendment); Court Fees (Amendment);
+  - **Foreign Contributions (Regulation), Act 6, assent 16 March:** passed on a voice vote on 3 March, with the TMK walking out;
+  - Electricity Supply (Fourth Amendment);
+  - Appropriation.
+- Both Industrial Disputes bills are in select committee.
+- **A near defeat:** the CPK's main amendment to the motion of thanks was lost 73-73 on the Speaker's casting vote, with KSC rebels.
+- **The prices debate** (P1) acted on opinion in March. The House's own record shows 11 adjournment notices and none admitted, so the pages
+  should call it a short-notice discussion on rice prices, not an adjournment motion (Claude's wording, inside the approved event).
+- **The ration: two cuts, not one.** In February the government agent drew its own Rs 1 cut (p 0.07, from April), and your forced cut followed
+  (from May). The issue price is now Rs 18.32 a maund, against Rs 20.32 before. Yet the ration's monthly margin keeps rising (Rs 3.9 → 17.6 lakh,
+  February to May): the economic cost of rice is falling faster. To check in the run review.
+- **The agent's own measure:** the sales tax rises from 2% to **3%** from April.
+- **Elsewhere:**
+  - the Senate's half-renewal leaves the KSC with 32 seats;
+  - a Hindu-Muslim clash at Tellicherry (26 March, 17 injured);
+  - the Cochin ship-repair dry dock opens (1 March);
+  - a small bank fails (May);
+  - Alappuzha Coir Mills SC win the league; Canara win the inter-division championship.
+
+**Numbers (May):**
+- Approval 32.2%; KSC 37.6%, CPK 30.2%.
+- Prices +4.9% on the year.
+- Poverty 55.2% monthly (the lean months) and 51.5% over 12 months.
+- Unemployment 4.9%; Reserve Bank cover 5.5 months; rice stocks 3.5 months.
+
+**The offer:** a Soviet credit for the Kayamkulam plant at 2.5% over 12 years, repayable in tea, rubber and cashew. The engine draws no size.
+- In your 1958 Planning Board session, Kayamkulam unit 2 (30 MW, Rs 450 lakh) sits on the reserve list.
+- The reserve list is released as each foreign credit is signed, and unit 2 was otherwise to be decided at the 1960-61 mid-term review.
+
+**Suggestions:**
+- **S1. The offer:**
+  - (a) **Sign:** a credit of about Rs 248 lakh (55% of unit 2: the plant and machinery, Claude's sizing, weak). Unit 2 moves from the reserve
+    list into the Plan and starts in 1960. Repayment in goods spares the reserves.
+  - (b) A letter of intent only; unit 2 is decided at the 1961 review.
+  - (c) Decline with thanks.
+- **S2. The line to take** (if signed): "state credits yes, party money no". The Foreign Contributions Act is three months old; the Government
+  signs with Moscow as India did for Bhilai, and the Act keeps Soviet money out of the CPK. (a) Yes. (b) No public line.
+- **S3. Funding** (signing moves no money on today's engines, builds queue Q3): (a) at the June halt, raise the Annual Plan's foreign-credit
+  share so the year's credit includes the Soviet tranche, drawn as unit 2 is built.
+- **New proposals:** none from me at an unscheduled halt; add any you want.
+
+**Recommended: S1 (a), S2 (a), S3 (a).** Signing is the release rule you set for the reserve list in 1958, and the terms are cheap.
+
+Also for the record:
+- **The two ration cuts:** (a) keep both (Rs 2, about 10% cheaper ration rice, affordable while the margin grows), or (b) drop your forced cut,
+  which means rerunning from February. Recommended: (a).

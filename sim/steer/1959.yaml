@@ -16,13 +16,27 @@ autonomy:
     - {month: "1959-06", name: budget, why: "D1 (a): the June halt: the Planning Board's annual tranche of the Second Plan, the Cabinet's July budget (levers fiscal.plan.*, budget pins, a sales tax) and the July-August session's order paper"}
 parliament:           # D29: the user is Leader of the House for 1959; each session halts at its opening
   role: {as: leader_of_house, from: "1959-01"}
+  sessions:
+    "1959-spring":     # halt 1 answered 2026-11-20 (user: "All as recommended"; collab/pilot/1959-halts.md): 1 (a) order, 2 (a) proceed, 3 (a) select committee, 4 (a), 5 (a)
+      accepted: true
+      order: [kerala_village_panchayats_amendment_bill_1959, kerala_buildings_lease_and_rent_control_bill_1959, kerala_agricultural_income_tax_amendment_bill_1959, pinned-foreign-contributions-1959]
+      select_committee: {kerala_industrial_disputes_amendment_bill_1959: true}
 elections: {}
 plans: []
-directives: []
+directives:
+  # Halt 1, P2 (a): the Government answers the prices debate by cutting the ration issue price by Rs 1 a maund from March (catalogue family step, D28 effect).
+  - {id: ration-cut-1959-03, force: family.ration_issue_price_step.food.ration.issue_price.cut, month: "1959-03"}
   # Links: the D42 section 8 dated set (56) is live from January 1959 by moving the dated changes themselves in policy/params (user
   # 2026-11-20: "Live from 1959-01"); a steer set_param cannot set a lever earlier than its existing change ("Cannot rewrite history").
   # C1 consumption (households_v2) stays shadow: 1959 is its calibration window.
 shocks:
+  # Halt 1 (user 2026-11-20, all as recommended):
+  # N2 (a): the Foreign Contributions Bill, pinned for the spring session. Its effect (covert.law.foreign_contributions = 1) is written at the
+  # June halt as a set_param from July, only if it has passed (halt-format rule). N1 (a): the Agricultural Income Tax (Amendment) Bill's effect
+  # (one step of tax.agri_income.schedule) likewise at the June halt, from July, if passed.
+  - {id: foreign-contributions-1959, item: N2, engine: legislature, value: {type: pinned_bill, title: "Kerala Foreign Contributions (Regulation) Act 1959", introduce: "1959-02", pass_by: "1959-03", portfolio: Home, tags: [general], controversy: 0.5, clauses: 18, effect: {}, note: "bars or requires reporting of gifts from abroad to parties, unions and papers (catalogue foreign.foreign_contributions_law; lever from July if passed)"}}
+  # P1 (a): the CPK's adjournment motion on rice prices and poverty, admitted and debated in March (weak, Claude's judgement on size).
+  - {id: prices-debate-1959, item: P1, engine: politics, value: {type: event, label: "1959-03", months: 3, grievance: {prices: 0.03}, approval: -0.005, what: "the CPK's adjournment motion on rice prices and poverty is admitted and debated for an afternoon; the Government answers with a cut in the ration issue price and promises action on jobs in the July budget"}}
   # C (d): the Land Reforms Commission's report is received in September 1959 and not published; no bill in 1959 (user 2026-11-20, as 2026-11-15).
   # The month and the effect are Claude's judgement (weak): a small land grievance among tenants for six months. No land act is chosen by the
   # agent to end-1960 in the preview; a land bill that appears is deferred at a session halt (the forbid directive is not applied: builds queue Q5).
@@ -37,5 +51,6 @@ proposals:
   - {id: delimitation-1959, item: E, value: "(c) decided at the November halt"}
   - {id: ceylon-bandaranaike-1959, item: F, value: "(a) a message of condolence and a delegation to the funeral (September); the Kerala-nationals talks wait"}
 decisions:
+  - {date: "2026-11-20", by: user, text: "Halt 1 (spring session): All as recommended: order Panchayats, rent control, agricultural income tax first; proceed with the party-line bills; select committee for the first Industrial Disputes bill; no extra sittings or marks; N1 (a) agricultural income tax step from July if passed; N2 (a) Foreign Contributions Bill; N3 (b) no coir wage step now; P1 (a) the prices debate; P2 (c) a Rs 1 ration cut from March and a jobs promise for the July budget"}
   - {date: "2026-11-20", by: user, text: "1959 proposal part 1: Approve as recommended (B1 a, B2 a, B3 a, C d, D1 a, D2 a, E c, F a)"}
   - {date: "2026-11-20", by: user, text: "1959 pilot: re-run 1959 afresh on the current engines; links live from 1959-01; Leader of the House; the Planning Board folded into the June halt; no builds during the year session (collab/pilot/1959-halt-format.md)"}
