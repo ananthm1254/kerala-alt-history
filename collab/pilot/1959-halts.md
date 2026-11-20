@@ -159,3 +159,22 @@ and the year was run again (same seed). Lesson: after a crashed resume, `world r
 Also for the record:
 - **The two ration cuts:** (a) keep both (Rs 2, about 10% cheaper ration rice, affordable while the margin grows), or (b) drop your forced cut,
   which means rerunning from February. Recommended: (a).
+
+**S4. Contents of the spring Acts** (user, 2026-11-20: bill contents are discussed at the halts, not left to the engine). Two Acts with effects
+passed without their contents being settled. Proposed contents, for the pages and to size the effects:
+- **Foreign Contributions (Regulation) Act 1959** (Act 6):
+  - (i) **No political party, candidate, trade union or newspaper may accept money or goods from a foreign government, party or
+    organisation**. Gifts from Keralites abroad and from foreign private persons above Rs 1,000 a year must be reported.
+  - (ii) Religious bodies, schools and charities may receive foreign gifts but must **register and file accounts** (not barred; the TMK's
+    walkout was over this).
+  - (iii) Exempt: state-to-state credits and aid, and trade.
+  - (iv) Administered by the Home Department's registrar; penalties: forfeiture and up to two years; a party may be deregistered for a
+    second offence.
+  - Effect: the lever `covert.law.foreign_contributions` = 1 from July (A-J2j: covert-funded effects cut by 35-50%).
+  - Options: (a) as above; (b) narrower: parties and candidates only; (c) your changes.
+- **Agricultural Income Tax (Amendment) Act 1959** (Act 3):
+  - one step up the schedule (the family's step) on incomes from **plantations and holdings over 15 acres**;
+  - small holdings unchanged, to keep the KSC's smallholders with it;
+  - in force from 1 July.
+  - Options: (a) as above; (b) a flat step on all assessees; (c) your changes.
+- **Recommended: (a) and (a).**
