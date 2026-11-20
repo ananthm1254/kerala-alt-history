@@ -204,15 +204,82 @@ riots to talk about the Kerala nationals is still unanswered.
 - [[December 1959]]: timeline/1959/12.md
 
 ## Annual engines
-<!-- Year-kickoff runs (demography, macro, firms, fiscal, education): headline numbers with run ids. -->
+Source: `world-1959-01_1959-12-steer-s1959` against `world-1958-01_1958-12-steer-s1958`
+
+| Engine | 1958 | 1959 | Note |
+|---|---:|---:|---|
+| Population, December (M) | 21.45 | **21.94** | mean for the year 21.72 M |
+| Birth rate / death rate, per 1,000 | 38.7 / 16.2 | **38.1 / 16.0** | births 764,335, deaths 321,968 |
+| Adult literacy | 63.8% | **63.9%** | Canara 54.8%, Cochin 65.6%, Malabar 61.1%, Travancore 67.2% |
+| Urban share | 14.6% | **14.8%** | |
+| GDP, current prices (Rs crore) | 629.3 | **680.8** | econ price level 1.119 to 1.156 |
+| Real growth (total, chained) | 1.97% | **4.58%** | |
+| Real income per head | — | **+2.3%** | population growth 2.27% |
+| Income per head, current prices (Rs) | 296 | **314** | GDP over mean population |
+| Poverty headcount | 48.3% | **46.2%** | |
+| Workers (thousand) | 6,952 | **7,091** | |
+| Tax / GDP | 5.41% | **5.40%** | |
+| Overall budget balance / GDP | -1.14% | **-1.34%** | debt 8.1% of GDP |
+| Exports / imports, % of GDP | 18.5 / 19.7 | **18.2 / 20.0** | current account -0.18% |
+| Plantations, % of GDP | 19.6 | **19.5** | |
+| Rice harvest (t) | 1,108,151 | **1,184,458** | virippu 487,200, mundakan 541,516, puncha 155,742 |
+| Rubber / tea / coffee output (t, December) | 1,826 / 2,204 / 364 | **2,017 / 2,209 / 370** | |
+| Teachers / hospital beds / road miles | 27,880 / 7,109 / 8,880 | **28,144 / 7,157 / 8,880** | pipeline: teachers 1,313, beds 698, dispensaries 9, roads 2,118 |
+| Development projects open / jobs | 24 / 3,307 | **28 / 5,168** | |
+
+Sport (state at December): inter-division final Travancore 0–1 Canara at Thrissur; league 1959–60 led by Kollam Cashew Workers' Club.
+
+National accounts (Rs lakh; 1959: accounts.year; 1958: accounts.year)
+
+| Account | 1958 | 1959 | Note |
+|---|---:|---:|---|
+| Exports | 11,610 | **12,395** | 18.2% of GDP |
+| Imports | 12,541 | **13,568** | 19.9% of GDP |
+| Trade balance | -931 | **-1,173** |  |
+| Remittances | 1,188 | **1,205** |  |
+| Current account | 209 | **-18** | owner: accounts; econ's planned figure -0.18% of GDP; realised -0.0% of GDP |
+| Capital account | -15 | **289** |  |
+| Change in reserves | 195 | **271** | from the second month the accounts cover |
+| Government revenue | 8,837 | **9,341** | 13.7% of GDP |
+| Government spending | 9,946 | **9,885** | 14.5% of GDP |
+| Government net lending | -1,109 | **-543** | owner: accounts; econ's planned overall balance -1.34% of GDP; realised -0.8% of GDP |
+| Household balance (receipts less payments posted) | 429 | **856** | consumption is not posted (D15 phase 1) |
+| RBK reserves, December | 6,934 | **7,206** | owner: ledger; econ's own (synced each January from 1958): 7,178 |
+| Public debt, domestic | 4,571 | **5,971** |  |
+| Public debt, external | 127 | **416** | total 9.4% of GDP; econ: 8.1% of GDP |
+| Bank deposits / loans | 9,839 | **10,183** | loans 2,918 |
+| Poverty, cells (12-month mean, %) | 52.0 | **50.1** | December 43.7; series break from 1955 (the year page uses the mean); econ: 46.2 |
+| Gini, cells (December) | 0.351 | **0.347** | econ: 0.300 |
+| Unemployment, labour engine (year mean, %) | 5.1 | **4.8** | econ: 8.0 |
+
+*Reading the table.*
+- **Growth and harvest:** real growth is total GDP growth (A-EC-G1). Income per head rises **2.3%** in real terms, with population up 2.27%.
+  The rise comes mainly from the harvest: rice 1.184 Mt against 1.108 Mt, after the very wet June and July (873 and 1,156 mm); plantations
+  hold at 19.5% of GDP.
+- **The budget's year:** the July 1959 budget (ME 1135) is booked to the 1960 ledger year, so 1959's accounts (net lending -Rs 543 lakh,
+  -0.8% of GDP) show the 1958 budget at work. The 1959-60 budget's deficit, about Rs 1,930 lakh after its new taxes, falls in 1960.
+- **Two engines, two measures:** sentences use the labour engine's unemployment (4.8% for the year) and the cells' 12-month poverty mean
+  (50.1%). Econ's own figures are 8.0% and 46.2%. One owner for each is an open item.
 
 ## Progress against neighbours
 | Indicator | Kerala (sim) | India | Ceylon / Sri Lanka | Source |
 |---|---|---|---|---|
-| Income per head | | | | |
-| Adult literacy | | | | |
-| Death rate / life expectancy | | | | |
-| Infant mortality | | | | |
+| Income per head, 1959 (current Rs) | 314 (GDP over mean population) | 306.0 (1959-60, NNP at factor cost per head) | about Rs 587 (derived: GNP Rs 5,677 million, population +2.5% on the 1958 base; *unchecked*) | S; Economic Survey 1999-2000, App. Table 1.1 (old series, base 1980-81); Central Bank of Ceylon, Annual Report 1959, Part I |
+| Kerala / India, income per head (current prices) | 1950 **1.23**, 1951 **1.23**, 1952 **1.18**, 1953 **1.06**, 1954 **1.17**, 1955 **1.18**, 1956 **1.01**, 1957 **1.06**, 1958 **0.99**, 1959 **1.03** | 238.8, 247.5, 238.8, 255.8, 233.8, 233.1, 273.6, 273.3, 298.1, 306.0 (1950-51 to 1959-60) | — | S; same table; Kerala calendar years against India's April-March years |
+| Real income per head, 1959 | **+2.3%** | **-0.2%** (1959-60; constant prices 1,288.7 to 1,285.8) | **+1.3%** (real product per head; real GNP +3.8%) | S; same tables |
+| Literacy | 63.9% (adults) | about 25% (all ages, interpolated between the 1951 and 1961 censuses, *unchecked*) | 65.4% (1953 census, *unchecked*) | S; definitions differ |
+| Death rate, per 1,000 | 16.0 | 22.8 for the decade 1951-60 (*unchecked*) | about 10.1-10.5 (the 1957 file's estimate; *unchecked*) | S; Economic Survey 1996-97, Table 10.2; research/real/1957.md |
+| Infant mortality | not modelled yet | 146 for the decade 1951-60 (*unchecked*) | about 67-71 (*unchecked*; 1957 file) | as above |
+
+*Why the ratio rises from 0.99 to 1.03.*
+- **Volumes:** the main cause. Kerala's real income per head rises 2.3% (the rice harvest +6.9%, real growth 4.6% against population growth
+  of 2.3%), while India's falls 0.2% in 1959-60 (its NNP +1.7% against population growth of about 2%).
+- **Prices:** Kerala's income per head at current prices rises **6.1%** (Rs 296 to 314), with econ's price level up 3.3% (1.119 to 1.156).
+  India's rises **2.6%** (Rs 298.1 to 306.0).
+- **Position:** Kerala gains about 2.5 points on India in real income per head, and about 1 point on Ceylon. One good harvest does not settle
+  the growth-trend question (A-EC-G2), and the review checks the 4.6% (R7).
+- **Ceylon:** the per-head figure is derived, not read. The Central Bank gives real product per head +1.3%, and later revisions raise 1959 GNP
+  to Rs 5,835-5,844 million.
 
 ## Schedule
 **Every month:** The world this month: world, India, neighbours, with Kerala's reactions; Government approval and polls; Money: the peg, reserves, interest rates, banks; Prices: CPI, rice and tapioca; Monthly rainfall against normal; floods and landslides; Births and deaths of notable people.
