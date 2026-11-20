@@ -356,3 +356,27 @@ Primary Education, two Land Revenue, two Land Tax, three Essential Commodities (
   enacted in the spring session of 1960.
 
 **Recommended:** W1 (a), W2 (a), W3 (a), W4 (a), W5 (a), W6 (a), W7 (a).
+
+**Answer (2026-11-20):** "All as recommended". Resumed; the year ran to December with no further halt (the halted run archived as r7).
+**The winter session's result:**
+- Acts 8-24 of 1959. Among them:
+  - the Municipalities (Amendment) Act (Act 8);
+  - the **Village Panchayats (Amendment) Act (Act 12, 27 Nov)**;
+  - the **Essential Commodities (Control) Act (Act 14, 1 Dec)**;
+  - the **Agriculturists' Debt Relief Act (Act 17, 4 Dec)**;
+  - the four ordinance replacements (Electricity Supply, Industrial Disputes, Court Fees, Primary Education).
+- The No. 2 and No. 3 Essential Commodities bills were withdrawn on 5 November.
+- The Appropriation (No. 3) Bill was carried 70-62.
+
+**December numbers:**
+- Approval 31.9%; KSC 37.6%, CPK 30.7%.
+- Prices +4.4% on the year; poverty (12-month) 50.1%; unemployment 4.5%.
+- Reserve Bank cover 6.8 months; rice stocks 2.5 months.
+
+**Acts with settled contents (candidates for skill bill-paper):** the Agricultural Income Tax (Amendment) Act (Act 2), the Municipalities
+(Amendment) Act (Act 8), the Village Panchayats (Amendment) Act (Act 12), the Essential Commodities (Control) Act (Act 14) and the
+Agriculturists' Debt Relief Act (Act 17).
+
+## The run is complete
+Next in the cycle: the run review (phase 4), with the faults found at the halts (Q14, the ration margin, the revenue omission, the 5% growth),
+then the month pages, the annual figures and the batch.

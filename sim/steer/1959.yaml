@@ -24,6 +24,11 @@ parliament:           # D29: the user is Leader of the House for 1959; each sess
     "1959-budget":     # halt 4 J6 (a): the July-August session runs; the run halts before the Finance Bill's third reading
       accepted: true
       marks: [{bill: kerala_finance_bill_1959, stage: third}]
+    "1959-winter":     # halt 5 answered 2026-11-20 (user: "All as recommended"): W5 (a) order; duplicates deferred to 1960; Essential Commodities No. 2 and No. 3 withdrawn (W3 a)
+      accepted: true
+      order: [kerala_village_panchayats_amendment_bill_1959, kerala_municipalities_amendment_bill_1959, kerala_court_fees_second_amendment_bill_1959, kerala_industrial_disputes_third_amendment_bill_1959, kerala_electricity_supply_second_amendment_bill_1959, kerala_primary_education_amendment_bill_1959, kerala_agriculturists_debt_relief_bill_1959, kerala_essential_commodities_control_bill_1959, kerala_industrial_disputes_amendment_bill_1959]
+      withdraw: [kerala_essential_commodities_control_no_2_bill_1959, kerala_essential_commodities_control_no_3_bill_1959]
+      defer: [kerala_primary_education_second_amendment_bill_1959, kerala_primary_education_third_amendment_bill_1959, kerala_land_revenue_second_amendment_bill_1959, kerala_land_tax_second_amendment_bill_1959, kerala_fisheries_second_amendment_bill_1959, kerala_entertainment_tax_second_amendment_bill_1959]
 elections: {}
 plans: []
 budget:               # halt 4 J4 (a): public works +Rs 75 lakh in the July budget (the March promise on jobs)
@@ -51,6 +56,8 @@ shocks:
   # party_split shock would apply it), so the KSC's split hazard is multiplied by 0.001 for May only (story S3 mechanism); the draw does not fire.
   # A later draw comes back to the user. Builds queue Q10: a `declined` answer for drawn party foundings and splits.
   - {id: ksc-split-declined-1959-05, item: H3, engine: politics, value: {type: story, label: "1959-05", p: 1.0, months: 1, party_split_hazard_mult: {kerala_state_congress: 0.001}, what: "the user declined the drawn KSC split (halt 3)"}}
+  # Halt 5 W6 (a): a judicial inquiry into the Devikulam police clash (20 November), announced in the House (weak: Tamil grievance eased slightly).
+  - {id: devikulam-inquiry-1959, item: W6, engine: politics, value: {type: event, label: "1959-11", months: 6, target: {language: [other]}, grievance: {language: -0.01}, what: "the Government announces a judicial inquiry into the police clash with Tamil-taluk agitators at Devikulam"}}
   # P1 (a): the CPK's adjournment motion on rice prices and poverty, admitted and debated in March (weak, Claude's judgement on size).
   - {id: prices-debate-1959, item: P1, engine: politics, value: {type: event, label: "1959-03", months: 3, grievance: {prices: 0.03}, approval: -0.005, what: "a short-notice discussion on rice prices and poverty, raised by the CPK, is held for an afternoon (the House admitted no adjournment motion); the Government answers with a cut in the ration issue price and promises action on jobs in the July budget"}}
   # C (d): the Land Reforms Commission's report is received in September 1959 and not published; no bill in 1959 (user 2026-11-20, as 2026-11-15).
@@ -67,6 +74,7 @@ proposals:
   - {id: delimitation-1959, item: E, value: "(c) decided at the November halt"}
   - {id: ceylon-bandaranaike-1959, item: F, value: "(a) a message of condolence and a delegation to the funeral (September); the Kerala-nationals talks wait"}
 decisions:
+  - {date: "2026-11-20", by: user, text: "Halt 5 (winter session): All as recommended: W1 (a) the Village Panchayats (Amendment) Bill's contents P-1 (a) Local Bodies Election Commissioner, P-2 (a) single-member wards of 8-15 members, P-3 (b) SC/ST seats by population rotated plus one seat for women, P-4 (a) village panchayats only with a committee on tiers by 1962, P-5 (a) 10% of local land revenue as a grant from April 1961, P-6 (a) indirectly elected president, P-7 (a) executive officers and dissolution only after inquiry; W2 (a) the Municipalities (Amendment) Bill with the same election clauses; W3 (a) one Essential Commodities (Control) Bill (stock declarations over 100 maunds, requisition at the ration price, maximum retail prices in deficit taluks, up to a year), No. 2 and No. 3 withdrawn; W4 (a) the Agriculturists' Debt Relief Bill (farmers under 5 acres, debts before 1 Jan 1958, interest above 9% written off, 8 years to repay, land sales stayed a year, taluk conciliation boards); W5 (a) the order; W6 (a) a judicial inquiry into Devikulam; W7 (a) the 1951-census map at the February 1961 election (D19), the report received in December and enacted in spring 1960"}
   - {date: "2026-11-20", by: user, text: "Halt 4 (June): All as recommended: J1 (a) borrowing share 0.35; J2 (a) industry recapitalisation Rs 350 lakh (not steerable; Q11); J3 (a) credit share 0.23; J4 (a) public works +Rs 75 lakh; J5 (a) no new tax; J6 (a) mark the Finance Bill's third reading; J7: the Village Panchayats (Amendment) Bill's contents to be settled (canon text); J8 (a) the ministry carried on after the February defeats"}
   - {date: "2026-11-20", by: user, text: "Halt 3 (May): 'Drop the party split': the drawn KSC split is rejected. "}
   - {date: "2026-11-20", by: claude, text: "Pending the user's confirmation at the June halt: after the three February defeats (Entertainment Tax 73-73, Court Fees 72-74, Electricity Supply 63-63) the ministry carries on, as the run did (its recommended branch, as in 1958)"}
