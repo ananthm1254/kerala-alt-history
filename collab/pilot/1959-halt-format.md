@@ -12,7 +12,10 @@ A trial of a new shape for the year cycle (skill `simulate`). Same phases as bef
   recommendation for each; the user picks, changes or adds.
 - **The older 1959 work is set aside** (user: "re-run it, ignore the older run"): branch `adv/1959-spending`, its proposal
   and run, kickoff `kickoff-1959-s1959` and the halted run `world-1959-01_1959-12-steer-s1959` (all made before the engine
-  programme and D42) are archived, not deleted.
+  programme and D42) are archived, not deleted. **Taken from it (user, 2026-11-20: "take the stuff which might be needed"):**
+  the fact-checked `research/real/1959.md`, the budget-head pins and the Board's industry projects (T-0145), and the steer
+  `soviet` entry as a record. Left: the old proposal and its decisions, the steer, the run, the growth review (made on the
+  older engines), and the Plan release T-0144 (the D21 Annual Plan does it here).
 
 ## Settings chosen (2026-11-20)
 | Item | Choice |

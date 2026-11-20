@@ -536,7 +536,11 @@ class Development(BaseEngine):
                 res.draws.append({"engine": self.key, "label": tick.label, "what": "soviet offer", "kind": "proposal", "proposal": True, "importance": "major", "text": txt})
                 res.events.append({"date": f"1 {MN[tick.month]}", "y": tick.year, "m": tick.month, "day": 1, "section": "economy", "marker": "S", "importance": "high", "text": txt,
                                    "run_id": getattr(world, "run_id", ""), "engine": self.key})
-                if not autonomous and not world.halt:
+                dec = next((x for x in ((getattr(world, "steer", None) or {}).get("soviet") or []) if str(x.get("label")) == tick.label), None)
+                if dec:                                 # A-J3p: the user has decided this offer (a steer `soviet` entry): no halt on the rerun
+                    hz["soviet"][-1]["decision"] = dec["decision"]
+                    res.events[-1]["text"] += (" The Government signs it." if dec["decision"] == "signed" else " The Government declines it.")
+                elif not autonomous and not world.halt:
                     world.halt = {"label": tick.label, "engine": self.key, "reason": f"soviet offer drawn: {txt} (a stop for the user)"}
 
     def save(self, folder: Path) -> None:

@@ -1056,6 +1056,15 @@ class Government(BaseEngine):
             prio = plan_kit.pull_priority(prio, heads, self.plan)
         delta = ag.allocate(room, {h: float(v) for h, v in heads.items()}, need, prio, float(b["step_lakh"]), float(b["diminishing"]), float(b["cut_cap"]),
                             float(b.get("spend_weight", 1.0)), save_w)
+        for bp in (getattr(world, "steer", None) or {}).get("budget") or []:      # T-0145 (A-J3p): the user's pins on heads, honoured in the budget month after the pass
+            if bp["from"] != tick.label:
+                continue
+            if bp["head"] not in heads:
+                raise ValueError(f"budget pin {bp['id']}: '{bp['head']}' is not a head the budget can change ({sorted(heads)})")
+            cur = float(heads[bp["head"]])
+            tgt = float(bp["set"]) if "set" in bp else cur + float(bp["add"]) if "add" in bp else cur * (1.0 + float(bp["growth"]))
+            delta[bp["head"]] = round(tgt - cur, 2)
+            res.assumptions.append(f"government: budget pin {bp['id']} sets '{bp['head']}' to Rs {tgt:,.1f} lakh in {tick.label} (user, T-0145)")
         doc = {"year": tick.year, "label": tick.label, "family": self.family, "envelope_lakh": round(room, 2),
                "heads": {h: round(float(heads[h]) + delta[h], 2) for h in heads}, "delta": {h: d for h, d in delta.items() if d},
                "revenue_lakh": revenue, "by": f"budget:{tick.year}"}

@@ -30,8 +30,10 @@ STEER_DIR = paths.SIM / "steer"
 STATUSES = ("draft", "proposed", "approved")
 TOP_KEYS = {
     "year", "status", "seeds", "start_from", "reseed", "clear_halt", "redraw_menus", "engine_state", "autonomy",
-    "elections", "directives", "shocks", "proposals", "decisions", "bridge", "plans", "parliament",
+    "elections", "directives", "shocks", "proposals", "decisions", "bridge", "plans", "parliament", "budget", "soviet",
 }
+SOVIET_KEYS = {"id", "label", "decision", "credit_lakh", "note"}
+BUDGET_PIN_KEYS = {"id", "head", "from", "set", "add", "growth", "note"}
 PLAN_KEYS = {"id", "item", "title", "start", "end", "adopt", "review_year", "outlay_lakh", "core_lakh", "reserve_lakh", "shares", "text", "heads", "note"}
 PLAN_SECTORS = {"social", "industry", "works"}
 SEED_KEYS = {"canon", "ensemble"}
@@ -171,6 +173,23 @@ def validate(data, year: int | None = None) -> dict:
         errs = _floor_validate(data["parliament"])
         if errs:
             raise SteerError(errs[0])
+    for sv in data.get("soviet") or []:                     # A-J3p: the user's decision on a drawn Soviet offer, so the stop is passed on the rerun
+        if not (isinstance(sv, dict) and "id" in sv):
+            raise SteerError("each soviet item is a mapping with an id")
+        _keys(sv, SOVIET_KEYS, f"soviet {sv['id']}")
+        if not _is_label(sv.get("label")) or sv.get("decision") not in ("signed", "declined"):
+            raise SteerError(f"soviet {sv['id']}: label (the month of the offer, YYYY-MM) and decision (signed or declined) are required")
+        if sv["decision"] == "signed" and not (isinstance(sv.get("credit_lakh"), (int, float)) and not isinstance(sv["credit_lakh"], bool) and sv["credit_lakh"] > 0):
+            raise SteerError(f"soviet {sv['id']}: a signed credit needs credit_lakh > 0")
+    for bp in data.get("budget") or []:                     # T-0145 item 2: a head pinned in a budget month (the June working session writes these)
+        if not (isinstance(bp, dict) and "id" in bp):
+            raise SteerError("each budget item is a mapping with an id")
+        _keys(bp, BUDGET_PIN_KEYS, f"budget pin {bp['id']}")
+        if not isinstance(bp.get("head"), str) or not _is_label(bp.get("from")):
+            raise SteerError(f"budget pin {bp['id']}: head (a budget head) and from (the budget month, YYYY-MM) are required")
+        modes = [k for k in ("set", "add", "growth") if k in bp]
+        if len(modes) != 1 or not isinstance(bp[modes[0]], (int, float)) or isinstance(bp[modes[0]], bool):
+            raise SteerError(f"budget pin {bp['id']}: give exactly one numeric set (Rs lakh), add (Rs lakh) or growth (a fraction on the head)")
     if "bridge" in data and not isinstance(data["bridge"], bool):
         raise SteerError("bridge must be true or false")
     if bridge_active(data):

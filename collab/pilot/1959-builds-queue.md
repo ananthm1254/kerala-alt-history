@@ -2,7 +2,9 @@
 
 Things the 1959 pilot needs or found, not built during the year session (`1959-halt-format.md`). Newest last.
 
-| # | Build | Why | Needed by |
-|---|---|---|---|
-| Q1 | Budget-head pins and the Plan's project list and spending against outlay on the current engines (re-do of T-0133/T-0134 from `adv/1959-spending`, which is set aside) | without them the June halt can discuss the budget but not set heads; the Plan spends by shares only | the June 1959 halt |
-| Q2 | Election campaign stop and counting rounds (seat tables saved in the run) | the first campaign is the local elections, from about August 1960 | the 1960 run |
+| # | Build | Why | Needed by | Status |
+|---|---|---|---|---|
+| Q1 | Budget-head pins and the Plan's project list on the current engines | the June halt must be able to set heads | the June 1959 halt | **done 2026-11-20**: ported from `adv/1959-spending` as T-0145 (steer `budget` pins; the Board's five industry projects). T-0144's Plan release not ported: the D21 Annual Plan does it |
+| Q2 | Election campaign stop and counting rounds (seat tables saved in the run) | the first campaign is the local elections, from about August 1960 | the 1960 run | open |
+| Q3 | A signed foreign credit (e.g. the Soviet offer for Kayamkulam unit 2) moving money: the steer `soviet` entry records the decision but releases nothing | the old release path was T-0144's | when an offer is signed | open. Until built: at the halt, a signed credit can be set through the D21 levers `fiscal.plan.credit_share` / `credit_rate` / `credit_term_years` (steer `set_param`), which also release the Plan's reserve |
+| Q4 | A functional test that a budget pin reaches the July budget document (the port has validation tests only) | method | before the June halt | open; checked by hand in the pilot run at the June halt |
