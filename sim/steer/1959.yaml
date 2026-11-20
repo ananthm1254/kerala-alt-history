@@ -1,0 +1,25 @@
+# 1959 steering file, DRAFT for the kickoff and preview (pilot, collab/pilot/1959-halt-format.md; user 2026-11-20). Started afresh: the
+# older 1959 work on adv/1959-spending is set aside (its steer, proposal and decisions are not carried). Status quo: no menus, pins or shocks.
+# Autonomous for the kickoff and preview (else every seed halts at a draw). At approval: autonomous false, the parliament block
+# (role: leader_of_house; sessions 1959-spring, 1959-budget, 1959-winter) and stop_at June (Planning Board tranche + budget, answered with
+# the July session's order paper).
+year: 1959
+status: draft
+seeds: {canon: 1959, ensemble: 30}
+start_from: world-1958-01_1958-12-steer-s1958/world_approved   # the approved 1958 batch
+reseed: true
+clear_halt: true
+redraw_menus: []
+engine_state: {}
+autonomy:
+  autonomous: true
+elections: {}
+plans: []
+directives: []
+  # Links: the D42 section 8 dated set (56) is live from January 1959 by moving the dated changes themselves in policy/params (user
+  # 2026-11-20: "Live from 1959-01"); a steer set_param cannot set a lever earlier than its existing change ("Cannot rewrite history").
+  # C1 consumption (households_v2) stays shadow: 1959 is its calibration window.
+shocks: []
+proposals: []
+decisions:
+  - {date: "2026-11-20", by: user, text: "1959 pilot: re-run 1959 afresh on the current engines; links live from 1959-01; Leader of the House; the Planning Board folded into the June halt; no builds during the year session (collab/pilot/1959-halt-format.md)"}

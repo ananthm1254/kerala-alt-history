@@ -13,7 +13,7 @@ prod.live.index_to_econ_m:
   unit: number
   default: 9999
   by: "generated:prod.yaml"
-  changes: [{by: 'claude (D42 section 8, user 2026-11-20: take the recommended)', from: 1960-01, value: 1960}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "prod.yaml live.index_to_econ_m"
 
 prod.live.retire_trend_add:
@@ -27,7 +27,7 @@ prod.live.labour_tiers:
   unit: number
   default: 9999
   by: "generated:prod.yaml"
-  changes: [{by: 'claude (D42 section 8, user 2026-11-20: take the recommended)', from: 1960-01, value: 1960}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "prod.yaml live.labour_tiers"
 
 prod.live.investment_posts:

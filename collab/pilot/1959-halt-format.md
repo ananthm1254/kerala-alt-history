@@ -45,3 +45,13 @@ commence on paper and queue the build).
 3. Suggestions: numbered, options with figures, a recommendation each; constraints that bite (reserve rule, Constitution, money the Fund lacks).
 4. Not possible without a build: listed, and added to the builds queue if you want them.
 After the answers: write them into the steer (`accepted`, `parliament.sessions`, `stop_at`, pins), `state/decisions.md`, resume.
+
+## Links: how they were brought forward
+A steer `set_param` cannot set a lever earlier than its existing dated change (the params engine: "Cannot rewrite history"). So the
+56 D42 section 8 changes in `sim/policy/params/*.yaml` were moved to `from: "1959-01", value: 1959`, each marked `by: user 2026-11-20
+(1959 pilot ...; D42 section 8 had 1960|1961)`. If the pilot is dropped, revert that commit.
+
+## After the year (user, 2026-11-20)
+If 1959 goes well: retire skill `simulate` and its constituent skills (year-research, year-proposal, run-review, month-pages,
+year-annual, year-approve) and replace them with skills written from this method and what was learned running it; add a new
+**build skill** for the post-year build session (works the builds queue).

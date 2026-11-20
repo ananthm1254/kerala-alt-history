@@ -600,7 +600,7 @@ land.links.hh_rent.live_from:
   unit: number
   default: 9999
   by: "claude"
-  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "params/land.yaml links.hh_rent.live_from"
 
 land.links.hh_class.live_from:
@@ -614,7 +614,7 @@ land.links.agri_tenure.live_from:
   unit: number
   default: 9999
   by: "claude"
-  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "params/land.yaml links.agri_tenure.live_from"
 
 land.links.agri_tenure.k_yield:
@@ -628,7 +628,7 @@ land.links.finance_price.live_from:
   unit: number
   default: 9999
   by: "claude"
-  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "params/land.yaml links.finance_price.live_from"
 
 land.links.politics.live_from:
@@ -656,26 +656,26 @@ land.links.budget.live_from:
   unit: number
   default: 9999
   by: "claude"
-  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "params/land.yaml links.budget.live_from"
 
 land.links.channels.live_from:
   unit: number
   default: 9999
   by: "claude"
-  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "params/land.yaml links.channels.live_from"
 
 land.links.tribunals.live_from:
   unit: number
   default: 9999
   by: "claude"
-  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "params/land.yaml links.tribunals.live_from"
 
 land.links.organisation.live_from:
   unit: number
   default: 9999
   by: "claude"
-  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "params/land.yaml links.organisation.live_from"

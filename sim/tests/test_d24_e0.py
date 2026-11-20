@@ -61,7 +61,7 @@ def test_modes_and_levers():
     assert "engines: [education], mode: shadow" in modes
     lev = yaml.safe_load((paths.SIM / "policy" / "params" / "education.yaml").read_text(encoding="utf-8"))
     assert lev["education.opening.cohort_logit_slope"]["default"] == CFG["opening"]["cohort_logit_slope"]
-    assert all(not v["changes"] or (k.endswith(".live_from") and all(str(c.get("by", "")).startswith("claude (D42") for c in v["changes"]))
+    assert all(not v["changes"] or (k.endswith(".live_from") and all(str(c.get("by", "")).startswith(("claude (D42", "user 2026-11-20 (1959 pilot")) for c in v["changes"]))
                for k, v in lev.items())          # only the D42 section 8 live dates (user 2026-11-20)
 
 

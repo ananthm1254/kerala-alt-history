@@ -404,14 +404,14 @@ education.links.demography_edu.live_from:
   unit: number
   default: 9999
   by: "claude:D24"
-  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "params/education.yaml links.demography_edu.live_from"
 
 education.links.payroll_driver.live_from:
   unit: number
   default: 9999
   by: "claude:D24"
-  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "params/education.yaml links.payroll_driver.live_from"
 
 education.links.payroll_driver.cadres:
@@ -432,14 +432,14 @@ education.links.society_literacy.live_from:
   unit: number
   default: 9999
   by: "claude:D24"
-  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "params/education.yaml links.society_literacy.live_from"
 
 education.links.fertility.live_from:
   unit: number
   default: 9999
   by: "claude:D24"
-  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "params/education.yaml links.fertility.live_from"
 
 education.links.fertility.tfr_per_point:
@@ -474,7 +474,7 @@ education.links.graduates_middle.live_from:
   unit: number
   default: 9999
   by: "claude:D24"
-  changes: [{from: "1960-01", value: 1960, by: "claude (D42 section 8, user 2026-11-20: take the recommended)"}]
+  changes: [{from: "1959-01", value: 1959, by: "user 2026-11-20 (1959 pilot: links live from 1959-01; D42 section 8 had 1960)"}]
   note: "params/education.yaml links.graduates_middle.live_from"
 
 education.links.graduates_middle.persons_per_graduate:
