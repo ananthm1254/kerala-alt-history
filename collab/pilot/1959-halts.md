@@ -298,3 +298,61 @@ not steerable (the recapitalisation is a fixed Rs 100 lakh parameter): builds qu
 
 None of these clauses has an engine effect until the local-government build (Q12). The 1960 elections run on the D19 local-bodies engine
 as built. Once settled, the Act gets a paper (skill bill-paper) when it passes.
+
+## Halt 5: the winter session opens (1959-11, planned)
+**Since June** (run `world-1959-01_1959-12-steer-s1959`, resumed after halt 4):
+- **The budget (7 July):** revenue Rs 3,770 lakh, expenditure Rs 6,226 lakh, **a deficit of Rs 2,456 lakh**. The engine's own draft was
+  Rs 5,690 lakh; the rest is your borrowing share and the works money. The printed revenue still leaves out the year's tax measures (run review).
+- **The Finance Bill passed and became Act 6 on 10 August.** The record says "passes ... lost 75-76", a text fault in the engine: the bill
+  passed. The mark on its third reading did not halt the run, because marks do not reach finance bills (method fault).
+- **Four ordinances lapsed on 18 August** with their replacement bills unpassed: Court Fees, Industrial Disputes, Electricity Supply and
+  Primary Education. The replacement bills are on this session's paper.
+- **Projects:**
+  - the Vizhinjam fishing harbour opens (1 Aug), the Aluva tyre works (1 Sep) and the Kottayam rubber-goods estate (1 Nov);
+  - Kayamkulam unit 1 and the export mill stay stalled: the industry account is still Rs 225 lakh overdrawn (Q11).
+- **A Tamil-taluk clash with the police at Devikulam** (20 November), over the demand for merger with Madras.
+- **Numbers (November):**
+  - approval 31.9%; KSC 37.6%, CPK 30.6% (the gap is narrowing slowly);
+  - prices +2.1% on the year; poverty (12-month) 50.2%; unemployment 4.6%;
+  - Reserve Bank cover **7.0 months**;
+  - **rice stocks 1.5 months, the lowest of the year.**
+
+**The session.** 25 sittings, 5 November to 10 December. No no-confidence notice is drawn. **24 bills, all routine**, many repeated: three
+Primary Education, two Land Revenue, two Land Tax, three Essential Commodities (Control), two Fisheries.
+
+**Suggestions (recommended first).**
+- **W1. The Village Panchayats (Amendment) Bill: contents** (P-1 to P-7 above, still open). It is at consideration now.
+  - (a) As recommended: P-1 (a), P-2 (a), P-3 (b), P-4 (a), P-5 (a), P-6 (a), P-7 (a).
+  - (b) Your changes.
+- **W2. The Municipalities (Amendment) Bill:** D19-3 (your decision of 15 November) says the Municipalities Act is amended to match.
+  (a) **The same election clauses as W1** (the Commissioner, single-member wards, reserved seats including women), with council sizes by population.
+- **W3. Food:** rice stocks at 1.5 months. The engine's import rule is fixed (not steerable; builds queue Q13). The Government's answer in the House:
+  - (a) **one Essential Commodities (Control) Bill** with contents:
+    - dealers holding over 100 maunds of rice or paddy declare their stocks monthly;
+    - collectors may requisition hoarded stocks at the ration price;
+    - maximum retail prices for rice in deficit taluks;
+    - penalties up to a year.
+
+    The No. 2 and No. 3 bills are withdrawn. Canon text only.
+  - (b) Leave the three as paper.
+- **W4. The Agriculturists' Debt Relief Bill** (Revenue, Kumaran Panicker; 87% support): the land measure a hesitant KSC can pass (C d).
+  - (a) Contents:
+    - debts of farmers with **under 5 acres** contracted before 1 January 1958 are scaled down (interest above 9% a year written off);
+    - repayment over 8 years;
+    - sales of land for such debts are stayed for a year;
+    - debt conciliation boards in each taluk.
+
+    Canon text only (no lever for it).
+  - (b) Leave it as paper.
+- **W5. The order paper:**
+  - (a) **Take first:** the Panchayats and Municipalities bills (the 1960 polls), the four ordinance replacements, Debt Relief and
+    Essential Commodities, then Industrial Disputes.
+  - Defer the other duplicate routine bills to 1960.
+- **W6. Devikulam:**
+  - (a) **A judicial inquiry into the police clash**, announced in the House (a politics event: Tamil grievance eased slightly, weak);
+  - (b) a statement only.
+- **W7. The Delimitation report (E):** your D19 decision of 15 November already fixes it: the 1951-census map takes effect at the February 1961
+  election. The proposal's E options should not have reopened it (Claude's error). (a) **Confirm:** the report is received in December and
+  enacted in the spring session of 1960.
+
+**Recommended:** W1 (a), W2 (a), W3 (a), W4 (a), W5 (a), W6 (a), W7 (a).
