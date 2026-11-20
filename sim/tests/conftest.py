@@ -30,31 +30,65 @@ D17_ON_END = "1957-12"
 
 
 def d17_on_arm():
-    """{label: {"indicators", "n_posts", "modes": {engine: mode}, "shadow": {engine: deep copy of world.shadow[engine]}}} for the default-modes run."""
-    if "recs" not in _D17_ON:
-        import copy
-        from kerala_sim import paths
-        from kerala_sim.world import runner as R, steer as S
-        from kerala_sim.world.canon import CanonSource
-        st = S.load_file(paths.SIM / "tests" / "fixtures" / "steer-1956-test.yaml")
-        st["start_from"] = str(paths.RUNS / "world-1955-01_1955-12-steer-s1955/world_approved")
-        w = S.load_world(st, 1956, runs_root=paths.RUNS)
-        recs, orig = {}, R.step_month
-
-        def step(world, tick, *a, **k):
-            rec = orig(world, tick, *a, **k)
-            recs[tick.label] = {"indicators": dict(rec["indicators"]), "n_posts": len(rec["posts"]),
-                                "modes": {e: v["mode"] for e, v in rec["by_engine"].items() if isinstance(v, dict) and "mode" in v},
-                                "shadow": copy.deepcopy(dict(world.shadow))}
-            return rec
-
-        R.step_month = step
+    """{label: {"indicators", "n_posts", "modes": {engine: mode}, "shadow": {engine: deep copy of world.shadow[engine]}}} for the default-modes run.
+    Computed once per pytest session, not per xdist worker: the first worker to arrive takes an exclusive lock file in the session's shared temp
+    folder and writes a pickle; the others wait for it. (Sharing is per session, so a code change can never meet a stale result.)"""
+    if "recs" in _D17_ON:
+        return _D17_ON["recs"]
+    import os, pickle, tempfile, time
+    shared = Path(os.environ.get("PYTEST_XDIST_TESTRUNUID") and (Path(tempfile.gettempdir()) / f"kerala_d17_{os.environ['PYTEST_XDIST_TESTRUNUID']}") or "")
+    if os.environ.get("PYTEST_XDIST_TESTRUNUID"):
+        shared.mkdir(exist_ok=True)
+        done, lock = shared / "on.pkl", shared / "on.lock"
         try:
-            R.run(w, S.first_label(w), D17_ON_END, canon_source=CanonSource(runs_root=paths.RUNS))
-        finally:
-            R.step_month = orig
-        _D17_ON["recs"] = recs
-    return _D17_ON["recs"]
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.close(fd)
+            mine = True
+        except FileExistsError:
+            mine = False
+        if not mine:
+            t0 = time.time()
+            while not done.exists() and time.time() - t0 < 900:
+                time.sleep(2)
+            if done.exists():
+                time.sleep(0.5)
+                _D17_ON["recs"] = pickle.loads(done.read_bytes())
+                return _D17_ON["recs"]
+            mine = True                                   # the computing worker died or timed out: compute here
+    else:
+        done = None
+    recs = _d17_compute()
+    if done is not None:
+        tmp = done.with_suffix(".tmp")
+        tmp.write_bytes(pickle.dumps(recs))
+        os.replace(tmp, done)
+    _D17_ON["recs"] = recs
+    return recs
+
+
+def _d17_compute():
+    import copy
+    from kerala_sim import paths
+    from kerala_sim.world import runner as R, steer as S
+    from kerala_sim.world.canon import CanonSource
+    st = S.load_file(paths.SIM / "tests" / "fixtures" / "steer-1956-test.yaml")
+    st["start_from"] = str(paths.RUNS / "world-1955-01_1955-12-steer-s1955/world_approved")
+    w = S.load_world(st, 1956, runs_root=paths.RUNS)
+    recs, orig = {}, R.step_month
+
+    def step(world, tick, *a, **k):
+        rec = orig(world, tick, *a, **k)
+        recs[tick.label] = {"indicators": dict(rec["indicators"]), "n_posts": len(rec["posts"]),
+                            "modes": {e: v["mode"] for e, v in rec["by_engine"].items() if isinstance(v, dict) and "mode" in v},
+                            "shadow": copy.deepcopy(dict(world.shadow))}
+        return rec
+
+    R.step_month = step
+    try:
+        R.run(w, S.first_label(w), D17_ON_END, canon_source=CanonSource(runs_root=paths.RUNS))
+    finally:
+        R.step_month = orig
+    return recs
 
 
 def d17_on(engine: str, shadow_key: str | None = None, last: str | None = None):

@@ -55,22 +55,43 @@ def test_1955_rebuild_is_the_stored_revised_estimate():
     assert float(ann.loc[1955, "gdp_crore"]) == pytest.approx(saved, rel=1e-3)
 
 
-def test_cross_year_reload_equals_the_lived_year(tmp_path, monkeypatch):
+@pytest.fixture(scope="module")
+def lived(tmp_path_factory):
+    """One 1956 run shared by the cross-year, debt and interest tests (each used to run its own 1956-01..12): the January checks, the December
+    state and snapshot, and the 1957-01 debt are captured as the run goes; the tests only read them."""
+    cs = CanonSource(runs_root=paths.RUNS)
+    w = start_world()
+    e, led = w.by_key["econ"], w.by_key["ledger"]
+    out = {}
+    run(w, "1956-01", "1956-01", canon_source=cs)
+    out["replay_debt_1956"] = e.replay_debt[1956]
+    out["jan_interest_planned"] = float(e.model.last_plan.fs.interest[0])
+    run(w, "1956-02", "1956-12", canon_source=cs)
+    out["halt"] = w.halt
+    out["lived_gdp"] = float(w.state["econ"]["year"]["gdp_crore"])
+    out["lived_growth"] = float(w.state["econ"]["year"]["real_growth_pct"])
+    out["end_1956_debt"] = abs(float(led.ledger.balance("gov", "gov_debt_dom", sub="main")))
+    out["posted_interest"] = sum(p["amount_lakh"] for r in w.history.values() for p in r["posts"]
+                                 if p["kind"].startswith("interest:") and p["frm"] == "gov" and "instrument" not in p)
+    out["dec"] = tmp = tmp_path_factory.mktemp("dec_1956") / "dec"
+    snapshot(w, tmp)
+    run(w, "1957-01", "1957-01", canon_source=cs)
+    out["replay_debt_1957"] = e.replay_debt[1957]
+    return out
+
+
+@pytest.mark.xdist_group("econ_replay_1956")
+def test_cross_year_reload_equals_the_lived_year(lived, monkeypatch):
     """Run 1956 through, save in December, load, make the 1957 plan: the rebuilt 1956 is the 1956 the run lived (1e-6); with the replay
     switched off it is not."""
-    w = start_world()
-    run(w, "1956-01", "1956-12", canon_source=CanonSource(runs_root=paths.RUNS))
-    assert w.halt is None
-    lived = float(w.state["econ"]["year"]["gdp_crore"])
-    lived_growth = float(w.state["econ"]["year"]["real_growth_pct"])
-    snapshot(w, tmp_path / "dec")
-    ann = rebuilt_states(reload(tmp_path / "dec"), 1956)
-    assert float(ann.loc[1956, "gdp_crore"]) == pytest.approx(lived, rel=1e-6)
-    assert float(ann.loc[1956, "real_growth_pct"]) == pytest.approx(lived_growth, rel=1e-6)
+    assert lived["halt"] is None
+    ann = rebuilt_states(reload(lived["dec"]), 1956)
+    assert float(ann.loc[1956, "gdp_crore"]) == pytest.approx(lived["lived_gdp"], rel=1e-6)
+    assert float(ann.loc[1956, "real_growth_pct"]) == pytest.approx(lived["lived_growth"], rel=1e-6)
     real = econ_mod._load_adapters
     monkeypatch.setattr(econ_mod, "_load_adapters", lambda: {**real(), "econ": {**real()["econ"], "replay_plan_from": 9999}})
-    off = rebuilt_states(reload(tmp_path / "dec"), 1956)
-    assert abs(float(off.loc[1956, "gdp_crore"]) - lived) / lived > 1e-6
+    off = rebuilt_states(reload(lived["dec"]), 1956)
+    assert abs(float(off.loc[1956, "gdp_crore"]) - lived["lived_gdp"]) / lived["lived_gdp"] > 1e-6
 
 
 def test_save_and_load_every_month_changes_nothing(tmp_path):
@@ -94,28 +115,15 @@ def test_save_and_load_every_month_changes_nothing(tmp_path):
     assert a.state["econ"]["budget"] == b.state["econ"]["budget"]
 
 
-def test_debt_follows_the_ledger_from_1956():
+@pytest.mark.xdist_group("econ_replay_1956")
+def test_debt_follows_the_ledger_from_1956(lived):
     """A-FL-5: econ plans 1956 with the ledger's end-1955 domestic debt (not its own 958 lakh), and 1957 with the ledger's end-1956 debt."""
-    w = start_world()
-    e, led = w.by_key["econ"], w.by_key["ledger"]
-    cs = CanonSource(runs_root=paths.RUNS)
-    run(w, "1956-01", "1956-01", canon_source=cs)
-    assert e.replay_debt[1956] * 100 > 2000                 # the ledger's 2,418 lakh, not econ's 958
-    assert float(e.model.last_plan.fs.interest[0]) > 0.5     # interest follows the debt it is paid on
-    run(w, "1956-02", "1956-12", canon_source=cs)
-    end_1956 = abs(float(led.ledger.balance("gov", "gov_debt_dom", sub="main")))
-    run(w, "1957-01", "1957-01", canon_source=cs)
-    assert e.replay_debt[1957] * 100 == pytest.approx(end_1956, rel=1e-9)
+    assert lived["replay_debt_1956"] * 100 > 2000            # the ledger's 2,418 lakh, not econ's 958
+    assert lived["jan_interest_planned"] > 0.5               # interest follows the debt it is paid on
+    assert lived["replay_debt_1957"] * 100 == pytest.approx(lived["end_1956_debt"], rel=1e-9)
 
 
-def test_budget_interest_is_the_governments_service():
+@pytest.mark.xdist_group("econ_replay_1956")
+def test_budget_interest_is_the_governments_service(lived):
     """A-FL-5b: the 1956 budget's interest line is the government's planned debt service; it is within 5 percent of the interest posted in 1956."""
-    w = start_world()
-    e = w.by_key["econ"]
-    cs = CanonSource(runs_root=paths.RUNS)
-    run(w, "1956-01", "1956-01", canon_source=cs)
-    planned = float(e.model.last_plan.fs.interest[0]) * 100.0
-    run(w, "1956-02", "1956-12", canon_source=cs)
-    posted = sum(p["amount_lakh"] for r in w.history.values() for p in r["posts"]
-                 if p["kind"].startswith("interest:") and p["frm"] == "gov" and "instrument" not in p)
-    assert planned == pytest.approx(posted, rel=0.05)
+    assert lived["jan_interest_planned"] * 100.0 == pytest.approx(lived["posted_interest"], rel=0.05)
