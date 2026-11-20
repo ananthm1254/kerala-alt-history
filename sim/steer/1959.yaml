@@ -1,10 +1,9 @@
-# 1959 steering file, DRAFT for the kickoff and preview (pilot, collab/pilot/1959-halt-format.md; user 2026-11-20). Started afresh: the
-# older 1959 work on adv/1959-spending is set aside (its steer, proposal and decisions are not carried). Status quo: no menus, pins or shocks.
-# Autonomous for the kickoff and preview (else every seed halts at a draw). At approval: autonomous false, the parliament block
-# (role: leader_of_house; sessions 1959-spring, 1959-budget, 1959-winter) and stop_at June (Planning Board tranche + budget, answered with
-# the July session's order paper).
+# 1959 steering file (pilot, collab/pilot/1959-halt-format.md). Proposal part 1 approved by the user 2026-11-20 ("Approve as recommended";
+# timeline/1959/_year.md). Started afresh on the current engines; the older 1959 work on adv/1959-spending is set aside.
+# Not autonomous (B1 a): halts at a government fall, a Soviet offer, a regional demand, a split. Halts planned: the spring session opening,
+# June (the Board's tranche, the budget and the July order paper, D1 a), the winter session opening (E c).
 year: 1959
-status: draft
+status: approved
 seeds: {canon: 1959, ensemble: 30}
 start_from: world-1958-01_1958-12-steer-s1958/world_approved   # the approved 1958 batch
 reseed: true
@@ -12,14 +11,31 @@ clear_halt: true
 redraw_menus: []
 engine_state: {}
 autonomy:
-  autonomous: true
+  autonomous: false   # B1 (a): a halt card at each major draw
+  stop_at:            # T-0130: halts at the end of the month; the June halt also answers the July session's order paper
+    - {month: "1959-06", name: budget, why: "D1 (a): the June halt: the Planning Board's annual tranche of the Second Plan, the Cabinet's July budget (levers fiscal.plan.*, budget pins, a sales tax) and the July-August session's order paper"}
+parliament:           # D29: the user is Leader of the House for 1959; each session halts at its opening
+  role: {as: leader_of_house, from: "1959-01"}
 elections: {}
 plans: []
 directives: []
   # Links: the D42 section 8 dated set (56) is live from January 1959 by moving the dated changes themselves in policy/params (user
   # 2026-11-20: "Live from 1959-01"); a steer set_param cannot set a lever earlier than its existing change ("Cannot rewrite history").
   # C1 consumption (households_v2) stays shadow: 1959 is its calibration window.
-shocks: []
-proposals: []
+shocks:
+  # C (d): the Land Reforms Commission's report is received in September 1959 and not published; no bill in 1959 (user 2026-11-20, as 2026-11-15).
+  # The month and the effect are Claude's judgement (weak): a small land grievance among tenants for six months. No land act is chosen by the
+  # agent to end-1960 in the preview; a land bill that appears is deferred at a session halt (the forbid directive is not applied: builds queue Q5).
+  - {id: land-report-held-1959, item: C, engine: politics, value: {type: event, label: "1959-09", months: 6, target: {class: [tenant]}, grievance: {land: 0.02}, what: "the Land Reforms Commission reports to the Government, which receives the report and does not publish it (C d)"}}
+proposals:
+  - {id: stops-1959, item: B1, value: "(a) a halt card at each major draw (government fall, Soviet offer, regional demand, split)"}
+  - {id: agitation-1959, item: B2, value: "(a) the engines only: no pinned agitation"}
+  - {id: house-programme-1959, item: B3, value: "(a) the programme is set at the spring session halt (the user as Leader of the House)"}
+  - {id: land-report-1959, item: C, value: "(d) the report received and not published; no bill in 1959"}
+  - {id: annual-plan-budget-1959, item: D1, value: "(a) decided at the June halt (pace, borrowing, credit, budget pins, sales tax)"}
+  - {id: soviet-offer-1959, item: D2, value: "(a) a halt if drawn; signing moves money only through the Annual Plan's credit levers (builds queue Q3)"}
+  - {id: delimitation-1959, item: E, value: "(c) decided at the November halt"}
+  - {id: ceylon-bandaranaike-1959, item: F, value: "(a) a message of condolence and a delegation to the funeral (September); the Kerala-nationals talks wait"}
 decisions:
+  - {date: "2026-11-20", by: user, text: "1959 proposal part 1: Approve as recommended (B1 a, B2 a, B3 a, C d, D1 a, D2 a, E c, F a)"}
   - {date: "2026-11-20", by: user, text: "1959 pilot: re-run 1959 afresh on the current engines; links live from 1959-01; Leader of the House; the Planning Board folded into the June halt; no builds during the year session (collab/pilot/1959-halt-format.md)"}

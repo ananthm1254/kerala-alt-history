@@ -1,6 +1,6 @@
 ---
 period: 1959
-status: proposed          # skeleton -> proposed (year proposal for the user) -> approved
+status: approved          # skeleton -> proposed (year proposal for the user) -> approved
 summary: ""
 sim_runs: []
 months: [1959/01, 1959/02, 1959/03, 1959/04, 1959/05, 1959/06, 1959/07, 1959/08, 1959/09, 1959/10, 1959/11, 1959/12]
@@ -13,7 +13,7 @@ the close. The month files hold the detail; this page summarises and links them.
 
 ## Year proposal 1959, part 1 (for the user)
 *Written by Claude (Opus 5.5), 2026-11-20, for the 1959 pilot (`collab/pilot/1959-halt-format.md`). Nothing here is canon until approved.
-Approval: (pending).*
+Approval: **approved as recommended by the user, 2026-11-20** ("Approve as recommended").*
 
 Answer by letter and option ("C (d)"), or **"approve as recommended"** for the whole page. Several questions can now wait for a halt,
 when the run has more to show; where that is the recommendation, the option says so.
