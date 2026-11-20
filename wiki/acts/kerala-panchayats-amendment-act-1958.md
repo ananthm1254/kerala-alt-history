@@ -32,7 +32,12 @@ The Bill was introduced on 4 November. On 5 November, 25 amendments were moved (
 
 <!-- TODO: no clause text exists yet (powers, reservation of seats, the municipalities). -->
 
+## Later amendment
+The machinery for the 1960 elections was supplied by the [[Kerala Village Panchayats (Amendment) Act 1959]] (Act 12 of 1959, assent 27 November 1959): an election commissioner, single-member wards, reserved seats and a land-revenue grant from 1 April 1961.[^nov59]
+
 ## See also
+- [[Kerala Village Panchayats (Amendment) Act 1959]]
+- [[Kerala Municipalities (Amendment) Act 1959]]
 - [[Kerala Panchayats Act 1953]]
 - [[November 1958]]
 
@@ -40,3 +45,4 @@ The Bill was introduced on 4 November. On 5 November, 25 amendments were moved (
 {{references}}
 
 [^nov]: Timeline, [[November 1958]]; simulation run `world-1958-01_1958-12-steer-s1958`.
+[^nov59]: Timeline, [[November 1959]]; simulation run `world-1959-01_1959-12-steer-s1959`.

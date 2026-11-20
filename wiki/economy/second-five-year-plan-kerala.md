@@ -5,7 +5,7 @@ status: alternate
 date: 1958-12
 tags: [planning, economy, second-plan]
 related: [planning-board-of-kerala, first-five-year-plan-kerala, reserve-bank-of-kerala, pattom-thanu-pillai]
-sim_runs: [world-1958-01_1958-12-steer-s1958]
+sim_runs: [world-1958-01_1958-12-steer-s1958, world-1959-01_1959-12-steer-s1959]
 aliases: [Second Five-Year Plan, Second Plan (Kerala), Kerala Second Five-Year Plan]
 ---
 
@@ -62,7 +62,15 @@ Growth 3.5% a year; power 161.5 MW (191.5 MW with Kayamkulam unit 2); rice 1.30 
 ## Adoption and next steps
 The cabinet adopts the plan in December 1958, with sector shares of 33% (social), 34.5% (industry) and 32.5% (works) and a mid-term review in 1961. The shares first govern the budget for ME 1135, presented in July 1959. The project list, the conditions that release each reserve item, and the fixing of budget heads against the targets are still to be settled.[^dec]
 
+## 1959: the first Annual Plan
+The budget for ME 1135, presented by [[T. M. Varghese]] on 7 July 1959, carried the first Annual Plan of the Second Plan, 1959-60, at **Rs 2,042 lakh**, against Rs 3,862 lakh on the Plan's pace. It was financed with more market borrowing than the Planning Board's first draft and with Rs 722 lakh of foreign Plan credit, the Soviet credit for Kayamkulam unit 2 among it. Capital came to Rs 1,429 lakh and revenue to Rs 613 lakh. By head (Rs lakh) the outlay was: education 259, health 165, housing 47, industry 493, agriculture 177, irrigation 121, power 121 and transport 46. About Rs 214 lakh went to food-grain storage and handling.[^jul59]
+
+In May the Government signed a credit from the Soviet Union of about Rs 248 lakh for the second unit of the [[Kayamkulam thermal station]]; unit 2 moved from the reserve list into the Plan, with work from 1960 ([[Soviet credit for Kayamkulam (1959)]]).[^may59]
+
+The year's projects went unevenly. On 1 June work stalled on the Kerala export composite mill (25,000 spindles, 500 looms) and on the Kottayam rubber-goods industrial estate, and on 1 July on Kayamkulam unit 1 and the Vizhinjam fishing harbour (an Indo-Norwegian project), the Development Fund's industry account being short of money.[^jun59][^jul59] The Vizhinjam fishing harbour was finished and opened on 1 August after the funding delay.[^aug59] The Aluva tyre works opened on 1 September and the Kottayam rubber-goods estate on 1 November.[^sep59][^nov59]
+
 ## See also
+- [[Soviet credit for Kayamkulam (1959)]]
 - [[First Five-Year Plan (Kerala)]]
 - [[Planning Board of Kerala]]
 - [[Reserve Bank of Kerala]]
@@ -76,3 +84,9 @@ The cabinet adopts the plan in December 1958, with sector shares of 33% (social)
 [^oct]: Timeline, [[October 1958]]; simulation run `world-1958-01_1958-12-steer-s1958`.
 [^nov]: Timeline, [[November 1958]].
 [^dec]: Timeline, [[December 1958]]; Plan Frame, December 1958 (simulation run `world-1958-01_1958-12-steer-s1958`).
+[^may59]: Timeline, [[May 1959]]; simulation run `world-1959-01_1959-12-steer-s1959`.
+[^jun59]: Timeline, [[June 1959]]; simulation run `world-1959-01_1959-12-steer-s1959`.
+[^jul59]: Timeline, [[July 1959]]; simulation run `world-1959-01_1959-12-steer-s1959`.
+[^aug59]: Timeline, [[August 1959]]; simulation run `world-1959-01_1959-12-steer-s1959`.
+[^sep59]: Timeline, [[September 1959]]; simulation run `world-1959-01_1959-12-steer-s1959`.
+[^nov59]: Timeline, [[November 1959]]; simulation run `world-1959-01_1959-12-steer-s1959`.

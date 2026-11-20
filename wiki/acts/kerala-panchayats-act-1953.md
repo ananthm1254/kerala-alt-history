@@ -46,6 +46,9 @@ The Senate passed it on 14 August by **25–16**, one of only three bills the Se
 ## Aftermath
 On 16 November 1953 the Maharaja assented to the Kerala Village Panchayats (Amendment) Act 1953 (Act 20 of 1953). The sources do not say whether it amends this Act or an older law of the same subject.[^nov] The code was followed in December by a second local-government measure, the [[Kerala Municipalities Act 1953]], which does the same for the towns.[^dec]
 
+## Later amendments
+The [[Kerala Panchayats (Amendment) Act 1958]] gave panchayats five-year terms, and the [[Kerala Village Panchayats (Amendment) Act 1959]] (Act 12 of 1959, assent 27 November 1959) set the rules for the first Kingdom-wide local elections of 1960.[^nov59]
+
 ## Notes
 The Act exists only in this history (alternate, ◆). It is one of two local-government codes passed in 1953. The 1953 year proposal expected exactly this: a municipalities code joining the panchayat code chosen in 1952.[^y53]
 
@@ -68,4 +71,5 @@ The Act exists only in this history (alternate, ◆). It is one of two local-gov
 [^leg]: Simulation run `world-1953-01_1953-12-steer-s1953` (legislature state, bill history: "passed by the Senate (25–16)", 14 August 1953).
 [^nov]: Timeline, [[November 1953]].
 [^dec]: Timeline, [[December 1953]].
+[^nov59]: Timeline, [[November 1959]]; simulation run `world-1959-01_1959-12-steer-s1959`.
 [^y53]: Timeline, 1953 year file, section A (`timeline/1953/_year.md`).
