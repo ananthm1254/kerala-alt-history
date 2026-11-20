@@ -187,7 +187,7 @@ riots to talk about the Kerala nationals is still unanswered.
 - Jul: The budget and the economic survey
 
 ## The year in brief
-<!-- At the close: one paragraph per domain that moved, with links to the months. -->
+See "The 1959 month batch" below.
 
 ## Months
 - [[January 1959]]: timeline/1959/01.md
@@ -202,6 +202,85 @@ riots to talk about the Kerala nationals is still unanswered.
 - [[October 1959]]: timeline/1959/10.md
 - [[November 1959]]: timeline/1959/11.md
 - [[December 1959]]: timeline/1959/12.md
+
+## The 1959 month batch (draft, for the user)
+*Written by Claude (Opus 5.5), 2026-11-21. This is the halt pilot (`collab/pilot/1959-halt-format.md`). The twelve pages are
+`status: draft`; nothing here is canon until approved.*
+
+**Run:** `world-1959-01_1959-12-steer-s1959`, seed 1959.
+- Halts 1-5 were answered in the session: `collab/pilot/1959-halts.md`.
+- Archives r1-r7: the set-aside run of 15 November, a crashed resume, and each halt's paused run.
+- Review: `collab/pilot/1959-run-review.md`.
+
+### What changed after the proposal
+- **Halt 1, spring session (February).** The order paper was set. Your prices debate came in March, and the Government answered with a Rs 1 ration
+  cut and a promise on jobs. The Agricultural Income Tax (Amendment) Act was given its contents: plantations and holdings over 15 acres, from 1 July.
+- **Halt 2, the Soviet offer (May).** Signed: about Rs 248 lakh for Kayamkulam unit 2, on the line "state credits yes, party money no".
+  The Foreign Contributions bill of halt 1 was dropped, because Act 13 of 1957 is already law (Claude's error). The year was rerun, and the
+  rerun brought **three government defeats in February** (the ministry carries on).
+- **Halt 3 (May).** A drawn split of the KSC was declined.
+- **Halt 4 (June).** The Annual Plan's borrowing share was raised to 0.35, the foreign-credit share to 0.23 (the Soviet credit), and
+  public works got +Rs 75 lakh; no new tax. The Rs 350 lakh industry recapitalisation could not be steered (build A5).
+- **Halt 5, winter session (November).** You set the contents of the Panchayats and Municipalities, Essential Commodities and Debt Relief
+  Bills, and a judicial inquiry into Devikulam. The 1951-census map for 1961 is confirmed.
+- **Review (R1).** The ration cuts (Rs 2 a maund) take effect with the January 1960 repricing: the rule A-RT9b had overridden every ration
+  price step since 1956 (build A2).
+
+### Method this year
+- **No builds during the year.** Every fault went to `collab/BUILDS-BEFORE-1960.md` (A1-A9, B1-B7, C1-C5, D1-D3).
+- **New:** the skill `bill-paper` and the agent `bill-drafter`; halt cards with data-led bills whose contents you settle; look-aheads from a
+  scratch copy of a halted run.
+
+### The year in brief
+- **Politics.**
+  - The KSC ministry of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]] holds **82 of 160** all year, but loses three bills in February
+    (73-73 and 63-63 on the Speaker's casting vote; 72-74).
+  - Four ordinances lapse in August. The Appropriation (No. 3) Bill is carried **70-62**.
+  - Approval holds near 32% (31.9% in December). Vote intention is KSC 37.6%, CPK 30.7%; the gap narrows from 7.4 to 6.9 points.
+- **Law.** **24 Acts and 5 Ordinances.** Among them:
+  - [[Kerala Agricultural Income Tax (Amendment) Act 1959]] (Act 2);
+  - [[Kerala Finance Act 1959]] (Act 6);
+  - [[Kerala Municipalities (Amendment) Act 1959]] (Act 8) and [[Kerala Village Panchayats (Amendment) Act 1959]] (Act 12), which set up the
+    1960 local elections: an Election Commissioner, single-member wards, and SC/ST seats with one seat for women in every panchayat;
+  - [[Kerala Essential Commodities (Control) Act 1959]] (Act 14);
+  - [[Kerala Agriculturists' Debt Relief Act 1959]] (Act 17).
+- **Money and the Plan.**
+  - Sales tax goes to 3% (April); excise rises a tenth and a plantation tax of Re 1 an acre comes in (May).
+  - The ME 1135 budget (7 July) has a deficit of about Rs 1,930 lakh after its new taxes (Rs 2,456 lakh printed before them).
+  - The first Annual Plan of the [[Second Five-Year Plan (Kerala)]] is **Rs 2,042 lakh**, against Rs 3,862 lakh on the Plan's pace.
+  - The [[Soviet credit for Kayamkulam (1959)]] is signed.
+  - The industry account runs short: Kayamkulam unit 1 and the export mill stall. The Vizhinjam fishing harbour (August), the Aluva tyre
+    works (September) and the Kottayam rubber-goods estate (November) open.
+- **Economy.**
+  - Real growth **4.6%**; income per head Rs 314, **+2.3%** real. The rice harvest is **1.184 Mt** (1958: 1.108 Mt) after a very wet June and July.
+  - Prices **+4.4%**; poverty **50.1%** (12-month mean; 52.0% in 1958); unemployment 4.5%.
+  - Reserve cover is **6.8 months**, after dipping to 5.0 in March. Rice stocks fall to 1.5 months in November.
+- **Land.** The Land Reforms Commission reports in September; the Government does not publish it, and there is no land bill.
+  [[Delimitation Commission (1958)]] reports in December.
+- **Abroad.** Condolence and a funeral delegation for Bandaranaike (September). The Tibetan uprising (March) reaches the CPK as Cold War news.
+- **Society.** Population **21.94 million**; birth rate 38.1, death rate 16.0; adult literacy 63.9%. A Hindu-Muslim clash at Tellicherry
+  (March), and the Devikulam clash with Tamil-taluk agitators (20 November), followed by a judicial inquiry.
+- **Sport.** Alappuzha Coir Mills SC win the 1958-59 league; Canara beat Travancore 1-0 in the inter-division final.
+- **Against India.** Income per head is **1.03** of India's (0.99 in 1958): Kerala's harvest year against India's flat 1959-60.
+
+### Open points (not decisions)
+The month pages' open points are in `collab/scratch/1959-months/OPEN-POINTS.md`. None of these bodies or people is named:
+- the chair of the Land Reforms Commission and of the Delimitation Commission;
+- the Devikulam inquiry's judge;
+- the failed banks;
+- the foreign tyre maker at Aluva.
+
+### Decisions for you
+Answer by number, or "approve as recommended".
+1. **The twelve month pages.** (a) Approve all twelve as drafted. (b) Approve with changes, by month. **Recommended: (a).**
+2. **The enacting formula for Act papers** (skill bill-paper): "BE it enacted by the Maharaja and Parliament of Kerala in the ninth year of
+   the Constitution as follows:—". (a) Approve. (b) Another wording. **Recommended: (a).**
+3. **Act papers for the five Acts with settled contents** (Acts 2, 8, 12, 14, 17).
+   (a) Write them at approval (Haiku, five spawns).
+   (b) Later, with the skills rewrite.
+   **Recommended: (a).**
+4. **The unnamed chairs and judge** (open points). (a) Leave them unnamed until a later year needs them. (b) Name them now from the
+   registry (Claude proposes). **Recommended: (a).**
 
 ## Annual engines
 Source: `world-1959-01_1959-12-steer-s1959` against `world-1958-01_1958-12-steer-s1958`
