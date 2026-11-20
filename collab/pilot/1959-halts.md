@@ -248,5 +248,5 @@ A scratch look-ahead to July (a copy, not canon: scratchpad `look/runs`) shows w
   July session (a pinned debate).
 
 **Recommended:** J1 (a), J2 (a), J3 (a), J4 (a), J5 (a), J6 (a), J7 (a), J8 (a).
-Together J1-J4 add about Rs 700 lakh of spending. Most of it is borrowed from the market or comes from the Soviet credit, and the reserve
-cover stays above six months in the look-ahead's path. Watch it at the November halt.
+Together J1-J4 add about Rs 700 lakh of spending. Most of it is borrowed from the market or comes from the Soviet credit. The look-ahead
+(without them) has the cover at 6.2 months in July; their effect on the cover is not yet run, so it is checked when the run resumes.
