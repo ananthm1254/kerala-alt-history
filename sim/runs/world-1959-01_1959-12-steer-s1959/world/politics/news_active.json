@@ -1,0 +1,72 @@
+[
+  {
+    "source": "bus:bank_failed:ev-1959-08-money-0001",
+    "event": {
+      "grievance": {
+        "prices": 0.015
+      },
+      "approval": -0.005
+    },
+    "left": 1,
+    "start": "1959-08"
+  },
+  {
+    "source": "steer:land-report-held-1959:1959-09",
+    "event": {
+      "grievance": {
+        "land": 0.02
+      },
+      "target": {
+        "class": [
+          "tenant"
+        ]
+      }
+    },
+    "left": 2,
+    "start": "1959-09"
+  },
+  {
+    "source": "steer:devikulam-inquiry-1959:1959-11",
+    "event": {
+      "grievance": {
+        "language": -0.01
+      },
+      "target": {
+        "language": [
+          "other"
+        ]
+      }
+    },
+    "left": 4,
+    "start": "1959-11"
+  },
+  {
+    "source": "bus:bank_failed:ev-1959-12-money-0001",
+    "event": {
+      "grievance": {
+        "prices": 0.015
+      },
+      "approval": -0.005
+    },
+    "left": 5,
+    "start": "1959-12"
+  },
+  {
+    "source": "hazard:tamil:1959-11",
+    "event": {
+      "grievance": {
+        "language": 0.18
+      },
+      "target": {
+        "language": [
+          "other"
+        ],
+        "division": [
+          "travancore"
+        ]
+      }
+    },
+    "left": 5,
+    "start": "1959-12"
+  }
+]

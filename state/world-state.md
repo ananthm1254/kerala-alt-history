@@ -1,9 +1,14 @@
 # World State
 
-*As of: **1 January 1959** (approved 2026-11-15; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
+*As of: **1 January 1960** (approved 2026-11-21; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
+- **1959 cycle (2026-11-21), approved (halt pilot, `collab/pilot/1959-halt-format.md`):** the user approved the batch as recommended
+  (decisions 1-4 (a)); run `world-1959-01_1959-12-steer-s1959` approved (`world_approved`); indicators appended; "State at 1 January
+  1960" below. Act papers for Acts 2, 8, 12, 14 and 17 follow (skill bill-paper). **Next:** the build session works
+  `collab/BUILDS-BEFORE-1960.md` (A1-A9, B1-B7, C1-C6), then the skills rewrite and build skill (D1) and the merge into `main` (D2);
+  then the 1960 kickoff from `world-1959-01_1959-12-steer-s1959/world_approved`.
 - **After the handover, 2026-11-19 (this machine, branch `claude/brave-rubin-22qp6n`):** handover `state/handover-2026-11-19.md`.
   - Fixed: the devaluation bug (trade link `fx_prices`, A-TD-3b, 9999 until dated) and the 1959-06 halt (build `B-import-rules` done,
     A-TD-14); the 1959 run from the approved 1958 World runs the whole year. Local setup fixes: abroad reads `country_year.csv` from
@@ -145,6 +150,72 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1960 (approved 2026-11-21; monthly batch 1959, run world-1959-01_1959-12-steer-s1959, halt pilot)
+- **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC). Cabinet unchanged through 1959: Varghese (Finance),
+  C. Kesavan (Home), Kumaran Panicker (Revenue and Land), Vasudevan Unnithan (Education) and the rest as at 1 January 1959.
+  No by-election and no death of a member in 1959.
+  - **Speaker:** P. T. Madhavi (KSC, Neyyattinkara).
+  - **The House:** the Government holds **82 of 160** all year. It lost three party-line bills in February (Entertainment Tax 73-73 on
+    the casting vote; Court Fees 72-74; Electricity Supply 63-63 on the casting vote) and carried on; the amendment to the address was lost
+    70-76. The Appropriation (No. 3) Bill passed **70-62**. A drawn KSC split was declined (May).
+  - **Opinion:** approval **31.9%** (Dec); vote intention **KSC 37.6%, CPK 30.7%**.
+  - **Legislation:** **24 Acts** and 5 Ordinances in 1959 (four ordinances lapsed on 18 August; three came back as Acts in the winter
+    session). The Acts with effects: the [[Kerala Agricultural Income Tax (Amendment) Act 1959]] (Act 2: plantations and holdings over
+    15 acres from 1 July), the [[Kerala Municipalities (Amendment) Act 1959]] (Act 8), the [[Kerala Village Panchayats (Amendment) Act
+    1959]] (Act 12), the [[Kerala Essential Commodities (Control) Act 1959]] (Act 14) and the [[Kerala Agriculturists' Debt Relief Act
+    1959]] (Act 17); the Kerala Finance Act 1959 (Act 6).
+- **Senate of Kerala:** after the half-renewal of 1 March 1959, **KSC 32, CPK 9, IND 3, KML 3, TMK 2, LOY 1** (registry
+  `offices.yaml`; four names sit in both halves in the run, C6). The half elected in 1956 retires in **March 1962**.
+- **Constitution and what is due:**
+  - Art. 77, first past the post; no MMP amendment introduced.
+  - The **Delimitation Commission** reported in December 1959 (1951-census map, 160 seats); the Act comes in the **spring session of
+    1960** and governs the general election due by **February 1961**.
+  - The **first Kingdom-wide local elections in 1960** under the Village Panchayats and Municipalities (Amendment) Acts 1959: a Local
+    Bodies Election Commissioner, single-member wards published by **30 June 1960**, SC/ST seats by population and one women's seat in
+    every panchayat, village panchayats only (a committee on block and district councils reports by 1962), the 10% land-revenue grant
+    from **1 April 1961**.
+  - The Land Reforms Commission's report (September 1959) is with the Government, **unpublished**; no land bill.
+  - The Devikulam judicial inquiry (announced November 1959) is sitting; judge unnamed.
+  - The SC reservations of the 1955 Act lapse on 25 September 1961 unless renewed. The census in March 1961.
+- **Planning:** the [[Second Five-Year Plan (Kerala)]]'s first Annual Plan, **1959-60: Rs 2,042 lakh** (against Rs 3,862 lakh on the
+  Plan's pace; capital 1,429, revenue 613; foreign Plan credit Rs 722 lakh; by head education 259, health 165, housing 47, industry 493,
+  agriculture 177, irrigation 121, power 121, transport 46; about Rs 214 lakh to food-grain storage and handling).
+  - **Projects:** the Cochin ship-repair dry dock (March), the Vizhinjam fishing harbour (August, after a funding delay), the Aluva tyre
+    works (September) and the Kottayam rubber-goods estate (November) opened. **Kayamkulam unit 1 and the export composite mill are
+    stalled** (the Development Fund's industry account is short). **Kayamkulam unit 2** (30 MW) entered the Plan under the
+    [[Soviet credit for Kayamkulam (1959)]] (about Rs 248 lakh), work from 1960. 28 development projects open, 5,168 jobs.
+- **Money and budget:** the ME 1135 budget (7 Jul): revenue **Rs 3,770 lakh** before the year's new taxes, expenditure **Rs 6,226 lakh**,
+  printed deficit **Rs 2,456 lakh**; the new taxes (sales tax 3% from 1 April, abkari, excise +10% from May, the plantation tax of Re 1 an
+  acre, the agricultural income tax) yield about **Rs 524 lakh**, so about **Rs 1,930 lakh** after them. Public works +Rs 75 lakh for a
+  lean-month works programme. The budget books to the 1960 accounts (ME year July to June).
+  - **The ration:** two cuts of Rs 1 a maund in the issue price (February and March) **take effect with the January 1960 repricing**
+    (build A2 before the 1960 run).
+  - **The RBK:** reserves **Rs 72.1 crore**, cover **6.8 months** (5.0 in March); notes Rs 76.2 crore; peg 1:1.
+- **Economy:** GDP **Rs 681 crore** at current prices, **Rs 314 a head**, **1.03 times India's** (0.99 in 1958; Kerala's harvest year
+  against India's flat 1959-60). Real growth **4.58%**; real income per head **+2.3%** (population +2.27%).
+  - **Prices:** consumer index **424.0** (Dec; 411.3 in January), **+4.4%** on the year.
+  - **Poverty and jobs:** poverty **50.1%** (12-month household mean; econ 46.2%); unemployment **4.5%** (labour engine).
+  - **Rice:** harvest **1.184 Mt** after a very wet June and July; stocks 2.53 months (Dec; 1.5 in November).
+  - **Trade:** exports 18.2% of GDP, imports 19.9%; current account about balance (-Rs 18 lakh).
+- **Language and the border:** the Devikulam clash between police and Tamil-taluk agitators (20 Nov) and a judicial inquiry; Tamil-taluk
+  support about 1.9%, Canara under 0.2%.
+- **Land:** the commission's report held; the Agriculturists' Debt Relief Act (Dec) scales down small farmers' debts.
+- **Foreign:** the Soviet credit for Kayamkulam unit 2 signed (May; "credits between states, yes; money for parties, no"; the Foreign
+  Contributions (Regulation) Act 1957 stands). Condolence and a funeral delegation for Bandaranaike (September); the talks on Kerala
+  nationals in Ceylon wait for a settled government in Colombo. The Tibetan rising (March) reached the CPK as Cold War news.
+- **Society and sport:**
+  - **Population:** **21.94 M** (Dec 1959); birth rate 38.1, death rate 16.0; adult literacy 63.9%; urban share 14.8%.
+  - **Family planning:** the schedule steps to 100 clinics and 60,000 sterilisations in January 1960.
+  - **Communal:** a Hindu-Muslim clash at Tellicherry (26 Mar, 17 injured).
+  - **Sport:** Alappuzha Coir Mills SC won the 1958-59 league; Canara the inter-division title (1-0 Travancore).
+- **Hidden (never on a page unless exposed):** no US covert money; the High Range scheme's language aim. The minority practice gap (D4)
+  continues.
+- **Gaps (method), before the 1960 kickoff:** the whole list is `collab/BUILDS-BEFORE-1960.md`. Most pressing: the taxation engine (A1),
+  the ration lever (A2), the local-election campaign and count (A3, A4), the recapitalisation lever for the stalled projects (A5), the
+  budget speech's revenue (A7), rice imports (A8); one owner for unemployment and poverty (C2); the senate duplicate seats (C6).
+  Unnamed in canon: the chairs of the Land Reforms and Delimitation Commissions, the Devikulam inquiry's judge (user, 2026-11-21: leave
+  them until needed).
 
 ## State at 1 January 1959 (approved 2026-11-15; monthly batch 1958, run world-1958-01_1958-12-steer-s1958, r5)
 - **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC). **K. O. Vasudevan Unnithan** (KSC, Thalassery) has been

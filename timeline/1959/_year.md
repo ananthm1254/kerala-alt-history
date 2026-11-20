@@ -203,9 +203,8 @@ See "The 1959 month batch" below.
 - [[November 1959]]: timeline/1959/11.md
 - [[December 1959]]: timeline/1959/12.md
 
-## The 1959 month batch (draft, for the user)
-*Written by Claude (Opus 5.5), 2026-11-21. This is the halt pilot (`collab/pilot/1959-halt-format.md`). The twelve pages are
-`status: draft`; nothing here is canon until approved.*
+## The 1959 month batch (approved)
+*Written by Claude (Opus 5.5), 2026-11-21, the halt pilot (`collab/pilot/1959-halt-format.md`). **Approved by the user 2026-11-21 ("Approve as recommended").***
 
 **Run:** `world-1959-01_1959-12-steer-s1959`, seed 1959.
 - Halts 1-5 were answered in the session: `collab/pilot/1959-halts.md`.
@@ -270,8 +269,7 @@ The month pages' open points are in `collab/scratch/1959-months/OPEN-POINTS.md`.
 - the failed banks;
 - the foreign tyre maker at Aluva.
 
-### Decisions for you
-Answer by number, or "approve as recommended".
+### Decisions for the user (all approved as recommended, 2026-11-21)
 1. **The twelve month pages.** (a) Approve all twelve as drafted. (b) Approve with changes, by month. **Recommended: (a).**
 2. **The enacting formula for Act papers** (skill bill-paper): "BE it enacted by the Maharaja and Parliament of Kerala in the ninth year of
    the Constitution as follows:—". (a) Approve. (b) Another wording. **Recommended: (a).**

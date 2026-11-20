@@ -1,0 +1,59 @@
+[
+ {
+  "engine": "legislature",
+  "id": "leg-government_defeat-1959-02-20-21",
+  "kind": "government_defeat",
+  "iso": "1959-02-20",
+  "date": "20 February",
+  "p": 1.0,
+  "text": "The government is defeated on the Kerala Entertainment Tax (Amendment) Bill, 1959 (lost 73\u201373 (1 abstention; the Speaker's casting vote against; rebels: A. R. Kesavan (CPK, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+  "run_id": "world-1959-01_1959-12-steer-s1959",
+  "shock": {
+   "id": "leg-government_defeat-1959-02-20-21",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "The government is defeated on the Kerala Entertainment Tax (Amendment) Bill, 1959 (lost 73\u201373 (1 abstention; the Speaker's casting vote against; rebels: A. R. Kesavan (CPK, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+   "type": "government_defeat",
+   "bill": "kerala_entertainment_tax_amendment_bill_1959"
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-government_defeat-1959-02-23-22",
+  "kind": "government_defeat",
+  "iso": "1959-02-23",
+  "date": "23 February",
+  "p": 1.0,
+  "text": "The government is defeated on the Kerala Court Fees (Amendment) Bill, 1958 (lost 72\u201374 (1 abstention; rebels: A. Antony Varkey (KSC, no); E. C. Sivan Nadar (TMK, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+  "run_id": "world-1959-01_1959-12-steer-s1959",
+  "shock": {
+   "id": "leg-government_defeat-1959-02-23-22",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "The government is defeated on the Kerala Court Fees (Amendment) Bill, 1958 (lost 72\u201374 (1 abstention; rebels: A. Antony Varkey (KSC, no); E. C. Sivan Nadar (TMK, abstain))). Does the ministry resign, seek a confidence vote, or carry on?",
+   "type": "government_defeat",
+   "bill": "kerala_court_fees_amendment_bill_1958"
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-government_defeat-1959-02-23-23",
+  "kind": "government_defeat",
+  "iso": "1959-02-23",
+  "date": "23 February",
+  "p": 1.0,
+  "text": "The government is defeated on the Kerala Electricity Supply (Fourth Amendment) Bill, 1958 (lost 63\u201363 (the Speaker's casting vote against)). Does the ministry resign, seek a confidence vote, or carry on?",
+  "run_id": "world-1959-01_1959-12-steer-s1959",
+  "shock": {
+   "id": "leg-government_defeat-1959-02-23-23",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "The government is defeated on the Kerala Electricity Supply (Fourth Amendment) Bill, 1958 (lost 63\u201363 (the Speaker's casting vote against)). Does the ministry resign, seek a confidence vote, or carry on?",
+   "type": "government_defeat",
+   "bill": "kerala_electricity_supply_fourth_amendment_bill_1958"
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ }
+]

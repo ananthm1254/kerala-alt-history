@@ -39,6 +39,7 @@ build session **before the 1960 year starts**.
 | C3 | Seed variation does not reach the economy (identical bands) | proposal G1 |
 | C4 | Registry death dates, so the office-dead check runs | R12 |
 | C5 | Project text: a stalled project is not "finished" the next month without a resumption event | R9 |
+| C6 | **Senate duplicate seats:** at the 1959 half-renewal four people (A. Chathan, O. G. Kunjan, M. George Pothen, A. V. Usman Haji) took a 1959-65 seat while still holding a 1956-62 one (same person id). Bar a sitting senator from the renewal draw; settle the four in canon (the pages name no senator) | approval 1959 |
 
 ## D. Method and housekeeping (user, 2026-11-20)
 - **D1. Rewrite the year-cycle skills** from the 1959 method: `simulate` and year-research, year-proposal, run-review, month-pages,

@@ -1,0 +1,132 @@
+{
+ "register": [
+  {
+   "id": "family.tax_rate_step.tax.sales.rate.raise",
+   "title": "tax.sales.rate: raise by 0.01",
+   "by": "policy:family.tax_rate_step.tax.sales.rate.raise",
+   "kind": "policy_adopted",
+   "handled": "1959-04",
+   "commence": "1959-04",
+   "effects": [],
+   "new_params": [],
+   "cost": {
+    "setup_lakh": 0.0,
+    "annual_lakh": 0.0
+   },
+   "prior_cost": true
+  },
+  {
+   "id": "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "title": "food.ration.issue_price: cut by 1.0",
+   "by": "policy:family.ration_issue_price_step.food.ration.issue_price.cut",
+   "kind": "policy_adopted",
+   "handled": "1959-04",
+   "commence": "1959-04",
+   "effects": [],
+   "new_params": [],
+   "cost": {
+    "setup_lakh": 0.0,
+    "annual_lakh": 0.0
+   },
+   "prior_cost": true
+  },
+  {
+   "id": "family.ration_issue_price_step.food.ration.issue_price.cut",
+   "title": "food.ration.issue_price: cut by 1.0",
+   "by": "policy:family.ration_issue_price_step.food.ration.issue_price.cut",
+   "kind": "policy_adopted",
+   "handled": "1959-05",
+   "commence": "1959-05",
+   "effects": [],
+   "new_params": [],
+   "cost": {
+    "setup_lakh": 0.0,
+    "annual_lakh": 0.0
+   },
+   "prior_cost": true
+  },
+  {
+   "id": "family.tax_rate_step.tax.plantation.rs_per_acre.raise",
+   "title": "tax.plantation.rs_per_acre: raise by 1.0",
+   "by": "policy:family.tax_rate_step.tax.plantation.rs_per_acre.raise",
+   "kind": "policy_adopted",
+   "handled": "1959-05",
+   "commence": "1959-05",
+   "effects": [],
+   "new_params": [],
+   "cost": {
+    "setup_lakh": 0.0,
+    "annual_lakh": 0.0
+   },
+   "prior_cost": true
+  },
+  {
+   "id": "family.tax_rate_step.tax.excise.schedule.raise",
+   "title": "tax.excise.schedule: raise by 0.1",
+   "by": "policy:family.tax_rate_step.tax.excise.schedule.raise",
+   "kind": "policy_adopted",
+   "handled": "1959-05",
+   "commence": "1959-05",
+   "effects": [],
+   "new_params": [],
+   "cost": {
+    "setup_lakh": 0.0,
+    "annual_lakh": 0.0
+   },
+   "prior_cost": true
+  },
+  {
+   "id": "family.tax_rate_step.tax.agri_income.schedule.raise",
+   "title": "tax.agri_income.schedule: raise by 0.1",
+   "by": "policy:family.tax_rate_step.tax.agri_income.schedule.raise",
+   "kind": "policy_adopted",
+   "handled": "1959-06",
+   "commence": "1959-06",
+   "effects": [],
+   "new_params": [],
+   "cost": {
+    "setup_lakh": 0.0,
+    "annual_lakh": 0.0
+   },
+   "prior_cost": true
+  },
+  {
+   "id": "trade.india_import_rules_1957",
+   "title": "Kerala enforces India's import rules on goods bound for India (no re-export of goods India has barred)",
+   "by": "policy:trade.india_import_rules_1957",
+   "kind": "policy_adopted",
+   "handled": "1959-06",
+   "commence": "1959-06",
+   "effects": [
+    {
+     "type": "build",
+     "id": "B-import-rules",
+     "due": "1959-06",
+     "state": "applied",
+     "applied": "1959-06"
+    },
+    {
+     "type": "set_param",
+     "param": "trade.border.rules_in_force",
+     "value": 1,
+     "due": "1959-06",
+     "state": "applied",
+     "applied": "1959-06"
+    }
+   ],
+   "new_params": [],
+   "cost": {
+    "setup_lakh": 0.5,
+    "annual_lakh": 1,
+    "lead_months": {
+     "draft": 1,
+     "implement": 1
+    }
+   },
+   "prior_cost": false
+  }
+ ],
+ "requests": {},
+ "bodies": [],
+ "catch_done": []
+}

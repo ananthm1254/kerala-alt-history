@@ -169,6 +169,34 @@ senate:
     - {name: M. Radhakrishnan Nair, party: KSC, seat: Nominated, from: "1956-03-01", term_to: "1962-03", marker: ◆}
     - {name: A. Velayudhan Channar, party: KSC, seat: Nominated, from: "1956-03-01", term_to: "1962-03", marker: ◆}
     - {name: K. R. Krishna Shetty, party: KSC, seat: Nominated, from: "1956-03-01", term_to: "1962-03", marker: ◆}
+    # The half elected and nominated 1 March 1959 (timeline/1959/03.md; world-1959-01_1959-12-steer-s1959/world_approved).
+    # Four of them (A. Chathan, O. G. Kunjan, M. George Pothen, A. V. Usman Haji) still hold a 1956-62 seat in the run: the engine let one
+    # person take a second seat (C6 in collab/BUILDS-BEFORE-1960.md). Canon to settle at the build session; the pages name no senator.
+    - {name: R. P. Itty Kurian, party: CPK, seat: Travancore, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: T. Kesavan Kurup, party: CPK, seat: Travancore, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: G. E. Kunhiraman, party: IND, seat: Travancore, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: P. A. John Chacko, party: KSC, seat: Travancore, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: P. Govindan Nair, party: KSC, seat: Travancore, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: V. Thomas Pothen, party: KSC, seat: Travancore, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: K. V. Jacob Thomas, party: KSC, seat: Travancore, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: M. Velayudhan, party: TMK, seat: Travancore, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: P. C. Ouseph Mathai, party: KSC, seat: Cochin, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: M. George Pothen, party: KSC, seat: Cochin, from: "1959-03-01", term_to: "1965-03", marker: ◆, note: "also listed in the 1956-62 half (engine duplicate, C6)"}
+    - {name: R. Madhavan Unnithan, party: CPK, seat: Malabar, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: A. V. Usman Haji, party: CPK, seat: Malabar, from: "1959-03-01", term_to: "1965-03", marker: ◆, note: "also listed in the 1956-62 half (engine duplicate, C6)"}
+    - {name: M. Mammu Haji, party: KSC, seat: Malabar, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: P. Prabhakaran Vaidyar, party: KSC, seat: Malabar, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: K. G. Ibrahim Moulavi, party: KML, seat: Malabar, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: N. Gopala Shenoy, party: IND, seat: Canara, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: K. Shankara Pai, party: KSC, seat: Canara, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: R. O. Krishna Alva, party: KSC, seat: Nominated, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: T. Radhakrishnan Kartha, party: KSC, seat: Nominated, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: A. Chathan, party: KSC, seat: Nominated, from: "1959-03-01", term_to: "1965-03", marker: ◆, note: "also listed in the 1956-62 half (engine duplicate, C6)"}
+    - {name: S. N. Koya Haji, party: KSC, seat: Nominated, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: O. G. Kunjan, party: KSC, seat: Nominated, from: "1959-03-01", term_to: "1965-03", marker: ◆, note: "also listed in the 1956-62 half (engine duplicate, C6)"}
+    - {name: E. Kesavan Channar, party: KSC, seat: Nominated, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: N. T. Unnikrishnan Unnithan, party: KSC, seat: Nominated, from: "1959-03-01", term_to: "1965-03", marker: ◆}
+    - {name: M. O. Sivan Nadar, party: KSC, seat: Nominated, from: "1959-03-01", term_to: "1965-03", marker: ◆}
 
 planning_board:
   title: Kerala Planning Board

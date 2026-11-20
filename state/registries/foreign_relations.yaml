@@ -64,7 +64,9 @@ ceylon:
   mission: Colombo (1948, P7)
   treaties: ["exchange of letters on the Malayalis in Ceylon (Aug 1951)"]
   interests: [Malayalis in Ceylon and the 1948-49 citizenship laws, trade, shipping, later the Tamil question (arc E)]
-  next: 'Talks on Kerala nationals agreed with Colombo (June 1958); Ceylon''s Tamil Language Act (3 Sep 1958) and the Tamil-taluk movement'
+  next: 'The talks on Kerala nationals (agreed June 1958) wait for a settled government in Colombo after Bandaranaike''s death (Sep 1959); the March 1960 election there'
+  record_1959:
+    - '1959-09: after S. W. R. D. Bandaranaike is shot (25 Sep, dies 26 Sep) Kerala sends a message of condolence and a delegation to the funeral; the talks on the Kerala nationals wait (approved 2026-11-21; 1959/09)'
   record_1958:
     - '1958-06: after the riots of 22-29 May Kerala sends a gift of about Rs 2 lakh through the Red Cross; Colombo accepts it and agrees to talks on the Kerala nationals (k7-ceylon_riots_relief_1958, p given in the run; approved 2026-11-15; 1958/06)'
   record_1957:
@@ -161,9 +163,11 @@ soviet_union:
   recognised: "1948"
   level: non-resident (the London envoy accredited, Mar 1949)
   mission: none
-  treaties: ["small barter agreement (Nov 1953)"]
-  interests: [the UN vote (no objection to Kerala, Aug 1948), the CPK and the Cold War (direction 3), thorium]
-  next: 'After the September 1956 exposure of Soviet funding of the CPK and the November vote on Hungary: the barter''s renewal and resident envoys are open in canon'
+  treaties: ["small barter agreement (Nov 1953)", "credit for the second unit of the Kayamkulam power station, about Rs 248 lakh, 2.5% over 12 years, repayable in tea, rubber and cashew (May 1959)"]
+  interests: [the UN vote (no objection to Kerala, Aug 1948), the CPK and the Cold War (direction 3), thorium, the Kayamkulam unit 2 credit]
+  next: 'Kayamkulam unit 2 (30 MW) under the Soviet credit, work from 1960; the Government''s line "credits between states, yes; money for parties, no" (the Foreign Contributions (Regulation) Act 1957 stands); resident envoys still open in canon'
+  record_1959:
+    - '1959-05: the Soviet Union offers a credit for Kayamkulam unit 2 and the Government signs it, about Rs 248 lakh (halt 4, approved 2026-11-20; run world-1959-01_1959-12-steer-s1959; 1959/05; [[Soviet credit for Kayamkulam (1959)]])'
   record_1956:
     - '1956-04: the 1955 trade offer ends in a small barter of rubber, pepper and cashew for machinery (k7-soviet_trade_offer_1956, p 0.35; 1956/04)'
     - '1956-09: the Soviet Union''s covert funding of the CPK (about Rs 11.8 lakh a year) exposed in a newspaper disclosure; a police counter-intelligence branch set up (1956/09)'

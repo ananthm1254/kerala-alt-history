@@ -1,7 +1,7 @@
 # Champions, winners and national records, filled as the simulation produces them.
 # One list per competition or record: {season or date, winner or holder, value, run_id}.
 # Wiki "list of champions" and "national records" pages are built from this file.
-# Caught up to 1 January 1955 on 2026-11-03 from the approved month pages; 1956 added at its approval (2026-11-13); 1957 at its approval (2026-11-15); 1958 at its approval (2026-11-15).
+# Caught up to 1 January 1955 on 2026-11-03 from the approved month pages; 1956 added at its approval (2026-11-13); 1957 at its approval (2026-11-15); 1958 at its approval (2026-11-15); 1959 at its approval (2026-11-21).
 
 football:              # league and cup winners, national-team results summary
   inter_division_championship:
@@ -16,6 +16,7 @@ football:              # league and cup winners, national-team results summary
     - {season: "1956", winner: Cochin, final: "Travancore 0-1 Cochin, Thrissur (May)", source: timeline/1956/05.md, run_id: world-1956-01_1956-12-steer-s1956, status: approved 2026-11-13}
     - {season: "1957", winner: Malabar, final: "Malabar 3-2 Cochin, Thrissur (May)", source: timeline/1957/05.md, run_id: world-1957-01_1957-12-steer-s1957, status: approved 2026-11-15}
     - {season: "1958", winner: Travancore, final: "Travancore 1-0 Canara, Thrissur (May)", source: timeline/1958/05.md, run_id: world-1958-01_1958-12-steer-s1958, status: approved 2026-11-15}
+    - {season: "1959", winner: Canara, final: "Travancore 0-1 Canara, Thrissur (May)", source: timeline/1959/05.md, run_id: world-1959-01_1959-12-steer-s1959, status: approved 2026-11-21}
   kerala_football_league:      # first season 1948-49 (Oct 1948 - Apr 1949)
     - {season: "1948-49", winner: Thiruvananthapuram Police AC, value: "19 pts from 14 matches", source: timeline/1949/04.md, run_id: month-1949-s1949, status: approved 2026-10-22}
     - {season: "1949-50", winner: FACT SC (Alwaye), value: "22 pts (10-2-2)", source: timeline/1950/04.md, run_id: world-1947-08_1951-02-month-1950-s1950, status: approved 2026-10-22}
@@ -27,6 +28,7 @@ football:              # league and cup winners, national-team results summary
     - {season: "1955-56", winner: FACT SC (Alwaye), value: "21 pts", source: timeline/1956/04.md, run_id: world-1956-01_1956-12-steer-s1956, status: approved 2026-11-13}
     - {season: "1956-57", winner: Alappuzha Coir Mills SC, value: "21 pts", source: timeline/1957/04.md, run_id: world-1957-01_1957-12-steer-s1957, status: approved 2026-11-15}
     - {season: "1957-58", winner: FACT SC (Alwaye), value: "22 pts", source: timeline/1958/04.md, run_id: world-1958-01_1958-12-steer-s1958, status: approved 2026-11-15}
+    - {season: "1958-59", winner: Alappuzha Coir Mills SC, value: "21 pts", source: timeline/1959/04.md, run_id: world-1959-01_1959-12-steer-s1959, status: approved 2026-11-21}
 cricket: {}
 athletics_records: {} # event -> {holder, mark, date, venue, run_id}
 multi_sport:          # games -> {medals: {gold, silver, bronze}, run_id}

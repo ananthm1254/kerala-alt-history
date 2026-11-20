@@ -1,0 +1,193 @@
+{
+ "s": {
+  "sold": {
+   "rubber": 62000.00000000005,
+   "coffee": 11999.999999999998,
+   "tea": 10000.0,
+   "cardamom": 10000.0,
+   "pepper_spices": 5999.999999999999
+  },
+  "proceeds_lakh": 200.0000000000001,
+  "invest_lakh": 1113.0000000000002,
+  "founded": [
+   "pfc",
+   "rubber_board",
+   "tea_coffee_board",
+   "spices_board",
+   "coir_board",
+   "cashew_board",
+   "export_promotion_board"
+  ],
+  "pfc": {
+   "fact": "arranged",
+   "line_lakh": 400.0,
+   "drawn_lakh": 400.0,
+   "year_drawn": {
+    "1955": 42.000000000000014,
+    "1956": 100.80000000000005,
+    "1957": 100.80000000000005,
+    "1958": 100.80000000000005,
+    "1959": 55.600000000000236
+   },
+   "loans": [
+    {
+     "project": "pfc",
+     "source": "london_market",
+     "principal": 42.000000000000014,
+     "outstanding": 36.750000000000014,
+     "rate_pct": 6.0,
+     "maturity_years": 10,
+     "grace_years": 2,
+     "start_year": 1955
+    },
+    {
+     "project": "pfc",
+     "source": "london_market",
+     "principal": 100.80000000000005,
+     "outstanding": 100.80000000000005,
+     "rate_pct": 6.0,
+     "maturity_years": 10,
+     "grace_years": 2,
+     "start_year": 1956
+    },
+    {
+     "project": "pfc",
+     "source": "london_market",
+     "principal": 100.80000000000005,
+     "outstanding": 100.80000000000005,
+     "rate_pct": 6.0,
+     "maturity_years": 10,
+     "grace_years": 2,
+     "start_year": 1957
+    },
+    {
+     "project": "pfc",
+     "source": "london_market",
+     "principal": 100.80000000000005,
+     "outstanding": 100.80000000000005,
+     "rate_pct": 6.0,
+     "maturity_years": 10,
+     "grace_years": 2,
+     "start_year": 1958
+    },
+    {
+     "project": "pfc",
+     "source": "london_market",
+     "principal": 55.600000000000236,
+     "outstanding": 55.600000000000236,
+     "rate_pct": 6.0,
+     "maturity_years": 10,
+     "grace_years": 2,
+     "start_year": 1959
+    }
+   ]
+  },
+  "exports": {
+   "1953": 542.921,
+   "1954": 6986.811000000001,
+   "1955": 7372.72,
+   "1956": 10671.12,
+   "1957": 11474.566000000003,
+   "1958": 11609.723999999998,
+   "1959": 11308.552
+  },
+  "checks": {
+   "1954": {
+    "year": 1954,
+    "service_lakh": 7.14,
+    "pfc_service_lakh": 0.0,
+    "exports_lakh": 6986.8,
+    "ratio": 0.00102,
+    "ceiling": 0.05,
+    "breach": false
+   },
+   "1955": {
+    "year": 1955,
+    "service_lakh": 13.56,
+    "pfc_service_lakh": 0.0,
+    "exports_lakh": 7372.7,
+    "ratio": 0.00184,
+    "ceiling": 0.05,
+    "breach": false
+   },
+   "1956": {
+    "year": 1956,
+    "service_lakh": 13.26,
+    "pfc_service_lakh": 2.52,
+    "exports_lakh": 10671.1,
+    "ratio": 0.00148,
+    "ceiling": 0.05,
+    "breach": false
+   },
+   "1957": {
+    "year": 1957,
+    "service_lakh": 12.97,
+    "pfc_service_lakh": 8.57,
+    "exports_lakh": 11474.6,
+    "ratio": 0.00188,
+    "ceiling": 0.05,
+    "breach": false
+   },
+   "1958": {
+    "year": 1958,
+    "service_lakh": 15.58,
+    "pfc_service_lakh": 19.87,
+    "exports_lakh": 11609.7,
+    "ratio": 0.00305,
+    "ceiling": 0.05,
+    "breach": false
+   }
+  },
+  "plantation_value": {
+   "1954": 2888.4758582880186,
+   "1955": 3748.3109958663376,
+   "1956": 3302.7668110208706,
+   "1957": 2842.9053741782354,
+   "1958": 2647.0042301291237,
+   "1959": 2793.5488832889705
+  },
+  "hrcs_public": {}
+ },
+ "ledger": [
+  {
+   "id": "BLD-1955-landsales",
+   "year": 1955,
+   "kind": "add_to_revenue",
+   "head": "land revenue",
+   "lakh": 40.0,
+   "rename_to": null,
+   "title": "Proceeds of the W-1E land sales (A-WE1)",
+   "source": "collab/tasks/T-0087-1954-builds.md items 2 and 4; world/engines/builds.py"
+  },
+  {
+   "id": "BLD-1955-cess-in",
+   "year": 1955,
+   "kind": "add_to_revenue",
+   "head": "customs, excise and stamps",
+   "lakh": 8.7,
+   "rename_to": null,
+   "title": "The earmarked export cess (A-WE6)",
+   "source": "collab/tasks/T-0087-1954-builds.md items 2 and 4; world/engines/builds.py"
+  },
+  {
+   "id": "BLD-1955-cess-out",
+   "year": 1955,
+   "kind": "set_head",
+   "head": "Commodity boards and export cess (new)",
+   "lakh": 8.7,
+   "rename_to": null,
+   "title": "The commodity boards and the Export Promotion Board, funded by the cess (A-WE6)",
+   "source": "collab/tasks/T-0087-1954-builds.md items 2 and 4; world/engines/builds.py"
+  },
+  {
+   "id": "BLD-1955-hrcs",
+   "year": 1955,
+   "kind": "set_head",
+   "head": "High Range Colonisation Scheme (new)",
+   "lakh": 36.2,
+   "rename_to": null,
+   "title": "Interest-free loans to High Range Colonisation Scheme settlers (Rs 2,000 each; booked as spending, no repayment modelled)",
+   "source": "collab/tasks/T-0087-1954-builds.md items 2 and 4; world/engines/builds.py"
+  }
+ ]
+}

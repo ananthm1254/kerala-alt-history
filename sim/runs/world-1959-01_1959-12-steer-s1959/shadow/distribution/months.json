@@ -1,0 +1,326 @@
+{
+ "1959-01": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "db_offtake_share": 0.6,
+   "db_uptake": 0.9,
+   "db_shops": 9799.0,
+   "db_rice_gap_pct": 3.1,
+   "db_lean_rise_pct": 0.0,
+   "db_seasonal_idx": 1.0,
+   "db_price_dispersion": 1.0154,
+   "db_import_cap_binding": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-DB-1",
+   "A-DB-5",
+   "A-DB-6",
+   "A-DB-7",
+   "A-DB-8",
+   "A-DB-9",
+   "A-DB-13",
+   "A-DB-14"
+  ],
+  "posts": []
+ },
+ "1959-02": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "db_offtake_share": 0.5979,
+   "db_uptake": 0.8968,
+   "db_shops": 9817.0,
+   "db_rice_gap_pct": 2.17,
+   "db_lean_rise_pct": 0.77,
+   "db_seasonal_idx": 1.0077,
+   "db_price_dispersion": 1.0154,
+   "db_import_cap_binding": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-DB-1",
+   "A-DB-5",
+   "A-DB-6",
+   "A-DB-7",
+   "A-DB-8",
+   "A-DB-9",
+   "A-DB-13",
+   "A-DB-14"
+  ],
+  "posts": []
+ },
+ "1959-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "db_offtake_share": 0.5977,
+   "db_uptake": 0.8964,
+   "db_shops": 9835.0,
+   "db_rice_gap_pct": 2.02,
+   "db_lean_rise_pct": 1.29,
+   "db_seasonal_idx": 0.9949,
+   "db_price_dispersion": 1.0154,
+   "db_import_cap_binding": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-DB-1",
+   "A-DB-5",
+   "A-DB-6",
+   "A-DB-7",
+   "A-DB-8",
+   "A-DB-9",
+   "A-DB-13",
+   "A-DB-14"
+  ],
+  "posts": []
+ },
+ "1959-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "db_offtake_share": 0.5921,
+   "db_uptake": 0.888,
+   "db_shops": 9854.0,
+   "db_rice_gap_pct": -0.2,
+   "db_lean_rise_pct": 1.29,
+   "db_seasonal_idx": 0.9961,
+   "db_price_dispersion": 1.0154,
+   "db_import_cap_binding": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-DB-1",
+   "A-DB-5",
+   "A-DB-6",
+   "A-DB-7",
+   "A-DB-8",
+   "A-DB-9",
+   "A-DB-13",
+   "A-DB-14"
+  ],
+  "posts": []
+ },
+ "1959-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "db_offtake_share": 0.5856,
+   "db_uptake": 0.8782,
+   "db_shops": 9872.0,
+   "db_rice_gap_pct": -2.63,
+   "db_lean_rise_pct": 1.45,
+   "db_seasonal_idx": 1.0092,
+   "db_price_dispersion": 1.0154,
+   "db_import_cap_binding": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-DB-1",
+   "A-DB-5",
+   "A-DB-6",
+   "A-DB-7",
+   "A-DB-8",
+   "A-DB-9",
+   "A-DB-13",
+   "A-DB-14"
+  ],
+  "posts": []
+ },
+ "1959-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "db_offtake_share": 0.5806,
+   "db_uptake": 0.8706,
+   "db_shops": 9890.0,
+   "db_rice_gap_pct": -4.41,
+   "db_lean_rise_pct": 2.59,
+   "db_seasonal_idx": 1.0207,
+   "db_price_dispersion": 1.0154,
+   "db_import_cap_binding": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-DB-1",
+   "A-DB-5",
+   "A-DB-6",
+   "A-DB-7",
+   "A-DB-8",
+   "A-DB-9",
+   "A-DB-13",
+   "A-DB-14"
+  ],
+  "posts": []
+ },
+ "1959-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "db_offtake_share": 0.592,
+   "db_uptake": 0.8876,
+   "db_shops": 9909.0,
+   "db_rice_gap_pct": -0.45,
+   "db_lean_rise_pct": 3.64,
+   "db_seasonal_idx": 1.0311,
+   "db_price_dispersion": 1.0154,
+   "db_import_cap_binding": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-DB-1",
+   "A-DB-5",
+   "A-DB-6",
+   "A-DB-7",
+   "A-DB-8",
+   "A-DB-9",
+   "A-DB-13",
+   "A-DB-14"
+  ],
+  "posts": []
+ },
+ "1959-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "db_offtake_share": 0.5856,
+   "db_uptake": 0.878,
+   "db_shops": 9927.0,
+   "db_rice_gap_pct": -2.83,
+   "db_lean_rise_pct": 4.52,
+   "db_seasonal_idx": 0.9865,
+   "db_price_dispersion": 1.0154,
+   "db_import_cap_binding": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-DB-1",
+   "A-DB-5",
+   "A-DB-6",
+   "A-DB-7",
+   "A-DB-8",
+   "A-DB-9",
+   "A-DB-13",
+   "A-DB-14"
+  ],
+  "posts": []
+ },
+ "1959-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "db_offtake_share": 0.5736,
+   "db_uptake": 0.8599,
+   "db_shops": 9946.0,
+   "db_rice_gap_pct": -6.84,
+   "db_lean_rise_pct": 4.52,
+   "db_seasonal_idx": 0.988,
+   "db_price_dispersion": 1.0154,
+   "db_import_cap_binding": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-DB-1",
+   "A-DB-5",
+   "A-DB-6",
+   "A-DB-7",
+   "A-DB-8",
+   "A-DB-9",
+   "A-DB-13",
+   "A-DB-14"
+  ],
+  "posts": []
+ },
+ "1959-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "db_offtake_share": 0.5723,
+   "db_uptake": 0.8579,
+   "db_shops": 9964.0,
+   "db_rice_gap_pct": -7.3,
+   "db_lean_rise_pct": 4.52,
+   "db_seasonal_idx": 1.003,
+   "db_price_dispersion": 1.0154,
+   "db_import_cap_binding": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-DB-1",
+   "A-DB-5",
+   "A-DB-6",
+   "A-DB-7",
+   "A-DB-8",
+   "A-DB-9",
+   "A-DB-13",
+   "A-DB-14"
+  ],
+  "posts": []
+ },
+ "1959-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "db_offtake_share": 0.5769,
+   "db_uptake": 0.8648,
+   "db_shops": 9983.0,
+   "db_rice_gap_pct": -5.9,
+   "db_lean_rise_pct": 4.52,
+   "db_seasonal_idx": 1.0168,
+   "db_price_dispersion": 1.0154,
+   "db_import_cap_binding": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-DB-1",
+   "A-DB-5",
+   "A-DB-6",
+   "A-DB-7",
+   "A-DB-8",
+   "A-DB-9",
+   "A-DB-13",
+   "A-DB-14"
+  ],
+  "posts": []
+ },
+ "1959-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "db_offtake_share": 0.585,
+   "db_uptake": 0.8769,
+   "db_shops": 10001.0,
+   "db_rice_gap_pct": -3.26,
+   "db_lean_rise_pct": 4.52,
+   "db_seasonal_idx": 0.9872,
+   "db_price_dispersion": 1.0154,
+   "db_import_cap_binding": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-DB-1",
+   "A-DB-5",
+   "A-DB-6",
+   "A-DB-7",
+   "A-DB-8",
+   "A-DB-9",
+   "A-DB-13",
+   "A-DB-14"
+  ],
+  "posts": []
+ }
+}

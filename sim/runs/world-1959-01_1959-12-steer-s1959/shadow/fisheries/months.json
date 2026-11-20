@@ -1,0 +1,326 @@
+{
+ "1959-01": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "fh_landings_t": 21987.0,
+   "fh_index": 1.0,
+   "fh_mech_boats": 20.0,
+   "fh_prawn_exports_t": 198.9,
+   "fh_clashes": 0,
+   "fh_cpue_country_rel": 1.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-FH-1",
+   "A-FH-2",
+   "A-FH-3",
+   "A-FH-4",
+   "A-FH-4b",
+   "A-FH-5",
+   "A-FH-6",
+   "A-FH-7",
+   "A-FH-8",
+   "A-FH-9"
+  ],
+  "posts": []
+ },
+ "1959-02": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "fh_landings_t": 21895.0,
+   "fh_index": 0.9952,
+   "fh_mech_boats": 20.0,
+   "fh_prawn_exports_t": 198.9,
+   "fh_clashes": 0,
+   "fh_cpue_country_rel": 0.9958
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-FH-1",
+   "A-FH-2",
+   "A-FH-3",
+   "A-FH-4",
+   "A-FH-4b",
+   "A-FH-5",
+   "A-FH-6",
+   "A-FH-7",
+   "A-FH-8",
+   "A-FH-9"
+  ],
+  "posts": []
+ },
+ "1959-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "fh_landings_t": 21808.0,
+   "fh_index": 0.9907,
+   "fh_mech_boats": 20.0,
+   "fh_prawn_exports_t": 198.9,
+   "fh_clashes": 0,
+   "fh_cpue_country_rel": 0.9919
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-FH-1",
+   "A-FH-2",
+   "A-FH-3",
+   "A-FH-4",
+   "A-FH-4b",
+   "A-FH-5",
+   "A-FH-6",
+   "A-FH-7",
+   "A-FH-8",
+   "A-FH-9"
+  ],
+  "posts": []
+ },
+ "1959-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "fh_landings_t": 21727.0,
+   "fh_index": 0.9866,
+   "fh_mech_boats": 20.0,
+   "fh_prawn_exports_t": 198.9,
+   "fh_clashes": 0,
+   "fh_cpue_country_rel": 0.9882
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-FH-1",
+   "A-FH-2",
+   "A-FH-3",
+   "A-FH-4",
+   "A-FH-4b",
+   "A-FH-5",
+   "A-FH-6",
+   "A-FH-7",
+   "A-FH-8",
+   "A-FH-9"
+  ],
+  "posts": []
+ },
+ "1959-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "fh_landings_t": 14271.0,
+   "fh_index": 0.7193,
+   "fh_mech_boats": 20.0,
+   "fh_prawn_exports_t": 145.5,
+   "fh_clashes": 0,
+   "fh_cpue_country_rel": 0.9847
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-FH-1",
+   "A-FH-2",
+   "A-FH-3",
+   "A-FH-4",
+   "A-FH-4b",
+   "A-FH-5",
+   "A-FH-6",
+   "A-FH-7",
+   "A-FH-8",
+   "A-FH-9"
+  ],
+  "posts": []
+ },
+ "1959-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "fh_landings_t": 5850.0,
+   "fh_index": 0.8659,
+   "fh_mech_boats": 20.0,
+   "fh_prawn_exports_t": 60.8,
+   "fh_clashes": 0,
+   "fh_cpue_country_rel": 0.9875
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-FH-1",
+   "A-FH-2",
+   "A-FH-3",
+   "A-FH-4",
+   "A-FH-4b",
+   "A-FH-5",
+   "A-FH-6",
+   "A-FH-7",
+   "A-FH-8",
+   "A-FH-9"
+  ],
+  "posts": []
+ },
+ "1959-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "fh_landings_t": 3368.0,
+   "fh_index": 0.737,
+   "fh_mech_boats": 20.0,
+   "fh_prawn_exports_t": 36.1,
+   "fh_clashes": 0,
+   "fh_cpue_country_rel": 0.997
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-FH-1",
+   "A-FH-2",
+   "A-FH-3",
+   "A-FH-4",
+   "A-FH-4b",
+   "A-FH-5",
+   "A-FH-6",
+   "A-FH-7",
+   "A-FH-8",
+   "A-FH-9"
+  ],
+  "posts": []
+ },
+ "1959-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "fh_landings_t": 8967.0,
+   "fh_index": 1.0038,
+   "fh_mech_boats": 20.0,
+   "fh_prawn_exports_t": 93.9,
+   "fh_clashes": 0,
+   "fh_cpue_country_rel": 1.008
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-FH-1",
+   "A-FH-2",
+   "A-FH-3",
+   "A-FH-4",
+   "A-FH-4b",
+   "A-FH-5",
+   "A-FH-6",
+   "A-FH-7",
+   "A-FH-8",
+   "A-FH-9"
+  ],
+  "posts": []
+ },
+ "1959-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "fh_landings_t": 10945.0,
+   "fh_index": 0.6229,
+   "fh_mech_boats": 20.0,
+   "fh_prawn_exports_t": 114.7,
+   "fh_clashes": 0,
+   "fh_cpue_country_rel": 1.014
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-FH-1",
+   "A-FH-2",
+   "A-FH-3",
+   "A-FH-4",
+   "A-FH-4b",
+   "A-FH-5",
+   "A-FH-6",
+   "A-FH-7",
+   "A-FH-8",
+   "A-FH-9"
+  ],
+  "posts": []
+ },
+ "1959-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "fh_landings_t": 22381.0,
+   "fh_index": 1.0212,
+   "fh_mech_boats": 20.0,
+   "fh_prawn_exports_t": 198.9,
+   "fh_clashes": 0,
+   "fh_cpue_country_rel": 1.018
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-FH-1",
+   "A-FH-2",
+   "A-FH-3",
+   "A-FH-4",
+   "A-FH-4b",
+   "A-FH-5",
+   "A-FH-6",
+   "A-FH-7",
+   "A-FH-8",
+   "A-FH-9"
+  ],
+  "posts": []
+ },
+ "1959-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "fh_landings_t": 22259.0,
+   "fh_index": 1.0146,
+   "fh_mech_boats": 20.0,
+   "fh_prawn_exports_t": 198.9,
+   "fh_clashes": 0,
+   "fh_cpue_country_rel": 1.0125
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-FH-1",
+   "A-FH-2",
+   "A-FH-3",
+   "A-FH-4",
+   "A-FH-4b",
+   "A-FH-5",
+   "A-FH-6",
+   "A-FH-7",
+   "A-FH-8",
+   "A-FH-9"
+  ],
+  "posts": []
+ },
+ "1959-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "fh_landings_t": 22146.0,
+   "fh_index": 1.0085,
+   "fh_mech_boats": 20.0,
+   "fh_prawn_exports_t": 198.9,
+   "fh_clashes": 0,
+   "fh_cpue_country_rel": 1.0073
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-FH-1",
+   "A-FH-2",
+   "A-FH-3",
+   "A-FH-4",
+   "A-FH-4b",
+   "A-FH-5",
+   "A-FH-6",
+   "A-FH-7",
+   "A-FH-8",
+   "A-FH-9"
+  ],
+  "posts": []
+ }
+}

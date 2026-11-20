@@ -1,0 +1,338 @@
+{
+ "1959-01": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cj_recorded_per_lakh": 167.2,
+   "cj_clearance": 0.7,
+   "cj_court_delay_y": 1.5,
+   "cj_prison_occ": 1.003,
+   "cj_firing_deaths": 0,
+   "cj_custodial_deaths": 1,
+   "cj_killings": 0,
+   "cj_force_events": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CJ-2",
+   "A-CJ-3",
+   "A-CJ-4",
+   "A-CJ-5",
+   "A-CJ-7",
+   "A-CJ-8",
+   "A-CJ-9",
+   "A-CJ-10",
+   "A-CJ-11"
+  ],
+  "posts": []
+ },
+ "1959-02": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cj_recorded_per_lakh": 170.6,
+   "cj_clearance": 0.7,
+   "cj_court_delay_y": 1.5,
+   "cj_prison_occ": 1.013,
+   "cj_firing_deaths": 0,
+   "cj_custodial_deaths": 1,
+   "cj_killings": 0,
+   "cj_force_events": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CJ-2",
+   "A-CJ-3",
+   "A-CJ-4",
+   "A-CJ-5",
+   "A-CJ-7",
+   "A-CJ-8",
+   "A-CJ-9",
+   "A-CJ-10",
+   "A-CJ-11"
+  ],
+  "posts": []
+ },
+ "1959-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cj_recorded_per_lakh": 173.5,
+   "cj_clearance": 0.688,
+   "cj_court_delay_y": 1.501,
+   "cj_prison_occ": 1.014,
+   "cj_firing_deaths": 0,
+   "cj_custodial_deaths": 0,
+   "cj_killings": 2,
+   "cj_force_events": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CJ-2",
+   "A-CJ-3",
+   "A-CJ-4",
+   "A-CJ-5",
+   "A-CJ-7",
+   "A-CJ-8",
+   "A-CJ-9",
+   "A-CJ-10",
+   "A-CJ-11"
+  ],
+  "posts": []
+ },
+ "1959-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cj_recorded_per_lakh": 169.1,
+   "cj_clearance": 0.674,
+   "cj_court_delay_y": 1.502,
+   "cj_prison_occ": 0.997,
+   "cj_firing_deaths": 0,
+   "cj_custodial_deaths": 0,
+   "cj_killings": 0,
+   "cj_force_events": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CJ-2",
+   "A-CJ-3",
+   "A-CJ-4",
+   "A-CJ-5",
+   "A-CJ-7",
+   "A-CJ-8",
+   "A-CJ-9",
+   "A-CJ-10",
+   "A-CJ-11"
+  ],
+  "posts": []
+ },
+ "1959-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cj_recorded_per_lakh": 176.9,
+   "cj_clearance": 0.679,
+   "cj_court_delay_y": 1.501,
+   "cj_prison_occ": 1.019,
+   "cj_firing_deaths": 0,
+   "cj_custodial_deaths": 1,
+   "cj_killings": 1,
+   "cj_force_events": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CJ-2",
+   "A-CJ-3",
+   "A-CJ-4",
+   "A-CJ-5",
+   "A-CJ-7",
+   "A-CJ-8",
+   "A-CJ-9",
+   "A-CJ-10",
+   "A-CJ-11"
+  ],
+  "posts": []
+ },
+ "1959-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cj_recorded_per_lakh": 181.8,
+   "cj_clearance": 0.671,
+   "cj_court_delay_y": 1.503,
+   "cj_prison_occ": 1.027,
+   "cj_firing_deaths": 0,
+   "cj_custodial_deaths": 0,
+   "cj_killings": 0,
+   "cj_force_events": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CJ-2",
+   "A-CJ-3",
+   "A-CJ-4",
+   "A-CJ-5",
+   "A-CJ-7",
+   "A-CJ-8",
+   "A-CJ-9",
+   "A-CJ-10",
+   "A-CJ-11"
+  ],
+  "posts": []
+ },
+ "1959-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cj_recorded_per_lakh": 170.5,
+   "cj_clearance": 0.66,
+   "cj_court_delay_y": 1.504,
+   "cj_prison_occ": 0.997,
+   "cj_firing_deaths": 0,
+   "cj_custodial_deaths": 2,
+   "cj_killings": 0,
+   "cj_force_events": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CJ-2",
+   "A-CJ-3",
+   "A-CJ-4",
+   "A-CJ-5",
+   "A-CJ-7",
+   "A-CJ-8",
+   "A-CJ-9",
+   "A-CJ-10",
+   "A-CJ-11"
+  ],
+  "posts": []
+ },
+ "1959-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cj_recorded_per_lakh": 159.5,
+   "cj_clearance": 0.685,
+   "cj_court_delay_y": 1.504,
+   "cj_prison_occ": 0.985,
+   "cj_firing_deaths": 0,
+   "cj_custodial_deaths": 1,
+   "cj_killings": 0,
+   "cj_force_events": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CJ-2",
+   "A-CJ-3",
+   "A-CJ-4",
+   "A-CJ-5",
+   "A-CJ-7",
+   "A-CJ-8",
+   "A-CJ-9",
+   "A-CJ-10",
+   "A-CJ-11"
+  ],
+  "posts": []
+ },
+ "1959-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cj_recorded_per_lakh": 164.1,
+   "cj_clearance": 0.713,
+   "cj_court_delay_y": 1.504,
+   "cj_prison_occ": 1.011,
+   "cj_firing_deaths": 0,
+   "cj_custodial_deaths": 1,
+   "cj_killings": 0,
+   "cj_force_events": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CJ-2",
+   "A-CJ-3",
+   "A-CJ-4",
+   "A-CJ-5",
+   "A-CJ-7",
+   "A-CJ-8",
+   "A-CJ-9",
+   "A-CJ-10",
+   "A-CJ-11"
+  ],
+  "posts": []
+ },
+ "1959-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cj_recorded_per_lakh": 170.8,
+   "cj_clearance": 0.704,
+   "cj_court_delay_y": 1.504,
+   "cj_prison_occ": 1.024,
+   "cj_firing_deaths": 0,
+   "cj_custodial_deaths": 1,
+   "cj_killings": 0,
+   "cj_force_events": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CJ-2",
+   "A-CJ-3",
+   "A-CJ-4",
+   "A-CJ-5",
+   "A-CJ-7",
+   "A-CJ-8",
+   "A-CJ-9",
+   "A-CJ-10",
+   "A-CJ-11"
+  ],
+  "posts": []
+ },
+ "1959-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cj_recorded_per_lakh": 165.5,
+   "cj_clearance": 0.679,
+   "cj_court_delay_y": 1.506,
+   "cj_prison_occ": 0.998,
+   "cj_firing_deaths": 0,
+   "cj_custodial_deaths": 1,
+   "cj_killings": 0,
+   "cj_force_events": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CJ-2",
+   "A-CJ-3",
+   "A-CJ-4",
+   "A-CJ-5",
+   "A-CJ-7",
+   "A-CJ-8",
+   "A-CJ-9",
+   "A-CJ-10",
+   "A-CJ-11"
+  ],
+  "posts": []
+ },
+ "1959-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cj_recorded_per_lakh": 153.9,
+   "cj_clearance": 0.688,
+   "cj_court_delay_y": 1.506,
+   "cj_prison_occ": 0.975,
+   "cj_firing_deaths": 0,
+   "cj_custodial_deaths": 2,
+   "cj_killings": 0,
+   "cj_force_events": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CJ-2",
+   "A-CJ-3",
+   "A-CJ-4",
+   "A-CJ-5",
+   "A-CJ-7",
+   "A-CJ-8",
+   "A-CJ-9",
+   "A-CJ-10",
+   "A-CJ-11"
+  ],
+  "posts": []
+ }
+}
