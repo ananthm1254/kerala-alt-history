@@ -86,3 +86,16 @@
 - Note on invariants: I-1, I-2, I-3 hold by construction of the ledger (each post and leg is double entry); I-4 (rice account) and I-6 (the 12 months of output equal sales plus the
   change in inventories) are recomputed from the same flows, so they test the bookkeeping, not the economics. HH-3 (the cells' money equals the ledger's household money, with a constant
   memo gap of 5.8 lakh from the World) and the BoP identity (the change in reserves equals the sum of the abroad flows) are checked every month.
+
+## Stage 3 (politics_core)
+- V3-34: politics_core drives the existing PoliticalWorld (sentiment, movements, parties; loaded from the 1961-12 World and cached) monthly with the keyed stream
+  (seed, year, politics:month). The legislature kernel is not wired (named in the report). Inputs: per-head growth (12-month real output growth over natural increase), educated
+  unemployment input = 0.10 x v3 unemployment over its cutover value (the legacy A-PO-L03 rule), union 0.3; inflation 0 and food 0 as at the 1961-12 cutover, so the
+  legacy macro price and food terms are replaced by the cell signals.
+- Living-standard signal per cell: Gemini part 2 original equations. Seasonal consumption is divided out first (V3-27). Adult equivalents 0.8 per person (the cells have no age mix).
+  Cells reach seats by the seat's division, persons-weighted over settlements. The price and wage grievances are added to the kernel's grievances with its own relaxation.
+- V3-35: kappa_loss 0.38 and kappa_gain 0.14, not Gemini's 1.20 and 0.45: with 1.20 a permanent 10% fall in living standards peaks at -0.39 of approval, against Gemini's own cap of -0.10
+  to -0.14 (scaled to -0.12). The tilt is clipped so that approval stays in [0.02, 0.98] (the kernel's range; owners and business sit at the 0.02 floor in the approved state,
+  so they cannot fall further, which makes C18's comparison with them weak).
+- C18 result: Rs 2 a maund from 1962-03: by May the class approval falls 1.0 (tenant), 0.6 (labourer), 0.6 (worker), 0.0 (middle), 0 (owner, business) points; national -0.5 by June.
+  Gemini's +Rs 4 gives -3 to -5 points in two months: v3 gives about a third of that (the 0.38 scaling and the floor).

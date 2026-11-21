@@ -1,0 +1,112 @@
+"""politics_core (stage 3): wraps the existing kerala_sim.politics.PoliticalWorld (sentiment, movements, parties) and drives it from the v3 state.
+The legislature kernel is not wired in this slice (named in the report). New: a cell living-standard signal (Gemini part 2, original equations):
+  SoL_i = (C_i / seasonal factor) / (N^ae_i P^eff_i), P^eff_i = Laspeyres index at the cell's cutover budget shares with rice at the blended
+  ration/open price and the sales tax on the non-rice goods; dSoL = ln(SoL_t / mean of the last 12 months);
+  L = max(0, -dSoL), G+ = max(0, dSoL); h_prices = gamma_p max(0, dln P^eff - pi_tol); h_wages = gamma_w max(0, -dln(C/N^ae));
+  G^sol_t = delta G^sol_{t-1} - kappa_loss L + kappa_gain G+; G^eff = clip(G^base + G^sol, 0.05, 0.95).
+Seasonal consumption is divided out (V3-27) so the lean season is not read as a crisis. The cells' signals reach the seats by the seat's division, per
+community and class. The legacy macro price and food-premium inputs are replaced by these (inflation input held at 0, as at the 1961-12 cutover, food 0)."""
+from __future__ import annotations
+
+import pickle
+from pathlib import Path
+
+import numpy as np
+
+CACHE = Path(__file__).resolve().parents[2] / "core_v3_out" / "pw_1961-12.pkl"
+IDX_WORKER, IDX_LABOURER, IDX_BUSINESS = 3, 2, 5
+
+
+def load_pw():
+    if CACHE.is_file():
+        return pickle.loads(CACHE.read_bytes())
+    from .export import load_world
+    pw = load_world().by_key["politics"].pw
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_bytes(pickle.dumps(pw, protocol=4))
+    return pickle.loads(CACHE.read_bytes())
+
+
+class PoliticsCore:
+    name = "politics_core"
+
+    def calibrate(self, sim) -> None:
+        s, cal, h = sim.state, sim.state.cal, sim.state.hist
+        self.pw = load_pw()
+        pw = self.pw
+        S, C, K, L = pw.G.shape
+        self.shape = (S, C, K, L)
+        cal["Gsol"] = np.zeros((S, C, K))
+        self._n_ae = float(sim.L("politics.adult_equiv"))
+        P = s.cells.persons
+        seasf = cal["seasf0"]
+        Peff0 = np.ones(P.shape)
+        sol0 = (s.cells.cons / seasf) * 1e5 / np.maximum(self._n_ae * P * Peff0, 1e-9)
+        h["sol_ring"] = [sol0.copy() for _ in range(12)]
+        h["peff_prev"] = Peff0
+        h["csa_prev"] = (s.cells.cons / seasf) / np.maximum(P, 1e-9)
+        h["gdp_hist"] = []
+        h["q_year"] = [float(s.sec.output.sum())] * 0
+
+    def _to_seats(self, x, P) -> np.ndarray:
+        """(D,U,C,K) cell values -> (S,C,K,L) seat arrays by the seat's division (persons-weighted over settlements)."""
+        pw = self.pw
+        num = (x * P).sum(axis=1)
+        den = P.sum(axis=1)
+        xd = np.where(den > 0, num / np.maximum(den, 1e-12), 0.0)             # (D,C,K)
+        return xd[pw.E.div][..., None] * np.ones(self.shape)
+
+    def step(self, sim) -> None:
+        s, cal, h, m = sim.state, sim.state.cal, sim.state.hist, sim.m
+        pw = self.pw
+        P = s.cells.persons
+        Cc = s.cells.cons
+        seasf = m["seasf"]
+        # ---- the living-standard signal
+        peff = np.where(P > 0, (cal["w0"] * m["Pc"]).sum(axis=-1), 1.0)                  # (D,U,C,K), 1.0 at the cutover
+        csa = (Cc / seasf) / np.maximum(P, 1e-9)
+        sol = (Cc / seasf) * 1e5 / np.maximum(self._n_ae * P * peff, 1e-9)
+        ring = h["sol_ring"]
+        mean12 = np.mean(ring, axis=0)
+        dsol = np.where(mean12 > 0, np.log(np.maximum(sol, 1e-12) / np.maximum(mean12, 1e-12)), 0.0)
+        ring.pop(0); ring.append(sol.copy())
+        loss, gain = np.maximum(0.0, -dsol), np.maximum(0.0, dsol)
+        dlnp = np.log(peff / h["peff_prev"])
+        dlnc = np.log(np.maximum(csa, 1e-12) / np.maximum(h["csa_prev"], 1e-12))
+        h["peff_prev"], h["csa_prev"] = peff, csa
+        gp, gw, tol = float(sim.L("politics.gamma_p")), float(sim.L("politics.gamma_w")), float(sim.L("politics.pi_tol"))
+        h_prices = gp * np.maximum(0.0, dlnp - tol)
+        h_wages = gw * np.maximum(0.0, -dlnc)
+        delta = 0.5 ** (1.0 / float(sim.L("politics.halflife")))
+        gs_cell_inc = -float(sim.L("politics.kappa_loss")) * loss + float(sim.L("politics.kappa_gain")) * gain
+        gain_seat = self._to_seats(gs_cell_inc, P)[..., 0]
+        # ---- the macro inputs of the legacy politics engine, from the v3 state
+        q = float(m["q"].sum())
+        qh = h["gdp_hist"]
+        qh.append(q)
+        pop_g = float(np.log(P.sum() / s.marks["pop_total"]))
+        if len(qh) >= 13:
+            growth_total = float(np.sum(qh[-12:]) / np.sum(qh[-24:-12]) - 1.0) if len(qh) >= 24 else 0.0145
+        else:
+            growth_total = 0.0145
+        pg = (cal["cbr0"] - cal["cdr0"]) / 1000.0
+        growth = (1.0 + growth_total) / (1.0 + pg) - 1.0
+        u_in = float(sim.L("politics.unemployment_default")) * m["unemp_rate"] / s.marks["unemployment_rate"]
+        inp = {"growth": growth, "growth_neutral": 0.0, "inflation": 0.0, "union": float(sim.L("politics.union")), "food": 0.0,
+               "events": [], "policy_effects": list(pw.policies_in_force), "unemployment": u_in}
+        # ---- one month: take the old living-standard tilt out, step the kernel, add the grievances, put the new tilt back
+        gold = cal["Gsol"][..., None] * np.ones(self.shape)
+        pw.G = np.clip(pw.G - gold, 0.0, 1.0)
+        rng = sim.rng("politics")
+        pw.step(1.0 / 12.0, inp, rng, auto=True, legitimacy=pw.legitimacy())
+        a = 1.0 - np.exp(-pw.P["griev_decay"] / 12.0)
+        pw.griev["prices"] = np.clip(pw.griev["prices"] + a * self._to_seats(h_prices, P), 0.0, 2.0)
+        pw.griev["wages"] = np.clip(pw.griev["wages"] + a * self._to_seats(h_wages, P), 0.0, 2.0)
+        cal["Gsol"] = delta * cal["Gsol"] + gain_seat
+        pw.G = np.clip(pw.G + cal["Gsol"][..., None] * np.ones(self.shape), 0.02, 0.98)
+        W = pw.E.W
+        byk = (pw.G * W).sum(axis=(0, 1, 3)) / np.maximum(W.sum(axis=(0, 1, 3)), 1e-12)
+        m["approval"] = float(pw.approval())
+        m["approval_class"] = byk
+        m["unrest"] = float(pw.unrest())
+        m["gov"] = list(pw.gov.get("parties", []))

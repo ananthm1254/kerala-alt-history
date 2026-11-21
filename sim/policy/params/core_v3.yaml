@@ -484,6 +484,51 @@ levers:
     tier: policy
     unit: x
     value: 1.0
+  politics.adult_equiv:
+    note: adult equivalents per person (the age mix is not in the cells; Gemini weights 0.6, 1.0, 0.8)
+    tier: calibration
+    unit: x
+    value: 0.8
+  politics.gamma_p:
+    note: price grievance per unit of monthly effective price rise above the tolerance
+    tier: calibration
+    unit: x
+    value: 1.8
+  politics.gamma_w:
+    note: wage grievance per unit of fall in real consumption per adult equivalent
+    tier: calibration
+    unit: x
+    value: 1.5
+  politics.halflife:
+    note: half-life of the living-standard tilt of approval
+    tier: calibration
+    unit: months
+    value: 4.0
+  politics.kappa_gain:
+    note: approval gained per unit of rise in the living standard
+    tier: calibration
+    unit: x
+    value: 0.14
+  politics.kappa_loss:
+    note: 'approval lost per unit of fall in the living standard: Gemini 1.20 gives a peak of -0.39 for a permanent 10% fall, against its own cap of -0.10 to -0.14, so scaled to -0.12 (V3-34)'
+    tier: calibration
+    unit: x
+    value: 0.38
+  politics.pi_tol:
+    note: monthly price rise tolerated without grievance
+    tier: calibration
+    unit: a month
+    value: 0.005
+  politics.unemployment_default:
+    note: the legacy politics input at the handover unemployment (impacts unemployment_default), scaled by the v3 rate over its cutover rate
+    tier: calibration
+    unit: rate
+    value: 0.1
+  politics.union:
+    note: union density input of the legacy wage grievance (adapter.politics.union)
+    tier: calibration
+    unit: share
+    value: 0.3
   price.clamp:
     note: largest monthly price move from the demand-supply term
     tier: calibration

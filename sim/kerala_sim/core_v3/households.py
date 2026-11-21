@@ -293,6 +293,7 @@ class Households:
         sav = Yd + R - Cc
         inv = np.minimum(cal["iota"] * Ye, 0.5 * np.maximum(V + sav, 0.0))      # housing and small-enterprise investment follow expected income (V3-26)
         c.cons = Cc
+        m["seasf"], m["Pc"] = seasf, Pc
         c.deposits = V + sav - inv
         h["V_prev"] = V
         # ---- spending by good, ration and direct imports
