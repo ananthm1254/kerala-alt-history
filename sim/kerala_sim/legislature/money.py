@@ -134,6 +134,12 @@ def budget_day(leg, res: str, i: int, iso: str, rng) -> float:
     if res == "appropriation":
         b = leg.bills[bd["approp_key"]]
         b.introduced_iso = iso
+        if getattr(leg, "_money_fix", 0.0):            # A7 (A-LG-M9): a mark reaches the money bill; a lost division is a defeat
+            b.stage = "third"
+            if leg._floor_mark(b, i, iso):
+                return H
+            _pass_or_defeat(leg, b, i, iso, rng)
+            return H
         div = leg._maybe_divide(b, iso, rng, "motion that the bill be passed", major=True)
         leg._passed_assembly(b, i, iso, div, rng)
         return H
@@ -148,11 +154,38 @@ def budget_day(leg, res: str, i: int, iso: str, rng) -> float:
             nxt = s["reserved"].get(str(i + 1))
             if nxt == "finance":
                 return H
-            leg._clause_votes(b, iso, rng)
-            div = leg._maybe_divide(b, iso, rng, "motion that the bill be passed", major=True)
-            leg._passed_assembly(b, i, iso, div, rng)
+            if getattr(leg, "_money_fix", 0.0):        # A7 (A-LG-M9): marks at the clauses and third stages; a lost division is a defeat
+                if leg._floor_mark(b, i, iso):
+                    return H
+                leg._clause_votes(b, iso, rng)
+                b.stage = "third"
+            else:
+                leg._clause_votes(b, iso, rng)
+                div = leg._maybe_divide(b, iso, rng, "motion that the bill be passed", major=True)
+                leg._passed_assembly(b, i, iso, div, rng)
+                return H
+        if b.stage == "third" and getattr(leg, "_money_fix", 0.0):
+            if leg._floor_mark(b, i, iso):
+                return H
+            _pass_or_defeat(leg, b, i, iso, rng)
         return H
     return 0.0
+
+
+def _pass_or_defeat(leg, b, i, iso, rng):
+    """A7 (A-LG-M9, from parliament.money_bill_fix): a money bill's third reading. A lost division is retaken once with the whips out
+    (a supply vote is a confidence matter; members are recalled), and if lost again the bill is defeated (the government_defeat
+    proposal follows) rather than recorded as passed beside a lost division, the 1959 fault ("passed ... lost 75-76")."""
+    div = leg._maybe_divide(b, iso, rng, "motion that the bill be passed", major=True)
+    if div is not None and not div["carried"]:
+        div = V.division(leg.house, b, leg.sq, leg.P, rng, "motion that the bill be passed (members recalled)", major=True)
+        leg._floor_casting(div)
+        b.divisions.append({"iso": iso, **{k: v for k, v in div.items() if k != "by_party"}, "by_party": div["by_party"]})
+        leg._count_div(div)
+        if not div["carried"]:
+            leg._defeated(b, iso, div)
+            return
+    leg._passed_assembly(b, i, iso, div, rng)
 
 
 def supplementary_day(leg, res: str, iso: str, rng) -> float:

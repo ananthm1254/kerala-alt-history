@@ -499,3 +499,11 @@ fiscal.plan.food_head_in_works:
   changes:
     - {from: "1960-07", value: 0, by: "build:A6 (Claude, 2026-11-21; for the user's review)"}
   note: "A-PF-P3b (A6, 1959 review R4): plan.yaml sector_heads counts the food department's handling-loss head as works, so the Annual Plan's revenue money was split onto it (Rs 213.5 lakh of 1959-60, accepted in canon as food-grain storage and handling). From the 1960 budget the head takes none: Plan revenue money in works goes to public works alone. The head still counts in the Plan's sector shares (the pull and the review)"
+
+fiscal.budget.measures_in_revenue:
+  unit: "1 = yes, 0 = no"
+  default: 0
+  by: "claude:A7"
+  changes:
+    - {from: "1960-07", value: 1, by: "build:A7 (1959 review R2; Claude, 2026-11-21)"}
+  note: "A-GV34 (A7): the July budget's revenue, deficit, Annual Plan resources and financing need include the tax rows (add_to_revenue) booked to the budget's ledger year, which econ's January revenue does not yet hold. 1959's speech printed Rs 3,770 lakh and a deficit of Rs 2,456 lakh without the year's Rs 524 lakh of measures. Off before 1960-07 so approved budgets replay exactly"

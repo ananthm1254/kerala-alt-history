@@ -1121,6 +1121,16 @@ class Government(BaseEngine):
         doc = {"year": tick.year, "label": tick.label, "family": self.family, "envelope_lakh": round(room, 2),
                "heads": {h: round(float(heads[h]) + delta[h], 2) for h in heads}, "delta": {h: d for h, d in delta.items() if d},
                "revenue_lakh": revenue, "by": f"budget:{tick.year}"}
+        try:                                                     # A-GV34 (A7, 1959 review R2): the speech's revenue includes the year's tax measures
+            with_measures = float(world.param("fiscal.budget.measures_in_revenue", tick.label) or 0)
+        except Exception:
+            with_measures = 0.0
+        if with_measures:
+            yr = tick.year + 1 if tick.month >= 7 else tick.year
+            measures = sum(float(r.get("lakh", 0.0)) for r in self.tax_rows if r.get("kind") == "add_to_revenue" and int(r.get("year", 0)) == yr)
+            doc["revenue_before_measures_lakh"], doc["tax_measures_lakh"] = revenue, round(measures, 2)
+            revenue = revenue + measures
+            doc["revenue_lakh"] = revenue
         recap = self._recap(world, tick, res)
         if recap:
             doc["recap"] = recap

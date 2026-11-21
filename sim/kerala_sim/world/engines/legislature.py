@@ -356,6 +356,10 @@ class LegislatureMonthly(BaseEngine):
 
         steer_draws = self._pinned_pre(world, tick)
         self.leg._floor = self._floor(world, tick)
+        try:                                        # A7 (A-LG-M9): money bills take marks and can be defeated (off before 1960)
+            self.leg._money_fix = float(world.param("parliament.money_bill_fix", tick.label) or 0)
+        except Exception:
+            self.leg._money_fix = 0.0
         r = self.leg.step((y, m), rng, [])
         floor_props = self._floor_post(world, tick)
         pinned_events, pinned_draws, pinned_ind = self._pinned_post(world, tick)

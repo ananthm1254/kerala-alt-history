@@ -18,6 +18,8 @@ DIRECTIVES = [
     {"id": "T-A5-recap", "set_param": "fiscal.recap.forced_lakh", "value": 350.0, "from": "1960-07", "reason": "test A5"},
     # A8: a buffer-stock policy: imports defend 3 months of need from March
     {"id": "T-A8-floor", "set_param": "food.imports.floor_months", "value": 3.0, "from": "1960-03", "reason": "test A8"},
+    # A7: a sales-tax step in April (a tax measure booked to ledger year 1961) must show in the July speech's revenue
+    {"id": "T-A7-st", "force": "family.tax_rate_step.tax.sales.rate.raise", "month": "1960-04", "reason": "test A7"},
     {"id": "T-A5-recap-off", "set_param": "fiscal.recap.forced_lakh", "value": 0.0, "from": "1960-08", "reason": "test A5"},
 ]
 # A9: the Soviet credit for Kayamkulam unit 2, drawn over two budgets from July 1960
@@ -54,6 +56,9 @@ def _compute():
                 rec[c] = None
         for a in GOV_ATTRS:
             rec["gov." + a] = copy.deepcopy(getattr(gov, a, None))
+        leg = getattr(w.by_key.get("legislature"), "leg", None)
+        rec["leg.money"] = {k: [dict(h) for h in getattr(b, "history", [])] for k, b in (getattr(leg, "bills", {}) or {}).items()
+                            if getattr(b, "kind", "") in ("finance", "appropriation")}
         out[lbl] = rec
     return out
 
@@ -187,3 +192,49 @@ def test_b2_forbid_and_bias_directives_reach_the_agent():
     assert biased[menu[2]] - plain[menu[2]] == pytest.approx(2.0 * temp)
     if len(menu) > 3:
         assert biased[menu[3]] == pytest.approx(plain[menu[3]])
+
+
+@pytest.mark.xdist_group("builds1960")
+def test_a7_budget_revenue_includes_the_years_tax_measures(run1960):
+    """A7 (A-GV34): from 1960-07 the July budget's revenue is econ's revenue plus the add_to_revenue rows booked to its ledger year (1961),
+    and the deficit is computed on it."""
+    doc = run1960["1960-07"]["government.budget"]
+    assert doc["tax_measures_lakh"] > 50.0                      # the April sales-tax point (about half the income-and-sales head x 1/3)
+    assert doc["revenue_lakh"] == pytest.approx(doc["revenue_before_measures_lakh"] + doc["tax_measures_lakh"], abs=0.01)
+    assert doc["revenue_before_measures_lakh"] == pytest.approx(run1960["1960-07"]["econ.budget"]["revenue"], abs=0.5)
+
+
+def test_a7_money_bill_lost_division_is_a_defeat_not_a_pass(monkeypatch):
+    """A7 (A-LG-M9): with parliament.money_bill_fix on, a money bill whose third-reading division is lost is retaken once (members
+    recalled) and, lost again, defeated; carried on the retake, it passes. Never 'passed' beside a lost division (1959 R5)."""
+    from types import SimpleNamespace
+    from kerala_sim.legislature import money as M
+    calls = []
+
+    def run(results):
+        seq = iter(results)
+        monkeypatch.setattr(M.V, "division", lambda *a, **k: {"carried": next(seq), "ayes": 1, "noes": 2, "by_party": {}})
+        b = SimpleNamespace(divisions=[])
+        leg = SimpleNamespace(house=None, sq=None, P={}, _floor_casting=lambda d: None, _count_div=lambda d: None,
+                              _maybe_divide=lambda b, iso, rng, q, major=False: M.V.division(),
+                              _defeated=lambda b, iso, d: calls.append("defeated"),
+                              _passed_assembly=lambda b, i, iso, d, rng: calls.append(("passed", d["carried"])))
+        M._pass_or_defeat(leg, b, 0, "1960-07-31", None)
+
+    run([False, False])
+    run([False, True])
+    run([True])
+    assert calls == ["defeated", ("passed", True), ("passed", True)]
+
+
+@pytest.mark.xdist_group("builds1960")
+def test_a7_1960_finance_bill_record_is_consistent(run1960):
+    """A7: in the 1960 run no money bill is recorded as passed beside a lost division (the approved 1959 record keeps its fault)."""
+    seen = 0
+    for lbl, ch in run1960.items():
+        for k, hist in ch["leg.money"].items():
+            for h in hist:
+                if h.get("stage") == "passed" and str(h.get("iso", "")) >= "1960":
+                    seen += 1
+                    assert "(lost" not in h.get("text", ""), (lbl, k, h)
+    assert seen > 0

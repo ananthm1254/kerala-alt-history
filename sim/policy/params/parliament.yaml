@@ -12,3 +12,10 @@ parliament.concede_dilution:
   by: claude:D29
   changes: []
   note: 'D29 A-PA-3: a concession adds this to the bill dilution (capped at 0.3, the engine cap); effects weaken only when an engine reads dilution'
+parliament.money_bill_fix:
+  unit: "switch (0 off, 1 on)"
+  default: 0
+  by: build:A7
+  changes:
+    - {from: "1960-01", value: 1, by: "build:A7 (1959 run review R5, R6; Q14)"}
+  note: 'A-LG-M9 (A7, 2026-11-21): from 1960 a mark in the steering file reaches the Finance and Appropriation Bills (clauses and third stages) and a money bill whose third-reading division is lost is retaken once with members recalled, then defeated (government_defeat proposal) if lost again; before, the bill was recorded "passed" beside a lost division (1959: "passed ... lost 75-76") and marks never reached it. Off before 1960 so approved years replay exactly'
