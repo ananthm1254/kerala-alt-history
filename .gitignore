@@ -59,3 +59,6 @@ sim/backtests/**/*.log
 
 # Preview and scratch run folders (underscore-prefixed) stay local
 sim/runs/_*/
+
+# core v3 time trial scratch
+sim/core_v3_out/
