@@ -148,3 +148,42 @@ def test_b1_declined_draw_is_neither_applied_nor_halted():
         eng._apply_drawn_foundings(world, Tick(1960, 3), [other], [])
         assert (world.halt is not None) != autonomous
     assert len(applied) == 1                      # only the CPK split, in the autonomous arm
+
+
+@pytest.mark.xdist_group("builds1960")
+def test_b2_forbid_and_bias_directives_reach_the_agent():
+    """B2 (Q5): a steer `forbid` keeps a catalogue entry (or a prefix ending in '.') off the government's menu until `until`; a `bias`
+    adds `logit` to its log-odds. The directives are read from the steer in the month; the menu and scores are checked on the
+    government of the approved end-1959 World after one month."""
+    from kerala_sim import paths
+    from kerala_sim.world import steer as S
+    from kerala_sim.world.runner import run, CanonSource
+    from kerala_sim.world.contract import Tick
+    st = S.validate({"year": 1960, "seeds": {"canon": 1960}, "start_from": str(paths.RUNS / START), "reseed": True, "clear_halt": True,
+                     "autonomy": {"autonomous": True},
+                     "directives": [{"id": "T-B2-f", "forbid": "land.", "until": "1961-01", "reason": "test"},
+                                    {"id": "T-B2-old", "forbid": "money.", "until": "1960-01", "reason": "test: expired"},
+                                    {"id": "T-B2-b", "bias": "tax.", "logit": 2.0, "reason": "test"}]})
+    w = S.load_world(st)
+    w.steer = st
+    gov = w.by_key["government"]
+    gov.stop_on_fork = False
+    run(w, "1960-01", "1960-01", canon_source=CanonSource())
+    assert gov._steer_forbid == ("land.",) and gov._steer_bias == (("tax.", 2.0),)
+    t = Tick(1960, 2)
+    gov._steer_forbid = ()
+    menu = gov._available(t, gate=False)
+    assert len(menu) >= 3
+    prefix = menu[0].split(".")[0] + "."
+    gov._steer_forbid = (prefix, menu[1])
+    after = gov._available(t, gate=False)
+    assert not [i for i in after if i.startswith(prefix)] and menu[1] not in after
+    gov._steer_bias = ((menu[2], 2.0),)
+    ctx = gov._context(w, t)
+    biased = dict(gov._score(menu[2:4], ctx))
+    gov._steer_bias = ()
+    plain = dict(gov._score(menu[2:4], ctx))
+    temp = float(gov.cfg["choice"]["temperature"])
+    assert biased[menu[2]] - plain[menu[2]] == pytest.approx(2.0 * temp)
+    if len(menu) > 3:
+        assert biased[menu[3]] == pytest.approx(plain[menu[3]])

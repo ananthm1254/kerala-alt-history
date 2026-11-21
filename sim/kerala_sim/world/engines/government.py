@@ -312,8 +312,14 @@ class Government(BaseEngine):
         w = ag.weights_for(self.family, self.cfg)
         ab = getattr(self, "_abias", None)                          # A-NE6 (T-0110, default off): agency budget requests bias the domain's entries
         if ab:
-            return [(i, ag.utility(self._cat().get(i), ctx, w, self.cfg, self.policies)[0] + float(ab.get((self._cat().get(i) or {}).get("domain"), 0.0))) for i in ids]
-        return [(i, ag.utility(self._cat().get(i), ctx, w, self.cfg, self.policies)[0]) for i in ids]
+            out = [(i, ag.utility(self._cat().get(i), ctx, w, self.cfg, self.policies)[0] + float(ab.get((self._cat().get(i) or {}).get("domain"), 0.0))) for i in ids]
+        else:
+            out = [(i, ag.utility(self._cat().get(i), ctx, w, self.cfg, self.policies)[0]) for i in ids]
+        sb = getattr(self, "_steer_bias", None)                     # B2: the steer's `bias` directives add `logit` to the entry's log-odds (score x temperature)
+        if sb:
+            t = float(self.cfg["choice"]["temperature"])
+            out = [(i, s + t * sum(lg for key, lg in sb if _matches(i, key))) for i, s in out]
+        return out
 
     def _available(self, tick, kinds=None, exclude_kinds=None, when_ctx=None, gate=True) -> list[str]:
         """Entries open now (preconditions over the channels) and, with `gate`, on the agenda: their issue's salience is over the threshold or they are a
@@ -329,6 +335,8 @@ class Government(BaseEngine):
             if exclude_kinds is not None and k in exclude_kinds:
                 continue
             if any(b["id"] == i for b in self.bills):
+                continue
+            if any(_matches(i, key) for key in getattr(self, "_steer_forbid", ())):     # B2: a `forbid` directive keeps the entry off the agent's menu until its `until`
                 continue
             cd = self._cat().get(i).get("cooldown_months")          # a repeatable step (a tax rate, a wage floor) is offered again after its cooldown
             if cd and i in self.adopted_at and _months(tick.label) - _months(self.adopted_at[i]) < int(cd):
@@ -1228,6 +1236,9 @@ class Government(BaseEngine):
         if rb and rb.get("paper_market"):
             self.f9_paper = {k: rb["paper_market"].get(k) for k in ("capacity", "yield", "ask", "devolvement")}
         self._abias = dict(entities.mod_raw(world, "gov_bias", {}) or {})
+        dirs = (getattr(world, "steer", None) or {}).get("directives") or []       # B2 (Q5): the steer's forbid and bias directives, this month
+        self._steer_forbid = tuple(str(d["forbid"]) for d in dirs if d.get("forbid") and (not d.get("until") or tick.label < str(d["until"])))
+        self._steer_bias = tuple((str(d["bias"]), float(d["logit"])) for d in dirs if d.get("bias") and d.get("logit") is not None)
         choices: list[dict] = []
         forks: list[dict] = []
         lab = self._get(world, "~labour.month", {}) or {}
@@ -1314,3 +1325,8 @@ class Government(BaseEngine):
             self.equalisation_account_lakh = float(d.get("equalisation_account_lakh", 0.0))
             self.plan = d.get("plan")
             self.credits = d.get("credits") or {}
+
+
+def _matches(entry_id: str, key: str) -> bool:
+    """B2: a directive's target matches a catalogue entry by its id, or by a prefix ending in '.' (a family or a domain, e.g. `land.`)."""
+    return entry_id == key or (key.endswith(".") and entry_id.startswith(key))
