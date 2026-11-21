@@ -56,3 +56,6 @@ sim/runs/_*.tail
 collab/runs/*.log
 sim/backtests/**/*.log
 *.log
+
+# Preview and scratch run folders (underscore-prefixed) stay local
+sim/runs/_*/
