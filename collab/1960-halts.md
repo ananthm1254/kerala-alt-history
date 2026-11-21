@@ -90,3 +90,119 @@ for the February 1961 election. The engines already hold the map for 1961 (A-PO-
 C1, not built); it stays queued.
 
 **Answer (user, 2026-11-21): "all as recommended":** 1 (a), 2 (b), 3 (a), 4 (a); N1-N5 (a). Written into the steer (`parliament.sessions.1960-spring`, shocks `delimitation-act-1960`, `land-tax-1960`, `abkari-1960`).
+
+## Halt 2: June: the budget and the second Annual Plan (1960-06, planned)
+**Since February** (check of the spring answers: all took):
+- The Delimitation (Amendment) Act (Act 1, 14 Feb) passed on a voice vote.
+- The Abkari (Amendment) Act (Act 3) passed 79-20, with excise 1.2 from 1 July (queued).
+- The Land Tax (Second Amendment) Act (Act 7) passed 78-20: Rs 3 an acre, holdings under 2 acres exempt, from 1 July (queued).
+- The no-confidence motion was lost **72-78**.
+- The 1959 duplicates were withdrawn; the Entertainment Tax and Court Fees bills are held for July.
+- The Removal of Disqualifications Bill went to a select committee.
+- 11 Acts by March.
+- The export composite mill and the Engineering College opened in February; the five Travancore-Cochin irrigation projects in May.
+- A state transport strike (21,700 workers, 8 days) was settled at 6.5% in February. The electric steel mill was started in April.
+- A strike stopped the titanium pigment expansion in June.
+- Two routine ordinances were made in May (Abkari, Land Tax; paper only); replacement bills are on the July paper.
+- Kollam Cashew Workers' Club won the league; Malabar won the inter-division championship (6-0 Canara).
+- **June:** approval **32.6%**; KSC 37.9%, CPK 31.0%; prices **+4.4%**; poverty (12-month) **49.7%**; unemployment 4.3%.
+- **Reserve Bank cover 5.9 months** (4.9 in March); **rice stocks 2.5 months** (4.0 in April), 2.2 by July in the look-ahead.
+- Nothing is outside the kickoff bands.
+
+**The draft July budget** (look-ahead, not canon; books to the 1961 ledger year):
+- Revenue **Rs 4,569 lakh**; spending **Rs 7,092 lakh**; deficit **Rs 2,523 lakh**.
+- Financed by Rs 792 lakh of market loans, Rs 744 lakh of foreign Plan credit (with the Soviet credit), Rs 80 lakh of ways and means,
+  and **Rs 1,643 lakh created by the Reserve Bank**.
+- **Heads:**
+
+  | Head | Rs lakh |
+  |---|---|
+  | General administration and police | 2,353 (+160 grown) |
+  | Schools and the university | 909 |
+  | **Food department (ration handling loss)** | **672** |
+  | Kerala Defence Force | 407 |
+  | Public works | 283 |
+  | Interest | 206 |
+  | Institutions | 199 |
+  | Industry recapitalisation | 100 |
+  | Others | small |
+
+- **The ration:** issue price Rs 15.92 a maund against an economic cost of Rs 18.11. The gross subsidy is **Rs 644 lakh a year**.
+- **The Annual Plan 1960-61:** resources **Rs 2,343 lakh** (capital 1,640, revenue 703) on a phased Rs 4,152 lakh, plus Rs 744 lakh of credit.
+  - By head: industry 566, education 298, agriculture 203, health 189, irrigation 139, power 139, housing 54, transport 53.
+- **The industry account:** **Rs 210 lakh short**. The automatic recapitalisation is Rs 113 lakh.
+  - Kayamkulam unit 1 (34 of 47 months built) has begun to stall.
+  - The Neriamangalam hydro (65 of 135 months) and the electric steel mill are building.
+  - Cement at Walayar, light engineering, the **Cochin export processing zone** and the Alupuram enlargement wait.
+
+**The reserve path, 1960-63, for each choice** (look-aheads to December 1963, autonomous, one possible future; the devaluation is the
+model's choice at an RBK fork):
+
+| Choice from July 1960 | July 1960 deficit | Of it RBK-created | Cover Jun 1961 / Jun 1962 / Jun 1963 | Prices, Dec 1963 | Unemployment, Dec 1963 |
+|---|---|---|---|---|---|
+| Plan pace 1.0 (as is) | 2,523 | 1,643 | 4.2 / 2.4 / **1.2** | **+30%** | 6.8% |
+| Pace 0.7 | 2,319 | 1,643 | 4.1 / 2.2 / 2.0 | +44% | 6.9% |
+| Pace 0.5 | 1,994 | 1,454 | 4.1 / 2.2 / 1.9 | +44% | 6.9% |
+| **Package:** pace 0.8, sales tax 4%, administration held, ration +Re 1 from March 1961, recapitalisation Rs 350 lakh | 2,317 | 1,823 | 4.2 / 2.7 / **2.0** | **+19%** | 7.0% |
+
+**What this says:**
+- **No choice at this halt avoids the 1963 crisis.**
+  - The Plan's pace hardly matters: a slower Plan draws less foreign credit, so the Reserve Bank's share barely falls.
+  - Spending grows about 13% a year (Rs 7,092 lakh, then 7,961 and 9,325) against revenue's 3-5%.
+- **The package softens it:** two months of cover instead of one, and prices up 19% rather than 30% by end-1963.
+- **The 1961 and 1962 budgets must do the rest:** revenue that grows, foreign credit, and the ration.
+- **A likely engine fault:** tax increases reach the budget a year late. Land tax, excise and the sales tax add only about Rs 23 lakh to
+  the 1961 budget's measures; the sales tax shows only in 1962 (Rs 189 lakh). See "Not possible" below.
+
+**The July session's order paper:** 10 bills, all routine and paper:
+- the Entertainment Tax and Court Fees bills (held from February);
+- the Removal of Disqualifications Bill (back from the select committee);
+- the Village Panchayats (Amendment) Bill 1960 (before the November polls);
+- Electricity Supply; Motor Vehicles Taxation; District Boards; Stamp;
+- the Abkari (Second and Third Amendment) bills, which replace the May ordinances.
+
+The Finance and Appropriation Bills come with the budget.
+
+### Proposals and suggestions (recommended first)
+- **J1. The Plan's pace from July.** (a) **0.8** (b) 1.0 (c) 0.5.
+  - (a) saves about Rs 200 lakh a year and keeps the projects moving.
+  - Lower paces save more spending but lose foreign credit, so they do not protect the reserves (table).
+- **J2. A general sales tax of 4% (from 3%)** in the Kerala Finance Bill 1960.
+  - **Contents to settle:**
+    - **rate:** 4% on the general turnover;
+    - **exemptions:** foodgrains stay exempt, and the existing turnover threshold is unchanged;
+    - **who administers it:** the commercial taxes department;
+    - **commencement:** 1 September, after the Finance Act.
+  - **Yield:** about +Rs 220 lakh a year on the taxation engine's Rs 660 lakh base, but the engine books it to the July 1962 budget (fault above).
+  - **Cost:** traders and urban consumers, six months before the election. It is the largest revenue the House can give.
+  - (a) Yes. (b) No new tax this year.
+- **J3. General administration and police:** (a) **hold at last year's level** (-Rs 160 lakh against its growth); (b) let it grow.
+- **J4. The ration price** (subsidy Rs 644 lakh a year).
+  - (a) **Decide at the 1961 spring halt,** after the election.
+  - (b) Announce Re 1 a maund from March 1961 now (in the package).
+  - (c) Re 1 now. Not recommended: it costs approval in an election year.
+  - (b) and (c) save about Rs 290 lakh a year.
+- **J5. The industry recapitalisation.**
+  - (a) **Rs 350 lakh in this budget** (your 1959 choice J2, now steerable): it restarts Kayamkulam unit 1 and covers the account's
+    Rs 210 lakh shortfall. Cost: about Rs 240 lakh more created by the RBK.
+  - (b) The automatic Rs 113 lakh.
+- **J6. Rice imports:** stocks are at 2.2-2.5 months before the harvest. (a) **Keep the floor at 1.5 months**; the autumn harvest refills
+  stocks. (b) Raise it to 2.0, at a cost in reserves.
+- **J7. The July order:**
+  - (a) the Finance and Appropriation Bills first;
+  - the Village Panchayats (Amendment) Bill (the polls);
+  - the Removal of Disqualifications Bill (the election);
+  - the two Abkari ordinance bills (otherwise the ordinances lapse in August);
+  - the rest.
+  - (b) The paper's own order.
+- **J8. Marks:** (a) **the Finance Bill's third reading** (the sales tax; the Government has 82 of 160). (b) None.
+- **J9. Ceylon (F a):** congratulations to Sirimavo Bandaranaike when she is sworn in (21 July), and an offer to reopen the talks after
+  the session. Canon text; no engine effect.
+- **J10. Your own proposals.**
+
+**Recommended: J1 (a), J2 (a), J3 (a), J4 (a), J5 (a), J6 (a), J7 (a), J8 (a), J9 (a).**
+
+**Not possible without a build** (to `collab/BUILDS-BEFORE-1961.md` if you agree):
+- **(i) The tax lag:** check why schedule changes reach the budget a year late, with the taxation engine's budget link live.
+- **(ii) A foreign credit or aid consortium:** a World Bank or Western programme loan cannot be sought; only a drawn offer can be signed.
+- **(iii) Non-Plan spending growth** of about 13% a year: check what drives it before 1961.
