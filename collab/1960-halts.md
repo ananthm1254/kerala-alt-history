@@ -298,3 +298,14 @@ counted by majority of wards and follow the division's lead closely, so Malabar 
   - Recommended (a).
 
 **Recommended: L1 (a), L2 (a), L3 (a), L4 (a).**
+
+**Answer (user, 2026-11-21):** "Can we change the outlook of the campaigns, increase the voter turnout for CPK and reduce to KSC on the back
+of some displeasure in handling of the land issue and increased poverty rate. Also we have to find a way to fix the subsidy as it should
+be a dynamic number, rather than a fixed rice price. We may have to overhaul the system through a PDS scheme later to give subsidized
+grain to only BPL households not all the people and rest would take the market price, still controlled by the government."
+- **Campaign:** effort CPK +0.3, KSC -0.2 (Claude's sizes, within the 0.5 cap). Also a politics event from August for six months:
+  grievance land +0.03, prices +0.02, approval -0.01. It carries into the general-election campaign.
+- **L2 (a), L3 (a), L4 (a)** as recommended (not objected to). The administration pin is corrected to Rs 2,193 lakh, and 1960 is rerun
+  from January on seed 1960.
+- **The ration:** a dynamic subsidy (C17) and a targeted PDS for BPL households with a controlled fair price for the rest (C19), both in
+  `collab/BUILDS-BEFORE-1961.md`. Until then the ration price is your choice at the 1961 spring halt (J4).

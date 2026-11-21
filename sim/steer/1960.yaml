@@ -29,13 +29,15 @@ parliament:           # B1 (a): the user is Leader of the House for 1960; each s
       order: [kerala_village_panchayats_amendment_bill_1960, kerala_legislature_removal_of_disqualifications_bill_1960, kerala_abkari_second_amendment_bill_1960, kerala_abkari_third_amendment_bill_1960]
       marks: [{bill: kerala_finance_bill_1960, stage: third}]
     "1960-winter": {}
+campaign:             # halt 3 (August, user 2026-11-21): the campaign turns toward the CPK on the land report and poverty
+  "1960-local": {accepted: true, effort: {communist_party: 0.3, kerala_state_congress: -0.2}, stand_down: [], note: "user: increase the CPK's turnout and reduce the KSC's, on displeasure at the handling of the land issue and the higher poverty rate (Claude's sizes within the 0.5 cap)"}
 elections:
   # C1 (a): the second general election, February 1961, under the law in force at the December 1960 cutoff (first past the post; the
   # 1951-census map, W7 a of 1959; the Delimitation Act in the spring session).
   "1961": {month: "1961-02", system: constitution, cutoff: "1960-12", mmp_rule: null}
 plans: []
 budget:               # halt 2 J3 (a): general administration and police held at last year's level in the July budget
-  - {id: admin-hold-1960, head: "general administration and police", from: "1960-07", add: -160, note: "J3 (a): the head's growth of Rs 160 lakh not granted"}
+  - {id: admin-hold-1960, head: "general administration and police", from: "1960-07", set: 2193, note: "J3 (a): held at last year's Rs 2,193 lakh (corrected at halt 3, L4 a: the first pin, add -160, cut it to 2,033)"}
 credits:
   # D2 (a): the Soviet credit for Kayamkulam unit 2 (signed May 1959, 1959 halt 2) moves to the credits route from the July 1960 budget (A9).
   - {id: kayamkulam-2-credit-1959, donor: ussr, signed: "1959-05", amount_lakh: 248, draw_from: "1960-07", draw_years: 4, rate: 0.025, term_years: 12, project: kayamkulam_unit_2, note: "D2 (a); repayable in tea, rubber and cashew; Claude's sizing (weak) as in 1959"}
@@ -50,6 +52,9 @@ directives:
   - {id: recap-1960-08, set_param: fiscal.recap.forced_lakh, value: 0, from: "1960-08", reason: "halt 2 J5 (a): once only"}
   - {id: tax-budget-link-1960-07, set_param: tax.links.budget.live_from, value: 1960, from: "1960-07", reason: "D3 (a): the tax heads follow the taxation engine's bases and schedules from the July budget"}
 shocks:
+  # Halt 3 (August, user 2026-11-21): displeasure at the land report held back and at poverty (12-month 49.4%) carries into the campaigns
+  # (Claude's sizes, weak): a land grievance among tenants and a price grievance for six months, and a small approval cost.
+  - {id: land-poverty-displeasure-1960, item: L1, engine: politics, value: {type: event, label: "1960-08", months: 6, grievance: {land: 0.03, prices: 0.02}, approval: -0.01, what: "the CPK campaigns on the unpublished land report and on poverty; displeasure with the Government's handling of land spreads beyond the tenants"}}
   # Halt 1 (spring session, user 2026-11-21: "all as recommended"):
   # N1 (a): the Delimitation (Amendment) Act 1960: the Commission's 1951-census map as reported (160 seats, 13 replaced), unamended; in force at
   # the dissolution before the February 1961 election; by-elections before then on the old map; reserved seats as the 1955 Act divides them;
@@ -77,6 +82,7 @@ proposals:
   - {id: ceylon-1960, item: F, value: "(a) congratulations in July; an offer to reopen the Kerala-nationals talks after the budget session"}
   - {id: cloth-quota-1960, item: G1, value: "(a) a halt if drawn"}
 decisions:
+  - {date: "2026-11-21", by: user, text: "Halt 3 (local campaign): change the outlook of the campaigns: increase the CPK's turnout and reduce the KSC's, on displeasure at the handling of the land issue and increased poverty (effort CPK +0.3, KSC -0.2; a land and prices grievance event). The ration subsidy should be dynamic, not a fixed rice price; later a PDS overhaul: subsidised grain for BPL households only, the rest at a government-controlled market price (both to the 1961 builds). L2 (a), L3 (a), L4 (a) as recommended (no objection): the administration pin corrected and the year rerun from January"}
   - {date: "2026-11-21", by: user, text: "Halt 2 (June): all as recommended: J1 (a) Plan pace 0.8; J2 (a) general sales tax 4% from 1 September in the Finance Bill (foodgrains exempt, threshold unchanged, commercial taxes department); J3 (a) administration and police held; J4 (a) the ration price at the 1961 spring halt; J5 (a) recapitalisation Rs 350 lakh; J6 (a) rice floor 1.5 months; J7 (a) order; J8 (a) mark the Finance Bill's third reading; J9 (a) congratulations to Sirimavo Bandaranaike. Then: check the spending growth now; the tax lag and the aid route go to the 1961 builds"}
   - {date: "2026-11-21", by: user, text: "Halt 1 (spring session): all as recommended: 1 (a) order Delimitation, Land Tax 1960, Abkari, Removal of Disqualifications; 2 (b) defer the Entertainment Tax and Court Fees bills to July; 3 (a) no extra sittings; 4 (a) no marks; N1 (a) the Delimitation Act as reported; N2 (a) land tax Rs 3 an acre, under 2 acres exempt, from 1 July; N3 (a) excise 1.1 -> 1.2 from 1 July; N4 (a) withdraw the 1959 duplicates; N5 (a) meet the no-confidence motion"}
   - {date: "2026-11-21", by: user, text: "1960 proposal part 1: Approve as recommended (B1 a, B2 a, C1 a, C3 a, D1 a, D2 a, D3 a, M a, E a, F a, G1 a)"}
