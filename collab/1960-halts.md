@@ -402,3 +402,64 @@ The 1961 election campaign has its own halt next, after this session: the KSC-Le
 **Recommended: W1 (a), W2 (a), W3 (a), W4 (a), W5 (a).**
 
 **Answer (user, 2026-11-21): "All as recommended".** W1 (a), W2 (a), W3 (a), W4 (a), W5 (a).
+
+## Halt 6: the general-election campaign (1960-11-30, planned, C1 a)
+**The winter session** (7-28 November): 11 Acts (Acts 20-27 and others).
+- The Village Panchayats (Second Amendment) Act passed (Act 21).
+- The General Sales Tax (Second Amendment) Bill was deferred, as you chose.
+- The supplementary demands were carried 78-74.
+- **The Government lost two routine bills:** Motor Vehicles Taxation 71-74, and District Boards 74-75 with one KSC rebel.
+  - In both cases the ministry carries on, as in 1958 and 1959.
+  - Both bills were paper only, so nothing in the engines changes.
+- No no-confidence motion was drawn.
+
+**The election:** polling is in February 1961, first past the post, on the new 1951-census map. 160 seats; electorate 10.9 million.
+Today: approval 33%; intention KSC 38.6%, CPK 30.5%. The Left Front (CPK and KSP) is in force from 1956.
+
+**Look-aheads to March 1961** (one draw each from this halt; not canon):
+
+| | KSC | CPK | League | TTNC | Loyalists (vote) | Government |
+|---|---|---|---|---|---|---|
+| As things stand: votes | 29.9% | 37.5% | 4.7% | 4.1% | 10.7% | |
+| As things stand: seats (engine's own 90% range) | **46** (51-91) | **93** (47-89) | 12 | 9 | 0 | **CPK majority** |
+| With a KSC-League front: votes | 32.9% | 35.0% | 7.9% | 4.4% | 9.3% | |
+| With a KSC-League front: seats (range) | **81** (47-85) | **56** (53-95) | 14 | 9 | 0 | **KSC majority** |
+
+**How to read this:**
+- **The election is a toss-up.** The engine's own ranges overlap widely. In the first look-ahead the campaign draws moved about 7 points from
+  the KSC to the CPK between January and polling day.
+- **An engine fault drives much of that swing (E1 below):**
+  - In the first look-ahead, the NSS (December), then the SNDP and **the Church** (February) all "declare for" the CPK.
+  - The engine picks the side for each community body by a coin toss, with no leaning.
+  - A Church endorsement of the communists is not credible for 1960 Kerala; nor, after 1959, is one from the NSS.
+- **Other faults, for the builds file** (they act after the poll, in 1961):
+  - (i) In the unsteered look-ahead, CPK ministers were sworn into Pattom's cabinet after the CPK won. A steered run halts at the result for
+    your decision, so this does not touch canon.
+  - (ii) Voting intention jumps after the poll (KSC 49.5%) against the votes cast.
+
+### Proposals and suggestions (recommended first)
+- **E1. The community bodies' endorsements** (a fix, not canon).
+  - (a) **Give each body a leaning:**
+    - the Church and the Samastha never declare for the CPK;
+    - the NSS leans 3 to 1 toward the Government (Pattom is a Nair leader);
+    - the SNDP is left free.
+    - These are weak assumptions logged as A-PC-E1.
+    - The run is rerun from January on the same seed. January to November replays exactly, because the endorsement draws only come
+      in the election window, and the random draws are taken as before.
+  - (b) Leave it as drawn.
+  - Recommended (a).
+- **E2. A pre-poll alliance.**
+  - (a) **A KSC-League front ("Democratic Front")** from December, with seat sharing. The real Congress-League-PSP alliance won Kerala in
+    February 1960. In this world the League holds 71 councils and Malabar seats.
+  - (b) None: the KSC fights alone.
+  - The front gave the KSC a majority in its single draw, but the ranges overlap. It is a canon choice, yours.
+- **E3. The land-and-poverty displeasure** (your August event, six months).
+  - (a) **Let it end in January** as set.
+  - (b) Extend it to the poll (February), to favour the CPK further.
+- **E4. The two November defeats:** (a) **the ministry carries on** (routine bills).
+- **E5. Your own proposals:** campaign issues, a manifesto promise or an event, written as an event shock.
+
+**Recommended: E1 (a), E2 (a), E3 (a), E4 (a).** After your answer:
+- I make the E1 fix and its test.
+- I rerun 1960 from January (the earlier answers stay in the steer).
+- I then take the run through December to its end and into the run review.
