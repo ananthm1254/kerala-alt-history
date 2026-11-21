@@ -53,6 +53,9 @@ Raw downloads stay in `KV_HOME/assets/geodata` (geoboundaries, dem, hydrorivers,
   Tamizh Makkal Katchi and the Kannada Janata Vedike (the engine has grey for both).
 
 ## Engine gaps the atlas found
+Queued for the build session as items C8-C10 of `collab/BUILDS-BEFORE-1961.md`.
+- Seat literacy carries 2011 levels (1959 mean 93%); the atlas rescales it for display (A-AT-3).
+- Local-body population and the politics engine's seat population differ for the same taluk (Kozhikode 792k against 656k).
 - Local-body sex ratio (1,000), household size (5.5) and age bands are the same in every taluk, so the atlas leaves them out.
 - Income per head varies mainly between divisions, because the household cells are division by settlement class.
 

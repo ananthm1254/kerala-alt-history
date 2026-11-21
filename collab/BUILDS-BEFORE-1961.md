@@ -25,6 +25,9 @@ The fixes and builds found while running 1960 go in this list, to be picked up i
 | C5 | Readers for the taxation engine's `tax.links.prices` and `tax.links.politics` outputs (published, unread), before either link is dated | D43, A-TXE-8 |
 | C6 | Taxation calibration review: PIT+CIT compliance 4.4 on the modelled base, and the land-tax base (108 lakh modelled against a 747 lakh head), before `tax.links.budget` is dated | D43, A-TXE |
 | C7 | Senate duplicate seats (to 1962, the next renewal) | 1960 builds C6 |
+| C8 | **Seat literacy is at 2011 level:** the seats' `literacy` column (A-PO-G1) is not rescaled to the society engine's adult literacy (1959 seats mean 93%, minimum 80%, against about 62-64%). The electorate reads it in the middle-class share (`electorate.py`, `0.03 * literacy`) and as the fallback when a division's stratum literacy is missing, so it may move results slightly. Rescale it to the society engine each year, keeping the 2011 spread (the atlas does this for display, A-AT-3) | atlas, 2026-11-21 |
+| C9 | **Local-body figures without spread:** sex ratio (1,000), household size (5.5) and the age bands are the same in every body; income per head varies almost only between divisions (household cells are division by settlement class). Give them a within-division pattern (census 1961/2011 by taluk) | atlas, 2026-11-21 |
+| C10 | **Two populations for one place:** local-body population differs from the politics engine's seat population rolled up to taluks (Kozhikode 792k against 656k in 1959). One owner for population by taluk, or a reconciliation step | atlas, 2026-11-21 |
 
 ## D. Method and housekeeping
 - **D1. Two stale tests**, failing before the 1960 builds too (checked on the pre-build commit 5bdb7f4d): `test_params_tree.py::test_load_all`
