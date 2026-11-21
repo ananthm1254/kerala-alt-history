@@ -1,0 +1,78 @@
+# Core v3 time trial: report on stages 1-4
+
+Branch `exp/core-v3` (experiment, not canon, not merged). Builder: one Sonnet worker. Lead: Claude (Opus). Written by the lead
+from the worker's final report (the harness stops subagents from writing report files), with the lead's checks in section 0.
+
+## 0. Lead's checks and real timings
+- Tests re-run by the lead after each stage: 19 passed, 1 xfail (`tests/test_core_v3_*.py`, -n auto). `git diff` from stage 0 to
+  `f7d0f8bd` touches only `core_v3/`, its tests and `collab/core-v3/`: no legacy engine changed.
+- **Real wall-clock** (from the agent run durations, more reliable than the worker's TIMELOG stamps, which run ahead of the
+  system clock): lead scoping and brief about 20 min; stages 1-2 48 min; stages 3-4 about 9 min. **About 1 h 20 min in all** for
+  about 2,100 lines. Worker tokens: about 610k.
+- Not covered: the legislature kernel was **not** wrapped (the brief asked for it); budget and Plan are fixed rules.
+
+## 1. Yearly table, 1962 / 63 / 64 / 65 / 66
+Legacy = the existing World run autonomously from the approved 1961-12 state (tag `v3trial-legacy`). Real Kerala = the state, from
+`BENCHMARKS-1955-1970.md` (fiscal years against calendar model years: shape checks only).
+
+| Series | v3 | Legacy | Real Kerala (state) |
+|---|---|---|---|
+| GDP, Rs crore | 743 / 748 / 768 / 802 / 862 | 745 / 777 / 850 / 986 / 1081 | NSDP 432 (1960-61); per head 259 → 291 (1964-65) |
+| Real growth % | about 1.6-1.9 a year | 0.6 / 1.3 / 1.8 / 2.8 / 2.1 | |
+| CPI, annual mean | 420 / 414 / 425 / 444 / 477 | 446 / 471 / 517 / 563 / 562 | |
+| CPI Dec on Dec % | −2.2 / −0.1 / +4.0 / +5.0 / +9.3 | +4 / +8 / +14 / +7 / −7 | CPI-AL +32 over 1960-61 to 1964-65; +13.6 (65-66); +7.3 (66-67) |
+| Unemployment % | 4.3 / 4.4 / 4.4 / 4.2 / 4.2 | 5.3 / 7.1 / 8.2 / 9.5 / 10.5 | no series |
+| Poverty % | 49.3 / 49.4 / 50.3 / 50.5 / 53.1 | 54.0 / 57.4 / 59.4 / 56.2 / 53.0 | rural 50.3 (61-62), 52.8, 60.7, 70.7 (65-66), 67.1 |
+| Reserve cover, Dec, months | 3.19 / 3.37 / 3.40 / 3.21 / 3.77 | 3.31 / 2.44 / 3.63 / 2.51 / 2.35 | India 2.2 (64-65), 2.54 (65-66), comparator only |
+| Revenue, Rs crore | 49.8 → 55.6 (+12%) | 53.7 → 86.9 (+62%) | 45.2 (60-61) → 82.1 (65-66) (+81%) |
+| Bank credit, Dec, Rs crore | 32.6 → 33.8 | 36.1 → 49.4 | 104 (Dec 1969) |
+| Approval % (mean) | 32.6 / 36.5 / 34.8 / 35.6 / 30.7 | 34.6 / 33.0 / 30.5 / 28.2 / 26.6 | |
+| Govt net lending, lakh/month | −276 → −532 | −172 → −197 | |
+| Notes in circulation, Dec, crore | 96.7 → 173.0 | 88.8 → 110.6 | |
+
+Neither engine reproduces the real 1964-66 food-price squeeze and poverty rise (the kingdom need not, but the shock channel should exist).
+
+## 2. Speed (cProfile, one process)
+- Legacy: 93.1 s for 60 months, **about 18.6 s per simulated year**.
+- v3 with politics: 7.7 s (about 1.5 s a year), nearly all of it in the wrapped, unchanged PoliticalWorld kernel.
+- v3 economy alone: 0.067 s for 60 months (about 0.013 s a year).
+- Not like for like: legacy runs the many engines the slice leaves out. A full v3 will be as slow as the heavy kernels it keeps.
+
+## 3. Cutover (no jump?)
+Compared with the same month of 1961 (GDP, poverty and reserve cover are seasonal): GDP within 2%, CPI within 5% (1961 CPI was
+falling), unemployment +0.3-0.4 points, poverty within 1.5 points. Reserve cover: v3 3.46 / 3.05 / 2.97 in Jan-Mar 1962 against
+legacy 3.37 / 2.93 / 2.78, so **no cutover jump**. The 4.08 at December 1961 is a seasonal high in both engines.
+
+## 4. Findings
+1. **Inflation by 1966 is mainly a v3 artefact of the fiscal rule.** v3 revenue rises only 12% in four years (legacy 62%, real
+   81%) while spending follows prices, so the deficit widens and is about 75% monetised (notes +79%). Diagnostics: switching off
+   budget indexation and pay growth gives 1966 CPI +6.1%; halving the Plan +4.9%. Fix: tax buoyancy (elasticity about 1.0-1.2 on
+   the nominal base), a transfer lever and a budget step.
+2. **Reserve cover**: no cutover error (above), but v3 is too calm: legacy touches the 2.5-month halt level in 1963, 1965 and 1966;
+   v3 never does (no rice-import shock).
+3. **Unemployment** too low and flat (4.2-4.4% against legacy 5-10.5%).
+4. **Credit/deposit ratio** drifts 0.31 → 0.16 (an xfail test records it).
+5. **Owner and business approval** sit at the 0.02 floor.
+6. Bank Rate and SLR steps exist as levers but are not wired; no central rice allotment channel.
+
+Fixed during the build (ASSUMPTIONS V3-9..35): a deflation spiral from an additive demand residual; December calibrated as a normal
+month; a dead open-market-sale branch; the cover rule firing at cutover; pass-through cancelled by the demand term; a divide by zero
+on empty cells in politics.
+
+## 5. Extrapolation to full coverage
+The slice is about 2,100 lines against about 22,100 lines in 77 legacy engine files. If v3 stays about 10:1 more compact on what it
+replaces (8-11k lines), the worker's estimate is **6-10 h wall-clock (15 h pessimistic)** including calibration, review and
+orchestration. The lead's view: the code is the cheap part. The slice took 1 h 20 min, but its numbers are not yet as good as
+legacy's on revenue, unemployment and shocks. **Calibrating to parity with the approved 1952-61 history is the real cost**, likely
+several times the build time, and was not measured here. The legislature, land and caste kernels should be wrapped, not rewritten.
+
+## 6. Lead's verdict so far
+- Gemini's riskiest claim, one monthly stock-flow-consistent loop with no jump at cutover, **holds**: the ledger invariants close
+  to 1e-14, and the cutover matches legacy month by month.
+- Speed: legacy's 18.6 s per year is not a bottleneck for a year-at-a-time cycle; v3's speed gain matters for ensembles (30-100
+  seeds), not for the main run.
+- Recommended path: keep legacy as canon; grow v3 on this branch as a shadow economy, fix findings 1-5, then compare over 1962-66
+  again before any decision.
+
+## 7. Stage 5 (enhancements, brief section 7)
+Not started at the time of writing; see TIMELOG.
