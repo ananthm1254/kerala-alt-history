@@ -80,3 +80,13 @@ overlay:
   abkari: {file: kerala_sim/world/engines/abkari.py, params: params/abkari.yaml}
   trade: {file: kerala_sim/world/engines/trade.py, params: params/trade.yaml}
   prod: {file: kerala_sim/world/engines/prod.py, params: params/prod/prod.yaml, open_maps: [tech_first, tech_capital_mult, banned, prereq]}
+  # 1961 builds (link audit): the D33-D41 engines overlay their params files too; they were missing here, so an Act's effect on them did not count
+  infra: {file: kerala_sim/world/engines/infra.py, params: params/infra.yaml}
+  distribution: {file: kerala_sim/world/engines/distribution.py, params: params/distribution.yaml}
+  abroad: {file: kerala_sim/world/engines/abroad.py, params: params/abroad.yaml}
+  society_v2: {file: kerala_sim/world/engines/society_v2.py, params: params/society_v2.yaml}
+  justice: {file: kerala_sim/world/engines/justice.py, params: params/justice.yaml}
+  fisheries: {file: kerala_sim/world/engines/fisheries.py, params: params/fisheries.yaml}
+  environment: {file: kerala_sim/world/engines/environment.py, params: params/environment.yaml}
+  sport_talent: {file: kerala_sim/world/engines/sport_talent.py, params: params/sport_talent.yaml}
+  health_links: {file: kerala_sim/world/engines/health_links.py, params: params/health_links.yaml}
