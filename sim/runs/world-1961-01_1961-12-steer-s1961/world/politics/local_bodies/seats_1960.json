@@ -1,0 +1,249 @@
+{
+ "year": 1960,
+ "label": "1960-11",
+ "authority": "Local Bodies Election Commissioner",
+ "acts": [
+  "Village Panchayats (Amendment) Act 1959 (Act 12)",
+  "Municipalities (Amendment) Act 1959 (Act 8)"
+ ],
+ "rotation_of_reserved_wards": "paper: the model keeps no ward identity",
+ "polled_kinds": [
+  "panchayat"
+ ],
+ "not_polled": 36,
+ "land_revenue_grant_share": 0.0,
+ "levers": {
+  "wards.panchayat_people": 2200,
+  "wards.panchayat_min": 8,
+  "wards.panchayat_max": 15,
+  "wards.municipality_people": 2000,
+  "wards.municipality_min": 15,
+  "wards.municipality_max": 45,
+  "wards.corporation_people": 3000,
+  "wards.corporation_min": 40,
+  "wards.corporation_max": 75,
+  "reserve.sc_st": 1,
+  "reserve.women_seats": 1,
+  "women.general_p": 0.02,
+  "election.towns_year": 9999,
+  "poll_day": 15,
+  "count.rounds": 3,
+  "campaign.lead_months": 3,
+  "campaign.effort_cap": 0.5
+ },
+ "campaign_answer": {
+  "accepted": true,
+  "effort": {
+   "communist_party": 0.3,
+   "kerala_state_congress": -0.2
+  },
+  "stand_down": [],
+  "note": "user: increase the CPK's turnout and reduce the KSC's, on displeasure at the handling of the land issue and the higher poverty rate (Claude's sizes within the 0.5 cap)"
+ },
+ "campaign_unmatched_parties": [],
+ "wards": {
+  "kerala_state_congress": {
+   "canara": {
+    "panchayat": 2504
+   },
+   "cochin": {
+    "panchayat": 708
+   },
+   "malabar": {
+    "panchayat": 559
+   },
+   "travancore": {
+    "panchayat": 2846
+   }
+  },
+  "communist_party": {
+   "canara": {
+    "panchayat": 478
+   },
+   "cochin": {
+    "panchayat": 367
+   },
+   "malabar": {
+    "panchayat": 2594
+   },
+   "travancore": {
+    "panchayat": 1030
+   }
+  },
+  "loyalist": {
+   "canara": {
+    "panchayat": 24
+   },
+   "cochin": {
+    "panchayat": 5
+   },
+   "travancore": {
+    "panchayat": 70
+   }
+  },
+  "muslim_league": {
+   "canara": {
+    "panchayat": 375
+   },
+   "malabar": {
+    "panchayat": 311
+   }
+  },
+  "independents": {
+   "canara": {
+    "panchayat": 1
+   },
+   "cochin": {
+    "panchayat": 7
+   },
+   "travancore": {
+    "panchayat": 9
+   }
+  },
+  "ttnc": {
+   "travancore": {
+    "panchayat": 682
+   }
+  },
+  "kannada_janata_vedike": {
+   "canara": {
+    "panchayat": 7
+   }
+  },
+  "kerala_socialist_party": {
+   "canara": {
+    "panchayat": 2
+   },
+   "cochin": {
+    "panchayat": 9
+   },
+   "travancore": {
+    "panchayat": 7
+   }
+  }
+ },
+ "councils": {
+  "communist_party": {
+   "canara": {
+    "panchayat": {
+     "majority": 23,
+     "plurality": 5
+    }
+   },
+   "cochin": {
+    "panchayat": {
+     "majority": 23,
+     "plurality": 0
+    }
+   },
+   "malabar": {
+    "panchayat": {
+     "majority": 289,
+     "plurality": 4
+    }
+   },
+   "travancore": {
+    "panchayat": {
+     "majority": 54,
+     "plurality": 4
+    }
+   }
+  },
+  "kerala_state_congress": {
+   "canara": {
+    "panchayat": {
+     "majority": 323,
+     "plurality": 22
+    }
+   },
+   "cochin": {
+    "panchayat": {
+     "majority": 85,
+     "plurality": 8
+    }
+   },
+   "malabar": {
+    "panchayat": {
+     "majority": 25,
+     "plurality": 17
+    }
+   },
+   "travancore": {
+    "panchayat": {
+     "majority": 298,
+     "plurality": 28
+    }
+   }
+  },
+  "loyalist": {
+   "canara": {
+    "panchayat": {
+     "majority": 0,
+     "plurality": 1
+    }
+   },
+   "travancore": {
+    "panchayat": {
+     "majority": 0,
+     "plurality": 2
+    }
+   }
+  },
+  "muslim_league": {
+   "canara": {
+    "panchayat": {
+     "majority": 44,
+     "plurality": 4
+    }
+   },
+   "malabar": {
+    "panchayat": {
+     "majority": 20,
+     "plurality": 3
+    }
+   }
+  },
+  "ttnc": {
+   "travancore": {
+    "panchayat": {
+     "majority": 83,
+     "plurality": 1
+    }
+   }
+  }
+ },
+ "bodies": {
+  "panchayat": 1366
+ },
+ "wards_total": 12595,
+ "members": {
+  "total": 12595,
+  "women": 1583,
+  "men": 11012,
+  "by_community": {
+   "savarna": 3076,
+   "avarna": 3352,
+   "bonded": 1910,
+   "christian": 2524,
+   "muslim": 1733
+  },
+  "women_by_community": {
+   "savarna": 407,
+   "avarna": 452,
+   "bonded": 147,
+   "christian": 339,
+   "muslim": 238
+  },
+  "scst_share": 0.1516
+ },
+ "reserved": {
+  "scst": 965,
+  "women": 1366,
+  "by_kind": {
+   "panchayat": {
+    "scst": 965,
+    "women": 1366
+   }
+  }
+ }
+}

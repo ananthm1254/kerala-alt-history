@@ -19,8 +19,8 @@ legislature:
   assembly:
     seats: 160
     system: fptp            # set to change to German-style MMP (user canon 2026-10-19; date simulated). FPTP written into the Constitution (Art. 77; chapter 1951-03-20, timeline/1951/03.md), so MMP needs an Art. 200 amendment; the MMP bill waits for 1956 (state/world-state.md, 1 Jan 1954)
-    last_general_election: "1956-02"   # February 1956: KSC 88, CPK 52, KML 10, TMK 10, LOY 0, KJV 0 (timeline/1956/02.md). Before: "1951-02"   # February 1951: KSC 97, CPK 37, LIST 22, ML 4, LOY 0 (turnout 76%; timeline/1951/02.md). Polling day not in canon (TODO). Earlier: February 1946 (user 2026-10-20, D8)
-    general_elections: ["1946-02", "1951-02", "1956-02"]   # dated list, oldest first: sim/kerala_sim/calendar.py counts the term from the last one before the month it plans, so re-simulating any month sees the election then in force (last_general_election is the latest, for display and legislature params)
+    last_general_election: "1961-02"   # February 1961: KSC 79, CPK 63, KML 9, TMK 9 (turnout 77.3%; the KSC-League coalition, 88; timeline/1961/_year.md, approved 2026-11-22). Before: "1956-02"   # February 1956: KSC 88, CPK 52, KML 10, TMK 10, LOY 0, KJV 0 (timeline/1956/02.md). Before: "1951-02"   # February 1951: KSC 97, CPK 37, LIST 22, ML 4, LOY 0 (turnout 76%; timeline/1951/02.md). Polling day not in canon (TODO). Earlier: February 1946 (user 2026-10-20, D8)
+    general_elections: ["1946-02", "1951-02", "1956-02", "1961-02"]   # dated list, oldest first: sim/kerala_sim/calendar.py counts the term from the last one before the month it plans, so re-simulating any month sees the election then in force (last_general_election is the latest, for display and legislature params)
     term_years: 5           # approved 2026-10-20 (D8); earlier terms: 3 years to 1929, 4 years 1933-41, 5 years 1941-46
     term_status: approved
     by_elections:           # seat changes in the 1951 House (state/world-state.md, 1 Jan 1953 and 1 Jan 1954)
@@ -63,20 +63,28 @@ cabinet:                    # ministers (D10, user 2026-10-20); dates ISO
   - {office: Industries and Labour, name: M. P. John Varkey, from: "1948-09", seat: Angamaly, note: "approved 2026-10-20"}
   - {office: Education, name: A. J. John, from: "1947-08-15", to: "1957-10-01", seat: Vaikom, note: "died in office 1 October 1957 (real, P-2; timeline/1957/10.md)"}
   - {office: Education, name: Pattom A. Thanu Pillai, from: "1957-10-01", to: "1958-01-01", marker: ◆, note: "the Prime Minister in charge until an appointment (the appointment rule draws one in January 1958; timeline/1957/10.md)"}
-  - {office: Education, name: K. O. Vasudevan Unnithan, from: "1958-01-01", seat: Thalassery, party: kerala_state_congress, marker: ◆, note: "appointed by the appointment rule on 1 January 1958 (timeline/1958/01.md; approved 2026-11-15)"}
+  - {office: Education, name: K. O. Vasudevan Unnithan, from: "1958-01-01", to: "1961-02", seat: Thalassery, party: kerala_state_congress, marker: ◆, note: "lost the seat in the February 1961 election; earlier: appointed by the appointment rule on 1 January 1958 (timeline/1958/01.md; approved 2026-11-15)"}
   - {office: Food and Supply, name: K. P. Kesava Menon, from: "1947-08-15", to: "1956-02", seat: Tarur, note: "Lost his seat in the February 1956 election; elected senator (Malabar) 1 March 1956"}
   - {office: Health, name: M. Mammu Haji, from: "1947-08-15", to: "1951-03-01", note: "Lost his Malabar seat in the 1951 election (timeline/1951/03.md)"}
   - {office: Public Works, name: N. P. Raman, from: "1947-08-15", to: "1951-03-01", note: "Lost his Malabar seat in the 1951 election (timeline/1951/03.md); nominated senator (KSC) from 1953-03-01"}
   - {office: Revenue and Land, name: E. K. Padmanabhan Kartha, from: "1951-03-01", to: "1956-02", seat: Taliparamba, note: "Lost his seat in the February 1956 election (timeline/1956/02.md). Earlier: simulated member (◆), Claude's choice inside approved G1 (timeline/1951/_year.md); approved 2026-10-23"}
   - {office: Public Works, name: E. Kesavan, from: "1951-03-01", to: "1955-05", seat: Balussery, note: "Simulated member (◆); approved 2026-10-23; resigned May 1955 over the Cochin dock contract (S2)"}
   - {office: Public Works, name: Pattom A. Thanu Pillai, from: "1955-05", to: "1956-03-01", note: "Held by the Prime Minister after E. Kesavan resigned over the Cochin dock contract (S2, events-1955-s1955; approved 2026-11-04), to the February 1956 election"}
-  - {office: Health, name: O. E. Usman Saheb, from: "1951-03-01", seat: Belthangady, note: "Simulated member (◆), Canara's first minister; approved 2026-10-23"}
+  - {office: Health, name: O. E. Usman Saheb, from: "1951-03-01", to: "1961-02", seat: Belthangady, note: "lost the seat in the February 1961 election. Simulated member (◆), Canara's first minister; approved 2026-10-23"}
   - {office: Food and Supply, name: V. Itty Kurian, from: "1956-03-01", seat: Nemom, marker: ◆, note: "appointment rule (timeline/1956/03.md); until then Speaker"}
-  - {office: Public Works, name: R. M. Seethi Moulavi, from: "1956-03-01", seat: Chengannur, marker: ◆, note: "the Prime Minister gives up Public Works (timeline/1956/03.md)"}
-  - {office: Revenue and Land, name: C. Kumaran Panicker, from: "1956-03-01", seat: Ranni, marker: ◆, note: "appointment rule (timeline/1956/03.md)"}
+  - {office: Public Works, name: R. M. Seethi Moulavi, from: "1956-03-01", to: "1961-02", seat: Chengannur, marker: ◆, note: "lost the seat in the February 1961 election; the Prime Minister gives up Public Works (timeline/1956/03.md)"}
+  - {office: Revenue and Land, name: C. Kumaran Panicker, from: "1956-03-01", to: "1961-02", seat: Ranni, marker: ◆, note: "lost the seat in the February 1961 election; appointment rule (timeline/1956/03.md)"}
   # At 1 Jan 1954 the cabinet is these nine (the 1953 World roster, legislature_state.json); no change after 1951-03-01.
   # At 1 Jan 1957: Pattom (PM, Foreign, Defence), Varghese (Finance), C. Kesavan (Home), John Varkey (Industries and Labour), A. J. John
   # (Education), Usman Saheb (Health), Itty Kurian (Food and Supply), Seethi Moulavi (Public Works), Kumaran Panicker (Revenue and Land).
+  # The KSC-League coalition (1 February 1961, halt 1; approved 2026-11-22; run world-1961-01_1961-12-steer-s1961): Pattom, Varghese,
+  # C. Kesavan, John Varkey and Itty Kurian continue; four new ministers for the four who lost their seats.
+  - {office: Revenue and Land, name: S. Sankaran, from: "1961-02-01", seat: Changanassery North, party: kerala_state_congress, marker: ◆, note: "halt 1 (user, 2026-11-21); moved the Kerala Land Reforms Bill, 1961"}
+  - {office: Education, name: G. A. Saraswathi Amma, from: "1961-02-01", seat: Kuttanad, party: kerala_state_congress, marker: ◆, note: "the first woman minister; halt 1 (user, 2026-11-21)"}
+  - {office: Health, name: A. Kumaran, from: "1961-02-01", seat: Puthuppally, party: kerala_state_congress, marker: ◆, note: "halt 1 (user, 2026-11-21)"}
+  - {office: Public Works, name: C. K. Ibrahim Saheb, from: "1961-02-01", seat: Manjeshwaram, party: muslim_league, marker: ◆, note: "the League's minister in the coalition; halt 1 (user, 2026-11-21)"}
+  # At 1 Jan 1962: Pattom (PM, Foreign, Defence), Varghese (Finance), C. Kesavan (Home), John Varkey (Industries and Labour), Saraswathi Amma
+  # (Education), A. Kumaran (Health), Itty Kurian (Food and Supply), Ibrahim Saheb (Public Works), Sankaran (Revenue and Land). Speaker P. T. Madhavi.
 
 speaker:
   title: Speaker of the Assembly

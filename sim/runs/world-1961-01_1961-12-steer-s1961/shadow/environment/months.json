@@ -1,0 +1,302 @@
+{
+ "1961-01": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ev_forest_share": 0.2889,
+   "ev_loss_km2": 6.5,
+   "ev_settlers": 250.9,
+   "ev_salinity": 0.869,
+   "ev_landslide_mult_trv": 1.0144
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EV-1",
+   "A-EV-2b",
+   "A-EV-3",
+   "A-EV-3b",
+   "A-EV-4",
+   "A-EV-6",
+   "A-EV-7",
+   "A-EV-8",
+   "A-EV-9"
+  ],
+  "posts": []
+ },
+ "1961-02": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ev_forest_share": 0.2887,
+   "ev_loss_km2": 6.603,
+   "ev_settlers": 256.1,
+   "ev_salinity": 0.869,
+   "ev_landslide_mult_trv": 1.0149
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EV-1",
+   "A-EV-2b",
+   "A-EV-3",
+   "A-EV-3b",
+   "A-EV-4",
+   "A-EV-6",
+   "A-EV-7",
+   "A-EV-8",
+   "A-EV-9"
+  ],
+  "posts": []
+ },
+ "1961-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ev_forest_share": 0.2885,
+   "ev_loss_km2": 6.671,
+   "ev_settlers": 259.4,
+   "ev_salinity": 0.869,
+   "ev_landslide_mult_trv": 1.0155
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EV-1",
+   "A-EV-2b",
+   "A-EV-3",
+   "A-EV-3b",
+   "A-EV-4",
+   "A-EV-6",
+   "A-EV-7",
+   "A-EV-8",
+   "A-EV-9"
+  ],
+  "posts": []
+ },
+ "1961-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ev_forest_share": 0.2884,
+   "ev_loss_km2": 6.699,
+   "ev_settlers": 260.9,
+   "ev_salinity": 0.869,
+   "ev_landslide_mult_trv": 1.016
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EV-1",
+   "A-EV-2b",
+   "A-EV-3",
+   "A-EV-3b",
+   "A-EV-4",
+   "A-EV-6",
+   "A-EV-7",
+   "A-EV-8",
+   "A-EV-9"
+  ],
+  "posts": []
+ },
+ "1961-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ev_forest_share": 0.2882,
+   "ev_loss_km2": 6.644,
+   "ev_settlers": 258.0,
+   "ev_salinity": 0.869,
+   "ev_landslide_mult_trv": 1.0165
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EV-1",
+   "A-EV-2b",
+   "A-EV-3",
+   "A-EV-3b",
+   "A-EV-4",
+   "A-EV-6",
+   "A-EV-7",
+   "A-EV-8",
+   "A-EV-9"
+  ],
+  "posts": []
+ },
+ "1961-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ev_forest_share": 0.288,
+   "ev_loss_km2": 6.601,
+   "ev_settlers": 255.9,
+   "ev_salinity": 1.0,
+   "ev_landslide_mult_trv": 1.0171
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EV-1",
+   "A-EV-2b",
+   "A-EV-3",
+   "A-EV-3b",
+   "A-EV-4",
+   "A-EV-6",
+   "A-EV-7",
+   "A-EV-8",
+   "A-EV-9"
+  ],
+  "posts": []
+ },
+ "1961-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ev_forest_share": 0.2878,
+   "ev_loss_km2": 6.57,
+   "ev_settlers": 254.9,
+   "ev_salinity": 1.0,
+   "ev_landslide_mult_trv": 1.0176
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EV-1",
+   "A-EV-2b",
+   "A-EV-3",
+   "A-EV-3b",
+   "A-EV-4",
+   "A-EV-6",
+   "A-EV-7",
+   "A-EV-8",
+   "A-EV-9"
+  ],
+  "posts": []
+ },
+ "1961-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ev_forest_share": 0.2877,
+   "ev_loss_km2": 6.723,
+   "ev_settlers": 263.4,
+   "ev_salinity": 1.0,
+   "ev_landslide_mult_trv": 1.0182
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EV-1",
+   "A-EV-2b",
+   "A-EV-3",
+   "A-EV-3b",
+   "A-EV-4",
+   "A-EV-6",
+   "A-EV-7",
+   "A-EV-8",
+   "A-EV-9"
+  ],
+  "posts": []
+ },
+ "1961-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ev_forest_share": 0.2875,
+   "ev_loss_km2": 6.638,
+   "ev_settlers": 259.9,
+   "ev_salinity": 1.0,
+   "ev_landslide_mult_trv": 1.0187
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EV-1",
+   "A-EV-2b",
+   "A-EV-3",
+   "A-EV-3b",
+   "A-EV-4",
+   "A-EV-6",
+   "A-EV-7",
+   "A-EV-8",
+   "A-EV-9"
+  ],
+  "posts": []
+ },
+ "1961-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ev_forest_share": 0.2873,
+   "ev_loss_km2": 6.492,
+   "ev_settlers": 253.5,
+   "ev_salinity": 1.0,
+   "ev_landslide_mult_trv": 1.0192
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EV-1",
+   "A-EV-2b",
+   "A-EV-3",
+   "A-EV-3b",
+   "A-EV-4",
+   "A-EV-6",
+   "A-EV-7",
+   "A-EV-8",
+   "A-EV-9"
+  ],
+  "posts": []
+ },
+ "1961-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ev_forest_share": 0.2872,
+   "ev_loss_km2": 6.449,
+   "ev_settlers": 252.5,
+   "ev_salinity": 1.0,
+   "ev_landslide_mult_trv": 1.0198
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EV-1",
+   "A-EV-2b",
+   "A-EV-3",
+   "A-EV-3b",
+   "A-EV-4",
+   "A-EV-6",
+   "A-EV-7",
+   "A-EV-8",
+   "A-EV-9"
+  ],
+  "posts": []
+ },
+ "1961-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ev_forest_share": 0.287,
+   "ev_loss_km2": 6.432,
+   "ev_settlers": 252.7,
+   "ev_salinity": 0.78,
+   "ev_landslide_mult_trv": 1.0203
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-EV-1",
+   "A-EV-2b",
+   "A-EV-3",
+   "A-EV-3b",
+   "A-EV-4",
+   "A-EV-6",
+   "A-EV-7",
+   "A-EV-8",
+   "A-EV-9"
+  ],
+  "posts": []
+ }
+}

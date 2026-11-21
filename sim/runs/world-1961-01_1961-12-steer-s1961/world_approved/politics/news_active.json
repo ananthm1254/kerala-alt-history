@@ -1,0 +1,35 @@
+[
+  {
+    "source": "bus:bank_failed:ev-1961-10-money-0001",
+    "event": {
+      "grievance": {
+        "prices": 0.015
+      },
+      "approval": -0.005
+    },
+    "left": 3,
+    "start": "1961-10"
+  },
+  {
+    "source": "bus:bank_failed:ev-1961-11-money-0001",
+    "event": {
+      "grievance": {
+        "prices": 0.015
+      },
+      "approval": -0.005
+    },
+    "left": 4,
+    "start": "1961-11"
+  },
+  {
+    "source": "bus:bank_failed:ev-1961-12-money-0001",
+    "event": {
+      "grievance": {
+        "prices": 0.015
+      },
+      "approval": -0.005
+    },
+    "left": 5,
+    "start": "1961-12"
+  }
+]

@@ -1,9 +1,10 @@
 # World State
 
-*As of: **1 January 1961** (approved 2026-11-21; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
+*As of: **1 January 1962** (approved 2026-11-22; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
+- **1961 cycle (2026-11-22), approved (user: "Ok continue, approve as recommended"):** run `world-1961-01_1961-12-steer-s1961` approved (`world_approved`); indicators appended; "State at 1 January 1962" below; Act papers for Acts 20 and 23. **Next:** the build session on `collab/BUILDS-BEFORE-1962.md` (A1-A9, C1-C22, D1, M1-M6; skill year-builds), then the 1962 kickoff from `world-1961-01_1961-12-steer-s1961/world_approved`, with the Land Reforms Bill's shock copied into `sim/steer/1962.yaml`.
 - **1960 cycle (2026-11-21), approved (user: "All as recommended"):** run `world-1960-01_1960-12-steer-s1960` approved (`world_approved`); indicators appended; "State at 1 January 1961" below; Act papers for Acts 1, 3, 7 and 13. No month pages from 1960 (the year page's Chronology). **Next:** the build session on `collab/BUILDS-BEFORE-1961.md` (A1-A5, C11-C20, M1-M6; skill year-builds), then the 1961 kickoff from `world-1960-01_1960-12-steer-s1960/world_approved`.
 - **1959 cycle (2026-11-21), approved (halt pilot, `collab/pilot/1959-halt-format.md`):** the user approved the batch as recommended
   (decisions 1-4 (a)); run `world-1959-01_1959-12-steer-s1959` approved (`world_approved`); indicators appended; "State at 1 January
@@ -151,6 +152,86 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1962 (approved 2026-11-22; batch 1961, run world-1961-01_1961-12-steer-s1961; no month pages, the year page's Chronology)
+- **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC), at the head of the **KSC-League coalition** formed 1 February
+  1961, the Kingdom's first.
+  - **Cabinet:** Varghese (Finance), C. Kesavan (Home), John Varkey (Industries and Labour), Itty Kurian (Food and Supply), and from 1 February
+    S. Sankaran (Revenue and Land), G. A. Saraswathi Amma (Education, the first woman minister), A. Kumaran (Health) and C. K. Ibrahim Saheb
+    (League, Public Works). Vasudevan Unnithan, Usman Saheb, Seethi Moulavi and Kumaran Panicker lost their seats.
+  - **Speaker:** P. T. Madhavi (KSC, Neyyattinkara).
+  - **The House:** elected February 1961 (turnout 77.3%): KSC 79, CPK 63, League 9, TMK 9. The Government held **88 of 160**, and
+    **87 of 159** after R. K. Kunjan (KSC, Vamanapuram) died in November; the by-election falls in 1962.
+    - **Votes:** the Appropriation Act 84-67 (February); no-confidence lost **70-73** (July) after seven Government members broke ranks;
+      the Finance Act carried **82-69** (August); the agricultural income tax 83-9 after a CPK walkout (November).
+  - **Opinion:** approval **32.9%** (Dec; 29.7% in January); vote intention **KSC 39.6%, CPK 31.9%**.
+  - **Legislation:** **29 Acts** in 1961, and three ordinances in January while the House was dissolved. The Acts with effects:
+    - the [[Constitution of Kerala (Amendment) Act 1961]] (Act 7: the reserved seats of the former slave castes to 25 September 1971);
+    - the [[Kerala Finance Act 1961]] (Act 12);
+    - the [[Kerala National Food Security Corporation Act 1961]] (Act 20: the Corporation from 1 April 1962);
+    - the [[Kerala Agricultural Income Tax (Amendment) Act 1961]] (Act 23: the full 1957-58 schedule from 1 April 1962, companies 25-35%).
+  - **Before the House:** the [[Kerala Land Reforms Bill, 1961]] (introduced 2 November, leave 115-9; select committee), to pass by March
+    1962 and be in force on 1 April 1962. The 1962 steer must carry its shock (`land-reforms-1961`; builds D1).
+- **Senate of Kerala:** unchanged in 1961, **KSC 32, CPK 9, IND 3, KML 3, TMK 2, LOY 1** (four names in both halves, C6). The half elected in
+  1956 retires in **March 1962**: the renewal falls in the spring.
+- **Constitution and what is due:**
+  - The reserved seats run to **25 September 1971**; tribal seats wait for the post-census delimitation.
+  - The Kingdom's census was taken on 1 March 1961 (about 22.5 million); a delimitation on it follows, its map for the 1966 election.
+  - **Local government:** the panchayats received their first grant, a tenth of land revenue, from 1 April 1961.
+  - The Devikulam inquiry has still not reported; its judge is unnamed.
+- **Food:** the ration has been sold **at cost** since January 1961, repriced each month, with no subsidy. The [[Kerala National Food Security
+  Corporation]] takes over the ration's stocks and the equalisation account on **1 April 1962**. It buys, stores and sells at the issue price
+  and keeps its surpluses, and borrows to carry any subsidy the Government orders. A price control lasts a quarter unless the House renews
+  it. Rice stocks **2.57 months** (Dec).
+- **Planning:** the [[Second Five-Year Plan (Kerala)]]'s third Annual Plan, 1961-62, runs at **0.8** of its phased pace. The Soviet credit is
+  drawn at Rs 62 lakh a year.
+  - **Projects:** [[Kayamkulam Thermal Power Station]] unit 1 (30 MW) opened 1 June; work on enlarging the [[Alupuram aluminium smelter]]
+    began in October. 32 development projects are open, with 8,184 jobs.
+- **Money and budget:** the ME 1137 budget (5 Jul): revenue **Rs 5,195 lakh** (Rs 324 lakh from the year's four tax steps), spending
+  **Rs 7,554 lakh**, deficit **Rs 2,359 lakh**, of which Rs 467 lakh is a ration provision carried over from 1960 (C22).
+  - 1961's accounts: net lending **-Rs 2,974 lakh** (-3.9% of GDP); public debt 15.9% of GDP (domestic Rs 10,440 lakh, external
+    Rs 1,619 lakh). Tax is 6.3% of GDP.
+  - The 1961-62 revenue and deficit may be revised once the 1962 builds turn on the tax and finance engines (A5, A8; user, 2026-11-21).
+  - **The RBK:** reserves **Rs 51.8 crore** (Rs 66.2 crore a year before), cover **4.1 months**; notes Rs 90.4 crore; peg 1:1. The current
+    account ran at -Rs 2,004 lakh (-2.6% of GDP).
+- **Economy:** GDP **Rs 759 crore** at current prices, **Rs 335 a head**, **1.00 times India's** (1.02 in 1960).
+  - **Growth:** real growth **1.5%**; real income per head **-0.7%** (population +2.14%). Rubber export prices fell about 21% and pepper
+    about 30%; the harvest stood still.
+  - **Prices:** consumer index **426.7** (Dec; 441.7 in January), **-1.6%** on the year.
+  - **Poverty and jobs:** poverty **48.4%** (12-month household mean; econ 48.8%); unemployment **3.7%** in December (labour engine).
+  - **Rice:** harvest **1.18 Mt** (1.19 in 1960).
+  - **Trade:** exports 17.5% of GDP, imports 21.9%.
+  - Six small banks failed in the year. Vanaja Textiles is under strain (C19).
+- **Language and the border:** quiet. Tamil-taluk support about 1.5%, Canara under 0.2%.
+- **Land:** the Commission's report was published in July; an adjournment motion on Malabar evictions was lost 65-81. The Land Reforms Bill
+  is before a select committee: a ceiling of 15 acres of double-crop paddy for a family of five (25 at most; plantations and trusts exempt),
+  fair rent in Travancore and Cochin, tenants' purchase at 12 times the fair rent, transfers after 2 November 1961 disregarded. A land
+  grievance ran from July.
+- **Order:** floods in central Travancore and Cochin (July, about 42 dead) and Canara (September, about 14); a Hindu-Muslim clash at Manjeri
+  (3 December; 7 injured, 77 arrested).
+- **Foreign:**
+  - **The Non-Aligned:** the Kingdom attended the Belgrade summit (September); the Prime Minister spoke for armed neutrality.
+  - **The Soviet Union:** its funding of the CPK (about Rs 8.3 lakh a year) was exposed again in November and referred to the police under
+    the 1957 Act; the credit's draws go on. (The 1960 section called the October 1960 exposure the second; it was the third, after 1956 and
+    1957.)
+  - **India:** took Goa (December); the Kingdom welcomed the end of colonial rule while regretting the use of force.
+  - **Ceylon:** the Federal Party's satyagraha and the April emergency; the Kingdom's note on Kerala nationals. The talks are still open.
+- **Society and sport:**
+  - **Population:** **22.89 M** (Dec 1961); birth rate 36.4, death rate 15.7; adult literacy 64.7%; urban share 15.3%.
+  - **Family planning:** 140 clinics; 216,332 sterilisations in all.
+  - **The High Range Colonisation Scheme:** 10,719 families.
+  - **Sport:** FACT SC (Alwaye) won the 1960-61 league; Malabar the inter-division title (1-0 Cochin).
+- **Hidden (never on a page unless exposed):**
+  - US covert spending, about Rs 6 lakh a year, unexposed.
+  - The High Range scheme's language aim; the minority practice gap (D4).
+- **Gaps (method), before the 1962 kickoff:** the whole list is `collab/BUILDS-BEFORE-1962.md`. Most pressing:
+  - the goods distribution and the Food Security Corporation (A1, A7), before 1 April 1962;
+  - local-body finance (A2); the rice-cost jump (A3); Senate duplicates before the renewal (A4);
+  - revenue that grows (A5), credit that reaches firms (A6), company accounts and the finance links live from 1962-01 (A8), and ten more
+    links (A9);
+  - constitutional bills at two thirds (C21); the ration budget line (C22); carrying the Land Reforms Bill (D1).
+
+  Rule from 2026-11-21: only breaking faults are fixed mid-year.
 
 ## State at 1 January 1961 (approved 2026-11-21; batch 1960, run world-1960-01_1960-12-steer-s1960; no month pages, the year page's Chronology)
 - **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC). Cabinet unchanged through 1960: Varghese (Finance),

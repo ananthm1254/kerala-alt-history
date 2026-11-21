@@ -1,8 +1,8 @@
 ---
 period: 1961
-status: proposed          # skeleton -> proposed (year proposal for the user) -> approved
-summary: ""
-sim_runs: [kickoff-1961-s1961, _p1961_preview]
+status: approved          # skeleton -> proposed (year proposal for the user) -> approved
+summary: "The KSC falls two short and governs with the League (88 of 160); the ration is sold at cost and a Food Security Corporation is founded; the agricultural income tax is restored and a Land Reforms Bill introduced; growth slows to 1.5% as rubber and pepper fall, and reserve cover drops to 4.1 months."
+sim_runs: [world-1961-01_1961-12-steer-s1961, kickoff-1961-s1961]
 months: []   # no month pages from 1960 (user, 2026-11-21): the Chronology
 ---
 
@@ -294,7 +294,105 @@ private investment, export manufacturing, saving) are due by about 1965.
 - Jul: The budget and the economic survey
 
 ## The year in brief
-<!-- At the close: one paragraph per domain that moved, with links to the months. -->
+See "The 1961 batch" below.
+
+## The 1961 batch (approved)
+*Written by Claude (Opus 5.5), 2026-11-22. No month pages: the year is recorded in the Chronology below. **Approved by the user in advance,
+2026-11-21 ("Ok continue, approve as recommended").***
+
+**Run:** `world-1961-01_1961-12-steer-s1961`, seed 1961.
+- The three halts were answered in the session: `collab/1961-halts.md`.
+- Archives r1-r3 are each halt's paused run.
+- Review: `collab/1961-run-review.md` (R1-R15).
+
+### What changed after the proposal
+- **Halt 1, the election and the spring session (February).**
+  - The KSC fell two seats short.
+  - The [[Pattom Thanu Pillai|Pattom]] ministry continued as a KSC-League coalition (88 of 160).
+  - Four ministers were sworn in for the four who lost their seats.
+  - The reserved-seats amendment was carried.
+- **Halt 2, June (the budget and the Plan).**
+  - The budget was taken as drafted, and the Plan's third tranche at pace 0.8.
+  - The taxation engine's household link went live from July (your word: "switch the tax engine on now").
+  - The Rs 467 lakh ration line is kept and goes to builds (C22).
+  - The Land Reforms Commission's report was published at the budget session.
+- **Halt 3, the winter session (November).**
+  - The agricultural income tax was restored to its full 1957-58 schedule.
+  - The Food Security Corporation Act was passed.
+  - The Land Reforms Bill was introduced and goes to a select committee.
+  - The Soviet-funding exposure was referred to the police, with a statement laid before the House.
+- **Review.** All fifteen findings were accepted or queued. The engine's 84-9 count on the amendment is a known fault (C21); pages say "with
+  the support of all parties".
+
+### Method this year
+- **The fact-check step is removed** from the year skills (your rule).
+- **Only breaking faults are fixed mid-year:** none arose. Every other fault went to `collab/BUILDS-BEFORE-1962.md` (C14, C18-C22, D1).
+- **The simulate skill gained a "Quick reads for a halt card" list** and the year's mechanics (the look-ahead's limits, pinned bills across
+  years, titles without the year).
+
+### The year in brief
+- **Politics.**
+  - The second general election (February, the 1951-census map of 160 seats, turnout 77.3%) gave the KSC 79 seats and the CPK 63, with 9
+    each for the League and the TMK ([[1961 Kerala general election]]).
+  - The [[Pattom ministry (1961)|Kingdom's first coalition]] holds 88 seats, 87 of 159 after the death of R. K. Kunjan (KSC, Vamanapuram) in November.
+  - [[A. K. Gopalan]]'s July no-confidence motion was lost by three votes (70-73) after seven Government members broke ranks.
+  - Approval rose from 29.7% to 32.9%. Vote intention ends at KSC 39.6% and CPK 31.9%.
+  - Soviet funding of the CPK was exposed again in November.
+- **Law.** **29 Acts.** Among them:
+  - the [[Constitution of Kerala (Amendment) Act 1961]] (Act 7: the reserved seats to 1971);
+  - the [[Kerala Finance Act 1961]] (Act 12);
+  - the [[Kerala National Food Security Corporation Act 1961]] (Act 20);
+  - the [[Kerala Agricultural Income Tax (Amendment) Act 1961]] (Act 23).
+
+  The [[Kerala Land Reforms Bill, 1961]] is before a select committee.
+- **Food.**
+  - The ration has been sold at cost from January, repriced each month.
+  - The [[Kerala National Food Security Corporation]] takes it over on 1 April 1962.
+- **Money and the Plan.**
+  - The ME 1137 budget (5 July): revenue Rs 5,195 lakh, spending Rs 7,554 lakh, a deficit of Rs 2,359 lakh. The deficit includes a
+    Rs 467 lakh ration provision carried over from 1960.
+  - The Plan's third tranche runs at 0.8.
+  - Kayamkulam unit 1 opened (June); the Alupuram smelter enlargement began (October).
+- **Economy.**
+  - Real growth **1.5%** (5.3% in 1960); income per head Rs 335, **-0.7%** real. Rubber and pepper prices fell, and the rice harvest
+    stood still (1.18 Mt).
+  - Prices **-1.6%** (December). Poverty **48.4%** (12-month mean). Unemployment 3.7% in December.
+  - **The reserves fall again:** from Rs 6,618 lakh to Rs 5,182 lakh, with cover at **4.1 months** in December (5.2 a year earlier). The
+    current account is -2.6% of GDP.
+- **Disasters and order.**
+  - The July floods in central Travancore and Cochin killed about 42, and the September floods in Canara about 14.
+  - A clash at Manjeri in December left 7 injured.
+  - Six small banks failed.
+- **Abroad.**
+  - The Kingdom attended the Belgrade Non-Aligned summit (September).
+  - It noted the Ceylon satyagraha with concern for Kerala nationals.
+  - It welcomed the end of Portuguese rule in Goa while regretting the use of force.
+- **Society.** Population **22.89 million**; birth rate 36.4, death rate 15.7; adult literacy 64.7%. The High Range colonies reach 10,719
+  families.
+- **Sport.** FACT SC (Alwaye) win the 1960-61 league; Malabar beat Cochin 1-0 in the inter-division final.
+- **Against India.** Income per head is **1.00** of India's (1.02 in 1960).
+
+### Open points (not decisions)
+- The Vamanapuram by-election falls in 1962. The member who died, R. K. Kunjan (KSC), is named from the approved World's House roll (run review R6).
+- The Land Reforms Bill must pass by March 1962 to come into force on 1 April. Its shock is carried into the 1962 steer (D1).
+- The 1961-62 revenue and deficit may be revised once the 1962 builds turn on the finance and tax engines (C22, A5, A8).
+- Vanaja Textiles is still drawn to fail and kept open (C19).
+
+### Decisions for the user (all approved as recommended, in advance)
+1. **The year page and the Chronology.** (a) Approve as drafted. **Recommended: (a).** *Done: approved.*
+2. **The wiki pages:**
+   - the [[1961 Kerala general election]] and the [[Pattom ministry (1961)]];
+   - the four Acts above;
+   - the [[Kerala Land Reforms Bill, 1961]];
+   - the [[Kerala National Food Security Corporation]] and the [[Land Reforms Commission]].
+
+   (a) Approve. **Recommended: (a).** *Done: approved.*
+3. **Act papers** for the Acts whose contents were settled at a halt, skill bill-paper.
+   - (a) The agricultural income tax (Act 23) and the Corporation (Act 20); the Land Reforms Bill once it passes in 1962.
+   - (b) None.
+   - **Recommended: (a).** *Done: two Act papers.*
+4. **The approved World and the State at 1 January 1962.** (a) Build them at approval, then the 1962 build session on
+   `collab/BUILDS-BEFORE-1962.md`. **Recommended: (a).** *Done.*
 
 ## Chronology
 Markers: (R) real; (◇) real but altered; (◆) alternate, decided by the user; (S) the steering run `world-1961-01_1961-12-steer-s1961`.
@@ -313,7 +411,7 @@ No month pages from 1960 (user, 2026-11-21); this list is the year's record.
 **February**
 - February (S): the second general election, on the 1951-census map of 160 seats (turnout 77.3%): [[Kerala State Congress]] 79 seats
   (43.3%), [[Communist Party of Kerala]] 63 (34.6%), [[Kerala Muslim League]] 9, [[Tamizh Makkal Katchi]] 9. The KSC falls two short of
-  a majority ([[Kerala general election, 1961]]).
+  a majority ([[1961 Kerala general election]]).
 - 1 Feb (◆): [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]] forms a **KSC-League coalition** (88 of 160), the Kingdom's first. Four
   ministers have lost their seats. [[S. Sankaran]] (Revenue and Land), [[G. A. Saraswathi Amma]] (Education, the first woman minister),
   [[A. Kumaran]] (Health) and [[C. K. Ibrahim Saheb]] (League, Public Works) are sworn in.
@@ -370,7 +468,7 @@ No month pages from 1960 (user, 2026-11-21); this list is the year's record.
   reach 10,719 families.
 
 **November**
-- 2 Nov (S): the winter session opens. The member for Vamanapuram has died; the by-election falls in 1962. The Government holds 87
+- 2 Nov (S): the winter session opens. The member for Vamanapuram, R. K. Kunjan (KSC), has died; the by-election falls in 1962. The Government holds 87
   of 159.
 - 2 Nov (◆): [[S. Sankaran]] introduces the **[[Kerala Land Reforms Bill, 1961]]** (leave 115-9):
   - a ceiling of 15 acres of double-crop paddy for a family of five (one more a member, 25 at most), with plantations and trusts exempt;
@@ -383,7 +481,7 @@ No month pages from 1960 (user, 2026-11-21); this list is the year's record.
   Act 20). It establishes the Corporation from 1 April 1962, which will take over the ration.
 - 6 Nov (◆): the [[Kerala Agricultural Income Tax (Amendment) Act 1961]] restores the full 1957-58 schedule from 1 April 1962
   (companies 25-35%). It is carried 83-9 after the CPK walks out, calling it too little, too late (assent 27 November, Act 23).
-- November (S): **Soviet funding of the CPK is exposed a second time** (about Rs 8.3 lakh a year). The Government refers it to the
+- November (S): **Soviet funding of the CPK is exposed again** (about Rs 8.3 lakh a year). The Government refers it to the
   police under the [[Kerala Foreign Contributions (Regulation) Act 1957]] and lays a statement before the House (◆).
 - 5-14 Nov (R): Nehru visits the United States.
 

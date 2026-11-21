@@ -1,0 +1,122 @@
+{
+ "year": 1960,
+ "poll_date": "1960-11-15",
+ "rounds": [
+  {
+   "round": 1,
+   "counted": "Travancore",
+   "bodies_in_round": 470,
+   "bodies": 470,
+   "councils": {
+    "kerala_state_congress": 326,
+    "ttnc": 84,
+    "communist_party": 58,
+    "loyalist": 2
+   },
+   "no_majority": 35,
+   "wards": {
+    "kerala_state_congress": 2846,
+    "communist_party": 1030,
+    "loyalist": 70,
+    "muslim_league": 0,
+    "independents": 9,
+    "ttnc": 682,
+    "kannada_janata_vedike": 0,
+    "kerala_socialist_party": 7
+   },
+   "councils_by_division": {
+    "travancore": {
+     "kerala_state_congress": 326,
+     "ttnc": 84,
+     "communist_party": 58,
+     "loyalist": 2
+    }
+   },
+   "date": "1960-11-16"
+  },
+  {
+   "round": 2,
+   "counted": "Cochin",
+   "bodies_in_round": 116,
+   "bodies": 586,
+   "councils": {
+    "kerala_state_congress": 419,
+    "ttnc": 84,
+    "communist_party": 81,
+    "loyalist": 2
+   },
+   "no_majority": 43,
+   "wards": {
+    "kerala_state_congress": 3554,
+    "communist_party": 1397,
+    "loyalist": 75,
+    "muslim_league": 0,
+    "independents": 16,
+    "ttnc": 682,
+    "kannada_janata_vedike": 0,
+    "kerala_socialist_party": 16
+   },
+   "councils_by_division": {
+    "cochin": {
+     "kerala_state_congress": 93,
+     "communist_party": 23
+    },
+    "travancore": {
+     "kerala_state_congress": 326,
+     "ttnc": 84,
+     "communist_party": 58,
+     "loyalist": 2
+    }
+   },
+   "date": "1960-11-17"
+  },
+  {
+   "round": 3,
+   "counted": "Malabar and Canara",
+   "bodies_in_round": 780,
+   "bodies": 1366,
+   "councils": {
+    "kerala_state_congress": 806,
+    "communist_party": 402,
+    "ttnc": 84,
+    "muslim_league": 71,
+    "loyalist": 3
+   },
+   "no_majority": 99,
+   "wards": {
+    "kerala_state_congress": 6617,
+    "communist_party": 4469,
+    "loyalist": 99,
+    "muslim_league": 686,
+    "independents": 17,
+    "ttnc": 682,
+    "kannada_janata_vedike": 7,
+    "kerala_socialist_party": 18
+   },
+   "councils_by_division": {
+    "canara": {
+     "kerala_state_congress": 345,
+     "muslim_league": 48,
+     "communist_party": 28,
+     "loyalist": 1
+    },
+    "cochin": {
+     "kerala_state_congress": 93,
+     "communist_party": 23
+    },
+    "malabar": {
+     "communist_party": 293,
+     "kerala_state_congress": 42,
+     "muslim_league": 23
+    },
+    "travancore": {
+     "kerala_state_congress": 326,
+     "ttnc": 84,
+     "communist_party": 58,
+     "loyalist": 2
+    }
+   },
+   "date": "1960-11-18"
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "1961-01": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "wd_remittances_delta_lakh": 55.95,
+   "wd_population_delta": 2851437.0,
+   "wd_persons_absent": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1961-02": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "wd_remittances_delta_lakh": 56.05,
+   "wd_population_delta": 2890369.0,
+   "wd_persons_absent": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1961-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "wd_remittances_delta_lakh": 58.9,
+   "wd_population_delta": 2929383.0,
+   "wd_persons_absent": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1961-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "wd_remittances_delta_lakh": 56.82,
+   "wd_population_delta": 2968472.0,
+   "wd_persons_absent": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1961-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "wd_remittances_delta_lakh": 57.97,
+   "wd_population_delta": 3007641.0,
+   "wd_persons_absent": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1961-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "wd_remittances_delta_lakh": 57.14,
+   "wd_population_delta": 3046885.0,
+   "wd_persons_absent": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1961-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "wd_remittances_delta_lakh": 56.65,
+   "wd_population_delta": 3086200.0,
+   "wd_persons_absent": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1961-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "wd_remittances_delta_lakh": 56.66,
+   "wd_population_delta": 3125550.0,
+   "wd_persons_absent": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1961-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "wd_remittances_delta_lakh": 61.1,
+   "wd_population_delta": 3164907.0,
+   "wd_persons_absent": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1961-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "wd_remittances_delta_lakh": 59.95,
+   "wd_population_delta": 3204339.0,
+   "wd_persons_absent": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1961-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "wd_remittances_delta_lakh": 57.42,
+   "wd_population_delta": 3243863.0,
+   "wd_persons_absent": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1961-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "wd_remittances_delta_lakh": 57.4,
+   "wd_population_delta": 3283466.0,
+   "wd_persons_absent": 1
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ }
+}

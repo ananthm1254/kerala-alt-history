@@ -1,0 +1,266 @@
+{
+ "1961-01": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cs_exclusion_dalit": 0.981,
+   "cs_caste_hurt_dalit": 0.366,
+   "cs_tension_hm": 1.0,
+   "cs_posts_ratio_dalit": 0.8076,
+   "cs_posts_ratio_muslim": 0.6051
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CS-3",
+   "A-CS-4",
+   "A-CS-5",
+   "A-CS-7",
+   "A-CS-8",
+   "A-CS-9"
+  ],
+  "posts": []
+ },
+ "1961-02": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cs_exclusion_dalit": 0.981,
+   "cs_caste_hurt_dalit": 0.3694,
+   "cs_tension_hm": 1.0,
+   "cs_posts_ratio_dalit": 0.8076,
+   "cs_posts_ratio_muslim": 0.6051
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CS-3",
+   "A-CS-4",
+   "A-CS-5",
+   "A-CS-7",
+   "A-CS-8",
+   "A-CS-9"
+  ],
+  "posts": []
+ },
+ "1961-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cs_exclusion_dalit": 0.981,
+   "cs_caste_hurt_dalit": 0.3712,
+   "cs_tension_hm": 1.0,
+   "cs_posts_ratio_dalit": 0.8076,
+   "cs_posts_ratio_muslim": 0.6051
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CS-3",
+   "A-CS-4",
+   "A-CS-5",
+   "A-CS-7",
+   "A-CS-8",
+   "A-CS-9"
+  ],
+  "posts": []
+ },
+ "1961-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cs_exclusion_dalit": 0.981,
+   "cs_caste_hurt_dalit": 0.3687,
+   "cs_tension_hm": 1.0,
+   "cs_posts_ratio_dalit": 0.8081,
+   "cs_posts_ratio_muslim": 0.605
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CS-3",
+   "A-CS-4",
+   "A-CS-5",
+   "A-CS-7",
+   "A-CS-8",
+   "A-CS-9"
+  ],
+  "posts": []
+ },
+ "1961-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cs_exclusion_dalit": 0.981,
+   "cs_caste_hurt_dalit": 0.369,
+   "cs_tension_hm": 1.0,
+   "cs_posts_ratio_dalit": 0.8083,
+   "cs_posts_ratio_muslim": 0.6049
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CS-3",
+   "A-CS-4",
+   "A-CS-5",
+   "A-CS-7",
+   "A-CS-8",
+   "A-CS-9"
+  ],
+  "posts": []
+ },
+ "1961-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cs_exclusion_dalit": 0.981,
+   "cs_caste_hurt_dalit": 0.3717,
+   "cs_tension_hm": 1.0,
+   "cs_posts_ratio_dalit": 0.8083,
+   "cs_posts_ratio_muslim": 0.6047
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CS-3",
+   "A-CS-4",
+   "A-CS-5",
+   "A-CS-7",
+   "A-CS-8",
+   "A-CS-9"
+  ],
+  "posts": []
+ },
+ "1961-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cs_exclusion_dalit": 0.981,
+   "cs_caste_hurt_dalit": 0.3683,
+   "cs_tension_hm": 1.0,
+   "cs_posts_ratio_dalit": 0.809,
+   "cs_posts_ratio_muslim": 0.6047
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CS-3",
+   "A-CS-4",
+   "A-CS-5",
+   "A-CS-7",
+   "A-CS-8",
+   "A-CS-9"
+  ],
+  "posts": []
+ },
+ "1961-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cs_exclusion_dalit": 0.981,
+   "cs_caste_hurt_dalit": 0.3652,
+   "cs_tension_hm": 1.0,
+   "cs_posts_ratio_dalit": 0.8197,
+   "cs_posts_ratio_muslim": 0.6057
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CS-3",
+   "A-CS-4",
+   "A-CS-5",
+   "A-CS-7",
+   "A-CS-8",
+   "A-CS-9"
+  ],
+  "posts": []
+ },
+ "1961-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cs_exclusion_dalit": 0.981,
+   "cs_caste_hurt_dalit": 0.3654,
+   "cs_tension_hm": 1.0,
+   "cs_posts_ratio_dalit": 0.82,
+   "cs_posts_ratio_muslim": 0.6057
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CS-3",
+   "A-CS-4",
+   "A-CS-5",
+   "A-CS-7",
+   "A-CS-8",
+   "A-CS-9"
+  ],
+  "posts": []
+ },
+ "1961-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cs_exclusion_dalit": 0.981,
+   "cs_caste_hurt_dalit": 0.3678,
+   "cs_tension_hm": 1.0,
+   "cs_posts_ratio_dalit": 0.82,
+   "cs_posts_ratio_muslim": 0.6056
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CS-3",
+   "A-CS-4",
+   "A-CS-5",
+   "A-CS-7",
+   "A-CS-8",
+   "A-CS-9"
+  ],
+  "posts": []
+ },
+ "1961-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cs_exclusion_dalit": 0.981,
+   "cs_caste_hurt_dalit": 0.3656,
+   "cs_tension_hm": 1.0,
+   "cs_posts_ratio_dalit": 0.8204,
+   "cs_posts_ratio_muslim": 0.6055
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CS-3",
+   "A-CS-4",
+   "A-CS-5",
+   "A-CS-7",
+   "A-CS-8",
+   "A-CS-9"
+  ],
+  "posts": []
+ },
+ "1961-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "cs_exclusion_dalit": 0.981,
+   "cs_caste_hurt_dalit": 0.3627,
+   "cs_tension_hm": 1.0,
+   "cs_posts_ratio_dalit": 0.821,
+   "cs_posts_ratio_muslim": 0.6055
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-CS-3",
+   "A-CS-4",
+   "A-CS-5",
+   "A-CS-7",
+   "A-CS-8",
+   "A-CS-9"
+  ],
+  "posts": []
+ }
+}
