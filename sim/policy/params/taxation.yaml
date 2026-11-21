@@ -265,3 +265,11 @@ tax.politics.weight:
   default: 1.0
   changes: []
   note: "A-TXE-12 (weak): scale of the burden change the politics link publishes"
+
+tax.links.price_first_month:
+  unit: "switch (1 = on)"
+  default: 0
+  by: "build"
+  changes:
+    - {from: "1961-01", value: 1, by: "build:C15 (1961 builds; 1960 halt 2)"}
+  note: "A-TXE-13: in the month tax.links.budget first goes live, compliance is fitted on the levers priced before that month and a lever that moves in that month is priced as a row (before: the fit absorbed it and no row was posted, so the Land Tax and Abkari Acts of July 1960, commencing the month the link went live, added only about Rs 23 lakh). 0 = the old rule (1960 replays exactly)"

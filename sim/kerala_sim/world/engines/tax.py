@@ -123,20 +123,26 @@ class Tax(BaseEngine):
         if self.priced is None:
             self.priced = dict(lv)                                              # the first month: nothing to price
         first_live = live_budget and self.c is None and tg is not None
-        if first_live:                                                           # A-TXE-9: fitted once, here; no row this month
+        price_first = first_live and float(world.param("tax.links.price_first_month", label) or 0.0) >= 1.0
+        if price_first:                                                          # A-TXE-13 (1961 builds C15): fit on the levers priced before this
+            provisional = ts.fit(ts.model(base, {**lv, **self.priced}, self.cfg), tg, self.cfg)   # month, so a lever that moves in the link's first
+        if first_live:                                                           # A-TXE-9: fitted once, here; no row this month (A-TXE-13: then priced below)
             self.c, self.live_at = dict(provisional), label
             self.calibration = {"label": label, "targets_lakh": {k: round(v, 3) for k, v in tg.items()},
                                 "modelled_lakh": {t: round(mod[t]["yield_lakh"], 3) for t in ts.TAXES},
                                 "compliance": {t: round(self.c[t], 5) for t in ts.TAXES},
                                 "yield_lakh": {t: round(mod[t]["yield_lakh"] * self.c[t], 3) for t in ts.TAXES}}
-            self.priced = dict(lv)
+            if not price_first:
+                self.priced = dict(lv)
+            else:
+                self.calibration["priced_first_month"] = True
         if self.c0 is None and tg:
             self.c0 = dict(provisional)
         c = self.c if self.c is not None else (self.c0 or provisional)
         # price the levers that changed since last month, tax by tax
         rows, changes = [], []
         prev_lv = dict(self.priced)
-        if not first_live:
+        if not first_live or price_first:
             for t in ts.TAXES:
                 moved = [p for p in lv if ts.depends(t, p) and lv[p] != self.priced.get(p)]
                 if not moved:

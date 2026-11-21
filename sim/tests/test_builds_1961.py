@@ -127,3 +127,29 @@ def test_c14_preview_summary_names_the_election_year():
     from kerala_sim.world import gate_c
     src = inspect.getsource(gate_c)
     assert 'out["election_1956"]' not in src and "election_key" in src
+
+
+def _first_live_run(price_first: bool):
+    from kerala_sim import paths
+    from kerala_sim.world import steer as S
+    from kerala_sim.world.runner import run, CanonSource
+    st = S.validate({"year": 1961, "seeds": {"canon": 1961}, "start_from": str(paths.RUNS / START), "reseed": True, "clear_halt": True,
+                     "autonomy": {"autonomous": True}, "elections": copy.deepcopy(ELECTIONS),
+                     "directives": [{"id": "T-C15-uplift", "set_param": "tax.ait.uplift_acres", "value": 10, "from": "1961-01", "reason": "test C15"}]
+                     + ([] if price_first else [{"id": "T-C15-off", "set_param": "tax.links.price_first_month", "value": 0, "from": "1961-01", "reason": "test C15 off arm"}])})
+    w = S.load_world(st)
+    w.steer = st
+    w.by_key["government"].stop_on_fork = False
+    w.by_key["tax"].c = None                     # as if tax.links.budget went live this month: the engine fits compliance now
+    run(w, "1961-01", "1961-01", canon_source=CanonSource())
+    return [r for r in w.by_key["government"].tax_rows if r["id"] == "GT-tax-ait-1961-01"], w.shadow.get("tax", {}).get("year", {}).get("calibration")
+
+
+def test_c15_a_lever_moving_in_the_links_first_month_is_priced():
+    """C15 (A-TXE-13): in the month the budget link first goes live, a lever that moves that month posts its row (fitted on the old levers);
+    with the switch off (the 1960 rule) the fit absorbs it and no row is posted."""
+    on, cal = _first_live_run(True)
+    assert len(on) == 1 and on[0]["lakh"] > 0 and on[0]["year"] == 1962
+    assert cal and cal.get("priced_first_month") is True
+    off, _ = _first_live_run(False)
+    assert off == []
