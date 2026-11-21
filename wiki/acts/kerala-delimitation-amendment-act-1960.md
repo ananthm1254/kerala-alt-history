@@ -25,7 +25,7 @@ aliases: [Delimitation (Amendment) Act 1960]
 
 </div>
 
-The **Kerala Delimitation (Amendment) Act 1960** (Act 1 of 1960) enacted the constituency map of the [[Delimitation Commission 1958|Delimitation Commission]], drawn on the 1951 census, for the [[Popular Assembly of Kerala]].[^chron]
+The **Kerala Delimitation (Amendment) Act 1960** (Act 1 of 1960) enacted the constituency map of the [[Delimitation Commission (1958)|Delimitation Commission]], drawn on the 1951 census, for the [[Popular Assembly of Kerala]].[^chron]
 
 ## Provisions
 - The Commission's map of 160 seats is enacted as reported, without amendment. Thirteen constituencies are replaced.
@@ -37,7 +37,7 @@ The **Kerala Delimitation (Amendment) Act 1960** (Act 1 of 1960) enacted the con
 The bill was the first item of the 1960 spring session, which opened on 3 February with the Maharaja's address. It passed on a voice vote the day after its introduction.[^chron]
 
 ## See also
-- [[Delimitation Commission 1958]]
+- [[Delimitation Commission (1958)]]
 - [[1960]]
 
 ## References

@@ -4,7 +4,7 @@
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
-- **1960 cycle (2026-11-21), phase 2: proposal written, waiting for the user** (`timeline/1960/_year.md`, part 1, sections A-I and M). Kickoff `kickoff-1960-s1960`, preview `_p1960_preview` (to 1961-12), growth probe `sim/backtests/miracle-1960-66/REPORT.md` (the user's question on a 1960-66 miracle: not realistic on today's engines; the status quo ends in a 1963 reserve crisis and devaluation). Fix A-CS-5b (tension index overflow). Real world `research/real/1960.md` researched, not fact-checked. Builds for 1961 queued (C11-C14, M1-M6). **Next:** the user's answers, then phase 3 (steer approved, halts, fact-check) and the steering run.
+- **1960 cycle (2026-11-21), phase 6: the batch written, waiting for the user** (`timeline/1960/_year.md`: "The 1960 batch", the Chronology, annual engines, neighbours; no month pages from 1960). Run `world-1960-01_1960-12-steer-s1960` (halts 1-6 in `collab/1960-halts.md`; review `collab/1960-run-review.md`). Wiki: Acts 1, 3, 7 and 13 of 1960 and the 1960 local elections. Rule from 2026-11-21: only breaking faults are fixed mid-year. **Next:** the user's batch decisions, then year-approve, then the build session on `collab/BUILDS-BEFORE-1961.md` (A1-A5, C11-C20, M1-M6).
 - **1959 cycle (2026-11-21), approved (halt pilot, `collab/pilot/1959-halt-format.md`):** the user approved the batch as recommended
   (decisions 1-4 (a)); run `world-1959-01_1959-12-steer-s1959` approved (`world_approved`); indicators appended; "State at 1 January
   1960" below. Act papers for Acts 2, 8, 12, 14 and 17 follow (skill bill-paper). **Next:** the build session works

@@ -1,9 +1,9 @@
 ---
 period: 1960
 status: proposed          # skeleton -> proposed (year proposal for the user) -> approved
-summary: ""
-sim_runs: []
-months: [1960/01, 1960/02, 1960/03, 1960/04, 1960/05, 1960/06, 1960/07, 1960/08, 1960/09, 1960/10, 1960/11, 1960/12]
+summary: "The KSC ministry holds on through a 77-74 Finance Act (sales tax 4%) and the first panchayat elections (KSC 806 councils, CPK 402); growth 5.3% but the reserves fall to 5.2 months; Soviet funding of the CPK is exposed; a public servants' strike closes the year before the 1961 election."
+sim_runs: [world-1960-01_1960-12-steer-s1960, kickoff-1960-s1960]
+months: []   # no month pages from 1960 (user, 2026-11-21): the Chronology
 ---
 
 # 1960
@@ -286,7 +286,116 @@ about the Kerala nationals waits for a settled government.
 - Nov: Cold War event: its effect on the Communist Party of Kerala (user 2026-10-20) (Moscow conference of communist parties (Sino-Soviet rift public), Moscow: Nov 1960 (month only))
 
 ## The year in brief
-<!-- At the close: one paragraph per domain that moved, with links to the months. -->
+See "The 1960 batch" below.
+
+## The 1960 batch (draft, for the user)
+*Written by Claude (Opus 5.5), 2026-11-21. No month pages this year (user, 2026-11-21): the year is recorded in the Chronology below.*
+
+**Run:** `world-1960-01_1960-12-steer-s1960`, seed 1960.
+- Halts 1-6 were answered in the session: `collab/1960-halts.md`.
+- Archives:
+  - r1-r2: the first runs;
+  - r3: the run with the administration pin error;
+  - r4-r6: each halt's paused run;
+  - r7-stopped: the endorsement rerun, stopped at your word.
+- Review: `collab/1960-run-review.md` (R1-R13).
+
+### What changed after the proposal
+- **Halt 1, spring session (February).**
+  - The order paper was led by the [[Kerala Delimitation (Amendment) Act 1960]].
+  - The [[Kerala Abkari (Amendment) Act 1960]] and the [[Kerala Land Tax (Second Amendment) Act 1960]] were given their contents.
+  - The 1959 duplicate bills were withdrawn. The no-confidence motion was lost 72-78.
+- **Halt 2, June (the budget and the Plan).**
+  - The Plan runs at pace 0.8, with a 4% sales tax and administration held. Rs 350 lakh went to recapitalise the industry account. The
+    ration price is left to the 1961 spring halt.
+  - Your check of spending growth found the ration subsidy, not administration, behind it (builds C15-C18).
+- **Halt 3, the local campaign (August).**
+  - The campaign turned toward the CPK on displeasure at the handling of land and at poverty.
+  - I found my error in the administration pin. 1960 was rerun from January, and January to June replayed exactly.
+  - A dynamic ration subsidy and a targeted PDS are queued for 1961 (C17, C19).
+- **Halt 4 (2 August).** The Finance Bill's third reading was carried 77-74.
+- **Halt 5, winter session (November).** All the bills were taken as paper only; the second Sales Tax amendment was deferred to 1961.
+- **Halt 6, the general-election campaign (November).** There is no pre-poll alliance; a post-poll arrangement is decided at the election
+  halt if needed. The endorsement leanings wait for 1961 (A4).
+- **Review.**
+  - R3: the Soviet-funding exposure is canon. Your change to its effect (A-J2k) waits for 1961 (A5).
+  - R4: the NSS endorsement is stated plainly.
+
+### Method this year
+- **Only breaking faults are fixed mid-year** (your rule, 2026-11-21). The tension-index crash (A-CS-5b) was fixed at the kickoff. Every
+  other fault went to `collab/BUILDS-BEFORE-1961.md`, with ready patches for A4 and A5 in `collab/patches/`.
+- **Month pages are retired.** The year page carries a dated Chronology instead; the skills and `year_status` follow.
+- **One heavy run at a time:** the kickoff, the preview and the probes no longer run together.
+
+### The year in brief
+- **Politics.**
+  - The KSC ministry of [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]] holds **82 of 160** all year.
+  - It wins the February confidence vote 72-78 and the Finance Bill 77-74, but loses two routine bills in November.
+  - Approval holds near 32-33% (31.6% in December). Vote intention ends at KSC 37.6% and CPK 31.0%, a gap of 6.6 points (6.9 in
+    January).
+  - [[K. Ibrahim Haji]] (CPK) dies in April; the CPK holds Manjeri in September.
+  - Soviet funding of the CPK is exposed in October, and the NSS declares for the CPK in December.
+- **Local government.** The first [[1960 Kerala local elections|panchayat elections]] (15 November): KSC 806 councils, CPK 402, TTNC 84,
+  League 71. 1,583 women and 1,910 SC/ST members are elected.
+- **Law.** **28 Acts and 8 Ordinances.** Among them:
+  - [[Kerala Delimitation (Amendment) Act 1960]] (Act 1);
+  - [[Kerala Abkari (Amendment) Act 1960]] (Act 3);
+  - [[Kerala Land Tax (Second Amendment) Act 1960]] (Act 7);
+  - [[Kerala Finance Act 1960]] (Act 13);
+  - the Village Panchayats amendments (Acts 16 and 21).
+- **Money and the Plan.**
+  - The ME 1136 budget (5 July): revenue Rs 4,569 lakh, spending Rs 7,046 lakh, a deficit of Rs 2,477 lakh with its new taxes.
+  - The second Annual Plan runs at 0.8 of its pace.
+  - Kayamkulam is recapitalised: the industry account goes from -Rs 218 lakh to +Rs 118 lakh in August.
+  - Work begins on Walayar cement, the Cochin export processing zone, the electric steel mill and light engineering.
+  - The Engineering College, the export mill and five irrigation projects open.
+- **Economy.**
+  - Real growth **5.3%**; income per head Rs 336, **+3.0%** real. The harvest is flat (1.194 Mt); plantations and the Plan's works carry
+    the growth.
+  - Prices **+2.2%** (December). Poverty **48.6%** (12-month mean; 50.1% in 1959). Unemployment 4.2%.
+  - **The reserves fall:**
+    - the current account is -Rs 1,222 lakh, and RBK reserves go from Rs 7,206 lakh to Rs 6,618 lakh;
+    - cover is **5.2 months** in December (6.8 at the end of 1959);
+    - this is the drain foreseen in June, and the 1961 budget is where it must be met.
+- **Labour.** Strikes:
+  - state transport (21,700 workers, February);
+  - textiles (8,600, August);
+  - **public servants (about 311,000, 27 December, 7 days)**, a month before the poll.
+- **Abroad.**
+  - Congratulations to [[Sirimavo Bandaranaike]] (July) and an offer to reopen the talks on the Kerala nationals.
+  - India's PL-480 agreement and the Indus Waters Treaty; the Moscow conference shows the Sino-Soviet rift.
+- **Society.** Population **22.42 million**; birth rate 37.3, death rate 15.9; adult literacy 64.1%. The High Range Colonisation Scheme
+  reaches 60 colonies (9,759 families).
+- **Sport.** Kollam Cashew Workers' Club win the 1959-60 league; Malabar beat Canara 6-0 in the inter-division final. FACT SC (Alwaye)
+  lead the 1960-61 league in December.
+- **Against India.** Income per head is **1.02** of India's (1.03 in 1959). India's strong 1960-61 (+5.0% real per head) outpaces
+  Kerala's +3.0%.
+
+### Open points (not decisions)
+- The general election falls in February 1961, in the next year. Its result halts for you (post-poll arrangements, the ministry).
+- Not named:
+  - the Home Department's source for the Soviet-funding exposure;
+  - the NSS's reasons;
+  - the chair of the Land Reforms Commission.
+- 1961 builds that touch the campaign and the result: A2-A5 (government formation after a defeat, intention after the poll, endorsement
+  leanings, the exposure's effect).
+
+### Decisions for you
+1. **The year page and the Chronology.** (a) Approve as drafted. (b) Approve with changes. **Recommended: (a).**
+2. **The wiki pages:**
+   - [[Kerala Finance Act 1960]], [[Kerala Land Tax (Second Amendment) Act 1960]], [[Kerala Abkari (Amendment) Act 1960]] and
+     [[Kerala Delimitation (Amendment) Act 1960]];
+   - [[1960 Kerala local elections]];
+   - the enactment section on [[Delimitation Commission (1958)]].
+
+   (a) Approve. (b) Approve with changes. **Recommended: (a).**
+3. **Act papers for the four Acts with settled contents** (Acts 1, 3, 7 and 13), skill bill-paper.
+   - (a) Write them at approval (Haiku, four spawns).
+   - (b) Only the Finance Act (Act 13).
+   - (c) None.
+   - **Recommended: (a).**
+4. **The approved World and the State at 1 January 1961.** (a) Build them at approval, then the 1961 build session on
+   `collab/BUILDS-BEFORE-1961.md`. **Recommended: (a).**
 
 ## Chronology
 Markers: (R) real; (◇) real but altered; (◆) alternate, decided by the user; (S) the steering run `world-1960-01_1960-12-steer-s1960`.
