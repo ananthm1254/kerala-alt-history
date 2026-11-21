@@ -40,7 +40,7 @@ aliases: [Rising of 1893, Kadal kadakkal rising]
 The **conservative rising of 1893** was an armed rising of caste-Hindu conservatives in central Travancore against the [[Udyoga programme]] of 1892–1893. It was the last armed rising by an elite group in the Kingdom of Kerala; later opposition took the form of agitation.[^p][^a]
 
 ## Background
-The programme's bursaries sent caste-Hindu students to Britain and Germany. That broke the taboo on crossing the sea (*kadal kadakkal*). Its model factories employed workers of every caste side by side. The savarna conservatives' grievance had built up over decades of reform: the roads (1865), the temple roads (1882) and the open schools. It stood at 1.6 in 1893, and the new blow lifted the yearly hazard of a rising to 14%.[^p]
+The programme's bursaries sent caste-Hindu students to Britain and Germany. That broke the taboo on crossing the sea (*kadal kadakkal*). Its model factories employed workers of every caste side by side. The savarna conservatives' grievance had built up over decades of reform: the roads (1865), the temple roads (1882) and the open schools. It stood at 1.26 in 1892, and the new blow lifted it to 1.51 in 1893 and the yearly hazard of a rising to 14%.[^p]
 
 ## Course
 About 3,900 men, most of them irregulars raised by Namboothiri and Nair households, rose in central Travancore. They met about 1,500 men of the subsidiary force and 1,000 Kerala regulars. The rebels' chance of success was about 3%.[^p] They lost 704 men, about 300 of them killed. The government lost 80.[^p][^d]

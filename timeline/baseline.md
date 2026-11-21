@@ -248,7 +248,7 @@ Corrections: `research/baseline-corrections.md`. Butterfly rules: `canon/butterf
   2026-10-07) It is extended kingdom-wide as the **Popular Assembly of Kerala**, with elected members
   from the start of the 1900s on a property/education franchise (real: elected members from 1905).
   Elections thereafter are **simulated** on a widening franchise. (◇ E14) Quilon–Punalur railway opens
-  (1 July), through to Shencottah (26 Nov).
+  (1 June; fact-check 2026-10-19), through to Shencottah (26 Nov).
 - **1905** – (R) Bengal is partitioned; Japan wins the Russo-Japanese War. (R) *Swadeshabhimani* is
   founded by Vakkom Moulavi (19 Jan).
 - **1906** – (R) K. Ramakrishna Pillai becomes editor of *Swadeshabhimani*. (R) Raja Ravi Varma dies.

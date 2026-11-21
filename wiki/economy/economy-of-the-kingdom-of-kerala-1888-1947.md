@@ -65,7 +65,7 @@ By 1947 the components, in log points, were:
 | Export prices | 0 |
 | **Total (income relative to India: 1.113)** | **+10.7** |
 
-The ratio fell below India's in the 1890s and the war years, when Kerala's population grew faster than its capital. It rose in the 1920s, fell in the Depression of 1931, and climbed to 1.11 by 1947.[^m88][^m08][^m28][^m38] In money, income per head was about Rs 29 in 1888, Rs 80 in 1927, Rs 46 in 1933 and Rs 149 in 1947. India's was Rs 29, Rs 77, Rs 45 and Rs 134.[^m88][^m18][^m28][^m38]
+The ratio fell below India's in the 1890s and the war years, when Kerala's population grew faster than its capital. It rose in the 1920s, fell in the Depression of 1931, and climbed to 1.11 by 1947.[^m88][^m08][^m28][^m38] In money, income per head was about Rs 29 in 1888, Rs 79 in 1927, Rs 46 in 1933 and Rs 149 in 1947. India's was Rs 29, Rs 77, Rs 45 and Rs 134.[^m88][^m18][^m28][^m38]
 
 ## Business and the state
 

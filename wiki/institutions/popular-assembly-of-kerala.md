@@ -51,9 +51,9 @@ The 1946 election was held on universal adult suffrage for 160 seats. Its majori
 |---|---|---|---|
 | 1905 | 43,300 (1.1%) | 90 | savarna 58, Christian 23, avarna 8, Muslim 1 (39 reformers) |
 | 1908 | 47,800 (1.2%) | 90 | savarna 44, Christian 30, avarna 11, Muslim 5 (47 reformers) |
-| 1911 | 111,600 (2.6%) | 90 | notables 87, Loyalists 2, community lists 1, Congress 0 |
-| 1914 | 126,500 (2.8%) | 90 | notables 69, Loyalists 13, community lists 8 |
-| 1917 | 130,200 (2.8%) | 90 | notables 49, Loyalists 26, community lists 9, Congress 6 |
+| 1911 | 111,800 (2.6%) | 90 | notables 87, Loyalists 2, community lists 1, Congress 0 |
+| 1914 | 126,800 (2.9%) | 90 | notables 69, Loyalists 13, community lists 8 |
+| 1917 | 130,500 (2.8%) | 90 | notables 49, Loyalists 26, community lists 9, Congress 6 |
 | 1920 | 673,000 (14.6%) | 120 | **Congress 57**, notables 26, community lists 19, Loyalists 18 |
 | 1923 | 692,000 (14.2%) | 120 | **Congress 70**, Loyalists 27, notables 12, community lists 11 |
 | 1926 | 723,000 (14.0%) | 120 | **Congress 71**, Loyalists 40, community lists 9 |

@@ -22,7 +22,7 @@ sim_runs: [pol-1928-1937-s1930]
 
 </div>
 
-The **Guruvayur Satyagraha** of 1931–1932 was a campaign led by K. Kelappan for entry to the Zamorin's temple at Guruvayur. The Regency's proclamation of 1925 had opened only the state's temples, so private ones such as Guruvayur stayed closed. Kelappan's fast of September 1932 ended at Gandhi's request. The Zamorin's referendum in Ponnani taluk showed a majority for entry, and the temple was opened by the kingdom-wide Temple Entry Proclamation of 1936.[^tl]
+The **Guruvayur Satyagraha** of 1931–1932 was a campaign led by K. Kelappan for entry to the Zamorin's temple at Guruvayur. The Regency's proclamation of 1925 had opened only the state's temples, so private ones such as Guruvayur stayed closed. Kelappan's fast of September 1932 ended at Gandhi's request. A referendum of caste Hindus in Ponnani taluk, run by a Congress committee from December 1932, showed a majority for entry, and the temple was opened by the kingdom-wide Temple Entry Proclamation of 1936.[^tl]
 
 ## Notes
 The satyagraha, Kelappan's fast and the Ponnani referendum are real (prior knowledge). In our history Guruvayur, in British Malabar, was not opened until 1947.
