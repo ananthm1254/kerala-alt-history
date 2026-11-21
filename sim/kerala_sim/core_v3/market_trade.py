@@ -213,6 +213,9 @@ class DemandCore:
         # V3-29: in the demand-led sectors capacity follows output (an accelerator), so their prices do not drift with a fixed split of investment
         lam_c = float(sim.L("capacity.accelerator"))
         dcap[dl] = np.maximum(lam_c * (q[dl] / np.maximum(cal["uref"][dl], 1e-9) - sec.cap[dl]), -dep / 12.0 * sec.cap[dl])
+        pull = float(sim.L("prod.cap_pull"))                                      # V3-39: the prod kernel's real value-added growth, from the v3 investment
+        if pull > 0.0 and "prod_gm" in h:
+            dcap[sl] = (1.0 - pull) * dcap[sl] + pull * sec.cap[sl] * h["prod_gm"][sl]
         dcap[PAE] = 0.0
         sec.cap = sec.cap + dcap
         m["I_real"] = I_real

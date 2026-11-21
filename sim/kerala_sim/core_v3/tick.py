@@ -20,6 +20,7 @@ from .ledger import InvariantError, LedgerV3
 from .levers import Levers
 from .market_trade import DemandCore, PricingCore
 from .politics_core import PoliticsCore
+from .prod_core import ProdCore
 from .production import Production
 from .state import V3State
 from .world_boundary import WorldBoundary
@@ -34,7 +35,7 @@ def next_label(label: str) -> str:
 
 
 class Sim:
-    def __init__(self, state: V3State, levers: Levers, seed: int = 1962, shocks: bool = False, politics: bool = False):
+    def __init__(self, state: V3State, levers: Levers, seed: int = 1962, shocks: bool = False, politics: bool = False, growth: bool = True):
         self.state, self.levers, self.seed, self.shocks = state, levers, int(seed), bool(shocks)
         self.ledger = LedgerV3(state.ledger_pos, cash_share=float(levers.at("cash_share", "1961-12")))
         self.m: dict = {"posts": []}
@@ -43,6 +44,9 @@ class Sim:
         self.demand = DemandCore(); self.fiscal = Fiscal(); self.finance = Finance(); self.demography = Demography()
         self.order = [self.world.step, self.finance.pre, self.demography.step, self.fiscal.plan, self.pricing.step, self.fiscal.ration_costs,
                       self.production.step, self.households.step, self.demand.step, self.fiscal.settle, self.finance.post]
+        self.growth = ProdCore() if growth else None
+        if self.growth is not None:
+            self.order.append(self.growth.step)
         self.politics = PoliticsCore() if politics else None
         if self.politics is not None:
             self.order.append(self.politics.step)
@@ -65,7 +69,7 @@ class Sim:
 
     def _calibrate(self) -> None:
         self.m = {"posts": []}
-        for c in (self.world, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.demography, *([self.politics] if self.politics is not None else [])):
+        for c in (self.world, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.demography, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else [])):
             c.calibrate(self)
         self.state.cal["calibrated"] = True
 
@@ -129,6 +133,6 @@ def load_state() -> V3State:
     return st
 
 
-def build(seed: int = 1962, shocks: bool = False, levers: Levers | None = None, state: V3State | None = None, politics: bool = False) -> Sim:
+def build(seed: int = 1962, shocks: bool = False, levers: Levers | None = None, state: V3State | None = None, politics: bool = False, growth: bool = True) -> Sim:
     st = (state or load_state()).copy()
-    return Sim(st, levers or Levers.load(), seed=seed, shocks=shocks, politics=politics)
+    return Sim(st, levers or Levers.load(), seed=seed, shocks=shocks, politics=politics, growth=growth)

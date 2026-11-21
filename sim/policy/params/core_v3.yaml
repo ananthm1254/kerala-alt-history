@@ -459,7 +459,7 @@ levers:
     note: 'V3-38: the share of labour-force growth taken up by informal work rises with the trailing 12-month growth of real output (tuned to the legacy 5 to 10 percent shape; a guess, question to Gemini)'
     tier: calibration
     unit: x
-    value: 10.0
+    value: 2.0
   labour.elasticity:
     note: employment elasticity to deseasonalised output by sector
     tier: calibration
@@ -582,6 +582,11 @@ levers:
     tier: calibration
     unit: share a month
     value: 0.5
+  prod.cap_pull:
+    note: 'V3-39: share of the supply-led sectors'' capacity growth taken from the wrapped prod kernel (annual value-added growth by sector) instead of investment over ICOR'
+    tier: calibration
+    unit: share
+    value: 1.0
   prod.umax:
     note: utilisation ceiling of demand-led sectors, times max(1, cutover utilisation)
     tier: calibration
@@ -826,6 +831,11 @@ levers:
     tier: calibration
     unit: x
     value: 0.8
+  wage.july_index:
+    note: 'V3-40: share of the last 12 months'' CPI rise passed into sector wages each July (the wage-price loop); chosen to match the legacy CPI shape'
+    tier: calibration
+    unit: share
+    value: 1.0
   wage.phillips:
     note: monthly wage growth per unit fall in the unemployment rate
     tier: calibration

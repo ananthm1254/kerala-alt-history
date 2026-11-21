@@ -66,7 +66,7 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | worlddelta | tick (world boundary) | held | not yet |
 | worldmarkets | world_boundary | replaced | done |
 | worldtrade | market_trade (exports and imports) | replaced | slice; India as neighbour in domain 6 |
-| prod | production (prod kernel) | wrapped | not yet; slice uses 13 aggregate sectors |
+| prod | prod_core (kernel.step each December, wrapped from the cached World engine state) | wrapped | growth step done: real value added by sector sets supply-led capacity growth (V3-39); technique and entry detail not yet used by the monthly sectors |
 | education | education core | wrapped | not yet (domain 5) |
 | research | research core | held | not yet (domain 8) |
 | land | land core | wrapped | not yet (domain 5) |
@@ -81,7 +81,7 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | fisheries | production | replaced | slice: one sector; domain 3 |
 | environment | environment core | held | not yet (domain 8) |
 | sport_talent | sport core | held | not yet (domain 8) |
-| investment | market_trade (investment demand), fiscal Plan | replaced | slice; blueprint gate in domain 7 |
+| investment | market_trade (investment demand) feeding prod_core inputs | replaced | slice; investment share now feeds the prod kernel; blueprint gate in domain 7 |
 | worldresponse | world_boundary | held | not yet (domain 6) |
 
 Counts: {'held': 30, 'replaced': 36, 'wrapped': 13}. Honest note: replaced for most keys means the slice aggregate version, not the legacy detail; those entries name the domain that adds detail.
