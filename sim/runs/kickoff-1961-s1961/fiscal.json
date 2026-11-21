@@ -6,8 +6,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -30,14 +30,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71066,
-   "departure": 0.07234,
+   "fulfilment": 0.71071,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.33287,
-    "industry": 0.299336,
-    "works": 0.367794
+    "social": 0.332873,
+    "industry": 0.299349,
+    "works": 0.367779
    },
-   "term": 0.003638999999999999,
+   "term": 0.0036428999999999993,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -49,16 +49,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 54.876579166666666,
+   "market_m": 51.48789033333333,
    "wm_m": 5.212725,
-   "adhoc_m": 179.50576225,
+   "adhoc_m": 154.63528441666668,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 658.51895,
+    "market": 617.854684,
     "ways_and_means": 62.5527,
-    "monetised": 2154.069147
+    "monetised": 1855.623413
    },
    "ext_rate": 0.029544090284810597
   },
@@ -71,8 +71,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -95,14 +95,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71068,
-   "departure": 0.07233,
+   "fulfilment": 0.71073,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.332878,
-    "industry": 0.299327,
-    "works": 0.367795
+    "social": 0.332881,
+    "industry": 0.299339,
+    "works": 0.36778
    },
-   "term": 0.003640799999999999,
+   "term": 0.0036435,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -114,16 +114,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.364291,
+   "market_m": 51.973269249999994,
    "wm_m": 5.212725,
-   "adhoc_m": 179.01805041666668,
+   "adhoc_m": 154.14990550000002,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 664.371492,
+    "market": 623.679231,
     "ways_and_means": 62.5527,
-    "monetised": 2148.216605
+    "monetised": 1849.798866
    },
    "ext_rate": 0.029544090284810597
   },
@@ -136,8 +136,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -160,14 +160,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71345,
-   "departure": 0.07164,
+   "fulfilment": 0.7135,
+   "departure": 0.07162,
    "shares": {
-    "social": 0.328493,
-    "industry": 0.309565,
-    "works": 0.361942
+    "social": 0.328495,
+    "industry": 0.309579,
+    "works": 0.361926
    },
-   "term": 0.0038067000000000014,
+   "term": 0.0038106000000000004,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -179,16 +179,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 56.35496366666666,
+   "market_m": 52.9598265,
    "wm_m": 5.212725,
-   "adhoc_m": 178.02737766666667,
+   "adhoc_m": 153.16334824999998,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 676.259564,
+    "market": 635.517918,
     "ways_and_means": 62.5527,
-    "monetised": 2136.328532
+    "monetised": 1837.960179
    },
    "ext_rate": 0.029544090284810597
   },
@@ -201,8 +201,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -225,14 +225,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71066,
-   "departure": 0.07233,
+   "fulfilment": 0.71071,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.332871,
-    "industry": 0.299335,
-    "works": 0.367793
+    "social": 0.332874,
+    "industry": 0.299347,
+    "works": 0.367779
    },
-   "term": 0.0036401999999999984,
+   "term": 0.0036428999999999993,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -244,16 +244,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 57.01755983333334,
+   "market_m": 53.61749833333334,
    "wm_m": 5.212725,
-   "adhoc_m": 177.36478158333333,
+   "adhoc_m": 152.50567641666666,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 684.210718,
+    "market": 643.40998,
     "ways_and_means": 62.5527,
-    "monetised": 2128.377379
+    "monetised": 1830.068117
    },
    "ext_rate": 0.029544090284810597
   },
@@ -266,8 +266,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -290,14 +290,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71066,
-   "departure": 0.07234,
+   "fulfilment": 0.7107,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.33287,
-    "industry": 0.299337,
-    "works": 0.367793
+    "social": 0.332872,
+    "industry": 0.299349,
+    "works": 0.367779
    },
-   "term": 0.003638999999999999,
+   "term": 0.0036426,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -309,16 +309,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.87733641666667,
+   "market_m": 52.37266616666667,
    "wm_m": 5.212725,
-   "adhoc_m": 178.50500491666665,
+   "adhoc_m": 153.75050858333333,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 670.528037,
+    "market": 628.471994,
     "ways_and_means": 62.5527,
-    "monetised": 2142.060059
+    "monetised": 1845.006103
    },
    "ext_rate": 0.029544090284810597
   },
@@ -331,8 +331,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -355,14 +355,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71067,
-   "departure": 0.07233,
+   "fulfilment": 0.71071,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.332875,
-    "industry": 0.299329,
-    "works": 0.367796
+    "social": 0.332877,
+    "industry": 0.299341,
+    "works": 0.367781
    },
-   "term": 0.0036405,
+   "term": 0.0036428999999999993,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -374,16 +374,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.095385,
+   "market_m": 51.71411191666667,
    "wm_m": 5.212725,
-   "adhoc_m": 179.28695641666664,
+   "adhoc_m": 154.40906283333334,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 661.14462,
+    "market": 620.569343,
     "ways_and_means": 62.5527,
-    "monetised": 2151.443477
+    "monetised": 1852.908754
    },
    "ext_rate": 0.029544090284810597
   },
@@ -396,8 +396,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -420,14 +420,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71066,
-   "departure": 0.07233,
+   "fulfilment": 0.71071,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.332871,
-    "industry": 0.299337,
-    "works": 0.367792
+    "social": 0.332873,
+    "industry": 0.299349,
+    "works": 0.367778
    },
-   "term": 0.0036401999999999984,
+   "term": 0.0036428999999999993,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -439,16 +439,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.48009216666667,
+   "market_m": 52.088143583333334,
    "wm_m": 5.212725,
-   "adhoc_m": 178.90224924999998,
+   "adhoc_m": 154.03503116666667,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 665.761106,
+    "market": 625.057723,
     "ways_and_means": 62.5527,
-    "monetised": 2146.826991
+    "monetised": 1848.420374
    },
    "ext_rate": 0.029544090284810597
   },
@@ -458,11 +458,11 @@
   "seed": 1968,
   "budget": {
    "label": "1961-07",
-   "revenue_lakh": 4893.835,
+   "revenue_lakh": 4930.368,
    "revenue_before_measures_lakh": 4871.0,
-   "tax_measures_lakh": 22.84,
-   "spending_lakh": 7788.34,
-   "deficit_lakh": 2894.51,
+   "tax_measures_lakh": 59.37,
+   "spending_lakh": 7462.02,
+   "deficit_lakh": 2531.65,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -485,14 +485,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71517,
-   "departure": 0.07121,
+   "fulfilment": 0.71522,
+   "departure": 0.0712,
    "shares": {
-    "social": 0.333883,
-    "industry": 0.298869,
-    "works": 0.367248
+    "social": 0.333886,
+    "industry": 0.298882,
+    "works": 0.367233
    },
-   "term": 0.0039099,
+   "term": 0.0039126,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -504,16 +504,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 58.69271766666666,
-   "wm_m": 2.706958333333333,
-   "adhoc_m": 194.48372375,
+   "market_m": 55.29770775,
+   "wm_m": 3.0114,
+   "adhoc_m": 167.33595866666667,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 704.312612,
-    "ways_and_means": 32.4835,
-    "monetised": 2333.804685
+    "market": 663.572493,
+    "ways_and_means": 36.1368,
+    "monetised": 2008.031504
    },
    "ext_rate": 0.029544090284810597
   },
@@ -526,8 +526,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -550,14 +550,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71066,
-   "departure": 0.07233,
+   "fulfilment": 0.71071,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.332871,
-    "industry": 0.299337,
-    "works": 0.367793
+    "social": 0.332873,
+    "industry": 0.299349,
+    "works": 0.367778
    },
-   "term": 0.0036401999999999984,
+   "term": 0.0036428999999999993,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -569,16 +569,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 56.59688466666666,
+   "market_m": 53.2058525,
    "wm_m": 5.212725,
-   "adhoc_m": 177.78545675,
+   "adhoc_m": 152.91732225,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 679.162616,
+    "market": 638.47023,
     "ways_and_means": 62.5527,
-    "monetised": 2133.425481
+    "monetised": 1835.007867
    },
    "ext_rate": 0.029544090284810597
   },
@@ -591,8 +591,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -615,14 +615,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71346,
-   "departure": 0.07164,
+   "fulfilment": 0.71351,
+   "departure": 0.07162,
    "shares": {
-    "social": 0.328497,
-    "industry": 0.309558,
-    "works": 0.361945
+    "social": 0.328499,
+    "industry": 0.309572,
+    "works": 0.361929
    },
-   "term": 0.0038070000000000005,
+   "term": 0.0038108999999999994,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -634,16 +634,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 57.20807308333334,
+   "market_m": 53.80990858333333,
    "wm_m": 5.212725,
-   "adhoc_m": 177.17426833333332,
+   "adhoc_m": 152.31326616666666,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 686.496877,
+    "market": 645.718903,
     "ways_and_means": 62.5527,
-    "monetised": 2126.09122
+    "monetised": 1827.759194
    },
    "ext_rate": 0.029544090284810597
   },
@@ -656,8 +656,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -680,14 +680,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.70853,
-   "departure": 0.07287,
+   "fulfilment": 0.70858,
+   "departure": 0.07285,
    "shares": {
-    "social": 0.332384,
-    "industry": 0.299576,
-    "works": 0.36804
+    "social": 0.332387,
+    "industry": 0.299588,
+    "works": 0.368025
    },
-   "term": 0.003511499999999999,
+   "term": 0.0035154000000000006,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -699,16 +699,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.27589716666666,
+   "market_m": 51.885134916666665,
    "wm_m": 5.212725,
-   "adhoc_m": 179.10644416666665,
+   "adhoc_m": 154.23803983333332,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 663.310766,
+    "market": 622.621619,
     "ways_and_means": 62.5527,
-    "monetised": 2149.27733
+    "monetised": 1850.856478
    },
    "ext_rate": 0.029544090284810597
   },
@@ -721,8 +721,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -745,14 +745,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71345,
-   "departure": 0.07164,
+   "fulfilment": 0.71349,
+   "departure": 0.07163,
    "shares": {
-    "social": 0.328494,
-    "industry": 0.309561,
-    "works": 0.361945
+    "social": 0.328496,
+    "industry": 0.309574,
+    "works": 0.36193
    },
-   "term": 0.0038067000000000014,
+   "term": 0.003809099999999999,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -764,16 +764,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.1349145,
+   "market_m": 51.75419625,
    "wm_m": 5.212725,
-   "adhoc_m": 179.24742691666665,
+   "adhoc_m": 154.3689785,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 661.618974,
+    "market": 621.050355,
     "ways_and_means": 62.5527,
-    "monetised": 2150.969123
+    "monetised": 1852.427742
    },
    "ext_rate": 0.029544090284810597
   },
@@ -786,8 +786,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -810,14 +810,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71068,
-   "departure": 0.07233,
+   "fulfilment": 0.71072,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.332879,
-    "industry": 0.299326,
-    "works": 0.367795
+    "social": 0.332881,
+    "industry": 0.299338,
+    "works": 0.367781
    },
-   "term": 0.003640799999999999,
+   "term": 0.003643200000000001,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -829,16 +829,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 56.133520250000004,
+   "market_m": 52.72461858333333,
    "wm_m": 5.212725,
-   "adhoc_m": 178.24882116666666,
+   "adhoc_m": 153.39855616666668,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 673.602243,
+    "market": 632.695423,
     "ways_and_means": 62.5527,
-    "monetised": 2138.985854
+    "monetised": 1840.782674
    },
    "ext_rate": 0.029544090284810597
   },
@@ -851,8 +851,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -875,14 +875,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71066,
-   "departure": 0.07234,
+   "fulfilment": 0.7107,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.332869,
-    "industry": 0.299338,
-    "works": 0.367793
+    "social": 0.332871,
+    "industry": 0.29935,
+    "works": 0.367778
    },
-   "term": 0.003638999999999999,
+   "term": 0.0036426,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -894,16 +894,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 56.55246141666667,
+   "market_m": 53.15451483333334,
    "wm_m": 5.212725,
-   "adhoc_m": 177.82988,
+   "adhoc_m": 152.96865991666667,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 678.629537,
+    "market": 637.854178,
     "ways_and_means": 62.5527,
-    "monetised": 2133.95856
+    "monetised": 1835.623919
    },
    "ext_rate": 0.029544090284810597
   },
@@ -916,8 +916,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -940,14 +940,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71066,
-   "departure": 0.07234,
+   "fulfilment": 0.71071,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.332871,
-    "industry": 0.299335,
-    "works": 0.367794
+    "social": 0.332874,
+    "industry": 0.299347,
+    "works": 0.367779
    },
-   "term": 0.003638999999999999,
+   "term": 0.0036428999999999993,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -959,16 +959,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 57.48231808333333,
+   "market_m": 54.090472500000004,
    "wm_m": 5.212725,
-   "adhoc_m": 176.90002333333334,
+   "adhoc_m": 152.03270225,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 689.787817,
+    "market": 649.08567,
     "ways_and_means": 62.5527,
-    "monetised": 2122.80028
+    "monetised": 1824.392427
    },
    "ext_rate": 0.029544090284810597
   },
@@ -978,11 +978,11 @@
   "seed": 1976,
   "budget": {
    "label": "1961-07",
-   "revenue_lakh": 4893.835,
+   "revenue_lakh": 4930.368,
    "revenue_before_measures_lakh": 4871.0,
-   "tax_measures_lakh": 22.84,
-   "spending_lakh": 7788.34,
-   "deficit_lakh": 2894.51,
+   "tax_measures_lakh": 59.37,
+   "spending_lakh": 7462.02,
+   "deficit_lakh": 2531.65,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1005,14 +1005,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71514,
-   "departure": 0.07122,
+   "fulfilment": 0.71519,
+   "departure": 0.0712,
    "shares": {
-    "social": 0.333869,
-    "industry": 0.298887,
-    "works": 0.367244
+    "social": 0.333871,
+    "industry": 0.2989,
+    "works": 0.367229
    },
-   "term": 0.0039077999999999995,
+   "term": 0.0039117,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1024,16 +1024,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.52110133333333,
-   "wm_m": 2.706958333333333,
-   "adhoc_m": 197.65534008333336,
+   "market_m": 52.132251583333336,
+   "wm_m": 3.0114,
+   "adhoc_m": 170.50141475,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 666.253216,
-    "ways_and_means": 32.4835,
-    "monetised": 2371.864081
+    "market": 625.587019,
+    "ways_and_means": 36.1368,
+    "monetised": 2046.016977
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1046,8 +1046,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1070,14 +1070,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71068,
-   "departure": 0.07233,
+   "fulfilment": 0.71073,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.33288,
-    "industry": 0.299324,
-    "works": 0.367796
+    "social": 0.332882,
+    "industry": 0.299336,
+    "works": 0.367781
    },
-   "term": 0.003640799999999999,
+   "term": 0.0036435,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1089,16 +1089,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 56.217052583333334,
+   "market_m": 52.816656,
    "wm_m": 5.212725,
-   "adhoc_m": 178.16528874999997,
+   "adhoc_m": 153.30651875,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 674.604631,
+    "market": 633.799872,
     "ways_and_means": 62.5527,
-    "monetised": 2137.983465
+    "monetised": 1839.678225
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1111,8 +1111,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1135,14 +1135,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71041,
-   "departure": 0.0724,
+   "fulfilment": 0.71046,
+   "departure": 0.07239,
    "shares": {
-    "social": 0.332858,
-    "industry": 0.299269,
-    "works": 0.367873
+    "social": 0.332861,
+    "industry": 0.299281,
+    "works": 0.367858
    },
-   "term": 0.0036242999999999987,
+   "term": 0.0036269999999999996,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1154,16 +1154,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 56.95673466666667,
+   "market_m": 53.55725883333333,
    "wm_m": 5.212725,
-   "adhoc_m": 177.42560675000001,
+   "adhoc_m": 152.56591591666668,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 683.480816,
+    "market": 642.687106,
     "ways_and_means": 62.5527,
-    "monetised": 2129.107281
+    "monetised": 1830.790991
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1176,8 +1176,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1200,14 +1200,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71342,
-   "departure": 0.07164,
+   "fulfilment": 0.71347,
+   "departure": 0.07163,
    "shares": {
-    "social": 0.328491,
-    "industry": 0.309558,
-    "works": 0.361951
+    "social": 0.328493,
+    "industry": 0.309571,
+    "works": 0.361936
    },
-   "term": 0.0038058000000000024,
+   "term": 0.0038085000000000016,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1219,16 +1219,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 56.60870225,
+   "market_m": 53.214921000000004,
    "wm_m": 5.212725,
-   "adhoc_m": 177.77363916666664,
+   "adhoc_m": 152.90825375,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 679.304427,
+    "market": 638.579052,
     "ways_and_means": 62.5527,
-    "monetised": 2133.28367
+    "monetised": 1834.899045
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1241,8 +1241,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1265,14 +1265,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71068,
-   "departure": 0.07233,
+   "fulfilment": 0.71073,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.332878,
-    "industry": 0.299326,
-    "works": 0.367795
+    "social": 0.332881,
+    "industry": 0.299339,
+    "works": 0.36778
    },
-   "term": 0.003640799999999999,
+   "term": 0.0036435,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1284,16 +1284,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.66991733333333,
+   "market_m": 52.28030341666667,
    "wm_m": 5.212725,
-   "adhoc_m": 178.71242400000003,
+   "adhoc_m": 153.84287125,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 668.039008,
+    "market": 627.363641,
     "ways_and_means": 62.5527,
-    "monetised": 2144.549088
+    "monetised": 1846.114455
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1306,8 +1306,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1330,14 +1330,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71066,
-   "departure": 0.07233,
+   "fulfilment": 0.71071,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.332871,
-    "industry": 0.299337,
-    "works": 0.367792
+    "social": 0.332873,
+    "industry": 0.299349,
+    "works": 0.367777
    },
-   "term": 0.0036401999999999984,
+   "term": 0.0036428999999999993,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1349,16 +1349,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.28463516666667,
+   "market_m": 51.904021916666665,
    "wm_m": 5.212725,
-   "adhoc_m": 179.09770625,
+   "adhoc_m": 154.21915283333334,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 663.415622,
+    "market": 622.848263,
     "ways_and_means": 62.5527,
-    "monetised": 2149.172475
+    "monetised": 1850.629834
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1371,8 +1371,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1395,14 +1395,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71067,
-   "departure": 0.07233,
+   "fulfilment": 0.71072,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.332873,
-    "industry": 0.299336,
-    "works": 0.367791
+    "social": 0.332876,
+    "industry": 0.299348,
+    "works": 0.367776
    },
-   "term": 0.0036405,
+   "term": 0.003643200000000001,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1414,16 +1414,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.456274666666665,
+   "market_m": 52.06278525,
    "wm_m": 5.212725,
-   "adhoc_m": 178.92606675000002,
+   "adhoc_m": 154.0603895,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 665.475296,
+    "market": 624.753423,
     "ways_and_means": 62.5527,
-    "monetised": 2147.112801
+    "monetised": 1848.724674
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1436,8 +1436,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1460,14 +1460,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71002,
-   "departure": 0.0725,
+   "fulfilment": 0.71007,
+   "departure": 0.07248,
    "shares": {
-    "social": 0.332833,
-    "industry": 0.299178,
-    "works": 0.367989
+    "social": 0.332836,
+    "industry": 0.299191,
+    "works": 0.367973
    },
-   "term": 0.0036006000000000002,
+   "term": 0.0036044999999999988,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1479,16 +1479,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 57.656000416666664,
+   "market_m": 54.277359999999994,
    "wm_m": 5.212725,
-   "adhoc_m": 176.72634091666666,
+   "adhoc_m": 151.84581475000002,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 691.872005,
+    "market": 651.32832,
     "ways_and_means": 62.5527,
-    "monetised": 2120.716091
+    "monetised": 1822.149777
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1501,8 +1501,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1525,14 +1525,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71063,
-   "departure": 0.07234,
+   "fulfilment": 0.71068,
+   "departure": 0.07233,
    "shares": {
-    "social": 0.332867,
-    "industry": 0.299333,
-    "works": 0.3678
+    "social": 0.33287,
+    "industry": 0.299346,
+    "works": 0.367785
    },
-   "term": 0.0036381,
+   "term": 0.003640799999999999,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1544,16 +1544,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 57.445905333333336,
+   "market_m": 54.042758416666665,
    "wm_m": 5.212725,
-   "adhoc_m": 176.93643608333332,
+   "adhoc_m": 152.08041633333332,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 689.350864,
+    "market": 648.513101,
     "ways_and_means": 62.5527,
-    "monetised": 2123.237233
+    "monetised": 1824.964996
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1566,8 +1566,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1590,14 +1590,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71064,
-   "departure": 0.07234,
+   "fulfilment": 0.71069,
+   "departure": 0.07233,
    "shares": {
-    "social": 0.332861,
-    "industry": 0.299348,
-    "works": 0.36779
+    "social": 0.332864,
+    "industry": 0.299361,
+    "works": 0.367775
    },
-   "term": 0.0036384000000000017,
+   "term": 0.003641100000000001,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1609,16 +1609,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.162371,
+   "market_m": 51.772501,
    "wm_m": 5.212725,
-   "adhoc_m": 179.21997041666668,
+   "adhoc_m": 154.35067366666667,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 661.948452,
+    "market": 621.270012,
     "ways_and_means": 62.5527,
-    "monetised": 2150.639645
+    "monetised": 1852.208084
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1631,8 +1631,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1655,14 +1655,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71063,
-   "departure": 0.07234,
+   "fulfilment": 0.71068,
+   "departure": 0.07233,
    "shares": {
-    "social": 0.332856,
-    "industry": 0.299356,
-    "works": 0.367788
+    "social": 0.332859,
+    "industry": 0.299369,
+    "works": 0.367772
    },
-   "term": 0.0036381,
+   "term": 0.003640799999999999,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1674,16 +1674,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.3802005,
+   "market_m": 51.984860499999996,
    "wm_m": 5.212725,
-   "adhoc_m": 179.00214091666666,
+   "adhoc_m": 154.13831425,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 664.562406,
+    "market": 623.818326,
     "ways_and_means": 62.5527,
-    "monetised": 2148.025691
+    "monetised": 1849.659771
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1696,8 +1696,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1720,14 +1720,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71066,
-   "departure": 0.07233,
+   "fulfilment": 0.71071,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.332853,
-    "industry": 0.299374,
-    "works": 0.367773
+    "social": 0.332855,
+    "industry": 0.299387,
+    "works": 0.367758
    },
-   "term": 0.0036401999999999984,
+   "term": 0.0036428999999999993,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1739,16 +1739,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.75994766666667,
+   "market_m": 52.36224966666666,
    "wm_m": 5.212725,
-   "adhoc_m": 178.62239375000001,
+   "adhoc_m": 153.76092508333332,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 669.119372,
+    "market": 628.346996,
     "ways_and_means": 62.5527,
-    "monetised": 2143.468725
+    "monetised": 1845.131101
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1761,8 +1761,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1785,14 +1785,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71053,
-   "departure": 0.07237,
+   "fulfilment": 0.71058,
+   "departure": 0.07236,
    "shares": {
-    "social": 0.332844,
-    "industry": 0.299343,
-    "works": 0.367812
+    "social": 0.332847,
+    "industry": 0.299356,
+    "works": 0.367797
    },
-   "term": 0.0036314999999999993,
+   "term": 0.0036342,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1804,16 +1804,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 47.27252266666667,
+   "market_m": 43.8991495,
    "wm_m": 5.212725,
-   "adhoc_m": 187.10981866666668,
+   "adhoc_m": 162.22402524999998,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 567.270272,
+    "market": 526.789794,
     "ways_and_means": 62.5527,
-    "monetised": 2245.317824
+    "monetised": 1946.688303
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1826,8 +1826,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1850,14 +1850,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.71067,
-   "departure": 0.07233,
+   "fulfilment": 0.71071,
+   "departure": 0.07232,
    "shares": {
-    "social": 0.332872,
-    "industry": 0.299335,
-    "works": 0.367793
+    "social": 0.332874,
+    "industry": 0.299348,
+    "works": 0.367778
    },
-   "term": 0.0036405,
+   "term": 0.0036428999999999993,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1869,16 +1869,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.37749891666667,
+   "market_m": 51.98853625,
    "wm_m": 5.212725,
-   "adhoc_m": 179.0048425,
+   "adhoc_m": 154.13463841666666,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 664.529987,
+    "market": 623.862435,
     "ways_and_means": 62.5527,
-    "monetised": 2148.05811
+    "monetised": 1849.615661
    },
    "ext_rate": 0.029544090284810597
   },
@@ -1891,8 +1891,8 @@
    "revenue_lakh": 5194.527,
    "revenue_before_measures_lakh": 4871.0,
    "tax_measures_lakh": 323.53,
-   "spending_lakh": 7893.58,
-   "deficit_lakh": 2699.05,
+   "spending_lakh": 7554.47,
+   "deficit_lakh": 2359.94,
    "heads": {
     "general administration and police": 2109.0,
     "schools and the university": 908.0,
@@ -1915,14 +1915,14 @@
    }
   },
   "plan": {
-   "fulfilment": 0.7109,
-   "departure": 0.07228,
+   "fulfilment": 0.71095,
+   "departure": 0.07226,
    "shares": {
-    "social": 0.332149,
-    "industry": 0.300942,
-    "works": 0.366908
+    "social": 0.332152,
+    "industry": 0.300955,
+    "works": 0.366893
    },
-   "term": 0.0036534000000000002,
+   "term": 0.0036572999999999987,
    "outlay_lakh": 19200.0,
    "outlay_by_sector_lakh": {
     "social": 6336.0,
@@ -1934,16 +1934,16 @@
    "start": "1961-08",
    "left": 7,
    "external_m": 56.66326571391721,
-   "market_m": 55.19485816666667,
+   "market_m": 51.79890125,
    "wm_m": 5.212725,
-   "adhoc_m": 179.18748325,
+   "adhoc_m": 154.32427341666667,
    "rate": 0.04,
    "primary": "market",
    "mix": {
     "external": 679.9591885670065,
-    "market": 662.338298,
+    "market": 621.586815,
     "ways_and_means": 62.5527,
-    "monetised": 2150.249799
+    "monetised": 1851.891281
    },
    "ext_rate": 0.029544090284810597
   },

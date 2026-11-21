@@ -48,12 +48,12 @@ at a halt is decided by an engine draw. Since 1959 the year has halts (skill sim
 8. **Premises and open points** carried from earlier years.
 9. **G. Faults found while preparing it** (method, not canon): fixed (assumption ids) or queued (the next builds file).
 10. **H. Scheduled events that need no decision.**
-11. **I. After approval:** the steer (non-autonomous, parliament block, `stop_at`), the fact-check, the run.
+11. **I. After approval:** the steer (non-autonomous, parliament block, `stop_at`), the run.
 
 ## Rules
 - Each decision is answerable in one word ("B1 (a)"); offer "approve as recommended" for the whole page.
 - Every ◆ (alternate) event or policy has a cause the reader can follow.
-- A real fact cited before the fact-check is marked as pending it.
+- A real fact the research tags `[?]` is marked as uncertain.
 - **No builds are promised for this year.** A decision that needs one is either deferred, taken on paper with its effect from a later
   date, or sent to next year's builds file; say which.
 - When the user answers: copy the decisions into `state/decisions.md`; set the steering file's `proposals`, `directives`, `shocks` and

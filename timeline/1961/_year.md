@@ -13,7 +13,8 @@ the close. The month files hold the detail; this page summarises and links them.
 
 ## Year proposal 1961, part 1 (for the user)
 *Written by Claude (Opus 5.5), 2026-11-21, on the halt method (skill simulate). Nothing here is canon until approved.
-Approval: (pending).*
+Approval: **approved by the user, 2026-11-21**: the ration subsidy ends from January 1961 ("b from january", replacing D2; the 1959
+cuts were meant to be temporary), and "take others as recommended" for the rest.*
 
 Answer by letter and option ("D2 (a)"), or **"approve as recommended"** for the whole page. Questions that need the run's own months wait
 for a halt; where that is the recommendation, the option says so.
@@ -26,8 +27,9 @@ for a halt; where that is the recommendation, the option says so.
     A2, A3). The election result is a halt.
   - The census (reference date 1 March) and the first grants to the panchayats (1 April) follow.
   - The reserved seats for the former slave castes **lapse on 25 September** unless a constitutional amendment renews them (F).
-- **Money:** the drain gets faster. Reserve cover falls from 5.2 months to about 4 by December, and to **about 2.2 by December 1962**. The
-  July budget's deficit is Rs 2,699 lakh, about 80% of it new Reserve Bank money. The June halt is where this is decided (D1).
+- **Money:** the drain goes on. Reserve cover falls from 5.2 months to about 4.1 by December, and to **about 3.0 by December 1962**. The
+  July budget's deficit is Rs 2,360 lakh, about 80% of it new Reserve Bank money. The June halt is where this is decided (D1).
+- **The ration** is sold at cost from January, repriced every month: the 1959 cuts end (your decision, below).
 - **Land:** the Commission's report has been held since 1959 for "after the general election". The year must decide what follows (E).
 - **Outside:**
   - Ceylon's Tamil satyagraha and emergency (February to April).
@@ -43,9 +45,11 @@ for a halt; where that is the recommendation, the option says so.
 - **Engines:** everything to 21 November, with the 1961 builds (`collab/BUILDS-BEFORE-1961.md`): the panchayat grant, the change of
   ministry, the fresh approval of a new government, the endorsement and scandal fixes, the tax timing fix, the ordinance fixes, and
   (built after the first draft of this page, at your word "Do 2 and 3") the ration's twelve-month budget line and the repricing levers
-  (C17, below). Both ensembles were rerun on it; the first runs are archived as `_archive_*-pre-c17`.
-- **Steering draft:** `sim/steer/1961.yaml` (autonomous, the February election only).
-- **Real world:** `research/real/1961.md`, researched and **not yet fact-checked**. Real facts below are pending that check.
+  (C17, below). Both ensembles were rerun on it, and again with the ration at cost from January (your decision); the earlier runs are
+  archived as `_archive_*-pre-c17` and `_archive_*-pre-ration-end`.
+- **Steering draft:** `sim/steer/1961.yaml` (autonomous, the February election and the ration directives).
+- **Real world:** `research/real/1961.md`, researched and fact-checked (2026-11-21; the last year with a separate fact-check, user's word).
+  Corrections: India's census total and Kunhikoman as a partial strike-down.
   - Weak: no real Kerala budget, price, harvest or ration figures for 1961; no commodity prices; Ceylon and India vital rates missing.
   - One correction to carry: the Supreme Court struck at real Kerala's Agrarian Relations Act on **5 December 1961** (Kunhikoman), not in
     1962 as `research/real/1960.md` says.
@@ -61,23 +65,23 @@ thirty draws of politics.
 - **Economy (December 1961):**
   - GDP **Rs 763 crore**; total real growth about **2.1%** (5.3% in 1960, when the 1959 harvest carried into the year).
   - Consumer prices rise 4-5% in the spring and end the year **-1.5%**.
-  - Unemployment **3.5%** (labour engine); poverty **47.8%** on the 12-month measure (48.6% in 1960).
+  - Unemployment **3.5%** (labour engine); poverty **48.4%** on the 12-month measure (48.6% in 1960; 47.8% with the subsidy).
   - Rice stocks 2.6 months; imports about 414,000 tonnes in the year.
 - **Money:**
-  - **Reserve cover:** 5.2 months (December 1960), 4.4 in January (the January rice purchases take Rs 386 lakh), **3.7-4.0 by December**,
-    **2.2 by December 1962** (reserves Rs 66 crore, then Rs 53 crore, then Rs 31 crore).
+  - **Reserve cover:** 5.2 months (December 1960), 4.4 in January (the January rice purchases take Rs 386 lakh), **4.1 by December**,
+    **3.0 by December 1962** (reserves Rs 66 crore, then Rs 54 crore, then Rs 39 crore). With the subsidy kept: 3.7 and 2.2.
   - **The July 1961 budget (median seed):** revenue **Rs 5,195 lakh**, of which Rs 324 lakh is the government agent's own new tax
-    steps (sales, excise, plantation and agricultural income tax, all four in every seed); spending Rs 7,894 lakh, with the ration at
-    Rs 892 lakh; deficit **Rs 2,699 lakh**.
-  - **Financed by** Rs 680 lakh of foreign Plan credit (the Soviet credit's Rs 62 lakh within it), Rs 669 lakh of market loans, a little
-    ways and means and **Rs 2,147 lakh created by the Reserve Bank**.
+    steps (sales, excise, plantation and agricultural income tax); spending Rs 7,555 lakh, with the ration at Rs 553 lakh (the second
+    half of 1960, still subsidised, inside the twelve months it books); deficit **Rs 2,360 lakh** (Rs 2,699 with the subsidy).
+  - **Financed by** Rs 680 lakh of foreign Plan credit (the Soviet credit's Rs 62 lakh within it), Rs 628 lakh of market loans, a little
+    ways and means and **Rs 1,847 lakh created by the Reserve Bank**.
   - The grant to the panchayats is about **Rs 97 lakh a year** from April (Act 12 of 1959; build A1).
-  - **The July 1962 budget: deficit Rs 3,255 lakh** (median seed), with Rs 2,732 lakh created by the Reserve Bank. The ration line is Rs 1,119 lakh
-    (Rs 892 in 1961). Before the C17 fix the budget booked June's lean-season subsidy as a whole year, and this line was Rs 1,953 lakh
-    (deficit Rs 4,021 lakh). The rice cost itself still rises from Rs 21.3 to 25.3 a maund; that is queued for checking against real
-    prices (1962 builds A3).
-  - **The fix lowers the booked deficit but hardly moves the reserves** (Rs 31 crore and 2.2 months at December 1962 either way): the
-    reserves follow the cash actually paid abroad, chiefly the rice imports and the Plan's imports, not the budget's line.
+  - **The July 1962 budget: deficit Rs 2,217 lakh** (median seed), with Rs 1,773 lakh created by the Reserve Bank and no ration line
+    (Rs 3,255 lakh with the subsidy, its ration line Rs 1,119 lakh).
+  - **The ration price people pay:** Rs 18.32 a maund in 1960, Rs 21.35 in June 1961 and **Rs 25.34 in June 1962**, the cost of rice
+    each month. That 1962 rise (19% in a year) is the rice cost still queued for checking against real prices (1962 builds A3).
+  - **A fault:** the dearer ration leaves approval, vote intention and the seats exactly as they were with the subsidy; the price people
+    pay does not reach opinion (1962 builds C18). Read the opinion figures below as too kind to the Government.
   - The Annual Plan's outlay stays the Second Plan's Rs 19,200 lakh a year at pace 0.8; about 71% is spent.
 - **Opinion:** approval **31.7-33.4%** at December (median 32.6); vote intention **KSC 39%, CPK 32%**; unrest low (0.03).
 - **Major draws in 1961** (each a halt in a non-autonomous run):
@@ -152,12 +156,9 @@ The election is already set (1960 C1 a: February 1961, first past the post, the 
 
 ### D. Money and the Plan
 **D1. The July budget and the third Annual Plan (1961-62).**
-- The draft deficit is Rs 2,699 lakh, Rs 2,147 lakh of it created by the Reserve Bank, and cover reaches about 2.2 months by December 1962.
+- The draft deficit is Rs 2,360 lakh, Rs 1,847 lakh of it created by the Reserve Bank, and cover reaches about 3.0 months by December 1962.
   The 1960 growth probe ran the same path on to a devaluation in late 1963.
-- The ration's budget line now books the last twelve months (C17), so it no longer doubles in 1962; the drain on the reserves is real.
-- **New levers for the card:** the ration's repricing (`food.ration.reprice_months`: January, quarterly or monthly) and its subsidy
-  (`food.ration.subsidy_mode`: a set rupee subsidy a maund, or a share of cost). They sit at today's rule until a halt sets them; the
-  spring card brings them with the ration price (D2).
+- With the ration at cost from January the ration line ends in 1962; the rest of the drain is the Plan's imports and the rice bill.
 - (a) **Decide at the June halt.** Claude brings a Plan the reserves can carry: pace, borrowing and credit shares, tilts, budget pins, tax
   measures, the ration price and rice imports, with the 1961-63 reserve path for each choice; the first line of the card is the reserve
   path.
@@ -168,9 +169,12 @@ The election is already set (1960 C1 a: February 1961, first past the post, the 
 **Recommended: (a).** By June the run shows the new ministry, the spring revenue and the monsoon's start. If the June card finds no
 budget that holds cover above about 3 months through 1962, it offers (b) there.
 
-**D2. The ration price** (1960 J4 a: settled at the 1961 spring halt). No new question: the spring card carries it, with the rice cost,
-the subsidy's path and the new repricing levers (a dynamic subsidy, your 1960 request, can start there). The targeted ration and the other
-goods stay 1962 builds (A1, D45).
+**D2. The ration price. Decided (user, 2026-11-21):** the 1959 cuts were meant to be temporary; the subsidy ends from **January 1961**
+and rationed rice is sold at cost, repriced every month (steer directives `ration-*-1961-01`); the Government's own ration-price steps are
+kept off its menu for the year. Your direction for later years: a price control lasts a quarter and then resets, renewed only by a
+session of the House; a **Kerala National Food Security Corporation** is to take the ration over, keeping its surpluses and borrowing
+to carry the subsidies the Government orders, with grants or a debt takeover from the Government when needed (1962 builds A7; its
+founding Act proposed for the winter session).
 
 **D3. The taxation engine's other links** (shadow since July 1960, "for a year" under 1960 D3 a).
 - (a) **Keep all three in shadow for 1961:** prices and politics have no reader yet (1962 builds C5); the households link's effect has not

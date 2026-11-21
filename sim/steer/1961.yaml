@@ -1,7 +1,10 @@
-# 1961 steering file (skill simulate, the halt method). DRAFT for the kickoff and preview: autonomous, no halts, no parliament block.
-# The proposal (timeline/1961/_year.md) sets the halts, the user's role and the decisions; this file is then made non-autonomous.
+# 1961 steering file (skill simulate, the halt method). Proposal part 1 approved by the user 2026-11-21 ("b from january" for the ration,
+# then "take others as recommended"; timeline/1961/_year.md): B1 (a), B2 (a), C1 (a), C2 (a), C3 (a), D1 (a), D3 (a), E (a), F (a),
+# G1 (a), G2 (a), G3 (a), G4 (a), M (a); the ration subsidy ends from January 1961 (the 1959 cuts were temporary; replaces D2).
+# Not autonomous (B2 a): halts at the election result (February, automatic) and at each major draw (fall, split, regional demand, quota or
+# credit offer). Planned halts: the spring, budget and winter sessions' openings and June (the budget and the third Annual Plan, D1 a).
 year: 1961
-status: draft
+status: approved
 seeds: {canon: 1961, ensemble: 30}
 start_from: world-1960-01_1960-12-steer-s1960/world_approved   # the approved 1960 batch
 reseed: true
@@ -9,7 +12,15 @@ clear_halt: true
 redraw_menus: []
 engine_state: {}
 autonomy:
-  autonomous: true
+  autonomous: false   # B2 (a)
+  stop_at:
+    - {month: "1961-06", name: budget, why: "D1 (a): the June halt: the July budget and the third Annual Plan's tranche (pace, borrowing, credit, tilts), budget pins, tax measures, rice imports (food.imports.*), the 1961-63 reserve path first, the July session's order paper; E (a) the land report's publication in July"}
+parliament:           # B1 (a): the user is Leader of the House for 1961 (acting for the new government's leader if the KSC loses office); each session halts at its opening
+  role: {as: leader_of_house, from: "1961-01"}
+  sessions:
+    "1961-spring": {}
+    "1961-budget": {}
+    "1961-winter": {}
 elections:
   # 1960 C1 (a): the second general election, February 1961, under the law in force at the December 1960 cutoff (first past the post;
   # the Delimitation (Amendment) Act 1960 map, 160 seats).
@@ -17,7 +28,19 @@ elections:
 plans: []
 budget: []
 credits: []          # the Soviet credit of 1959 (kayamkulam-2-credit-1959) is in the government's state since the July 1960 budget
-directives: []
-shocks: []
+directives:
+  # User 2026-11-21: the 1959 ration cuts were meant to be temporary; the subsidy ends from January 1961 (option b). From 1961-01 the issue
+  # price is the month's economic cost (A-RT9d: subsidy mode 1 at Rs 0, repriced every month), and the agent's ration steps stay off its menu for 1961.
+  - {id: ration-reprice-1961-01, set_param: food.ration.reprice_months, value: 1, from: "1961-01", reason: "user 2026-11-21 (b): the subsidy ends from January"}
+  - {id: ration-mode-1961-01, set_param: food.ration.subsidy_mode, value: 1, from: "1961-01", reason: "user 2026-11-21 (b): cost recovery each month"}
+  - {id: ration-subsidy-1961-01, set_param: food.ration.subsidy_rs, value: 0.0, from: "1961-01", reason: "user 2026-11-21 (b): no subsidy"}
+  - {id: ration-steps-off-1961, forbid: family.ration_issue_price_step., until: "1962-01"}
+shocks:
+  # F (a): the reserved seats (lapse 25 September 1961) renewed for ten years by a Constitution (Amendment) Bill, introduced at the spring
+  # session and passed by the budget session (two thirds and a Senate majority, Art. 200). Paper: the engine does not model the lapse (1962 builds C15).
+  - {id: reserved-seats-1961, item: F, engine: legislature, value: {type: pinned_bill, title: "Constitution of Kerala (Amendment) Bill, 1961", introduce: "1961-03", pass_by: "1961-08", portfolio: Home, tags: [constitution], controversy: 0.1, clauses: 3, effect: {}, note: "F (a): the reserved seats for the former slave castes renewed for ten years, to 25 September 1971; tribal seats to the post-census delimitation"}}
+  # E (a): the Land Commission's report published at the budget session (July) and a Land Reforms Bill in the winter session, its contents
+  # settled at the June and winter halts. G1-G3 (a): Belgrade attended; Goa: the end of colonial rule welcomed, the force regretted, consular
+  # help; Ceylon: a quiet note. Canon text, no engine effect. G4 (a), C1 (a), C3 (a), D1 (a): at their halts. C2 (a) and D3 (a): the levers as they are.
 proposals: []
 decisions: []

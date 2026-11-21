@@ -16,12 +16,11 @@ with its month, so the halt card can use it.
 - A **`researcher`** subagent (Sonnet) writes the file; give it the brief below. Don't hand Gemini prompts to the user.
 - Gemini research docs, when the user supplies them, go through a Haiku `scout` that condenses them into
   `research/gemini/`. Claude reads the condensed file.
-- The **`fact-checker`** subagent checks the file after the proposal is approved (skill simulate, phase 3). It opens
-  pages and does not trust search snippets. Its corrections are written into the file, which then gets
-  `status: fact-checked`.
+- **No separate fact-check pass** (user, 2026-11-21: it was a wasteful redo of the research). The researcher opens pages for
+  anything a decision may rest on and tags the rest honestly; Claude checks a doubtful fact on the spot when a decision needs it.
 
 ## The file
-1. Front matter: `status: skeleton → researched → fact-checked`, with a dated note of what was checked and how.
+1. Front matter: `status: skeleton → researched`, with a dated note of what was checked and how.
 2. Month by month: world, India, Ceylon and Pakistan, Burma and Siam (rice), the Commonwealth, the Cold War, sport and
    culture. For **real Kerala**: Travancore-Cochin politics, Malabar district and South Canara under Madras, prices,
    harvests, strikes, films, deaths of notable people.
@@ -79,4 +78,4 @@ with its month, so the halt card can use it.
 ## After
 - Claude reads the file and flags any fact that would change a decision.
 - The proposal (skill year-proposal) cites it by section.
-- No real fact goes into a page before the fact-check, except under "pending fact-check" in the proposal.
+- Facts tagged `[?]` are written as uncertain on pages, or checked first if a page leans on them.

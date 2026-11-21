@@ -22,7 +22,7 @@ update this file and its constituent skills when you do. `sim/MONTHLY.md` keeps 
 - **Don't fudge.** A wrong result is changed by an explicit, logged assumption or shock, never by editing an output.
 - **Resumable.** `python tools/year_status.py YYYY` says where the year stands. Keep the world-state status line current. Commit at
   the end of each phase and after each halt, staging exact files only (the main checkout holds the user's own edits).
-- **Agents** (CLAUDE.md caps): `researcher` (real world), `fact-checker`, `writer` (pages from a brief), Haiku `scout` (mechanical) and
+- **Agents** (CLAUDE.md caps): `researcher` (real world), `writer` (pages from a brief), Haiku `scout` (mechanical) and
   `bill-drafter` (Act papers). Halts, the proposal, the review and the briefs are Claude's own work in the main session.
 - **Tests:** a fix that touches code runs the full suite before its commit (from `sim/`:
   `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup`). A phase that touches no code needs none. If the user is
@@ -62,8 +62,8 @@ update this file and its constituent skills when you do. `sim/MONTHLY.md` keeps 
 1. Record the decisions (`state/decisions.md`; the steering file `status: approved`; menus in `sim/params/negotiations/YYYY.yaml`).
 2. Make the steer non-autonomous and add the halts (below): the `parliament` block with the user's role, and `stop_at` for June and any
    other planned stop.
-3. Fact-check `research/real/YYYY.md` (`fact-checker`; apply its corrections yourself, it cannot write). A correction that changes a
-   decision goes back to the user.
+   No separate fact-check of `research/real/YYYY.md` (user, 2026-11-21: "basically a wasteful redo"); the researcher's sources and tags
+   stand, and a doubtful fact a decision rests on is checked by Claude on the spot.
 
 **Phase 4: The run with halts** (section below). Run, halt, card, answer, resume, until December. Commit after each halt.
 Then skill **run-review**.
