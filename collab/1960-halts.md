@@ -336,3 +336,5 @@ grain to only BPL households not all the people and rest would take the market p
 - The revenue is needed for the reserves (June card). The engine books it late (builds C15).
 
 If it passes, the steer sets `tax.sales.rate` 0.04 from September (written now; removed if the bill falls before then).
+
+**Answer (user, 2026-11-21): "Proceed".** The steer records the decision and sets `tax.sales.rate` 0.04 from 1960-09 (the live rate was 0.03 from April 1959).

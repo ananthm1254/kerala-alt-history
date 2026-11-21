@@ -28,6 +28,7 @@ parliament:           # B1 (a): the user is Leader of the House for 1960; each s
       accepted: true
       order: [kerala_village_panchayats_amendment_bill_1960, kerala_legislature_removal_of_disqualifications_bill_1960, kerala_abkari_second_amendment_bill_1960, kerala_abkari_third_amendment_bill_1960]
       marks: [{bill: kerala_finance_bill_1960, stage: third}]
+      decisions: {"kerala_finance_bill_1960:third": proceed}   # halt 4 (user 2026-11-21): proceed
     "1960-winter": {}
 campaign:             # halt 3 (August, user 2026-11-21): the campaign turns toward the CPK on the land report and poverty
   "1960-local": {accepted: true, effort: {communist_party: 0.3, kerala_state_congress: -0.2}, stand_down: [], note: "user: increase the CPK's turnout and reduce the KSC's, on displeasure at the handling of the land issue and the higher poverty rate (Claude's sizes within the 0.5 cap)"}
@@ -51,6 +52,8 @@ directives:
   - {id: recap-1960-07, set_param: fiscal.recap.forced_lakh, value: 350, from: "1960-07", reason: "halt 2 J5 (a): Kayamkulam unit 1 and the industry account"}
   - {id: recap-1960-08, set_param: fiscal.recap.forced_lakh, value: 0, from: "1960-08", reason: "halt 2 J5 (a): once only"}
   - {id: tax-budget-link-1960-07, set_param: tax.links.budget.live_from, value: 1960, from: "1960-07", reason: "D3 (a): the tax heads follow the taxation engine's bases and schedules from the July budget"}
+  # Halt 4 (user 2026-11-21: proceed): J2 (a) the general sales tax 4% from 1 September under the Kerala Finance Act 1960.
+  - {id: sales-tax-1960-09, set_param: tax.sales.rate, value: 0.04, from: "1960-09", reason: "halt 2 J2 (a), halt 4: the Finance Bill third reading carried"}
 shocks:
   # Halt 3 (August, user 2026-11-21): displeasure at the land report held back and at poverty (12-month 49.4%) carries into the campaigns
   # (Claude's sizes, weak): a land grievance among tenants and a price grievance for six months, and a small approval cost.
