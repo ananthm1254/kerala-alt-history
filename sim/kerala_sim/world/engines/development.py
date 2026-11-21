@@ -57,6 +57,7 @@ def event_text(ev: dict) -> str:
       "finance": f"{n}: the loan is not available, and the Development Fund pays its share."
       "waiting for the loan": f"{n}: waiting for its loan."
       "stalled": f"{n}: work stalls; the account is short of money."
+      "resumed": f"{n}: money is found and work resumes." (C5, from 1960)
       "complete": f"{n}: construction is finished."
       "open": f"{n}: opens."
       "waiting for budget room": f"{n}: finished, but waiting for room in the budget for its running costs."
@@ -71,6 +72,8 @@ def event_text(ev: dict) -> str:
         return f"{n}: waiting for its loan."
     elif kind == "stalled":
         return f"{n}: work stalls; the account is short of money."
+    elif kind == "resumed":
+        return f"{n}: money is found and work resumes."
     elif kind == "complete":
         return f"{n}: construction is finished."
     elif kind == "open":

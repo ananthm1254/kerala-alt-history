@@ -365,3 +365,23 @@ def test_debt_entry():
         "source": "timeline/1951/_year.md part 2 (external finance); world/engines/development.py",
     }
     assert res == expected
+
+
+def test_resumed_event_after_a_stall():
+    """C5 (A-DV-R1): a project that stalled gets a 'resumed' event when the account pays again (from resume_event_from, 1960-01 by default),
+    so the pages never read 'finished' straight after 'stalls'."""
+    for start, expect in (("1951-01", True), (None, False)):
+        cfg = devkit.load(FIXTURE_DEV, FIXTURE_FINANCE)
+        if start:
+            cfg["resume_event_from"] = start
+        st = devkit.new_state(cfg)
+        rng = np.random.default_rng(42)
+        st, _ = devkit.month_step(cfg, st, "1951-08", 100.0, {"wb": "yes", "cc": "yes"}, None, None, rng)
+        acc = next(p["account"] for p in cfg["projects"] if p["id"] == "dam_x")
+        st["accounts"][acc] = -1e6                                     # far below any overdraft floor: the project stalls
+        st, out = devkit.month_step(cfg, st, "1951-09", 0.0, {"wb": "yes", "cc": "yes"}, None, None, rng)
+        assert any(e["kind"] == "stalled" for e in out["events"])
+        st["accounts"][acc] = 1e6
+        st, out = devkit.month_step(cfg, st, "1951-10", 0.0, {"wb": "yes", "cc": "yes"}, None, None, rng)
+        assert any(e["kind"] == "resumed" and e["id"] == "dam_x" for e in out["events"]) is expect
+    assert event_text({"kind": "resumed", "name": "X"}) == "X: money is found and work resumes."

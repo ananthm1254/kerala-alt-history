@@ -706,6 +706,8 @@ def month_step(
                 spent_lakh[acc_name] += due
                 pst["fund_paid"] += due
                 pst["months_done"] += 1
+                if pst.get("_stalled_run", 0) and label >= str(cfg.get("resume_event_from", "1960-01")):
+                    events.append({"kind": "resumed", "id": pid, "name": p["name"], "label": label})     # C5 (A-DV-R1): no "finished" straight after "stalls"
                 pst["_stalled_run"] = 0
                 if pst["months_done"] >= pst["months_total"]:
                     pst["status"] = "complete"
