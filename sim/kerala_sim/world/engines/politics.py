@@ -382,7 +382,16 @@ class Politics(LocalBodiesMixin, BaseEngine):
         if not major:
             return
         autonomous = self._election_cfg(tick.year, world)[2]
+        from .. import steer as _steer
         for p in major:
+            dec = _steer.declined(world, p["kind"], tick.label, (p.get("shock") or {}).get("party"))
+            if dec:                                                # B1: the user declined this draw at its halt: not applied, no halt
+                p["declined_by_steer"] = dec["id"]
+                for d in res_draws:
+                    if d.get("id") == p["id"]:
+                        d["text"] += f" (declined by the user: {dec['id']})"
+                        d["declined"] = True
+                continue
             if autonomous:
                 self.pw.apply_shock({**p["shock"], "years": [tick.year]}, tick.year, None, force=True)
                 p["applied_unapproved"] = True

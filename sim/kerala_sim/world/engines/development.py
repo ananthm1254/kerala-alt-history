@@ -513,10 +513,16 @@ class Development(BaseEngine):
         q = hzc.get("quota") or {}
         fl = out.get("flows") or {}
         west = float(((fl.get("uncapped") or {}).get("cloth") or {}).get("west", 0.0)) * 12.0
+        from .. import steer as _steer
         if q and tick.label >= str(q["from"]) and not hz.get("quota") and west >= float(q["threshold_lakh_pa"]):
             p_year = min(0.6, float(q["base_pa"]) * west / float(q["threshold_lakh_pa"]))
             u = float(rng.random())
-            if u < 1.0 - math.exp(-p_year / 12.0):
+            dq = _steer.declined(world, "western_quota", tick.label) if u < 1.0 - math.exp(-p_year / 12.0) else None
+            if dq:                                      # B1: the user declined the ceiling at its halt (Kerala refuses it): recorded, no ceiling, no halt
+                hz["quota"] = {"label": tick.label, "declined": dq["id"], "exports_lakh_pa": west}
+                res.draws.append({"engine": self.key, "label": tick.label, "what": "western quota", "kind": "proposal", "proposal": True, "importance": "major",
+                                  "p": round(p_year, 4), "declined": True, "text": f"A Western request for a ceiling on cloth exports is refused (declined by the user: {dq['id']})."})
+            elif u < 1.0 - math.exp(-p_year / 12.0):
                 cap = float(q["ceiling_share"]) * west
                 hz["quota"] = {"label": tick.label, "cap_lakh_pa": cap, "exports_lakh_pa": west}
                 txt = (f"Britain and the United States ask Kerala for a ceiling on cotton cloth sent to the West, as they did of Japan in 1957 and of Hong Kong, India and Pakistan in 1959: "
@@ -537,6 +543,8 @@ class Development(BaseEngine):
                 res.events.append({"date": f"1 {MN[tick.month]}", "y": tick.year, "m": tick.month, "day": 1, "section": "economy", "marker": "S", "importance": "high", "text": txt,
                                    "run_id": getattr(world, "run_id", ""), "engine": self.key})
                 dec = next((x for x in ((getattr(world, "steer", None) or {}).get("soviet") or []) if str(x.get("label")) == tick.label), None)
+                if dec is None and _steer.declined(world, "soviet_offer", tick.label):     # B1: the generic form of a `soviet` entry with decision declined
+                    dec = {"decision": "declined"}
                 if dec:                                 # A-J3p: the user has decided this offer (a steer `soviet` entry): no halt on the rerun
                     hz["soviet"][-1]["decision"] = dec["decision"]
                     res.events[-1]["text"] += (" The Government signs it." if dec["decision"] == "signed" else " The Government declines it.")

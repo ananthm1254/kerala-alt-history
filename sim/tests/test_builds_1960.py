@@ -125,3 +125,26 @@ def test_a9_signed_credit_draws_through_the_annual_plan(run1960):
     assert fin["mix"]["external"] >= 124.0 - 1e-6
     assert fin["ext_rate"] < 0.03                    # blended towards the Soviet 2.5% (the pooled credits' rate is 3%)
     assert run1960["1960-06"]["gov.credits"] == {}   # nothing before the budget month
+
+
+def test_b1_declined_draw_is_neither_applied_nor_halted():
+    """B1: a steer `declined` entry for a drawn party split stops both the halt (non-autonomous run) and the unapproved application (autonomous)."""
+    from types import SimpleNamespace
+    from kerala_sim.world import steer as S
+    from kerala_sim.world.contract import Tick
+    from kerala_sim.world.engines.politics import Politics as PoliticsEngine
+    st = S.validate({"year": 1960, "seeds": {"canon": 1960}, "declined": [{"id": "no-ksc-split", "kind": "party_split", "label": "1960-03", "party": "KSC"}]})
+    applied = []
+    for autonomous in (False, True):
+        eng = object.__new__(PoliticsEngine)
+        eng.pw = SimpleNamespace(apply_shock=lambda *a, **k: applied.append(a))
+        eng._election_cfg = lambda year, world, a=autonomous: (None, None, a)
+        world = SimpleNamespace(steer=st, halt=None)
+        prop = {"id": "split-1", "kind": "party_split", "text": "KSC splits", "shock": {"party": "KSC"}}
+        draws = [{"id": "split-1", "text": "KSC splits"}]
+        eng._apply_drawn_foundings(world, Tick(1960, 3), [prop], draws)
+        assert world.halt is None and prop["declined_by_steer"] == "no-ksc-split" and draws[0]["declined"]
+        other = {"id": "split-2", "kind": "party_split", "text": "CPK splits", "shock": {"party": "CPK"}}   # another party: not covered
+        eng._apply_drawn_foundings(world, Tick(1960, 3), [other], [])
+        assert (world.halt is not None) != autonomous
+    assert len(applied) == 1                      # only the CPK split, in the autonomous arm

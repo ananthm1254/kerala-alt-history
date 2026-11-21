@@ -30,9 +30,11 @@ STEER_DIR = paths.SIM / "steer"
 STATUSES = ("draft", "proposed", "approved")
 TOP_KEYS = {
     "year", "status", "seeds", "start_from", "reseed", "clear_halt", "redraw_menus", "engine_state", "autonomy",
-    "elections", "directives", "shocks", "proposals", "decisions", "bridge", "plans", "parliament", "budget", "soviet", "credits",
+    "elections", "directives", "shocks", "proposals", "decisions", "bridge", "plans", "parliament", "budget", "soviet", "credits", "declined",
 }
 SOVIET_KEYS = {"id", "label", "decision", "credit_lakh", "note"}
+DECLINED_KEYS = {"id", "kind", "label", "party", "note"}   # B1: a major draw the user declined at its halt
+DECLINABLE = ("party_found", "party_split", "western_quota", "soviet_offer")
 CREDIT_KEYS = {"id", "donor", "signed", "amount_lakh", "draw_from", "draw_years", "rate", "term_years", "project", "note"}   # A9 (A-PF-P6b)
 BUDGET_PIN_KEYS = {"id", "head", "from", "set", "add", "growth", "note"}
 PLAN_KEYS = {"id", "item", "title", "start", "end", "adopt", "review_year", "outlay_lakh", "core_lakh", "reserve_lakh", "shares", "text", "heads", "note"}
@@ -182,6 +184,12 @@ def validate(data, year: int | None = None) -> dict:
             raise SteerError(f"soviet {sv['id']}: label (the month of the offer, YYYY-MM) and decision (signed or declined) are required")
         if sv["decision"] == "signed" and not (isinstance(sv.get("credit_lakh"), (int, float)) and not isinstance(sv["credit_lakh"], bool) and sv["credit_lakh"] > 0):
             raise SteerError(f"soviet {sv['id']}: a signed credit needs credit_lakh > 0")
+    for dc in data.get("declined") or []:                   # B1: a drawn party founding or split (or a quota, an offer) the user declined
+        if not (isinstance(dc, dict) and "id" in dc):
+            raise SteerError("each declined item is a mapping with an id")
+        _keys(dc, DECLINED_KEYS, f"declined {dc['id']}")
+        if dc.get("kind") not in DECLINABLE or not _is_label(dc.get("label")):
+            raise SteerError(f"declined {dc['id']}: kind (one of {list(DECLINABLE)}) and label (the month of the draw, YYYY-MM) are required")
     for cr in data.get("credits") or []:                    # A9 (A-PF-P6b): a signed foreign credit and its draw schedule through the Annual Plan
         if not (isinstance(cr, dict) and "id" in cr):
             raise SteerError("each credits item is a mapping with an id")
@@ -505,3 +513,11 @@ def write_approval(steer: dict, run_id: str) -> None:
 
 __all__ = ["SteerError", "validate", "load", "load_file", "load_world", "path_for", "first_label", "default_end",
            "approve", "resolve_decisions", "run_id_for", "pins_of", "apply_pins", "bridge_active", "bridged", "is_bridged"]
+
+
+def declined(world, kind: str, label: str, party: str | None = None) -> dict | None:
+    """B1: the steer's `declined` entry for a draw of `kind` in month `label` (and of `party`, when the entry names one), or None."""
+    for dc in ((getattr(world, "steer", None) or {}).get("declined") or []):
+        if dc.get("kind") == kind and str(dc.get("label")) == label and (not dc.get("party") or dc.get("party") == party):
+            return dc
+    return None
