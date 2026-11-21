@@ -49,11 +49,13 @@ events:
     size: 0.04
     months: 3
     bodies:
-      nss:        {name: "the Nair Service Society", community: [savarna], division: [travancore, cochin]}
-      sndp:       {name: "the SNDP Yogam", community: [avarna], division: [travancore, cochin]}
-      church:     {name: "the Church", community: [christian], division: [travancore, cochin]}
-      samastha:   {name: "the Samastha Kerala Jamiyyathul Ulama", community: [muslim], division: [malabar]}
+      nss:        {name: "the Nair Service Society", community: [savarna], division: [travancore, cochin], lean_gov: 0.75}
+      sndp:       {name: "the SNDP Yogam", community: [avarna], division: [travancore, cochin], lean_gov: 0.25, toward: communist_party}
+      church:     {name: "the Church", community: [christian], division: [travancore, cochin], never: [communist_party]}
+      samastha:   {name: "the Samastha Kerala Jamiyyathul Ulama", community: [muslim], division: [malabar], never: [communist_party]}
       ekikarana:  {name: "the Ekikarana bodies of Canara", community: [], division: [canara], language: [other], effect: language}
+    # A-PC-E1 (weak; user 1960 halt 6): lean_gov = chance of declaring for the Government (default 0.5); toward = the opposition party backed
+    # when backing the opposition; never = parties it will not back (the Church and the Samastha: the communists; the SNDP leans to the CPK).
     text: "{body} declares for {side}"
   defection:
     p: 0.08

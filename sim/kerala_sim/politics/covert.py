@@ -51,12 +51,19 @@ def init(pw) -> dict:
     return pw.covert
 
 
-def alpha(pw, key: str) -> float:
-    """The resource and scandal terms in a party's vote utility (0 before activation)."""
+def alpha(pw, key: str):
+    """The resource and scandal terms in a party's vote utility (0 before activation). With ``core_pid`` > 0 (A-J2k, lever
+    politics.covert.scandal_core_pid) the scandal term is weighted by max(0, 1 - PID / core_pid) in each voter cell: the party's own
+    identifiers are not moved by an exposure, the other voters are. Returns a float, or an array over the cells when weighted."""
     cv = getattr(pw, "covert", None)
     if not cv:
         return 0.0
-    return float(cv["alpha"].get(key, 0.0)) + float(cv["scandal"].get(key, 0.0))
+    res, sc = float(cv["alpha"].get(key, 0.0)), float(cv["scandal"].get(key, 0.0))
+    core = float(cv.get("core_pid", 0.0) or 0.0)
+    pid = getattr(pw, "PID", {}).get(key) if core > 0 and sc != 0.0 else None
+    if pid is None:
+        return res + sc
+    return res + sc * np.clip(1.0 - np.asarray(pid) / core, 0.0, 1.0)
 
 
 def line_penalty(pw, key: str) -> float:

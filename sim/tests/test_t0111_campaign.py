@@ -84,3 +84,24 @@ def test_campaign_events_are_news_dicts(pw):
     for e in got:
         news._validate_spec({"months": e["months"], **({"target": e["event"]["target"]} if "target" in e["event"] else {})})
         assert set(e["event"]) <= {"approval", "grievance", "salience", "target"} and e["text"]
+
+
+def test_endorsement_leanings_a_pc_e1(pw):
+    """A-PC-E1: the Church and the Samastha never declare for the communists; the SNDP backs them more often than not."""
+    rng = np.random.default_rng(5)
+    inten = pw.intention()
+    pw.endorse_leanings = True                  # lever politics.campaign.endorse_leanings, on from 1961-01
+    got = []
+    for _ in range(600):
+        got += [e for e in campaign.draw_events(pw, "1956-02", rng, inten) if e["kind"] == "endorsement" and e.get("party")]
+    by = {}
+    for e in got:
+        by.setdefault(e["body"], []).append(e["party"])
+    assert by["church"] and "communist_party" not in by["church"]
+    assert by["samastha"] and "communist_party" not in by["samastha"]
+    gov = pw.gov.get("parties", [])
+    if "communist_party" not in gov:
+        sndp = by["sndp"]
+        assert sum(p == "communist_party" for p in sndp) > 0.6 * len(sndp)
+        nss = by["nss"]
+        assert sum(p in gov for p in nss) > 0.6 * len(nss)

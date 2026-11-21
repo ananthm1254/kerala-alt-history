@@ -159,6 +159,10 @@ class Politics(LocalBodiesMixin, BaseEngine):
         self._tag_news_start(tick)
         if camp_label is None:
             return []
+        try:                                    # A-PC-E1 (1960 halt 6): the community bodies' leanings, from the lever's date
+            self.pw.endorse_leanings = float(world.param("politics.campaign.endorse_leanings", tick.label) or 0.0) >= 1.0
+        except Exception:
+            self.pw.endorse_leanings = False
         evs = campaign.draw_events(self.pw, tick.label, rng, self.pw.intention())
         for n, e in enumerate(evs):
             e["id"] = f"campaign-{tick.label}-{e['kind']}-{n + 1}"
@@ -1049,6 +1053,10 @@ class Politics(LocalBodiesMixin, BaseEngine):
                 laws[k] = 0.0
         gov = world.by_key.get("government")
         laws["counter_intelligence"] = 1.0 if gov is not None and "defence.police_counter_intelligence_branch" in getattr(gov, "in_force", ()) else 0.0
+        try:                                    # A-J2k (1960 review R3): own identifiers are spared an exposure's scandal term
+            pw.covert["core_pid"] = float(world.param("politics.covert.scandal_core_pid", tick.label) or 0.0)
+        except Exception:
+            pw.covert["core_pid"] = 0.0
         ev = covert.step_month(pw, tick.label, tick.year, tick.month, rng, chance, cpk_support, laws)
         world.put("politics.covert_labour", dict(pw.covert["labour"]), self.key)
         return ev

@@ -11,7 +11,8 @@ engines:
   politics:
     file: kerala_sim/world/engines/politics.py
     paths: [food.ration.issue_price, covert.law.disclosure, covert.law.foreign_contributions,
-            adapter.politics.food_premium_weight, adapter.politics.union, adapter.politics.lang_status, adapter.politics.ration_effective]
+            adapter.politics.food_premium_weight, adapter.politics.union, adapter.politics.lang_status, adapter.politics.ration_effective,
+            politics.covert.scandal_core_pid, politics.campaign.endorse_leanings]
   health:
     file: kerala_sim/world/engines/health.py
     paths: [hazard.fact.h2_drive]

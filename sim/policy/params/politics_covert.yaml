@@ -1,0 +1,17 @@
+# Covert-funding exposure levers (A-J2k, 1960 run review R3; user 2026-11-21).
+
+politics.covert.scandal_core_pid:
+  unit: "party identification (cell share)"
+  default: 0
+  by: "user"
+  changes:
+    - {from: "1961-01", value: 0.4, by: "user (1960 run review R3, 2026-11-21): \"Soviet funding shouldn't hurt CPK voters just should have an impact on other voters\""}
+  note: "A-J2k: an exposure's scandal term in a funded party's vote utility is weighted by max(0, 1 - PID / this) in each voter cell, so the party's own identifiers (PID at or above this share) are not moved and the loss falls on other voters. 0 = the old uniform term (1952-60 replay exactly). Dated 1961-01 by the build session (approved years are never re-run): the October 1960 scandal stock, still decaying through the February 1961 campaign, is weighted from January 1961"
+
+politics.campaign.endorse_leanings:
+  unit: "switch (1 = on)"
+  default: 0
+  by: "user"
+  changes:
+    - {from: "1961-01", value: 1, by: "user (1960 halt 6, deferred to 1961): the NSS 0.75 toward the Government; the SNDP 0.25, toward the CPK; the Church and the Samastha never the CPK"}
+  note: "A-PC-E1: a community body's endorsement follows its leaning (lean_gov, toward, never in params/politics_campaign.yaml events.endorsement.bodies); 0 = the old coin toss between the Government and the leading opposition party (1952-60 replay exactly). The uniform draw is the same either way, so the random stream is unchanged"
