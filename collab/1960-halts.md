@@ -242,3 +242,59 @@ Look-ahead to July 1962 (status quo, autonomous; `collab/scratch/la_1962_07.json
   - A method part: a noisy annual estimate.
 - **The policy lever is J4,** the ration price at the 1961 spring halt.
 - **Queued for 1961:** builds C17 (the estimate method) and C18 (why the rice cost jumps in 1962).
+
+## Halt 3: the local-election campaign (1960-08, automatic, C3 a)
+**Since June** (checks of the June answers):
+- **The July budget** (5 July): revenue Rs 4,569 lakh, spending **Rs 6,886 lakh**, deficit **Rs 2,317 lakh**.
+  - The Plan is at pace 0.8 and the recapitalisation is in (**Rs 363 lakh**, forced).
+  - The Appropriation Act passed on 28 July; demands for grants were carried, with one cut motion carried 68-64.
+- **An error of mine in the steer (J3):** the administration and police head is **Rs 2,033 lakh, Rs 160 lakh below last year's Rs 2,193
+  lakh**. You chose to hold it at last year's level. The budget pin was written as a cut of 160 on top of removing its growth.
+- **The Finance Bill** (the 4% sales tax, J2) is through its clause stage (3 of 36 amendments adopted). Its third reading is marked, so
+  the run halts there next.
+- **Three June ordinances lapsed on 16 August** (Village Panchayats, Electricity Supply, Abkari Second Amendment): the budget business
+  left no time for their bills. All three were routine and paper. The local polls run under Act 12 of 1959, so nothing in the election
+  changes.
+- **Work began on 1 July** on the Walayar cement works and the **Cochin export processing zone** (Willingdon Island).
+- A textile strike (8,600 workers, Thrissur and Kollam, 11 days) ended at 6.7%.
+- **August:** approval **33.0%**; KSC 38.1%, CPK 31.0%; prices +3.8%; poverty 49.4%; unemployment 4.1%; cover **5.5 months**; rice
+  stocks 2.9 months.
+- The House shows 159 seats: one is vacant. No death appears in the events; this is to be checked in the run review.
+- Inside the kickoff bands.
+
+**The local polls** (15 November, Act 12 of 1959): 1,366 village panchayats, 12,595 wards (965 SC/ST, 1,366 women's), electorate
+9.61 million, expected turnout 61%.
+
+| Division | Bodies | KSC share / councils | CPK share / councils | Other councils |
+|---|---|---|---|---|
+| Travancore | 470 | 42.3% / 382 | 25.8% / 0 | TTNC 88 (9.2%) |
+| Cochin | 116 | 46.9% / 116 | 26.4% / 0 | |
+| Malabar | 358 | 29.7% / 0 | **47.1% / 324** | League 34 (10.4%) |
+| Canara | 422 | 42.6% / 392 | 16.0% / 0 | League 30 (13.4%); KJV 8.7%, none |
+| **Total** | 1,366 | **38.4% / 890** | **32.4% / 324** | TTNC 88, League 64 |
+
+Expected vote: KSC 38.4%, CPK 32.4%, Loyalists 8.1%, independents 6.3%, KSP 5.1%, League 4.7%, TTNC 4.2%, KJV 0.8%. Councils are
+counted by majority of wards and follow the division's lead closely, so Malabar is the CPK's and the rest the KSC's.
+
+### Suggestions (recommended first)
+- **L1. Campaign effort** (a log-share shift per party, within plus or minus 0.5; you act above the parties).
+  - (a) **None:** each party's own campaign, as the engines draw it.
+  - (b) KSC +0.2: the governing party's machine.
+  - (c) Your figures.
+  - Recommended (a): the general election in February is the test that matters, and a thumb on the scale here carries into the
+    November card's standings.
+- **L2. Local understandings** (a party standing down takes no ward in a whole division).
+  - (a) **None.**
+  - (b) The League stands down in Canara for the KSC: the KSC likely gains Canara's 30 League councils. It could be paired in
+    canon with KSC goodwill in Malabar, which the engine cannot express division by division.
+  - Recommended (a): a KSC-League pact is a general-election question (the November card), as it was in real Kerala in 1960.
+- **L3. The lapsed ordinances:** (a) **accept** (paper, no effect on the polls); (b) bring the bills back in the winter session.
+  Recommended (a), with the Village Panchayats bill also listed for winter.
+- **L4. My J3 error.**
+  - (a) **Correct it:** rerun 1960 from January on the same seed with the pin fixed (head set to Rs 2,193 lakh from July).
+    - January to June replays exactly (same seed, same steer to June), so the spring halt's outcomes hold.
+    - From July the draws may differ slightly. Your earlier answers stay in the steer.
+  - (b) Accept the deeper cut as canon (Rs 160 lakh off administration and police). It lowers the deficit, but it is not what you decided.
+  - Recommended (a).
+
+**Recommended: L1 (a), L2 (a), L3 (a), L4 (a).**
