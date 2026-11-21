@@ -43,3 +43,16 @@ sim/data/world/country_year.csv
 # Pause before each month of a steering run (runner.write_pause, ~40 MB): kept only while a run is halted, not committed
 sim/runs/*/pause.pkl
 sim/runs/*/pause.tmp
+
+# Housekeeping (2026-11-21): scratch, archive and log material stays on disk (or in C:\Users\anant\kerala-archive), not in git
+collab/scratch/
+collab/archive/
+archive/
+sim/runs/_archive_*/
+sim/runs/_superseded/
+sim/runs/_*.out
+sim/runs/_*.err
+sim/runs/_*.tail
+collab/runs/*.log
+sim/backtests/**/*.log
+*.log
