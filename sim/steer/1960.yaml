@@ -1,0 +1,23 @@
+# 1960 steering file (skill simulate, 1960 halt method). DRAFT for the kickoff and preview: autonomous, no parliament block, no stop_at.
+# Phase 3 (after the proposal) makes it non-autonomous and adds the halts: the spring, budget and winter sessions, the June budget and Plan,
+# the local-election campaign (August, automatic) and the general-election campaign (about November, for February 1961).
+year: 1960
+status: draft
+seeds: {canon: 1960, ensemble: 30}
+start_from: world-1959-01_1959-12-steer-s1959/world_approved   # the approved 1959 batch (user 2026-11-21)
+reseed: true
+clear_halt: true
+redraw_menus: []
+engine_state: {}
+autonomy:
+  autonomous: true    # kickoff and preview only (phase 1); every seed would halt otherwise
+elections:
+  # The second general election under the 1951-census map (W7 a, 1959 halt 5; A-PO-R5): February 1961, under the law in force at the December
+  # 1960 cutoff. Proposed here for the preview; the month is the user's to confirm at the proposal.
+  "1961": {month: "1961-02", system: constitution, cutoff: "1960-12", mmp_rule: null}
+plans: []
+budget: []
+directives: []
+shocks: []
+proposals: []
+decisions: []

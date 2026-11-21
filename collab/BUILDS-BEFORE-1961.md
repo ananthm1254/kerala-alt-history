@@ -29,6 +29,21 @@ The fixes and builds found while running 1960 go in this list, to be picked up i
 | C9 | **Local-body figures without spread:** sex ratio (1,000), household size (5.5) and the age bands are the same in every body; income per head varies almost only between divisions (household cells are division by settlement class). Give them a within-division pattern (census 1961/2011 by taluk) | atlas, 2026-11-21 |
 | C10 | **Two populations for one place:** local-body population differs from the politics engine's seat population rolled up to taluks (Kozhikode 792k against 656k in 1959). One owner for population by taluk, or a reconciliation step | atlas, 2026-11-21 |
 | C11 | **Two stale tests** (found by the 1960 kickoff fix suite, 2026-11-21; fail on main without the fix): `test_params_tree.py::test_load_all` counts 36 levers outside the fiscal, payroll, prod, finance and acts prefixes against 1,281 now in the tree (the count needs a rule, not a number); `test_world_big.py::test_handover_mid_span_refused` hits `NotImplementedError` (contract.py:114). Update or retire each | 1960 kickoff |
+| C12 | **Crash in the lever-push probe, 1964:** `TypeError: '>' not supported between 'complex' and 'float'` (a negative base to a fractional power) in `tools/miracle_probe.py L` (Plan pace 1.5 and a successor Plan of 8% of GDP) after the 1963 devaluation. Find and guard it | 1960 kickoff, growth probe |
+| C13 | **The devaluation's price response:** after the RBK's three devaluations (peg 1.0 to 0.626, November 1963 to 1965) consumer prices rise 30-49% a year and nominal GDP 33% a year (probe B). Check the pass-through and the money link against real devaluations (Ceylon 1967, India 1966) before 1963 is simulated | 1960 kickoff, growth probe |
+| C14 | **Labels:** the preview's `summary.json` calls the 1961 general election `election_1956`; a generated KSC leader "E. Vasudevan Unnithan" (one seed) sits beside the cabinet's K. O. Vasudevan Unnithan (names should not collide with sitting members) | 1960 kickoff |
+
+## M. Growth mechanisms (the 1960 proposal, M; built if the user chooses M (a) or (b), each a dated lever off until dated)
+Evidence: `sim/backtests/miracle-1960-66/REPORT.md`. The user asked (2026-11-21) for a short economic miracle; the probe found the engine
+cannot produce one with any lever. These are the missing mechanisms, in the order a boom needs them.
+| Item | What | Why |
+|---|---|---|
+| M1 | **Productivity that responds:** implement the openness and infrastructure terms of A-EC16 (now only in the docstring of `econ/production.py`), a learning term on modern-sector investment and exports, and a frontier other than India for tradable manufacturing (Japan or the world, from PWT); sovereign gap0 from data, not 0 | TFP grows at India's rate less 0.65 points, with no catch-up |
+| M2 | **Private investment as levers:** the reinvestment shares and light-unit capital (`params/phase567.yaml`) and the firms' hurdle into the lever tree; investment that responds to the cost of credit and to tax incentives (a tax holiday, accelerated depreciation) | investment under 10% of GDP, no lever reaches it |
+| M3 | **Credit that reaches firms:** fix the K3 lending fault (lending 35% too low when live) and add directed credit (an industrial bank, priority sectors) | banks lend a quarter of their deposits; saving sits idle |
+| M4 | **Export manufacturing:** a price and quality response for manufactured exports, foreign investment (the Foreign Investment Act 1958 with effects), and an export-processing zone instrument | exports stay at 17% of GDP whatever happens |
+| M5 | **Revenue that grows with a boom:** the taxation engine's elasticity checked against the probe (tax stays at 6% of GDP); calibration C6 | a boom financed by the Reserve Bank ends in the 1963 crisis |
+| M6 | **Saving that funds firms:** fix C1's saving oscillation before dating it; household net worth and firm equity as live stocks | no wealth stock is live |
 
 ## D. Method and housekeeping
 - **D1. Two stale tests**, failing before the 1960 builds too (checked on the pre-build commit 5bdb7f4d): `test_params_tree.py::test_load_all`

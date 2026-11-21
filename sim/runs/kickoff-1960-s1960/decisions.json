@@ -1,0 +1,279 @@
+[
+ {
+  "seed": 1960,
+  "month": "1960-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Manjeri: the sitting member died",
+  "id": "pol-byelection-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1961,
+  "month": "1960-05",
+  "kind": "politics",
+  "p": 0.023,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 33%, majority 82/160)",
+  "id": "pol-government_fall-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1961,
+  "month": "1960-07",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Thodupuzha: the sitting member died",
+  "id": "pol-byelection-1960-13",
+  "proposal": true
+ },
+ {
+  "seed": 1963,
+  "month": "1960-11",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Ernakulam: the sitting member died",
+  "id": "pol-byelection-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1964,
+  "month": "1960-08",
+  "kind": "politics",
+  "p": 0.013,
+  "outcome": "regional_demand",
+  "text": "Tamil Taluks Movement: demand escalates to regional autonomy (radicalism 0.32)",
+  "id": "pol-regional_demand-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1964,
+  "month": "1960-10",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Perinthalmanna: the sitting member died",
+  "id": "pol-byelection-1960-13",
+  "proposal": true
+ },
+ {
+  "seed": 1964,
+  "month": "1960-11",
+  "kind": "politics",
+  "p": 0.024,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 33%, majority 82/160)",
+  "id": "pol-government_fall-1960-14",
+  "proposal": true
+ },
+ {
+  "seed": 1965,
+  "month": "1960-04",
+  "kind": "politics",
+  "p": 0.023,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 33%, majority 82/160)",
+  "id": "pol-government_fall-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1965,
+  "month": "1960-06",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Thrikkakara: the sitting member died",
+  "id": "pol-byelection-1960-13",
+  "proposal": true
+ },
+ {
+  "seed": 1965,
+  "month": "1960-11",
+  "kind": "politics",
+  "p": 0.013,
+  "outcome": "regional_demand",
+  "text": "Tamil Taluks Movement: demand escalates to regional autonomy (radicalism 0.33)",
+  "id": "pol-regional_demand-1960-14",
+  "proposal": true
+ },
+ {
+  "seed": 1966,
+  "month": "1960-02",
+  "kind": "politics",
+  "p": 0.013,
+  "outcome": "regional_demand",
+  "text": "Tamil Taluks Movement: demand escalates to regional autonomy (radicalism 0.31)",
+  "id": "pol-regional_demand-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1966,
+  "month": "1960-11",
+  "engine": "development",
+  "label": "1960-11",
+  "what": "western quota",
+  "kind": "proposal",
+  "proposal": true,
+  "importance": "major",
+  "p": 0.34,
+  "text": "Britain and the United States ask Kerala for a ceiling on cotton cloth sent to the West, as they did of Japan in 1957 and of Hong Kong, India and Pakistan in 1959: cloth exports to the West are held at Rs 54 lakh a year (they ran at Rs 68 lakh)."
+ },
+ {
+  "seed": 1967,
+  "month": "1960-04",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Kaipamangalam: the sitting member died",
+  "id": "pol-byelection-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1968,
+  "month": "1960-01",
+  "kind": "politics",
+  "p": 0.024,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 32%, majority 82/160)",
+  "id": "pol-government_fall-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1968,
+  "month": "1960-11",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Nenmara: the sitting member died",
+  "id": "pol-byelection-1960-13",
+  "proposal": true
+ },
+ {
+  "seed": 1970,
+  "month": "1960-10",
+  "engine": "development",
+  "label": "1960-10",
+  "what": "western quota",
+  "kind": "proposal",
+  "proposal": true,
+  "importance": "major",
+  "p": 0.306,
+  "text": "Britain and the United States ask Kerala for a ceiling on cotton cloth sent to the West, as they did of Japan in 1957 and of Hong Kong, India and Pakistan in 1959: cloth exports to the West are held at Rs 49 lakh a year (they ran at Rs 61 lakh)."
+ },
+ {
+  "seed": 1971,
+  "month": "1960-12",
+  "engine": "development",
+  "label": "1960-12",
+  "what": "western quota",
+  "kind": "proposal",
+  "proposal": true,
+  "importance": "major",
+  "p": 0.374,
+  "text": "Britain and the United States ask Kerala for a ceiling on cotton cloth sent to the West, as they did of Japan in 1957 and of Hong Kong, India and Pakistan in 1959: cloth exports to the West are held at Rs 60 lakh a year (they ran at Rs 75 lakh)."
+ },
+ {
+  "seed": 1972,
+  "month": "1960-08",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Puthuppally: the sitting member died",
+  "id": "pol-byelection-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1973,
+  "month": "1960-01",
+  "kind": "politics",
+  "p": 0.024,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 32%, majority 82/160)",
+  "id": "pol-government_fall-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1975,
+  "month": "1960-02",
+  "kind": "politics",
+  "p": 0.024,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 32%, majority 82/160)",
+  "id": "pol-government_fall-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1979,
+  "month": "1960-08",
+  "kind": "politics",
+  "p": 0.025,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 31%, majority 82/160)",
+  "id": "pol-government_fall-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1980,
+  "month": "1960-07",
+  "kind": "politics",
+  "p": 0.013,
+  "outcome": "regional_demand",
+  "text": "Tamil Taluks Movement: demand escalates to regional autonomy (radicalism 0.32)",
+  "id": "pol-regional_demand-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1983,
+  "month": "1960-08",
+  "kind": "politics",
+  "p": 0.003,
+  "outcome": "party_split",
+  "text": "Kannada Janata Vedike splits (supporter spread 0.16, 1 years out of office); the unification wing breaks away (applied as an unapproved draw: autonomous run)",
+  "id": "pol-party_split-1960-12",
+  "proposal": true,
+  "applied_unapproved": true
+ },
+ {
+  "seed": 1984,
+  "month": "1960-05",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Ollur: the sitting member died",
+  "id": "pol-byelection-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1984,
+  "month": "1960-06",
+  "kind": "politics",
+  "p": 0.024,
+  "outcome": "government_fall",
+  "text": "The kerala_state_congress government falls (approval 33%, majority 82/160)",
+  "id": "pol-government_fall-1960-13",
+  "proposal": true
+ },
+ {
+  "seed": 1986,
+  "month": "1960-03",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Padmanabhapuram: the sitting member died",
+  "id": "pol-byelection-1960-12",
+  "proposal": true
+ },
+ {
+  "seed": 1988,
+  "month": "1960-03",
+  "kind": "politics",
+  "p": 1.0,
+  "outcome": "byelection",
+  "text": "By-election in Aluva: the sitting member died",
+  "id": "pol-byelection-1960-12",
+  "proposal": true
+ }
+]
