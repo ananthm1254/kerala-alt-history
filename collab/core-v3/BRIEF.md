@@ -159,3 +159,10 @@ WIP commits within. It cannot write report files (harness block): it returns its
 TIMELOG stamps must come from `date` (earlier stamps ran ahead of the clock).
 
 **Usage.** Pause when the 5-hour window passes 95%: commit, schedule a wake-up after the reset, and each wake-up schedules the next.
+
+**Overnight rule (user, 2026-11-22):** no fallback research. Overnight, build only what needs no new data or design input: domain 1
+(fixes from existing levers and legacy calibration), domain 2 (wrap legislature and the Acts contract), and the wrapping of existing
+kernels (cohort demography, land, caste, prod) in domains 4-5. Domains needing new data or design choices (India as neighbour, real
+exchange rate, blueprint gate, interest groups, informal credit, new agriculture detail) wait for the user in the morning, when
+Gemini (Hydrogen for data, Neon for design, both medium) is used. Keep a list of the questions for Gemini in
+`collab/core-v3/GEMINI-QUESTIONS.md` as they arise.
