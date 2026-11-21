@@ -30,6 +30,11 @@ BUDGET = [{"id": "T-B5-works", "head": "public works", "from": "1960-07", "add":
 
 CHANNELS = ("agriculture.ration", "government.budget", "government.recap", "development.month", "econ.budget", "government.ledger_rows", "agriculture.food", "government.plan")
 GOV_ATTRS = ("credits", "financing")
+# B3: a pinned bill carrying its own D28 effect; the effect must act from assent, with no later set_param
+SHOCKS = [{"id": "T-B3-pinned", "item": "B3", "engine": "legislature",
+           "value": {"type": "pinned_bill", "title": "Kerala Industries Account Act 1960", "introduce": "1960-02", "pass_by": "1960-04",
+                     "portfolio": "Finance", "tags": ["finance"], "controversy": 0.1, "clauses": 8, "effect": {},
+                     "effects": [{"type": "set_param", "param": "fiscal.recap.below_lakh", "value": 40}]}}]
 
 
 def _compute():
@@ -39,7 +44,8 @@ def _compute():
     from kerala_sim.world.contract import labels
     st = S.validate({"year": 1960, "seeds": {"canon": 1960}, "start_from": str(paths.RUNS / START), "reseed": True,
                      "clear_halt": True, "autonomy": {"autonomous": True}, "directives": copy.deepcopy(DIRECTIVES),
-                     "budget": copy.deepcopy(BUDGET), "credits": copy.deepcopy(CREDITS)})
+                     "budget": copy.deepcopy(BUDGET), "credits": copy.deepcopy(CREDITS),
+                     "shocks": copy.deepcopy(SHOCKS)})
     w = S.load_world(st)
     w.steer = st
     gov = w.by_key.get("government")
@@ -56,7 +62,9 @@ def _compute():
                 rec[c] = None
         for a in GOV_ATTRS:
             rec["gov." + a] = copy.deepcopy(getattr(gov, a, None))
+        rec["p.recap_below"] = float(w.param("fiscal.recap.below_lakh", lbl))
         leg = getattr(w.by_key.get("legislature"), "leg", None)
+        rec["leg.b3"] = [dict(a) for a in (getattr(leg, "acts", []) or []) if a.get("bill") == "pinned-T-B3-pinned"]
         rec["leg.money"] = {k: [dict(h) for h in getattr(b, "history", [])] for k, b in (getattr(leg, "bills", {}) or {}).items()
                             if getattr(b, "kind", "") in ("finance", "appropriation")}
         out[lbl] = rec
@@ -238,3 +246,15 @@ def test_a7_1960_finance_bill_record_is_consistent(run1960):
                     seen += 1
                     assert "(lost" not in h.get("text", ""), (lbl, k, h)
     assert seen > 0
+
+
+@pytest.mark.xdist_group("builds1960")
+def test_b3_pinned_bill_effects_act_from_assent(run1960):
+    """B3 (Q8): a pinned bill that carries `effects` is posted as act_passed when it becomes an Act (legislature._pinned_acts, D28) and the acts
+    engine sets the lever from its commencement, with no set_param written at a later halt."""
+    acts = [r["leg.b3"] for r in run1960.values() if r["leg.b3"]]
+    assert acts, "the pinned bill never became an Act"
+    first = min(l for l, r in run1960.items() if r["leg.b3"])
+    assert run1960["1960-01"]["p.recap_below"] == 50.0
+    later = [l for l in run1960 if l > first]
+    assert later and all(run1960[l]["p.recap_below"] == 40.0 for l in later[1:]), {l: run1960[l]["p.recap_below"] for l in run1960}

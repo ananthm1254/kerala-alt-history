@@ -201,6 +201,9 @@ def supplementary_day(leg, res: str, iso: str, rng) -> float:
         return P["hours_per_sitting"] - P["question_hour"]
     b = _money_bill(leg, "appropriation", appropriation_title(leg, y), y, fm)
     b.introduced_iso = iso
+    if getattr(leg, "_money_fix", 0.0):                # A7 (A-LG-M9): a lost division on supply is retaken, then a defeat
+        _pass_or_defeat(leg, b, leg.session["i"], iso, rng)
+        return 1.0
     div = leg._maybe_divide(b, iso, rng, "motion that the bill be passed", major=False)
     leg._passed_assembly(b, leg.session["i"], iso, div, rng)
     return 1.0
