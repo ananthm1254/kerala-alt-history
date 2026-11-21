@@ -2,6 +2,8 @@
 
 The fixes and builds found while running 1960 go in this list, to be picked up in a build session (skill year-builds) **before the
 1961 year starts**. The year session adds items as it finds them and finalises the list at approval (skill year-approve).
+- **Final at the 1960 approval (2026-11-21):** A1-A5, C1-C20, M1-M6, D. Every halt card's "not possible without a build" (C15-C16), the
+  run review (R3 A5, R8 C20, R9 C2, R13 A2-A4) and the user's deferrals (A4, A5) are in. Patches for A4 and A5 in `collab/patches/`.
 - The detail and history of each item: the 1960 halts file and run review, when they exist.
 - A build session works down this file. For each item it marks the status here, logs any assumption in `sim/ENGINES.md`, adds a test,
   and runs the full suite once at the end.
