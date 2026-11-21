@@ -105,3 +105,109 @@ Public Health (Amendment) at report, Registration and Fisheries amendments, all 
 **Recommended: 1 (a), 2 (a), 3 (a), 4 (a), 5 (a), 6 (a), 7 (a).**
 
 **Answer (user, 2026-11-21):** the ration carry-over (Rs 467 lakh, the trailing twelve months) kept, "fix in builds" (1962 builds C22, with the revenue and deficit to be revised once A5 and A8 are on); "switch the tax engine on now": 7 (b), the taxation engine's households link live from July 1961 (steer `tax-households-live-1961-07`; the budget link has been live since July 1960, so revenue already comes from the engine; prices and politics have no reader until C5); "rest all as recommended": 1 (a) the amendment recorded as carried with all-party support (C21), 2 (a) pace 0.8, 3 (a) as drafted, 4 (a) the 1.5-month floor, 5 (a) a land grievance +0.02 for six months from July (steer `land-report-1961-07`), 6 (a) the July paper as listed (`1961-budget` accepted).
+
+## Halt 3: the winter session's opening (2 November 1961)
+
+### Since June
+- Your June answers took: the households tax link from July; the land grievance from July; the July paper as listed. The budget passed as
+  drafted: revenue Rs 5,195 lakh, spending Rs 7,554 lakh, deficit Rs 2,359 lakh (the Rs 467 lakh ration carry-over inside it, C22).
+- **The July session:**
+  - A no-confidence motion (A. K. Gopalan, CPK) was **lost only 70-73**: seven KSC members abstained or voted aye, among them A. Chadayan,
+    O. K. Sankaran Channar, N. A. Sukumaran Channar and P. M. Kunjan.
+  - An adjournment motion on the evictions of Malabar tenants was lost 65-81.
+  - The TMK crowded the well over corruption in the civil supplies department, twice.
+  - The Appropriation (No. 2) Act passed on a voice vote. The **Finance Act 1961** (Act 12) passed **82-69**, with one KSC rebel,
+    G. M. Kesavan Kurup.
+- **Approval** 32.6% (33.1 in June). Intention: KSC 39.5%, CPK 31.8%.
+- **Prices:** consumer prices **-1.7% on a year**, falling since September after a good harvest.
+- **Poverty** (12-month) 48.4%. **Unemployment** 3.6%, up from 3.2.
+- **Reserves:** cover **4.4 months**; rice stocks 1.5 months, at the floor before the Mundakan harvest.
+- **Events:**
+  - Floods in 19 Canara taluks in September (about 14 dead, 1,148 ha of paddy lost).
+  - Two small banks failed (October and November; depositors lost Rs 4.4 lakh).
+  - The Alupuram smelter enlargement began (October).
+  - The High Range colonies reached 10,719 families.
+- **New this month (engine draws):**
+  - **Vamanapuram's member died**, and a by-election is due. The government now holds 87 of 159.
+  - **The Soviet funding of the CPK is exposed again** (about Rs 8.3 lakh a year), a year after the first exposure (October 1960). It is
+    unlawful under the Foreign Contributions (Regulation) Act 1957. The engine applies the opinion effect itself.
+
+### The order paper (17 sittings, 2-24 November; you are Leader of the House)
+| Bill | Support | Controversy | What it does |
+|---|---|---|---|
+| **Agricultural income tax: slabs, companies 25-35%** (the agent's catalogue bill) | 94% | 0.5 | `tax.agri_income.schedule` from **0.2 to 1.0**, the full 1957-58 schedule |
+| Land Revenue (Second, Third) Amendments; Police; Entertainment Tax; District Boards; Registration; Forest | 54-90% | low | routine paper |
+| Abkari (Amendment) | 91% | 0.12 | paper; could carry `tax.excise.schedule` (now 1.2) |
+
+**Missing from the paper:** the **Land Reforms Bill** (1961 E (a): to be introduced this session) and the **Food Security Corporation's
+founding Act** (proposed with A7). Each needs a pinned bill.
+
+### Bill contents
+**1. The Agricultural Income Tax (Amendment) Bill, 1961.** In force now is a fifth of the 1957-58 schedule:
+- the bands are 3, 6, 9, 14 and 18%, with 25% at the top;
+- the exemption is Rs 3,000;
+- companies pay 25% x 0.2, which is 5% in effect;
+- the uplift is one slab for plantations and holdings over 15 acres (Act 2 of 1959).
+
+It yields about **Rs 23 lakh** a year.
+- (a) **The full schedule (1.0)**:
+  - individuals: the band rates as listed, exemption Rs 3,000;
+  - companies: 25%, rising to 35% on agricultural income over Rs 1 lakh (the title's 25-35%; the engine models a flat 25%);
+  - smallholder plantations stay out;
+  - assessed by the Agricultural Income Tax Officers of the Revenue Board;
+  - from 1 April 1962.
+
+  Yield about **Rs 110 lakh** a year (rough: linear in the schedule), so **+Rs 90 lakh**. It is first counted in the July 1962 budget,
+  because a measure's own year is not collected (C7).
+- (b) Half the schedule (0.5): about +Rs 35 lakh.
+- (c) Defer.
+
+**2. The Land Reforms Bill, 1961** (the year's big bill; Revenue and Land, S. Sankaran). Kerala's constitution protects land-reform laws
+and fixes compensation by law, so the Kunhikoman ruling against real Kerala's Agrarian Relations Act (December 1961) has no equivalent
+here. In force now: eviction stayed; homesteads of the kudikidappukar protected; fair rent in Malabar and Canara only (1953). There is no
+ceiling and no purchase right. Each choice below is one lever:
+- **Ceiling**: (a) **15 acres of double-crop paddy for a family of five, one more acre a member, 25 acres at most; plantations,
+  religious and charitable trusts exempt** (the real 1959 Act; `land.ceiling.double_crop_paddy_acres` 15, `cap_acres` 25); (b) lower: 10
+  standard acres a family and 5 for a single adult (the 1969 level); (c) no ceiling yet.
+- **Fair rent everywhere**: (a) **extend fair rent to Travancore and Cochin** (`land.fair_rent.in_force.*` 1).
+- **Tenants' right to buy**: (a) **12 times the fair rent in 16 annual instalments** (`land.tenant.purchase_multiple_of_fair_rent` 12);
+  (b) later.
+- **Vesting of landlords' rights** (the Malabar jenmi question): (a) **not now**; tenant purchase does the work, with vesting left for a
+  later Act; (b) vest now, compensated at 16 times fair rent.
+- **Hut-dwellers' right to buy their plot** (`land.hutment.purchase_share_of_market_value`): (a) **not now**, protection only; (b) at a
+  quarter of market value, half of it paid by the state.
+- **Commencement and the cut-off**:
+  - (a) **Transfers made after 2 November 1961 (the introduction) are disregarded for the ceiling.** The bill goes to a select committee,
+    which reports in the spring session; it passes by March 1962 and comes into force on 1 April 1962.
+  - The engine's evasion grows with the months between the bill and its force: the real 1957-64 delay of about 70 months let about 92%
+    of the surplus escape, and a five-month gap keeps it far lower.
+  - The cut-off clause is canon text (the engine models only the delay).
+  - (b) Pass in this session.
+
+  Engine: a pinned bill (introduce 1961-11, pass_by 1962-03, commence 1962-04) carrying the levers chosen.
+- **Tribunals**: the land tribunals' capacity stays (3,000 cases a month); Revenue's budget head grows in the July 1962 budget.
+- Risk: an NSS-Church front, and more rebels among the KSC's landed members. The July no-confidence count shows the cost of losing seven
+  members. The League's Mappila tenants in Malabar gain from it.
+
+**3. The Kerala National Food Security Corporation Bill** (your direction; 1962 builds A7):
+- (a) **Introduce now as paper; the Corporation is established on 1 April 1962.** It takes over the ration's stocks and the equalisation
+  account (Rs 86 lakh). It borrows from the market, or from the Reserve Bank with the Government's guarantee, to carry any subsidy the
+  Government orders, and the Government may grant or take over its debt. A price control lasts a quarter unless the House renews it. Its
+  engine comes with A7, so until then it is text only.
+- (b) Introduce in the 1962 spring session, with A7 built.
+
+### Suggestions
+1. **The agricultural income tax:** (a) the full schedule from 1 April 1962, as above; (b) half; (c) defer.
+2. **The Land Reforms Bill:** (a) **as the (a)s above**: the 15/25-acre ceiling with exemptions; fair rent everywhere; purchase at 12
+   times fair rent; no vesting or hutment purchase yet; the 2 November cut-off; a select committee, passing by March and in force from
+   1 April 1962. (b) Change any part.
+3. **The Corporation's Act:** (a) introduce now as paper, established 1 April 1962; (b) the spring session.
+4. **The exposure of Soviet funding:** (a) **refer it to the police under the 1957 Act and lay a statement before the House** (text, with
+   a small corruption grievance against the CPK; the engine's opinion effect stands); (b) text only.
+5. **The Vamanapuram by-election:** (a) **as the engine runs it** (no shock).
+6. **The routine paper:** (a) as listed, all paper; the Abkari amendment stays paper (excise unchanged).
+
+**Recommended: 1 (a), 2 (a), 3 (a), 4 (a), 5 (a), 6 (a).**
+
+### Not possible without a build
+- The Corporation's accounts and borrowing (A7). A cut-off date that voids transfers is modelled only through the delay (fine for now).
