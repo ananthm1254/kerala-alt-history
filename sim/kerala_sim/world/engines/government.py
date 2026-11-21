@@ -80,6 +80,7 @@ class Government(BaseEngine):
         self.plan_credit_draw = 0.0                                      # the July budget's Plan credit for the coming year (A-PF-P6)
         self.equalisation_account_lakh: float = 0.0                     # T-0081 C2: food price-equalisation account stock
         self.plan: dict | None = None          # T-0079 J3: the five-year plan (None until the Planning Board is in force and a budget is passed)
+        self.credits: dict = {}                 # A9 (A-PF-P6b): signed foreign credits and their draws (steer `credits`)
         self.recap_done: list[str] = []
         self.bank_failed_at: str | None = None
         self.tax_rows: list[dict] = []          # T-0068b: add_to_revenue rows from tax-param changes (persist; ids unique)
@@ -555,7 +556,7 @@ class Government(BaseEngine):
             amt = f["external_m"]
             res.posts.append({"kind": "loan", "frm": "row", "to": "gov", "amount_lakh": round(amt, 6), "instrument": "gov_debt_ext", "direction": "increase",
                               "ref": "financing:plan_credit"})
-            self.ext["interest_annual"] += amt * float(self._credit_cfg()["rate"])
+            self.ext["interest_annual"] += amt * float(f.get("ext_rate", self._credit_cfg()["rate"]))
             self.ext["stock"] += amt
         for inst, amt, frm in (("market", f.get("market_m", 0.0), "bank"), ("ways_and_means", f.get("wm_m", 0.0), "rbk"), ("monetised", f.get("adhoc_m", 0.0), "rbk")):
             if amt > 0:
@@ -622,6 +623,27 @@ class Government(BaseEngine):
         lev = getattr(self, "_lev", None) or {}
         return lev.get(path, default)
 
+    def _signed_credit_draw(self, world, tick, res=None) -> float:
+        """A-PF-P6b (A9): a foreign credit the user signed (steer `credits`: id, donor, signed, amount_lakh, draw_from, draw_years, rate,
+        term_years) is recorded in the government's state the first budget it is seen, so later years need not repeat it, and draws
+        amount / draw_years in each budget from draw_from for draw_years budgets, on top of the Plan's credit share. Returns this budget's sum."""
+        if not hasattr(self, "credits") or self.credits is None:
+            self.credits = {}
+        for c in ((getattr(world, "steer", None) or {}).get("credits") or []):
+            if c["id"] not in self.credits:
+                self.credits[c["id"]] = {k: c[k] for k in ("donor", "signed", "amount_lakh", "draw_from", "draw_years", "rate", "term_years") if k in c}
+                self.credits[c["id"]]["drawn_lakh"] = 0.0
+        tot = 0.0
+        for cid, c in self.credits.items():
+            c["_draw"] = 0.0
+            if str(c["draw_from"]) <= tick.label and c["drawn_lakh"] < float(c["amount_lakh"]) - 1e-6:
+                amt = min(float(c["amount_lakh"]) / max(int(c["draw_years"]), 1), float(c["amount_lakh"]) - c["drawn_lakh"])
+                c["_draw"], c["drawn_lakh"] = amt, c["drawn_lakh"] + amt
+                tot += amt
+                if res is not None:
+                    res.assumptions.append(f"government: signed credit {cid} ({c.get('donor', '')}) draws Rs {amt:,.1f} lakh in the {tick.year} Annual Plan (A-PF-P6b)")
+        return tot
+
     def _credit_cfg(self) -> dict:
         """A-PF-P6: plan.yaml annual_plan.credit (share of the phased Plan, rate, term), overridden by the levers fiscal.plan.credit_*."""
         c = ((plan_kit.cfg().get("annual_plan") or {}).get("credit") or {})
@@ -656,6 +678,7 @@ class Government(BaseEngine):
         ec = self._credit_cfg()
         service += self.ext["interest_annual"] + self.ext["stock"] / float(ec["term_years"])      # A-PF-P6: external Plan credits are serviced too
         ext_draw, self.plan_credit_draw = float(self.plan_credit_draw), 0.0
+        ext_rate, self.plan_credit_rate = getattr(self, "plan_credit_rate", None), None
         need = max(0.0, float(deficit_lakh) - ext_draw) + amort + service + overdraft
         wf = dk.waterfall_deposits(need, float(sheet.get("gov_deposits_lakh") or 0.0), sheet.get("cover_months"), revenue, spending,
                                    mkt_cap, self.wm["stock"], dc,
@@ -666,6 +689,8 @@ class Government(BaseEngine):
         self.financing = {"start": f"{y}-{m:02d}", "left": 12, "external_m": ext_draw / 12.0, "market_m": wf["market"] / 12.0, "wm_m": wf["ways_and_means"] / 12.0, "adhoc_m": wf.get("monetised", 0.0) / 12.0, "rate": rate,
                           "primary": "market" if wf["market"] >= wf["ways_and_means"] else "ways_and_means",
                           "mix": {**({"external": ext_draw} if ext_draw > 0 else {}), "market": wf["market"], "ways_and_means": wf["ways_and_means"], "monetised": wf.get("monetised", 0.0)}}
+        if ext_rate is not None and ext_draw > 0:                # A-PF-P6b: a year with signed credits carries its blended rate
+            self.financing["ext_rate"] = float(ext_rate)
         return {**self.financing, "split": wf, "need_lakh": round(need, 4), "service_lines": {"overdraft_lakh": round(overdraft, 4), "market_interest_lakh": round(self.mkt["interest_annual"], 4),
                 "ways_means_interest_lakh": round(self.wm["stock"] * float(dc["wm_rate"]), 4), "market_amortisation_lakh": round(amort, 4)}}
 
@@ -857,6 +882,8 @@ class Government(BaseEngine):
             years_left = max(1, int(plan["end"][:4]) - tick.year)
             phased = max(size - float(plan["spent_lakh"]), 0.0) / years_left * float(self._lever("fiscal.plan.pace", 1.0))   # lever: push or pause
             credit = self._credit_cfg()["share"] * phased                 # A-PF-P6: foreign Plan credits pledged against the phased core
+            signed = self._signed_credit_draw(world, tick, res)           # A-PF-P6b (A9): signed credits (steer `credits`) draw their own schedule
+            credit += signed
             reserve = float(plan.get("reserve_lakh") or 0.0) if apc.get("use_core", True) and plan.get("core_lakh") else 0.0
             res_left = max(reserve - float(plan.get("reserve_spent_lakh", 0.0)), 0.0)
             res_phase = min(res_left / years_left, credit)                 # A-PF-P6: the reserve is released only as far as the credits come
@@ -872,6 +899,10 @@ class Government(BaseEngine):
             T = min(own_need, resources)
             draw = min(credit, T)                                          # only what the Plan spends is drawn
             self.plan_credit_draw = draw
+            if signed > 0 and draw > 0:                                    # A-PF-P6b: the year's draw carries the signed credits' rate in their proportion
+                pool = draw - min(signed, draw)
+                r_s = sum(float(c["rate"]) * float(c["_draw"]) for c in self.credits.values() if c.get("_draw")) / max(signed, 1e-9)
+                self.plan_credit_rate = (pool * float(self._credit_cfg()["rate"]) + min(signed, draw) * r_s) / draw
             rel = min(res_phase, max(T + dev - (phased - res_phase), 0.0))   # the reserve is spent last, out of what exceeds the core's phase
             plan["reserve_spent_lakh"] = float(plan.get("reserve_spent_lakh", 0.0)) + rel
             rev_part = T * float(self._lever("fiscal.plan.revenue_share", apc["revenue_share"]))                                                              # A-PF-P3
@@ -1260,7 +1291,7 @@ class Government(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "government.json").write_text(json.dumps({"in_force": self.in_force, "bills": self.bills, "s0": self.s0,
-                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ext": self.ext, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, "equalisation_account_lakh": self.equalisation_account_lakh, **({"f9_paper": self.f9_paper} if getattr(self, "f9_paper", None) else {}), **({"abkari_applied": self.abkari_applied} if getattr(self, "abkari_applied", None) else {}), **({"plan": self.plan} if self.plan is not None else {})}), encoding="utf-8")
+                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ext": self.ext, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, "equalisation_account_lakh": self.equalisation_account_lakh, **({"f9_paper": self.f9_paper} if getattr(self, "f9_paper", None) else {}), **({"abkari_applied": self.abkari_applied} if getattr(self, "abkari_applied", None) else {}), **({"plan": self.plan} if self.plan is not None else {}), **({"credits": self.credits} if getattr(self, "credits", None) else {})}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "government.json"
@@ -1282,3 +1313,4 @@ class Government(BaseEngine):
             self.salience, self.strike_hist = d.get("salience", {}), d.get("strike_hist", [])
             self.equalisation_account_lakh = float(d.get("equalisation_account_lakh", 0.0))
             self.plan = d.get("plan")
+            self.credits = d.get("credits") or {}

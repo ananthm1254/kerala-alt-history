@@ -30,9 +30,10 @@ STEER_DIR = paths.SIM / "steer"
 STATUSES = ("draft", "proposed", "approved")
 TOP_KEYS = {
     "year", "status", "seeds", "start_from", "reseed", "clear_halt", "redraw_menus", "engine_state", "autonomy",
-    "elections", "directives", "shocks", "proposals", "decisions", "bridge", "plans", "parliament", "budget", "soviet",
+    "elections", "directives", "shocks", "proposals", "decisions", "bridge", "plans", "parliament", "budget", "soviet", "credits",
 }
 SOVIET_KEYS = {"id", "label", "decision", "credit_lakh", "note"}
+CREDIT_KEYS = {"id", "donor", "signed", "amount_lakh", "draw_from", "draw_years", "rate", "term_years", "project", "note"}   # A9 (A-PF-P6b)
 BUDGET_PIN_KEYS = {"id", "head", "from", "set", "add", "growth", "note"}
 PLAN_KEYS = {"id", "item", "title", "start", "end", "adopt", "review_year", "outlay_lakh", "core_lakh", "reserve_lakh", "shares", "text", "heads", "note"}
 PLAN_SECTORS = {"social", "industry", "works"}
@@ -181,6 +182,17 @@ def validate(data, year: int | None = None) -> dict:
             raise SteerError(f"soviet {sv['id']}: label (the month of the offer, YYYY-MM) and decision (signed or declined) are required")
         if sv["decision"] == "signed" and not (isinstance(sv.get("credit_lakh"), (int, float)) and not isinstance(sv["credit_lakh"], bool) and sv["credit_lakh"] > 0):
             raise SteerError(f"soviet {sv['id']}: a signed credit needs credit_lakh > 0")
+    for cr in data.get("credits") or []:                    # A9 (A-PF-P6b): a signed foreign credit and its draw schedule through the Annual Plan
+        if not (isinstance(cr, dict) and "id" in cr):
+            raise SteerError("each credits item is a mapping with an id")
+        _keys(cr, CREDIT_KEYS, f"credit {cr['id']}")
+        for k in ("signed", "draw_from"):
+            if not _is_label(cr.get(k)):
+                raise SteerError(f"credit {cr['id']}: {k} (YYYY-MM) is required")
+        for k, lo in (("amount_lakh", 0.0), ("draw_years", 0.0), ("rate", -1e-12), ("term_years", 0.0)):
+            v = cr.get(k)
+            if not isinstance(v, (int, float)) or isinstance(v, bool) or not v > lo:
+                raise SteerError(f"credit {cr['id']}: {k} must be a number above {max(lo, 0)}")
     for bp in data.get("budget") or []:                     # T-0145 item 2: a head pinned in a budget month (the June working session writes these)
         if not (isinstance(bp, dict) and "id" in bp):
             raise SteerError("each budget item is a mapping with an id")

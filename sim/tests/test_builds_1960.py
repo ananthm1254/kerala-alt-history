@@ -20,10 +20,14 @@ DIRECTIVES = [
     {"id": "T-A8-floor", "set_param": "food.imports.floor_months", "value": 3.0, "from": "1960-03", "reason": "test A8"},
     {"id": "T-A5-recap-off", "set_param": "fiscal.recap.forced_lakh", "value": 0.0, "from": "1960-08", "reason": "test A5"},
 ]
+# A9: the Soviet credit for Kayamkulam unit 2, drawn over two budgets from July 1960
+CREDITS = [{"id": "T-A9-soviet", "donor": "USSR", "signed": "1959-05", "amount_lakh": 248.0, "draw_from": "1960-07", "draw_years": 2,
+            "rate": 0.025, "term_years": 12}]
 # B5: a budget pin on a head
 BUDGET = [{"id": "T-B5-works", "head": "public works", "from": "1960-07", "add": 75.0}]
 
-CHANNELS = ("agriculture.ration", "government.budget", "government.recap", "development.month", "econ.budget", "government.ledger_rows", "agriculture.food")
+CHANNELS = ("agriculture.ration", "government.budget", "government.recap", "development.month", "econ.budget", "government.ledger_rows", "agriculture.food", "government.plan")
+GOV_ATTRS = ("credits", "financing")
 
 
 def _compute():
@@ -33,7 +37,7 @@ def _compute():
     from kerala_sim.world.contract import labels
     st = S.validate({"year": 1960, "seeds": {"canon": 1960}, "start_from": str(paths.RUNS / START), "reseed": True,
                      "clear_halt": True, "autonomy": {"autonomous": True}, "directives": copy.deepcopy(DIRECTIVES),
-                     "budget": copy.deepcopy(BUDGET)})
+                     "budget": copy.deepcopy(BUDGET), "credits": copy.deepcopy(CREDITS)})
     w = S.load_world(st)
     w.steer = st
     gov = w.by_key.get("government")
@@ -48,6 +52,8 @@ def _compute():
                 rec[c] = copy.deepcopy(w.get(c, "test"))
             except Exception:
                 rec[c] = None
+        for a in GOV_ATTRS:
+            rec["gov." + a] = copy.deepcopy(getattr(gov, a, None))
         out[lbl] = rec
     return out
 
@@ -107,3 +113,15 @@ def test_a8_import_floor_lever_raises_the_rice_stock(run1960):
     """A8 (A-AG6b): food.imports.floor_months = 3 from March makes the imports defend three months of need (within the cap)."""
     nov = run1960["1960-11"]["agriculture.food"]     # the lean month: 1.5 months under the old rule (the 1960-61 backtest before the builds)
     assert float(nov["stock_t"]) / float(nov["need_t"]) > 2.9
+
+
+@pytest.mark.xdist_group("builds1960")
+def test_a9_signed_credit_draws_through_the_annual_plan(run1960):
+    """A9 (A-PF-P6b): a steer `credits` entry is recorded and draws amount / draw_years in the July budget's Plan credit; the year's
+    external instalments carry the blended rate."""
+    cr = run1960["1960-07"]["gov.credits"]["T-A9-soviet"]
+    assert cr["drawn_lakh"] == pytest.approx(124.0)
+    fin = run1960["1960-07"]["gov.financing"]
+    assert fin["mix"]["external"] >= 124.0 - 1e-6
+    assert fin["ext_rate"] < 0.03                    # blended towards the Soviet 2.5% (the pooled credits' rate is 3%)
+    assert run1960["1960-06"]["gov.credits"] == {}   # nothing before the budget month
