@@ -14,7 +14,7 @@ r7-stopped and is not used. Mechanical check: `review.md` (0 dead names, 22 year
 | R5 | **Public service strike, 27 December:** 311,100 of 518,400 public servants in Travancore-Cochin, 7 days, settled at 4.5% (asked 5.9%, offered 3.6%). The unit covers administration, schools and health. Plausible: the real central government employees' strike was in July 1960 | accept | A major event a month before the poll ("teachers, clerks and hospital staff"). It is engine importance "medium"; pages treat it as a lead item for December |
 | R6 | **Two government defeats on routine bills** (Motor Vehicles Taxation 71-74 on 14 November; District Boards 74-75 on 17 November, one KSC rebel, E. Vijayan) | accept (halt 6 E4) | The ministry carries on, as after the 1959 defeats |
 | R7 | **Duplicate opening lines.** Two engines report the same openings ("Kerala Engineering College: opens" and "Engineering College opens"; "Tc Irrigation Batch opens") | accept, text fault | One line for each opening, with the full names |
-| R8 | **Three May ordinances lapsed on 16 August** (Village Panchayats, Electricity Supply, Abkari Second Amendment); `leg_ordinances` above the band | accept (halt 3 L3) | Lapsed; the Village Panchayats bill was taken again in winter (Act 21) |
+| R8 | **The ordinances.** Eight were made in 1960; `leg_ordinances` is above the band. In this final run the April and May ordinances were replaced by Acts 16-18 (18-31 August). The halt 3 and 4 cards said they lapsed: that was true of the r3 run, not of the rerun. Ordinance 4 (Land Tax, 30 May) has no replacement bill and no lapse is recorded | accept; the ordinance's life is queued (builds C20) | Replaced by Acts 16-18; Ordinance 4 is not mentioned |
 | R9 | **Two owners for a number (C2):** current account -1.6% of GDP (accounts) against +0.7% (econ); debt 12.3% against 10.4%; poverty 48.6% (cells, 12-month mean) against 44.7%; unemployment 4.2% against 5.3% | open (C2, known) | As in 1959: pages use the accounts and cells figures, and the econ figures only in the annual table's notes |
 | R10 | **Exports above the 1950s anchor band** (Rs 65.8 crore against 45-61) | accept | Comparators are guides; Kerala's export base is wider than real Kerala's |
 | R11 | **The December-to-January jumps** are all by design: the ration margin reset, the January rice import, the yearly investment decision, the family-planning schedule, the legislature counters | accept | none |
@@ -23,7 +23,7 @@ r7-stopped and is not used. Mechanical check: `review.md` (0 dead names, 22 year
 
 ## Checked and clean
 - **People:** no dead name appears in later events (the mechanical check).
-- **Acts and sessions:** Acts 1-27 by 30 November across the three sessions. The calendar is in order; the supplementary demands were carried 78-74.
+- **Acts and sessions:** 28 Acts (Act 28 on 2 December) across the three sessions. The calendar is in order; the supplementary demands were carried 78-74.
 - **Projects:** Walayar cement and the Cochin export processing zone began in July. The light-engineering works began in October and the electric steel mill in April. Kayamkulam was recapitalised in August.
 - **Prices +2.2% (December, year on year).** Poverty fell (12-month mean 50.1% to 48.6%). Real growth 5.3%, real income per head +3.0%.
 - **Reserve cover** fell from 5.9 to 5.2 months, and the RBK reserves from Rs 7,206 lakh to Rs 6,618 lakh. This is in line with the June card's path.

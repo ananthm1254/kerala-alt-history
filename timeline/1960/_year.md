@@ -288,30 +288,192 @@ about the Kerala nationals waits for a settled government.
 ## The year in brief
 <!-- At the close: one paragraph per domain that moved, with links to the months. -->
 
-## Months
-- [[January 1960]]: timeline/1960/01.md
-- [[February 1960]]: timeline/1960/02.md
-- [[March 1960]]: timeline/1960/03.md
-- [[April 1960]]: timeline/1960/04.md
-- [[May 1960]]: timeline/1960/05.md
-- [[June 1960]]: timeline/1960/06.md
-- [[July 1960]]: timeline/1960/07.md
-- [[August 1960]]: timeline/1960/08.md
-- [[September 1960]]: timeline/1960/09.md
-- [[October 1960]]: timeline/1960/10.md
-- [[November 1960]]: timeline/1960/11.md
-- [[December 1960]]: timeline/1960/12.md
+## Chronology
+Markers: (R) real; (◇) real but altered; (◆) alternate, decided by the user; (S) the steering run `world-1960-01_1960-12-steer-s1960`.
+No month pages from 1960 (user, 2026-11-21); this list is the year's record.
+
+**January**
+- 1 Jan (S): the [[High Range Colonisation Scheme]] reaches 56 colonies (9,039 families on five-acre plots).
+- 19 Jan (R): the revised US-Japan Security Treaty is signed.
+
+**February**
+- 1 Feb (S): the [[Kerala Engineering College]] and the [[Kerala export composite mill]] (25,000 spindles, 500 looms) open.
+- 3 Feb (S): the [[Popular Assembly of Kerala|Assembly]] meets for the spring session, opened by [[Chithira Thirunal|the Maharaja]]'s
+  address. The Government withdraws the duplicate 1959 bills (◆, halt 1).
+- 5 Feb (◆): the Assembly passes the [[Kerala Delimitation (Amendment) Act 1960]] on a voice vote (assent 14 February, Act 1). It enacts
+  the Commission's 1951-census map of 160 seats for the next general election.
+- 10-11 Feb (S): [[A. K. Gopalan]]'s motion of no confidence in the [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]] ministry is lost 72-78,
+  with 6 abstentions.
+- 11 Feb (S): the [[Kerala Legislature (Removal of Disqualifications) Act 1960|Removal of Disqualifications Bill]] goes to a select
+  committee.
+- 22 Feb (◆): the [[Kerala Abkari (Amendment) Act 1960]] (Act 3) raises the excise schedule by a tenth, to 1.2, from 1 July.
+- 23 Feb (S): state transport workers (about 21,700) strike for 8 days and settle at 6.5%.
+
+**March**
+- 5 Mar (◆): the [[Kerala Land Tax (Second Amendment) Act 1960]] (Act 7): Rs 3 an acre, holdings under 2 acres exempt, from 1 July.
+  11 Acts by 17 March.
+- 19 Mar (R): Ceylon's general election is hung (UNP 50, SLFP 46 of 151).
+
+**April**
+- 1 Apr (S): work begins on the electric steel and re-rolling mill (30,000 t a year). The Village Panchayats (Amendment) Ordinance is made
+  (Ordinance 1).
+- April (S): [[K. Ibrahim Haji]] (CPK, Manjeri) dies; his seat is vacant until September.
+- April (S): Kollam Cashew Workers' Club win the 1959-60 [[Kerala Football League]].
+
+**May**
+- 1 May (R): Bombay State is divided into Maharashtra and Gujarat. 4 May (R): India signs the PL-480 wheat and rice agreement.
+- 1 May (S): the five Travancore-Cochin irrigation projects (Peechi, Chalakudy, Wadakkanchery, Neyyar, Perinchani) are finished.
+- May (S): Malabar beat Canara 6-0 in the inter-division championship final at Thrissur.
+- 19 and 30 May (S): three more ordinances (Electricity Supply, Abkari Second Amendment, Land Tax).
+
+**June**
+- June (S): a strike stops the titanium pigment expansion for the month. Rice stocks fall to 2.5 months before the harvest.
+- June (◆, halt 2): the Cabinet and the Planning Board settle the July budget and the second Annual Plan:
+  - the Plan at 0.8 of its phased pace;
+  - a general sales tax of 4%;
+  - administration and police held at last year's level;
+  - Rs 350 lakh to recapitalise the industry account (Kayamkulam unit 1);
+  - the ration price left to the 1961 spring session.
+
+**July**
+- 1 Jul (S): work begins on the [[Walayar cement works]] (200,000 t a year) and the [[Cochin export processing zone]] (Willingdon Island).
+- 5 Jul (◆): Finance Minister [[T. M. Varghese]] presents the budget for ME 1136: revenue Rs 4,569 lakh, spending Rs 7,046 lakh, a deficit
+  of Rs 2,477 lakh, its tax measures included.
+- 21 Jul (R): [[Sirimavo Bandaranaike]] is sworn in as Prime Minister of Ceylon after the SLFP wins the 20 July election. Kerala sends
+  congratulations and offers to reopen the talks on the Kerala nationals (◆, halt 2 J9).
+- 28 Jul (S): the [[Kerala Appropriation Act 1960]] passes on a voice vote (assent 9 August, Act 12). One cut motion was carried 68-64.
+
+**August**
+- 2 Aug (◆, halt 4): the [[Kerala Finance Act 1960]] is carried **77-74** at its third reading, closer than the party line, with several
+  Government members absent. Assent 15 August, Act 13. The general sales tax rises from 3% to **4% from 1 September**; foodgrains stay
+  exempt.
+- August (◆, halt 3): the land report stays unpublished. Displeasure at the handling of land and at poverty spreads beyond the tenants,
+  and the CPK campaigns on both.
+- 16-31 Aug (S): the replacement Acts for the April and May ordinances pass: Village Panchayats (Act 16), Electricity Supply (Act 17),
+  Abkari Second Amendment (Act 18).
+- 19 Aug (S): textile workers in Thrissur and Kollam (8,600) strike for 11 days and settle at 6.7%.
+
+**September**
+- 1 Sep (S): the [[Kerala Legislature (Removal of Disqualifications) Act 1960]] (Act 19).
+- 1 Sep (S): at the Manjeri by-election, E. Abdulla Sahib (CPK) holds the seat with 41.7% on an 81% turnout, a margin of 2.5 points. He
+  takes his seat, and the House is full again at 160.
+- 19 Sep (R): India and Pakistan sign the [[Indus Waters Treaty]] at Karachi.
+
+**October**
+- October (◆): Soviet funding of the CPK (about Rs 9.8 lakh a year) is exposed.
+  - It is made public in a Home Department statement and reported in the press. The CPK denies it.
+  - The party's vote intention falls from 31.1% to 29.6%, then recovers to 30.5% by November.
+- 1 Oct (S): work begins on the light-engineering works under licence (diesel engines, pumps, implements). The High Range Colonisation
+  Scheme reaches 60 colonies (9,759 families).
+
+**November**
+- 6 Nov (S): a cyclone strikes the coast; no deaths.
+- 7-28 Nov (S): the winter session.
+  - The Government is defeated on two routine bills: Motor Vehicles Taxation 71-74 (14 November), and District Boards 74-75 (17 November)
+    with one KSC rebel, E. Vijayan. The ministry carries on (◆, halt 6).
+  - The supplementary demands are carried 78-74.
+  - Acts 20-27 include the [[Kerala Village Panchayats (Second Amendment) Act 1960]] (Act 21) and the Weights and Measures Act (Act 22).
+  - The second Sales Tax amendment is deferred to 1961 (◆, halt 5).
+- 15 Nov (◆, S): the first local-body elections under Act 12 of 1959 (1,366 village panchayats, 12,595 wards).
+  - Councils: KSC 806, CPK 402, TTNC 84, Muslim League 71, Loyalists 3; 99 without a majority. Turnout 60.6%.
+  - The CPK holds Malabar and gains councils in all four divisions.
+  - 1,583 women and 1,910 SC/ST members are elected.
+- November (R): the Moscow conference of communist parties shows the Sino-Soviet rift.
+
+**December**
+- 2 Dec (S): the Agricultural Income Tax (Amendment) Act (Act 28), the last of the year's 28 Acts.
+- December (S): the [[Nair Service Society]] declares for the CPK in the coming general election.
+- 27 Dec (S): about 311,000 public servants (clerks, teachers and hospital staff) strike for 7 days, a month before the general election.
+  They settle at 4.5% (they asked 5.9%; the Government offered 3.6%).
+- At the year's end:
+  - approval of the Government is 31.6%; vote intention KSC 37.6%, CPK 31.0%;
+  - prices are 2.2% above December 1959;
+  - Reserve Bank cover is 5.2 months;
+  - the general election is due in February 1961.
 
 ## Annual engines
-<!-- Year-kickoff runs (demography, macro, firms, fiscal, education): headline numbers with run ids. -->
+Source: `world-1960-01_1960-12-steer-s1960` against `world-1959-01_1959-12-steer-s1959` (S)
+
+| Engine | 1959 | 1960 | Note |
+|---|---:|---:|---|
+| Population, December (M) | 21.94 | **22.42** | mean for the year 22.20 M |
+| Birth rate / death rate, per 1,000 | 38.1 / 16.0 | **37.3 / 15.9** | births 764,938, deaths 325,954 |
+| Adult literacy | 63.9% | **64.1%** | Canara 55.0%, Cochin 65.8%, Malabar 61.3%, Travancore 67.5% |
+| Urban share | 14.8% | **15.1%** | |
+| GDP, current prices (Rs crore) | 680.8 | **745.0** | econ price level 1.156 to 1.206 |
+| Real growth (total, chained) | 4.58% | **5.26%** | |
+| Real income per head | — | **+3.0%** | population growth 2.21% |
+| Income per head, current prices (Rs) | 314 | **336** | GDP over mean population |
+| Poverty headcount | 46.2% | **44.7%** | |
+| Workers (thousand) | 7,091 | **7,230** | |
+| Tax / GDP | 5.40% | **5.99%** | |
+| Overall budget balance / GDP | -1.34% | **-2.38%** | debt 10.4% of GDP |
+| Exports / imports, % of GDP | 18.2 / 20.0 | **17.8 / 18.7** | current account 0.68% |
+| Plantations, % of GDP | 19.5 | **19.1** | |
+| Rice harvest (t) | 1,184,458 | **1,193,963** | virippu 480,153, mundakan 548,100, puncha 165,710 |
+| Rubber / tea / coffee output (t, December) | 2,017 / 2,209 / 370 | **2,126 / 2,231 / 390** | |
+| Teachers / hospital beds / road miles | 28,144 / 7,157 / 8,880 | **28,897 / 7,209 / 8,880** | pipeline: teachers 1,313, beds 837, dispensaries 12, roads 4,213 |
+| Development projects open / jobs | 28 / 5,168 | **31 / 7,927** | |
+
+Sport (state at December): inter-division final Malabar 6–0 Canara at Thrissur; league 1960–61 led by FACT SC (Alwaye).
+
+National accounts (Rs lakh; 1960: accounts.year; 1959: accounts.year)
+
+| Account | 1959 | 1960 | Note |
+|---|---:|---:|---|
+| Exports | 12,395 | **13,246** | 17.8% of GDP |
+| Imports | 13,568 | **15,715** | 21.1% of GDP |
+| Trade balance | -1,173 | **-2,468** |  |
+| Remittances | 1,205 | **1,314** |  |
+| Current account | -18 | **-1,222** | owner: accounts; econ's planned figure 0.68% of GDP; realised -1.6% of GDP |
+| Capital account | 289 | **634** |  |
+| Change in reserves | 271 | **-588** | from the second month the accounts cover |
+| Government revenue | 9,341 | **9,805** | 13.2% of GDP |
+| Government spending | 9,885 | **12,406** | 16.7% of GDP |
+| Government net lending | -543 | **-2,600** | owner: accounts; econ's planned overall balance -2.38% of GDP; realised -3.5% of GDP |
+| Household balance (receipts less payments posted) | 856 | **1,257** | consumption is not posted (D15 phase 1) |
+| RBK reserves, December | 7,206 | **6,618** | owner: ledger; econ's own (synced each January from 1958): 6,859 |
+| Public debt, domestic | 5,971 | **8,138** |  |
+| Public debt, external | 416 | **1,050** | total 12.3% of GDP; econ: 10.4% of GDP |
+| Bank deposits / loans | 10,183 | **10,832** | loans 3,373 |
+| Poverty, cells (12-month mean, %) | 50.1 | **48.6** | December 41.0; series break from 1955 (the year page uses the mean); econ: 44.7 |
+| Gini, cells (December) | 0.347 | **0.349** | econ: 0.301 |
+| Unemployment, labour engine (year mean, %) | 4.8 | **4.2** | econ: 5.3 |
+
+*Reading the table.*
+- **Growth without a harvest:** real growth is total GDP growth (A-EC-G1). Income per head rises **3.0%** in real terms, with population
+  up 2.21%. The rice harvest is flat (1.194 Mt against 1.184 Mt). The growth comes from:
+  - plantations: rubber +5.4%, coffee +5.5% (December output);
+  - the Plan's works: their output runs at Rs 351 lakh a year in December, against Rs 49 lakh;
+  - investment: Rs 614 lakh against Rs 490 lakh in December, public investment Rs 161 lakh against Rs 25 lakh.
+- **The budget's year:** calendar-year accounts show the previous July's budget at work.
+  - The July 1959 budget (ME 1135) gives 1960's net lending of **-Rs 2,600 lakh** (-3.5% of GDP).
+  - The July 1960 budget (ME 1136: revenue Rs 4,569 lakh, spending Rs 7,046 lakh, deficit Rs 2,477 lakh, its tax measures included) falls
+    in 1961.
+- **The reserves** fall from Rs 7,206 lakh to **Rs 6,618 lakh** (a change of -Rs 588 lakh). The current account moves to **-Rs 1,222
+  lakh**, as imports rise 16% against exports' 7%. This is the drain the June card foresaw. Cover is **5.2 months** in December, from 5.9.
+- **Public debt** rises to 12.3% of GDP (accounts; econ 10.4%): domestic Rs 8,138 lakh, external Rs 1,050 lakh (the Soviet credit and
+  the Plan credits).
+- **Two engines, two measures:** sentences use the labour engine's unemployment (4.2% for the year) and the cells' 12-month poverty mean
+  (**48.6%**, from 50.1%). Econ's own figures are 5.3% and 44.7%.
+- **Prices:** consumer prices +2.2% in December over December (`cpi_yoy`); econ's price level is up 4.3% (1.156 to 1.206).
 
 ## Progress against neighbours
 | Indicator | Kerala (sim) | India | Ceylon / Sri Lanka | Source |
 |---|---|---|---|---|
-| Income per head | | | | |
-| Adult literacy | | | | |
-| Death rate / life expectancy | | | | |
-| Infant mortality | | | | |
+| Income per head, 1960 (current Rs) | 336 (GDP over mean population) | 328.2 (1960-61, NNP at factor cost per head) | 608 (GNP per head, 1962 report; *unchecked*) | S; Economic Survey 1999-2000, App. Table 1.1 (old series, base 1980-81); Central Bank of Ceylon, Annual Report 1962 (search snippet) |
+| Kerala / India, income per head (current prices) | 1950 **1.23**, 1951 **1.23**, 1952 **1.18**, 1953 **1.06**, 1954 **1.17**, 1955 **1.18**, 1956 **1.01**, 1957 **1.06**, 1958 **0.99**, 1959 **1.03**, 1960 **1.02** | 238.8, 247.5, 238.8, 255.8, 233.8, 233.1, 273.6, 273.3, 298.1, 306.0, 328.2 (1950-51 to 1960-61) | — | S; same table; Kerala calendar years against India's April-March years |
+| Real income per head, 1960 | **+3.0%** | **+5.0%** (1960-61; constant prices 1,285.8 to 1,350.3) | **+0.3%** (real product per head, 1962 report; real GNP about +3.7%; *unchecked*) | S; same tables |
+| Literacy | 64.1% (adults) | 28.3% (1961 census, all ages; *unchecked*) | 65.4% (1953 census; *unchecked*) | S; definitions differ |
+| Death rate, per 1,000 | 15.9 | 22.8 for the decade 1951-60 (*unchecked*) | not found for 1960 (about 10 in the 1957 file) | S; Economic Survey 1996-97, Table 10.2 |
+| Infant mortality | not modelled yet | 146 for the decade 1951-60 (*unchecked*) | not found for 1960 (about 67-71 in the 1957 file) | as above |
+
+*Why the ratio slips from 1.03 to 1.02.*
+- **Volumes:** India has the better year. Its real income per head rises 5.0% in 1960-61 (a strong harvest and the Second Plan's last
+  year), against Kerala's 3.0%. Kerala's harvest is flat.
+- **Prices:** Kerala's income per head at current prices rises **7.0%** (Rs 314 to 336), India's **7.3%** (Rs 306.0 to 328.2).
+- **Position:** Kerala stays just ahead of India at current prices and is about half of Ceylon's per-head income.
+  - The Ceylon figure is a later revision read from a search snippet. The 1960 report's PDF could not be read.
 
 ## Schedule
 **Every month:** The world this month: world, India, neighbours, with Kerala's reactions; Government approval and polls; Money: the peg, reserves, interest rates, banks; Prices: CPI, rice and tapioca; Monthly rainfall against normal; floods and landslides; Births and deaths of notable people.
