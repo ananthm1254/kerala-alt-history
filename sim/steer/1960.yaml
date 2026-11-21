@@ -14,7 +14,7 @@ engine_state: {}
 autonomy:
   autonomous: false   # B2 (a)
   stop_at:
-    - {month: "1960-06", name: budget, why: "D1 (a): the June halt: the July budget, the second Annual Plan's tranche (pace, borrowing, credit, tilts), budget pins, tax measures, the industry recapitalisation (fiscal.recap.forced_lakh), rice imports (food.imports.*), the 1961-63 reserve path, and the July session's order paper"}
+    - {month: "1960-06", name: budget, accepted: "halt 2 answered 2026-11-21 (user: all as recommended; collab/1960-halts.md)", why: "D1 (a): the June halt: the July budget, the second Annual Plan's tranche (pace, borrowing, credit, tilts), budget pins, tax measures, the industry recapitalisation (fiscal.recap.forced_lakh), rice imports (food.imports.*), the 1961-63 reserve path, and the July session's order paper"}
     - {month: "1960-11", name: campaign-1961, why: "C1 (a): the general-election campaign for February 1961 (standings, issues, alliances, candidates as shocks), with the winter session's order paper"}
 parliament:           # B1 (a): the user is Leader of the House for 1960; each session halts at its opening
   role: {as: leader_of_house, from: "1960-01"}
@@ -24,14 +24,18 @@ parliament:           # B1 (a): the user is Leader of the House for 1960; each s
       order: [kerala_land_tax_second_amendment_bill_1960, kerala_abkari_amendment_bill_1960, kerala_legislature_removal_of_disqualifications_bill_1960]
       defer: [kerala_entertainment_tax_second_amendment_bill_1959, kerala_court_fees_amendment_bill_1960]
       withdraw: [kerala_primary_education_third_amendment_bill_1959, kerala_land_tax_second_amendment_bill_1959]
-    "1960-budget": {}
+    "1960-budget":     # halt 2 J7 (a) order, J8 (a) mark the Finance Bill's third reading (the sales tax, J2 a: its lever is set at that halt)
+      accepted: true
+      order: [kerala_village_panchayats_amendment_bill_1960, kerala_legislature_removal_of_disqualifications_bill_1960, kerala_abkari_second_amendment_bill_1960, kerala_abkari_third_amendment_bill_1960]
+      marks: [{bill: kerala_finance_bill_1960, stage: third}]
     "1960-winter": {}
 elections:
   # C1 (a): the second general election, February 1961, under the law in force at the December 1960 cutoff (first past the post; the
   # 1951-census map, W7 a of 1959; the Delimitation Act in the spring session).
   "1961": {month: "1961-02", system: constitution, cutoff: "1960-12", mmp_rule: null}
 plans: []
-budget: []
+budget:               # halt 2 J3 (a): general administration and police held at last year's level in the July budget
+  - {id: admin-hold-1960, head: "general administration and police", from: "1960-07", add: -160, note: "J3 (a): the head's growth of Rs 160 lakh not granted"}
 credits:
   # D2 (a): the Soviet credit for Kayamkulam unit 2 (signed May 1959, 1959 halt 2) moves to the credits route from the July 1960 budget (A9).
   - {id: kayamkulam-2-credit-1959, donor: ussr, signed: "1959-05", amount_lakh: 248, draw_from: "1960-07", draw_years: 4, rate: 0.025, term_years: 12, project: kayamkulam_unit_2, note: "D2 (a); repayable in tea, rubber and cashew; Claude's sizing (weak) as in 1959"}
@@ -39,6 +43,11 @@ directives:
   # D2 (a): the foreign-credit share back to 0.20 from the July budget, so the Soviet credit does not count twice (it was the 0.23 share since 1959-07).
   - {id: plan-credit-1960-07, set_param: fiscal.plan.credit_share, value: 0.20, from: "1960-07", reason: "D2 (a): the Soviet credit moves to the credits route"}
   # D3 (a): the taxation engine's budget link live from the July 1960 budget; households, prices and politics stay in shadow for a year.
+  # Halt 2 (June, user 2026-11-21: all as recommended): J1 (a) Plan pace 0.8; J5 (a) the industry recapitalisation of Rs 350 lakh in the July budget
+  # (the 1959 choice J2, now steerable; back to 0 after it); J4 (a) the ration price at the 1961 spring halt; J6 (a) the rice import floor kept at 1.5.
+  - {id: plan-pace-1960-07, set_param: fiscal.plan.pace, value: 0.8, from: "1960-07", reason: "halt 2 J1 (a)"}
+  - {id: recap-1960-07, set_param: fiscal.recap.forced_lakh, value: 350, from: "1960-07", reason: "halt 2 J5 (a): Kayamkulam unit 1 and the industry account"}
+  - {id: recap-1960-08, set_param: fiscal.recap.forced_lakh, value: 0, from: "1960-08", reason: "halt 2 J5 (a): once only"}
   - {id: tax-budget-link-1960-07, set_param: tax.links.budget.live_from, value: 1960, from: "1960-07", reason: "D3 (a): the tax heads follow the taxation engine's bases and schedules from the July budget"}
 shocks:
   # Halt 1 (spring session, user 2026-11-21: "all as recommended"):
@@ -68,5 +77,6 @@ proposals:
   - {id: ceylon-1960, item: F, value: "(a) congratulations in July; an offer to reopen the Kerala-nationals talks after the budget session"}
   - {id: cloth-quota-1960, item: G1, value: "(a) a halt if drawn"}
 decisions:
+  - {date: "2026-11-21", by: user, text: "Halt 2 (June): all as recommended: J1 (a) Plan pace 0.8; J2 (a) general sales tax 4% from 1 September in the Finance Bill (foodgrains exempt, threshold unchanged, commercial taxes department); J3 (a) administration and police held; J4 (a) the ration price at the 1961 spring halt; J5 (a) recapitalisation Rs 350 lakh; J6 (a) rice floor 1.5 months; J7 (a) order; J8 (a) mark the Finance Bill's third reading; J9 (a) congratulations to Sirimavo Bandaranaike. Then: check the spending growth now; the tax lag and the aid route go to the 1961 builds"}
   - {date: "2026-11-21", by: user, text: "Halt 1 (spring session): all as recommended: 1 (a) order Delimitation, Land Tax 1960, Abkari, Removal of Disqualifications; 2 (b) defer the Entertainment Tax and Court Fees bills to July; 3 (a) no extra sittings; 4 (a) no marks; N1 (a) the Delimitation Act as reported; N2 (a) land tax Rs 3 an acre, under 2 acres exempt, from 1 July; N3 (a) excise 1.1 -> 1.2 from 1 July; N4 (a) withdraw the 1959 duplicates; N5 (a) meet the no-confidence motion"}
   - {date: "2026-11-21", by: user, text: "1960 proposal part 1: Approve as recommended (B1 a, B2 a, C1 a, C3 a, D1 a, D2 a, D3 a, M a, E a, F a, G1 a)"}

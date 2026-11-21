@@ -206,3 +206,39 @@ The Finance and Appropriation Bills come with the budget.
 - **(i) The tax lag:** check why schedule changes reach the budget a year late, with the taxation engine's budget link live.
 - **(ii) A foreign credit or aid consortium:** a World Bank or Western programme loan cannot be sought; only a drawn offer can be signed.
 - **(iii) Non-Plan spending growth** of about 13% a year: check what drives it before 1961.
+
+**Answer (user, 2026-11-21): "All as recommended, but check the spending growth now. The other stuff can be addressed in the 61 build."**
+J1-J9 (a). Written into the steer (directives `plan-pace-1960-07`, `recap-1960-07/08`; budget pin `admin-hold-1960`; `parliament.sessions.1960-budget`
+order and the Finance Bill mark; the sales tax lever set at the third-reading halt). Builds (i) and (ii) to `collab/BUILDS-BEFORE-1961.md`;
+(iii) checked below.
+
+### The spending growth, checked (user, 2026-11-21: "check the spending growth now")
+Look-ahead to July 1962 (status quo, autonomous; `collab/scratch/la_1962_07.json`). Budget spending rises from Rs 7,092 lakh to 7,961 and
+9,325. By head:
+
+| Head | July 1960 | July 1961 | July 1962 |
+|---|---|---|---|
+| **Ration subsidy** | 0 | **868** | **1,953** |
+| Food department (handling loss) | 672 | 645 | 614 |
+| General administration and police | 2,353 | 2,270 | 2,202 |
+| Schools and the university | 909 | 924 | 939 |
+| Kerala Defence Force | 407 | 389 | 380 |
+| Public works | 283 | 320 | 336 |
+| Interest | 206 | 262 | 320 (plus a Rs 217 lakh overdraft line in 1962) |
+| Annual Plan resources | 2,343 | 2,440 | 2,763 |
+
+**Finding:**
+- **The ordinary heads do not grow.** The government trims administration, police, defence and the food department each year.
+- **The ration subsidy drives the growth,** with the Plan's catch-up (+Rs 420 lakh) and interest (+Rs 114 lakh) behind it.
+- **Why the subsidy grows:**
+  - The issue price is reset only each January, to the January cost less the Rs 2 of the 1959 cuts.
+  - The rice cost rises through each year: Rs 18.1 to 21.9 a maund by July 1961, and 20.9 to 25.6 between January and July 1962,
+    with a lean-season jump in May 1962.
+  - So the subsidy actually paid is **Rs 911 lakh in 1960-61** and **Rs 1,144 lakh in 1961-62**.
+- **How the budget estimates it** (`government.py`, A-RT8): 12 times the budget month's subsidy, and the budget month is July, the
+  dearest month. It came out under the paid figure in 1960-61 (644 against 911) and well over it in 1962-63 (1,953, after the spike).
+- **For the 1963 crisis:**
+  - A real part: the 1959 ration cuts plus rising rice costs, about Rs 600-1,100 lakh a year.
+  - A method part: a noisy annual estimate.
+- **The policy lever is J4,** the ration price at the 1961 spring halt.
+- **Queued for 1961:** builds C17 (the estimate method) and C18 (why the rice cost jumps in 1962).
