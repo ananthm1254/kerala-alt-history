@@ -87,8 +87,8 @@ The user acts on behalf of, or above, the body in question. Halts are held **inl
 |---|---|---|---|
 | Each parliamentary session's opening (spring Feb, budget Jul, winter Nov) | `parliament.sessions."YYYY-<spring\|budget\|winter>"` | the role in `parliament.role` (minister, Leader of the House or Speaker; 1959: Leader of the House) | the order paper (`tools/order_paper.py`), bills with effects, contested votes, marks |
 | June: the budget and the Planning Board | `autonomy.stop_at` `{month: "YYYY-06", name: budget}` | the Cabinet and the Board | the draft budget, the Annual Plan tranche (D21: pace, borrowing and credit shares), budget-head pins, taxes, the July session's order paper |
-| A marked bill stage | `parliament.sessions.<s>.marks` | the House | the stage and its vote (finance bills do not halt yet: A7) |
-| Election campaign, about three months before polling | `stop_at` (the campaign stop itself is build A3) | the party leadership | standings, issues, alliances, candidates as shocks |
+| A marked bill stage | `parliament.sessions.<s>.marks` | the House | the stage and its vote (Finance and Appropriation Bills too, from 1960: A7) |
+| Election campaign, about three months before polling | the general election: `stop_at`; local elections (from 1960): automatic halt 3 months before the poll, answered by steer `campaign` (A3) | the party leadership | standings, issues, alliances, candidates as shocks; for local polls the expected councils by division, effort (within +-0.5) and stand-downs |
 
 A session whose paper has only routine bills may be accepted without a full card: say so in one line and resume.
 
@@ -124,18 +124,22 @@ catalogue families, the levers halts use most, the links in force and why some a
 | An executive or money measure in the catalogue | steer `force` directive in the halt month (its D28 effects) |
 | A lever change once a bill has passed | steer `set_param` with `from` at or after the halt month (a steer cannot predate the halt or an existing dated change) |
 | A budget head | steer `budget` pin `{id, head, from, set\|add\|growth}`; only heads in `catalogue.spending_heads()` |
-| A signed foreign credit | steer `soviet` (or the offer's own key) with `decision: signed`; the money runs through the Plan's credit share until A9 |
+| A signed foreign credit | steer `soviet` (or the offer's own key) with `decision: signed`, plus a steer `credits` entry (amount, draw years, rate, term): from 1960 the credit is drawn in each July Plan at its own rate (A9) |
 | An opinion event, a debate, an inquiry | a `shocks` politics event: `grievance` on an ISSUE (land, wages, prices, jobs, caste, language, religion, corruption, crown, india); `salience` takes only AXES (econ, social, identity, crown, india, bloc) |
-| Declining a drawn split | a one-month `party_split_hazard_mult` story shock (until B1 gives a `declined` answer) |
+| Declining a drawn split, founding, quota or offer | steer `declined` `{id, kind, label, party}` (B1) |
+| Keeping the government agent off a measure | steer directive `forbid` (or `bias` to tilt it) (B2) |
+| Giving a bill (new or routine) its contents' effects | a `pinned_bill` shock with `effects` or `catalogue` (`existing: <bill key>` for one already before the House): they act from assent (B3, B4) |
+| A ration price cut or rise | the catalogue step or `set_param food.ration.issue_price`: from 1960 it moves the price charged (A2); quote it from `agriculture.ration` |
 | A session's order, deferrals, withdrawals, select committees, marks | `parliament.sessions.<s>` keys |
-| Anything else (an institution, a programme, a recapitalisation, imports) | the builds file; the canon text says what was decided and when it takes effect |
+| A recapitalisation of the industry account; rice imports | `set_param fiscal.recap.forced_lakh` (A5); `food.imports.floor_months`, `cap_mult` (A8) |
+| Anything else (an institution, a programme) | the builds file; the canon text says what was decided and when it takes effect |
 
 After the answer: write it into the steer (`accepted` on the session or stop, with the date and the user's words), `state/decisions.md`
 and the halts file; then `world resume YYYY`. Check on resume that the outcome took (the budget head, the bill's stage, the lever).
 
-**Look-ahead** (until build B6): to show the user a later draft (the July budget on a June card), copy the halted run into a scratch
-runs folder, junction the canon runs into it (`New-Item -ItemType Junction`), set `KSIM_RUNS` to the scratch folder and call
-`runner.resume_steer(modified_steer, log=False)` to the month needed. Never write a scratch result into canon.
+**Look-ahead** (B6): to show the user a later draft (the July budget on a June card, the next session's order paper):
+`python -m kerala_sim.world lookahead YYYY --to YYYY-MM --out <scratch>.json` (with `--run` for another halted run). It carries the halted
+run in memory, autonomously, and writes nothing into the runs folder; the result is one possible future, not canon.
 
 **A fix during the year** means a rerun from January on the same seed (resume refuses after a code or parameter change). Earlier halts'
 answers are in the steer as `accepted`, so the rerun passes them; check that each earlier outcome held, and take any that moved back to
@@ -147,12 +151,14 @@ pause, so a rerun from January is the fallback.
   `engine_state`) changed since the halt: archive the run (a move) and run the year again.
 - **"Cannot rewrite history":** to bring a dated link or lever earlier, edit the dated change in `sim/policy/params/*.yaml` itself (with
   `by:` naming the user's words); a steer `set_param` cannot predate it.
-- **Budgets book to the next ledger year:** the July budget's rows go to ledger year YYYY+1 (the ME year runs July to June). Until A7 the
-  speech's revenue leaves out the year's new tax measures: give the deficit before and after them.
-- **Ration price changes** were overridden by the January repricing (A-RT9b) until build A2; check that a cut moved the ration price,
-  not only the lever.
+- **Budgets book to the next ledger year:** the July budget's rows go to ledger year YYYY+1 (the ME year runs July to June). From the July 1960 budget
+  the speech's revenue includes the year's new tax measures (A7, `fiscal.budget.measures_in_revenue`); for earlier budgets give the deficit
+  before and after them.
+- **Ration price changes** were overridden by the January repricing (A-RT9b) until 1959; from 1960 (A2) a step is an offset to the
+  repricing. Check that a cut moved the price in `agriculture.ration`, not only the lever.
 - **Event shocks** take `grievance` or `approval`, never `salience` on an issue (the resume crashes).
-- **Routine bills are paper** unless their catalogue entry has effects; say so on the card.
+- **Routine bills are paper** unless their catalogue entry has effects; say so on the card. From 1960 the order paper labels them
+  "paper" with the levers each Act could move (B4); give one effects by pinning it (`existing` + `effects`).
 - **Two owners** for unemployment (labour engine against econ) and poverty (the cells' 12-month mean against econ) until C2; pages use the
   labour engine and the 12-month mean.
 - **Seed variation does not reach the economy** (C3): read politics from the bands and the economy from one run.

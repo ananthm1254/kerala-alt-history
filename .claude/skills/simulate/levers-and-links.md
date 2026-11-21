@@ -26,7 +26,8 @@ Put the current value and the proposed one on the card for every lever a suggest
 **Catalogue families** (`_families.yaml`; generated ids `family.<family>.<param slug>.<variant>`, usable with `force`):
 - `tax_rate_step`: `tax.sales.rate` (one point), `tax.plantation.rs_per_acre` (Re 1), `tax.agri_income.schedule` and
   `tax.excise.schedule` (a tenth); raise or cut; 18-month cooldown, no reversal within 4 years.
-- `ration_issue_price_step`: `food.ration.issue_price`, Rs 1 a maund; raise or cut (overridden by the January repricing until A2).
+- `ration_issue_price_step`: `food.ration.issue_price`, Rs 1 a maund; raise or cut. From 1960 a step acts as an offset to the January
+  repricing (A2: price charged = January cost-recovery price + (lever - `food.ration.offset_anchor` 20.32)).
 - `spending_head_growth`: up 5%, up 10%, cut 10% on a head.
 - `wage_floor_step`: `labour.min_wage.*`, +10%; 24-month cooldown.
 - `disaster_relief`: after a flood, Rs 20 lakh a year.
@@ -42,14 +43,33 @@ Put the current value and the proposed one on the card for every lever a suggest
 | Taxes | `tax.sales.rate` | **0.03** (April 1959) | budget, Act |
 | | `tax.excise.schedule` | **1.1** (May 1959) | budget |
 | | `tax.plantation.rs_per_acre` | **1.0** (May 1959) | budget |
-| | `tax.agri_income.schedule` (x the 1957-58 Travancore-Cochin schedule; uniform until the taxation engine, A1) | **0.1** (July 1959, Act 2) | Act |
-| Food | `food.ration.issue_price` (Rs a maund) | lever 18.32; the price actually charged is reset each January (A-RT9b) until A2 | session halt |
+| | `tax.agri_income.schedule` (x the 1957-58 Travancore-Cochin schedule; the revenue row) | **0.1** (July 1959, Act 2) | Act |
+| Tax schedules (A1, D43; engine `tax`, **shadow** until `tax.links.budget.live_from` is dated) | `tax.pit.*` (exemption Rs 3,000, slabs, top rate), `tax.cit.rate`, `tax.ait.*` (`exempt_acres`, `uplift_slabs` 1 and `uplift_acres` 15 = Act 2's next-higher slab, `company_rate`), `tax.sales.luxury_rate`, `food_grain_rate`, `dealer_threshold_rs`, `tax.land.rs_per_acre`, `exempt_acres`, `tax.plantation.min_acres`, `free_acres` | `python tools/lever_index.py --file taxation --month 1960-01` | budget, tax bill |
+| Budget | `fiscal.budget.measures_in_revenue` (the speech's revenue includes the year's tax measures) | 0; **1 from 1960-07** (A7) | |
+| | `fiscal.recap.forced_lakh` (a budget's own recapitalisation of the industry account, whatever its level); `below_lakh`, `amount_lakh` (the rule) | 0; 50, 100 (A5) | June halt |
+| Annual Plan heads | `fiscal.plan.food_head_in_works` (the food department's handling head shares the works money) | 1; **0 from 1960-07** (A6, Claude's choice for review) | June halt |
+| Food | `food.ration.issue_price` (Rs a maund) | lever 18.32: from 1960 the price charged is the January repricing **minus Rs 2** (A2); quote the price from `agriculture.ration`, not the lever | session halt |
+| | `food.ration.offset_anchor` | 20.32 from 1960-01 (A2; 0 = the bare repricing) | |
+| | `food.imports.floor_months` (the stock imports defend), `food.imports.cap_mult` (x the monthly import cap) | 1.5, 1.0 (A8) | any halt (a buffer stock: 2.5-3) |
 | | `food.ration.share` (share of rice through the ration) | 0.6 (universal cards, 1957) | |
 | Labour | `labour.min_wage.coir`, `.cashew`, `.plantations` (index, end-1951 = 1) | about 1.21 each | wage floor step |
 | Covert law | `covert.law.foreign_contributions`, `covert.law.disclosure` (flags) | 1, 1 (the 1957 Acts) | |
+| Local government (A4, D44; Act 12 of 1959) | `localgov.wards.*` (2,200 people a ward, 8-15), `localgov.reserve.sc_st` (1), `reserve.women_seats` (1), `women.general_p` (0.02), `election.towns_year` (**9999**: municipal polls undated, the user's), `poll_day` 15, `count.rounds` 3, `campaign.lead_months` 3, `campaign.effort_cap` 0.5, `grant.land_revenue_share` (0.1 from 1961-04; paid from a 1961 build) | values from 1960-01 | Act, campaign halt |
+| Parliament | `parliament.money_bill_fix` (marks reach money bills; a lost money-bill division is retaken once, then a defeat) | 1 from 1960-01 (A7) | |
+| Politics | `adapter.politics.ration_effective` (J1 reads the price paid) | 1 from 1960-01 (C7) | |
 
-Not steerable yet (builds file): the industry recapitalisation (A5), rice imports (A8), a signed credit's own money (A9), the
-taxation engine's bands and exemptions (A1).
+## Steer forms added by the 1960 builds
+| Form | What it does |
+|---|---|
+| `credits: [{id, donor, signed, amount_lakh, draw_from, draw_years, rate, term_years, project}]` | a signed foreign credit drawn in each July Annual Plan, at its own rate (A9) |
+| `declined: [{id, kind, label, party}]` | a drawn party founding or split, Western quota or Soviet offer is recorded as declined, not applied, no halt (B1) |
+| `directives` `forbid` / `bias` | the government agent drops (forbid, id or prefix ending '.', until `until`) or tilts (bias, logit) catalogue entries (B2) |
+| `shocks` `pinned_bill` with `effects` or `catalogue` | the Act's D28 effects act from assent (B3); `existing: <bill key>` pins a bill already before the House, the route to give a **routine** bill effects (B4: the order paper names the levers each routine Act could move; otherwise it is paper) |
+| `campaign: {"1960-local": {accepted, effort: {party: logit}, stand_down: [{party, division}]}}` | the answer at the local campaign stop (A3); the count runs in rounds, seat tables in the run (`count_YYYY.json`, `seats_YYYY.json`) |
+| `parliament.sessions.<s>.marks` on a Finance or Appropriation Bill | halts at its clauses or third stage (A7) |
+
+Look-ahead for a card (B6): `python -m kerala_sim.world lookahead YYYY --to YYYY-MM --out <scratch>.json` (the halted run in memory,
+autonomous; writes nothing). `world propose` shows the budget, Plan, financing bands and the links in force (B7).
 
 ## Links in force at 1 January 1960
 **Live from 1959-01** (the D42 dated set, brought forward by the user for the 1959 pilot): K2 remittance and politics; X2 Kuttanad,

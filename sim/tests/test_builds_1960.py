@@ -264,7 +264,7 @@ def test_b3_pinned_bill_effects_act_from_assent(run1960):
 
 @pytest.mark.xdist_group("builds1960")
 def test_c7_politics_reads_the_ration_price_paid(run1960):
-    """C7 (A-J1h): from 1960-01 the J1 boom gap's ration series is last month's price paid (agriculture.ration), not the lever (18.32)."""
+    """C7 (A-J1o): from 1960-01 the J1 boom gap's ration series is last month's price paid (agriculture.ration), not the lever (18.32)."""
     for lbl, prev in (("1960-03", "1960-02"), ("1960-08", "1960-07")):
         got = run1960[lbl]["pol.boom_ration"][-1]
         assert got == pytest.approx(run1960[prev]["agriculture.ration"]["issue_price"], abs=0.01), (lbl, got)
