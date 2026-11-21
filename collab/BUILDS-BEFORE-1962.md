@@ -36,6 +36,9 @@ The fixes and builds found while running 1961 go in this list, to be picked up i
 | C11 | Crash in the lever-push probe, 1964 (a negative base to a fractional power after the 1963 devaluation) | 1961 builds C12 |
 | C12 | The devaluation's price response (consumer prices 30-49% a year after the RBK's devaluations): check against Ceylon 1967 and India 1966 before 1963 | 1961 builds C13 |
 | C13 | A route to seek foreign aid (a World Bank or Western programme loan, an aid consortium), before the 1963 reserve risk | 1961 builds C16 |
+| C15 | The reserved seats' lapse (Constitution: 25 September 1961 unless renewed, each renewal ten years at most) is not modelled: an expiry date as a lever the election engine reads, set by a renewal Act | 1961 proposal Q, F |
+| C16 | `world propose` (and `ensemble.py`) report "signed credits drawn in the Plan: 0": `plan_credit_draw` is read after the budget's financing consumed it (the Soviet credit draws Rs 62 lakh a year); report the year's drawn amount | 1961 proposal Q |
+| C17 | `world propose`'s ensemble table prints blank rows for `cdr` and `adult_literacy` (indicator names): map them to the indicators that exist | 1961 proposal Q |
 | C14 | `lever_index.py` without `--run` shows links set by a steer (`tax.links.budget`, live from 1960-07) as off; consider making `--run` the default for the latest approved World | 1961 link audit |
 
 ## M. Growth mechanisms (the 1960 proposal M (a); each a dated lever off until dated; needed by about 1965-66)

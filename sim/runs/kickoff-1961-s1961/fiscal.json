@@ -1,0 +1,1952 @@
+[
+ {
+  "seed": 1961,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71066,
+   "departure": 0.07234,
+   "shares": {
+    "social": 0.33287,
+    "industry": 0.299336,
+    "works": 0.367794
+   },
+   "term": 0.003638999999999999,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 54.876579166666666,
+   "wm_m": 5.212725,
+   "adhoc_m": 184.67076225000002,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 658.51895,
+    "ways_and_means": 62.5527,
+    "monetised": 2216.049147
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1962,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71068,
+   "departure": 0.07233,
+   "shares": {
+    "social": 0.332878,
+    "industry": 0.299327,
+    "works": 0.367795
+   },
+   "term": 0.003640799999999999,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.364291,
+   "wm_m": 5.212725,
+   "adhoc_m": 184.18305041666667,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 664.371492,
+    "ways_and_means": 62.5527,
+    "monetised": 2210.196605
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1963,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71345,
+   "departure": 0.07164,
+   "shares": {
+    "social": 0.328493,
+    "industry": 0.309565,
+    "works": 0.361942
+   },
+   "term": 0.0038067000000000014,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 56.35496366666666,
+   "wm_m": 5.212725,
+   "adhoc_m": 183.19237766666666,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 676.259564,
+    "ways_and_means": 62.5527,
+    "monetised": 2198.308532
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1964,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71066,
+   "departure": 0.07233,
+   "shares": {
+    "social": 0.332871,
+    "industry": 0.299335,
+    "works": 0.367793
+   },
+   "term": 0.0036401999999999984,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 57.01755983333334,
+   "wm_m": 5.212725,
+   "adhoc_m": 182.52978158333335,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 684.210718,
+    "ways_and_means": 62.5527,
+    "monetised": 2190.357379
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1965,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71066,
+   "departure": 0.07234,
+   "shares": {
+    "social": 0.33287,
+    "industry": 0.299337,
+    "works": 0.367793
+   },
+   "term": 0.003638999999999999,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.87733641666667,
+   "wm_m": 5.212725,
+   "adhoc_m": 183.67000491666667,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 670.528037,
+    "ways_and_means": 62.5527,
+    "monetised": 2204.040059
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1966,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71067,
+   "departure": 0.07233,
+   "shares": {
+    "social": 0.332875,
+    "industry": 0.299329,
+    "works": 0.367796
+   },
+   "term": 0.0036405,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.095385,
+   "wm_m": 5.212725,
+   "adhoc_m": 184.45195641666666,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 661.14462,
+    "ways_and_means": 62.5527,
+    "monetised": 2213.423477
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1967,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71066,
+   "departure": 0.07233,
+   "shares": {
+    "social": 0.332871,
+    "industry": 0.299337,
+    "works": 0.367792
+   },
+   "term": 0.0036401999999999984,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.48009216666667,
+   "wm_m": 5.212725,
+   "adhoc_m": 184.06724925,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 665.761106,
+    "ways_and_means": 62.5527,
+    "monetised": 2208.806991
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1968,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 4893.835,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 22.84,
+   "spending_lakh": 7850.32,
+   "deficit_lakh": 2956.48,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71517,
+   "departure": 0.07121,
+   "shares": {
+    "social": 0.333883,
+    "industry": 0.298869,
+    "works": 0.367248
+   },
+   "term": 0.0039099,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 58.69271766666666,
+   "wm_m": 2.706958333333333,
+   "adhoc_m": 199.64789041666666,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 704.312612,
+    "ways_and_means": 32.4835,
+    "monetised": 2395.774685
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1969,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71066,
+   "departure": 0.07233,
+   "shares": {
+    "social": 0.332871,
+    "industry": 0.299337,
+    "works": 0.367793
+   },
+   "term": 0.0036401999999999984,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 56.59688466666666,
+   "wm_m": 5.212725,
+   "adhoc_m": 182.95045674999997,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 679.162616,
+    "ways_and_means": 62.5527,
+    "monetised": 2195.405481
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1970,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.746,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71346,
+   "departure": 0.07164,
+   "shares": {
+    "social": 0.328497,
+    "industry": 0.309558,
+    "works": 0.361945
+   },
+   "term": 0.0038070000000000005,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 57.20807308333334,
+   "wm_m": 5.212725,
+   "adhoc_m": 182.3392683333333,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 686.496877,
+    "ways_and_means": 62.5527,
+    "monetised": 2188.07122
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1971,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.70853,
+   "departure": 0.07287,
+   "shares": {
+    "social": 0.332384,
+    "industry": 0.299576,
+    "works": 0.36804
+   },
+   "term": 0.003511499999999999,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.27589716666666,
+   "wm_m": 5.212725,
+   "adhoc_m": 184.27144416666667,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 663.310766,
+    "ways_and_means": 62.5527,
+    "monetised": 2211.25733
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1972,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71345,
+   "departure": 0.07164,
+   "shares": {
+    "social": 0.328494,
+    "industry": 0.309561,
+    "works": 0.361945
+   },
+   "term": 0.0038067000000000014,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.1349145,
+   "wm_m": 5.212725,
+   "adhoc_m": 184.41242691666665,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 661.618974,
+    "ways_and_means": 62.5527,
+    "monetised": 2212.949123
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1973,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71068,
+   "departure": 0.07233,
+   "shares": {
+    "social": 0.332879,
+    "industry": 0.299326,
+    "works": 0.367795
+   },
+   "term": 0.003640799999999999,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 56.133520250000004,
+   "wm_m": 5.212725,
+   "adhoc_m": 183.41382116666668,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 673.602243,
+    "ways_and_means": 62.5527,
+    "monetised": 2200.965854
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1974,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71066,
+   "departure": 0.07234,
+   "shares": {
+    "social": 0.332869,
+    "industry": 0.299338,
+    "works": 0.367793
+   },
+   "term": 0.003638999999999999,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 56.55246141666667,
+   "wm_m": 5.212725,
+   "adhoc_m": 182.99488,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 678.629537,
+    "ways_and_means": 62.5527,
+    "monetised": 2195.93856
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1975,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71066,
+   "departure": 0.07234,
+   "shares": {
+    "social": 0.332871,
+    "industry": 0.299335,
+    "works": 0.367794
+   },
+   "term": 0.003638999999999999,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 57.48231808333333,
+   "wm_m": 5.212725,
+   "adhoc_m": 182.06502333333333,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 689.787817,
+    "ways_and_means": 62.5527,
+    "monetised": 2184.78028
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1976,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 4893.835,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 22.84,
+   "spending_lakh": 7850.32,
+   "deficit_lakh": 2956.48,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71514,
+   "departure": 0.07122,
+   "shares": {
+    "social": 0.333869,
+    "industry": 0.298887,
+    "works": 0.367244
+   },
+   "term": 0.0039077999999999995,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.52110133333333,
+   "wm_m": 2.706958333333333,
+   "adhoc_m": 202.81950675,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 666.253216,
+    "ways_and_means": 32.4835,
+    "monetised": 2433.834081
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1977,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71068,
+   "departure": 0.07233,
+   "shares": {
+    "social": 0.33288,
+    "industry": 0.299324,
+    "works": 0.367796
+   },
+   "term": 0.003640799999999999,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 56.217052583333334,
+   "wm_m": 5.212725,
+   "adhoc_m": 183.33028875,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 674.604631,
+    "ways_and_means": 62.5527,
+    "monetised": 2199.963465
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1978,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71041,
+   "departure": 0.0724,
+   "shares": {
+    "social": 0.332858,
+    "industry": 0.299269,
+    "works": 0.367873
+   },
+   "term": 0.0036242999999999987,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 56.95673466666667,
+   "wm_m": 5.212725,
+   "adhoc_m": 182.59060675,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 683.480816,
+    "ways_and_means": 62.5527,
+    "monetised": 2191.087281
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1979,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71342,
+   "departure": 0.07164,
+   "shares": {
+    "social": 0.328491,
+    "industry": 0.309558,
+    "works": 0.361951
+   },
+   "term": 0.0038058000000000024,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 56.60870225,
+   "wm_m": 5.212725,
+   "adhoc_m": 182.93863916666666,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 679.304427,
+    "ways_and_means": 62.5527,
+    "monetised": 2195.26367
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1980,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71068,
+   "departure": 0.07233,
+   "shares": {
+    "social": 0.332878,
+    "industry": 0.299326,
+    "works": 0.367795
+   },
+   "term": 0.003640799999999999,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.66991733333333,
+   "wm_m": 5.212725,
+   "adhoc_m": 183.877424,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 668.039008,
+    "ways_and_means": 62.5527,
+    "monetised": 2206.529088
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1981,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71066,
+   "departure": 0.07233,
+   "shares": {
+    "social": 0.332871,
+    "industry": 0.299337,
+    "works": 0.367792
+   },
+   "term": 0.0036401999999999984,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.28463516666667,
+   "wm_m": 5.212725,
+   "adhoc_m": 184.26270624999998,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 663.415622,
+    "ways_and_means": 62.5527,
+    "monetised": 2211.152475
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1982,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71067,
+   "departure": 0.07233,
+   "shares": {
+    "social": 0.332873,
+    "industry": 0.299336,
+    "works": 0.367791
+   },
+   "term": 0.0036405,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.456274666666665,
+   "wm_m": 5.212725,
+   "adhoc_m": 184.09106674999998,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 665.475296,
+    "ways_and_means": 62.5527,
+    "monetised": 2209.092801
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1983,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.744,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71002,
+   "departure": 0.0725,
+   "shares": {
+    "social": 0.332833,
+    "industry": 0.299178,
+    "works": 0.367989
+   },
+   "term": 0.0036006000000000002,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 57.656000416666664,
+   "wm_m": 5.212725,
+   "adhoc_m": 181.89134091666665,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 691.872005,
+    "ways_and_means": 62.5527,
+    "monetised": 2182.696091
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1984,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71063,
+   "departure": 0.07234,
+   "shares": {
+    "social": 0.332867,
+    "industry": 0.299333,
+    "works": 0.3678
+   },
+   "term": 0.0036381,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 57.445905333333336,
+   "wm_m": 5.212725,
+   "adhoc_m": 182.1014360833333,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 689.350864,
+    "ways_and_means": 62.5527,
+    "monetised": 2185.217233
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1985,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71064,
+   "departure": 0.07234,
+   "shares": {
+    "social": 0.332861,
+    "industry": 0.299348,
+    "works": 0.36779
+   },
+   "term": 0.0036384000000000017,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.162371,
+   "wm_m": 5.212725,
+   "adhoc_m": 184.38497041666668,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 661.948452,
+    "ways_and_means": 62.5527,
+    "monetised": 2212.619645
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1986,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71063,
+   "departure": 0.07234,
+   "shares": {
+    "social": 0.332856,
+    "industry": 0.299356,
+    "works": 0.367788
+   },
+   "term": 0.0036381,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.3802005,
+   "wm_m": 5.212725,
+   "adhoc_m": 184.16714091666665,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 664.562406,
+    "ways_and_means": 62.5527,
+    "monetised": 2210.005691
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1987,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71066,
+   "departure": 0.07233,
+   "shares": {
+    "social": 0.332853,
+    "industry": 0.299374,
+    "works": 0.367773
+   },
+   "term": 0.0036401999999999984,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.75994766666667,
+   "wm_m": 5.212725,
+   "adhoc_m": 183.78739375,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 669.119372,
+    "ways_and_means": 62.5527,
+    "monetised": 2205.448725
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1988,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71053,
+   "departure": 0.07237,
+   "shares": {
+    "social": 0.332844,
+    "industry": 0.299343,
+    "works": 0.367812
+   },
+   "term": 0.0036314999999999993,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 47.27252266666667,
+   "wm_m": 5.212725,
+   "adhoc_m": 192.27481866666668,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 567.270272,
+    "ways_and_means": 62.5527,
+    "monetised": 2307.297824
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1989,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.747,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.71067,
+   "departure": 0.07233,
+   "shares": {
+    "social": 0.332872,
+    "industry": 0.299335,
+    "works": 0.367793
+   },
+   "term": 0.0036405,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.37749891666667,
+   "wm_m": 5.212725,
+   "adhoc_m": 184.1698425,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 664.529987,
+    "ways_and_means": 62.5527,
+    "monetised": 2210.03811
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ },
+ {
+  "seed": 1990,
+  "budget": {
+   "label": "1961-07",
+   "revenue_lakh": 5194.527,
+   "revenue_before_measures_lakh": 4871.0,
+   "tax_measures_lakh": 323.53,
+   "spending_lakh": 7955.56,
+   "deficit_lakh": 2761.03,
+   "heads": {
+    "general administration and police": 2109.0,
+    "schools and the university": 908.0,
+    "institutions (health, research, KIRI)": 195.0,
+    "public works": 300.0,
+    "the Kerala Defence Force": 389.0,
+    "tenancy tribunals and the labour office": 11.0,
+    "food department (handling loss)": 645.0,
+    "foreign service, dues, Reserve Bank (8 missions)": 43.0,
+    "malaria control (new)": 32.0,
+    "the Korea medical team (new)": 3.0,
+    "smallpox and cholera drive (new)": 8.0
+   },
+   "recap": {
+    "label": "1961-07",
+    "amount_lakh": 113.33333333333333,
+    "account_lakh": -85.746,
+    "kidc_lakh": 5.0,
+    "development_loan_lakh": 8.333333333333334
+   }
+  },
+  "plan": {
+   "fulfilment": 0.7109,
+   "departure": 0.07228,
+   "shares": {
+    "social": 0.332149,
+    "industry": 0.300942,
+    "works": 0.366908
+   },
+   "term": 0.0036534000000000002,
+   "outlay_lakh": 19200.0,
+   "outlay_by_sector_lakh": {
+    "social": 6336.0,
+    "industry": 6624.0,
+    "works": 6240.0
+   }
+  },
+  "financing": {
+   "start": "1961-08",
+   "left": 7,
+   "external_m": 56.66326571391721,
+   "market_m": 55.19485816666667,
+   "wm_m": 5.212725,
+   "adhoc_m": 184.35248325,
+   "rate": 0.04,
+   "primary": "market",
+   "mix": {
+    "external": 679.9591885670065,
+    "market": 662.338298,
+    "ways_and_means": 62.5527,
+    "monetised": 2212.229799
+   },
+   "ext_rate": 0.029544090284810597
+  },
+  "plan_credit_draw": 0.0
+ }
+]

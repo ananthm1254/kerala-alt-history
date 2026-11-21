@@ -1,0 +1,23 @@
+# 1961 steering file (skill simulate, the halt method). DRAFT for the kickoff and preview: autonomous, no halts, no parliament block.
+# The proposal (timeline/1961/_year.md) sets the halts, the user's role and the decisions; this file is then made non-autonomous.
+year: 1961
+status: draft
+seeds: {canon: 1961, ensemble: 30}
+start_from: world-1960-01_1960-12-steer-s1960/world_approved   # the approved 1960 batch
+reseed: true
+clear_halt: true
+redraw_menus: []
+engine_state: {}
+autonomy:
+  autonomous: true
+elections:
+  # 1960 C1 (a): the second general election, February 1961, under the law in force at the December 1960 cutoff (first past the post;
+  # the Delimitation (Amendment) Act 1960 map, 160 seats).
+  "1961": {month: "1961-02", system: constitution, cutoff: "1960-12", mmp_rule: null}
+plans: []
+budget: []
+credits: []          # the Soviet credit of 1959 (kayamkulam-2-credit-1959) is in the government's state since the July 1960 budget
+directives: []
+shocks: []
+proposals: []
+decisions: []
