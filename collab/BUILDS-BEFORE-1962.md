@@ -61,6 +61,9 @@ Evidence: `sim/backtests/miracle-1960-66/REPORT.md`. Deferred from the 1961 buil
 | M6 | Saving that funds firms (C1's saving oscillation; household net worth and firm equity as live stocks) |
 
 ## D. Method and housekeeping
+| Item | What | Source |
+|---|---|---|
+| D1 | **Carry the Land Reforms Bill into 1962:** copy the 1961 steer shock `land-reforms-1961` (pinned bill, pass_by 1962-03, commence 1962-04, five land effects) into `sim/steer/1962.yaml`, or its effects never post (the legislature reads pinned shocks only from the current steer). Check the same for any other pinned bill still open at the 1961 approval; consider making the steer carry open pinned bills forward by itself | 1961 halt 3 |
 
 ## Status
 | Item | Status |

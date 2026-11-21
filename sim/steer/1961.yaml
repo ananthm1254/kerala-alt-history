@@ -22,7 +22,8 @@ parliament:           # B1 (a): the user is Leader of the House for 1961 (acting
       accepted: true
     "1961-budget":     # halt 2, 6 (a) (user 2026-11-21): the July paper as listed, all routine
       accepted: true
-    "1961-winter": {}
+    "1961-winter":     # halt 3 (user 2026-11-21: "All as recommended"): 6 (a) the routine paper as listed; 1 (a) the agent's agricultural income tax bill as it stands (schedule 1.0; canon commencement 1 April 1962)
+      accepted: true
 elections:
   # 1960 C1 (a): the second general election, February 1961, under the law in force at the December 1960 cutoff (first past the post;
   # the Delimitation (Amendment) Act 1960 map, 160 seats).
@@ -54,5 +55,11 @@ shocks:
   # help; Ceylon: a quiet note. Canon text, no engine effect. G4 (a), C1 (a), C3 (a), D1 (a): at their halts. C2 (a) and D3 (a): the levers as they are.
   # Halt 2, 5 (a) (user 2026-11-21, as recommended): the land report published at the July session; tenants' expectations (Claude's size, weak).
   - {id: land-report-1961-07, item: E, engine: politics, value: {type: event, label: "1961-07", months: 6, grievance: {land: 0.02}, what: "the Land Commission's report is published at the budget session; tenants expect the Land Reforms Bill"}}
+  # Halt 3 (user 2026-11-21: "All as recommended"; collab/1961-halts.md). 2 (a): the Land Reforms Bill, introduced 2 November, to a select
+  # committee, passing by March 1962, in force 1 April 1962; transfers after 2 November disregarded for the ceiling (canon text). The bill runs
+  # into 1962: COPY THIS SHOCK INTO sim/steer/1962.yaml or its effects never post. Fair rent to Travancore and Cochin; purchase at 12 x fair rent.
+  - {id: land-reforms-1961, item: "halt3-2", engine: legislature, value: {type: pinned_bill, title: "Kerala Land Reforms Bill, 1961", introduce: "1961-11", pass_by: "1962-03", commence: "1962-04", portfolio: "Revenue and Land", tags: [land], controversy: 0.6, clauses: 40, effect: {}, effects: [{type: set_param, param: land.ceiling.double_crop_paddy_acres, value: 15}, {type: set_param, param: land.ceiling.cap_acres, value: 25}, {type: set_param, param: land.fair_rent.in_force.travancore, value: 1}, {type: set_param, param: land.fair_rent.in_force.cochin, value: 1}, {type: set_param, param: land.tenant.purchase_multiple_of_fair_rent, value: 12}], note: "halt 3, 2 (a): 15 acres of double-crop paddy for five, one more a member, 25 at most; plantations, religious and charitable trusts exempt (in force); no vesting or hutment purchase yet"}}
+  # 3 (a): the Corporation's founding Act as paper (its engine comes with 1962 builds A7); established 1 April 1962.
+  - {id: food-security-corporation-1961, item: "halt3-3", engine: legislature, value: {type: pinned_bill, title: "Kerala National Food Security Corporation Bill, 1961", introduce: "1961-11", pass_by: "1961-11", portfolio: "Food and Supply", controversy: 0.2, clauses: 30, effect: {}, note: "halt 3, 3 (a): paper; the Corporation takes over the ration's stocks and the equalisation account from 1 April 1962, borrows to carry ordered subsidies; a price control lasts a quarter unless renewed (A7)"}}
 proposals: []
 decisions: []

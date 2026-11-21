@@ -211,3 +211,5 @@ ceiling and no purchase right. Each choice below is one lever:
 
 ### Not possible without a build
 - The Corporation's accounts and borrowing (A7). A cut-off date that voids transfers is modelled only through the delay (fine for now).
+
+**Answer (user, 2026-11-21):** "All as recommended": 1 (a) the agricultural income tax bill as the agent drafted it (schedule 1.0; canon commencement 1 April 1962; the engine applies it from assent, which changes no budget figure before the July 1962 budget, C7); 2 (a) the Land Reforms Bill as listed (steer `land-reforms-1961`: introduce November, pass by March 1962, in force April 1962; it runs into 1962, so its shock must be copied into the 1962 steer); 3 (a) the Food Security Corporation Bill as paper, established 1 April 1962 (steer `food-security-corporation-1961`); 4 (a) referred to the police under the 1957 Act with a statement in the House: text only, since a grievance shock cannot be aimed at one party (it would fall on the Government), and the engine's own exposure effect already falls on the CPK; 5 (a) the by-election as the engine runs it; 6 (a) the routine paper as listed (`1961-winter` accepted).
