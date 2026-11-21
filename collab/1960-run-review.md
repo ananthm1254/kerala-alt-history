@@ -31,3 +31,9 @@ r7-stopped and is not used. Mechanical check: `review.md` (0 dead names, 22 year
 ## Decisions needed
 - **R3:** accept the Soviet-funding exposure (a), or decline it (b).
 - **R4:** the NSS endorsement worded plainly (a), or with your reason (b).
+
+## The user's answers (2026-11-21)
+- **R3:** "Soviet funding shouldn't hurt CPK voters just should have an impact on other voters". The exposure stands as canon. Its effect on
+  the vote is changed by A-J2k: from October 1960 the CPK's own identifiers are not moved, and the loss falls on other voters. 1960 is rerun
+  from January on the same seed; nothing changes before October.
+- **R4:** as recommended (a): the NSS endorsement is stated plainly, with no motive given.
