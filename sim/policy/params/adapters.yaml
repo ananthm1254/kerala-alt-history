@@ -16,3 +16,11 @@ adapter.politics.food_premium_weight:
   default: 0.5
   by: "canon:A-WO3"
   changes: []
+
+adapter.politics.ration_effective:
+  unit: "switch (0 the lever, 1 the price paid)"
+  default: 0
+  by: "build:C7"
+  changes:
+    - {from: "1960-01", value: 1, by: "build:C7 (2026-11-21)"}
+  note: "A-J1h (C7): the J1 boom gap reads the ration price people pay (agriculture.ration issue_price, last month's) instead of the lever food.ration.issue_price, which since the January repricing (A-RT9b) and the offset (A-RT9c) is no longer the price; before 1960 the lever, so approved years replay exactly"

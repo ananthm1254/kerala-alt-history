@@ -98,6 +98,7 @@ class Politics(LocalBodiesMixin, BaseEngine):
         "~labour.month",
         "~commodities.month",
         "~econ_m.sector_month",
+        "~agriculture.ration",
         "~government.plan",
         "~population.vitals",
         "demography.N",                 # A-PO-R1: this month's (demography runs in `physical`, after its January re-base)
@@ -820,6 +821,13 @@ class Politics(LocalBodiesMixin, BaseEngine):
             ration = float(world.param("food.ration.issue_price"))
         except Exception:
             ration = None
+        try:                                    # C7 (A-J1h): from the switch, the price people pay (last month's ration line), not the lever
+            if float(world.param("adapter.politics.ration_effective", tick.label) or 0):
+                eff = (world.get("~agriculture.ration", self.key) or {}).get("issue_price")
+                if eff is not None:
+                    ration = float(eff)
+        except Exception:
+            pass
         try:
             com = world.get("~commodities.month", self.key) or {}
         except KeyError:

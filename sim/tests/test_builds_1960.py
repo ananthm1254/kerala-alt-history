@@ -63,6 +63,8 @@ def _compute():
         for a in GOV_ATTRS:
             rec["gov." + a] = copy.deepcopy(getattr(gov, a, None))
         rec["p.recap_below"] = float(w.param("fiscal.recap.below_lakh", lbl))
+        pol = w.by_key.get("politics")
+        rec["pol.boom_ration"] = list(((getattr(getattr(pol, "pw", None), "boom", None) or {}).get("ration") or [])[-2:])
         leg = getattr(w.by_key.get("legislature"), "leg", None)
         rec["leg.b3"] = [dict(a) for a in (getattr(leg, "acts", []) or []) if a.get("bill") == "pinned-T-B3-pinned"]
         rec["leg.money"] = {k: [dict(h) for h in getattr(b, "history", [])] for k, b in (getattr(leg, "bills", {}) or {}).items()
@@ -258,3 +260,12 @@ def test_b3_pinned_bill_effects_act_from_assent(run1960):
     assert run1960["1960-01"]["p.recap_below"] == 50.0
     later = [l for l in run1960 if l > first]
     assert later and all(run1960[l]["p.recap_below"] == 40.0 for l in later[1:]), {l: run1960[l]["p.recap_below"] for l in run1960}
+
+
+@pytest.mark.xdist_group("builds1960")
+def test_c7_politics_reads_the_ration_price_paid(run1960):
+    """C7 (A-J1h): from 1960-01 the J1 boom gap's ration series is last month's price paid (agriculture.ration), not the lever (18.32)."""
+    for lbl, prev in (("1960-03", "1960-02"), ("1960-08", "1960-07")):
+        got = run1960[lbl]["pol.boom_ration"][-1]
+        assert got == pytest.approx(run1960[prev]["agriculture.ration"]["issue_price"], abs=0.01), (lbl, got)
+        assert abs(got - 18.32) > 0.05
