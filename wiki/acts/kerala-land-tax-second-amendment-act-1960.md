@@ -17,6 +17,7 @@ aliases: [Land Tax (Second Amendment) Act 1960]
 | | |
 |---|---|
 | Act | 7 of 1960 |
+| Text | [[The Kerala Land Tax (Second Amendment) Act, 1960 (text)|Authorised English text]] |
 | Passed | February 1960, 78-20 |
 | Assent | 5 March 1960, by [[Chithira Thirunal]] |
 | Effect | from 1 July 1960 |

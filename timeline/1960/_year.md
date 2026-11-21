@@ -410,17 +410,17 @@ No month pages from 1960 (user, 2026-11-21); this list is the year's record.
 - 1 Feb (S): the [[Kerala Engineering College]] and the [[Kerala export composite mill]] (25,000 spindles, 500 looms) open.
 - 3 Feb (S): the [[Popular Assembly of Kerala|Assembly]] meets for the spring session, opened by [[Chithira Thirunal|the Maharaja]]'s
   address. The Government withdraws the duplicate 1959 bills (◆, halt 1).
-- 5 Feb (◆): the Assembly passes the [[Kerala Delimitation (Amendment) Act 1960]] on a voice vote (assent 14 February, Act 1). It enacts
+- 5 Feb (◆): the Assembly passes the [[Kerala Delimitation (Amendment) Act 1960]] on a voice vote (assent 14 February, Act 1; [[The Kerala Delimitation (Amendment) Act, 1960 (text)|text]]). It enacts
   the Commission's 1951-census map of 160 seats for the next general election.
 - 10-11 Feb (S): [[A. K. Gopalan]]'s motion of no confidence in the [[Pattom Thanu Pillai|Pattom A. Thanu Pillai]] ministry is lost 72-78,
   with 6 abstentions.
 - 11 Feb (S): the [[Kerala Legislature (Removal of Disqualifications) Act 1960|Removal of Disqualifications Bill]] goes to a select
   committee.
-- 22 Feb (◆): the [[Kerala Abkari (Amendment) Act 1960]] (Act 3) raises the excise schedule by a tenth, to 1.2, from 1 July.
+- 22 Feb (◆): the [[Kerala Abkari (Amendment) Act 1960]] (Act 3; [[The Kerala Abkari (Amendment) Act, 1960 (text)|text]]) raises the abkari duties by about a tenth from 1 July, after the rise of May 1959.
 - 23 Feb (S): state transport workers (about 21,700) strike for 8 days and settle at 6.5%.
 
 **March**
-- 5 Mar (◆): the [[Kerala Land Tax (Second Amendment) Act 1960]] (Act 7): Rs 3 an acre, holdings under 2 acres exempt, from 1 July.
+- 5 Mar (◆): the [[Kerala Land Tax (Second Amendment) Act 1960]] (Act 7; [[The Kerala Land Tax (Second Amendment) Act, 1960 (text)|text]]): Rs 3 an acre, holdings under 2 acres exempt, from 1 July.
   11 Acts by 17 March.
 - 19 Mar (R): Ceylon's general election is hung (UNP 50, SLFP 46 of 151).
 
@@ -455,7 +455,7 @@ No month pages from 1960 (user, 2026-11-21); this list is the year's record.
 
 **August**
 - 2 Aug (◆, halt 4): the [[Kerala Finance Act 1960]] is carried **77-74** at its third reading, closer than the party line, with several
-  Government members absent. Assent 15 August, Act 13. The general sales tax rises from 3% to **4% from 1 September**; foodgrains stay
+  Government members absent. Assent 15 August, Act 13 ([[The Kerala Finance Act, 1960 (text)|text]]). The general sales tax rises from 3% to **4% from 1 September**; foodgrains stay
   exempt.
 - August (◆, halt 3): the land report stays unpublished. Displeasure at the handling of land and at poverty spreads beyond the tenants,
   and the CPK campaigns on both.

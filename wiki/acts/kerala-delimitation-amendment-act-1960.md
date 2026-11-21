@@ -17,6 +17,7 @@ aliases: [Delimitation (Amendment) Act 1960]
 | | |
 |---|---|
 | Act | 1 of 1960 |
+| Text | [[The Kerala Delimitation (Amendment) Act, 1960 (text)|Authorised English text]] |
 | Introduced | 4 February 1960, by [[C. Kesavan]] |
 | Passed | 5 February 1960, on a voice vote |
 | Assent | 14 February 1960, by [[Chithira Thirunal]] |
@@ -30,7 +31,7 @@ The **Kerala Delimitation (Amendment) Act 1960** (Act 1 of 1960) enacted the con
 ## Provisions
 - The Commission's map of 160 seats is enacted as reported, without amendment. Thirteen constituencies are replaced.
 - The map takes effect at the dissolution before the general election of February 1961. By-elections before then use the old map.
-- Seats reserved for the Scheduled Castes are divided as the 1955 Act divides them.
+- Seats reserved for the Scheduled Castes are divided as the [[Delimitation and Representation of the People Act 1955]] divides them.
 - The next delimitation follows the 1961 census.
 
 ## Passage

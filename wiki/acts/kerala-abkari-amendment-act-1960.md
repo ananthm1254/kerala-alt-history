@@ -17,6 +17,7 @@ aliases: [Abkari (Amendment) Act 1960]
 | | |
 |---|---|
 | Act | 3 of 1960 |
+| Text | [[The Kerala Abkari (Amendment) Act, 1960 (text)|Authorised English text]] |
 | Passed | February 1960, 79-20 |
 | Assent | 22 February 1960, by [[Chithira Thirunal]] |
 | Effect | from 1 July 1960 |

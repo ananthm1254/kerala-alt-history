@@ -17,6 +17,7 @@ aliases: [Finance Act 1960, Kerala Finance Bill 1960]
 | | |
 |---|---|
 | Act | 13 of 1960 |
+| Text | [[The Kerala Finance Act, 1960 (text)|Authorised English text]] |
 | Third reading | 2 August 1960, carried 77-74 |
 | Assent | 15 August 1960, by [[Chithira Thirunal]] |
 | Effect | from 1 September 1960 |
