@@ -93,7 +93,7 @@ levers:
     note: the July budget lifts the real spending heads by this much
     tier: policy
     unit: a year
-    value: 0.03
+    value: 0.0
   capacity.accelerator:
     note: 'demand-led sectors: capacity moves to output / normal utilisation at this speed (V3-29)'
     tier: calibration
@@ -182,6 +182,11 @@ levers:
     tier: calibration
     unit: per 1000 a year
     value: -0.4
+  firm.excess_payout:
+    note: firms pay out deposits above their cutover level (scaled by nominal output) to households as dividends (V3-31)
+    tier: calibration
+    unit: share of excess deposits a month
+    value: 0.05
   floor.subsistence_rs_head0:
     note: legacy subsistence cost per head at 1961-12 (households.month subsistence_rs_head); f_s 8.11 at 1952 prices x 1.143
     tier: calibration
@@ -253,7 +258,7 @@ levers:
     note: 'share of the income seasonality that consumption follows (Gemini part 1 smooths consumption fully; the legacy household money rose evenly through 1961, so spending followed income: V3-27)'
     tier: calibration
     unit: share
-    value: 0.7
+    value: 1.0
   hh.draw_psi:
     note: 'largest share of wealth a household can draw in a month (Gemini psi_draw; the legacy own_draw name is not in the code: V3-24)'
     tier: calibration
@@ -404,10 +409,10 @@ levers:
     - 0.0
     - 0.0
     - 0.05
-    - 0.63
+    - 0.85
     - 0.125
-    - 0.325
-    - 0.325
+    - 0.5
+    - 0.5
     - 0.03
     - 0.03
     - 0.03

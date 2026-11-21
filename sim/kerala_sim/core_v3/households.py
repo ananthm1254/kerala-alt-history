@@ -248,7 +248,7 @@ class Households:
         # ---- income by source -> cells
         wb_priv = float(m["wb"].sum()) + cal["fa_wage0"] * h["wi"]
         surplus_hh = max(0.0, float(m["surplus"].sum() - m["surplus"][11]))
-        draw = cal["rho_pi"] * surplus_hh + m.get("bank_div", 0.0)
+        draw = cal["rho_pi"] * surplus_hh + m.get("bank_div", 0.0) + m.get("excess_payout", 0.0)
         remit = cal["Rtot0"] * m["E"] * (1.0 + float(sim.L("remit.growth"))) ** (sim.n_month() / 12.0)
         interest = m.get("int_hh", 0.0)
         tot = np.array([wb_priv, m["W_pub"], draw, remit, m["transfers"], interest])

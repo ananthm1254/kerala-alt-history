@@ -13,6 +13,11 @@ from .state import IMPORT_GROUPS
 CONS_IMPORTS = ("sugar", "other_food", "cloth", "kerosene_fuel", "other_consumer")
 
 
+def h_out_ratio(sim) -> float:
+    h = sim.state.hist
+    return h["out_ema"] / sim.state.cal["out_exc0"] if "out_ema" in h else 1.0
+
+
 class Finance:
     name = "finance_ledger_core"
 
@@ -40,6 +45,7 @@ class Finance:
         cal["wc_share"] = loans / out_exc                              # V3-18: scaled once so the cutover credit demand equals the cutover loans
         cal["L_tight0"] = 0.0
         cal["s0"] = s.sc["lending_rate"] - s.sc["bank_rate"] - float(sim.L("credit.s_npl")) * s.sc["npl"]
+        cal["firm_dep0"] = L.p("firm", "deposits")
         cal["firm_dep_min"] = float(sim.L("credit.firm_dep_min")) * L.p("firm", "deposits")
         cal["treas_months"] = (L.p("gov", "deposits")) / max(1.0, self._gov_outflow0(f))
         h["lic"] = 0.0
@@ -67,6 +73,8 @@ class Finance:
         m["int_ext"] = fc["r_ext"] / 12.0 * -L.p("gov", "gov_debt_ext") * m["E"]
         profit = m["int_loans"] + m["int_gb"] - m["int_hh"]
         m["bank_profit"] = profit
+        f_target = cal["firm_dep0"] * h_out_ratio(sim)
+        m["excess_payout"] = float(sim.L("firm.excess_payout")) * max(0.0, L.p("firm", "deposits") - f_target)
         m["bank_div"] = (1.0 - float(sim.L("bank.retain"))) * max(0.0, profit)
 
     # ------------------------------------------------------------------ the month's execution
@@ -76,9 +84,10 @@ class Finance:
         P = m["posts"]
         # households, firms, abroad
         wb_priv = float(m["wb"].sum()) + cal["fa_wage0"] * h["wi"]
-        draw_firm = m["income_sources"][2] - m["bank_div"]
+        draw_firm = m["income_sources"][2] - m["bank_div"] - m["excess_payout"]
         P.append(("wage:private", "firm", "hh", wb_priv))
         P.append(("profit:drawings", "firm", "hh", draw_firm))
+        P.append(("dividend:excess", "firm", "hh", m["excess_payout"]))
         P.append(("transfer:remittance", "row", "hh", m["income_sources"][3]))
         P.append(("interest:bank_deposits", "bank", "hh", m["int_hh"]))
         P.append(("dividend:bank", "bank", "hh", m["bank_div"]))

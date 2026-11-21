@@ -27,6 +27,7 @@ class WorldBoundary:
             tot = sum(lines.get(k, 0.0) for k in mp)
             W[g] = np.array([sum(lines.get(k, 0.0) for k, ch in mp.items() if ch == c) / max(tot, 1e-9) for c in PRICE_CHANNELS])
         cal["export_channel_w"] = W
+        kits.rain_arrays()                                  # load the rain table once (pandas stays out of the monthly loop)
         cal["weather_year"] = {1961: 1961}
         cal["rice_idx"] = {1961: {"virippu": 1.0, "mundakan": 1.0, "puncha": 1.0}}      # V3-9: the 1961 crops are neutral (legacy December utilisation = the plain profile)
         cal["price_u"] = np.zeros(len(PRICE_CHANNELS))

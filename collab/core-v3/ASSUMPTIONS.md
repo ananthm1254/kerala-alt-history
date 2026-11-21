@@ -12,3 +12,61 @@
 - V3-7: reserve cover is reserves over the mean of the last 3 months of imports (rbk engine window, money_v2.yaml reserve_cover.window), not 12.
 - V3-8: poverty, unemployment and GDP at 1961-12 are seasonal (poverty 41-57% across 1961, December is the low). Cutover gaps are therefore reported against
   the same month of 1961 as well as against 1961-12.
+
+## Stage 2 (the economic loop). Calibration rule: every behavioural equation has a calibration offset or scalar so its 1961-12 value equals the World's
+- V3-9: the 1961 rice crops are neutral (crop indices 1.0): the legacy December utilisation 1.6104 is exactly the plain seasonal profile (paddy share 0.763 x the
+  3-month smoothed harvest weights of the three crops + 0.237 flat). From 1962 the crop indices come from the IMD rain table (econ_m crop_index formula).
+- V3-10 (weak): the recorded post-1961 world prices are not loaded. Canon mode holds the five world commodity prices at their cutover levels and drifts the
+  prices of imports by the lever world.import_inflation (2% a year). Ensemble mode adds the Gemini part 5 AR(1) deviations.
+- V3-11: the prod kernel stays out; production is monthly. Supply-led sectors (crops, plantations, fisheries, forestry) produce capacity x season x weather;
+  the demand-led ones follow last month's sales (partial adjustment 0.5, inventory gap speed 0.3). Capacity: supply-led sectors by investment over an ICOR 2.5
+  less depreciation 2%; demand-led sectors by an accelerator (V3-29).
+- V3-12: employed outside the 13 sectors' count (58.7 thousand) is held; employment follows deseasonalised output through a 15% moving average (labour hoarding);
+  half of the labour-force growth is absorbed outside the sectors (V3-30).
+- V3-13: sector demand = consumption + investment + government + exports + a calibrated residual. A sector whose cutover demand exceeds its normal output sells
+  the fraction theta of its domestic demand (theta in 0.2..0.8: intermediate use and import content), a sector with a shortfall has a constant autonomous
+  demand Z. An additive negative Z made demand 3x too sensitive and produced a deflationary spiral (first attempt, discarded).
+- V3-14: tax yields calibrated to the cutover: sales tax 66.6 lakh a month on the non-rice, non-housing goods (rate 0.05 x kappa), land 10.7, customs = tariff
+  0.10 on imports (V3-21), excise 40.6 (abkari), other = the residual of the December indirect tax 360.8 on GDP; state enterprises 8.6. Direct tax by class
+  from the World's class split. Tax is assessed on the month's base and collected the month after (so a July change is cash from August).
+- V3-15: ration: quantity = sales 530.8 lakh at Rs 21.3475 a maund (2.49 million maunds a month, per head with population); home procurement 433.6 lakh and
+  imports 92.2 lakh (landed at 0.95 of the procurement price) come out at Rs 21.43 a maund, so the scheme has no subsidy at the cutover (the budget's economic
+  cost equals the issue price). Cost follows the open rice price and the landed import price; the subsidy shows in m['ration_subsidy'].
+- V3-16: consumption offset: one offset per cell, o = (C0 / seasonal factor - formula) / Ye0, so the cutover month reproduces the World's consumption.
+- V3-17: class x income-source split by IPF to the World's class incomes and source totals (a prior matrix: 6 sources).
+- V3-18: credit demand = wc_share x the 12-month moving average of non-public output x (r/r0)^-eps, wc_share scaled once so demand = the cutover loans (3,530).
+  Gemini's 0.045 is an annual share; the World's loans are 0.55 of a month's output.
+- V3-19: banks' reserves are held at the cutover ratio of deposits by open-market operations (the RBK buys or sells government paper); notes are held at the
+  cutover share of each private holder's money by conversions (the legacy treasury handled notes on the ration flows, A-FL-10; the slice has no such rule).
+- V3-20: demography is held at 1961 crude rates (cbr 36.6, cdr 15.9 per thousand) with linear trends -0.3 and -0.4 a year, not the cohort kernel; the
+  population grid is 21 five-year bands, ageing 1/60 a month; births by women 15-44, deaths by a fixed age profile.
+- V3-21 (weak): the World holds no tariff by good; 10% on every import group, customs yield calibrated to it.
+- V3-22: bank capital-adequacy minimum 0.04 (Gemini 0.10 would cap loans at 2,250 against 3,530: capital is 6.4% of loans at the cutover). One aggregate bank.
+- V3-23: ICOR 2.5 and depreciation 2% a year give about 1.5% net capacity growth at the 1961 investment (the World's 1961 real growth: 1.45%).
+- V3-24: Gemini cites finance.hh.own_draw 0.50 and perm_weight 0.3 / habit 0.5. perm_weight and habit exist (households_v2.yaml A-C1-2, A-C1-9) but are the
+  legacy C1 kit's; own_draw was not found. hh.draw_psi 0.50 is Gemini's psi_draw, adopted as a calibration.
+- V3-25: reserve cover trigger 3.5 months (Gemini 4): 1961 cover ran 3.7-4.4 with the legacy policy's licence cut at 0.0. Halt below 2.5, no automatic devaluation.
+- V3-26: household investment (housing, small enterprise, shares: 311.6 lakh at the cutover) follows expected income (iota 0.0536), not saving; tying it to
+  saving made investment collapse in lean months.
+- V3-27: consumption follows the income seasonality fully (hh.cons_seasonality 1.0), deviating from Gemini part 1's smoothed consumption. The legacy household
+  money rose evenly through 1961 (+130, +93, +92 ... lakh a month), so legacy spending was as seasonal as income; with 0.7 poverty missed the same-month
+  legacy by 3-4 points and the economy drifted into deflation (cutover calibrated to a seasonal high).
+- V3-28: demand is calibrated to the seasonally adjusted consumer spending (C0 / seasonal factor), because December is a seasonal high; calibrating to it made
+  every sector's demand-supply ratio fall short on average and prices fell for five years.
+- V3-29: demand-led sectors' capacity follows output (accelerator 0.03 a month); a fixed split of investment drifted their prices.
+- V3-30 (weak): informal absorption of half the labour-force growth.
+- V3-31: firms pay out deposits above their cutover level (scaled by output) to households at 5% a month; without it deficit spending piled up as firm deposits.
+
+### Gemini design file: adopted and not adopted
+- Adopted (original equations): part 1 consumption with the lower and upper bounds min(F, Yd + psi V) and Yd + R + psi V, expected income Ye, alpha1/alpha2/lambda
+  levers, remittance saving share; part 3 credit demand with (r/r0)^-eps, CAR cap with the NPL factor, liquidity cap with RBK refinance, speed psi 0.25, rate =
+  bank rate + s0 + s_tight max(0, Ld/Lmax - 0.85) + s_npl NPL (s0 solved at the cutover so r_L = 5.5%); part 4 Armington imports by nine goods, pass-through phased at
+  0.30 a month with the import share x phi per sector (tuned), BoP identity with rice imports and aid, cover rule (rate +100 bp a quarter to +300, licences -10% to -40%,
+  halt below 2.5), the float rule with the cover-target term (lever fx.regime, built, not tested); part 5 canon mode and ensemble mode with correlated AR(1) prices and
+  the weather-year bootstrap, keyed per (seed, year, channel).
+- Deviations: (a) consumption seasonality (V3-27); (b) cap_req 0.04 (V3-22); (c) cover trigger 3.5 (V3-25); (d) one aggregate bank, so the per-bank NPL-shock test is not
+  built; (e) the credit-deposit band 0.50-0.70 conflicts with the approved state (3,530 / 11,391 = 0.31): the test records the ratio and uses a band 0.10-0.45; the ratio
+  falls from 0.31 to about 0.15 by 1966 as deficit monetisation (notes +100% in five years) outpaces credit; (f) the "saving band under 15% nominal growth" test is not built;
+  (g) the 30% devaluation test: CPI +8.7% after twelve months (inside 6-12%), but fuel (forestry sector) +10% and machinery (modern_mfg) +16% against the 18-22% target, because
+  the demand-supply term pulls the sector price back; rationed rice stays near its fixed price (rice blended price +9%); (h) "mean of 100 seeds within 2% of recorded prices" and
+  the 30-seed p10-p90 bands of part 5 are not built (five seeds only).
