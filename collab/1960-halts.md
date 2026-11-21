@@ -404,7 +404,7 @@ The 1961 election campaign has its own halt next, after this session: the KSC-Le
 **Answer (user, 2026-11-21): "All as recommended".** W1 (a), W2 (a), W3 (a), W4 (a), W5 (a).
 
 ## Halt 6: the general-election campaign (1960-11-30, planned, C1 a)
-**The winter session** (7-28 November): 11 Acts (Acts 20-27 and others).
+**The winter session** (7-28 November): Acts 20 to 27 of 1960 assented; the Stamp Bill went to a select committee.
 - The Village Panchayats (Second Amendment) Act passed (Act 21).
 - The General Sales Tax (Second Amendment) Bill was deferred, as you chose.
 - The supplementary demands were carried 78-74.
