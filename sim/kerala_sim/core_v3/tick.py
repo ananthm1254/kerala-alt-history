@@ -87,9 +87,9 @@ class Sim:
         chk["I-4"] = float(s.sec.inventory[0] - self._rice_acct) / max(1.0, abs(self._rice_acct))
         # BoP identity: the change in reserves is the sum of the abroad flows
         chk["BoP"] = float(m["bop_dR"] - m["bop_flows"])
-        # I-6 accumulators: the 12 months of output equal sales plus the change in inventories
+        # I-6 accumulators: the 12 months of output plus stabilising rice imports equal sales plus the change in inventories
         y = self._year
-        y["out"] += float((m["q"] * m["p"]).sum()); y["sales"] += float(m["Nom"].sum()); y["dinv"] += m["dinv_val"]; y["months"] += 1
+        y["out"] += float((m["q"] * m["p"]).sum()) + float(m["rice_imp_q"] * m["p"][0]); y["sales"] += float(m["Nom"].sum()); y["dinv"] += m["dinv_val"]; y["months"] += 1
         if s.label[5:7] == "12":
             chk["I-6"] = (y["out"] - y["sales"] - y["dinv"]) / max(1.0, y["out"])
             self._year = {"out": 0.0, "sales": 0.0, "dinv": 0.0, "months": 0}
