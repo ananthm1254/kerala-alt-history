@@ -105,3 +105,25 @@ def test_a3_intention_after_the_poll_tracks_the_vote(run1961):
     mar = run1961["1961-03"]["intention"]
     for k in ("communist_party", "kerala_state_congress"):
         assert abs(mar[k] - vote[k]) < 0.08, (k, mar[k], vote[k])
+
+
+def test_c14_new_names_do_not_echo_registered_names():
+    """C14 (A-PO-C2): from 1961 a generated person's name differs from every living registered name once the initials are dropped."""
+    import numpy as np
+    import pandas as pd
+    from kerala_sim.politics import candidates as C
+    assert C.name_core("K. O. Vasudevan Unnithan") == C.name_core("E. Vasudevan Unnithan") == "vasudevan unnithan"
+    rng = np.random.default_rng(3)
+    reg = pd.DataFrame([{"pid": "P00001", "name": "K. O. Vasudevan Unnithan", "status": "active"}])
+    for _ in range(60):
+        p = C.new_person(reg, rng, "savarna", "kerala_state_congress", 1961)
+        assert C.name_core(p["name"]) not in {C.name_core(n) for n in reg.name}
+        reg = pd.concat([reg, pd.DataFrame([{"pid": p["pid"], "name": p["name"], "status": "active"}])], ignore_index=True)
+
+
+def test_c14_preview_summary_names_the_election_year():
+    """C14: the ensemble summary's election key carries the election's year (the 1961 preview called it election_1956)."""
+    import inspect
+    from kerala_sim.world import gate_c
+    src = inspect.getsource(gate_c)
+    assert 'out["election_1956"]' not in src and "election_key" in src

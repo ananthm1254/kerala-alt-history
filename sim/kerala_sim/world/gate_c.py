@@ -266,15 +266,20 @@ def summarise(results: list[dict]) -> dict:
     out["unstable_choices_modal_below_0.6"] = ag.ensemble_unstable([[c["id"] for c in r["chosen"] if c["id"] in major] for r in results], 0.6)
     out["major_choice_shares"] = share
     el = [r["election"] for r in results if r["election"]]
-    out["election_1956"] = {"held_in_seeds": len(el), "gov_parties": {}, "gov_type": {}, "seats_mean": {}}
+    # C14 (1961 builds): the key names the election's own year (it was "election_1956" whatever the year: the 1961 preview called its
+    # election that); a span with no election keeps the key "election" with no years
+    yrs = sorted({str(e.get("label", ""))[:4] for e in el if e.get("label")})
+    ek = "election_" + "_".join(yrs) if yrs else "election"
+    out["election_key"] = ek
+    out[ek] = {"held_in_seeds": len(el), "years": yrs, "gov_parties": {}, "gov_type": {}, "seats_mean": {}}
     for e in el:
         g = e.get("government") or {}
         k = "+".join(sorted(g.get("parties") or []))
-        out["election_1956"]["gov_parties"][k] = out["election_1956"]["gov_parties"].get(k, 0) + 1
-        out["election_1956"]["gov_type"][str(g.get("type"))] = out["election_1956"]["gov_type"].get(str(g.get("type")), 0) + 1
+        out[ek]["gov_parties"][k] = out[ek]["gov_parties"].get(k, 0) + 1
+        out[ek]["gov_type"][str(g.get("type"))] = out[ek]["gov_type"].get(str(g.get("type")), 0) + 1
         for p, s in (e.get("seats") or {}).items():
-            out["election_1956"]["seats_mean"].setdefault(p, []).append(s)
-    out["election_1956"]["seats_mean"] = {p: [round(float(np.mean(v)), 1), min(v), max(v)] for p, v in out["election_1956"]["seats_mean"].items()}
+            out[ek]["seats_mean"].setdefault(p, []).append(s)
+    out[ek]["seats_mean"] = {p: [round(float(np.mean(v)), 1), min(v), max(v)] for p, v in out[ek]["seats_mean"].items()}
     # T-0076 item 3: platforms are redrawn at the 1956 election, and the next ministry's choices follow them
     post = [c for r in results for c in r.get("post_election", [])]
     p56 = [r["platforms"].get("1956-03") for r in results if r.get("platforms", {}).get("1956-03")]
@@ -401,4 +406,4 @@ if __name__ == "__main__":
             end_arg = a[i + 1]
             a = a[:i] + a[i + 2:]
         s = ensemble(a[1], int(a[2]) if len(a) > 2 else 30, int(a[3]) if len(a) > 3 else 10, end=end_arg, steer_path=steer_arg)
-        print(json.dumps({k: s[k] for k in ("seeds", "executive_per_year_overall", "bills_per_year_overall", "forks", "election_1956", "halts")}, indent=1, default=str))
+        print(json.dumps({k: s[k] for k in ("seeds", "executive_per_year_overall", "bills_per_year_overall", "forks", s["election_key"], "halts")}, indent=1, default=str))

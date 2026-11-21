@@ -64,12 +64,23 @@ def next_pid(reg: pd.DataFrame) -> str:
     return f"P{max(top, len(reg)) + 1:05d}"
 
 
+CORE_UNIQUE_FROM = 1961     # C14 (1961 builds, A-PO-C2): from this year a new name differs from every registered name without the initials
+
+
+def name_core(name: str) -> str:
+    """A name without its leading initials ("K. O. Vasudevan Unnithan" -> "vasudevan unnithan")."""
+    parts = [p for p in str(name).split() if not (len(p) <= 3 and p.endswith("."))]
+    return " ".join(parts).lower()
+
+
 def new_person(reg: pd.DataFrame, rng, community: str, party: str, year: int, region: str = "") -> dict:
     sex = "f" if rng.random() < interp(WOMEN, year) else "m"
     names = set(reg.name) if len(reg) else set()
-    for _ in range(20):
+    live = reg[~reg["status"].astype(str).str.startswith("died")].name if len(reg) and "status" in reg else (reg.name if len(reg) else [])
+    cores = {name_core(n) for n in live} if int(year) >= CORE_UNIQUE_FROM else set()     # the living (sitting members, leaders); the pool is small
+    for _ in range(20 if not cores else 60):
         nm = make_name(rng, community, sex, region)
-        if nm not in names:
+        if nm not in names and name_core(nm) not in cores:
             break
     pid = next_pid(reg)
     return {"pid": pid, "name": nm, "community": community, "sex": sex, "born": int(year - rng.integers(30, 58)),
