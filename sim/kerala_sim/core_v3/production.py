@@ -51,6 +51,7 @@ class Production:
         q = np.zeros(13)
         sl = SUPPLY_LED
         q[sl] = sec.cap[sl] * season[sl] * cal["uref"][sl]
+        q[RICE] *= float(sim.L("rice.supply_factor"))                           # V3-37: the home rice trend
         dl = DEMAND_LED
         lam = float(sim.L("prod.adjust"))
         inv_star = cal["inv_mult"] * h["sales_ema"]

@@ -301,7 +301,7 @@ class Households:
         w_g = self._shares(sim, Cg, F, Pc)
         spend = Cg[..., None] * w_g
         rice = spend[..., 0]
-        ration = np.minimum(cal["ration_q_cell"] * (s.cells.persons.sum() / s.marks["pop_total"]) * m["P_r"] / 1e5, 0.98 * rice)
+        ration = np.minimum(cal["ration_q_cell"] * (s.cells.persons.sum() / s.marks["pop_total"]) * m["P_r"] * m.get("ration_frac", 1.0) / 1e5, 0.98 * rice)
         m["ration_sales"] = float(ration.sum())
         goods = spend.sum(axis=(0, 1, 2, 3))
         goods[0] = float((rice - ration).sum())

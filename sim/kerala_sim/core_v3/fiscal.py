@@ -105,6 +105,12 @@ class Fiscal:
         p_rice = m["p"][0]
         q_d = min(cal["Q_d0"] * (m["ration_q"] / cal["Q_r0"]), m["ration_q"])
         q_m = m["ration_q"] - q_d
+        cap = float(sim.L("rice.allotment")) * cal["Q_m0"] * (s.cells.persons.sum() / s.marks["pop_total"])
+        m["ration_cut"] = max(0.0, q_m - cap)                                   # V3-37: the central allotment binds; the ration is cut by the shortfall
+        q_m = min(q_m, cap)
+        full = m["ration_q"]
+        m["ration_q"] = q_d + q_m
+        m["ration_frac"] = m["ration_q"] / max(full, 1e-9)
         m["proc"] = q_d * cal["P_proc0"] * p_rice / 1e5
         m["M_gov"] = q_m * cal["P_proc0"] * cal["P_im_rice_rel"] * m["E"] * m["import_world"] / 1e5
 

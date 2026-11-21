@@ -715,6 +715,18 @@ levers:
     tier: policy
     unit: a year
     value: 0.0
+  rice.allotment:
+    changes:
+    - from: 1964-07
+      value: 0.85
+    - from: 1965-07
+      value: 0.7
+    - from: 1966-01
+      value: 0.6
+    note: 'V3-37: the centre''s rice allotment for the ration as a multiple of the cutover import quantity (grown with population); default schedule is a logged guess of the 1964-66 cut, question to Gemini'
+    tier: policy
+    unit: x cutover imports
+    value: 1.0
   rice.cover_min:
     note: state trading imports rice when the stock falls under this cover
     tier: policy
@@ -725,6 +737,20 @@ levers:
     tier: calibration
     unit: share a month
     value: 0.5
+  rice.supply_factor:
+    changes:
+    - from: 1963-01
+      value: 0.99
+    - from: 1964-01
+      value: 0.98
+    - from: 1965-01
+      value: 0.965
+    - from: 1966-01
+      value: 0.935
+    note: 'V3-37: home rice output factor (area and yield trend); dated: real Kerala rice fell from 10.68 lakh t in 1960-61 to 9.97 in 1965-66 (-6.6 percent), benchmark series 4'
+    tier: calibration
+    unit: x
+    value: 1.0
   shock.corr:
     note: pairwise correlation of world price shocks (Gemini part 5)
     tier: calibration
