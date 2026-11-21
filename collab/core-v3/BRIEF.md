@@ -1,0 +1,109 @@
+# Core v3 time trial: a compressed engine rebuild (experiment, branch `exp/core-v3`)
+
+User, 2026-11-22: "try out the compressed engine rebuild in a separate work tree, we can see how much time it takes; use Sonnet
+agents for the heavy code work". Background: Gemini proposed collapsing the ~75 World engines into 8 cores with one monthly
+stock-flow-consistent economic loop from 1962-01 (summary in section 6). This branch is an **experiment, not canon**. Nothing is
+merged to main.
+
+## 0. Scope: a vertical slice, not the full rewrite
+Re-typing the politics and legislature kernels would only measure typing speed. The slice tests Gemini's riskiest claim, the single
+monthly economic loop, and **reuses** existing kernels as libraries where they are sound. The report extrapolates to full coverage.
+
+## 1. Paths and rules (read first)
+- Worktree: `C:/Users/anant/kerala-oc/core-v3` (cd there; work only there). **Never** touch the main checkout at
+  `C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history` except to **read** its `sim/runs/` (the runs are not committed).
+- Python: `C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe` (the worktree has no venv). Run from
+  `sim/` with `PYTHONPATH=.`.
+- The snapshot: `C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/sim/runs/world-1961-01_1961-12-steer-s1961/world_approved`
+  (World.save format: per-engine folders + `arrays.npz`). Load it with the existing loader (`kerala_sim/world/state.py` `World.load`,
+  or `kerala_sim/world/steer.py` `load_world` with `runs_root=`); do not hand-parse.
+- `KSIM_RUNS` for any legacy run: the main checkout's `sim/runs` (never an empty folder). Legacy outputs must use a unique tag
+  starting `v3trial-` and must never overwrite a canon run.
+- New code only in `sim/kerala_sim/core_v3/`, tests in `sim/tests/test_core_v3_*.py`, scratch output in `sim/core_v3_out/` (add it to
+  `.gitignore` on the branch). **Leave every existing engine untouched** (so all parity tests stay green).
+- Stack: Python, typed (`@dataclass(slots=True)`), NumPy struct-of-arrays in the hot path, **no pandas inside the monthly loop**.
+- Tests: only `tests/test_core_v3_*.py`, with `-n auto` if more than one file. **Never** the full legacy suite; never single-core over
+  `tests/`. Pipe long output through `tail`.
+- One heavy process at a time (the machine runs out of memory with two process pools).
+- Commit on `exp/core-v3` after each stage (message starts `core-v3 stage N:`). Never switch branch, push, merge or rebase.
+- **Time log:** `collab/core-v3/TIMELOG.md`. At each stage's start and end, append a row: stage, wall-clock time (`date`), what was
+  done, test result, blockers. This log is what the user asked for: keep it honest.
+- **Stop rule:** if a stage's check has not passed after about 3 hours of wall-clock work or 3 failed redesigns, stop, log why, and
+  report. "It did not converge" is a valid result.
+
+## 2. Stages and checks
+### Stage 1: exporter, typed state, monthly tick
+- `core_v3/state.py`: typed struct-of-arrays state: population (taluk or division x age band x sex x community as the World has it),
+  the 450 household cells (division x settlement x community x class: persons, income, deposits, consumption), sectors (the econ 13:
+  output, capacity, prices, wages, employment), government (revenue by tax, spending by head, debt, cash), RBK (reserves in months
+  and Rs lakh, notes, bank rate), banks (deposits, loans, capital), rest of world, the ledger.
+- `core_v3/export.py`: build that state from the 1961-12 World (read the engines' saved state through the loader).
+- `core_v3/tick.py`: the monthly loop over the cores (section 3), keyed RNG (reuse `kerala_sim/world/rng.py`), the ledger invariants
+  I-1 to I-4 and I-6 ported (`sim/design/D2-ledger.md` section 5 for their meaning; read only that section).
+- **Check:** round trip. Population, cell incomes, ledger balances, reserves and CPI at 1961-12 equal the World's within 1e-6
+  relative. Test `tests/test_core_v3_export.py`.
+
+### Stage 2: the economic loop (the heart of the trial)
+Cores and their rules (start from these; deviate if a rule is unstable, and log the reason):
+- **production_core:** monthly output = capacity/12 x utilisation (season, power, labour days, disasters). Decide explicitly whether
+  the prod kernel (`kerala_sim/prod/`) runs monthly or stays annual, feeding monthly capacity; log the choice. Capacity grows with
+  investment.
+- **market_trade_core:** non-tradables P_t = P_{t-1}(1 + eta ln(D/S)), clamped; tradables = border price (the World's drivers) x the
+  peg x (1 + tariff) with pass-through; **behavioural imports** by good from consumption, intermediate use and investment (Armington,
+  price elasticity), cut by licences when reserve cover is low; **balance of payments:** change in reserves = exports - imports +
+  remittances + aid and credits - debt service.
+- **households_core:** the 450 cells as the **sole owner** of poverty (lognormal CDF at the cell's actual basket cost, ration price
+  included) and unemployment (the cells' workforce against labour demand). Consumption by a **buffer-stock rule** (Godley-Lavoie):
+  C = a1 Yd_expected + a2 V_{t-1}, with a class target wealth/income ratio lambda; give defaults and log them as assumptions.
+- **finance_ledger_core:** one balance sheet: bank loans created from firms' credit demand, limited by bank capital
+  (capital/loans >= cap_req) and RBK reserve and liquidity ratios; every loan creates a deposit; investment funded by retained
+  earnings, credit and aid. I-1 to I-3 must hold each month by construction.
+- **state_fiscal_core:** tax **collected monthly** on realised bases (wages, surpluses, turnover, land); the budget sets rates and
+  spending heads each July; the Annual Plan spends monthly. Taxes: reuse the rates in force from the 1961-12 lever tree
+  (`kerala_sim/world/params_tree.py` / the World's `params` engine state).
+- Every coefficient is a dated lever with unit, default and note, in one file `sim/policy/params/core_v3.yaml` (tier tag
+  `policy` or `calibration` on each).
+- **Checks** (tests `tests/test_core_v3_econ.py`):
+  1. I-1 to I-4 and I-6 hold for 60 months (1962-01 to 1966-12), no NaN, no negative stocks.
+  2. **No jump at cutover:** GDP, CPI, unemployment, poverty and reserve cover for 1962-01 to 1962-03 stay within a stated band of the
+     legacy baseline (stage 4 produces it; until then compare with the 1961-12 values: within 3% a month for CPI, 5% for GDP, 2
+     points for unemployment and poverty). Record the actual gaps.
+  3. C7: a tax rate raised in July is collected from August.
+  4. C3: five seeds give different economic paths (weather via the climate epoch bootstrap; world commodity prices with an AR(1)
+     innovation, sigma about 0.05), while the canon seed with zero shocks is deterministic.
+
+### Stage 3: state and politics (wrap, do not rewrite)
+- `politics_core`: drive the existing `kerala_sim/politics` kernel (`PoliticalWorld`) and the legislature kernel from the v3 state.
+  Add a cell **living-standard** signal: SoL = real consumption per adult equivalent at the prices paid (ration price included);
+  d = ln(SoL_t / mean of the last 12 months) feeds the price and wage grievances and approval by community and class.
+- **Checks** (`tests/test_core_v3_politics.py`): C18, a ration price rise of Rs 2 a maund lowers approval among labourer and worker
+  cells more than among business cells, within 3 months; C2, poverty and unemployment have one writer each.
+
+### Stage 4: the comparison and the report
+- Legacy baseline: one autonomous run 1962-01 to 1966-12 from the approved 1961 World (pattern: `sim/tools/pilot_run.py`; tag
+  `v3trial-legacy`; `KSIM_RUNS` as in section 1; elections given in the steer or none is held).
+- v3 run over the same span, canon seed.
+- `collab/core-v3/REPORT.md`: a table of yearly GDP, growth, CPI, unemployment, poverty, reserve cover, revenue, bank credit, approval
+  for both; seconds per simulated year for both (cProfile, one process); what the slice leaves out (engines not covered, and how);
+  an **extrapolation** of the time to full coverage from the time log; the faults it fixed and the new ones it showed.
+
+## 3. Ownership in the slice
+| Core | Owns | Legacy engines it stands in for |
+|---|---|---|
+| world_boundary | drivers, climate, world prices | drivers, climate, worldmarkets (read only) |
+| demography_core | population grid | demography (stepped by the existing kernel or held at its trend; log the choice) |
+| production_core | output, capacity, sector wages and surplus | econ, econ_m, phase3, phase4, prod |
+| market_trade_core | prices, imports, exports, BoP | money (prices), imports, trade |
+| households_core | cell income, consumption, saving, poverty, unemployment | households, households_v2, labour (market part) |
+| finance_ledger_core | ledger, banks, RBK, credit | ledger, accounts, finance, money (monetary), rbk, rbk_policy, investment |
+| state_fiscal_core | revenue, spending, debt, Plan | econ fiscal block, econ_plan, tax, payroll (held at 1961 levels) |
+| politics_core | approval, intention, unrest, bills | politics, legislature, government (wrapped) |
+
+Not in the slice (named in the report): agriculture detail (use a simple rice output from rain), plantations, fisheries, environment,
+infra, education, research, land, society, justice, actors, local bodies, sport, abkari, distribution, foreign, Acts contract.
+
+## 6. Gemini's proposal in brief (for orientation only)
+Collapse ~75 engines into 8 cores with one owner per stock; kill the January plan and run production, prices and tax monthly; one
+balance sheet for credit; behavioural imports with a BoP identity; buffer-stock consumption; living standards into politics; levers
+split into policy and calibration tiers; seeded economic shocks; light checkpoints. Claude's concerns to test: a jump at the cutover,
+recalibration cost, and how long it really takes.
