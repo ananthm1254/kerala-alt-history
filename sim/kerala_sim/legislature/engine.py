@@ -352,7 +352,10 @@ class Legislature:
             carried = {b.title.rsplit(" Bill,", 1)[0] for b in self.bills.values()
                        if b.routine and b.status == "open" and not b.title.endswith(str(y))}
             self.used_titles[str(y)] = sorted(carried)
-        return set(self.used_titles.setdefault(str(y), []))
+        used = set(self.used_titles.setdefault(str(y), []))
+        if f"{y:04d}-01" >= str(self.P.get("ordinance_life_from", "9999-12")):     # A-LG-O5: every bill of the year, any status (a pinned Act too)
+            used |= {b.title.rsplit(" Bill,", 1)[0] for b in self.bills.values() if b.title.endswith(str(y))}
+        return used
 
     def _routine_bills(self, s: dict, y: int, m: int, rng):
         """The stream of routine amendment bills a session brings (A-LG-B1): simulated details, sponsored by the
@@ -1103,6 +1106,9 @@ class Legislature:
         for o in self.ordinances:
             if o.get("bill") == b.key and o["status"] == "in_force":
                 o["status"] = "replaced"
+                if iso[:7] >= str(self.P.get("ordinance_life_from", "9999-12")):      # A-LG-O5: the replacement is recorded
+                    o["replaced_by"], o["replaced_iso"] = b.act_no, iso
+                    self._ev(iso, SECTION_LAW, f"The {o['title']} ({o['no']}) is replaced by the {self._pl(link)} ({b.act_no}).", "low", [o["title"], link])
 
     def _defeated(self, b, iso, div):
         b.status = "defeated"
@@ -1296,8 +1302,11 @@ class Legislature:
         P = self.P
         n = int(rng.poisson(P["ordinance_background"]))
         used = self._used_titles(y)
+        life = f"{y:04d}-{m:02d}" >= str(P.get("ordinance_life_from", "9999-12"))
         for _ in range(n):
             b = B.routine_bill(y, rng, used, sponsor=self._minister_for("Finance"))
+            if life and b.key in self.bills:            # A-LG-O5: never an ordinance for a matter an Act or a bill already settles
+                continue
             b.urgency = 0.7
             self._promulgate(b, y, m, rng, routine=True)
         self.used_titles[str(y)] = sorted(used)
@@ -1351,7 +1360,8 @@ class Legislature:
         for o in self.ordinances:
             if o["status"] == "in_force" and o.get("lapse_iso") and o["lapse_iso"] <= end:
                 b = self.bills.get(o["bill"])
-                if b is not None and (b.status == "act" or b.stage == "assent"):   # passed both houses in time
+                life = o["lapse_iso"][:7] >= str(self.P.get("ordinance_life_from", "9999-12"))
+                if b is not None and (b.status == "act" or b.stage == "assent") and (not life or str(b.passed_iso or "9999") >= o["iso"]):   # passed both houses in time
                     o["status"] = "replaced"
                     continue
                 o["status"] = "lapsed"

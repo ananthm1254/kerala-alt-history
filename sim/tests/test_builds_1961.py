@@ -38,6 +38,10 @@ def _compute():
                "endorse_leanings": bool(getattr(pw, "endorse_leanings", False)),
                "core_pid": float((getattr(pw, "covert", None) or {}).get("core_pid", 0.0) or 0.0),
                "ledger_rows": copy.deepcopy(list(gov.ledger_rows))}
+        leg = w.by_key["legislature"].leg
+        rec["ordinances"] = [dict(o) for o in leg.ordinances if o["iso"] >= "1961"]
+        rec["ord_bills"] = {o["bill"]: {"status": leg.bills[o["bill"]].status, "passed_iso": leg.bills[o["bill"]].passed_iso,
+                                        "act_no": leg.bills[o["bill"]].act_no} for o in rec["ordinances"] if o["bill"] in leg.bills}
         for c in ("government.local_grant", "government.budget"):
             try:
                 rec[c] = copy.deepcopy(w.get(c, "test"))
@@ -105,6 +109,30 @@ def test_a3_intention_after_the_poll_tracks_the_vote(run1961):
     mar = run1961["1961-03"]["intention"]
     for k in ("communist_party", "kerala_state_congress"):
         assert abs(mar[k] - vote[k]) < 0.08, (k, mar[k], vote[k])
+
+
+@pytest.mark.xdist_group("builds1961")
+def test_c20_ordinances_have_their_own_bills_and_replacements(run1961):
+    """C20 (A-LG-O5): no 1961 ordinance takes a bill passed before it; a replaced ordinance names the Act, assented after it."""
+    r = run1961[END]
+    for o in r["ordinances"]:
+        b = r["ord_bills"].get(o["bill"])
+        assert b is not None, o
+        assert not (b["status"] == "act" and str(b["passed_iso"]) < o["iso"]), (o, b)
+        if o["status"] == "replaced":
+            assert o.get("replaced_by") == b["act_no"] and o["replaced_iso"] >= o["iso"]
+
+
+def test_c20_routine_ordinance_skips_a_settled_title():
+    """C20: the year's used titles include every bill of the year (a pinned Act too) from the rule's date, not before."""
+    from types import SimpleNamespace
+    from kerala_sim.legislature.engine import Legislature
+    leg = Legislature.__new__(Legislature)
+    leg.used_titles, leg.P = {}, {"ordinance_life_from": "1961-01"}
+    leg.bills = {"k": SimpleNamespace(title="Kerala Land Tax (Second Amendment) Bill, 1961", routine=False, status="act")}
+    assert "Kerala Land Tax (Second Amendment)" in Legislature._used_titles(leg, 1961)
+    leg.used_titles, leg.P = {}, {"ordinance_life_from": "9999-12"}
+    assert "Kerala Land Tax (Second Amendment)" not in Legislature._used_titles(leg, 1961)
 
 
 def test_c14_new_names_do_not_echo_registered_names():

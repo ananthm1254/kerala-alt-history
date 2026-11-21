@@ -102,6 +102,8 @@ values:
   ordinance_urgent: 0.5             # A-LG-O2: monthly chance x urgency that an urgent unpassed bill is promulgated
   ordinance_urgency_min: 0.65       # A-LG-O2
   ordinance_lapse_weeks: 6          # A-LG-O3: lapses six weeks after the Assembly reassembles unless replaced (Indian rule, P)
+  ordinance_life_from: "1961-01"    # A-LG-O5 (1961 builds C20): from this month an ordinance never takes the title of a bill already on the books, is
+                                    #   replaced only by an Act assented after it, and its replacement is recorded; "9999-12" = the old rule (1960 replays)
 
   # ------------------------------------------------------------------ the Crown and the State Council (A-LG-K*)
   assent_withhold: 0.0              # A-LG-K1: chance of refusal for an ordinary bill (UK: none since 1708, P)
