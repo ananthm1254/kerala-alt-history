@@ -39,3 +39,6 @@ The engine runs from 1960-01 but moves nothing until you date `tax.links.budget`
 - **C3, a design question for you:** seeds vary only politics, because the economy's draws come from the real monsoon record and a
   deterministic econ. Make weather and prices stochastic, or accept identical economic bands.
 - C6 senate duplicate seats: to 1962.
+
+**Approved 2026-11-21 (user: "all as built").** The open items in sections 2 and 3 (the tax links' dates, the Soviet credit) go to the 1960
+proposal; C3 stays deferred.
