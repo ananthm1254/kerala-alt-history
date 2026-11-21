@@ -155,7 +155,13 @@ class SocietyV2(BaseEngine):
         st["R"] = {k: v * 0.5 ** (1.0 / half) for k, v in st["R"].items()}
         raw = tension_step(st["T"], st["R"], pc, p)
         st["T"] = raw
-        idx = {k: st["T"][k] / st["T0"][k] for k in PAIRS}
+        ref = float(p["tension"].get("index_ref_product", 0.0) or 0.0)
+        if ref > 0:                                                          # A-CS-5b (fix from 1960-01): excess over a normal mobilisation, not over a near-zero opening
+            dec = math.exp(-1.0 / float(p["tension"]["tau_months"]))
+            t_ref = float(p["tension"]["a_org"]) * ref / (1.0 - dec) + float(p["tension"]["floor"])
+            idx = {k: 1.0 + (st["T"][k] - st["T0"][k]) / max(st["T0"][k], t_ref) for k in PAIRS}
+        else:
+            idx = {k: st["T"][k] / st["T0"][k] for k in PAIRS}
         mult = {k: idx[k] ** float(p["tension"]["k_haz"]) for k in PAIRS}
         # hurt (A-CS-7, 8)
         h = p["hurt"]

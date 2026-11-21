@@ -121,3 +121,26 @@ def test_save_and_load(tmp_path):
     e2 = sv.SocietyV2()
     e2.load(tmp_path)
     assert e2.st["X"] == pytest.approx(e.st["X"])
+
+
+def test_tension_index_bounded_with_low_opening():
+    """A-CS-5b (fix, 2026-11-21): with no organised pressure at the opening (T0 = the 0.01 floor), a year of mobilisation at 1.5 a
+    side put the old index in the thousands and overflowed justice. From 1960-01 the index measures the excess against a normal level."""
+    from kerala_sim.world.params_tree import ParamTree
+
+    class P:
+        tree = ParamTree.load()
+
+    def run(start):
+        w, e = FakeWorld(), sv.SocietyV2()
+        w.by_key["params"] = P()
+        w.state["~community.pressure"] = {k: 0.0 for k in w.state["~community.pressure"]}
+
+        def mobilise(w, y, m):
+            if (y, m) >= (start[0], 4):
+                w.state["~community.pressure"] = {k: 1.5 for k in FakeWorld().state["~community.pressure"]}
+        _run(w, e, 12, start=start, each=mobilise)
+        return w.out["society_v2.month"]["tension_index"]["hindu_muslim"]
+    old, new = run((1959, 1)), run((1960, 1))
+    assert old > 100                 # the old index (lever 0 before 1960): approved years replay as they were
+    assert 1.0 < new < 5.0           # the fixed index: raised, but finite and of a normal size

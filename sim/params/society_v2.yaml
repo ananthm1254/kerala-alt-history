@@ -24,6 +24,7 @@ tension:                        # A-CS-5 (C)
   a_mem: 0.05                   # x riot memory
   floor: 0.01                   # a background tension with no organised pressure (C)
   memory_years: 3.0             # half-life of riot memory
+  index_ref_product: 0         # A-CS-5b (fix): a dated lever, 1.0 from 1960-01 (policy/params/society_v2.yaml)
   k_haz: 1.0                    # communal_mult = (T / T0)^k_haz (published; hazards do not read it until the link is built)
 posts:                          # A-CS-4, A-CS-9
   separation_rate: 0.03         # a year (C; payroll's exit rates when wired)

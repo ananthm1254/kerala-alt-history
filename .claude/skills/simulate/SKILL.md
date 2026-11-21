@@ -147,6 +147,9 @@ the user. The draws may reshuffle (1959: dropping one bill brought three defeats
 pause, so a rerun from January is the fallback.
 
 ## Mechanics that cost time (check these first)
+- **One heavy run at a time** (user, 2026-11-21: "It is hanging the system"). The kickoff and the preview each start a process pool:
+  run them one after the other, never together, and never beside a pilot or probe run. Two together ran the machine out of memory and
+  killed the 1960 kickoff (`pandas ParserError: out of memory`).
 - **Resume refuses** when the code, the parameters or a kickoff key (`start_from`, `seeds`, `reseed`, `clear_halt`, `redraw_menus`,
   `engine_state`) changed since the halt: archive the run (a move) and run the year again.
 - **"Cannot rewrite history":** to bring a dated link or lever earlier, edit the dated change in `sim/policy/params/*.yaml` itself (with

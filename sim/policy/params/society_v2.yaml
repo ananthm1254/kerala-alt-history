@@ -203,3 +203,11 @@ society_v2.posts.quota.muslim:
   by: "claude"
   changes: []
   note: "params/society_v2.yaml posts.quota.muslim"
+
+society_v2.tension.index_ref_product:
+  unit: "product of the two sides' organisation pressure"
+  default: 0
+  by: "claude"
+  changes:
+    - {from: "1960-01", value: 1.0, by: "fix (Claude, 2026-11-21): the 1960 preview and every 1961 run crashed in justice (Poisson lam overflow)"}
+  note: "A-CS-5b (fix): the tension index was T / T0 with T0 the opening steady state; with almost no organised pressure at the opening T0 is the 0.01 floor, so a year of mobilisation (NSS, the churches and the League at about 1.5 each, 1961) put the index at 1,281-4,391 and justice's riot rate at exp(0.8 x 1,280). From 1960-01 the index is 1 + (T - T0) / max(T0, T_ref), T_ref the steady state at this pressure product (1.0: both sides at 1.0, a strong year of mobilisation; C): 1 at the opening as before, an excess measured against a normal level of mobilisation. 0 = the old index (approved 1952-59 replay exactly)"
