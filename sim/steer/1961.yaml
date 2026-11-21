@@ -18,13 +18,19 @@ autonomy:
 parliament:           # B1 (a): the user is Leader of the House for 1961 (acting for the new government's leader if the KSC loses office); each session halts at its opening
   role: {as: leader_of_house, from: "1961-01"}
   sessions:
-    "1961-spring": {}
+    "1961-spring":     # halt 1 answered 2026-11-21 (user: "All as recommended"; collab/1961-halts.md): 3 (a) the paper as listed, all routine
+      accepted: true
     "1961-budget": {}
     "1961-winter": {}
 elections:
   # 1960 C1 (a): the second general election, February 1961, under the law in force at the December 1960 cutoff (first past the post;
   # the Delimitation (Amendment) Act 1960 map, 160 seats).
-  "1961": {month: "1961-02", system: constitution, cutoff: "1960-12", mmp_rule: null}
+  "1961": {month: "1961-02", system: constitution, cutoff: "1960-12", mmp_rule: null, accepted: "halt 1 answered 2026-11-21 (user: all as recommended): 1 (a) the KSC-League coalition under Pattom, 88 of 160, no reserve power"}
+cabinet:              # halt 1, 2 (a) (user 2026-11-21): the four portfolios left vacant by ministers who lost their seats
+  - {id: cab-revenue-1961, from: "1961-02", portfolio: "Revenue and Land", name: "S. Sankaran", note: "KSC, Changanassery North"}
+  - {id: cab-education-1961, from: "1961-02", portfolio: "Education", name: "G. A. Saraswathi Amma", note: "KSC, Kuttanad; the ministry's first woman"}
+  - {id: cab-health-1961, from: "1961-02", portfolio: "Health", name: "A. Kumaran", note: "KSC, Puthuppally"}
+  - {id: cab-pwd-1961, from: "1961-02", portfolio: "Public Works", name: "C. K. Ibrahim Saheb", note: "Muslim League, Manjeshwaram; the coalition's League minister"}
 plans: []
 budget: []
 credits: []          # the Soviet credit of 1959 (kayamkulam-2-credit-1959) is in the government's state since the July 1960 budget

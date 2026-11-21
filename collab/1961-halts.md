@@ -54,3 +54,52 @@ Bill 1961. The reserved-seats Constitution (Amendment) Bill (F) is introduced in
 ### Not possible without a build
 - Closing or rescuing a named firm drawn to fail (4) → 1962 builds C19.
 - Vacant portfolios after an election when the government continues: no rule fills them → 1962 builds C20.
+
+**Answer (user, 2026-11-21):** "All as recommended": 1 (a) the KSC-League coalition under Pattom (steer `elections."1961".accepted`);
+2 (a) Revenue and Land S. Sankaran, Education G. A. Saraswathi Amma, Health A. Kumaran, Public Works C. K. Ibrahim Saheb (League)
+(steer `cabinet`, from 1961-02); 3 (a) the spring paper as listed (`parliament.sessions.1961-spring.accepted`); 4 (a) Vanaja Textiles
+stays open, the route to 1962 builds C19.
+
+## Halt 2: June, the budget and the third Annual Plan tranche (1961-06)
+
+### Since February
+- Your February answers took: the KSC-League coalition governs; Sankaran, Saraswathi Amma, Kumaran and Ibrahim Saheb sworn in.
+- Approval **33.1%** (29.3 in February); intention KSC 39%, CPK 32%; consumer prices +1.4% on a year; poverty (12-month) 48.3%;
+  unemployment 3.2%; reserve cover **4.4 months** (3.7 in March, the low); rice stocks 2.5 months (the lean season).
+- The Appropriation Act (February); **the Constitution of Kerala (Amendment) Act 1961** (reserved seats renewed to 1971) passed in March
+  **84-9, with 62 abstaining** (below); the High Range colonies reach 10,239 families; Kayamkulam thermal unit 1 (30 MW) opens in June;
+  a strike at the Kerala Titanium pigment expansion; FACT SC win the league, Malabar the inter-division championship.
+
+### The draft July budget (ME 1137) and the Plan
+- Revenue **Rs 5,195 lakh** (Rs 324 lakh of it the year's tax steps: sales, excise, plantation, agricultural income tax);
+  spending **Rs 7,554 lakh**; deficit **Rs 2,360 lakh**, about Rs 1,790 lakh of it created by the Reserve Bank.
+- The ordinary heads are trimmed (administration and police -110 to Rs 2,109 lakh, schools -40, defence -20, food department -30).
+- The ration line is Rs 467 lakh: the second half of 1960, still subsidised, inside the twelve months it books; it ends in the 1962
+  budget. The industry recapitalisation Rs 100 lakh; the panchayat grant Rs 97 lakh.
+- **Annual Plan 1961-62 (pace 0.8):** resources Rs 2,498 lakh (Rs 680 lakh foreign credit); about 71% of the Second Plan is spent.
+- **Reserve path** (the budget is identical to the preview's): cover about **4.1 months in December 1961** and **3.0 in December 1962**,
+  just at the 3-month line D1 set; deficit 1962 about Rs 2,217 lakh.
+- The look-ahead (one possible future, not canon): no-confidence motion in July, lost; the Finance Bill carried 82-69 in August; an
+  agricultural income tax bill (slabs; companies 25-35%) passed in November: its contents come to the winter halt.
+
+### The July session's paper
+Public Health (Amendment) at report, Registration and Fisheries amendments, all routine paper; the Finance and Appropriation Bills.
+
+### Suggestions
+1. **The reserved-seats amendment (a fault).** A constitutional amendment needs two thirds of the Assembly (107 of 160) and the CPK's
+   votes; the engine passed it as an ordinary bill, 84-9 with the CPK abstaining. You hold it should be near-unanimous.
+   - (a) **Keep the run; the page records the amendment as carried with all-party support** (the CPK votes aye; the engine's count noted
+     as a known fault). Fix in the 1962 builds: two thirds for constitutional bills, and consensus bills that draw the opposition's votes.
+     The outcome (renewal to 1971) stands either way; the engine does not model the lapse.
+   - (b) Fix now and rerun 1961 from January (against the rule of no fixes mid-year; the February answers are in the steer, but the
+     draws after March may reshuffle).
+2. **Plan pace.** (a) **Keep 0.8**: cover 3.0 months at December 1962, at the line; (b) 0.7, slower Plan, more reserve (I would run a
+   look-ahead to size it).
+3. **Taxes and heads.** (a) **As drafted** (the four tax steps; the trimmed heads); (b) say what to change.
+4. **Rice imports.** (a) **Keep the 1.5-month floor** (stocks 2.5 months, the monsoon about to start; a wet 1961).
+5. **The land report, published at the July session (E a).** (a) **A land grievance of +0.02 for six months from July** (tenants'
+   expectations; Claude's size, weak); (b) the text only.
+6. **The July paper.** (a) **As listed, all paper.**
+7. **The households tax link (1961 D3).** (a) **Keep in shadow.**
+
+**Recommended: 1 (a), 2 (a), 3 (a), 4 (a), 5 (a), 6 (a), 7 (a).**
