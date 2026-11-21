@@ -1015,11 +1015,23 @@ class Government(BaseEngine):
         """B2 (D12 4): when the Development Fund's industry account is under `below_lakh`, the budget puts `amount_lakh` into it (the
         development engine reads `government.recap` once)."""
         r = self.cfg["recap"]
+
+        def lever(name, default):                       # A-GV21b (A5): the rule's numbers are dated levers; a forced sum is the budget's own choice
+            try:
+                v = world.param(f"fiscal.recap.{name}", tick.label)
+                return float(default if v is None else v)
+            except Exception:
+                return float(default)
+        below, amount, forced = lever("below_lakh", r["below_lakh"]), lever("amount_lakh", r["amount_lakh"]), lever("forced_lakh", 0.0)
         acc = ((self._get(world, "~development.month", {}) or {}).get("accounts") or {}).get("industry_jv")
-        if acc is None or float(acc) >= float(r["below_lakh"]):
+        if forced > 0.0:
+            self.recap_done.append(tick.label)
+            res.assumptions.append(f"government: recapitalisation of Rs {forced:,.1f} lakh set by the budget lever fiscal.recap.forced_lakh in {tick.label}")
+            return {"label": tick.label, "amount_lakh": forced, "account_lakh": round(float(acc or 0.0), 3), "forced": True}
+        if acc is None or float(acc) >= below:
             return None
         self.recap_done.append(tick.label)
-        return {"label": tick.label, "amount_lakh": float(r["amount_lakh"]), "account_lakh": round(float(acc), 3)}
+        return {"label": tick.label, "amount_lakh": amount, "account_lakh": round(float(acc), 3)}
 
     def _monthly_transfers(self, tick) -> dict:
         """T-0125 (B1 and K, A-IN8, A-IN19): the budget's monthly payments into the Development Fund's industry account: the Kerala Industrial

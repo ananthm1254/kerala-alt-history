@@ -56,3 +56,5 @@ build session **before the 1960 year starts**.
 | Item | Status |
 |---|---|
 | A2 | **done**: `food.ration.offset_anchor` (20.32 from 1960-01): the issue price = January repricing + (lever - anchor), so the 1959 cuts act as -Rs 2 a maund from January 1960. A-RT9c; test `test_builds_1960.py::test_a2_ration_cut_acts_as_offset_to_repricing`. Fiscal effect: a ration subsidy of about Rs 48 lakh a month in 1960 (1959: a margin of about +24) |
+| A5 | **done**: levers `fiscal.recap.below_lakh` (50), `amount_lakh` (100) and `forced_lakh` (0; a budget's own recapitalisation in its month, whatever the account's level) in `public_finance.yaml`. A-GV21b; test `test_builds_1960.py::test_a5_forced_recap_reaches_the_industry_account` |
+| B5 | **done**: `test_builds_1960.py::test_b5_budget_pin_reaches_the_july_budget` (a pin of +75 on public works in 1960-07 moves the published budget head by 75) |

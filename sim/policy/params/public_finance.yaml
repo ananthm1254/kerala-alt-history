@@ -469,3 +469,25 @@ payroll.development_staff.pay_mult:
   by: "D21 F5"
   changes: []
   note: "x the development departments' basic pay"
+
+# A5 (build 2026-11-21, A-GV21b): the Development Fund's industry recapitalisation (government._recap, B2 of D12) as dated levers, so a budget can size it.
+fiscal.recap.below_lakh:
+  unit: Rs lakh
+  default: 50.0
+  by: "claude:A5"
+  changes: []
+  note: "A-GV21 (weak): the budget recapitalises the industry account when it is under this (was params/government.yaml recap.below_lakh)"
+
+fiscal.recap.amount_lakh:
+  unit: Rs lakh
+  default: 100.0
+  by: "claude:A5"
+  changes: []
+  note: "A-GV21 (weak): the rule's recapitalisation when the account is under below_lakh (was params/government.yaml recap.amount_lakh)"
+
+fiscal.recap.forced_lakh:
+  unit: Rs lakh
+  default: 0.0
+  by: "claude:A5"
+  changes: []
+  note: "A-GV21b (A5): a recapitalisation the budget chooses (a budget halt's set_param in the budget month), paid whatever the account's level; 0 = the rule alone. The June 1959 halt's Rs 350 lakh (J2) is the use case; set it back to 0 after the budget month"

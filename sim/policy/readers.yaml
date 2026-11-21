@@ -37,7 +37,7 @@ engines:
     paths: [fiscal.schemes.cost_mult, fiscal.schemes.lag_mult, fiscal.payroll.live]
   government:
     file: kerala_sim/world/engines/government.py
-    prefixes: [fiscal.plan.]
+    prefixes: [fiscal.plan., fiscal.recap.]
   government_tax:
     # the government's tax rows (T-0068b): an instrument on a tax head of params/government.yaml `tax_effect` posts its revenue
     file: params/government.yaml

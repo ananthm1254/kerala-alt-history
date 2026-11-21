@@ -8,15 +8,20 @@ import pytest
 from conftest import shared_once
 
 START = "world-1959-01_1959-12-steer-s1959/world_approved"
-END = "1960-07"
+END = "1960-08"
 
 # every build's directive goes here; a test names the one it checks
 DIRECTIVES = [
     # A2: the ration offset switched off from July, so June shows the offset and July the bare repricing
     {"id": "T-A2-off", "set_param": "food.ration.offset_anchor", "value": 0.0, "from": "1960-07", "reason": "test A2 off arm"},
+    # A5: the budget chooses a Rs 350 lakh recapitalisation in the budget month
+    {"id": "T-A5-recap", "set_param": "fiscal.recap.forced_lakh", "value": 350.0, "from": "1960-07", "reason": "test A5"},
+    {"id": "T-A5-recap-off", "set_param": "fiscal.recap.forced_lakh", "value": 0.0, "from": "1960-08", "reason": "test A5"},
 ]
+# B5: a budget pin on a head
+BUDGET = [{"id": "T-B5-works", "head": "public works", "from": "1960-07", "add": 75.0}]
 
-CHANNELS = ("agriculture.ration",)
+CHANNELS = ("agriculture.ration", "government.budget", "government.recap", "development.month", "econ.budget")
 
 
 def _compute():
@@ -25,7 +30,8 @@ def _compute():
     from kerala_sim.world.runner import run, CanonSource
     from kerala_sim.world.contract import labels
     st = S.validate({"year": 1960, "seeds": {"canon": 1960}, "start_from": str(paths.RUNS / START), "reseed": True,
-                     "clear_halt": True, "autonomy": {"autonomous": True}, "directives": copy.deepcopy(DIRECTIVES)})
+                     "clear_halt": True, "autonomy": {"autonomous": True}, "directives": copy.deepcopy(DIRECTIVES),
+                     "budget": copy.deepcopy(BUDGET)})
     w = S.load_world(st)
     w.steer = st
     gov = w.by_key.get("government")
@@ -61,3 +67,25 @@ def test_a2_ration_cut_acts_as_offset_to_repricing(run1960):
         assert r["issue_price"] == pytest.approx(jan_cost - 2.0, abs=0.01)
         assert r["subsidy_lakh"] > 0
     assert run1960["1960-07"]["agriculture.ration"]["issue_price"] == pytest.approx(jan_cost, abs=0.01)
+
+
+@pytest.mark.xdist_group("builds1960")
+def test_a5_forced_recap_reaches_the_industry_account(run1960):
+    """A5 (A-GV21b): fiscal.recap.forced_lakh in the budget month puts that sum into the Development Fund's industry account whatever its level."""
+    doc = run1960["1960-07"]["government.budget"]
+    assert doc and doc.get("label") == "1960-07"
+    assert doc["recap"]["forced"]
+    rc = doc["recap"]                 # the month's KIDC capital and Development Loan twelfths ride on the same channel (T-0125)
+    assert float(rc["amount_lakh"]) - float(rc.get("kidc_lakh", 0.0)) - float(rc.get("development_loan_lakh", 0.0)) == pytest.approx(350.0)
+    jul = float(run1960["1960-07"]["development.month"]["accounts"]["industry_jv"])
+    aug = float(run1960["1960-08"]["development.month"]["accounts"]["industry_jv"])
+    assert aug - jul > 250.0          # the deposit lands (less the month's project draws)
+
+
+@pytest.mark.xdist_group("builds1960")
+def test_b5_budget_pin_reaches_the_july_budget(run1960):
+    """B5 (Q4): a steer `budget` pin in the budget month moves the head in the published budget document by the pinned amount."""
+    doc = run1960["1960-07"]["government.budget"]
+    assert doc["delta"].get("public works") == pytest.approx(75.0, abs=0.01)
+    base = run1960["1960-07"]["econ.budget"]["heads"]["public works"]
+    assert doc["heads"]["public works"] == pytest.approx(float(base) + 75.0, abs=0.02)
