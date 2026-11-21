@@ -1,6 +1,6 @@
 ---
 name: simulate
-description: Simulate the next year of Independent Kerala's history on the World engine with the user in the loop — kickoff ensembles and real-world research, the year proposal, a steering run that halts at each parliamentary session, the June budget and Plan, the election campaign and every major draw (the user acts for or above the body; Claude brings a halt card with data-led bills and proposals), the run review, month pages, annual figures, wiki pages, the batch, the approval with Act papers, and the list of builds for the separate build session. Use for "/simulate 1960", "run the next year", "continue the simulation", or to resume a year part-way. Orchestrates year-research, year-proposal, run-review, month-pages, year-annual, year-approve and bill-paper; the builds go to skill year-builds.
+description: Simulate the next year of Independent Kerala's history on the World engine with the user in the loop — kickoff ensembles and real-world research, the year proposal, a steering run that halts at each parliamentary session, the June budget and Plan, the election campaign and every major draw (the user acts for or above the body; Claude brings a halt card with data-led bills and proposals), the run review, annual figures and the year's chronology, wiki pages, the batch, the approval with Act papers, and the list of builds for the separate build session. Use for "/simulate 1960", "run the next year", "continue the simulation", or to resume a year part-way. Orchestrates year-research, year-proposal, run-review, year-annual, year-approve and bill-paper; the builds go to skill year-builds.
 argument-hint: <year, e.g. 1960> (or a month to resume, e.g. 1960-07)
 ---
 
@@ -66,16 +66,19 @@ update this file and its constituent skills when you do. `sim/MONTHLY.md` keeps 
 **Phase 4: The run with halts** (section below). Run, halt, card, answer, resume, until December. Commit after each halt.
 Then skill **run-review**.
 
-**Phase 5: Pages** → skill **month-pages** (digests, brief, writers, review), then skill **year-annual**.
+**Phase 5: The year page** → skill **year-annual**, then "## Chronology" in `_year.md`: the year's notable events by date (one line
+each, event markers and wikilinks), from the month digests, with the run review's wordings and the halts' outcomes. No month pages
+(user, 2026-11-21: month pages retired from 1960; skill `month-pages` archived in `collab/archive/skills-retired/`). The pre-1960 month
+pages stay as they are.
 
 **Phase 6: Wiki and the batch**
 1. Wiki pages for every new Act with effects, institution, election, plan, treaty or party (one `writer` with a page list, or inline).
    Review them for meta phrasing and hidden items.
-2. In `_year.md`, "## The YYYY month batch (draft, for the user)": what changed since the proposal, the halts' outcomes, the year in
+2. In `_year.md`, "## The YYYY batch (draft, for the user)": what changed since the proposal, the halts' outcomes, the year in
    brief by domain, open points, and numbered "Decisions for you", each with a recommendation (include which Act papers to write).
 3. World-state status line. Commit and push. **Stop for the user.**
 
-**Phase 7: Approval** → skill **year-approve** (pages, `world approve`, indicators, registries, storylines, State at 1 January,
+**Phase 7: Approval** → skill **year-approve** (the year page and chronology, `world approve`, indicators, registries, storylines, State at 1 January,
 decisions, Act papers via skill **bill-paper**, commit, push). The builds file for next year is then final: tell the user what is in it.
 The build session (skill **year-builds**) comes next.
 

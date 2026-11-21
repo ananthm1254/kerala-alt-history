@@ -60,7 +60,7 @@ Gather from canon, never from the engine's internals:
    - the style is legislative, with no narrative.
 
    Fix small things yourself. Send it back once for a large miss.
-3. Link it from the Act's wiki page (a "Text" line) and, when the month pages exist, from the month that records the assent.
+3. Link it from the Act's wiki page (a "Text" line) and from the chronology line in `_year.md` that records the assent (month pages for years before 1960).
 4. Commit with the year's pages.
 
 ## Notes

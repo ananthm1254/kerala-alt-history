@@ -2,7 +2,7 @@
 
 Checks, in cycle order: the previous year's approved World; the steering file; the year skeletons and real-world research;
 the kickoff ensembles and the proposal; the builds board; the steering run and its archives; by-elections; month digests;
-month pages and their status; the batch overview; approval (world_approved, indicators, "State at 1 January", the seated
+month pages (before 1960) or the chronology; the batch overview; approval (world_approved, indicators, "State at 1 January", the seated
 by-election winners). Prints each check and the next phase.
 
 Usage:  python tools/year_status.py YYYY
@@ -67,11 +67,14 @@ def status(y: int) -> list[tuple[str, bool, str]]:
         ("steering run", (RUNS / run / "world" / "world.json").is_file(), f"{run}; archives: {', '.join(archives) or 'none'}"),
         ("by-election runs", (RUNS / f"elec-{y}-byelections-s{y}").is_dir(), "only if the run drew a death"),
         ("month digests", len(digests) == 12, f"{len(digests)} of 12"),
+        # no month pages from 1960 (user, 2026-11-21): the year page's "## Chronology" instead
         ("month pages drafted", len(months) == 12 and all(s in ("draft", "approved") for s in mstat), f"{mstat.count('draft')} draft, "
-         f"{mstat.count('approved')} approved, {len(months)} files"),
+         f"{mstat.count('approved')} approved, {len(months)} files") if y < 1960 else
+        ("chronology written", "## Chronology" in yt, "timeline/YYYY/_year.md"),
         ("annual engines filled", "## Annual engines" in yt and "| Engine |" in yt, "tools/year_annual.py"),
-        ("batch overview", f"The {y} month batch" in yt, ""),
-        ("batch approved", f"The {y} month batch (approved)" in yt and mstat.count("approved") == 12, ""),
+        ("batch overview", f"The {y} month batch" in yt or f"The {y} batch" in yt, ""),
+        ("batch approved", (f"The {y} month batch (approved)" in yt and mstat.count("approved") == 12) if y < 1960
+         else f"The {y} batch (approved)" in yt, ""),
         ("world_approved", (RUNS / run / "world_approved" / "world.json").is_file(), ""),
         ("by-election winners seated", wa.is_dir() and not dead, f"dead members still seated: {', '.join(dead) or 'none'}"),
         ("indicators appended", len(ind) == 12, f"{len(ind)} rows"),
@@ -89,7 +92,8 @@ NEXT = [
     ("research fact-checked", "phase 3: fact-check research/real (fact-checker agent)"),
     ("steering run", "phase 4: the builds, then the steering run"),
     ("month digests", "phase 4: review the run (skill run-review), then the digests"),
-    ("month pages drafted", "phase 5: draft the month pages (skill month-pages)"),
+    ("month pages drafted", "phase 5: draft the month pages (years before 1960)"),
+    ("chronology written", "phase 5: the year page's Chronology (skill simulate, phase 5)"),
     ("annual engines filled", "phase 5: the annual engines and neighbours (skill year-annual)"),
     ("batch overview", "phase 6: wiki pages and the batch overview, then stop for the user"),
     ("batch approved", "waiting for the user's batch approval, then phase 7 (skill year-approve)"),

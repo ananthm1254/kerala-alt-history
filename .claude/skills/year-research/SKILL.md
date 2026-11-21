@@ -79,4 +79,4 @@ with its month, so the halt card can use it.
 ## After
 - Claude reads the file and flags any fact that would change a decision.
 - The proposal (skill year-proposal) cites it by section.
-- No real fact goes into a month page before the fact-check, except under "pending fact-check" in the proposal.
+- No real fact goes into a page before the fact-check, except under "pending fact-check" in the proposal.

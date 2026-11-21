@@ -51,7 +51,7 @@ historian would. Model: `collab/pilot/1959-run-review.md` (findings R1-R12 with 
 - **Canon choice:** a fork the user should decide, in proposal form with a recommendation. Record the answer in `state/decisions.md` and
   the steering file; rerun only if it changes the run's data.
 - **Accept, with page wording:** plausible though surprising, or a text fault in the engine's own wording (1959: "passes … lost 75-76",
-  a stall "finished" next month). Note the wording the pages use in the month-pages brief.
+  a stall "finished" next month). Note the wording the chronology and wiki pages use.
 - **Open:** a real issue not blocking this year; log it open in `ENGINES.md` or the builds file.
 
 Never edit an output, and never loosen a test to pass.

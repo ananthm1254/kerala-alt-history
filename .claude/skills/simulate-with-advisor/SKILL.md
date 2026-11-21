@@ -21,7 +21,7 @@ constituent skills. Fixes to this method go here.
 Three of the four advisor calls changed something real. The main slip was editorial notes in page bodies (see "Page text").
 
 **How to use it.** Follow skill `simulate` and its constituent skills (`year-research`, `year-proposal`, `run-review`,
-`month-pages`, `year-annual`, `year-approve`) phase by phase. Wherever this file says something different, this
+`year-annual`, `year-approve`) phase by phase (no month pages from 1960, user 2026-11-21: the chronology in `_year.md` instead). Wherever this file says something different, this
 file wins. Everything else there (firm points, commands, working sessions, the "went wrong before" and "Mechanics"
 lists) still applies.
 
@@ -48,7 +48,7 @@ lists) still applies.
 | Engine design, hard causality | `architect` (Opus) | **inline + advisor** |
 | Engine check after a change | `sim-validator` (Opus) | **inline**: backtest and tests; the advisor only through call 2 |
 | Fact-check (phase 3) | `fact-checker` | **kept**: one `fact-checker` spawn per year, for independence from the session that wrote the research |
-| Month pages (`month-pages` step 4) | `writer` subagents | **inline**, three or four months at a time, committing each block |
+| The chronology in `_year.md` (phase 5; month pages retired from 1960) | inline | inline |
 | Wiki pages (phase 6) | one `writer` | **inline** |
 | Mechanical bulk (greps, link fixes, listings) | Haiku `scout` | **kept**: Haiku `scout` |
 | Long sim runs, mechanical code | Antigravity / opencode | **not used**: runs go in the background from this session |
@@ -86,7 +86,7 @@ not named (open point)". Encyclopaedia text says what happened, never what the s
   stops before the names.
 - Put every gap, doubt and source note in the page's **"Draws and decisions"** section (its "Open points" line), or
   in a footnote citing the source.
-- Before committing month pages (phase 5) and wiki pages (phase 6), run
+- Before committing the year page (phase 5) and wiki pages (phase 6), run
   `PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe tools/page_lint.py YYYY wiki`.
   Its meta check now also flags "research file" and "open point" outside "Draws and decisions" (footnotes are
   exempt). It must show **meta 0** for the year before the batch goes to the user.

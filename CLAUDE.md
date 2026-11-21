@@ -88,7 +88,9 @@ After the phase 5 notes (D39-D41, already with the design agent) Claude writes d
 
 ## The year cycle (1952 onward)
 - Skill `simulate` (`.claude/skills/simulate/`) runs a year end to end. Its constituent skills hold the judgement steps:
-  `year-research`, `year-proposal`, `run-review`, `month-pages`, `year-annual`, `year-approve`, `bill-paper`.
+  `year-research`, `year-proposal`, `run-review`, `year-annual`, `year-approve`, `bill-paper`.
+- **No month pages from 1960** (user, 2026-11-21): the year's events go in a dated "Chronology" in `timeline/YYYY/_year.md`; skill
+  `month-pages` is archived in `collab/archive/skills-retired/`.
 - **The halt method (from 1960; user, 2026-11-21, after the 1959 pilot):** the run halts at each parliamentary session, the June
   budget and Plan, any campaign and every major draw; the user acts for or above the body, from Claude's halt card (data-led bills and
   proposals, bill contents settled at the halt). No builds during the year: new needs go to `collab/BUILDS-BEFORE-<next year>.md`,
