@@ -30,7 +30,21 @@ def test_load_all():
         "hazard.fact.league_mult",
     ):
         assert tree.has(fact), f"Missing hazard fact: {fact}"
-    assert len([p for p in tree.params if not p.startswith(("fiscal.", "payroll.", "prod.", "finance.", "acts."))]) == 10 + 12 + 9 + 4 + 1    # the adapters and facts, plus the health programmes (T-0054: 4 divisions x 3), plus the tax, wage-floor and ration params (T-0068b), plus the four 1952 premises and the ration issue price (T-0078); D21's levers (fiscal.*, payroll.*) are counted in the test below; D22's (finance.*, T-0133) in test_d22_g0; the generated production levers (prod.*) in test_prod_levers
+    # C11/D1 (1961 builds): the tree now holds every engine's lever file, so a whole-tree count is no rule. The rule is per file: each of the
+    # first five files holds exactly its own levers (adapters, hazard facts, the health programmes 4 divisions x 3 (T-0054), the tax, wage-floor
+    # and ration params (T-0068b, with the surcharge and agricultural-income levers added since), the four 1952 premises (T-0078)), and every
+    # path of every lever file is in the tree. Other files are counted by their own tests (test_d22_g0, test_prod_levers, ...).
+    import yaml
+    from kerala_sim.world.params_tree import PARAMS_DIR
+    expected = {"adapters": 4, "hazard_facts": 7, "health": 12, "tax_labour_food": 13, "premises_1952": 4}
+    for name, n in expected.items():
+        data = yaml.safe_load((PARAMS_DIR / f"{name}.yaml").read_text(encoding="utf-8")) or {}
+        keys = [k for k, v in data.items() if isinstance(v, dict)]
+        assert len(keys) == n, (name, len(keys))
+    for f in sorted(PARAMS_DIR.glob("*.yaml")):
+        data = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+        missing = [k for k, v in data.items() if isinstance(v, dict) and not tree.has(k)]
+        assert not missing, (f.name, missing[:5])
 
 
 def test_value_by_date():

@@ -19,6 +19,11 @@ if SIM_TESTS not in sys.path:
 
 from test_parity_1951 import APPROVED, comparable, normalise  # noqa: E402  (the parity harness, unchanged)
 
+# D2 (1961 builds): these tests replay the canon runs, which live in the main checkout's runs folder and are not all in git (the 1948
+# budget document, runs/month-1947-1948-s1948/budget_1124.json, is not); in a fresh worktree they are skipped with the reason, not failed.
+pytestmark = pytest.mark.skipif(not (paths.RUNS / "month-1947-1948-s1948" / "budget_1124.json").is_file(),
+                                reason="needs the canon runs folder (runs/month-1947-1948-s1948/budget_1124.json is untracked): run from the main checkout")
+
 START_WORLD = "world-1947-08_1951-02-month-1950-s1950"
 PROPOSAL_RUNS = ("world-1947-08_1951-02-month-1950-s1950", "world-1951-03_1951-12-month-1951-s1951")
 

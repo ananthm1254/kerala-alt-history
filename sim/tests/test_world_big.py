@@ -102,9 +102,16 @@ def test_1950_legislature(world):
 
 def test_handover_mid_span_refused():
     canon = CanonSource()
-    modes_imp = Modes([{"years": "1947-1949", "engines": "*", "mode": "import"}])
+    # C11/D1 (1961 builds): engines added since this test was written have no import mode (acts, D28) and are off in the import years in
+    # params/world_modes.yaml; they are off here too, so the run reaches the handover refusal under test
+    from kerala_sim.world.contract import BaseEngine
+    probe = runner.make_world(seed=1950)
+    no_import = sorted(e.key for e in probe.engines if type(e).load_canon is BaseEngine.load_canon)
+    off = [{"years": "1947-1949", "engines": no_import, "mode": "off"}] if no_import else []
+    modes_imp = Modes(off + [{"years": "1947-1949", "engines": "*", "mode": "import"}])
     modes_nat = Modes([
         {"years": "1947-1949", "engines": ["politics"], "mode": "native"},
+    ] + off + [
         {"years": "1947-1949", "engines": "*", "mode": "import"},
     ])
 
