@@ -201,6 +201,10 @@ def order_paper(leg, sid: str) -> list[dict]:
                "portfolio": b.portfolio, "priority": b.priority, "controversy": round(float(b.controversy), 2),
                "hours_next": round(float(b.hours_left), 1), "support": round(float(V.expected_support(leg.house, b, leg.sq, leg.P)), 3),
                "canon_session": b.canon_session or None, "pinned": leg._pinned(b), "routine": b.routine, "earliest": b.earliest or None}
+        if b.routine and not leg._pinned(b):         # B4 (A-LG-B10): a routine bill is paper unless given effects at the halt
+            from .bills import routine_levers
+            row["levers"] = routine_levers(b.title)
+            row["paper"] = True
         if cid:
             row["catalogue"] = cid
             try:

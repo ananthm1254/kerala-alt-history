@@ -160,6 +160,32 @@ ROUTINE = [
 ]
 
 
+# B4 (A-LG-B10, 2026-11-21): the levers a routine amendment of each Act could move (exact paths, or prefixes ending '.'). A routine bill is
+# paper (a mood shift only) unless the user gives it effects at a halt: a `pinned_bill` shock with `existing: <bill key>` and D28 `effects`
+# on these levers (legislature._pinned_acts). Titles with no entry, or an empty list, stay paper and the order paper says so.
+ROUTINE_LEVERS = {
+    "Kerala General Sales Tax": ["tax.sales."],
+    "Kerala Abkari": ["tax.excise.schedule", "excise.prohibition"],
+    "Kerala Municipalities": ["localgov."],
+    "Kerala Village Panchayats": ["localgov."],
+    "Kerala Land Tax": ["tax.land."],
+    "Kerala Agricultural Income Tax": ["tax.agri_income.schedule", "tax.ait."],
+    "Kerala Essential Commodities (Control)": ["food.ration.", "food.imports."],
+    "Kerala Factories": ["labour.min_wage."],
+    "Kerala Industrial Disputes": ["labour.min_wage."],
+    "Kerala Public Health": ["health.sanitation_index."],
+}
+
+
+def routine_levers(title: str) -> list[str]:
+    """B4: the levers of a routine bill's Act (by the longest matching stem of its title), [] when it can only be paper."""
+    best = ""
+    for stem in ROUTINE_LEVERS:
+        if title.startswith(stem) and len(stem) > len(best):
+            best = stem
+    return list(ROUTINE_LEVERS.get(best, []))
+
+
 def routine_bill(year: int, rng, used: set, sponsor: str = "", portfolio: str = "") -> Bill:
     """One routine amendment bill, a simulated detail. Repeats in a year become '(Second Amendment)' etc."""
     i = int(rng.integers(len(ROUTINE)))

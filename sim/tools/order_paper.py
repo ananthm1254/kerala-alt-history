@@ -42,7 +42,8 @@ def show(h: dict) -> str:
     out.append(f"{'bill':58} {'next':9} {'support':>7} {'contr':>5} {'hours':>5}  sponsor / notes")
     for r in b["order_paper"]:
         notes = [x for x in (f"canon {r['canon_session']}" if r.get("canon_session") else "", "pinned" if r.get("pinned") else "",
-                             "routine" if r.get("routine") else "",
+                             ("routine, paper" + (f" (effects possible on {', '.join(r['levers'])}: pin with existing + effects)" if r.get("levers")
+                                                   else " (no lever)")) if r.get("routine") and r.get("paper") else ("routine" if r.get("routine") else ""),
                              f"builds {','.join(r['open_builds'])}" if r.get("open_builds") else "") if x]
         out.append(f"{r['bill'][:58]:58} {r['next']:9} {r['support']:>7.1%} {r['controversy']:>5} {r['hours_next']:>5}  "
                    f"{r['sponsor'] or '-'}{' (' + r['portfolio'] + ')' if r['portfolio'] else ''}{'; ' + ', '.join(notes) if notes else ''}")
