@@ -294,7 +294,14 @@ class Agriculture(BaseEngine):
         issue = float(world.param("food.ration.issue_price", tick.label))
         rp_from = rt_cfg().get("repricing_from")
         if rp_from and tick.label >= str(rp_from):          # A-RT9b (T-0105 8a): cost recovery, as A-RT1 intended: the issue price is re-set each January to that month's economic cost
+            lever = issue
             issue = rt.start_issue_price(landed_cost_lakh_per_tonne(f"{tick.year}-01") * 1e5, rt_cfg())
+            try:                                             # A-RT9c (A2): a policy step of the lever is an offset to the repricing while the anchor is set
+                anchor = float(world.param("food.ration.offset_anchor", tick.label) or 0.0)
+            except Exception:
+                anchor = 0.0
+            if anchor > 0.0:
+                issue = max(0.0, issue + (lever - anchor))
         rline = rt.month_line(need, share, self.fs.rationing, issue, landed_cost_lakh_per_tonne(tick.label) * 1e5, float(food["open_market_premium"]), rt_cfg())
         world.put("agriculture.ration", {"label": tick.label, "ration_share": share, **rline}, self.key)
         tp_from = rt_cfg().get("trading_posts_from")

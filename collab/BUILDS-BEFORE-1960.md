@@ -40,6 +40,7 @@ build session **before the 1960 year starts**.
 | C4 | Registry death dates, so the office-dead check runs | R12 |
 | C5 | Project text: a stalled project is not "finished" the next month without a resumption event | R9 |
 | C6 | **Senate duplicate seats:** at the 1959 half-renewal four people (A. Chathan, O. G. Kunjan, M. George Pothen, A. V. Usman Haji) took a 1959-65 seat while still holding a 1956-62 one (same person id). Bar a sitting senator from the renewal draw; settle the four in canon (the pages name no senator) | approval 1959 |
+| C7 | **Politics reads the ration lever, not the price people pay:** `politics.py` (J1 boom gap) reads `food.ration.issue_price`, so it never felt the January repricing (A-RT9b) and felt the paper cuts of 1952-59. Read `agriculture.ration` `issue_price` instead, behind a dated switch | build A2 (2026-11-21) |
 
 ## D. Method and housekeeping (user, 2026-11-20)
 - **D1 (done 2026-11-21).** Rewrite the year-cycle skills from the 1959 method: `simulate` and year-research, year-proposal, run-review, month-pages,
@@ -50,3 +51,8 @@ build session **before the 1960 year starts**.
   merging, the user's own uncommitted edits in the main checkout stay untouched. The set-aside branches `adv/1959-spending` and
   `adv/1959-kickoff` are left as they are (the useful parts were ported, T-0145).
 - **D3.** Bill and Act papers (skill bill-paper) for the five 1959 Acts with settled contents, once the enacting formula is approved.
+
+## Status (build session, 2026-11-21; skill year-builds)
+| Item | Status |
+|---|---|
+| A2 | **done**: `food.ration.offset_anchor` (20.32 from 1960-01): the issue price = January repricing + (lever - anchor), so the 1959 cuts act as -Rs 2 a maund from January 1960. A-RT9c; test `test_builds_1960.py::test_a2_ration_cut_acts_as_offset_to_repricing`. Fiscal effect: a ration subsidy of about Rs 48 lakh a month in 1960 (1959: a margin of about +24) |
