@@ -1,0 +1,236 @@
+To build a geopolitical economic simulator with a detailed focal country and a lightweight global backdrop, you should use a **hybrid Stock-Flow Consistent (SFC) and Input-Output (Leontief) architecture**, implemented in **Python** backed by **SQLite**.
+
+---
+
+## 1. Recommended Tech Stack
+
+Because your simulation is heavily asymmetric—deep micro-detail for one nation and coarse aggregates for the rest of the world—you do not need the raw multi-threaded speed of C++ or Rust unless you are simulating millions of individual citizen agents at 60 FPS.
+
+* **Core Engine: Python (with NumPy & SciPy)**
+* **Why:** An input-output sector economy is fundamentally matrix algebra. NumPy and SciPy (`scipy.optimize`) handle matrix inversions, linear programming, and root-finding (for market clearing prices) at C-speeds while letting you write policy rules and historical events in clean, readable Python.
+
+
+* **State & Persistence: SQLite**
+* **Why:** A geopolitical simulator is essentially a relational database mutating over time. Storing your corporate ledgers, sector metrics, policy modifiers, and historical time-series in SQLite allows you to query historical trends effortlessly, inspect balance sheets with SQL, and save/branch simulation timelines simply by copying a `.db` file.
+
+
+* **Data Schema & Configuration: Pydantic + YAML/JSON**
+* **Why:** Define your starting conditions, commodities, production recipes, and laws in human-readable YAML or JSON files, validated by Pydantic on startup.
+
+
+* **Alternative/Hybrid (If Scaling Up): Rust + PyO3**
+* If you later decide to simulate thousands of discrete household and firm agents (Agent-Based Modeling) ticking daily across multiple decades, you can rewrite the inner market-clearing loop in Rust and call it from Python via `PyO3`.
+
+
+
+---
+
+## 2. Core Simulation Architecture: The "Dual-Resolution" Model
+
+The biggest mistake in hobbyist economic sims is trying to simulate the entire world at the same level of detail—which causes severe performance bottlenecks and runaway chaotic feedback loops. Instead, split your engine into two coupled layers:
+
+### Layer A: The Domestic Engine (High-Resolution)
+
+Model your single fictional country using three interlocking mechanisms:
+
+1. **The Input-Output (Leontief) Production Matrix:**
+* Group your economy into **12 to 20 core sectors** (e.g., Subsistence Agriculture, Cash Crops/Plantations, Mining/Energy, Light Manufacturing, Heavy Industry, Construction, Logistics/Shipping, Financial Services, Public Administration).
+* Each sector has a **Production Recipe** (technical coefficients): producing 100 units of *Light Manufacturing* might require 30 units of *Agriculture*, 20 units of *Energy*, 10 units of *Logistics*, and 40 units of *Labor*.
+
+
+2. **Representative Firms or Sector Pools:**
+* Instead of 3,000 individual companies right away, start with **1 State-Owned Enterprise (SOE)**, **1 Domestic Private Pool**, and **1 Foreign/Multinational Pool** per sector (or 20–50 named flagship corporations for flavor).
+* Each entity tracks a real balance sheet: `Cash`, `Inventory`, `Capital Stock (Machinery/Land)`, `Debt`, and `Employees`.
+
+
+3. **Household Cohorts (Demographics & Demand):**
+* Divide the population into **5 to 10 socioeconomic strata** (e.g., Rural Landless Laborers, Smallholder Farmers, Urban Industrial Workers, Civil Servants/White Collar, Capitalists/Landowners).
+* Each cohort has an income stream (wages, welfare, dividends/rents), a tax bracket, a savings rate, and a consumption basket (e.g., lower strata spend 70% on food/essentials; upper strata spend on services, luxury imports, and financial assets).
+
+
+
+### Layer B: The Global Market (Low-Resolution "Rest of World")
+
+Do not simulate the internal economies of 190 other countries. Model the outside world as **3 to 6 Regional Trade Blocs** (e.g., *Industrial Core, Resource Exporters, Regional Neighbors, Global Hegemon*) or a single **World Market Clearinghouse**:
+
+* **Exogenous World Prices & Elasticities:** Each global commodity has a base `World Price`, a `Global Supply Curve`, and a `Global Demand Curve` driven by simple trendlines plus stochastic shocks (e.g., a global oil crisis, war, or bumper harvest).
+* **Trade Interface:** Your country is a **price-taker** for most goods (buying imports or selling exports at the World Price ± tariffs and shipping costs), and a **price-maker** only in specific niche commodities where it holds a significant share of global supply (e.g., a rare mineral or specialized cash crop).
+
+---
+
+## 3. The Simulation Tick Loop (Monthly or Weekly)
+
+In Eversim, ticking every single day creates noisy oscillations. For a deep economic sim, a **Monthly** (or **Weekly**) tick is the sweet spot—it aligns naturally with wages, inflation reports, and debt servicing, while you can still process political events daily.
+
+Execute each tick in strict sequential phases so money is never created or destroyed accidentally (**Stock-Flow Consistency**):
+
+1. **Policy & Shock Phase:**
+* Apply active government laws (tax rates, tariffs, subsidies, minimum wage, central bank interest rate) and roll for external shocks (monsoon/weather variance, global price shifts).
+
+
+2. **Production & Labor Phase:**
+* Firms look at last tick’s profitability and current inventory. They determine target output, hire/fire workers from household cohorts, consume intermediate inputs from their inventories, and produce finished goods.
+
+
+3. **Income & Fiscal Phase:**
+* Firms pay wages to households and corporate taxes to the State.
+* Households pay income taxes to the State.
+* The State pays civil servant salaries, welfare transfers, subsidies, and debt interest.
+
+
+4. **Market Clearing & Trade Phase (The Eversim Core):**
+* Domestic supply meets domestic demand (Household Consumption + Firm Capital Investment + Government Procurement).
+* **Price Adjustment:** Rather than solving a massive global equilibrium all at once, use **tâtonnement (iterative price adjustment)** or bisection search per commodity:
+
+$$P_{t} = P_{t-1} \times \left(1 + \lambda \cdot \frac{D_t - S_t}{S_t}\right)$$
+
+
+
+*(Where $D_t$ is demand, $S_t$ is supply, and $\lambda$ is price stickiness).*
+* **Import/Export Arbitrage:** If domestic price exceeds `World Price + Tariff + Transport`, merchants/firms import the deficit from the Global Layer (draining Foreign Exchange reserves). If domestic supply is cheaper than the world price, the surplus is exported (earning FX reserves).
+
+
+5. **Financial & Accounting Phase:**
+* Calculate macroeconomic emergent metrics: **GDP** ($C + I + G + (X - M)$), **CPI Inflation** (weighted price change of the household consumption basket), **Unemployment Rate**, and **Trade Balance**.
+* If the State ran a deficit, issue sovereign bonds (increasing National Debt and adjusting bond yields based on Debt-to-GDP).
+
+
+
+---
+
+## 4. Concrete Project Structure to Get Started
+
+Organize your codebase so the simulation engine is completely decoupled from whatever UI or CLI you use to interact with it:
+
+```text
+geopol-sim/
+├── data/
+│   ├── commodities.yaml       # Base prices, elasticities, perishability
+│   ├── sectors.yaml           # Input-output recipes, capital depreciation rates
+│   ├── cohorts.yaml           # Initial population, wealth, consumption weights
+│   └── world_market.yaml      # External trade blocs & shock probabilities
+├── engine/
+│   ├── state.py               # Pydantic/Dataclass models for Nation, Sector, Cohort
+│   ├── market.py              # Supply/demand matching, price clearing & trade arbitrage
+│   ├── production.py          # Leontief matrix math, labor hiring, wage adjustments
+│   ├── fiscal.py              # Taxes, budget expenditure, sovereign debt & central bank
+│   └── tick.py                # The master monthly step orchestrator
+├── db/
+│   └── ledger.py              # SQLite schema & time-series logging
+└── cli.py                     # Commands to advance ticks, pass laws, and print reports
+
+```
+
+---
+
+## 5. Three Pitfalls to Avoid Early On
+
+* **The "Zero-Inventory Death Spiral":** If *Energy* requires *Coal* to run, and *Coal Mining* requires *Energy* to operate, a single bad tick where one hits zero will permanentlybrick your entire economy. Always allow an automatic **Emergency Import** fallback (at a steep debt/FX penalty) or maintain a baseline of informal/subsistence production that requires no inputs.
+* **Runaway Hyperinflation/Deflation Loops:** Purely mathematical supply-demand formulas overreact violently. Introduce **price stickiness** (firms can only change prices by at most X% per month) and **wage rigidity** (wages rise easily during booms but resist falling during recessions).
+* **Invisible Money Leaks:** Write a unit test that runs at the end of every tick to verify your accounting identity:
+
+$$\Delta \text{State Cash} + \Delta \text{Firm Cash} + \Delta \text{Household Cash} + \Delta \text{Foreign Reserves} = \text{Net Credit Created}$$
+
+
+
+If money disappears into rounding errors, your economy will slowly deflate and die over a 20-year run without you knowing why.
+
+
+
+Simulating citizens in batches—known in grand strategy and economic modeling as **Cohort / "Pop" Architecture** (similar to *Victoria 3*) or **Dynamic Microsimulation**—is the ideal middle ground between coarse macroeconomic averages and melting your CPU with 30 million individual agents.
+
+Instead of instantiating a Python `Citizen` object for every person, you group identical or similar citizens into **Batches (Cohorts)** and process every batch simultaneously using **Data-Oriented Design (Vectorized Arrays)**.
+
+## 1. How to Structure Citizen Batches
+
+A "Batch" is a unique combination of demographic and economic dimensions. Every citizen inside a batch shares the same state variables (average wage, savings per capita, consumption basket, political militancy), while the batch tracks its headcount (`size`).
+
+### The Dimensional Grid
+
+Define your batches across 4 to 5 core dimensions:
+
+1. **Region / Province:** (e.g., *10 to 15 Districts or Provinces*)
+2. **Urbanization / Sector:** (e.g., *Rural Agricultural, Rural Non-Ag, Urban Informal, Urban Formal*)
+3. **Occupation / Class:** (e.g., *Landless Laborer, Smallholder/Peasant, Industrial Worker, Artisanal/Petty Bourgeois, Clerk/Bureaucrat, Professional/Technocrat, Landowner/Capitalist*)
+4. **Education / Skill Tier:** (e.g., *Illiterate, Primary, Secondary, Tertiary*)
+5. **Social / Cultural Group (Optional):** (e.g., *Religious, Linguistic, or Caste/Community identifiers if modeling social cleavages and affirmative action*)
+
+**The Math of Batch Sizing:**
+`12 Regions` × `7 Occupations` × `4 Education Tiers` = **336 core batches** (or ~1,500–3,000 batches if you include cultural/social groups).
+Whether your fictional country has 500,000 people or 50 million people, **your engine only ever loops over 1,500 rows**.
+
+## 2. The Secret to Speed: Vectorized Dataframes, Not OOP
+
+Never write `for batch in batches:` in Python to calculate taxes, food consumption, or wages. Store your entire population table as a **Polars DataFrame** or **NumPy Structured Array**.
+
+* **Why Polars (Rust-backed) + NumPy?** Polars executes column-wide arithmetic in multi-threaded Rust under the hood. Updating income, taxes, calorie intake, and standard of living for 5,000 citizen batches takes **less than 2 milliseconds** per tick.
+
+```python
+import polars as pl
+
+# Each row is a Batch of citizens (e.g., 2,000 rows covering 25 million people)
+pops = pl.DataFrame({
+    "batch_id": [1, 2, 3],
+    "region_id": [1, 1, 2],
+    "occupation": ["peasant", "industrial_worker", "clerk"],
+    "edu_tier": [0, 1, 2],
+    "population": [145_000, 32_000, 8_500],
+    "employed": [140_000, 29_500, 8_200],
+    "wage_rate": [120.0, 350.0, 680.0],       # Monthly currency per worker
+    "savings_pool": [1.2e6, 4.5e6, 9.8e6],    # Total liquid cash held by the batch
+    "literacy_rate": [0.35, 0.72, 0.98],
+    "militancy": [0.12, 0.28, 0.05]
+})
+
+```
+
+## 3. How Batches Interact with the Economy Each Tick
+
+Every monthly tick, run four vectorized operations across your batch table:
+
+### A. Income & Taxation (Vectorized)
+
+Calculate gross income, deduct direct taxes based on bracket thresholds, and add state welfare transfers in one pass:
+
+```python
+pops = pops.with_columns(
+    gross_income = pl.col("employed") * pl.col("wage_rate")
+).with_columns(
+    income_tax = pl.when(pl.col("wage_rate") > 500)
+                   .then(pl.col("gross_income") * 0.15)
+                   .otherwise(0.0)
+).with_columns(
+    disposable_income = pl.col("gross_income") - pl.col("income_tax")
+)
+
+```
+
+### B. Non-Homothetic Consumption (Engel's Law via LES)
+
+Poor batches and rich batches do not buy the same things. Use a **Linear Expenditure System (LES)** so consumption shifts automatically as batches get richer:
+
+1. **Subsistence Floor ($\gamma$):** Every human needs a minimum baseline of *Grain/Food* and *Basic Clothing* first. Multiply `population` by the subsistence vector and current market prices.
+2. **Supernumerary Income:** Whatever money is left over (`disposable_income - subsistence_cost`) is split into **Savings** (based on class savings rate) and **Discretionary Spending** (Housing, Healthcare, Consumer Electronics, Transport, Luxury Services) using marginal budget shares ($\beta$).
+3. **Emergency Dissaving:** If `disposable_income` cannot even cover the Subsistence Floor, the batch drains its `savings_pool`. If `savings_pool` hits zero, `starvation / deprivation` ticks up and `militancy` spikes.
+
+### C. Intra-Batch Inequality (The Log-Normal Trick)
+
+A common limitation of batching is that every person inside Batch #42 has the exact same average wage (`350.0`), which makes progressive tax brackets or poverty-line headcounts look blocky and artificial.
+
+* **The Fix:** Store a **variance parameter ($\sigma$)** for each batch and assume incomes inside the batch follow a **Log-Normal Distribution** around the batch mean.
+* Using the Cumulative Distribution Function (CDF) of the log-normal curve (`scipy.stats.lognorm`), you can instantaneously calculate: *"Within this batch of 145,000 peasants earning an average of 120, exactly 18.4% earn below the extreme poverty threshold of 80, and 3.2% earn above the taxable threshold of 250."*
+
+### D. Social Mobility & Migration (The Markov Transition Matrix)
+
+Batches are not static—people get educated, switch jobs, or move from villages to cities. At the end of each tick (or once per quarter), move headcount *between* rows:
+
+* **Upward Education Mobility:** Based on local State Education Spending, $X\%$ of `Peasants (Edu Tier 0)` transition into `Peasants (Edu Tier 1)`.
+* **Occupational Switching & Urbanization:** Batches compare their current real wage against the wages of other occupations in the same region (or urban regions) that match their education tier. If `Urban Industrial Worker` pays 40% more than `Rural Peasant` and has open job vacancies, transfer $Y\%$ of the headcount (and a proportional slice of `savings_pool`) from the rural batch row to the urban batch row.
+* **Merge & Prune Rule:** Never create new rows dynamically unless a batch moves to a region/job combo that didn't exist before. If a batch shrinks below a threshold (e.g., fewer than 50 people), merge it into the closest neighboring batch in the same region to prevent table bloat.
+
+## 4. Mapping Batches to Politics & Unrest
+
+Because your batches already track real purchasing power (`disposable_income / cost_of_living_basket`), political mechanics emerge organically from the math:
+
+* **Standard of Living (SoL) Expectations:** Each `edu_tier` and `occupation` has an "Expected Standard of Living." A highly educated batch (`edu_tier = 3`) that is unemployed or earning peasant wages will generate massive **Radicalism / Militancy** compared to an uneducated batch earning the exact same wage.
+* **Interest Groups / Blocs:** Aggregate your batches by occupation to compute political clout. The total wealth + population of *Landowner* batches vs. *Industrial Worker* batches vs. *Smallholder* batches directly determines whether your government can pass land reform, labor laws, or tariff hikes without triggering a general strike or capital flight.

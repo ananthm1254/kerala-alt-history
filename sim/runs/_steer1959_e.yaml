@@ -1,0 +1,18 @@
+# 1959 steering file (DRAFT, status quo: no menus, pins or shocks). Written 2026-11-15, skill simulate-with-advisor.
+# The 1958 decisions (Second Plan, pinned bills, Delimitation Commission, Land Reforms Commission) live in the approved 1958 World.
+# Autonomous for the kickoff and preview; set autonomous: false at approval.
+year: 1959
+status: draft
+seeds: {canon: 1959, ensemble: 30}
+start_from: world-1958-01_1958-12-steer-s1958/world_approved   # the approved 1958 batch
+reseed: true
+clear_halt: true
+redraw_menus: []
+engine_state: {}
+autonomy: {autonomous: true}
+elections: {"1961": {month: "1961-02", system: constitution, cutoff: "1960-12", mmp_rule: null}}   # PREVIEW ONLY
+plans: []
+directives: []
+shocks: []
+proposals: []
+decisions: []
