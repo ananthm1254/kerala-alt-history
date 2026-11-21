@@ -114,3 +114,14 @@ year's monthly capacity, V3-39); a July wage-indexation lever (V3-40); absorb_gr
 demand-supply and border prices, not unit cost, so wage indexation does not feed through and there is no 1962-66 inflation. This
 is a design question (a cost-push mark-up rule for non-tradables) and goes to Gemini (Neon) in the morning, not overnight.
 Speed: 0.3 s per 60 months for the economy (kernel steps), 8 s with politics.
+
+## 10. Domain 2: legislature and Acts (commit 684693d5; lead re-ran tests: 35 passed, 1 xfail; no legacy file changed)
+Built: `legislature_core.py` wraps the legacy Legislature kernel (monthly, keyed RNG, off by default) and the D28 Acts contract as a
+library (V3-41). Bills enter by `introduce()` or a steering file; passed Acts apply from the next month; `set_param` hits v3 levers
+by legacy name; `institution`/`programme` costs go into Plan spending; `switch`/`build` and unknown levers are logged "held".
+Tests: a sales-tax Act is assessed from the month after passage (C7 via an Act); a failed bill changes nothing; steering
+`set_param`; held effects; programme cost; determinism.
+
+Open: (1) the government agent does not yet propose bills; (2) the House does not re-sync with politics_core after an election
+(the two drift apart): **must be fixed before any election year**; (3) ordinances, the Senate and pinned-bill seat effects not wired;
+(4) `switch`/`build` effects wait for later domains.
