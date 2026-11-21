@@ -13,7 +13,7 @@ the close. The month files hold the detail; this page summarises and links them.
 
 ## Year proposal 1960, part 1 (for the user)
 *Written by Claude (Opus 5.5), 2026-11-21, on the 1960 halt method (skill simulate). Nothing here is canon until approved.
-Approval: pending.*
+Approval: **approved as recommended by the user, 2026-11-21** ("Approve as recommended").*
 
 Answer by letter and option ("D2 (a)"), or **"approve as recommended"** for the whole page. Questions that need the run's own months wait
 for a halt; where that is the recommendation, the option says so.

@@ -1,8 +1,10 @@
-# 1960 steering file (skill simulate, 1960 halt method). DRAFT for the kickoff and preview: autonomous, no parliament block, no stop_at.
-# Phase 3 (after the proposal) makes it non-autonomous and adds the halts: the spring, budget and winter sessions, the June budget and Plan,
-# the local-election campaign (August, automatic) and the general-election campaign (about November, for February 1961).
+# 1960 steering file (skill simulate, the 1960 halt method). Proposal part 1 approved by the user 2026-11-21 ("Approve as recommended";
+# timeline/1960/_year.md): B1 (a), B2 (a), C1 (a), C3 (a), D1 (a), D2 (a), D3 (a), M (a), E (a), F (a), G1 (a).
+# Not autonomous (B2 a): halts at each major draw (fall, regional demand, split, quota or credit offer). Planned halts: the spring session's opening,
+# June (the budget, the second Annual Plan and the July order paper, D1 a), the local-election campaign (August, automatic, C3 a), and November
+# (the winter session's opening and the general-election campaign, C1 a).
 year: 1960
-status: draft
+status: approved
 seeds: {canon: 1960, ensemble: 30}
 start_from: world-1959-01_1959-12-steer-s1959/world_approved   # the approved 1959 batch (user 2026-11-21)
 reseed: true
@@ -10,14 +12,47 @@ clear_halt: true
 redraw_menus: []
 engine_state: {}
 autonomy:
-  autonomous: true    # kickoff and preview only (phase 1); every seed would halt otherwise
+  autonomous: false   # B2 (a)
+  stop_at:
+    - {month: "1960-06", name: budget, why: "D1 (a): the June halt: the July budget, the second Annual Plan's tranche (pace, borrowing, credit, tilts), budget pins, tax measures, the industry recapitalisation (fiscal.recap.forced_lakh), rice imports (food.imports.*), the 1961-63 reserve path, and the July session's order paper"}
+    - {month: "1960-11", name: campaign-1961, why: "C1 (a): the general-election campaign for February 1961 (standings, issues, alliances, candidates as shocks), with the winter session's order paper"}
+parliament:           # B1 (a): the user is Leader of the House for 1960; each session halts at its opening
+  role: {as: leader_of_house, from: "1960-01"}
+  sessions:
+    "1960-spring": {}
+    "1960-budget": {}
+    "1960-winter": {}
 elections:
-  # The second general election under the 1951-census map (W7 a, 1959 halt 5; A-PO-R5): February 1961, under the law in force at the December
-  # 1960 cutoff. Proposed here for the preview; the month is the user's to confirm at the proposal.
+  # C1 (a): the second general election, February 1961, under the law in force at the December 1960 cutoff (first past the post; the
+  # 1951-census map, W7 a of 1959; the Delimitation Act in the spring session).
   "1961": {month: "1961-02", system: constitution, cutoff: "1960-12", mmp_rule: null}
 plans: []
 budget: []
-directives: []
+credits:
+  # D2 (a): the Soviet credit for Kayamkulam unit 2 (signed May 1959, 1959 halt 2) moves to the credits route from the July 1960 budget (A9).
+  - {id: kayamkulam-2-credit-1959, donor: ussr, signed: "1959-05", amount_lakh: 248, draw_from: "1960-07", draw_years: 4, rate: 0.025, term_years: 12, project: kayamkulam_unit_2, note: "D2 (a); repayable in tea, rubber and cashew; Claude's sizing (weak) as in 1959"}
+directives:
+  # D2 (a): the foreign-credit share back to 0.20 from the July budget, so the Soviet credit does not count twice (it was the 0.23 share since 1959-07).
+  - {id: plan-credit-1960-07, set_param: fiscal.plan.credit_share, value: 0.20, from: "1960-07", reason: "D2 (a): the Soviet credit moves to the credits route"}
+  # D3 (a): the taxation engine's budget link live from the July 1960 budget; households, prices and politics stay in shadow for a year.
+  - {id: tax-budget-link-1960-07, set_param: tax.links.budget.live_from, value: 1960, from: "1960-07", reason: "D3 (a): the tax heads follow the taxation engine's bases and schedules from the July budget"}
 shocks: []
-proposals: []
-decisions: []
+  # E (a): the land report stays unpublished until after the general election; a land bill is promised in the KSC manifesto (Claude's proposal,
+  # approved); the CPK campaigns on the report (approved in principle 1959). No shock: the engines' land salience carries it; the campaign
+  # halts (August, November) can add one.
+  # F (a): congratulations to Sirimavo Bandaranaike in July and an offer to reopen the Kerala-nationals talks after the budget session: canon
+  # text, no engine effect; the winter halt carries any reply.
+proposals:
+  - {id: role-1960, item: B1, value: "(a) Leader of the House"}
+  - {id: halts-1960, item: B2, value: "(a) the planned halts and a halt at each major draw, non-autonomous"}
+  - {id: general-election-1961, item: C1, value: "(a) February 1961, law in force at the December 1960 cutoff; campaign halt in November"}
+  - {id: local-elections-1960, item: C3, value: "(a) village panchayats only; the campaign halt in August"}
+  - {id: budget-plan-1960, item: D1, value: "(a) decided at the June halt, with the 1961-63 reserve path for each choice"}
+  - {id: soviet-credit-route-1960, item: D2, value: "(a) the credits route from July 1960; credit share 0.20"}
+  - {id: tax-links-1960, item: D3, value: "(a) the budget link from July 1960; the other three in shadow"}
+  - {id: growth-1960, item: M, value: "(a) keep the long-range outline (export turn c. 1966-72); a solvent Plan in 1960-65; the growth mechanisms M1-M6 built between years, off until dated"}
+  - {id: land-report-1960, item: E, value: "(a) held until after the general election; a bill in the KSC manifesto; the CPK campaigns on the report"}
+  - {id: ceylon-1960, item: F, value: "(a) congratulations in July; an offer to reopen the Kerala-nationals talks after the budget session"}
+  - {id: cloth-quota-1960, item: G1, value: "(a) a halt if drawn"}
+decisions:
+  - {date: "2026-11-21", by: user, text: "1960 proposal part 1: Approve as recommended (B1 a, B2 a, C1 a, C3 a, D1 a, D2 a, D3 a, M a, E a, F a, G1 a)"}
