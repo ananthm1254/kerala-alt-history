@@ -103,3 +103,5 @@ Public Health (Amendment) at report, Registration and Fisheries amendments, all 
 7. **The households tax link (1961 D3).** (a) **Keep in shadow.**
 
 **Recommended: 1 (a), 2 (a), 3 (a), 4 (a), 5 (a), 6 (a), 7 (a).**
+
+**Answer (user, 2026-11-21):** the ration carry-over (Rs 467 lakh, the trailing twelve months) kept, "fix in builds" (1962 builds C22, with the revenue and deficit to be revised once A5 and A8 are on); "switch the tax engine on now": 7 (b), the taxation engine's households link live from July 1961 (steer `tax-households-live-1961-07`; the budget link has been live since July 1960, so revenue already comes from the engine; prices and politics have no reader until C5); "rest all as recommended": 1 (a) the amendment recorded as carried with all-party support (C21), 2 (a) pace 0.8, 3 (a) as drafted, 4 (a) the 1.5-month floor, 5 (a) a land grievance +0.02 for six months from July (steer `land-report-1961-07`), 6 (a) the July paper as listed (`1961-budget` accepted).

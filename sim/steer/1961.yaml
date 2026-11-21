@@ -14,13 +14,14 @@ engine_state: {}
 autonomy:
   autonomous: false   # B2 (a)
   stop_at:
-    - {month: "1961-06", name: budget, why: "D1 (a): the June halt: the July budget and the third Annual Plan's tranche (pace, borrowing, credit, tilts), budget pins, tax measures, rice imports (food.imports.*), the 1961-63 reserve path first, the July session's order paper; E (a) the land report's publication in July"}
+    - {month: "1961-06", name: budget, accepted: "halt 2 answered 2026-11-21 (user: the ration carry-over kept, fixed in the 1962 builds; switch the tax engine on now; rest all as recommended; collab/1961-halts.md)", why: "D1 (a): the June halt: the July budget and the third Annual Plan's tranche (pace, borrowing, credit, tilts), budget pins, tax measures, rice imports (food.imports.*), the 1961-63 reserve path first, the July session's order paper; E (a) the land report's publication in July"}
 parliament:           # B1 (a): the user is Leader of the House for 1961 (acting for the new government's leader if the KSC loses office); each session halts at its opening
   role: {as: leader_of_house, from: "1961-01"}
   sessions:
     "1961-spring":     # halt 1 answered 2026-11-21 (user: "All as recommended"; collab/1961-halts.md): 3 (a) the paper as listed, all routine
       accepted: true
-    "1961-budget": {}
+    "1961-budget":     # halt 2, 6 (a) (user 2026-11-21): the July paper as listed, all routine
+      accepted: true
     "1961-winter": {}
 elections:
   # 1960 C1 (a): the second general election, February 1961, under the law in force at the December 1960 cutoff (first past the post;
@@ -41,6 +42,9 @@ directives:
   - {id: ration-mode-1961-01, set_param: food.ration.subsidy_mode, value: 1, from: "1961-01", reason: "user 2026-11-21 (b): cost recovery each month"}
   - {id: ration-subsidy-1961-01, set_param: food.ration.subsidy_rs, value: 0.0, from: "1961-01", reason: "user 2026-11-21 (b): no subsidy"}
   - {id: ration-steps-off-1961, forbid: family.ration_issue_price_step., until: "1962-01"}
+  # Halt 2, 7 (user 2026-11-21: "switch the tax engine on now"): the households link of the taxation engine live from July 1961 (the budget
+  # link is live since July 1960; prices and politics have no reader until 1962 builds C5).
+  - {id: tax-households-live-1961-07, set_param: tax.links.households.live_from, value: 196107, from: "1961-07", reason: "user 2026-11-21: switch the tax engine on now (halt 2, 7)"}
 shocks:
   # F (a): the reserved seats (lapse 25 September 1961) renewed for ten years by a Constitution (Amendment) Bill, introduced at the spring
   # session and passed by the budget session (two thirds and a Senate majority, Art. 200). Paper: the engine does not model the lapse (1962 builds C15).
@@ -48,5 +52,7 @@ shocks:
   # E (a): the Land Commission's report published at the budget session (July) and a Land Reforms Bill in the winter session, its contents
   # settled at the June and winter halts. G1-G3 (a): Belgrade attended; Goa: the end of colonial rule welcomed, the force regretted, consular
   # help; Ceylon: a quiet note. Canon text, no engine effect. G4 (a), C1 (a), C3 (a), D1 (a): at their halts. C2 (a) and D3 (a): the levers as they are.
+  # Halt 2, 5 (a) (user 2026-11-21, as recommended): the land report published at the July session; tenants' expectations (Claude's size, weak).
+  - {id: land-report-1961-07, item: E, engine: politics, value: {type: event, label: "1961-07", months: 6, grievance: {land: 0.02}, what: "the Land Commission's report is published at the budget session; tenants expect the Land Reforms Bill"}}
 proposals: []
 decisions: []
