@@ -41,7 +41,8 @@ The probes ran after the A-CS-5b fix to the communal tension index (commit 26f9b
    - Growth is 5.2% in 1960 (the harvest), then 1.9, 2.8 and 0.3.
    - The Annual Plan's deficits are largely created by the Reserve Bank: Rs 1,643 lakh of the 1960 budget's Rs 2,564 lakh in the preview.
    - These drain the reserves from 5.3 months of imports to about 1 month by mid-1963.
-   - The RBK then devalues three times (November 1963 to 1965, 37% in all; peg 1.0 to 0.626 INR per Kerala rupee). Consumer prices
+   - The RBK then devalues three times (November 1963 to 1965, 37% in all; peg 1.0 to 0.626 INR per Kerala rupee; the model's choice at
+     an RBK fork, which the probe let stand: a steering run halts there). Consumer prices
      rise 30-49% a year in 1964, and unemployment reaches 9%.
    - The 1964-66 nominal figures (GDP, deposits, reserves, poverty) ride on that devaluation and inflation. Do not read them as growth.
    - The scale of the price response is unchecked (BUILDS-BEFORE-1961).
@@ -83,5 +84,6 @@ export turn is c. 1966-72, after the Indian devaluation, with land reform as its
 
 Real comparators (secondary, [?]: `research/real/1960.md`) ran on investment of 22-27% of GDP with exports growing 20-47% a year.
 **What is achievable:**
-1. Avoid the 1963 crisis. A Plan the reserves can carry, and revenue that grows with it, keep a steady 3-4%.
+1. Avoid the 1963 crisis: a Plan the reserves can carry, and revenue that grows with it. Its growth cost is untested (no slower Plan was
+   run); the June 1960 halt card shows the path for each pace.
 2. Build the missing mechanisms in 1961-65, so that a boom is possible when the outline's turn comes, or earlier if the user moves it.

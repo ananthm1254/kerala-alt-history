@@ -133,7 +133,8 @@ No question here; the spring halt carries the bill and its contents.
 **D1. The July budget and the second Annual Plan.**
 - The draft deficit is Rs 2,564 lakh, with Rs 1,643 lakh created by the Reserve Bank.
 - The growth probe (M) runs this status quo on: cover falls to about **1 month by mid-1963**, and the RBK devalues three times from
-  November 1963 (37% in all) as prices rise 30-49% a year.
+  November 1963 (37% in all) as prices rise 30-49% a year. Each devaluation was the model's choice at an RBK fork; in the steering run
+  that fork halts and you decide.
 - The 1958 rule of thumb was about Rs 500 lakh a year of RBK financing for a six-month cover floor.
 - (a) **Decide at the June halt.** Claude brings a Plan the reserves can carry, with the levers below:
   - the pace, the borrowing and credit shares, and the tilts;
@@ -157,7 +158,8 @@ No question here; the spring halt carries the bill and its contents.
 - (b) All four from July 1960.
 - (c) Shadow for 1960.
 
-**Recommended: (a).** The build's own recommendation. The probe found it moves revenue only slightly (about +0.2 points of GDP), so it is safe.
+**Recommended: (a).** The build session's recommendation. The tax link ran only inside the probe's lever push, so its own effect is not
+separated.
 Households and prices have no reader yet.
 
 ### M. A short economic miracle, 1960-66? (your question of 21 November)
@@ -188,7 +190,8 @@ worse.** Evidence: `sim/backtests/miracle-1960-66/REPORT.md`, one seed from the 
 - The approved long-range outline already places the export turn at about 1966-72, after India's devaluation, with land reform first.
 
 **Options:**
-- (a) **Keep the outline.** 1960-65 is a steady, solvent Plan, with no 1963 crisis and about 3-4% a year. The missing mechanisms are built
+- (a) **Keep the outline.** 1960-65 aims at a Plan that keeps the reserves above the floor and avoids the 1963 crisis. Its growth cost is
+  untested (no slower Plan was run); the June halt card shows the 1961-63 path for each pace. The missing mechanisms are built
   between years, so the outline's turn about 1966 can be a real boom:
   - productivity that rises with investment, schooling, openness and infrastructure;
   - private investment and credit as levers;
@@ -207,8 +210,8 @@ revisited at the 1961 proposal with the mechanisms in hand.
 
 ### E. Land
 The Commission's report has been with the Government, unpublished, since September 1959. Land salience is 0.33, second after governance.
-- (a) **Held until after the general election; a bill promised in the KSC manifesto.** The CPK campaigns on the report before both polls.
-  You approved this in principle in 1959.
+- (a) **Held until after the general election; a bill promised in the KSC manifesto** (Claude's proposal). The CPK campaigns on the report
+  before both polls, as you approved in principle in 1959 (with a KSC tenants' group).
 - (b) Published at the spring session, with a bill for the 1961 House.
 - (c) A tenancy bill in the winter session, before the election.
 
