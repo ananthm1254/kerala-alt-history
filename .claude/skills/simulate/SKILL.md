@@ -183,6 +183,9 @@ pause, so a rerun from January is the fallback.
   `government.recap`, `agriculture.ration`, `agriculture.food`, `econ.budget`, `gov`, `order_paper` and `events`. It cannot show a lever's
   effect on poverty, approval or cover: read those from the run after resuming. The June month's `government.budget` is still last year's
   budget (`year` = YYYY-1); the new draft is in the July month.
+- **A pinned bill's `title` has no year** ("Kerala Land Reforms Bill"): the engine appends ", YYYY" itself, and "Bill, 1961" gave
+  "Bill,, 1961" in 1961. The agent's catalogue bills take the catalogue title ("Agricultural income tax: slabs ... Act 1961"): name them
+  properly on the pages.
 - **Pinned bills that run past December** (pass_by next year) post their effects only while the shock is in the current steer: copy the
   shock into the next year's steer (1961: `land-reforms-1961`).
 - **The agent's catalogue bills** on the order paper (`cat-...`) apply their catalogue instrument at assent. A later commencement is canon
