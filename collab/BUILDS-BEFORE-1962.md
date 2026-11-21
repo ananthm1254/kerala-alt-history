@@ -1,0 +1,54 @@
+# Builds and fixes before the 1962 year
+
+The fixes and builds found while running 1961 go in this list, to be picked up in a build session (skill year-builds) **before the
+1962 year starts**. The year session adds items as it finds them and finalises the list at approval (skill year-approve).
+- **Started 2026-11-21** at the close of the 1961 build session, with the items it carried (`collab/BUILDS-BEFORE-1961.md` Status).
+- A build session works down this file. For each item it marks the status here, logs any assumption in `sim/ENGINES.md`, adds a test,
+  and runs the full suite once at the end.
+
+## A. Must be done before the 1962 run
+| Item | What | Why it matters in 1962 | Source |
+|---|---|---|---|
+| A1 | **Distribution of every good** (`sim/design/D45-distribution-all-goods.md` phases 1-3): the goods table, the eight first-step goods, the ration's wheat, sugar and kerosene, C17's dynamic subsidy and budget line, C19's targeted PDS (built off). Research brief first (section 6); one Sonnet worker | the ration's cost path and the 1962 budget's ration line; C19 proposed about 1962-63 | user, 2026-11-21; 1961 builds C17, C19 |
+| A2 | **Local-body finance:** the panchayats' and municipalities' own budgets, their tax code (house tax, profession tax, the land cess, entertainment and vehicle shares) and a grants system (the land-revenue grant of Act 12, purpose grants, matching grants), with levers, replacing the 1961 build's minimal grant head (A-LBD-23b) | the local bodies' first year with money | user, 2026-11-21 |
+| A3 | **C18:** the rice economic cost jumps 22% between January and July 1962 (Rs 20.9 to 25.6 a maund): check the import price and stock premium behind `agriculture.ration` against the real 1960s rice prices | the 1962 ration line | 1961 builds C18 |
+| A4 | **C7:** senate duplicate seats, before the 1962 renewal | the renewal | 1961 builds C7 |
+
+## B. Halt machinery (the next year's halts depend on them)
+| Item | What | Source |
+|---|---|---|
+
+## C. Smaller and later
+| Item | What | Source |
+|---|---|---|
+| C1 | Bank resolution (`B-bank-resolution`) | 1961 builds C1 |
+| C2 | One owner each for unemployment and poverty (labour against econ; the household cells against econ) | 1961 builds C2 |
+| C3 | Seed variation does not reach the economy (identical bands): a design question for the user (stochastic weather and prices, or accept) | 1961 builds C3 |
+| C4 | Registry death dates for office-holders, so the office-dead check runs (research) | 1961 builds C4 |
+| C5 | Readers for the taxation engine's `tax.links.prices` and `tax.links.politics` outputs, before either link is dated | 1961 builds C5 |
+| C6 | Taxation calibration review (PIT+CIT compliance 4.4; the land-tax base, 108 lakh modelled against a 747 lakh head) | 1961 builds C6 |
+| C7 | **In-year tax revenue:** a measure's own year is never collected (the plan is made in January): a monthly in-year route, e.g. a supplementary `add_to_revenue` the government's financing counts (A-TXE-13 limitation; Sept-Dec 1960 sales tax about Rs 89 lakh) | 1961 builds C15 |
+| C8 | Seat literacy at 2011 level: rescale the seats' `literacy` to the society engine each year | 1961 builds C8 |
+| C9 | Local-body figures without spread (sex ratio, household size, age bands) | 1961 builds C9 |
+| C10 | Two populations for one place (local bodies against the politics seats) | 1961 builds C10 |
+| C11 | Crash in the lever-push probe, 1964 (a negative base to a fractional power after the 1963 devaluation) | 1961 builds C12 |
+| C12 | The devaluation's price response (consumer prices 30-49% a year after the RBK's devaluations): check against Ceylon 1967 and India 1966 before 1963 | 1961 builds C13 |
+| C13 | A route to seek foreign aid (a World Bank or Western programme loan, an aid consortium), before the 1963 reserve risk | 1961 builds C16 |
+| C14 | `lever_index.py` without `--run` shows links set by a steer (`tax.links.budget`, live from 1960-07) as off; consider making `--run` the default for the latest approved World | 1961 link audit |
+
+## M. Growth mechanisms (the 1960 proposal M (a); each a dated lever off until dated; needed by about 1965-66)
+Evidence: `sim/backtests/miracle-1960-66/REPORT.md`. Deferred from the 1961 builds (user, 2026-11-21: defer what is not needed now).
+| Item | What |
+|---|---|
+| M1 | Productivity that responds (A-EC16's openness and infrastructure terms, a learning term, a frontier other than India for tradables) |
+| M2 | Private investment as levers (reinvestment shares, the firms' hurdle; the cost of credit and tax incentives) |
+| M3 | Credit that reaches firms (the K3 lending fault; directed credit) |
+| M4 | Export manufacturing (a price and quality response, foreign investment with effects, an export-processing zone) |
+| M5 | Revenue that grows with a boom (the taxation engine's elasticity; C6) |
+| M6 | Saving that funds firms (C1's saving oscillation; household net worth and firm equity as live stocks) |
+
+## D. Method and housekeeping
+
+## Status
+| Item | Status |
+|---|---|
