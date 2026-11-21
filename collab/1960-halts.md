@@ -338,3 +338,65 @@ grain to only BPL households not all the people and rest would take the market p
 If it passes, the steer sets `tax.sales.rate` 0.04 from September (written now; removed if the bill falls before then).
 
 **Answer (user, 2026-11-21): "Proceed".** The steer records the decision and sets `tax.sales.rate` 0.04 from 1960-09 (the live rate was 0.03 from April 1959).
+
+## Halt 5: the winter session (1960-11-07, planned)
+**Since August** (checks of the earlier answers):
+- **The Kerala Finance Act 1960** (Act 13, assent 15 August).
+  - The third reading was carried **77-74**, closer than the party line (82-77): some members were absent or abstained.
+  - The general sales tax is **4% from 1 September**. The Appropriation Act is Act 12.
+- **The local polls (15 November)** were held under Act 12 of 1959. Council results:
+
+  | Division | KSC | CPK | Others |
+  |---|---|---|---|
+  | Travancore | 326 | 58 | TTNC 84, Loyalists 2 |
+  | Cochin | 93 | 23 | |
+  | Malabar | 42 | 293 | League 23 |
+  | Canara | 345 | 28 | League 48, Loyalists 1 |
+  | **Total** | **806** | **402** | TTNC 84, League 71, Loyalists 3; 99 with no majority |
+
+  - In August, before your campaign answer, the forecast was KSC 890 and CPK 324.
+  - The CPK now also takes councils in Travancore, Cochin and Canara.
+- **The Manjeri by-election (1 September)** was won by E. Abdulla Sahib (CPK) with 41.7%. This fills the vacant seat; the House is back
+  to 160. Why the seat fell vacant is still to be checked in the run review.
+- **October:** Soviet covert funding of the CPK (about Rs 9.7 lakh a year) is **exposed**. CPK voting intention dipped from 31.1% to
+  29.6%, then recovered to 30.5% by November. This is an engine draw, to be worded in the review.
+- **Openings and starts:**
+  - Light engineering under licence (diesel engines, pumps) began in October.
+  - The High Range Colonisation Scheme reached 60 colonies (9,759 families).
+  - A cyclone struck on 6 November with no deaths.
+- **November:**
+  - Approval is **33.0%**; intention KSC 38.6%, CPK 30.5%.
+  - Prices +3.4%; poverty (12-month) 48.8%; unemployment 3.7%.
+  - Reserve cover 5.6 months.
+  - **Rice stocks are down to 1.5 months**, the import floor: imports now hold them there.
+- No no-confidence motion was drawn for this session. Inside the kickoff bands.
+
+**The order paper** (15 sittings, 7-28 November; sittings 9 and 10 reserved for the supplementary demands). All 12 bills are routine,
+on paper only. Five *could* carry effects if you give them contents:
+- **General Sales Tax (Amendment)** and **General Sales Tax (Second Amendment):** the sales tax is already at 4%.
+- **Village Panchayats (Second Amendment):** the bill you listed for winter (L3).
+- **Agricultural Income Tax (Amendment).**
+- **Co-operative Societies (Second Amendment).**
+
+The rest are Entertainment Tax (Second Amendment, held from 1959), Motor Vehicles Taxation, District Boards, Stamp (two), Registration,
+and Weights and Measures.
+
+### Suggestions (recommended first)
+- **W1. Order.**
+  - (a) Village Panchayats (Second Amendment) first, then the paper's order.
+  - (b) The paper's order.
+- **W2. Contents.**
+  - (a) **All as paper:** no new tax or local-government effects two months before the election.
+  - (b) Give the Agricultural Income Tax bill a schedule rise (revenue, at a cost among planters and the KSC's own base).
+- **W3. The General Sales Tax (Second Amendment) Bill** (controversy 0.27, the highest on the paper).
+  - (a) **Defer to 1961:** a second sales-tax debate after the 77-74 vote is avoidable before the poll.
+  - (b) Take it as paper.
+- **W4. Marks.** (a) **None.** (b) Mark the supplementary demands.
+- **W5. Rice imports** (stocks at the 1.5-month floor before the February poll).
+  - (a) **Keep the floor:** imports hold stocks there, and the winter harvest refills them.
+  - (b) Raise it to 2.0 from December, at a cost in reserves (cover 5.6 months).
+- **W6. Your own proposals.**
+
+The 1961 election campaign has its own halt next, after this session: the KSC-League question (L2), manifestos and effort.
+
+**Recommended: W1 (a), W2 (a), W3 (a), W4 (a), W5 (a).**
