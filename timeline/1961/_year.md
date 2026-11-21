@@ -27,7 +27,7 @@ for a halt; where that is the recommendation, the option says so.
   - The census (reference date 1 March) and the first grants to the panchayats (1 April) follow.
   - The reserved seats for the former slave castes **lapse on 25 September** unless a constitutional amendment renews them (F).
 - **Money:** the drain gets faster. Reserve cover falls from 5.2 months to about 4 by December, and to **about 2.2 by December 1962**. The
-  July budget's deficit is Rs 2,761 lakh, about 80% of it new Reserve Bank money. The June halt is where this is decided (D1).
+  July budget's deficit is Rs 2,699 lakh, about 80% of it new Reserve Bank money. The June halt is where this is decided (D1).
 - **Land:** the Commission's report has been held since 1959 for "after the general election". The year must decide what follows (E).
 - **Outside:**
   - Ceylon's Tamil satyagraha and emergency (February to April).
@@ -41,7 +41,9 @@ for a halt; where that is the recommendation, the option says so.
 - **Kickoff** `kickoff-1961-s1961`: 30 seeds from the approved 1960 World, autonomous, status quo, to December 1961.
 - **Preview** `_p1961_preview`: 30 seeds to December 1962 (the 1962 budget and the reserve path).
 - **Engines:** everything to 21 November, with the 1961 builds (`collab/BUILDS-BEFORE-1961.md`): the panchayat grant, the change of
-  ministry, the fresh approval of a new government, the endorsement and scandal fixes, the tax timing fix, the ordinance fixes.
+  ministry, the fresh approval of a new government, the endorsement and scandal fixes, the tax timing fix, the ordinance fixes, and
+  (built after the first draft of this page, at your word "Do 2 and 3") the ration's twelve-month budget line and the repricing levers
+  (C17, below). Both ensembles were rerun on it; the first runs are archived as `_archive_*-pre-c17`.
 - **Steering draft:** `sim/steer/1961.yaml` (autonomous, the February election only).
 - **Real world:** `research/real/1961.md`, researched and **not yet fact-checked**. Real facts below are pending that check.
   - Weak: no real Kerala budget, price, harvest or ration figures for 1961; no commodity prices; Ceylon and India vital rates missing.
@@ -64,14 +66,18 @@ thirty draws of politics.
 - **Money:**
   - **Reserve cover:** 5.2 months (December 1960), 4.4 in January (the January rice purchases take Rs 386 lakh), **3.7-4.0 by December**,
     **2.2 by December 1962** (reserves Rs 66 crore, then Rs 53 crore, then Rs 31 crore).
-  - **The July 1961 budget (every seed but a few):** revenue **Rs 5,195 lakh**, of which Rs 324 lakh is the government agent's own new tax
-    steps (sales, excise, plantation and agricultural income tax, all four in every seed); spending Rs 7,956 lakh; deficit **Rs 2,761 lakh**.
-  - **Financed by** Rs 680 lakh of foreign Plan credit (the Soviet credit's Rs 62 lakh within it), Rs 659 lakh of market loans, Rs 63 lakh
-    of ways and means and **Rs 2,216 lakh created by the Reserve Bank**.
+  - **The July 1961 budget (median seed):** revenue **Rs 5,195 lakh**, of which Rs 324 lakh is the government agent's own new tax
+    steps (sales, excise, plantation and agricultural income tax, all four in every seed); spending Rs 7,894 lakh, with the ration at
+    Rs 892 lakh; deficit **Rs 2,699 lakh**.
+  - **Financed by** Rs 680 lakh of foreign Plan credit (the Soviet credit's Rs 62 lakh within it), Rs 669 lakh of market loans, a little
+    ways and means and **Rs 2,147 lakh created by the Reserve Bank**.
   - The grant to the panchayats is about **Rs 97 lakh a year** from April (Act 12 of 1959; build A1).
-  - **The July 1962 budget: deficit Rs 4,021 lakh**, with Rs 3,503 lakh created by the Reserve Bank. Most of the jump is the ration: its
-    budget line goes from Rs 954 to Rs 1,953 lakh as the rice economic cost rises from Rs 21.3 to 25.3 a maund. That rise is queued for
-    checking against real prices (1962 builds A3); it may be too steep (Q).
+  - **The July 1962 budget: deficit Rs 3,255 lakh** (median seed), with Rs 2,732 lakh created by the Reserve Bank. The ration line is Rs 1,119 lakh
+    (Rs 892 in 1961). Before the C17 fix the budget booked June's lean-season subsidy as a whole year, and this line was Rs 1,953 lakh
+    (deficit Rs 4,021 lakh). The rice cost itself still rises from Rs 21.3 to 25.3 a maund; that is queued for checking against real
+    prices (1962 builds A3).
+  - **The fix lowers the booked deficit but hardly moves the reserves** (Rs 31 crore and 2.2 months at December 1962 either way): the
+    reserves follow the cash actually paid abroad, chiefly the rice imports and the Plan's imports, not the budget's line.
   - The Annual Plan's outlay stays the Second Plan's Rs 19,200 lakh a year at pace 0.8; about 71% is spent.
 - **Opinion:** approval **31.7-33.4%** at December (median 32.6); vote intention **KSC 39%, CPK 32%**; unrest low (0.03).
 - **Major draws in 1961** (each a halt in a non-autonomous run):
@@ -146,9 +152,12 @@ The election is already set (1960 C1 a: February 1961, first past the post, the 
 
 ### D. Money and the Plan
 **D1. The July budget and the third Annual Plan (1961-62).**
-- The draft deficit is Rs 2,761 lakh, Rs 2,216 lakh of it created by the Reserve Bank, and cover reaches about 2.2 months by December 1962.
+- The draft deficit is Rs 2,699 lakh, Rs 2,147 lakh of it created by the Reserve Bank, and cover reaches about 2.2 months by December 1962.
   The 1960 growth probe ran the same path on to a devaluation in late 1963.
-- The 1962 budget's ration line doubles on a rice cost that may be overstated (Q; 1962 builds A3), so part of the 1962 drain may not be real.
+- The ration's budget line now books the last twelve months (C17), so it no longer doubles in 1962; the drain on the reserves is real.
+- **New levers for the card:** the ration's repricing (`food.ration.reprice_months`: January, quarterly or monthly) and its subsidy
+  (`food.ration.subsidy_mode`: a set rupee subsidy a maund, or a share of cost). They sit at today's rule until a halt sets them; the
+  spring card brings them with the ration price (D2).
 - (a) **Decide at the June halt.** Claude brings a Plan the reserves can carry: pace, borrowing and credit shares, tilts, budget pins, tax
   measures, the ration price and rice imports, with the 1961-63 reserve path for each choice; the first line of the card is the reserve
   path.
@@ -159,8 +168,9 @@ The election is already set (1960 C1 a: February 1961, first past the post, the 
 **Recommended: (a).** By June the run shows the new ministry, the spring revenue and the monsoon's start. If the June card finds no
 budget that holds cover above about 3 months through 1962, it offers (b) there.
 
-**D2. The ration price** (1960 J4 a: settled at the 1961 spring halt). No new question: the spring card carries it, with the rice cost and
-the subsidy's path. The dynamic subsidy and the targeted ration are 1962 builds (A1, D45); they cannot act in 1961.
+**D2. The ration price** (1960 J4 a: settled at the 1961 spring halt). No new question: the spring card carries it, with the rice cost,
+the subsidy's path and the new repricing levers (a dynamic subsidy, your 1960 request, can start there). The targeted ration and the other
+goods stay 1962 builds (A1, D45).
 
 **D3. The taxation engine's other links** (shadow since July 1960, "for a year" under 1960 D3 a).
 - (a) **Keep all three in shadow for 1961:** prices and politics have no reader yet (1962 builds C5); the households link's effect has not
@@ -243,7 +253,9 @@ private investment, export manufacturing, saving) are due by about 1965.
 - **P5.** The MMP storyline waits for the next House (the 1966 election); nothing this year.
 
 ### Q. Engine faults and gaps found while preparing this (method, not canon)
-- **The 1962 ration line** doubles on a rice cost up 19% in a year (Rs 21.3 to 25.3 a maund); already queued (1962 builds A3).
+- **Fixed after the first draft (C17, at your word):** the budget booked 12 x June's ration subsidy, so the 1962 line doubled (A-RT8b);
+  the repricing rule is now a set of levers (A-RT9d). Suite 1,796 passed.
+- **The rice cost** still rises 19% in a year (Rs 21.3 to 25.3 a maund); queued (1962 builds A3).
 - **The reserved seats' lapse** is not modelled: to the 1962 builds file (the expiry as a lever the election engine reads).
 - **The generated proposal reports "signed credits drawn in the Plan: 0"** although the Soviet credit draws Rs 62 lakh a year: it reads the
   draw after the budget has consumed it. A reporting fault only; to the 1962 builds file.
