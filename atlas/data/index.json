@@ -1,0 +1,105 @@
+{
+ "years": [
+  {
+   "year": 1951,
+   "map": "map-1951",
+   "local_bodies": false,
+   "run": "world-1951-03_1951-12-month-1951-am1-s1951"
+  },
+  {
+   "year": 1952,
+   "map": "map-1951",
+   "local_bodies": false,
+   "run": "world-1952-01_1952-12-steer-s1952"
+  },
+  {
+   "year": 1953,
+   "map": "map-1951",
+   "local_bodies": false,
+   "run": "world-1953-01_1953-12-steer-s1953"
+  },
+  {
+   "year": 1954,
+   "map": "map-1951",
+   "local_bodies": false,
+   "run": "world-1954-01_1954-12-steer-s1954"
+  },
+  {
+   "year": 1955,
+   "map": "map-1951",
+   "local_bodies": false,
+   "run": "world-1955-01_1955-12-steer-s1955"
+  },
+  {
+   "year": 1956,
+   "map": "map-1951",
+   "local_bodies": false,
+   "run": "world-1956-01_1956-12-steer-s1956"
+  },
+  {
+   "year": 1957,
+   "map": "map-1951",
+   "local_bodies": false,
+   "run": "world-1957-01_1957-12-steer-s1957"
+  },
+  {
+   "year": 1958,
+   "map": "map-1951",
+   "local_bodies": false,
+   "run": "world-1958-01_1958-12-steer-s1958"
+  },
+  {
+   "year": 1959,
+   "map": "map-1951",
+   "local_bodies": true,
+   "run": "world-1959-01_1959-12-steer-s1959"
+  }
+ ],
+ "maps": [
+  {
+   "id": "map-1951",
+   "first_year": 1951,
+   "seats": 160,
+   "canon": true,
+   "label": "1951-census seat map"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "whatif-160",
+   "label": "What-if: 160 seats redrawn on current population",
+   "seats": 160,
+   "canon": false,
+   "base_year": 1959,
+   "quota": 101933,
+   "max_dev": 0.363
+  },
+  {
+   "id": "whatif-200",
+   "label": "What-if: a 200-seat House",
+   "seats": 200,
+   "canon": false,
+   "base_year": 1959,
+   "quota": 81546,
+   "max_dev": 0.203
+  },
+  {
+   "id": "whatif-120",
+   "label": "What-if: a 120-seat House",
+   "seats": 120,
+   "canon": false,
+   "base_year": 1959,
+   "quota": 135911,
+   "max_dev": 0.492
+  },
+  {
+   "id": "whatif-mmp",
+   "label": "What-if: mixed-member (60% constituencies)",
+   "seats": 96,
+   "canon": false,
+   "base_year": 1959,
+   "quota": 169888,
+   "max_dev": 0.458
+  }
+ ]
+}

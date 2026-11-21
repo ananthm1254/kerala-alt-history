@@ -6,6 +6,12 @@
       "runtimeExecutable": ".venv/Scripts/python",
       "runtimeArgs": ["tools/build_wiki.py", "--serve"],
       "port": 8000
+    },
+    {
+      "name": "atlas",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1"],
+      "port": 8765
     }
   ]
 }

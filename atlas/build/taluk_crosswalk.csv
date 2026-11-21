@@ -1,0 +1,100 @@
+gb_district,gb_taluk,taluk_id,note
+Kasaragod,Kasaragod,5630,
+Kasaragod,Manjeswaram,5630,new 2013 from Kasaragod
+Kasaragod,Hosdurg,5631,
+Kasaragod,Vellarikkundu,5631,new 2013 from Hosdurg
+Kannur,Taliparamba,5632,
+Kannur,Payyannur,5632,new 2018 from Taliparamba
+Kannur,Kannur,5633,
+Kannur,Thalassery,5634,
+Kannur,Iritty,5634,new 2013 mainly from Thalassery (assumption A-AT-1)
+Wayanad,Mananthavady,5635,
+Wayanad,Sulthanbathery,5636,
+Wayanad,Vythiri,5637,
+Kozhikode,Vatakara,5638,
+Kozhikode,Koyilandi,5639,
+Kozhikode,Kozhikode,5640,
+Kozhikode,Thamarassery,5640,new 2013 mainly from Kozhikode (assumption A-AT-1)
+Malappuram,Ernad,5641,
+Malappuram,Kondotty,5641,new 2013 mainly from Ernad (assumption A-AT-1)
+Malappuram,Nilambur,5642,
+Malappuram,Perinthalmanna,5643,
+Malappuram,Tirur,5644,
+Malappuram,Tirurangadi,5645,
+Malappuram,Ponnani,5646,
+Palakkad,Ottappalam,5647,
+Palakkad,Pattambi,5647,new 2013 from Ottappalam
+Palakkad,Mannarkad,5648,
+Palakkad,Palakkad,5649,
+Palakkad,Chittur,5650,
+Palakkad,Alathur,5651,
+Thrissur,Talappilly,5652,
+Thrissur,Kunnamkulam,5652,new 2013 mainly from Talappilly (some Chavakkad villages; assumption A-AT-1)
+Thrissur,Chavakkad,5653,
+Thrissur,Thrissur,5654,
+Thrissur,Kodungallur,5655,
+Thrissur,Mukundapuram,5656,
+Thrissur,Chalakkudy,5656,new 2013 from Mukundapuram
+Ernakulam,Kunnathunad,5657,
+Ernakulam,Aluva,5658,
+Ernakulam,Paravur,5659,
+Ernakulam,Kochi,5660,
+Ernakulam,Kanayannur,5661,
+Ernakulam,Muvattupuzha,5662,
+Ernakulam,Kothamangalam,5663,
+Idukki,Devikulam,5664,
+Idukki,Udumbanchola,5665,
+Idukki,Thodupuzha,5666,
+Idukki,Idukki,5666,new 2013 from Thodupuzha and Udumbanchola; given to Thodupuzha (assumption A-AT-1)
+Idukki,Peerumade,5667,
+Kottayam,Meenachil,5668,
+Kottayam,Vaikom,5669,
+Kottayam,Kottayam,5670,
+Kottayam,Changanassery,5671,
+Kottayam,Kanjirappally,5672,
+Alappuzha,Cherthala,5673,
+Alappuzha,Ambalappuzha,5674,
+Alappuzha,Kuttanad,5675,
+Alappuzha,Karthikappally,5676,
+Alappuzha,Chengannur,5677,
+Alappuzha,Mavelikkara,5678,
+Pathanamthitta,Thiruvalla,5679,
+Pathanamthitta,Mallappally,5680,
+Pathanamthitta,Ranni,5681,
+Pathanamthitta,Kozhenchery,5682,
+Pathanamthitta,Konni,5682,new 2014 mainly from Kozhenchery (some Adoor villages; assumption A-AT-1)
+Pathanamthitta,Adoor,5683,
+Kollam,Karunagappally,5684,
+Kollam,Kunnathur,5685,
+Kollam,Pathanapuram,5686,
+Kollam,Punalur,5686,new 2013 from Pathanapuram
+Kollam,Kottarakkara,5687,
+Kollam,Kollam,5688,
+Thiruvananthapuram,Chirayinkeezhu,5689,
+Thiruvananthapuram,Varkala,5689,new 2013 from Chirayinkeezhu
+Thiruvananthapuram,Nedumangad,5690,
+Thiruvananthapuram,Thiruvananthapuram,5691,
+Thiruvananthapuram,Neyyattinkara,5692,
+Thiruvananthapuram,Kattakkada,5692,new 2013 mainly from Neyyattinkara (some Nedumangad villages; assumption A-AT-1)
+Tenkasi,Shenkottai,5874,
+Kanniyakumari,Vilavancode,5881,
+Kanniyakumari,Killiyoor,5881,new 2016 from Vilavancode
+Kanniyakumari,Kalkulam,5882,
+Kanniyakumari,Thiruvattar,5882,new 2016 mainly from Kalkulam (assumption A-AT-1)
+Kanniyakumari,Thovala,5883,
+Kanniyakumari,Agastheeswaram,5884,
+Udupi,Kundapura,5522,
+Udupi,BAINDURU,5522,new 2018 from Kundapura
+Udupi,Udupi,5523,
+Udupi,BRAHMAVARA,5523,new 2018 from Udupi
+Udupi,KAPU,5523,new 2018 from Udupi
+Udupi,Karkal,5524,
+Udupi,HEBRI,5524,new 2018 from Karkal
+Dakshina Kannada,Mangaluru,5561,
+Dakshina Kannada,MOODUBIDIRE,5561,new 2018 from Mangaluru
+Dakshina Kannada,Bantval,5562,
+Dakshina Kannada,Beltangadi,5563,
+Dakshina Kannada,Puttur,5564,
+Dakshina Kannada,KADABA,5564,new 2018 from Puttur
+Dakshina Kannada,Sulya,5565,
+Mahe,Mahe Taluk,mahe,the Mahe enclave (French to 1954 and Indian from 1 Nov 1954 in canon)

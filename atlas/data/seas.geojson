@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Arabian Sea"},"geometry":{"type":"Point","coordinates":[74.2,10.0]}},{"type":"Feature","properties":{"name":"Laccadive Sea"},"geometry":{"type":"Point","coordinates":[75.6,7.95]}},{"type":"Feature","properties":{"name":"Gulf of Mannar"},"geometry":{"type":"Point","coordinates":[78.55,8.6]}}]}

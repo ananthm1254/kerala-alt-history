@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas of Kerala</title>
+<meta name="description" content="Interactive atlas of the Kingdom of Kerala (alternate history): terrain, divisions and taluks, towns, constituencies and demography, 1951 onward.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="style.css?v=5" rel="stylesheet">
+</head>
+<body>
+<div id="map" aria-label="Map of the Kingdom of Kerala"></div>
+
+<aside id="panel">
+  <header class="brand">
+    <div class="brand-row">
+      <div>
+        <div class="kicker">Kingdom of Kerala</div>
+        <h1>An Atlas</h1>
+      </div>
+      <span class="tag" title="This is an alternate history. Real geography; simulated people, seats and figures.">Alternate history</span>
+    </div>
+    <button id="collapse" class="icon-btn" aria-label="Collapse panel" title="Collapse panel">▾</button>
+  </header>
+
+  <div class="panel-body">
+    <nav id="modes" role="tablist" aria-label="Map type">
+      <button role="tab" data-mode="terrain">Terrain</button>
+      <button role="tab" data-mode="admin">Administrative</button>
+      <button role="tab" data-mode="towns">Towns</button>
+      <button role="tab" data-mode="seats">Constituencies</button>
+      <button role="tab" data-mode="demo">Demography</button>
+    </nav>
+
+    <section class="year-box">
+      <div class="year-head">
+        <span class="label">Year</span>
+        <span id="year-label" class="year">—</span>
+        <button id="play" class="icon-btn" aria-label="Play through the years" title="Play through the years">▶</button>
+      </div>
+      <input id="year" type="range" min="1951" max="1959" step="1" value="1959" aria-label="Year">
+      <div id="year-note" class="note"></div>
+    </section>
+
+    <section id="controls"></section>
+    <section id="legend"></section>
+    <section id="info" hidden></section>
+
+    <div class="search">
+      <input id="search" list="search-list" placeholder="Find a taluk, seat or town…" aria-label="Search">
+      <datalist id="search-list"></datalist>
+    </div>
+
+    <footer class="credits">
+      Boundaries from <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (ODbL),
+      folded into 1950s taluks · relief: Copernicus GLO-90 DEM · rivers: HydroSHEDS · Natural Earth ·
+      places: GeoNames (CC BY), © OpenStreetMap contributors. Seat shapes are schematic.
+      <a href="README.md" target="_blank">About this atlas</a>
+    </footer>
+  </div>
+</aside>
+
+<div id="tip" hidden></div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>
