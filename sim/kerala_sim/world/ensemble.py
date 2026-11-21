@@ -6,6 +6,7 @@ last month, any halt, the non-convergence count) and alarms.json (empty until th
 Nothing here is canon: the kickoff is evidence for the user's proposal (propose)."""
 from __future__ import annotations
 
+import json
 import math
 import os
 from concurrent.futures import ProcessPoolExecutor
@@ -50,7 +51,23 @@ def run_seed(task: tuple) -> dict:
         choices = sorted(getattr(g, "adopted_at", {}))                 # ids adopted or enacted by the agent (canon is never in adopted_at)
         forks = [dict(p, month=lbl) for lbl, rec in w.history.items() for p in (rec.get("proposals") or []) if p.get("engine") == "government" and p.get("kind") == "fork"]
     return {"seed": seed, "last": w.tick.label if w.tick else None, "halt": w.halt, "nonconvergence": nonconv,
-            "rows": rows, "decisions": decisions, "choices": choices, "forks": forks}
+            "rows": rows, "decisions": decisions, "choices": choices, "forks": forks, "fiscal": fiscal_of(w, g)}
+
+
+def fiscal_of(w, g) -> dict:
+    """B7: the year's July budget, Annual Plan and financing mix as the seed left them (read by propose.section_fiscal)."""
+    def _get(c):
+        try:
+            return w.get(c, "kickoff")
+        except Exception:
+            return None
+    b = _get("government.budget") or {}
+    keep = ("label", "revenue_lakh", "revenue_before_measures_lakh", "tax_measures_lakh", "spending_lakh", "deficit_lakh", "heads", "recap")
+    plan = _get("government.plan")
+    fin = getattr(g, "financing", None) if g is not None else None
+    return json.loads(json.dumps({"budget": {k: b.get(k) for k in keep if k in b}, "plan": plan, "financing": fin,
+                                  "plan_credit_draw": getattr(g, "plan_credit_draw", None) if g is not None else None},
+                                 default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
 
 
 def kickoff(year: int, mc: int | None = None, end: str | None = None, procs: int | None = None,
@@ -85,6 +102,7 @@ def kickoff(year: int, mc: int | None = None, end: str | None = None, procs: int
         r.save_json("decisions", decisions)
         r.save_json("seeds", per_seed)
         r.save_json("forks", [{"seed": res["seed"], "choices": res["choices"], "forks": res["forks"]} for res in results])      # read by propose.section_forks
+        r.save_json("fiscal", [{"seed": res["seed"], **(res.get("fiscal") or {})} for res in results])      # B7: read by propose.section_fiscal
         r.save_json("alarms", [])
     print(summary)
     return r.dir

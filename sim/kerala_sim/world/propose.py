@@ -117,6 +117,64 @@ def section_forks(kd: Path) -> list[str]:
     return out
 
 
+def _num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return float("nan")
+
+
+def section_fiscal(kd: Path) -> list[str]:
+    """B7: the July budget, the Annual Plan and the financing mix across the seeds (`fiscal.json` of the kickoff, from 1960)."""
+    p = Path(kd) / "fiscal.json"
+    if not p.is_file():
+        return ["No `fiscal.json` in this kickoff (kickoffs before build B7, 2026-11-21): read the budget from a look-ahead (`world lookahead`)."]
+    recs = json.loads(p.read_text(encoding="utf-8"))
+    rows = [("revenue (with the year's tax measures)", lambda r: (r.get("budget") or {}).get("revenue_lakh")),
+            ("of which tax measures", lambda r: (r.get("budget") or {}).get("tax_measures_lakh")),
+            ("spending", lambda r: (r.get("budget") or {}).get("spending_lakh")),
+            ("deficit", lambda r: (r.get("budget") or {}).get("deficit_lakh")),
+            ("recapitalisation", lambda r: ((r.get("budget") or {}).get("recap") or {}).get("amount_lakh")),
+            ("signed credits drawn in the Plan", lambda r: r.get("plan_credit_draw"))]
+    out = ["Rs lakh, 10th / 50th / 90th percentile across the seeds (the government's July budget as the seed left it).", "",
+           "| Item | 10th | 50th | 90th |", "|---|---:|---:|---:|"]
+    for name, f in rows:
+        lo, mid, hi = _band([_num(f(r)) for r in recs])
+        if mid is not None:
+            out.append(f"| {name} | {_fmt(lo)} | {_fmt(mid)} | {_fmt(hi)} |")
+    plans = [r.get("plan") for r in recs if isinstance(r.get("plan"), dict)]
+    if plans:
+        keys = sorted({k for pl in plans for k, v in pl.items() if isinstance(v, (int, float)) and not isinstance(v, bool)})
+        out += ["", "Annual Plan (numeric fields, median across seeds): " + ", ".join(
+            f"{k} {_fmt(float(np.median([_num(pl.get(k)) for pl in plans])))}" for k in keys[:14])]
+    fins = [r.get("financing") for r in recs if isinstance(r.get("financing"), dict)]
+    if fins:
+        keys = sorted({k for f in fins for k, v in f.items() if isinstance(v, (int, float)) and not isinstance(v, bool)})
+        out += ["", "Financing mix (median across seeds): " + ", ".join(
+            f"{k} {_fmt(float(np.median([_num(f.get(k)) for f in fins])))}" for k in keys[:14])]
+    return out
+
+
+def section_links(year: int) -> list[str]:
+    """B7: every link (`*.live_from`) and its state in January of the year, from the param tree (as tools/lever_index.py --links)."""
+    from .params_tree import ParamTree
+    tree = ParamTree.load()
+    label = f"{year}-01"
+    live, shadow, off = [], [], []
+    for path in sorted(tree.params):
+        if not path.endswith(".live_from"):
+            continue
+        try:
+            y = int(tree.value(path, label))
+        except (TypeError, ValueError):
+            continue
+        name = path[: -len(".live_from")]
+        (off if y >= 9999 else live if year >= y else shadow).append(f"{name} ({y})" if y < 9999 else name)
+    return [f"Live in {year}: " + (", ".join(live) or "none") + ".", "",
+            f"Dated for a later year: " + (", ".join(shadow) or "none") + ".", "",
+            f"Off (9999, undated; a live date is the user's): {len(off)} links."]
+
+
 def build(year: int) -> str:
     """The generated proposal text (the section, without the file it goes into)."""
     kd = kickoff_dir(year)
@@ -140,6 +198,12 @@ def build(year: int) -> str:
         "The government agent's flagged choices and the choices the ensemble splits on (Claude adds the knock-on differences and a recommendation).",
         "",
         *section_forks(kd),
+        "",
+        "### 2a. The budget, the Annual Plan and the financing mix",
+        *section_fiscal(kd),
+        "",
+        "### 2b. Links in force",
+        *section_links(year),
         "",
         "### 3. Scheduled events",
         *section_scheduled(year),
