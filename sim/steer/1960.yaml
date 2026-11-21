@@ -29,7 +29,10 @@ parliament:           # B1 (a): the user is Leader of the House for 1960; each s
       order: [kerala_village_panchayats_amendment_bill_1960, kerala_legislature_removal_of_disqualifications_bill_1960, kerala_abkari_second_amendment_bill_1960, kerala_abkari_third_amendment_bill_1960]
       marks: [{bill: kerala_finance_bill_1960, stage: third}]
       decisions: {"kerala_finance_bill_1960:third": proceed}   # halt 4 (user 2026-11-21): proceed
-    "1960-winter": {}
+    "1960-winter":     # halt 5 (user 2026-11-21: all as recommended): W1 (a) order, W2 (a) all as paper, W3 (a) defer the GST second amendment, W4 (a) no marks, W5 (a) the rice floor kept
+      accepted: true
+      order: [kerala_village_panchayats_second_amendment_bill_1960]
+      defer: [kerala_general_sales_tax_second_amendment_bill_1960]
 campaign:             # halt 3 (August, user 2026-11-21): the campaign turns toward the CPK on the land report and poverty
   "1960-local": {accepted: true, effort: {communist_party: 0.3, kerala_state_congress: -0.2}, stand_down: [], note: "user: increase the CPK's turnout and reduce the KSC's, on displeasure at the handling of the land issue and the higher poverty rate (Claude's sizes within the 0.5 cap)"}
 elections:

@@ -400,3 +400,5 @@ and Weights and Measures.
 The 1961 election campaign has its own halt next, after this session: the KSC-League question (L2), manifestos and effort.
 
 **Recommended: W1 (a), W2 (a), W3 (a), W4 (a), W5 (a).**
+
+**Answer (user, 2026-11-21): "All as recommended".** W1 (a), W2 (a), W3 (a), W4 (a), W5 (a).
