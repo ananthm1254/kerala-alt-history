@@ -25,6 +25,7 @@ aliases: [Agricultural Income Tax (Amendment) Act 1961, Kerala Agricultural Inco
 | Schedule | the full 1957-58 schedule |
 | Companies | 25%, rising to 35% on agricultural income over Rs 1 lakh |
 | Expected yield | about Rs 110 lakh a year |
+| Text | [[The Kerala Agricultural Income Tax (Amendment) Act, 1961 (text)|Authorised English text]] |
 
 </div>
 

@@ -478,9 +478,9 @@ No month pages from 1960 (user, 2026-11-21); this list is the year's record.
 
   It goes to a select committee, to pass by March 1962.
 - 3 Nov (◆): the [[Kerala National Food Security Corporation Act 1961]] passes on a voice vote (Senate 37-0; assent 18 November,
-  Act 20). It establishes the Corporation from 1 April 1962, which will take over the ration.
+  Act 20; [[The Kerala National Food Security Corporation Act, 1961 (text)|text]]). It establishes the Corporation from 1 April 1962, which will take over the ration.
 - 6 Nov (◆): the [[Kerala Agricultural Income Tax (Amendment) Act 1961]] restores the full 1957-58 schedule from 1 April 1962
-  (companies 25-35%). It is carried 83-9 after the CPK walks out, calling it too little, too late (assent 27 November, Act 23).
+  (companies 25-35%). It is carried 83-9 after the CPK walks out, calling it too little, too late (assent 27 November, Act 23; [[The Kerala Agricultural Income Tax (Amendment) Act, 1961 (text)|text]]).
 - November (S): **Soviet funding of the CPK is exposed again** (about Rs 8.3 lakh a year). The Government refers it to the
   police under the [[Kerala Foreign Contributions (Regulation) Act 1957]] and lays a statement before the House (◆).
 - 5-14 Nov (R): Nehru visits the United States.

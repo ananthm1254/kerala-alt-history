@@ -2,6 +2,7 @@
 
 The fixes and builds found while running 1961 go in this list, to be picked up in a build session (skill year-builds) **before the
 1962 year starts**. The year session adds items as it finds them and finalises the list at approval (skill year-approve).
+- **Final at the 1961 approval, 2026-11-22:** A1-A9, C1-C22, M1-M6, D1. The 1962 kickoff needs D1 (copy `land-reforms-1961` into `sim/steer/1962.yaml`).
 - **Started 2026-11-21** at the close of the 1961 build session, with the items it carried (`collab/BUILDS-BEFORE-1961.md` Status).
 - A build session works down this file. For each item it marks the status here, logs any assumption in `sim/ENGINES.md`, adds a test,
   and runs the full suite once at the end.

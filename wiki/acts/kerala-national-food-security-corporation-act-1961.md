@@ -23,6 +23,7 @@ aliases: [Food Security Corporation Act 1961, Kerala National Food Security Corp
 | Assent | 18 November 1961, by [[Chithira Thirunal]] |
 | Establishes | the [[Kerala National Food Security Corporation]] from 1 April 1962 |
 | Minister | Food and Supply |
+| Text | [[The Kerala National Food Security Corporation Act, 1961 (text)|Authorised English text]] |
 
 </div>
 
