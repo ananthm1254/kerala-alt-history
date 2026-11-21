@@ -2,3 +2,4 @@
 
 1. Domain 1: Kerala tax rate changes and Finance Commission/central transfers by year 1962-66 (sales tax rates, agricultural income tax, land tax), to replace the logged default tax.buoyancy 1.1 and the deficit-target rule (V3-36).
 1. (also) Domain 1b: the central rice allotment to Kerala by year 1962-66 (lakh tonnes) and the ration quantity per adult, to replace the guessed rice.allotment schedule (V3-37).
+1. (also) Domain 1c: Kerala unemployment and underemployment by year 1961-66 (NSS or live register), to check the legacy 5-10% shape that labour.absorb_growth is tuned to (V3-38).

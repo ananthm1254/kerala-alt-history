@@ -1,0 +1,87 @@
+# Coverage: every engine key in sim/params/engines.yaml (79)
+
+Status at the end of domain 1 (full rebuild). v3 owner = the core that carries it. replaced = rewritten in v3; wrapped = the legacy kernel driven from v3 state as a library; held = not yet covered, the cutover value is kept. The status column says what is done and what comes next.
+
+| Engine key | v3 owner | Kind | Status |
+|---|---|---|---|
+| worldfate | boundary: canon-mode fate (real events) | held | not yet (domain 2 with the Acts contract) |
+| canon | boundary: canon record | held | not yet |
+| params | levers (core_v3.yaml, Levers.set) | replaced | done for the slice; steering by set_param in domain 2 |
+| acts | legislature_core (Acts contract) | wrapped | not yet (domain 2) |
+| drivers | world_boundary | replaced | done (rain, world prices, peg) |
+| climate | world_boundary (rain to rice indices) | replaced | done |
+| population | demography (total population growth) | replaced | slice; cohort kernel to be wrapped in domain 4 |
+| society | society core | wrapped | not yet (domain 5) |
+| agriculture | production (rice, 13 sectors) | replaced | slice: aggregate; rice trend and allotment in domain 1b; crop detail in domain 3 (needs data) |
+| agriculture_v2 | production | replaced | slice: aggregate; domain 3 |
+| health | health core | wrapped | not yet (domain 5) |
+| money | finance_ledger | replaced | done |
+| money_v2 | finance_ledger | replaced | done |
+| plantations | production | replaced | slice: one sector; domain 3 |
+| labour | households (labour demand, unemployment) + production (wages) | replaced | done (domain 1c); bargaining and strikes not yet |
+| government | fiscal + legislature_core | replaced | fiscal done; decisions in domain 2 |
+| community | society core | wrapped | not yet (domain 5) |
+| firms_agent | production + finance (firms) | replaced | slice |
+| foreign | market_trade, BoP | replaced | slice; domain 6 |
+| capacity_state | infrastructure core | held | not yet (domain 8) |
+| identity | society core | wrapped | not yet (domain 5) |
+| capacity | infrastructure core | held | not yet (domain 8) |
+| payroll | fiscal (pay bill) | replaced | done |
+| transport | infrastructure core | held | not yet (domain 8) |
+| migration | demography (migration) | wrapped | not yet (domain 4) |
+| commodities | market_trade (prices, rice stock) | replaced | done |
+| development | infrastructure core | held | not yet (domain 8) |
+| builds | fiscal / levers | held | not yet (domain 2) |
+| exchanges | market_trade | held | not yet |
+| festivals | society core | held | not yet (domain 8) |
+| hazards | world_boundary (shocks, ensemble mode) | held | not yet |
+| disasters | world_boundary (shocks) | held | not yet |
+| negotiations | legislature_core | held | not yet |
+| effects | legislature_core (effects contract) | wrapped | not yet (domain 2) |
+| econ_plan | fiscal (Annual Plan, July step) | replaced | done (domain 1a) |
+| sport | sport core | held | not yet (domain 8) |
+| people | actors core | held | not yet (domain 8) |
+| actors | actors core | held | not yet (domain 8) |
+| flows | ledger settlement legs | replaced | done |
+| households | households core (450 cells) | replaced | done |
+| econ | tick.record (annual figures) | replaced | slice |
+| politics | politics_core | wrapped | done (no legislature) |
+| legislature | legislature_core | wrapped | not yet (domain 2) |
+| demography | demography | replaced | slice; cohort kernel to be wrapped in domain 4 |
+| econ_m | production + market_trade | replaced | done |
+| rbk | finance_ledger (RBK block) | replaced | done |
+| ledger | ledger.py (the signed balance sheet) | replaced | done (I-1..I-4, I-6) |
+| imports | market_trade (Armington imports) | replaced | done |
+| rbk_policy | finance_ledger (cover rule, Bank Rate) | replaced | slice: cover rule; Bank Rate and SLR wiring in domain 7 |
+| accounts | tick.record and annual close | replaced | slice |
+| finance | finance_ledger | replaced | done |
+| toyclock | n/a (toy test engine) | held | not needed |
+| toyreader | n/a (toy test engine) | held | not needed |
+| toyrandom | n/a (toy test engine) | held | not needed |
+| toylag | n/a (toy test engine) | held | not needed |
+| toyannual | n/a (toy test engine) | held | not needed |
+| toycanon | n/a (toy test engine) | held | not needed |
+| phase3 | n/a (retired phase marker) | held | not needed |
+| phase4 | n/a (retired phase marker) | held | not needed |
+| worlddelta | tick (world boundary) | held | not yet |
+| worldmarkets | world_boundary | replaced | done |
+| worldtrade | market_trade (exports and imports) | replaced | slice; India as neighbour in domain 6 |
+| prod | production (prod kernel) | wrapped | not yet; slice uses 13 aggregate sectors |
+| education | education core | wrapped | not yet (domain 5) |
+| research | research core | held | not yet (domain 8) |
+| land | land core | wrapped | not yet (domain 5) |
+| tax | fiscal (assessment and collection, buoyancy) | replaced | done (domain 1a) |
+| abkari | fiscal (excise) | replaced | excise yield in the slice; policy in domain 8 |
+| infra | infrastructure core | held | not yet (domain 8) |
+| distribution | fiscal (ration, rice) | replaced | slice: ration scheme with allotment (domain 1b); leakage not yet |
+| abroad | remittances (households) | replaced | slice: remittance flow from the cutover; domain 4 |
+| trade | market_trade | replaced | slice; domain 6 |
+| society_v2 | society core | wrapped | not yet (domain 5) |
+| justice | justice core | held | not yet (domain 8) |
+| fisheries | production | replaced | slice: one sector; domain 3 |
+| environment | environment core | held | not yet (domain 8) |
+| sport_talent | sport core | held | not yet (domain 8) |
+| investment | market_trade (investment demand), fiscal Plan | replaced | slice; blueprint gate in domain 7 |
+| worldresponse | world_boundary | held | not yet (domain 6) |
+
+Counts: {'held': 30, 'replaced': 36, 'wrapped': 13}. Honest note: replaced for most keys means the slice aggregate version, not the legacy detail; those entries name the domain that adds detail.

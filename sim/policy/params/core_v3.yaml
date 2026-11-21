@@ -455,6 +455,11 @@ levers:
     tier: calibration
     unit: share
     value: 0.2
+  labour.absorb_growth:
+    note: 'V3-38: the share of labour-force growth taken up by informal work rises with the trailing 12-month growth of real output (tuned to the legacy 5 to 10 percent shape; a guess, question to Gemini)'
+    tier: calibration
+    unit: x
+    value: 10.0
   labour.elasticity:
     note: employment elasticity to deseasonalised output by sector
     tier: calibration
@@ -493,7 +498,7 @@ levers:
     note: 'share of the labour force growth absorbed outside the 13 sectors (self-employment, informal work: V3-30)'
     tier: calibration
     unit: share
-    value: 0.5
+    value: 0.0
   plan.scale:
     note: Annual Plan capital spending relative to the 1961 level
     tier: policy

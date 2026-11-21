@@ -224,7 +224,12 @@ class Households:
         sec = s.sec
         # ---- employment: sectors demand L_total; the cells' labour force supplies; class chance spreads the unemployment
         LF = P * cal["lf_rate"]
-        E_total = float(m["L_s"].sum() + cal["emp_other"] + float(sim.L("labour.informal_absorb")) * (LF.sum() - s.marks["labour_force"]))
+        qr = h.setdefault("q_ring", [])
+        qr.append(float(m["q"].sum()))
+        g12 = float(sum(qr[-12:]) / sum(qr[-24:-12]) - 1.0) if len(qr) >= 24 else 0.0
+        absorb = float(np.clip(float(sim.L("labour.informal_absorb")) + float(sim.L("labour.absorb_growth")) * g12, 0.0, 1.0))   # V3-38
+        m["absorb"] = absorb
+        E_total = float(m["L_s"].sum() + cal["emp_other"] + absorb * (LF.sum() - s.marks["labour_force"]))
         w = LF * cal["emp_prop"][None, None, None, :]
         E = np.minimum(w * min(E_total / max(w.sum(), 1e-9), 1.0 / cal["emp_prop"].min()), LF)
         for _ in range(8):
