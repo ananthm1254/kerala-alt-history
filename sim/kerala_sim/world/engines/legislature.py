@@ -90,7 +90,8 @@ class LegislatureMonthly(BaseEngine):
                 mb.minister = ""
         cfg = yamlcache.load(CABINET_PATH) if CABINET_PATH.is_file() else {}
         nm = self._new_ministry_on(world, tick)
-        for a in (cfg or {}).get("appointments", []):
+        steer_cab = [{"replace": True, **c} for c in ((getattr(world, "steer", None) or {}).get("cabinet") or [])] if nm else []   # A-PO-F1: the halt's names
+        for a in list((cfg or {}).get("appointments", [])) + steer_cab:
             rep = bool(nm and a.get("replace") and a["from"] == tick.label)            # A-PO-F1: a named appointment over the rule, in its month
             if a["from"] > tick.label or (any(mb.minister == a["portfolio"] for mb in house.members) and not rep):
                 continue

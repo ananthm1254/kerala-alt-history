@@ -54,7 +54,7 @@ Put the current value and the proposed one on the card for every lever a suggest
 | | `food.ration.share` (share of rice through the ration) | 0.6 (universal cards, 1957) | |
 | Labour | `labour.min_wage.coir`, `.cashew`, `.plantations` (index, end-1951 = 1) | about 1.21 each | wage floor step |
 | Covert law | `covert.law.foreign_contributions`, `covert.law.disclosure` (flags) | 1, 1 (the 1957 Acts) | |
-| Local government (A4, D44; Act 12 of 1959) | `localgov.wards.*` (2,200 people a ward, 8-15), `localgov.reserve.sc_st` (1), `reserve.women_seats` (1), `women.general_p` (0.02), `election.towns_year` (**9999**: municipal polls undated, the user's), `poll_day` 15, `count.rounds` 3, `campaign.lead_months` 3, `campaign.effort_cap` 0.5, `grant.land_revenue_share` (0.1 from 1961-04; paid from a 1961 build) | values from 1960-01 | Act, campaign halt |
+| Local government (A4, D44; Act 12 of 1959) | `localgov.wards.*` (2,200 people a ward, 8-15), `localgov.reserve.sc_st` (1), `reserve.women_seats` (1), `women.general_p` (0.02), `election.towns_year` (**9999**: municipal polls undated, the user's), `poll_day` 15, `count.rounds` 3, `campaign.lead_months` 3, `campaign.effort_cap` 0.5, `grant.land_revenue_share` (0.1 from 1961-04: paid monthly as `government.local_grant`, a July budget head and an April-June supplementary; 1961 builds A1, A-LBD-23b) | values from 1960-01 | Act, campaign halt |
 | Parliament | `parliament.money_bill_fix` (marks reach money bills; a lost money-bill division is retaken once, then a defeat) | 1 from 1960-01 (A7) | |
 | Politics | `adapter.politics.ration_effective` (J1 reads the price paid) | 1 from 1960-01 (C7) | |
 
@@ -67,6 +67,22 @@ Put the current value and the proposed one on the card for every lever a suggest
 | `shocks` `pinned_bill` with `effects` or `catalogue` | the Act's D28 effects act from assent (B3); `existing: <bill key>` pins a bill already before the House, the route to give a **routine** bill effects (B4: the order paper names the levers each routine Act could move; otherwise it is paper) |
 | `campaign: {"1960-local": {accepted, effort: {party: logit}, stand_down: [{party, division}]}}` | the answer at the local campaign stop (A3); the count runs in rounds, seat tables in the run (`count_YYYY.json`, `seats_YYYY.json`) |
 | `parliament.sessions.<s>.marks` on a Finance or Appropriation Bill | halts at its clauses or third stage (A7) |
+
+## Levers and forms added by the 1961 builds (each from 1961-01; off before, so 1952-60 replay exactly)
+| Area | Lever or form | Value | What it does |
+|---|---|---|---|
+| Election | `politics.formation.new_ministry` | 1 | A-PO-F1: a change of government brings a new Prime Minister (the lead party's leader, or its senior member) and a cabinet from the governing parties (the actors' rule fills portfolios) |
+| | `politics.formation.honeymoon_approval`, `honeymoon_blend` | 0.55, 1.0 | A-PO-F2: the new government's starting approval (the stock is the government's, not a party's) |
+| | steer `cabinet: [{id, from, portfolio, name}]` (or a `params/cabinet.yaml` appointment with `replace: true`, between years) | | the election halt's route to name a Prime Minister or minister over the rule, in its month (`portfolio: "Prime Minister, ..."` sets the PM) |
+| Campaign | `politics.campaign.endorse_leanings` | 1 | A-PC-E1: the NSS 0.75 toward the Government; the SNDP 0.25, toward the CPK; the Church and the Samastha never the CPK (per-body values in `params/politics_campaign.yaml`) |
+| Covert | `politics.covert.scandal_core_pid` | 0.4 | A-J2k: an exposure spares the funded party's own identifiers (PID at or above the value); 0 = the uniform penalty |
+| Local bodies | `localgov.grant.land_revenue_share` | 0.1 from 1961-04 | the grant now moves money (above) |
+| Taxes | `tax.links.price_first_month` | 1 | A-TXE-13: a lever moving in the taxation link's first live month is priced |
+| Parliament | `ordinance_life_from` (params/legislature.yaml) | 1961-01 | A-LG-O5: an ordinance never takes a settled bill's title; replaced only by a later Act, recorded |
+
+**Timing of tax measures (A-TXE-13):** a measure in month m of year y is a full-year row for year y+1. Rows posted January-July y show in
+the July y speech's measures; rows posted August-December y enter the January y+1 plan's revenue (the July y+1 speech's base). The
+months left in year y are not collected (a later build).
 
 Look-ahead for a card (B6): `python -m kerala_sim.world lookahead YYYY --to YYYY-MM --out <scratch>.json` (the halted run in memory,
 autonomous; writes nothing). `world propose` shows the budget, Plan, financing bands and the links in force (B7).
@@ -83,6 +99,17 @@ revenue and workforce; every `channels` link.
 lending 35% lower); K1 `hh_class` and `politics`; K7 `poverty`; D23 `hh_income`; D1 `ration_qty`; production `retire_trend_add` and
 `investment_posts`; the taxation engine's `tax.links.budget`, `households`, `prices`, `politics` (A1, 1960 builds: shadow until the
 user dates them; the prices and politics outputs have no reader yet); and the links with no reader yet.
+
+**At 1 January 1961** (`python tools/lever_index.py --links --month 1961-01 --run world-1960-01_1960-12-steer-s1960`): as above, plus
+`tax.links.budget` **live from 1960-07** (1960 D3 a; the base files still show 9999: always read with `--run`). Still off: `households_v2`,
+F1-F9, `land.links.hh_class` and `politics`, `health_links.links.poverty`, `links.hh_income`, `links.k8.foreign_dependence`,
+`distribution.links.ration_qty`, `education.links.child_mortality`, `infra.links.network` and `air`, `trade.links.border`, `prod.live_from`,
+`tax.links.households`, `prices`, `politics`, the sport `games`, `actors_life`, `budget` and every `proposals` link. Blocked by a defect, so
+dating them does nothing useful yet: F1-F9 (lending, C1 saving; builds M3, M6), `tax.links.prices` and `politics` (no reader, C5).
+Engines: every real engine is enabled; 20 run in shadow and reach the World only through their links; `transport`, `people`,
+`agriculture_v2` and `money_v2` are retired by design (`params/world_modes.yaml`). The overlay levers of nine phase-5 engines (infra,
+distribution, abroad, society_v2, justice, fisheries, environment, sport_talent, health_links) were missing from `readers.yaml` until the
+1961 builds, so an Act's effect on them did not count; they count now.
 
 Turning one on is a proposal decision: say what it changes (the D42 backtests: `sim/backtests/links-1959-78/REPORT.md`,
 `pilot-1959-shadow/REPORT.md`), and date it by editing the lever's dated change between years.

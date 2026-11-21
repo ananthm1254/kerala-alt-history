@@ -30,8 +30,9 @@ STEER_DIR = paths.SIM / "steer"
 STATUSES = ("draft", "proposed", "approved")
 TOP_KEYS = {
     "year", "status", "seeds", "start_from", "reseed", "clear_halt", "redraw_menus", "engine_state", "autonomy",
-    "elections", "directives", "shocks", "proposals", "decisions", "bridge", "plans", "parliament", "budget", "soviet", "credits", "declined", "campaign",
+    "elections", "directives", "shocks", "proposals", "decisions", "bridge", "plans", "parliament", "budget", "soviet", "credits", "declined", "campaign", "cabinet",
 }
+CABINET_KEYS = {"id", "from", "portfolio", "name", "replace", "note"}   # A2 (1961 builds, A-PO-F1): a minister named at a halt
 SOVIET_KEYS = {"id", "label", "decision", "credit_lakh", "note"}
 DECLINED_KEYS = {"id", "kind", "label", "party", "note"}   # B1: a major draw the user declined at its halt
 CAMPAIGN_KEYS = {"accepted", "effort", "stand_down", "note"}   # A4 (D44, A-LBD-21): the answer to a local-election campaign stop
@@ -209,6 +210,12 @@ def validate(data, year: int | None = None) -> dict:
         for sd in ca.get("stand_down") or []:
             if not (isinstance(sd, dict) and isinstance(sd.get("party"), str) and sd.get("division") in CAMPAIGN_DIVISIONS) or set(sd) - {"party", "division"}:
                 raise SteerError(f"campaign {ck}: each stand_down is {{party, division}} with division one of {list(CAMPAIGN_DIVISIONS)}")
+    for cb in data.get("cabinet") or []:                    # A2 (A-PO-F1): the halt names a Prime Minister or minister (legislature reads it with params/cabinet.yaml)
+        if not (isinstance(cb, dict) and "id" in cb):
+            raise SteerError("each cabinet item is a mapping with an id")
+        _keys(cb, CABINET_KEYS, f"cabinet {cb['id']}")
+        if not _is_label(cb.get("from")) or not isinstance(cb.get("portfolio"), str) or not isinstance(cb.get("name"), str):
+            raise SteerError(f"cabinet {cb['id']}: from (YYYY-MM), portfolio and name are required")
     for cr in data.get("credits") or []:                    # A9 (A-PF-P6b): a signed foreign credit and its draw schedule through the Annual Plan
         if not (isinstance(cr, dict) and "id" in cr):
             raise SteerError("each credits item is a mapping with an id")

@@ -181,3 +181,23 @@ def test_c15_a_lever_moving_in_the_links_first_month_is_priced():
     assert cal and cal.get("priced_first_month") is True
     off, _ = _first_live_run(False)
     assert off == []
+
+
+def test_a2_steer_cabinet_form_validates_and_reaches_the_house():
+    """A2 (A-PO-F1): a steer `cabinet` entry is validated and seats the named member over the rule in its month."""
+    from types import SimpleNamespace
+    from kerala_sim.world import steer as S
+    from kerala_sim.world.contract import Tick
+    from kerala_sim.world.engines.legislature import LegislatureMonthly as LegEngine
+    with pytest.raises(S.SteerError):
+        S.validate({"year": 1961, "seeds": {"canon": 1961}, "cabinet": [{"id": "x", "portfolio": "Finance", "name": "A"}]})
+    st = S.validate({"year": 1961, "seeds": {"canon": 1961}, "cabinet": [{"id": "c1", "from": "1961-03", "portfolio": "Finance", "name": "B. Member"}]})
+    assert st["cabinet"][0]["name"] == "B. Member"
+    m = lambda name, party, minister="": SimpleNamespace(name=name, party=party, minister=minister, seat="S", pid=name, dead=False, speaker=False)
+    house = SimpleNamespace(members=[m("A. Member", "cpk", "Finance"), m("B. Member", "cpk")], gov=["cpk"], parties={"cpk": {"short": "CPK"}}, pm="")
+    eng = LegEngine.__new__(LegEngine)
+    eng.leg = SimpleNamespace(house=house, run_id="t", P={})
+    world = SimpleNamespace(steer=st, by_key={}, param=lambda p, l: 1.0)
+    eng._vacancies = lambda *a, **k: []
+    eng._sync_house(world, Tick(1961, 3), None)
+    assert [x.name for x in house.members if x.minister == "Finance"] == ["B. Member"]

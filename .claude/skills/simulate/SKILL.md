@@ -136,6 +136,7 @@ catalogue families, the levers halts use most, the links in force and why some a
 | Giving a bill (new or routine) its contents' effects | a `pinned_bill` shock with `effects` or `catalogue` (`existing: <bill key>` for one already before the House): they act from assent (B3, B4) |
 | A ration price cut or rise | the catalogue step or `set_param food.ration.issue_price`: from 1960 it moves the price charged (A2); quote it from `agriculture.ration` |
 | A session's order, deferrals, withdrawals, select committees, marks | `parliament.sessions.<s>` keys |
+| A new ministry after an election: the Prime Minister and ministers | the engine's default from 1961 (the lead party's leader, the appointment rule; A-PO-F1); to name them, steer `cabinet` `{id, from, portfolio, name}` (a portfolio starting "Prime Minister" sets the PM); the honeymoon approval `set_param politics.formation.honeymoon_approval` |
 | A recapitalisation of the industry account; rice imports | `set_param fiscal.recap.forced_lakh` (A5); `food.imports.floor_months`, `cap_mult` (A8) |
 | Anything else (an institution, a programme) | the builds file; the canon text says what was decided and when it takes effect |
 
