@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -297,6 +298,15 @@ def cmd_resume(args):
     print(f"Run completed: {out_dir}")
 
 
+def cmd_lookahead(args):
+    """B6: carry a halted steering run, in memory and autonomously, to a later month; print the card's summary, write the JSON to --out."""
+    from .lookahead import lookahead, summary_md
+    res = lookahead(int(args.year), args.to, run_dir=(paths.RUNS / args.run) if args.run else None)
+    if args.out:
+        Path(args.out).write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
+    print(summary_md(res))
+
+
 def cmd_catalogue(args):
     from .catalogue import Catalogue
     cat = Catalogue.load()
@@ -388,6 +398,12 @@ def main(argv=None):
     p_res.add_argument("--no-snapshots", action="store_true", help="No monthly snapshots")
     p_res.add_argument("--no-log", action="store_true", help="Do not write to LOG.md")
 
+    p_look = sub.add_parser("lookahead", help="B6: a halted steering run carried in memory (autonomous, not canon) to a later month for the halt card")
+    p_look.add_argument("year", type=str, help="The steering year (steer/YYYY.yaml, as edited for the card)")
+    p_look.add_argument("--to", type=str, required=True, help="The last month to run (YYYY-MM)")
+    p_look.add_argument("--run", type=str, default=None, help="The halted run id (default: the year's steering run)")
+    p_look.add_argument("--out", type=str, default=None, help="Write the full result as JSON here (a scratch path)")
+
     # kickoff
     p_kick = sub.add_parser("kickoff", help="Ensemble of the year from its steering file (N seeds in parallel)")
     p_kick.add_argument("year", type=int, help="Year (steer/<year>.yaml)")
@@ -444,6 +460,8 @@ def main(argv=None):
         cmd_rollback(args)
     elif args.subcommand == "resume":
         cmd_resume(args)
+    elif args.subcommand == "lookahead":
+        cmd_lookahead(args)
     elif args.subcommand == "ref":
         cmd_ref(args)
 
