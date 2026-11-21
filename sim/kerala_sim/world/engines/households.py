@@ -415,6 +415,7 @@ class Households(BaseEngine):
                 rent[d, :, :, oi] += pay.sum() * owner_pop / owner_pop.sum()
         pre = wage + other_inc + surp + rent                         # before direct tax, Rs lakh
         # direct tax on the tail above the exemption
+        tax_link_cls = None
         y_pre = pre.reshape(-1) * 1e5 / np.maximum(Pf, 1e-9)
         sg = sig.reshape(-1)
         t = float(cfg["tax_exemption"]) * 1.0
@@ -426,6 +427,14 @@ class Households(BaseEngine):
         tail = np.maximum(np.nan_to_num(tail), 0.0) * Pf
         if tax_total > 0:
             share = tail / tail.sum() if tail.sum() > 0 else pre.reshape(-1) / max(pre.sum(), 1e-300)
+            from . import tax as tax_eng                         # A1 (D43 5, A-TXE-8): while tax.links.households is live each class bears the engine's share
+            cs = (tax_eng.read(world, tick.label, "households") or {}).get("direct_share_by_class")
+            if cs and sum(cs) > 0 and len(cs) == len(cfg["class_order"]):
+                cls = np.arange(Pf.size) % len(cs)
+                pre_f = np.maximum(pre.reshape(-1), 0.0)
+                den = np.bincount(cls, weights=pre_f, minlength=len(cs))
+                share = (np.asarray(cs, float) / float(sum(cs)))[cls] * pre_f / np.maximum(den[cls], 1e-300)
+                tax_link_cls = [float(x) for x in np.bincount(cls, weights=tax_total * share, minlength=len(cs))]
         else:
             share = np.zeros_like(tail)
         income = (pre.reshape(-1) - tax_total * share)
@@ -593,6 +602,7 @@ class Households(BaseEngine):
             "class_share_by_division": [[float(P[d, ..., k].sum() / max(P[d].sum(), 1e-9)) for k in range(K)] for d in range(D)],
             "class_pop_share": [float(P[..., k].sum() / P.sum()) for k in range(K)],
             "income_by_source_lakh": {"wage": float(wage.sum()), "other": float(other_inc.sum()), "surplus": float(surp.sum()), "tax": float(tax_total)},
+            **({"direct_tax_by_class_lakh": tax_link_cls} if tax_link_cls is not None else {}),
             "transition": self.last_transition,
         }
         if flows is not None:                                  # T-0095: from the switch month only

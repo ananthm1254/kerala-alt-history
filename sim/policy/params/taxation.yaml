@@ -1,0 +1,267 @@
+# D43 A1: the taxation engine's levers (kerala_sim/world/engines/tax.py; structure and data in params/taxation.yaml; ENGINES.md A-TXE-1..12).
+# The old levers tax.sales.rate, tax.agri_income.schedule and tax.plantation.rs_per_acre are in tax_labour_food.yaml.
+# A schedule of bands: exempt_rs, then bands b1..bn each with an upper limit and a rate, then the top rate above the last limit.
+
+tax.pit.exempt_rs:
+  unit: "Rs a household a year"
+  default: 3000
+  changes: []
+  note: "A-TXE-2: the income-tax exemption limit (FA 1958, RT 2.1: Rs 3,000); a household is one tax unit"
+
+tax.pit.b1.upto_rs:
+  unit: "Rs a household a year"
+  default: 5000
+  changes: []
+  note: "A-TXE-2: upper limit of band 1 above the exemption (FA 1958 Part I (A) shape, RT 2.1)"
+
+tax.pit.b1.rate:
+  unit: "share"
+  default: 0.03
+  changes: []
+  note: "A-TXE-2: marginal rate of band 1"
+
+tax.pit.b2.upto_rs:
+  unit: "Rs a household a year"
+  default: 7500
+  changes: []
+  note: "A-TXE-2: upper limit of band 2 above the exemption (FA 1958 Part I (A) shape, RT 2.1)"
+
+tax.pit.b2.rate:
+  unit: "share"
+  default: 0.06
+  changes: []
+  note: "A-TXE-2: marginal rate of band 2"
+
+tax.pit.b3.upto_rs:
+  unit: "Rs a household a year"
+  default: 10000
+  changes: []
+  note: "A-TXE-2: upper limit of band 3 above the exemption (FA 1958 Part I (A) shape, RT 2.1)"
+
+tax.pit.b3.rate:
+  unit: "share"
+  default: 0.09
+  changes: []
+  note: "A-TXE-2: marginal rate of band 3"
+
+tax.pit.b4.upto_rs:
+  unit: "Rs a household a year"
+  default: 12500
+  changes: []
+  note: "A-TXE-2: upper limit of band 4 above the exemption (FA 1958 Part I (A) shape, RT 2.1)"
+
+tax.pit.b4.rate:
+  unit: "share"
+  default: 0.11
+  changes: []
+  note: "A-TXE-2: marginal rate of band 4"
+
+tax.pit.b5.upto_rs:
+  unit: "Rs a household a year"
+  default: 15000
+  changes: []
+  note: "A-TXE-2: upper limit of band 5 above the exemption (FA 1958 Part I (A) shape, RT 2.1)"
+
+tax.pit.b5.rate:
+  unit: "share"
+  default: 0.14
+  changes: []
+  note: "A-TXE-2: marginal rate of band 5"
+
+tax.pit.b6.upto_rs:
+  unit: "Rs a household a year"
+  default: 20000
+  changes: []
+  note: "A-TXE-2: upper limit of band 6 above the exemption (FA 1958 Part I (A) shape, RT 2.1)"
+
+tax.pit.b6.rate:
+  unit: "share"
+  default: 0.18
+  changes: []
+  note: "A-TXE-2: marginal rate of band 6"
+
+tax.pit.top_rate:
+  unit: "share"
+  default: 0.25
+  changes: []
+  note: "A-TXE-2 (weak): marginal rate above band 6 (FA 1958 basic 25% above Rs 20,000; the super-tax up to 45% is not used)"
+
+tax.cit.rate:
+  unit: "share"
+  default: 0.3
+  changes: []
+  note: "A-TXE-3 (weak): company income tax, flat on profits (FA 1958 Part I (B), RT 2.1: 30%; super-tax left out)"
+
+tax.ait.exempt_rs:
+  unit: "Rs an assessee a year"
+  default: 3000
+  changes: []
+  note: "A-TXE-4 (weak): agricultural income tax exemption; the principal Schedule is not found for T-C (RT 1.2), the FA 1958 shape is used"
+
+tax.ait.b1.upto_rs:
+  unit: "Rs an assessee a year"
+  default: 5000
+  changes: []
+  note: "A-TXE-4 (weak): upper limit of AIT band 1"
+
+tax.ait.b1.rate:
+  unit: "share"
+  default: 0.03
+  changes: []
+  note: "A-TXE-4 (weak): marginal rate of AIT band 1, before the multiple tax.agri_income.schedule"
+
+tax.ait.b2.upto_rs:
+  unit: "Rs an assessee a year"
+  default: 7500
+  changes: []
+  note: "A-TXE-4 (weak): upper limit of AIT band 2"
+
+tax.ait.b2.rate:
+  unit: "share"
+  default: 0.06
+  changes: []
+  note: "A-TXE-4 (weak): marginal rate of AIT band 2, before the multiple tax.agri_income.schedule"
+
+tax.ait.b3.upto_rs:
+  unit: "Rs an assessee a year"
+  default: 10000
+  changes: []
+  note: "A-TXE-4 (weak): upper limit of AIT band 3"
+
+tax.ait.b3.rate:
+  unit: "share"
+  default: 0.09
+  changes: []
+  note: "A-TXE-4 (weak): marginal rate of AIT band 3, before the multiple tax.agri_income.schedule"
+
+tax.ait.b4.upto_rs:
+  unit: "Rs an assessee a year"
+  default: 15000
+  changes: []
+  note: "A-TXE-4 (weak): upper limit of AIT band 4"
+
+tax.ait.b4.rate:
+  unit: "share"
+  default: 0.14
+  changes: []
+  note: "A-TXE-4 (weak): marginal rate of AIT band 4, before the multiple tax.agri_income.schedule"
+
+tax.ait.b5.upto_rs:
+  unit: "Rs an assessee a year"
+  default: 20000
+  changes: []
+  note: "A-TXE-4 (weak): upper limit of AIT band 5"
+
+tax.ait.b5.rate:
+  unit: "share"
+  default: 0.18
+  changes: []
+  note: "A-TXE-4 (weak): marginal rate of AIT band 5, before the multiple tax.agri_income.schedule"
+
+tax.ait.top_rate:
+  unit: "share"
+  default: 0.25
+  changes: []
+  note: "A-TXE-4 (weak): marginal rate above band 5"
+
+tax.ait.company_rate:
+  unit: "share"
+  default: 0.25
+  changes: []
+  note: "A-TXE-4: flat AIT on companies' agricultural income (RT 1.2: 25 nP in the rupee, super-tax left out); also multiplied by tax.agri_income.schedule"
+
+tax.ait.uplift_slabs:
+  unit: "slabs"
+  default: 0
+  changes: [{from: "1959-07", value: 1, by: "canon: Agricultural Income Tax (Amendment) Act 1959 (Act 2 of 1959)"}]
+  note: "A-TXE-4: Act 2 of 1959 s.3: plantations and holdings over tax.ait.uplift_acres pay each slab at the rate of the slab this many places higher (the top slab at the top rate)"
+
+tax.ait.uplift_acres:
+  unit: "acres"
+  default: 15
+  changes: []
+  note: "A-TXE-4: the acreage line of the uplift (Act 2 of 1959: 15 acres)"
+
+tax.ait.exempt_acres:
+  unit: "acres"
+  default: 0
+  changes: []
+  note: "A-TXE-4: holdings under this size pay no AIT (0: the Act taxes all holdings above its income exemption)"
+
+tax.ait.small_plantations:
+  unit: "switch"
+  default: 0
+  changes: []
+  note: "A-TXE-4: 1 brings smallholder plantation income into the AIT (0: out)"
+
+tax.sales.luxury_rate:
+  unit: "share"
+  default: -1
+  changes: []
+  note: "A-TXE-5: sales tax on the luxury group (durables); -1 follows the general rate (one rate, as in 1959)"
+
+tax.sales.food_grain_rate:
+  unit: "share"
+  default: 0
+  changes: []
+  note: "A-TXE-5: sales tax on foodgrains (rice, other cereals, pulses); 0 exempt, the real 1957-61 practice (RT 3.1; 1% single-point from 1961-62)"
+
+tax.sales.dealer_threshold_rs:
+  unit: "Rs a year"
+  default: 10000
+  changes: []
+  note: "A-TXE-5: dealers under this turnover pay no sales tax (RT 3.1: Rs 10,000)"
+
+tax.land.rs_per_acre:
+  unit: "Rs an acre"
+  default: 2.0
+  changes: []
+  note: "A-TXE-6: the basic land tax (RT 1.5: Rs 2 an acre statewide from 1957); the land revenue head is the status quo, the lever prices changes"
+
+tax.land.exempt_acres:
+  unit: "acres"
+  default: 0
+  changes: []
+  note: "A-TXE-6: holdings under this size are exempt from the basic tax (the 1961 additional land tax exempted under 2 acres)"
+
+tax.plantation.min_acres:
+  unit: "acres"
+  default: 0
+  changes: []
+  note: "A-TXE-7: plantation holdings under this size pay no plantation tax (canon 1959: none; the real 1960 Act: 5)"
+
+tax.plantation.free_acres:
+  unit: "acres"
+  default: 0
+  changes: []
+  note: "A-TXE-7: the first acres of each taxed holding that pay nothing (real 1960 Act: 2)"
+
+tax.links.budget.live_from:
+  unit: "year, or YYYYMM"
+  default: 9999
+  changes: []
+  note: "A-TXE-8: the engine's rows reach the budget and the old readers skip the owned levers; below 10000 a year (from January), else a month as YYYYMM; 9999 never (the user dates it)"
+
+tax.links.households.live_from:
+  unit: "year, or YYYYMM"
+  default: 9999
+  changes: []
+  note: "A-TXE-8: the households' direct-tax incidence follows the engine's class shares; below 10000 a year (from January), else a month as YYYYMM; 9999 never (the user dates it)"
+
+tax.links.prices.live_from:
+  unit: "year, or YYYYMM"
+  default: 9999
+  changes: []
+  note: "A-TXE-8: the engine publishes the sales-tax pass-through to the CPI (the consumer is deferred); below 10000 a year (from January), else a month as YYYYMM; 9999 never (the user dates it)"
+
+tax.links.politics.live_from:
+  unit: "year, or YYYYMM"
+  default: 9999
+  changes: []
+  note: "A-TXE-8: the engine publishes the class burden change (the consumer is deferred); below 10000 a year (from January), else a month as YYYYMM; 9999 never (the user dates it)"
+
+tax.politics.weight:
+  unit: "number"
+  default: 1.0
+  changes: []
+  note: "A-TXE-12 (weak): scale of the burden change the politics link publishes"

@@ -43,6 +43,11 @@ engines:
     # the government's tax rows (T-0068b): an instrument on a tax head of params/government.yaml `tax_effect` posts its revenue
     file: params/government.yaml
     paths: [tax.sales.rate, tax.excise.schedule, tax.plantation.rs_per_acre, tax.surcharge.yield_lakh, tax.agri_income.schedule]
+  tax:
+    # A1 (D43): the taxation engine's schedules and links (policy/params/taxation.yaml); the three old levers stay under government_tax and are also read here
+    file: kerala_sim/world/engines/tax.py
+    prefixes: [tax.pit., tax.cit., tax.ait., tax.sales., tax.land., tax.plantation., tax.links., tax.politics.]
+    also: [kerala_sim/world/engines/government.py, kerala_sim/world/engines/households.py]
   finance:
     # D22: every finance lever is read through world/fin_levers.py (the finance engine is shadow until K3)
     file: kerala_sim/world/fin_levers.py

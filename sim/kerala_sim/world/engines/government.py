@@ -773,15 +773,20 @@ class Government(BaseEngine):
             return None
         return float(rev) * float(share)
 
-    def _tax_effect(self, world, tick, instrument, ramp: float = 1.0) -> list[dict]:
+    def _tax_effect(self, world, tick, instrument, ramp: float = 1.0, posting: bool = False) -> list[dict]:
         """For each instrument item that sets a param named in params/government.yaml `tax_readers`: the yearly revenue change in Rs lakh.
         mode ratio: revenue of the head x its share x (new / current - 1) x elasticity (A-TX1, elasticity 1); mode per_unit: (new - current) x
         lakh per unit (A-TX2). A param with no current value, or no readable head, gives nothing."""
         out = []
         readers = self.cfg.get("tax_readers") or {}
+        skip = set()
+        if posting:                                         # A1 (D43 4.3): while tax.links.budget is live the taxation engine prices the levers it owns
+            from . import tax as tax_eng
+            if tax_eng.link_live(world, "budget", tick.label):
+                skip = tax_eng.owned()
         for ins in instrument or []:
             spec = readers.get(ins.get("param")) if isinstance(ins, dict) else None
-            if not spec:
+            if not spec or ins.get("param") in skip:
                 continue
             try:
                 cur = world.param(ins["param"], tick.label)
@@ -855,7 +860,7 @@ class Government(BaseEngine):
         doc["abkari"] = {"revenue_12m_lakh": am.get("revenue_12m_lakh"), "atx3_take_lakh": am.get("atx3_take_lakh"), "row_lakh": round(delta, 3)}
 
     def _post_tax_rows(self, world, tick, entry_id, instrument, ramp: float = 1.0) -> None:
-        for x in self._tax_effect(world, tick, instrument, ramp):
+        for x in self._tax_effect(world, tick, instrument, ramp, posting=True):
             self.tax_rows.append({"id": f"GT-{entry_id}-{x['param']}", "year": tick.year + 1, "kind": "add_to_revenue", "head": x["head"],
                                   "lakh": x["lakh"], "title": f"{entry_id}: {x['param']}", "source": f"policy:{entry_id}"})
 

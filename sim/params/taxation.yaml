@@ -1,0 +1,62 @@
+# D43 A1: the taxation engine (kerala_sim/world/engines/tax.py, kit kits/taxsched.py). Structure and data; every number a halt might move is a dated
+# lever in policy/params/taxation.yaml. Assumptions A-TXE-1..A-TXE-12 in ENGINES.md. Research: research/real-taxation-1955-1965.md (RT).
+shadow_from: "1960-01"          # off before (approved years replay exactly), shadow from here; links are levers tax.links.<name>.live_from (9999 = never)
+classes: [owner, tenant, labourer, worker, middle, business]
+# levers the engine owns: while tax.links.budget is live, government._tax_effect skips them (the engine prices their change; A-TXE-9)
+owned_levers: [tax.sales.rate, tax.agri_income.schedule, tax.plantation.rs_per_acre]
+land:
+  area_acres: 5400000            # A-TXE-6 (weak): cultivated area until an engine owns it
+# A-TXE-4, A-TXE-6: holdings of rural owner households by size (NSS 8th round 1953-54, T-C ownership; RT 7.1, [W]); hh and area are shares of all
+# holding households and of area; the top band is taken to 100 acres
+holdings:
+  - {lo: 0,  hi: 1,   hh: 0.662, area: 0.118}
+  - {lo: 1,  hi: 5,   hh: 0.251, area: 0.364}
+  - {lo: 5,  hi: 10,  hh: 0.057, area: 0.212}
+  - {lo: 10, hi: 25,  hh: 0.026, area: 0.171}
+  - {lo: 25, hi: 100, hh: 0.004, area: 0.135}
+plantations:
+  avg_acres: {small: 1.5, medium: 12.0, estate: 350.0}      # A-TXE-4 (weak, no source): acres in a holding by size; the number of assessees and the 15-acre line need it
+pit:
+  hh_size: 5.0                    # A-TXE-2 (weak): persons in a household; one tax unit
+  sigma: {owner: 0.62, tenant: 0.50, labourer: 0.42, worker: 0.45, middle: 0.50, business: 0.70}    # the households engine's within-cell log-sd (params/households.yaml sigma, A-HH-3)
+  agri_classes: [owner, tenant]   # land income is out of the income tax (the AIT takes it): their surplus share is excluded
+cit:
+  incorporated_share: 0.15        # A-TXE-3 (weak): share of the business class's surplus income earned by companies
+ait:
+  sigma: 1.0                      # A-TXE-4 (weak): log-sd of income across assessees
+  estate_company_share: 0.6       # A-TXE-3/4 (weak): share of estate surplus earned by companies (pays the flat company rate, out of CIT)
+st:
+  cascade: 1.25                   # A-TXE-5 (weak): multi-point turnover over final sales
+  small_dealer_share: 0.15        # A-TXE-5 (weak): share of turnover of dealers under the Rs 10,000 line
+  dealer_threshold_ref_rs: 10000
+  dealer_exponent: 0.3
+  # A-TXE-5: group -> exempt | general | luxury | food_grain (RT 3.1: foodgrains exempt 1957-61; mill cloth, sugar and tobacco left the sales tax Dec 1957;
+  # toddy, arrack and foreign liquor carry abkari; services, housing, education and medical are outside the tax)
+  groups:
+    rice: food_grain
+    other_cereals: food_grain
+    pulses: food_grain
+    fish: general
+    meat_eggs: general
+    milk: general
+    edible_oils: general
+    veg_fruit: general
+    sugar: exempt
+    spices: general
+    tea_coffee: general
+    prepared_food: general
+    toddy_arrack: exempt
+    imfl_beer: exempt
+    tobacco: exempt
+    clothing: general
+    fuel_light: general
+    housing: exempt
+    durables: luxury
+    household_goods: general
+    medical: exempt
+    education: exempt
+    transport_comm: exempt
+    entertainment_religion: exempt
+    other_services: exempt
+calibration:
+  compliance_max: {lt: 1.0}       # A-TXE-9: the land revenue head is mostly other than the basic tax, so its fit stops at 1 (the basic tax is not scaled up to the head)

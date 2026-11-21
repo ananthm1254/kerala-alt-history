@@ -93,6 +93,8 @@ rules:
   - {years: "1959-", engines: [land], mode: shadow}
   - {years: "1947-1958", engines: [abkari], mode: "off"}   # C2 (D32): alcohol and tobacco, shadow from 1959-01; read only behind params/abkari.yaml links
   - {years: "1959-", engines: [abkari], mode: shadow}
+  - {years: "1947-1959", engines: [tax], mode: "off"}   # A1 (D43): the taxation engine, shadow from 1960-01; read only behind params/taxation.yaml links (levers tax.links.*), each 9999
+  - {years: "1960-", engines: [tax], mode: shadow}
   - {years: "1947-1958", engines: [infra], mode: "off"}   # I1 (D33): infrastructure, shadow from 1959-01; read only behind params/infra.yaml links
   - {years: "1959-", engines: [infra], mode: shadow}
   - {years: "1947-1958", engines: [distribution], mode: "off"}   # D1 (D34): distribution, shadow from 1959-01; read only behind params/distribution.yaml links
