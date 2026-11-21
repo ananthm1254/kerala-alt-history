@@ -258,7 +258,7 @@ class Households:
         sh[..., 5] /= sh[..., 5].sum()
         gross = (sh * tot[None, None, None, None, :]).sum(axis=-1)
         # the persons of a cell grow with the population: sources are totals, so shares already carry it
-        tax = gross * cal["tau"][None, None, None, :] * float(sim.L("tax.pit_scale"))
+        tax = gross * cal["tau"][None, None, None, :] * float(sim.L("tax.pit_scale")) * h.get("tax_mult", 1.0)
         R = sh[..., 3] * remit
         Ynet = gross - tax
         Yd = Ynet - R                                               # disposable income excluding remittances (Gemini part 1)

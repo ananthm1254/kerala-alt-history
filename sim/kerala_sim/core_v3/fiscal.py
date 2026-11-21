@@ -62,6 +62,9 @@ class Fiscal:
         h["pay_idx"] = 1.0
         h["wi_pae_idx"] = 1.0
         h["budget_factor"] = 1.0
+        h["tax_mult"] = 1.0                                                      # the discretionary rate level set at each July budget (V3-36)
+        h["fy"] = []                                                             # (revenue, spending, output) of the last months, for the budget step
+        cal["gdp0"] = out0
         cal["cpi_ref"] = s.sc["cpi"]
         s.sc["cpi0"] = s.sc["cpi"] / float((cal["W_goods"] * np.ones(6)).sum())
 
@@ -72,6 +75,13 @@ class Fiscal:
         n = sim.n_month()
         if lab[5:7] == "07":
             h["budget_factor"] *= 1.0 + float(sim.L("budget.real_growth"))      # the July budget: real heads grow
+            fy = h["fy"][-12:]
+            if len(fy) >= 6:                                                     # the July rate step: close the gap to the deficit target (V3-36)
+                rev, spd, gdp, scal = (sum(x[i] for x in fy) for i in range(4))
+                gap = (spd - rev) - float(sim.L("budget.deficit_target_gdp")) * gdp
+                step = float(np.clip(float(sim.L("budget.step_gain")) * gap / max(scal, 1e-9), 0.0, float(sim.L("budget.step_max"))))
+                h["tax_mult"] *= 1.0 + step
+                sim.m["budget_step"] = step
         cpi_rel = h["cpi_hist"][-1] / cal["cpi_ref"]
         pi = m.get("pi_lag", 0.0) if "pi_lag" in m else float(np.log(h["cpi_hist"][-1] / h["cpi_hist"][-4]) / 3.0)
         h["pay_idx"] *= np.exp(float(sim.L("pub.pay_index")) * pi + float(sim.L("pub.pay_real")) / 12.0)
@@ -107,18 +117,20 @@ class Fiscal:
         exc_scale = float(sim.L("tax.excise.schedule")) / 1.3
         tar = np.array(sim.L("import.tariff"), float)
         cg = m["cons_goods"]
-        a_sales = k["sales"] * sales_rate * float(cg[list(TAX_GOODS)].sum())
-        a_land = k["land"] * land_scale * float(m["out"][:2].sum())
+        tm = h["tax_mult"] * (m["gdp"] / cal["gdp0"]) ** (float(sim.L("tax.buoyancy")) - 1.0)    # rate level x buoyancy on the nominal base (V3-36)
+        a_sales = tm * k["sales"] * sales_rate * float(cg[list(TAX_GOODS)].sum())
+        a_land = tm * k["land"] * land_scale * float(m["out"][:2].sum())
         a_cust = float((m["M_g"] * tar / (1.0 + tar)).sum())
-        a_exc = k["excise"] * exc_scale * float(cg[5])
-        a_oth = k["other"] * m["gdp"]
+        a_exc = tm * k["excise"] * exc_scale * float(cg[5])
+        a_oth = tm * k["other"] * m["gdp"]
         m["assess"] = {"sales": a_sales, "land": a_land, "customs": a_cust, "excise": a_exc, "other": a_oth}
         due = h["tax_due"]
         m["tax_ind_cash"] = due["ind"]
         m["tax_se_cash"] = due["se"]
-        h["tax_due"] = {"ind": a_sales + a_land + a_cust + a_exc + a_oth, "se": cal["kappa_se"] * m["gdp"]}
+        h["tax_due"] = {"ind": a_sales + a_land + a_cust + a_exc + a_oth, "se": tm * cal["kappa_se"] * m["gdp"]}
         m["revenue"] = m["tax_ind_cash"] + m["tax_se_cash"] + m["tax_hh"] + m["ration_sales"]
         m["ration_subsidy"] = m["proc"] + m["M_gov"] - m["ration_sales"]
+        h["fy"].append((m["revenue"], m["W_pub"] + m["transfers"] + m["G_purch"] + m["Plan"] + m["proc"] + m["M_gov"] + m["svc"], m["gdp"], m["revenue"] - m["ration_sales"] - m["tax_se_cash"] * 0.0))
         P = m["posts"]
         P.append(("wage:public", "gov", "hh", m["W_pub"]))
         P.append(("transfer:other", "gov", "hh", m["transfers"]))

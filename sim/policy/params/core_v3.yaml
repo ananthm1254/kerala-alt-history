@@ -84,6 +84,11 @@ levers:
     tier: policy
     unit: share of deposits
     value: 0.2
+  budget.deficit_target_gdp:
+    note: 'V3-36: the July budget raises rates to bring the 12-month deficit to this share (legacy overall deficit -3.3 percent in 1962 to -2.2 in 1966)'
+    tier: policy
+    unit: share of GDP
+    value: 0.025
   budget.indexation:
     note: purchases, transfers and Plan capital move with the CPI one for one
     tier: policy
@@ -94,6 +99,16 @@ levers:
     tier: policy
     unit: a year
     value: 0.0
+  budget.step_gain:
+    note: 'V3-36: share of the gap to the target closed by the July rate step'
+    tier: policy
+    unit: x
+    value: 1.0
+  budget.step_max:
+    note: 'V3-36: largest July rate step'
+    tier: policy
+    unit: a year
+    value: 0.25
   capacity.accelerator:
     note: 'demand-led sectors: capacity moves to output / normal utilisation at this speed (V3-29)'
     tier: calibration
@@ -745,6 +760,11 @@ levers:
     - 0.045
     - 0.055
     - 0.06
+  tax.buoyancy:
+    note: 'V3-36: tax yield elasticity to nominal output (legacy and real revenue grew faster than income); question to Gemini'
+    tier: calibration
+    unit: elasticity
+    value: 1.1
   tax.excise.schedule:
     note: excise schedule (tax tree tax.excise.schedule at 1961-12)
     tier: policy
