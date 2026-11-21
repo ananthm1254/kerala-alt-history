@@ -1,0 +1,306 @@
+[
+ {
+  "engine": "politics",
+  "id": "pol-byelection-1960-12",
+  "kind": "byelection",
+  "year": 1960,
+  "p": 1.0,
+  "text": "By-election in Manjeri: the sitting member died",
+  "shock": {
+   "id": "pol-byelection-1960-12",
+   "years": [
+    1960
+   ],
+   "engine": "politics",
+   "kind": "alternate",
+   "approved": false,
+   "reason": "By-election in Manjeri: the sitting member died",
+   "type": "byelection",
+   "seat": "Manjeri"
+  }
+ },
+ {
+  "engine": "politics",
+  "kind": "campaign_halt",
+  "p": 1.0,
+  "id": "campaign-1960-local",
+  "text": "Campaign stop for the 1960 local-body polls: 1366 bodies, 12,595 wards, electorate 9,606,566, expected turnout 60.7%. Expected vote: Kerala State Congress 38.3%, Communist Party of Kerala 32.5%, Loyalist Party 8.1%, Independents 6.3%, Kerala Socialist Party 5.1%, Kerala Muslim League 4.8%. Reserved: 965 wards for SC/ST and 1366 for women. Parties standing: Kerala State Congress, Communist Party of Kerala, Loyalist Party, Independents, Kerala Socialist Party, Kerala Muslim League, Tamizh Makkal Katchi, Kannada Janata Vedike.",
+  "report_md": "| Division | Bodies | Kerala State Congress share / wards / councils | Communist Party of Kerala share / wards / councils | Loyalist Party share / wards / councils | Independents share / wards / councils | Kerala Socialist Party share / wards / councils | Kerala Muslim League share / wards / councils | Tamizh Makkal Katchi share / wards / councils | Kannada Janata Vedike share / wards / councils |\n|---|---|---|---|---|---|---|---|---|---|\n| travancore | 470 | 42.1% / 1934 / 382 | 25.9% / 1188 / 0 | 9.7% / 443 / 0 | 7.1% / 327 / 0 | 6.0% / 273 / 0 | 0.0% / 0 / 0 | 9.2% / 480 / 88 | 0.0% / 0 / 0 |\n| cochin | 116 | 46.8% / 512 / 116 | 26.5% / 294 / 0 | 10.1% / 110 / 0 | 7.7% / 84 / 0 | 9.0% / 97 / 0 | 0.0% / 0 / 0 | 0.0% / 0 / 0 | 0.0% / 0 / 0 |\n| malabar | 358 | 29.6% / 1050 / 0 | 47.2% / 1697 / 324 | 5.3% / 183 / 0 | 4.9% / 173 / 0 | 2.7% / 100 / 0 | 10.4% / 261 / 34 | 0.0% / 0 / 0 | 0.0% / 0 / 0 |\n| canara | 422 | 42.5% / 1511 / 392 | 16.1% / 569 / 0 | 8.4% / 299 / 0 | 6.0% / 212 / 0 | 5.0% / 185 / 0 | 13.4% / 293 / 30 | 0.0% / 0 / 0 | 8.7% / 323 / 0 |",
+  "result": {
+   "expected_share": {
+    "kerala_state_congress": 0.3831,
+    "communist_party": 0.3247,
+    "loyalist": 0.0811,
+    "independents": 0.0631,
+    "kerala_socialist_party": 0.0508,
+    "muslim_league": 0.0475,
+    "ttnc": 0.0422,
+    "kannada_janata_vedike": 0.0075
+   },
+   "bodies": 1366,
+   "wards": 12595,
+   "electorate": 9606565,
+   "turnout": 0.6072,
+   "reserved_scst": 965,
+   "reserved_women": 1366,
+   "parties_standing": [
+    "kerala_state_congress",
+    "communist_party",
+    "loyalist",
+    "independents",
+    "kerala_socialist_party",
+    "muslim_league",
+    "ttnc",
+    "kannada_janata_vedike"
+   ],
+   "answered": true,
+   "answer_key": "1960-local",
+   "effort_cap": 0.5,
+   "by_division": {
+    "travancore": {
+     "bodies": 470,
+     "share": {
+      "kerala_state_congress": 0.4213,
+      "communist_party": 0.2588,
+      "loyalist": 0.097,
+      "independents": 0.0712,
+      "kerala_socialist_party": 0.0599,
+      "muslim_league": 0.0,
+      "ttnc": 0.0917,
+      "kannada_janata_vedike": 0.0
+     },
+     "wards": {
+      "kerala_state_congress": 1933.7,
+      "communist_party": 1188.0,
+      "loyalist": 442.9,
+      "independents": 326.8,
+      "kerala_socialist_party": 272.5,
+      "muslim_league": 0.0,
+      "ttnc": 480.0,
+      "kannada_janata_vedike": 0.0
+     },
+     "councils": {
+      "kerala_state_congress": 382,
+      "communist_party": 0,
+      "loyalist": 0,
+      "independents": 0,
+      "kerala_socialist_party": 0,
+      "muslim_league": 0,
+      "ttnc": 88,
+      "kannada_janata_vedike": 0
+     }
+    },
+    "cochin": {
+     "bodies": 116,
+     "share": {
+      "kerala_state_congress": 0.4677,
+      "communist_party": 0.2646,
+      "loyalist": 0.1006,
+      "independents": 0.0765,
+      "kerala_socialist_party": 0.0905,
+      "muslim_league": 0.0,
+      "ttnc": 0.0,
+      "kannada_janata_vedike": 0.0
+     },
+     "wards": {
+      "kerala_state_congress": 511.8,
+      "communist_party": 293.7,
+      "loyalist": 109.9,
+      "independents": 83.6,
+      "kerala_socialist_party": 97.0,
+      "muslim_league": 0.0,
+      "ttnc": 0.0,
+      "kannada_janata_vedike": 0.0
+     },
+     "councils": {
+      "kerala_state_congress": 116,
+      "communist_party": 0,
+      "loyalist": 0,
+      "independents": 0,
+      "kerala_socialist_party": 0,
+      "muslim_league": 0,
+      "ttnc": 0,
+      "kannada_janata_vedike": 0
+     }
+    },
+    "malabar": {
+     "bodies": 358,
+     "share": {
+      "kerala_state_congress": 0.2958,
+      "communist_party": 0.4717,
+      "loyalist": 0.0531,
+      "independents": 0.049,
+      "kerala_socialist_party": 0.0266,
+      "muslim_league": 0.1037,
+      "ttnc": 0.0,
+      "kannada_janata_vedike": 0.0
+     },
+     "wards": {
+      "kerala_state_congress": 1049.7,
+      "communist_party": 1697.1,
+      "loyalist": 183.1,
+      "independents": 172.9,
+      "kerala_socialist_party": 100.1,
+      "muslim_league": 261.1,
+      "ttnc": 0.0,
+      "kannada_janata_vedike": 0.0
+     },
+     "councils": {
+      "kerala_state_congress": 0,
+      "communist_party": 324,
+      "loyalist": 0,
+      "independents": 0,
+      "kerala_socialist_party": 0,
+      "muslim_league": 34,
+      "ttnc": 0,
+      "kannada_janata_vedike": 0
+     }
+    },
+    "canara": {
+     "bodies": 422,
+     "share": {
+      "kerala_state_congress": 0.4251,
+      "communist_party": 0.1607,
+      "loyalist": 0.0841,
+      "independents": 0.06,
+      "kerala_socialist_party": 0.0498,
+      "muslim_league": 0.1336,
+      "ttnc": 0.0,
+      "kannada_janata_vedike": 0.0867
+     },
+     "wards": {
+      "kerala_state_congress": 1511.0,
+      "communist_party": 568.7,
+      "loyalist": 298.9,
+      "independents": 212.4,
+      "kerala_socialist_party": 184.6,
+      "muslim_league": 292.6,
+      "ttnc": 0.0,
+      "kannada_janata_vedike": 322.8
+     },
+     "councils": {
+      "kerala_state_congress": 392,
+      "communist_party": 0,
+      "loyalist": 0,
+      "independents": 0,
+      "kerala_socialist_party": 0,
+      "muslim_league": 30,
+      "ttnc": 0,
+      "kannada_janata_vedike": 0
+     }
+    }
+   }
+  }
+ },
+ {
+  "engine": "politics",
+  "kind": "covert_exposed",
+  "id": "covert-ussr-1960-10",
+  "p": 1.0,
+  "text": "ussr: covert funding of communist_party is exposed (about Rs 9.8 lakh a year)",
+  "event": {
+   "label": "1960-10",
+   "actor": "ussr",
+   "sponsor": "ussr",
+   "funded": [
+    "communist_party"
+   ],
+   "annual_lakh": 9.8,
+   "p": 0.0345
+  }
+ },
+ {
+  "engine": "politics",
+  "kind": "local_election",
+  "p": 1.0,
+  "id": "local-election-1960",
+  "text": "Local-body elections 1960-11: 1366 bodies (1366 panchayats, 0 municipal bodies and corporations). Councils won: Kerala State Congress 806, Communist Party of Kerala 402, Tamizh Makkal Katchi 84, Kerala Muslim League 71, Loyalist Party 3. The municipalities and corporations do not poll. 99 councils without a majority; turnout 60.6%. Reserved wards: 965 for the Scheduled Castes and Tribes and 1366 for women; 1583 women and 1910 SC/ST members elected; conducted by the Local Bodies Election Commissioner",
+  "result": {
+   "panchayats": {
+    "canara": {
+     "kerala_state_congress": 345,
+     "muslim_league": 48,
+     "communist_party": 28,
+     "loyalist": 1
+    },
+    "cochin": {
+     "kerala_state_congress": 93,
+     "communist_party": 23
+    },
+    "malabar": {
+     "communist_party": 293,
+     "kerala_state_congress": 42,
+     "muslim_league": 23
+    },
+    "travancore": {
+     "kerala_state_congress": 326,
+     "ttnc": 84,
+     "communist_party": 58,
+     "loyalist": 2
+    }
+   },
+   "towns": {},
+   "no_majority": 99,
+   "wards": {
+    "kerala_state_congress": 6617,
+    "communist_party": 4469,
+    "loyalist": 99,
+    "muslim_league": 686,
+    "independents": 17,
+    "ttnc": 682,
+    "kannada_janata_vedike": 7,
+    "kerala_socialist_party": 18
+   },
+   "n": {
+    "panchayat": 1366
+   }
+  },
+  "report_md": "| Division | Kerala State Congress | Communist Party of Kerala | Tamizh Makkal Katchi | Kerala Muslim League | Loyalist Party |\n|---|---|---|---|---|---|\n| canara (panchayats) | 345 | 28 | 0 | 48 | 1 |\n| cochin (panchayats) | 93 | 23 | 0 | 0 | 0 |\n| malabar (panchayats) | 42 | 293 | 0 | 23 | 0 |\n| travancore (panchayats) | 326 | 58 | 84 | 0 | 2 |\n| Municipalities and corporations | 0 | 0 | 0 | 0 | 0 |"
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-government_defeat-1960-11-14-24",
+  "kind": "government_defeat",
+  "iso": "1960-11-14",
+  "date": "14 November",
+  "p": 1.0,
+  "text": "The government is defeated on the Kerala Motor Vehicles Taxation (Amendment) Bill, 1960 (lost 71\u201374). Does the ministry resign, seek a confidence vote, or carry on?",
+  "run_id": "world-1960-01_1960-12-steer-s1960",
+  "shock": {
+   "id": "leg-government_defeat-1960-11-14-24",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "The government is defeated on the Kerala Motor Vehicles Taxation (Amendment) Bill, 1960 (lost 71\u201374). Does the ministry resign, seek a confidence vote, or carry on?",
+   "type": "government_defeat",
+   "bill": "kerala_motor_vehicles_taxation_amendment_bill_1960"
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "legislature",
+  "id": "leg-government_defeat-1960-11-17-25",
+  "kind": "government_defeat",
+  "iso": "1960-11-17",
+  "date": "17 November",
+  "p": 1.0,
+  "text": "The government is defeated on the Kerala District Boards (Amendment) Bill, 1960 (lost 74\u201375 (rebels: E. Vijayan (KSC, no))). Does the ministry resign, seek a confidence vote, or carry on?",
+  "run_id": "world-1960-01_1960-12-steer-s1960",
+  "shock": {
+   "id": "leg-government_defeat-1960-11-17-25",
+   "engine": "legislature",
+   "approved": false,
+   "reason": "The government is defeated on the Kerala District Boards (Amendment) Bill, 1960 (lost 74\u201375 (rebels: E. Vijayan (KSC, no))). Does the ministry resign, seek a confidence vote, or carry on?",
+   "type": "government_defeat",
+   "bill": "kerala_district_boards_amendment_bill_1960"
+  },
+  "note": "the run continues on the recommended branch, pending approval"
+ },
+ {
+  "engine": "politics",
+  "kind": "campaign_event",
+  "id": "campaign-1960-12-endorsement-1",
+  "p": 0.1,
+  "text": "The nair service society declares for Communist Party of Kerala",
+  "party": "communist_party"
+ }
+]

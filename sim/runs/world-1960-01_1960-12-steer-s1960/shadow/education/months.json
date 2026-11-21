@@ -1,0 +1,220 @@
+{
+ "1960-01": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "edu_lit_5plus_pct": 64.43,
+   "edu_lit_15plus_pct": 64.29,
+   "edu_mean_years_15plus": 3.601,
+   "edu_secondary_plus_15plus_pct": 13.64
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-ED-8",
+   "A-ED-9"
+  ],
+  "posts": []
+ },
+ "1960-02": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "edu_lit_5plus_pct": 64.47,
+   "edu_lit_15plus_pct": 64.34,
+   "edu_mean_years_15plus": 3.603,
+   "edu_secondary_plus_15plus_pct": 13.6
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-ED-8",
+   "A-ED-9"
+  ],
+  "posts": []
+ },
+ "1960-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "edu_lit_5plus_pct": 64.52,
+   "edu_lit_15plus_pct": 64.39,
+   "edu_mean_years_15plus": 3.604,
+   "edu_secondary_plus_15plus_pct": 13.57
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-ED-8",
+   "A-ED-9"
+  ],
+  "posts": []
+ },
+ "1960-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "edu_lit_5plus_pct": 64.56,
+   "edu_lit_15plus_pct": 64.44,
+   "edu_mean_years_15plus": 3.605,
+   "edu_secondary_plus_15plus_pct": 13.54
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-ED-8",
+   "A-ED-9"
+  ],
+  "posts": []
+ },
+ "1960-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "edu_lit_5plus_pct": 64.61,
+   "edu_lit_15plus_pct": 64.49,
+   "edu_mean_years_15plus": 3.606,
+   "edu_secondary_plus_15plus_pct": 13.51
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-ED-8",
+   "A-ED-9"
+  ],
+  "posts": []
+ },
+ "1960-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "edu_lit_5plus_pct": 64.61,
+   "edu_lit_15plus_pct": 64.54,
+   "edu_mean_years_15plus": 3.634,
+   "edu_secondary_plus_15plus_pct": 14.14,
+   "edu_enrol_lower_primary_k": 1824.4,
+   "edu_enrol_upper_primary_k": 603.4,
+   "edu_enrol_high_school_k": 294.9,
+   "edu_enrol_college_k": 45.8,
+   "edu_sslc_outturn_k": 88.1,
+   "edu_degree_outturn_k": 4.71,
+   "edu_pupils_per_teacher": 37.3,
+   "edu_places_schools": 0.963,
+   "edu_places_colleges": 0.978,
+   "edu_new_colleges": 0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-ED-8",
+   "A-ED-9",
+   "A-ED-11",
+   "A-ED-12",
+   "A-ED-13",
+   "A-ED-14"
+  ],
+  "posts": []
+ },
+ "1960-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "edu_lit_5plus_pct": 64.65,
+   "edu_lit_15plus_pct": 64.59,
+   "edu_mean_years_15plus": 3.635,
+   "edu_secondary_plus_15plus_pct": 14.11
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-ED-8",
+   "A-ED-9"
+  ],
+  "posts": []
+ },
+ "1960-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "edu_lit_5plus_pct": 64.7,
+   "edu_lit_15plus_pct": 64.64,
+   "edu_mean_years_15plus": 3.637,
+   "edu_secondary_plus_15plus_pct": 14.08
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-ED-8",
+   "A-ED-9"
+  ],
+  "posts": []
+ },
+ "1960-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "edu_lit_5plus_pct": 64.74,
+   "edu_lit_15plus_pct": 64.69,
+   "edu_mean_years_15plus": 3.639,
+   "edu_secondary_plus_15plus_pct": 14.04
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-ED-8",
+   "A-ED-9"
+  ],
+  "posts": []
+ },
+ "1960-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "edu_lit_5plus_pct": 64.79,
+   "edu_lit_15plus_pct": 64.74,
+   "edu_mean_years_15plus": 3.64,
+   "edu_secondary_plus_15plus_pct": 14.01
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-ED-8",
+   "A-ED-9"
+  ],
+  "posts": []
+ },
+ "1960-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "edu_lit_5plus_pct": 64.83,
+   "edu_lit_15plus_pct": 64.79,
+   "edu_mean_years_15plus": 3.642,
+   "edu_secondary_plus_15plus_pct": 13.98
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-ED-8",
+   "A-ED-9"
+  ],
+  "posts": []
+ },
+ "1960-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "edu_lit_5plus_pct": 64.88,
+   "edu_lit_15plus_pct": 64.84,
+   "edu_mean_years_15plus": 3.643,
+   "edu_secondary_plus_15plus_pct": 13.95
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-ED-8",
+   "A-ED-9"
+  ],
+  "posts": []
+ }
+}

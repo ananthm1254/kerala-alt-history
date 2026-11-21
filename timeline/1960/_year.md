@@ -1,6 +1,7 @@
 ---
 period: 1960
-status: proposed          # skeleton -> proposed (year proposal for the user) -> approved
+status: approved          # skeleton -> proposed (year proposal for the user) -> approved
+approved: "2026-11-21"
 summary: "The KSC ministry holds on through a 77-74 Finance Act (sales tax 4%) and the first panchayat elections (KSC 806 councils, CPK 402); growth 5.3% but the reserves fall to 5.2 months; Soviet funding of the CPK is exposed; a public servants' strike closes the year before the 1961 election."
 sim_runs: [world-1960-01_1960-12-steer-s1960, kickoff-1960-s1960]
 months: []   # no month pages from 1960 (user, 2026-11-21): the Chronology
@@ -288,8 +289,8 @@ about the Kerala nationals waits for a settled government.
 ## The year in brief
 See "The 1960 batch" below.
 
-## The 1960 batch (draft, for the user)
-*Written by Claude (Opus 5.5), 2026-11-21. No month pages this year (user, 2026-11-21): the year is recorded in the Chronology below.*
+## The 1960 batch (approved)
+*Written by Claude (Opus 5.5), 2026-11-21. No month pages this year (user, 2026-11-21): the year is recorded in the Chronology below. **Approved by the user 2026-11-21 ("All as recommended").***
 
 **Run:** `world-1960-01_1960-12-steer-s1960`, seed 1960.
 - Halts 1-6 were answered in the session: `collab/1960-halts.md`.
@@ -380,22 +381,22 @@ See "The 1960 batch" below.
 - 1961 builds that touch the campaign and the result: A2-A5 (government formation after a defeat, intention after the poll, endorsement
   leanings, the exposure's effect).
 
-### Decisions for you
-1. **The year page and the Chronology.** (a) Approve as drafted. (b) Approve with changes. **Recommended: (a).**
+### Decisions for the user (all approved as recommended, 2026-11-21)
+1. **The year page and the Chronology.** (a) Approve as drafted. (b) Approve with changes. **Recommended: (a).** *Done: approved as drafted.*
 2. **The wiki pages:**
    - [[Kerala Finance Act 1960]], [[Kerala Land Tax (Second Amendment) Act 1960]], [[Kerala Abkari (Amendment) Act 1960]] and
      [[Kerala Delimitation (Amendment) Act 1960]];
    - [[1960 Kerala local elections]];
    - the enactment section on [[Delimitation Commission (1958)]].
 
-   (a) Approve. (b) Approve with changes. **Recommended: (a).**
+   (a) Approve. (b) Approve with changes. **Recommended: (a).** *Done: approved.*
 3. **Act papers for the four Acts with settled contents** (Acts 1, 3, 7 and 13), skill bill-paper.
    - (a) Write them at approval (Haiku, four spawns).
    - (b) Only the Finance Act (Act 13).
    - (c) None.
-   - **Recommended: (a).**
+   - **Recommended: (a).** *Done: four Act papers (skill bill-paper), linked from each Act's page.*
 4. **The approved World and the State at 1 January 1961.** (a) Build them at approval, then the 1961 build session on
-   `collab/BUILDS-BEFORE-1961.md`. **Recommended: (a).**
+   `collab/BUILDS-BEFORE-1961.md`. **Recommended: (a).** *Done: `world_approved` built; "State at 1 January 1961" written.*
 
 ## Chronology
 Markers: (R) real; (◇) real but altered; (◆) alternate, decided by the user; (S) the steering run `world-1960-01_1960-12-steer-s1960`.

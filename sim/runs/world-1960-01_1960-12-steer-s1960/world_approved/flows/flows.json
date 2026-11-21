@@ -1,0 +1,98 @@
+{
+  "amounts": {
+    "1950": {
+      "hajj_pilgrims": 300,
+      "malaya_returns": 1920,
+      "burma_returns": 940,
+      "ceylon_returns": 1090,
+      "pakistan_returns": 380
+    },
+    "1951": {},
+    "1952": {},
+    "1953": {},
+    "1954": {},
+    "1955": {},
+    "1956": {},
+    "1957": {},
+    "1958": {},
+    "1959": {},
+    "1960": {}
+  },
+  "drawn_years": [
+    1952,
+    1953,
+    1954,
+    1955,
+    1956,
+    1957,
+    1958,
+    1959,
+    1960,
+    1950,
+    1951
+  ],
+  "flow_specs": {
+    "1950": [
+      {
+        "key": "hajj_pilgrims",
+        "median": 700,
+        "p90": 1800,
+        "month": 9,
+        "day": 23,
+        "section": "society",
+        "importance": "low",
+        "text": "Eid al-Adha: about **{n:,}** pilgrims from Kerala made the Hajj this season (draw, A-PF1)."
+      },
+      {
+        "key": "malaya_returns",
+        "median": 1500,
+        "p90": 5000,
+        "month": 12,
+        "day": 0,
+        "section": "society",
+        "importance": "low",
+        "text": "About **{n:,}** Malayalis returned from Malaya this year, many from estates hit by the Emergency (draw, A-PF1)."
+      },
+      {
+        "key": "burma_returns",
+        "median": 800,
+        "p90": 3000,
+        "month": 12,
+        "day": 0,
+        "section": "society",
+        "importance": "low",
+        "text": "About **{n:,}** Malayalis returned from Burma this year (draw, A-PF1)."
+      },
+      {
+        "key": "ceylon_returns",
+        "median": 1500,
+        "p90": 6000,
+        "month": 12,
+        "day": 0,
+        "section": "society",
+        "importance": "low",
+        "text": "About **{n:,}** Malayalis returned from Ceylon this year under the registration scheme (draw, A-PF1)."
+      },
+      {
+        "key": "pakistan_returns",
+        "median": 150,
+        "p90": 600,
+        "month": 12,
+        "day": 0,
+        "section": "society",
+        "importance": "low",
+        "text": "About **{n:,}** Malayalis came back from Pakistan this year on Kerala passports (draw, A-PF1)."
+      }
+    ],
+    "1951": [],
+    "1952": [],
+    "1953": [],
+    "1954": [],
+    "1955": [],
+    "1956": [],
+    "1957": [],
+    "1958": [],
+    "1959": [],
+    "1960": []
+  }
+}

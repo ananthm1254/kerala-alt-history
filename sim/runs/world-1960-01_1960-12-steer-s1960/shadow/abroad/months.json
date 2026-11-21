@@ -1,0 +1,278 @@
+{
+ "1960-01": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "k2_emigrants_k": 371.16,
+   "k2_gulf_k": 3.55,
+   "k2_remit_lakh": 105.57,
+   "k2_nri_deposits_lakh": 197.0,
+   "k2_hh_emigrant_pct": 7.65
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-K2-2",
+   "A-K2-3",
+   "A-K2-4",
+   "A-K2-5",
+   "A-K2-10",
+   "A-K2-11",
+   "A-K2-12"
+  ],
+  "posts": []
+ },
+ "1960-02": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "k2_emigrants_k": 370.8,
+   "k2_gulf_k": 3.67,
+   "k2_remit_lakh": 107.44,
+   "k2_nri_deposits_lakh": 213.1,
+   "k2_hh_emigrant_pct": 7.629
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-K2-2",
+   "A-K2-3",
+   "A-K2-4",
+   "A-K2-5",
+   "A-K2-10",
+   "A-K2-11",
+   "A-K2-12"
+  ],
+  "posts": []
+ },
+ "1960-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "k2_emigrants_k": 370.43,
+   "k2_gulf_k": 3.79,
+   "k2_remit_lakh": 108.11,
+   "k2_nri_deposits_lakh": 229.3,
+   "k2_hh_emigrant_pct": 7.608
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-K2-2",
+   "A-K2-3",
+   "A-K2-4",
+   "A-K2-5",
+   "A-K2-10",
+   "A-K2-11",
+   "A-K2-12"
+  ],
+  "posts": []
+ },
+ "1960-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "k2_emigrants_k": 370.07,
+   "k2_gulf_k": 3.92,
+   "k2_remit_lakh": 107.62,
+   "k2_nri_deposits_lakh": 245.4,
+   "k2_hh_emigrant_pct": 7.587
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-K2-2",
+   "A-K2-3",
+   "A-K2-4",
+   "A-K2-5",
+   "A-K2-10",
+   "A-K2-11",
+   "A-K2-12"
+  ],
+  "posts": []
+ },
+ "1960-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "k2_emigrants_k": 369.7,
+   "k2_gulf_k": 4.04,
+   "k2_remit_lakh": 108.93,
+   "k2_nri_deposits_lakh": 261.8,
+   "k2_hh_emigrant_pct": 7.566
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-K2-2",
+   "A-K2-3",
+   "A-K2-4",
+   "A-K2-5",
+   "A-K2-10",
+   "A-K2-11",
+   "A-K2-12"
+  ],
+  "posts": []
+ },
+ "1960-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "k2_emigrants_k": 369.34,
+   "k2_gulf_k": 4.16,
+   "k2_remit_lakh": 109.86,
+   "k2_nri_deposits_lakh": 278.3,
+   "k2_hh_emigrant_pct": 7.544
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-K2-2",
+   "A-K2-3",
+   "A-K2-4",
+   "A-K2-5",
+   "A-K2-10",
+   "A-K2-11",
+   "A-K2-12"
+  ],
+  "posts": []
+ },
+ "1960-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "k2_emigrants_k": 368.97,
+   "k2_gulf_k": 4.28,
+   "k2_remit_lakh": 109.9,
+   "k2_nri_deposits_lakh": 294.7,
+   "k2_hh_emigrant_pct": 7.523
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-K2-2",
+   "A-K2-3",
+   "A-K2-4",
+   "A-K2-5",
+   "A-K2-10",
+   "A-K2-11",
+   "A-K2-12"
+  ],
+  "posts": []
+ },
+ "1960-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "k2_emigrants_k": 368.61,
+   "k2_gulf_k": 4.41,
+   "k2_remit_lakh": 112.68,
+   "k2_nri_deposits_lakh": 311.7,
+   "k2_hh_emigrant_pct": 7.502
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-K2-2",
+   "A-K2-3",
+   "A-K2-4",
+   "A-K2-5",
+   "A-K2-10",
+   "A-K2-11",
+   "A-K2-12"
+  ],
+  "posts": []
+ },
+ "1960-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "k2_emigrants_k": 368.24,
+   "k2_gulf_k": 4.53,
+   "k2_remit_lakh": 112.34,
+   "k2_nri_deposits_lakh": 328.5,
+   "k2_hh_emigrant_pct": 7.482
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-K2-2",
+   "A-K2-3",
+   "A-K2-4",
+   "A-K2-5",
+   "A-K2-10",
+   "A-K2-11",
+   "A-K2-12"
+  ],
+  "posts": []
+ },
+ "1960-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "k2_emigrants_k": 367.88,
+   "k2_gulf_k": 4.65,
+   "k2_remit_lakh": 112.93,
+   "k2_nri_deposits_lakh": 345.4,
+   "k2_hh_emigrant_pct": 7.461
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-K2-2",
+   "A-K2-3",
+   "A-K2-4",
+   "A-K2-5",
+   "A-K2-10",
+   "A-K2-11",
+   "A-K2-12"
+  ],
+  "posts": []
+ },
+ "1960-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "k2_emigrants_k": 367.51,
+   "k2_gulf_k": 4.78,
+   "k2_remit_lakh": 113.82,
+   "k2_nri_deposits_lakh": 362.5,
+   "k2_hh_emigrant_pct": 7.44
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-K2-2",
+   "A-K2-3",
+   "A-K2-4",
+   "A-K2-5",
+   "A-K2-10",
+   "A-K2-11",
+   "A-K2-12"
+  ],
+  "posts": []
+ },
+ "1960-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "k2_emigrants_k": 367.15,
+   "k2_gulf_k": 4.9,
+   "k2_remit_lakh": 113.82,
+   "k2_nri_deposits_lakh": 379.6,
+   "k2_hh_emigrant_pct": 7.419
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-K2-2",
+   "A-K2-3",
+   "A-K2-4",
+   "A-K2-5",
+   "A-K2-10",
+   "A-K2-11",
+   "A-K2-12"
+  ],
+  "posts": []
+ }
+}

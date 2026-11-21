@@ -1,0 +1,266 @@
+{
+ "1960-01": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ld_tenant_hh_k": 1077.862,
+   "ld_at_will_share": 0.2248,
+   "ld_secure_share": 0.9182,
+   "ld_evicted_hh": 139.4,
+   "ld_purchased_hh": 0.0,
+   "ld_price_index": 100.184,
+   "ld_tribunal_backlog": 0.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-LD-1",
+   "A-LD-10",
+   "A-LD-13",
+   "A-LD-25"
+  ],
+  "posts": []
+ },
+ "1960-02": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ld_tenant_hh_k": 1077.723,
+   "ld_at_will_share": 0.2248,
+   "ld_secure_share": 0.9182,
+   "ld_evicted_hh": 139.4,
+   "ld_purchased_hh": 0.0,
+   "ld_price_index": 100.471,
+   "ld_tribunal_backlog": 0.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-LD-1",
+   "A-LD-10",
+   "A-LD-13",
+   "A-LD-25"
+  ],
+  "posts": []
+ },
+ "1960-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ld_tenant_hh_k": 1077.584,
+   "ld_at_will_share": 0.2249,
+   "ld_secure_share": 0.9182,
+   "ld_evicted_hh": 139.4,
+   "ld_purchased_hh": 0.0,
+   "ld_price_index": 100.797,
+   "ld_tribunal_backlog": 0.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-LD-1",
+   "A-LD-10",
+   "A-LD-13",
+   "A-LD-25"
+  ],
+  "posts": []
+ },
+ "1960-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ld_tenant_hh_k": 1077.444,
+   "ld_at_will_share": 0.2249,
+   "ld_secure_share": 0.9182,
+   "ld_evicted_hh": 139.3,
+   "ld_purchased_hh": 0.0,
+   "ld_price_index": 101.146,
+   "ld_tribunal_backlog": 0.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-LD-1",
+   "A-LD-10",
+   "A-LD-13",
+   "A-LD-25"
+  ],
+  "posts": []
+ },
+ "1960-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ld_tenant_hh_k": 1077.305,
+   "ld_at_will_share": 0.2249,
+   "ld_secure_share": 0.9182,
+   "ld_evicted_hh": 139.3,
+   "ld_purchased_hh": 0.0,
+   "ld_price_index": 101.525,
+   "ld_tribunal_backlog": 0.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-LD-1",
+   "A-LD-10",
+   "A-LD-13",
+   "A-LD-25"
+  ],
+  "posts": []
+ },
+ "1960-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ld_tenant_hh_k": 1077.166,
+   "ld_at_will_share": 0.2249,
+   "ld_secure_share": 0.9182,
+   "ld_evicted_hh": 139.3,
+   "ld_purchased_hh": 0.0,
+   "ld_price_index": 101.906,
+   "ld_tribunal_backlog": 0.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-LD-1",
+   "A-LD-10",
+   "A-LD-13",
+   "A-LD-25"
+  ],
+  "posts": []
+ },
+ "1960-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ld_tenant_hh_k": 1077.026,
+   "ld_at_will_share": 0.225,
+   "ld_secure_share": 0.9182,
+   "ld_evicted_hh": 139.3,
+   "ld_purchased_hh": 0.0,
+   "ld_price_index": 102.308,
+   "ld_tribunal_backlog": 0.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-LD-1",
+   "A-LD-10",
+   "A-LD-13",
+   "A-LD-25"
+  ],
+  "posts": []
+ },
+ "1960-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ld_tenant_hh_k": 1076.887,
+   "ld_at_will_share": 0.225,
+   "ld_secure_share": 0.9182,
+   "ld_evicted_hh": 139.2,
+   "ld_purchased_hh": 0.0,
+   "ld_price_index": 102.782,
+   "ld_tribunal_backlog": 0.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-LD-1",
+   "A-LD-10",
+   "A-LD-13",
+   "A-LD-25"
+  ],
+  "posts": []
+ },
+ "1960-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ld_tenant_hh_k": 1076.748,
+   "ld_at_will_share": 0.225,
+   "ld_secure_share": 0.9182,
+   "ld_evicted_hh": 139.2,
+   "ld_purchased_hh": 0.0,
+   "ld_price_index": 103.294,
+   "ld_tribunal_backlog": 0.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-LD-1",
+   "A-LD-10",
+   "A-LD-13",
+   "A-LD-25"
+  ],
+  "posts": []
+ },
+ "1960-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ld_tenant_hh_k": 1076.609,
+   "ld_at_will_share": 0.2251,
+   "ld_secure_share": 0.9182,
+   "ld_evicted_hh": 139.2,
+   "ld_purchased_hh": 0.0,
+   "ld_price_index": 103.831,
+   "ld_tribunal_backlog": 0.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-LD-1",
+   "A-LD-10",
+   "A-LD-13",
+   "A-LD-25"
+  ],
+  "posts": []
+ },
+ "1960-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ld_tenant_hh_k": 1076.47,
+   "ld_at_will_share": 0.2251,
+   "ld_secure_share": 0.9182,
+   "ld_evicted_hh": 139.2,
+   "ld_purchased_hh": 0.0,
+   "ld_price_index": 104.386,
+   "ld_tribunal_backlog": 0.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-LD-1",
+   "A-LD-10",
+   "A-LD-13",
+   "A-LD-25"
+  ],
+  "posts": []
+ },
+ "1960-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "ld_tenant_hh_k": 1076.33,
+   "ld_at_will_share": 0.2251,
+   "ld_secure_share": 0.9182,
+   "ld_evicted_hh": 139.2,
+   "ld_purchased_hh": 0.0,
+   "ld_price_index": 108.933,
+   "ld_tribunal_backlog": 0.0
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-LD-1",
+   "A-LD-10",
+   "A-LD-13",
+   "A-LD-25"
+  ],
+  "posts": []
+ }
+}

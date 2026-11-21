@@ -1,0 +1,278 @@
+{
+ "1960-01": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "abkari_revenue_lakh": 38.434,
+   "abkari_tappers_k": 39.712,
+   "abkari_illicit_pg": 5331.5
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-AB-1",
+   "A-AB-2",
+   "A-AB-3",
+   "A-AB-4",
+   "A-AB-5",
+   "A-AB-6",
+   "A-AB-7",
+   "A-AB-8",
+   "A-AB-9"
+  ],
+  "posts": []
+ },
+ "1960-02": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "abkari_revenue_lakh": 38.162,
+   "abkari_tappers_k": 38.621,
+   "abkari_illicit_pg": 5182.4
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-AB-1",
+   "A-AB-2",
+   "A-AB-3",
+   "A-AB-4",
+   "A-AB-5",
+   "A-AB-6",
+   "A-AB-7",
+   "A-AB-8",
+   "A-AB-9"
+  ],
+  "posts": []
+ },
+ "1960-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "abkari_revenue_lakh": 37.965,
+   "abkari_tappers_k": 38.27,
+   "abkari_illicit_pg": 5133.6
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-AB-1",
+   "A-AB-2",
+   "A-AB-3",
+   "A-AB-4",
+   "A-AB-5",
+   "A-AB-6",
+   "A-AB-7",
+   "A-AB-8",
+   "A-AB-9"
+  ],
+  "posts": []
+ },
+ "1960-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "abkari_revenue_lakh": 37.72,
+   "abkari_tappers_k": 37.114,
+   "abkari_illicit_pg": 4978.08
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-AB-1",
+   "A-AB-2",
+   "A-AB-3",
+   "A-AB-4",
+   "A-AB-5",
+   "A-AB-6",
+   "A-AB-7",
+   "A-AB-8",
+   "A-AB-9"
+  ],
+  "posts": []
+ },
+ "1960-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "abkari_revenue_lakh": 37.818,
+   "abkari_tappers_k": 37.266,
+   "abkari_illicit_pg": 4998.53
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-AB-1",
+   "A-AB-2",
+   "A-AB-3",
+   "A-AB-4",
+   "A-AB-5",
+   "A-AB-6",
+   "A-AB-7",
+   "A-AB-8",
+   "A-AB-9"
+  ],
+  "posts": []
+ },
+ "1960-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "abkari_revenue_lakh": 37.75,
+   "abkari_tappers_k": 37.167,
+   "abkari_illicit_pg": 4985.86
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-AB-1",
+   "A-AB-2",
+   "A-AB-3",
+   "A-AB-4",
+   "A-AB-5",
+   "A-AB-6",
+   "A-AB-7",
+   "A-AB-8",
+   "A-AB-9"
+  ],
+  "posts": []
+ },
+ "1960-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "abkari_revenue_lakh": 37.558,
+   "abkari_tappers_k": 35.711,
+   "abkari_illicit_pg": 4790.77
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-AB-1",
+   "A-AB-2",
+   "A-AB-3",
+   "A-AB-4",
+   "A-AB-5",
+   "A-AB-6",
+   "A-AB-7",
+   "A-AB-8",
+   "A-AB-9"
+  ],
+  "posts": []
+ },
+ "1960-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "abkari_revenue_lakh": 40.619,
+   "abkari_tappers_k": 37.243,
+   "abkari_illicit_pg": 4995.54
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-AB-1",
+   "A-AB-2",
+   "A-AB-3",
+   "A-AB-4",
+   "A-AB-5",
+   "A-AB-6",
+   "A-AB-7",
+   "A-AB-8",
+   "A-AB-9"
+  ],
+  "posts": []
+ },
+ "1960-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "abkari_revenue_lakh": 40.679,
+   "abkari_tappers_k": 37.423,
+   "abkari_illicit_pg": 5019.5
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-AB-1",
+   "A-AB-2",
+   "A-AB-3",
+   "A-AB-4",
+   "A-AB-5",
+   "A-AB-6",
+   "A-AB-7",
+   "A-AB-8",
+   "A-AB-9"
+  ],
+  "posts": []
+ },
+ "1960-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "abkari_revenue_lakh": 40.783,
+   "abkari_tappers_k": 37.635,
+   "abkari_illicit_pg": 5047.83
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-AB-1",
+   "A-AB-2",
+   "A-AB-3",
+   "A-AB-4",
+   "A-AB-5",
+   "A-AB-6",
+   "A-AB-7",
+   "A-AB-8",
+   "A-AB-9"
+  ],
+  "posts": []
+ },
+ "1960-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "abkari_revenue_lakh": 40.852,
+   "abkari_tappers_k": 38.038,
+   "abkari_illicit_pg": 5101.24
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-AB-1",
+   "A-AB-2",
+   "A-AB-3",
+   "A-AB-4",
+   "A-AB-5",
+   "A-AB-6",
+   "A-AB-7",
+   "A-AB-8",
+   "A-AB-9"
+  ],
+  "posts": []
+ },
+ "1960-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "abkari_revenue_lakh": 40.857,
+   "abkari_tappers_k": 38.267,
+   "abkari_illicit_pg": 5132.28
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-AB-1",
+   "A-AB-2",
+   "A-AB-3",
+   "A-AB-4",
+   "A-AB-5",
+   "A-AB-6",
+   "A-AB-7",
+   "A-AB-8",
+   "A-AB-9"
+  ],
+  "posts": []
+ }
+}

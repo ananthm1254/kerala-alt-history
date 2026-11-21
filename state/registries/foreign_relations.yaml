@@ -64,7 +64,9 @@ ceylon:
   mission: Colombo (1948, P7)
   treaties: ["exchange of letters on the Malayalis in Ceylon (Aug 1951)"]
   interests: [Malayalis in Ceylon and the 1948-49 citizenship laws, trade, shipping, later the Tamil question (arc E)]
-  next: 'The talks on Kerala nationals (agreed June 1958) wait for a settled government in Colombo after Bandaranaike''s death (Sep 1959); the March 1960 election there'
+  next: 'Kerala''s offer (July 1960) to reopen the talks on the Kerala nationals with the Sirimavo Bandaranaike government; Colombo''s answer open in canon'
+  record_1960:
+    - '1960-07: after the SLFP wins the 20 July election Kerala congratulates Sirimavo Bandaranaike (sworn in 21 July) and offers to reopen the talks on the Kerala nationals (halt 2 J9, approved 2026-11-21; run world-1960-01_1960-12-steer-s1960)'
   record_1959:
     - '1959-09: after S. W. R. D. Bandaranaike is shot (25 Sep, dies 26 Sep) Kerala sends a message of condolence and a delegation to the funeral; the talks on the Kerala nationals wait (approved 2026-11-21; 1959/09)'
   record_1958:
@@ -165,7 +167,9 @@ soviet_union:
   mission: none
   treaties: ["small barter agreement (Nov 1953)", "credit for the second unit of the Kayamkulam power station, about Rs 248 lakh, 2.5% over 12 years, repayable in tea, rubber and cashew (May 1959)"]
   interests: [the UN vote (no objection to Kerala, Aug 1948), the CPK and the Cold War (direction 3), thorium, the Kayamkulam unit 2 credit]
-  next: 'Kayamkulam unit 2 (30 MW) under the Soviet credit, work from 1960; the Government''s line "credits between states, yes; money for parties, no" (the Foreign Contributions (Regulation) Act 1957 stands); resident envoys still open in canon'
+  next: 'Kayamkulam unit 2 (30 MW) under the Soviet credit, work from 1960; the Government''s line "credits between states, yes; money for parties, no" (the Foreign Contributions (Regulation) Act 1957 stands); resident envoys still open in canon; after the second exposure of party funding (Oct 1960), the credit''s draws continue (Rs 62 lakh a year from July 1960)'
+  record_1960:
+    - '1960-10: the Soviet Union''s covert funding of the CPK (about Rs 9.8 lakh a year) is exposed a second time, in a Home Department statement and the press; the CPK denies it (run review R3, approved 2026-11-21; run world-1960-01_1960-12-steer-s1960)'
   record_1959:
     - '1959-05: the Soviet Union offers a credit for Kayamkulam unit 2 and the Government signs it, about Rs 248 lakh (halt 4, approved 2026-11-20; run world-1959-01_1959-12-steer-s1959; 1959/05; [[Soviet credit for Kayamkulam (1959)]])'
   record_1956:

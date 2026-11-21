@@ -1,0 +1,122 @@
+{
+ "1960-01": {
+  "events": [],
+  "draws": [],
+  "indicators": {
+   "rs_rd_gdp_pct": 0.1148,
+   "rs_company_share_pct": 14.6,
+   "rs_staff_fill": 1.0,
+   "rs_lnZ_mean_pct": 0.0026
+  },
+  "proposals": [],
+  "registry": [],
+  "assumptions": [
+   "A-RS-1",
+   "A-RS-2",
+   "A-RS-3",
+   "A-RS-4",
+   "A-RS-5",
+   "A-RS-6"
+  ],
+  "posts": []
+ },
+ "1960-02": {
+  "events": [],
+  "draws": [],
+  "indicators": {},
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1960-03": {
+  "events": [],
+  "draws": [],
+  "indicators": {},
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1960-04": {
+  "events": [],
+  "draws": [],
+  "indicators": {},
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1960-05": {
+  "events": [],
+  "draws": [],
+  "indicators": {},
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1960-06": {
+  "events": [],
+  "draws": [],
+  "indicators": {},
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1960-07": {
+  "events": [],
+  "draws": [],
+  "indicators": {},
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1960-08": {
+  "events": [],
+  "draws": [],
+  "indicators": {},
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1960-09": {
+  "events": [],
+  "draws": [],
+  "indicators": {},
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1960-10": {
+  "events": [],
+  "draws": [],
+  "indicators": {},
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1960-11": {
+  "events": [],
+  "draws": [],
+  "indicators": {},
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ },
+ "1960-12": {
+  "events": [],
+  "draws": [],
+  "indicators": {},
+  "proposals": [],
+  "registry": [],
+  "assumptions": [],
+  "posts": []
+ }
+}

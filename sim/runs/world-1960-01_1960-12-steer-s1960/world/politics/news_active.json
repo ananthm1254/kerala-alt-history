@@ -1,0 +1,94 @@
+[
+  {
+    "source": "bus:strike:ev-1960-08-labour-0001",
+    "event": {
+      "grievance": {
+        "wages": 0.12
+      },
+      "approval": -0.015,
+      "target": {
+        "class": [
+          "worker",
+          "labourer"
+        ]
+      }
+    },
+    "left": 1,
+    "start": "1960-08"
+  },
+  {
+    "source": "steer:land-poverty-displeasure-1960:1960-08",
+    "event": {
+      "grievance": {
+        "land": 0.03,
+        "prices": 0.02
+      },
+      "approval": -0.01
+    },
+    "left": 1,
+    "start": "1960-08"
+  },
+  {
+    "source": "bus:strike:ev-1960-12-labour-0001",
+    "event": {
+      "grievance": {
+        "wages": 0.12
+      },
+      "approval": -0.015,
+      "target": {
+        "class": [
+          "worker",
+          "labourer"
+        ]
+      }
+    },
+    "left": 5,
+    "start": "1960-12"
+  },
+  {
+    "source": "bus:wage_settlement:ev-1960-12-labour-0002",
+    "event": {
+      "grievance": {
+        "wages": -0.03
+      }
+    },
+    "left": 1,
+    "start": "1960-12"
+  },
+  {
+    "source": "bus:bank_failed:ev-1960-12-money-0001",
+    "event": {
+      "grievance": {
+        "prices": 0.015
+      },
+      "approval": -0.005
+    },
+    "left": 5,
+    "start": "1960-12"
+  },
+  {
+    "source": "hazard:cyclone:1960-11",
+    "event": {
+      "approval": -0.015
+    },
+    "left": 3,
+    "start": "1960-12"
+  },
+  {
+    "source": "campaign:endorsement:1960-12",
+    "event": {
+      "approval": -0.04,
+      "target": {
+        "community": [
+          "savarna"
+        ],
+        "division": [
+          "travancore",
+          "cochin"
+        ]
+      }
+    },
+    "left": 2,
+    "start": "1960-12"
+  }
+]

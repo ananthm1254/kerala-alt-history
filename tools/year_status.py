@@ -109,7 +109,8 @@ def main():
     for name, ok, note in rows:
         print(f"[{'x' if ok else ' '}] {name}{'  (' + note + ')' if note else ''}")
     done = {n for n, ok, _ in rows if ok}
-    nxt = next((msg for n, msg in NEXT if n not in done), None)
+    present = {n for n, _, _ in rows}
+    nxt = next((msg for n, msg in NEXT if n in present and n not in done), None)
     if nxt is None and f"State at 1 January {y + 1}" not in done:
         nxt = "phase 7: write the State at 1 January section and commit"
     print(f"\nNext: {nxt or f'{y} is complete; start {y + 1} (phase 1)'}")

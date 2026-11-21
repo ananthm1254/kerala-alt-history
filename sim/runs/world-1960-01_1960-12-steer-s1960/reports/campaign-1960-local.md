@@ -1,0 +1,6 @@
+| Division | Bodies | Kerala State Congress share / wards / councils | Communist Party of Kerala share / wards / councils | Loyalist Party share / wards / councils | Independents share / wards / councils | Kerala Socialist Party share / wards / councils | Kerala Muslim League share / wards / councils | Tamizh Makkal Katchi share / wards / councils | Kannada Janata Vedike share / wards / councils |
+|---|---|---|---|---|---|---|---|---|---|
+| travancore | 470 | 42.1% / 1934 / 382 | 25.9% / 1188 / 0 | 9.7% / 443 / 0 | 7.1% / 327 / 0 | 6.0% / 273 / 0 | 0.0% / 0 / 0 | 9.2% / 480 / 88 | 0.0% / 0 / 0 |
+| cochin | 116 | 46.8% / 512 / 116 | 26.5% / 294 / 0 | 10.1% / 110 / 0 | 7.7% / 84 / 0 | 9.0% / 97 / 0 | 0.0% / 0 / 0 | 0.0% / 0 / 0 | 0.0% / 0 / 0 |
+| malabar | 358 | 29.6% / 1050 / 0 | 47.2% / 1697 / 324 | 5.3% / 183 / 0 | 4.9% / 173 / 0 | 2.7% / 100 / 0 | 10.4% / 261 / 34 | 0.0% / 0 / 0 | 0.0% / 0 / 0 |
+| canara | 422 | 42.5% / 1511 / 392 | 16.1% / 569 / 0 | 8.4% / 299 / 0 | 6.0% / 212 / 0 | 5.0% / 185 / 0 | 13.4% / 293 / 30 | 0.0% / 0 / 0 | 8.7% / 323 / 0 |
