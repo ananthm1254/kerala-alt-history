@@ -76,3 +76,24 @@ several times the build time, and was not measured here. The legislature, land a
 
 ## 7. Stage 5 (enhancements, brief section 7)
 Not started at the time of writing; see TIMELOG.
+
+## 8. Full rebuild, domain 1 (commits 2fb256c1..6cf3da1a; lead re-ran tests: 24 passed, 1 xfail; nothing outside v3 changed)
+Real time: about 5.5 min of worker time. Built: tax buoyancy (1.1) plus a July rate step toward a 2.5%-of-GDP deficit target
+(V3-36); rice supply trend and a dated central-allotment cap on the ration (V3-37, a **guessed schedule** that imports the real
+1964-66 shock: lever, not canon); unemployment from trailing real growth (V3-38). COVERAGE.md: 79 engine keys (36 replaced at slice
+level, 13 wrapped, 30 held). GEMINI-QUESTIONS.md started.
+
+| 1962-66 | v3 | legacy |
+|---|---|---|
+| Unemployment % | 4.8 / 6.0 / 6.8 / 6.9 / 9.3 | 5.3 / 7.1 / 8.2 / 9.5 / 10.5 (band met, <3 pts) |
+| Revenue, Rs crore | 52.9 → 68.1 (+29%) | 53.7 → 86.9 (+62%) (not met) |
+| Notes Dec, crore | 95 → 136 (+43%) | 89 → 111 (+25%) |
+| CPI Dec | 417 / 412 / 417 / 426 / 446 | 445 / 482 / 548 / 587 / 545 |
+| GDP, Rs crore | 743 → 780 | 745 → 1081 |
+| Poverty % | 49.4 → 57.2 | 54.0 → 53.0 |
+| Reserve cover Dec | 3.20 / 3.37 / 3.17 / 3.80 / 2.92 | 3.31 / 2.44 / 3.63 / 2.51 / 2.35 |
+
+**Lead's reading:** monetisation is tamed, unemployment now has the right shape, but the gap has moved: v3 has **no real-growth
+driver** (no capital accumulation or productivity trend), so nominal GDP and revenue lag, and there is no wage-price loop for a
+1964-66 price spiral. Next fix before other domains: wrap the prod kernel for capacity growth (domain 5 kernel wraps, brought
+forward) and add a wage-indexation lever.
