@@ -107,3 +107,18 @@ Collapse ~75 engines into 8 cores with one owner per stock; kill the January pla
 balance sheet for credit; behavioural imports with a BoP identity; buffer-stock consumption; living standards into politics; levers
 split into policy and calibration tiers; seeded economic shocks; light checkpoints. Claude's concerns to test: a jump at the cutover,
 recalibration cost, and how long it really takes.
+
+## 7. Stage 5: enhancements (user, 2026-11-22: "add anything you could think enhances the engine to the v3 build, all is an experimental pilot")
+After stage 4's report, in this order, each with levers in `core_v3.yaml`, a V3-n assumption, a test and a TIMELOG row; stop when the
+usage or time rule says so:
+1. **Blueprint gate** for new projects (port, plant, institution): capex split into local and FX parts, build months, skilled
+   labour by grade (engineers, technicians, clerks) drawn from a skills pool; FX capex drains RBK reserves; short of FX or skills
+   the project slows (or takes a foreign loan at a spread); on completion it adds capacity to a sector.
+2. **Real exchange rate and Dutch disease**: a real exchange rate index from Kerala vs world prices at the peg; tradable-sector
+   output and export volumes respond to it with an elasticity; test that a remittance surge lowers tradable output.
+3. **India as a decision-making neighbour**: a relations index; rice export permits and border trade respond to it (and to India's
+   own harvest); test that a fall in relations cuts rice imports and raises the open-market rice price.
+4. **Interest-group clout** following wealth and headcount of the cells behind each group, feeding politics_core.
+5. **Informal credit (chitty/moneylender pool)**: households short of bank credit borrow at an informal rate; the pool's
+   size and rate respond to bank branch spread.
+Source of ideas: `collab/core-v3/GEMINI-EARLY-IDEAS.md`, `GEMINI-DESIGN.md`.
