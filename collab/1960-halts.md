@@ -309,3 +309,30 @@ grain to only BPL households not all the people and rest would take the market p
   from January on seed 1960.
 - **The ration:** a dynamic subsidy (C17) and a targeted PDS for BPL households with a controlled fair price for the rest (C19), both in
   `collab/BUILDS-BEFORE-1961.md`. Until then the ration price is your choice at the 1961 spring halt (J4).
+
+## Halt 4: the Finance Bill's third reading (1960-08-02, marked, J8 a)
+**The rerun's checks:**
+- January to June replayed exactly: Acts 1, 3 and 7, and the no-confidence motion lost 72-78.
+- The July budget now holds administration and police at Rs 2,193 lakh: spending **Rs 7,046 lakh**, deficit **Rs 2,477 lakh**.
+- The August displeasure event is in: approval 32.6% (33.0% without it); KSC 38.0%, CPK 31.1%.
+- The Village Panchayats ordinance (April) lapsed on 16 August again, as accepted (L3).
+
+**The vote:**
+- The Kerala Finance Bill 1960 carries the general sales tax at 4% from 1 September (J2; foodgrains exempt).
+- Party lines: aye 82 (KSC); no 77 (CPK, Loyalists, League, TTNC, KJV, KSP); independents free. Expected support 51.3%, controversy 0.3.
+- 36 amendments were moved at the clause stage and 3 adopted (the Government's).
+- **A lost division is retaken once with members recalled; a second loss defeats the Finance Bill.** That is a confidence matter and
+  would halt the run.
+
+**Choices:**
+- (a) **Proceed** with the 4% tax.
+- (b) Concede: accept the opposition's dilution, which raises support. The tax rise becomes smaller or none, and the revenue is lost.
+- (c) Defer the third reading to the winter session.
+- (d) Withdraw.
+
+**Recommended: (a).**
+- The party line holds a majority of five.
+- The Government won the February confidence vote 78-72, though 6 abstained.
+- The revenue is needed for the reserves (June card). The engine books it late (builds C15).
+
+If it passes, the steer sets `tax.sales.rate` 0.04 from September (written now; removed if the bill falls before then).
