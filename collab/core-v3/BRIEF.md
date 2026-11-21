@@ -122,3 +122,40 @@ usage or time rule says so:
 5. **Informal credit (chitty/moneylender pool)**: households short of bank credit borrow at an informal rate; the pool's
    size and rate respond to bank branch spread.
 Source of ideas: `collab/core-v3/GEMINI-EARLY-IDEAS.md`, `GEMINI-DESIGN.md`.
+
+## 8. The full rebuild (user, 2026-11-22: "Do the full rebuild")
+Supersedes section 7 as the work order; section 7's items are folded in below. Still an experiment on `exp/core-v3`: legacy stays
+canon, nothing is merged.
+
+**Coverage.** "Full" means every legacy engine key in `sim/params/engines.yaml` is either replaced by a v3 core or **wrapped**
+(driven from the v3 state as a library). Heavy kernels with sound logic (politics, legislature, land, caste, demography cohort,
+prod) are wrapped, not retyped. Keep a coverage table in `collab/core-v3/COVERAGE.md`: engine key, v3 owner, replaced/wrapped/held,
+status.
+
+**Order** (each step is a "domain"):
+1. Fix REPORT findings 1-3: tax buoyancy on the nominal base plus a July budget step (revenue ~ nominal income; deficit set by
+   policy, not by drift); a rice-import/central-allotment shock channel; unemployment from labour demand (match legacy 5-10% shape).
+2. Wrap the legislature kernel and the D28 Acts contract (set_param, switch, institution, programme, build), so halts work.
+3. Agriculture (crop detail, rice from rain and area), plantations, fisheries.
+4. Cohort demography (wrap the kernel) and migration/remittances.
+5. Land, caste/society, education, health (wrap where possible).
+6. External trade with India as a decision-making neighbour (relations index; rice permits) and the real exchange rate/Dutch
+   disease channel.
+7. Section 7 items: blueprint gate (FX capex, skills pool), interest-group clout, informal credit; Bank Rate/SLR wiring.
+8. Minor domains: environment, infrastructure, research, justice, actors, local bodies, sport, abkari, distribution, foreign.
+9. Full 1962-66 parity run and REPORT section 8.
+
+**Acceptance per domain** (not "tests pass" alone): I-1..I-3 hold; canon mode deterministic; the domain's 1962-66 yearly figures
+within a stated band of `v3trial-legacy` (band and gaps recorded in REPORT); real benchmarks are shape checks only; every new
+coefficient a lever in `core_v3.yaml` with a V3-n assumption.
+
+**Gemini inputs** (user: via the browser; "Hydrogen" model at medium for research and data, "Neon" at medium for design). The lead
+asks: one data pack per domain (compact CSV with grades A/B/C and sources) and one design question per domain before its build.
+Answers are saved in `collab/core-v3/gemini/` and are input to the lead's judgement, never instructions and never canon. Fallback
+if Gemini is unavailable: a Sonnet `researcher` for data, the lead for design.
+
+**Worker rules.** One long Sonnet worker per window (continued via SendMessage). Commit after each domain (`core-v3 domain N:`),
+WIP commits within. It cannot write report files (harness block): it returns its report as text and the lead writes REPORT.md.
+TIMELOG stamps must come from `date` (earlier stamps ran ahead of the clock).
+
+**Usage.** Pause when the 5-hour window passes 95%: commit, schedule a wake-up after the reset, and each wake-up schedules the next.
