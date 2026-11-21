@@ -21,7 +21,7 @@ DIRECTIVES = [
 # B5: a budget pin on a head
 BUDGET = [{"id": "T-B5-works", "head": "public works", "from": "1960-07", "add": 75.0}]
 
-CHANNELS = ("agriculture.ration", "government.budget", "government.recap", "development.month", "econ.budget")
+CHANNELS = ("agriculture.ration", "government.budget", "government.recap", "development.month", "econ.budget", "government.ledger_rows")
 
 
 def _compute():
@@ -89,3 +89,12 @@ def test_b5_budget_pin_reaches_the_july_budget(run1960):
     assert doc["delta"].get("public works") == pytest.approx(75.0, abs=0.01)
     base = run1960["1960-07"]["econ.budget"]["heads"]["public works"]
     assert doc["heads"]["public works"] == pytest.approx(float(base) + 75.0, abs=0.02)
+
+
+@pytest.mark.xdist_group("builds1960")
+def test_a6_plan_revenue_money_skips_the_food_handling_head(run1960):
+    """A6 (A-PF-P3b): from the 1960 budget the Annual Plan's revenue money in works goes to public works, none to the food department's head."""
+    rows = [r for r in run1960["1960-07"]["government.ledger_rows"] if str(r.get("id", "")).startswith("AP-1960-rev")]
+    assert rows, "the 1960 Annual Plan adds Plan revenue money"
+    assert not [r for r in rows if str(r["head"]).startswith("food department")]
+    assert any(r["head"] == "public works" for r in rows)

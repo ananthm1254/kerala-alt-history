@@ -887,6 +887,8 @@ class Government(BaseEngine):
             n = 0
             for s, w in sec.items():
                 hs = [h for h in pc["sector_heads"].get(s, []) if h in doc["heads"]]
+                if not float(self._lever("fiscal.plan.food_head_in_works", 1)):          # A-PF-P3b (A6): the food department's handling head takes no Plan revenue money
+                    hs = [h for h in hs if not h.startswith("food department")] or hs
                 base = sum(max(float(doc["heads"][h]), 0.0) for h in hs)
                 for h in hs:
                     part = rev_inc * w / tot_s * ((max(float(doc["heads"][h]), 0.0) / base) if base > 0 else 1.0 / len(hs))
