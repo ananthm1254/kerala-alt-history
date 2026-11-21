@@ -84,8 +84,9 @@ def _compute():
               "1960-08", "1960-11", "camp")
     out["camp"] = _grab(camp, tmp / "camp")
     out["halt_without"] = go(_steer(autonomous=False), "1960-08", "1960-08", "h1").halt
-    h2 = go(_steer(autonomous=False, campaign=ans), "1960-08", "1960-08", "h2")
+    h2 = go(_steer(autonomous=False, campaign=ans), "1960-08", "1960-09", "h2")
     out["halt_with"] = h2.halt
+    out["h2_last"] = max(h2.history)
     out["brief_with"] = [p for p in h2.history["1960-08"]["proposals"] if p.get("kind") == "campaign_halt"]
     return out
 
@@ -122,6 +123,7 @@ def test_old_lever_values_return_the_a_lbd_12_counts():
 
 
 @needs_world
+@pytest.mark.xdist_group("localgov")
 def test_panchayat_wards_follow_act_12(runs):
     res = runs["base"]["res"]
     pw = res[res.kind == "panchayat"].wards
@@ -132,6 +134,7 @@ def test_panchayat_wards_follow_act_12(runs):
 
 # ------------------------------------------------------------------------------------------------------------- 2. reserved seats
 @needs_world
+@pytest.mark.xdist_group("localgov")
 def test_reserved_wards_follow_the_scst_share(runs):
     r = runs["base"]
     res, pc = r["res"], r["pop_c"]
@@ -160,6 +163,7 @@ def test_switches_off_reserve_nothing():
 
 # ------------------------------------------------------------------------------------------------------------- 3. towns
 @needs_world
+@pytest.mark.xdist_group("localgov")
 def test_only_panchayats_poll_in_1960_unless_dated(runs):
     base, camp = runs["base"], runs["camp"]
     assert set(base["res"].kind) == {"panchayat"} and base["seats"]["not_polled"] > 0
@@ -179,10 +183,13 @@ def test_polled_bodies_follow_towns_year():
 
 # ------------------------------------------------------------------------------------------------------------- 4. the campaign
 @needs_world
+@pytest.mark.xdist_group("localgov")
 def test_campaign_stop_halts_without_the_answer_and_runs_on_with_it(runs):
     h = runs["halt_without"]
     assert h and h["label"] == "1960-08" and h["engine"] == "politics" and "campaign stop" in h["reason"] and "1960-local" in h["reason"]
-    assert runs["halt_with"] is None or "campaign stop" not in runs["halt_with"]["reason"]
+    hw = runs["halt_with"]                                           # the answer is in the file: August passes, whatever else stops the run later
+    assert hw is None or (hw["engine"] != "politics" and hw["label"] > "1960-08" and "campaign stop" not in hw["reason"])
+    assert runs["h2_last"] >= "1960-08" and (hw is not None or runs["h2_last"] == "1960-09")
     brief = runs["base"]["prop08"][0]                                # an autonomous run records the brief and goes on
     assert brief["id"] == "campaign-1960-local" and brief["report_md"].startswith("| Division")
     assert brief["result"]["reserved_scst"] > 0 and brief["result"]["reserved_women"] > 0 and not brief["result"]["answered"]
@@ -192,6 +199,7 @@ def test_campaign_stop_halts_without_the_answer_and_runs_on_with_it(runs):
 
 
 @needs_world
+@pytest.mark.xdist_group("localgov")
 def test_the_answer_is_applied_and_stand_down_empties_the_division(runs):
     p, camp = runs["picked"], runs["camp"]
     assert camp["seats"]["campaign_answer"]["effort"] == {p["effort"]: 0.5}
@@ -221,6 +229,7 @@ def test_effort_raises_councils_and_stand_down_removes_wards():
 
 # ------------------------------------------------------------------------------------------------------------- 5. the count and the tables
 @needs_world
+@pytest.mark.xdist_group("localgov")
 def test_count_has_three_rounds_and_ends_at_the_final_table(runs):
     for name in ("base", "camp"):
         r = runs[name]
@@ -237,6 +246,7 @@ def test_count_has_three_rounds_and_ends_at_the_final_table(runs):
 
 
 @needs_world
+@pytest.mark.xdist_group("localgov")
 def test_seat_tables_sum_to_the_csv(runs):
     for name in ("base", "camp"):
         r = runs[name]
@@ -253,6 +263,7 @@ def test_seat_tables_sum_to_the_csv(runs):
 
 
 @needs_world
+@pytest.mark.xdist_group("localgov")
 def test_the_1960_outcome_is_reasonable(runs):
     r = runs["base"]
     res = r["res"]

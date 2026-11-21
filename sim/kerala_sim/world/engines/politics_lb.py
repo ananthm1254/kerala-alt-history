@@ -91,14 +91,10 @@ class LocalBodiesMixin:
               "poll_day": 1, "count.rounds": 0, "campaign.lead_months": 0, "campaign.effort_cap": 0.5, "grant.land_revenue_share": 0.0}
 
     def _lg(self, world, label: str) -> dict:
-        """The localgov.* levers at `label` (policy/params/local_government.yaml); a World with no params engine gets the old regime (A-LBD-12)."""
-        out = {}
-        for k, d in self.LG_OLD.items():
-            try:
-                out[k] = world.param("localgov." + k, label)
-            except Exception:
-                out[k] = d
-        return out
+        """The localgov.* levers at `label` (policy/params/local_government.yaml); only a World with no params engine gets the old regime (A-LBD-12)."""
+        if not hasattr(world, "param") or "params" not in (getattr(world, "by_key", None) or {}):
+            return dict(self.LG_OLD)                       # a bare test World: no params engine
+        return {k: world.param("localgov." + k, label) for k in self.LG_OLD}      # an unknown path raises: a lever must not fall back silently
 
     def _lg_cfg(self, lg: dict, answer: dict | None = None) -> dict:
         """The overrides of run_local from the levers (and the campaign answer): the election block of world_adapters.yaml, then the Act."""

@@ -22,6 +22,8 @@ instruction ("take autonomous decisions"); section 7 lists them for the user's r
 **Ward size (chosen).** In 1963 the real average council was 8.3 members for about 15,500 people (Study Team 1963, CPRE 1965). A-LBD-12's
 1,500 people a ward would give about 10. From 1960-01 the panchayat ward is **1,900 people**, with a minimum of **8** (Act 12). Kerala's
 panchayats are larger than the real ones, so the result is checked against the band rather than fitted.
+*Build note (2026-11-21):* on the January 1960 figures 1,900 gave a mean of 9.62 wards, above the 8-9.5 band of section 5, so the build uses
+**2,200** (mean 9.22; lever `localgov.wards.panchayat_people`, A-LBD-18). Section 7 item 1 is open for the user.
 
 **Reserved seats (chosen).** The Act's rule is proportion to population. The real 1964 rule, a 5% voter threshold, is not used. The count
 is `round(wards × share)` with half rounded up, and is capped at wards − women_seats − 1. A reserved ward's party winner is drawn exactly
@@ -89,6 +91,7 @@ campaign stop and answer, A-LBD-22 counting rounds and seat tables, A-LBD-23 the
 
 ## 7. Choices for the user's review
 1. Ward size 1,900 people, minimum 8, to match the real 1963 average of 8.3 members. The Act's text gives only "8 to 15 by population".
+   **Built as 2,200** (1,900 gave 9.62 wards on average, outside the 8-9.5 band).
 2. SC/ST reservation by population share with no threshold, as canon says. The real 1964 rule needed SC/ST to be 5% of voters.
 3. Women in general wards at 2%.
 4. **Municipal polls undated:** `towns_year` is 9999 from 1960 (Act 12: only village panchayats in 1960). The user dates the municipal
