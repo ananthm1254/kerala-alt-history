@@ -179,6 +179,36 @@ pause, so a rerun from January is the fallback.
 - **Steering runs are never overwritten:** archive before a rerun, or `world run` refuses.
 - **New calendar entries** need a `from:` year, or they break the 1947-51 replay test.
 - **Seat-level votes are not saved** (until A3): replay into a scratch `KSIM_RUNS` with `PoliticalWorld._apply_election` wrapped.
+- **The look-ahead keeps only two indicators** (`cpi_yoy`, `rice_stock_months`) plus the channels `government.budget`, `government.plan`,
+  `government.recap`, `agriculture.ration`, `agriculture.food`, `econ.budget`, `gov`, `order_paper` and `events`. It cannot show a lever's
+  effect on poverty, approval or cover: read those from the run after resuming. The June month's `government.budget` is still last year's
+  budget (`year` = YYYY-1); the new draft is in the July month.
+- **Pinned bills that run past December** (pass_by next year) post their effects only while the shock is in the current steer: copy the
+  shock into the next year's steer (1961: `land-reforms-1961`).
+- **The agent's catalogue bills** on the order paper (`cat-...`) apply their catalogue instrument at assent. A later commencement is canon
+  text only; it changes no budget figure, because a measure's own year is not collected before the next July budget (C7).
+- **A `grievance` shock cannot be aimed at a party:** it raises the issue against the Government. For an exposure or scandal of the
+  opposition, rely on the engine's own effect and keep the answer as text.
+- **The ration's budget head** ("Ration subsidy (new)") is not in `catalogue.spending_heads()`, so it cannot be pinned (1962 builds C22).
+- **The taxation engine:** the budget link is live from 1960-07, so revenue already comes from the engine. The households link (live from
+  1961-07) only spreads direct tax across classes; prices and politics have no reader (C5). Revenue grows only with build A5.
+- **Large markdown appends:** a bash heredoc with apostrophes failed once; use Edit (anchor on the file's last line) or Python with
+  `open(p, newline='')` keeping the file's line ending.
+
+**Quick reads for a halt card** (run dir `sim/runs/world-YYYY-01_YYYY-12-steer-sYYYY`; Python from the repo root, `.venv/Scripts/python`):
+- `indicators.csv`, first column `period`: `govt_approval_pct`, `intention_ksc`, `intention_cpk`, `cpi_yoy`, `hh_poverty_pct_12m`,
+  `labour_unemployment_pct`, `rbk_cover_months`, `rice_stock_months`.
+- `months.json`: `{label: {events, draws, indicators, proposals, ...}}`. Filter the events on `importance` in (high, medium, major); the
+  month's `proposals` hold the draws that wait for the user (byelection, covert_exposed, parliament_halt with the order paper in `brief`).
+- `proposals.json`: every draw of the run. `pause.pkl`: `{label, fingerprint, world}`, with `world.lag` holding the last outputs (e.g.
+  `world.lag['tax.year']`: yields and incidence by class).
+- Resume output: "HALT at YYYY-MM (engine): ..." or "Run completed" (December reached, no halt).
+- Steer checks: `steer.validate(steer.load(YYYY))` (load takes the year, not a path).
+- Levers in force: from the repo root, `PYTHONPATH=sim .venv/Scripts/python tools/lever_index.py --run RUN --month YYYY-MM --grep "^land\.ceiling"`.
+- The land reform levers: `land.ceiling.*`, `land.fair_rent.in_force.<division>`, `land.tenant.purchase_multiple_of_fair_rent`,
+  `land.vesting.landlord_rights_to_state`, `land.hutment.purchase_share_of_market_value`, `land.boards.active`. The catalogue's real Acts
+  (`land.agrarian_relations_act_1960`, `land_reforms_act_1963`, `..._amendment_1969`) give sourced values. Evasion of a ceiling grows with
+  the months between the bill and its force (A-LD-25).
 
 ## Things that went wrong before
 - 1950-58: annual engine output never reached the year page; a dead member named as a bill mover; a real party head killed by the life
