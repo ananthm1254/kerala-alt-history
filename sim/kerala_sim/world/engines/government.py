@@ -37,7 +37,8 @@ def _add(label: str, n: int) -> str:
 
 
 RATION_HEAD = "Ration subsidy (new)"     # T-0078 item 4 / A-RT8: the ration's budget head in econ's ledger
-RECAP_HEAD = "Development Fund industry recapitalisation (new)"   # A-GV31: a one-off, as the ration head under A-RT8
+RECAP_HEAD = "Development Fund industry recapitalisation (new)"
+GRANT_HEAD = "Grants to village panchayats (land revenue share, new)"   # A1 (A-LBD-23b): the grant of Act 12 of 1959   # A-GV31: a one-off, as the ration head under A-RT8
 
 
 def _add_months(label: str, n: int) -> str:
@@ -52,7 +53,7 @@ class Government(BaseEngine):
     phase = "decide"
     reads = ("~econ.year", "~ledger.balances", "~politics.approval", "~politics.unrest", "~agriculture.food", "~econ.budget", "~abkari.month", "~community.pressure", "~foreign.relations", "~rbk.sheet", "~money.month", "~agriculture.ration", "~disasters.ledger", "~development.month",
              "~capacity_state.index", "~identity.pressure", "~labour.month", "~firms_agent.stock", "~development.power", "~society.literacy", "~development.education")
-    writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state", "government.recap", "government.plan")
+    writes = ("government.choices", "government.budget", "government.forks", "government.ledger_rows", "government.state", "government.recap", "government.plan", "government.local_grant")
     posts = ("loan", "repay", "interest:market_loans", "interest:ways_means", "interest:external_debt", "import")                 # L-1: treasury financing (loan, instrument gov_debt_dom)
     stop_on_fork = True       # a critical fork halts the run (D5 9); tests and smoke runs may turn it off
 
@@ -89,6 +90,7 @@ class Government(BaseEngine):
         self.strike_hist: list[int] = []        # T-0076: 1 for each month labour reported a strike (the strikes_12m channel)
         self._param_names: list[str] | None = None
         self._ch: dict = {}
+        self.lbgrant: dict = {"paid_lakh": 0.0, "supp": []}   # A1 (A-LBD-23b): the land-revenue grant paid to the village panchayats, and the supplementary years
 
     # ------------------------------------------------------------------ helpers
     def _cat(self) -> Catalogue:
@@ -616,7 +618,7 @@ class Government(BaseEngine):
                 f["left"] -= 1
         return total
 
-    LEVER_PREFIXES = ("fiscal.plan.",)
+    LEVER_PREFIXES = ("fiscal.plan.", "localgov.grant.")
 
     def _refresh_levers(self, world, tick) -> None:
         """D21 levers: this month's values of the fiscal.plan.* dated params (policy/params/public_finance.yaml), which steering directives,
@@ -1079,6 +1081,37 @@ class Government(BaseEngine):
         self.recap_done.append(tick.label)
         return {"label": tick.label, "amount_lakh": amount, "account_lakh": round(float(acc), 3)}
 
+    def _grant_annual_lakh(self, world, tick) -> tuple[float, float, float | None]:
+        """A1 (A-LBD-23b): (share, land revenue, annual grant) at this month. The share is lever localgov.grant.land_revenue_share (Act 12 of
+        1959: 10% from 1961-04); the base is the land-revenue head as the government scores it (`_head_revenue_lakh`, A-TX4)."""
+        share = float(self._lever("localgov.grant.land_revenue_share", 0.0) or 0.0)
+        if share <= 0.0:
+            return 0.0, 0.0, None
+        land = self._head_revenue_lakh(world, "land revenue")
+        if land is None:
+            return share, 0.0, None
+        return share, float(land), round(share * float(land), 2)
+
+    def _local_grant(self, world, tick) -> dict | None:
+        """A1 (A-LBD-23b): the grant, a government-to-local transfer paid monthly (a twelfth of the year's grant) from the lever's date. The July
+        budget books it as a head (GRANT_HEAD) for the coming year; when the lever starts between budgets, a supplementary grant for the months
+        to June is added to the year in force (once a year). Nothing is written while the share is 0, so earlier years replay exactly."""
+        share, land, annual = self._grant_annual_lakh(world, tick)
+        if annual is None:
+            return None
+        fy = tick.year + 1 if tick.month >= 7 else tick.year
+        budgeted = any(r.get("head") == GRANT_HEAD and int(r.get("year", 0)) == fy for r in self.ledger_rows)
+        if not budgeted and fy not in self.lbgrant["supp"] and tick.month != int(self.cfg["passes"]["budget_month"]):
+            months = (7 - tick.month) if tick.month < 7 else (19 - tick.month)
+            self.ledger_rows = list(self.ledger_rows) + [{"id": f"GB-{fy}-lbgrant-supp", "year": fy, "kind": "set_head", "head": GRANT_HEAD,
+                                                          "lakh": round(annual * months / 12.0, 2), "title": f"Supplementary grant: {months} months of the panchayat land-revenue grant",
+                                                          "source": f"localgov:{tick.label}"}]
+            self.lbgrant["supp"] = sorted(set(self.lbgrant["supp"]) | {fy})
+        month = round(annual / 12.0, 4)
+        self.lbgrant["paid_lakh"] = round(float(self.lbgrant["paid_lakh"]) + month, 4)
+        return {"label": tick.label, "share": share, "land_revenue_lakh": round(land, 2), "annual_lakh": annual, "month_lakh": month,
+                "paid_to_date_lakh": self.lbgrant["paid_lakh"], "to": "village panchayats", "act": "Village Panchayats (Amendment) Act 1959 (Act 12)"}
+
     def _monthly_transfers(self, tick) -> dict:
         """T-0125 (B1 and K, A-IN8, A-IN19): the budget's monthly payments into the Development Fund's industry account: the Kerala Industrial
         Development Corporation's capital and the Kerala Development Loan's proceeds, each a twelfth of its year's sum while it runs. They were
@@ -1197,13 +1230,19 @@ class Government(BaseEngine):
                              "issue_price": rat.get("issue_price"), "economic_cost_rs_maund": rat.get("economic_cost_rs_maund"),
                              "quantity_t_month": rat.get("quantity_t"), "ration_share": rat.get("ration_share")}
         doc["equalisation_account_lakh"] = round(self.equalisation_account_lakh, 2)
+        g_share, _g_land, g_annual = self._grant_annual_lakh(world, tick)     # A1 (A-LBD-23b): the panchayat grant, a head for the coming year
+        grant_line = float(g_annual or 0.0)
+        if grant_line:
+            doc["local_grant"] = {"share": g_share, "annual_lakh": grant_line}
+        spending -= float(heads_all.get(GRANT_HEAD, 0.0))          # A1: last year's grant head is replaced by this year's line
         spending -= float(heads_all.get(RATION_HEAD, 0.0))          # A-RT8: last year's ration head is replaced by this year's line, not added to it
         spending -= float(heads_all.get(RECAP_HEAD, 0.0))          # A-GV31: last year's recapitalisation was a one-off; this year's (if any) is added below
-        doc["spending_lakh"] = round(spending + sum(delta.values()), 2) + (recap["amount_lakh"] if recap else 0.0) + ration_line
+        doc["spending_lakh"] = round(spending + sum(delta.values()), 2) + (recap["amount_lakh"] if recap else 0.0) + ration_line + grant_line
         doc["deficit_lakh"] = round(doc["spending_lakh"] - revenue, 2)
         if tick.year >= 1954:                                       # A-GV32 from 1954; the approved 1952-53 speeches stay as they were
-            doc["speech_heads"] = {**{h: round(float(v), 2) for h, v in heads_all.items() if h not in heads and h not in (RATION_HEAD, RECAP_HEAD)},   # A-GV32: the heads the total is built from
-                                   **doc["heads"], **({RATION_HEAD: round(ration_line, 2)} if ration_line else {}), **({RECAP_HEAD: recap["amount_lakh"]} if recap else {})}
+            doc["speech_heads"] = {**{h: round(float(v), 2) for h, v in heads_all.items() if h not in heads and h not in (RATION_HEAD, RECAP_HEAD, GRANT_HEAD)},   # A-GV32: the heads the total is built from
+                                   **doc["heads"], **({RATION_HEAD: round(ration_line, 2)} if ration_line else {}), **({RECAP_HEAD: recap["amount_lakh"]} if recap else {}),
+                                   **({GRANT_HEAD: round(grant_line, 2)} if grant_line else {})}
         rows = [{"id": f"GB-{tick.year}-{n:02d}", "year": tick.year + 1 if tick.month >= 7 else tick.year, "kind": "add_to_head", "head": h,
                  "lakh": d, "title": f"Budget {tick.year}: {h}", "source": f"budget:{tick.year}"} for n, (h, d) in enumerate(sorted(doc["delta"].items()), 1)]
         if recap:
@@ -1213,6 +1252,9 @@ class Government(BaseEngine):
         if rat:                                                    # A-RT8: the subsidy is spent in the economy (econ's ledger), not only financed
             rows.append({"id": f"GB-{tick.year}-ration", "year": rows[0]["year"] if rows else (tick.year + 1 if tick.month >= 7 else tick.year), "kind": "set_head",
                          "head": RATION_HEAD, "lakh": econ_line, "title": "E2: the ration subsidy", "source": f"budget:{tick.year}"})
+        if grant_line:                                             # A1 (A-LBD-23b)
+            rows.append({"id": f"GB-{tick.year}-lbgrant", "year": tick.year + 1 if tick.month >= 7 else tick.year, "kind": "set_head",
+                         "head": GRANT_HEAD, "lakh": round(grant_line, 2), "title": "Grant to the village panchayats (Act 12 of 1959)", "source": f"budget:{tick.year}"})
         self._abkari_row(world, tick, doc)                          # C2 (D32): nothing unless abkari.links.revenue is live
         ap_doc = self._annual_plan(world, tick, revenue, doc, rows, res)
         if ap_doc is not None:
@@ -1277,6 +1319,10 @@ class Government(BaseEngine):
         doc = None
         if tick.month == int(self.cfg["passes"]["budget_month"]):
             doc = self._budget(world, tick, rng, res)
+        lg = self._local_grant(world, tick)                         # A1 (A-LBD-23b): after the budget, so a July start is booked by the budget
+        if lg is not None:
+            world.put("government.local_grant", lg, self.key)
+            res.assumptions.append("A-LBD-23b")
         world.put("government.choices", choices, self.key)
         world.put("government.forks", forks, self.key)
         world.put("government.ledger_rows", list(self.ledger_rows) + list(self.tax_rows), self.key)
@@ -1317,7 +1363,7 @@ class Government(BaseEngine):
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "government.json").write_text(json.dumps({"in_force": self.in_force, "bills": self.bills, "s0": self.s0,
-                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ext": self.ext, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, "equalisation_account_lakh": self.equalisation_account_lakh, **({"f9_paper": self.f9_paper} if getattr(self, "f9_paper", None) else {}), **({"abkari_applied": self.abkari_applied} if getattr(self, "abkari_applied", None) else {}), **({"plan": self.plan} if self.plan is not None else {}), **({"credits": self.credits} if getattr(self, "credits", None) else {})}), encoding="utf-8")
+                                                            "bias": self.bias, "ledger_rows": self.ledger_rows, "tax_rows": self.tax_rows, "bank_failed_at": self.bank_failed_at, "family": self.family, "adopted_at": self.adopted_at, "pending_exec": self.pending_exec, "financing": self.financing, "mkt": self.mkt, "wm": self.wm, "ext": self.ext, "ministry_sig": list(self.ministry_sig) if self.ministry_sig is not None else None, "last_election": self.last_election, "ministry_changes": self.ministry_changes, "platforms": self.platforms, "salience": self.salience, "strike_hist": self.strike_hist, "equalisation_account_lakh": self.equalisation_account_lakh, **({"lbgrant": self.lbgrant} if self.lbgrant.get("paid_lakh") or self.lbgrant.get("supp") else {}), **({"f9_paper": self.f9_paper} if getattr(self, "f9_paper", None) else {}), **({"abkari_applied": self.abkari_applied} if getattr(self, "abkari_applied", None) else {}), **({"plan": self.plan} if self.plan is not None else {}), **({"credits": self.credits} if getattr(self, "credits", None) else {})}), encoding="utf-8")
 
     def load(self, folder: Path) -> None:
         p = Path(folder) / "government.json"
@@ -1340,6 +1386,7 @@ class Government(BaseEngine):
             self.equalisation_account_lakh = float(d.get("equalisation_account_lakh", 0.0))
             self.plan = d.get("plan")
             self.credits = d.get("credits") or {}
+            self.lbgrant = d.get("lbgrant") or {"paid_lakh": 0.0, "supp": []}
 
 
 def _matches(entry_id: str, key: str) -> bool:

@@ -689,6 +689,12 @@ class PoliticalWorld:
         new = set(g.get("parties", []))
         if old != new:
             self.years_in_power = 0.0 if not (old & new) else self.years_in_power
+        fm = getattr(self, "formation", None) or {}
+        if fm.get("new_ministry") and old and new and not (old & new):          # A-PO-F2 (1961 builds A3): the approval stock is the government's
+            b = float(fm.get("blend", 1.0))
+            self.G = np.clip((1.0 - b) * self.G + b * float(fm.get("approval", 0.55)), 0.0, 1.0)
+            self.history.append({"kind": "change_of_government", "year": int(year), "from": sorted(old), "to": sorted(new),
+                                 "approval_reset": float(fm.get("approval", 0.55)), "blend": b})
         self.gov = g
         for p in self.parties:
             was = p.in_gov

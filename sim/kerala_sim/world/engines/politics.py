@@ -152,6 +152,16 @@ class Politics(LocalBodiesMixin, BaseEngine):
             if "start" not in it:
                 it["start"] = "carried" if first and not str(it.get("source", "")).endswith(tick.label) else tick.label
 
+    @staticmethod
+    def _formation(world, tick: Tick) -> dict:
+        """The politics.formation.* levers at this month (policy/params/politics_formation.yaml); all off without a params engine."""
+        try:
+            on = float(world.param("politics.formation.new_ministry", tick.label) or 0.0) >= 1.0
+            return {"new_ministry": on, "approval": float(world.param("politics.formation.honeymoon_approval", tick.label)),
+                    "blend": float(world.param("politics.formation.honeymoon_blend", tick.label))}
+        except Exception:
+            return {"new_ministry": False}
+
     def _campaign_news(self, world, tick: Tick, camp_label: str | None, rng) -> list[dict]:
         """Tag starts (from 1956) and, in the campaign window, draw the month's campaign events into the news (A-PO-K3). Returns the drawn events."""
         if self.pw is None or (tick.year < campaign.cfg()["from_year"] and camp_label is None):
@@ -667,6 +677,7 @@ class Politics(LocalBodiesMixin, BaseEngine):
                     n_before = len(self.pw.proposals)
                     seats_before = next((dict(h_.get("seats", {})) for h_ in reversed(self.pw.history) if h_.get("kind") == "election"), {})
                     res_draws.extend(self._delimit_for_election(world, tick, y))       # A-PO-R5: the last census's map, in force at this election
+                    self.pw.formation = self._formation(world, tick)           # A-PO-F1/F2 (1961 builds A2, A3)
                     res = self.pw.run_election(y, rng, system=system or self.pw.system, rule=cfg_entry.get("mmp_rule"))
                     self._election_done_years.add(y)
                     seats = {k: int(v["seats"]) for k, v in res["parties"].items()}

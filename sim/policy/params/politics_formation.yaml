@@ -1,0 +1,22 @@
+# Government formation after a general election (1961 builds A2, A3; 1960 halt 6 faults (i) and (ii)). Off (0) through 1960, so the
+# approved 1952-60 years replay exactly; on from 1961-01 (the February 1961 election). Every number is a lever a halt may move.
+
+politics.formation.new_ministry:
+  unit: "switch (1 = on)"
+  default: 0
+  by: "build"
+  changes:
+    - {from: "1961-01", value: 1, by: "build:A2 (1961 builds; 1960 halt 6 fault i)"}
+  note: "A-PO-F1: when a general election (or any change of government) leaves no party of the old government in the new one, the outgoing ministry resigns: every minister not of a governing party leaves the cabinet, the new lead party's leader (or, without a seat, its senior member) becomes Prime Minister in the old Prime Minister's portfolio, and the appointment rule (actors) fills the other portfolios from the governing parties. params/cabinet.yaml appointments of members outside the governing parties are skipped; an appointment with `replace: true` names a minister over the rule (the halt's route). 0 = the old rule (the House keeps every minister who still sits)"
+
+politics.formation.honeymoon_approval:
+  unit: "approval (share)"
+  default: 0.55
+  by: "build"
+  note: "A-PO-F2 (weak, 0.5-0.65): the approval a new government starts from (the cells' G), when politics.formation.new_ministry is on and the government changes hands. The approval stock belongs to the government, not to a party: without the reset the outgoing ministry's low approval was charged to its successor (in the 1960 halt-6 look-ahead the KSC's intention jumped to 49.5% the month after a 29.9% vote). No sourced value; a small honeymoon over neutral 0.5"
+
+politics.formation.honeymoon_blend:
+  unit: "share (0 to 1)"
+  default: 1.0
+  by: "build"
+  note: "A-PO-F2: the weight of the honeymoon value in the reset: G = (1 - blend) x old G + blend x honeymoon_approval. 1 = a clean start; 0 = no reset (the old rule)"

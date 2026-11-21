@@ -12,7 +12,8 @@ engines:
     file: kerala_sim/world/engines/politics.py
     paths: [food.ration.issue_price, covert.law.disclosure, covert.law.foreign_contributions,
             adapter.politics.food_premium_weight, adapter.politics.union, adapter.politics.lang_status, adapter.politics.ration_effective,
-            politics.covert.scandal_core_pid, politics.campaign.endorse_leanings]
+            politics.covert.scandal_core_pid, politics.campaign.endorse_leanings, politics.formation.new_ministry,
+            politics.formation.honeymoon_approval, politics.formation.honeymoon_blend]
   health:
     file: kerala_sim/world/engines/health.py
     paths: [hazard.fact.h2_drive]
@@ -39,7 +40,7 @@ engines:
   government:
     file: kerala_sim/world/engines/government.py
     prefixes: [fiscal.plan., fiscal.recap.]
-    paths: [fiscal.budget.measures_in_revenue]
+    paths: [fiscal.budget.measures_in_revenue, localgov.grant.land_revenue_share]
   government_tax:
     # the government's tax rows (T-0068b): an instrument on a tax head of params/government.yaml `tax_effect` posts its revenue
     file: params/government.yaml
@@ -57,6 +58,10 @@ engines:
     # A4/A3 (D44): the Acts' law for the local bodies, the campaign stop and the count
     file: kerala_sim/world/engines/politics_lb.py
     prefixes: [localgov.]
+  legislature_formation:
+    # A2 (1961 builds, A-PO-F1): the change of ministry after an election
+    file: kerala_sim/world/engines/legislature.py
+    paths: [politics.formation.new_ministry]
   legislature:
     # D29: the floor's concession levers (the user's role in the House)
     file: kerala_sim/world/engines/legislature.py

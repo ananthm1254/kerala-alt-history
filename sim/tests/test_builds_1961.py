@@ -1,0 +1,107 @@
+"""Functional tests for the builds before 1961 (collab/BUILDS-BEFORE-1961.md, skill year-builds): each lever must reach the World.
+One shared run (1961-01..1961-07 from the approved end-1960 World) with the February 1961 election; the test lifts the CPK's utility
+constant in January so the election changes the government (A2, A3), and reads the channels each month."""
+import copy
+
+import pytest
+
+from conftest import shared_once
+
+START = "world-1960-01_1960-12-steer-s1960/world_approved"
+END = "1961-07"
+ELECTIONS = {"1961": {"month": "1961-02", "system": "constitution", "cutoff": "1960-12", "mmp_rule": None}}
+CPK_LIFT = 1.5          # test only: added to the CPK's utility constant from January, so that the CPK wins outright
+
+
+def _compute():
+    from kerala_sim import paths
+    from kerala_sim.world import steer as S
+    from kerala_sim.world.runner import run, CanonSource
+    from kerala_sim.world.contract import labels
+    st = S.validate({"year": 1961, "seeds": {"canon": 1961}, "start_from": str(paths.RUNS / START), "reseed": True,
+                     "clear_halt": True, "autonomy": {"autonomous": True}, "directives": [], "elections": copy.deepcopy(ELECTIONS)})
+    w = S.load_world(st)
+    w.steer = st
+    gov = w.by_key.get("government")
+    gov.stop_on_fork = False
+    pw = w.by_key["politics"].pw
+    next(p for p in pw.parties if p.key == "communist_party").alpha += CPK_LIFT
+    out = {}
+    for lbl in labels("1961-01", END):
+        run(w, lbl, lbl, canon_source=CanonSource())
+        h = w.by_key["legislature"].leg.house
+        rec = {"gov": list(pw.gov.get("parties", [])), "house_gov": list(h.gov), "pm": h.pm,
+               "ministers": [(m.name, m.party, m.minister) for m in h.members if m.minister],
+               "intention": dict(pw.intention()), "approval": float(pw.approval()),
+               "elections": [dict(x) for x in pw.history if x.get("kind") == "election"][-1:],
+               "changes": [dict(x) for x in pw.history if x.get("kind") == "change_of_government"],
+               "endorse_leanings": bool(getattr(pw, "endorse_leanings", False)),
+               "core_pid": float((getattr(pw, "covert", None) or {}).get("core_pid", 0.0) or 0.0),
+               "ledger_rows": copy.deepcopy(list(gov.ledger_rows))}
+        for c in ("government.local_grant", "government.budget"):
+            try:
+                rec[c] = copy.deepcopy(w.get(c, "test"))
+            except Exception:
+                rec[c] = None
+        out[lbl] = rec
+    return out
+
+
+@pytest.fixture(scope="module")
+def run1961():
+    return shared_once("builds_1961_run", _compute)
+
+
+GRANT = "Grants to village panchayats (land revenue share, new)"
+
+
+@pytest.mark.xdist_group("builds1961")
+def test_a1_grant_paid_from_april_and_booked(run1961):
+    """A1 (A-LBD-23b): nothing before April 1961; from April a monthly transfer of a twelfth of 10% of land revenue, a supplementary
+    head for April-June in the year in force, and the July budget's head for the coming year."""
+    assert run1961["1961-03"]["government.local_grant"] in (None, {}) or run1961["1961-03"]["government.local_grant"].get("label") != "1961-03"
+    apr = run1961["1961-04"]["government.local_grant"]
+    assert apr["label"] == "1961-04" and apr["share"] == pytest.approx(0.1)
+    assert apr["month_lakh"] == pytest.approx(apr["annual_lakh"] / 12.0, rel=1e-3) and apr["annual_lakh"] > 0
+    supp = [r for r in run1961["1961-04"]["ledger_rows"] if r["head"] == GRANT and r["id"].endswith("supp")]
+    assert len(supp) == 1 and supp[0]["year"] == 1961 and supp[0]["lakh"] == pytest.approx(apr["annual_lakh"] * 3 / 12, rel=1e-3)
+    jul = run1961["1961-07"]
+    rows = [r for r in jul["ledger_rows"] if r["head"] == GRANT]
+    assert rows and rows[0]["year"] == 1962 and rows[0]["kind"] == "set_head"
+    assert jul["government.budget"]["local_grant"]["annual_lakh"] == pytest.approx(rows[0]["lakh"])
+    assert jul["government.local_grant"]["paid_to_date_lakh"] > 3 * apr["month_lakh"]
+
+
+@pytest.mark.xdist_group("builds1961")
+def test_a4_a5_levers_reach_politics(run1961):
+    """A4 (A-PC-E1) and A5 (A-J2k): both switches are on in the January 1961 politics world."""
+    assert run1961["1961-01"]["endorse_leanings"] is True
+    assert run1961["1961-01"]["core_pid"] == pytest.approx(0.4)
+
+
+@pytest.mark.xdist_group("builds1961")
+def test_a2_new_ministry_after_a_change_of_government(run1961):
+    """A2 (A-PO-F1): after a CPK win no minister of the old government stays; the Prime Minister is a CPK member; the appointment rule
+    fills portfolios only from the governing parties."""
+    feb = run1961["1961-02"]
+    assert "communist_party" in feb["gov"] and "kerala_state_congress" not in feb["gov"]
+    for lbl in ("1961-02", "1961-03", "1961-05"):
+        r = run1961[lbl]
+        assert r["ministers"], lbl
+        assert all(p in r["house_gov"] for _, p, _ in r["ministers"]), (lbl, r["ministers"])
+        pm = [n for n, _, port in r["ministers"] if port.startswith("Prime Minister")]
+        assert pm == [r["pm"]], (lbl, pm, r["pm"])
+    assert len(run1961["1961-05"]["ministers"]) >= 4             # the rule fills the cabinet over the following months
+
+
+@pytest.mark.xdist_group("builds1961")
+def test_a3_intention_after_the_poll_tracks_the_vote(run1961):
+    """A3 (A-PO-F2): the approval stock resets for the new government, so the month after the poll the winner's intention is within
+    8 points of its vote (the old rule charged the outgoing ministry's approval to its successor: a 20-point swing)."""
+    feb = run1961["1961-02"]
+    assert feb["changes"] and feb["changes"][-1]["to"] == sorted(feb["gov"])
+    assert run1961["1961-02"]["approval"] == pytest.approx(0.55, abs=0.05)
+    vote = feb["elections"][-1]["shares"]
+    mar = run1961["1961-03"]["intention"]
+    for k in ("communist_party", "kerala_state_congress"):
+        assert abs(mar[k] - vote[k]) < 0.08, (k, mar[k], vote[k])

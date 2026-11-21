@@ -73,12 +73,15 @@ class LegislatureMonthly(BaseEngine):
         if pw is not None and {s: (v["pid"], v.get("party")) for s, v in pw.members.items()} != {mb.seat: (mb.pid, mb.party) for mb in house.members}:   # A-PO-W4: a crossing counts
             before = {mb.name: mb.minister for mb in house.members if mb.minister}
             pm = house.pm
+            old_gov = set(house.gov)
             house.refresh(pw, self.leg.P, rng)
             house.pm = house.pm or pm                 # the politics engine's result carries no leader name
             after = {mb.name for mb in house.members if mb.minister}
             gone = [f"{n} ({p})" for n, p in before.items() if n not in after]
             ev(f"The new House takes its seats: {house.size()} members"
                + (f"; ministers who lost their seats leave the cabinet: {', '.join(gone)}" if gone else "") + ".")
+            if self._new_ministry_on(world, tick) and old_gov and set(house.gov) and not (old_gov & set(house.gov)):
+                self._change_ministry(world, tick, pw, pm, before, ev)
         actors = world.by_key.get("actors")                  # T-0110 / X4: a minister who resigned through a story outcome leaves the cabinet at once
         for name in (actors.resigned() if actors is not None and hasattr(actors, "resigned") else []):
             mb = next((x for x in house.members if x.name == name and x.minister), None)
@@ -86,10 +89,22 @@ class LegislatureMonthly(BaseEngine):
                 ev(f"{mb.name} resigns as minister for {mb.minister}.")
                 mb.minister = ""
         cfg = yamlcache.load(CABINET_PATH) if CABINET_PATH.is_file() else {}
+        nm = self._new_ministry_on(world, tick)
         for a in (cfg or {}).get("appointments", []):
-            if a["from"] > tick.label or any(mb.minister == a["portfolio"] for mb in house.members):
+            rep = bool(nm and a.get("replace") and a["from"] == tick.label)            # A-PO-F1: a named appointment over the rule, in its month
+            if a["from"] > tick.label or (any(mb.minister == a["portfolio"] for mb in house.members) and not rep):
                 continue
-            mb = next((x for x in house.members if x.name == a["name"] and not x.minister), None)
+            mb = next((x for x in house.members if x.name == a["name"] and (not x.minister or rep)), None)
+            if mb is not None and nm and house.gov and mb.party not in house.gov:      # A-PO-F1: an appointment never seats a member outside the government
+                continue
+            if mb is not None and rep:
+                if mb.minister == a["portfolio"]:
+                    continue
+                for x in house.members:
+                    if x.minister == a["portfolio"]:
+                        x.minister = ""
+                if a["portfolio"].startswith("Prime Minister"):
+                    house.pm = mb.name
             if mb is not None:
                 mb.minister = a["portfolio"]
                 ev(f"{mb.name} ({house.parties.get(mb.party, {}).get('short', mb.party)}, {mb.seat}) is sworn in as "
@@ -106,6 +121,50 @@ class LegislatureMonthly(BaseEngine):
                    f"minister for {portfolio}.")
         out += self._vacancies(world, tick, rng, pw)
         return out
+
+    @staticmethod
+    def _new_ministry_on(world, tick: Tick) -> bool:
+        """Lever politics.formation.new_ministry (A-PO-F1, from 1961-01); off without a params engine."""
+        try:
+            return float(world.param("politics.formation.new_ministry", tick.label) or 0.0) >= 1.0
+        except Exception:
+            return False
+
+    def _change_ministry(self, world, tick: Tick, pw, old_pm: str, before: dict, ev) -> None:
+        """A-PO-F1 (1961 builds A2): a change of government. The outgoing ministry resigns (every minister outside the governing parties
+        leaves the cabinet); the new lead party's leader, or without a seat its senior member (most terms, then the registry order), is sworn in
+        as Prime Minister in the old Prime Minister's portfolio; the appointment rule (actors) fills the vacant portfolios from the governing
+        parties in the months that follow."""
+        house = self.leg.house
+        gov = list(house.gov)
+        pm_port = next((p for p in before.values() if p.startswith("Prime Minister")), "Prime Minister")
+        for mb in house.members:
+            if mb.minister and mb.party not in gov:
+                mb.minister = ""
+        seats = {k: sum(1 for m in house.sitting() if m.party == k) for k in gov}
+        lead = max(gov, key=lambda k: (seats.get(k, 0), k))
+        leader = (house.parties.get(lead) or {}).get("leader") or ""
+        lead_m = [m for m in house.sitting() if m.party == lead]
+        pick = next((m for m in lead_m if m.name == leader), None)
+        how = "its leader"
+        if pick is None and lead_m:
+            reg = pw.reg.set_index("pid") if pw is not None else None
+
+            def terms(m):
+                try:
+                    return int(reg.loc[m.pid].get("terms") or 0) if reg is not None and m.pid in reg.index else 0
+                except Exception:
+                    return 0
+            pick = sorted(lead_m, key=lambda m: (-terms(m), m.pid))[0]
+            how = "its senior member (the leader has no seat)"
+        short = house.parties.get(lead, {}).get("short", lead)
+        if pick is not None:
+            for mb in house.members:
+                if mb.minister == pm_port:
+                    mb.minister = ""
+            pick.minister, house.pm = pm_port, pick.name
+            ev(f"{old_pm or 'The Prime Minister'}'s ministry resigns after the election. {pick.name} ({short}, {pick.seat}), {how}, "
+               f"is sworn in as Prime Minister; the other portfolios are filled from the {'/'.join(gov)} benches.")
 
     def _vacancies(self, world, tick: Tick, rng, pw) -> list[dict]:
         """T-0114, from ``vacancy_rule_from`` (legislature.yaml; 1957-01): A-LG-D3, a dead member's seat leaves its

@@ -145,6 +145,7 @@ fields:                   # path: {kind, dims, unit, owner, lag, canon_anchor, d
   government.forks: {kind: blob, dims: [], unit: mixed, owner: government, lag: 0, canon_anchor: false, description: "T-0069: fork flags of major and critical choices"}
   government.ledger_rows: {kind: blob, dims: [], unit: Rs lakh, owner: government, lag: 0, canon_anchor: false, description: "T-0069: the budget as policy-ledger rows (econ reads them only when budget.wire_econ)"}
   government.state: {kind: blob, dims: [], unit: count, owner: government, lag: 0, canon_anchor: false, description: "T-0069: policies in force, bills queued, party family of the government"}
+  government.local_grant: {kind: blob, dims: [], unit: Rs lakh, owner: government, lag: 0, canon_anchor: false, description: "A1 (A-LBD-23b): the land-revenue grant to the village panchayats this month (Act 12 of 1959): share, base, annual, month, paid to date"}
   government.recap: {kind: blob, dims: [], unit: Rs lakh, owner: government, lag: 0, canon_anchor: false, description: "T-0069b B2: the budget's recapitalisation of the Development Fund industry account (development reads it once)"}
   community.pressure: {kind: blob, dims: [], unit: mixed, owner: community, lag: 0, canon_anchor: false, description: "Phase C: mobilisation stock of each organisation (G05)"}
   community.endorse: {kind: blob, dims: [], unit: mixed, owner: community, lag: 0, canon_anchor: false, description: "Phase C: organisation to allied party (S02)"}
