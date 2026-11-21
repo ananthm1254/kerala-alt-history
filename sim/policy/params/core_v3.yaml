@@ -1,0 +1,590 @@
+# Core v3 levers (time trial, branch exp/core-v3). value, unit, tier (policy|calibration), note, optional dated changes [{from: 'YYYY-MM', value}].
+levers:
+  aid.scale:
+    note: aid and external credits to the government, 1.0 = the 1961-12 level (56.7 lakh a month = the 680 lakh external line of the 1961 financing mix)
+    tier: policy
+    unit: x
+    value: 1.0
+  alloc.gov:
+    note: government purchases by selling sector
+    tier: calibration
+    unit: share
+    value:
+    - 0.05
+    - 0.0
+    - 0.1
+    - 0.0
+    - 0.05
+    - 0.1
+    - 0.15
+    - 0.1
+    - 0.1
+    - 0.3
+    - 0.05
+    - 0.0
+    - 0.0
+  alloc.invest:
+    note: private investment spending by selling sector
+    tier: calibration
+    unit: share
+    value:
+    - 0.05
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.1
+    - 0.2
+    - 0.15
+    - 0.3
+    - 0.15
+    - 0.05
+    - 0.0
+    - 0.0
+  alloc.plan:
+    note: Annual Plan capital spending by selling sector
+    tier: calibration
+    unit: share
+    value:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.1
+    - 0.1
+    - 0.15
+    - 0.45
+    - 0.15
+    - 0.05
+    - 0.0
+    - 0.0
+  bank.car_min:
+    note: 'capital-adequacy minimum; Gemini 0.10 would cap loans at 2,250 against 3,530 at the cutover (capital is 6.4% of loans): V3-22'
+    tier: calibration
+    unit: capital/loans
+    value: 0.04
+  bank.crr:
+    note: cash reserve ratio (Gemini, RBI Act s.42 range)
+    tier: policy
+    unit: share of deposits
+    value: 0.05
+  bank.reserve_buffer:
+    note: banks keep reserves above crr by this share (half used as room for buying government paper)
+    tier: calibration
+    unit: share of deposits
+    value: 0.1
+  bank.retain:
+    note: share of bank profit retained as capital (banking.yaml A-BK-2d); the rest is paid to households
+    tier: calibration
+    unit: share
+    value: 0.5
+  bank.slr:
+    note: statutory liquidity ratio (Gemini, Banking Companies Act 1949 s.24); 0.25 from Sept 1964 in India (not wired)
+    tier: policy
+    unit: share of deposits
+    value: 0.2
+  budget.indexation:
+    note: purchases, transfers and Plan capital move with the CPI one for one
+    tier: policy
+    unit: elasticity
+    value: 1.0
+  budget.real_growth:
+    note: the July budget lifts the real spending heads by this much
+    tier: policy
+    unit: a year
+    value: 0.03
+  capacity.accelerator:
+    note: 'demand-led sectors: capacity moves to output / normal utilisation at this speed (V3-29)'
+    tier: calibration
+    unit: share a month
+    value: 0.03
+  capacity.depreciation:
+    note: with icor 2.5 gives about 1.5% net capacity growth at the 1961 investment (V3-23)
+    tier: calibration
+    unit: a year
+    value: 0.02
+  capacity.icor:
+    note: capital-output ratio on annual output
+    tier: calibration
+    unit: ratio
+    value: 2.5
+  capacity.pressure:
+    note: 'new capacity goes preferentially to sectors whose demand presses on supply (weights x (D/S)^k): keeps prices from drifting with fixed shares'
+    tier: calibration
+    unit: exponent
+    value: 3.0
+  capacity.share:
+    note: relative weight of each sector in new capacity, on top of its existing capacity (weights = capacity x this x (D/S)^pressure)
+    tier: calibration
+    unit: x
+    value:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+  cash_share:
+    note: payments between private holders made in notes (legacy A-LD2, ledger_legs.yaml; checked)
+    tier: calibration
+    unit: share
+    value: 0.6079
+  credit.firm_dep_min:
+    note: firms borrow to keep deposits above this floor (internal funds first)
+    tier: calibration
+    unit: share of cutover firm deposits
+    value: 0.5
+  credit.phi_npl:
+    note: weight of bad loans in the capital cap (Gemini part 3)
+    tier: calibration
+    unit: x
+    value: 1.0
+  credit.rate_elast:
+    note: credit demand falls with the lending rate (r/r0)^-eps (Gemini part 3)
+    tier: calibration
+    unit: elasticity
+    value: 0.4
+  credit.refinance:
+    note: RBK refinance added to the liquidity cap
+    tier: policy
+    unit: Rs lakh
+    value: 0.0
+  credit.s_npl:
+    note: lending-rate spread on the bad-loan ratio; the base spread is solved at the cutover
+    tier: calibration
+    unit: x
+    value: 0.1
+  credit.s_tight:
+    note: lending-rate spread when demand exceeds 85% of supply (Gemini part 3)
+    tier: calibration
+    unit: rate
+    value: 0.04
+  credit.speed:
+    note: loans move to the target at this speed (Gemini psi_L)
+    tier: calibration
+    unit: share a month
+    value: 0.25
+  demog.cbr_trend:
+    note: crude birth rate trend (V3-20)
+    tier: calibration
+    unit: per 1000 a year
+    value: -0.3
+  demog.cdr_trend:
+    note: crude death rate trend
+    tier: calibration
+    unit: per 1000 a year
+    value: -0.4
+  floor.subsistence_rs_head0:
+    note: legacy subsistence cost per head at 1961-12 (households.month subsistence_rs_head); f_s 8.11 at 1952 prices x 1.143
+    tier: calibration
+    unit: Rs a head a month
+    value: 9.27097
+  fx.border_mult:
+    note: KRs price of foreign currency relative to the peg; 1.30 = a 30% devaluation
+    tier: policy
+    unit: x
+    value: 1.0
+  fx.cover_gamma:
+    note: 'float rule: cover-target term (Gemini part 4 original)'
+    tier: calibration
+    unit: per month of cover
+    value: 0.01
+  fx.cover_target:
+    note: float rule cover target
+    tier: policy
+    unit: months
+    value: 4.0
+  fx.float_cap:
+    note: 'float rule: largest monthly move of E'
+    tier: policy
+    unit: a month
+    value: 0.03
+  fx.float_gamma:
+    note: 'float rule: response to the unmanaged balance of payments'
+    tier: calibration
+    unit: x
+    value: 0.15
+  fx.regime:
+    note: exchange-rate regime
+    tier: policy
+    unit: 0 peg / 1 float
+    value: 0
+  gov.market_share:
+    note: 'share of the non-aid borrowing sold to the banks (1961 mix: market 618 of 2,536)'
+    tier: calibration
+    unit: share
+    value: 0.24
+  gov.red_ext_rate:
+    note: external debt redeemed each month
+    tier: calibration
+    unit: a month
+    value: 0.0045
+  hh.alpha1:
+    note: 'marginal propensity to consume of expected income above the floor: owner tenant labourer worker middle business (Gemini part 1)'
+    tier: calibration
+    unit: share
+    value:
+    - 0.86
+    - 0.94
+    - 0.97
+    - 0.93
+    - 0.84
+    - 0.76
+  hh.alpha2:
+    note: speed of wealth correction
+    tier: calibration
+    unit: a month
+    value:
+    - 0.04
+    - 0.08
+    - 0.08
+    - 0.06
+    - 0.04
+    - 0.03
+  hh.cons_seasonality:
+    note: 'share of the income seasonality that consumption follows (Gemini part 1 smooths consumption fully; the legacy household money rose evenly through 1961, so spending followed income: V3-27)'
+    tier: calibration
+    unit: share
+    value: 0.7
+  hh.draw_psi:
+    note: 'largest share of wealth a household can draw in a month (Gemini psi_draw; the legacy own_draw name is not in the code: V3-24)'
+    tier: calibration
+    unit: share of wealth
+    value: 0.5
+  hh.lambda:
+    note: target wealth over annual income by class
+    tier: calibration
+    unit: years of income
+    value:
+    - 0.35
+    - 0.15
+    - 0.1
+    - 0.22
+    - 0.45
+    - 0.65
+  hh.remit_save:
+    note: share of remittances saved
+    tier: calibration
+    unit: share
+    value: 0.25
+  hh.theta_y:
+    note: weight of this month's income in expected income
+    tier: calibration
+    unit: weight
+    value: 0.25
+  import.sigma:
+    note: 'Armington by import group: sugar other_food cloth kerosene fuel_inputs raw_cashew machinery intermediates other_consumer'
+    tier: calibration
+    unit: elasticity
+    value:
+    - 0.8
+    - 0.8
+    - 2.0
+    - 0.8
+    - 0.8
+    - 0.8
+    - 1.2
+    - 1.2
+    - 2.0
+  import.tariff:
+    note: 'tariff by import group (V3-21: no source in the World; customs yield is calibrated to it)'
+    tier: policy
+    unit: rate
+    value:
+    - 0.1
+    - 0.1
+    - 0.1
+    - 0.1
+    - 0.1
+    - 0.1
+    - 0.1
+    - 0.1
+    - 0.1
+  inv.gap_speed:
+    note: demand-led output corrects the inventory gap at this speed
+    tier: calibration
+    unit: share
+    value: 0.3
+  inv.months:
+    note: target inventory
+    tier: calibration
+    unit: months of sales
+    value: 0.5
+  inv.price_speed:
+    note: inventory gap enters the price rule as supply
+    tier: calibration
+    unit: share
+    value: 0.2
+  labour.elasticity:
+    note: employment elasticity to deseasonalised output by sector
+    tier: calibration
+    unit: elasticity
+    value:
+    - 0.15
+    - 0.6
+    - 0.6
+    - 0.6
+    - 0.5
+    - 0.6
+    - 0.7
+    - 0.8
+    - 0.8
+    - 0.7
+    - 0.5
+    - 0.0
+    - 0.5
+  labour.hoarding:
+    note: employment follows the deseasonalised output through this moving average (labour hoarding; the legacy unemployment moved 3.2 to 3.7 across 1961)
+    tier: calibration
+    unit: share a month
+    value: 0.15
+  labour.informal_absorb:
+    note: 'share of the labour force growth absorbed outside the 13 sectors (self-employment, informal work: V3-30)'
+    tier: calibration
+    unit: share
+    value: 0.5
+  plan.scale:
+    note: Annual Plan capital spending relative to the 1961 level
+    tier: policy
+    unit: x
+    value: 1.0
+  price.clamp:
+    note: largest monthly price move from the demand-supply term
+    tier: calibration
+    unit: a month
+    value: 0.04
+  price.eta:
+    note: price response to ln(D/S) (BRIEF market_trade_core)
+    tier: calibration
+    unit: x
+    value: 0.15
+  price.tradable_weight:
+    note: weight of the border price in the sector price (exported share of output)
+    tier: calibration
+    unit: share
+    value:
+    - 0.0
+    - 0.375
+    - 0.363
+    - 0.85
+    - 0.15
+    - 0.3
+    - 0.15
+    - 0.4
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+  prod.adjust:
+    note: demand-led output moves to last month's sales at this speed
+    tier: calibration
+    unit: share a month
+    value: 0.5
+  prod.umax:
+    note: utilisation ceiling of demand-led sectors, times max(1, cutover utilisation)
+    tier: calibration
+    unit: x
+    value: 1.3
+  pt.sector:
+    note: 'import share x pass-through by sector (Gemini part 4: fuel .9x.7, capital and intermediates .5x.65, cloth .25x.5, open rice .3x.6, services .03); tuned by the devaluation test'
+    tier: calibration
+    unit: theta x phi
+    value:
+    - 0.18
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.05
+    - 0.63
+    - 0.125
+    - 0.325
+    - 0.325
+    - 0.03
+    - 0.03
+    - 0.03
+    - 0.0
+  pt.speed:
+    note: pass-through phased in at 0.30 a month (Gemini part 4)
+    tier: calibration
+    unit: a month
+    value: 0.3
+  pub.emp_growth:
+    note: public employment and pay bill volume
+    tier: policy
+    unit: a year
+    value: 0.01
+  pub.pay_index:
+    note: public pay indexation to last quarter's inflation
+    tier: policy
+    unit: x
+    value: 0.5
+  pub.pay_real:
+    note: real public pay growth
+    tier: policy
+    unit: a year
+    value: 0.005
+  pub.real_growth:
+    note: government output volume
+    tier: policy
+    unit: a year
+    value: 0.01
+  ration.class_tilt:
+    note: relative ration share of rice by class (scaled to the World's ration sales at the cutover)
+    tier: calibration
+    unit: x
+    value:
+    - 0.3
+    - 1.0
+    - 1.2
+    - 1.1
+    - 0.5
+    - 0.15
+  ration.import_discount:
+    note: landed price of ration rice imports over the home procurement price (V3-15)
+    tier: calibration
+    unit: x
+    value: 0.95
+  ration.price:
+    note: ration issue price (government.budget.ration.issue_price at 1961-07)
+    tier: policy
+    unit: Rs a maund
+    value: 21.3475
+  ration.quantity:
+    note: ration quantity relative to the cutover per head
+    tier: policy
+    unit: x
+    value: 1.0
+  rbk.bank_rate_add:
+    note: bank rate change decided by the RBK
+    tier: policy
+    unit: rate
+    value: 0.0
+  rbk.cover_halt:
+    note: below this cover the run halts for the user (no automatic devaluation)
+    tier: policy
+    unit: months
+    value: 2.5
+  rbk.cover_release:
+    note: cover above trigger + this releases licences and the rate
+    tier: calibration
+    unit: months
+    value: 0.5
+  rbk.cover_trigger:
+    note: 'cover below this tightens (Gemini says 4; 1961 cover ran 3.7 to 4.4 with no policy response, so 3.5: V3-25)'
+    tier: calibration
+    unit: months
+    value: 3.5
+  rbk.reserve_target_mult:
+    note: banks' reserves held at this multiple of the cutover reserve ratio by open market operations
+    tier: policy
+    unit: x
+    value: 1.0
+  remit.growth:
+    note: growth of remittances in foreign currency
+    tier: policy
+    unit: a year
+    value: 0.0
+  rice.cover_min:
+    note: state trading imports rice when the stock falls under this cover
+    tier: policy
+    unit: months
+    value: 1.5
+  rice.import_speed:
+    note: speed of the stabilising imports
+    tier: calibration
+    unit: share a month
+    value: 0.5
+  shock.corr:
+    note: pairwise correlation of world price shocks (Gemini part 5)
+    tier: calibration
+    unit: correlation
+    value: 0.3
+  shock.corr_coconut_rubber:
+    note: coconut oil and rubber
+    tier: calibration
+    unit: correlation
+    value: 0.45
+  shock.corr_tea:
+    note: tea with the others
+    tier: calibration
+    unit: correlation
+    value: 0.15
+  shock.rho:
+    note: rubber pepper tea cashew coconut_oil
+    tier: calibration
+    unit: AR(1)
+    value:
+    - 0.9
+    - 0.88
+    - 0.85
+    - 0.85
+    - 0.88
+  shock.sigma:
+    note: rubber pepper tea cashew coconut_oil
+    tier: calibration
+    unit: log sd
+    value:
+    - 0.065
+    - 0.075
+    - 0.045
+    - 0.055
+    - 0.06
+  tax.excise.schedule:
+    note: excise schedule (tax tree tax.excise.schedule at 1961-12)
+    tier: policy
+    unit: x
+    value: 1.3
+  tax.excise.yield0_annual:
+    note: abkari revenue (government.budget.abkari.revenue_12m_lakh)
+    tier: calibration
+    unit: Rs lakh a year
+    value: 487.36
+  tax.land.rs_per_acre:
+    note: land tax (tax tree)
+    tier: policy
+    unit: Rs an acre
+    value: 3.0
+  tax.pit_scale:
+    note: scale of the direct tax by class
+    tier: policy
+    unit: x
+    value: 1.0
+  tax.sales.rate:
+    note: sales tax rate (tax tree tax.sales.rate); a change dated July is assessed from July and collected from August
+    tier: policy
+    unit: rate
+    value: 0.05
+  wage.index:
+    note: wage indexation to the last quarter's inflation
+    tier: calibration
+    unit: x
+    value: 0.8
+  wage.phillips:
+    note: monthly wage growth per unit fall in the unemployment rate
+    tier: calibration
+    unit: x
+    value: 0.15
+  wage.real_growth:
+    note: trend real wage growth
+    tier: calibration
+    unit: a year
+    value: 0.01
+  world.import_inflation:
+    note: 'drift of world prices of imports (recorded post-1961 path not loaded: V3-10)'
+    tier: policy
+    unit: a year
+    value: 0.02
+  z.growth:
+    note: growth of the autonomous demand residual
+    tier: calibration
+    unit: a year
+    value: 0.0

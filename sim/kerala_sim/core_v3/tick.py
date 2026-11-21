@@ -1,17 +1,29 @@
 """The monthly loop of core v3: a fixed order of cores, a keyed RNG per (seed, year, channel) and the ledger invariants every month.
-Order inside a month (each core reads what the earlier ones wrote this month and the lagged values of the later ones):
-world_boundary, demography_core, production_core, market_trade_core, households_core, state_fiscal_core, finance_ledger_core."""
+Order inside a month: world_boundary, finance (rates, interest), demography, fiscal plan, pricing, ration costs, production, households, demand (market
+and trade), fiscal settle, finance post (execution of every post, financing, credit, notes, reserves, cover rule). Each core reads what the earlier ones
+wrote this month and the lagged values of the later ones."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 
 from kerala_sim.world.rng import stream
 
+from .demography import Demography
+from .export import export_state
+from .finance import Finance
+from .fiscal import Fiscal
+from .households import Households
 from .ledger import InvariantError, LedgerV3
 from .levers import Levers
+from .market_trade import DemandCore, PricingCore
+from .production import Production
 from .state import V3State
+from .world_boundary import WorldBoundary
+
+CACHE = Path(__file__).resolve().parents[2] / "core_v3_out" / "state_1961-12.pkl"
 
 
 def next_label(label: str) -> str:
@@ -20,38 +32,98 @@ def next_label(label: str) -> str:
     return f"{y:04d}-{m:02d}"
 
 
-@dataclass(slots=True)
 class Sim:
-    state: V3State
-    levers: Levers
-    seed: int = 1962
-    shocks: bool = False              # canon mode (False): recorded weather and prices, no shocks (Gemini part 5, mode 0)
-    ledger: LedgerV3 = None
-    cores: list = field(default_factory=list)
-    rec: dict = field(default_factory=dict)         # this month's record (written by the cores)
-    history: list = field(default_factory=list)     # one record per month
-    checks: list = field(default_factory=list)
+    def __init__(self, state: V3State, levers: Levers, seed: int = 1962, shocks: bool = False):
+        self.state, self.levers, self.seed, self.shocks = state, levers, int(seed), bool(shocks)
+        self.ledger = LedgerV3(state.ledger_pos, cash_share=float(levers.at("cash_share", "1961-12")))
+        self.m: dict = {"posts": []}
+        self.history: list = []
+        self.world = WorldBoundary(); self.pricing = PricingCore(); self.production = Production(); self.households = Households()
+        self.demand = DemandCore(); self.fiscal = Fiscal(); self.finance = Finance(); self.demography = Demography()
+        self.order = [self.world.step, self.finance.pre, self.demography.step, self.fiscal.plan, self.pricing.step, self.fiscal.ration_costs,
+                      self.production.step, self.households.step, self.demand.step, self.fiscal.settle, self.finance.post]
+        self._calibrate()
+        self._year = {"out": 0.0, "sales": 0.0, "dinv": 0.0, "months": 0}
+        self._rice_acct = float(state.sec.inventory[0])
+
+    # ---- levers and clocks
+    def L(self, name: str, label: str | None = None):
+        return self.levers.at(name, label or self.state.label)
+
+    def n_month(self) -> int:
+        y, m = int(self.state.label[:4]), int(self.state.label[5:7])
+        return (y - 1961) * 12 + m - 12
 
     def rng(self, channel: str, label: str | None = None):
-        """Keyed generator: one stream per (seed, year, channel); the month is part of the channel when given."""
+        """Keyed generator: one stream per (seed, year, channel[:month])."""
         label = label or self.state.label
-        key = channel if label is None else f"{channel}:{label[5:7]}"
-        return stream(self.seed, int(label[:4]), key)
+        return stream(self.seed, int(label[:4]), f"{channel}:{label[5:7]}")
 
+    def _calibrate(self) -> None:
+        self.m = {"posts": []}
+        for c in (self.world, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.demography):
+            c.calibrate(self)
+        self.state.cal["calibrated"] = True
+
+    # ---- the month
     def step(self) -> dict:
         s = self.state
         s.label = next_label(s.label)
-        self.rec = {"label": s.label}
+        self.m = {"posts": []}
         self.ledger.begin_month()
-        for core in self.cores:
-            core.step(self)
+        for fn in self.order:
+            fn(self)
+        m = self.m
         chk = self.ledger.check(s.label)
-        self.rec["checks"] = chk
+        # HH-3: the cells' money equals the ledger's household money (a constant memo gap from the cutover)
+        gap = float(s.cells.deposits.sum() - s.sc["hh_money_gap"] - self.ledger.p("hh", "currency") - self.ledger.p("hh", "deposits"))
+        chk["HH-3"] = gap
+        # I-4: the rice account closes
+        self._rice_acct += float(m["q"][0] + m["rice_imp_q"] - m["D_real"][0])
+        chk["I-4"] = float(s.sec.inventory[0] - self._rice_acct) / max(1.0, abs(self._rice_acct))
+        # BoP identity: the change in reserves is the sum of the abroad flows
+        chk["BoP"] = float(m["bop_dR"] - m["bop_flows"])
+        # I-6 accumulators: the 12 months of output equal sales plus the change in inventories
+        y = self._year
+        y["out"] += float((m["q"] * m["p"]).sum()); y["sales"] += float(m["Nom"].sum()); y["dinv"] += m["dinv_val"]; y["months"] += 1
+        if s.label[5:7] == "12":
+            chk["I-6"] = (y["out"] - y["sales"] - y["dinv"]) / max(1.0, y["out"])
+            self._year = {"out": 0.0, "sales": 0.0, "dinv": 0.0, "months": 0}
         s.ledger_pos = self.ledger.pos.copy()
-        self.history.append(self.rec)
-        return self.rec
+        rec = self.record(chk)
+        self.history.append(rec)
+        return rec
+
+    def record(self, chk: dict) -> dict:
+        s, m, L = self.state, self.m, self.ledger
+        return {"label": s.label, "gdp": m["gdp"], "cpi": m["cpi"], "poverty": m["poverty"], "unemployment": m["unemp_rate"], "cover": m["cover"],
+                "reserves": L.fx_reserves(), "loans": L.bank_loans(), "deposits": L.bank_deposits(), "revenue": m["revenue"], "C": m["C_total"],
+                "I": m["I_hh"] + m["Plan"], "X": float(m["X_s"].sum()), "M": m["imports_total"], "hh_money": float(s.cells.deposits.sum()),
+                "halt": m["halt"], "lic": m["lic"], "credit": m["credit"], "checks": chk, "notes": L.notes(), "bank_rate": m["bank_rate"],
+                "gov_need": m["gov_need"], "ration_subsidy": m["ration_subsidy"], "Pg": m["Pg"].copy(), "births": m["births"],
+                "pop": float(s.cells.persons.sum()), "cap": float(s.sec.cap.sum()), "inv_min": float(s.sec.inventory.min()),
+                "firm_dep": L.p("firm", "deposits"), "firm_cur": L.p("firm", "currency"), "hh_cur": L.p("hh", "currency"),
+                "gov_dep": L.p("gov", "deposits"), "assess": dict(m["assess"]), "tax_ind_cash": m["tax_ind_cash"], "sales_goods": m["cons_goods"].copy(),
+                "negative": chk["negative"], "bop_dR": m["bop_dR"], "rain_ratio": m["rain_ratio"], "bank_capital": m["bank_capital"],
+                "pov_cell": m["pov_cell"].copy() if self.keep_cells else None, "P_floor": m["P_floor"].copy() if self.keep_cells else None}
+
+    keep_cells = False
 
     def run(self, months: int) -> list:
         for _ in range(months):
             self.step()
         return self.history
+
+
+def load_state() -> V3State:
+    if CACHE.is_file():
+        return V3State.load(CACHE)
+    st = export_state()
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    st.save(CACHE)
+    return st
+
+
+def build(seed: int = 1962, shocks: bool = False, levers: Levers | None = None, state: V3State | None = None) -> Sim:
+    st = (state or load_state()).copy()
+    return Sim(st, levers or Levers.load(), seed=seed, shocks=shocks)

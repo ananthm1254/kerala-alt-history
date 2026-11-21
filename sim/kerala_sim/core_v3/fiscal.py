@@ -1,0 +1,129 @@
+"""state_fiscal_core: the budget sets spending heads and tax rates each July; spending runs monthly; tax is assessed monthly on the realised base
+and collected the month after (so a rate raised in July is collected from August: check C7); the Annual Plan spends 1/12 a month; the ration scheme buys
+rice (home procurement and imports), sells it at the issue price and shows its subsidy in the accounts. Rates in force are the 1961-12 lever tree
+(tax.sales.rate 0.05, tax.land.rs_per_acre 3.0, tax.excise.schedule 1.3); the yields are calibrated to the cutover (V3-14)."""
+from __future__ import annotations
+
+import numpy as np
+
+from .market_trade import TAX_GOODS
+from .state import IMPORT_GROUPS
+
+MAUND_PER_TONNE = 1000.0 / 37.32
+
+
+class Fiscal:
+    name = "state_fiscal_core"
+
+    def calibrate(self, sim) -> None:
+        s, cal, h = sim.state, sim.state.cal, sim.state.hist
+        f = s.marks["flows_1961"]["1961-12"]
+        fl = lambda k: sum(v for kk, v in f.items() if kk.startswith(k))
+        cal["W_pub0"] = fl("wage:public|")
+        cal["T0"] = fl("transfer:other|") + fl("transfer:fund_release|")
+        cal["svc0"] = fl("services:foreign|")
+        cal["proc0"] = fl("trade:ration_procurement|")
+        cal["ration_value0"] = fl("sales:ration|")
+        cal["M_gov0"] = fl("import|gov|")
+        cal["P_r0"] = float(sim.L("ration.price"))
+        Q_r = cal["ration_value0"] * 1e5 / cal["P_r0"]                       # maunds a month at the cutover (V3-15)
+        cal["Q_r0"] = Q_r
+        disc = float(sim.L("ration.import_discount"))
+        P_proc = (cal["proc0"] + cal["M_gov0"] / disc) * 1e5 / Q_r
+        cal["P_proc0"] = P_proc
+        cal["Q_d0"] = cal["proc0"] * 1e5 / P_proc
+        cal["Q_m0"] = cal["M_gov0"] * 1e5 / (disc * P_proc)
+        cal["P_im_rice_rel"] = disc
+        cal["ration_price0"] = cal["P_r0"]
+        cal["sales_rate0"] = float(sim.L("tax.sales.rate", "1961-12"))
+        # tax yields at the cutover: sales, land, customs, excise, other (indirect 360.8 + state enterprises)
+        ind0 = fl("tax:indirect|")
+        cal["ind0"] = ind0
+        cal["se0"] = fl("tax:state_enterprises|")
+        yields = s.marks.get("tax_yield_annual", {"st": 799.575, "lt": 128.142})
+        c0 = cal["cons_goods0_sa"]
+        B_sales0 = float(c0[list(TAX_GOODS)].sum())
+        T_sales0 = yields["st"] / 12.0
+        T_land0 = yields["lt"] / 12.0
+        tar0 = np.array(sim.L("import.tariff", "1961-12"), float)
+        T_cust0 = float((cal["M0"] * tar0 / (1.0 + tar0)).sum())
+        T_exc0 = float(sim.L("tax.excise.yield0_annual")) / 12.0
+        T_oth0 = ind0 - T_sales0 - T_land0 - T_cust0 - T_exc0
+        out0 = s.marks["output_month_lakh"]
+        cal["kappa"] = {"sales": T_sales0 / (cal["sales_rate0"] * B_sales0), "land": T_land0 / float(s.sec.output[:2].sum()),
+                        "excise": T_exc0 / float(c0[5]), "other": T_oth0 / out0}
+        cal["kappa_se"] = cal["se0"] / out0
+        cal["t0"] = {"sales": T_sales0, "land": T_land0, "customs": T_cust0, "excise": T_exc0, "other": T_oth0}
+        h["tax_due"] = {"ind": ind0, "se": cal["se0"]}               # December's assessments are collected in January
+        h["pay_idx"] = 1.0
+        h["wi_pae_idx"] = 1.0
+        h["budget_factor"] = 1.0
+        cal["cpi_ref"] = s.sc["cpi"]
+        s.sc["cpi0"] = s.sc["cpi"] / float((cal["W_goods"] * np.ones(6)).sum())
+
+    def plan(self, sim) -> None:
+        """Spending plan of the month (before prices): pay bill, transfers, purchases, Plan capital, ration."""
+        s, cal, h, m = sim.state, sim.state.cal, sim.state.hist, sim.m
+        lab = s.label
+        n = sim.n_month()
+        if lab[5:7] == "07":
+            h["budget_factor"] *= 1.0 + float(sim.L("budget.real_growth"))      # the July budget: real heads grow
+        cpi_rel = h["cpi_hist"][-1] / cal["cpi_ref"]
+        pi = m.get("pi_lag", 0.0) if "pi_lag" in m else float(np.log(h["cpi_hist"][-1] / h["cpi_hist"][-4]) / 3.0)
+        h["pay_idx"] *= np.exp(float(sim.L("pub.pay_index")) * pi + float(sim.L("pub.pay_real")) / 12.0)
+        h["wi_pae_idx"] = h["pay_idx"]
+        pop_idx = s.cells.persons.sum() / s.marks["pop_total"]
+        bf = h["budget_factor"]
+        ind = float(sim.L("budget.indexation"))
+        px = cpi_rel ** ind
+        m["W_pub"] = cal["W_pub0"] * h["pay_idx"] * (1.0 + float(sim.L("pub.emp_growth"))) ** (n / 12.0)
+        m["transfers"] = cal["T0"] * px * bf * pop_idx
+        m["G_purch"] = cal["G_purch0"] * px * bf
+        m["Plan"] = cal["Plan0"] * px * bf * float(sim.L("plan.scale"))
+        m["svc"] = cal["svc0"] * sim.m["E"] * sim.m["import_world"]
+        # ration (V3-15): quantity follows population; price is a lever; cost = home procurement at the open price + imports at the landed price
+        m["ration_q"] = cal["Q_r0"] * pop_idx * float(sim.L("ration.quantity"))
+        m["P_r"] = float(sim.L("ration.price"))
+        m["pi_gov"] = pi
+
+    def ration_costs(self, sim) -> None:
+        s, cal, m = sim.state, sim.state.cal, sim.m
+        p_rice = m["p"][0]
+        q_d = min(cal["Q_d0"] * (m["ration_q"] / cal["Q_r0"]), m["ration_q"])
+        q_m = m["ration_q"] - q_d
+        m["proc"] = q_d * cal["P_proc0"] * p_rice / 1e5
+        m["M_gov"] = q_m * cal["P_proc0"] * cal["P_im_rice_rel"] * m["E"] * m["import_world"] / 1e5
+
+    def settle(self, sim) -> None:
+        """Taxes assessed on this month's bases; those assessed last month are collected now; posts of the fiscal flows."""
+        s, cal, h, m = sim.state, sim.state.cal, sim.state.hist, sim.m
+        k = cal["kappa"]
+        sales_rate = float(sim.L("tax.sales.rate"))
+        land_scale = float(sim.L("tax.land.rs_per_acre")) / 3.0
+        exc_scale = float(sim.L("tax.excise.schedule")) / 1.3
+        tar = np.array(sim.L("import.tariff"), float)
+        cg = m["cons_goods"]
+        a_sales = k["sales"] * sales_rate * float(cg[list(TAX_GOODS)].sum())
+        a_land = k["land"] * land_scale * float(m["out"][:2].sum())
+        a_cust = float((m["M_g"] * tar / (1.0 + tar)).sum())
+        a_exc = k["excise"] * exc_scale * float(cg[5])
+        a_oth = k["other"] * m["gdp"]
+        m["assess"] = {"sales": a_sales, "land": a_land, "customs": a_cust, "excise": a_exc, "other": a_oth}
+        due = h["tax_due"]
+        m["tax_ind_cash"] = due["ind"]
+        m["tax_se_cash"] = due["se"]
+        h["tax_due"] = {"ind": a_sales + a_land + a_cust + a_exc + a_oth, "se": cal["kappa_se"] * m["gdp"]}
+        m["revenue"] = m["tax_ind_cash"] + m["tax_se_cash"] + m["tax_hh"] + m["ration_sales"]
+        m["ration_subsidy"] = m["proc"] + m["M_gov"] - m["ration_sales"]
+        P = m["posts"]
+        P.append(("wage:public", "gov", "hh", m["W_pub"]))
+        P.append(("transfer:other", "gov", "hh", m["transfers"]))
+        P.append(("gov_purchase", "gov", "firm", m["G_purch"]))
+        P.append(("investment:treasury", "gov", "firm", m["Plan"]))
+        P.append(("trade:ration_procurement", "gov", "firm", m["proc"]))
+        P.append(("import:gov", "gov", "row", m["M_gov"]))
+        P.append(("services:foreign", "gov", "row", m["svc"]))
+        P.append(("tax:indirect", "firm", "gov", m["tax_ind_cash"]))
+        P.append(("tax:state_enterprises", "firm", "gov", m["tax_se_cash"]))
+        P.append(("tax:direct", "hh", "gov", m["tax_hh"]))
+        P.append(("sales:ration", "hh", "gov", m["ration_sales"]))

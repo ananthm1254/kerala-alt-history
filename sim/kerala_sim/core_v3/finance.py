@@ -1,0 +1,223 @@
+"""finance_ledger_core: one balance sheet. Every month's flows (all cores append to sim.m['posts']) are executed on the ledger; banks create loans from
+firms' demand (Gemini part 3, original equations: demand falls with the lending rate; supply is the smaller of the capital-adequacy cap with an NPL
+factor and the liquidity cap), every loan creates a deposit; the government's cash need is met from aid credits, the banks' paper and the RBK; the
+RBK holds reserves in line with deposits (open market) and applies the cover rule (bank rate up and consumer licences cut when cover is low; a halt
+for the user below 2.5 months, never an automatic devaluation). I-1 to I-3 hold by construction (ledger.check) and are tested every month."""
+from __future__ import annotations
+
+import numpy as np
+
+from .ledger import II, IN
+from .state import IMPORT_GROUPS
+
+CONS_IMPORTS = ("sugar", "other_food", "cloth", "kerosene_fuel", "other_consumer")
+
+
+class Finance:
+    name = "finance_ledger_core"
+
+    def calibrate(self, sim) -> None:
+        s, cal, h, L = sim.state, sim.state.cal, sim.state.hist, sim.ledger
+        f = s.marks["flows_1961"]["1961-12"]
+        fl = lambda k: sum(v for kk, v in f.items() if kk.startswith(k))
+        hh_dep = L.p("hh", "deposits")
+        cal["fin"] = {
+            "r_dep_spread": s.sc["bank_rate"] - 12.0 * fl("interest:bank_deposits|") / hh_dep,
+            "r_gb_spread": 12.0 * fl("interest:market_loans|") / L.p("bank", "gov_debt_dom") - s.sc["bank_rate"],
+            "r_wm": 12.0 * fl("interest:ways_means|") / L.p("rbk", "gov_debt_dom"),
+            "r_ext": 12.0 * fl("interest:external_debt|") / -L.p("gov", "gov_debt_ext"),
+            "red_dom": fl("repay|gov|bank") / -L.p("gov", "gov_debt_dom"),
+            "red_ext": float(sim.L("gov.red_ext_rate")),
+            "aid0": fl("loan|row|gov"),
+        }
+        tot_cur_hh = L.p("hh", "currency"); tot_cur_f = L.p("firm", "currency")
+        cal["cur_share"] = {"hh": tot_cur_hh / (tot_cur_hh + hh_dep), "firm": tot_cur_f / (tot_cur_f + L.p("firm", "deposits"))}
+        cal["res_ratio0"] = L.p("bank", "reserves") / -L.p("bank", "deposits")
+        D, loans = -L.p("bank", "deposits"), L.p("bank", "loans")
+        s.sc["npl"] = s.sc["bank_bad"] / loans
+        out_exc = float(s.sec.output.sum() - s.sec.output[11])
+        cal["out_exc0"] = out_exc
+        cal["wc_share"] = loans / out_exc                              # V3-18: scaled once so the cutover credit demand equals the cutover loans
+        cal["L_tight0"] = 0.0
+        cal["s0"] = s.sc["lending_rate"] - s.sc["bank_rate"] - float(sim.L("credit.s_npl")) * s.sc["npl"]
+        cal["firm_dep_min"] = float(sim.L("credit.firm_dep_min")) * L.p("firm", "deposits")
+        cal["treas_months"] = (L.p("gov", "deposits")) / max(1.0, self._gov_outflow0(f))
+        h["lic"] = 0.0
+        h["bank_rate_add"] = 0.0
+        h["imports_hist"] = list(s.sc["imports_hist"])
+        h["E_float"] = 1.0
+        h["loans_prev"] = loans
+
+    @staticmethod
+    def _gov_outflow0(f) -> float:
+        return sum(v for k, v in f.items() if k.split("|")[1:2] == ["gov"] and not k.startswith(("loan", "repay", "dev_deposit", "fund_release", "bank_", "default")))
+
+    # ------------------------------------------------------------------ rates and interest, before the households read them
+    def pre(self, sim) -> None:
+        s, cal, m, L = sim.state, sim.state.cal, sim.m, sim.ledger
+        fc = cal["fin"]
+        br = s.sc["bank_rate"] + sim.state.hist["bank_rate_add"] + float(sim.L("rbk.bank_rate_add"))
+        m["bank_rate"] = br
+        m["r_dep"] = br - fc["r_dep_spread"]
+        loans = L.p("bank", "loans")
+        m["int_hh"] = m["r_dep"] / 12.0 * L.p("hh", "deposits")
+        m["int_loans"] = m["r_L"] / 12.0 * loans if "r_L" in m else s.sc["lending_rate"] / 12.0 * loans
+        m["int_gb"] = (br + fc["r_gb_spread"]) / 12.0 * L.p("bank", "gov_debt_dom")
+        m["int_wm"] = fc["r_wm"] / 12.0 * L.p("rbk", "gov_debt_dom")
+        m["int_ext"] = fc["r_ext"] / 12.0 * -L.p("gov", "gov_debt_ext") * m["E"]
+        profit = m["int_loans"] + m["int_gb"] - m["int_hh"]
+        m["bank_profit"] = profit
+        m["bank_div"] = (1.0 - float(sim.L("bank.retain"))) * max(0.0, profit)
+
+    # ------------------------------------------------------------------ the month's execution
+    def post(self, sim) -> None:
+        s, cal, h, m, L = sim.state, sim.state.cal, sim.state.hist, sim.m, sim.ledger
+        fc = cal["fin"]
+        P = m["posts"]
+        # households, firms, abroad
+        wb_priv = float(m["wb"].sum()) + cal["fa_wage0"] * h["wi"]
+        draw_firm = m["income_sources"][2] - m["bank_div"]
+        P.append(("wage:private", "firm", "hh", wb_priv))
+        P.append(("profit:drawings", "firm", "hh", draw_firm))
+        P.append(("transfer:remittance", "row", "hh", m["income_sources"][3]))
+        P.append(("interest:bank_deposits", "bank", "hh", m["int_hh"]))
+        P.append(("dividend:bank", "bank", "hh", m["bank_div"]))
+        P.append(("consumption", "hh", "firm", float(m["cons_goods"].sum())))
+        P.append(("investment:hh", "hh", "firm", m["I_hh"]))
+        P.append(("import:hh", "hh", "row", m["hh_direct_import"]))
+        P.append(("import", "firm", "row", float(m["M_g"].sum()) + m["M_other_firm"] + m["rice_imp_val"]))
+        P.append(("export", "row", "firm", float(m["X_s"].sum())))
+        P.append(("interest:bank_loans", "firm", "bank", m["int_loans"]))
+        P.append(("interest:market_loans", "gov", "bank", m["int_gb"]))
+        P.append(("interest:ways_means", "gov", "rbk", m["int_wm"]))
+        P.append(("interest:external_debt", "gov", "row", m["int_ext"]))
+        fx0 = L.fx_reserves()
+        rows_in = sum(a for k, f_, t, a in P if f_ == "row")
+        rows_out = sum(a for k, f_, t, a in P if t == "row")
+        for kind, frm, to, a in P:
+            L.flow(kind, frm, to, float(a))
+        # ---- financial side: government borrowing and redemptions
+        aid = fc["aid0"] * float(sim.L("aid.scale")) * m["E"]
+        red_dom = fc["red_dom"] * -L.p("gov", "gov_debt_dom")
+        red_ext = fc["red_ext"] * -L.p("gov", "gov_debt_ext")
+        # redemptions: paid to the banks and the RBK in proportion to their holdings, and abroad
+        dom_b, dom_r = L.p("bank", "gov_debt_dom"), L.p("rbk", "gov_debt_dom")
+        tot_d = max(dom_b + dom_r, 1e-9)
+        L.bond("bank", -red_dom * dom_b / tot_d); L.bond("rbk", -red_dom * dom_r / tot_d)
+        L.bond("row", -red_ext, ext=True)
+        L.bond("row", aid, ext=True)
+        target = cal["treas_months"] * max(1.0, sum(a for k, f_, t, a in P if f_ == "gov") + red_dom + red_ext)
+        need = target - L.p("gov", "deposits")
+        m["gov_need"] = need
+        mkt_share = float(sim.L("gov.market_share"))
+        if need > 0:
+            bank_cap = max(0.0, self._bank_paper_room(sim))
+            mkt = min(need * mkt_share, bank_cap)
+            L.bond("bank", mkt); L.bond("rbk", need - mkt)
+        else:
+            back = min(-need, L.p("rbk", "gov_debt_dom"))
+            L.bond("rbk", -back)
+        m["gov_deficit"] = -(sum(a for k, f_, t, a in P if t == "gov") - sum(a for k, f_, t, a in P if f_ == "gov") - 0.0)
+        # ---- credit (demand-driven, capped), then liquidity: notes and bank reserves
+        self._credit(sim)
+        self._notes(sim)
+        self._reserves(sim)
+        # ---- balance of payments: the change in reserves is the sum of the abroad flows (aid and debt service included)
+        m["bop_flows"] = (sum(a for k, f_, t, a in P if f_ == "row") - sum(a for k, f_, t, a in P if t == "row")) + aid - red_ext
+        m["bop_dR"] = L.fx_reserves() - fx0
+        self._cover_rule(sim)
+
+    def _bank_paper_room(self, sim) -> float:
+        L = sim.ledger
+        D = -L.p("bank", "deposits")
+        return L.p("bank", "reserves") - float(sim.L("bank.crr")) * D - 0.5 * float(sim.L("bank.reserve_buffer")) * D
+
+    def _credit(self, sim) -> None:
+        s, cal, h, m, L = sim.state, sim.state.cal, sim.state.hist, sim.m, sim.ledger
+        loans = L.p("bank", "loans")
+        D = -L.p("bank", "deposits")
+        B = L.p("bank", "gov_debt_dom")
+        crr, slr, car = float(sim.L("bank.crr")), float(sim.L("bank.slr")), float(sim.L("bank.car_min"))
+        eq = L.pos[II["bank"]].sum() + s.bank_nonfin
+        npl = s.sc["npl"]
+        Lcar = eq / car * (1.0 - float(sim.L("credit.phi_npl")) * npl)
+        Lliq = max(0.0, (1.0 - crr - slr) * D - max(0.0, B - slr * D) + float(sim.L("credit.refinance")))
+        Lmax = min(Lcar, Lliq)
+        rL = m.get("r_L", s.sc["lending_rate"])
+        eps = float(sim.L("credit.rate_elast"))
+        out_now = float(m["out"].sum() - m["out"][11])
+        h["out_ema"] = h["out_ema"] + (out_now - h["out_ema"]) / 12.0 if "out_ema" in h else cal["out_exc0"]
+        out_exc = h["out_ema"]
+        Ld = cal["wc_share"] * out_exc * (max(rL, 1e-4) / s.sc["lending_rate"]) ** (-eps)
+        gapdem = max(0.0, cal["firm_dep_min"] - L.p("firm", "deposits"))
+        Ld += gapdem
+        Lstar = min(Ld, Lmax)
+        psi = float(sim.L("credit.speed"))
+        Lnew = loans + psi * (Lstar - loans)
+        dl = Lnew - loans
+        # an overdraft top-up when the month's flows leave the firms short of deposits
+        short = max(0.0, -L.p("firm", "deposits") + 0.0)
+        if short > 0 and Lnew + short <= Lmax * 1.05:
+            dl += short
+        if dl != 0.0:
+            L.loan("bank", "firm", dl)
+        fill = (loans + dl) / max(Ld, 1e-9)
+        tight = Ld / max(Lmax, 1e-9)
+        m["credit"] = {"Ld": Ld, "Lcar": Lcar, "Lliq": Lliq, "Lmax": Lmax, "loans": loans + dl, "fill": fill, "tight": tight}
+        br = m["bank_rate"]
+        m["r_L_next"] = br + cal["s0"] + float(sim.L("credit.s_tight")) * max(0.0, tight - 0.85) + float(sim.L("credit.s_npl")) * npl
+        m["r_L"] = m["r_L_next"]
+        s.sc["lending_rate"] = s.sc["lending_rate"] if sim.state.label == "1961-12" else s.sc["lending_rate"]
+        # capital: retained profit of the month
+        m["bank_capital"] = float(L.pos[II["bank"]].sum() + s.bank_nonfin)
+
+    def _notes(self, sim) -> None:
+        """Hold the notes share of each private holder's money at its cutover value (the treasury handles notes on the ration flows in the legacy)."""
+        cal, L = sim.state.cal, sim.ledger
+        for who in ("hh", "firm"):
+            cur, dep = L.p(who, "currency"), L.p(who, "deposits")
+            want = cal["cur_share"][who] * (cur + dep)
+            d = want - cur
+            if abs(d) > 1e-12:
+                L.to_currency(who, d)
+
+    def _reserves(self, sim) -> None:
+        """Open-market operations hold the banks' reserves at the cutover ratio of deposits (V3-19)."""
+        cal, L, m = sim.state.cal, sim.ledger, sim.m
+        D = -L.p("bank", "deposits")
+        want = float(sim.L("rbk.reserve_target_mult")) * cal["res_ratio0"] * D
+        d = want - L.p("bank", "reserves")           # >0: the RBK buys paper from the banks
+        d = float(np.clip(d, -L.p("rbk", "gov_debt_dom") * 0.0 - L.p("bank", "gov_debt_dom") * 0.0 if d < 0 else -1e18, L.p("bank", "gov_debt_dom")))
+        if d > 0:
+            L.pay("rbk", "bank", d, cash=False)
+            L._add("bank", "gov_debt_dom", -d); L._add("rbk", "gov_debt_dom", d)
+        elif d < 0:
+            sell = min(-d, L.p("rbk", "gov_debt_dom"))
+            L.pay("bank", "rbk", sell, cash=False)
+            L._add("bank", "gov_debt_dom", sell); L._add("rbk", "gov_debt_dom", -sell)
+        m["omo"] = d
+
+    def _cover_rule(self, sim) -> None:
+        """The peg rule (Gemini part 4): cover under the trigger raises the bank rate +100 bp a quarter (to +300) and cuts consumer licences 10% (to 40%);
+        under 2.5 months a halt for the user. Cover = reserves over the mean imports of the last 3 months (the legacy window)."""
+        s, h, m, L = sim.state, sim.state.hist, sim.m, sim.ledger
+        imp = float(m["M_g"].sum()) + m["M_other_firm"] + m["rice_imp_val"] + m["hh_direct_import"] + m["M_gov"]
+        h["imports_hist"].append(imp)
+        m["imports_total"] = imp
+        cover = L.fx_reserves() / max(np.mean(h["imports_hist"][-3:]), 1e-9)
+        m["cover"] = cover
+        thr = float(sim.L("rbk.cover_trigger"))
+        mo = int(s.label[5:7])
+        if mo in (3, 6, 9, 12):
+            if cover < thr:
+                h["lic"] = min(0.40, h["lic"] + 0.10)
+                h["bank_rate_add"] = min(0.03, h["bank_rate_add"] + 0.01)
+            elif cover > thr + float(sim.L("rbk.cover_release")):
+                h["lic"] = max(0.0, h["lic"] - 0.10)
+                h["bank_rate_add"] = max(0.0, h["bank_rate_add"] - 0.01)
+        m["lic"] = h["lic"]
+        m["halt"] = "devaluation" if cover < float(sim.L("rbk.cover_halt")) else None
+        if int(float(sim.L("fx.regime"))) == 1:                       # float: E moves with the unmanaged BoP and the cover target term
+            M = max(np.mean(h["imports_hist"][-12:]), 1e-9)
+            dln = -float(sim.L("fx.float_gamma")) * (m["bop_dR"] / M) + float(sim.L("fx.cover_gamma")) * (float(sim.L("fx.cover_target")) - cover)
+            h["E_float"] *= float(np.exp(np.clip(dln, -float(sim.L("fx.float_cap")), float(sim.L("fx.float_cap")))))
