@@ -42,7 +42,7 @@ def _compute():
         rec["ordinances"] = [dict(o) for o in leg.ordinances if o["iso"] >= "1961"]
         rec["ord_bills"] = {o["bill"]: {"status": leg.bills[o["bill"]].status, "passed_iso": leg.bills[o["bill"]].passed_iso,
                                         "act_no": leg.bills[o["bill"]].act_no} for o in rec["ordinances"] if o["bill"] in leg.bills}
-        for c in ("government.local_grant", "government.budget"):
+        for c in ("government.local_grant", "government.budget", "agriculture.ration"):
             try:
                 rec[c] = copy.deepcopy(w.get(c, "test"))
             except Exception:
@@ -201,3 +201,66 @@ def test_a2_steer_cabinet_form_validates_and_reaches_the_house():
     eng._vacancies = lambda *a, **k: []
     eng._sync_house(world, Tick(1961, 3), None)
     assert [x.name for x in house.members if x.minister == "Finance"] == ["B. Member"]
+
+
+@pytest.mark.xdist_group("builds1961")
+def test_c17_budget_books_the_last_twelve_months(run1961):
+    """C17 (A-RT8b): from 1961 the ration's monthly line carries the last twelve months' cost path, and the July budget books that, not
+    12 x the month it reads."""
+    jun, jul = run1961["1961-06"]["agriculture.ration"], run1961["1961-07"]["agriculture.ration"]
+    assert "subsidy_12m_lakh" in jun and "subsidy_12m_lakh" in jul
+    gross = run1961["1961-07"]["government.budget"]["ration"]["gross_subsidy_lakh"]
+    assert gross in (pytest.approx(jun["subsidy_12m_lakh"], abs=0.01), pytest.approx(jul["subsidy_12m_lakh"], abs=0.01))
+    assert gross != pytest.approx(12 * jun["subsidy_lakh"], rel=1e-3)
+
+
+class _W:
+    """A stub World: dated levers by path (a value, or a {label: value} map read as the last change at or before the label)."""
+    def __init__(self, levers):
+        self.levers = levers
+
+    def param(self, path, label=None):
+        v = self.levers.get(path)
+        if isinstance(v, dict):
+            ks = [k for k in sorted(v) if label is None or k <= label]
+            return v[ks[-1]] if ks else None
+        return v
+
+
+def test_c17_default_repricing_is_the_old_january_rule():
+    """A-RT9d: with no new lever set the issue price is the January cost-recovery price plus the offset (A-RT9b, A-RT9c), every month."""
+    from kerala_sim.world.engines import agriculture as ag
+    from kerala_sim.world.kits import ration as rt
+    w = _W({"food.ration.issue_price": 18.32, "food.ration.offset_anchor": 20.32})
+    jan = rt.start_issue_price(ag.landed_cost_lakh_per_tonne("1961-01") * 1e5, ag.rt_cfg()) - 2.0
+    for m in ("1961-01", "1961-06", "1961-11"):
+        assert ag.ration_issue_price(w, m) == pytest.approx(jan)
+
+
+def test_c17_monthly_rupee_subsidy_holds_the_gap():
+    """A-RT9d: re-set monthly with a set Rs 2 subsidy, the gap between cost and price is Rs 2 a maund in every month; quarterly, the
+    price holds between re-sets; a share mode prices at cost x (1 - share)."""
+    from kerala_sim.world.engines import agriculture as ag
+    from kerala_sim.world.kits import ration as rt
+    base = {"food.ration.issue_price": 18.32, "food.ration.offset_anchor": 20.32}
+    w = _W({**base, "food.ration.reprice_months": 1, "food.ration.subsidy_mode": 1, "food.ration.subsidy_rs": 2.0})
+    for m in ("1962-01", "1962-04", "1962-07"):
+        cost = rt.economic_cost_rs_maund(ag.landed_cost_lakh_per_tonne(m) * 1e5, 0.0, ag.rt_cfg())
+        assert cost - ag.ration_issue_price(w, m) == pytest.approx(2.0)
+    wq = _W({**base, "food.ration.reprice_months": 3, "food.ration.subsidy_mode": 1, "food.ration.subsidy_rs": 2.0})
+    assert ag.ration_issue_price(wq, "1962-05") == pytest.approx(ag.ration_issue_price(wq, "1962-04"))
+    ws = _W({**base, "food.ration.reprice_months": 1, "food.ration.subsidy_mode": 2, "food.ration.subsidy_share": 0.1})
+    cost = rt.economic_cost_rs_maund(ag.landed_cost_lakh_per_tonne("1962-07") * 1e5, 0.0, ag.rt_cfg())
+    assert ag.ration_issue_price(ws, "1962-07") == pytest.approx(0.9 * cost)
+
+
+def test_c17_trailing_line_sums_twelve_months():
+    """A-RT8b: the trailing line is the twelve months' gaps at the month's quantity; under a monthly Rs 2 subsidy it is 12 x Rs 2 x the
+    quantity in maunds."""
+    from kerala_sim.world.engines import agriculture as ag
+    from kerala_sim.world.kits import ration as rt
+    w = _W({"food.ration.issue_price": 18.32, "food.ration.offset_anchor": 20.32, "food.ration.reprice_months": 1,
+            "food.ration.subsidy_mode": 1, "food.ration.subsidy_rs": 2.0})
+    out = ag.trailing_ration_lines(w, "1962-07", 10000.0, 0.0)
+    assert out["subsidy_12m_lakh"] == pytest.approx(12 * 2.0 * 10000.0 * rt.MAUNDS_PER_TONNE / 1e5, rel=1e-4)
+    assert out["margin_12m_lakh"] == pytest.approx(0.0)

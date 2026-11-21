@@ -7,7 +7,8 @@
 engines:
   agriculture:
     file: kerala_sim/world/engines/agriculture.py
-    paths: [food.ration.share, food.ration.issue_price, food.ration.offset_anchor, food.imports.floor_months, food.imports.cap_mult]
+    paths: [food.ration.share, food.ration.issue_price, food.ration.offset_anchor, food.imports.floor_months, food.imports.cap_mult,
+            food.ration.reprice_months, food.ration.subsidy_mode, food.ration.subsidy_rs, food.ration.subsidy_share, fiscal.ration.budget_basis]
   politics:
     file: kerala_sim/world/engines/politics.py
     paths: [food.ration.issue_price, covert.law.disclosure, covert.law.foreign_contributions,

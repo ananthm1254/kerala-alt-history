@@ -77,6 +77,39 @@ food.imports.cap_mult:
   changes: []
   note: "A-AG6b (A8): a scale on the monthly import cap (60,000 t, or Cochin's grain capacity while infra.links.import_cap is live): an emergency purchase above it, or a quota below it"
 
+# 1961 builds C17 (user, 1960 halt 3: "the subsidy should be a dynamic number, rather than a fixed rice price"; user 2026-11-21: "Do 2 and 3"):
+# the repricing rule and the budget's basis for the ration (agriculture.ration_issue_price, trailing_ration_lines; A-RT9d, A-RT8b)
+food.ration.reprice_months:
+  unit: "months between re-sets of the issue price (12, 6, 4, 3, 2 or 1)"
+  default: 12
+  changes: []
+  note: "A-RT9d: 12 = each January (A-RT9b, the rule since 1956); 3 = January, April, July and October; 1 = every month. Each re-set prices the ration from that month's economic cost by food.ration.subsidy_mode"
+
+food.ration.subsidy_mode:
+  unit: "0 = offset, 1 = Rs a maund, 2 = share of cost"
+  default: 0
+  changes: []
+  note: "A-RT9d: 0 = the cost-recovery price at the re-set plus (food.ration.issue_price - food.ration.offset_anchor) (A-RT9c, the rule since 1960); 1 = the economic cost less food.ration.subsidy_rs a maund (a set rupee subsidy); 2 = the economic cost x (1 - food.ration.subsidy_share). In modes 1 and 2 the issue-price lever is not the price; the price people pay is agriculture.ration issue_price"
+
+food.ration.subsidy_rs:
+  unit: "Rs per maund of rice"
+  default: 0.0
+  changes: []
+  note: "A-RT9d: the subsidy a maund under food.ration.subsidy_mode 1 (the 1960 offset is Rs 2 a maund below the January cost)"
+
+food.ration.subsidy_share:
+  unit: "share of the economic cost"
+  default: 0.0
+  changes: []
+  note: "A-RT9d: the subsidy as a share of the economic cost under food.ration.subsidy_mode 2 (Rs 2 on a cost of about Rs 21 is about 0.10)"
+
+fiscal.ration.budget_basis:
+  unit: "0 = 12 x the budget month, 1 = the last twelve months"
+  default: 0
+  changes:
+    - {from: "1961-01", value: 1, by: "build:1961 C17 (user 2026-11-21: \"Do 2 and 3\")"}
+  note: "A-RT8b: the July budget's ration line. 0 = 12 x the month the budget reads (A-RT8; that month is June, near the lean-season peak, so one dear month was booked as a dear year: the 1962 line doubled). 1 = the last twelve months' cost path at the month's quantity, each month's cost against the issue price the dated levers gave it. Off before 1961, so approved years replay exactly"
+
 tax.surcharge.yield_lakh:
   unit: "Rs lakh a year"
   default: 0.0

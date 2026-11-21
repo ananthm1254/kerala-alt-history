@@ -84,7 +84,8 @@ cannot produce one with any lever. These are the missing mechanisms, in the orde
 | C8 | **deferred to 1962**: the seat literacy moves results only slightly through the middle-class share; the February 1961 poll is not worth a change of method mid-cycle |
 | C12, C13, C18 | **deferred to 1962**: needed before 1963 (devaluation, the probe's crash) and 1962 (the rice cost jump) |
 | C16 | **deferred to 1962**: the aid route, before the 1963 reserve risk |
-| C17, C19 | **deferred to 1962, inside D45** (the same engine) |
+| C17 | **built 2026-11-21, after the 1961 proposal** (user: "Do 2 and 3"): the repricing rule and subsidy mode as levers (A-RT9d, off until a halt sets them) and the budget's ration line from the last twelve months (A-RT8b, `fiscal.ration.budget_basis` 1 from 1961-01); tests `test_builds_1961.py::test_c17_*`. Deferring it had been Claude's call; the user pointed out it was due in 1961. The rest of D45 stays in the 1962 builds |
+| C19 | **deferred to 1962, inside D45** (the same engine) |
 | M1-M6 | **deferred to the 1962-64 build sessions** (user, 2026-11-21: defer what is not needed now). Under M (a) the boom mechanisms are needed by about 1965-66. Note: the 1960 recommendation said (a) or (b) would be revisited at the 1961 proposal "with the mechanisms in hand"; that revisit now comes without them |
 
 **Closed 2026-11-21** (skill year-builds): A1-A5, C11, C14, C15, C20, D1, D2 built, the link audit and the steer form `cabinet` done,

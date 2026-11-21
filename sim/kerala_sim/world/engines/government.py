@@ -1206,8 +1206,12 @@ class Government(BaseEngine):
         # T-0078 item 4 (E2): the ration subsidy, (economic cost - issue price) x the rationed quantity, annualised from the budget month. The canon
         # head "food department (handling loss)" is the handling loss, not a subsidy, so nothing is replaced and nothing is counted twice.
         rat = self._get(world, "~agriculture.ration", {}) or {}
-        annual_subsidy = round(12.0 * float(rat.get("subsidy_lakh", 0.0)), 2)
-        annual_margin = round(12.0 * float(rat.get("margin_lakh", 0.0)), 2)
+        if "subsidy_12m_lakh" in rat:      # A-RT8b (1961 builds, C17; fiscal.ration.budget_basis 1): the last twelve months' cost path, not 12 x one month
+            annual_subsidy = round(float(rat["subsidy_12m_lakh"]), 2)
+            annual_margin = round(float(rat.get("margin_12m_lakh", 0.0)), 2)
+        else:
+            annual_subsidy = round(12.0 * float(rat.get("subsidy_lakh", 0.0)), 2)
+            annual_margin = round(12.0 * float(rat.get("margin_lakh", 0.0)), 2)
         drawn = 0.0
         econ_line = None
         if tick.label >= "1953-01":

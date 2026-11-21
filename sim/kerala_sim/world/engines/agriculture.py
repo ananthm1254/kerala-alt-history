@@ -101,6 +101,63 @@ def landed_cost_lakh_per_tonne(label: str) -> float:
     return import_cost_lakh_per_tonne() * rice_price_index(label)
 
 
+def _lever(world, path: str, label: str, default: float) -> float:
+    try:
+        v = world.param(path, label)
+    except Exception:
+        return default
+    return default if v is None else float(v)
+
+
+def ration_issue_price(world, label: str, premium: float = 0.0) -> float:
+    """The ration's issue price in a month, Rs a maund.
+    - Before `repricing_from` (A-RT1): the lever `food.ration.issue_price`.
+    - A-RT9b: from then the price is re-set to cost recovery; until 1961 each January (A-RT9c: the lever's steps act as an offset while
+      `food.ration.offset_anchor` is above 0).
+    - A-RT9d (1961 builds, C17; the user's 1960 halt 3: "the subsidy should be a dynamic number"): `food.ration.reprice_months` re-sets the
+      price every 12 (January, as before), 3 (January, April, July, October) or 1 months; `food.ration.subsidy_mode` 0 keeps the offset
+      rule, 1 sets the price at the cost less `food.ration.subsidy_rs` a maund, 2 at the cost x (1 - `food.ration.subsidy_share`). Modes
+      1 and 2 price from the reprice month's economic cost at this month's open-market premium (exact when repricing monthly); the issue
+      price lever is then not the price. Defaults (12, 0) are the old rule, so approved years replay exactly."""
+    lever = float(world.param("food.ration.issue_price", label))
+    rp_from = rt_cfg().get("repricing_from")
+    if not (rp_from and label >= str(rp_from)):
+        return lever
+    from ..kits import ration as rt
+    y, m = parse_label(label)
+    k = int(round(_lever(world, "food.ration.reprice_months", label, 12.0)))
+    k = k if k in (1, 2, 3, 4, 6, 12) else 12
+    ref = f"{y}-{((m - 1) // k) * k + 1:02d}"
+    mode = int(round(_lever(world, "food.ration.subsidy_mode", label, 0.0)))
+    if mode == 1:
+        cost = rt.economic_cost_rs_maund(landed_cost_lakh_per_tonne(ref) * 1e5, premium, rt_cfg())
+        return max(0.0, cost - _lever(world, "food.ration.subsidy_rs", label, 0.0))
+    if mode == 2:
+        cost = rt.economic_cost_rs_maund(landed_cost_lakh_per_tonne(ref) * 1e5, premium, rt_cfg())
+        return max(0.0, cost * (1.0 - min(1.0, max(0.0, _lever(world, "food.ration.subsidy_share", label, 0.0)))))
+    issue = rt.start_issue_price(landed_cost_lakh_per_tonne(ref) * 1e5, rt_cfg())
+    anchor = _lever(world, "food.ration.offset_anchor", label, 0.0)   # A-RT9c (A2)
+    if anchor > 0.0:
+        issue = max(0.0, issue + (lever - anchor))
+    return issue
+
+
+def trailing_ration_lines(world, label: str, quantity_t: float, premium: float) -> dict:
+    """A-RT8b (1961 builds, C17): the ration's cost over the last twelve months (this one and the eleven before), at this month's
+    rationed quantity and open-market premium: each month's economic cost from the rice series against the issue price the dated levers
+    gave that month. Rebuilt from the series and the levers, so it needs no stored history and works from any saved World. Rs lakh a year."""
+    from ..kits import ration as rt
+    sub = margin = 0.0
+    lbl = label
+    for _ in range(12):
+        gap = rt.economic_cost_rs_maund(landed_cost_lakh_per_tonne(lbl) * 1e5, premium, rt_cfg()) - ration_issue_price(world, lbl, premium)
+        sub += max(0.0, gap)
+        margin += max(0.0, -gap)
+        lbl = prev_label(lbl)
+    q = float(quantity_t) * rt.MAUNDS_PER_TONNE / 1e5
+    return {"subsidy_12m_lakh": round(sub * q, 4), "margin_12m_lakh": round(margin * q, 4)}
+
+
 def prev_label(label: str) -> str:
     y, m = parse_label(label)
     if m == 1:
@@ -298,19 +355,15 @@ class Agriculture(BaseEngine):
         _pds = _db.read(world, tick.label, "ration_qty", "distribution.pds")
         if _pds:
             share = float(_pds["offtake_share"])
-        issue = float(world.param("food.ration.issue_price", tick.label))
-        rp_from = rt_cfg().get("repricing_from")
-        if rp_from and tick.label >= str(rp_from):          # A-RT9b (T-0105 8a): cost recovery, as A-RT1 intended: the issue price is re-set each January to that month's economic cost
-            lever = issue
-            issue = rt.start_issue_price(landed_cost_lakh_per_tonne(f"{tick.year}-01") * 1e5, rt_cfg())
-            try:                                             # A-RT9c (A2): a policy step of the lever is an offset to the repricing while the anchor is set
-                anchor = float(world.param("food.ration.offset_anchor", tick.label) or 0.0)
-            except Exception:
-                anchor = 0.0
-            if anchor > 0.0:
-                issue = max(0.0, issue + (lever - anchor))
-        rline = rt.month_line(need, share, self.fs.rationing, issue, landed_cost_lakh_per_tonne(tick.label) * 1e5, float(food["open_market_premium"]), rt_cfg())
-        world.put("agriculture.ration", {"label": tick.label, "ration_share": share, **rline}, self.key)
+        premium = float(food["open_market_premium"])
+        issue = ration_issue_price(world, tick.label, premium)
+        rline = rt.month_line(need, share, self.fs.rationing, issue, landed_cost_lakh_per_tonne(tick.label) * 1e5, premium, rt_cfg())
+        try:                                                 # A-RT8b (1961, C17): the budget's basis; 1 = the last twelve months' cost path
+            basis = int(float(world.param("fiscal.ration.budget_basis", tick.label) or 0))
+        except Exception:
+            basis = 0
+        trail = trailing_ration_lines(world, tick.label, rline["quantity_t"], premium) if basis == 1 else {}
+        world.put("agriculture.ration", {"label": tick.label, "ration_share": share, **rline, **trail}, self.key)
         tp_from = rt_cfg().get("trading_posts_from")
         extra: dict = {}
         if tp_from and tick.label >= str(tp_from) and world.mode_of(self.key, tick.year) == "native":

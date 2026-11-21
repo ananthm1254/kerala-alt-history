@@ -32,11 +32,11 @@ def test_load_all():
         assert tree.has(fact), f"Missing hazard fact: {fact}"
     # C11/D1 (1961 builds): the tree now holds every engine's lever file, so a whole-tree count is no rule. The rule is per file: each of the
     # first five files holds exactly its own levers (adapters, hazard facts, the health programmes 4 divisions x 3 (T-0054), the tax, wage-floor
-    # and ration params (T-0068b, with the surcharge and agricultural-income levers added since), the four 1952 premises (T-0078)), and every
+    # and ration params (T-0068b, with the surcharge and agricultural-income levers added since, and the five ration levers of the 1961 C17 build), the four 1952 premises (T-0078)), and every
     # path of every lever file is in the tree. Other files are counted by their own tests (test_d22_g0, test_prod_levers, ...).
     import yaml
     from kerala_sim.world.params_tree import PARAMS_DIR
-    expected = {"adapters": 4, "hazard_facts": 7, "health": 12, "tax_labour_food": 13, "premises_1952": 4}
+    expected = {"adapters": 4, "hazard_facts": 7, "health": 12, "tax_labour_food": 18, "premises_1952": 4}
     for name, n in expected.items():
         data = yaml.safe_load((PARAMS_DIR / f"{name}.yaml").read_text(encoding="utf-8")) or {}
         keys = [k for k, v in data.items() if isinstance(v, dict)]
