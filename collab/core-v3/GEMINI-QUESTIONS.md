@@ -4,3 +4,8 @@
 1. (also) Domain 1b: the central rice allotment to Kerala by year 1962-66 (lakh tonnes) and the ration quantity per adult, to replace the guessed rice.allotment schedule (V3-37).
 1. (also) Domain 1c: Kerala unemployment and underemployment by year 1961-66 (NSS or live register), to check the legacy 5-10% shape that labour.absorb_growth is tuned to (V3-38).
 2. Growth step: Kerala sector real value-added growth and capital formation 1960-66 (to check the prod kernel's growth, which gives real growth of about 1.2 percent a year against legacy 1.7), and the CPI-AL mechanism of the 1964-66 spiral (what drove wages and prices: food, imports, devaluation expectations) to specify a cost-push channel.
+
+## Design (Neon) — from the lead, after the growth step
+- Price formation for non-tradables in a monthly SFC model of 1960s Kerala: a cost-push mark-up on unit labour and input cost
+  versus a demand-supply adjustment; how to blend them, with suggested parameters, so that wage indexation and a rice shock can
+  produce a 1964-66 style price spiral (CPI-AL +32% over 1960-61 to 1964-65) without instability.

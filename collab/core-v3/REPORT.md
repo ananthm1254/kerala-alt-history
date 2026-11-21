@@ -97,3 +97,20 @@ level, 13 wrapped, 30 held). GEMINI-QUESTIONS.md started.
 driver** (no capital accumulation or productivity trend), so nominal GDP and revenue lag, and there is no wage-price loop for a
 1964-66 price spiral. Next fix before other domains: wrap the prod kernel for capacity growth (domain 5 kernel wraps, brought
 forward) and add a wage-indexation lever.
+
+## 9. Growth step (commit ce4981bf; lead re-ran tests: 29 passed, 1 xfail; no legacy file changed)
+Built: `prod_core.py` wraps the legacy prod kernel (stepped each December from the v3 state; sector value-added growth sets next
+year's monthly capacity, V3-39); a July wage-indexation lever (V3-40); absorb_growth 10 → 2.
+
+| 1962-66 | v3 | legacy |
+|---|---|---|
+| Real growth % | −1.6 / 2.8 / 3.0 / 1.8 / 0.1 (mean 1.2) | 0.6 / 1.3 / 1.8 / 2.8 / 2.1 (mean 1.7) |
+| Nominal GDP | +6.6% | +45% |
+| Revenue | +41% | +62% |
+| CPI Dec | 416 → 455 | 445 → 545 (peak 587) |
+| Unemployment % | 4.9 → 8.0 | 5.3 → 10.5 |
+
+**Lead's reading:** real growth now exists, at about the legacy mean. The remaining macro gap is **prices**: v3 prices follow
+demand-supply and border prices, not unit cost, so wage indexation does not feed through and there is no 1962-66 inflation. This
+is a design question (a cost-push mark-up rule for non-tradables) and goes to Gemini (Neon) in the morning, not overnight.
+Speed: 0.3 s per 60 months for the economy (kernel steps), 8 s with politics.
