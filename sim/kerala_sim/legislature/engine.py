@@ -353,7 +353,7 @@ class Legislature:
                        if b.routine and b.status == "open" and not b.title.endswith(str(y))}
             self.used_titles[str(y)] = sorted(carried)
         used = set(self.used_titles.setdefault(str(y), []))
-        if f"{y:04d}-01" >= str(self.P.get("ordinance_life_from", "9999-12")):     # A-LG-O5: every bill of the year, any status (a pinned Act too)
+        if f"{y:04d}-01" >= str((getattr(self, "P", None) or {}).get("ordinance_life_from", "9999-12")):     # A-LG-O5: every bill of the year, any status (a pinned Act too)
             used |= {b.title.rsplit(" Bill,", 1)[0] for b in self.bills.values() if b.title.endswith(str(y))}
         return used
 

@@ -67,3 +67,36 @@ cannot produce one with any lever. These are the missing mechanisms, in the orde
 ## Status
 | Item | Status |
 |---|---|
+| A1 | **done** 5eb531db: the grant is paid monthly from 1961-04 (`government.local_grant`), booked as a July budget head for the coming year with an April-June supplementary (A-LBD-23b); kept minimal: the panchayats' own finance, tax code and grants system is a 1962 build (user, 2026-11-21). Test `test_builds_1961.py::test_a1_grant_paid_from_april_and_booked` |
+| A2 | **done** 5eb531db, cf701de7: a change of government brings a new ministry (lever `politics.formation.new_ministry` from 1961-01; A-PO-F1); the lead party's leader (or its senior member) is Prime Minister and the appointment rule fills portfolios from the governing parties; a halt names ministers by the new steer form `cabinet`. A hung House keeps the existing `hung_assembly` proposal. Tests `test_a2_*` |
+| A3 | **done** 5eb531db: the cause was the approval stock G, charged to whichever party governs; on a change of government it now resets to a honeymoon value (levers `politics.formation.honeymoon_approval` 0.55, `honeymoon_blend` 1.0; A-PO-F2, weak). Intention the month after the forced CPK win is within 8 points of the vote. Test `test_a3_intention_after_the_poll_tracks_the_vote` |
+| A4 | **done** 331486e2: patch applied, gated by `politics.campaign.endorse_leanings` (1 from 1961-01; A-PC-E1) |
+| A5 | **done** 331486e2: patch applied, lever `politics.covert.scandal_core_pid` dated **1961-01** (the patch had 1960-10, which would change a replay of the approved 1960; the October scandal stock is weighted from January) (A-J2k) |
+| C11, D1, D2 | **done** 723b1b36: `test_load_all` counts by file (the five original files, plus every lever file's paths in the tree); the handover test turns off the engines with no import mode and reaches its refusal; `test_world_steer.py` skips with its reason when the canon runs folder is missing |
+| C14 | **done** d894729d: the ensemble summary names its election year (`election_<year>`, `election_key`); from 1961 a generated name differs from every living person's without the initials (A-PO-C2) |
+| C15 | **done** 8b094154: the fault was the taxation link's first live month (July 1960), which fitted compliance on the new levers and posted no row, so the Land Tax and Abkari Acts commencing that month were lost; switch `tax.links.price_first_month` (1 from 1961-01; A-TXE-13). The timing is otherwise as designed (levers-and-links "Timing of tax measures"). **Not built:** the months of the measure's own year are never collected (Sept-Dec 1960 sales tax, about Rs 89 lakh): to 1962 |
+| C20 | **done** c20e4763: an ordinance never takes a settled bill's title, is replaced only by a later Act, and the replacement is recorded (`ordinance_life_from` 1961-01; A-LG-O5) |
+| Link audit (user) | **done**: every real engine is enabled; 20 run in shadow behind their links; 4 retired by design. Nine phase-5 engines' overlay levers were missing from `readers.yaml` (an Act's effect on them did not count): registered. Links off and why: levers-and-links "At 1 January 1961" |
+| Distribution, all goods (user) | **planned**: `sim/design/D45-distribution-all-goods.md` (eight first-step goods, the ration's other goods, C17's dynamic subsidy and C19's targeted PDS in the same engine); built in the 1962 builds |
+| C1, C2, C4, C5, C6, C9, C10 | **deferred to 1962**: not needed for the 1961 run (C5 and C6 come before `tax.links.prices`, `politics` or a recalibration is dated; C4 is research; C9, C10 are atlas-side) |
+| C3 | **a design question for the user** (a stochastic economy, or accept identical bands): carried |
+| C7 | **deferred to 1962** (the senate renewal), as agreed |
+| C8 | **deferred to 1962**: the seat literacy moves results only slightly through the middle-class share; the February 1961 poll is not worth a change of method mid-cycle |
+| C12, C13, C18 | **deferred to 1962**: needed before 1963 (devaluation, the probe's crash) and 1962 (the rice cost jump) |
+| C16 | **deferred to 1962**: the aid route, before the 1963 reserve risk |
+| C17, C19 | **deferred to 1962, inside D45** (the same engine) |
+| M1-M6 | **deferred to the 1962-64 build sessions** (user, 2026-11-21: defer what is not needed now). Under M (a) the boom mechanisms are needed by about 1965-66. Note: the 1960 recommendation said (a) or (b) would be revisited at the 1961 proposal "with the mechanisms in hand"; that revisit now comes without them |
+
+**Closed 2026-11-21** (skill year-builds): A1-A5, C11, C14, C15, C20, D1, D2 built, the link audit and the steer form `cabinet` done,
+the all-goods distribution planned (D45); the rest carried to `collab/BUILDS-BEFORE-1962.md`. Next: the 1961 kickoff (skill simulate).
+
+**End-of-session checks (2026-11-21).** Full suite: 1,791 passed, 1 skipped, 1 failed (`test_1954_review.py::test_carried_bill_counts_in_the_new_year`:
+C20's `_used_titles` read `self.P` on a bare object; guarded, the old rule without P) and then passing. Backtest from the approved 1960
+World, autonomous, 1961-01 to 1962-06, same seed, the pre-build commit bff2c398 against the builds:
+- the February 1961 election: KSC 91, CPK 49 (47.1%, 31.7%) before; KSC 79, CPK 63 (43.3%, 34.6%) after, a KSC-League coalition (A4's SNDP
+  leaning toward the CPK and A5's sparing of the CPK's core voters; the January intention already differs, as the campaign window opens in December);
+- the grant (A1): Rs 97.4 lakh a year, Rs 73 lakh paid by December 1961; the July 1961 deficit up by the same Rs 97 lakh; Reserve Bank cover
+  2.50 months against 2.55 by June 1962;
+- one fewer ordinance (C20); A2 and A3 not exercised (no change of government in this draw; the functional tests force one);
+- 57 of 227 indicators differ at 1962-06, the rest small knock-ons.
+Links at 1961-01 checked with `lever_index.py --links --month 1961-01 --run world-1960-01_1960-12-steer-s1960` against levers-and-links.

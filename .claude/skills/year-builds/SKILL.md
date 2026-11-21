@@ -42,9 +42,14 @@ session. Model: `collab/BUILDS-BEFORE-1960.md` (sections A must-do, B halt machi
 ## At the end
 - The **full test suite** once (from `sim/`: `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup`; ask first if the user
   is running tests elsewhere). Never loosen a test to pass.
-- A **short backtest** of the effects from the last approved World (e.g. `sim/tools/pilot_run.py` or a 2-year steering run into a scratch
-  `KSIM_RUNS`), compared with the same run before the builds: say what each build changes in the headline figures.
-- `python tools/lever_index.py --links --month YYYY-01` and the reference file agree.
+- A **short backtest** of the effects from the last approved World (e.g. `sim/tools/pilot_run.py`, or an in-memory loop of `runner.run`
+  month by month from `steer.load_world`, as `tests/test_builds_1961.py` does), compared with the same run before the builds: say what each
+  build changes in the headline figures. The "before" run: a detached worktree at the pre-build commit (in the scratchpad), run from its
+  `sim` folder with `KSIM_RUNS` set to the main checkout's `sim/runs`. Never point `KSIM_RUNS` at an empty scratch folder: the World reads the
+  canon runs (e.g. `kickoff-1948-preview-s1948`) from it and fails (1961 builds). Give the year's elections in the steer (`elections`), or no
+  poll is held.
+- `python tools/lever_index.py --links --month YYYY-01 --run <last approved run>` and the reference file agree (without `--run` the links a
+  steer dated, e.g. `tax.links.budget` from 1960-07, show as off).
 - Commit by item or by group, then push. Report to the user in a few lines: built, deferred, what changes for the YYYY proposal (new
   levers and halt forms, links proposed to go live), and any canon question the builds raised.
 - Close the file with a dated line ("worked …; next: the YYYY kickoff") and start `collab/BUILDS-BEFORE-<YYYY+1>.md` empty, with the same
