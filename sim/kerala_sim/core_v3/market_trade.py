@@ -50,13 +50,14 @@ class PricingCore:
         new_pt = cal["pt_state"] + float(sim.L("pt.speed")) * (target - cal["pt_state"])
         dpt = new_pt - cal["pt_state"]
         cal["pt_state"] = new_pt
-        p_dom = h["p_dom"] * np.exp(dln + dpt)
+        p_dom = h["p_dom"] * np.exp(dln)                       # the demand-supply part of the domestic price
         h["p_dom"] = p_dom
+        p_cost = p_dom * np.exp(new_pt)                        # plus the imported-cost part, a level: it lasts while the landed price stays up (Gemini part 4)
         om = np.array(sim.L("price.tradable_weight"), float)
         bd = np.full(13, m["E"] * m["import_world"])
         for g, i in (("plantations", 1), ("coconut_coir", 2), ("cashew", 3)):
             bd[i] = m["border"][g]
-        p = om * bd + (1.0 - om) * p_dom
+        p = om * bd + (1.0 - om) * p_cost
         p[PAE] = h["wi_pae_idx"] if "wi_pae_idx" in h else 1.0
         m["p"], m["bd"] = p, bd
         m["ratio"] = ratio
@@ -96,7 +97,8 @@ class DemandCore:
         cal["I_hh0"] = cal["hh_invest0"]
         cal["G_purch0"] = fl("gov_purchase:budget|") + fl("gov_purchase:development|")
         cal["Plan0"] = fl("investment:treasury|")
-        cal["proc0"] = fl("trade:ration_procurement|")
+        allm = s.marks["flows_1961"]
+        cal["proc0"] = sum(v for lab in allm for kk, v in allm[lab].items() if kk.startswith("trade:ration_procurement|")) / len(allm)
         Dm = Dm + cal["I_hh0"] * cal["alloc_i"] + cal["G_purch0"] * cal["alloc_g"] + cal["Plan0"] * cal["alloc_p"]
         Dm[RICE] += cal["proc0"]
         cal["xs"] = np.where(sec.output > 0, sec.export / np.maximum(sec.output, 1e-9), 0.0)     # exported share of output volume
@@ -170,7 +172,7 @@ class DemandCore:
         Mdem = cal["M0"] * real_idx * arm * PMg                                        # nominal
         # licences and the reserve rule (RBK): consumer goods and machinery are cut, intermediates much less
         lic = h["lic"]
-        cut = np.array([lic, lic, lic, 0.5 * lic, 0.25 * lic, 0.25 * lic, lic, 0.25 * lic, lic])
+        cut = np.array(sim.L("rbk.lic_pattern"), float) * lic
         M = Mdem * (1.0 - cut)
         spill = (Mdem - M)
         m["M_g"], m["M_dem"] = M, Mdem

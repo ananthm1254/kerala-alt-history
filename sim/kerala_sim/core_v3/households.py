@@ -15,12 +15,6 @@ from .export import rake
 from .state import CLASSES, GOODS, SETTLEMENTS
 
 SRC = ("wage_priv", "wage_pub", "draw", "remit", "transfer", "interest")
-SEED_F = np.array([[0.15, 0.02, 1.00, 0.50, 0.40, 1.00],     # owner
-                   [0.35, 0.00, 0.90, 0.10, 0.50, 0.15],     # tenant
-                   [1.00, 0.05, 0.05, 0.10, 0.80, 0.10],     # labourer
-                   [1.00, 0.30, 0.10, 0.15, 0.40, 0.10],     # worker
-                   [0.80, 1.00, 0.30, 0.30, 0.40, 0.30],     # middle
-                   [0.10, 0.05, 1.00, 0.30, 0.10, 0.80]])    # business  (V3-17: a prior, raked to the World's class incomes and source totals)
 HH_DIRECT_KINDS = ("import|hh|row",)
 
 
@@ -51,7 +45,7 @@ class Households:
         cal["src0"] = np.array([tot[k] for k in SRC])
         cal["fa_wage0"] = fl("wage:firms_agent|")
         Gk = c.gross.sum(axis=(0, 1, 2))
-        Fm = rake(SEED_F, [((0,), Gk), ((1,), cal["src0"])])
+        Fm = rake(np.array(sim.L("hh.source_prior"), float), [((0,), Gk), ((1,), cal["src0"])])
         cal["F"] = Fm / Gk[:, None]                                   # (class, source) share of class gross income
         a = c.gross[..., None] * cal["F"][None, None, None, :, :]     # (D,U,C,K,src)
         cal["sh0"] = a / a.sum(axis=(0, 1, 2, 3), keepdims=True)
@@ -60,7 +54,7 @@ class Households:
         cal["gross0"] = c.gross.copy()
         cal["emp0_cell"] = np.maximum(c.employed, 1e-9)
         cal["lf_rate"] = np.where(P > 0, c.labour_force / np.maximum(P, 1e-9), 0.0)
-        cal["emp_prop"] = np.array([1.0, 1.0, 0.9, 0.96, 1.0, 1.0])
+        cal["emp_prop"] = np.array(sim.L("labour.emp_chance"), float)
         cal["rho_pi"] = tot["draw"] / float(s.sec.surplus.sum() - s.sec.surplus[11])
         # ---- seasonal profile by class from the 1961 monthly wage and drawings series
         flows = mk["flows_1961"]
@@ -153,7 +147,8 @@ class Households:
         tilt = np.array(sim.L("ration.class_tilt"), float)
         ration_sales0 = cal["ration_value0"] if "ration_value0" in cal else 0.0
         f = s.marks["flows_1961"]["1961-12"]
-        ration_sales0 = sum(v for k, v in f.items() if k.startswith("sales:ration|"))
+        allm = s.marks["flows_1961"]
+        ration_sales0 = sum(v for lab in allm for k, v in allm[lab].items() if k.startswith("sales:ration|")) / len(allm)     # 1961 monthly average (V3-32)
         cal["ration_value0"] = ration_sales0
         base = float((rice * tilt[None, None, None, :]).sum())
         scale = ration_sales0 / base
@@ -194,7 +189,7 @@ class Households:
         c = s.cells
         mk = s.marks
         sig = np.array(mk["sigma_class"], float)
-        beta = np.array([0.85, 0.93, 0.96, 0.93, 0.9, 0.8])
+        beta = np.array(mk["beta_class"], float)
         y0 = c.income * 1e5 / np.maximum(c.persons, 1e-9)
         ch = c.cons * 1e5 / np.maximum(c.persons, 1e-9)
         el = np.clip(beta[None, None, None, :] * y0 / np.maximum(ch, 1e-9), 0.3, 1.0)

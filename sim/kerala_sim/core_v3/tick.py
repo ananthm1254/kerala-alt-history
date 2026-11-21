@@ -96,7 +96,7 @@ class Sim:
 
     def record(self, chk: dict) -> dict:
         s, m, L = self.state, self.m, self.ledger
-        return {"label": s.label, "gdp": m["gdp"], "cpi": m["cpi"], "poverty": m["poverty"], "unemployment": m["unemp_rate"], "cover": m["cover"],
+        return {"label": s.label, "gdp": m["gdp"], "cpi": m["cpi"], "poverty": m["poverty"], "unemployment": m["unemp_rate"], "cover": m["cover"], "cover12": m["cover12"],
                 "reserves": L.fx_reserves(), "loans": L.bank_loans(), "deposits": L.bank_deposits(), "revenue": m["revenue"], "C": m["C_total"],
                 "I": m["I_hh"] + m["Plan"], "X": float(m["X_s"].sum()), "M": m["imports_total"], "hh_money": float(s.cells.deposits.sum()),
                 "halt": m["halt"], "lic": m["lic"], "credit": m["credit"], "checks": chk, "notes": L.notes(), "bank_rate": m["bank_rate"],

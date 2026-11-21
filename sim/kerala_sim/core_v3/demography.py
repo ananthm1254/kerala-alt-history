@@ -5,8 +5,6 @@ from __future__ import annotations
 
 import numpy as np
 
-MORT_W = np.array([3.0, 0.5, 0.3, 0.3, 0.4, 0.5, 0.7, 0.9, 1.1, 1.5, 2.0, 2.8, 4.0, 5.5, 7.5, 10.0, 13.0, 16.0, 20.0, 25.0, 30.0])
-FERT = np.zeros(21); FERT[3:9] = [0.9, 2.5, 2.6, 2.0, 1.3, 0.4]
 
 
 class Demography:
@@ -35,10 +33,10 @@ class Demography:
         n_arr = n_arr - move
         n_arr[:, :, 1:] += move[:, :, :-1]
         # deaths
-        w = n_arr * MORT_W[None, None, :, None, None]
+        w = n_arr * np.array(sim.L("demog.mortality_profile"), float)[None, None, :, None, None]
         n_arr = n_arr - w * (deaths / max(w.sum(), 1e-9))
         # births
-        wm = (n_arr[:, :, :, 1, :] * FERT[None, None, :, None]).sum(axis=2)           # women by slot x settlement x community
+        wm = (n_arr[:, :, :, 1, :] * np.array(sim.L("demog.fertility_profile"), float)[None, None, :, None]).sum(axis=2)           # women by slot x settlement x community
         wm = wm / max(wm.sum(), 1e-9)
         n_arr[:, :, 0, 0, :] += births * 0.512 * wm
         n_arr[:, :, 0, 1, :] += births * 0.488 * wm

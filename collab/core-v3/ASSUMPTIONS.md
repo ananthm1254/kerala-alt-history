@@ -45,7 +45,9 @@
 - V3-23: ICOR 2.5 and depreciation 2% a year give about 1.5% net capacity growth at the 1961 investment (the World's 1961 real growth: 1.45%).
 - V3-24: Gemini cites finance.hh.own_draw 0.50 and perm_weight 0.3 / habit 0.5. perm_weight and habit exist (households_v2.yaml A-C1-2, A-C1-9) but are the
   legacy C1 kit's; own_draw was not found. hh.draw_psi 0.50 is Gemini's psi_draw, adopted as a calibration.
-- V3-25: reserve cover trigger 3.5 months (Gemini 4): 1961 cover ran 3.7-4.4 with the legacy policy's licence cut at 0.0. Halt below 2.5, no automatic devaluation.
+- V3-25: the cover rule runs on reserves over the 12-month mean of imports (the legacy policy window, A-RB-2); the cutover value is 3.74 (the 3-month cover the rbk engine
+  reports, 4.08, is kept for the record). Trigger 3.25 (Gemini says 4 on its own measure, which would fire at the cutover), release +0.5, halt below 2.5, no automatic
+  devaluation. The rule steps (rate +100 bp to +300, licences -10% to -40%, the cut by import group) are levers.
 - V3-26: household investment (housing, small enterprise, shares: 311.6 lakh at the cutover) follows expected income (iota 0.0536), not saving; tying it to
   saving made investment collapse in lean months.
 - V3-27: consumption follows the income seasonality fully (hh.cons_seasonality 1.0), deviating from Gemini part 1's smoothed consumption. The legacy household
@@ -67,6 +69,20 @@
 - Deviations: (a) consumption seasonality (V3-27); (b) cap_req 0.04 (V3-22); (c) cover trigger 3.5 (V3-25); (d) one aggregate bank, so the per-bank NPL-shock test is not
   built; (e) the credit-deposit band 0.50-0.70 conflicts with the approved state (3,530 / 11,391 = 0.31): the test records the ratio and uses a band 0.10-0.45; the ratio
   falls from 0.31 to about 0.15 by 1966 as deficit monetisation (notes +100% in five years) outpaces credit; (f) the "saving band under 15% nominal growth" test is not built;
-  (g) the 30% devaluation test: CPI +8.7% after twelve months (inside 6-12%), but fuel (forestry sector) +10% and machinery (modern_mfg) +16% against the 18-22% target, because
-  the demand-supply term pulls the sector price back; rationed rice stays near its fixed price (rice blended price +9%); (h) "mean of 100 seeds within 2% of recorded prices" and
+  (g) the 30% devaluation test: CPI +6.3% twelve months after (the bottom of the 6-12% band); fuel (forestry sector) +7% and machinery (modern_mfg) +9% at twelve months against the
+  18-22% target: the pass-through reaches 28% and 18% in the cost part of the price, but the devaluation depresses real demand (demand-supply ratio 0.8) and the price rule pulls the
+  domestic part down; the blended rice price (ration price fixed) rises less than the rest; (h) "mean of 100 seeds within 2% of recorded prices" and
   the 30-seed p10-p90 bands of part 5 are not built (five seeds only).
+
+- V3-32: fiscal flows are calibrated to the 1961 monthly averages (indirect tax 363, ration sales 521, procurement 416, imports of the scheme, the mean of 1961 output), not to the
+  December values, which are seasonal highs (the same error as V3-28, found in review). The first January collection is still December's assessment. Result: the 1962 deficit
+  is 276 lakh a month against the 1961 average of 248 (first attempt: 303).
+- V3-33: import pass-through is a level in the price (the domestic demand-supply part times exp of the phased cost part), not an increment that the demand term can cancel.
+- Hard-coded constants left in code: the rain table and crop calendar (kits.py: CROPS, PADDY_SHARE 0.763, from the legacy), the split of the world price channels into export groups
+  (world_boundary.py GROUP_CHANNELS), the sex ratio at birth 0.512, the sector classification into supply-led (6) and demand-led (6) with the public sector (production.py), the
+  tax-bearing goods (TAX_GOODS), the consumer goods behind each import group (CONS_GOODS_OF_GROUP), the bank dividend rule, the 12-month moving-average windows (inventory, credit demand), and
+  the 3-month window of the reported cover. Moved to core_v3.yaml in review: settlement income tilt, participation, employment chance, class x source prior, mortality and fertility
+  profiles, cover rule steps and licence pattern; the tax yields now come from the World's tax.calibration (marks.tax_yield_annual).
+- Note on invariants: I-1, I-2, I-3 hold by construction of the ledger (each post and leg is double entry); I-4 (rice account) and I-6 (the 12 months of output equal sales plus the
+  change in inventories) are recomputed from the same flows, so they test the bookkeeping, not the economics. HH-3 (the cells' money equals the ledger's household money, with a constant
+  memo gap of 5.8 lakh from the World) and the BoP identity (the change in reserves equals the sum of the abroad flows) are checked every month.

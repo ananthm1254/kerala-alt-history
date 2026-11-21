@@ -9,14 +9,12 @@ from pathlib import Path
 
 import numpy as np
 
+from .levers import Levers
 from .state import (CLASSES, GOODS, INSTITUTIONS, INSTRUMENTS, N_BANDS, SECTORS, SETTLEMENTS,
                     Cells, Population, Sectors, V3State)
 
 MAIN_RUNS = Path("C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/sim/runs")
 RUN = "world-1961-01_1961-12-steer-s1961"
-SETTLEMENT_INCOME = np.array([1.0, 1.25, 1.6])      # V3-1: relative income per head by settlement in the seed of the raking
-PARTICIPATION = np.array([0.38, 0.38, 0.42, 0.40, 0.30, 0.30])   # V3-2: relative participation by class (scaled to the World's labour force)
-EMP_PROPENSITY = np.array([1.00, 1.00, 0.90, 0.96, 1.00, 1.00])  # V3-3: relative employment chance by class (scaled to the World's employed)
 
 
 def load_world(runs_root: Path = MAIN_RUNS, run: str = RUN):
@@ -83,6 +81,10 @@ def _indicators(run_dir: Path) -> dict:
 
 def export_state(world=None, runs_root: Path = MAIN_RUNS, run: str = RUN) -> V3State:
     from kerala_sim.world.crosswalk import slot_division
+    lv = Levers.load()
+    SETTLEMENT_INCOME = np.array(lv.at("export.settlement_income", "1961-12"), float)     # V3-1
+    PARTICIPATION = np.array(lv.at("export.participation", "1961-12"), float)             # V3-2
+    EMP_PROPENSITY = np.array(lv.at("labour.emp_chance", "1961-12"), float)               # V3-3
     w = world or load_world(runs_root, run)
     run_dir = Path(runs_root) / run
     fl = _flows_1961(run_dir)
@@ -181,7 +183,8 @@ def export_state(world=None, runs_root: Path = MAIN_RUNS, run: str = RUN) -> V3S
         "flows_1961": fl["flows"], "budget_heads": dict(gb["heads"]), "budget_revenue_lakh": float(gb["revenue_lakh"]),
         "annual_plan_cap": float(gb["annual_plan"]["cap"]), "annual_plan_by_head": dict(gb["annual_plan"]["by_head"]),
         "financing_mix": dict(gb["financing"]["mix"]), "tax_levers": dict(w.by_key["tax"].priced),
-        "sigma_class": [float(hh.cfg["sigma"][k]) for k in CLASSES],
+        "sigma_class": [float(hh.cfg["sigma"][k]) for k in CLASSES], "beta_class": [float(hh.cfg["beta"][k]) for k in CLASSES],
+        "tax_yield_annual": {k: float(v) for k, v in w.by_key["tax"].calibration["yield_lakh"].items()},
         "gamma": [float(hh.cfg["gamma_1960"][g_]) * float(hh.cfg["price_1952_to_1960"]) for g_ in GOODS],
         "settlement_price": [float(hh.cfg["settlement_price"][u]) for u in SETTLEMENTS], "goods_to_sector": hh.cfg["goods_to_sector"],
         "export_lines": {k: float(v["lakh"]) for k, v in w.state["econ_m"]["exports"]["lines"].items()},

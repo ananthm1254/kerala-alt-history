@@ -191,19 +191,20 @@ class Finance:
                 L.to_currency(who, d)
 
     def _reserves(self, sim) -> None:
-        """Open-market operations hold the banks' reserves at the cutover ratio of deposits (V3-19)."""
+        """Open-market operations hold the banks' reserves at the cutover ratio of deposits (V3-19): the RBK buys paper from the banks when reserves are short
+        and sells paper back when they are in excess (limited by its own holdings)."""
         cal, L, m = sim.state.cal, sim.ledger, sim.m
         D = -L.p("bank", "deposits")
         want = float(sim.L("rbk.reserve_target_mult")) * cal["res_ratio0"] * D
         d = want - L.p("bank", "reserves")           # >0: the RBK buys paper from the banks
-        d = float(np.clip(d, -L.p("rbk", "gov_debt_dom") * 0.0 - L.p("bank", "gov_debt_dom") * 0.0 if d < 0 else -1e18, L.p("bank", "gov_debt_dom")))
         if d > 0:
+            d = min(d, L.p("bank", "gov_debt_dom"))
             L.pay("rbk", "bank", d, cash=False)
             L._add("bank", "gov_debt_dom", -d); L._add("rbk", "gov_debt_dom", d)
         elif d < 0:
-            sell = min(-d, L.p("rbk", "gov_debt_dom"))
-            L.pay("bank", "rbk", sell, cash=False)
-            L._add("bank", "gov_debt_dom", sell); L._add("rbk", "gov_debt_dom", -sell)
+            d = -min(-d, L.p("rbk", "gov_debt_dom"))
+            L.pay("bank", "rbk", -d, cash=False)
+            L._add("bank", "gov_debt_dom", -d); L._add("rbk", "gov_debt_dom", d)
         m["omo"] = d
 
     def _cover_rule(self, sim) -> None:
@@ -213,17 +214,18 @@ class Finance:
         imp = float(m["M_g"].sum()) + m["M_other_firm"] + m["rice_imp_val"] + m["hh_direct_import"] + m["M_gov"]
         h["imports_hist"].append(imp)
         m["imports_total"] = imp
-        cover = L.fx_reserves() / max(np.mean(h["imports_hist"][-3:]), 1e-9)
-        m["cover"] = cover
+        m["cover"] = L.fx_reserves() / max(np.mean(h["imports_hist"][-3:]), 1e-9)          # reported as the rbk engine does: a 3-month window
+        cover = L.fx_reserves() / max(np.mean(h["imports_hist"][-12:]), 1e-9)               # the rule's window is a year (A-RB-2 of the legacy policy)
+        m["cover12"] = cover
         thr = float(sim.L("rbk.cover_trigger"))
         mo = int(s.label[5:7])
         if mo in (3, 6, 9, 12):
             if cover < thr:
-                h["lic"] = min(0.40, h["lic"] + 0.10)
-                h["bank_rate_add"] = min(0.03, h["bank_rate_add"] + 0.01)
+                h["lic"] = min(float(sim.L("rbk.lic_max")), h["lic"] + float(sim.L("rbk.lic_step")))
+                h["bank_rate_add"] = min(float(sim.L("rbk.rate_max")), h["bank_rate_add"] + float(sim.L("rbk.rate_step")))
             elif cover > thr + float(sim.L("rbk.cover_release")):
-                h["lic"] = max(0.0, h["lic"] - 0.10)
-                h["bank_rate_add"] = max(0.0, h["bank_rate_add"] - 0.01)
+                h["lic"] = max(0.0, h["lic"] - float(sim.L("rbk.lic_step")))
+                h["bank_rate_add"] = max(0.0, h["bank_rate_add"] - float(sim.L("rbk.rate_step")))
         m["lic"] = h["lic"]
         m["halt"] = "devaluation" if cover < float(sim.L("rbk.cover_halt")) else None
         if int(float(sim.L("fx.regime"))) == 1:                       # float: E moves with the unmanaged BoP and the cover target term

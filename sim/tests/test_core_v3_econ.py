@@ -120,10 +120,33 @@ def test_devaluation_30pct_cpi_effect(state):
     assert d[17]["reserves"] > b[17]["reserves"]
 
 
-def test_credit_deposit_ratio_and_ledger_totals(state, base):
+def test_credit_matches_ledger_and_starts_at_the_approved_ratio(base):
     h = base.history
-    ratio = np.array([r["loans"] / r["deposits"] for r in h])
-    assert abs(ratio[0] - 3530.0 / 11391.0) < 0.02                         # the approved state's ratio, 0.31 (Gemini's 0.50-0.70 band conflicts with it)
-    assert ratio.min() > 0.10 and ratio.max() < 0.45                        # a wide band around the starting ratio: the ratio drifts down as deficit monetisation outpaces credit (flagged in the report)
+    assert abs(h[0]["loans"] / h[0]["deposits"] - 3530.0 / 11391.0) < 0.02       # the approved state's ratio, 0.31 (Gemini's 0.50-0.70 band conflicts with it)
     for r in h:
-        assert abs(r["credit"]["loans"] - r["loans"]) < 1e-6              # the credit core's loans are the ledger's
+        assert abs(r["credit"]["loans"] - r["loans"]) < 1e-6                     # the credit core's loans are the ledger's
+
+
+@pytest.mark.xfail(strict=False, reason="finding: the credit-deposit ratio drifts from 0.31 to about 0.16 by 1966 as deficit monetisation outpaces credit demand")
+def test_credit_deposit_ratio_stays_near_the_start(base):
+    ratio = np.array([r["loans"] / r["deposits"] for r in base.history])
+    assert ratio.min() > 0.25 and ratio.max() < 0.40
+
+
+def test_banks_reserves_follow_deposits_by_open_market_operations(base):
+    L = base.ledger
+    assert abs(L.p("bank", "reserves") / -L.p("bank", "deposits") - 0.135) < 0.01
+    assert L.p("rbk", "gov_debt_dom") > 0 and L.p("bank", "gov_debt_dom") > 0
+
+
+def test_fiscal_year_one_matches_the_1961_averages(state, base):
+    fl = state.marks["flows_1961"]
+    allm = list(fl.values())
+    ind_avg = sum(v for d in allm for k, v in d.items() if k.startswith("tax:indirect|")) / 12
+    deficit_avg = None
+    h = base.history[:12]
+    cash = sum(r["tax_ind_cash"] for r in h) / 12
+    assert abs(cash / ind_avg - 1.0) < 0.08, (cash, ind_avg)                       # indirect tax collected in 1962 within 8% of the 1961 monthly average
+    rev = sum(r["revenue"] for r in h) / 12
+    legacy_rev = sum(v for d in allm for k, v in d.items() if k.split("|")[2] == "gov" and k.startswith(("tax:", "sales:ration"))) / 12
+    assert abs(rev / legacy_rev - 1.0) < 0.08, (rev, legacy_rev)
