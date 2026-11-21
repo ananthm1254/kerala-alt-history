@@ -78,3 +78,7 @@ build session **before the 1960 year starts**.
 | C3 | **deferred, a design question for the user**: the economy's draws come from the real monsoon record and a deterministic econ, so seeds vary only politics. Making the economy stochastic (weather, price shocks) changes the method, not a bug |
 | C4 | **deferred to 1961**: the office-dead check needs sourced real death dates for office-holders in `state/registries/offices.yaml` (research); no office-holder's real death falls before 1960 that the pages need |
 | C6 | **deferred to 1962** (senate renewal), as agreed |
+
+**Closed 2026-11-21** (skill year-builds): A1-A9, B1-B7, C5 and C7 built; C1, C2, C4 to 1961, C3 a design question for the user, C6 to 1962;
+D2 and D3 remain the user's. The full suite, the 1960-61 backtest against the pre-build engines and the 1960-01 link check ran at the
+end of the session. Carried items: `collab/BUILDS-BEFORE-1961.md`. Next: the 1960 kickoff (skill simulate).

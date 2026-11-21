@@ -81,7 +81,8 @@ revenue and workforce; every `channels` link.
 
 **Off (9999), each for a reason** (D42 section 8): C1 consumption v2 (`households_v2`, saving too high); K3 finance links F1-F9 (bank
 lending 35% lower); K1 `hh_class` and `politics`; K7 `poverty`; D23 `hh_income`; D1 `ration_qty`; production `retire_trend_add` and
-`investment_posts`; and the links with no reader yet.
+`investment_posts`; the taxation engine's `tax.links.budget`, `households`, `prices`, `politics` (A1, 1960 builds: shadow until the
+user dates them; the prices and politics outputs have no reader yet); and the links with no reader yet.
 
 Turning one on is a proposal decision: say what it changes (the D42 backtests: `sim/backtests/links-1959-78/REPORT.md`,
 `pilot-1959-shadow/REPORT.md`), and date it by editing the lever's dated change between years.

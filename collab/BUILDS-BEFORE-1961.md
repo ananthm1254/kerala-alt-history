@@ -1,0 +1,33 @@
+# Builds and fixes before the 1961 year
+
+The fixes and builds found while running 1960 go in this list, to be picked up in a build session (skill year-builds) **before the
+1961 year starts**. The year session adds items as it finds them and finalises the list at approval (skill year-approve).
+- The detail and history of each item: the 1960 halts file and run review, when they exist.
+- A build session works down this file. For each item it marks the status here, logs any assumption in `sim/ENGINES.md`, adds a test,
+  and runs the full suite once at the end.
+
+## A. Must be done before the 1961 run
+| Item | What | Why it matters in 1961 | Source |
+|---|---|---|---|
+| A1 | **Pay the panchayat land-revenue grant:** `localgov.grant.land_revenue_share` is 0.1 from 1961-04 (Act 12 of 1959) but moves no money. A government head and a government-to-local transfer | the grant starts 1 April 1961 | D44, A-LBD-23 |
+
+## B. Halt machinery (the next year's halts depend on them)
+| Item | What | Source |
+|---|---|---|
+
+## C. Smaller and later
+| Item | What | Source |
+|---|---|---|
+| C1 | Bank resolution (`B-bank-resolution`) | 1960 builds C1 (Q7) |
+| C2 | One owner each for unemployment and poverty (labour against econ; the household cells against econ) | 1960 builds C2 (R8) |
+| C3 | Seed variation does not reach the economy (identical bands): a design question for the user (stochastic weather and prices, or accept) | 1960 builds C3 |
+| C4 | Registry death dates for office-holders, so the office-dead check runs (research) | 1960 builds C4 (R12) |
+| C5 | Readers for the taxation engine's `tax.links.prices` and `tax.links.politics` outputs (published, unread), before either link is dated | D43, A-TXE-8 |
+| C6 | Taxation calibration review: PIT+CIT compliance 4.4 on the modelled base, and the land-tax base (108 lakh modelled against a 747 lakh head), before `tax.links.budget` is dated | D43, A-TXE |
+| C7 | Senate duplicate seats (to 1962, the next renewal) | 1960 builds C6 |
+
+## D. Method and housekeeping
+
+## Status
+| Item | Status |
+|---|---|
