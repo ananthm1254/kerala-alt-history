@@ -13,7 +13,9 @@ update this file and its constituent skills when you do. `sim/MONTHLY.md` keeps 
 ## Firm points
 - **Canon is the user's.** Engines and Claude propose; the user decides at the proposal, at each halt and at the batch. Record every
   answer in `state/decisions.md` and in the steering file. Never change approved canon silently.
-- **No builds during the year.** The year session only **fixes** code that is wrong (a bug: fix, logged assumption, test, rerun). Anything
+- **No builds during the year.** The year session only fixes a **breaking** engine fault (a crash, or a run that cannot go on: fix, logged
+  assumption, test, rerun). Every other fault or change, however clear (a wrong effect, an implausible draw, a mis-targeted term), goes to
+  the builds file and the year keeps the run as it is (user, 2026-11-21, after the endorsement and covert-exposure fixes of 1960). Anything
   new the year needs (a lever, an engine, a halt the steer cannot express) goes to `collab/BUILDS-BEFORE-<YYYY+1>.md` for the build
   session (skill **year-builds**), which runs between the approval and the next kickoff.
 - **The year starts only when its builds file is done** (or the user waives an item).

@@ -33,7 +33,7 @@ r7-stopped and is not used. Mechanical check: `review.md` (0 dead names, 22 year
 - **R4:** the NSS endorsement worded plainly (a), or with your reason (b).
 
 ## The user's answers (2026-11-21)
-- **R3:** "Soviet funding shouldn't hurt CPK voters just should have an impact on other voters". The exposure stands as canon. Its effect on
-  the vote is changed by A-J2k: from October 1960 the CPK's own identifiers are not moved, and the loss falls on other voters. 1960 is rerun
-  from January on the same seed; nothing changes before October.
+- **R3:** "Soviet funding shouldn't hurt CPK voters just should have an impact on other voters". The exposure stands as canon. The change to its effect
+  (A-J2k: the CPK's own identifiers not moved, the loss on other voters) goes to the 1961 builds (A5), at the user's word that only
+  breaking faults are fixed mid-year. No rerun: 1960 keeps the run's effect (CPK intention 31.1% to 29.6% in October, 30.5% by November).
 - **R4:** as recommended (a): the NSS endorsement is stated plainly, with no motive given.

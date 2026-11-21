@@ -1,0 +1,98 @@
+diff --git a/sim/kerala_sim/politics/covert.py b/sim/kerala_sim/politics/covert.py
+index c9006050..d5fce415 100644
+--- a/sim/kerala_sim/politics/covert.py
++++ b/sim/kerala_sim/politics/covert.py
+@@ -51,12 +51,19 @@ def init(pw) -> dict:
+     return pw.covert
+ 
+ 
+-def alpha(pw, key: str) -> float:
+-    """The resource and scandal terms in a party's vote utility (0 before activation)."""
++def alpha(pw, key: str):
++    """The resource and scandal terms in a party's vote utility (0 before activation). With ``core_pid`` > 0 (A-J2k, lever
++    politics.covert.scandal_core_pid) the scandal term is weighted by max(0, 1 - PID / core_pid) in each voter cell: the party's own
++    identifiers are not moved by an exposure, the other voters are. Returns a float, or an array over the cells when weighted."""
+     cv = getattr(pw, "covert", None)
+     if not cv:
+         return 0.0
+-    return float(cv["alpha"].get(key, 0.0)) + float(cv["scandal"].get(key, 0.0))
++    res, sc = float(cv["alpha"].get(key, 0.0)), float(cv["scandal"].get(key, 0.0))
++    core = float(cv.get("core_pid", 0.0) or 0.0)
++    pid = getattr(pw, "PID", {}).get(key) if core > 0 and sc != 0.0 else None
++    if pid is None:
++        return res + sc
++    return res + sc * np.clip(1.0 - np.asarray(pid) / core, 0.0, 1.0)
+ 
+ 
+ def line_penalty(pw, key: str) -> float:
+diff --git a/sim/kerala_sim/world/engines/politics.py b/sim/kerala_sim/world/engines/politics.py
+index bb9088b8..b4c90402 100644
+--- a/sim/kerala_sim/world/engines/politics.py
++++ b/sim/kerala_sim/world/engines/politics.py
+@@ -1049,6 +1049,10 @@ class Politics(LocalBodiesMixin, BaseEngine):
+                 laws[k] = 0.0
+         gov = world.by_key.get("government")
+         laws["counter_intelligence"] = 1.0 if gov is not None and "defence.police_counter_intelligence_branch" in getattr(gov, "in_force", ()) else 0.0
++        try:                                    # A-J2k (1960 review R3): own identifiers are spared an exposure's scandal term
++            pw.covert["core_pid"] = float(world.param("politics.covert.scandal_core_pid", tick.label) or 0.0)
++        except Exception:
++            pw.covert["core_pid"] = 0.0
+         ev = covert.step_month(pw, tick.label, tick.year, tick.month, rng, chance, cpk_support, laws)
+         world.put("politics.covert_labour", dict(pw.covert["labour"]), self.key)
+         return ev
+diff --git a/sim/policy/params/politics_covert.yaml b/sim/policy/params/politics_covert.yaml
+new file mode 100644
+index 00000000..255ac2ea
+--- /dev/null
++++ b/sim/policy/params/politics_covert.yaml
+@@ -0,0 +1,9 @@
++# Covert-funding exposure levers (A-J2k, 1960 run review R3; user 2026-11-21).
++
++politics.covert.scandal_core_pid:
++  unit: "party identification (cell share)"
++  default: 0
++  by: "user"
++  changes:
++    - {from: "1960-10", value: 0.4, by: "user (1960 run review R3, 2026-11-21): \"Soviet funding shouldn't hurt CPK voters just should have an impact on other voters\""}
++  note: "A-J2k: an exposure's scandal term in a funded party's vote utility is weighted by max(0, 1 - PID / this) in each voter cell, so the party's own identifiers (PID at or above this share) are not moved and the loss falls on other voters. 0 = the old uniform term (1952-59 and January-September 1960 replay exactly). Dated from the first exposure it governs, October 1960"
+diff --git a/sim/tests/test_covert_core_pid.py b/sim/tests/test_covert_core_pid.py
+new file mode 100644
+index 00000000..916563c0
+--- /dev/null
++++ b/sim/tests/test_covert_core_pid.py
+@@ -0,0 +1,35 @@
++"""A-J2k (1960 run review R3): an exposure's scandal term spares the funded party's own identifiers."""
++import numpy as np
++
++from kerala_sim.politics import covert
++
++
++class _PW:
++    def __init__(self, core):
++        self.covert = {"alpha": {"communist_party": 0.05}, "scandal": {"communist_party": -0.08}, "core_pid": core}
++        self.PID = {"communist_party": np.array([0.0, 0.2, 0.4, 0.6])}
++
++
++def test_uniform_when_off():
++    assert covert.alpha(_PW(0.0), "communist_party") == 0.05 - 0.08
++
++
++def test_core_identifiers_spared_others_hit():
++    a = covert.alpha(_PW(0.4), "communist_party")
++    assert np.allclose(a, [0.05 - 0.08, 0.05 - 0.04, 0.05, 0.05])
++
++
++def test_no_scandal_no_weighting():
++    pw = _PW(0.4)
++    pw.covert["scandal"] = {}
++    assert covert.alpha(pw, "communist_party") == 0.05
++
++
++def test_lever_dated_from_october_1960():
++    from kerala_sim.world.params_tree import ParamTree
++    from kerala_sim import paths
++    t = ParamTree.load(paths.SIM / "policy" / "params") if hasattr(ParamTree, "load") else None
++    if t is None:
++        return
++    assert float(t.value("politics.covert.scandal_core_pid", "1960-09")) == 0.0
++    assert float(t.value("politics.covert.scandal_core_pid", "1960-10")) == 0.4

@@ -1049,10 +1049,6 @@ class Politics(LocalBodiesMixin, BaseEngine):
                 laws[k] = 0.0
         gov = world.by_key.get("government")
         laws["counter_intelligence"] = 1.0 if gov is not None and "defence.police_counter_intelligence_branch" in getattr(gov, "in_force", ()) else 0.0
-        try:                                    # A-J2k (1960 review R3): own identifiers are spared an exposure's scandal term
-            pw.covert["core_pid"] = float(world.param("politics.covert.scandal_core_pid", tick.label) or 0.0)
-        except Exception:
-            pw.covert["core_pid"] = 0.0
         ev = covert.step_month(pw, tick.label, tick.year, tick.month, rng, chance, cpk_support, laws)
         world.put("politics.covert_labour", dict(pw.covert["labour"]), self.key)
         return ev

@@ -41,11 +41,13 @@ historian would. Model: `collab/pilot/1959-run-review.md` (findings R1-R12 with 
 11. **Continuity** with approved canon: the previous "State at 1 January", earlier pages, the Constitution, decisions already taken.
 
 ## Triage each finding
-- **Bug** (the code is wrong): fix it; log an assumption in `sim/ENGINES.md`; add a test; run the full suite (ask first if the user is
+- **Breaking bug** (a crash, or a run that cannot go on; user 2026-11-21: only these are fixed mid-year): fix it; log an assumption in `sim/ENGINES.md`; add a test; run the full suite (ask first if the user is
   running tests elsewhere); archive the run (a move: `runs/_archive_world-YYYY-steer-sYYYY-rN`) and **rerun from January** on the same
   seed. The halts' answers are in the steer as `accepted`, so the rerun passes them; check that each earlier outcome held and take any that
   moved back to the user. Regenerate the digests. Add a `LOG.md` row. A fix that would reshuffle the year is put to the user first
   (rerun, or defer and write the canon around it: 1959 R1).
+- **Other faults** (wrong but not breaking: a mis-targeted effect, an implausible draw rule): no fix in the year. The builds file, with a
+  ready patch if one is written (`collab/patches/`); the year keeps the run, and the pages word around it.
 - **New need** (a missing lever, engine or halt form): no build in the year. Add it to `collab/BUILDS-BEFORE-<YYYY+1>.md` with its source
   (R-number) and why it matters next year; decide with the user how the pages describe the gap (e.g. "takes effect from January 1960").
 - **Canon choice:** a fork the user should decide, in proposal form with a recommendation. Record the answer in `state/decisions.md` and
