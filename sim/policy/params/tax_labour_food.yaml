@@ -65,6 +65,18 @@ food.ration.offset_anchor:
     - {from: "1960-01", value: 20.32, by: "build:A2 (user, 1959 review R1 answer a)"}
   note: "A-RT9c (A2, 2026-11-21): while the anchor is above 0 the ration's issue price is the January cost-recovery price (A-RT9b) plus (food.ration.issue_price - anchor), so a step of the issue-price lever acts as an offset to the repricing from its month. Anchor 20.32 = the lever when repricing began (1956) and until the 1959 cuts (Re 1 in April, Re 1 later: lever 18.32), so the 1959 cuts take effect as -Rs 2 a maund from January 1960 (canon). Off (0) before 1960 so approved years replay exactly"
 
+food.imports.floor_months:
+  unit: "months of rice need"
+  default: 1.5
+  changes: []
+  note: "A-AG6b (A8, 2026-11-21): the stock the food department's imports defend over the next months (A-AG6: imports cover the lowest projected stock up to this floor, within the cap). 1.5 = the rule since 1952; a buffer-stock policy raises it (e.g. 2.5 or 3 months). The 1959 run fell to 1.5 months in November with no steerable answer (halt 5)"
+
+food.imports.cap_mult:
+  unit: "multiple of the monthly import cap"
+  default: 1.0
+  changes: []
+  note: "A-AG6b (A8): a scale on the monthly import cap (60,000 t, or Cochin's grain capacity while infra.links.import_cap is live): an emergency purchase above it, or a quota below it"
+
 tax.surcharge.yield_lakh:
   unit: "Rs lakh a year"
   default: 0.0

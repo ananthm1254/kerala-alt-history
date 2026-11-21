@@ -225,8 +225,15 @@ class Agriculture(BaseEngine):
             loss = max(0.0, loss - float(av2_impacts()["flood"]["climate_flag_loss"]))
         from . import infra as _if                          # D33 A-IF-16: the import cap follows Cochin's grain capacity while infra.links.import_cap is live
         _im = _if.read(world, tick.label, "import_cap", "infra.month")
-        rec = av2.month_balance(self.fs, y, m, need, self._v2_tonnes, tapioca_t=tap, arrival_loss=loss,
-                                **({"import_cap_t": float(_im["import_cap_t"])} if _im else {}))
+        _cap_kw = {"import_cap_t": float(_im["import_cap_t"])} if _im else {}
+        try:                                                # A-AG6b (A8): rice import policy as dated levers: the stock floor imports defend, and a scale on the cap
+            _floor = float(world.param("food.imports.floor_months", tick.label))
+            _cmult = float(world.param("food.imports.cap_mult", tick.label))
+        except Exception:
+            _floor, _cmult = 1.5, 1.0
+        if _cmult != 1.0:
+            _cap_kw = {"import_cap_t": float(_cap_kw.get("import_cap_t", av2.IMPORT_CAP_T)) * _cmult}
+        rec = av2.month_balance(self.fs, y, m, need, self._v2_tonnes, tapioca_t=tap, arrival_loss=loss, floor_months=_floor, **_cap_kw)
         self._pending_loss, self._pending_log = 0.0, []
         # T-0065 item 5: the kit never lets the stock go below 0 and reports the part of the month's need that stock, arrivals and imports could not
         # meet as `clamped_t`. That rice was not eaten, so consumption_t is net of it (the ledger's rice account then closes in a famine month: the

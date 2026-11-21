@@ -8,7 +8,7 @@ import pytest
 from conftest import shared_once
 
 START = "world-1959-01_1959-12-steer-s1959/world_approved"
-END = "1960-08"
+END = "1960-11"
 
 # every build's directive goes here; a test names the one it checks
 DIRECTIVES = [
@@ -16,12 +16,14 @@ DIRECTIVES = [
     {"id": "T-A2-off", "set_param": "food.ration.offset_anchor", "value": 0.0, "from": "1960-07", "reason": "test A2 off arm"},
     # A5: the budget chooses a Rs 350 lakh recapitalisation in the budget month
     {"id": "T-A5-recap", "set_param": "fiscal.recap.forced_lakh", "value": 350.0, "from": "1960-07", "reason": "test A5"},
+    # A8: a buffer-stock policy: imports defend 3 months of need from March
+    {"id": "T-A8-floor", "set_param": "food.imports.floor_months", "value": 3.0, "from": "1960-03", "reason": "test A8"},
     {"id": "T-A5-recap-off", "set_param": "fiscal.recap.forced_lakh", "value": 0.0, "from": "1960-08", "reason": "test A5"},
 ]
 # B5: a budget pin on a head
 BUDGET = [{"id": "T-B5-works", "head": "public works", "from": "1960-07", "add": 75.0}]
 
-CHANNELS = ("agriculture.ration", "government.budget", "government.recap", "development.month", "econ.budget", "government.ledger_rows")
+CHANNELS = ("agriculture.ration", "government.budget", "government.recap", "development.month", "econ.budget", "government.ledger_rows", "agriculture.food")
 
 
 def _compute():
@@ -98,3 +100,10 @@ def test_a6_plan_revenue_money_skips_the_food_handling_head(run1960):
     assert rows, "the 1960 Annual Plan adds Plan revenue money"
     assert not [r for r in rows if str(r["head"]).startswith("food department")]
     assert any(r["head"] == "public works" for r in rows)
+
+
+@pytest.mark.xdist_group("builds1960")
+def test_a8_import_floor_lever_raises_the_rice_stock(run1960):
+    """A8 (A-AG6b): food.imports.floor_months = 3 from March makes the imports defend three months of need (within the cap)."""
+    nov = run1960["1960-11"]["agriculture.food"]     # the lean month: 1.5 months under the old rule (the 1960-61 backtest before the builds)
+    assert float(nov["stock_t"]) / float(nov["need_t"]) > 2.9
