@@ -27,6 +27,11 @@ The fixes and builds found while running 1960 go in this list, to be picked up i
 | C7 | Senate duplicate seats (to 1962, the next renewal) | 1960 builds C6 |
 
 ## D. Method and housekeeping
+- **D1. Two stale tests**, failing before the 1960 builds too (checked on the pre-build commit 5bdb7f4d): `test_params_tree.py::test_load_all`
+  counts the non-fiscal params as 36, but the tree now holds every lever file (1,213 before the builds, 1,280 after); bring its count to
+  the design (by file or prefix), without loosening what it checks. `test_world_big.py::test_handover_mid_span_refused` stops at
+  `acts: no import mode` before reaching the handover refusal it tests.
+- **D2.** `test_world_steer.py` (3 tests) needs the canon runs folder: in a fresh worktree it fails on a missing `budget_1124.json`.
 
 ## Status
 | Item | Status |
