@@ -30,10 +30,12 @@ STEER_DIR = paths.SIM / "steer"
 STATUSES = ("draft", "proposed", "approved")
 TOP_KEYS = {
     "year", "status", "seeds", "start_from", "reseed", "clear_halt", "redraw_menus", "engine_state", "autonomy",
-    "elections", "directives", "shocks", "proposals", "decisions", "bridge", "plans", "parliament", "budget", "soviet", "credits", "declined",
+    "elections", "directives", "shocks", "proposals", "decisions", "bridge", "plans", "parliament", "budget", "soviet", "credits", "declined", "campaign",
 }
 SOVIET_KEYS = {"id", "label", "decision", "credit_lakh", "note"}
 DECLINED_KEYS = {"id", "kind", "label", "party", "note"}   # B1: a major draw the user declined at its halt
+CAMPAIGN_KEYS = {"accepted", "effort", "stand_down", "note"}   # A4 (D44, A-LBD-21): the answer to a local-election campaign stop
+CAMPAIGN_DIVISIONS = ("travancore", "cochin", "malabar", "canara")
 DECLINABLE = ("party_found", "party_split", "western_quota", "soviet_offer")
 CREDIT_KEYS = {"id", "donor", "signed", "amount_lakh", "draw_from", "draw_years", "rate", "term_years", "project", "note"}   # A9 (A-PF-P6b)
 BUDGET_PIN_KEYS = {"id", "head", "from", "set", "add", "growth", "note"}
@@ -190,6 +192,23 @@ def validate(data, year: int | None = None) -> dict:
         _keys(dc, DECLINED_KEYS, f"declined {dc['id']}")
         if dc.get("kind") not in DECLINABLE or not _is_label(dc.get("label")):
             raise SteerError(f"declined {dc['id']}: kind (one of {list(DECLINABLE)}) and label (the month of the draw, YYYY-MM) are required")
+    camp = data.get("campaign") or {}                       # A4 (D44): campaign."<year>-local": the parties' effort and local understandings
+    if not isinstance(camp, dict):
+        raise SteerError("campaign is a mapping from '<year>-local' to an answer")
+    for ck, ca in camp.items():
+        if not (isinstance(ck, str) and len(ck) == 10 and ck[:4].isdigit() and ck[4:] == "-local"):
+            raise SteerError(f"campaign key {ck!r}: use '<year>-local' (e.g. '1960-local')")
+        if not isinstance(ca, dict):
+            raise SteerError(f"campaign {ck}: an answer is a mapping")
+        _keys(ca, CAMPAIGN_KEYS, f"campaign {ck}")
+        if not isinstance(ca.get("accepted"), bool):
+            raise SteerError(f"campaign {ck}: accepted (true or false) is required")
+        ef = ca.get("effort") or {}
+        if not isinstance(ef, dict) or any(not isinstance(k, str) or not isinstance(v, (int, float)) or isinstance(v, bool) or abs(v) > 0.5 for k, v in ef.items()):
+            raise SteerError(f"campaign {ck}: effort is {{party: log-share shift}} with each shift a number within +-0.5")
+        for sd in ca.get("stand_down") or []:
+            if not (isinstance(sd, dict) and isinstance(sd.get("party"), str) and sd.get("division") in CAMPAIGN_DIVISIONS) or set(sd) - {"party", "division"}:
+                raise SteerError(f"campaign {ck}: each stand_down is {{party, division}} with division one of {list(CAMPAIGN_DIVISIONS)}")
     for cr in data.get("credits") or []:                    # A9 (A-PF-P6b): a signed foreign credit and its draw schedule through the Annual Plan
         if not (isinstance(cr, dict) and "id" in cr):
             raise SteerError("each credits item is a mapping with an id")

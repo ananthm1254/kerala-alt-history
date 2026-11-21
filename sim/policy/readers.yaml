@@ -47,6 +47,10 @@ engines:
     # D22: every finance lever is read through world/fin_levers.py (the finance engine is shadow until K3)
     file: kerala_sim/world/fin_levers.py
     prefixes: [finance.]
+  local_government:
+    # A4/A3 (D44): the Acts' law for the local bodies, the campaign stop and the count
+    file: kerala_sim/world/engines/politics_lb.py
+    prefixes: [localgov.]
   legislature:
     # D29: the floor's concession levers (the user's role in the House)
     file: kerala_sim/world/engines/legislature.py

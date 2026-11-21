@@ -23,6 +23,7 @@ from .. import paths
 BODIES_CSV = paths.SIM / "data" / "local_bodies" / "bodies_1961.csv"
 KINDS = ("panchayat", "municipality", "corporation")
 CLASSES = ("rural", "town", "city")
+DIVISIONS = ("travancore", "cochin", "malabar", "canara")
 
 
 def load_bodies(path=None) -> pd.DataFrame:
@@ -186,7 +187,15 @@ LOCAL_DEFAULTS = {
     "ward_min": {"panchayat": 9, "municipality": 15, "corporation": 40},
     "ward_max": {"panchayat": 15, "municipality": 45, "corporation": 75},
     "tie_weight": 1.5,             # the president's community: body mix x exp(tie_weight x the party's tie), as for Assembly candidates
+    # D44 (A-LBD-18..22): the Act's law. The defaults are the old regime (the levers localgov.* date the Act values from 1960-01)
+    "reserve_sc_st": False,        # A-LBD-19: wards reserved for SC/ST (community `bonded`) in proportion to the body's SC/ST people
+    "women_seats": 0,              # ... and this many wards reserved for women in each body
+    "women_general_p": 0.0,        # a woman wins any other ward with this chance
+    "effort": {},                  # A-LBD-21: the campaign answer: {party: log-share shift in every contested body}
+    "effort_cap": 0.5,             # ... within +-effort_cap
+    "stand_down": [],              # ... [(party, division)] a party takes no part in a division's polls
 }
+SC_ST = 2                          # the index of `bonded` in COMMUNITIES: the SC/ST row of the vote model
 
 
 def local_cfg(over: dict | None = None) -> dict:
@@ -252,7 +261,42 @@ def expected_votes(st, B: np.ndarray, adults_c: np.ndarray, cfg: dict) -> dict:
     return {"votes": votes, "adults": adults, "turnout": turn, "stand": stand}
 
 
-def run_local(st, bodies: pd.DataFrame, fig: dict, B: np.ndarray, rng, prev: pd.DataFrame | None = None, over: dict | None = None) -> pd.DataFrame:
+def reserved_counts(nw, pop_c, cfg: dict) -> tuple[np.ndarray, np.ndarray]:
+    """A-LBD-19: (SC/ST wards, women's wards) of each body. SC/ST wards = round(wards x the SC/ST share of the body's people), half rounded up,
+    capped at wards - women's wards - 1; women's wards = cfg women_seats (at most wards - 1)."""
+    nw = np.asarray(nw, int)
+    women = np.minimum(int(cfg["women_seats"]), np.maximum(nw - 1, 0))
+    if not cfg["reserve_sc_st"]:
+        return np.zeros_like(nw), women
+    pop_c = np.asarray(pop_c, float)
+    share = pop_c[:, SC_ST] / np.maximum(pop_c.sum(axis=1), 1e-9)
+    sc = np.floor(nw * share + 0.5).astype(int)
+    return np.minimum(sc, np.maximum(nw - women - 1, 0)), women
+
+
+def members(win: list, nw, sc, wom, adults_c: np.ndarray, ties: np.ndarray, cfg: dict, rng) -> dict:
+    """A-LBD-19: the members of each council. Wards run in the order SC/ST-reserved, women's, general. A reserved SC/ST ward's member is SC/ST;
+    any other ward's member has a community drawn from the body's adults x exp(tie_weight x the winning party's tie); a woman holds a women's
+    ward and any other with chance women_general_p. ``win[i]`` is the winning party of each ward of body i. Returns {"comm": (nb, 5) members by
+    community, "comm_w": (nb, 5) women by community}. Own stream ``rng``."""
+    nb, C = len(win), adults_c.shape[1]
+    comm, comm_w = np.zeros((nb, C), int), np.zeros((nb, C), int)
+    for i in range(nb):
+        n = int(nw[i])
+        w = np.exp(cfg["tie_weight"] * ties)                                  # (NP, C)
+        P = adults_c[i][None, :] * w
+        P = P / P.sum(axis=1, keepdims=True)
+        c = (rng.random(n)[:, None] > np.cumsum(P[np.asarray(win[i], int)], axis=1)).sum(axis=1).clip(0, C - 1)
+        c[: int(sc[i])] = SC_ST
+        woman = rng.random(n) < cfg["women_general_p"]
+        woman[int(sc[i]): int(sc[i]) + int(wom[i])] = True
+        comm[i] = np.bincount(c, minlength=C)
+        comm_w[i] = np.bincount(c[woman], minlength=C)
+    return {"comm": comm, "comm_w": comm_w}
+
+
+def run_local(st, bodies: pd.DataFrame, fig: dict, B: np.ndarray, rng, prev: pd.DataFrame | None = None, over: dict | None = None,
+              rng_members=None) -> pd.DataFrame:
     """One contest per body (A-LBD-8..A-LBD-12), the council of its wards by plurality in each. Outcome per body: council control (a
     majority of wards; otherwise the largest party's plurality, marked), the president's party and community, the party shares of the
     vote and the wards each party won. ``prev``: the last local election's table (a party that held a council loses ``incumbent_penalty``
@@ -275,15 +319,25 @@ def run_local(st, bodies: pd.DataFrame, fig: dict, B: np.ndarray, rng, prev: pd.
             j = held.get(bid)
             if j in keys:
                 logit[i, keys.index(j)] -= cfg["incumbent_penalty"]
+    cap = float(cfg["effort_cap"])
+    for k, v in (cfg["effort"] or {}).items():                                      # A-LBD-21: the party leadership's campaign effort
+        if k in keys:
+            logit[:, keys.index(k)] += float(np.clip(v, -cap, cap))
     logit = np.where(share0 > 0, logit, -np.inf)
+    for k, d in (cfg["stand_down"] or []):                                          # ... and a local understanding: the party stands down in a division
+        if k in keys and d in _DIVN:
+            logit[div == _DIVN.index(d), keys.index(k)] = -np.inf
     sh = np.exp(logit - logit.max(axis=1, keepdims=True))
     sh = sh / sh.sum(axis=1, keepdims=True)
     nw = ward_counts(bodies.kind, fig["pop"], cfg)
     won = np.zeros((nb, NP), int)
+    win = []
     for i in range(nb):
         run = sh[i] >= cfg["min_share"]
         lw = np.log(np.maximum(sh[i], 1e-12))[None, :] + rng.normal(0, cfg["sigma_ward"], (nw[i], NP))
-        won[i] = np.bincount(np.argmax(np.where(run[None, :], lw, -np.inf), axis=1), minlength=NP)
+        wi = np.argmax(np.where(run[None, :], lw, -np.inf), axis=1)
+        win.append(wi)
+        won[i] = np.bincount(wi, minlength=NP)
     lead = won.argmax(axis=1)
     top = won[np.arange(nb), lead]
     majority = top * 2 > nw
@@ -301,7 +355,18 @@ def run_local(st, bodies: pd.DataFrame, fig: dict, B: np.ndarray, rng, prev: pd.
         if sh[:, j].max() >= cfg["min_share"]:
             out[f"v_{k}"] = np.round(sh[:, j], 4)
             out[f"w_{k}"] = won[:, j]
+    if rng_members is not None:                                                     # D44: reserved wards and the members' community and sex
+        sc, wom = reserved_counts(nw, fig["pop_c"], cfg)
+        mm = members(win, nw, sc, wom, np.asarray(fig["adults_c"], float), ties, cfg, rng_members)
+        out["res_scst"], out["res_women"] = sc, wom
+        out["women"] = mm["comm_w"].sum(axis=1)
+        for c, name in enumerate(COMMUNITIES):
+            out[f"m_{name}"] = mm["comm"][:, c]
+            out[f"mw_{name}"] = mm["comm_w"][:, c]
     return out
+
+
+_DIVN = ["travancore", "cochin", "malabar", "canara"]
 
 
 def summarise(res: pd.DataFrame) -> dict:
@@ -315,6 +380,82 @@ def summarise(res: pd.DataFrame) -> dict:
             "no_majority": int((res.control_type != "majority").sum()),
             "wards": {c[2:]: int(res[c].sum()) for c in wcols},
             "n": res.kind.value_counts().to_dict()}
+
+
+# ---------------------------------------------------------------------------------------------------------------- 4b. D44: the count and the seat tables
+def subset_fig(fig: dict, mask: np.ndarray) -> dict:
+    """The figures of the bodies in ``mask`` (arrays and lists over the bodies are cut; scalars such as the label stay)."""
+    mask = np.asarray(mask, bool)
+    nb = len(mask)
+    out = {}
+    for k, v in fig.items():
+        if isinstance(v, np.ndarray) and v.shape[:1] == (nb,):
+            out[k] = v[mask]
+        elif isinstance(v, list) and len(v) == nb:
+            out[k] = [x for x, m in zip(v, mask) if m]
+        else:
+            out[k] = v
+    return out
+
+
+def count_groups(res: pd.DataFrame, rounds: int) -> list[tuple[str, np.ndarray]]:
+    """A-LBD-22: the bodies counted in each round, as (label, row mask). Up to 4 rounds follow the divisions (3: Travancore, Cochin, Malabar and
+    Canara); more rounds split the divisions by district, the districts in division order divided into near-equal runs."""
+    rounds = max(int(rounds), 1)
+    nm = {"travancore": "Travancore", "cochin": "Cochin", "malabar": "Malabar", "canara": "Canara"}
+    div = res.division.to_numpy()
+    if rounds <= 4:
+        plan = {1: [_DIVN], 2: [_DIVN[:2], _DIVN[2:]], 3: [_DIVN[:1], _DIVN[1:2], _DIVN[2:]], 4: [[d] for d in _DIVN]}[rounds]
+        return [(" and ".join(nm[d] for d in g), np.isin(div, g)) for g in plan]
+    dist = list(dict.fromkeys(zip(res.division, res.district)))
+    dist.sort(key=lambda x: (_DIVN.index(x[0]) if x[0] in _DIVN else 9))
+    chunks = [c for c in np.array_split(np.arange(len(dist)), min(rounds, len(dist))) if len(c)]
+    dd = res.district.to_numpy()
+    return [(", ".join(dist[i][1] for i in c), np.isin(dd, [dist[i][1] for i in c])) for c in chunks]
+
+
+def count_rounds(res: pd.DataFrame, keys: list[str], rounds: int) -> list[dict]:
+    """The running table after each round of the count: bodies, councils declared (and without a majority) and wards by party, overall and by
+    division. The last round equals the final table."""
+    rows = []
+    done = np.zeros(len(res), bool)
+    wcols = {k: f"w_{k}" for k in keys if f"w_{k}" in res.columns}
+    for r, (label, m) in enumerate(count_groups(res, rounds), 1):
+        done |= m
+        g = res[done]
+        rows.append({"round": r, "counted": label, "bodies_in_round": int(m.sum()), "bodies": int(done.sum()),
+                     "councils": {k: int(v) for k, v in g.party_control.value_counts().items()},
+                     "no_majority": int((g.control_type != "majority").sum()),
+                     "wards": {k: int(g[c].sum()) for k, c in wcols.items()},
+                     "councils_by_division": {d: {k: int(v) for k, v in x.party_control.value_counts().items()} for d, x in g.groupby("division")}})
+    return rows
+
+
+def seat_tables(res: pd.DataFrame, keys: list[str], communities: tuple) -> dict:
+    """The final seat tables: wards by party x division x kind; councils by party x division x kind (majority or plurality); members by
+    community and sex; the reserved seats."""
+    wards, councils = {}, {}
+    for k in keys:
+        c = f"w_{k}"
+        if c in res.columns:
+            g = res.groupby(["division", "kind"])[c].sum()
+            for (d, kd), n in g.items():
+                if n:
+                    wards.setdefault(k, {}).setdefault(d, {})[kd] = int(n)
+    for (k, d, kd, ct), n in res.groupby(["party_control", "division", "kind", "control_type"]).size().items():
+        councils.setdefault(k, {}).setdefault(d, {}).setdefault(kd, {"majority": 0, "plurality": 0})[ct] = int(n)
+    out = {"wards": wards, "councils": councils, "bodies": {kd: int(n) for kd, n in res.kind.value_counts().items()},
+           "wards_total": int(res.wards.sum())}
+    if "res_scst" in res.columns:
+        total = int(sum(res[f"m_{c}"].sum() for c in communities))
+        women = int(res.women.sum())
+        out["members"] = {"total": total, "women": women, "men": total - women,
+                          "by_community": {c: int(res[f"m_{c}"].sum()) for c in communities},
+                          "women_by_community": {c: int(res[f"mw_{c}"].sum()) for c in communities},
+                          "scst_share": round(float(res[f"m_{communities[SC_ST]}"].sum()) / max(total, 1), 4)}
+        out["reserved"] = {"scst": int(res.res_scst.sum()), "women": int(res.res_women.sum()),
+                           "by_kind": {kd: {"scst": int(g.res_scst.sum()), "women": int(g.res_women.sum())} for kd, g in res.groupby("kind")}}
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------------------- 5. feedback
@@ -346,6 +487,7 @@ def seat_signals(B: np.ndarray, res: pd.DataFrame, keys: list[str], pop: np.ndar
     for i, k in enumerate(res.party_control):
         ctl[i, idx[k]] = 1.0
     council = (w @ ctl) / tot
+    covered = w.sum(axis=1) > 0                                              # D44: a seat with no polled body (towns do not poll in 1960) is neutral
     V = np.zeros((len(res), NP))
     for k, j in idx.items():
         if f"v_{k}" in res.columns:
@@ -361,7 +503,7 @@ def seat_signals(B: np.ndarray, res: pd.DataFrame, keys: list[str], pop: np.ndar
             if m.max() > 0:
                 pool[(s, j)] = comm_of[int(np.argmax(m))]
     st_w = res.electorate.to_numpy(float)
-    return {"council_share": council, "vote_share": vote, "pool": pool,
+    return {"council_share": council, "vote_share": vote, "pool": pool, "covered": covered,
             "state_vote": {k: float((V[:, j] * st_w).sum() / st_w.sum()) for k, j in idx.items()},
             "state_council": (np.asarray(pop, float)[:, None] * ctl).sum(axis=0) / max(float(np.sum(pop)), 1e-12)}
 
@@ -369,6 +511,8 @@ def seat_signals(B: np.ndarray, res: pd.DataFrame, keys: list[str], pop: np.ndar
 def org_factor(sig: dict, cfg: dict) -> np.ndarray:
     """(S, NP) the organisation factor 1 + org_k x (council share in the seat - the state's), within +-org_cap."""
     d = sig["council_share"] - sig["state_council"][None, :]
+    if "covered" in sig:
+        d = np.where(sig["covered"][:, None], d, 0.0)
     return 1.0 + np.clip(cfg["org_k"] * d, -cfg["org_cap"], cfg["org_cap"])
 
 

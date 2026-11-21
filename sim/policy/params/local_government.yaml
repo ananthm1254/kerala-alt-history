@@ -1,0 +1,121 @@
+# Local government (D44, builds A4 and A3): the Acts' law for the local bodies, the campaign stop and the count. Defaults are the old regime
+# (A-LBD-12), the Act values are dated from 1960-01 so the approved 1959 World replays exactly. Read by kerala_sim/world/engines/politics_lb.py.
+
+localgov.wards.panchayat_people:
+  unit: 'persons a ward'
+  default: 1500
+  by: build:A4
+  changes:
+    - {from: "1960-01", value: 2200, by: "build:A4 (D44; Village Panchayats (Amendment) Act 1959, Act 12)"}
+  note: 'A-LBD-18: a panchayat has one ward for each this many people, inside the limits. 1,500 was the A-LBD-12 placeholder. D44 chose 1,900 (the real 1963 council averaged 8.3 members for 15,500 people), but on the January 1960 figures 1,900 gave a mean of 9.62 wards, above D44''s 8-9.5 band; 2,200 gives about 9.2 (the band check, not a fit to the real average, since Kerala''s panchayats are larger)'
+localgov.wards.panchayat_min:
+  unit: wards
+  default: 9
+  by: build:A4
+  changes:
+    - {from: "1960-01", value: 8, by: "build:A4 (D44; Village Panchayats (Amendment) Act 1959, Act 12)"}
+  note: 'A-LBD-18: the smallest panchayat council. Act 12 of 1959: councils of 8 to 15 members'
+localgov.wards.panchayat_max:
+  unit: wards
+  default: 15
+  by: build:A4
+  changes: []
+  note: 'A-LBD-18: the largest panchayat council (Act 12: 15)'
+localgov.wards.municipality_people:
+  unit: 'persons a ward'
+  default: 2000
+  by: build:A4
+  changes: []
+  note: 'A-LBD-12 placeholder; the Municipalities (Amendment) Act 1959 gives no figure'
+localgov.wards.municipality_min:
+  unit: wards
+  default: 15
+  by: build:A4
+  changes: []
+  note: 'A-LBD-12 placeholder'
+localgov.wards.municipality_max:
+  unit: wards
+  default: 45
+  by: build:A4
+  changes: []
+  note: 'A-LBD-12 placeholder'
+localgov.wards.corporation_people:
+  unit: 'persons a ward'
+  default: 3000
+  by: build:A4
+  changes: []
+  note: 'A-LBD-12 placeholder'
+localgov.wards.corporation_min:
+  unit: wards
+  default: 40
+  by: build:A4
+  changes: []
+  note: 'A-LBD-12 placeholder'
+localgov.wards.corporation_max:
+  unit: wards
+  default: 75
+  by: build:A4
+  changes: []
+  note: 'A-LBD-12 placeholder'
+localgov.reserve.sc_st:
+  unit: 'switch (0 off, 1 on)'
+  default: 0
+  by: build:A4
+  changes:
+    - {from: "1960-01", value: 1, by: "build:A4 (D44; Village Panchayats (Amendment) Act 1959, Act 12)"}
+  note: 'A-LBD-19: wards reserved for SC/ST (the `bonded` community of the vote model) = round(wards x the SC/ST share of the body''s people), half up, at most wards - women''s wards - 1. Act 12: seats in proportion to population, rotating (the rotation is paper: the model keeps no ward identity). The real 1964 rule (SC/ST at 5% of voters) is not used'
+localgov.reserve.women_seats:
+  unit: 'wards a body'
+  default: 0
+  by: build:A4
+  changes:
+    - {from: "1960-01", value: 1, by: "build:A4 (D44; Village Panchayats (Amendment) Act 1959, Act 12)"}
+  note: 'A-LBD-19: wards reserved for women in each body polled. Act 12: one in every panchayat'
+localgov.women.general_p:
+  unit: chance
+  default: 0.0
+  by: build:A4
+  changes:
+    - {from: "1960-01", value: 0.02, by: "build:A4 (D44; Village Panchayats (Amendment) Act 1959, Act 12)"}
+  note: 'A-LBD-19 (estimate): the chance a woman wins a ward that is not reserved for women; the 1960s elected almost none outside reserved or nominated seats'
+localgov.election.towns_year:
+  unit: year
+  default: 0
+  by: build:A4
+  changes:
+    - {from: "1960-01", value: 9999, by: "build:A4 (D44; Village Panchayats (Amendment) Act 1959, Act 12)"}
+  note: 'A-LBD-20: municipalities and corporations poll in a local-election year from this year (0: always, the old rule). Act 12: only village panchayats vote in 1960, so 9999 from 1960-01 until the user dates the municipal elections. The same value holds in later cycles until then'
+localgov.poll_day:
+  unit: 'day of month'
+  default: 1
+  by: build:A4
+  changes:
+    - {from: "1960-01", value: 15, by: "build:A4 (D44; Village Panchayats (Amendment) Act 1959, Act 12)"}
+  note: 'A-LBD-22: the day of the election month on which the poll is held; the count follows from the next day'
+localgov.count.rounds:
+  unit: 'count days'
+  default: 0
+  by: build:A4
+  changes:
+    - {from: "1960-01", value: 3, by: "build:A4 (D44; Village Panchayats (Amendment) Act 1959, Act 12)"}
+  note: 'A-LBD-22: counting days, one round a day from the day after the poll (3: Travancore, Cochin, Malabar and Canara; more rounds split the divisions by district). 0: no rounds, the old single result'
+localgov.campaign.lead_months:
+  unit: months
+  default: 0
+  by: build:A4
+  changes:
+    - {from: "1960-01", value: 3, by: "build:A4 (D44; Village Panchayats (Amendment) Act 1959, Act 12)"}
+  note: 'A-LBD-21: the campaign stop falls this many months before the poll month; a run that is not autonomous halts there unless the steering file answers `campaign."<year>-local"`. 0: no stop'
+localgov.campaign.effort_cap:
+  unit: log-share
+  default: 0.5
+  by: build:A4
+  changes: []
+  note: 'A-LBD-21: a party''s campaign effort (steer campaign.effort) is held within plus or minus this'
+localgov.grant.land_revenue_share:
+  unit: 'share of land revenue'
+  default: 0.0
+  by: build:A4
+  changes:
+    - {from: "1961-04", value: 0.1, by: "build:A4 (D44; Village Panchayats (Amendment) Act 1959, Act 12)"}
+  note: 'A-LBD-23: the grant to the village panchayats, 10% of land revenue from 1 April 1961 (Act 12). Only recorded in 1960 (seats_YYYY.json); paying it, a government head and a government-to-local transfer, is a build for 1961 (collab/BUILDS-BEFORE-1961.md). Real comparators ran far higher (about three quarters of basic tax in Kerala 1960, 30% in Maharashtra); 10% stays as canon'
