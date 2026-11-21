@@ -6,8 +6,8 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 |---|---|---|---|
 | worldfate | boundary: canon-mode fate (real events) | held | not yet (domain 2 with the Acts contract) |
 | canon | boundary: canon record | held | not yet |
-| params | levers (core_v3.yaml, Levers.set) | replaced | done for the slice; steering by set_param in domain 2 |
-| acts | legislature_core (Acts contract) | wrapped | not yet (domain 2) |
+| params | levers (core_v3.yaml, Levers.set) | replaced | done; steering set_param and bills through legislature_core.steer (domain 2) |
+| acts | legislature_core (apply_due, register, effects contract) | wrapped | done (domain 2): set_param to v3 levers, institution/programme to Plan spending; switch and build effects logged held (no v3 owner) |
 | drivers | world_boundary | replaced | done (rain, world prices, peg) |
 | climate | world_boundary (rain to rice indices) | replaced | done |
 | population | demography (total population growth) | replaced | slice; cohort kernel to be wrapped in domain 4 |
@@ -19,7 +19,7 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | money_v2 | finance_ledger | replaced | done |
 | plantations | production | replaced | slice: one sector; domain 3 |
 | labour | households (labour demand, unemployment) + production (wages) | replaced | done (domain 1c); bargaining and strikes not yet |
-| government | fiscal + legislature_core | replaced | fiscal done; decisions in domain 2 |
+| government | fiscal + legislature_core.introduce | replaced | fiscal done; the government agent that proposes bills is held: bills enter by introduce() or a steering file |
 | community | society core | wrapped | not yet (domain 5) |
 | firms_agent | production + finance (firms) | replaced | slice |
 | foreign | market_trade, BoP | replaced | slice; domain 6 |
@@ -37,7 +37,7 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | hazards | world_boundary (shocks, ensemble mode) | held | not yet |
 | disasters | world_boundary (shocks) | held | not yet |
 | negotiations | legislature_core | held | not yet |
-| effects | legislature_core (effects contract) | wrapped | not yet (domain 2) |
+| effects | legislature_core (effects contract) | wrapped | done for the D28 contract; the K7 treaty-effects engine is not wired |
 | econ_plan | fiscal (Annual Plan, July step) | replaced | done (domain 1a) |
 | sport | sport core | held | not yet (domain 8) |
 | people | actors core | held | not yet (domain 8) |
@@ -46,7 +46,7 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | households | households core (450 cells) | replaced | done |
 | econ | tick.record (annual figures) | replaced | slice |
 | politics | politics_core | wrapped | done (no legislature) |
-| legislature | legislature_core | wrapped | not yet (domain 2) |
+| legislature | legislature_core (the kernel, state cached from the World) | wrapped | done (domain 2): sessions, votes, Acts; held: House sync after elections, Senate election, ordinances |
 | demography | demography | replaced | slice; cohort kernel to be wrapped in domain 4 |
 | econ_m | production + market_trade | replaced | done |
 | rbk | finance_ledger (RBK block) | replaced | done |

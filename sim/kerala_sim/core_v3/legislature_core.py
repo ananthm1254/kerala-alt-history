@@ -1,0 +1,155 @@
+"""legislature_core (domain 2): wraps the legislature kernel (kerala_sim.legislature.engine.Legislature) and the D28 acts effects contract.
+
+* The House, the 72 bills still before it and the 400 Acts are the World's own state at 1961-12, cached from the approved World
+  (core_v3_out/leg_1961-12.pkl); no legacy file is edited. Sessions sit on the kernel's own calendar (it sits by month, sitting by sitting).
+* Bills enter by `introduce(spec)` (a government agent's bill, a steering file's `bills`, or `{"catalogue": id}` taking the catalogue entry's
+  effects) and go through the kernel's stages and votes. A bill that is withdrawn or defeated changes nothing.
+* A bill that becomes an Act is put on the register (as the legacy `acts` engine does, using `acts_contract.effects_of` / `effect_label`), and
+  each month, at the start of the month, the effects that are due are carried out:
+    set_param    a dated change of a v3 lever (core_v3.yaml) from the due month (value, or delta, optionally relative); a parameter that is not
+                 a v3 lever is logged `held` (no v3 owner)
+    institution / programme   an annual cost (setup in the first year; programmes build up linearly) added to the Annual Plan spending of fiscal_core
+    switch / build            `held`: no v3 owner yet (listed in COVERAGE.md)
+* Steering: `steer(dict)` accepts `set_param` directives ({id, set_param, value, from}) which set the lever from that month, and `bills`.
+Held for later: the government agent that proposes bills, the House following the politics members after an election (_sync_house), the
+Senate election, ordinances and the pinned-bill seat effects. Canon mode is deterministic: the kernel's randomness is keyed per (seed, year, month)."""
+from __future__ import annotations
+
+import pickle
+from pathlib import Path
+
+import numpy as np
+
+from ..world import acts_contract as ac
+
+CACHE = Path(__file__).resolve().parents[2] / "core_v3_out" / "leg_1961-12.pkl"
+HELD_NOTE = "held: no v3 owner"
+
+
+def load_leg():
+    if not CACHE.is_file():
+        from .export import load_world
+        CACHE.parent.mkdir(parents=True, exist_ok=True)
+        CACHE.write_bytes(pickle.dumps(load_world().by_key["legislature"].leg, protocol=4))
+    return pickle.loads(CACHE.read_bytes())
+
+
+class LegislatureCore:
+    name = "legislature_core"
+
+    def calibrate(self, sim) -> None:
+        self.leg = load_leg()
+        self.register: list[dict] = []
+        self.inline: dict[str, dict] = {}            # bill key -> {"effects", "commence", "id"}
+        self.pending: list[dict] = []                # bills waiting for their introduction month
+        self.bodies: list[dict] = []                 # institutions and programmes in force
+        self.log: list[str] = []
+        self.steer_set: list[dict] = []
+        sim.state.hist["acts_spend"] = 0.0
+
+    # ------------------------------------------------------------------ the user's and the government's inputs
+    def steer(self, sim, steer: dict) -> None:
+        """A steering file's keys the halt method needs: `set_param` directives (dated levers) and `bills`."""
+        for d in steer.get("directives") or steer.get("set_param_directives") or []:
+            if "set_param" in d:
+                self.steer_set.append(d)
+        for d in steer.get("set_param") or []:
+            self.steer_set.append(d)
+        for d in self.steer_set:
+            sim.levers.set(d["set_param"], d["value"], d["from"])
+        for b in steer.get("bills") or []:
+            self.introduce(b)
+
+    def introduce(self, spec: dict) -> None:
+        """spec: id, title, introduce (YYYY-MM, default now), effects [...], commence, controversy, urgency, clauses, shift, tags, kind,
+        priority, or catalogue: <id> (the entry's title and effects). `pass_by` pins the bill to pass by that session (the steering pinned_bill)."""
+        self.pending.append(dict(spec))
+
+    def _enter(self, sim, spec: dict) -> None:
+        effects, commence, title = spec.get("effects"), spec.get("commence"), spec.get("title")
+        if spec.get("catalogue"):
+            from ..world.catalogue import Catalogue
+            e = Catalogue.load().by_id[spec["catalogue"]]
+            effects, commence, title = ac.effects_of(e), e.get("commence"), title or e.get("title")
+        bid = str(spec.get("id") or spec.get("catalogue"))
+        label = sim.state.label
+        pinned = bool(spec.get("pass_by"))
+        d = {"key": f"v3-{bid}", "title": f"{title or bid} Bill, {label[:4]}", "kind": spec.get("kind", "government"), "tags": list(spec.get("tags") or ["general"]),
+             "shift": dict(spec.get("shift") or {}), "priority": 1 if pinned else int(spec.get("priority", 2)), "urgency": float(spec.get("urgency", 0.5)),
+             "controversy": float(spec.get("controversy", 0.2)), "clauses": int(spec.get("clauses", 12)), "earliest": label, "portfolio": spec.get("portfolio", ""),
+             "notes": ("pinned:" if pinned else "v3:") + bid}
+        if pinned:
+            d["canon_session"] = spec["pass_by"]
+        self.inline[d["key"]] = {"id": bid, "effects": list(effects or []), "commence": commence, "title": d["title"]}
+        self.leg.add_agenda([d])
+
+    # ------------------------------------------------------------------ the month
+    def apply_due(self, sim) -> None:
+        """Start of the month (the legacy acts engine's slot, before the month's engines): carry out the effects now due."""
+        label = sim.state.label
+        due_specs = [s for s in self.pending if str(s.get("introduce") or label) <= label]
+        for s in due_specs:
+            self.pending.remove(s)
+            self._enter(sim, s)
+        for rec in self.register:
+            for f in rec["effects"]:
+                if f["state"] != "scheduled" or f["due"] > label:
+                    continue
+                f["state"] = self._apply(sim, rec, f, label)
+        spend = 0.0
+        for b in self.bodies:
+            yrs = (int(label[:4]) - b["first_year"]) + (int(label[5:7]) - 1) / 12.0
+            if yrs < 0:
+                continue
+            share = min(1.0, (yrs + 1.0 / 12.0) / b["build_up_years"]) if b["type"] == "programme" else 1.0
+            spend += b["annual_lakh"] * share / 12.0 + (b["setup_lakh"] / 12.0 if yrs < 1.0 else 0.0)
+        sim.state.hist["acts_spend"] = spend
+
+    def _apply(self, sim, rec: dict, f: dict, label: str) -> str:
+        t = f.get("type")
+        if t == "set_param":
+            name = f["param"]
+            if name not in sim.levers.t:
+                return HELD_NOTE
+            cur = sim.levers.at(name, label)
+            if "value" in f:
+                v = f["value"]
+            elif isinstance(cur, (int, float)) and not isinstance(cur, bool):
+                v = cur * (1.0 + float(f["delta"])) if f.get("relative") else cur + float(f["delta"])
+            else:
+                return "failed: delta on a value that is not a number"
+            sim.levers.set(name, v, label)
+            return "applied"
+        if t in ("institution", "programme"):
+            s, a, prior = ac.cost_of({"cost": rec.get("cost"), "prior_fields": []}, f)
+            first = int(label[:4]) if label[5:7] == "01" else int(label[:4]) + 1
+            self.bodies.append({"type": t, "name": f.get("name"), "act": rec["id"], "setup_lakh": float(s), "annual_lakh": float(a), "first_year": first,
+                                "build_up_years": float(f.get("build_up_years", 1) or 1)})
+            return "applied"
+        return HELD_NOTE                        # switch, build: no v3 owner yet
+
+    def step(self, sim) -> None:
+        """End of the month: the kernel sits (sessions on its own calendar); a bill that has become an Act is registered with its effects."""
+        s, h, m = sim.state, sim.state.hist, sim.m
+        y, mo = int(s.label[:4]), int(s.label[5:7])
+        if m.get("approval") is not None:
+            self.leg.house.approval = float(m["approval"])
+            self.leg.house.unrest = float(m.get("unrest", self.leg.house.unrest))
+        fy = h.get("fy") or []
+        if mo == 1 and len(fy) >= 12 and str(y) not in self.leg.fiscal:
+            self.leg.set_fiscal(y, {"label": str(y), "unit": "lakh", "revenue": round(sum(x[0] for x in fy[-12:])), "expenditure": round(sum(x[1] for x in fy[-12:]))})
+        self.leg.step((y, mo), sim.rng("legislature"), [])
+        for a in self.leg.acts:
+            if a.get("v3_posted"):
+                continue
+            b = self.leg.bills.get(a["bill"])
+            inl = self.inline.get(a["bill"]) if b is not None else None
+            if inl is None:
+                continue
+            a["v3_posted"] = True
+            effs = []
+            for f in inl["effects"]:
+                due = ac.effect_label(s.label, inl["commence"], f.get("at"))
+                effs.append({**f, "due": due, "state": "scheduled"})
+            self.register.append({"id": inl["id"], "title": inl["title"], "handled": s.label, "effects": effs, "cost": {}, "by": f"act:{inl['id']}"})
+        h["leg_status"] = {k: self.leg.bills[k].status for k in self.inline if k in self.leg.bills}

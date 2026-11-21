@@ -9,3 +9,4 @@
 - Price formation for non-tradables in a monthly SFC model of 1960s Kerala: a cost-push mark-up on unit labour and input cost
   versus a demand-supply adjustment; how to blend them, with suggested parameters, so that wage indexation and a rice shock can
   produce a 1964-66 style price spiral (CPI-AL +32% over 1960-61 to 1964-65) without instability.
+3. Domain 2: which catalogue Acts of 1962-66 matter (real Kerala Acts and tax changes, with dates) to seed the government agent's bills; and the names of legacy levers that should map to v3 levers (a legacy to v3 lever table).
