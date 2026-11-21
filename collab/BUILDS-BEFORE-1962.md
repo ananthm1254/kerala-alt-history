@@ -13,6 +13,8 @@ The fixes and builds found while running 1961 go in this list, to be picked up i
 | A2 | **Local-body finance:** the panchayats' and municipalities' own budgets, their tax code (house tax, profession tax, the land cess, entertainment and vehicle shares) and a grants system (the land-revenue grant of Act 12, purpose grants, matching grants), with levers, replacing the 1961 build's minimal grant head (A-LBD-23b) | the local bodies' first year with money | user, 2026-11-21 |
 | A3 | **C18:** the rice economic cost jumps 22% between January and July 1962 (Rs 20.9 to 25.6 a maund): check the import price and stock premium behind `agriculture.ration` against the real 1960s rice prices | the 1962 ration line | 1961 builds C18 |
 | A4 | **C7:** senate duplicate seats, before the 1962 renewal | the renewal | 1961 builds C7 |
+| A5 | **M5, revenue that grows with a boom:** the taxation engine's elasticity, with C6's calibration review (compliance, the land-tax base) and C7's in-year revenue done alongside; levers, off until dated | revenue sits near 6% of GDP and cannot carry the Plan; the miracle backtest drains the reserves to about 1 month of imports by mid-1963 | user, 2026-11-21 (moved from M5) |
+| A6 | **M3, credit that reaches firms:** the K3 lending fault (bank lending about 35% too low with the finance links on, D42), then directed credit as levers; the finance links stay off until dated | private investment under 10% of GDP; a route other than the budget before the 1963 reserve risk | user, 2026-11-21 (moved from M3) |
 
 ## B. Halt machinery (the next year's halts depend on them)
 | Item | What | Source |
@@ -42,9 +44,9 @@ Evidence: `sim/backtests/miracle-1960-66/REPORT.md`. Deferred from the 1961 buil
 |---|---|
 | M1 | Productivity that responds (A-EC16's openness and infrastructure terms, a learning term, a frontier other than India for tradables) |
 | M2 | Private investment as levers (reinvestment shares, the firms' hurdle; the cost of credit and tax incentives) |
-| M3 | Credit that reaches firms (the K3 lending fault; directed credit) |
+| M3 | Moved to A6 (user, 2026-11-21: before the 1963 reserve risk) |
 | M4 | Export manufacturing (a price and quality response, foreign investment with effects, an export-processing zone) |
-| M5 | Revenue that grows with a boom (the taxation engine's elasticity; C6) |
+| M5 | Moved to A5 (user, 2026-11-21: before the 1963 reserve risk) |
 | M6 | Saving that funds firms (C1's saving oscillation; household net worth and firm equity as live stocks) |
 
 ## D. Method and housekeeping
