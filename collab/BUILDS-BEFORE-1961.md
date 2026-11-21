@@ -10,6 +10,8 @@ The fixes and builds found while running 1960 go in this list, to be picked up i
 | Item | What | Why it matters in 1961 | Source |
 |---|---|---|---|
 | A1 | **Pay the panchayat land-revenue grant:** `localgov.grant.land_revenue_share` is 0.1 from 1961-04 (Act 12 of 1959) but moves no money. A government head and a government-to-local transfer | the grant starts 1 April 1961 | D44, A-LBD-23 |
+| A2 | **Government formation after a general election:** in the unsteered look-ahead from the 1960 campaign halt, the CPK won 93 of 160 but Pattom's ministry stayed, with CPK members sworn in to the seats of defeated ministers (`politics.world._set_government` and the legislature's ministry). A new party's majority must bring a new Chief Minister and cabinet | the February 1961 election | 1960 halt 6 |
+| A3 | **Voting intention after the poll:** in the same look-ahead intention jumped to KSC 49.5%, CPK 21.3% the month after a 29.9 / 37.5 vote. Check what the intention indicator measures after an election (the government party?) | the 1961 standings and every later card | 1960 halt 6 |
 
 ## B. Halt machinery (the next year's halts depend on them)
 | Item | What | Source |

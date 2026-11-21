@@ -147,11 +147,24 @@ def draw_events(pw, label: str, rng, intention: dict, c: dict | None = None) -> 
                                   "target": {"division": body["division"], "language": body["language"]}},
                         "text": f"{body['name']} press the unification demand"})
             continue
-        for_gov = bool(gov) and (not opp or rng.random() < 0.5)
-        side = (names.get(gov[0], gov[0]) if for_gov else names.get(opp[0], opp[0])) if (gov or opp) else None
-        if side is None:
+        # A-PC-E1 (1960 halt 6): a body's leaning. lean_gov is its chance of declaring for the Government (0.5 = the old coin toss; the same
+        # uniform draw is taken, so the random stream is unchanged); 'toward' is the opposition party it backs when it backs the opposition;
+        # it never declares for a party in 'never' (it falls to the next opposition party, or to the Government, or stays silent).
+        never = set(body.get("never") or [])
+        for_gov = bool(gov) and (not opp or rng.random() < float(body.get("lean_gov", 0.5)))
+        opp_ok = [k for k in opp if k not in never]
+        tw = body.get("toward")
+        if tw in opp_ok:
+            opp_ok = [tw] + [k for k in opp_ok if k != tw]
+        if for_gov and gov[0] in never:
+            for_gov = False
+        if not for_gov and not opp_ok:
+            for_gov = bool(gov) and gov[0] not in never
+        pk = (gov[0] if for_gov else (opp_ok[0] if opp_ok else None)) if (gov or opp) else None
+        if pk is None:
             continue
+        side = names.get(pk, pk)
         ev = {"approval": float(spec["size"]) * (1 if for_gov else -1), "target": {"community": list(body["community"]), "division": list(body["division"])}}
-        out.append({"kind": "endorsement", "p": float(spec["p"]), "months": int(spec["months"]), "party": gov[0] if for_gov else opp[0], "body": bk,
+        out.append({"kind": "endorsement", "p": float(spec["p"]), "months": int(spec["months"]), "party": pk, "body": bk,
                     "event": ev, "text": spec["text"].format(body=body["name"].capitalize() if body["name"].startswith("the") else body["name"], side=side)})
     return out

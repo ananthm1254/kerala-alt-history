@@ -15,7 +15,7 @@ autonomy:
   autonomous: false   # B2 (a)
   stop_at:
     - {month: "1960-06", name: budget, accepted: "halt 2 answered 2026-11-21 (user: all as recommended; collab/1960-halts.md)", why: "D1 (a): the June halt: the July budget, the second Annual Plan's tranche (pace, borrowing, credit, tilts), budget pins, tax measures, the industry recapitalisation (fiscal.recap.forced_lakh), rice imports (food.imports.*), the 1961-63 reserve path, and the July session's order paper"}
-    - {month: "1960-11", name: campaign-1961, why: "C1 (a): the general-election campaign for February 1961 (standings, issues, alliances, candidates as shocks), with the winter session's order paper"}
+    - {month: "1960-11", name: campaign-1961, accepted: "halt 6 answered 2026-11-21 (user: E1 with the SNDP toward the CPK, E2 no alliance, E3 a, E4 a; collab/1960-halts.md)", why: "C1 (a): the general-election campaign for February 1961 (standings, issues, alliances, candidates as shocks), with the winter session's order paper"}
 parliament:           # B1 (a): the user is Leader of the House for 1960; each session halts at its opening
   role: {as: leader_of_house, from: "1960-01"}
   sessions:
@@ -58,6 +58,9 @@ directives:
   # Halt 4 (user 2026-11-21: proceed): J2 (a) the general sales tax 4% from 1 September under the Kerala Finance Act 1960.
   - {id: sales-tax-1960-09, set_param: tax.sales.rate, value: 0.04, from: "1960-09", reason: "halt 2 J2 (a), halt 4: the Finance Bill third reading carried"}
 shocks:
+  # Halt 6 (user 2026-11-21): E1 the endorsement leanings (A-PC-E1, a fix in params/politics_campaign.yaml; the SNDP leans to the CPK at the user's
+  # word); E2 no pre-poll alliance (a post-poll arrangement if needed, at the election halt); E3 (a) the displeasure event ends in January as set;
+  # E4 (a) after the two November defeats (Motor Vehicles Taxation 71-74, District Boards 74-75) the ministry carries on.
   # Halt 3 (August, user 2026-11-21): displeasure at the land report held back and at poverty (12-month 49.4%) carries into the campaigns
   # (Claude's sizes, weak): a land grievance among tenants and a price grievance for six months, and a small approval cost.
   - {id: land-poverty-displeasure-1960, item: L1, engine: politics, value: {type: event, label: "1960-08", months: 6, grievance: {land: 0.03, prices: 0.02}, approval: -0.01, what: "the CPK campaigns on the unpublished land report and on poverty; displeasure with the Government's handling of land spreads beyond the tenants"}}

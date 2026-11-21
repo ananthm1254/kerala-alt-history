@@ -463,3 +463,5 @@ Today: approval 33%; intention KSC 38.6%, CPK 30.5%. The Left Front (CPK and KSP
 - I make the E1 fix and its test.
 - I rerun 1960 from January (the earlier answers stay in the steer).
 - I then take the run through December to its end and into the run review.
+
+**Answer (user, 2026-11-21): "Two corrections, for E1 - Put SNDP to back CPK more likely and E2- No alliance, maybe post poll if needed".** E1 with the SNDP leaning to the CPK (A-PC-E1); E2 none (post-poll if needed); E3 (a); E4 (a). The run is redone from January.
