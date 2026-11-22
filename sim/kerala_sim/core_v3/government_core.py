@@ -98,6 +98,9 @@ class GovernmentCore:
         rng = sim.rng("government")
         if not g.in_force:
             g.in_force = sorted(g._cat().in_force(tick.label))
+        gr = getattr(sim, "groups", None)
+        if gr is not None and float(sim.L("groups.on")) > 0:        # V3-57: the interest groups' clout as a steering weight on the agent's bill choice (off by default)
+            g._steer_bias = gr.bias(sim)
         g._ch = g._channels(w, tick)
         g._salience_update(w, tick, g._ch)
         g._ch.update({f"salience_{i}": val for i, val in g.salience.items()})

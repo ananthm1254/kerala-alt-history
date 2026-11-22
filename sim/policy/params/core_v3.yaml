@@ -1662,3 +1662,83 @@ levers:
     tier: calibration
     unit: share
     value: 0.25
+  groups.on:
+    note: 'V3-57: 0: OFF pending the user''s decision. 1: the groups'' clout biases the government agent''s bill choice (never the seat-based vote)'
+    tier: policy
+    unit: switch
+    value: 0
+  groups.stance:
+    note: 'V3-57: stance of each group (landlords, planters, industrial unions, agricultural unions, tenants, communities, Gulf households) on each catalogue domain (spending, foreign, money, industry, tax, land, labour, constitution, food, trade, education, social, community, language, health, defence, power, science, transport), -1 to 1; estimates from the groups'' interests'
+    tier: calibration
+    unit: stance
+    value: [[0, 0, 0, 0, -0.5, -1.0, -0.5, 0, 0, 0.3, 0, -0.3, 0, 0, 0, 0, 0, 0, 0], [0, 0.3, 0.3, 0.3, -0.5, -0.3, -0.6, 0, 0, 0.6, 0, -0.2, 0, 0, 0, 0, 0.2, 0, 0.3], [0.3, 0, 0, 0.5, 0.3, 0, 1.0, 0, 0.2, -0.2, 0.3, 0.6, 0, 0, 0.3, 0, 0.3, 0, 0.2], [0.3, 0, 0, 0, 0.2, 1.0, 0.8, 0, 0.7, 0, 0.2, 0.6, 0, 0, 0.2, 0, 0, 0, 0], [0.2, 0, 0, 0, 0, 1.0, 0.3, 0, 0.5, 0, 0.2, 0.4, 0, 0, 0, 0, 0, 0, 0], [0.1, 0, 0, 0, 0, 0, 0, 0.3, 0, 0, 0.7, 0.3, 1.0, 0.7, 0.3, 0, 0, 0.2, 0], [0, 0.5, 0.4, 0, -0.2, 0, 0, 0, 0, 0.5, 0.4, 0, 0, 0.2, 0.3, 0, 0.2, 0, 0.4]]
+  groups.omega:
+    note: 'V3-57: the government''s weight on each group (Neon Omega_i; 1 = equal)'
+    tier: policy
+    unit: x
+    value: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  groups.scale:
+    note: 'V3-57: logit points added to a catalogue domain per unit of weighted stance (estimate; the agent''s choice temperature multiplies it)'
+    tier: calibration
+    unit: x
+    value: 0.5
+  groups.a_w:
+    note: 'V3-57: clout weight on wealth (Neon 0.35)'
+    tier: calibration
+    unit: share
+    value: 0.35
+  groups.a_n:
+    note: 'V3-57: clout weight on voters (Neon 0.35)'
+    tier: calibration
+    unit: share
+    value: 0.35
+  groups.a_o:
+    note: 'V3-57: clout weight on mobilisation (Neon 0.30)'
+    tier: calibration
+    unit: share
+    value: 0.3
+  groups.nu_w:
+    note: 'V3-57: wealth exponent in clout (Neon nu_w; estimate 1)'
+    tier: calibration
+    unit: x
+    value: 1.0
+  groups.nu_n:
+    note: 'V3-57: voter exponent in clout (Neon nu_n; estimate 1)'
+    tier: calibration
+    unit: x
+    value: 1.0
+  groups.delta_c:
+    note: 'V3-57: monthly adjustment of clout (Neon 0.02, range 0.01-0.05)'
+    tier: calibration
+    unit: share a month
+    value: 0.02
+  groups.delta_o:
+    note: 'V3-57: monthly decay of mobilisation (Neon 0.015: a half-life of 4-5 years)'
+    tier: calibration
+    unit: share a month
+    value: 0.015
+  groups.beta_gr:
+    note: 'V3-57: mobilisation response to grievance (Neon beta_gr; estimate)'
+    tier: calibration
+    unit: x
+    value: 0.05
+  groups.beta_lit:
+    note: 'V3-57: mobilisation response to literacy (Neon beta_lit; estimate)'
+    tier: calibration
+    unit: x
+    value: 0.01
+  groups.literacy:
+    note: 'V3-57: literacy rate of the population (estimate: Kerala 1961 census about 0.47)'
+    tier: calibration
+    unit: share
+    value: 0.47
+  groups.voter_share:
+    note: 'V3-57: share of each group''s persons who vote (estimate)'
+    tier: calibration
+    unit: share
+    value: 0.5
+  groups.mob0:
+    note: 'V3-57: initial mobilisation of every group (estimate)'
+    tier: calibration
+    unit: share
+    value: 0.3
