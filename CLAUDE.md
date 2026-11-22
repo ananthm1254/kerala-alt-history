@@ -60,7 +60,8 @@ works, update the relevant file so future sessions know, and mention it to the u
   on the World engine, until the 1961 rerun on v3 (`collab/core-v3/BRIEF.md` section 13) passes.
 - Start with `collab/core-v3/BRIEF.md`: section 12 is the build order and section 14 is how a new core is built and handled. The record
   is in `REPORT.md`, `ASSUMPTIONS.md` (V3-n) and `QUIRKS.md`. Levers live in `sim/policy/params/core_v3.yaml`.
-- Round-3 cores (labour, statecap, diffusion, culture) are built and off by default; switching each on is the user's call.
+- New v3 cores are switched on by default and tested, with the off path (`<core>.on` 0) kept and tested (user, 2026-11-22). The round-3 cores
+  (labour, statecap, diffusion, culture) and political news are on.
 
 ## Atlas (interactive map)
 - `atlas/` is a MapLibre web atlas: terrain, divisions and taluks, towns, constituencies (with what-if delimitations), demography,
