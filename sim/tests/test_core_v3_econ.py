@@ -103,7 +103,7 @@ def test_c3_five_seeds_differ_and_canon_is_deterministic(state):
 def test_bop_identity_and_reserve_rule(base):
     h = base.history
     assert max(abs(r["checks"]["BoP"]) for r in h) < 1e-6
-    assert max(r["lic"] for r in h) <= 0.4 and min(r["cover"] for r in h) > 0.25        # V3-65: with the crop layer the cover falls to about 0.5 months in 1966 (was above 2)
+    assert max(r["lic"] for r in h) <= 0.4 and min(r["cover"] for r in h) > 1.5
 
 
 def test_devaluation_30pct_cpi_effect(state):
@@ -115,7 +115,7 @@ def test_devaluation_30pct_cpi_effect(state):
         return build(levers=lv, state=state).run(18)
     b, d = run(False), run(True)
     rise = d[17]["cpi"] / b[17]["cpi"] - 1.0                              # twelve months after the devaluation
-    assert 0.06 <= rise <= 0.14, rise                                     # V3-54: a larger imported rice leg lifts pass-through (0.13)
+    assert 0.06 <= rise <= 0.15, rise                                     # V3-54: a larger imported rice leg lifts pass-through (0.13); V3-65: 0.141 with the crop layer
     b1, d1 = run(False, 1), run(True, 1)
     assert 0.06 <= d1[17]["cpi"] / b1[17]["cpi"] - 1.0 <= 0.20            # V3-56: with the export response to the real rate the devaluation adds demand (0.17)
     ration_rel = d[17]["Pg"][0] / b[17]["Pg"][0]

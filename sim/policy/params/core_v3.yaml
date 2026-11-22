@@ -1822,10 +1822,10 @@ levers:
     unit: index
     value: 1.0
   crop.paddy_share:
-    note: 'V3-62: value share of rice in rice_food (rice about Rs 80-85 crore a year at 1961 prices against the sector''s Rs 154 crore); the rest is tapioca, banana, pulses and the other food crops. Estimate; NEEDS-DATA: 1961 farm-gate values. The old kits.PADDY_SHARE was the area share 0.763'
+    note: 'V3-62: share of rice_food that follows the rice harvests; 0.763 = the area share (kits.PADDY_SHARE), which the cutover December level is calibrated on (V3-9). The value share (about 0.55) would raise annual rice_food 13.5 percent unless the other food crops get their own season (December about 1.38): not built, NEEDS-DATA (1961 farm-gate values, tapioca harvest months)'
     tier: calibration
     unit: share
-    value: 0.55
+    value: 0.763
   crop.other_food:
     note: 'V3-62: volume index of the non-rice food crops in rice_food (real tapioca area flat 1960-80)'
     tier: calibration

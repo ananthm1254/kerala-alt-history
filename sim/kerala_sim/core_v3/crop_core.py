@@ -89,7 +89,7 @@ class CropCore:
 
     def year_factor(self, sim, Y: int) -> float:
         """f(Y): the real crop of agricultural year Y over the model's own rain-weighted index of the same crops."""
-        if Y <= 1961:
+        if Y <= 1961 or sim.shocks:                                # in an ensemble the drawn rain is the weather (CROP-LAYER 2.1)
             return 1.0
         real = float(sim.L("rice.crop_real", f"{Y}-07"))
         if real <= 0:

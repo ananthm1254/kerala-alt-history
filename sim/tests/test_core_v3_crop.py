@@ -31,7 +31,7 @@ def test_off_is_the_old_path():
 def test_rice_dated_by_agricultural_year(run):
     _, q, _ = run
     g65 = q["1965"][0] / q["1964"][0] - 1.0
-    assert -0.07 < g65 < -0.02, g65                       # about half (the paddy value share) of the -7.1% calendar fall in the real crop
+    assert -0.07 < g65 < -0.04, g65                       # the -7.1% calendar fall of the real crop on the paddy share of the sector
 
 
 def test_plantations_index_and_rubber(run):
@@ -54,3 +54,9 @@ def test_crop_capacity_held_and_invariants(run):
         for k in ("I-1", "I-2", "I-3", "I-4"):
             assert abs(c[k]) < 1e-9, (r["label"], k, c[k])
         assert abs(c["BoP"]) < 1e-6 and c["negative"] == [], r["label"]
+
+
+def test_ensemble_uses_the_rain():
+    sim = build(state=load_state(), shocks=True)
+    sim.step()
+    assert sim.crop.year_factor(sim, 1965) == 1.0

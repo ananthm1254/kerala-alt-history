@@ -54,11 +54,15 @@ The new core `crop_core` runs each month after `world_boundary` and before `prod
 
 ### 2.2 The other food crops
 
-- **The paddy share:** `crop.paddy_share` (calibration) replaces the constant `kits.PADDY_SHARE`. The default is **0.55**, the value
-  share of rice in the sector (section 1, item 3: a logged estimate; NEEDS-DATA: the farm-gate value of tapioca, banana and pulses in
-  1961).
-  - The season profile becomes `(1 - ps) × other_idx + ps × Σ_s w_s × idx_s`.
-  - The cutover calibration (`season0`, `uref`, `n0`) is recomputed from it, so December 1961 is unchanged.
+- **The paddy share:** `crop.paddy_share` (calibration) replaces the constant `kits.PADDY_SHARE`. The default is **0.763**, the area share that
+  the cutover is calibrated on.
+  - The season profile is `(1 - ps) × other_idx + ps × Σ_s w_s × idx_s`.
+  - **Revised after the build.** The value share (0.55, section 1, item 3) was tried first and dropped.
+    - December output is fixed by the cutover state, so a lower ps lowers the December season factor (1.61 to 1.44) and raises
+      annual rice_food (+13.5% in 1962).
+    - That broke the calibration and drove the reserve cover to 0.5 months.
+    - Using the value share needs a season of the other food crops' own, with December at about 1.38. Not built; NEEDS-DATA: the
+      farm-gate value of tapioca, banana and pulses in 1961, and tapioca's harvest months.
 - **The other food crops:** `crop.other_food` (dated index, default 1.0). Real tapioca area is flat: 242,200 ha in 1960-61, 244,980 in
   1980-81.
 
@@ -111,7 +115,7 @@ The new core `crop_core` runs each month after `world_boundary` and before `prod
 |---|---|---|---|
 | `crop.on` | policy | 1 | 0 = the old path exactly (rice.supply_factor, capacity growth) |
 | `rice.crop_real` | calibration | round 6 crop / 988.2, dated by agricultural year from 1962-07 | 0 = use the rain |
-| `crop.paddy_share` | calibration | 0.55 | value share of rice in rice_food |
+| `crop.paddy_share` | calibration | 0.763 | share of rice_food on the rice harvests (area share; see 2.2) |
 | `crop.other_food` | calibration | 1.0 | index of the other food crops |
 | `crop.spice_idx` | calibration | 1.0 | pepper and cardamom inside the plantations index |
 | `crop.coconut.plant_ha` | calibration | 9,480 | new planting a year at the cutover price, real-Kerala basis (the index is a ratio) |
