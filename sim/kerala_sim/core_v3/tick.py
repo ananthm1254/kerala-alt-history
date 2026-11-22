@@ -16,6 +16,7 @@ from .export import export_state
 from .finance import Finance
 from .fiscal import Fiscal
 from .households import Households
+from .informal import InformalCredit
 from .ledger import InvariantError, LedgerV3
 from .levers import Levers
 from .market_trade import DemandCore, PricingCore
@@ -45,9 +46,9 @@ class Sim:
         self.m: dict = {"posts": []}
         self.history: list = []
         self.world = WorldBoundary(); self.india = IndiaCore(); self.pricing = PricingCore(); self.production = Production(); self.households = Households()
-        self.demand = DemandCore(); self.fiscal = Fiscal(); self.finance = Finance(); self.demography = Demography()
+        self.demand = DemandCore(); self.fiscal = Fiscal(); self.finance = Finance(); self.informal = InformalCredit(); self.demography = Demography()
         self.order = [self.world.step, self.india.step, self.finance.pre, self.demography.step, self.fiscal.plan, self.pricing.step, self.fiscal.ration_costs,
-                      self.production.step, self.households.step, self.demand.step, self.fiscal.settle, self.finance.post]
+                      self.production.step, self.households.step, self.demand.step, self.fiscal.settle, self.finance.post, self.informal.step]
         self.growth = ProdCore() if growth else None
         if self.growth is not None:
             self.order.append(self.growth.step)
@@ -86,7 +87,7 @@ class Sim:
 
     def _calibrate(self) -> None:
         self.m = {"posts": []}
-        for c in (self.world, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.demography, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else [])):
+        for c in (self.world, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.demography, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else [])):
             c.calibrate(self)
         self.state.cal["calibrated"] = True
 
@@ -101,7 +102,7 @@ class Sim:
         m = self.m
         chk = self.ledger.check(s.label)
         # HH-3: the cells' money equals the ledger's household money (a constant memo gap from the cutover)
-        gap = float(s.cells.deposits.sum() - s.sc["hh_money_gap"] - self.ledger.p("hh", "currency") - self.ledger.p("hh", "deposits"))
+        gap = float(s.cells.deposits.sum() - s.sc["hh_money_gap"] - self.ledger.p("hh", "currency") - self.ledger.p("hh", "deposits") - self.ledger.p("inf", "deposits"))        # V3-53: the cells' money includes INF's deposits (moneylenders are households)
         chk["HH-3"] = gap
         # I-4: the rice account closes
         self._rice_acct += float(m["q"][0] + m["rice_imp_q"] - m["D_real"][0])
@@ -124,7 +125,7 @@ class Sim:
         return {"label": s.label, "gdp": m["gdp"], "cpi": m["cpi"], "poverty": m["poverty"], "unemployment": m["unemp_rate"], "cover": m["cover"], "cover12": m["cover12"], "ration_sales": m["ration_sales"], "ration_subsidy": m["ration_subsidy"], "assess_sum": float(sum(m["assess"].values())), "gov_nl": float(L.nl[6]),
                 "reserves": L.fx_reserves(), "loans": L.bank_loans(), "deposits": L.bank_deposits(), "revenue": m["revenue"], "C": m["C_total"],
                 "I": m["I_hh"] + m["Plan"], "X": float(m["X_s"].sum()), "M": m["imports_total"], "hh_money": float(s.cells.deposits.sum()),
-                "halt": m["halt"], "lic": m["lic"], "credit": m["credit"], "checks": chk, "notes": L.notes(), "bank_rate": m["bank_rate"],
+                "halt": m["halt"], "lic": m["lic"], "credit": m["credit"], "checks": chk, "notes": L.notes(), "bank_rate": m["bank_rate"], "inf": dict(m["inf"]) if "inf" in m else None,
                 "gov_need": m["gov_need"], "ration_subsidy": m["ration_subsidy"], "Pg": m["Pg"].copy(), "births": m["births"],
                 "pop": float(s.cells.persons.sum()), "cap": float(s.sec.cap.sum()), "inv_min": float(s.sec.inventory.min()),
                 "firm_dep": L.p("firm", "deposits"), "firm_cur": L.p("firm", "currency"), "hh_cur": L.p("hh", "currency"),

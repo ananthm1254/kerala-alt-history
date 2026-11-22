@@ -12,7 +12,7 @@ from .state import INSTITUTIONS, INSTRUMENTS
 
 II = {k: i for i, k in enumerate(INSTITUTIONS)}
 IN = {k: i for i, k in enumerate(INSTRUMENTS)}
-MEDIUM = {"hh": "bd", "firm": "bd", "se": "bd", "coop": "bd", "bank": "bank", "gov": "td", "rbk": "td", "row": "fx"}
+MEDIUM = {"hh": "bd", "firm": "bd", "se": "bd", "coop": "bd", "bank": "bank", "gov": "td", "rbk": "td", "row": "fx", "inf": "bd"}
 PRIVATE = ("hh", "firm", "se", "coop")
 
 
@@ -22,7 +22,10 @@ class InvariantError(RuntimeError):
 
 class LedgerV3:
     def __init__(self, pos: np.ndarray, cash_share: float = 0.6079):
-        self.pos = np.array(pos, float)
+        pos = np.array(pos, float)
+        full = np.zeros((len(INSTITUTIONS), len(INSTRUMENTS)))                 # V3-53: a state saved before the informal sector is padded with empty rows and columns
+        full[:pos.shape[0], :pos.shape[1]] = pos
+        self.pos = full
         self.cash_share = float(cash_share)
         self.begin_month()
 

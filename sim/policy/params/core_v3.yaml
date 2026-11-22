@@ -1317,3 +1317,108 @@ levers:
     tier: calibration
     unit: share
     value: 0.85
+  inf.on:
+    note: 'V3-53: 1: the informal credit sector runs; 0 freezes its stocks'
+    tier: policy
+    unit: switch
+    value: 1
+  inf.share0:
+    note: 'V3-53: informal share of household debt at the cutover; AIRDIS 1961-62 for Kerala: moneylenders, traders and relatives 80-83 percent (Hydrogen round 2). The formal stock is the cutover coop loan to households (134 lakh), so the informal stock L0 = share/(1-share) x 134 (an absolute level tied to the model''s thin formal base; the AIRDIS per-household debt would give a much larger level, see ASSUMPTIONS V3-53)'
+    tier: calibration
+    unit: share
+    value: 0.8
+  inf.chitty_ratio:
+    note: 'V3-53: chitty subscriptions at the cutover as a share of informal loans (estimate: registered chit turnover Rs 15-25 crore a year in the mid-1960s, the funds in hand a small part)'
+    tier: calibration
+    unit: share
+    value: 0.3
+  inf.s_inf:
+    note: 'V3-53: informal rate spread over Bank Rate (Neon: 15 percent a year, range 10-25)'
+    tier: calibration
+    unit: rate
+    value: 0.15
+  inf.r_cap:
+    note: 'V3-53: ceiling on the informal rate (Neon: 60 percent a year; quantity is rationed beyond it)'
+    tier: calibration
+    unit: rate
+    value: 0.6
+  inf.kappa_d:
+    note: 'V3-53: informal rate pass-through of the default rate (Neon kappa_d; estimate)'
+    tier: calibration
+    unit: x
+    value: 1.0
+  inf.kappa_gap:
+    note: 'V3-53: informal rate premium on the share of demand not served (Neon kappa_gap; estimate)'
+    tier: calibration
+    unit: x
+    value: 0.05
+  inf.r_chitty:
+    note: 'V3-53: annual return on chitty subscriptions (estimate; above the 2.8 percent deposit rate at the cutover, which is why chits compete with banks)'
+    tier: calibration
+    unit: rate
+    value: 0.05
+  inf.payout:
+    note: 'V3-53: share of INF''s net interest income paid out to the owners (estimate; the rest is retained and is the lending capital)'
+    tier: calibration
+    unit: share
+    value: 0.85
+  inf.speed:
+    note: 'V3-53: monthly speed of the informal loan stock to its target'
+    tier: calibration
+    unit: share a month
+    value: 0.25
+  inf.psi:
+    note: 'V3-53: largest share of INF''s deposits lent out in a month (Neon psi_inf, at most 0.90)'
+    tier: calibration
+    unit: share
+    value: 0.9
+  inf.rate_elast:
+    note: 'V3-53: elasticity of household credit demand to the informal rate (estimate)'
+    tier: calibration
+    unit: elasticity
+    value: 0.3
+  inf.demand_elast:
+    note: 'V3-53: elasticity of household credit demand to nominal household income'
+    tier: calibration
+    unit: elasticity
+    value: 1.0
+  inf.d0:
+    note: 'V3-53: annual default rate on informal loans at the cutover conditions (estimate)'
+    tier: calibration
+    unit: rate
+    value: 0.03
+  inf.a_dsr:
+    note: 'V3-53: default logit slope on the debt-service ratio relative to the cutover (Neon a1; estimate)'
+    tier: calibration
+    unit: x
+    value: 5.0
+  inf.a_ag:
+    note: 'V3-53: default logit slope on agricultural output growth (Neon a2; estimate)'
+    tier: calibration
+    unit: x
+    value: 3.0
+  inf.default_shock:
+    note: 'V3-53: an additive shock to the annual default rate, for crises (a steering lever)'
+    tier: policy
+    unit: rate
+    value: 0.0
+  inf.reach_growth:
+    note: 'V3-53: annual growth of bank-branch reach (Hydrogen round 2: offices 230-250 in 1960 to 400-420 in 1967, about 7.7 percent a year); drives the formalisation of chitty funds'
+    tier: policy
+    unit: rate a year
+    value: 0.077
+  inf.lambda_br:
+    note: 'V3-53: share of the chitty funds moved to banks per unit of relative branch growth (Neon lambda_br)'
+    tier: calibration
+    unit: x
+    value: 0.5
+  inf.lambda_r:
+    note: 'V3-53: formalisation response to the deposit rate less the chitty return (Neon lambda_r; estimate)'
+    tier: calibration
+    unit: x
+    value: 0.2
+  inf.gamma_cont:
+    note: 'V3-53: share of a chitty haircut that runs from bank deposits into notes (Neon gamma_cont 0.25, range 0.10-0.50; OFF by default)'
+    tier: policy
+    unit: share
+    value: 0.0
