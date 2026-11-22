@@ -56,7 +56,7 @@ def test_cutover_no_jump(state, base):
     for r, lab in zip(h, ("1961-01", "1961-02", "1961-03")):
         gdp_same = r["gdp"] / out61[lab] - 1.0
         cpi_dec = r["cpi"] / mk["cpi"] - 1.0
-        u_dec = 100 * r["unemployment"] - 100 * mk["unemployment_rate"]
+        u_dec = 100 * r["unemployment"] - 8.8                       # the cutover level is the NSS 16th round 8.8 percent (V3-47)
         pov_same = 100 * r["poverty"] - float(ind61[lab]["hh_poverty_pct"])
         rows.append((r["label"], gdp_same, cpi_dec, u_dec, pov_same, r["cover"]))
         assert abs(gdp_same) < 0.05, rows[-1]                      # GDP within 5% of the same month of 1961 (December is a seasonal high)

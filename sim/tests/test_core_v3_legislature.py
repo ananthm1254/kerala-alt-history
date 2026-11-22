@@ -44,7 +44,8 @@ def test_a_failed_bill_changes_nothing(tax_run):
     sim, h = tax_run
     st = sim.state.hist["leg_status"]
     assert st["v3-lost_1962"] != "act"
-    assert sim.levers.at("tax.sales.rate", h[-1]["label"]) == 0.07          # only the passed bill moved it, and the lost bill's 0.20 never did
+    assert sim.levers.at("tax.sales.rate", "1962-12") == 0.07          # only the passed bill moved it (1963-04 then has the dated 0.075), the lost bill 0.20 never did
+    assert all(sim.levers.at("tax.sales.rate", r["label"]) < 0.2 for r in h)
     assert "lost_1962" not in {r["id"] for r in sim.legislature.register}
 
 
