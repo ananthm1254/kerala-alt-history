@@ -322,3 +322,12 @@ by default; with them off, 60 default months equal cf43f2fd (the commit before r
 **Held for the user:** which cores to switch on; `statecap.gate` (applying Acts' gated values); nokkukooli, strike pay and capital flight
 as money; diffusion capex and subsidy posts. **Logged, not fixed:** coir capital flight also cuts the palms the crop layer owns (does not
 fire before 1967); culture halls have no growth trend.
+
+## Health and education (step 6b, V3-79 to V3-84; HEALTH-EDUCATION.md)
+
+| Core | Lever | What it does | Measured (1961-12 cut, 120 months, on) |
+|---|---|---|---|
+| `health_core` | `health.on` (1) | mortality by age and division from access, water, nutrition, women's literacy, income and epidemics; fertility from schooling, infant survival and family-planning outlay; capital via the Plan's completions; staff pay deviation posted | IMR 93 to 86, CBR 36.5 to 33.9, CDR 17 to 15.6 (real 58, 31.1, 9.0 in 1971) |
+| `education_core` | `education.on` (1) | enrolment by stage and sex, teachers, aided rules, literacy cohort stock, colleges and graduate unemployment; literacy ratio read by five cores | 5+ literacy 53.8 to 59.4 (real 69.8), GER UP 56, HS 29 |
+
+Off (both levers 0) is bit-identical; month 1 is neutral when on. **Held:** provider logit and fees, imported drugs and campaign costs as money, filaria and h_prod, skill emigration, aided money routing. **Gaps:** the baseline's mid-1960s Plan stall freezes capital after 1966; real drivers (family planning, NSEP) are dated levers, not defaults.

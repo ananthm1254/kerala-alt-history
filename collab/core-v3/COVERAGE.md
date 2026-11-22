@@ -14,7 +14,7 @@ Status at the end of step 6c (first written at the end of domain 1; refreshed on
 | society | land_society_core.SocietyCore (periodkit.society_year each January) | wrapped | done (domain 3c): literacy and caste agitation hazards; education-stock link and education spend held |
 | agriculture | production (rice, 13 sectors) | replaced | slice: aggregate; rice trend and allotment in domain 1b; crop detail in step 3; the rice crop path, ration requirement and India legs are done (V3-46, V3-48, V3-50) |
 | agriculture_v2 | production | replaced | slice: aggregate; step 3 |
-| health | health core | wrapped | not yet (not scheduled in section 12) |
+| health | health_core (HEALTH-EDUCATION.md) | built, kernel hook | done (6b, V3-79 to V3-82, on by default): mortality by age and division, fertility, epidemics, capital; held: provider logit, drugs as money, filaria |
 | money | finance_ledger | replaced | done |
 | money_v2 | finance_ledger | replaced | done |
 | plantations | production | replaced | slice: one sector; step 3 |
@@ -67,7 +67,7 @@ Status at the end of step 6c (first written at the end of domain 1; refreshed on
 | worldmarkets | world_boundary | replaced | done |
 | worldtrade | market_trade (exports and imports) | replaced | done (step 6): India as neighbour (V3-50) and the real exchange rate on exports (V3-56); commodity and destination detail in step 3 |
 | prod | prod_core (kernel.step each December, wrapped from the cached World engine state) | wrapped | growth step done: real value added by sector sets supply-led capacity growth (V3-39); technique and entry detail not yet used by the monthly sectors; the kernel input is the EMA trend of real output with rice left out (V3-49, V3-60); completed Plan projects feed its investment input (V3-55) |
-| education | education core | wrapped | not yet (not scheduled in section 12) |
+| education | education_core (HEALTH-EDUCATION.md) | built, legacy stock.py wrapped | done (6b, V3-79 to V3-84, on by default): enrolment, teachers, aided rules, literacy cohort stock, colleges; held: emigration, aided money routing |
 | research | research core | held | not yet (step 8) |
 | land | land_society_core.LandCore (land.core.month, state cached from the World) | wrapped | done (domain 3c): tenure state stepped monthly with Act land.* parameters overlaid; results published, not fed back (links hh_rent, hh_class, agri_tenure, finance_price, politics, budget held as in legacy where they are dated 9999) |
 | tax | fiscal (assessment and collection, buoyancy) | replaced | done (domain 1a) |

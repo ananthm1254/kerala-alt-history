@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from .education_core import lit_scale
+
 GROUPS = ("landlords", "planters", "industrial_unions", "agricultural_unions", "tenants", "communities", "gulf_households")
 DOMAINS = ("spending", "foreign", "money", "industry", "tax", "land", "labour", "constitution", "food", "trade", "education", "social", "community", "language", "health", "defence", "power", "science", "transport")
 CLASS_OF = (0, 5, 3, 2, 1, 4, None)                      # owner, business, worker, labourer, tenant, middle; Gulf households by remittance share
@@ -43,7 +45,7 @@ class GroupsCore:
         lv = lambda k: float(sim.L(k))
         W, N = self._wealth_voters(sim)
         grievance = float(np.clip(m.get("unrest", m.get("unemp_rate", 0.0)), 0.0, 1.0))
-        O = np.clip((1.0 - lv("groups.delta_o")) * h["mob"] + lv("groups.beta_gr") * grievance + lv("groups.beta_lit") * lv("groups.literacy"), 0.0, 1.0)
+        O = np.clip((1.0 - lv("groups.delta_o")) * h["mob"] + lv("groups.beta_gr") * grievance + lv("groups.beta_lit") * lv("groups.literacy") * lit_scale(sim), 0.0, 1.0)
         h["mob"] = O
         F = lv("groups.voter_share")
         target = lv("groups.a_w") * (W / max(W.sum(), 1e-9)) ** lv("groups.nu_w") + lv("groups.a_n") * (N * F / max(N.sum() * F, 1e-9)) ** lv("groups.nu_n") + lv("groups.a_o") * O

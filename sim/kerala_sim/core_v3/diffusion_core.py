@@ -22,6 +22,8 @@ import math
 
 import numpy as np
 
+from .education_core import lit_scale
+
 from .state import DIVISIONS, SECTORS
 
 REGIONS = ("travancore", "cochin", "malabar", "canara")
@@ -78,6 +80,7 @@ class DiffusionCore:
         soc = getattr(sim, "society", None)
         if soc is not None and getattr(soc, "lit", None) is not None:
             lit = float(soc.lit)
+        lit = lit * lit_scale(sim)
         if pi >= sp["pi_min"]:
             p_ext = (sp["alpha0"] + float(L("diffusion.alpha_ext")) * P["ext"] + float(L("diffusion.alpha_res")) * P["res"]) * lit ** float(L("diffusion.g_lit")) \
                 * (1.0 / max(P["rate"], 1e-9)) ** float(L("diffusion.g_cred")) * sig(float(L("diffusion.kappa")) * (pi - sp["pi_min"]))

@@ -157,7 +157,7 @@ Scope: every recommendation in `GEMINI-DESIGN.md` (parts 1-5), `gemini/NEON-PRIC
 ## J. Other items not in any Gemini round but scheduled
 - Crop and commodity layer, and the rice weight in the production table: section 12 step 3.
 - Remittances abroad (stock of emigrants by skill and destination): section 12 step 6, before the runs reach 1973. V3-61 fixes the remittance shape (Kannan and Hari 2020) and a logged level lever, with Prakash (1998) as the upper bound.
-- Health and education: not scheduled in section 12 (COVERAGE lists them as "not yet").
+- Health and education: built in step 6b (HEALTH-EDUCATION.md): Neon round 8 equations, compactly. Departures: a catchment mix replaces the travel-decay matrix; the provider logit, mission fees and Ayurveda are held; maternal mortality is a report; epidemics are expected deaths with ensemble-only outbreak waves; the 28-step order is folded into a few hooks in Sim.order.
 
 ## Counts
 Counted by status at the start of each row in the tables above (rows that carry two statuses are counted under the main one, and the "target not met" outcome rows are counted as adopted).

@@ -43,7 +43,12 @@ class Demography:
         """V3-43: the legacy cohort-component kernel (kits.cohort) steps the single-age array with the 1961-12 offsets; v3 pop bands and cell persons follow."""
         from .export import _bands
         s, m = sim.state, sim.m
-        out = self.core.step_full(self.off)
+        mx, hf = m.get("health_mort"), m.get("health_fert")                  # V3-80: the health core's factors (present only while health.on = 1)
+        off = self.off
+        if hf is not None:
+            from ..world.engines.demography import Offsets
+            off = Offsets(self.off.mort, self.off.fert * np.asarray(hf, float)[:, None], self.off.scope)
+        out = self.core.step_full(off, mort_extra=mx)
         births, deaths = self.core.births_deaths(out)
         births, deaths = float(np.sum(births)), float(np.sum(deaths))
         s.pop.n = _bands(np.asarray(self.core.N, float))

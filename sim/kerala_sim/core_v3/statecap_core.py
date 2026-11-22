@@ -20,6 +20,8 @@ import math
 
 import numpy as np
 
+from .education_core import lit_scale
+
 
 def sig(x: float) -> float:
     return 1.0 / (1.0 + math.exp(-max(-40.0, min(40.0, x))))
@@ -51,7 +53,7 @@ class StateCapCore:
     def _inputs(self, sim) -> dict:
         s, h, m, L = sim.state, sim.state.hist, sim.m, sim.L
         soc = getattr(sim, "society", None)
-        lit = float(soc.lit) if soc is not None and getattr(soc, "lit", None) is not None else float(L("labour.literacy_fallback"))
+        lit = (float(soc.lit) if soc is not None and getattr(soc, "lit", None) is not None else float(L("labour.literacy_fallback"))) * lit_scale(sim)
         p_open = float(h.get("p_dom", np.ones(13))[0]) if "p_dom" in h else 1.0
         wedge = p_open / max(float(L("ration.price")) / max(s.cal.get("ration_price0", float(L("ration.price"))), 1e-9), 1e-9)
         cul = getattr(sim, "culture", None)

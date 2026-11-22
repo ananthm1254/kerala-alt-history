@@ -1,0 +1,39 @@
+# Health and education cores (step 6b; V3-79 to V3-84)
+
+Design from Neon round 8 (`gemini/NEON-ROUND8.md`, order in `NEON-ROUND8-EXTRA.md`); data from Hydrogen round 8 (`gemini/hydrogen-r8/`). Two compact cores, `health_core.py` and `education_core.py`, with the house rules of BRIEF section 14: `health.on` and `education.on` default 0, off is bit-identical, month 1 is neutral (every effect is a ratio to the cutover), state on the 80 taluk slots, draws only with `shocks=True` on `sim.rng("health")`, every number a lever, a V3 entry each.
+
+## 1. Where they sit
+- `demog.cohort = 1` runs the legacy cohort kernel with FIXED 1961-12 offsets, so v3 rates have no trend of their own: the reference path is the 1961 rate set, and health's ratio factors are the whole movement (no double count with a trend; `demog.cbr_trend` and `cdr_trend` act only in the crude path, where health scales the crude rates by the same ratios).
+- Hooks: `Demography.step_cohort` passes `mort_extra` (4 divisions x 101 ages, the existing A-HE-5 intake) and a scaled `Offsets` for fertility, only when `health.on > 0` and `m["health_mort"]` exists. The kernel is not edited.
+- Order in `Sim.order`: `education.step` and `health.rates` before `demography.step` (both read lagged drivers); `education.after` right after demography (the literacy and schooling stocks age against the new population); `health.after` and `education.money` after `fiscal.plan` (they add only the deviation from the 1961 path to `m["W_pub"]`, which `fiscal.settle` posts).
+
+## 2. Health (Neon section 1)
+- Mortality by bracket B (infant, child, adult; maternal folded into adult women's ages at weight `health.maternal_w`): F_B,u = (A/A0)^-bA (W/W0)^-bW (N/N0)^-bN exp(-bL (L_F - L_F0)) (y/y0)^-by x epidemic excess, per taluk slot, then population-weighted to the four divisions and bounded (`health.f_min`, `f_max`). Exponents are the mid-points of Neon's ranges (levers). bL is read as the exponent per +1.0 of female literacy (Neon: "per +1.0").
+- Access A = psi_drug x (K_cap / population) with the Leontief K_cap = min(beds + a_P PHCs, staff term); the staff term is scaled so that the two arms are within `health.staff_slack` at 1961. A share `health.catchment_mix` of each slot's access is pooled over its division (the travel-decay matrix is held).
+- Water W = 0.6 water + 0.4 sanitation (Hydrogen 1D 24.2 percent safe water 1961; sanitation share a guess). Nutrition: calories index from real rice and other food per head (market plus ration), Neon's logistic around C* = 1850 kcal, ratio to the cutover. Income: real consumption per head.
+- Capital: beds, PHCs, water and the staff arrive as completions of the Plan's real spending (`plan idx` = m["Plan"] / deflator / Plan0) after a time-to-build ring; the adds at plan index 1 are calibrated to Hydrogen's 1960-70 pace (levers); depreciation 0.0025 a month. Doctors and nurses are hired from the medical and nursing graduates of the education core (lag 60 and 36 months).
+- Epidemics: cholera, smallpox, malaria hazard = base x season x risk x (1 - E), E a campaign stock that stays at its 1961 level while the campaign lever stays at its 1961 value; smallpox hazard is zero after E > 0.95 in all slots for 24 months. Plain run: expected endemic deaths only (the outbreak component is a draw; see V3-82). Ensemble: Poisson outbreak waves of 3 to 6 months on `sim.rng("health")`, capped by a share of the population. Filaria disability: held.
+- Fertility: age-specific fertility factor exp(-gY dY_F - gS dS - gFP dln(1+FP) - kM dM_F) per division, floor at TFR 0.8. M_F rises with female schooling (`aM`), S is the household-perceived infant survival (48-month lag), FP a dated outlay index (policy lever, default the 1961 level).
+- Held (published, not posted): the provider logit (public, mission, private, Ayurveda) and fees, FX-priced drugs as a money flow (published as `drug_fx_lakh`; psi_drug links to the reserve rule's licence cut `lic` with an essential-drug floor), filaria, the labour-productivity term h_prod, the matrix rows for private and mission wages.
+
+## 3. Education (Neon section 2)
+- Enrolment by stage (LP, UP, HS) and sex per slot: logit p_des = logit p0 - phiF dFeeBurden - phiW dChildWage + phiL dLpar + phiR dRexp + gamma(t), decided each June, moving p by `education.adjust`; Enr = min(p x gmax x Elig, seats) where seats = teachers x nominal pupils per teacher x shift stretch 1.25.
+- School system: government, aided and unaided shares from Hydrogen 2B; the grant-in-aid rules (`phi_direct`, `pi_parity`, `rho_appt`, `g_maint`) as levers; the aided agitation index Apol per body (relative to the cutover rules, so it starts at zero) cuts aided instruction days and freezes aided openings; parity raises the posted pay bill. The coalition signal to politics is published (held).
+- Teachers: stock per slot and stage, T' = (1 - delta) T + H, hires from the trained pool (TTC lag 24 months; B.Ed lag 12 after general graduates) bounded by the payroll ceiling; quality q = 1 / (1 + (PTR/PTR*)^2) relative to the cutover.
+- Literacy: a cohort stock by slot x band x sex (persons literate), seeded with the legacy `education/stock.py` age profile on Hydrogen 2A (crude rates converted to the 5+ base), aged by the same 1/60 band rule as the population; entry at age 10 = the seed's youngest-cohort literacy x completion ratio x quality; an adult campaign lever; deaths remove literates in proportion. Published on the 5+ base and on the 7+ base (the 1981 flag: 78.85 is the 7+ figure, 70.42 the crude).
+- Mean female schooling years (for the fertility link) are a second stock with the same ageing.
+- Colleges and skill stocks: arts and science, technical and medical streams (intake and outturn from Hydrogen 2C) with outturn lags, seats growing with the Plan (CAP_COL), stocks S_q with retirement, emigration held at 0 until a lever turns it on, graduate unemployment u_q = 1 - employment / stock with employment moving with real GDP; perceived return falls with u_q.
+- Link to the other cores: `education.lit_ratio` (5+ literacy against the cutover) multiplies the literacy that labour, diffusion, statecap, culture and groups read (one helper, `lit_scale`); with society also on, education's ratio multiplies society's value.
+
+## 4. Levers
+`health.on`, `education.on` (0); the rest are listed in `sim/policy/params/core_v3.yaml` under `health.*` and `education.*`, each with note, tier (policy or calibration) and unit; guesses say so.
+
+## 5. Tests
+`tests/test_core_v3_health.py` and `test_core_v3_education.py`: off is the old path; month 1 neutral with the core on; signs (beds, water, female literacy lower IMR; fees and child-wage raise or lower enrolment); ledger checks under 1e-6; literacy conservation; keyed draws.
+
+## 6. Built
+Built 2026-11-22 (V3-79 to V3-84 in ASSUMPTIONS.md). Files: `sim/kerala_sim/core_v3/health_core.py`, `education_core.py`; hooks in `demography.py` (mort_extra and fertility offsets), `tick.py` (order, calibrate), literacy readers in labour, diffusion, statecap, culture, groups; 91 levers `health.*` and `education.*`; tests `test_core_v3_health.py` (9) and `test_core_v3_education.py` (10); `sim/tools/hed_backtest.py`.
+- Switches: both **on by default** (user, 2026-11-22), the off path tested and bit-identical to the commit before.
+- Departures from the equations above: nutrition and income indices start moving at month 13; a lagged literacy ratio; outbreak waves only in ensembles; the Plan driver is the gate's completions.
+- Held: provider logit, fees and Ayurveda, drugs and campaign money, filaria and h_prod, skill emigration, aided money routing, the politics coalition signal (published as apol_sum), the crude-rate demography path (`demog.cohort = 0`) not wired.
+- Backtest: ASSUMPTIONS V3-84 (IMR, CBR, CDR, literacy and GER gaps against Hydrogen); the gaps come mostly from the baseline's stalled Plan and flat income, not tuned away.

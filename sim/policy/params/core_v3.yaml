@@ -2633,3 +2633,632 @@ levers:
     unit: switch
     tier: policy
     note: 'V3-73: 1 = the ration issue price is repriced each month to the scheme''s own unit cost of the month before (home procurement at the open price plus imports at the landed price, per maund supplied), set as a dated change of ration.price (the steer''s food.ration.subsidy_mode 1 at subsidy 0, repriced monthly: the 1961 cost recovery). 0 = ration.price as dated'
+  education.adjust:
+    note: 'V3-80: speed of participation to its desired level each June (seat and habit inertia; GUESS)'
+    tier: calibration
+    unit: share a June
+    value: 0.5
+  education.apol:
+    note: 'V3-80: aided-agitation index (Neon 2.2), relative to the cutover rules so it starts at zero; the shares of aided schools by managing body and the tolerance of each are GUESSES (no Hydrogen split)'
+    tier: calibration
+    unit: see keys
+    value:
+      bodies:
+        church:
+          share: 0.4
+          tol: 0.3
+        muslim:
+          share: 0.1
+          tol: 0.45
+        nss:
+          share: 0.2
+          tol: 0.35
+        other:
+          share: 0.2
+          tol: 0.5
+        sndp:
+          share: 0.1
+          tol: 0.4
+      freeze_at: 0.15
+      kdays: 2.0
+      lam_appt: 1.0
+      lam_grant: 0.5
+      threshold: 0.05
+  education.bed_lag:
+    note: 'V3-80: B.Ed course after graduation (Neon)'
+    tier: calibration
+    unit: months
+    value: 12
+  education.campaign:
+    note: 'V3-80: adult literacy campaign (Neon theta_lit x C_lit); 0 by default'
+    tier: policy
+    unit: share of illiterate adults 15-59 a year
+    value: 0.0
+  education.career_years:
+    note: 'V3-81: working life of a graduate (seeds the skill stocks from the outturn)'
+    tier: calibration
+    unit: years
+    value: 25
+  education.child_wage_mult:
+    note: 'V3-80: a shift in the child-labour wage against the general index (policy test lever)'
+    tier: policy
+    unit: multiplier
+    value: 1.0
+  education.college:
+    note: 'V3-81: Hydrogen 2C 1961 (tech = engineering plus polytechnics); the lags are Neon''s (36-60, 24-48, 36-60) mid-points'
+    tier: calibration
+    unit: seats and graduates a year, real Kerala 1961
+    value:
+      arts:
+        intake: 14200
+        lag: 36
+        outturn: 7850
+      med:
+        intake: 250
+        lag: 60
+        outturn: 165
+      tech:
+        intake: 2670
+        lag: 30
+        outturn: 1660
+  education.delta_t:
+    note: 'V3-80: teacher attrition (GUESS)'
+    tier: calibration
+    unit: a year
+    value: 0.03
+  education.emig_rate:
+    note: 'V3-81: emigration of the skilled stocks (held at 0: project_gate''s Gulf skills carry emigration until the migration step)'
+    tier: policy
+    unit: a year
+    value: 0.0
+  education.emp_elast:
+    note: 'V3-81: graduate employment against real GDP (GUESS)'
+    tier: calibration
+    unit: elasticity
+    value: 1.0
+  education.fee:
+    changes:
+    - from: 1969-07
+      value:
+        hs: 0.0
+        lp: 0.0
+        up: 0.0
+    note: 'V3-80: tuition by stage; LP and UP free under the 1958 Act (Hydrogen 2D), the HS fee of 3 a month is a GUESS, abolished from July 1969 (Hydrogen 2D: Kerala order 1969-70)'
+    tier: policy
+    unit: Rs a month
+    value:
+      hs: 3.0
+      lp: 0.0
+      up: 0.0
+  education.g_maint:
+    note: 'V3-80: per-pupil maintenance grant against 1961'
+    tier: policy
+    unit: index
+    value: 1.0
+  education.gamma:
+    note: 'V3-80: community-reform convergence trend (Neon gamma_cge); 0 by default (no exogenous trend)'
+    tier: policy
+    unit: log-odds a year
+    value:
+      hs: 0.0
+      lp: 0.0
+      up: 0.0
+  education.gmax:
+    note: 'V3-80: ceiling of the gross ratio over the net one (over-age pupils; GUESS)'
+    tier: calibration
+    unit: GER at full net participation
+    value:
+      hs: 1.0
+      lp: 1.12
+      up: 1.0
+  education.hire_speed:
+    note: 'V3-80: hiring speed on the teacher gap (GUESS)'
+    tier: calibration
+    unit: share of gap a month
+    value: 0.1
+  education.income_month0:
+    note: 'V3-80: the household income a fee is measured against (a poor household; GUESS)'
+    tier: calibration
+    unit: Rs a month
+    value: 50.0
+  education.lam_r:
+    note: 'V3-81: adaptation of perceived returns (Neon 1/36)'
+    tier: calibration
+    unit: a month
+    value: 0.0278
+  education.on:
+    note: 'V3-79: 1 = the literacy ratio reaches labour, diffusion, statecap, culture and groups, and the teacher pay deviation joins the public wage bill; 0 = reports only, the old path bit for bit (the user''s call) (user, 2026-11-22: new v3 engines on by default)'
+    tier: policy
+    unit: switch
+    value: 1
+  education.overage:
+    note: 'V3-80: over-age share of LP enrolment, turning GER into net enrolment (GUESS)'
+    tier: calibration
+    unit: share
+    value: 0.15
+  education.payroll_cap_rel:
+    note: 'V3-80: the teacher pay bill may not exceed this multiple of its cutover share of revenue (Neon: solvency cap; GUESS)'
+    tier: policy
+    unit: ratio
+    value: 1.6
+  education.phi:
+    note: 'V3-80: Neon 2.1: child labour 0.1 (LP) and 0.8-1.4 (UP, HS), parents'' literacy 1.2-2.0 (mid 1.6; halved for LP); fee 3.0 and the return weight 0.5 are GUESSES'
+    tier: calibration
+    unit: log-odds per unit
+    value:
+      child:
+        hs: 1.0
+        lp: 0.1
+        up: 1.0
+      fee: 3.0
+      par: 1.6
+      ret: 0.5
+  education.phi_direct:
+    changes:
+    - from: 1972-01
+      value: 1.0
+    note: 'V3-80: aided salaries paid direct from the Treasury; Hydrogen 2D: direct payment agreement 1972'
+    tier: policy
+    unit: share
+    value: 0.0
+  education.pi_parity:
+    note: 'V3-80: aided pay scale against government''s (Neon 0.5-1.0; the 1961 level is a GUESS)'
+    tier: policy
+    unit: ratio
+    value: 0.8
+  education.pop_real0:
+    note: 'V3-80: real Kerala 1961 census population (seed scaling)'
+    tier: calibration
+    unit: persons
+    value: 16904000
+  education.psi_u:
+    note: 'V3-81: weight of graduate unemployment in perceived returns (Neon 0.4-0.6)'
+    tier: calibration
+    unit: share
+    value: 0.5
+  education.ptr_star:
+    note: 'V3-80: Neon''s quality reference'
+    tier: calibration
+    unit: pupils per teacher
+    value: 35.0
+  education.ptr_target_mult:
+    note: 'V3-80: government''s target pupils per teacher against the cutover''s'
+    tier: policy
+    unit: multiplier
+    value: 1.0
+  education.q1_pass:
+    note: 'V3-81: matriculation pass share of HS completers (GUESS)'
+    tier: calibration
+    unit: share
+    value: 0.5
+  education.region_exp:
+    note: 'V3-80: slot participation scales with the division''s 1961 literacy to this power, renormalised to the statewide ratio (GUESS)'
+    tier: calibration
+    unit: exponent
+    value: 0.5
+  education.ret0:
+    note: 'V3-80: LP retention to completion at the cutover (GUESS); responds to the UP participation shift'
+    tier: calibration
+    unit: share
+    value: 0.75
+  education.ret_load:
+    note: 'V3-80: loading of LP retention on the UP participation log-odds shift (GUESS)'
+    tier: calibration
+    unit: weight
+    value: 0.6
+  education.rho_appt:
+    note: 'V3-80: state control of aided appointments after the 1958-59 Act type reform (the 1961 level is a GUESS)'
+    tier: policy
+    unit: share
+    value: 0.45
+  education.seat_growth:
+    note: 'V3-81: college seat growth at the 1961 plan rate (GUESS; Hydrogen''s arts intake grew 12.6 percent a year 1961-70, which the backtest reports as a gap)'
+    tier: calibration
+    unit: a year at plan index 1
+    value:
+      arts: 0.06
+      med: 0.05
+      tech: 0.04
+  education.seat_lag:
+    note: 'V3-81: time-to-build of college places'
+    tier: calibration
+    unit: months
+    value: 36
+  education.seat_slack:
+    note: 'V3-80: nominal pupils per teacher over the cutover''s (GUESS)'
+    tier: calibration
+    unit: factor
+    value: 1.1
+  education.seed.edu_rev_lakh:
+    note: 'V3-80: Hydrogen 2C 1961 education revenue spending'
+    tier: calibration
+    unit: Rs lakh a year, real Kerala
+    value: 1614.2
+  education.seed.enrol_k:
+    note: 'V3-80: Hydrogen 2B 1961'
+    tier: calibration
+    unit: thousands (girls, boys), real Kerala 1961
+    value:
+      hs:
+      - 132.8
+      - 178.4
+      lp:
+      - 1152.6
+      - 1284.2
+      up:
+      - 298.4
+      - 372.5
+  education.seed.lit_crude:
+    note: 'V3-80: Hydrogen 2A 1961 (Travancore-Cochin group, Malabar group, Dakshina Kannada, Kerala); divisions travancore and cochin take the first, islands malabar'
+    tier: calibration
+    unit: percent, crude all-age 1961
+    value:
+      canara:
+        f: 23.99
+        m: 41.38
+        t: 32.35
+      malabar:
+        f: 28.94
+        m: 48.15
+        t: 38.42
+      state:
+        f: 38.9
+        m: 54.97
+        t: 46.85
+      tc:
+        f: 44.61
+        m: 58.85
+        t: 51.68
+  education.seed.teacher_share:
+    note: 'V3-80: Hydrogen 2C 1961 teacher salaries'' share of education revenue spending'
+    tier: calibration
+    unit: share
+    value: 0.812
+  education.seed.teachers:
+    note: 'V3-80: Hydrogen 2B 1961 (Neon''s 110k total is 9 percent higher; Hydrogen used)'
+    tier: calibration
+    unit: teachers, real Kerala 1961
+    value:
+      hs: 15680
+      lp: 61850
+      up: 23420
+  education.seed.teachers_mgmt:
+    note: 'V3-80: Hydrogen 2B 1961 by management'
+    tier: calibration
+    unit: teachers
+    value:
+      aided: 60610
+      govt: 38940
+      unaided: 1400
+  education.seed.to5:
+    note: 'V3-80: crude to 5+ base, Hydrogen 2A 1961 (64.89 / 54.97 male, 45.56 / 38.90 female); the 1981 flag: 78.85 is the 7+ figure, 70.42 the crude'
+    tier: calibration
+    unit: ratio
+    value:
+      f: 1.1712
+      m: 1.1804
+  education.shift:
+    note: 'V3-80: shift-system stretch of seats (Neon)'
+    tier: calibration
+    unit: factor
+    value: 1.25
+  education.ttc_lag:
+    note: 'V3-80: TTC course length (Neon)'
+    tier: calibration
+    unit: months
+    value: 24
+  education.ttc_mult:
+    note: 'V3-80: training places against the cutover rate'
+    tier: policy
+    unit: multiplier
+    value: 1.0
+  education.ttc_rate:
+    note: 'V3-80: training places as a share of the cutover teacher stock (GUESS; covers attrition 3 percent and growth about 4 percent)'
+    tier: calibration
+    unit: share of the stock a year
+    value: 0.075
+  education.u0:
+    note: 'V3-81: graduate unemployment at the cutover (GUESS)'
+    tier: calibration
+    unit: share
+    value:
+      q1: 0.1
+      q2: 0.1
+      q3: 0.05
+      q4: 0.02
+  education.yrs_per_lit:
+    note: 'V3-80: mean schooling years per literate person at the seed (GUESS)'
+    tier: calibration
+    unit: years per literate
+    value: 5.0
+  health.a_phc:
+    note: 'V3-79: a PHC counts as this many beds in the physical arm of the capacity min (GUESS)'
+    tier: calibration
+    unit: bed equivalents per PHC
+    value: 30.0
+  health.adds0:
+    note: 'V3-79: the 1960-70 net pace of Hydrogen 1C (beds 13640 to 21650, PHCs 82 to 162, doctors 940 to 1780; nurses at the 1960-65 pace 1450 to 2180) and 1D water (24.2 to 31.2 percent); gross adds add depreciation; sanitation is a GUESS'
+    tier: calibration
+    unit: net a year at plan index 1 (real-Kerala counts; water and san as shares of households)
+    value:
+      beds: 801
+      doctors: 84
+      nurses: 146
+      phc: 8
+      san: 0.004
+      water: 0.0078
+  health.beta.access:
+    note: 'V3-79: Neon round 8 section 1.1 mid-points of the ranges (0.28-0.38, 0.22-0.30, 0.45-0.60, 0.18-0.25); Neon''s literature is unchecked'
+    tier: calibration
+    unit: elasticity (infant, child, maternal, adult)
+    value:
+    - 0.33
+    - 0.26
+    - 0.52
+    - 0.215
+  health.beta.income:
+    note: 'V3-79: Neon mid-points (deliberately low: income acts through nutrition, water and access)'
+    tier: calibration
+    unit: elasticity
+    value:
+    - 0.06
+    - 0.06
+    - 0.045
+    - 0.075
+  health.beta.literacy:
+    note: 'V3-79: Neon mid-points (0.65-0.85, 0.55-0.75, 0.40-0.55, 0.15-0.25), read as the exponent per +1.0 of female literacy (a 10-point rise lowers infant mortality by 7 percent)'
+    tier: calibration
+    unit: per +1.0 of women's literacy
+    value:
+    - 0.75
+    - 0.65
+    - 0.475
+    - 0.2
+  health.beta.nutrition:
+    note: 'V3-79: Neon mid-points (0.35-0.50, 0.45-0.60, 0.25-0.35, 0.20-0.30)'
+    tier: calibration
+    unit: elasticity
+    value:
+    - 0.425
+    - 0.525
+    - 0.3
+    - 0.25
+  health.beta.water:
+    note: 'V3-79: Neon mid-points (0.20-0.30, 0.25-0.35, 0.05-0.10, 0.10-0.15)'
+    tier: calibration
+    unit: elasticity
+    value:
+    - 0.25
+    - 0.3
+    - 0.075
+    - 0.125
+  health.campaign:
+    note: 'V3-79: campaign effort (1 = the 1961 programme): E moves to 1 - (1 - E0)/effort, effort scaled by (PHCs per head)^0.3 and drug availability. The real NSEP (from 1962) and NMEP are not baked in'
+    tier: policy
+    unit: effort against 1961
+    value:
+      cholera: 1.0
+      malaria: 1.0
+      smallpox: 1.0
+  health.catchment_mix:
+    note: 'V3-79: share of a slot''s access pooled over its division (stands for Neon''s travel-decay matrix, held; GUESS)'
+    tier: calibration
+    unit: share
+    value: 0.3
+  health.dK:
+    note: 'V3-79: depreciation of beds and PHCs (Neon: 3 percent a year)'
+    tier: calibration
+    unit: a month
+    value: 0.0025
+  health.dN:
+    note: 'V3-79: attrition of doctors and nurses (GUESS, 3.6 percent a year)'
+    tier: calibration
+    unit: a month
+    value: 0.003
+  health.drug_cost0:
+    note: 'V3-79: drugs and consumables bought by government 1961 (GUESS: 20 percent of health revenue); published, not posted (held)'
+    tier: calibration
+    unit: Rs lakh a year, real Kerala
+    value: 106.0
+  health.drug_floor:
+    note: 'V3-79: priority floor of the FX allocated to essential drugs against the reserve rule''s licence cut (Neon failure mode 4)'
+    tier: policy
+    unit: share of requirement
+    value: 0.9
+  health.drug_fx_share:
+    note: 'V3-79: imported share of drugs (Neon 0.35-0.50)'
+    tier: calibration
+    unit: share
+    value: 0.42
+  health.epi:
+    note: 'V3-79: deaths0 = Kerala 1961 deaths (Hydrogen 1D); E0 the campaign stock held at the cutover, delta its monthly speed, outbreak_rate a month and outbreak_deaths per wave (real-Kerala scale) are GUESSES; the last two act only in ensembles'
+    tier: calibration
+    unit: see keys
+    value:
+      cholera:
+        E0: 0.3
+        deaths0: 185
+        delta: 0.03
+        outbreak_deaths: 1500
+        outbreak_rate: 0.1
+      malaria:
+        E0: 0.6
+        deaths0: 32
+        delta: 0.03
+        outbreak_deaths: 300
+        outbreak_rate: 0.03
+      smallpox:
+        E0: 0.4
+        deaths0: 940
+        delta: 0.03
+        outbreak_deaths: 3000
+        outbreak_rate: 0.05
+  health.eta_n:
+    note: 'V3-79: Neon''s logistic slope'
+    tier: calibration
+    unit: per kcal
+    value: 0.004
+  health.f_max:
+    note: 'V3-79: upper bound of every mortality factor'
+    tier: calibration
+    unit: factor
+    value: 3.0
+  health.f_min:
+    note: 'V3-79: lower bound of every mortality factor (Neon stability condition)'
+    tier: calibration
+    unit: factor
+    value: 0.2
+  health.fert:
+    note: 'V3-79: Neon 1.4 mid-points: gY 0.06-0.10 per school year, aM 0.25-0.40 years of marriage age per school year, gFP 0.15-0.30, lam_s = 1/48 a month, TFR floor 0.8; kM (fertility per year of marriage age) is a GUESS; gS 1.8-2.8 is read as the exponent per unit of infant survival (a 0.04 gain lowers fertility 8 percent), the per +0.10 reading would be ten times weaker'
+    tier: calibration
+    unit: see keys
+    value:
+      aM: 0.3
+      floor: 0.8
+      fp_scale: 1.0
+      gFP: 0.22
+      gS: 2.0
+      gY: 0.08
+      kM: 0.08
+      lam_s: 0.0208
+  health.fp_index:
+    note: 'V3-79: dated outlay index (1 = 1961). Hydrogen 1C acceptors rose from 21.5k (1960) to 118.6k (1970) and 242.8k (1975); a dated path from that is the backtest''s real-drivers run, not the default'
+    tier: policy
+    unit: real family-planning outlay per head against 1961
+    value: 1.0
+  health.imr0:
+    note: 'V3-79: the 1961 infant mortality rate: Hydrogen 1A estimates 98 (1960) and 74 (1965) interpolated; Neon''s 66 is rejected (below Hydrogen''s whole 1955-65 range; SRS 1970 is 58 reported)'
+    tier: calibration
+    unit: per 1000 births
+    value: 93.0
+  health.kcal0:
+    note: 'V3-79: calorie intake per head at the cutover (GUESS, near Neon''s C* = 1850)'
+    tier: calibration
+    unit: kcal a day
+    value: 1950.0
+  health.kcal_star:
+    note: 'V3-79: Neon''s sufficiency threshold C*'
+    tier: calibration
+    unit: kcal a day
+    value: 1850.0
+  health.lag:
+    note: 'V3-79: time-to-build of the Plan''s health capital (Neon: PHCs 12-18, hospitals and waterworks 24-48)'
+    tier: calibration
+    unit: months
+    value:
+      beds: 30
+      nurses: 24
+      phc: 15
+      water: 36
+  health.maternal_w:
+    note: 'V3-79: weight of the maternal factor in the mortality of ages 15-49 (the kernel hook has no sex axis; GUESS)'
+    tier: calibration
+    unit: share
+    value: 0.08
+  health.mmr0:
+    note: 'V3-79: maternal mortality 1961, Hydrogen 1A interpolated (380 in 1960, 310 in 1965); reported only (the kernel hook has no sex axis)'
+    tier: calibration
+    unit: per 100000 births
+    value: 366.0
+  health.need_tilt:
+    note: 'V3-79: 0 = new capacity pro rata to population, 1 = fully to the slots with least capacity per head (Neon: public investment tilted to Malabar and South Canara)'
+    tier: policy
+    unit: exponent
+    value: 0.3
+  health.omega_imp:
+    note: 'V3-79: share of drug availability that depends on imports (Neon 0.5-0.7)'
+    tier: calibration
+    unit: share
+    value: 0.6
+  health.on:
+    note: 'V3-79: 1 = the health core''s factors reach demography (mortality by age and division, fertility) and its staff pay deviation joins the public wage bill; 0 = reports only, the old path bit for bit (the user''s call to switch on) (user, 2026-11-22: new v3 engines on by default)'
+    tier: policy
+    unit: switch
+    value: 1
+  health.outbreak_cap:
+    note: 'V3-79: no wave kills more than this share of the division''s people (Neon failure mode 5)'
+    tier: calibration
+    unit: share of a division
+    value: 0.005
+  health.pay_rel:
+    note: 'V3-79: relative monthly pay (GUESS); the level is solved so the seed bill is wage_share of health revenue'
+    tier: calibration
+    unit: relative pay (doctor, nurse, support)
+    value:
+    - 4.0
+    - 1.5
+    - 1.0
+  health.pop_real0:
+    note: 'V3-79: Kerala''s 1961 census population; the seeds below are real-Kerala counts and are scaled by the model''s population over this (about 1.35, Neon)'
+    tier: calibration
+    unit: persons
+    value: 16904000
+  health.ration_cal_share:
+    note: 'V3-79: the ration''s share of rice calories at the cutover (GUESS; V3-48 has ration sales but no quantity share)'
+    tier: calibration
+    unit: share
+    value: 0.15
+  health.region_tilt:
+    note: 'V3-79: per-head health capital by division (travancore, cochin, malabar, canara) before renormalising to the statewide seed (GUESS: Malabar lagged; Hydrogen has no divisional counts)'
+    tier: calibration
+    unit: relative per head
+    value:
+    - 1.2
+    - 1.1
+    - 0.7
+    - 1.0
+  health.rice_cal_share:
+    note: 'V3-79: rice''s share of calories (GUESS); the other food moves with real other-food spending'
+    tier: calibration
+    unit: share
+    value: 0.7
+  health.seed:
+    note: 'V3-79: government allopathic beds, PHCs, doctors, nurses of real Kerala 1961, Hydrogen 1C interpolated 1960 to 1965 (0.2 of the way); Neon''s PHC count (about 370) is dispensary-inclusive and is not used'
+    tier: calibration
+    unit: count, real Kerala 1961
+    value:
+      beds: 14476
+      doctors: 1016
+      nurses: 1596
+      phc: 94
+  health.seed.rev_lakh:
+    note: 'V3-79: health revenue spending 1961, Hydrogen 1C interpolated (445.2 in 1960, 862.4 in 1965)'
+    tier: calibration
+    unit: Rs lakh a year, real Kerala
+    value: 528.6
+  health.seed.san:
+    note: 'V3-79: sanitation coverage 1961 (GUESS: no Hydrogen series)'
+    tier: calibration
+    unit: share of households
+    value: 0.1
+  health.seed.water:
+    note: 'V3-79: safe water 1961 by division (travancore, cochin, malabar, canara), Hydrogen 1D (Kerala 24.2, South Canara 22.0); islands take malabar''s'
+    tier: calibration
+    unit: share of households
+    value:
+    - 0.242
+    - 0.242
+    - 0.242
+    - 0.22
+  health.staff_slack:
+    note: 'V3-79: the staff arm exceeds the physical arm by this share at the seed, so beds bind first (GUESS)'
+    tier: calibration
+    unit: share
+    value: 0.15
+  health.staff_w:
+    note: 'V3-79: doctors and nurses in the staff arm of the Leontief min (GUESS)'
+    tier: calibration
+    unit: weights
+    value:
+    - 0.6
+    - 0.4
+  health.support_per_bed:
+    note: 'V3-79: support staff per bed in the pay bill (GUESS)'
+    tier: calibration
+    unit: heads
+    value: 1.5
+  health.wage_share:
+    note: 'V3-79: wages'' share of health revenue spending (GUESS)'
+    tier: calibration
+    unit: share
+    value: 0.55
