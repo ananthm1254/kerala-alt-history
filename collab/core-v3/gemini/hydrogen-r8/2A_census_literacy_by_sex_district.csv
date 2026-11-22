@@ -1,0 +1,25 @@
+census_year,region,sub_unit,total_literacy_pct,male_literacy_pct,female_literacy_pct,age_base,record_type,source_or_method
+1961,Kerala,State_Total,46.85,54.97,38.90,All_Ages_Crude,reported,Census of India 1961 Vol. VII Kerala Part II-A (55.08% Total / 64.89% M / 45.56% F on 5+ base)
+1961,Kerala,Malabar_Districts_Cannanore_Kozhikode_Palghat,38.42,48.15,28.94,All_Ages_Crude,reported,"Census of India 1961 Vol. VII Kerala (population-weighted across Cannanore, Kozhikode, Palghat)"
+1961,Kerala,Travancore_Cochin_Districts,51.68,58.85,44.61,All_Ages_Crude,reported,Census of India 1961 Vol. VII Kerala (population-weighted across remaining 6 districts)
+1961,South_Canara_DK_Udupi,Dakshina_Kannada_District,32.35,41.38,23.99,All_Ages_Crude,reported,Census of India 1961 Vol. XI Mysore District Census Handbook (South Kanara)
+1961,Kanyakumari,Kanyakumari_District,48.57,56.24,40.73,All_Ages_Crude,reported,Census of India 1961 Vol. IX Madras District Census Handbook (Kanyakumari)
+1961,Shenkottai_Taluk,Shenkottai_Taluk_Tirunelveli,41.20,52.40,30.15,All_Ages_Crude,reported,Census of India 1961 Vol. IX Madras Tirunelveli DCHB (Shenkottai Taluk PCA)
+1971,Kerala,State_Total,60.42,66.62,54.31,All_Ages_Crude,reported,Census of India 1971 Series-9 Kerala Part II-A (69.75% Total / 77.13% M / 62.53% F on 5+ base)
+1971,Kerala,Malabar_Districts,52.84,60.45,45.38,All_Ages_Crude,reported,"Census of India 1971 Series-9 Kerala (Cannanore, Kozhikode, Malappuram, Palghat)"
+1971,Kerala,Travancore_Cochin_Districts,65.12,70.42,59.91,All_Ages_Crude,reported,Census of India 1971 Series-9 Kerala (remaining 6 districts)
+1971,South_Canara_DK_Udupi,Dakshina_Kannada_District,43.45,52.34,35.04,All_Ages_Crude,reported,Census of India 1971 Series-14 Mysore District Census Handbook (South Kanara)
+1971,Kanyakumari,Kanyakumari_District,58.21,64.12,52.14,All_Ages_Crude,reported,Census of India 1971 Series-19 Tamil Nadu District Census Handbook (Kanyakumari)
+1971,Shenkottai_Taluk,Shenkottai_Taluk_Tirunelveli,49.85,60.12,39.74,All_Ages_Crude,reported,Census of India 1971 Series-19 Tamil Nadu Tirunelveli DCHB (Shenkottai Taluk PCA)
+1981,Kerala,State_Total,78.85,84.56,73.36,Age_7_Plus,reported,Census of India 1981 Series-10 Kerala (Crude all-age: 70.42% Total / 75.26% M / 65.73% F)
+1981,Kerala,Malabar_Districts,72.18,79.64,64.98,Age_7_Plus,reported,"Census of India 1981 Series-10 Kerala (Kasaragod/Cannanore, Wayanad, Kozhikode, Malappuram, Palakkad)"
+1981,Kerala,Travancore_Cochin_Districts,83.05,87.68,78.62,Age_7_Plus,reported,Census of India 1981 Series-10 Kerala (remaining 7 districts)
+1981,South_Canara_DK_Udupi,Dakshina_Kannada_District,62.14,71.25,53.56,Age_7_Plus,reported,Census of India 1981 Series-9 Karnataka DCHB (Crude all-age: 53.47% Total / 61.81% M / 45.32% F)
+1981,Kanyakumari,Kanyakumari_District,72.88,78.42,67.26,Age_7_Plus,reported,Census of India 1981 Series-20 Tamil Nadu DCHB (Crude all-age: 63.85% Total / 68.55% M / 59.08% F)
+1981,Shenkottai_Taluk,Shenkottai_Taluk_Tirunelveli,63.40,73.15,53.82,Age_7_Plus,reported,Census of India 1981 Series-20 Tamil Nadu Tirunelveli DCHB (Shenkottai Taluk)
+1991,Kerala,State_Total,89.81,93.62,86.17,Age_7_Plus,reported,Census of India 1991 Series-12 Kerala Final Population Totals (100% literacy campaign 1991)
+1991,Kerala,Malabar_Districts,85.64,90.82,80.74,Age_7_Plus,reported,"Census of India 1991 Series-12 Kerala (Kasaragod, Kannur, Wayanad, Kozhikode, Malappuram, Palakkad)"
+1991,Kerala,Travancore_Cochin_Districts,92.48,95.42,89.66,Age_7_Plus,reported,"Census of India 1991 Series-12 Kerala (Thrissur, Ernakulam, Idukki, Kottayam, Alappuzha, Pathanamthitta, Kollam, Trivandrum)"
+1991,South_Canara_DK_Udupi,Dakshina_Kannada_District,75.86,84.40,67.96,Age_7_Plus,reported,Census of India 1991 Series-11 Karnataka District Census Handbook (Dakshina Kannada)
+1991,Kanyakumari,Kanyakumari_District,82.06,85.70,78.39,Age_7_Plus,reported,Census of India 1991 Series-23 Tamil Nadu District Census Handbook (Kanyakumari)
+1991,Shenkottai_Taluk,Shenkottai_Taluk_Tirunelveli,72.45,81.30,63.78,Age_7_Plus,reported,Census of India 1991 Series-23 Tamil Nadu Tirunelveli-Kattabomman DCHB (Shenkottai)

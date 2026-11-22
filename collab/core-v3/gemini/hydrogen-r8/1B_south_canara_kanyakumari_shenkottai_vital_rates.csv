@@ -1,0 +1,15 @@
+year,region,cbr,cdr,imr,tfr,le_male,le_female,mmr,record_type,source_or_method
+1955,South_Canara_DK_Udupi,41.5,18.2,115.0,5.50,43.0,44.0,480,estimated,Madras/Mysore Census 1951-61 intercensal & CRS adjusted estimates
+1961,South_Canara_DK_Udupi,39.2,14.8,95.0,5.20,48.5,50.2,410,estimated,Census of India 1961 Mysore District Census Handbook (South Kanara)
+1971,South_Canara_DK_Udupi,33.4,10.5,72.0,4.50,55.8,58.1,310,estimated,Census of India 1971 & RGI District Fertility/Mortality Indirect Estimates
+1981,South_Canara_DK_Udupi,27.8,8.1,54.0,3.40,61.5,64.8,210,estimated,Census of India 1981 RGI Occasional Paper No. 5 of 1988 (Brass indirect method)
+1990,South_Canara_DK_Udupi,21.5,6.9,36.0,2.40,65.9,70.2,135,estimated,Census of India 1991 District Estimates & Karnataka HDR 1999
+1955,Kanyakumari,38.5,14.5,92.0,4.90,48.0,49.5,390,estimated,Travancore-Cochin Vital Statistics & Madras Census 1951-61 reverse survival
+1961,Kanyakumari,35.6,11.8,76.0,4.50,53.2,55.1,320,estimated,Census of India 1961 Madras Vol. IX District Census Handbook (Kanyakumari)
+1971,Kanyakumari,29.8,9.2,58.0,3.80,58.9,61.2,240,estimated,Census of India 1971 Tamil Nadu & RGI Indirect Child Mortality Estimates
+1981,Kanyakumari,24.6,7.6,44.0,2.90,63.4,66.5,170,estimated,Census of India 1981 RGI Occasional Paper No. 5 of 1988 (Brass indirect method)
+1990,Kanyakumari,19.8,6.7,27.0,2.10,67.1,71.0,110,estimated,Census of India 1991 District Estimates & Tamil Nadu Vital Statistics (CRS/RGI)
+1961,Shenkottai_Taluk,37.8,14.2,94.0,4.80,50.5,51.8,NA,estimated,Census of India 1961 Tirunelveli DCHB taluk vital/age structure (reverse survival)
+1971,Shenkottai_Taluk,32.5,11.1,74.0,4.20,55.4,56.9,NA,estimated,Census of India 1971 Tirunelveli DCHB taluk age-sex distribution
+1981,Shenkottai_Taluk,27.4,9.0,56.0,3.30,60.1,62.0,NA,estimated,Census of India 1981 Tirunelveli DCHB & Tamil Nadu CRS taluk returns
+1990,Shenkottai_Taluk,22.1,7.5,38.0,2.40,64.2,66.8,NA,estimated,Census of India 1991 Tirunelveli-Kattabomman DCHB & Tamil Nadu CRS

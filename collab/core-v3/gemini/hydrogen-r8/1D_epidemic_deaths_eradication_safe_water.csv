@@ -1,0 +1,18 @@
+year,region,cholera_deaths,smallpox_deaths,malaria_deaths,campaign_milestones,safe_water_hh_pct,record_type,source_or_method
+1955,Kerala,1420,2180,890,NMCP DDT spraying launched 1953-54 across Travancore-Cochin & Malabar,18.5,estimated,Travancore-Cochin & Madras Public Health Reports 1955; water est. from NSS 7th/11th Rd
+1958,Kerala,640,1650,210,National Malaria Eradication Programme (NMEP) launched April 1958,21.0,reported,Kerala DHS Administration Report 1958-59 (deaths); water interpolated
+1961,Kerala,185,940,32,NMEP attack phase; National Smallpox Eradication Programme (NSEP) started 1962,24.2,reported,Kerala DHS Vital Statistics 1961 & Census 1961 Housing Tables
+1965,Kerala,310,145,4,Kerala enters NMEP consolidation/maintenance phase (1964-65); NSEP mass vaccination,27.5,reported,Kerala DHS Annual Report 1965-66 & Statistics for Planning
+1970,Kerala,48,12,0,Last indigenous smallpox outbreaks contained (1970-71); Zero indigenous malaria transmission,31.2,reported,Kerala DHS Annual Report 1970-71 & WHO Smallpox Eradication Registry
+1975,Kerala,22,0,2,India declared Smallpox-free (July 1975; WHO global certification April 1977),34.8,reported,Kerala DHS Annual Report 1975-76 & RGI Cause of Death Survey
+1980,Kerala,14,0,6,Modified Plan of Operation (MPO) for Malaria (1977) prevents focal resurgence; ORT/Cholera control,37.4,reported,Census of India 1981 Series-10 Kerala Household Tables (tap/tubewell/handpump; 82% incl. protected wells)
+1985,Kerala,9,0,4,Universal Immunization Programme (UIP) launched 1985; diarrhoeal mortality sharp decline,52.6,estimated,Kerala DHS Report 1985-86; water interpolated between 1981 & 1991 Census
+1990,Kerala,6,0,5,Statewide safe water & sanitation drive; UIP coverage >85%,68.9,reported,Census of India 1991 Kerala Housing & Amenities (tap/handpump/tubewell + covered well)
+1961,South_Canara_DK_Udupi,95,410,145,NMEP DDT indoor residual spraying (1958) breaks coastal/ghat malaria transmission,22.0,reported,Mysore Public Health Report 1961 & South Kanara DCHB 1961
+1971,South_Canara_DK_Udupi,28,15,8,NMEP maintenance phase; NSEP mass vaccination campaign completed,29.5,reported,Mysore Health Directorate Report 1971 & South Kanara DCHB 1971
+1981,South_Canara_DK_Udupi,11,0,12,Smallpox eradicated (1977); MPO malaria surveillance in Dakshina Kannada,36.8,reported,Census of India 1981 Karnataka Household Tables (Dakshina Kannada)
+1990,South_Canara_DK_Udupi,4,0,9,UIP & Rural Water Supply Programme expansion in DK/Udupi,54.2,reported,Census of India 1991 Karnataka Housing & Amenities (Dakshina Kannada)
+1961,Kanyakumari,62,280,55,NMEP consolidation phase (1961); Kanyakumari among first districts cleared of endemic malaria,28.5,reported,Madras Public Health Report 1961 & Kanyakumari DCHB 1961
+1971,Kanyakumari,18,4,1,NSEP mass vaccination; Expanded Programme on Immunization groundwork,36.4,reported,Tamil Nadu Public Health Report 1971 & Kanyakumari DCHB 1971
+1981,Kanyakumari,7,0,3,Smallpox eradicated (1977); Tamil Nadu Nutritious Noon Meal & Water Supply schemes,44.6,reported,Census of India 1981 Tamil Nadu Household Tables (Kanyakumari)
+1990,Kanyakumari,3,0,2,Near-universal rural piped/handpump water access in Kanyakumari,63.5,reported,Census of India 1991 Tamil Nadu Housing & Amenities (Kanyakumari)

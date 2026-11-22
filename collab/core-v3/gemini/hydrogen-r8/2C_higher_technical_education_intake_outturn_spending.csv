@@ -1,0 +1,17 @@
+year,region,arts_sci_colleges,arts_sci_intake,arts_sci_outturn,engg_colleges,engg_intake,engg_outturn,med_colleges,med_intake,med_outturn,polytechnics,poly_intake,poly_outturn,edu_rev_lakh,edu_cap_lakh,grant_in_aid_lakh,teacher_salary_share_pct,record_type,source_or_method
+1956,Kerala,42,9850,5420,1,160,115,1,100,68,6,640,410,698.4,54.2,312.0,78.5,reported,Kerala Statistics for Planning 1972 & Budget Papers 1957-58
+1961,Kerala,48,14200,7850,6,890,540,2,250,165,15,1780,1120,1614.2,148.5,845.6,81.2,reported,Kerala Economic Review 1962 & Kerala Education Commission Report 1999
+1965,Kerala,98,28400,14620,6,1160,820,4,480,310,17,2240,1480,2835.4,192.0,1580.4,83.4,reported,Kerala Economic Review 1966 & Directorate of Collegiate/Technical Education
+1970,Kerala,118,41200,22450,6,1180,940,4,520,415,18,2360,1620,5982.6,215.4,3540.2,85.6,reported,Kerala Economic Review 1971 & Statistics for Planning 1977 (Direct Payment 1972)
+1975,Kerala,126,48600,27840,6,1240,985,4,550,460,19,2540,1780,12460.8,284.0,7680.5,87.4,reported,Kerala Economic Review 1976 & Budget in Brief 1976-77
+1980,Kerala,134,56400,32150,6,1380,1080,4,600,510,21,2980,2040,21845.0,412.5,13540.0,88.8,reported,Kerala Economic Review 1981 & Kerala Education Commission Report 1999
+1985,Kerala,168,72800,41200,8,1760,1320,5,700,585,26,3840,2610,41280.4,645.2,25890.2,89.5,reported,Kerala Economic Review 1986 & Directorate of Technical Education
+1990,Kerala,174,81400,46850,9,2140,1580,5,750,640,31,4680,3190,76420.5,980.4,47850.0,90.4,reported,Kerala Economic Review 1991 & RBI State Finances (1990-91)
+1961,South_Canara_DK_Udupi,8,2150,1180,2,360,210,1,150,95,2,280,180,NA,NA,NA,NA,reported,Mysore Statistical Abstract 1961-62 (Manipal/Surathkal/Mangalore institutions)
+1971,South_Canara_DK_Udupi,19,6420,3540,2,480,360,1,200,155,3,460,310,NA,NA,NA,NA,reported,Mysore District Statistical Abstract (Dakshina Kannada) 1971-72
+1981,South_Canara_DK_Udupi,41,14850,8420,3,740,540,1,220,185,5,820,560,NA,NA,NA,NA,reported,Karnataka Higher Education Statistics 1981-82 (Mangalore University area)
+1990,South_Canara_DK_Udupi,54,21400,12650,5,1320,940,2,350,265,8,1420,980,NA,NA,NA,NA,reported,Karnataka Directorate of Collegiate/Technical Education 1990-91
+1961,Kanyakumari,3,980,540,0,0,0,0,0,0,1,120,75,NA,NA,NA,NA,reported,Madras Educational Statistics 1961-62 & Kanyakumari DCHB 1961
+1971,Kanyakumari,9,3420,1890,0,0,0,0,0,0,2,260,175,NA,NA,NA,NA,reported,Tamil Nadu Statistical Handbook 1972 & Kanyakumari DCHB 1971
+1981,Kanyakumari,13,5640,3210,1,180,0,0,0,0,3,440,295,NA,NA,NA,NA,reported,Tamil Nadu Collegiate/Technical Education Report 1981-82
+1990,Kanyakumari,16,7480,4350,3,660,410,0,0,0,5,780,520,NA,NA,NA,NA,reported,Tamil Nadu Statistical Handbook 1991 & Kanyakumari DCHB 1991

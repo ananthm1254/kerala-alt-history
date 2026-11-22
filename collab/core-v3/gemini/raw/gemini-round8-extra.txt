@@ -1,0 +1,198 @@
+ Gemini Kerala Health And Education SFC Engine Specification https://share.gemini.google/h04vJMu6ZkgV Created with Neon 22 November 2026 at 16:26 Published on 22 November 2026 at 16:28You said Write the exact monthly execution order (pseudocode) and the Stock-Flow Consistent transaction-flow … Write the exact monthly execution order (pseudocode) and the Stock-Flow Consistent transaction-flow and balance-sheet matrices linking the Health and Education engine to the 13 production sectors, Budget Heads, FX Reserve, and 450 household cells.To prevent circularity between contemporaneous income, morbidity, enrolment, and public spending, the engine enforces a strict begin-of-month stock \to within-month flow \to end-of-month stock cadence. Every behavioral multiplier reads begin-of-month stocks (t) or prior-month macro signals (t-1), while all rupee and FX flows clear simultaneously before advancing stocks to t+1.1. Monthly Execution Order (Pseudocode)Pythondef step_health_education_month(t: int, state: SimState, levers: DatedLevers, ensemble_id: int) -> None:
+    """
+    Executes one monthly tick (t -> t+1) for the Health & Education Engine.
+    Dimensions: i in 0..449 (HH cells), u in 0..79 (taluks), g in {M,F},
+                a in 0..100 (cohorts), e in {LP,UP,HS,UG,Tech,Med},
+                p in {pub,mis,pri,ayu}, v in {chol,spox,mal,fil},
+                b in {Church,NSS,SNDP,Muslim,Other}, q in {q1,q2,q3,q4}.
+    """
+
+    # =========================================================================
+    # PHASE 0: LOAD DATED LEVERS & EXTERNAL ENGINE SNAPSHOTS (READ-ONLY)
+    # =========================================================================
+    L_t = levers.at(t)  # Fees, phi_direct, pi_parity, rho_appt, grants, campaign budgets, FX floors
+    m_t = t % 12        # Calendar month (0=Jan ... 5=Jun academic intake ... 11=Dec)
+
+    # Read from Macro / Ration / FX / Labour engines (predetermined at start of tick t)
+    y_cell     = state.hh.disp_income_lag         # [450] lagged 1 month to avoid income-fee circularity
+    cal_cell   = state.ration.cal_pc + state.market.cal_pc  # [450] daily kcal/head
+    w_unsk_u   = state.labour.unskilled_wage_u    # [80] local casual/agri wage
+    w_skill_q  = state.labour.skill_wage_q        # [4] domestic wages by skill tier
+    w_ext_q    = L_t.external_wage_q              # [4] rest-of-India / Gulf wage lever
+    fx_alloc   = state.fx.allocate_priority(      # FX budget allocation vs. required imports
+        req_drugs=compute_drug_fx_req(state, L_t),
+        req_vacc=compute_campaign_fx_req(state, L_t),
+        req_lab=compute_lab_fx_req(state, L_t),
+        floor_drugs=L_t.fx_essential_drug_floor
+    )
+
+    # =========================================================================
+    # PHASE 1: SUPPLY CAPACITIES, FX BOTTLENECKS & EDUCATION-ACT POLITICS
+    # =========================================================================
+    # 1a. FX Availability Multipliers in [0, 1]
+    psi_drug = 1.0 - PARAMS.omega_imp * (1.0 - min(1.0, fx_alloc.drugs / max(1e-9, fx_alloc.req_drugs)))
+    psi_vacc = min(1.0, fx_alloc.vacc / max(1e-9, fx_alloc.req_vacc))
+
+    # 1b. Taluk Health Capacity (Leontief beds/PHCs vs. doctors/nurses, gated by drugs)
+    K_cap_u = psi_drug * np.minimum(
+        PARAMS.a_B * state.health.beds_u + PARAMS.a_P * state.health.phc_u,
+        PARAMS.a_D * state.health.doctors_u + PARAMS.a_N * state.health.nurses_u
+    )
+    # Spatial catchment across neighbouring taluks using precomputed decay matrix W_catch[80,80]
+    A_raw_u = (W_catch @ K_cap_u) / np.maximum(1.0, W_catch @ state.demo.pop_u)
+
+    # 1c. Aided-School Politics (1957-59 Education Act Friction)
+    A_pol_b = state.edu.aided_share_b * np.maximum(
+        0.0,
+        PARAMS.lam_appt * (L_t.rho_appt - PARAMS.rho_tol_b)
+        + PARAMS.lam_fee * (L_t.fee_cap_aided - PARAMS.fee_req_b)
+        - PARAMS.lam_grant * (L_t.g_maint - state.edu.g_maint_prev)
+    )
+    agitation_total = A_pol_b.sum()
+    if agitation_total > PARAMS.A_pol_thresh:
+        inst_days_mult_aided = max(0.5, 1.0 - PARAMS.agitation_closure_slope * (agitation_total - PARAMS.A_pol_thresh))
+        aided_expansion_freeze_b = (A_pol_b > PARAMS.A_pol_body_thresh)
+    else:
+        inst_days_mult_aided = 1.0
+        aided_expansion_freeze_b = np.zeros(5, dtype=bool)
+
+    # 1d. School Seat Capacity & PTR Learning Quality
+    C_seat = 1.25 * state.edu.nominal_seats_emu  # Up to 25% shift-system stretch
+    PTR_eu = state.edu.enr_eu / np.maximum(1.0, state.edu.teachers_eu)
+    q_eu   = (1.0 / (1.0 + (PTR_eu / PARAMS.PTR_star)**2)) * (state.edu.K_sch_eu / state.edu.K_sch_star_eu)**0.2
+    q_eu   *= blend_inst_days(state.edu.aided_share_eu, inst_days_mult_aided)
+
+    # =========================================================================
+    # PHASE 2: HEALTH DEMAND, EPIDEMICS & EDUCATION ENROLMENT
+    # =========================================================================
+    # 2a. Provider Choice (Public, Mission, Private, Ayurveda) — Bounded Congestion Logit
+    wait_pu = PARAMS.wait_max * np.tanh(state.health.util_lag_pu / PARAMS.util_scale)
+    s_piu   = multinomial_logit_providers(
+        theta_pi=PARAMS.theta_pi, Q_p=state.health.efficacy_p,
+        P_pu=state.health.fees_pu, y_i=y_cell, wait_pu=wait_pu
+    )
+    visits_piu = s_piu * state.health.base_visit_rate_i[:, None] * state.demo.pop_iu
+    oop_fees_p = np.einsum("piu,pu->p", visits_piu, state.health.fees_pu)  # Total OOP fees by provider
+    phi_afford = compute_affordability_weight(s_piu, state.health.fees_pu, y_cell)
+    A_eff_ui   = A_raw_u[:, None] * phi_afford
+
+    # 2b. Epidemics (Deterministic Expectation vs. Ensemble Outbreak Draws)
+    R_vu   = compute_epidemic_risk(state.health.W_u, state.demo.density_u, state.health.unvax_share_u)
+    lam_vu = BASELINE.lam_vu * PARAMS.season_vm[:, m_t:m_t+1] * R_vu * (1.0 - state.health.E_vu)
+    lam_vu[SMALLPOX, state.health.smallpox_eradicated_u] = 0.0
+
+    if ensemble_id == 0:
+        cases_vu = lam_vu * state.demo.pop_u[None, :]
+    else:
+        cases_vu = draw_ensemble_outbreaks(lam_vu, state.demo.pop_u, state.health.active_waves_vu, rng)
+
+    h_epi_au     = compute_excess_mortality(cases_vu, state.demo.pop_u, state.health.phc_u)
+    sick_days_iu = compute_morbidity_days(cases_vu, state.health.filaria_chronic_u, A_eff_ui)
+
+    # 2c. Education Enrolment (Full Intake/Transition in June; Monthly Attrition Otherwise)
+    if m_t == 5:  # Academic year start (June)
+        p_des = logistic_enrolment_demand(
+            nu_0=BASELINE.nu_egi, fees=L_t.fees_eu, stipends=L_t.stipends_ei,
+            y_i=y_cell, w_child=w_unsk_u, L_par=state.edu.parent_lit_i,
+            r_exp=state.edu.r_exp_eg, comm_shift=L_t.gamma_cge
+        )
+        enr_new = ration_by_seats(p_des * state.demo.elig_egiu, C_seat)
+        state.edu.enr_egiu = enr_new
+    else:
+        # Monthly poverty/wage-shock dropout only
+        drop_rate = compute_monthly_dropout(y_cell, w_unsk_u, L_t.stipends_ei)
+        state.edu.enr_egiu *= (1.0 - drop_rate)
+
+    # =========================================================================
+    # PHASE 3: COMPUTE & EXPORT RATES TO DEMOGRAPHY, PRODUCTION & POLITICS
+    # =========================================================================
+    # 3a. Nutrition Saturating Index
+    N_eff_i = 1.0 / (1.0 + np.exp(-PARAMS.eta_N * (cal_cell - PARAMS.C_star)))
+
+    # 3b. Age-Specific Mortality Hazards (relative to 1961 baseline, bounded)
+    mu_agiu = compute_mortality_hazards(
+        mu_0=BASELINE.mu_agiu,
+        A_ratio=A_eff_ui / BASELINE.A_eff_ui,
+        W_ratio=state.health.W_u / BASELINE.W_u,
+        N_ratio=N_eff_i / BASELINE.N_eff_i,
+        dL_F=state.edu.lit_F_15_49_i - BASELINE.lit_F_15_49_i,
+        y_ratio=y_cell / BASELINE.y_cell,
+        h_epi=h_epi_au
+    )
+    mu_agiu = np.clip(mu_agiu, PARAMS.mu_min_a, 0.25)
+
+    # 3c. Monthly Age-Specific Fertility (Coale-Trussell + Adaptive IMR Lag)
+    M_F_i = BASELINE.M_F_i + PARAMS.a_M * (state.edu.yrs_F_i - BASELINE.yrs_F_i) \
+                           + PARAMS.a_emp * (state.labour.flfp_i - BASELINE.flfp_i)
+    f_aiu = compute_fertility_rates(
+        M_F_i=M_F_i, g_0=BASELINE.g_ai,
+        dY_F=state.edu.yrs_F_i - BASELINE.yrs_F_i,
+        dS_inf=state.health.S_inf_exp_i - BASELINE.S_inf_i,
+        dFP=np.log1p(L_t.fp_outlay_pc_u) - np.log1p(BASELINE.fp_outlay_pc_u)
+    )
+    f_aiu = enforce_tfr_floor(f_aiu, min_tfr=0.8)
+
+    # 3d. Labour Productivity Multiplier -> Export to 13 Production Sectors
+    h_prod_i = (1.0 - sick_days_iu.mean(axis=1) / 30.0) * (N_eff_i ** PARAMS.theta_N) \
+               * (1.0 - PARAMS.theta_fil * state.health.filaria_chronic_i)
+
+    state.exports.to_demography = (mu_agiu, f_aiu)
+    state.exports.to_production = h_prod_i
+    state.exports.to_politics   = (A_pol_b, state.edu.lit_total_u, state.edu.u_grad_q)
+
+    # =========================================================================
+    # PHASE 4: SFC FINANCIAL FLOWS, BUDGET HEADS & PROJECT GATE
+    # =========================================================================
+    flows = compute_sfc_flows(state, L_t, visits_piu, oop_fees_p, fx_alloc)
+    # Post to Treasury Revenue Heads: REV_HEALTH, REV_EDU_GOV, REV_EDU_AID, REV_FP_CAMP, REV_STIPEND
+    state.budget.post_revenue_flows(flows.rev_heads)
+    # Post to Plan Project Gate Capital Heads: CAP_HOSP, CAP_WATER, CAP_SCH, CAP_COL
+    completions = state.plan.advance_project_gate(t, flows.cap_tranches, aided_expansion_freeze_b)
+    # Post Sector Purchases (Construction, Mfg/Pharma, Agri/Meals) & FX Debits
+    state.sectors.post_demand(flows.sector_purchases)
+    state.fx.post_imports(flows.fx_imports)
+    state.hh.post_transfers_and_wages(flows.hh_wages, flows.hh_stipends, flows.hh_fees, flows.hh_donations)
+    state.providers.post_accounts(flows.provider_ledger)
+
+    assert_sfc_invariants(flows, tol=1e-9)  # Hard-fail if any rupee is created or lost
+
+    # =========================================================================
+    # PHASE 5: STOCK UPDATES, COHORT ADVECTION & INDICATOR LOGGING (t -> t+1)
+    # =========================================================================
+    # 5a. Demography Kernel advances population using exported (mu_agiu, f_aiu)
+    demo_next = state.demo.step_month(mu_agiu, f_aiu)
+
+    # 5b. Cohort Literacy Advection (No Macro Leakage)
+    lp_comp_gi = state.edu.compute_lp_completers(q_eu[LP])
+    state.edu.L_agi = advect_cohort_literacy(state.edu.L_agi, demo_next, lp_comp_gi)
+    if L_t.adult_lit_campaign_funded:
+        state.edu.L_agi[15:56] += PARAMS.theta_lit * L_t.C_lit_u * (1.0 - state.edu.L_agi[15:56])
+
+    # 5c. Teacher Training, Higher-Ed Pipelines, Skill Stocks & Emigration
+    new_teachers   = state.edu.advance_teacher_pipeline(t)
+    hired_teachers = hire_teachers_within_budget(new_teachers, state.edu.teacher_pool, L_t.hiring_cap)
+    state.edu.teachers_emu = (1.0 - PARAMS.delta_T) * state.edu.teachers_emu + hired_teachers
+
+    grads_q = state.edu.advance_college_pipelines(t)  # Outputs q1..q4 (incl. Med/Nursing -> Health)
+    emig_qi = compute_skill_emigration(state.edu.S_qi, state.edu.u_grad_q, w_ext_q, w_skill_q, L_t.mig_open)
+    state.edu.S_qi = (1.0 - PARAMS.delta_ret_q) * state.edu.S_qi + grads_q - emig_qi + state.mig.ret_qi
+    state.edu.u_grad_q = np.maximum(0.0, 1.0 - state.labour.emp_q / np.maximum(1.0, state.edu.S_qi.sum(axis=1)))
+
+    # 5d. Physical Capital & Staff Stocks (Health + Education + Water/Sanitation)
+    state.health.update_stocks(completions.health, grads_q[Q4_MED], emig_qi[Q4_MED], PARAMS.delta_K)
+    state.edu.update_school_stocks(completions.edu, PARAMS.delta_K)
+    state.health.W_u = np.clip((1.0 - PARAMS.delta_W) * state.health.W_u + completions.water_idx, 0.1, 1.0)
+
+    # 5e. Campaign Stocks & Adaptive Expectations
+    state.health.E_vu = np.clip(
+        (1.0 - PARAMS.delta_v[:, None]) * state.health.E_vu
+        + PARAMS.theta_v[:, None] * (L_t.camp_spend_vu * psi_vacc / state.demo.pop_u) * (state.health.phc_u / BASELINE.phc_u)**0.3,
+        0.0, 0.99
+    )
+    state.health.S_inf_exp_i += (1.0 / 48.0) * ((1.0 - demo_next.imr_i) - state.health.S_inf_exp_i)
+    state.edu.r_exp_eg       += (1.0 / 36.0) * (compute_realized_returns(w_skill_q, w_unsk_u, state.edu.u_grad_q) - state.edu.r_exp_eg)
+    state.health.util_lag_pu  = compute_utilization(visits_piu, state.health.capacity_pu)
+
+    # 5f. Encyclopaedia Milestone Indicators (No Proper Names)
+    log_encyclopaedia_indicators(t, state, L_t, agitation_total, completions)
+2. Stock-Flow Consistent Transaction-Flow Matrix (TFM)Sign Convention (Godley–Lavoie): + = source of funds (cash inflow / liability increase); - = use of funds (cash outflow / asset acquisition). Every row sums to 0 (every rupee paid is received elsewhere) and every column sums to 0 (every sector's budget constraint holds identically).To keep the matrix compact while preserving exact routing into your 13-sector Input-Output core, the 13 Production Sectors column explicitly tags the target sector code in each row ([Agri], [Mfg], [Const], [Util]). Providers consolidates non-state healthcare (mission, private allopathic, private Ayurveda) and non-state schools (aided managements, unaided schools).Transaction / Flow (Monthly Rupees)Households (450 cells)13 Production SectorsNon-State Providers (Aided/Mis/Pri)Treasury: Revenue BudgetPlan: Capital / Project GateCentral Bank / FX Reserve & RoWRow Sum1. Public Health & Govt School Wages (REV_HEALTH, REV_EDU_GOV)+WH+Epub​00−WH+Epub​0002. Aided Teacher Wages — Direct Treasury Pay (ϕdirect​, REV_EDU_AID)+Waid,dir00−Waid,dir0003. Aided (Manager-Routed), Mission & Private Wages+Wpriv0−Wpriv00004. Grants-in-Aid (Maintenance + Non-Direct Salary, REV_EDU_AID)00+Gaid−Gaid0005. Out-of-Pocket Fees (Private/Mission Health, Unaided Tuition)−Foop0+Foop00006. Targeted Stipends & Scholarships (REV_STIPEND)+Subedu00−Subedu0007. Mid-Day Meals & Hospital Diets ([Agri / Food])0+Cmeal−Cprivmeal​−Cpubmeal​0008. Domestic Drugs, Ayurveda, Textbooks & Supplies ([Mfg / Print])0+Ddom−Dprivdom​−Dpubdom​0009. Imported Drugs, Vaccines, DDT & Lab Equip. (FX_DRUGS/VACC/LAB)00−MprivFX​−MpubFX​−McapFX​+MtotFX​010. Plan Capital Tranches (Hospitals, PHCs, Schools, Water [Const/Util])0+IH+E+WPlan​00−IH+E+WPlan​0011. Private & Mission Capital Formation (Beds, Unaided Schools [Const])0+IH+Epriv​−IH+Epriv​000012. Domestic Charitable / Community Donations−Dondom0+Dondom000013. Foreign Mission Grants & Emigrant Remittances+RemFX0+DonFX00−(RemFX+DonFX)014. Revenue-to-Plan Transfer / General Macro Funding0−ΠH&EI-O​0+Talloctax​+Tallocplan​0Δmacro∗​15. Change in Financial Balances (Δ Cash, Deposits, Bonds, FX)−ΔFAHH​−ΔFASec​−ΔFAProv​+ΔBrev​+ΔBcap​+ΔFXres​0Column Sum0000000*Note on Row 14: \Pi^{\text{I-O}}_{\text{H\&E}} represents the value-added (wages, intermediate inputs, operating surplus) paid out by the 13 Production Sectors to the rest of the macroeconomy when fulfilling H&E demand; T^{\text{tax}}_{\text{alloc}} and T^{\text{plan}}_{\text{alloc}} are the general tax and borrowing allocations from the core Treasury module. When embedded in the full-economy TFM, Row 14 collapses into standard tax, wage, and I-O intermediate rows, preserving exact zero sums everywhere.Key Budget Head Routing EquationsREV_HEALTH = W^{\text{pub}}_H + C^{\text{meal}}_{\text{hosp,pub}} + D^{\text{dom}}_{\text{drug,pub}} + M^{\text{FX}}_{\text{drug,pub}}REV_FP_CAMP = W^{\text{camp}} + D^{\text{dom}}_{\text{camp}} + M^{\text{FX}}_{\text{vacc,ddt}}REV_EDU_GOV = W^{\text{pub}}_E + C^{\text{meal}}_{\text{sch}} + D^{\text{dom}}_{\text{textbook}}REV_EDU_AID = \phi_{\text{direct}} \pi_{\text{parity}} W^{\text{aid,full}} + (1 - \phi_{\text{direct}}) G^{\text{sal}} + g^{\text{maint}} \cdot \text{Enr}_{\text{aid}}CAP_HOSP + CAP_WATER + CAP_SCH + CAP_COL = I^{\text{Plan}}_{H+E+W} + M^{\text{FX}}_{\text{cap}}3. Stock-Flow Consistent Balance-Sheet Matrix (BSM)Financial assets (+) and liabilities (-) sum to 0 horizontally. Tangible physical capital enters as a positive asset with no counterpart liability, summing horizontally to Total Tangible Wealth. Human and epidemiological stocks are tracked in a Memorandum Physical Ledger (never monetized into financial net worth, avoiding fictitious wealth inflation).Stock Variable (End of Month t)Households (450 cells)13 Production SectorsNon-State ProvidersTreasury & Plan (State)Central Bank / FX & RoWRow SumTangible Physical CapitalHospitals, PHCs & Beds (Khealth)00+Kprivhealth​+Kpubhealth​0+Ktothealth​Water & Sanitation Infrastructure (Kwater)000+Kpubwater​0+Ktotwater​Schools, Colleges & Labs (Kedu)00+Kaid+unaidedu​+Kgovedu​0+Ktotedu​Project Gate Work-in-Progress (WIPPlan)00+WIPpriv​+WIPpub​0+WIPtot​Drug, Vaccine & Supply Inventories (INV)0+INVmfg​+INVpriv​+INVpub​0+INVtot​Financial Assets (+) & Liabilities (-)Domestic Currency & Bank Deposits (M)+MHH​+MSec​+MProv​0−Mtot​0State Treasury Bills & Plan Debt (B)+BHH​0+BProv​−Btot​+BCB​0Foreign Exchange Reserves (FX)0000+FX−FXRoW​0Sectoral Net Worth (V)−VHH​−VSec​−VProv​−VState​−VCB/RoW​−∑Ktot​Column Sum000000Memorandum Physical & Human Stock Ledger (Non-Financial)Demography & Literacy: P_{a,g,i,u}(t) (persons), L_{a,g,i}(t) \in [0,1] (cohort literacy stock), Y_{g,i}(t) (mean completed schooling years).Education & Skill Pipelines: \text{Enr}_{e,g,i,u}(t) (enrolled students), T_{e,m,u}(t) (active teachers), \text{Pipe}^{\text{tr}}_e(t) (teacher trainees), \text{Pipe}^{\text{col}}_q(t) (college cohorts by month-to-graduation), S_{q,i}(t) (active skill stocks q_1 \dots q_4).Epidemiological Stocks: E_{v,u}(t) \in [0, 0.99] (eradication campaign effectiveness), \text{Fil}_u(t) (chronic filaria disability stock), \bar{S}^{\text{inf}}_i(t) (perceived infant survival).4. Monthly SFC Invariant AssertionsRun these four checks at the end of Phase 4 and Phase 5 in every tick t to guarantee zero stock-flow drift over a 360+ month (1961–1991+) simulation:Horizontal Rupee Conservation:\forall \text{ row } r \in \{1,\dots,15\}:\quad \left\vert{}\sum_{\text{sector } s} \text{TFM}_{r,s}(t)\right\vert{} \lt 10^{-9}Project Gate WIP Conservation:\text{WIP}(t+1) = \text{WIP}(t) + I^{\text{Plan}}_{H+E+W}(t) + M^{\text{FX}}_{\text{cap}}(t) - \text{Completions}_{\text{cost}}(t)Physical capital stock only increases when \text{Completions}_{\text{cost}}(t) exits WIP; cancelled projects must be explicitly written off to a revaluation account, never silently dropped.FX Reserve Accounting Identity:\Delta FX_{\text{H\&E}}(t) = \big(\text{Rem}^{\text{FX}}(t) + \text{Don}^{\text{FX}}(t)\big) - \big(M^{\text{FX}}_{\text{pub}}(t) + M^{\text{FX}}_{\text{priv}}(t) + M^{\text{FX}}_{\text{cap}}(t)\big)Verified directly against the Central Bank's monthly FX ledger.Cohort Literacy & Skill Stock Conservation:\sum_{a,g,i} P_{a,g,i}(t+1) L_{a,g,i}(t+1) - \sum_{a,g,i} P_{a,g,i}(t) L_{a,g,i}(t) \equiv \text{Inflow}^{\text{LP}}_{a=10}(t) + \text{Inflow}^{\text{AdultCamp}}(t) - \text{Outflow}^{\text{Deaths}}(t) - \text{NetMig}^{\text{Lit}}(t)Ensures no phantom literacy creation or leakage during monthly ageing. Continue this chat Gemini may display inaccurate info, including about people, so double-check its responses.Google Privacy PolicyOpens in a new windowGoogle Terms of ServiceOpens in a new windowYour privacy and Gemini AppsOpens in a new window
