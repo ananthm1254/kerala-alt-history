@@ -79,3 +79,23 @@ def test_price_response_raises_the_crop():
     _, r0 = run(72, lv(**{**RICE_OFF, "rice.resp_on": 1, "rice.eps_area": 0.0}))
     _, r1 = run(72, lv(**{**RICE_OFF, "rice.resp_on": 1, "rice.eps_area": 0.5}))
     assert yr(r1, 1966, "q_rice") > yr(r0, 1966, "q_rice")
+
+
+def test_tax_levers_post_and_balance():
+    sim, _ = run(24, lv(**{**RICE_OFF, "export.duty": [0.05] * 13, "tax.plantation.rate": 0.02, "tax.agri_income.rate": 0.05}))      # the ledger and BoP identities run inside every step
+    t = sim.m["tax_new"]
+    assert t["export_duty"] > 0 and t["plantation"] > 0 and t["agri_income"] > 0
+
+
+def test_import_floor_orders_a_minimum():
+    _, r0 = run(36, lv(**{**RICE_OFF, "row.parity_on": 0}))
+    _, r1 = run(36, lv(**{**RICE_OFF, "row.parity_on": 0, "rice.import_floor": 0.04}))
+    assert yr(r1, 1963, "row") > yr(r0, 1963, "row")
+
+
+def test_pw_year_advances_in_a_politics_run():
+    sim = build(levers=lv(), seed=1962, politics=True)            # checked in Growth 3: the clock does advance (pw.step adds dt); the old claim of RERUN-1961 section 7 does not reproduce
+    y0 = sim.politics.pw.year
+    for _ in range(8):
+        sim.step()
+    assert abs(sim.politics.pw.year - y0 - 8 / 12.0) < 1e-9

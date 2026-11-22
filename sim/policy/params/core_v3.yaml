@@ -4079,3 +4079,28 @@ levers:
     tier: policy
     unit: "a year, share of the cutover stock"
     value: [0.06, 0.05, 0.08, 0.003, 0.03, 0.02, 0.03, 0.06]
+  export.duty:
+    note: "V3-112: export duty rate by selling sector on the export value (the 1960 export duty flow had no reader); 0 by default because the cutover's own flow is inside the calibrated indirect tax heads (a default rate would count it twice); the year cycle sets it"
+    tier: policy
+    unit: "share of export value"
+    value: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  tax.plantation.rate:
+    note: "V3-112: plantation tax as a share of the plantations' output (real: Re 1 to 2 an acre, about Rs 6.6 lakh a year, which is about 0.05% of the sector's output; 0 by default, inside the land revenue head at the cutover)"
+    tier: policy
+    unit: "share of output"
+    value: 0.0
+  tax.agri_income.rate:
+    note: "V3-112: agricultural income tax rate on the surplus of rice_food, plantations and coconut_coir above the exemption (real: commences 1962-04 as a dated change; 0 by default)"
+    tier: policy
+    unit: "share of surplus"
+    value: 0.0
+  tax.agri_income.exempt_lakh:
+    note: "V3-112: monthly surplus exempt from the agricultural income tax, lakh rupees (the schedule's allowance; 0 = none)"
+    tier: policy
+    unit: "lakh a month"
+    value: 0.0
+  rice.import_floor:
+    note: "V3-113: a floor on the monthly rest-of-world rice order, a share of the cutover monthly demand (the central allotment is a minimum whatever the cover; 0 = none)"
+    tier: policy
+    unit: "share of cutover monthly demand"
+    value: 0.0

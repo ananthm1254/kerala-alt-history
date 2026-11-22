@@ -80,6 +80,9 @@ class IndiaCore:
             prem = float(np.log(max(p0, 1e-9) / max(cal["P_im_rice_rel"] * m["E"] * m["import_world"], 1e-9)))
             cap_row *= float(np.clip(1.0 + L("row.cap_gain") * max(0.0, prem - L("row.prem_free")), 1.0, L("row.cap_mult_max")))
         order = float(min(short, cap_row))
+        floor = L("rice.import_floor")
+        if floor > 0.0:                                                          # V3-113: the central allotment's floor: a minimum monthly order (share of the cutover demand) whatever the cover
+            order = max(order, floor * cal["Dm0"][0] * pop_idx)
         queue = h["row_queue"]
         queue.append(order)
         arrival = queue.pop(0) if len(queue) > int(L("row.lag_months")) else 0.0

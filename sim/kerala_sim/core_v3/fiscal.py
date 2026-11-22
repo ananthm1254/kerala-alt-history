@@ -167,6 +167,14 @@ class Fiscal:
         m["tax_se_cash"] = due["se"]
         h["tax_due"] = {"ind": a_sales + a_land + a_cust + a_exc + a_oth, "se": tm * cal["kappa_se"] * m["gdp"]}
         m["revenue"] = m["tax_ind_cash"] + m["tax_se_cash"] + m["tax_hh"] + m["ration_sales"]
+        # V3-112: the export duty (a rate by sector on the export value), the plantation tax (a rate on the plantations' output) and the agricultural income tax (a rate on the
+        # surplus of rice, plantations and coconut above the exemption, from its commencement): levers, all 0 by default (the cutover's own flows sit in the calibrated heads, so a
+        # default rate would count them twice); collected in the month, paid by the firms
+        duty = float((np.asarray(sim.L("export.duty"), float) * np.asarray(m["X_s"], float)).sum())
+        plant = float(sim.L("tax.plantation.rate")) * float(m["out"][1])
+        agri = float(sim.L("tax.agri_income.rate")) * max(0.0, float(m["surplus"][:3].sum()) - float(sim.L("tax.agri_income.exempt_lakh")))
+        m["tax_new"] = {"export_duty": duty, "plantation": plant, "agri_income": agri}
+        m["revenue"] += duty + plant + agri
         m["ration_subsidy"] = m["proc"] + m["M_gov"] - m["ration_sales"]
         h["fy"].append((m["revenue"], m["W_pub"] + m["transfers"] + m["G_purch"] + m["Plan"] + m["proc"] + m["M_gov"] + m["svc"], m["gdp"], m["revenue"] - m["ration_sales"] - m["tax_se_cash"] * 0.0))
         P = m["posts"]
@@ -181,4 +189,8 @@ class Fiscal:
         P.append(("tax:indirect", "firm", "gov", m["tax_ind_cash"]))
         P.append(("tax:state_enterprises", "firm", "gov", m["tax_se_cash"]))
         P.append(("tax:direct", "hh", "gov", m["tax_hh"]))
+        if m["tax_new"]["export_duty"] or m["tax_new"]["plantation"] or m["tax_new"]["agri_income"]:
+            P.append(("tax:export_duty", "firm", "gov", m["tax_new"]["export_duty"]))
+            P.append(("tax:plantation", "firm", "gov", m["tax_new"]["plantation"]))
+            P.append(("tax:agri_income", "firm", "gov", m["tax_new"]["agri_income"]))
         P.append(("sales:ration", "hh", "gov", m["ration_sales"]))
