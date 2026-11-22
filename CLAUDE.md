@@ -55,6 +55,13 @@ works, update the relevant file so future sessions know, and mention it to the u
 - 4 GB VRAM: run one GPU model at a time (ComfyUI, Kokoro, Whisper in sequence). Videos narrate approved canon only
   and always carry the ALTERNATE HISTORY tag.
 
+## Core v3 (experimental engine rebuild)
+- A compact monthly stock-flow engine on branch `exp/core-v3`, worktree `C:\Users\anant\kerala-oc\core-v3`. The year cycle still runs
+  on the World engine, until the 1961 rerun on v3 (`collab/core-v3/BRIEF.md` section 13) passes.
+- Start with `collab/core-v3/BRIEF.md`: section 12 is the build order and section 14 is how a new core is built and handled. The record
+  is in `REPORT.md`, `ASSUMPTIONS.md` (V3-n) and `QUIRKS.md`. Levers live in `sim/policy/params/core_v3.yaml`.
+- Round-3 cores (labour, statecap, diffusion, culture) are built and off by default; switching each on is the user's call.
+
 ## Atlas (interactive map)
 - `atlas/` is a MapLibre web atlas: terrain, divisions and taluks, towns, constituencies (with what-if delimitations), demography,
   by approved year. Rebuild after each approved year with `atlas/build/years.py --scenarios` (KV_HOME venv); see `atlas/README.md`.
