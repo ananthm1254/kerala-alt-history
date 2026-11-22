@@ -239,3 +239,33 @@ Commit 61a9f1f0 (V3-50), from a fresh worker. The worker ran out of context afte
 - India's harvest path for 1965-66 and its relative rice prices.
 
 Next worker (step 6b): the test fix, inelastic staples, the banking levers, informal credit. After that: the project gate, the RER and Dutch disease, interest-group clout, and the parity run.
+
+## 16. Step 6b: staple demand, banking levers, informal credit (2026-11-22)
+Commits 2068c17e to cea623fc. Claude's check: `tests -k core_v3` gives 71 passed and 1 xfailed. Only core_v3 code, the levers, tests and the collab notes changed.
+
+**Items**
+- **Item 0:** the food-zone test is retargeted to `india.q_bar`.
+- **Item 1 (V3-51):** Stone-Geary rice subsistence. `hh.sub_share` is 0.5, which gives a rice own-price elasticity of 0.28 (it was 0.59). The cutover is unchanged.
+- **Item 2 (V3-52):**
+  - The Bank Rate is dated (4.0, 4.5, 5.0, 6.0%), with the lending-rate ceilings (9% from 1964-09, 10% from 1965-02), CRR 3% from 1962-09 and SLR 25% from 1964-09.
+  - The spreads are re-solved against the 4% Bank Rate, so the cutover rates are unchanged.
+- **Item 3 (V3-53):**
+  - A new INF sector on the signed balance sheet: chitties, informal loans and moneylender net worth.
+  - The informal share is 0.80 at the cutover (AIRDIS) and drifts to 0.77. The informal rate is 22-28%.
+  - Its feedback on the macro run is negligible.
+
+**Rice price and CPI** (rice: 1961 = 1)
+
+| | 1962 | 1963 | 1964 | 1965 | 1966 |
+|---|---|---|---|---|---|
+| Hydrogen rice | 1.03 | 1.08 | 1.33 | 1.86 | 2.34 |
+| v3 rice | 1.02 | 1.05 | 1.12 | 1.16 | 1.16 |
+| v3 CPI | 427.0 | 437.8 | 456.2 | 474.7 | 477.5 |
+
+The v3 CPI rises 12.6% from the cutover to 1966, against about 50% in CPI-AL.
+
+**Findings**
+1. **The gap is supply-side.** Central rice and wheat (about +900 kt a year) exceed the lost private inflow (about 500 kt), so there is no physical shortage. At `india.leg_lakh_t` 7 the 1966 rice price is 1.42. Next, review the 1964-65 central allotment path, `india.p_rel` and the home crop against Hydrogen, not demand.
+2. **The cover rule's `bank_rate_add` stacks on the dated Bank Rate.** This partly double-counts the 1962-66 tightening, and it is the only reason the ceilings bind. Proposal: retire the cover-rule rate steps while the Bank Rate is dated.
+3. **The informal debt level is thin** (Rs 5.4 crore), because the model's formal household debt is small. Only the 80% share is anchored.
+4. **Real growth is still weak** (1965 is −7% in real terms). This comes from the V3-49 kernel input, still open.
