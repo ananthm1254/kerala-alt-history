@@ -1,5 +1,25 @@
 # Core v3 levers (time trial, branch exp/core-v3). value, unit, tier (policy|calibration), note, optional dated changes [{from: 'YYYY-MM', value}].
 levers:
+  urban.on:
+    note: "V3-204: 1 = the urban reporter publishes m['urban'] (it applies nothing to the economy); 0 = nothing computed"
+    tier: calibration
+    unit: switch
+    value: 1
+  urban.share_1961:
+    note: "V3-204: urban share of the kingdom's population at the 1961 census: Kerala 15.11 percent of 16.90 M plus South Canara about 18 percent of 1.56 M (Neon round 4 section 8) = 15.35 percent"
+    tier: calibration
+    unit: share
+    value: 0.1535
+  urban.beta:
+    note: "V3-204: logit points of urban share per log point of the non-farm share of real output (a one-parameter in-situ channel; GUESS, set so the kingdom share is about 16.2 percent in 1971, census 16.24)"
+    tier: calibration
+    unit: x
+    value: 0.8
+  urban.agri_sectors:
+    note: "V3-204: the sector indices counted as farm output: rice_food, plantations, coconut_coir, fisheries (GUESS: cashew processing and coir are counted with industry for the non-farm share where they are not in these)"
+    tier: calibration
+    unit: index
+    value: [0, 1, 2, 4]
   hazard.on:
     note: "V3-202: 1 = floods, landslides and cyclones damage capacity by their deviation from the baseline and relief flows through the ledger; 0 = the old path (nothing computed)"
     tier: calibration
