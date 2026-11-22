@@ -188,3 +188,28 @@ Lead check: 51 tests passed and 1 xfail (re-run by the lead). No file outside th
 **Open design questions (the lead's view):**
 1. Add an unmet-ration requirement to the rice balance: the ration need grows with the November 1964 universal ration, and the shortfall drives the open-market price. This is the missing shortage mechanism, and it is a small structural addition.
 2. Break the loop from growth back to kernel inputs: feed the kernel from the legacy-style input path or a smoothed trend, not from v3's own monthly growth. Also fix the base of the first year.
+
+## 14. Step 5: rice shortage and growth loop (2026-11-22)
+
+Commits 4c7bbb9c (V3-48) and ddd2cd7b (V3-49). The worker took about 4.7 min. Lead check: 57 tests passed and 1 xfail, re-run by the lead; no file outside the v3 paths changed; the ledger residual is at most 6.6e-14; about 0.9 s per year.
+
+**Built:**
+- **Ration requirement and procurement** (dated `ration.oz_day` and `ration.coverage`). The unmet need is bought in the open market, so the ledger and total consumption are unchanged.
+- **The growth input to the prod kernel** now comes from the December change in a 12-month EMA of v3 real output, clipped to -5..+8%. 1962 takes the legacy 1961 growth, which removes the first-year artefact.
+
+| 1962-66 | v3 | legacy | real (Hydrogen) |
+|---|---|---|---|
+| Real growth % (kernel input) | 1.5, 0.3, 1.4, -2.8, -1.8 | 0.6, 1.3, 1.8, 2.8, 2.1 | 2.2, 3.7, 3.3, 3.0, 1.5 |
+| CPI Dec | 424 → 435 | 446 → 545 | +50% by 1965-66 |
+| Rice price (1961=1) | 0.94-1.02 | none | 2.34 by 1966 |
+| Unemployment % | 8.1 → 10.8 | 5.3 → 10.5 | about 9 |
+| Land price index | 99 by 1966 | 151 | about 200 |
+
+**Still flat:** the rice price, and so the CPI. The worker traced it to the cutover calibration of rice, not to the levers:
+1. In the 1961 rice balance, output equals demand. No supply comes from outside, so the end of private inflows in October 1964 has nothing to cut. Real Kerala in 1961 drew 2.45 lakh t from the centre on top of 10 lakh t of its own crop, plus private inflows from the Southern Zone.
+2. The ration price equals the open price (21.33 against 21.35). Real 1961 prices were Rs 54 on the ration against Rs 63.5 in the open market, about 15% apart. With no gap, a bigger ration just adds cheap supply.
+3. Rice spending is a share of the budget, so the unmet ration need moves money between goods instead of adding demand.
+
+**Growth:** v3 real growth is still below both legacy and the real figures, falling to about -2% in the 1965-66 drought. Non-rice sectors grow weakly.
+
+**Design question for the user:** recalibrate the cutover rice balance? Demand would equal the crop plus private inflow from India (in the BoP), and the open price would sit about 15% above the ration price. Then the October 1964 zone closure and the shortfall can raise prices. The lead recommends it. It changes only the v3 cutover calibration, not legacy or canon.
