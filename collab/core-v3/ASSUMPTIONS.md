@@ -392,3 +392,16 @@
   - `press_idx` feeds statecap's press term.
   - A Hydrogen prompt for the real 1955-70 record (films a year, halls, circulation, libraries) would firm up the base; optional.
   - **Tests:** `tests/test_core_v3_culture.py` (3).
+
+- **V3-72 (round-3 review fixes).**
+  - **Labour off path:** the `striking` flag that the government facade reads is now set only while `labour.on` = 1. Before, an ensemble with
+    `government=True` could see strikes with the core off. Test: 24 ensemble months with the core off, flag always False.
+  - **Diffusion on taluk slots (BRIEF section 11):** the adoption state is per method and taluk slot (80), not per division. a0 is seeded through
+    the 1961 slot-to-division lookup, each slot weighs region_weight x its share of its division's 1961 population, and the regional figures are
+    reports through the dated lookup. Inputs are uniform inside a division, so V3-70's 60-month run is unchanged to 6e-16.
+  - **Bit-identity:** 60 default months (all four cores off) equal cf43f2fd, the commit before round 3, with `==` on GDP, CPI and cover.
+  - **Logged, not fixed:**
+    - Coir capital flight cuts `cap[2]`, which also holds the coconut palms the crop layer owns. It does not fire in 1962-66; split it before
+      `labour.m_thresh` can be crossed.
+    - Culture halls follow real consumption with no growth trend (340 to 306 by 1966), so they cannot reach Neon's 1970 anchor until the
+      urban and society cores feed them.

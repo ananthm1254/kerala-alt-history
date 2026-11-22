@@ -1,7 +1,9 @@
 """diffusion_core (round 3, V3-70; design collab/core-v3/ROUND3-ENGINES.md section 3, Neon round 3 engine 3): the spread of new methods.
 
-Methods (diffusion.methods): HYV rice, fertiliser, pumps, tractors, rubber clones, mechanised boats, electronics; regions Travancore, Cochin,
-Malabar, Canara (reporting groups; the adoption state is per method and region). Each month and region, Neon's equations:
+Methods (diffusion.methods): HYV rice, fertiliser, pumps, tractors, rubber clones, mechanised boats, electronics. The adoption state is per method
+and taluk SLOT (80 slots, BRIEF section 11: never state by division): a0 is seeded from the method's division value through the 1961 slot-to-division
+lookup, each slot weighs region_weight[division] x its share of the division's 1961 population (so the statewide sums are V3-70's), and the
+Travancore, Cochin, Malabar, Canara figures are reports through the dated lookup (crosswalk.slot_division). Each month and slot, Neon's equations:
   profitability pi = gamma P_out - c_in P_in (1 - subsidy) - k r_cred (6-month averages of prices against 1961, c_in and k from the table);
   ceiling A_bar = A_phys x avail x (theta0 + (1 - theta0) tenancy security) x min(1, fx share / q_min);
   pi >= pi_min: p_ext = (alpha0 + alpha1 extension + alpha2 research) Lit^gL Cred^gC sigma(kappa (pi - pi_min)), da = min(0.25, p_ext + q a) max(0, A_bar - a);
@@ -20,7 +22,7 @@ import math
 
 import numpy as np
 
-from .state import SECTORS
+from .state import DIVISIONS, SECTORS
 
 REGIONS = ("travancore", "cochin", "malabar", "canara")
 
@@ -35,9 +37,18 @@ class DiffusionCore:
     def calibrate(self, sim) -> None:
         L = sim.L
         self.spec = {k: dict(v) for k, v in L("diffusion.methods").items()}
-        w = np.array([float(L("diffusion.region_weights")[r]) for r in REGIONS])
+        rw = np.array([float(L("diffusion.region_weights")[r]) for r in REGIONS])
+        dv = np.asarray(sim.state.pop.div_of_slot, int)
+        ps = np.asarray(sim.state.pop.n, float).reshape(len(dv), -1).sum(axis=1)
+        ok = (dv >= 0) & (dv < len(REGIONS))                 # the four regions' slots; islands and inactive slots carry no weight
+        w = np.zeros(len(dv))
+        for d in range(len(REGIONS)):
+            sl = dv == d
+            if ps[sl].sum() > 0:
+                w[sl] = rw[d] * ps[sl] / ps[sl].sum()
         self.w = w / w.sum()
-        self.pol = {k: np.array(v["a0"], float) for k, v in self.spec.items()}
+        self.ps, self.dv_year = ps, (None, None)
+        self.pol = {k: np.where(ok, np.asarray(v["a0"], float)[np.clip(dv, 0, len(REGIONS) - 1)], 0.0) for k, v in self.spec.items()}
         self.ref = {k: v.copy() for k, v in self.pol.items()}
         self.ring = {k: [] for k in self.spec}                # (a_pol, a_ref) statewide, for the lags
         self.px = []
@@ -75,6 +86,23 @@ class DiffusionCore:
             return a
         return a - np.minimum(0.05, float(L("diffusion.delta_dis")) * (sp["pi_min"] - pi)) * a
 
+    def _by_region(self, sim, a: np.ndarray) -> dict:
+        """Population-weighted adoption by division through the dated slot-to-division lookup (cached per year)."""
+        yr = int(sim.state.label[:4])
+        if self.dv_year[0] != yr:
+            try:
+                from kerala_sim.world.crosswalk import slot_division
+                dv = np.asarray(slot_division(yr), int)
+            except Exception:
+                dv = np.asarray(sim.state.pop.div_of_slot, int)
+            self.dv_year = (yr, dv)
+        dv = self.dv_year[1]
+        out = {}
+        for d, r in enumerate(REGIONS):
+            sl = dv == DIVISIONS.index(r)
+            out[r] = float(self.ps[sl] @ a[sl] / self.ps[sl].sum()) if self.ps[sl].sum() > 0 else 0.0
+        return out
+
     def step(self, sim) -> None:
         s, h, m, L = sim.state, sim.state.hist, sim.m, sim.L
         # prices: 6-month means of the sector output price and the landed input price against 1961 (last month's, so this core runs first)
@@ -90,7 +118,7 @@ class DiffusionCore:
             self.pol[k] = np.clip(self._step_state(sim, self.pol[k], sp, k, Pp, pr), 0.0, 1.0)
             self.ref[k] = np.clip(self._step_state(sim, self.ref[k], sp, k, Pr, pr), 0.0, 1.0)
             self.ring[k] = (self.ring[k] + [(float(self.w @ self.pol[k]), float(self.w @ self.ref[k]))])[-(int(sp["lag"]) + 1):]
-            out[k] = {"pol": float(self.w @ self.pol[k]), "ref": float(self.w @ self.ref[k]), "by_region": dict(zip(REGIONS, map(float, self.pol[k])))}
+            out[k] = {"pol": float(self.w @ self.pol[k]), "ref": float(self.w @ self.ref[k]), "by_region": self._by_region(sim, self.pol[k])}
         tfp = np.ones(len(SECTORS))
         for k, sp in self.spec.items():
             r = self.ring[k]

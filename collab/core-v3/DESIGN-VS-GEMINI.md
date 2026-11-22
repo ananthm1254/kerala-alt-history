@@ -139,10 +139,10 @@ Scope: every recommendation in `GEMINI-DESIGN.md` (parts 1-5), `gemini/NEON-PRIC
 
 | # | Neon recommended | What v3 does | Status | Test |
 |---|---|---|---|---|
-| 8.1 | Labour relations (union density, strikes, lockouts, gheraos, nokkukooli, DA, militancy reputation, capital flight) | Nothing built. Wages follow the single EMA rule (6.9); Neon's sector DA would replace `foodp.beta_w`, not add to it | **not built yet** (section 12 step 4) | none |
-| 8.2 | State capacity and implementation (capacity, corruption, litigation freeze, coverage curve, leakage, Plan absorption) | Nothing built. Acts act at once from the month after passage (`legislature_core`, V3-41). Ration leakage is not modelled (REPORT 17 note 4) | **not built yet** (section 12 step 4; ration leakage step 4 or step 9). Runs only as a reporter in canon mode until the user approves | none |
-| 8.3 | Diffusion of new methods (HYV, fertiliser, pumps, rubber clones, boats, electronics) | Nothing built. Sector productivity comes from the wrapped kernel (V3-39) | **not built yet** (section 12 step 4) | none |
-| 8.4 | Culture industries (cinema, press, libraries, books, event generator) | Nothing built | **not built yet** (section 12 step 4). Generated names are proposed canon | none |
+| 8.1 | Labour relations (union density, strikes, lockouts, gheraos, nokkukooli, DA, militancy reputation, capital flight) | Built: `labour_core` (V3-68). Union units' wage factor replaces the general index for their share of the wage bill; it does not stack | **built, off by default** (`labour.on`); nokkukooli, strike pay and capital flight as money held | V3-68 |
+| 8.2 | State capacity and implementation (capacity, corruption, litigation freeze, coverage curve, leakage, Plan absorption) | Built: `statecap_core` (V3-69), a reporter: capacity, corruption, coverage and freezes per Act, PDS leakage, Plan absorption. Acts still act at once (V3-41) | **built as a reporter, off by default** (`statecap.on`); `statecap.gate` (applying the gated values) held for the user | V3-69 |
+| 8.3 | Diffusion of new methods (HYV, fertiliser, pumps, rubber clones, boats, electronics) | Built: `diffusion_core` (V3-70), adoption on taluk slots, policy path against a 1961-policy reference path (no double count) | **built, off by default** (`diffusion.on`); capex and subsidy posts held | V3-70, V3-72 |
+| 8.4 | Culture industries (cinema, press, libraries, books, event generator) | Built: `culture_core` (V3-71), indicators only; events unnamed | **built, off by default** (`culture.on`). No names generated: the year cycle fills them from the real record or approved canon | V3-71 |
 
 ## I. NEON round 4: urban engine (BRIEF section 11)
 

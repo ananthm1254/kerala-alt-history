@@ -225,7 +225,7 @@ The crop and commodity detail moves ahead of the round-3 engines, because diffus
    - It aggregates into the production sectors and feeds exports by commodity, with the destination split between India and the rest of the world, and dated export duties by commodity.
    - Reuse the legacy agriculture_v2, plantations (physical tonnes, T-0122) and fisheries kits where possible.
    - The cutover must be neutral: the sector totals are unchanged.
-4. Round-3 engines (section 10): labour relations, state capacity, diffusion, culture.
+4. Round-3 engines (section 10): labour relations, state capacity, diffusion, culture. **Done 2026-11-22** (ROUND3-ENGINES.md section 6; V3-68 to V3-72; all off by default).
 5. Infrastructure, with the urban engine (section 11).
 6. Society facades. **Remittances abroad** (a stock of emigrants by skill and destination, wages abroad and remittance shares) goes with migration here, and must be done before the year runs reach 1973.
 7. Shocks and boundary.

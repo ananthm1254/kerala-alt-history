@@ -63,7 +63,9 @@ Named statecap because `capacity` already means sector capacity and the legacy c
 ## 3. Diffusion of new methods (`diffusion_core.py`)
 
 - **Methods and regions:** HYV rice, fertiliser, pumps, tractors, rubber clones, mechanised boats, electronics. Regions are reporting groups
-  of taluk-slot cells (Travancore, Cochin, Malabar, plus Canara); the adoption state is held per method and region.
+  of taluk-slot cells (Travancore, Cochin, Malabar, plus Canara). The adoption state is held per method and taluk slot (80 slots): a0 is seeded
+  through the 1961 slot-to-division lookup, each slot weighs region_weight x its share of its division's 1961 population, and the regional
+  figures are reports through the dated lookup.
 - **Monthly equations as Neon:** profitability from output and input prices (6-month averages) and the credit rate; a ceiling from the
   physical maximum, tenancy security (land core when on, else held) and the FX licence share; adoption by extension and research push plus
   imitation (capped at 0.25 a month); dis-adoption capped at 0.05 (zero for tree crops).
@@ -91,3 +93,13 @@ Named statecap because `capacity` already means sector capacity and the legacy c
 
 Labour, then statecap, then diffusion, then culture. Each gets: levers in core_v3.yaml, a V3 assumption with the measured result, a test
 file (`test_core_v3_<name>.py`: off is the old path, cutover neutrality, the mechanism's sign, the invariants), then the xdist suite.
+
+## 6. Built (2026-11-22)
+
+- **Commits on `exp/core-v3`:** b9957c05 (this note and labour_core), 4cfe1767 (statecap_core), f70e99b4 (V3-69 logged), c66e6100 (diffusion_core),
+  8d458c47 (culture_core), and the review fixes after them (labour's striking flag gated on `labour.on`; diffusion rekeyed on taluk slots).
+- **Assumptions:** V3-68 (labour), V3-69 (statecap), V3-70 (diffusion), V3-71 (culture), V3-72 (the review fixes and the bit-identity check).
+- **Switches:** `labour.on`, `diffusion.on`, `statecap.on`, `culture.on`, all 0 by default; which to switch on is the user's call. `statecap.gate`
+  is held (canon-facing).
+- **Default path:** 60 default months are bit-identical (`==` on GDP, CPI and cover) to cf43f2fd, the commit before round 3.
+- **Held:** nokkukooli and strike pay as money, capital flight as money, the statecap gate, diffusion capex and subsidy posts, culture names.

@@ -70,3 +70,11 @@ def test_draws_are_keyed():
         sim.run(24)
         ev.append([(e["label"], e["unit"]) for e in sim.labour.events])
     assert ev[0] == ev[1] and len(ev[0]) > 0
+
+
+def test_off_never_flags_a_strike_in_an_ensemble():
+    """With labour.on = 0 the government facade's striking flag stays False even with shocks (the old path)."""
+    sim = build(state=load_state(), shocks=True, government=True)
+    for _ in range(24):
+        sim.step()
+        assert sim.m["labour"]["striking"] is False

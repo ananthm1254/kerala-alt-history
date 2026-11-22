@@ -18,7 +18,7 @@ Status at the end of step 6c (first written at the end of domain 1; refreshed on
 | money | finance_ledger | replaced | done |
 | money_v2 | finance_ledger | replaced | done |
 | plantations | production | replaced | slice: one sector; step 3 |
-| labour | households (labour demand, unemployment) + production (wages) | replaced | done (domain 1c): unemployment from labour demand and age participation (V3-38, V3-47), wages by EMA indexation to prices (V3-45); bargaining and strikes not built (step 4, labour relations) |
+| labour | households (labour demand, unemployment) + production (wages) | replaced | done (domain 1c): unemployment from labour demand and age participation (V3-38, V3-47), wages by EMA indexation to prices (V3-45); bargaining and strikes in `labour_core` (V3-68, off by default) |
 | government | government_core (agent decision passes wrapped behind a World facade) + fiscal | wrapped | done (domain 3a): bills and executive measures into legislature_core; the agent budget and finance passes are replaced by fiscal; channels it cannot read are left out; interest-group clout can bias the agent's bill choice, off by default (groups_core, V3-57) |
 | community | society core | held | not wrapped: organisation stocks read the catalogue entries stances, the agenda and the government agent policies in force (World channels, no pure step); step 6 |
 | firms_agent | production + finance (firms) | replaced | slice |
@@ -73,7 +73,7 @@ Status at the end of step 6c (first written at the end of domain 1; refreshed on
 | tax | fiscal (assessment and collection, buoyancy) | replaced | done (domain 1a) |
 | abkari | fiscal (excise) | replaced | excise yield in the slice; policy in step 8 |
 | infra | infrastructure core | held | not yet (step 5) |
-| distribution | fiscal (ration, rice) | replaced | done: ration requirement, central rice and PL 480 wheat, unmet need bought in the open market (V3-46, V3-48, V3-50, V3-60); leakage not yet (step 4 state capacity, or step 9) |
+| distribution | fiscal (ration, rice) | replaced | done: ration requirement, central rice and PL 480 wheat, unmet need bought in the open market (V3-46, V3-48, V3-50, V3-60); leakage reported by `statecap_core` (V3-69, reporter, off by default) |
 | abroad | remittances (households) | replaced | slice: remittance flow from the cutover (lever remit.growth); emigrant stocks and the Kannan and Hari shape (V3-61) in step 6 |
 | trade | market_trade | replaced | done as worldtrade (step 6); commodity and destination split in step 3 |
 | society_v2 | society core | held | not wrapped: it is a monthly engine reading households.month, payroll posts and community pressure (three World channels and shadow-mode links); needs a facade per channel; step 6 |

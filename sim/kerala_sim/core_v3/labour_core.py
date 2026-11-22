@@ -236,7 +236,7 @@ class LabourCore:
         m["labour"] = {"struck": struck, "base": self.base_cut, "M": self.M, "M0": self.M0, "mandays_m": mandays,
                        "nokkukooli": float(L("labour.nk_tau")) * (hl["G"] if hl else 0.0), "flight": flight, "drag": drag,
                        "rel": rel, "units": {r[0]: {"U": r[1], "active": r[2], "S": r[3], "W": r[4], "gap": r[5], "p": r[6]} for r in rows},
-                       "striking": bool(shocks and any(u["on"] for u in self.units.values()))}
+                       "striking": bool(on and shocks and any(u["on"] for u in self.units.values()))}
         if on:
             m["lab_cut"], m["lab_w"], m["lab_psi"], m["inv_drag"] = cut, lab_w, psi, drag
             m["lab_strike_pay"] = float(L("labour.strike_pay"))

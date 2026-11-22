@@ -50,3 +50,12 @@ def test_extension_spreads_methods(runs):
 def test_hyv_waits_for_the_seed(runs):
     _, _, hyv = runs
     assert hyv["1965-12"] == 0.0 and hyv["1966-12"] > 0.0
+
+
+def test_adoption_is_keyed_on_taluk_slots():
+    """BRIEF section 11: the adoption state lives on the 80 taluk slots; divisions are reports."""
+    sim = build(state=load_state())
+    sim.step()
+    d = sim.diffusion
+    assert all(a.shape == (80,) for a in d.pol.values()) and abs(d.w.sum() - 1.0) < 1e-12
+    assert set(sim.m["diffusion"]["methods"]["fertiliser"]["by_region"]) == {"travancore", "cochin", "malabar", "canara"}
