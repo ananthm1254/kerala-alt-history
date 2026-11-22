@@ -166,3 +166,14 @@ kernels (cohort demography, land, caste, prod) in domains 4-5. Domains needing n
 exchange rate, blueprint gate, interest groups, informal credit, new agriculture detail) wait for the user in the morning, when
 Gemini (Hydrogen for data, Neon for design, both medium) is used. Keep a list of the questions for Gemini in
 `collab/core-v3/GEMINI-QUESTIONS.md` as they arise.
+
+## 9. Order after step 6 (user, 2026-11-22)
+1. Parity run and calibration of step 6.
+2. Comparison of the current design against Gemini's recommendations, plus questions for a final Gemini round (lead writes it).
+3. Infrastructure: capacity, transport, development, infra, building on the project gate.
+4. Society facades: community, identity, society_v2.
+5. Shocks and boundary: hazards, disasters, worldfate, canon, worlddelta, negotiations, exchanges.
+6. Minor domains: actors and people, justice, environment, research, sport, sport_talent, festivals.
+7. Economic detail: agriculture, plantations, fisheries and households beyond the slice aggregates.
+
+Gemini research: the lead writes a prompt for the user to paste whenever a domain needs real data that the legacy parameters don't already hold.
