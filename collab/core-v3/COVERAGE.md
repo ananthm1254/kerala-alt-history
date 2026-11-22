@@ -19,7 +19,7 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | money_v2 | finance_ledger | replaced | done |
 | plantations | production | replaced | slice: one sector; domain 3 |
 | labour | households (labour demand, unemployment) + production (wages) | replaced | done (domain 1c); bargaining and strikes not yet |
-| government | fiscal + legislature_core.introduce | replaced | fiscal done; the government agent that proposes bills is held: bills enter by introduce() or a steering file |
+| government | government_core (agent decision passes wrapped behind a World facade) + fiscal | wrapped | done (domain 3a): bills and executive measures into legislature_core; the agent budget and finance passes are replaced by fiscal; channels it cannot read are left out |
 | community | society core | wrapped | not yet (domain 5) |
 | firms_agent | production + finance (firms) | replaced | slice |
 | foreign | market_trade, BoP | replaced | slice; domain 6 |
@@ -84,4 +84,4 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | investment | market_trade (investment demand) feeding prod_core inputs | replaced | slice; investment share now feeds the prod kernel; blueprint gate in domain 7 |
 | worldresponse | world_boundary | held | not yet (domain 6) |
 
-Counts: {'held': 30, 'replaced': 36, 'wrapped': 13}. Honest note: replaced for most keys means the slice aggregate version, not the legacy detail; those entries name the domain that adds detail.
+Counts: {'held': 30, 'replaced': 35, 'wrapped': 14}. Honest note: replaced for most keys means the slice aggregate version, not the legacy detail; those entries name the domain that adds detail.

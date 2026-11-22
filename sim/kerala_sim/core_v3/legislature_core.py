@@ -76,12 +76,20 @@ class LegislatureCore:
         pinned = bool(spec.get("pass_by"))
         d = {"key": f"v3-{bid}", "title": f"{title or bid} Bill, {label[:4]}", "kind": spec.get("kind", "government"), "tags": list(spec.get("tags") or ["general"]),
              "shift": dict(spec.get("shift") or {}), "priority": 1 if pinned else int(spec.get("priority", 2)), "urgency": float(spec.get("urgency", 0.5)),
-             "controversy": float(spec.get("controversy", 0.2)), "clauses": int(spec.get("clauses", 12)), "earliest": label, "portfolio": spec.get("portfolio", ""),
+             "controversy": float(spec.get("controversy", 0.2)), "clauses": int(spec.get("clauses", 12)), "earliest": spec.get("earliest") or label, "portfolio": spec.get("portfolio", ""),
              "notes": ("pinned:" if pinned else "v3:") + bid}
         if pinned:
             d["canon_session"] = spec["pass_by"]
         self.inline[d["key"]] = {"id": bid, "effects": list(effects or []), "commence": commence, "title": d["title"]}
         self.leg.add_agenda([d])
+
+    def enact_catalogue(self, sim, entry_id: str) -> None:
+        """An executive measure of the government agent: the catalogue entry effects are put on the register at once (by policy:<id>)."""
+        from ..world.catalogue import Catalogue
+        e = Catalogue.load().by_id[entry_id]
+        label = sim.state.label
+        effs = [{**f, "due": ac.effect_label(label, e.get("commence"), f.get("at")), "state": "scheduled"} for f in ac.effects_of(e)]
+        self.register.append({"id": entry_id, "title": e.get("title"), "handled": label, "effects": effs, "cost": dict(e.get("cost") or {}), "by": f"policy:{entry_id}"})
 
     # ------------------------------------------------------------------ the month
     def apply_due(self, sim) -> None:
@@ -128,10 +136,23 @@ class LegislatureCore:
             return "applied"
         return HELD_NOTE                        # switch, build: no v3 owner yet
 
+    def _sync_house(self, sim) -> None:
+        """One source of seats: after an election or a by-election the House is rebuilt from politics_core members (the legacy _sync_house, A-LG-H1)."""
+        pw = getattr(getattr(sim, "politics", None), "pw", None)
+        if pw is None:
+            return
+        house = self.leg.house
+        if {sd: (v["pid"], v.get("party")) for sd, v in pw.members.items()} != {mb.seat: (mb.pid, mb.party) for mb in house.members}:
+            pm = house.pm
+            house.refresh(pw, self.leg.P, sim.rng("house"))
+            house.pm = house.pm or pm
+            self.house_syncs = getattr(self, "house_syncs", 0) + 1
+
     def step(self, sim) -> None:
         """End of the month: the kernel sits (sessions on its own calendar); a bill that has become an Act is registered with its effects."""
         s, h, m = sim.state, sim.state.hist, sim.m
         y, mo = int(s.label[:4]), int(s.label[5:7])
+        self._sync_house(sim)
         if m.get("approval") is not None:
             self.leg.house.approval = float(m["approval"])
             self.leg.house.unrest = float(m.get("unrest", self.leg.house.unrest))
