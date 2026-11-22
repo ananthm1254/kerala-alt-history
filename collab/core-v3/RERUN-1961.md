@@ -101,22 +101,25 @@ Run it from `sim/` with `python -m kerala_sim.core_v3.rerun_1961 20`. The output
 
 ## 5. The biggest divergences and why
 
-1. **CPI is +9.5% against legacy, and +7.8% December to December** (legacy was -1.6%). There are three causes:
-   - **The rice price cycle.** v3's cycle does not close at a December cut. The default cut's first year shows the same drift: CPI +2.6% and rice +10.7%.
-   - **The real crop fall.** The 1961-62 crop is 0.9405 of the year before (988 kt against 1,051 kt). This adds about 3 CPI points.
-   - **Cost recovery.** It adds about 6 CPI points, because the price is repriced to a rising unit cost with no margin smoothing.
+1. **CPI is +9.5% against legacy, and +7.8% December to December** (legacy was -1.6%). The v3 rise is about 34 points (433.5 to 467.2). It breaks down as follows:
+   - **The rice price cycle, about 11 points.** v3's cycle does not close at a December cut. The default cut's first year shows the same drift: CPI +2.6% and rice +10.7%. This is the main source of the gap with legacy.
+   - **The real crop fall, about 3.3 points** (`neutral_crop`). The 1961-62 crop is 0.9405 of the year before (988 kt against 1,051 kt).
+   - **The July sales tax step, about 3.4 points** (`no_budget_map`). The rate goes from 0.04 to 0.05.
+   - **Cost recovery, about 5.8 points** (`no_cost_recovery`). This explains part of the rise from 1960 but not the gap with legacy, because legacy also repriced the ration (Rs 21.35 from July, against v3's 21.55 in December).
+   - **Unexplained, about 10 points.** This is not attributed. The variants were run one at a time, so interactions are not separated.
 2. **Cover is 3.4 months against 4.1.**
    - Revenue is lower, partly because the plantation tax and heads are not mapped.
    - The rice import bill is higher.
 3. **Unemployment is 8.8% against 3.7%.**
-   - v3 is calibrated to the NSS 8.8% (V3-47). The legacy figure is a different concept.
-   - This is a calibration choice, not a 1961 effect.
+   - v3 is calibrated to the NSS 8.8% (V3-47).
+   - Hypothesis, not checked: the legacy figure measures a different concept, so this is a calibration gap, not a 1961 effect.
 4. **The KSC wins a majority, not the coalition the approved run formed.**
-   - The CPK share is 4.5 points lower in v3, because v3 sentiment carries no campaign news.
+   - The CPK share is 4.5 points lower in v3.
+   - Hypothesis, not tested: v3 sentiment carries no campaign news.
    - The ensemble says a majority is the likely result under v3 (19 of 20). The approved hung House sits in v3's lower tail (KSC 78-79).
-5. **GDP is 2% lower than legacy and about flat in real terms** (legacy real growth was +1.45%).
-   - The crop fall and the dearer rice hold real output down.
-   - For comparison, real India NNP per head rose 0.4% in 1961-62.
+5. **GDP is 2% lower than legacy, and real output falls 1.6%** (745 to 733 at cut prices). Legacy real growth was +1.45%.
+   - With population up about 2%, real output per head falls about 3.6%.
+   - The crop fall and the dearer rice account for part of this.
 
 ## 6. Output check against year-annual
 
@@ -140,10 +143,15 @@ Run it from `sim/` with `python -m kerala_sim.core_v3.rerun_1961 20`. The output
   - Gini;
   - remittances as a separate line;
   - the current account, which is computable but not exported.
-- **Real figures available** (research/real/1961.md):
-  - population 16.9 M (the kingdom's is about ×1.354);
-  - literacy 55.1% on the 5+ basis (v3 uses an adult basis);
-  - rice 988.2 kt.
+- **Backtest against real figures** (research/real/1961.md):
+
+| Figure | Real | v3 | Error |
+|---|---|---|---|
+| Population | 16.90 M real Kerala × 1.354 (kingdom ratio) = 22.89 M | 22.88 M | about 0% |
+| Real growth per head | India NNP per head +0.4% (1961-62) | about -3.6% | about -4 points. India is a guide, not a target. |
+| Literacy | 55.1% (5+ basis) | 0.643 adult | not comparable (different basis) |
+| Rice crop | 988.2 kt (0.9405 of 1960-61) | an index only | this is an input (`rice.crop_real`), not an output |
+
 - There is no real CPI or budget to backtest against.
 
 ## 7. What a real year on v3 still needs
