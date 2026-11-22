@@ -141,7 +141,7 @@ Coverage now: 79 engine keys, 33 replaced (slice level), 13 wrapped, 33 held.
 
 ## 12. Where the overnight work stops (lead, 2026-11-22 morning)
 Done overnight: domain 1 fixes, the growth step, domain 2, House sync and the government agent, and the demography, land and society
-wraps. Total worker time about 25 minutes overnight on top of the 1 h 20 min trial; tests 46 passed.
+wraps. Total worker time about 31 minutes overnight (5.5 + 3.4 + 6.5 + 16 min) on top of the 1 h 20 min trial; tests 46 passed.
 
 Main open gaps, in order: (1) **prices** (no cost-push; nominal GDP +7% against legacy +45%), a design question for Gemini (Neon);
 (2) labour-force participation by age (unemployment shape); (3) community/identity facade; (4) the land price proxy; (5) the
