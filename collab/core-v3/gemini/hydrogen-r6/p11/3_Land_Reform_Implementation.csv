@@ -1,0 +1,18 @@
+region,year_or_period,metric,value,unit,status,method_or_source,source_url
+Kerala,by_Dec_1976,tenancy_applications_filed,3149000,applications,reported,"Economic Review 1976, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1976.pdf
+Kerala,by_Dec_1976,tenancy_cases_disposed,2601000,cases,reported,"Economic Review 1976, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1976.pdf
+Kerala,cumulative_post_1970,tenants_acquired_land_rights,~1250000,tenants,reported,"RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,cumulative_post_1970,new_owner_cultivators_created,~1000000,owners,reported,"RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,cumulative_post_1970,tenanted_area_conferred_ha,~1900000,ha,reported,"RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,cumulative_post_1970,tenanted_area_conferred_acres,~1750000,acres,reported,"RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,cumulative_post_1970,kaivasakudiyanmars_benefited,1600000,tenants,reported,"Calicut University Study Material (out of 25 lakh)",https://sde.uoc.ac.in/sites/default/files/sde_videos/Kerala_Economy_study_material.pdf
+Kerala,cumulative_post_1970,kudikidappukar_given_ownership,~350000,hutment_dwellers,reported,"RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,cumulative_post_1970,kudikidappu_area_conferred,~30000,acres,reported,"RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,1966-67,ceiling_surplus_survey_estimate,110000,acres,reported,"TICI Journal 2021",https://www.ticijournals.org/homelessness-at-home-call-for-a-second-land-reform-in-kerala/
+Kerala,1978,ceiling_surplus_declared,150000,acres,reported,"TICI Journal 2021",https://www.ticijournals.org/homelessness-at-home-call-for-a-second-land-reform-in-kerala/
+Kerala,1978,ceiling_surplus_ordered_retrieved,132000,acres,reported,"TICI Journal 2021",https://www.ticijournals.org/homelessness-at-home-call-for-a-second-land-reform-in-kerala/
+Kerala,by_1989,ceiling_surplus_taken_over,92338,acres,reported,"TICI Journal 2021",https://www.ticijournals.org/homelessness-at-home-call-for-a-second-land-reform-in-kerala/
+Kerala,by_1989,ceiling_surplus_distributed_to_SC,24333,acres,reported,"TICI Journal 2021",https://www.ticijournals.org/homelessness-at-home-call-for-a-second-land-reform-in-kerala/
+Kerala,by_1989,ceiling_surplus_distributed_to_ST,5052,acres,reported,"TICI Journal 2021",https://www.ticijournals.org/homelessness-at-home-call-for-a-second-land-reform-in-kerala/
+Kerala,by_Sept_2010,ceiling_surplus_distributed_cumulative,72908.737,acres,reported,"TICI Journal 2021",https://www.ticijournals.org/homelessness-at-home-call-for-a-second-land-reform-in-kerala/
+Kerala,by_Sept_2010,ceiling_surplus_beneficiaries_cumulative,170017,beneficiaries,reported,"TICI Journal 2021",https://www.ticijournals.org/homelessness-at-home-call-for-a-second-land-reform-in-kerala/

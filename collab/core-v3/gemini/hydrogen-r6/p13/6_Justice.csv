@@ -1,0 +1,11 @@
+region,year,indicator,value,unit,status,method_or_notes,source_name,source_url
+Kerala,1980,cognisable_ipc_crimes_total,49267,cases,estimated,3.6% state share of India total 1368529 IPC crimes,NCRB Crime in India 1980 Ch. 1,https://www.ncrb.mha.gov.in/uploads/2022/July/11/custom/crime-in-india/chapter-1-1980.pdf
+Kerala,1980,ipc_crime_rate,185.6,per_100000_pop,reported,Volume of IPC crime per lakh population,NCRB Crime in India 1980 Ch. 1,https://www.ncrb.mha.gov.in/uploads/2022/July/11/custom/crime-in-india/chapter-1-1980.pdf
+Kerala,1980,ipc_murder,500,cases,reported,Rate 1.9 per lakh,NCRB Crime in India 1980 Ch. 1,https://www.ncrb.mha.gov.in/uploads/2022/July/11/custom/crime-in-india/chapter-1-1980.pdf
+Kerala,1980,ipc_burglary_and_theft,8465,cases,reported,4540 burglary + 3925 thefts,NCRB Crime in India 1980 Ch. 1,https://www.ncrb.mha.gov.in/uploads/2022/July/11/custom/crime-in-india/chapter-1-1980.pdf
+Kerala,1980,ipc_riots,5676,cases,reported,Rate 22.1 per lakh,NCRB Crime in India 1980 Ch. 1,https://www.ncrb.mha.gov.in/uploads/2022/July/11/custom/crime-in-india/chapter-1-1980.pdf
+Kerala,1984,persons_arrested_ipc_crimes,81976,persons,reported,Persons arrested under IPC cognisable crimes,NCRB Crime in India 1985 Table 19,https://www.ncrb.mha.gov.in/uploads/2022/July/11/custom/crime-in-india/tables19-1985.pdf
+Kerala,1985,persons_arrested_ipc_crimes,79443,persons,reported,Persons arrested under IPC cognisable crimes,NCRB Crime in India 1985 Table 19,https://www.ncrb.mha.gov.in/uploads/2022/July/11/custom/crime-in-india/tables19-1985.pdf
+Kerala,1956,police_strength_total,11312,personnel,reported,Excludes Malabar Special Police (MSP) and Fire Force,Institutional History of Kerala Police,https://keralapolice.gov.in/storage/pages/custom/ckFiles/file/history_of_kerala_police.pdf
+Kerala,1981,police_strength_per_10k_pop,8.6,per_10000_pop,reported,Policemen per 10000 population,NCRB Crime in India 1981 Ch. 12,https://www.ncrb.mha.gov.in/uploads/2022/July/11/custom/crime-in-india/chapter-12-1981.pdf
+Kerala,1981,police_strength_total,21844,personnel,estimated,8.6 per 10000 x 25.40M 1981 population (FAO 1984),NCRB 1981 Ch. 12 & FAO 1984,https://www.ncrb.mha.gov.in/uploads/2022/July/11/custom/crime-in-india/chapter-12-1981.pdf

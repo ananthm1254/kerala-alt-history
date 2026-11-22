@@ -1,0 +1,12 @@
+region,year,indicator,value,unit,status,method_or_notes,source_name,source_url
+Kerala,1960-61,forest_area_revenue_records,1056.05,thousand_ha,reported,10560.5 sq km,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1970,forest_area_resource_survey,940.00,thousand_ha,reported,9400.0 sq km (24.2% of state area; excludes diverted land),FAO (1984) Forestry Report,https://www.fao.org/4/ae264e/ae264e00.pdf
+Kerala,1970-71,forest_area_revenue_records,1055.73,thousand_ha,reported,10557.3 sq km,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1971,private_forests_vested_in_govt,190.00,thousand_ha,reported,1900 sq km taken over under 1971 Vesting Act,FAO (1984) Forestry Report,https://www.fao.org/4/ae264e/ae264e00.pdf
+Kerala,1978-79,forest_area_forest_dept,1127.96,thousand_ha,reported,11279.6 sq km (29.0% of state area; legal reserved definition),FAO (1984) Forestry Report,https://www.fao.org/4/ae264e/ae264e00.pdf
+Kerala,1980-81,forest_area_revenue_records,1081.51,thousand_ha,reported,10815.1 sq km,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1990-91,forest_area_revenue_records,1081.51,thousand_ha,reported,10815.1 sq km,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1954-55,high_range_colonisation_target,50000,acres,reported,Target for 8000 families across 4 colonies (GOA 7171/54/PD 1 Oct 1954),Vimal Kumar (2018) ARJSS,https://researchjournal.co.in/upload/assignments/9_130-135.pdf
+Kerala,1955,high_range_kallar_pattom_colony,968.76,acres,reported,Opened 20 Jan 1955 (200 families; 1000 acres surrendered by Forest Dept),Vimal Kumar (2018) ARJSS,https://researchjournal.co.in/upload/assignments/9_130-135.pdf
+Kerala,1955,high_range_marayoor_anjanad_colony,690,acres,reported,Opened 11 Feb 1955 (125 blocks),Vimal Kumar (2018) ARJSS,https://researchjournal.co.in/upload/assignments/9_130-135.pdf
+Kerala,1955,high_range_kanthalloor_colony,1000,acres,reported,Opened 28 Mar 1955 (200 blocks),Vimal Kumar (2018) ARJSS,https://researchjournal.co.in/upload/assignments/9_130-135.pdf

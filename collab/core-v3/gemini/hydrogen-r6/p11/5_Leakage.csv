@@ -1,0 +1,22 @@
+region,year_or_period,metric,value,unit,status,method_or_source,source_url
+Kerala,1960,GoI_rice_allocation,1.30,lakh_tons,reported,"Kerala Budget Speech 1960-61",https://www.niyamasabha.org/Budget/budget-1960-61-March-E.pdf
+Kerala,1972-73,PDS_rice_consumption_volume,6.98,lakh_MT,reported,"Reshmy Nair 2011",https://ijsw.tiss.edu/greenstone/collect/ijsw/index/assoc/HASH0105/b829805c.dir/doc.pdf
+Kerala,1972-73,PDS_share_in_total_rice_consumption,36.02,percent,reported,"Reshmy Nair 2011",https://ijsw.tiss.edu/greenstone/collect/ijsw/index/assoc/HASH0105/b829805c.dir/doc.pdf
+Kerala,1975,PDS_rice_distributed,5.31,lakh_tonnes,reported,"Economic Review 1976, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1976.pdf
+Kerala,1976,PDS_rice_distributed,9.04,lakh_tonnes,reported,"Economic Review 1976, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1976.pdf
+Kerala,1977-78,PDS_rice_consumption_volume,11.01,lakh_MT,reported,"Reshmy Nair 2011",https://ijsw.tiss.edu/greenstone/collect/ijsw/index/assoc/HASH0105/b829805c.dir/doc.pdf
+Kerala,1977-78,PDS_share_in_total_rice_consumption,43.06,percent,reported,"Reshmy Nair 2011",https://ijsw.tiss.edu/greenstone/collect/ijsw/index/assoc/HASH0105/b829805c.dir/doc.pdf
+Kerala,1984,ration_cards,42.98,lakhs,reported,"Economic Review 1985, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1985.pdf
+Kerala,1985,ration_cards,43.73,lakhs,reported,"Economic Review 1985, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1985.pdf
+Kerala,1985,PDS_retail_shops,12503,shops,reported,"Economic Review 1985, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1985.pdf
+Kerala,1985,PDS_rice_distributed,13.84,lakh_tonnes,reported,"Economic Review 1985, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1985.pdf
+Kerala,1986-87,PDS_cereal_consumption_rural,4.5,kg_per_capita_per_month,reported,"NSSO via Reshmy Nair 2011 (India avg 0.9)",https://ijsw.tiss.edu/greenstone/collect/ijsw/index/assoc/HASH0105/b829805c.dir/doc.pdf
+Kerala,1986-87,PDS_cereal_consumption_urban,4.2,kg_per_capita_per_month,reported,"NSSO via Reshmy Nair 2011 (India avg 1.3)",https://ijsw.tiss.edu/greenstone/collect/ijsw/index/assoc/HASH0105/b829805c.dir/doc.pdf
+Kerala,1987-88,PDS_rice_consumption_volume,12.87,lakh_MT,reported,"Reshmy Nair 2011",https://ijsw.tiss.edu/greenstone/collect/ijsw/index/assoc/HASH0105/b829805c.dir/doc.pdf
+Kerala,1987-88,PDS_share_in_total_rice_consumption,41.02,percent,reported,"Reshmy Nair 2011",https://ijsw.tiss.edu/greenstone/collect/ijsw/index/assoc/HASH0105/b829805c.dir/doc.pdf
+Kerala,1988,ration_cards,48.07,lakhs,reported,"Economic Review 1991, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1991.pdf
+Kerala,1988,PDS_retail_shops,12828,shops,reported,"Economic Review 1991, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1991.pdf
+Kerala,1989,ration_cards,49.08,lakhs,reported,"Economic Review 1991, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1991.pdf
+Kerala,1990,ration_cards,49.98,lakhs,reported,"Economic Review 1991, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1991.pdf
+Kerala,1991,ration_cards,50.57,lakhs,reported,"Economic Review 1991, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1991.pdf
+Kerala,1991,PDS_retail_shops,13014,shops,reported,"Economic Review 1991, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1991.pdf

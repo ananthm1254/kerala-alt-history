@@ -1,0 +1,26 @@
+region,year,raw_nut_imports_tonnes,raw_nut_import_value_usd_m,local_purchases_tonnes,kernel_exports_tonnes,kernel_export_value_usd_m,kerala_factories,kerala_workers,status,notes,source_name,source_url
+India,1961-62,101900,14.1,72300,41800,38.2,,,reported,,World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1962-63,155300,19.1,47200,48600,40.7,,,reported,,World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1963-64,157500,23.0,55000,51000,45.0,,,reported,,World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1964-65,191500,34.5,40600,55700,61.0,,,reported,,World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1965-66,160600,31.6,52700,51200,57.5,,,reported,,World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+Kerala,1966,,,,,,,211,,reported,77.4% of South India's 273 factories,CITU Sandesam 1993 via Scribd,https://www.scribd.com/document/440366447/13-chapter-3-pdf
+India,1966-67,113100,26.1,58600,41200,53.0,,,reported,,World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1967-68,168200,33.4,44700,51100,57.4,,,reported,,World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1968-69,195500,41.8,69500,63600,81.2,,,reported,,World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1969-70,163400,36.8,89100,60600,76.6,,,reported,KSCDC established 1969,World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1970-71,169400,39.2,40200,50300,69.4,,,reported,CCI est. Aug 1970; imports canalized 1-Sep-1970; ~75% East Africa (Tanzania/Mozambique) in 1970s,World Bank 1352-IN (1977) & IIED 14510,https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1971-72,170000,37.5,81700,60400,82.4,,,reported,,World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1972-73,197900,41.2,78400,66300,89.3,,,reported,,World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1973-74,150200,37.0,67700,52300,95.5,,,reported,,World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1974-75,160400,45.9,110900,65100,148.1,,,reported,Kerala Cashew Factories (Acquisition) Act 1974 (eff. 19-Nov-1974),World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1975-76,136500,38.8,85200,53200,110.3,,,reported,,World Bank 1352-IN (1977) & 2437-IN (1980),https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1977,71800,,89500,38700,166.5,,,reported,Calendar year in WB 1980 Annex 1,World Bank 2437-IN (1980),https://documents1.worldbank.org/curated/en/381591468259151364/pdf/multi-page.pdf
+India,1978,20000,,100000,28800,110.0,,,reported,Calendar year in WB 1980 Annex 1,World Bank 2437-IN (1980),https://documents1.worldbank.org/curated/en/381591468259151364/pdf/multi-page.pdf
+Kerala,1980,,,,,,,260,150000,reported,KSCDC operated 34 factories with 34000 workers by ~1980,World Bank 2437-IN (1980),https://documents1.worldbank.org/curated/en/381591468259151364/pdf/multi-page.pdf
+India,1980-81,16000,,,,32000,,,,reported,Imports accounted for 11% of total raw nuts processed,IIED 14514IIED,https://www.iied.org/sites/default/files/pdfs/migrate/14514IIED.pdf
+Kerala,1981,,,,,,,269,,reported,49.2% of 547 South India factories,CITU Sandesam 1993 via Scribd,https://www.scribd.com/document/440366447/13-chapter-3-pdf
+Kerala,1984,,,,,,,,,reported,CAPEX founded in 1984 (10 primary co-op societies),KILE 2019,https://kile.kerala.gov.in/wp-content/uploads/2024/10/Cashew-Study-KILE-RAJESH-MANY.pdf
+India,1985-86,22000,,,,37000,,,,reported,Imports accounted for 13% of total raw nuts processed,IIED 14514IIED,https://www.iied.org/sites/default/files/pdfs/migrate/14514IIED.pdf
+India,1990-91,83000,,,,50000,,,,reported,Imports accounted for 36% of total raw nuts processed,IIED 14514IIED,https://www.iied.org/sites/default/files/pdfs/migrate/14514IIED.pdf
+Kerala,1990-91,34060,,,,44060,,,,reported,Kerala-specific raw nut imports & kernel exports,Stevelal / KSPB (2018),https://spb.kerala.gov.in/sites/default/files/inline-files/14.%20CashewInd.pdf

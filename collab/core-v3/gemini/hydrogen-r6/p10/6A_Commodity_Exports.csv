@@ -1,0 +1,28 @@
+region,year,commodity,export_qty_tonnes,export_value_rs_crores,export_value_usd_m,status,notes,source_name,source_url
+India,1960-61,Tea and Coffee,,131,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1970-71,Tea and Coffee,,173,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1980-81,Tea and Coffee,,640,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1990-91,Tea and Coffee,,1332,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1960-61,Cashew Kernels,,19,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1970-71,Cashew Kernels,,57,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1980-81,Cashew Kernels,,140,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1990-91,Cashew Kernels,,447,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1960-61,Spices,,17,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1970-71,Spices,,39,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1980-81,Spices,,11,,reported,As printed in Economic Survey 2002-03 table,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1990-91,Spices,,239,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1960-61,Fish and Fish Preparations,,5,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1970-71,Fish and Fish Preparations,,31,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1980-81,Fish and Fish Preparations,,217,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1990-91,Fish and Fish Preparations,,960,,reported,,Economic Survey 2002-03 via eAgri,http://eagri.org/eagri50/AECO242/pdf/lec04.pdf
+India,1965-66,Coffee,26505,,27.2,reported,,World Bank 1352-IN (1977) Table 3.2,https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1966-67,Coffee,25833,,20.6,reported,,World Bank 1352-IN (1977) Table 3.2,https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1967-68,Coffee,33966,,24.2,reported,,World Bank 1352-IN (1977) Table 3.2,https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1968-69,Coffee,28741,,23.9,reported,,World Bank 1352-IN (1977) Table 3.2,https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1969-70,Coffee,32383,,26.2,reported,,World Bank 1352-IN (1977) Table 3.2,https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1970-71,Coffee,32189,,33.5,reported,,World Bank 1352-IN (1977) Table 3.2,https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1971-72,Coffee,35695,,29.6,reported,,World Bank 1352-IN (1977) Table 3.2,https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1972-73,Coffee,50855,,42.7,reported,,World Bank 1352-IN (1977) Table 3.2,https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1973-74,Coffee,52688,,59.1,reported,,World Bank 1352-IN (1977) Table 3.2,https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1974-75,Coffee,49467,,64.4,reported,,World Bank 1352-IN (1977) Table 3.2,https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf
+India,1975-76,Coffee,59000,,77.0,reported,,World Bank 1352-IN (1977) Table 3.2,https://documents1.worldbank.org/curated/en/419591468258544181/pdf/multi0page.pdf

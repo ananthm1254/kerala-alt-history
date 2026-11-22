@@ -1,0 +1,39 @@
+region,year,destination,stock_persons,kerala_share_of_india_pct,status,method_or_note,source_name,source_url
+Kerala,late_1950s,Gulf_countries,10000,,estimated,Approximate late-1950s stock,"Zachariah & Rajan (2012) via Arabian Humanities",https://journals.openedition.org/arabianhumanities/10116
+Kerala,1973,Gulf_countries,34000,17.44,estimated,Backward interpolation matching 1980 KMS retrospective stock,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1973,All_countries,34000,,estimated,Backward interpolation/extrapolation,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1974,Gulf_countries,39000,17.18,estimated,Backward interpolation matching 1980 KMS retrospective stock,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1974,All_countries,39000,,estimated,Backward interpolation/extrapolation,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1975,Gulf_countries,44000,14.43,estimated,Backward interpolation matching 1980 KMS retrospective stock,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1975,All_countries,45000,,estimated,Backward interpolation/extrapolation,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1976,Gulf_countries,51000,14.61,estimated,Backward interpolation matching 1980 KMS retrospective stock,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1976,All_countries,51000,,estimated,Backward interpolation/extrapolation,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1977,Gulf_countries,58000,14.54,estimated,Backward interpolation matching 1980 KMS retrospective stock,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1977,All_countries,59000,,estimated,Backward interpolation/extrapolation,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1978,Gulf_countries,67000,14.66,estimated,Backward interpolation matching 1980 KMS retrospective stock,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1978,All_countries,67000,,estimated,Backward interpolation/extrapolation,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1979,Gulf_countries,76000,14.53,estimated,Backward interpolation matching 1980 KMS retrospective stock,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1979,All_countries,77000,,estimated,Backward interpolation/extrapolation,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1980,Gulf_countries,79000,13.19,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1980,All_countries,80000,,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1981,Gulf_countries,98000,16.36,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1981,All_countries,98000,,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1982,Gulf_countries,152000,20.51,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1982,All_countries,160000,,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1983,Gulf_countries,183000,19.96,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1983,All_countries,194000,,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1984,Gulf_countries,201000,21.61,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1984,All_countries,203000,,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1985,Gulf_countries,242000,25.99,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1985,All_countries,258000,,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1986,Gulf_countries,276000,29.21,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1986,All_countries,284000,,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1987,Gulf_countries,305000,31.84,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1987,All_countries,305000,,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1988,Gulf_countries,382000,34.79,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1988,All_countries,404000,,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1989,Gulf_countries,402000,31.90,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1989,All_countries,424000,,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1990,Gulf_countries,509000,35.22,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1990,All_countries,530000,,estimated,KMS 1998 retrospective cohort reconstruction,"Kannan & Hari (2020), Table 15",https://pmc.ncbi.nlm.nih.gov/articles/PMC7571534/
+Kerala,1990_mid,Kuwait_and_Iraq,110000,60.77,reported,Pre-invasion Indian Govt / Kerala Labour Commissioner count out of 181000 Indians,"Saith (1991), ISS WP 107",https://repub.eur.nl/pub/18811/wp107.pdf

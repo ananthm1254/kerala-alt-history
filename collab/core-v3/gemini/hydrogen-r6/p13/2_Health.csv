@@ -1,0 +1,24 @@
+region,year,indicator,value,unit,status,method_or_notes,source_name,source_url
+Kerala,1960,doctors_total,1200,count,reported,Statewide doctors count,PHCPI: Kerala Governance,https://www.improvingphc.org/kerala-india-governance
+Kerala,1960,primary_health_care_facilities,369,count,reported,Primary health care facilities,PHCPI: Kerala Governance,https://www.improvingphc.org/kerala-india-governance
+Kerala,1960-61,hospital_beds_govt_western,13000,count,reported,Approximate govt western medical beds,V. Raman Kutty (2000),https://academic.oup.com/heapol/article-pdf/15/1/103/9806325/150103.pdf
+Kerala,1970-71,hospitals_total,553,count,reported,Official state total,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1970-71,hospital_beds_total,21777,count,reported,Official state total,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1970-71,hospital_beds_govt_western,20000,count,reported,Approximate govt western medical beds,V. Raman Kutty (2000),https://academic.oup.com/heapol/article-pdf/15/1/103/9806325/150103.pdf
+Kerala,1970-71,infant_mortality_rate_imr,61,per_1000_live_births,reported,SRS / Economic Review,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1970-71,crude_death_rate_cdr,9.23,per_1000_pop,reported,SRS / Economic Review,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1970,vasectomy_camp_ernakulam,60000,procedures,reported,Over 60000 vasectomies in 1-week Ernakulam camp,MIDS Working Paper 216,https://www.mids.ac.in/assets/doc/WP_216.pdf
+Kerala,1980-81,hospitals_total,746,count,reported,Official state total,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1980-81,hospital_beds_total,32447,count,reported,Official state total,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1980-81,hospital_beds_govt_western,29000,count,reported,Approximate govt western medical beds,V. Raman Kutty (2000),https://academic.oup.com/heapol/article-pdf/15/1/103/9806325/150103.pdf
+Kerala,1980-81,infant_mortality_rate_imr,37,per_1000_live_births,reported,SRS / Economic Review,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1980-81,crude_death_rate_cdr,6.4,per_1000_pop,reported,SRS / Economic Review,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1986,hospital_beds_govt_western,36000,count,reported,Govt western medical beds,V. Raman Kutty (2000),https://academic.oup.com/heapol/article-pdf/15/1/103/9806325/150103.pdf
+Kerala,1986,private_western_institutions_with_beds,1864,count,reported,Private western institutions with beds,V. Raman Kutty (2000),https://academic.oup.com/heapol/article-pdf/15/1/103/9806325/150103.pdf
+Kerala,1986,private_western_beds,49030,count,reported,Private western medical beds,V. Raman Kutty (2000),https://academic.oup.com/heapol/article-pdf/15/1/103/9806325/150103.pdf
+Kerala,1986,private_western_doctors,6345,count,reported,Private western doctors,V. Raman Kutty (2000),https://academic.oup.com/heapol/article-pdf/15/1/103/9806325/150103.pdf
+Kerala,1990-91,hospitals_total,1199,count,reported,Official state total,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1990-91,hospital_beds_total,38726,count,reported,Official state total,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1990-91,infant_mortality_rate_imr,21,per_1000_live_births,reported,SRS / Economic Review,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1990-91,crude_death_rate_cdr,6.1,per_1000_pop,reported,SRS / Economic Review,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1990-91,contraceptive_prevalence_couples,60,percent,reported,Highest in India (vs 44% national),Guttmacher IPSRH (2000),https://www.guttmacher.org/journals/ipsrh/2000/03/use-spacing-method-sterilization-among-couples-kerala-india

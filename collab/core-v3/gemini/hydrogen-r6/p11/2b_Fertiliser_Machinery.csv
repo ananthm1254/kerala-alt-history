@@ -1,0 +1,25 @@
+region,year_or_period,metric,value,unit,status,method_or_source,source_url
+Kerala,1960-69,fertiliser_total_CAGR,16.9,percent_per_year,reported,"Devi et al. 1991, AgEcon Search",https://ageconsearch.umn.edu/record/265700/files/aerr-04-02-006.pdf
+Kerala,1960-69,fertiliser_kg_per_ha_CAGR,12.2,percent_per_year,reported,"Devi et al. 1991, AgEcon Search",https://ageconsearch.umn.edu/record/265700/files/aerr-04-02-006.pdf
+Kerala,1970-79,fertiliser_total_CAGR,5.3,percent_per_year,reported,"Devi et al. 1991, AgEcon Search",https://ageconsearch.umn.edu/record/265700/files/aerr-04-02-006.pdf
+Kerala,1970-79,fertiliser_kg_per_ha_CAGR,3.6,percent_per_year,reported,"Devi et al. 1991, AgEcon Search",https://ageconsearch.umn.edu/record/265700/files/aerr-04-02-006.pdf
+Kerala,1980-87,fertiliser_total_CAGR,8.9,percent_per_year,reported,"Devi et al. 1991, AgEcon Search",https://ageconsearch.umn.edu/record/265700/files/aerr-04-02-006.pdf
+Kerala,1980-87,fertiliser_kg_per_ha_CAGR,5.5,percent_per_year,reported,"Devi et al. 1991, AgEcon Search",https://ageconsearch.umn.edu/record/265700/files/aerr-04-02-006.pdf
+Kerala,1980-81,fertiliser_NPK_total,97530,tonnes,reported,"ISKV 2016",http://iskv.in/wp-content/themes/iskv/volume-pdfs/b9711eebf1fe2ff4ee5046a8554b47f4jkv-4-2-021.pdf
+Kerala,1986-87,fertiliser_NPK_per_GCA,63.58,kg_per_ha,reported,"Devi et al. 1991, AgEcon Search",https://ageconsearch.umn.edu/record/265700/files/aerr-04-02-006.pdf
+Kerala,1988-89,fertiliser_N,80238,tonnes,reported,"Devi et al. 1991, AgEcon Search",https://ageconsearch.umn.edu/record/265700/files/aerr-04-02-006.pdf
+Kerala,1988-89,fertiliser_P2O5,50884,tonnes,reported,"Devi et al. 1991, AgEcon Search",https://ageconsearch.umn.edu/record/265700/files/aerr-04-02-006.pdf
+Kerala,1988-89,fertiliser_K2O,82805,tonnes,reported,"Devi et al. 1991, AgEcon Search",https://ageconsearch.umn.edu/record/265700/files/aerr-04-02-006.pdf
+Kerala,1988-89,fertiliser_NPK_total,213927,tonnes,reported,"Devi et al. 1991, AgEcon Search",https://ageconsearch.umn.edu/record/265700/files/aerr-04-02-006.pdf
+Kerala,1990-91,fertiliser_NPK_total,244380,tonnes,reported,"ISKV 2016",http://iskv.in/wp-content/themes/iskv/volume-pdfs/b9711eebf1fe2ff4ee5046a8554b47f4jkv-4-2-021.pdf
+Kerala,1966,power_tillers_stock,185,units,reported,"Livestock Census via RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,1966,tractors_stock,418,units,reported,"Livestock Census via RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,1972,power_tillers_stock,627,units,reported,"Livestock Census via RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,1972,tractors_stock,1511,units,reported,"Livestock Census via RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,1969-70,KAIC_hire_purchase_tractors,230,units,reported,"RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,1969-70,KAIC_hire_purchase_tillers,63,units,reported,"RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,1969-70,KAIC_hire_purchase_pump_sets,1700,units,reported,"RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,1970-71,KAIC_hire_purchase_tractors,366,units,reported,"RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,1970-71,KAIC_hire_purchase_tillers,65,units,reported,"RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,1970-71,KAIC_hire_purchase_pump_sets,2700,units,reported,"RAS 2018",https://ras.org.in/?Article=the_agrarian_question_and_mechanisation_of_agriculture_in_kerala
+Kerala,1984-85,KSEB_pumpsets_energised_in_year,14178,units,reported,"Economic Review 1985, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1985.pdf

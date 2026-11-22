@@ -1,0 +1,17 @@
+ Gemini Prompt 13: Infrastructure, Health, Education, Culture, Environment & Justice (1950–1990)Region: Present-day Kerala, plus Dakshina Kannada & Udupi (old South Canara), Kanyakumari district, and Shenkottai taluk where sources allow. Every figure is marked as reported (with source) or estimated (with method).1. Infrastructure
+
+Sources: Kerala Economic Review 1960, Kerala Economic Review 2016 Quick Look, Wikipedia: KSRTC, RBI Handbook Table 46, Kerala Irrigation Dept History, KSEBEA, Wikipedia: KSEB, SOPPECOM Situation Analysis, DCHB Dakshina Kannada 1981.2. Health
+
+Sources: PHCPI: Kerala Governance, V. Raman Kutty (2000), Kerala Economic Review 2016 Quick Look, MIDS Working Paper 216, Guttmacher IPSRH (2000).3. Education
+
+Medical & Engineering Colleges Founded by 1990 (Kerala)
+
+Sources: CSES Working Paper 8 (2003), KSSP Kerala Education Commission (1999), Wikipedia: Medical Colleges in Kerala, Wikipedia: Engineering Colleges in Kerala.4. Culture
+
+Sources: Wikipedia: Malayalam cinema, Robin Jeffrey (2009), Journal of Asian Studies, Wikipedia: Malayala Manorama, Wikipedia: P. N. Panicker.5. Environment
+
+Silent Valley Dispute Key Dates (Kerala)
+
+Sources: Kerala Economic Review 2016 Quick Look, FAO (1984) Forestry Report, Vimal Kumar (2018) ARJSS, Conservation India.6. Justice
+
+Sources: NCRB Crime in India 1980 Ch. 1, NCRB Crime in India 1985 Table 19, Institutional History of Kerala Police, NCRB Crime in India 1981 Ch. 12.7. Data Gaps (Unfilled Series & Limitations)Non-Kerala Regions (Dakshina Kannada & Udupi / old South Canara, Kanyakumari district, and Shenkottai taluk): Historical 1950–1990 time series across all six domains were not extractable from online summaries. They reside in scanned 1961 Kanyakumari DCHB, 1981 Dakshina Kannada DCHB, and Tamil Nadu/Karnataka District Statistical Handbooks; Shenkottai taluk figures are subsumed under Tirunelveli district after the November 1956 transfer.Infrastructure (Kerala): Road length disaggregated by type (NH, SH, MDR, ODR/rural) for 1950–1990; motor vehicles and roads for 1950–1955; KSRTC fleet counts for 1970, 1980, 1985, and 1990; net irrigated area before 1990-91; pre-1970 power totals (installed MW, GWh, and consumer connections for 1951, 1956, 1961, 1966, 1969); and pre-1990 piped water supply coverage percentages.Health (Kerala): Annual SRS IMR and CDR for every individual year from 1971 to 1990; PHC and doctor counts for 1950–55, 1971, 1981, and 1991; private hospital/bed counts before 1986; and annual/5-year family planning acceptor counts (sterilisations, IUDs) for 1950–1990.Education (Kerala): Sex-disaggregated enrolment before 1990-91 (1956–1985); university enrolment and total college counts for 1960s, 1970s, and 1990-91; and secondary/college teacher counts for 1970–1990.Culture (Kerala): Exact annual counts of Malayalam films released for each year 1950–1990 (beyond decade averages and 1980); cinema halls count across 1950–1990; Deshabhimani, Malayala Manorama, and Mathrubhumi circulation for 1980 and 1990; Granthasala Sangham library counts at 5-year intervals; and annual Malayalam books published (1950–1990).Environment & Justice (Kerala): Total actual land allotted across all High Range colonisation schemes (beyond the 1954 target and 1955 pilot colony figures); annual forest area changes in the 1950s; annual IPC cognisable crime totals for 1950–1979, 1981–1984, and 1986–1990; and exact police strength counts for 1961, 1971, and 1991.Report unsafe contentOpens in a new windowTry Gemini Canvas

@@ -1,0 +1,12 @@
+region,year,category,metric,value,unit,status,notes,source_name,source_url
+Kerala,1961-62,Fleet,Traditional country craft,21000,boats,reported,74000 active artisanal fishermen,FAO (Kurien & Achari),https://openknowledge.fao.org/bitstreams/cf146efc-3b0a-41d8-a2f8-1e5b89dd8793/download
+Kerala,1969,Fleet,Mechanised trawlers,1300,boats,reported,~1300 trawlers,FAO (Kurien & Achari),https://openknowledge.fao.org/bitstreams/cf146efc-3b0a-41d8-a2f8-1e5b89dd8793/download
+Kerala,1973,Fleet,Mechanised boats,2000,boats,reported,~2000 mech boats; 107000 active fishermen,FAO (Kurien & Achari),https://openknowledge.fao.org/bitstreams/cf146efc-3b0a-41d8-a2f8-1e5b89dd8793/download
+Kerala,1979-80,Fleet,Mechanised boats,3038,boats,reported,"2630 trawlers, 362 gillnetters, 37 purse-seiners, 9 others",CMFRI Sp. Pub. 35,https://eprints.cmfri.org.in/3340/1/Special_Publication_No_35.pdf
+Kerala,1979-80,Fleet,Non-mechanised country craft,26000,boats,reported,~26000 non-mech craft + ~50 OBE motorised,CMFRI Sp. Pub. 35 & MFIS 114,https://eprints.cmfri.org.in/3340/1/Special_Publication_No_35.pdf
+Kerala,1984,Fleet,Motorised country craft (OBE),4000,boats,reported,~4000 outboard-engine craft,CMFRI MFIS 114,https://eprints.cmfri.org.in/4231/1/Article_03.pdf
+Kerala,1987,Fleet,Motorised country craft (OBE),6000,boats,reported,~6000 outboard-engine craft,CMFRI MFIS 114,https://eprints.cmfri.org.in/4231/1/Article_03.pdf
+Kerala,1990,Fleet,Motorised country craft (OBE),10000,boats,reported,~10000 outboard-engine craft,CMFRI MFIS 114,https://eprints.cmfri.org.in/4231/1/Article_03.pdf
+Kerala (Neendakara),1952-1972,Indo-Norwegian Project,Timeline & vessel landings,15181,tonnes,reported,"Est. 1952/53 at Neendakara; shrimp surveys 1954-59; HQ moved to Kochi 1961; renamed IFP 1972; 15181 t landed 1963-2001",MPEDA / NIFPHATT / NUPI,https://mpeda.gov.in/wp-content/uploads/2021/02/MNL-Jan-2020-English_compressed-1.pdf
+India,1961-62,Marine Exports,Total quantity & value,15732,tonnes,reported,Value Rs 3.98 crore (Vikaspedia notes Rs 3.92 cr),Indian Seafood Export Analysis,https://www.researchgate.net/publication/309136955_Indian_Seafood_Export_Trends_Forecast_and_Market_Stability_Analysis
+Kerala,1990,Marine Exports,Total export value,240,Rs_crores,reported,,CMFRI MFIS 114,https://eprints.cmfri.org.in/4231/1/Article_03.pdf

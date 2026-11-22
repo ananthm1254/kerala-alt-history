@@ -1,0 +1,6 @@
+region,year_or_period,metric,value,unit,status,method_or_source,source_url
+Kerala,1984,state_average_CPI_base_1970_100,304,index_points,reported,"Economic Review 1985, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1985.pdf
+Kerala,1985,state_average_CPI_base_1970_100,314,index_points,reported,"Economic Review 1985, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1985.pdf
+Kerala,1989,state_average_CPI_base_1970_100,413,index_points,reported,"Economic Review 1991, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1991.pdf
+Kerala,1990,state_average_CPI_base_1970_100,435,index_points,reported,"Economic Review 1991, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1991.pdf
+Kerala,1991 (11-mo avg),state_average_CPI_base_1970_100,494,index_points,reported,"Economic Review 1991, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1991.pdf

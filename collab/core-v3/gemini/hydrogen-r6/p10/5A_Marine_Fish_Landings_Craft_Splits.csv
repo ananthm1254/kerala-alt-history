@@ -1,0 +1,33 @@
+region,year,total_landings_tonnes,mechanised_tonnes,motorised_obe_tonnes,non_mech_traditional_tonnes,status,notes,source_name,source_url
+Kerala,1950-59_avg,180508,,,,reported,Decadal annual average,CMFRI MFIS 114 Table 2,https://eprints.cmfri.org.in/4231/1/Article_03.pdf
+Kerala,1955,110000,,,,reported,1.1 lakh tonnes,FAO (Kurien & Achari),https://openknowledge.fao.org/bitstreams/cf146efc-3b0a-41d8-a2f8-1e5b89dd8793/download
+Kerala,1957,301000,,,,reported,,CMFRI Profile,https://eprints.cmfri.org.in/5495/1/9_Kerala_profile.pdf
+Kerala,1960,350000,,,,reported,3.5 lakh tonnes,FAO (Kurien & Achari),https://openknowledge.fao.org/bitstreams/cf146efc-3b0a-41d8-a2f8-1e5b89dd8793/download
+Kerala,1960-69_avg,301401,,,,reported,Decadal annual average,CMFRI MFIS 114 Table 2,https://eprints.cmfri.org.in/4231/1/Article_03.pdf
+Kerala,1962,192470,,,,reported,,CMFRI Profile,https://eprints.cmfri.org.in/5495/1/9_Kerala_profile.pdf
+Kerala,1965,340000,,,,reported,,FAO (Kurien & Achari),https://openknowledge.fao.org/bitstreams/cf146efc-3b0a-41d8-a2f8-1e5b89dd8793/download
+Kerala,1970-79_avg,380314,,,,reported,Decadal annual average,CMFRI MFIS 114 Table 2,https://eprints.cmfri.org.in/4231/1/Article_03.pdf
+Kerala,1973,448000,,,,reported,Includes 84770-86000 t prawn catch,CMFRI Profile / FAO,https://eprints.cmfri.org.in/5495/1/9_Kerala_profile.pdf
+Kerala,1975,420836,183944,,236892,reported,,CMFRI Sp. Pub. 35 Table 2,https://eprints.cmfri.org.in/3340/1/Special_Publication_No_35.pdf
+Kerala,1976,331047,58185,,272862,reported,,CMFRI Sp. Pub. 35 Table 2,https://eprints.cmfri.org.in/3340/1/Special_Publication_No_35.pdf
+Kerala,1977,345037,106073,,238964,reported,,CMFRI Sp. Pub. 35 Table 2,https://eprints.cmfri.org.in/3340/1/Special_Publication_No_35.pdf
+Kerala,1978,373339,117572,,255767,reported,,CMFRI Sp. Pub. 35 Table 2,https://eprints.cmfri.org.in/3340/1/Special_Publication_No_35.pdf
+Kerala,1979,330509,94779,,235730,reported,,CMFRI Sp. Pub. 35 Table 2,https://eprints.cmfri.org.in/3340/1/Special_Publication_No_35.pdf
+Kerala,1980,279543,135305,,144238,reported,,CMFRI Sp. Pub. 35 Table 2,https://eprints.cmfri.org.in/3340/1/Special_Publication_No_35.pdf
+Kerala,1981,274395,96321,,178074,reported,,CMFRI Sp. Pub. 35 Table 2,https://eprints.cmfri.org.in/3340/1/Special_Publication_No_35.pdf
+Kerala,1982,325795,148668,,177127,reported,,CMFRI Sp. Pub. 35 Table 2,https://eprints.cmfri.org.in/3340/1/Special_Publication_No_35.pdf
+Kerala,1983,385817,197689,,188128,reported,,CMFRI Sp. Pub. 35 Table 2,https://eprints.cmfri.org.in/3340/1/Special_Publication_No_35.pdf
+Kerala,1984,393471,263532,,129939,reported,,CMFRI Sp. Pub. 35 Table 2,https://eprints.cmfri.org.in/3340/1/Special_Publication_No_35.pdf
+Kerala,1985,325536,108519,139892,77125,reported,Split: Mech Type (a) / Motorised Type (b) / Traditional,CMFRI MFIS 114 Table 5,https://eprints.cmfri.org.in/4231/1/Article_03.pdf
+Kerala,1986,382791,120155,195912,66824,reported,Note: subcomponents sum to 382891 vs 382791 total in source,CMFRI MFIS 114 Table 5,https://eprints.cmfri.org.in/4231/1/Article_03.pdf
+Kerala,1987,303286,144817,118545,39924,reported,,CMFRI MFIS 114 Table 5,https://eprints.cmfri.org.in/4231/1/Article_03.pdf
+Kerala,1988,468808,196729,239534,32545,reported,,CMFRI MFIS 114 Table 5,https://eprints.cmfri.org.in/4231/1/Article_03.pdf
+Kerala,1989,647526,208013,405947,33566,reported,,CMFRI MFIS 114 Table 5,https://eprints.cmfri.org.in/4231/1/Article_03.pdf
+Kerala,1980-89_avg,378449,,,,reported,Decadal annual average,CMFRI MFIS 114 Table 2,https://eprints.cmfri.org.in/4231/1/Article_03.pdf
+Kerala,1990,662890,,,,reported,Max recorded up to 1990,CMFRI Annual Data,https://www.cmfri.org.in/annual-data
+Karnataka (incl. South Canara),1985,118654,,,,reported,Statewide Karnataka,CMFRI Annual Data,https://www.cmfri.org.in/annual-data
+Karnataka (incl. South Canara),1986,189231,,,,reported,Statewide Karnataka,CMFRI Annual Data,https://www.cmfri.org.in/annual-data
+Karnataka (incl. South Canara),1987,220575,,,,reported,Statewide Karnataka,CMFRI Annual Data,https://www.cmfri.org.in/annual-data
+Karnataka (incl. South Canara),1988,212411,,,,reported,Statewide Karnataka,CMFRI Annual Data,https://www.cmfri.org.in/annual-data
+Karnataka (incl. South Canara),1989,251012,,,,reported,Statewide Karnataka,CMFRI Annual Data,https://www.cmfri.org.in/annual-data
+Karnataka (incl. South Canara),1990,178334,,,,reported,Statewide Karnataka,CMFRI Annual Data,https://www.cmfri.org.in/annual-data

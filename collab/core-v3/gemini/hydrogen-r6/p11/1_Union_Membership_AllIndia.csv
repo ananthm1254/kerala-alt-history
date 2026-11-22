@@ -1,0 +1,7 @@
+region,year_or_period,metric,value,unit,status,method_or_source,source_url
+All-India,1975,BMS_membership,>800000,members,reported,"BMS Kerala History",https://bmskerala.org/Pages/History
+All-India,1981,BMS_membership,>1800000,members,reported,"BMS Kerala History",https://bmskerala.org/Pages/History
+All-India,1987,BMS_membership,~3300000,members,reported,"BMS Kerala History",https://bmskerala.org/Pages/History
+All-India,1989,INTUC_verified_membership,2200000,members,reported,"Labour in India - Wikipedia",https://en.wikipedia.org/wiki/Labour_in_India
+All-India,1989,BMS_affiliated_unions,3117,unions,reported,"Labour in India - Wikipedia",https://en.wikipedia.org/wiki/Labour_in_India
+All-India,1989,CTUOs_combined_verified_membership,13210000,members,reported,"Trade unions in India - Wikipedia",https://en.wikipedia.org/wiki/Trade_unions_in_India

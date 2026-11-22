@@ -1,0 +1,79 @@
+region,year_or_period,metric,value,unit,status,method_or_source,source_url
+Kerala,1957-58,rice_area,766773,ha,reported,"Prasad & Kuruvila 2024",https://ageconsearch.umn.edu/record/368135/files/Prasad42112024AJAEES125951.pdf
+Kerala,1957-58,rice_production,925470,tonnes,reported,"Prasad & Kuruvila 2024",https://ageconsearch.umn.edu/record/368135/files/Prasad42112024AJAEES125951.pdf
+Kerala,1957-58,rice_productivity,1188,kg_per_ha,reported,"Prasad & Kuruvila 2024",https://ageconsearch.umn.edu/record/368135/files/Prasad42112024AJAEES125951.pdf
+Kerala,1961-62,rice_area,752704,ha,reported,"Prasad & Kuruvila 2024",https://ageconsearch.umn.edu/record/368135/files/Prasad42112024AJAEES125951.pdf
+Kerala,1961-62,rice_production,1003964,tonnes,reported,"Prasad & Kuruvila 2024",https://ageconsearch.umn.edu/record/368135/files/Prasad42112024AJAEES125951.pdf
+Kerala,1961-62,rice_productivity,1334,kg_per_ha,reported,"Prasad & Kuruvila 2024",https://ageconsearch.umn.edu/record/368135/files/Prasad42112024AJAEES125951.pdf
+Kerala,1966-67,rice_area,799438,ha,reported,"Prasad & Kuruvila 2024",https://ageconsearch.umn.edu/record/368135/files/Prasad42112024AJAEES125951.pdf
+Kerala,1966-67,rice_production,984062,tonnes,reported,"Prasad & Kuruvila 2024",https://ageconsearch.umn.edu/record/368135/files/Prasad42112024AJAEES125951.pdf
+Kerala,1966-67,rice_productivity,1356,kg_per_ha,reported,"Prasad & Kuruvila 2024",https://ageconsearch.umn.edu/record/368135/files/Prasad42112024AJAEES125951.pdf
+Kerala,1969-70,HYV_rice_share,15.56,percent,reported,"ResearchGate Figure (1970-71 to 2010-11 series)",https://www.researchgate.net/figure/Area-under-HYV-and-traditional-rice-varieties-in-Kerala-from-1970-71-to-2010-11-Source_fig1_323813051
+Kerala,1970-71,rice_area,8.74,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1970-71,rice_production,12.92,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1970-71,rice_productivity,1483,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1971-72,rice_area,8.75,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1971-72,rice_production,13.52,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1971-72,rice_productivity,1544,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1972-73,rice_area,8.74,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1972-73,rice_production,13.76,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1972-73,rice_productivity,1575,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1973-74,rice_area,8.75,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1973-74,rice_production,12.58,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1973-74,rice_productivity,1437,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1974-75,rice_area,8.81,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1974-75,rice_production,13.33,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1974-75,rice_productivity,1513,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1975-76,rice_area,8.76,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1975-76,rice_production,13.31,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1975-76,rice_productivity,1520,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1976-77,rice_area,8.54,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1976-77,rice_production,12.54,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1976-77,rice_productivity,1468,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1977-78,rice_area,8.40,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1977-78,rice_production,12.95,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1977-78,rice_productivity,1541,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1978-79,rice_area,7.79,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1978-79,rice_production,12.73,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1978-79,rice_productivity,1592,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1979-80,rice_area,7.93,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1979-80,rice_production,13.00,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1979-80,rice_productivity,1638,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1980-81,rice_area,8.02,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1980-81,rice_production,12.72,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1980-81,rice_productivity,1587,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1981-82,rice_area,8.07,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1981-82,rice_production,13.40,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1981-82,rice_productivity,1660,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1982-83,rice_area,7.98,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1982-83,rice_production,13.08,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1982-83,rice_productivity,1639,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1983-84,rice_area,7.40,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1983-84,rice_production,12.08,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1983-84,rice_productivity,1632,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1984-85,rice_area,7.30,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1984-85,rice_production,12.56,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1984-85,rice_productivity,1720,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1984-85,HYV_rice_share,30,percent,reported,"Economic Review 1985, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1985.pdf
+Kerala,1985-86,rice_area,6.78,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1985-86,rice_production,11.73,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1985-86,rice_productivity,1729,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1986-87,rice_area,6.63,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1986-87,rice_production,11.34,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1986-87,rice_productivity,1708,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1987-88,rice_area,6.04,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1987-88,rice_production,10.33,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1987-88,rice_productivity,1709,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1988-89,rice_area,5.77,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1988-89,rice_production,10.13,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1988-89,rice_productivity,1754,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1989-90,rice_area,5.83,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1989-90,rice_production,11.41,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1989-90,rice_productivity,1956,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1989-90,HYV_rice_area,1.55,lakh_ha,reported,"Economic Review 1991, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1991.pdf
+Kerala,1989-90,HYV_rice_share,26.59,percent,estimated,"Computed: 1.55 / 5.83 * 100 from Economic Review 1991 & IJSSER 2025",https://spb.kerala.gov.in/sites/default/files/inline-files/1991.pdf
+Kerala,1990-91,rice_area,5.59,lakh_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1990-91,rice_production,10.87,lakh_tonnes,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1990-91,rice_productivity,1942,kg_per_ha,reported,"IJSSER 2025",https://ijsser.org/2025files/ijsser_10__91.pdf
+Kerala,1990-91,HYV_rice_area,1.62,lakh_ha,reported,"Economic Review 1991, Kerala SPB",https://spb.kerala.gov.in/sites/default/files/inline-files/1991.pdf
+Kerala,1990-91,HYV_rice_share,28.98,percent,estimated,"Computed: 1.62 / 5.59 * 100 from Economic Review 1991 & IJSSER 2025",https://spb.kerala.gov.in/sites/default/files/inline-files/1991.pdf

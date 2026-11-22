@@ -1,0 +1,34 @@
+region,year,indicator,value,unit,status,method_or_notes,source_name,source_url
+Kerala,1956,schools_lps,6699,count,reported,Lower Primary Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1956,schools_ups,1589,count,reported,Upper Primary Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1956,schools_hs,762,count,reported,High Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1961-62,schools_lps,6706,count,reported,Lower Primary Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1961-62,schools_ups,1932,count,reported,Upper Primary Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1961-62,schools_hs,895,count,reported,High Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1970-71,schools_lps,6895,count,reported,Lower Primary Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1970-71,schools_ups,2543,count,reported,Upper Primary Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1970-71,schools_hs,1384,count,reported,High Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1980-81,schools_lps,6861,count,reported,Lower Primary Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1980-81,schools_ups,2753,count,reported,Upper Primary Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1980-81,schools_hs,1976,count,reported,High Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1990-91,schools_lps,6767,count,reported,Lower Primary Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1990-91,schools_ups,2915,count,reported,Upper Primary Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1990-91,schools_hs,2452,count,reported,High Schools,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1956-57,enrolment_lps_ups_hs_total,18.50 / 5.03 / 3.56 / 27.09,lakhs,reported,LPS / UPS / HS / Total,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1960-61,enrolment_lps_ups_hs_total,20.57 / 8.82 / 3.31 / 32.70,lakhs,reported,LP / UP / Secondary / Total,KSSP Kerala Education Commission (1999),https://kssp.in/wp-content/uploads/2020/09/Report-of-the-Kerala-Education-Commission.pdf
+Kerala,1965-66,enrolment_lps_ups_hs_total,25.21 / 10.32 / 6.15 / 41.68,lakhs,reported,LPS / UPS / HS / Total,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1970-71,enrolment_lps_ups_hs_total,28.08 / 12.67 / 7.25 / 48.00,lakhs,reported,LPS / UPS / HS / Total,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1975-76,enrolment_lps_ups_hs_total,26.71 / 17.96 / 9.08 / 53.75,lakhs,reported,LPS / UPS / HS / Total,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1980-81,enrolment_lps_ups_hs_total,25.94 / 16.94 / 13.14 / 56.02,lakhs,reported,LPS / UPS / HS / Total,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1985-86,enrolment_lps_ups_hs_total,25.95 / 17.77 / 13.43 / 57.15,lakhs,reported,LPS / UPS / HS / Total,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1990-91,enrolment_lps_ups_hs_total,24.66 / 19.21 / 14.99 / 58.86,lakhs,reported,LPS / UPS / HS / Total,CSES Working Paper 8 (2003),https://csesindia.org/wp-content/uploads/2020/08/FINANCING-SECONDARY-EDUCATION-IN-KERALA-1.pdf
+Kerala,1990-91,enrolment_boys_share_std_1_10,51.04,percent,reported,Estimated 30.04 lakh boys (51.04% x 58.86 lakh),KSSP Kerala Education Commission (1999),https://kssp.in/wp-content/uploads/2020/09/Report-of-the-Kerala-Education-Commission.pdf
+Kerala,1990-91,enrolment_girls_share_std_1_10,48.96,percent,reported,Estimated 28.82 lakh girls (48.96% x 58.86 lakh),KSSP Kerala Education Commission (1999),https://kssp.in/wp-content/uploads/2020/09/Report-of-the-Kerala-Education-Commission.pdf
+Kerala,1961-62,teachers_lp,62000,count,reported,LP teachers,KSSP Kerala Education Commission (1999),https://kssp.in/wp-content/uploads/2020/09/Report-of-the-Kerala-Education-Commission.pdf
+Kerala,1961-62,teachers_up,33000,count,reported,UP teachers,KSSP Kerala Education Commission (1999),https://kssp.in/wp-content/uploads/2020/09/Report-of-the-Kerala-Education-Commission.pdf
+Kerala,1960-61,teachers_secondary,14000,count,reported,Approximate secondary teachers,KSSP Kerala Education Commission (1999),https://kssp.in/wp-content/uploads/2020/09/Report-of-the-Kerala-Education-Commission.pdf
+Kerala,1987-88,teachers_lp,74613,count,reported,LP teachers,KSSP Kerala Education Commission (1999),https://kssp.in/wp-content/uploads/2020/09/Report-of-the-Kerala-Education-Commission.pdf
+Kerala,1987-88,teachers_up,61985,count,reported,UP teachers,KSSP Kerala Education Commission (1999),https://kssp.in/wp-content/uploads/2020/09/Report-of-the-Kerala-Education-Commission.pdf
+Kerala,1956-57,arts_science_colleges,28,count,reported,22254 students enrolled,KSSP Kerala Education Commission (1999),https://kssp.in/wp-content/uploads/2020/09/Report-of-the-Kerala-Education-Commission.pdf
+Kerala,1982-83,arts_science_colleges,174,count,reported,282000 (2.82 lakh) students enrolled,KSSP Kerala Education Commission (1999),https://kssp.in/wp-content/uploads/2020/09/Report-of-the-Kerala-Education-Commission.pdf
+Kerala,1962,engineering_colleges_and_polytechnics,6 / 15,count,reported,6 engg colleges (intake 780); 15 polytechnics (intake 3024),KSSP Kerala Education Commission (1999),https://kssp.in/wp-content/uploads/2020/09/Report-of-the-Kerala-Education-Commission.pdf

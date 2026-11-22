@@ -1,0 +1,8 @@
+year,commodity,duty_rate,unit,status,notes,source_name,source_url
+1974-75,Pepper,9.0,percent_avg_ad_valorem,reported,Average export duty incidence,World Bank 1352-IN Vol I Table 4.5,https://documents1.worldbank.org/curated/en/412011468283774250/pdf/multi0page.pdf
+1974-75,Coir and Coir Manufactures,6.2,percent_avg_ad_valorem,reported,Average export duty incidence,World Bank 1352-IN Vol I Table 4.5,https://documents1.worldbank.org/curated/en/412011468283774250/pdf/multi0page.pdf
+1974-75,Coffee,5.3,percent_avg_ad_valorem,reported,Average export duty incidence,World Bank 1352-IN Vol I Table 4.5,https://documents1.worldbank.org/curated/en/412011468283774250/pdf/multi0page.pdf
+1974-75,Tea,0,percent_avg_ad_valorem,reported,Reported as 'n.s.' (not significant),World Bank 1352-IN Vol I Table 4.5,https://documents1.worldbank.org/curated/en/412011468283774250/pdf/multi0page.pdf
+1975-76,Coffee,50,Rs_per_quintal,reported,Pre-Feb 1976 rate (Rs 0.50/kg),World Bank 1352-IN Vol I para 4.26,https://documents1.worldbank.org/curated/en/412011468283774250/pdf/multi0page.pdf
+1976 (Feb-Nov),Coffee,300,Rs_per_quintal,reported,Effective 12-Feb-1976 to 06-Nov-1976 (Rs 3.00/kg),World Bank 1352-IN Vol I para 4.26,https://documents1.worldbank.org/curated/en/412011468283774250/pdf/multi0page.pdf
+1976 (Nov+),Coffee,1300,Rs_per_quintal,reported,Raised in Nov 1976 (Rs 13.00/kg),World Bank 1352-IN Vol I para 4.26,https://documents1.worldbank.org/curated/en/412011468283774250/pdf/multi0page.pdf

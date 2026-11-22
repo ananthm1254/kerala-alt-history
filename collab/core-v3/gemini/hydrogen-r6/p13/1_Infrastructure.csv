@@ -1,0 +1,29 @@
+region,year,indicator,value,unit,status,method_or_notes,source_name,source_url
+Kerala,1960,road_length_total,17283,km,estimated,Converted from reported 10739 miles (x 1.60934),Kerala Economic Review 1960,https://spb.kerala.gov.in/sites/default/files/inline-files/1960.pdf
+Kerala,1970-71,road_length_total,18037,km,reported,Official state total,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1980-81,road_length_total,94145,km,reported,Official state total,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1990-91,road_length_total,128403,km,reported,Official state total,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1970-71,motor_vehicles_registered,86234,count,reported,Actual vehicle count,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1980-81,motor_vehicles_registered,195000,count,reported,Actual vehicle count,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1990-91,motor_vehicles_registered,648000,count,reported,Actual vehicle count,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1965,ksrtc_fleet_buses,901,count,reported,As on 1 Apr 1965 (plus 51 lorries and 29 other vehicles; 661 bus routes),Wikipedia: KSRTC,https://en.wikipedia.org/wiki/Kerala_State_Road_Transport_Corporation
+Kerala,1960,railway_route_length,888.23,km,estimated,Converted from reported 551.92 miles (x 1.60934),Kerala Economic Review 1960,https://spb.kerala.gov.in/sites/default/files/inline-files/1960.pdf
+Kerala,1970-71,railway_route_length,892,km,reported,Official state total,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1980-81,railway_route_length,921.35,km,reported,Official state total,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1990-91,railway_route_length,988,km,reported,Official state total,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1980-81,gross_irrigated_area,380.9,thousand_ha,reported,13.2% of gross cropped area,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1990-91,gross_irrigated_area,384.5,thousand_ha,reported,12.7% of gross cropped area,Kerala Economic Review 2016 Quick Look,https://spb.kerala.gov.in/economic-review/ER2016/quicklook.php
+Kerala,1990-91,net_irrigated_area,333,thousand_ha,reported,Ministry of Agriculture data,RBI Handbook Table 46,https://rbi.org.in/scripts/PublicationsView.aspx?id=17030
+Kerala,1959,irrigation_project_peechi_ayacut,17555,ha,reported,Inaugurated Oct 4 1957; completed 1959 (Thrissur),Kerala Irrigation Dept History,https://irrigation.kerala.gov.in/department-history
+Kerala,1966,irrigation_project_malampuzha_ayacut,21245,ha,reported,Completed 1966 (Palakkad),Kerala Irrigation Dept History,https://irrigation.kerala.gov.in/department-history
+Kerala,1976,irrigation_project_neyyar_ayacut,11740,ha,reported,Completed 1976 (Thiruvananthapuram),Kerala Irrigation Dept History,https://irrigation.kerala.gov.in/department-history
+Kerala,1958,power_installed_capacity_pre1970,109.5,MW,reported,At KSEB inception (founded Mar 1957),KSEBEA / Wikipedia: KSEB,https://www.ksebea.in/kseb/
+Kerala,1958,power_annual_generation_pre1970,441.35,GWh,reported,Annual internal generation at KSEB inception,KSEBEA / Wikipedia: KSEB,https://www.ksebea.in/kseb/
+Kerala,1954,power_hydel_sengulam,48,MW,reported,Pre-1970 hydel station commissioned,Wikipedia: KSEB,https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board
+Kerala,1957,power_hydel_peringalkuthu,36,MW,reported,Pre-1970 hydel station commissioned,Wikipedia: KSEB,https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board
+Kerala,1961,power_hydel_neriamangalam,77.5,MW,reported,Pre-1970 hydel station commissioned,Wikipedia: KSEB,https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board
+Kerala,1963,power_hydel_panniar,32,MW,reported,Pre-1970 hydel station commissioned,Wikipedia: KSEB,https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board
+Kerala,1966,power_hydel_sholayar,54,MW,reported,Pre-1970 hydel station commissioned,Wikipedia: KSEB,https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board
+Kerala,1966,power_hydel_sabarigiri,340,MW,reported,Pre-1970 hydel station commissioned,Wikipedia: KSEB,https://en.wikipedia.org/wiki/Kerala_State_Electricity_Board
+Kerala,1999,piped_water_supply_coverage,11.5,percent_population,reported,NSSO 54th Round post-1990 benchmark (KWA formed Apr 1984),SOPPECOM Situation Analysis,https://www.soppecom.org/pdf/domestic-water-and-sanitation-in-kerala-a-situation-analysis.pdf
+Dakshina Kannada,1974,major_port_new_mangalore,1,facility,reported,Commissioned 4 May 1974; iron ore berth Aug 1980,DCHB Dakshina Kannada 1981,https://censusindia.gov.in/nada/index.php/catalog/29160/download/32341/46242_1981_DAK.pdf
