@@ -120,6 +120,14 @@ Run it from `sim/` with `python -m kerala_sim.core_v3.rerun_1961 20`. The output
 5. **GDP is 2% lower than legacy, and real output falls 1.6%** (745 to 733 at cut prices). Legacy real growth was +1.45%.
    - With population up about 2%, real output per head falls about 3.6%.
    - The crop fall and the dearer rice account for part of this.
+   - **Diagnosis (2026-11-22, `core_v3_out/grow61.py`):**
+     - **The cut level, about -1.9 points.** v3's first month (December 1960 rebuilt from the approved World) is 837.9 crore a year against legacy's December 1960 at 853.9. v3 starts 1.9% below the run it continues, so most of the "fall" is in place before January. The cutover is not level-neutral on output: a fault.
+     - **The seasonal shape is the same.** The monthly shape sums to 10.496 in v3 1961 against 10.469 in legacy 1960, about +0.3%. Seasonality explains none of the gap.
+     - **Underlying growth is about +0.3%, against legacy's +1.45%.** Capacity is not the limit. `prod_core` gives the supply-led sectors 1960's kernel growth (+5.7% weighted) through 1961. Output falls short on the demand side, and April to August runs deepest (July is 0.806 of the cut month, against 0.876 in legacy):
+       - the rice crop fall (0.9405 of 1960) and the rice price cycle drift at a December cut, which raise the rice price;
+       - dearer rice crowding out other spending: against the cut month, other traditional falls 10.6%, modern manufacturing 10.8%, trade 5% and finance 11%;
+       - the July sales tax step and the ration cost recovery, which take more from household spending.
+     - **No output was changed.** Builds: (a) make the cutover level-neutral on output; (b) close the rice cycle at December cuts (already listed in section 7). Rerun once both are in.
 
 ## 6. Output check against year-annual
 
@@ -160,6 +168,7 @@ Run it from `sim/` with `python -m kerala_sim.core_v3.rerun_1961 20`. The output
 - Advancing `pw.year` each January. This is not fixed, because it would move the default path.
 - A reader for the 1960 export duty flow.
 - Closure of the rice price cycle at December cuts.
+- A cutover that is level-neutral on output: v3 starts 1.9% below legacy December 1960 (section 5, item 5).
 - Levers for the plantation tax and the agricultural income tax, and some form of budget heads.
 - The rice import floor.
 - Year-annual outputs: urban share, chained real growth, Gini and the services outputs.

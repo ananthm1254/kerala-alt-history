@@ -441,3 +441,23 @@
   from the cutover. The off path is kept and tested explicitly (`lv_off` in the four test files); with all four set to 0 the run is still
   bit-identical to cf43f2fd (V3-72). In the 1961 rerun on and off are the same to 0.1 in CPI (each effect starts from the cut's baseline).
   `statecap.gate` stays held.
+
+- **V3-78 (user, 2026-11-22: "political news events be added").** `news_v3.py`, called from politics_core before the sentiment step (lever
+  `politics.news.on`, 1 by default at the user's request; 0 is the old path). It carries the legacy engine's news:
+  - the World's running items at the cut (7 at 1960-12);
+  - last month's labour_core strikes as the catalogue `strike` item (shocks runs only);
+  - the dated news files;
+  - the campaign window's draws with the campaign kick and the window multiplier. The plain run takes the mean of `politics.news.ev_samples` = 64 draws from a fixed stream, each scaled 1/K. This is an expectation, not a draw.
+  - the legacy outside pushes (`regional.events`, `highrange.gap_events`; lever `politics.news.outside`).
+
+  Not carried: `regional.step` and `highrange.step` (movement ladders and drawn items), and the hazard news, until step 7.
+  - **Measured (1961 rerun, recommended path):**
+    - news off reproduces the earlier rerun exactly (approval by month, GDP and seats);
+    - news on: KSC 95, CPK 45, League 11 (off: 98, 42, 11), and approval in December 27.0% (27.3);
+    - the economy is unchanged;
+    - the 20-seed ensemble gives a KSC majority in 18 of 20 (19 of 20 before), with KSC seats 74 to 104.
+  - News narrows the gap with the approved House but does not close it; the main gap is elsewhere (v3's CPK share).
+- **Growth note (2026-11-22, RERUN-1961.md section 5.5).**
+  - The -1.6% real fall in 1961 is about -1.9 points from the cut level (v3 starts 1.9% below legacy December 1960) and about +0.3% of underlying growth, against legacy's +1.45%.
+  - Capacity grew (+5.7% from prod_core); demand fell short through dearer rice, the crop fall, the July sales tax and cost recovery.
+  - Builds: a level-neutral cutover on output, and closing the rice cycle at December cuts.

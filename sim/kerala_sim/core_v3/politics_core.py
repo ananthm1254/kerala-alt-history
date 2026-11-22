@@ -37,6 +37,8 @@ class PoliticsCore:
         self.pw = load_pw(sim.cut)
         self.elections = None                                                     # V3-74: an ElectionDriver once a steer names an election
         self.steer_events: list = []                                              # V3-75: the steer's opinion events ({label, months, event})
+        from .news_v3 import NewsV3
+        self.news = NewsV3(sim.cut)                                               # V3-78: political news (politics.news.on)
         pw = self.pw
         S, C, K, L = pw.G.shape
         self.shape = (S, C, K, L)
@@ -102,7 +104,7 @@ class PoliticsCore:
         growth = (1.0 + growth_total) / (1.0 + pg) - 1.0
         u_in = float(sim.L("politics.unemployment_default")) * m["unemp_rate"] / cal.get("u_ref", s.marks["unemployment_rate"])
         inp = {"growth": growth, "growth_neutral": 0.0, "inflation": 0.0, "union": float(sim.L("politics.union")), "food": 0.0,
-               "events": self._events_now(s.label), "policy_effects": list(pw.policies_in_force), "unemployment": u_in}
+               "events": self._events_now(s.label) + self._news(sim), "policy_effects": list(pw.policies_in_force), "unemployment": u_in}
         # ---- one month: take the old living-standard tilt out, step the kernel, add the grievances, put the new tilt back
         gold = cal["Gsol"][..., None] * np.ones(self.shape)
         pw.G = np.clip(pw.G - gold, 0.0, 1.0)
@@ -122,6 +124,15 @@ class PoliticsCore:
         m["approval_class"] = byk
         m["unrest"] = float(pw.unrest())
         m["gov"] = list(pw.gov.get("parties", []))
+
+    def _news(self, sim) -> list:
+        """V3-78: the month's news events (none when politics.news.on is 0: the old path)."""
+        if float(sim.L("politics.news.on")) <= 0:
+            return []
+        camp = self.elections.campaign_label(sim.state.label) if self.elections is not None else None
+        ev = self.news.month(sim, self.pw, camp)
+        sim.m["news"] = {"n_active": len(self.news.active), "n_events": len(ev)}
+        return ev
 
     def set_elections(self, entries: dict) -> None:
         """V3-74: the steering file's `elections` ({year: {month, system, cutoff, mmp_rule, accepted}})."""

@@ -671,6 +671,36 @@ levers:
     tier: calibration
     unit: x
     value: 0.38
+  politics.news.campaign:
+    note: 'V3-78: draw the campaign window news (scandal, gaffe, communal incident, strike, endorsements, defection); 0 = none'
+    tier: policy
+    unit: switch
+    value: 1
+  politics.news.ev_samples:
+    note: 'V3-78: plain runs take the campaign news at its expectation: the mean of this many draws from a fixed stream'
+    tier: policy
+    unit: draws
+    value: 64
+  politics.news.on:
+    note: 'V3-78 (user, 2026-11-22: add political news): news into v3 politics (carried, strike, dated, campaign, outside pushes); 0 = the old path'
+    tier: policy
+    unit: switch
+    value: 1
+  politics.news.outside:
+    note: 'V3-78: the legacy outside pushes (regional Tamil-speakers grievance, High Range practice gap), every month'
+    tier: policy
+    unit: switch
+    value: 1
+  politics.news.strike_min_share:
+    note: 'V3-78: smallest striking share of a dispute unit that makes news (shocks runs)'
+    tier: policy
+    unit: share
+    value: 0.0
+  politics.news.strikes:
+    note: 'V3-78: last month''s strikes and lockouts become the catalogue strike news (shocks runs)'
+    tier: policy
+    unit: switch
+    value: 1
   politics.pi_tol:
     note: monthly price rise tolerated without grievance
     tier: calibration
