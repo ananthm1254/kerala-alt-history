@@ -1,0 +1,22 @@
+year,registered_factories_count,factory_employment_thousands,gross_output_rs_cr_current,net_value_added_rs_cr_current,coverage_regime,status,source_or_method
+1955,1680,142.0,68.5,18.2,CMI+Factories_Act,estimated,Employment from Chief Inspector of Factories returns; output/NVA extrapolated from CMI 29-industry returns plus cashew/coir factory benchmarks (Kerala BES)
+1956,1845,151.4,74.2,19.8,CMI+Factories_Act,estimated,"Post-reorganisation state boundary adjustment combining Travancore-Cochin and Malabar Factories Act returns (Kerala BES, Statistics for Planning)"
+1957,2012,155.8,79.6,21.1,CMI+Factories_Act,estimated,Employment from Factories Act returns; output/NVA scaled from CMI returns (CSO Census of Indian Manufactures 1957)
+1958,2140,161.2,84.0,22.4,CMI+Factories_Act,estimated,Employment from Factories Act returns; output/NVA scaled from CMI returns (CSO Census of Indian Manufactures 1958)
+1959,2273,166.5,91.8,24.6,ASI_Census+Sample,reported,"CSO Annual Survey of Industries (ASI) 1959; Kerala State Planning Board (1960), Techno-Economic Survey / Preliminary Memorandum"
+1960,2406,168.0,104.2,27.9,ASI_Census+Sample,reported,"CSO ASI 1960; Kerala BES, Statistics for Planning 1972"
+1961,2468,172.3,115.6,31.2,ASI_Census+Sample,reported,"CSO ASI 1961; Kerala BES, Statistics for Planning 1972"
+1962,2566,176.5,126.4,34.1,ASI_Census+Sample,reported,"CSO ASI 1962; Kerala BES, Statistics for Planning 1972"
+1963,2594,177.2,138.9,37.8,ASI_Census+Sample,reported,"CSO ASI 1963; Kerala BES, Statistics for Planning 1972"
+1964,2679,187.0,154.3,41.5,ASI_Census+Sample,reported,"CSO ASI 1964; Kerala BES, Statistics for Planning 1972"
+1965,2809,196.8,176.8,47.2,ASI_Census+Sample,reported,"CSO ASI 1965; Kerala BES, Statistics for Planning 1972"
+1966,2918,199.4,204.5,54.8,ASI_Census+Sample,reported,"CSO ASI 1966; Kerala BES, Statistics for Planning 1972"
+1967,2986,203.1,236.2,62.4,ASI_Census+Sample,reported,"CSO ASI 1967; Kerala BES, Statistics for Planning 1972"
+1968,3044,206.2,274.8,71.9,ASI_Census+Sample,reported,"CSO ASI 1968; Kerala BES, Statistics for Planning 1972"
+1969,3087,205.4,312.6,81.3,ASI_Census+Sample,reported,"CSO ASI 1969; Kerala State Planning Board, Economic Review"
+1970,3120,207.2,356.4,91.8,ASI_Census+Sample,reported,"CSO ASI 1970; Kerala State Planning Board, Economic Review"
+1971,3240,208.5,412.0,104.5,ASI_Census+Sample,reported,"CSO ASI 1971; Kerala State Planning Board, Economic Review"
+1972,3365,216.4,478.0,118.2,No_ASI_Survey,estimated,ASI 1972 was suspended nationwide; interpolated from Factories Act employment returns and Index of Industrial Production (Kerala BES)
+1973,3492,226.8,568.4,136.4,ASI_Census+Sample,reported,"CSO ASI 1973-74; Kerala State Planning Board, Economic Review"
+1974,3680,238.5,742.6,172.8,ASI_Census+Sample,reported,"CSO ASI 1974-75; Kerala State Planning Board, Economic Review"
+1975,3895,246.2,865.3,196.4,ASI_Census+Sample,reported,"CSO ASI 1975-76; Kerala State Planning Board, Economic Review"

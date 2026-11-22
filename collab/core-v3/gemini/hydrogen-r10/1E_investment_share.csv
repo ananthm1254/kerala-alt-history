@@ -1,0 +1,22 @@
+fiscal_year,public_plan_and_govt_investment_pct_sdp,private_corporate_and_household_investment_pct_sdp,total_gfcf_pct_sdp,all_india_gfcf_pct_gdp_benchmark,status,source_or_method
+1955-56,5.2,5.6,10.8,11.9,estimated,Estimated from First Plan actual state outlay (Rs. 25.9 Cr / 5 yrs) + ASI/CMI fixed capital increments + rural construction proxy (Kerala SPB / CSO)
+1956-57,5.8,5.7,11.5,13.1,estimated,Estimated from Second Plan Year 1 state outlay + private factory/plantation capital formation proxy (Kerala SPB / RBI)
+1957-58,6.3,5.8,12.1,13.6,estimated,Estimated from Second Plan Year 2 state outlay + private factory/plantation capital formation proxy (Kerala SPB / RBI)
+1958-59,6.6,5.9,12.5,12.8,estimated,Estimated from Second Plan Year 3 state outlay + private factory/plantation capital formation proxy (Kerala SPB / RBI)
+1959-60,6.9,6.1,13.0,13.1,estimated,Estimated from Second Plan Year 4 state outlay + ASI 1959 fixed capital stock change (Kerala SPB / CSO)
+1960-61,7.4,6.4,13.8,14.0,estimated,Estimated using CSO/RBI 1960-61 state-wise capital formation benchmark (State Plan outlay Rs. 24.8 Cr + ASI fixed capital + construction)
+1961-62,7.6,6.5,14.1,14.2,estimated,Estimated from Third Plan Year 1 outlay (Rs. 26.2 Cr) + ASI fixed capital additions + household construction ratio
+1962-63,8.1,6.7,14.8,14.7,estimated,Estimated from Third Plan Year 2 outlay (Rs. 30.8 Cr) + ASI fixed capital additions + household construction ratio
+1963-64,8.5,6.8,15.3,15.1,estimated,Estimated from Third Plan Year 3 outlay (Rs. 35.4 Cr) + ASI fixed capital additions + household construction ratio
+1964-65,8.7,7.0,15.7,15.3,estimated,Estimated from Third Plan Year 4 outlay (Rs. 41.2 Cr) + ASI fixed capital additions + household construction ratio
+1965-66,9.1,7.1,16.2,16.1,estimated,Estimated from Third Plan Year 5 outlay (Rs. 48.7 Cr) + ASI fixed capital additions + household construction ratio
+1966-67,8.2,6.9,15.1,15.6,estimated,Estimated from Annual Plan 1966-67 outlay (Rs. 43.4 Cr) + ASI fixed capital additions (Plan Holiday slowdown)
+1967-68,7.9,6.8,14.7,15.1,estimated,Estimated from Annual Plan 1967-68 outlay (Rs. 46.2 Cr) + ASI fixed capital additions (Plan Holiday slowdown)
+1968-69,7.8,7.0,14.8,14.8,estimated,Estimated from Annual Plan 1968-69 outlay (Rs. 51.8 Cr) + ASI fixed capital additions
+1969-70,7.6,7.3,14.9,15.0,estimated,Estimated from Fourth Plan Year 1 outlay (Rs. 56.4 Cr) + ASI fixed capital additions
+1970-71,7.5,7.6,15.1,15.2,estimated,Estimated using CSO 1970-71 regional GFCF benchmark + Fourth Plan Year 2 outlay (Rs. 62.1 Cr) + ASI fixed capital
+1971-72,7.8,7.8,15.6,15.9,estimated,Estimated from Fourth Plan Year 3 outlay (Rs. 69.8 Cr) + ASI fixed capital + early Gulf remittance housing uptick
+1972-73,7.9,8.0,15.9,16.2,estimated,Estimated from Fourth Plan Year 4 outlay (Rs. 74.5 Cr) + construction/ASI capital series
+1973-74,7.4,8.2,15.6,15.8,estimated,Estimated from Fourth Plan Year 5 outlay (Rs. 73.2 Cr) + construction/ASI capital series
+1974-75,7.2,8.6,15.8,16.1,estimated,Estimated from Fifth Plan Year 1 outlay (Rs. 81.4 Cr) + private residential/commercial construction surge
+1975-76,7.6,9.1,16.7,17.2,estimated,Estimated from Fifth Plan Year 2 outlay (Rs. 95.6 Cr) + private residential/commercial construction surge

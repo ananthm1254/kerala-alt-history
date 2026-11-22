@@ -1,0 +1,15 @@
+country,event_date,event_type,old_rate_per_usd,new_rate_per_usd,devaluation_pct_foreign_currency_terms,literacy_rate_1960_pct,status,source_or_method
+South Korea,1960-02-23,Devaluation & unification step,50.0 Hwan,65.0 Hwan,23.1,70.6,reported,"IMF IFS; Frank, Kim & Westphal (1975) NBER; Literacy: UNESCO Statistical Yearbook / World Bank World Tables 1980"
+South Korea,1961-01-01,Devaluation,65.0 Hwan,100.0 Hwan,35.0,70.6,reported,"IMF IFS; Frank, Kim & Westphal (1975) NBER"
+South Korea,1961-02-02,Unification devaluation,100.0 Hwan,130.0 Hwan (130 Won post-1962 reform),23.1,70.6,reported,"IMF IFS; Frank, Kim & Westphal (1975) NBER"
+South Korea,1964-05-03,Major export-reform devaluation,130.0 Won,255.0 Won,49.0,70.6,reported,"IMF IFS; Frank, Kim & Westphal (1975) NBER (paired with unitary floating rate & export subsidies)"
+South Korea,1971-06-28,Devaluation,328.0 Won,370.8 Won,11.5,70.6,reported,IMF IFS Yearbook
+South Korea,1974-12-07,Oil-shock devaluation,399.0 Won,484.0 Won,17.6,70.6,reported,IMF IFS Yearbook
+Taiwan,1960-07-01,Multiple-rate unification & devaluation,36.38 NT$,40.00 NT$,9.1,54.0,reported,ROC CEPD Statistical Data Book; Kuo (1983); Literacy: ROC 1960 Population Census / UNESCO
+Taiwan,1973-02-16,Revaluation (appreciation vs USD),40.00 NT$,38.00 NT$,-5.3,54.0,reported,ROC CEPD Statistical Data Book (5.26% appreciation following US dollar devaluation)
+Singapore,1967-11-18,Sterling-devaluation decoupling (Malayan Dollar to Singapore Dollar parity maintained in gold/USD),3.06 S$,3.06 S$,0.0,52.6,reported,Monetary Authority of Singapore / IMF IFS (maintained gold parity 0.290299g fine gold when GBP devalued 14.3%); Literacy: 1957/1960 Singapore Census
+Singapore,1971-12-20,Smithsonian realignment (appreciation vs USD),3.06 S$,2.82 S$,-8.5,52.6,reported,IMF IFS Yearbook
+Singapore,1973-06-20,Managed float adopted,2.54 S$,2.48 S$,-2.4,52.6,reported,MAS Annual Report; IMF IFS Yearbook
+Sri Lanka,1967-11-22,Sterling-linked devaluation,4.76 LKR,5.95 LKR,20.0,75.0,reported,"Central Bank of Ceylon Annual Report; IMF IFS (followed UK Nov 18, 1967 devaluation); Literacy: 1963 Ceylon Census / World Bank World Tables"
+Sri Lanka,1968-05-06,FEEC dual-exchange-rate introduction (effective devaluation for non-traditional trade),5.95 LKR,"8.57 LKR (44% FEEC premium, raised to 55% in 1969 & 65% in 1972)",30.6,75.0,reported,Central Bank of Ceylon Annual Report; Athukorala & Rajapatirana (2000)
+India,1966-06-06,Major rupee devaluation,4.76 INR,7.50 INR,36.5,27.8,reported,RBI Report on Currency and Finance; IMF IFS (36.5% fall in USD value of INR; +57.6% rise in INR/USD); Literacy: Census of India 1961 (28.3% excl. 0-4 age group; 27.8% World Bank World Tables)
