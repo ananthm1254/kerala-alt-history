@@ -335,3 +335,18 @@
     - Reserve cover minimum 2.00 (2.03 off).
     - Ledger checks below 1e-6.
   - **Tests:** `tests/test_core_v3_labour.py` (6).
+- **V3-69 (state capacity and implementation: statecap_core; a reporter).**
+  - `statecap.on` (default 0) publishes `m["statecap"]`. **It moves no lever and no money**: GDP, CPI and revenue are identical with it on or off (tested with the legislature and the government agent). This follows BRIEF section 10: approved canon Acts carry dated effects, so gating them needs the user's approval. `statecap.gate` is held, and the core ignores it.
+  - **Capacity A** (Neon A0 0.55) and **corruption K** (K0 0.30). Every input is measured from its 1961 value, so A and K hold at the baseline:
+    - A gains from training, from public pay above private wages and from literacy growth;
+    - A loses to patronage and churn (`d_A`), and to instability at Neon's theta_PR (0.015 a month, applied directly as a rate);
+    - K's rents are the licence cut and the open-to-ration rice wedge;
+    - the press term reads the culture core's circulation when it is on.
+  - **Each Act or measure on the legislature register gets a record:** lag, coverage C, resistance R, litigation freeze F, leakage L, and the gated value old + C (new - old) of each applied lever.
+    - **Coverage ceiling:** (A / `a_ref`)(1 - psi_R R), with `a_ref` 0.65 and psi_R 1.0. Neon's own A (1 - psi R) cannot reach its anchor of 0.85 tenancy-abolition coverage with A at 0.55. With this ceiling, tenancy abolition reaches 0.85 and the ceiling surplus (R 0.7) about 0.25, as Neon anchors.
+    - **Rate and price measures** (taxes, ration prices, budget and pay rules: `statecap.fast_prefixes`) have no lag and fast coverage (`r_fast` 1.1). The treasury applies them at once; their coverage stands for compliance and reaches its ceiling (0.85) within months.
+    - **Programmes and Acts** start from 0.02 on Neon's logistic (`r_cov` 0.15; half the ceiling in about 4 years). Land Acts have a 72-month lag (Neon) and stakes of 1.0.
+    - **Freezes:** an expected frozen share in a plain run, a draw on `sim.rng("statecap")` with shocks, and at most 60 months.
+  - **Leakage:** L_min is set so that PDS leakage is 0.17 at 1961 (Neon's 0.12-0.22). In 1962-64 it rises to 0.184 as the rice wedge and licence cuts raise corruption (K 0.30 to 0.34).
+  - **Plan absorption:** (0.5 + 0.6 A)/(0.5 + 0.6 A0) is reported only. `project_gate` already delays and withholds the Plan, so applying both would stack.
+  - **Tests:** `tests/test_core_v3_statecap.py` (4).
