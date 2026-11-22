@@ -120,13 +120,16 @@ class Fiscal:
         q_d = min(cal["Q_d0"] * pop_idx * m["crop_idx"] ** float(sim.L("ration.proc_elast")), R)
         cap = float(sim.L("rice.allotment")) * cal["Q_m0"] * pop_idx
         q_m = min(max(R - q_d, 0.0), cap)
-        S = q_d + q_m
+        q_w = min(max(R - q_d - q_m, 0.0), float(sim.L("ration.wheat_allot")) * cal["Q_m0"] * pop_idx)         # V3-50: central wheat issued in the ration replaces rice
+        S = q_d + q_m + q_w
+        m["ration_wheat"] = q_w
         m["ration_cut"] = max(0.0, R - S)                                      # the unmet requirement
         m["ration_q"] = S
         m["ration_frac"] = S / max(cal["Q_r0"] * pop_idx, 1e-9)               # supplied quantity against the cutover offtake (above 1 with the universal ration)
         m["ration_unmet"] = m["ration_cut"]
         m["proc"] = q_d * cal["P_proc0"] * p_rice / 1e5
-        m["M_gov"] = q_m * cal["P_proc0"] * cal["P_im_rice_rel"] * m["E"] * m["import_world"] / 1e5
+        m["M_gov"] = (q_m + q_w) * cal["P_proc0"] * cal["P_im_rice_rel"] * m["E"] * m["import_world"] / 1e5
+        m["wheat_aid"] = float(sim.L("ration.wheat_aid_share")) * q_w * cal["P_proc0"] * cal["P_im_rice_rel"] * m["E"] * m["import_world"] / 1e5      # V3-50: PL 480 wheat arrives as aid in kind
 
     def settle(self, sim) -> None:
         """Taxes assessed on this month's bases; those assessed last month are collected now; posts of the fiscal flows."""
@@ -158,6 +161,7 @@ class Fiscal:
         P.append(("investment:treasury", "gov", "firm", m["Plan"]))
         P.append(("trade:ration_procurement", "gov", "firm", m["proc"]))
         P.append(("import:gov", "gov", "row", m["M_gov"]))
+        P.append(("transfer:grain_aid", "row", "gov", m["wheat_aid"]))
         P.append(("services:foreign", "gov", "row", m["svc"]))
         P.append(("tax:indirect", "firm", "gov", m["tax_ind_cash"]))
         P.append(("tax:state_enterprises", "firm", "gov", m["tax_se_cash"]))

@@ -24,6 +24,7 @@ from .prod_core import ProdCore
 from .legislature_core import LegislatureCore
 from .government_core import GovernmentCore
 from .land_society_core import LandCore, SocietyCore
+from .india import IndiaCore
 from .production import Production
 from .state import V3State
 from .world_boundary import WorldBoundary
@@ -43,9 +44,9 @@ class Sim:
         self.ledger = LedgerV3(state.ledger_pos, cash_share=float(levers.at("cash_share", "1961-12")))
         self.m: dict = {"posts": []}
         self.history: list = []
-        self.world = WorldBoundary(); self.pricing = PricingCore(); self.production = Production(); self.households = Households()
+        self.world = WorldBoundary(); self.india = IndiaCore(); self.pricing = PricingCore(); self.production = Production(); self.households = Households()
         self.demand = DemandCore(); self.fiscal = Fiscal(); self.finance = Finance(); self.demography = Demography()
-        self.order = [self.world.step, self.finance.pre, self.demography.step, self.fiscal.plan, self.pricing.step, self.fiscal.ration_costs,
+        self.order = [self.world.step, self.india.step, self.finance.pre, self.demography.step, self.fiscal.plan, self.pricing.step, self.fiscal.ration_costs,
                       self.production.step, self.households.step, self.demand.step, self.fiscal.settle, self.finance.post]
         self.growth = ProdCore() if growth else None
         if self.growth is not None:
@@ -85,7 +86,7 @@ class Sim:
 
     def _calibrate(self) -> None:
         self.m = {"posts": []}
-        for c in (self.world, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.demography, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else [])):
+        for c in (self.world, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.demography, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else [])):
             c.calibrate(self)
         self.state.cal["calibrated"] = True
 

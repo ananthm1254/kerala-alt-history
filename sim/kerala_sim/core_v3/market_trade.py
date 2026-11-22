@@ -37,6 +37,8 @@ class PricingCore:
         S = sec.cap * cal["uref"]
         inv_star = cal["inv_mult"] * h["sales_ema"]
         S_eff = S + float(sim.L("inv.price_speed")) * (sec.inventory - inv_star)
+        if float(sim.L("india.on")) > 0:
+            S_eff = S_eff.copy(); S_eff[RICE] += h.get("rice_in_prev", 0.0)              # V3-50: the India leg is supply to the rice balance
         ratio = np.where(S_eff > 1e-9, h["sales_real"] / np.maximum(S_eff, 1e-9), 1.0)
         dln = np.clip(eta * np.log(np.clip(ratio, 0.2, 5.0)), -clamp, clamp)
         dln[PAE] = 0.0
@@ -103,10 +105,15 @@ class PricingCore:
         # ---- rice: flex price
         stock_m = float(sec.inventory[RICE] / max(h["sales_ema"][RICE], 1e-9))
         s_star = L("foodp.s_star") or float(s.sc["rice_stock_months"])
-        flow = float(np.clip(h["sales_real"][RICE] / max(sec.cap[RICE] * cal["uref"][RICE] + L("inv.price_speed") * (sec.inventory[RICE] - cal["inv_mult"][RICE] * h["sales_ema"][RICE]), 1e-9) - 1.0, -0.5, 0.5))
+        in_prev = h.get("rice_in_prev", 0.0) if L("india.on") > 0 else 0.0
+        flow = float(np.clip(h["sales_real"][RICE] / max(sec.cap[RICE] * cal["uref"][RICE] + in_prev + L("inv.price_speed") * (sec.inventory[RICE] - cal["inv_mult"][RICE] * h["sales_ema"][RICE]), 1e-9) - 1.0, -0.5, 0.5))
         pfm = m["E"] * m["import_world"]
+        phi_m = L("foodp.phi_m")
+        if L("india.on") > 0:                                                         # V3-50: parity is India's landed price, and it stops pulling when the quota binds
+            pfm = m["india"]["landed"]
+            phi_m *= 1.0 - L("india.anchor_release") * h.get("rice_bind", 0.0)
         wedge = (1.0 + L("foodp.tau_fz")) / (1.0 + L("foodp.tau_0"))
-        pi_f = L("foodp.phi_s") * (s_star - stock_m) / s_star + L("foodp.phi_d") * flow + L("foodp.phi_m") * float(np.log(wedge * pfm / max(h["p_dom"][RICE], 1e-9)))
+        pi_f = L("foodp.phi_s") * (s_star - stock_m) / s_star + L("foodp.phi_d") * flow + phi_m * float(np.log(wedge * pfm / max(h["p_dom"][RICE], 1e-9)))
         lim = L("foodp.cap_food")
         dln = dln.copy()
         dln[RICE] = float(np.clip(pi_f, -lim, lim))
@@ -170,6 +177,17 @@ class DemandCore:
         neg = (Z < 0) & (np.arange(13) != PAE)
         theta = np.ones(13)
         theta[neg] = (cal["n0"][neg] - Xs[neg]) / np.maximum(Dm_dom[neg], 1e-9)
+        cal["I0_in"], cal["phi_in0"] = 0.0, 0.0
+        if float(sim.L("india.on")) > 0 and Z[RICE] < 0:                       # V3-50: the rice demand above the home crop is the private inflow from India, not a scale-down
+            # the private inflow is sized in tonnes against the central allotment (the cutover import quantity = 2.45 lakh t, Hydrogen); the rest of the excess is scope
+            # (the sector also meets the other-food demand that imports supply) and stays scaled away by theta
+            mgov0 = sum(v for lab in allm for kk, v in allm[lab].items() if kk.startswith("import|gov|")) / len(allm)
+            I0 = float(min(-Z[RICE], float(sim.L("india.leg_lakh_t")) / float(sim.L("india.central_lakh_t")) * mgov0 / float(sim.L("ration.import_discount"))))
+            cal["I0_in"] = I0
+            theta[RICE] = (cal["n0"][RICE] - Xs[RICE] + I0) / max(Dm_dom[RICE], 1e-9)
+            cal["phi_in0"] = float(I0 / (cal["n0"][RICE] + I0))
+            s.hist["rice_in_prev"] = cal["I0_in"]
+            s.hist["in_val_prev"] = cal["I0_in"]
         cal["theta"] = theta
         cal["Z"] = np.where(neg, 0.0, Z)
         cal["Z_raw"] = Z
@@ -203,8 +221,9 @@ class DemandCore:
         p, q = m["p"], m["q"]
         n = sim.n_month()
         # ---- exports
-        X_nom = cal["xs"] * q * np.where(np.arange(13) < 4, m["bd"], p)
-        X_nom = np.where(np.arange(13) == 4, cal["xs"] * q * p, X_nom)
+        xs = cal["xs"] * (sim.india.export_factor(sim) if float(sim.L("india.on")) > 0 else 1.0)
+        X_nom = xs * q * np.where(np.arange(13) < 4, m["bd"], p)
+        X_nom = np.where(np.arange(13) == 4, xs * q * p, X_nom)
         m["X_s"] = X_nom
         # ---- imports (behavioural, Armington) before demand so that spill into domestic demand is known
         sig = np.array(sim.L("import.sigma"), float)
@@ -247,13 +266,23 @@ class DemandCore:
         zg = (1.0 + float(sim.L("z.growth"))) ** (n / 12.0)
         Nom += cal["Z"] * zg * p
         D_real = Nom / np.maximum(p, 1e-9)
-        # rice stabilising imports when the stock cover is low (state trading)
+        # rice legs: the India leg (arbitrage under the quota), the rest-of-world leg with its shipping lag (V3-50); without india.on the old stabilising import
         inv = sec.inventory.copy()
         cover = inv[RICE] / max(h["sales_ema"][RICE], 1e-9)
         cmin = float(sim.L("rice.cover_min"))
-        rice_imp_q = max(0.0, float(sim.L("rice.import_speed")) * (cmin * h["sales_ema"][RICE] - (inv[RICE] + q[RICE] - D_real[RICE])))
+        row_p = cal["P_im_rice_rel"] * m["E"] * m["import_world"]
+        if float(sim.L("india.on")) > 0:
+            I_in, arr, order, I_des, landed = sim.india.rice_legs(sim, float(D_real[RICE]), float(inv[RICE]), float(q[RICE]))
+            rice_imp_q = I_in + arr
+            m["rice_imp_val_in"], m["rice_imp_val_row"] = I_in * landed, arr * row_p
+            m["rice_in"], m["rice_row"], m["rice_row_order"], m["rice_in_des"] = I_in, arr, order, I_des
+            m["india_settle"] = float(sim.L("india.settle_share")) * h["in_val_prev"]          # the India trade is settled by sales to India and central flows (V3-50)
+            h["in_val_prev"] = m["rice_imp_val_in"]
+        else:
+            rice_imp_q = max(0.0, float(sim.L("rice.import_speed")) * (cmin * h["sales_ema"][RICE] - (inv[RICE] + q[RICE] - D_real[RICE])))
+            m["rice_imp_val_in"], m["rice_imp_val_row"], m["india_settle"] = 0.0, rice_imp_q * row_p, 0.0
         m["rice_imp_q"] = rice_imp_q
-        m["rice_imp_val"] = rice_imp_q * cal["P_im_rice_rel"] * m["E"] * m["import_world"]
+        m["rice_imp_val"] = m["rice_imp_val_in"] + m["rice_imp_val_row"]
         inv_new = inv + q - D_real
         inv_new[RICE] += rice_imp_q
         m["inv_before"], m["D_real"], m["Nom"] = inv, D_real, Nom

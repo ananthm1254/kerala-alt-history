@@ -318,7 +318,7 @@ class Households:
         goods[0] = float((rice - ration).sum())
         un = float(m.get("ration_unmet", 0.0))                                   # V3-48: the unmet ration requirement is bought in the open market, out of the other goods
         if un > 0.0:
-            extra = un * cal["P_proc0"] * float(m["p"][0]) / 1e5 * float(sim.L("ration.spill"))
+            extra = un * cal["P_proc0"] * (1.0 + float(sim.L("rice.open_premium"))) * float(m["p"][0]) / 1e5 * float(sim.L("ration.spill"))      # V3-50: the open price is above the ration price
             extra = min(extra, 0.5 * float(goods[1:].sum()))
             goods[1:] -= extra * goods[1:] / max(float(goods[1:].sum()), 1e-9)
             goods[0] += extra

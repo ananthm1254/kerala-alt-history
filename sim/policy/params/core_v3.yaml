@@ -369,7 +369,10 @@ levers:
     unit: x
     value: 0.01
   foodp.s_star:
-    note: Neon target rice stock in months of sales (Neon says 2.0); here the model seasonal mean at the cutover, so the stock gap carries the seasonal cycle but no drift; 0 = the December cutover stock
+    changes:
+    - from: 1965-11
+      value: 1.5
+    note: 'V3-50: from 1965-11 hand-to-mouth stocks (1-3 weeks, Hydrogen round 2) once statutory rationing made private wholesale stocks illegal (24 Oct 1965): 1.5 months. Before: the model seasonal mean at the cutover, so the stock gap carries the seasonal cycle but no drift (Neon says 2.0); 0 = the December cutover stock'
     tier: calibration
     unit: months
     value: 3.1
@@ -379,16 +382,7 @@ levers:
     unit: share
     value: 0.05
   foodp.tau_fz:
-    changes:
-    - from: 1964-10
-      value: 0.15
-    - from: 1965-01
-      value: 0.3
-    - from: 1965-07
-      value: 0.4
-    - from: 1966-01
-      value: 0.4
-    note: 'Neon: Food Zone wedge on import parity, 0.05 normally; the 1964-66 zone controls raise it (dated, Hydrogen: zones split Sept-Oct 1964)'
+    note: 'V3-50: the zone closure steps (0.15, 0.3, 0.4 from 1964-10) are replaced by india.q_bar and india.f_bar; Neon: Food Zone wedge on import parity, 0.05 normally; the 1964-66 zone controls raise it (dated, Hydrogen: zones split Sept-Oct 1964)'
     tier: policy
     unit: share
     value: 0.05
@@ -800,10 +794,10 @@ levers:
   ration.oz_day:
     changes:
     - from: 1966-01
-      value: 4.5
-    - from: 1966-03
+      value: 4.25
+    - from: 1966-07
       value: 6.0
-    note: 'V3-48: rice ration per covered adult (the 1 November 1964 universal ration was 6 oz of rice a day, Hydrogen); the model''s cutover offtake is taken as the 6 oz level'
+    note: 'V3-50: the January 1966 cut to 4-4.5 oz (midpoint 4.25) holds to H2 1966, 170 g (6 oz) back from July (Hydrogen round 2); V3-48: rice ration per covered adult (the 1 November 1964 universal ration was 6 oz of rice a day, Hydrogen); the model''s cutover offtake is taken as the 6 oz level'
     tier: policy
     unit: oz a day
     value: 6.0
@@ -928,11 +922,7 @@ levers:
     unit: months
     value: 1.5
   rice.import_speed:
-    changes:
-    - from: 1964-10
-      value: 0.0
-    note: 'speed of the stabilising (private and state-trading) imports; V3-46: Hydrogen: the Southern Rice Zone was split in Sept-Oct 1964 and private inflows from Andhra and Madras stopped, so 0 from
-      1964-10'
+    note: 'speed of the stabilising imports; V3-50: now only the rest-of-world leg (the India private leg is the quota rule india.*; the 1964-10 zero of V3-46 is replaced by india.q_bar)'
     tier: calibration
     unit: share a month
     value: 0.5
@@ -1050,3 +1040,236 @@ levers:
     tier: calibration
     unit: a year
     value: 0.0
+  india.on:
+    note: 'V3-50: 1 = India as a decision-maker and rice supply legs (cutover rice demand above the home crop is the private inflow from India); 0 = the earlier balance'
+    tier: calibration
+    unit: switch
+    value: 1.0
+  india.q_bar:
+    changes:
+    - from: 1964-11
+      value: 0.2
+    - from: 1965-11
+      value: 0.25
+    note: 'V3-50: India''s rice quota ceiling Qbar as a multiple of the cutover private inflow (headroom 35 percent: the free Southern Zone trade); cut from the 1 Nov 1964 Southern Zone closure
+      (Hydrogen) to 0.20, and from 24 Oct 1965 statutory rationing (private wholesale trade illegal, Hydrogen round 2) to 0.05 (leakage)'
+    tier: policy
+    unit: x cutover inflow
+    value: 1.35
+  india.h:
+    changes:
+    - from: 1965-07
+      value: -0.18
+    - from: 1966-07
+      value: -0.14
+    note: 'V3-50: India''s harvest anomaly h, canon path (estimate from the recalled all-India foodgrain output 89.4 Mt in 1964-65, 72.3 in 1965-66, 74.2 in 1966-67 against a trend near 88; unverified);
+      below h_crit the quota is a drought ban'
+    tier: policy
+    unit: log anomaly
+    value: 0.0
+  india.h_crit:
+    note: 'Neon round 2 section 3: drought-ban threshold'
+    tier: calibration
+    unit: log anomaly
+    value: -0.12
+  india.g_h:
+    note: 'Neon round 2: quota response to the harvest anomaly'
+    tier: calibration
+    unit: x
+    value: 2.5
+  india.g_B:
+    note: 'Neon round 2: quota response to relations B'
+    tier: calibration
+    unit: x
+    value: 0.4
+  india.g_z:
+    note: 'Neon round 2: quota response to food stress z'
+    tier: calibration
+    unit: x
+    value: 0.8
+  india.q_min:
+    note: 'V3-50: clamp floor of the quota multiplier (Neon names the clamp, not the bounds)'
+    tier: calibration
+    unit: x
+    value: 0.1
+  india.q_max:
+    note: 'V3-50: clamp ceiling of the quota multiplier (Neon names the clamp, not the bounds)'
+    tier: calibration
+    unit: x
+    value: 1.5
+  india.rho_h:
+    note: 'Neon round 2: AR(1) persistence of the harvest anomaly (ensemble mode only)'
+    tier: calibration
+    unit: a month
+    value: 0.85
+  india.sigma_h:
+    note: 'V3-50: monthly monsoon shock of h, ensemble mode only (estimate)'
+    tier: calibration
+    unit: log
+    value: 0.03
+  india.B:
+    note: 'V3-50: relations with India, neutral by default (alternate-history state, not data; Kerala''s enacted bills move it)'
+    tier: policy
+    unit: index -1..1
+    value: 0.0
+  india.pol_stress:
+    note: 'V3-50: India''s political food stress PolStress(t), neutral by default'
+    tier: policy
+    unit: x
+    value: 0.0
+  india.f_bar:
+    changes:
+    - from: 1964-11
+      value: 0.5
+    note: 'V3-50: border friction fbar: zero before the Southern Zone closure, 0.5 from the 1 Nov 1964 closure (c_f x f = 7.5 percent on the landed price; estimate)'
+    tier: policy
+    unit: x
+    value: 0.0
+  india.psi_B:
+    note: 'V3-50: friction added per unit of bad relations (estimate; Neon gives no value)'
+    tier: calibration
+    unit: x
+    value: 0.5
+  india.f_max:
+    note: 'V3-50: friction ceiling (estimate)'
+    tier: calibration
+    unit: x
+    value: 1.5
+  india.c_f:
+    note: 'Neon round 2: cost of border friction on the landed price (0.08-0.25)'
+    tier: calibration
+    unit: x
+    value: 0.15
+  india.p_rel:
+    changes:
+    - from: 1963-01
+      value: 1.05
+    - from: 1964-01
+      value: 1.17
+    - from: 1965-01
+      value: 1.3
+    - from: 1966-01
+      value: 1.45
+    note: 'V3-50: India''s rice price relative to the cutover, in rupees (estimate: the all-India foodgrain wholesale rise, about +50 percent 1961-66; unverified)'
+    tier: policy
+    unit: x cutover
+    value: 1.0
+  india.sigma_arb:
+    note: 'V3-50: elasticity of the India inflow share to the open price over the landed price (estimate)'
+    tier: calibration
+    unit: x
+    value: 2.0
+  india.arb_max:
+    note: 'V3-50: ceiling of the arbitrage multiplier on the inflow share (estimate)'
+    tier: calibration
+    unit: x
+    value: 3.0
+  india.anchor_release:
+    note: 'V3-50: when the quota binds, the pull of the open price to import parity is released by this share of the binding gap (0 = Neon parity always pulls)'
+    tier: calibration
+    unit: switch
+    value: 1.0
+  india.settle_share:
+    note: 'V3-50: share of last month''s India rice bill settled by inflows from India (sales to India, central flows): 1 keeps the cutover reserves flat, 0 makes the leg a full drain'
+    tier: calibration
+    unit: share
+    value: 1.0
+  india.tau_bar:
+    note: 'V3-50: India''s baseline tariff on Kerala exports (zero by default)'
+    tier: policy
+    unit: share
+    value: 0.0
+  india.th_B:
+    note: 'V3-50: tariff response to relations (estimate)'
+    tier: calibration
+    unit: x
+    value: 0.1
+  india.th_retal:
+    note: 'Neon round 2: retaliation to Kerala''s tariff (0.3-1.0)'
+    tier: calibration
+    unit: x
+    value: 0.6
+  india.tau_max:
+    note: 'Neon round 2 guard rail: tariff at or below 0.60'
+    tier: calibration
+    unit: share
+    value: 0.6
+  india.sigma_x:
+    note: 'Neon round 2: Armington elasticity of exports to India (1.2-3.0)'
+    tier: calibration
+    unit: x
+    value: 1.8
+  india.export_share:
+    note: 'V3-50: India-bound share of each sector''s exports (Hydrogen: rubber all to India, tea about 40-45 percent; plantations 0.55, coir 0.10 and cashew 0.05 are estimates)'
+    tier: calibration
+    unit: share
+    value:
+    - 0
+    - 0.55
+    - 0.1
+    - 0.05
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  india.f_export_pass:
+    note: 'V3-50: share of the border friction that also falls on Kerala''s exports to India (Neon: 1.0; 0 by default so the closure does not cut plantation sales without data)'
+    tier: calibration
+    unit: share
+    value: 0.0
+  row.lag_months:
+    note: 'Neon round 2: rest-of-world rice (Burma, Thailand) arrives 1-2 months after the order'
+    tier: calibration
+    unit: months
+    value: 2
+  row.cap_share:
+    note: 'V3-50: ceiling on a month''s rest-of-world rice order (shipping and foreign exchange, estimate)'
+    tier: calibration
+    unit: share of cutover demand
+    value: 0.08
+  rice.open_premium:
+    note: 'V3-50: open price over the ration price at the cutover (Hydrogen round 1: Rs 63.5 against Rs 54); the levy and ration price stay at the ration level'
+    tier: calibration
+    unit: share
+    value: 0.176
+  ration.wheat_allot:
+    changes:
+    - from: 1964-11
+      value: 1.0
+    - from: 1965-01
+      value: 2.1
+    - from: 1966-01
+      value: 1.4
+    - from: 1967-01
+      value: 1.4
+    note: 'V3-50: central wheat in the ration as a multiple of the cutover rice-import quantity (220 kt a year), counted as rice-equivalent against the unmet requirement; Hydrogen round 2: PDS rice
+      plus wheat 533, 1244, 1116 kt in 1964-66 less central rice 435, 720, 752 and levy about 60 gives wheat about 40, 460, 300 kt, so 2.1 in 1965 and 1.4 in 1966 (from 1964-11 half the 1965 level;
+      derived)'
+    tier: policy
+    unit: x cutover imports
+    value: 0.0
+  india.ban_leak:
+    note: 'V3-50: share of the quota that still crosses in a drought ban (smuggling and central-sanctioned movements; estimate)'
+    tier: calibration
+    unit: share
+    value: 0.3
+  india.leg_lakh_t:
+    note: 'V3-50: private rice inflow from the rest of India at the cutover; no series exists. Estimate: the early-1960s Kerala rice deficit of 7-8 lakh t (home crop 10.04 against a need of 17-18, need unsourced) less central 2.45 = about 5. Sensitivity in the REPORT: 3, 5, 7 and the full model excess (about 17)'
+    tier: calibration
+    unit: lakh t a year
+    value: 5.0
+  india.central_lakh_t:
+    note: 'Hydrogen round 2: central rice allotment 1961, the cutover import quantity of the model ration'
+    tier: calibration
+    unit: lakh t a year
+    value: 2.45
+  ration.wheat_aid_share:
+    note: 'V3-50: share of the central wheat in the ration that is food aid in kind (PL 480 wheat, concessional), a grant that offsets its import bill; 0 = paid from reserves (estimate)'
+    tier: calibration
+    unit: share
+    value: 1.0

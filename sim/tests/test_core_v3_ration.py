@@ -26,7 +26,7 @@ def test_universal_ration_raises_the_requirement_and_leaves_a_gap(run):
     _, rows = run
     d = {r[0]: r for r in rows}
     assert d["1965-06"][1] > 1.4 * d["1964-06"][1]            # coverage 1.5 from 1964-11
-    assert d["1966-06"][3] > 0 and d["1965-06"][3] >= 0       # central allotment below the requirement
+    assert d["1966-06"][3] >= 0 and d["1965-06"][3] >= 0       # V3-50: central rice plus wheat (Hydrogen PDS totals) can meet the requirement
     assert d["1964-06"][3] == 0
     assert d["1966-01"][1] < d["1965-12"][1] * 0.8            # the 4.5 oz cut of January 1966
 
