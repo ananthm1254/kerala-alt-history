@@ -288,3 +288,4 @@
   - households.py line 302 uses `(Yd - R)` while `Yd` already excludes remittances (line 293), so remittances look subtracted twice. The design-vs-Gemini review found it.
   - Removing the second subtraction breaks the no-jump-at-cutover test, so the cutover form (`Ye0`, `offset`, line 196-204) is consistent with the double form and the cutover `c.income` needs checking too.
   - Left as it is for the remittance step (society facades), which rebuilds this.
+- **V3-67 (user decision, 2026-11-22).** `crop.on` stays 1 by default for the v3 runs (user: "Keep it on").
