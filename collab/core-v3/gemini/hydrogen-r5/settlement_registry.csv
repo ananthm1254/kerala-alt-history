@@ -1,0 +1,286 @@
+taluk_2011,settlement,tags
+Kundapura,Gangolli,port; fishing; market
+Kundapura,Baindur,highway; rail; fishing
+Kundapura,Kollur,temple/pilgrimage
+Kundapura,Basrur,market
+Udupi,Malpe,port; fishing
+Udupi,Manipal,campus; industrial
+Udupi,Brahmavar,highway; market
+Udupi,Kaup (Kapu),highway; fishing
+Udupi,Padubidri,highway; rail; industrial
+Karkal,Moodabidri,campus; market; temple/pilgrimage
+Karkal,Hebri,highway; market
+Karkal,Bailoor,market
+Mangalore,Surathkal,campus; highway; rail; industrial
+Mangalore,Panambur,port; industrial; highway
+Mangalore,Ullal,fishing; highway; rail
+Mangalore,Mulki,highway; rail; market
+Mangalore,Moodshedde / Baikampady,industrial
+Mangalore,Thokkottu,highway; junction
+Bantval,BC Road (Bantwal Cross),highway; rail; market
+Bantval,Vittal,market; plantation
+Bantval,Farangipete,highway; market
+Bantval,Kalladka,highway; market
+Beltangadi,Ujire,campus; highway; market
+Beltangadi,Dharmasthala,temple/pilgrimage
+Beltangadi,Guruvayankere,highway; market
+Beltangadi,Venur,temple/pilgrimage; market
+Puttur,Uppinangady,highway; market
+Puttur,Kadaba,market; plantation
+Puttur,Subrahmanya (Kukke),temple/pilgrimage; rail
+Puttur,Kabaka,highway; rail
+Sulya,Bellare,market; plantation
+Sulya,Sampaje,highway; plantation
+Sulya,Guthigar,plantation; market
+Kasaragod,Kumbla,highway; rail; fishing
+Kasaragod,Manjeshwar,port; highway; rail; fishing
+Kasaragod,Uppala,highway; rail; market
+Kasaragod,Badiadka,market; plantation
+Hosdurg,Nileshwar,highway; rail; market
+Hosdurg,Bekal (Pallikkara),port; rail; fishing
+Hosdurg,Cheruvathur,highway; rail; market
+Hosdurg,Trikaripur,rail; market
+Taliparamba,Payyannur,highway; rail; market
+Taliparamba,Pazhayangadi,rail; market; fishing
+Taliparamba,Sreekandapuram,market; plantation
+Taliparamba,Alakode,plantation; market
+Kannur,Azhikkal (Valapattanam),port; industrial; rail
+Kannur,Pappinisseri,highway; rail; industrial
+Kannur,Kannur Cantonment,campus; institutional
+Kannur,Chakkarakkal,market
+Kannur,Edakkad,highway; rail
+Thalassery,Kuthuparamba,highway; market
+Thalassery,Mattannur,highway; airport; market
+Thalassery,Iritty,highway; plantation; market
+Thalassery,Panoor,market
+Thalassery,Dharmadam,campus; fishing; rail
+Mananthavady,Thirunelli,temple/pilgrimage; plantation
+Mananthavady,Panamaram,highway; market
+Mananthavady,Thalappuzha,plantation; highway
+Sulthanbathery,Pulpally,market; plantation
+Sulthanbathery,Meenangadi,highway; market
+Sulthanbathery,Ambalavayal,campus; plantation
+Vythiri,Kalpetta,highway; market; plantation
+Vythiri,Meppadi,plantation; market
+Vythiri,Lakkidi,highway; plantation
+Vadakara,Nadapuram,market
+Vadakara,Kuttiady,highway; plantation; industrial
+Vadakara,Chombala (Azhiyur),port; fishing; highway
+Vadakara,Orkkatteri,market
+Quilandy,Perambra,market; plantation
+Quilandy,Balussery,market; plantation
+Quilandy,Payyoli,highway; rail; fishing
+Quilandy,Thamarassery,highway; market
+Kozhikode,Beypore,port; fishing; industrial
+Kozhikode,Feroke,industrial; highway; rail
+Kozhikode,Ramanattukara,highway; industrial
+Kozhikode,Kunnamangalam,campus; highway; market
+Kozhikode,Koduvally,highway; market
+Kozhikode,Elathur,highway; rail; fishing
+Ernad,Malappuram,highway; institutional
+Ernad,Kondotty,highway; airport; market
+Ernad,Areekode,market
+Ernad,Kavanoor,industrial
+Nilambur,Wandoor,highway; market
+Nilambur,Edakkara,highway; plantation; market
+Nilambur,Vazhikadavu,highway; plantation
+Nilambur,Vaniyambalam,rail; market
+Perinthalmanna,Angadippuram,rail; temple/pilgrimage; highway
+Perinthalmanna,Melattur,rail; market
+Perinthalmanna,Kolathur,market
+Tirur,Tanur,highway; rail; fishing
+Tirur,Kuttippuram,highway; rail; market
+Tirur,Valanchery,highway; market
+Tirur,Kottakkal,campus; highway; market
+Tirurangadi,Parappanangadi,rail; fishing; market
+Tirurangadi,Chemmad,market
+Tirurangadi,Thenhipalam,campus; highway
+Tirurangadi,Vengara,market
+Ponnani,Edappal,highway; market
+Ponnani,Changaramkulam,highway; market
+Ponnani,Veliyankode,fishing; highway
+Ottappalam,Shornur,rail; industrial; market
+Ottappalam,Pattambi,rail; campus; market
+Ottappalam,Cherpulassery,market
+Ottappalam,Lakkidi,rail; highway
+Mannarkad,Agali (Attappady),plantation; market
+Mannarkad,Alanallur,highway; market
+Mannarkad,Kanjirapuzha,irrigation; plantation
+Palakkad,Kanjikode,industrial; highway; rail
+Palakkad,Olavakkode,rail; market
+Palakkad,Walayar,highway; rail; industrial
+Palakkad,Malampuzha,irrigation; campus
+Alathur,Vadakkencherry,highway; market
+Alathur,Kuzhalmannam,highway; market
+Alathur,Pazhayannur,market
+Chittur,Kollengode,rail; market; plantation
+Chittur,Nemmara,market; plantation
+Chittur,Kozhinjampara,market
+Chittur,Gopalapuram,highway; market
+Chavakkad,Guruvayur,temple/pilgrimage; rail
+Chavakkad,Pavaratty,market
+Chavakkad,Vatanappally,highway; fishing
+Chavakkad,Chettuva,port; fishing; highway
+Talappilly,Kunnamkulam,industrial; market
+Talappilly,Chelakkara,market
+Talappilly,Cheruthuruthi,campus; rail
+Talappilly,Mullurkara,rail; market
+Thrissur,Ollur,industrial; rail
+Thrissur,Mannuthy,campus; highway
+Thrissur,Amala Nagar,campus; rail
+Thrissur,Triprayar,temple/pilgrimage; highway
+Thrissur,Pudukkad,highway; rail; industrial
+Kodungallur,Methala,highway; market
+Kodungallur,Azhikode,port; fishing
+Kodungallur,Mala,market
+Kodungallur,Mathilakam,highway; market
+Mukundapuram,Chalakudy,highway; rail; market
+Mukundapuram,Koratty,industrial; highway; rail
+Mukundapuram,Amballur,industrial; highway
+Mukundapuram,Kodakara,highway; market
+Kunnathunad,Kizhakkambalam,industrial
+Kunnathunad,Vengola,industrial
+Kunnathunad,Pattimattom,highway; market
+Kunnathunad,Puthencruz,industrial
+Aluva,Angamaly,highway; rail; industrial
+Aluva,Kalady,temple/pilgrimage; campus
+Aluva,Nedumbassery,airport; highway
+Aluva,Chengamanad,highway
+Paravur,Eloor (Udyogamandal),industrial
+Paravur,Munambam,port; fishing
+Paravur,Varappuzha,highway; market
+Paravur,Cherai,fishing; tourism
+Kochi,Mattancherry,port; market
+Kochi,Willingdon Island,port; rail; industrial
+Kochi,Njarakkal,fishing; highway
+Kochi,Chellanam,fishing
+Kanayannur,Kakkanad,industrial; campus
+Kanayannur,Kalamassery,industrial; campus; highway; rail
+Kanayannur,Tripunithura,rail; highway; temple/pilgrimage
+Kanayannur,Edappally,highway; rail; market
+Kanayannur,Ambalamugal,industrial
+Kanayannur,Maradu,highway; market
+Muvattupuzha,Piravom,market
+Muvattupuzha,Vazhakulam,market; plantation
+Muvattupuzha,Koothattukulam,highway; market
+Kothamangalam,Nellimattom,highway; plantation
+Kothamangalam,Oonnukal,highway; market
+Kothamangalam,Boothathankettu,irrigation
+Devikulam,Munnar,plantation; highway
+Devikulam,Adimali,highway; market; plantation
+Devikulam,Marayoor,plantation; market
+Udumbanchola,Kattappana,market; plantation
+Udumbanchola,Kumily,highway; plantation
+Udumbanchola,Rajakkad,plantation; market
+Thodupuzha,Muttom,campus; highway
+Thodupuzha,Karimannoor,plantation; market
+Thodupuzha,Vannappuram,plantation; market
+Peerumade,Vandiperiyar,highway; plantation
+Peerumade,Elappara,plantation; market
+Peerumade,Vagamon,plantation
+Meenachil,Erattupetta,market; plantation
+Meenachil,Bharananganam,temple/pilgrimage
+Meenachil,Kidangoor,market
+Vaikom,Thalayolaparambu,highway; market
+Vaikom,Kaduthuruthy,rail; market
+Vaikom,Kuravilangad,highway; market
+Kottayam,Ettumanoor,highway; rail; industrial; temple/pilgrimage
+Kottayam,Chingavanam,rail; highway
+Kottayam,Pampady,highway; plantation
+Kottayam,Athirampuzha,campus
+Kottayam,Kumarakom,fishing; backwater
+Changanassery,Karukachal,highway; market
+Changanassery,Vakathanam,market
+Changanassery,Nedumkunnam,market
+Kanjirappally,Ponkunnam,highway; market
+Kanjirappally,Mundakkayam,highway; plantation
+Kanjirappally,Erumely,temple/pilgrimage; market
+Cherthala,Aroor,industrial; highway; rail; fishing
+Cherthala,Thuravoor,highway; rail
+Cherthala,Mararikulam,fishing; rail; highway
+Cherthala,Poochackal,backwater; market
+Ambalappuzha,Punnapra,highway; rail; fishing
+Ambalappuzha,Thottappally,fishing; highway
+Ambalappuzha,Purakkad,fishing; highway
+Kuttanad,Champakulam,backwater; market
+Kuttanad,Edathua,temple/pilgrimage; market
+Kuttanad,Pulincunnoo,campus; backwater
+Karthikappally,Kayamkulam,highway; rail; industrial; market
+Karthikappally,Thrikkunnapuzha,fishing
+Karthikappally,Cheppad,highway; rail
+Chengannur,Mannar,industrial; market
+Chengannur,Mulakuzha,highway; market
+Chengannur,Venmony,market
+Mavelikkara,Pandalam,highway; temple/pilgrimage; market
+Mavelikkara,Charummoodu,highway; market
+Mavelikkara,Nooranad,market
+Thiruvalla,Kuttoor,highway; rail
+Thiruvalla,Niranam,temple/pilgrimage
+Thiruvalla,Kaviyoor,temple/pilgrimage
+Mallappally,Vennikulam,market
+Mallappally,Kallooppara,market
+Mallappally,Perumpetty,plantation; market
+Ranni,Vadasserikkara,highway; plantation
+Ranni,Perunad,plantation; market
+Ranni,Angamoozhy,plantation; industrial
+Kozhenchery,Pathanamthitta,highway; market
+Kozhenchery,Konni,plantation; market
+Kozhenchery,Aranmula,temple/pilgrimage; industrial
+Kozhenchery,Omalloor,market
+Adoor,Enathu,highway; market
+Adoor,Kodumon,plantation; market
+Adoor,Pazhakulam,market
+Karunagappally,Chavara,industrial; highway; fishing
+Karunagappally,Oachira,highway; rail; temple/pilgrimage
+Karunagappally,Clappana,fishing
+Kunnathur,Bharanikavu,highway; market
+Kunnathur,Chakkuvally,market
+Kunnathur,Kadampanad,market
+Pathanapuram,Punalur,highway; rail; industrial; market
+Pathanapuram,Thenmala,highway; rail; plantation
+Pathanapuram,Aryankavu,highway; rail
+Pathanapuram,Anchal,market; plantation
+Kottarakkara,Ezhukone,rail; industrial
+Kottarakkara,Ayoor,highway; market
+Kottarakkara,Chadayamangalam,highway; market
+Kollam,Paravur,rail; fishing; market
+Kollam,Kundara,industrial; rail; highway
+Kollam,Neendakara,port; fishing; highway
+Kollam,Kilikollur,industrial; rail
+Kollam,Chathannoor,highway; market
+Chirayinkeezhu,Varkala,rail; temple/pilgrimage; fishing
+Chirayinkeezhu,Kilimanoor,highway; market
+Chirayinkeezhu,Kadakkavoor,rail; market
+Chirayinkeezhu,Kallambalam,highway; market
+Nedumangad,Venjaramoodu,highway; market
+Nedumangad,Vithura,plantation; market
+Nedumangad,Aryanad,market; plantation
+Nedumangad,Palode,campus; highway
+Thiruvananthapuram,Kazhakkoottam,industrial; campus; highway; rail
+Thiruvananthapuram,Vizhinjam,port; fishing
+Thiruvananthapuram,Kovalam,fishing; tourism
+Thiruvananthapuram,Nemom,highway; rail
+Thiruvananthapuram,Veli / Kochuveli,industrial; campus; rail
+Neyyattinkara,Balaramapuram,industrial; highway; rail
+Neyyattinkara,Parassala,highway; rail; market
+Neyyattinkara,Kattakkada,market
+Neyyattinkara,Poovar,port; fishing
+Shenkottai,Courtallam,temple/pilgrimage
+Shenkottai,Puliyarai,highway; market
+Shenkottai,Achanpudur,market
+Vilavancode,Marthandam,highway; market
+Vilavancode,Kuzhithurai,highway; rail; market
+Vilavancode,Kaliakkavilai,highway; market
+Vilavancode,Thengapattanam,port; fishing
+Kalkulam,Thuckalay,highway; market
+Kalkulam,Colachel,port; fishing
+Kalkulam,Padmanabhapuram,temple/pilgrimage; institutional
+Kalkulam,Manavalakurichi,industrial; fishing
+Kalkulam,Eraniel,rail; market
+Thovala,Aralvaimozhi,highway; industrial
+Thovala,Boothapandy,market
+Thovala,Azhagiapandiapuram,plantation; market
+Agastheeswaram,Kanyakumari,port; rail; highway; temple/pilgrimage
+Agastheeswaram,Suchindram,temple/pilgrimage; highway; rail
+Agastheeswaram,Mylaudy,industrial; market
+Agastheeswaram,Anjugramam,highway; market

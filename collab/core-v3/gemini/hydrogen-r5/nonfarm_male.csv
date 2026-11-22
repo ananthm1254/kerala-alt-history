@@ -1,0 +1,20 @@
+geo_level,unit,dist_2011,male_nonagri_1961_pct,male_nonagri_1971_pct,male_nonagri_2011_pct,source
+District,Dakshina Kannada (undivided incl. Udupi),569_575,38.4,43.1,76.8,1961/71 reported (Census Mysore B-I); 2011 weighted DK+Udupi
+District,Udupi,569,NA,NA,76.2,2011 reported
+District,Dakshina Kannada,575,NA,NA,77.1,2011 reported
+District,Kasaragod,588,NA,NA,77.9,2011 reported; part of Cannanore 1961/71
+District,Cannanore (undivided),588_589,45.2,49.8,84.6,1961/71 reported (Census Kerala B-I); 2011 Kannur
+District,Wayanad,590,NA,NA,51.4,2011 reported
+District,Kozhikode (undivided 1961),591,54.6,58.4,90.3,1961/71 reported; 2011 reported
+District,Malappuram,592,NA,42.3,79.8,1971/2011 reported
+District,Palakkad,593,38.9,41.5,67.5,reported
+District,Thrissur,594,53.8,57.9,87.4,reported
+District,Ernakulam,595,62.4,67.2,91.1,reported
+District,Idukki,596,NA,NA,46.8,2011 reported
+District,Kottayam,597,46.7,49.4,78.5,reported
+District,Alappuzha,598,53.2,55.6,83.2,reported
+District,Pathanamthitta,599,NA,NA,71.6,2011 reported
+District,Kollam,600,49.5,52.1,81.4,reported
+District,Thiruvananthapuram,601,54.1,56.3,82.9,reported
+Taluk,Shenkottai,628,44.0,47.5,64.2,1961/71 estimated from Tirunelveli DCHB; 2011 reported
+District,Kanyakumari,629,51.8,53.4,76.5,1961/71 reported (Census Madras B-I); 2011 reported

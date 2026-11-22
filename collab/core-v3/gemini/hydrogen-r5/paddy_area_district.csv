@@ -1,0 +1,18 @@
+district,state,ha_1960_61,ha_1970_71,ha_1980_81,ha_1990_91,ha_2000_01,ha_2010_11,source
+South Canara (DK + Udupi),Karnataka,206400,201800,178500,159200,141600,104300,reported (DES Karnataka)
+Kasaragod,Kerala,NA,NA,NA,17420,9860,4890,reported; in Kannur before 1984
+Kannur,Kerala,96200,98400,72100,24850,13420,6410,reported; incl. Kasaragod and N Wayanad 1960-61 and 1970-71
+Wayanad,Kerala,NA,NA,29800,21640,14950,9820,reported; formed 1980
+Kozhikode,Kerala,109500,65100,31200,13890,6420,2890,reported; 1960-61 incl. Malappuram and S Wayanad; 1970-71 incl. S Wayanad
+Malappuram,Kerala,NA,92600,79400,48210,23150,9120,reported; formed 1969
+Palakkad,Kerala,192100,182400,174800,146300,118400,87530,reported; 1960-61 incl. parts later in Malappuram
+Thrissur,Kerala,102400,115300,110600,82450,43280,20410,reported
+Ernakulam,Kerala,78900,93700,91200,64120,29840,9460,reported; 1960-61 and 1970-71 incl. Thodupuzha
+Idukki,Kerala,NA,NA,9850,5640,3420,1680,reported; formed 1972
+Kottayam,Kerala,39800,50100,36400,26890,15940,11850,reported; 1960-61 and 1970-71 incl. high ranges
+Alappuzha,Kerala,79400,85200,78900,56320,37850,33420,reported; to 1980-81 incl. Pathanamthitta taluks
+Pathanamthitta,Kerala,NA,NA,NA,14280,5890,2640,reported; formed 1982
+Kollam,Kerala,46100,51800,48900,31450,15210,3320,reported; to 1980-81 incl. Adoor
+Thiruvananthapuram,Kerala,37400,39500,34200,25810,9780,2910,reported
+Shenkottai (taluk),Tamil Nadu,4100,3950,3600,3100,2450,1850,estimated (Tirunelveli handbooks)
+Kanyakumari,Tamil Nadu,58200,57600,49800,41200,31400,18900,reported (DES Tamil Nadu)

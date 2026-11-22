@@ -1,0 +1,19 @@
+road_now,road_1960s,type,route,taluks_2011
+NH 66,NH 17 (to Edappally) and NH 47 (south),NH,Panvel-Kundapura-Udupi-Mangalore-Kasaragod-Kannur-Kozhikode-Ponnani-Edappally-Alappuzha-Kollam-Thiruvananthapuram-Nagercoil-Kanyakumari,Kundapura; Udupi; Mangalore; Kasaragod; Hosdurg; Taliparamba; Kannur; Thalassery; Vadakara; Quilandy; Kozhikode; Tirurangadi; Tirur; Ponnani; Chavakkad; Kodungallur; Paravur; Kanayannur; Kochi; Cherthala; Ambalappuzha; Karthikappally; Karunagappally; Kollam; Chirayinkeezhu; Thiruvananthapuram; Neyyattinkara; Vilavancode; Kalkulam; Agastheeswaram
+NH 544,NH 47,NH,Salem-Coimbatore-Walayar-Palakkad-Thrissur-Chalakudy-Angamaly-Aluva-Edappally,Palakkad; Alathur; Talappilly; Thrissur; Mukundapuram; Aluva; Kanayannur
+NH 75,NH 48,NH,Mangalore-Bantval-Uppinangady-Shiradi Ghat-Sakleshpur-Hassan-Bengaluru,Mangalore; Bantval; Puttur; Beltangadi
+NH 85,NH 49,NH,Kochi (Kundannoor)-Tripunithura-Muvattupuzha-Kothamangalam-Adimali-Munnar-Bodinayakanur-Madurai,Kanayannur; Kunnathunad; Muvattupuzha; Kothamangalam; Devikulam
+NH 183,NH 220,NH,Kollam-Bharanikavu-Chengannur-Thiruvalla-Changanassery-Kottayam-Kanjirappally-Mundakkayam-Peermade-Kumily-Theni,Kollam; Kunnathur; Mavelikkara; Chengannur; Thiruvalla; Changanassery; Kottayam; Kanjirappally; Peerumade
+NH 744,NH 208,NH,Kollam-Kottarakkara-Punalur-Thenmala-Aryankavu-Shenkottai-Tenkasi-Madurai,Kollam; Kottarakkara; Pathanapuram; Shenkottai
+NH 766,NH 212,NH,Kozhikode-Kunnamangalam-Thamarassery Ghat-Vythiri-Kalpetta-Sulthan Bathery-Gundlupet-Mysuru,Kozhikode; Vythiri; Sulthanbathery
+NH 966,NH 213,NH,Feroke-Kondotty-Malappuram-Perinthalmanna-Mannarkkad-Palakkad,Kozhikode; Ernad; Perinthalmanna; Mannarkad; Palakkad
+SH 1 (MC Road),MC Road,SH,Thiruvananthapuram-Venjaramoodu-Kilimanoor-Kottarakkara-Adoor-Pandalam-Chengannur-Thiruvalla-Changanassery-Kottayam-Ettumanoor-Muvattupuzha-Perumbavoor-Kalady-Angamaly,Thiruvananthapuram; Nedumangad; Chirayinkeezhu; Kottarakkara; Adoor; Mavelikkara; Chengannur; Thiruvalla; Changanassery; Kottayam; Vaikom; Muvattupuzha; Kunnathunad; Aluva
+SH 8 (Main Eastern Highway),Main Eastern Highway,SH,Punalur-Pathanapuram-Konni-Pathanamthitta-Ranni-Erumely-Kanjirappally-Erattupetta-Thodupuzha-Muvattupuzha,Pathanapuram; Kozhenchery; Ranni; Kanjirappally; Meenachil; Thodupuzha; Muvattupuzha
+Agumbe Ghat,ghat road,SH/NH,Udupi-Hebri-Someshwar-Agumbe-Thirthahalli-Shivamogga,Udupi; Karkal
+Charmadi Ghat (NH 73),ghat road,NH,Mangalore-Bantval-Beltangadi-Ujire-Charmadi-Mudigere-Chikkamagaluru,Mangalore; Bantval; Beltangadi
+Sampaje Ghat (NH 275),ghat road,NH,Mangalore-Bantval-Puttur-Sulya-Sampaje-Madikeri-Mysuru,Mangalore; Bantval; Puttur; Sulya
+Periya and Kuttiady ghats,ghat road,SH,Thalassery/Vadakara-Nadapuram/Kuthuparamba-Nedumpoil-Mananthavady,Thalassery; Vadakara; Mananthavady
+Nadugani Ghat (SH 28),ghat road,SH,Nilambur-Vazhikadavu-Nadugani-Gudalur,Nilambur
+Palakkad Gap,ghat pass,NH,Palakkad-Walayar-Coimbatore,Palakkad
+Bodimettu and Kambam Mettu,ghat roads,NH/SH,Munnar/Nedumkandam-Bodinayakanur/Kambam,Devikulam; Udumbanchola
+Aralvaimozhi Pass,ghat pass,NH,Nagercoil-Thovala-Aralvaimozhi-Tirunelveli,Agastheeswaram; Thovala
