@@ -66,6 +66,8 @@ class Production:
         n = sim.n_month()
         q[PAE] = cal["q_pae0"] * (1.0 + float(sim.L("pub.real_growth"))) ** (n / 12.0)
         q = np.where(sec.cap <= 0, 0.0, q)
+        if "diff_tfp" in m:                                                       # V3-70: the spread of new methods against the reference path (diffusion.on)
+            q[sl] = q[sl] * m["diff_tfp"][sl]                                     # supply-led: more output; demand-led: a lower unit cost (market_trade)
         lab = "lab_cut" in m                                                       # V3-68: strikes and lockouts beyond the 1961 level (labour_core, labour.on)
         if lab:
             lost = np.clip(m["lab_psi"] * m["lab_cut"], -0.2, 0.6)

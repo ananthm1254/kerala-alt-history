@@ -2330,3 +2330,132 @@ levers:
     tier: calibration
     unit: per month
     value: 1.1
+  diffusion.on:
+    note: 'V3-70: spread of new methods core (diffusion_core) switch; 0 = published only. With 1 the multiplier acts, and it is exactly 1 unless a policy input departs from 1961. The user decides'
+    tier: policy
+    unit: switch
+    value: 0
+  diffusion.methods:
+    note: 'V3-70: methods. sector and share = where the multiplier lands (share of the sector: paddy 0.763, rubber about 0.45 of plantations, a guess); a0 = 1961 adoption by region (Travancore, Cochin, Malabar, Canara; guesses from Neon anchors: fertiliser NPK about 12 kg/ha in 1961, high-yielding rubber about 20 percent, about 100 mechanised boats); a_phys, lag, gamma = Neon; c_in and k = input and capital cost shares of the gain (guesses); pi_min, alpha0 (extension-free push), q (imitation) = guesses; theta0 = the ceiling share open without secure tenancy; fx = needs imported inputs; q_min = the FX licence share below which the ceiling falls; tree = no dis-adoption'
+    tier: calibration
+    unit: table
+    value:
+      hyv:         {sector: rice_food,         share: 0.763, a0: [0.0, 0.0, 0.0, 0.0],     a_phys: 0.55, lag: 6,  gamma: 0.45, c_in: 0.15, k: 0.05, pi_min: 0.05, alpha0: 0.004, q: 0.03,  theta0: 0.5, fx: true,  q_min: 0.8, tree: false}
+      fertiliser:  {sector: rice_food,         share: 0.763, a0: [0.30, 0.25, 0.15, 0.15], a_phys: 0.80, lag: 4,  gamma: 0.25, c_in: 0.12, k: 0.0,  pi_min: 0.03, alpha0: 0.003, q: 0.02,  theta0: 0.6, fx: true,  q_min: 0.8, tree: false}
+      pumps:       {sector: rice_food,         share: 0.763, a0: [0.06, 0.06, 0.03, 0.03], a_phys: 0.65, lag: 3,  gamma: 0.15, c_in: 0.03, k: 0.08, pi_min: 0.02, alpha0: 0.002, q: 0.02,  theta0: 0.4, fx: true,  q_min: 0.8, tree: false}
+      tractors:    {sector: rice_food,         share: 0.763, a0: [0.01, 0.01, 0.01, 0.01], a_phys: 0.35, lag: 3,  gamma: 0.15, c_in: 0.03, k: 0.10, pi_min: 0.0,  alpha0: 0.001, q: 0.015, theta0: 0.3, fx: true,  q_min: 0.8, tree: false}
+      clones:      {sector: plantations,       share: 0.45,  a0: [0.20, 0.20, 0.15, 0.10], a_phys: 0.90, lag: 84, gamma: 1.30, c_in: 0.05, k: 0.30, pi_min: 0.2,  alpha0: 0.002, q: 0.01,  theta0: 0.8, fx: false, q_min: 0.8, tree: true}
+      boats:       {sector: fisheries,         share: 1.0,   a0: [0.02, 0.03, 0.01, 0.01], a_phys: 0.65, lag: 12, gamma: 0.90, c_in: 0.10, k: 0.25, pi_min: 0.1,  alpha0: 0.0005, q: 0.015,  theta0: 1.0, fx: true,  q_min: 0.8, tree: false}
+      electronics: {sector: modern_mfg,        share: 0.2,   a0: [0.0, 0.0, 0.0, 0.0],     a_phys: 0.75, lag: 18, gamma: 0.60, c_in: 0.10, k: 0.20, pi_min: 0.05, alpha0: 0.002, q: 0.04,  theta0: 1.0, fx: true,  q_min: 0.8, tree: false}
+  diffusion.region_weights:
+    note: 'V3-70: weights of the four regions in the statewide adoption (a guess near the cropped-area shares); reporting groups of taluk-slot cells, not state'
+    tier: calibration
+    unit: table
+    value: {travancore: 0.40, cochin: 0.15, malabar: 0.35, canara: 0.10}
+  diffusion.avail.hyv:
+    note: 'V3-70: HYV seed available (0/1): TN1 and IR8 reach South India in 1965-66; a project or Act can date it earlier'
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - {from: '1966-01', value: 1}
+  diffusion.avail.fertiliser:
+    note: 'V3-70: method available (0/1)'
+    tier: policy
+    unit: switch
+    value: 1
+  diffusion.avail.pumps:
+    note: 'V3-70: method available (0/1)'
+    tier: policy
+    unit: switch
+    value: 1
+  diffusion.avail.tractors:
+    note: 'V3-70: method available (0/1)'
+    tier: policy
+    unit: switch
+    value: 1
+  diffusion.avail.clones:
+    note: 'V3-70: method available (0/1)'
+    tier: policy
+    unit: switch
+    value: 1
+  diffusion.avail.boats:
+    note: 'V3-70: method available (0/1): the Indo-Norwegian Project boats'
+    tier: policy
+    unit: switch
+    value: 1
+  diffusion.avail.electronics:
+    note: 'V3-70: electronics (0/1): 0 until a project or Act brings in an electronics body (canon-facing: a KELTRON-like body is proposed canon, not a default)'
+    tier: policy
+    unit: switch
+    value: 0
+  diffusion.extension:
+    note: 'V3-70: farm and fisheries extension effort above 1961 (0 = the 1961 level), a policy input'
+    tier: policy
+    unit: index
+    value: 0.0
+  diffusion.extension0:
+    note: 'V3-70: the 1961 extension effort (the reference path)'
+    tier: calibration
+    unit: index
+    value: 0.0
+  diffusion.research:
+    note: 'V3-70: research stations and pilot schemes above 1961'
+    tier: policy
+    unit: index
+    value: 0.0
+  diffusion.research0:
+    note: 'V3-70: the 1961 research effort'
+    tier: calibration
+    unit: index
+    value: 0.0
+  diffusion.subsidy:
+    note: 'V3-70: input subsidy share (fertiliser, pumps, boats)'
+    tier: policy
+    unit: share
+    value: 0.0
+  diffusion.subsidy0:
+    note: 'V3-70: the 1961 input subsidy'
+    tier: calibration
+    unit: share
+    value: 0.0
+  diffusion.tenure0:
+    note: 'V3-70: tenancy security at 1961 for the ceiling (moves with the land core''s secure share when it is on)'
+    tier: calibration
+    unit: share
+    value: 0.6
+  diffusion.alpha_ext:
+    note: 'V3-70: Neon alpha1, the adoption push per unit of extension (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.01
+  diffusion.alpha_res:
+    note: 'V3-70: Neon alpha2, the adoption push per unit of research (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.005
+  diffusion.g_lit:
+    note: 'V3-70: Neon gamma_L, the literacy exponent (guess)'
+    tier: calibration
+    unit: exponent
+    value: 1.0
+  diffusion.g_cred:
+    note: 'V3-70: Neon gamma_C, the credit exponent on the inverse lending rate against 1961 (guess)'
+    tier: calibration
+    unit: exponent
+    value: 0.5
+  diffusion.kappa:
+    note: 'V3-70: Neon kappa, the slope of the profitability logistic (guess)'
+    tier: calibration
+    unit: logit
+    value: 10.0
+  diffusion.delta_dis:
+    note: 'V3-70: Neon delta_dis, dis-adoption rate per unit of the profit shortfall (capped at 0.05 a month)'
+    tier: calibration
+    unit: per month
+    value: 0.1
+  diffusion.theta_fish:
+    note: 'V3-70: Neon theta_fish, the fish-stock factor (1 - theta a_boats) on the boats gain (guess)'
+    tier: calibration
+    unit: share
+    value: 0.3

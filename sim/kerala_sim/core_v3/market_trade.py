@@ -126,7 +126,7 @@ class PricingCore:
         aL, aT = L("foodp.a_L"), L("foodp.a_T")
         aF = 1.0 - aL - aT
         A = float(np.exp(L("foodp.g_A") * n))
-        uc = aL * h["wi"] * m.get("lab_w", 1.0) / A + aT * cal["PM"] + aF * h.get("pf_prev", 1.0)      # V3-68: the union wage factor by sector (labour.on)
+        uc = aL * h["wi"] * m.get("lab_w", 1.0) / (A * m.get("diff_tfp", 1.0)) + aT * cal["PM"] + aF * h.get("pf_prev", 1.0)      # V3-68: the union wage factor by sector (labour.on)
         r = np.log(np.clip(h["sales_real"] / np.maximum(sec.cap * cal["uref"], 1e-9), 0.2, 5.0))
         h["u_sm"] = (1.0 - 1.0 / 3.0) * h["u_sm"] + r / 3.0 if "u_sm" in h else r.copy()                    # three-month smoothing
         dmu = L("foodp.gamma_up") * np.maximum(0.0, h["u_sm"]) - L("foodp.gamma_dn") * np.maximum(0.0, -h["u_sm"])

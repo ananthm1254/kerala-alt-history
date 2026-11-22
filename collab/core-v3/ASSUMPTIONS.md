@@ -350,3 +350,31 @@
   - **Leakage:** L_min is set so that PDS leakage is 0.17 at 1961 (Neon's 0.12-0.22). In 1962-64 it rises to 0.184 as the rice wedge and licence cuts raise corruption (K 0.30 to 0.34).
   - **Plan absorption:** (0.5 + 0.6 A)/(0.5 + 0.6 A0) is reported only. `project_gate` already delays and withholds the Plan, so applying both would stack.
   - **Tests:** `tests/test_core_v3_statecap.py` (4).
+- **V3-70 (spread of new methods: diffusion_core).**
+  - **Switch:** `diffusion.on`, default 0, which publishes `m["diffusion"]` only.
+  - **Neon's equations, by region:** profitability, the ceiling (physical, availability, tenancy security, FX licence share), adoption by extension and imitation (capped at 0.25 a month), and dis-adoption (capped at 0.05; none for tree crops).
+  - **Methods (`diffusion.methods`):** HYV rice, fertiliser, pumps, tractors, rubber clones, mechanised boats, electronics.
+    - Regions are Travancore, Cochin, Malabar and Canara, as reporting groups with weights.
+    - 1961 adoption levels are guesses from Neon's anchors.
+  - **No double count.** The real rice series, the legacy plantations curve and prod_core's catch-up already carry the real spread of methods. Two adoption states therefore run side by side:
+    - a reference path with 1961 policy inputs;
+    - a policy path with the kingdom's inputs (extension, research, subsidy, lending rate, FX licence share, tenancy security from the land core).
+    Both see the model's own prices. The multiplier is the ratio of the lagged (1 + gamma a) products of the two paths.
+  - **Default levers:** the reserve rule's licence cuts and Bank Rate adds count as policy (the kingdom's own instruments), so a default run with `diffusion.on` = 1 moves GDP by at most 0.12%, not exactly 0.
+  - **Where it lands:**
+    - supply-led sectors get more output (rice_food on the paddy share; plantations on the rubber share, after the 84-month clone lag; fisheries with the fish-stock factor);
+    - demand-led sectors get a lower unit cost (electronics on modern_mfg, unavailable until a project or Act sets `diffusion.avail.electronics`, which is canon-facing).
+    - HYV seed is available from 1966-01 (TN1 and IR8).
+  - **Result, 1962-66: extension raised by 1 and a 30% input subsidy from 1962-01, against 1961 policy:**
+
+    | Method | Adoption 1966-12, policy | Adoption 1966-12, reference |
+    |---|---|---|
+    | Fertiliser | 0.41 | 0.38 |
+    | Pumps | 0.15 | 0.10 |
+    | Mechanised boats | 0.21 | 0.04 |
+
+    - The rice_food multiplier is 1.017 and fisheries 1.077.
+    - Real GDP in 1966-12 is +0.8% (nominal -1.6%, CPI -2.4%).
+    - Ledger checks are below 1e-6.
+  - **Held (published, not posted):** adoption capex and its financing, subsidies and extension spending as government posts, imported inputs through the FX gate.
+  - **Tests:** `tests/test_core_v3_diffusion.py` (4).
