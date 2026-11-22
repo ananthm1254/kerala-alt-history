@@ -191,3 +191,14 @@ Labour relations, state capacity and implementation, diffusion of new methods, c
 - **Replaces:** the legacy statewide rural → town → city rates and the static 2011 taluk shares.
 - **Design:** Gemini prompt 7 (gemini/PROMPTS-ROUND4.md).
 - **Canon:** named new places are proposed canon.
+
+**Design received:** gemini/NEON-ROUND4.md (Neon, 2026-11-22). The build is in four stages, U1 to U4, as set out in that file:
+- U1: taluk populations, agglomeration productivity, firm location, migration and growth poles;
+- U2: housing and land;
+- U3: transport, infrastructure and municipal finance;
+- U4: census towns, events and names.
+
+Three rules apply:
+- Agglomeration scales the statewide sector productivity. There are no 76 production functions.
+- Primacy and housing stabilisers raise halt-card items; they never apply policy by themselves.
+- Taluk data (areas, 1961 urban populations, distances, ports, a town registry) needs a Hydrogen prompt before U1.
