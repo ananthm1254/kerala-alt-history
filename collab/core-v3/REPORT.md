@@ -147,3 +147,44 @@ Main open gaps, in order: (1) **prices** (no cost-push; nominal GDP +7% against 
 (2) labour-force participation by age (unemployment shape); (3) community/identity facade; (4) the land price proxy; (5) the
 domains needing new data or design: agriculture detail, India as a neighbour, the real exchange rate, the blueprint gate, interest
 groups, informal credit, then the minor domains and the parity run. Questions for Gemini are in GEMINI-QUESTIONS.md.
+
+## 13. Step 4: price formation and Hydrogen recalibration (2026-11-22)
+
+Inputs: `gemini/NEON-PRICE-FORMATION.md` and `gemini/HYDROGEN-KERALA-1960-67.md`. Commits d546e015, 698d4234, ee399f3c; the worker took about 9.4 min and 409k tokens.
+Lead check: 51 tests passed and 1 xfail (re-run by the lead). No file outside the v3 paths changed. Ledger residual is at most 2e-14. Speed is about 0.9 s per year with politics, land and society on.
+
+**Built:**
+- Neon's price formation (V3-45):
+  - rice is a flex price, with a dated Food Zone wedge;
+  - the demand-led sectors take a cost-push mark-up (80/20 blend with demand-supply);
+  - wages follow inflation through an EMA (beta 0.70);
+  - the CPI is geometric.
+- Recalibration with levers only (V3-46 and V3-47):
+  - Hydrogen's rice output, central allotment, ration price and ration cut;
+  - unemployment set to 8.8% at the cutover, with participation by age from the 1961 Census;
+  - sales tax 2 → 3% from April 1963;
+  - the land price base.
+- The finding behind the stickiness: v3 had **no wage-to-price channel at all**. The food weight was not the cause.
+
+| 1962-66 | v3 | legacy | real (Hydrogen) |
+|---|---|---|---|
+| Real growth % | -2.2, 4.2, 2.1, -2.3, -0.9 | 0.6, 1.3, 1.8, 2.8, 2.1 | 2.2, 3.7, 3.3, 3.0, 1.5 |
+| CPI Dec (1939=100) | 424 → 481 | 446 → 545 | 494 → 673 (1961-62 to 1966-67) |
+| Unemployment % | 8.1 → 10.5 | 5.3 → 10.5 | 8.8 (1960-61), 9.0 (1965-66) |
+| Rice price (1961=1) | 1.22 by 1966 | none | 2.34 by 1966 |
+| Land price index | 114 by 1966 | 151 | about 200 |
+| Revenue Rs cr | 51.9 → 65.2 | 53.7 → 86.9 | not comparable |
+
+**Better:** the unemployment level and shape, the wage-price loop, and the sales-tax step.
+
+**Not reached, and not forced:**
+- **The food shortage.** The real 1964-66 shortfall, ration quantities asked against those given, has no counterpart in v3's rice balance. So rice prices rise 22% against the real 134%, and the CPI rises 13% against the real 50-60%.
+- **The land price.**
+
+**Regression:** real growth is now about zero. Two causes:
+1. a first-year artefact (-2.2% in 1962);
+2. the growth step feeds v3's own negative growth back into the prod kernel, which amplifies the harvest shocks.
+
+**Open design questions (the lead's view):**
+1. Add an unmet-ration requirement to the rice balance: the ration need grows with the November 1964 universal ration, and the shortfall drives the open-market price. This is the missing shortage mechanism, and it is a small structural addition.
+2. Break the loop from growth back to kernel inputs: feed the kernel from the legacy-style input path or a smoothed trend, not from v3's own monthly growth. Also fix the base of the first year.
