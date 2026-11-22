@@ -1265,10 +1265,10 @@ levers:
     unit: share
     value: 0.3
   india.leg_lakh_t:
-    note: 'V3-50: private rice inflow from the rest of India at the cutover; no series exists. Estimate: the early-1960s Kerala rice deficit of 7-8 lakh t (home crop 10.04 against a need of 17-18, need unsourced) less central 2.45 = about 5. Sensitivity in the REPORT: 3, 5, 7 and the full model excess (about 17)'
+    note: 'V3-50: private rice inflow from the rest of India at the cutover; no series exists. Estimate: the early-1960s Kerala rice deficit of 7-8 lakh t (home crop 10.04 against a need of 17-18, need unsourced) less central 2.45 = about 5. Sensitivity in the REPORT: 3, 5, 7 and the full model excess (about 17). V3-54: those are real Kerala state tonnes (16.90 M in 1961); scaled by population to the kingdom (22.89 M, Dec 1961): 5 x 1.354 = 6.77 (estimate; South Canara''s own rice balance is not known)'
     tier: calibration
     unit: lakh t a year
-    value: 5.0
+    value: 6.77
   india.central_lakh_t:
     note: 'Hydrogen round 2: central rice allotment 1961, the cutover import quantity of the model ration'
     tier: calibration

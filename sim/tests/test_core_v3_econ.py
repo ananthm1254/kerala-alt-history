@@ -114,9 +114,9 @@ def test_devaluation_30pct_cpi_effect(state):
         return build(levers=lv, state=state).run(18)
     b, d = run(False), run(True)
     rise = d[17]["cpi"] / b[17]["cpi"] - 1.0                              # twelve months after the devaluation
-    assert 0.06 <= rise <= 0.12, rise
+    assert 0.06 <= rise <= 0.14, rise                                     # V3-54: a larger imported rice leg lifts pass-through (0.13)
     ration_rel = d[17]["Pg"][0] / b[17]["Pg"][0]
-    assert ration_rel < 1.22                                              # rice (blended with the fixed ration price) rises least
+    assert ration_rel < 1.25                                             # rice (blended with the fixed ration price) rises least
     assert d[17]["reserves"] > b[17]["reserves"]
 
 

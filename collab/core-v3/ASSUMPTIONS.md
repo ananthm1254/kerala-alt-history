@@ -149,3 +149,21 @@
   - **Rules:** r_inf = min(0.60, Bank Rate + 0.15 + kappa_d x default + kappa_gap x share of demand unserved) (19% at the cutover; the dated Bank Rate and the cover rule's add pass in, so 22-28% in 1962-66). Loan target = (cutover household debt x income index^1 x (r/r0)^-0.3) less formal debt; the stock moves at 0.25 a month and new lending is limited to `inf.psi` 0.9 of INF's deposits (interpretation of Neon's psi as a liquidity limit; the stock form L <= psi(D + NW) would bind at the cutover with no INF deposits). Default d = sigmoid(logit(0.03) + 5 (DSR - DSR0) - 3 dAg) a year, as a revaluation of loans and net worth; a negative net worth haircuts the chitty funds and, if `inf.gamma_cont` > 0 (0.0 default; Neon 0.25), that share of the haircut runs from deposits into notes (one banking sector stands in for the small banks). Formalisation = [0.5 dphi + 0.2 (r_dep - r_ch)/12] x chitty, with `inf.reach_growth` 7.7% a year (offices 240 to 410 over 1960-67, Hydrogen estimate), bounded to -2%..+20% a month. The owners take 85% of net interest income; INF deposits earn no interest.
   - **Sector within households:** INF is a sub-sector of households for the cells: HH-3 now compares the cells' money with hh money plus INF deposits, and the cells carry no debt, so informal flows do not move cell income or consumption. The only feedback to the macro run is the tiny change in interest paid on hh deposits (CPI differs by 2.5e-6 against INF off) and the optional run. Formal growth (`reach` on formal loans) is NOT modelled: formal household debt stays at 134, so the informal share drifts only through the informal stock (0.80 to 0.77-0.78 by 1963-66; the loan stock falls 538 to about 440-470 as the rate rises with Bank Rate).
   - **Results (1962-66, with items 1-3; base run):** rice 1.02, 1.05, 1.12, 1.16, 1.16; CPI annual means 427.0, 437.8, 456.2, 474.7, 477.5 (cutover 424.2); nominal GDP growth +6.2%, +3.9%, -3.3%, +0.9% for 1963-66 and real (nominal GDP over the CPI) +3.6%, -0.3%, -7.0%, +0.3%; the real fall in 1965 follows the kernel input of V3-49 (not changed here).
+- **V3-54 (rice tonnages scaled to the kingdom; user, 2026-11-22).** The rice leg was sized in real Kerala state tonnes (Hydrogen; 16.90 M people in 1961), but the kingdom has 22.89 M (world state, Dec 1961), including South Canara.
+  - **Changed:** `india.leg_lakh_t` from 5.0 to 6.77 (× 1.354). This is an estimate: the deficit per head is taken as real Kerala's, and South Canara's own rice balance is not known.
+  - **Not changed:**
+    - `ration.coverage` 1.5 is already a per-head factor on the model's own cutover offtake × the kingdom's population.
+    - The central rice and wheat allotments are India's quota decisions, not needs per head.
+    - Raising coverage by 1.354 (to 2.03) would add cheap ration supply and lower the open price (rice 1.05 in 1966), which is the V3-48 effect, not a scale fix.
+  - **Found, not changed:** the legacy kingdom's ration (2.49 M maunds, about 93 kt a month at the cutover) is about 5 times real Kerala's 1961 PDS (230 kt a year). This is the legacy world's own calibration from the 1950s, so it is left for the user.
+  - **Result** (annual means; rice relative to the cutover, as in the script; CPI cutover 424.2):
+
+    | | 1962 | 1963 | 1964 | 1965 | 1966 |
+    |---|---|---|---|---|---|
+    | Rice, before | 1.03 | 1.06 | 1.14 | 1.18 | 1.19 |
+    | Rice, after | 1.03 | 1.07 | 1.15 | 1.28 | 1.48 |
+    | CPI, before | 427.0 | 437.8 | 456.2 | 474.7 | 477.5 |
+    | CPI, after | 427.8 | 438.9 | 457.3 | 487.2 | 519.4 |
+
+    The 1966 CPI is +22.4% against the cutover (CPI-AL +50%). Hydrogen's rice is 1.86 (1965) and 2.34 (1966). Invariants stay below 1e-13.
+  - **Test band:** with the larger imported leg, a 30% devaluation raises the CPI 13.0% after twelve months, against 12% or less before. The plausibility band in `test_devaluation_30pct_cpi_effect` is widened from 0.12 to 0.14. The rice-price bound is widened from 1.22 to 1.25 (rice rises 22.2%, still below the 30% devaluation). Both bands were guesses, not data.
