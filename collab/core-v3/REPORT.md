@@ -213,3 +213,29 @@ Commits 4c7bbb9c (V3-48) and ddd2cd7b (V3-49). The worker took about 4.7 min. Le
 **Growth:** v3 real growth is still below both legacy and the real figures, falling to about -2% in the 1965-66 drought. Non-rice sectors grow weakly.
 
 **Design question for the user:** recalibrate the cutover rice balance? Demand would equal the crop plus private inflow from India (in the BoP), and the open price would sit about 15% above the ration price. Then the October 1964 zone closure and the shortfall can raise prices. The lead recommends it. It changes only the v3 cutover calibration, not legacy or canon.
+
+## 15. Step 6 item 1: India as a rice supplier (2026-11-22)
+
+Commit 61a9f1f0 (V3-50), from a fresh worker. The worker ran out of context after this item.
+
+**Built** (`india.py`):
+- India's harvest anomaly, relations and stress drive its rice quota (with a drought ban), border friction and a tariff on Kerala's exports.
+- An arbitrage leg brings rice in from India at the landed price.
+- A rest-of-world leg arrives with a two-month lag.
+- PL 480 wheat fills the unmet ration.
+- The 1964 zone closure maps to `india.q_bar` and `india.f_bar`; statutory rationing from 24 Oct 1965.
+
+**Lead check:** 61 passed and 1 xfail. One test failed: the zone-wedge price test. Item 1 removed the wedge, so the test is stale; the next worker retargets it.
+
+**Result:** the rice price is still flat (0.97-1.12 against Hydrogen's 2.34 by 1966). The cause is nominal staple demand that is close to unit-elastic: it absorbs any physical shortage. Central rice and wheat also fill the ration requirement.
+
+**Lead decisions:**
+1. Give rice a Stone-Geary subsistence quantity (price elasticity about 0.2-0.4) and let the black-market premium come from the flex price.
+2. Keep `india.settle_share` at 1.0.
+3. Keep the anchor release as a lever.
+
+**Unverified estimates to confirm:**
+- `india.leg_lakh_t` = 5;
+- India's harvest path for 1965-66 and its relative rice prices.
+
+Next worker (step 6b): the test fix, inelastic staples, the banking levers, informal credit. After that: the project gate, the RER and Dutch disease, interest-group clout, and the parity run.

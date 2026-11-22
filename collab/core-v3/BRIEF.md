@@ -177,3 +177,6 @@ Gemini (Hydrogen for data, Neon for design, both medium) is used. Keep a list of
 7. Economic detail: agriculture, plantations, fisheries and households beyond the slice aggregates.
 
 Gemini research: the lead writes a prompt for the user to paste whenever a domain needs real data that the legacy parameters don't already hold.
+
+## 10. New engines from Gemini round 3 (Neon, 2026-11-22; see gemini/NEON-ROUND3.md)
+Labour relations, state capacity and implementation, diffusion of new methods, culture industries. They go after step 6 and before infrastructure, because state capacity gates every Act and diffusion feeds production. State capacity runs only as a reporter in canon mode until the user approves. Names from the culture event generator are proposed canon.
