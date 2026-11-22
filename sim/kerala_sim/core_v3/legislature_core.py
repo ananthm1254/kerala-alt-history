@@ -118,6 +118,12 @@ class LegislatureCore:
         if t == "set_param":
             name = f["param"]
             if name not in sim.levers.t:
+                if name.startswith("land.") and sim.land is not None:                  # the land core reads its own parameter file overlaid by Acts
+                    cur = sim.ext_params.get(name)
+                    if "value" not in f:
+                        return "failed: delta on a land parameter"
+                    sim.ext_params.setdefault(name, []).append((label, f["value"]))
+                    return "applied"
                 return HELD_NOTE
             cur = sim.levers.at(name, label)
             if "value" in f:

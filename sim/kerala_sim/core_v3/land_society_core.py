@@ -1,0 +1,136 @@
+"""land_core and society_core (domain 3c): the legacy land and tenure model (kerala_sim.land.core, expected values, no draws) and the legacy
+society year (periodkit.society_year: literacy and caste agitation by division and stratum) wrapped as libraries.
+
+land_core: the World land engine state at 1961-12 (tenure by cell, cases, price index, rings) is cached from the approved World; each month
+`core.month(st, p, inputs)` runs with the v3 cell state: the tenants' gross income stands for the tenant surplus (Rs lakh a month), the change of the
+households' deposits for the saving growth, an open bill whose catalogue id starts `land.` for bill_pending. Parameters are params/land.yaml with the
+dated `land.*` set_param effects of Acts (sim.ext_params, filled by legislature_core) laid over them. Like the legacy links (all dated 9999 in params/land.yaml)
+its results are published (`m["land"]`) and not fed back into the household classes or rents: held links hh_rent, hh_class, agri_tenure, finance_price,
+politics, budget.
+society_core: January of each year, `society_year` on the cohort demography's group totals, with the 1947 policy paths as the legacy engine; the state
+at 1961-12 is cached. Literacy (adult) and the agitation hazards are published (`m["literacy"]`). Held: the education-stock link and education spend.
+Both are off in a run unless asked: build(land=True, society=True)."""
+from __future__ import annotations
+
+import copy
+import pickle
+from pathlib import Path
+
+import numpy as np
+
+from ..world.levers import _set
+
+OUT = Path(__file__).resolve().parents[2] / "core_v3_out"
+LAND_CACHE = OUT / "land_1961-12.pkl"
+SOC_CACHE = OUT / "society_1961-12.pkl"
+
+
+def load_land():
+    if not LAND_CACHE.is_file():
+        from .export import load_world
+        w = load_world()
+        e = w.by_key["land"]
+        hc = w.by_key["households"].cfg
+        d = {"st": e.st, "sav_ring": e.sav_ring, "price_ring": e.price_ring, "cost_ring": e.cost_ring,
+             "hcfg": {k: hc[k] for k in ("division_order", "community_order", "settlement_order", "rent_share")}}
+        OUT.mkdir(parents=True, exist_ok=True)
+        LAND_CACHE.write_bytes(pickle.dumps(d, protocol=4))
+    return pickle.loads(LAND_CACHE.read_bytes())
+
+
+def load_society():
+    if not SOC_CACHE.is_file():
+        from .export import load_world
+        e = load_world().by_key["society"]
+        OUT.mkdir(parents=True, exist_ok=True)
+        SOC_CACHE.write_bytes(pickle.dumps({"st": e.st, "last_lit": e.last_lit}, protocol=4))
+    return pickle.loads(SOC_CACHE.read_bytes())
+
+
+class LandCore:
+    name = "land_core"
+
+    def calibrate(self, sim) -> None:
+        from ..land import core
+        from ..world.engines import land as L
+        self.core, self.L = core, L
+        d = load_land()
+        self.st, self.hcfg = d["st"], d["hcfg"]
+        self.sav_ring, self.price_ring, self.cost_ring = list(d["sav_ring"]), list(d["price_ring"]), list(d["cost_ring"])
+        self.dep_prev = float(np.maximum(sim.state.cells.deposits, 0.0).sum())
+        sim.ext_params = getattr(sim, "ext_params", {})
+        self.st["secure0"] = self.st.get("secure0") or core.secure_share(self.st)
+
+    def params(self, sim) -> dict:
+        p = copy.deepcopy(self.L.base())
+        label = sim.state.label
+        for path, ch in (getattr(sim, "ext_params", {}) or {}).items():
+            if not path.startswith("land."):
+                continue
+            val = None
+            for start, v in sorted(ch):
+                if start <= label:
+                    val = v
+            if val is not None:
+                _set(p, path[len("land."):].split("."), val, ())
+        return p
+
+    def step(self, sim) -> None:
+        core = self.core
+        s, m = sim.state, sim.m
+        label = s.label
+        p = self.params(sim)
+        st = self.st
+        divs = self.hcfg["division_order"]
+        dep = float(np.maximum(s.cells.deposits, 0.0).sum())
+        self.sav_ring = (self.sav_ring + [(dep - self.dep_prev) * 1.0])[-24:]
+        self.dep_prev = dep
+        s0, s1 = sum(self.sav_ring[:12]), sum(self.sav_ring[-12:])
+        sg = min(2.0, max(-1.0, (s1 - s0) / max(abs(s0), 0.5 * abs(s1)))) if len(self.sav_ring) == 24 and max(abs(s0), abs(s1)) > 0 else 0.0
+        pr = self.price_ring
+        rise = float(np.mean(st["price_index"]) / pr[0] - 1.0) if len(pr) >= 12 and pr[0] > 0 else 0.0
+        customary = np.array([float(self.hcfg["rent_share"][d]) for d in divs])
+        leg = getattr(sim, "legislature", None)
+        pending = bool(leg is not None and any(str(getattr(b, "notes", "")).startswith(("v3:land.", "pinned:land.")) and b.status == "open" for b in leg.leg.bills.values()))
+        if pending and st["bill_since"] is None:
+            st["bill_since"] = label
+        gross_t = np.asarray(s.cells.gross, float)[..., 1] if getattr(s.cells, "gross", None) is not None else np.zeros(s.cells.persons.shape[:3])
+        f = core.month(st, p, {"label": label, "customary": customary, "org": float(p["organisation"]["strength_fallback"]), "bill_pending": pending,
+                               "tenant_surplus": gross_t * float(sim.L("land.tenant_surplus_share")), "saving_growth": sg, "price_rise_12m": rise,
+                               "capacity": float(p["tribunals"]["capacity_cases_month"])}, divs)
+        self.price_ring = (pr + [float(np.mean(st["price_index"]))])[-12:]
+        ten = st["ten_hh"]
+        m["land"] = {"secure_share": float(core.secure_share(st)), "tenant_hh": float(ten.sum()), "owner_hh": float(st["own_hh"].sum()),
+                     "at_will_share": float(ten[..., 1].sum() / max(ten.sum(), 1e-12)), "evicted_hh": float(f["evicted_hh"].sum()),
+                     "purchased_hh": float(f["purchased_hh"].sum()), "price_index": float(np.mean(st["price_index"])),
+                     "rent_share": [float(x) for x in np.asarray(f["rent_share"]).ravel()[:5]], "cases_pending": float(st["cases"]["pending"])}
+
+
+class SocietyCore:
+    name = "society_core"
+
+    def calibrate(self, sim) -> None:
+        d = load_society()
+        self.st = d["st"]
+        self.lit = d["last_lit"]
+        self.rows, self.sev = [], []
+
+    def step(self, sim) -> None:
+        s, m = sim.state, sim.m
+        y, mo = int(s.label[:4]), int(s.label[5:7])
+        if mo == 1:
+            from .. import params, periodkit as pk
+            from ..world.engines import demography as dm
+            from ..world.engines.society import _policy
+            core = getattr(sim.demography, "core", None)
+            if core is None:
+                return
+            g = dm.division_groups(core.N)
+            sp = params.society()
+            rng = np.random.default_rng(y * 10 + 7)
+            rows, sev = pk.society_year(sp, self.st, y, g, _policy(g, 0.0), rng)
+            pop = sum(sum(v.values()) for v in g.values())
+            self.lit = sum(r["lit_total"] * sum(g[r["division"]].values()) for r in rows) / pop
+            self.rows, self.sev = rows, sev
+        m["literacy"] = self.lit
+        m["agitations"] = list(self.sev)

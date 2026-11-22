@@ -504,6 +504,12 @@ levers:
     tier: calibration
     unit: share
     value: 0.0
+  land.tenant_surplus_share:
+    note: 'V3-44: share of the tenant class gross income taken as the tenants surplus that the land core compares with rent (legacy households publish the gross surplus; v3 has the income); tuned to the
+      legacy tenant count'
+    tier: calibration
+    unit: share
+    value: 0.2
   plan.scale:
     note: Annual Plan capital spending relative to the 1961 level
     tier: policy

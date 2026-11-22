@@ -23,6 +23,7 @@ from .politics_core import PoliticsCore
 from .prod_core import ProdCore
 from .legislature_core import LegislatureCore
 from .government_core import GovernmentCore
+from .land_society_core import LandCore, SocietyCore
 from .production import Production
 from .state import V3State
 from .world_boundary import WorldBoundary
@@ -37,7 +38,7 @@ def next_label(label: str) -> str:
 
 
 class Sim:
-    def __init__(self, state: V3State, levers: Levers, seed: int = 1962, shocks: bool = False, politics: bool = False, growth: bool = True, legislature: bool = False, government: bool = False):
+    def __init__(self, state: V3State, levers: Levers, seed: int = 1962, shocks: bool = False, politics: bool = False, growth: bool = True, legislature: bool = False, government: bool = False, land: bool = False, society: bool = False):
         self.state, self.levers, self.seed, self.shocks = state, levers, int(seed), bool(shocks)
         self.ledger = LedgerV3(state.ledger_pos, cash_share=float(levers.at("cash_share", "1961-12")))
         self.m: dict = {"posts": []}
@@ -59,6 +60,12 @@ class Sim:
         self.government = GovernmentCore() if (government and legislature) else None
         if self.government is not None:
             self.order.append(self.government.step)
+        self.ext_params: dict = {}
+        self.land = LandCore() if land else None
+        self.society = SocietyCore() if society else None
+        for c in (self.land, self.society):
+            if c is not None:
+                self.order.append(c.step)
         self._calibrate()
         self._year = {"out": 0.0, "sales": 0.0, "dinv": 0.0, "months": 0}
         self._rice_acct = float(state.sec.inventory[0])
@@ -78,7 +85,7 @@ class Sim:
 
     def _calibrate(self) -> None:
         self.m = {"posts": []}
-        for c in (self.world, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.demography, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else [])):
+        for c in (self.world, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.demography, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else [])):
             c.calibrate(self)
         self.state.cal["calibrated"] = True
 
@@ -142,6 +149,6 @@ def load_state() -> V3State:
     return st
 
 
-def build(seed: int = 1962, shocks: bool = False, levers: Levers | None = None, state: V3State | None = None, politics: bool = False, growth: bool = True, legislature: bool = False, government: bool = False) -> Sim:
+def build(seed: int = 1962, shocks: bool = False, levers: Levers | None = None, state: V3State | None = None, politics: bool = False, growth: bool = True, legislature: bool = False, government: bool = False, land: bool = False, society: bool = False) -> Sim:
     st = (state or load_state()).copy()
-    return Sim(st, levers or Levers.load(), seed=seed, shocks=shocks, politics=politics, growth=growth, legislature=legislature, government=government)
+    return Sim(st, levers or Levers.load(), seed=seed, shocks=shocks, politics=politics, growth=growth, legislature=legislature, government=government, land=land, society=society)

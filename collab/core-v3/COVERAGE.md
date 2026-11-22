@@ -11,7 +11,7 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | drivers | world_boundary | replaced | done (rain, world prices, peg) |
 | climate | world_boundary (rain to rice indices) | replaced | done |
 | population | demography_core (cohort kernel stepped each month, V3-43) | wrapped | done (domain 3b): 1962-66 population within 0.1 percent of legacy; migration inflow and event deaths held |
-| society | society core | wrapped | not yet (domain 5) |
+| society | land_society_core.SocietyCore (periodkit.society_year each January) | wrapped | done (domain 3c): literacy and caste agitation hazards; education-stock link and education spend held |
 | agriculture | production (rice, 13 sectors) | replaced | slice: aggregate; rice trend and allotment in domain 1b; crop detail in domain 3 (needs data) |
 | agriculture_v2 | production | replaced | slice: aggregate; domain 3 |
 | health | health core | wrapped | not yet (domain 5) |
@@ -20,11 +20,11 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | plantations | production | replaced | slice: one sector; domain 3 |
 | labour | households (labour demand, unemployment) + production (wages) | replaced | done (domain 1c); bargaining and strikes not yet |
 | government | government_core (agent decision passes wrapped behind a World facade) + fiscal | wrapped | done (domain 3a): bills and executive measures into legislature_core; the agent budget and finance passes are replaced by fiscal; channels it cannot read are left out |
-| community | society core | wrapped | not yet (domain 5) |
+| community | society core | held | not wrapped: organisation stocks read the catalogue entries stances, the agenda and the government agent policies in force (World channels, no pure step); later |
 | firms_agent | production + finance (firms) | replaced | slice |
 | foreign | market_trade, BoP | replaced | slice; domain 6 |
 | capacity_state | infrastructure core | held | not yet (domain 8) |
-| identity | society core | wrapped | not yet (domain 5) |
+| identity | society core | held | not wrapped: fed by siting choices and the politics identity axis through World channels; later |
 | capacity | infrastructure core | held | not yet (domain 8) |
 | payroll | fiscal (pay bill) | replaced | done |
 | transport | infrastructure core | held | not yet (domain 8) |
@@ -69,14 +69,14 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | prod | prod_core (kernel.step each December, wrapped from the cached World engine state) | wrapped | growth step done: real value added by sector sets supply-led capacity growth (V3-39); technique and entry detail not yet used by the monthly sectors |
 | education | education core | wrapped | not yet (domain 5) |
 | research | research core | held | not yet (domain 8) |
-| land | land core | wrapped | not yet (domain 5) |
+| land | land_society_core.LandCore (land.core.month, state cached from the World) | wrapped | done (domain 3c): tenure state stepped monthly with Act land.* parameters overlaid; results published, not fed back (links hh_rent, hh_class, agri_tenure, finance_price, politics, budget held as in legacy where they are dated 9999) |
 | tax | fiscal (assessment and collection, buoyancy) | replaced | done (domain 1a) |
 | abkari | fiscal (excise) | replaced | excise yield in the slice; policy in domain 8 |
 | infra | infrastructure core | held | not yet (domain 8) |
 | distribution | fiscal (ration, rice) | replaced | slice: ration scheme with allotment (domain 1b); leakage not yet |
 | abroad | remittances (households) | replaced | slice: remittance flow from the cutover; domain 4 |
 | trade | market_trade | replaced | slice; domain 6 |
-| society_v2 | society core | wrapped | not yet (domain 5) |
+| society_v2 | society core | held | not wrapped: it is a monthly engine reading households.month, payroll posts and community pressure (three World channels and shadow-mode links); needs a facade per channel; later |
 | justice | justice core | held | not yet (domain 8) |
 | fisheries | production | replaced | slice: one sector; domain 3 |
 | environment | environment core | held | not yet (domain 8) |
@@ -84,4 +84,4 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | investment | market_trade (investment demand) feeding prod_core inputs | replaced | slice; investment share now feeds the prod kernel; blueprint gate in domain 7 |
 | worldresponse | world_boundary | held | not yet (domain 6) |
 
-Counts: {'held': 30, 'replaced': 33, 'wrapped': 16}. Honest note: replaced for most keys means the slice aggregate version, not the legacy detail; those entries name the domain that adds detail.
+Counts: {'held': 33, 'replaced': 33, 'wrapped': 13}. Honest note: replaced for most keys means the slice aggregate version, not the legacy detail; those entries name the domain that adds detail.
