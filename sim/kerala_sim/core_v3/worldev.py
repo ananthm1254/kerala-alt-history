@@ -8,6 +8,8 @@ WORLDEV = {
     "india.settle_share": ("1965-10", "1966-06"),
     "india.rupee": ("1966-06",),
     "india.demand": ("1962-11", "1963-04", "1965-08", "1965-11"),
+    "health.fp_index": ("1962-01", "1964-01", "1966-01", "1969-01", "1973-01"),            # V3-206: real Kerala family-planning and campaign paths (the old path is the flat 1961 level)
+    "health.campaign": ("1962-01",),
 }
 
 

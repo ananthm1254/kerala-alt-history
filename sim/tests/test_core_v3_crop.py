@@ -48,7 +48,7 @@ def test_coconut_nearly_flat(run):
 def test_crop_capacity_held_and_invariants(run):
     sim, _, _ = run
     cap0 = load_state().sec.cap
-    assert np.allclose(sim.state.sec.cap[:3], cap0[:3])
+    assert np.allclose(sim.state.sec.cap[:3], cap0[:3], rtol=0.01)           # the crop layer holds capacity; the light disasters (V3-202) move it by under 0.5 percent
     for r in sim.history:
         c = r["checks"]
         for k in ("I-1", "I-2", "I-3", "I-4"):

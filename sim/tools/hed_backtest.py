@@ -1,7 +1,7 @@
 """Backtest of the health and education cores (collab/core-v3/HEALTH-EDUCATION.md): run N months from a cut (both on by default), print the yearly path
-against Hydrogen round 8 (1A vital rates, 2A literacy, 2B enrolment and teachers, 1C beds and PHCs). `--real` sets Hydrogen's real 1961-71 drivers as dated levers
-(family planning outlay, campaign efforts, the 1969 fee abolition is already the default) to separate driver error from mechanism error.
-Usage (from sim/, PYTHONPATH=.): python tools/hed_backtest.py [months] [cut] [--real] [--off]"""
+against Hydrogen round 8 (1A vital rates, 2A literacy, 2B enrolment and teachers, 1C beds and PHCs). the real 1961-71 drivers (family planning outlay, campaign efforts, the 1969 fee abolition) are the default dated levers (V3-206);
+`--flat` holds them at the 1961 levels to separate driver error from mechanism error.
+Usage (from sim/, PYTHONPATH=.): python tools/hed_backtest.py [months] [cut] [--flat] [--off]"""
 import sys
 
 import numpy as np
@@ -20,10 +20,11 @@ def main():
     if "--off" in sys.argv:                                                      # both cores are on by default (user, 2026-11-22)
         lv.set("health.on", 0, cut)
         lv.set("education.on", 0, cut)
-    if "--real" in sys.argv:
-        for lab, fp in (("1962-01", 2.0), ("1964-01", 3.5), ("1966-01", 5.0), ("1969-01", 5.5), ("1973-01", 10.0)):      # acceptors per 1000 against 1961 (Hydrogen 1C), smoothed
-            lv.set("health.fp_index", fp, lab)
-        lv.set("health.campaign", {"cholera": 1.5, "smallpox": 6.0, "malaria": 3.0}, "1962-01")
+    if "--real" in sys.argv:                                                     # V3-206: the real paths are now the default levers, so --real changes nothing
+        print("--real is a no-op: the real family-planning and campaign paths are the default levers (V3-206); use --flat for the 1961 levels")
+    if "--flat" in sys.argv:                                                     # the 1961 levels (the driver-against-mechanism split)
+        for k in ("health.fp_index", "health.campaign"):
+            lv.t[k]["changes"] = []
     sim = build(levers=lv, state=load_state(cut), cut=cut) if cut != "1961-12" else build(levers=lv, state=load_state())
     rows = []
     for i in range(months):

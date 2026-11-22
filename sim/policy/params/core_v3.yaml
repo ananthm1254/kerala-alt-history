@@ -3226,6 +3226,9 @@ levers:
     - 0.075
     - 0.125
   health.campaign:
+    changes:
+    - from: 1962-01
+      value: {"cholera": 1.5, "smallpox": 6.0, "malaria": 3.0}
     note: 'V3-79: campaign effort (1 = the 1961 programme): E moves to 1 - (1 - E0)/effort, effort scaled by (PHCs per head)^0.3 and drug availability. The real NSEP (from 1962) and NMEP are not baked in'
     tier: policy
     unit: effort against 1961
@@ -3315,6 +3318,17 @@ levers:
       kM: 0.08
       lam_s: 0.0208
   health.fp_index:
+    changes:
+    - from: 1962-01
+      value: 2.0
+    - from: 1964-01
+      value: 3.5
+    - from: 1966-01
+      value: 5.0
+    - from: 1969-01
+      value: 5.5
+    - from: 1973-01
+      value: 10.0
     note: 'V3-79: dated outlay index (1 = 1961). Hydrogen 1C acceptors rose from 21.5k (1960) to 118.6k (1970) and 242.8k (1975); a dated path from that is the backtest''s real-drivers run, not the default'
     tier: policy
     unit: real family-planning outlay per head against 1961
