@@ -3262,3 +3262,238 @@ levers:
     tier: calibration
     unit: share
     value: 0.55
+  ration.on:
+    note: "V3-85: 1 = imports cannot be paid from reserves below the floor: the month's import bill is held to the foreign inflow plus a share of the reserves above the floor, cut by priority tier; 0 = the old path (licences only; reserves can go negative)"
+    tier: policy
+    unit: "0/1"
+    value: 1
+  rbk.reserve_floor_months:
+    note: "V3-85: the reserve floor in months of the 12-month mean import bill; the import allowance and a backstop on invisibles hold reserves at or above it (GUESS: the RBI held about 2 months in 1965; the kingdom's own floor is a policy choice)"
+    tier: policy
+    unit: "months of imports"
+    value: 1.0
+  ration.draw:
+    note: "V3-85: share of the reserves above the floor that may be spent on imports beyond the month's foreign inflow (GUESS)"
+    tier: calibration
+    unit: "a month"
+    value: 0.25
+  ration.tier:
+    note: "V3-85: priority tier of each import group (1 = cut first, 3 = protected): sugar other_food cloth kerosene_fuel fuel_inputs raw_cashew machinery intermediates other_consumer. Essentials: food, fuel inputs, intermediates (tier 3); kerosene, cashew nuts for processing and machinery (tier 2); sugar, cloth, other consumer goods (tier 1). Drugs are not in these groups and are protected by health.drug_floor"
+    tier: policy
+    unit: "tier"
+    value: [1, 3, 1, 2, 3, 2, 2, 3, 1]
+  ration.tier_other:
+    note: "V3-85: tier of the invisibles and other firm imports (services, freight, spares)"
+    tier: policy
+    unit: "tier"
+    value: 2
+  ration.max_cut:
+    note: "V3-85: the largest share of a tier's imports the rationing may cut, tiers 1 2 3 (GUESS); the ration's own rice and drug imports are never cut by it"
+    tier: policy
+    unit: "share"
+    value: [0.9, 0.7, 0.4]
+  dev.auto:
+    note: "V3-86: 1 = the unattended run answers the devaluation halt by itself (the recommended path of the halt card); a steering file or halt answer that sets fx.border_mult or fx.regime, or dev.auto 0, overrides it"
+    tier: policy
+    unit: "0/1"
+    value: 1
+  dev.max_total:
+    note: "V3-86: the highest E (price of foreign currency over the peg) the rule may reach (1.58 = the Indian devaluation of June 1966, 4.76 to 7.50 a dollar)"
+    tier: policy
+    unit: "x"
+    value: 1.58
+  dev.credit_months:
+    note: "V3-86: stabilisation credit drawn with a step, in months of the 12-month import bill, an external loan at the existing external rate (IMF/World Bank/consortium style; GUESS 1.5)"
+    tier: policy
+    unit: "months of imports"
+    value: 1.5
+  world.recorded_prices:
+    note: "V3-87: 1 = the world prices of rubber, tea and coconut oil follow the recorded World Bank Pink Sheet path (relative to the cut year's mean; pepper and cashew have no series at the cutover and are held; ensemble draws are deviations around it); 0 = flat at the cutover level (V3-10, the old path). Import prices: no usable series (the All-India WPI is a rupee index after the 1966 devaluation), so world.import_inflation stays"
+    tier: policy
+    unit: "0/1"
+    value: 1
+  works.on:
+    note: "V3-88: 1 = the Second Plan's works under construction at the cutover (electric steel, Walayar cement, light engineering, the Cochin export zone, Alupuram enlargement) are carried across it and open on their remaining months; 0 = lost at the cutover, the old path"
+    tier: policy
+    unit: "0/1"
+    value: 1
+  works.pace:
+    note: "V3-88: progress of a work a month as a multiple of the project gate's speed v (1 = it builds at the gate's pace, so a frozen Plan delays it)"
+    tier: policy
+    unit: "x"
+    value: 1.0
+  works.import_subst:
+    note: "V3-88: share of a work's domestic sales that replaces imports of machinery and intermediates (cement, steel, pumps, aluminium were imported; GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.5
+  works.epz_export_lakh:
+    note: "V3-88: exports of manufactures from the Cochin export processing zone at full run, Rs lakh a year, a new export line (GUESS: of the order of the export mill's Rs 170 lakh output and the tyres' 35% export share; Kandla EPZ, the first in Asia, opened 1965 and exported Rs 1-2 crore in its first years; PROVISIONAL awaiting Neon round 10)"
+    tier: calibration
+    unit: "lakh a year"
+    value: 100.0
+  works.epz_ramp:
+    note: "V3-88: months from opening to full run of the export zone (GUESS)"
+    tier: calibration
+    unit: "months"
+    value: 36.0
+  plan.next.on:
+    note: "V3-89: PLACEHOLDER, not canon: the plan after the Second Five-Year Plan (which ends 31 Jul 1963) has not been decided; the user sets it in the year cycle. 1 = from plan.next.start the Plan's capital spending is scaled by plan.next.size and follows real output; 0 = the Second Plan's real level for ever (the old path)"
+    tier: policy
+    unit: "0/1"
+    value: 1
+  plan.next.start:
+    note: "V3-89: PLACEHOLDER: first month of the next plan (the Second ends 31 Jul 1963)"
+    tier: policy
+    unit: "YYYY-MM"
+    value: "1963-08"
+  plan.next.size:
+    note: "V3-89: PLACEHOLDER: size of the next plan's annual capital spending relative to the Second Plan's real level at the cutover (1.0 = the same real size; 1.5 or 2.0 = a bigger Plan)"
+    tier: policy
+    unit: "x"
+    value: 1.0
+  plan.next.elast:
+    note: "V3-89: PLACEHOLDER: elasticity of the Plan's real spending to real output (1 = a constant share of output, so the Plan grows with the economy; 0 = flat real spending)"
+    tier: policy
+    unit: "elasticity"
+    value: 1.0
+  plan.next.alloc:
+    note: "V3-89: PLACEHOLDER: the next plan's capital spending by selling sector (default = the Second Plan's shares, alloc.plan); only sectors that have a Plan share at the cutover can be funded. A manufacturing-and-exports-heavy mix: 0 0 0 0 0 0.05 0.10 0.40 0.20 0.20 0.05 0 0"
+    tier: policy
+    unit: "share"
+    value: [0, 0, 0, 0, 0, 0.1, 0.1, 0.15, 0.45, 0.15, 0.05, 0, 0]
+  budget.gdp_elast:
+    note: "V3-90: elasticity of government purchases (not the pay bill) to real output over the cutover (0 = flat real purchases, the old path; 1 = purchases grow with the economy and the revenue it brings; PROVISIONAL awaiting Neon round 10)"
+    tier: policy
+    unit: "elasticity"
+    value: 1.0
+  growth.eps_K:
+    note: "V3-90: elasticity of the demand-led sectors' productivity to the stock of finished Plan projects (the gate's K, 1 at the cutover): public capital. Literature range 0.05-0.2 (meta-analyses of the output elasticity of public capital in developing countries; Aschauer's 0.39 is the high outlier). PROVISIONAL awaiting Neon round 10"
+    tier: calibration
+    unit: "elasticity"
+    value: 0.12
+  growth.inv_beta:
+    note: "V3-91: response of household and small-enterprise investment to the utilisation of the demand-led sectors against the cutover, I x (1 + beta (u - 1)), clipped 0.7-1.5 (flexible accelerator; PROVISIONAL awaiting Neon round 10)"
+    tier: calibration
+    unit: "x"
+    value: 1.0
+  dev.cover:
+    note: "V3-86 (Neon round 10 section 4, stage 4): the peg is realigned when the 3-month reserve cover has been under this for dev.months months running. Neon: under 1.0; the reserve floor here is 1.0 month of 12-month imports, so the trigger sits just above it (GUESS)"
+    tier: policy
+    unit: "months of imports"
+    value: 1.25
+  dev.months:
+    note: "V3-86: consecutive months under dev.cover before the peg is realigned (Neon: 3)"
+    tier: policy
+    unit: "months"
+    value: 3
+  dev.min_interval:
+    note: "V3-86: cooldown between realignments (Neon: 12 months)"
+    tier: policy
+    unit: "months"
+    value: 12
+  dev.step_base:
+    note: "V3-86: a realignment is clamp(step_base + step_rer x RER gap, step_min, step_max) (Neon: 0.20 + 0.5 gap, clamped 0.15-0.35). Reference only: the Indian devaluation of June 1966 was +57.6% (4.76 to 7.50 a dollar), above Neon's clamp"
+    tier: policy
+    unit: "share"
+    value: 0.2
+  dev.step_rer:
+    note: "V3-86: weight of the real-exchange-rate gap (1 - q, the overvaluation against the cutover) in the realignment step"
+    tier: policy
+    unit: "x"
+    value: 0.5
+  dev.step_min:
+    note: "V3-86: smallest realignment (Neon 0.15)"
+    tier: policy
+    unit: "share"
+    value: 0.15
+  dev.step_max:
+    note: "V3-86: largest realignment (Neon 0.35; a step over 35-40% with food shortages and wage indexation wipes out the real depreciation within 12-18 months)"
+    tier: policy
+    unit: "share"
+    value: 0.35
+  dev.credit_cover:
+    note: "V3-86 (Neon stage 3): a stabilisation credit is drawn when the 3-month cover is under this (Neon 1.5); the source is not named: whether the kingdom can draw on the IMF is a canon question"
+    tier: policy
+    unit: "months of imports"
+    value: 1.5
+  dev.credit_cooldown:
+    note: "V3-86: least months between stabilisation credits (GUESS 12)"
+    tier: policy
+    unit: "months"
+    value: 12
+  growth.eps_world:
+    note: "V3-91 (Neon round 10 section 1): world income elasticity of each sector's exports, 13 sectors; primary 0.5-0.9 (0.7), light and other manufactures 1.5-2.5 (mid 2.0, other traditional 1.5). With world.income_growth it is the outside demand the engine lacked: before it the export shares were frozen"
+    tier: calibration
+    unit: "elasticity"
+    value: [0, 0.7, 0.7, 0.7, 0.7, 0.7, 1.5, 2.0, 0, 0, 0, 0, 0]
+  world.income_growth:
+    note: "V3-91: growth of world income (the 1960s: about 5% a year; Neon 4.5% for 1966-73)"
+    tier: calibration
+    unit: "a year"
+    value: 0.045
+  export.subsidy:
+    note: "V3-91: dated export subsidy s^x_j(t) by sector (13), a rise in the effective export price E P* (1 + s) / P; default 0, a halt sets it (Korean-style duty drawbacks, export credit)"
+    tier: policy
+    unit: "share"
+    value: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  growth.N0:
+    note: "V3-91: the cutover share of capacity connected to foreign buyers (exporter mass N, Neon section 1) for other_traditional and modern_mfg (GUESS 0.30)"
+    tier: calibration
+    unit: "share"
+    value: 0.3
+  growth.entry_eta:
+    note: "V3-91: exporter entry hazard a month (Neon 0.015-0.04; mid 0.0275)"
+    tier: calibration
+    unit: "a month"
+    value: 0.0275
+  growth.exit_delta:
+    note: "V3-91: exporter exit hazard a month when the margin is negative (Neon 0.005-0.015; mid 0.01)"
+    tier: calibration
+    unit: "a month"
+    value: 0.01
+  growth.F0:
+    note: "V3-91: sunk entry cost as the log real-exchange margin needed for a 50% entry chance (GUESS 0.15; the export zone cuts it by exp(-theta_epz))"
+    tier: calibration
+    unit: "ln"
+    value: 0.15
+  growth.sigma_F:
+    note: "V3-91: spread of the entry cost across firms (GUESS 0.10)"
+    tier: calibration
+    unit: "ln"
+    value: 0.1
+  growth.theta_epz:
+    note: "V3-91: cut in the sunk entry cost once the export processing zone is open (GUESS 0.5)"
+    tier: calibration
+    unit: "x"
+    value: 0.5
+  growth.alpha_H:
+    note: "V3-90 (Neon round 10 section 2): catch-up speed of the logistic convergence, 0.015-0.04 a year (mid 0.0275), times H_eff = the literacy ratio (lit_scale)"
+    tier: calibration
+    unit: "a year"
+    value: 0.0275
+  growth.ratio0:
+    note: "V3-90: productivity of the demand-led sectors over the frontier at the cutover, r0 = A/A* (GUESS 0.35)"
+    tier: calibration
+    unit: "ratio"
+    value: 0.35
+  growth.frontier_g:
+    note: "V3-90: frontier productivity growth (Neon 1.5-2.0% a year; mid 1.75%)"
+    tier: calibration
+    unit: "a year"
+    value: 0.0175
+  growth.g_inn:
+    note: "V3-90: own-innovation growth of productivity a year (GUESS 0.003); the economy-wide trend foodp.g_A stays, so this is the sector-specific part only"
+    tier: calibration
+    unit: "a year"
+    value: 0.003
+  growth.verdoorn:
+    note: "V3-90: Kaldor-Verdoorn coefficient, other_traditional modern_mfg construction_utilities trade_transport finance_realestate; Neon 0.25-0.50 in manufacturing only (mid 0.375), 0 elsewhere"
+    tier: calibration
+    unit: "x"
+    value: [0, 0.375, 0, 0, 0]
+  growth.alpha_fdi:
+    note: "V3-90: FDI interaction in catch-up (Neon 0.15-0.40). Held at 0: v3 has no foreign direct investment stock until canon foreign-investment works give it"
+    tier: calibration
+    unit: "x"
+    value: 0.0

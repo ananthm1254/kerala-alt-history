@@ -53,7 +53,8 @@ class ProjectGate:
         lv = lambda k: float(sim.L(k))
         budget = float(m["Plan"])
         defl = float(h["cpi_hist"][-1] / cal["cpi_ref"])
-        a, J = g["a"], g["J"]
+        a, J = np.asarray(cal["alloc_p"], float), g["J"]                  # V3-89: the Plan's mix may change at the next plan (cal alloc_p)
+        g["a"] = a
         n = sim.n_month()
         # ---- free reserves and the three speed ratios
         imp = float(np.mean(h["imports_hist"][-12:]))

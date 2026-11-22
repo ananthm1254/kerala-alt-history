@@ -92,8 +92,18 @@ class Fiscal:
         px = cpi_rel ** ind
         m["W_pub"] = cal["W_pub0"] * h["pay_idx"] * (1.0 + float(sim.L("pub.emp_growth"))) ** (n / 12.0)
         m["transfers"] = cal["T0"] * px * bf * pop_idx
-        m["G_purch"] = cal["G_purch0"] * px * bf
-        m["Plan"] = cal["Plan0"] * px * bf * float(sim.L("plan.scale")) + h.get("acts_spend", 0.0)      # V3-41: institutions and programmes set up by Acts
+        qh = h.get("q")                                                            # V3-90: the real output index (12-month EMA over the cutover) that spending can follow
+        if qh is not None and "q0" in cal:
+            h["gdp_ridx"] = h.get("gdp_ridx", 1.0) + (float(np.sum(qh)) / float(np.sum(cal["q0"])) - h.get("gdp_ridx", 1.0)) / 12.0
+        ridx = float(h.get("gdp_ridx", 1.0))
+        m["G_purch"] = cal["G_purch0"] * px * bf * ridx ** float(sim.L("budget.gdp_elast"))
+        plan_mult = 1.0
+        if float(sim.L("plan.next.on")) > 0 and lab >= str(sim.L("plan.next.start")):          # V3-89: the placeholder for the plan after the Second (not canon): its size and mix
+            plan_mult = float(sim.L("plan.next.size")) * ridx ** float(sim.L("plan.next.elast"))
+            a0 = cal.setdefault("alloc_p0", np.asarray(cal["alloc_p"], float).copy())
+            a1 = np.asarray(sim.L("plan.next.alloc"), float) * (a0 > 0)
+            cal["alloc_p"] = a1 / a1.sum() if a1.sum() > 0 else a0
+        m["Plan"] = cal["Plan0"] * px * bf * float(sim.L("plan.scale")) * plan_mult + h.get("acts_spend", 0.0)      # V3-41: institutions and programmes set up by Acts
         m["svc"] = cal["svc0"] * sim.m["E"] * sim.m["import_world"]
         # ration (V3-15): quantity follows population; price is a lever; cost = home procurement at the open price + imports at the landed price
         # V3-48: the ration requirement = the cutover offtake x population x (oz a day / 6 oz) x coverage (dated: the 1 Nov 1964 universal ration, the early 1966 cut)

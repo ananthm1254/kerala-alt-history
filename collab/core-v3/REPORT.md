@@ -331,3 +331,5 @@ fire before 1967); culture halls have no growth trend.
 | `education_core` | `education.on` (1) | enrolment by stage and sex, teachers, aided rules, literacy cohort stock, colleges and graduate unemployment; literacy ratio read by five cores | 5+ literacy 53.8 to 59.4 (real 69.8), GER UP 56, HS 29 |
 
 Off (both levers 0) is bit-identical; month 1 is neutral when on. **Held:** provider logit and fees, imported drugs and campaign costs as money, filaria and h_prod, skill emigration, aided money routing. **Gaps:** the baseline's mid-1960s Plan stall freezes capital after 1966; real drivers (family planning, NSEP) are dated levers, not defaults.
+
+- **Stall fix (V3-85 to V3-91, STALL-FIX.md):** reserve floor with tiered import rationing, the unattended devaluation and stabilisation-credit rule (Neon round 10 stages), recorded world prices, the Second Plan's six works carried across the cutover, a placeholder next plan, productivity, export and investment drivers. 1965-71 real growth +1.3% to +1.9% a year, per head -0.5% to 0.0%; reserves never below the floor. Still well short of Malaysia-like growth: see STALL-FIX.md.

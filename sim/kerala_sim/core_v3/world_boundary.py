@@ -4,11 +4,34 @@ mode 1 (ensemble): the climate epoch block bootstrap (a whole weather year drawn
 world prices (correlated innovations, |u| <= 3 sigma, ln P = u - sigma^2/2). Every draw comes from a keyed SeedSequence (seed, year, channel+month)."""
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
+import pandas as pd
 
 from . import kits
 
 PRICE_CHANNELS = ("rubber", "pepper", "tea", "cashew", "coconut_oil")
+# V3-87: the recorded world prices (World Bank Pink Sheet, sim/data/manual/world_prices_1960_1980.csv) of the channels that have a series; pepper has no data
+# at the cutover (1965-70 only) and cashew none, so they are held at the cutover level
+RECORDED = {"rubber": "rubber_rss1", "tea": "tea_auction", "coconut_oil": "coconut_oil"}
+PRICES_CSV = Path(__file__).resolve().parents[2] / "data" / "manual" / "world_prices_1960_1980.csv"
+
+
+def recorded_index(cut_year: int, cut_label: str, n_months: int = 480) -> dict:
+    """Monthly price relative to the cut year's mean for each recorded channel, from the cut month on: gaps are interpolated linearly, and the
+    last recorded value is held after the series ends. Returns {channel: array of n_months, n = months since the cut}."""
+    df = pd.read_csv(PRICES_CSV, usecols=["series", "period", "value"])
+    y0, m0 = int(cut_label[:4]), int(cut_label[5:7])
+    out = {}
+    for ch, ser in RECORDED.items():
+        d = df[(df.series == ser) & (df.period.str.len() == 7)]                 # monthly rows only
+        ym = d.period.str[:4].astype(int) * 12 + d.period.str[5:7].astype(int) - 1
+        base = float(d.value[d.period.str[:4].astype(int) == cut_year].mean())
+        grid = y0 * 12 + m0 - 1 + np.arange(n_months)
+        o = np.argsort(ym.values)
+        out[ch] = np.interp(grid, ym.values[o], d.value.values[o]) / base
+    return out
 # the world-price channel that drives each export group (weights are the cutover export lines of econ_m.exports)
 GROUP_CHANNELS = {
     "plantations": {"rubber": "rubber", "tea": "tea", "pepper": "pepper", "coffee": "pepper", "cardamom": "pepper"},
@@ -35,6 +58,7 @@ class WorldBoundary:
         cal["world_price"] = np.ones(len(PRICE_CHANNELS))
         cal["border"] = {"plantations": 1.0, "coconut_coir": 1.0, "cashew": 1.0}
         cal["import_world_idx"] = 1.0
+        cal["rec_idx"] = recorded_index(sim.cut_year, sim.cut)           # V3-87
 
     def weather_year(self, sim, y: int) -> int:
         cal = sim.state.cal
@@ -74,8 +98,12 @@ class WorldBoundary:
             wp = np.exp(u - 0.5 * sig ** 2)
         else:
             wp = np.ones(5)
+        if float(sim.L("world.recorded_prices")) > 0:                       # V3-87: the recorded path; the ensemble draws are deviations around it
+            nn = sim.n_month()
+            rec = np.array([float(cal["rec_idx"][c][min(nn, len(cal["rec_idx"][c]) - 1)]) if c in cal["rec_idx"] else 1.0 for c in PRICE_CHANNELS])
+            wp = wp * rec
         cal["world_price"] = wp
-        E = float(sim.L("fx.border_mult"))               # KRs price of foreign currency, 1.0 at the cutover peg; 1.30 = a 30% devaluation
+        E = float(sim.L("fx.border_mult")) * float(sim.state.hist.get("dev_mult", 1.0))      # KRs price of foreign currency, 1.0 at the cutover peg; 1.30 = a 30% devaluation; V3-86: x the unattended rule's steps
         sim.m["E"] = E
         sim.m["border"] = {g: (float(w @ wp) + (1.0 - float(w.sum()))) * E for g, w in cal["export_channel_w"].items()}
         # world prices of imported goods: the recorded post-1961 path is not loaded (V3-10): a lever for their annual drift

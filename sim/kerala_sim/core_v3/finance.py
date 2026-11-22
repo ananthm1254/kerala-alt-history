@@ -54,16 +54,61 @@ class Finance:
         h["bank_rate_add"] = 0.0
         h["imports_hist"] = list(s.sc["imports_hist"])
         h["E_float"] = 1.0
+        h["dev_mult"], h["dev_below"], h["dev_last"], h["dev_log"], h["dev_credit_due"] = 1.0, 0, -999, [], 0.0
         h["loans_prev"] = loans
 
     @staticmethod
     def _gov_outflow0(f) -> float:
         return sum(v for k, v in f.items() if k.split("|")[1:2] == ["gov"] and not k.startswith(("loan", "repay", "dev_deposit", "fund_release", "bank_", "default")))
 
+    # ------------------------------------------------------------------ the reserve floor and import rationing (V3-85)
+    def floor_abs(self, sim) -> float:
+        return float(sim.L("rbk.reserve_floor_months")) * float(np.mean(sim.state.hist["imports_hist"][-12:]))
+
+    def ration(self, sim, M, M_other, X_total):
+        """V3-85: imports cannot be paid from reserves below the floor. The month's allowance is the non-import foreign inflow (exports, remittances,
+        the India settlement, aid, less external redemption and interest) plus a share `ration.draw` of the reserves above the floor. If the import bill
+        exceeds it, the shortfall is cut from the licensed goods by priority tier (tier 1 first, each tier to its own cap), and the essentials (food,
+        drugs, the ration's imports, hand-to-mouth inputs) are not cut before the cheaper tiers are exhausted. Returns (cut by group, cut of other)."""
+        h, m, L, cal = sim.state.hist, sim.m, sim.ledger, sim.state.cal
+        lv = lambda k: float(sim.L(k))
+        z = np.zeros(len(M))
+        if lv("ration.on") <= 0.0:
+            return z, 0.0
+        fc = cal["fin"]
+        settle = lv("india.settle_share") * h["in_val_prev"] if lv("india.on") > 0 else 0.0
+        F = float(X_total) + float(m["income_sources"][3]) + settle + fc["aid0"] * lv("aid.scale") * m["E"] - fc["red_ext"] * -L.p("gov", "gov_debt_ext") - m["int_ext"] + float(h.get("dev_credit_due", 0.0))
+        R, floor = L.fx_reserves(), self.floor_abs(sim)
+        A = max(0.0, F + lv("ration.draw") * (R - floor))
+        fixed = float(m["hh_direct_import"]) + float(m["M_gov"]) + float(h.get("rice_val_prev", 0.0))
+        pool = np.append(np.asarray(M, float), float(M_other))
+        need = float(pool.sum()) + fixed - A
+        tier = np.append(np.asarray(sim.L("ration.tier"), float), lv("ration.tier_other")).astype(int)
+        caps = np.asarray(sim.L("ration.max_cut"), float)
+        cut = np.zeros(len(pool))
+        for t in (1, 2, 3):
+            if need <= 1e-9:
+                break
+            sel = tier == t
+            avail = float((pool * sel).sum()) * caps[t - 1]
+            if avail <= 0:
+                continue
+            take = min(need, avail)
+            cut += sel * caps[t - 1] * take / avail
+            need -= take
+        m["ration"] = {"allow": A, "bill": float(pool.sum()) + fixed, "F": F, "R": R, "floor": floor, "short": max(0.0, need), "cut": float((pool * cut).sum())}
+        return cut[:-1], float(cut[-1])
+
     # ------------------------------------------------------------------ rates and interest, before the households read them
     def pre(self, sim) -> None:
         s, cal, m, L = sim.state, sim.state.cal, sim.m, sim.ledger
         fc = cal["fin"]
+        rv = float(sim.state.hist.get("reval_frac", 0.0))
+        if rv != 0.0:                                          # V3-86: the foreign exchange reserves are revalued at the new peg (a valuation change, not a flow: I-3 reads it through nfa0)
+            gain = rv * L.fx_reserves()
+            L.pos[II["row"], IN["reserves"]] -= gain; L.pos[II["rbk"], IN["reserves"]] += gain
+            L.nfa0[II["row"]] -= gain; L.nfa0[II["rbk"]] += gain
+            sim.state.hist["reval_frac"] = 0.0; m["reval_gain"] = gain
         br = float(sim.L("rbk.bank_rate")) + sim.state.hist["bank_rate_add"] + float(sim.L("rbk.bank_rate_add"))        # V3-52: dated Bank Rate + the cover rule's add (separate) + the RBK's discretionary add
         m["bank_rate"] = br
         m["r_dep"] = br - fc["r_dep_spread"]
@@ -106,6 +151,17 @@ class Finance:
         fx0 = L.fx_reserves()
         rows_in = sum(a for k, f_, t, a in P if f_ == "row")
         rows_out = sum(a for k, f_, t, a in P if t == "row")
+        if float(sim.L("ration.on")) > 0.0:                    # V3-85: the backstop. The allowance is an estimate; the floor is a rule: invisibles are cut to hold it
+            cr = float(h.get("dev_credit_due", 0.0))
+            net = rows_in - rows_out + fc["aid0"] * float(sim.L("aid.scale")) * m["E"] - fc["red_ext"] * -L.p("gov", "gov_debt_ext") + cr
+            over = self.floor_abs(sim) - (fx0 + net)
+            if over > 1e-9:
+                for i, (k, f_, t, a) in enumerate(P):
+                    if k == "import" and f_ == "firm":
+                        cutb = min(over, 0.9 * a)
+                        P[i] = (k, f_, t, a - cutb); rows_out -= cutb; over -= cutb
+                        m["ration_backstop"] = cutb
+                        break
         for kind, frm, to, a in P:
             L.flow(kind, frm, to, float(a))
         # ---- financial side: government borrowing and redemptions
@@ -118,6 +174,9 @@ class Finance:
         L.bond("bank", -red_dom * dom_b / tot_d); L.bond("rbk", -red_dom * dom_r / tot_d)
         L.bond("row", -red_ext, ext=True)
         L.bond("row", aid, ext=True)
+        cr = float(h.get("dev_credit_due", 0.0))
+        if cr > 0.0:                                             # V3-86: the stabilisation credit agreed with the devaluation (an external loan on the ledger's row bond)
+            L.bond("row", cr, ext=True); aid += cr; h["dev_credit_due"] = 0.0
         target = cal["treas_months"] * max(1.0, sum(a for k, f_, t, a in P if f_ == "gov") + red_dom + red_ext)
         need = target - L.p("gov", "deposits")
         m["gov_need"] = need
@@ -139,6 +198,36 @@ class Finance:
         m["bop_dR"] = L.fx_reserves() - fx0
         self._cover_rule(sim)
         h["bop_dR_prev"] = float(m["bop_dR"])
+
+    def _devalue(self, sim, cover: float) -> None:
+        """V3-86: the unattended answer to the devaluation halt (the 'recommended path' a year run's halt card would settle). When the 12-month cover has been under
+        rbk.cover_halt for dev.months months running, and the last step is at least dev.min_interval months old, the peg is stepped by dev.step (E x (1 + step), up
+        to dev.max_total over the peg) and a stabilisation credit of dev.credit_months of imports is drawn next month. Off when dev.auto = 0, under a float, or once the
+        user's own policy (a dated fx.border_mult above the rule's level) already holds the peg at least that high. Published in m["dev"] as the default option."""
+        s, h, m = sim.state, sim.state.hist, sim.m
+        lv = lambda k: float(sim.L(k))
+        c3 = float(m["cover"])                                                  # Neon's cover: reserves over the 3-month mean of imports
+        h["dev_below"] = h["dev_below"] + 1 if c3 < lv("dev.cover") else 0
+        n = sim.n_month()
+        E_now = lv("fx.border_mult") * h["dev_mult"]
+        auto = lv("dev.auto") > 0 and int(lv("fx.regime")) == 0
+        gap = max(0.0, 1.0 - float(h.get("rer_q", 1.0)))
+        step = float(np.clip(lv("dev.step_base") + lv("dev.step_rer") * gap, lv("dev.step_min"), lv("dev.step_max")))
+        due = auto and h["dev_below"] >= lv("dev.months") and n - h["dev_last"] >= lv("dev.min_interval") and E_now < lv("dev.max_total")
+        if auto and c3 < lv("dev.credit_cover") and n - h.setdefault("dev_credit_last", -999) >= lv("dev.credit_cooldown") and not due:      # stage 3: the stabilisation credit
+            h["dev_credit_last"] = n
+            h["dev_credit_due"] = lv("dev.credit_months") * float(np.mean(h["imports_hist"][-12:]))
+            h["dev_log"].append({"label": s.label, "credit_only": True, "cover": c3, "credit": h["dev_credit_due"]})
+        fired = False
+        if due:
+            new = min(lv("dev.max_total"), E_now * (1.0 + step))
+            h["dev_mult"] *= new / E_now; h["reval_frac"] = new / E_now - 1.0
+            h["dev_last"], h["dev_below"], fired = n, 0, True
+            imp12 = float(np.mean(h["imports_hist"][-12:]))
+            h["dev_credit_due"] = lv("dev.credit_months") * imp12; h["dev_credit_last"] = n
+            h["dev_log"].append({"label": s.label, "E_from": E_now, "E_to": new, "cover": cover, "credit": h["dev_credit_due"]})
+        m["dev"] = {"fired": fired, "E": lv("fx.border_mult") * h["dev_mult"], "months_below": h["dev_below"], "cover": cover,
+                    "proposed_step": step, "credit_months": lv("dev.credit_months"), "log": list(h["dev_log"])}
 
     def _bank_paper_room(self, sim) -> float:
         L = sim.ledger
@@ -241,6 +330,7 @@ class Finance:
                 h["bank_rate_add"] = max(0.0, h["bank_rate_add"] - float(sim.L("rbk.rate_step")))
         m["lic"] = h["lic"]
         m["halt"] = "devaluation" if cover < float(sim.L("rbk.cover_halt")) else None
+        self._devalue(sim, cover)
         if int(float(sim.L("fx.regime"))) == 1:                       # float: E moves with the unmanaged BoP and the cover target term
             M = max(np.mean(h["imports_hist"][-12:]), 1e-9)
             dln = -float(sim.L("fx.float_gamma")) * (m["bop_dR"] / M) + float(sim.L("fx.cover_gamma")) * (float(sim.L("fx.cover_target")) - cover)

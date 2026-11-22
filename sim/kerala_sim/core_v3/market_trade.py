@@ -125,7 +125,7 @@ class PricingCore:
         dl = np.array([6, 7, 8, 9, 10])
         aL, aT = L("foodp.a_L"), L("foodp.a_T")
         aF = 1.0 - aL - aT
-        A = float(np.exp(L("foodp.g_A") * n))
+        A = float(np.exp(L("foodp.g_A") * n)) * float(np.mean(h.get("growth_tfp", np.ones(13))[dl]))      # V3-90: catch-up and public-capital productivity of the demand-led sectors
         uc = aL * h["wi"] * m.get("lab_w", 1.0) / (A * m.get("diff_tfp", 1.0)) + aT * cal["PM"] + aF * h.get("pf_prev", 1.0)      # V3-68: the union wage factor by sector (labour.on)
         r = np.log(np.clip(h["sales_real"] / np.maximum(sec.cap * cal["uref"], 1e-9), 0.2, 5.0))
         h["u_sm"] = (1.0 - 1.0 / 3.0) * h["u_sm"] + r / 3.0 if "u_sm" in h else r.copy()                    # three-month smoothing
@@ -222,10 +222,13 @@ class DemandCore:
         n = sim.n_month()
         # ---- exports
         xs = cal["xs"] * (sim.india.export_factor(sim) if float(sim.L("india.on")) > 0 else 1.0)
+        xs = xs * np.exp(np.asarray(sim.L("growth.eps_world"), float) * float(sim.L("world.income_growth")) * n / 12.0)       # V3-91: world income pulls exports (elasticity x world growth)
+        xs = xs * (sim.works.N / float(sim.L("growth.N0")))                                 # V3-91: the exporter mass (entry with sunk-cost hysteresis; 1.0 at the cutover)
         if float(sim.L("rer.on")) > 0:                                                  # V3-56: exports follow the real exchange rate (last month's q), X = Xbar (q/q0)^eps_X
             xs = xs * h["rer_q"] ** float(sim.L("rer.eps_x"))
         X_nom = xs * q * np.where(np.arange(13) < 4, m["bd"], p)
         X_nom = np.where(np.arange(13) == 4, xs * q * p, X_nom)
+        X_nom[7] += m.get("works_X", 0.0)                                              # V3-88: the works' and the export zone's sales abroad
         m["X_s"] = X_nom
         # ---- imports (behavioural, Armington) before demand so that spill into domestic demand is known
         sig = np.array(sim.L("import.sigma"), float)
@@ -252,13 +255,20 @@ class DemandCore:
         PD = np.where(np.array([False] * 9), 1.0, PD)
         arm = (PMg / np.maximum(PD, 1e-9)) ** (-sig)
         Mdem = cal["M0"] * real_idx * arm * PMg                                        # nominal
+        if m.get("works_Msub", 0.0) > 0.0:                                            # V3-88: the works' domestic output replaces imports of machinery and intermediates
+            ji = [IMPORT_GROUPS.index("machinery"), IMPORT_GROUPS.index("intermediates")]
+            wsh = Mdem[ji] / max(float(Mdem[ji].sum()), 1e-9)
+            Mdem[ji] = np.maximum(Mdem[ji] - m["works_Msub"] * wsh, 0.5 * Mdem[ji])
         # licences and the reserve rule (RBK): consumer goods and machinery are cut, intermediates much less
         lic = h["lic"]
         cut = np.array(sim.L("rbk.lic_pattern"), float) * lic
         M = Mdem * (1.0 - cut)
+        M_other = cal["M_other_firm0"] * (m["gdp"] / s.marks["output_month_lakh"]) * m["E"] * m["import_world"]
+        rc, ro = sim.finance.ration(sim, M, M_other, float(X_nom.sum()))                   # V3-85: the reserve floor
+        M = M * (1.0 - rc)
         spill = (Mdem - M)
         m["M_g"], m["M_dem"] = M, Mdem
-        m["M_other_firm"] = cal["M_other_firm0"] * (m["gdp"] / s.marks["output_month_lakh"]) * m["E"] * m["import_world"]
+        m["M_other_firm"] = M_other * (1.0 - ro)
         # ---- demand by sector (nominal) and inventories (real)
         Nom = (cg[:, None] * cal["Mgs"]).sum(axis=0)
         for j, g in enumerate(IMPORT_GROUPS):
@@ -272,6 +282,7 @@ class DemandCore:
         Nom += m["I_hh"] * ai + m["G_purch"] * cal["alloc_g"] + m["Plan"] * cal["alloc_p"]
         Nom[RICE] += m["proc"]
         Nom = Nom * cal["theta"] + X_nom
+        Nom = Nom + m.get("works_Nom", 0.0)                                           # V3-88: the works' domestic sales
         zg = (1.0 + float(sim.L("z.growth"))) ** (n / 12.0)
         Nom += cal["Z"] * zg * p
         D_real = Nom / np.maximum(p, 1e-9)
@@ -292,6 +303,7 @@ class DemandCore:
             m["rice_imp_val_in"], m["rice_imp_val_row"], m["india_settle"] = 0.0, rice_imp_q * row_p, 0.0
         m["rice_imp_q"] = rice_imp_q
         m["rice_imp_val"] = m["rice_imp_val_in"] + m["rice_imp_val_row"]
+        h["rice_val_prev"] = m["rice_imp_val"]
         inv_new = inv + q - D_real
         inv_new[RICE] += rice_imp_q
         m["inv_before"], m["D_real"], m["Nom"] = inv, D_real, Nom
@@ -321,4 +333,6 @@ class DemandCore:
         sec.cap = sec.cap + dcap
         m["I_real"] = I_real
         m["gdp_exp"] = float(Nom.sum()) + 0.0
+        dlx = np.array([6, 7, 8, 9, 10])
+        h["u_dl"] = float((sec.util[dlx] / np.maximum(cal["uref"][dlx], 1e-9) * cal["n0"][dlx]).sum() / cal["n0"][dlx].sum())
         h["u_prev"] = m.get("u_now", h.get("u_prev", 0.0))

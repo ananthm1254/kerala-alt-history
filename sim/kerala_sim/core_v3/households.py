@@ -321,6 +321,7 @@ class Households:
         Cc = np.where(P > 0, Cc, 0.0)
         sav = Yd + R - Cc
         inv = np.minimum(cal["iota"] * Ye, 0.5 * np.maximum(V + sav, 0.0))      # housing and small-enterprise investment follow expected income (V3-26)
+        inv = inv * float(np.clip(1.0 + float(sim.L("growth.inv_beta")) * (h.get("u_dl", 1.0) - 1.0), 0.7, 1.5))      # V3-91: investment responds to utilisation of the demand-led sectors against the cutover
         c.cons = Cc
         m["seasf"], m["Pc"] = seasf, Pc
         c.deposits = V + sav - inv
