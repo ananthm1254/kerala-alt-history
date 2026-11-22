@@ -1,0 +1,15 @@
+region,parameter,value,unit,low,high,source
+Kerala,construction_a_L,0.50,cost_share,0.45,0.55,estimate
+Kerala,construction_a_T,0.22,cost_share,0.18,0.28,estimate
+Kerala,trade_a_L,0.62,cost_share,0.55,0.70,estimate
+Kerala,trade_a_T,0.07,cost_share,0.05,0.10,estimate
+Kerala,finance_a_L,0.72,cost_share,0.65,0.80,estimate
+Kerala,finance_a_T,0.03,cost_share,0.02,0.05,estimate
+Kerala,other_services_a_L,0.82,cost_share,0.75,0.88,estimate
+Kerala,other_services_a_T,0.05,cost_share,0.03,0.08,estimate
+Kerala,other_traditional_industry_a_L,0.52,cost_share,0.45,0.60,estimate
+Kerala,other_traditional_industry_a_T,0.12,cost_share,0.08,0.18,estimate
+Kerala,nontradable_weighted_a_L,0.65,cost_share,0.60,0.70,estimate
+Kerala,nontradable_weighted_a_T,0.10,cost_share,0.08,0.13,estimate
+Kerala,nontradable_utilisation_markup_slope,0.25,slope,0.20,0.35,estimate
+Kerala,economy_wide_loop_gain_with_agri_wages,0.18,gain_ratio,0.15,0.22,estimate

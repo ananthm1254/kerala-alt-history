@@ -1,0 +1,7 @@
+region,parameter,value,unit,low,high,source
+Kingdom_Kerala,kappa_loss_small_shock,1.15,pts_per_pct_shock,1.00,1.25,estimate
+Kingdom_Kerala,kappa_gain_small_shock,0.42,pts_per_pct_shock,0.35,0.50,estimate
+Kingdom_Kerala,saturation_scale_loss_S_loss,4.00,flow_pts,3.10,4.30,estimate
+Kingdom_Kerala,saturation_scale_gain_S_gain,2.00,flow_pts,1.50,2.50,estimate
+Kingdom_Kerala,peak_approval_loss_10pct_shock,12.9,approval_points,10.0,14.0,estimate
+Kingdom_Kerala,administered_ration_salience_mult,1.35,multiplier,1.20,1.50,estimate

@@ -1,0 +1,17 @@
+year,series,value,unit,source
+1961-62,india_scb_cd_ratio,73.4,percent,RBI Scheduled Commercial Banks Select Ratios
+1962-63,india_scb_cd_ratio,77.8,percent,RBI Scheduled Commercial Banks Select Ratios
+1963-64,india_scb_cd_ratio,79.5,percent,RBI Scheduled Commercial Banks Select Ratios
+1964-65,india_scb_cd_ratio,78.8,percent,RBI Scheduled Commercial Banks Select Ratios
+1965-66,india_scb_cd_ratio,77.5,percent,RBI Scheduled Commercial Banks Select Ratios
+1961-62,india_scb_investment_deposit_ratio,31.4,percent,RBI Scheduled Commercial Banks Select Ratios
+1962-63,india_scb_investment_deposit_ratio,29.0,percent,RBI Scheduled Commercial Banks Select Ratios
+1963-64,india_scb_investment_deposit_ratio,28.0,percent,RBI Scheduled Commercial Banks Select Ratios
+1964-65,india_scb_investment_deposit_ratio,27.8,percent,RBI Scheduled Commercial Banks Select Ratios
+1965-66,india_scb_investment_deposit_ratio,27.5,percent,RBI Scheduled Commercial Banks Select Ratios
+1969,kerala_commercial_bank_cd_ratio,65.8,percent,Kerala State Planning Board Economic Review 1991
+1962,kingdom_kerala_expected_cd_ratio,34.0,percent,estimate
+1963,kingdom_kerala_expected_cd_ratio,37.0,percent,estimate
+1964,kingdom_kerala_expected_cd_ratio,41.0,percent,estimate
+1965,kingdom_kerala_expected_cd_ratio,44.0,percent,estimate
+1966,kingdom_kerala_expected_cd_ratio,47.0,percent,estimate

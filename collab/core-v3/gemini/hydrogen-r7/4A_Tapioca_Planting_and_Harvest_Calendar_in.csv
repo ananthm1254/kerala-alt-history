@@ -1,0 +1,7 @@
+region,year,series,value,unit,status,source
+Kerala,1960s,tapioca_main_sw_monsoon_planting_start_month,4,month_number,reported,"Kerala Agricultural University (KAU) Crop Production Guide (https://mapmycrop.com/tapioca-crop-guideindia/)"
+Kerala,1960s,tapioca_main_sw_monsoon_planting_end_month,5,month_number,reported,"Kerala Agricultural University (KAU) Crop Production Guide (https://mapmycrop.com/tapioca-crop-guideindia/)"
+Kerala,1960s,tapioca_second_ne_monsoon_planting_start_month,9,month_number,reported,"Kerala Agricultural University (KAU) Crop Production Guide (https://mapmycrop.com/tapioca-crop-guideindia/)"
+Kerala,1960s,tapioca_second_ne_monsoon_planting_end_month,10,month_number,reported,"Kerala Agricultural University (KAU) Crop Production Guide (https://mapmycrop.com/tapioca-crop-guideindia/)"
+Kerala,1960s,tapioca_standard_variety_duration_min,9,months,reported,"Kerala Agricultural University (KAU) Crop Production Guide (https://mapmycrop.com/tapioca-crop-guideindia/)"
+Kerala,1960s,tapioca_standard_variety_duration_max,10,months,reported,"Kerala Agricultural University (KAU) Crop Production Guide (https://mapmycrop.com/tapioca-crop-guideindia/)"

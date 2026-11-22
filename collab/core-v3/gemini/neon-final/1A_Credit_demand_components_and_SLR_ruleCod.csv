@@ -1,0 +1,7 @@
+region,parameter,value,unit,low,high,source
+Kingdom_Kerala,working_capital_inventory_credit_stock,1.50,months_nonpublic_output,1.20,2.20,estimate
+Kingdom_Kerala,investment_term_credit_stock,0.50,months_nonpublic_output,0.35,0.80,estimate
+Kingdom_Kerala,formal_household_credit_stock,0.15,months_nonpublic_output,0.10,0.20,estimate
+Kingdom_Kerala,total_target_credit_stock_1966,2.15,months_nonpublic_output,1.65,3.20,estimate
+Kingdom_Kerala,bank_slr_govt_securities_share,0.28,ratio_to_deposits,0.25,0.32,estimate
+Kingdom_Kerala,target_cd_ratio_1966,0.47,ratio,0.42,0.52,estimate

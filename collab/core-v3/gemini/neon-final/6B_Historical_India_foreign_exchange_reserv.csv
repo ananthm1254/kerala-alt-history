@@ -1,0 +1,31 @@
+year,series,value,unit,source
+1961-62,india_total_reserves_gold_plus_fca,624,usd_million,Economic Survey Statistical Appendix Table 6.1B
+1962-63,india_total_reserves_gold_plus_fca,619,usd_million,Economic Survey Statistical Appendix Table 6.1B
+1963-64,india_total_reserves_gold_plus_fca,642,usd_million,Economic Survey Statistical Appendix Table 6.1B
+1964-65,india_total_reserves_gold_plus_fca,524,usd_million,Economic Survey Statistical Appendix Table 6.1B
+1965-66,india_total_reserves_gold_plus_fca,626,usd_million,Economic Survey Statistical Appendix Table 6.1B
+1966-67,india_total_reserves_gold_plus_fca,638,usd_million,Economic Survey Statistical Appendix Table 6.1B
+1961-62,india_fca_excluding_gold,377,usd_million,Economic Survey Statistical Appendix Table 6.1B
+1962-63,india_fca_excluding_gold,372,usd_million,Economic Survey Statistical Appendix Table 6.1B
+1963-64,india_fca_excluding_gold,395,usd_million,Economic Survey Statistical Appendix Table 6.1B
+1964-65,india_fca_excluding_gold,243,usd_million,Economic Survey Statistical Appendix Table 6.1B
+1965-66,india_fca_excluding_gold,383,usd_million,Economic Survey Statistical Appendix Table 6.1B
+1966-67,india_fca_excluding_gold,395,usd_million,Economic Survey Statistical Appendix Table 6.1B
+1961-62,india_merchandise_imports,1090,rs_crore,Economic Survey Statistical Appendix Table 6.1A
+1962-63,india_merchandise_imports,1131,rs_crore,Economic Survey Statistical Appendix Table 6.1A
+1963-64,india_merchandise_imports,1223,rs_crore,Economic Survey Statistical Appendix Table 6.1A
+1964-65,india_merchandise_imports,1349,rs_crore,Economic Survey Statistical Appendix Table 6.1A
+1965-66,india_merchandise_imports,1409,rs_crore,Economic Survey Statistical Appendix Table 6.1A
+1966-67,india_merchandise_imports,2078,rs_crore,Economic Survey Statistical Appendix Table 6.1A
+1961-62,india_total_reserve_cover,3.27,months_of_imports,estimate
+1962-63,india_total_reserve_cover,3.13,months_of_imports,estimate
+1963-64,india_total_reserve_cover,3.00,months_of_imports,estimate
+1964-65,india_total_reserve_cover,2.22,months_of_imports,estimate
+1965-66,india_total_reserve_cover,2.54,months_of_imports,estimate
+1966-67,india_total_reserve_cover,2.76,months_of_imports,estimate
+1961-62,india_fca_cover_excl_gold,1.98,months_of_imports,estimate
+1962-63,india_fca_cover_excl_gold,1.88,months_of_imports,estimate
+1963-64,india_fca_cover_excl_gold,1.85,months_of_imports,estimate
+1964-65,india_fca_cover_excl_gold,1.03,months_of_imports,estimate
+1965-66,india_fca_cover_excl_gold,1.55,months_of_imports,estimate
+1966-67,india_fca_cover_excl_gold,1.71,months_of_imports,estimate

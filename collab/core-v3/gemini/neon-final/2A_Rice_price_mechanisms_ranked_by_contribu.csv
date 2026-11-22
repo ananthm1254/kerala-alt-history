@@ -1,0 +1,12 @@
+region,parameter,value,unit,low,high,source
+Kerala,rank1_dual_market_wheat_imperfection_gap,0.30,index_pts_1961eq1,0.25,0.35,estimate
+Kerala,rank1_effective_open_market_elasticity,0.13,abs_elasticity,0.10,0.16,estimate
+Kerala,rank1_pl480_wheat_rice_equiv_weight,0.50,tonne_rice_per_tonne_wheat,0.40,0.60,estimate
+Kerala,rank1_open_market_supply_share,0.42,share_of_total_rice,0.35,0.48,estimate
+Kerala,rank2_interstate_cordon_smuggling_gap,0.20,index_pts_1961eq1,0.15,0.25,estimate
+Kerala,rank2_border_cordon_price_wedge,0.25,fraction_over_madras_price,0.20,0.35,estimate
+Kerala,rank3_hoarding_speculative_stock_gap,0.14,index_pts_1961eq1,0.10,0.18,estimate
+Kerala,rank3_withheld_crop_share_crisis,0.05,share_of_home_crop,0.03,0.07,estimate
+Kerala,rank4_substitute_blackmarket_feedback_gap,0.05,index_pts_1961eq1,0.03,0.07,estimate
+Kerala,food_articles_price_rise_1965_66_vs_1964_65,14.0,percent,14.0,14.0,Kerala State Planning Board Economic Review 1967
+Kerala,food_articles_price_rise_1966_67_vs_1964_65,41.5,percent,41.5,41.5,Kerala State Planning Board Economic Review 1967

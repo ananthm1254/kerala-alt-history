@@ -1,0 +1,11 @@
+region,parameter,value,unit,low,high,source
+Kingdom_Kerala,passthrough_fuel_canalised_floor,0.80,fraction_of_deval,0.70,0.90,estimate
+Kingdom_Kerala,passthrough_machinery_licensed_floor,0.65,fraction_of_deval,0.55,0.75,estimate
+Kingdom_Kerala,passthrough_12m_cpi_30pct_deval,8.5,percent,7.0,11.0,estimate
+Kingdom_Kerala,real_demand_change_12m_30pct_deval,-3.0,percent,-4.5,-1.5,estimate
+Kingdom_Kerala,export_price_elasticity_12m,0.30,elasticity,0.15,0.45,estimate
+Kingdom_Kerala,export_price_elasticity_longrun,0.80,elasticity,0.60,1.00,estimate
+Kingdom_Kerala,import_price_elasticity_under_qr,-0.25,elasticity,-0.40,-0.15,estimate
+India,june1966_net_effective_deval_exports,21.6,percent,21.6,21.6,Bhagwati and Srinivasan 1975
+India,june1966_net_effective_deval_imports,42.3,percent,42.3,42.3,Bhagwati and Srinivasan 1975
+India,export_price_elasticity_aggregate,-0.86,elasticity,-0.86,-0.86,Magee 1975

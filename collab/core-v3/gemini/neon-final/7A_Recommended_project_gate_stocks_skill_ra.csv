@@ -1,0 +1,16 @@
+region,parameter,value,unit,low,high,source
+India,third_plan_degree_engineers_need,50000,persons,50000,50000,World Bank 1961 Third Plan Review
+India,third_plan_diploma_technicians_need,90000,persons,90000,90000,World Bank 1961 Third Plan Review
+Kerala,third_plan_original_outlay_1961_66,170,rs_crore,170,170,Planning Commission 1966 Third Plan Review
+Kingdom_Kerala,skill_share_engineers,0.05,share_of_graded_labour,0.04,0.06,estimate
+Kingdom_Kerala,skill_share_technicians_overseers,0.14,share_of_graded_labour,0.12,0.16,estimate
+Kingdom_Kerala,skill_share_skilled_craftsmen,0.81,share_of_graded_labour,0.78,0.84,estimate
+Kingdom_Kerala,headroom_civil_engineers_over_plan,0.30,fraction_above_plan_need,0.25,0.35,estimate
+Kingdom_Kerala,headroom_specialised_techs_1961_62,0.12,fraction_above_plan_need,0.10,0.15,estimate
+Kingdom_Kerala,headroom_specialised_techs_1965_66,0.22,fraction_above_plan_need,0.18,0.25,estimate
+Kingdom_Kerala,build_time_minor_roads_social,18,months,12,24,estimate
+Kingdom_Kerala,build_time_medium_irrigation_industry,48,months,36,60,estimate
+Kingdom_Kerala,build_time_major_hydro_dams,72,months,60,96,estimate
+Kingdom_Kerala,fx_commitment_horizon_minor,12,months,9,12,estimate
+Kingdom_Kerala,fx_commitment_horizon_medium_major,21,months,18,24,estimate
+ Continue this chat Gemini may display inaccurate info, including about people, so double-check its responses.Google Privacy PolicyOpens in a new windowGoogle Terms of ServiceOpens in a new windowYour privacy and Gemini AppsOpens in a new window

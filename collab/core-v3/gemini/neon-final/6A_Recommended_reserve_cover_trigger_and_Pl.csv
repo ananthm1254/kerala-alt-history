@@ -1,0 +1,11 @@
+region,parameter,value,unit,low,high,source
+Kingdom_Kerala,import_averaging_window,6,months,6,12,estimate
+Kingdom_Kerala,trigger_tier1_caution_total_reserves,3.00,months_of_imports,2.80,3.25,estimate
+Kingdom_Kerala,trigger_tier2_stringent_total_reserves,2.30,months_of_imports,2.00,2.50,estimate
+Kingdom_Kerala,trigger_tier3_crisis_total_reserves,1.80,months_of_imports,1.50,2.00,estimate
+Kingdom_Kerala,licence_cut_tier1,0.15,fraction_cut,0.10,0.20,estimate
+Kingdom_Kerala,licence_cut_tier2,0.30,fraction_cut,0.25,0.35,estimate
+Kingdom_Kerala,licence_cut_tier3_max,0.45,fraction_cut,0.40,0.50,estimate
+Kingdom_Kerala,plan_new_starts_freeze_trigger,2.30,months_of_imports,2.00,2.50,estimate
+Kingdom_Kerala,plan_ongoing_taper_time,9,months,6,12,estimate
+Kingdom_Kerala,plan_ongoing_local_currency_floor,0.55,share_of_baseline_plan,0.45,0.65,estimate
