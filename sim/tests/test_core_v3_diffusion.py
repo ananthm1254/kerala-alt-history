@@ -14,6 +14,14 @@ def lv(**kw):
     return v
 
 
+def lv_off(*keys):
+    """V3-77: the round-3 cores are on by default; the off path is set explicitly."""
+    v = Levers.load()
+    for k in keys:
+        v.set(k, 0, "1961-12")
+    return v
+
+
 @pytest.fixture(scope="module")
 def runs():
     d = build(levers=lv(), state=load_state())
@@ -27,7 +35,7 @@ def runs():
 
 
 def test_off_is_the_old_path():
-    sim = build(state=load_state())
+    sim = build(levers=lv_off("diffusion.on"), state=load_state())
     sim.step()
     assert "diff_tfp" not in sim.m and "diffusion" in sim.m
 

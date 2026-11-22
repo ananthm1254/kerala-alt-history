@@ -9,8 +9,16 @@ def lv():
     return v
 
 
+def lv_off(*keys):
+    """V3-77: the round-3 cores are on by default; the off path is set explicitly."""
+    v = Levers.load()
+    for k in keys:
+        v.set(k, 0, "1961-12")
+    return v
+
+
 def test_indicators_only():
-    a, b = build(state=load_state()), build(levers=lv(), state=load_state())
+    a, b = build(levers=lv_off("culture.on"), state=load_state()), build(levers=lv(), state=load_state())
     a.run(24)
     b.run(24)
     assert all(x["gdp"] == y["gdp"] and x["cpi"] == y["cpi"] for x, y in zip(a.history, b.history))

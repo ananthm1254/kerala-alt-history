@@ -1861,10 +1861,10 @@ levers:
     unit: share a year
     value: -0.012
   labour.on:
-    note: 'V3-68: labour relations core (labour_core) switch; 0 = the old path (published only), 1 = strikes, union wages and militancy act on production, unit costs and capacity. The user decides'
+    note: 'V3-68: labour relations core (labour_core) switch; 0 = the old path (published only), 1 = strikes, union wages and militancy act on production, unit costs and capacity. The user decides (user, 2026-11-22: on by default, V3-77)'
     tier: policy
     unit: switch
-    value: 0
+    value: 1
   labour.units:
     note: 'V3-68: bargaining units. Legacy units (coir..toddy) carry the approved World rounds and militancy at 1961-12; construction, headload and agriculture are Neon units. share = the unit''s share of its sector''s wage bill (legacy labour.yaml; toddy, construction, headload, agriculture are guesses); density = 1961 (legacy labour.yaml), density_target = Neon''s late-1960s values; blocs = Left, Congress, other shares (guesses); kappa = DA indexation (Neon: public 0.90, factory and plantation 0.70, informal 0.25); phi = share of members out in a dispute (legacy strikers_share 0.6); psi = output lost per struck worker share; applied false = reported only (public pay stays with pub.pay_index)'
     tier: calibration
@@ -2105,10 +2105,10 @@ levers:
     unit: index
     value: 1.6
   statecap.on:
-    note: 'V3-69: state capacity core switch (statecap_core). It is a reporter: on or off, the run is the same; on publishes m["statecap"]'
+    note: 'V3-69: state capacity core switch (statecap_core). It is a reporter: on or off, the run is the same; on publishes m["statecap"] (user, 2026-11-22: on by default, V3-77)'
     tier: policy
     unit: switch
-    value: 0
+    value: 1
   statecap.gate:
     note: 'V3-69: held. 1 would apply each Act''s gated lever value (old + C (new - old)); needs the user''s approval (approved canon Acts carry dated effects). Not built: the core ignores it'
     tier: policy
@@ -2335,10 +2335,10 @@ levers:
     unit: per month
     value: 1.1
   diffusion.on:
-    note: 'V3-70: spread of new methods core (diffusion_core) switch; 0 = published only. With 1 the multiplier acts, and it is exactly 1 unless a policy input departs from 1961. The user decides'
+    note: 'V3-70: spread of new methods core (diffusion_core) switch; 0 = published only. With 1 the multiplier acts, and it is exactly 1 unless a policy input departs from 1961. The user decides (user, 2026-11-22: on by default, V3-77)'
     tier: policy
     unit: switch
-    value: 0
+    value: 1
   diffusion.methods:
     note: 'V3-70: methods. sector and share = where the multiplier lands (share of the sector: paddy 0.763, rubber about 0.45 of plantations, a guess); a0 = 1961 adoption by region (Travancore, Cochin, Malabar, Canara; guesses from Neon anchors: fertiliser NPK about 12 kg/ha in 1961, high-yielding rubber about 20 percent, about 100 mechanised boats); a_phys, lag, gamma = Neon; c_in and k = input and capital cost shares of the gain (guesses); pi_min, alpha0 (extension-free push), q (imitation) = guesses; theta0 = the ceiling share open without secure tenancy; fx = needs imported inputs; q_min = the FX licence share below which the ceiling falls; tree = no dis-adoption'
     tier: calibration
@@ -2464,10 +2464,10 @@ levers:
     unit: share
     value: 0.3
   culture.on:
-    note: 'V3-71: culture industries core (culture_core) switch; indicators only: the macro run is the same on or off'
+    note: 'V3-71: culture industries core (culture_core) switch; indicators only: the macro run is the same on or off (user, 2026-11-22: on by default, V3-77)'
     tier: policy
     unit: switch
-    value: 0
+    value: 1
   culture.urb_fallback:
     note: 'V3-71: urban share when the cells have no settlement axis'
     tier: calibration

@@ -14,6 +14,14 @@ def lv_on():
     return lv
 
 
+def lv_off(*keys):
+    """V3-77: the round-3 cores are on by default; the off path is set explicitly."""
+    v = Levers.load()
+    for k in keys:
+        v.set(k, 0, "1961-12")
+    return v
+
+
 @pytest.fixture(scope="module")
 def run():
     sim = build(levers=lv_on(), state=load_state())
@@ -25,14 +33,14 @@ def run():
 
 
 def test_off_is_the_old_path():
-    sim = build(state=load_state())
+    sim = build(levers=lv_off("labour.on"), state=load_state())
     sim.step()
     assert "lab_cut" not in sim.m and "inv_drag" not in sim.m and "lab_w" not in sim.m
     assert sim.m["labour"]["mandays_m"] > 0                      # still published
 
 
 def test_cutover_month_is_neutral():
-    a, b = build(state=load_state()), build(levers=lv_on(), state=load_state())
+    a, b = build(levers=lv_off("labour.on"), state=load_state()), build(levers=lv_on(), state=load_state())
     ra, rb = a.step(), b.step()
     assert abs(rb["gdp"] / ra["gdp"] - 1.0) < 1e-4                     # month 1 moves only by the first density and DA steps (about 1e-5)
     assert abs(rb["cpi"] / ra["cpi"] - 1.0) < 1e-4
@@ -74,7 +82,7 @@ def test_draws_are_keyed():
 
 def test_off_never_flags_a_strike_in_an_ensemble():
     """With labour.on = 0 the government facade's striking flag stays False even with shocks (the old path)."""
-    sim = build(state=load_state(), shocks=True, government=True)
+    sim = build(levers=lv_off("labour.on"), state=load_state(), shocks=True, government=True)
     for _ in range(24):
         sim.step()
         assert sim.m["labour"]["striking"] is False

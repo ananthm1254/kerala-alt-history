@@ -99,7 +99,7 @@ file (`test_core_v3_<name>.py`: off is the old path, cutover neutrality, the mec
 - **Commits on `exp/core-v3`:** b9957c05 (this note and labour_core), 4cfe1767 (statecap_core), f70e99b4 (V3-69 logged), c66e6100 (diffusion_core),
   8d458c47 (culture_core), and the review fixes after them (labour's striking flag gated on `labour.on`; diffusion rekeyed on taluk slots).
 - **Assumptions:** V3-68 (labour), V3-69 (statecap), V3-70 (diffusion), V3-71 (culture), V3-72 (the review fixes and the bit-identity check).
-- **Switches:** `labour.on`, `diffusion.on`, `statecap.on`, `culture.on`, all 0 by default; which to switch on is the user's call. `statecap.gate`
+- **Switches:** `labour.on`, `diffusion.on`, `statecap.on`, `culture.on`: built at 0, switched on by default by the user on 2026-11-22 (V3-77). `statecap.gate`
   is held (canon-facing).
 - **Default path:** 60 default months are bit-identical (`==` on GDP, CPI and cover) to cf43f2fd, the commit before round 3.
 - **Held:** nokkukooli and strike pay as money, capital flight as money, the statecap gate, diffusion capex and subsidy posts, culture names.

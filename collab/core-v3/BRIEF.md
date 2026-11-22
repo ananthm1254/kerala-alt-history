@@ -246,7 +246,7 @@ When the build order is done, rerun the year 1961 from its start on v3 and compa
 Every new core follows this checklist; ROUND3-ENGINES.md is the worked example.
 1. **Design note first** (`collab/core-v3/<NAME>.md`): the equations, which Gemini (Neon) recommendation each follows and where it departs,
    the levers, the tests, and what is held. Close it with a "Built" section (commits, V3 numbers, switches, held items) once done.
-2. **An on-lever, default 0** (`<core>.on`). Off is the old path; the core may still publish its reports in `m["<core>"]`. Switching a core
+2. **An on-lever, default 0 when built** (`<core>.on`; the user may then switch it on by default, as for round 3, V3-77, keeping the off path tested). Off is the old path; the core may still publish its reports in `m["<core>"]`. Switching a core
    on is the user's call: ask at wrap-up, never decide it.
 3. **Off means bit-identical.** Nothing the core computes may reach another core while it is off, in a plain run or an ensemble
    (`shocks=True`): gate every flag a facade reads (the labour `striking` fault, V3-72). Before closing a step, make a throwaway worktree at

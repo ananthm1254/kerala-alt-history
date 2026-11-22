@@ -436,3 +436,8 @@
   - Cut 1960-12, seed 1961 (the steer's canon seed), every v3 core on (politics, legislature, government, land, society; crop on); round-3 cores (labour, diffusion, statecap, culture) on, and a variant with them off. Decomposition variants (logged lever changes only): `no_cost_recovery` (`ration.cost_recovery` 0), `neutral_crop` (`rice.crop_real` 1.0632 from 1961-07, no real fall), `no_budget_map` (v3's own July rule). Output `core_v3_out/rerun_1961.json`; the report is `collab/core-v3/RERUN-1961.md`.
   - **Measured (round-3 on; legacy approved run in brackets):** nominal GDP Rs 742 crore (759); real output at cut prices 733 against 1960's 745 (legacy real growth +1.45 percent); CPI December 467.2 (426.7), +7.8 percent December to December (-1.6); cover 3.37 months (4.08); unemployment December 8.8 percent (3.7: v3 is calibrated to the NSS 8.8, V3-47); approval December 27.3 percent (32.9); population 22.88 M (22.89). The ledger checks are below 1e-11 every month.
   - Round-3 on against off: no visible difference in one year (GDP 742.10 against 742.13 crore, CPI 467.18 against 467.12; mandays lost 1.07 M with the labour core on, against the 0.8 M baseline), as designed (every round-3 effect is measured from the cut's own baseline).
+
+- **V3-77 (user decision, 2026-11-22: "Yes, all four on").** `labour.on`, `diffusion.on`, `statecap.on` and `culture.on` are 1 by default
+  from the cutover. The off path is kept and tested explicitly (`lv_off` in the four test files); with all four set to 0 the run is still
+  bit-identical to cf43f2fd (V3-72). In the 1961 rerun on and off are the same to 0.1 in CPI (each effect starts from the cut's baseline).
+  `statecap.gate` stays held.
