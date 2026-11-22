@@ -289,3 +289,49 @@
   - Removing the second subtraction breaks the no-jump-at-cutover test, so the cutover form (`Ye0`, `offset`, line 196-204) is consistent with the double form and the cutover `c.income` needs checking too.
   - Left as it is for the remittance step (society facades), which rebuilds this.
 - **V3-67 (user decision, 2026-11-22).** `crop.on` stays 1 by default for the v3 runs (user: "Keep it on").
+
+## Step 8: the round-3 engines (collab/core-v3/ROUND3-ENGINES.md; Neon round 3)
+- **V3-68 (labour relations: labour_core).**
+  - **Switch:** `labour.on`, default 0. With 0 the run is the old path; the core still publishes `m["labour"]`. Switching it on is the user's call.
+  - **Reuse:**
+    - the legacy bargaining kit (`world/kits/bargain.py`);
+    - the approved World's eight bargaining units at 1961-12 (rounds and militancy), cached as `core_v3_out/labour_1961-12.pkl`;
+    - three Neon units with no legacy history: construction, headload, agriculture.
+  - **Neon's mechanisms on top:**
+    - union density moving to Neon's late-1960s targets;
+    - Left, Congress and other blocs mapped to the kingdom's parties, giving rivalry and the opposition share;
+    - a logistic dispute onset, plus lockouts and the legacy round failures;
+    - a settle hazard with exhaustion (lambda0 0.35, lambda2 0.6);
+    - the sector DA (kappa, 3-month lag);
+    - gheraos;
+    - the militancy reputation (half-life about 4 years).
+    Neon gave no onset coefficients, so the betas and gammas are guesses (levers).
+  - **Against the 1961 baseline, so the cutover month is the old path to about 1e-5:**
+    - The output and wage cut is the struck share beyond each sector's 1961 expected level.
+    - The union wage factor W/W0 replaces the general wage index for the unit's share of the sector's wage bill. It acts on production's wage bill and on market_trade's unit cost; it does not stack on the general index. Units also take the trend real wage (`foodp.g_A`) so they do not drift below the general index.
+    - Public pay stays with `pub.pay_index` (the public unit is reported only).
+    - The drag on capacity growth is exp(-phi_M (M/M0 - 1)). Neon's M is a 0-1 index; ours is relative to 1961.
+  - **Dispute size:**
+    - Neon's S = min(0.35, U phi) gave about 50 million mandays lost a year. Each "dispute" in a unit is an industry aggregate of many small strikes.
+    - The size is therefore calibrated to `labour.mandays0`: 0.8 million a year at the 1961 baseline, a guess (about 0.6 million for real Kerala x 1.35; Neon gives 1.0-3.2 million for real Kerala in 1970-75).
+  - **Plain run vs ensemble:** a plain run uses expected values (the probability that a dispute is on). With `shocks=True` the draws come from `sim.rng("labour")`; 15 disputes were drawn in 1962-64 at seed 1962.
+  - **Held (published, not posted):**
+    - the nokkukooli surcharge (`labour.nk_tau`);
+    - strike pay as a money flow;
+    - capital flight as money (it is a capacity loss in cashew and coir only, above `labour.m_thresh`; it does not fire in 1962-66).
+    - NEON-FINAL Q5 (farm wages in the wage-price loop) belongs to the agricultural wage step: not built.
+  - **Result, 1962-66, `labour.on` = 1 against 0 (plain run, seed 1962):**
+
+    | Year | Mandays lost (million) | CPI annual mean, on (off) | Real GDP vs off |
+    |---|---|---|---|
+    | 1962 | 1.15 | 428.2 (428.1) | -0.02% |
+    | 1963 | 1.08 | 438.3 (437.9) | -0.04% |
+    | 1964 | 1.66 | 458.2 (457.2) | -0.09% |
+    | 1965 | 1.59 | 487.6 (480.3) | +0.11% |
+    | 1966 | 2.11 | 502.9 (488.4) | -1.05% |
+
+    - The CPI moves toward the real path (1966: 506) through union wages in the unit costs.
+    - Reputation by 1966 is M/M0 = 1.37 (drag 0.75 on capacity growth); fisheries capacity is -1.7% by 1966.
+    - Reserve cover minimum 2.00 (2.03 off).
+    - Ledger checks below 1e-6.
+  - **Tests:** `tests/test_core_v3_labour.py` (6).

@@ -81,7 +81,7 @@ class GovernmentCore:
         v = {}
         if m.get("unrest") is not None:
             v["politics.unrest"] = float(m["unrest"])
-        v["labour.month"] = {"active": True, "unemployment_rate": float(m.get("unemp_rate", 0.0)), "striking": False}
+        v["labour.month"] = {"active": True, "unemployment_rate": float(m.get("unemp_rate", 0.0)), "striking": bool((m.get("labour") or {}).get("striking", False))}
         v["rbk.sheet"] = {"cover_months": float(m.get("cover", 0.0))}
         if len(fy) >= 6:
             v["econ.budget"] = {"revenue": float(sum(x[0] for x in fy)), "expenditure": float(sum(x[1] for x in fy))}

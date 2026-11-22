@@ -18,6 +18,7 @@ from .finance import Finance
 from .fiscal import Fiscal
 from .households import Households
 from .informal import InformalCredit
+from .labour_core import LabourCore
 from .project_gate import ProjectGate
 from .rer import RealRate
 from .groups_core import GroupsCore
@@ -50,8 +51,8 @@ class Sim:
         self.m: dict = {"posts": []}
         self.history: list = []
         self.world = WorldBoundary(); self.crop = CropCore(); self.india = IndiaCore(); self.pricing = PricingCore(); self.production = Production(); self.households = Households()
-        self.demand = DemandCore(); self.fiscal = Fiscal(); self.finance = Finance(); self.informal = InformalCredit(); self.gate = ProjectGate(); self.rer = RealRate(); self.groups = GroupsCore(); self.demography = Demography()
-        self.order = [self.world.step, self.crop.step, self.india.step, self.rer.pre, self.finance.pre, self.demography.step, self.fiscal.plan, self.gate.step, self.pricing.step, self.fiscal.ration_costs,
+        self.demand = DemandCore(); self.fiscal = Fiscal(); self.finance = Finance(); self.informal = InformalCredit(); self.gate = ProjectGate(); self.rer = RealRate(); self.groups = GroupsCore(); self.demography = Demography(); self.labour = LabourCore()
+        self.order = [self.world.step, self.crop.step, self.india.step, self.rer.pre, self.finance.pre, self.demography.step, self.fiscal.plan, self.gate.step, self.labour.step, self.pricing.step, self.fiscal.ration_costs,
                       self.production.step, self.rer.post, self.households.step, self.demand.step, self.fiscal.settle, self.finance.post, self.informal.step]
         self.growth = ProdCore() if growth else None
         self.order.append(self.groups.step)
@@ -92,7 +93,7 @@ class Sim:
 
     def _calibrate(self) -> None:
         self.m = {"posts": []}
-        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.gate, self.rer, self.groups, self.demography, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else [])):
+        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.gate, self.rer, self.groups, self.demography, self.labour, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else [])):
             c.calibrate(self)
         self.state.cal["calibrated"] = True
 

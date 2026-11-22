@@ -1856,3 +1856,247 @@ levers:
     tier: calibration
     unit: share a year
     value: -0.012
+  labour.on:
+    note: 'V3-68: labour relations core (labour_core) switch; 0 = the old path (published only), 1 = strikes, union wages and militancy act on production, unit costs and capacity. The user decides'
+    tier: policy
+    unit: switch
+    value: 0
+  labour.units:
+    note: 'V3-68: bargaining units. Legacy units (coir..toddy) carry the approved World rounds and militancy at 1961-12; construction, headload and agriculture are Neon units. share = the unit''s share of its sector''s wage bill (legacy labour.yaml; toddy, construction, headload, agriculture are guesses); density = 1961 (legacy labour.yaml), density_target = Neon''s late-1960s values; blocs = Left, Congress, other shares (guesses); kappa = DA indexation (Neon: public 0.90, factory and plantation 0.70, informal 0.25); phi = share of members out in a dispute (legacy strikers_share 0.6); psi = output lost per struck worker share; applied false = reported only (public pay stays with pub.pay_index)'
+    tier: calibration
+    unit: table
+    value:
+      coir:         {sector: coconut_coir,            share: 0.70, density: 0.30, density_target: 0.55, blocs: [0.65, 0.25, 0.10], kappa: 0.50, phi: 0.6, psi: 0.9}
+      cashew:       {sector: cashew,                  share: 1.00, density: 0.35, density_target: 0.55, blocs: [0.55, 0.35, 0.10], kappa: 0.50, phi: 0.6, psi: 0.9}
+      plantations:  {sector: plantations,             share: 1.00, density: 0.45, density_target: 0.65, blocs: [0.40, 0.45, 0.15], kappa: 0.70, phi: 0.6, psi: 0.8}
+      textiles:     {sector: modern_mfg,              share: 0.30, density: 0.40, density_target: 0.50, blocs: [0.45, 0.40, 0.15], kappa: 0.70, phi: 0.6, psi: 0.9}
+      transport:    {sector: trade_transport_tourism, share: 0.15, density: 0.40, density_target: 0.50, blocs: [0.40, 0.40, 0.20], kappa: 0.70, phi: 0.6, psi: 0.7}
+      ports:        {sector: trade_transport_tourism, share: 0.05, density: 0.60, density_target: 0.65, blocs: [0.45, 0.35, 0.20], kappa: 0.70, phi: 0.6, psi: 0.7}
+      public:       {sector: public_admin_edu_health, share: 0.80, density: 0.35, density_target: 0.75, blocs: [0.30, 0.40, 0.30], kappa: 0.90, phi: 0.4, psi: 0.0, applied: false}
+      toddy:        {sector: coconut_coir,            share: 0.30, density: 0.25, density_target: 0.45, blocs: [0.70, 0.20, 0.10], kappa: 0.25, phi: 0.6, psi: 0.5}
+      construction: {sector: construction_utilities,  share: 0.40, density: 0.15, density_target: 0.30, blocs: [0.45, 0.35, 0.20], kappa: 0.25, phi: 0.6, psi: 0.8, mil: 0.5, first_due: '1962-09'}
+      headload:     {sector: trade_transport_tourism, share: 0.10, density: 0.45, density_target: 0.60, blocs: [0.55, 0.25, 0.20], kappa: 0.25, phi: 0.6, psi: 0.5, mil: 0.6, first_due: '1962-05', headload: true}
+      agriculture:  {sector: rice_food,               share: 0.45, density: 0.20, density_target: 0.35, blocs: [0.70, 0.20, 0.10], kappa: 0.25, phi: 0.5, psi: 0.3, mil: 0.6, first_due: '1962-08'}
+  labour.bloc_parties:
+    note: 'V3-68: the kingdom''s parties behind each union bloc (Left = CITU/AITUC-like, Congress = INTUC-like, other = UTUC, STU and the rest); a bloc counts as in office when any of its parties is in the ministry'
+    tier: calibration
+    unit: table
+    value:
+      left: [communist_party, kerala_socialist_party]
+      congress: [kerala_state_congress]
+      other: [muslim_league, loyalist, community_lists, ttnc, kannada_janata_vedike]
+  labour.ministry_1961:
+    note: 'V3-68: the ministry when the politics core is off: the approved coalition at 1961-12 (politics cache)'
+    tier: calibration
+    unit: list
+    value: [kerala_state_congress, muslim_league]
+  labour.onset0:
+    note: 'V3-68: a unit''s monthly dispute onset at the 1961 baseline (no wage erosion, base inflation); with the legacy round failures and the settle hazard it gives an expected struck share near Neon''s S bar. A guess'
+    tier: calibration
+    unit: probability a month
+    value: 0.02
+  labour.lockout0:
+    note: 'V3-68: monthly lockout onset at the baseline (no profit squeeze); a guess'
+    tier: calibration
+    unit: probability a month
+    value: 0.005
+  labour.b_gap:
+    note: 'V3-68: Neon beta1, onset logit per unit of real-wage erosion since the last settlement (Neon gave no value; a guess)'
+    tier: calibration
+    unit: logit
+    value: 8.0
+  labour.b_infl:
+    note: 'V3-68: Neon beta2, onset logit per unit of 12-month inflation above labour.infl_base (guess)'
+    tier: calibration
+    unit: logit
+    value: 3.0
+  labour.infl_base:
+    note: 'V3-68: the inflation the 1961 baseline carries (12-month) when the CPI history is shorter than 13 months; otherwise the 1961 history sets it'
+    tier: calibration
+    unit: share a year
+    value: 0.03
+  labour.b_uh:
+    note: 'V3-68: Neon beta3, onset logit per unit of density x rivalry (guess)'
+    tier: calibration
+    unit: logit
+    value: 2.0
+  labour.b_opp:
+    note: 'V3-68: Neon beta4, onset logit per unit of the opposition blocs'' share of members (guess)'
+    tier: calibration
+    unit: logit
+    value: 1.0
+  labour.b_election:
+    note: 'V3-68: Neon beta5, onset logit in an election period (guess)'
+    tier: calibration
+    unit: logit
+    value: 0.5
+  labour.election:
+    note: 'V3-68: 1 in an election campaign period (dated; set at the halts), else 0'
+    tier: policy
+    unit: switch
+    value: 0
+  labour.b_police:
+    note: 'V3-68: Neon beta6, onset logit per unit of police posture (guess)'
+    tier: calibration
+    unit: logit
+    value: 1.0
+  labour.police:
+    note: 'V3-68: police posture toward strikes and gheraos, 0 (hands off) to 1 (hard); the 1961 value is the baseline'
+    tier: policy
+    unit: index
+    value: 0.4
+  labour.b_unemp:
+    note: 'V3-68: onset logit per point of unemployment above the cutover (high unemployment damps strikes; Neon guard rail; guess)'
+    tier: calibration
+    unit: logit
+    value: 5.0
+  labour.l_squeeze:
+    note: 'V3-68: Neon gamma1, lockout logit per unit of profit squeeze (the fall of the sector''s surplus share against 1961; guess)'
+    tier: calibration
+    unit: logit
+    value: 3.0
+  labour.l_gherao:
+    note: 'V3-68: Neon gamma2, lockout logit per unit of gherao intensity above its baseline (guess)'
+    tier: calibration
+    unit: logit
+    value: 2.0
+  labour.l_irlaw:
+    note: 'V3-68: Neon gamma3, lockout logit per unit of the IR-law lever (guess)'
+    tier: calibration
+    unit: logit
+    value: 1.0
+  labour.ir_law:
+    note: 'V3-68: strength of industrial-relations law (conciliation, adjudication, lockout curbs), 0 at the 1961 baseline; an Act can raise it'
+    tier: policy
+    unit: index
+    value: 0.0
+  labour.settle_lam0:
+    note: 'V3-68: Neon lambda0 (0.25-0.45), the settlement hazard scale'
+    tier: calibration
+    unit: hazard
+    value: 0.35
+  labour.settle_lam2:
+    note: 'V3-68: Neon lambda2, duration exponent of the settlement hazard (exhaustion)'
+    tier: calibration
+    unit: exponent
+    value: 0.6
+  labour.mediation:
+    note: 'V3-68: state mediation effort, 0 to 1 (baseline 0.3)'
+    tier: policy
+    unit: index
+    value: 0.3
+  labour.mediation_gain:
+    note: 'V3-68: Neon lambda1, the rise of the settlement hazard per unit of mediation (guess)'
+    tier: calibration
+    unit: share
+    value: 1.0
+  labour.density_speed:
+    note: 'V3-68: Neon alpha_U, monthly speed of union density toward its target (about 6-year half-life; guess)'
+    tier: calibration
+    unit: share a month
+    value: 0.01
+  labour.density_lit:
+    note: 'V3-68: rise of the density target per unit of literacy above 1961 (guess)'
+    tier: calibration
+    unit: elasticity
+    value: 0.5
+  labour.density_law:
+    note: 'V3-68: rise of the density target per unit of the IR-law lever (guess)'
+    tier: calibration
+    unit: share
+    value: 0.2
+  labour.literacy_fallback:
+    note: 'V3-68: adult literacy used when the society core is off (held at the cutover)'
+    tier: calibration
+    unit: share
+    value: 0.55
+  labour.bloc_speed:
+    note: 'V3-68: monthly speed of the bloc shares toward their target (guess)'
+    tier: calibration
+    unit: share a month
+    value: 0.02
+  labour.bloc_gov_gain:
+    note: 'V3-68: rise of a bloc''s target share while its party is in office against 1961 (patronage; guess)'
+    tier: calibration
+    unit: share
+    value: 0.3
+  labour.prolabour_gain:
+    note: 'V3-68: Neon mu2, added union bargaining weight while the Left bloc is in office (guess)'
+    tier: calibration
+    unit: share
+    value: 0.1
+  labour.da_rule:
+    note: 'V3-68: the DA rule switch on the sector kappas (1 = the IRC-style 3-month-lagged DA)'
+    tier: policy
+    unit: share
+    value: 1.0
+  labour.g_decay:
+    note: 'V3-68: Neon delta_G, monthly decay of gherao intensity (guess)'
+    tier: calibration
+    unit: share a month
+    value: 0.2
+  labour.g_eta1:
+    note: 'V3-68: Neon eta1, gherao inflow per unit of struck share (guess)'
+    tier: calibration
+    unit: share
+    value: 0.5
+  labour.g_eta2:
+    note: 'V3-68: Neon eta2, headload gherao and nokkukooli inflow per unit of density (guess)'
+    tier: calibration
+    unit: share
+    value: 0.05
+  labour.headload_act:
+    note: 'V3-68: a Headload Workers Act in force, 0 to 1 (Neon: real Kerala 1978, enforced 1981; canon-facing)'
+    tier: policy
+    unit: index
+    value: 0.0
+  labour.nk_tau:
+    note: 'V3-68: Neon tau bar_nk (0.015-0.035), the nokkukooli surcharge on freight value per unit of headload gherao intensity; published, not posted (held)'
+    tier: calibration
+    unit: share
+    value: 0.025
+  labour.mandays0:
+    note: 'V3-68: mandays lost a year in disputes at the 1961 baseline (kingdom); fixes the share of a unit out in a dispute. A guess: about 0.6 million for real Kerala x 1.35; Neon gives 1.0-3.2 million a year for real Kerala in 1970-75 (unchecked)'
+    tier: calibration
+    unit: million mandays a year
+    value: 0.8
+  labour.m_omega_g:
+    note: 'V3-68: Neon omega_G, weight of gheraos in the reputation signal (guess)'
+    tier: calibration
+    unit: share
+    value: 0.5
+  labour.m_decay:
+    note: 'V3-68: Neon delta_M, monthly decay of the militancy reputation (half-life about 4 years)'
+    tier: calibration
+    unit: share a month
+    value: 0.014
+  labour.phi_m:
+    note: 'V3-68: Neon phi_M (0.6-1.1), capacity-growth drag exp(-phi_M (M/M0 - 1)) per unit of the relative reputation above 1961'
+    tier: calibration
+    unit: elasticity
+    value: 0.8
+  labour.m_thresh:
+    note: 'V3-68: the reputation above its 1961 level (relative: M/M0 - 1) beyond which cashew and coir capacity relocates; 1.0 = twice the 1961 militancy (guess)'
+    tier: calibration
+    unit: share
+    value: 1.0
+  labour.flight_chi:
+    note: 'V3-68: Neon chi (cashew about 0.004 a month), capacity share relocating a month per unit of reputation above the threshold; a capacity loss only (the money flow is held)'
+    tier: calibration
+    unit: share a month
+    value: 0.004
+  labour.strike_pay:
+    note: 'V3-68: share of wages paid to struck workers (union funds, relief)'
+    tier: calibration
+    unit: share
+    value: 0.1
+  labour.w_lo:
+    note: 'V3-68: floor on a sector''s union wage factor'
+    tier: calibration
+    unit: index
+    value: 0.8
+  labour.w_hi:
+    note: 'V3-68: ceiling on a sector''s union wage factor'
+    tier: calibration
+    unit: index
+    value: 1.6

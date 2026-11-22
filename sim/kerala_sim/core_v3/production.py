@@ -66,6 +66,10 @@ class Production:
         n = sim.n_month()
         q[PAE] = cal["q_pae0"] * (1.0 + float(sim.L("pub.real_growth"))) ** (n / 12.0)
         q = np.where(sec.cap <= 0, 0.0, q)
+        lab = "lab_cut" in m                                                       # V3-68: strikes and lockouts beyond the 1961 level (labour_core, labour.on)
+        if lab:
+            lost = np.clip(m["lab_psi"] * m["lab_cut"], -0.2, 0.6)
+            q = q * (1.0 - lost)
         p = m["p"]
         out = q * p
         # ---- employment and wages
@@ -95,6 +99,8 @@ class Production:
             if s.label[5:7] == "07" and len(ch) >= 13:                           # V3-40: the July settlement passes a share of the last 12 months' CPI rise into wages
                 h["wi"] *= 1.0 + float(sim.L("wage.july_index")) * float(np.clip(ch[-1] / ch[-13] - 1.0, -0.05, 0.30))
         wb = cal["wb0"] * np.where(cal["q0"] > 0, q / np.maximum(cal["q0"], 1e-9), 0.0) * h["wi"] * h["rel"]                 # V3-56: the relative sector wage (non-tradable drift, tradable spillover)
+        if lab:                                                                   # V3-68: the union wage factor and the struck wages (wb already follows q)
+            wb = wb * m["lab_w"] * (1.0 - m["lab_cut"] * (1.0 - m["lab_strike_pay"])) / np.maximum(1.0 - lost, 0.2)
         wb[PAE] = 0.0
         surplus = out - wb
         m["q"], m["out"], m["wb"], m["surplus"] = q, out, wb, surplus

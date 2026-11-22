@@ -126,7 +126,7 @@ class PricingCore:
         aL, aT = L("foodp.a_L"), L("foodp.a_T")
         aF = 1.0 - aL - aT
         A = float(np.exp(L("foodp.g_A") * n))
-        uc = aL * h["wi"] / A + aT * cal["PM"] + aF * h.get("pf_prev", 1.0)
+        uc = aL * h["wi"] * m.get("lab_w", 1.0) / A + aT * cal["PM"] + aF * h.get("pf_prev", 1.0)      # V3-68: the union wage factor by sector (labour.on)
         r = np.log(np.clip(h["sales_real"] / np.maximum(sec.cap * cal["uref"], 1e-9), 0.2, 5.0))
         h["u_sm"] = (1.0 - 1.0 / 3.0) * h["u_sm"] + r / 3.0 if "u_sm" in h else r.copy()                    # three-month smoothing
         dmu = L("foodp.gamma_up") * np.maximum(0.0, h["u_sm"]) - L("foodp.gamma_dn") * np.maximum(0.0, -h["u_sm"])
@@ -313,6 +313,8 @@ class DemandCore:
         pull = float(sim.L("prod.cap_pull"))                                      # V3-39: the prod kernel's real value-added growth, from the v3 investment
         if pull > 0.0 and "prod_gm" in h:
             dcap[sl] = (1.0 - pull) * dcap[sl] + pull * sec.cap[sl] * h["prod_gm"][sl]
+        if "inv_drag" in m:                                                     # V3-68: the militancy reputation drags capacity growth (labour.on)
+            dcap = np.where(dcap > 0, dcap * m["inv_drag"], dcap)
         dcap[PAE] = 0.0
         if cal.get("crop_on"):                                                    # V3-65: land, palms and trees are the crop layer's capacity: held here
             dcap[:3] = 0.0
