@@ -35,6 +35,8 @@ class PoliticsCore:
     def calibrate(self, sim) -> None:
         s, cal, h = sim.state, sim.state.cal, sim.state.hist
         self.pw = load_pw(sim.cut)
+        self.elections = None                                                     # V3-74: an ElectionDriver once a steer names an election
+        self.steer_events: list = []                                              # V3-75: the steer's opinion events ({label, months, event})
         pw = self.pw
         S, C, K, L = pw.G.shape
         self.shape = (S, C, K, L)
@@ -100,7 +102,7 @@ class PoliticsCore:
         growth = (1.0 + growth_total) / (1.0 + pg) - 1.0
         u_in = float(sim.L("politics.unemployment_default")) * m["unemp_rate"] / cal.get("u_ref", s.marks["unemployment_rate"])
         inp = {"growth": growth, "growth_neutral": 0.0, "inflation": 0.0, "union": float(sim.L("politics.union")), "food": 0.0,
-               "events": [], "policy_effects": list(pw.policies_in_force), "unemployment": u_in}
+               "events": self._events_now(s.label), "policy_effects": list(pw.policies_in_force), "unemployment": u_in}
         # ---- one month: take the old living-standard tilt out, step the kernel, add the grievances, put the new tilt back
         gold = cal["Gsol"][..., None] * np.ones(self.shape)
         pw.G = np.clip(pw.G - gold, 0.0, 1.0)
@@ -111,9 +113,24 @@ class PoliticsCore:
         pw.griev["wages"] = np.clip(pw.griev["wages"] + a * self._to_seats(h_wages, P), 0.0, 2.0)
         cal["Gsol"] = delta * cal["Gsol"] + gain_seat
         pw.G = np.clip(pw.G + cal["Gsol"][..., None] * np.ones(self.shape), 0.02, 0.98)
+        if self.elections is not None:                                            # V3-74: the campaign window and the general election (steer only)
+            self.elections.after_step(sim, pw)
+            self.elections.maybe_run(sim, self)
         W = pw.E.W
         byk = (pw.G * W).sum(axis=(0, 1, 3)) / np.maximum(W.sum(axis=(0, 1, 3)), 1e-12)
         m["approval"] = float(pw.approval())
         m["approval_class"] = byk
         m["unrest"] = float(pw.unrest())
         m["gov"] = list(pw.gov.get("parties", []))
+
+    def set_elections(self, entries: dict) -> None:
+        """V3-74: the steering file's `elections` ({year: {month, system, cutoff, mmp_rule, accepted}})."""
+        from .elections_v3 import ElectionDriver
+        self.elections = ElectionDriver(entries) if entries else None
+
+    def _events_now(self, label: str) -> list:
+        """V3-75: the steer's opinion events active this month (the legacy _bridge `event`: from its label for `months` months)."""
+        if not self.steer_events:
+            return []
+        from .cuts import months_since
+        return [dict(e["event"]) for e in self.steer_events if 0 <= months_since(e["label"], label) < int(e["months"])]

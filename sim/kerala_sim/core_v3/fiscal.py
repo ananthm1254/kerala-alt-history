@@ -106,6 +106,9 @@ class Fiscal:
         if "rice_ref" not in h and len(ring) == 12:
             h["rice_ref"] = float(np.mean(ring))
         m["crop_idx"] = float(np.mean(ring) / h["rice_ref"]) if "rice_ref" in h else 1.0
+        if float(sim.L("ration.cost_recovery")) > 0:                             # V3-75: the issue price repriced to last month's unit cost (the steer's cost recovery)
+            uc = h.get("ration_unit_cost") or (cal["proc0"] + cal["M_gov0"]) * 1e5 / cal["Q_r0"]
+            sim.levers.set("ration.price", float(uc), lab)
         m["P_r"] = float(sim.L("ration.price"))
         m["pi_gov"] = pi
 
@@ -129,6 +132,8 @@ class Fiscal:
         m["ration_unmet"] = m["ration_cut"]
         m["proc"] = q_d * cal["P_proc0"] * p_rice / 1e5
         m["M_gov"] = (q_m + q_w) * cal["P_proc0"] * cal["P_im_rice_rel"] * m["E"] * m["import_world"] / 1e5
+        if float(sim.L("ration.cost_recovery")) > 0 and S > 0:                    # V3-75: the scheme's economic cost a maund this month
+            sim.state.hist["ration_unit_cost"] = (m["proc"] + m["M_gov"]) * 1e5 / S
         m["wheat_aid"] = float(sim.L("ration.wheat_aid_share")) * q_w * cal["P_proc0"] * cal["P_im_rice_rel"] * m["E"] * m["import_world"] / 1e5      # V3-50: PL 480 wheat arrives as aid in kind
 
     def settle(self, sim) -> None:

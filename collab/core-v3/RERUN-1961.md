@@ -1,0 +1,167 @@
+# Core v3: the rerun of 1961 on the recommended path
+
+**Experiment only. Nothing here is canon.** Branch `exp/core-v3`. Brief: `BRIEF.md` section 13. Assumptions: V3-73 to V3-76 in `ASSUMPTIONS.md`.
+Run it from `sim/` with `python -m kerala_sim.core_v3.rerun_1961 20`. The output goes to `core_v3_out/rerun_1961.json`, which is gitignored.
+
+## 1. What was built
+
+| Part | What | Where | V3 |
+|---|---|---|---|
+| A | The cutover date is now a parameter. The cut label goes in `state.marks["cut_label"]`, and caches and loaders are keyed by cut. A dated overlay sets the ration price and sales tax from the cut World. `rice.crop_real` is rebased to the cut-year crop. The default 1961-12 path is bit-identical. | `cuts.py`, cut-aware loaders in every core, `export.py` | V3-73 |
+| B | General elections in v3, run by a steer's `elections` entry. They use the legacy engine's own delimitation, local bodies, formation levers and `run_election`, on the keyed stream `rng("election")`. The legacy ministry rules and the steer's cabinet entries are applied. | `elections_v3.py`, `politics_core.py`, `legislature_core.py` | V3-74 |
+| C | The steer adapter, with path `recommended`. New lever `ration.cost_recovery`. Steer opinion events feed the sentiment step, and `forbid` reaches the government agent. The accepted July budget is mapped onto v3 levers. | `steer_v3.py`, `fiscal.py`, `government_core.py` | V3-75 |
+| D | The rerun itself: round-3 cores on and off, three decomposition variants, an ensemble of 20 seeds, and a legacy comparison. | `rerun_1961.py` | V3-76 |
+
+**Bit-identity, default cut.** I compared 60 months against HEAD c20dfe11 in three configurations: the default; politics, legislature, government, land and society on; and shocks on with seed 7. GDP, CPI and cover are `==` in every month in all three.
+
+**Tests.** The v3 set gives 113 passed and 1 xfailed. That includes `test_core_v3_cut.py` (3 tests) and `test_core_v3_rerun.py` (3 tests).
+
+## 2. Steer mapping (sim/steer/1961.yaml, path recommended)
+
+| Item | Status | How |
+|---|---|---|
+| `tax-households-live-1961-07` | dropped | At halt 2, item 7, the user took (b). The recommended (a) keeps the households link in shadow. |
+| 3 ration directives (mode 1, Rs 0, reprice monthly) | mapped | `ration.cost_recovery` = 1 from 1961-01. Each month the issue price is set to last month's own unit cost. |
+| forbid directive | applied | Goes to the government agent's `_steer_forbid` (legacy B2). |
+| 3 pinned bills (reserved seats, Food Security Corporation, Land Reforms) | applied | `leg.introduce` with each bill's own dates. |
+| land grievance event | applied | Feeds `inp["events"]` of the sentiment step for its months. |
+| 4 cabinet entries | applied | Replace rule in the entry's month. A minister must sit for a governing party. |
+| election (February 1961, first past the post) | applied | `ElectionDriver` |
+| 3 parliament sessions, stop_at | applied | v3 never halts, so it runs on with the accepted answers. |
+| parliament role | not supported | Has no v3 effect. |
+| July budget: sales tax 0.04 to 0.05, Plan cap 1,544.5 to 1,748.6 lakh | mapped | `tax.sales.rate` and `plan.scale` from 1961-07. v3's own July step is off for this budget. |
+| plantation tax 1 to 2 Rs an acre; agricultural income tax schedule; trimmed heads | not supported | There is no v3 lever. The plantation tax is about Rs 6.6 lakh a year. The agricultural income tax commences 1962-04. |
+| rice import floor; the campaign's news events | not supported | v3 uses its own stock rule and has no news. |
+
+**The approved path (7 (b)) gives identical v3 results**, because `tax.links.households.live_from` is not a v3 lever.
+
+## 3. Results, 1961 (seed 1961, shocks off)
+
+| Figure | v3 round-3 on | v3 round-3 off | Legacy 1961 (approved) | Legacy 1960 |
+|---|---|---|---|---|
+| GDP, sum of months (Rs crore) | 742.1 | 742.1 | 759 | 745 |
+| Real output at cut prices (Rs crore) | 733 | 733 | n/a (real growth +1.45%) | 745 |
+| CPI, December (1939 = 100) | 467.2 | 467.1 | 426.7 | 433.5 |
+| Reserves cover, December (months) | 3.37 | 3.37 | 4.08 | 5.21 |
+| Reserves, December (Rs lakh) | 4,719 | | 5,182 | 6,618 |
+| Unemployment, December / mean | 8.77% / 8.09% | | 3.70% / 3.37% | |
+| Poverty, December | 48.0% | | 40.9% | |
+| Revenue excluding ration (Rs lakh) | 4,823 | | 5,269 | 5,160 |
+| Spending excluding ration (Rs lakh) | 7,164 | | 8,052 | 6,756 |
+| Ration sales / cost (Rs lakh) | 5,688 / 5,765 | | 6,254 / 6,184 | 4,638 / 5,433 |
+| Ration price (Rs a maund) | 15.92 at the cut, 18.65 in January, 21.55 in December | | 21.35 from July | |
+| Exports / imports (Rs lakh) | 12,795 / 16,341 | | 13,282 / 16,625 | 13,246 / 15,715 |
+| Population, December (M) | 22.88 | | 22.89 | 22.42 |
+| CBR / CDR per 1,000 | 37.5 / 17.1 | | 36.6 / 15.8 | |
+| Approval, December | 27.3% | | 32.9% | |
+| Vote intention KSC / CPK, December | 0.38 / 0.32 | | 0.40 / 0.32 | |
+| Mandays lost (M) | 1.07 | | | |
+| Adult literacy, December | 0.643 | | | |
+
+- **Monthly path.** v3 GDP is 1-8% below 1960 in April to August and above it in September to December. Legacy is above 1960 in every month.
+- **Round-3 on and off look the same in one year.** This is by design: each round-3 effect is measured from the cut's own baseline.
+- **Ledger checks.** HH-3, I-4 and BoP are all below 1e-11 every month.
+
+### Decomposition (December values, round-3 on, one lever changed each)
+
+| Variant | GDP (Rs crore) | CPI | Cover | Rice price index | Approval |
+|---|---|---|---|---|---|
+| plain | 742.1 | 467.2 | 3.37 | 1.20 | 27.3% |
+| `no_cost_recovery` (no repricing) | 746.5 | 461.4 | 3.22 | 1.22 | 29.3% |
+| `neutral_crop` (no real 1961-62 crop fall) | 746.6 | 463.9 | 3.29 | 1.17 | 28.6% |
+| `no_budget_map` (v3's own July rule) | 741.5 | 463.8 | 3.45 | | |
+
+- Without cost recovery, the ration runs a deficit of Rs 1,117 lakh.
+- Without the budget map, spending excluding ration is Rs 7,063 lakh.
+
+## 4. The election
+
+| | KSC | CPK | League | TTNC | Government |
+|---|---|---|---|---|---|
+| v3 plain (seed 1961) | 98 | 42 | 11 | 9 | KSC majority, Pattom PM |
+| Approved legacy run | 79 | 63 | 9 | 9 | KSC-League coalition, 88 of 160, Pattom PM |
+| v3 ensemble of 20 (shocks on): mean (min-max) | 97 (78-110) | 43 (34-64) | 11.1 | | KSC majority in 19 of 20; one hung House, KSC-League |
+
+- **Vote shares (v3 plain):**
+  - KSC 44.7%, against 43.3% in the approved run.
+  - CPK 30.2%, against 34.7%.
+  - Loyalists 6.7% and independents 6.9%.
+  - League 4.8%, TTNC 3.7% and KSP 2.2%.
+- **Turnout** was 0.768.
+- **Delimitation.** The 1951-census map was applied: 13 seats renamed and 14 reserved for the Scheduled Castes.
+- **J1 ouster.** E. M. S. Namboodiripad replaced A. K. Gopalan.
+- **Cabinet.** Saraswathi Amma took Education and A. Kumaran took Health. Two entries were skipped:
+  - S. Sankaran, who has no seat in v3;
+  - Ibrahim Saheb, because the League is not in government.
+- **Seats lost.** Only one minister lost his seat: R. M. Seethi Moulavi.
+- **Bills.**
+  - The reserved-seats amendment and the Food Security Corporation became Acts.
+  - The Land Reforms Bill is still open, due by 1962-03.
+  - The government agent proposed nothing.
+
+## 5. The biggest divergences and why
+
+1. **CPI is +9.5% against legacy, and +7.8% December to December** (legacy was -1.6%). There are three causes:
+   - **The rice price cycle.** v3's cycle does not close at a December cut. The default cut's first year shows the same drift: CPI +2.6% and rice +10.7%.
+   - **The real crop fall.** The 1961-62 crop is 0.9405 of the year before (988 kt against 1,051 kt). This adds about 3 CPI points.
+   - **Cost recovery.** It adds about 6 CPI points, because the price is repriced to a rising unit cost with no margin smoothing.
+2. **Cover is 3.4 months against 4.1.**
+   - Revenue is lower, partly because the plantation tax and heads are not mapped.
+   - The rice import bill is higher.
+3. **Unemployment is 8.8% against 3.7%.**
+   - v3 is calibrated to the NSS 8.8% (V3-47). The legacy figure is a different concept.
+   - This is a calibration choice, not a 1961 effect.
+4. **The KSC wins a majority, not the coalition the approved run formed.**
+   - The CPK share is 4.5 points lower in v3, because v3 sentiment carries no campaign news.
+   - The ensemble says a majority is the likely result under v3 (19 of 20). The approved hung House sits in v3's lower tail (KSC 78-79).
+5. **GDP is 2% lower than legacy and about flat in real terms** (legacy real growth was +1.45%).
+   - The crop fall and the dearer rice hold real output down.
+   - For comparison, real India NNP per head rose 0.4% in 1961-62.
+
+## 6. Output check against year-annual
+
+- **v3 produces:**
+  - population, CBR and CDR, and adult literacy;
+  - nominal GDP, real output at cut prices, and income per head;
+  - poverty, workers and unemployment;
+  - revenue, spending and the deficit;
+  - exports, imports, reserves and cover;
+  - debt, deposits and loans;
+  - rubber, tea and coffee tonnes (December 2,271 / 2,261 / 414);
+  - seats, shares and the government.
+- **v3 lacks:**
+  - urban share;
+  - chained real growth with a 1960 base;
+  - the econ engine's tax/GDP;
+  - rice harvest tonnes (it has only an index);
+  - teachers, hospital beds and roads;
+  - development projects and jobs (only the gate);
+  - sport;
+  - Gini;
+  - remittances as a separate line;
+  - the current account, which is computable but not exported.
+- **Real figures available** (research/real/1961.md):
+  - population 16.9 M (the kingdom's is about ×1.354);
+  - literacy 55.1% on the 5+ basis (v3 uses an adult basis);
+  - rice 988.2 kt.
+- There is no real CPI or budget to backtest against.
+
+## 7. What a real year on v3 still needs
+
+- Campaign and news events in v3 politics.
+- Advancing `pw.year` each January. This is not fixed, because it would move the default path.
+- A reader for the 1960 export duty flow.
+- Closure of the rice price cycle at December cuts.
+- Levers for the plantation tax and the agricultural income tax, and some form of budget heads.
+- The rice import floor.
+- Year-annual outputs: urban share, chained real growth, Gini and the services outputs.
+- The halt protocol.
+- By-elections, the appointment rule for vacant portfolios, and January rolls.
+
+## 8. Open questions for the lead
+
+1. Should the round-3 cores be on by default? In one year they change nothing visible.
+2. **Unemployment calibration.** Keep the NSS 8.8% (V3-47), or rebase to the legacy concept so the two can be compared?
+3. **The budget.** Should drafted budgets go into steer files, so adapters can read them instead of a hard-coded `BUDGETS`?
+4. **Cost-recovery semantics.** v3 reprices to last month's unit cost with no margin. Legacy reprices to its economic-cost line with a handling margin. Which is intended?
+5. **Election divergence.** v3 favours a KSC majority, and the approved House is in its tail. Is this a reason to add news events before any v3 election is trusted?

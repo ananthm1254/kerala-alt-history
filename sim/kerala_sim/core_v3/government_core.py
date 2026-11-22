@@ -108,6 +108,9 @@ class GovernmentCore:
         g._ch.update({f"salience_{i}": val for i, val in g.salience.items()})
         g._release_exec(tick, res, None)
         choices, forks = [], []
+        fb = getattr(self, "forbid", None)                                       # V3-75: the steer's forbid directives (legacy B2), this month
+        if fb:
+            g._steer_forbid = tuple(k for k, until in fb if not until or tick.label < until)
         g._executive(w, tick, rng, res, choices, forks)
         if tick.month in g.cfg["passes"]["legislative_months"]:
             g._legislative(w, tick, rng, res, choices, forks)

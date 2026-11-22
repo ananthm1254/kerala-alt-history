@@ -47,6 +47,9 @@ class LegislatureCore:
         self.bodies: list[dict] = []                 # institutions and programmes in force
         self.log: list[str] = []
         self.steer_set: list[dict] = []
+        self.cabinet: list[dict] = []                # V3-74: the steer's named appointments
+        self.cabinet_skipped: list[dict] = []
+        self.ministry_rules = False                  # V3-74: the legacy ministry rules after an election (set by the steer adapter)
         sim.state.hist["acts_spend"] = 0.0
 
     # ------------------------------------------------------------------ the user's and the government's inputs
@@ -151,10 +154,77 @@ class LegislatureCore:
             return
         house = self.leg.house
         if {sd: (v["pid"], v.get("party")) for sd, v in pw.members.items()} != {mb.seat: (mb.pid, mb.party) for mb in house.members}:
+            before = {mb.name: mb.minister for mb in house.members if mb.minister}
+            old_gov = set(house.gov)
             pm = house.pm
             house.refresh(pw, self.leg.P, sim.rng("house"))
             house.pm = house.pm or pm
             self.house_syncs = getattr(self, "house_syncs", 0) + 1
+            if getattr(self, "ministry_rules", False):                           # V3-74: the legacy ministry rules after an election (steered runs only)
+                after = {mb.name for mb in house.members if mb.minister}
+                gone = [f"{n} ({p})" for n, p in before.items() if n not in after]
+                self.log.append(f"{sim.state.label}: the new House takes its seats: {house.size()} members"
+                                + (f"; ministers who lost their seats leave the cabinet: {', '.join(gone)}" if gone else ""))
+                from .elections_v3 import formation_at
+                if formation_at(sim.state.label)["new_ministry"] and old_gov and set(house.gov) and not (old_gov & set(house.gov)):
+                    self._change_ministry(sim, pw, pm, before)
+        if getattr(self, "cabinet", None):                                       # V3-74: the steer's named appointments (legacy A-PO-F1 replace rule)
+            self._appoint(sim)
+
+    def _change_ministry(self, sim, pw, old_pm: str, before: dict) -> None:
+        """The legacy A-PO-F1 change of government (world/engines/legislature.py _change_ministry): ministers outside the governing parties
+        leave; the lead party's leader (or its senior member) is Prime Minister in the old Prime Minister's portfolio."""
+        house = self.leg.house
+        gov = list(house.gov)
+        pm_port = next((p for p in before.values() if p.startswith("Prime Minister")), "Prime Minister")
+        for mb in house.members:
+            if mb.minister and mb.party not in gov:
+                mb.minister = ""
+        seats = {k: sum(1 for m in house.sitting() if m.party == k) for k in gov}
+        lead = max(gov, key=lambda k: (seats.get(k, 0), k))
+        leader = (house.parties.get(lead) or {}).get("leader") or ""
+        lead_m = [m for m in house.sitting() if m.party == lead]
+        pick = next((m for m in lead_m if m.name == leader), None)
+        if pick is None and lead_m:
+            reg = pw.reg.set_index("pid") if pw is not None else None
+
+            def terms(m):
+                try:
+                    return int(reg.loc[m.pid].get("terms") or 0) if reg is not None and m.pid in reg.index else 0
+                except Exception:
+                    return 0
+            pick = sorted(lead_m, key=lambda m: (-terms(m), m.pid))[0]
+        if pick is not None:
+            for mb in house.members:
+                if mb.minister == pm_port:
+                    mb.minister = ""
+            pick.minister, house.pm = pm_port, pick.name
+            self.log.append(f"{sim.state.label}: {old_pm or 'the Prime Minister'}'s ministry resigns; {pick.name} ({lead}, {pick.seat}) is Prime Minister")
+
+    def _appoint(self, sim) -> None:
+        """The steer's `cabinet` entries ({name, portfolio, from}), with the legacy replace rule in their month: the member must sit and belong to
+        a governing party; a portfolio already held is left alone after the entry's month. Names that did not win a seat are skipped (logged once)."""
+        house, label = self.leg.house, sim.state.label
+        for a in self.cabinet:
+            rep = a["from"] == label
+            if a["from"] > label or (any(mb.minister == a["portfolio"] for mb in house.members) and not rep):
+                continue
+            mb = next((x for x in house.members if x.name == a["name"] and (not x.minister or rep)), None)
+            if mb is None:
+                if rep:
+                    self.cabinet_skipped.append({"name": a["name"], "portfolio": a["portfolio"], "why": "not a sitting member of the v3 House"})
+                continue
+            if house.gov and mb.party not in house.gov:
+                if rep:
+                    self.cabinet_skipped.append({"name": a["name"], "portfolio": a["portfolio"], "why": f"sits for {mb.party}, not a governing party"})
+                continue
+            if mb.minister == a["portfolio"]:
+                continue
+            for x in house.members:
+                if x.minister == a["portfolio"]:
+                    x.minister = ""
+            mb.minister = a["portfolio"]
+            self.log.append(f"{label}: {mb.name} ({mb.party}, {mb.seat}) is sworn in as minister for {a['portfolio']}")
 
     def step(self, sim) -> None:
         """End of the month: the kernel sits (sessions on its own calendar); a bill that has become an Act is registered with its effects."""
