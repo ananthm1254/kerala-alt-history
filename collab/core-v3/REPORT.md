@@ -269,3 +269,38 @@ The v3 CPI rises 12.6% from the cutover to 1966, against about 50% in CPI-AL.
 2. **The cover rule's `bank_rate_add` stacks on the dated Bank Rate.** This partly double-counts the 1962-66 tightening, and it is the only reason the ceilings bind. Proposal: retire the cover-rule rate steps while the Bank Rate is dated.
 3. **The informal debt level is thin** (Rs 5.4 crore), because the model's formal household debt is small. Only the 80% share is anchored.
 4. **Real growth is still weak** (1965 is −7% in real terms). This comes from the V3-49 kernel input, still open.
+
+## 17. Step 6c: project gate, real exchange rate, group clout, cover switch, parity (2026-11-22)
+Commits up to 32968f9a (V3-55 to V3-59). Claude's check: `tests -k core_v3` gives 82 passed and 1 xfailed. Only core_v3 code, the levers, tests and the collab notes changed.
+
+**Built**
+- **Project gate** (`project_gate.py`, `gate.*`).
+  - Rolling generic programmes per Plan sector, with FX, skill and finance rationing, overhead burn and the zombie freeze. Capital counts in the kernel at completion.
+  - It is neutral when it does not bind. It first binds in late 1965, and the Plan freezes to overhead by 1967-01 when free reserves reach 0.
+- **Real exchange rate** (`rer.py`, `rer.*`).
+  - q, the tradable margin, the export response (q/q0)^0.85, the wage spillover, a remittance NT share (dormant) and labour composition. The crawl and sterilisation are off.
+  - It raises the 1966 CPI from 519 to 531.
+  - The devaluation test band is now 0.06-0.20 with the channels on, and the old 0.06-0.14 with them off.
+- **Group clout** (`groups_core.py`): off by default. It only biases the government agent's choice, and the vote is untouched.
+- **Cover-rule switch** (`rbk.cover_rate_steps`): default 1.
+
+**Parity, 1962-66** (full table in V3-59)
+
+| | 1963 | 1964 | 1965 | 1966 |
+|---|---|---|---|---|
+| Real growth, v3 | +5.5% | +3.5% | −4.2% | −1.1% |
+| Real growth, legacy | +1.3% | +1.7% | +2.8% | +2.1% |
+| Real growth, Hydrogen | +3.7% | +3.3% | +3.0% | +1.5% |
+| Rice price, v3 | 1.04 | 1.13 | 1.27 | 1.46 |
+| Rice price, Hydrogen | 1.08 | 1.33 | 1.86 | 2.34 |
+
+- The v3 CPI is 1.254 by 1966 (1961-12 = 1).
+- Unemployment is 8.3-10.5%, close to Hydrogen.
+
+**Claude's reading**
+1. **The 1965 rice crop fall is real:** Hydrogen's rice output goes from 11.21 to 9.97 lakh t, −11%. But it costs v3 about 2.6 points of GDP, which implies rice is about a fifth of output, while Hydrogen's whole agriculture NSDP fell only 0.9%. Check rice's weight in the v3 production table against Kerala's NSDP share when the crop layer is built.
+2. **`prod.trend_ex_rice`:** the growth kernel should not extrapolate a harvest shock into capacity. Recommend default 1, which gives +1.0 point in 1965 and +0.8 in 1966.
+3. **Cover-rule steps:** they double-count the dated Bank Rate. Recommend default 0, which gives a 1966 CPI about 3% lower and no ceiling binds.
+4. **Ration scale:** the model's 1961 ration (1.09 Mt a year, 0.87 Mt home-procured) is 3.5-4.7 times real Kerala's PDS (0.23 Mt; 0.31 Mt at kingdom scale). `rice.allotment` and `ration.wheat_allot` are effectively in real-Kerala tonnes. This is the same question as the legacy 1950s ration size, and the user decides it before any rice recalibration.
+5. **Labour reallocation** has no output effect, because v3 output does not depend on employment. That is for the crop and commodity layer.
+6. **Estimates needing data:** the gate's skill stocks, the 12-month FX horizon and the programme build times.
