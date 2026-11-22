@@ -25,12 +25,12 @@ Status at the end of step 6c (first written at the end of domain 1; refreshed on
 | foreign | market_trade, BoP | replaced | done (step 6): india.py (India's harvest, relations, rice quota, border friction, export tariff, rice legs) and the real-rate export response (V3-50, V3-56); BoP posts on the ledger |
 | capacity_state | infrastructure core | held | not yet (step 5) |
 | identity | society core | held | not wrapped: fed by siting choices and the politics identity axis through World channels; step 6 |
-| capacity | infrastructure core | held | not yet (step 5) |
+| capacity | infrastructure core | partly wrapped | physical stocks of teachers and beds are in the education and health cores; the roads and irrigation schemes are in infra_core (V3-104) |
 | payroll | fiscal (pay bill) | replaced | done |
-| transport | infrastructure core | held | not yet (step 5) |
+| transport | infrastructure core | wrapped as stocks | infra_core (V3-104 to V3-108): power, grid, roads, rail, ports, irrigation, water, telecom; taluk keying held |
 | migration | demography (migration) | wrapped | not yet (step 6, with remittances abroad) |
 | commodities | market_trade (prices, rice stock) | replaced | done (flex rice price, V3-45) |
-| development | infrastructure core | held | not yet (step 5) |
+| development | infrastructure core | wrapped as stocks | infra_core (V3-104 to V3-108): power, grid, roads, rail, ports, irrigation, water, telecom; taluk keying held |
 | builds | fiscal / levers | held | not yet (build effects are logged held: no v3 owner) |
 | exchanges | market_trade | held | not yet (step 7) |
 | festivals | society core | held | not yet (step 8) |
@@ -72,7 +72,7 @@ Status at the end of step 6c (first written at the end of domain 1; refreshed on
 | land | land_society_core.LandCore (land.core.month, state cached from the World) | wrapped | done (domain 3c): tenure state stepped monthly with Act land.* parameters overlaid; results published, not fed back (links hh_rent, hh_class, agri_tenure, finance_price, politics, budget held as in legacy where they are dated 9999) |
 | tax | fiscal (assessment and collection, buoyancy) | replaced | done (domain 1a) |
 | abkari | fiscal (excise) | replaced | excise yield in the slice; policy in step 8 |
-| infra | infrastructure core | held | not yet (step 5) |
+| infra | infrastructure core | wrapped as stocks | infra_core (V3-104 to V3-108): power, grid, roads, rail, ports, irrigation, water, telecom; taluk keying held |
 | distribution | fiscal (ration, rice) | replaced | done: ration requirement, central rice and PL 480 wheat, unmet need bought in the open market (V3-46, V3-48, V3-50, V3-60); leakage reported by `statecap_core` (V3-69, reporter, off by default) |
 | abroad | remittances (households) | replaced | slice: remittance flow from the cutover (lever remit.growth); emigrant stocks and the Kannan and Hari shape (V3-61) in step 6 |
 | trade | market_trade | replaced | done as worldtrade (step 6); commodity and destination split in step 3 |

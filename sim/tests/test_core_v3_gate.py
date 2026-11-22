@@ -14,8 +14,8 @@ def mk(n, **kw):
 
 
 def test_neutral_when_not_binding():
-    s1, h1 = mk(30)
-    s0, h0 = mk(30, gate__on=0)
+    s1, h1 = mk(30, infra__on=0)                                          # Growth 3: the infrastructure core adds stock only from the gate's completions, so it is off here (the test is about the gate)
+    s0, h0 = mk(30, gate__on=0, infra__on=0)
     for r1, r0 in zip(h1, h0):
         assert abs(r1["gate"]["spent"] / r1["gate"]["budget"] - 1.0) < 1e-12
         assert abs(r1["cpi"] / r0["cpi"] - 1.0) < 1e-3 and abs(r1["gdp"] / r0["gdp"] - 1.0) < 1e-3
