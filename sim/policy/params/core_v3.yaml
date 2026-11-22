@@ -2100,3 +2100,233 @@ levers:
     tier: calibration
     unit: index
     value: 1.6
+  statecap.on:
+    note: 'V3-69: state capacity core switch (statecap_core). It is a reporter: on or off, the run is the same; on publishes m["statecap"]'
+    tier: policy
+    unit: switch
+    value: 0
+  statecap.gate:
+    note: 'V3-69: held. 1 would apply each Act''s gated lever value (old + C (new - old)); needs the user''s approval (approved canon Acts carry dated effects). Not built: the core ignores it'
+    tier: policy
+    unit: switch
+    value: 0
+  statecap.A0:
+    note: 'V3-69: administrative capacity at 1961 (Neon A0)'
+    tier: calibration
+    unit: index
+    value: 0.55
+  statecap.K0:
+    note: 'V3-69: corruption at 1961 (Neon K0)'
+    tier: calibration
+    unit: index
+    value: 0.3
+  statecap.a_train:
+    note: 'V3-69: Neon alpha1, capacity gain a month per unit of training effort above 1961 (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.002
+  statecap.training:
+    note: 'V3-69: civil-service training effort (0 = the 1961 level)'
+    tier: policy
+    unit: index
+    value: 0.0
+  statecap.training0:
+    note: 'V3-69: the 1961 training effort'
+    tier: calibration
+    unit: index
+    value: 0.0
+  statecap.a_pay:
+    note: 'V3-69: Neon alpha2, capacity gain a month per unit of public pay against private wages above 1961 (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.002
+  statecap.a_lit:
+    note: 'V3-69: Neon alpha3, capacity gain per unit of literacy growth (guess)'
+    tier: calibration
+    unit: per unit
+    value: 0.5
+  statecap.a_it:
+    note: 'V3-69: Neon alpha4, capacity gain a month per unit of IT use (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.002
+  statecap.it:
+    note: 'V3-69: IT use in administration (0 before computers)'
+    tier: policy
+    unit: index
+    value: 0.0
+  statecap.d_A:
+    note: 'V3-69: Neon delta_A, the capacity loss rate per unit of patronage, churn and instability (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.01
+  statecap.patronage:
+    note: 'V3-69: patronage in appointments (0 to 1)'
+    tier: policy
+    unit: index
+    value: 0.3
+  statecap.patronage0:
+    note: 'V3-69: the 1961 patronage level'
+    tier: calibration
+    unit: index
+    value: 0.3
+  statecap.churn:
+    note: 'V3-69: transfer churn above 1961 (0 to 1)'
+    tier: policy
+    unit: index
+    value: 0.0
+  statecap.theta_pr:
+    note: 'V3-69: Neon theta_PR, the monthly capacity loss rate in a month of President''s Rule or ministry collapse (applied directly, not through d_A)'
+    tier: calibration
+    unit: per month
+    value: 0.015
+  statecap.instability:
+    note: 'V3-69: 1 in months of President''s Rule or ministry collapse (dated at the halts)'
+    tier: policy
+    unit: switch
+    value: 0
+  statecap.k_speed:
+    note: 'V3-69: Neon delta_K, monthly speed of corruption toward its target (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.02
+  statecap.w_lic:
+    note: 'V3-69: weight of the licence cut (finance h["lic"]) in rents'
+    tier: calibration
+    unit: weight
+    value: 1.0
+  statecap.w_ration:
+    note: 'V3-69: weight of the open-to-ration rice price wedge (against 1961) in rents'
+    tier: calibration
+    unit: weight
+    value: 0.5
+  statecap.rho_rents:
+    note: 'V3-69: Neon rho1 (guess)'
+    tier: calibration
+    unit: logit
+    value: 2.0
+  statecap.rho_audit:
+    note: 'V3-69: Neon rho2 (guess)'
+    tier: calibration
+    unit: logit
+    value: 1.0
+  statecap.audit:
+    note: 'V3-69: audit and vigilance effort above 1961'
+    tier: policy
+    unit: index
+    value: 0.0
+  statecap.rho_press:
+    note: 'V3-69: Neon rho3, per unit of press circulation growth (culture core when on) (guess)'
+    tier: calibration
+    unit: logit
+    value: 1.0
+  statecap.rho_comp:
+    note: 'V3-69: Neon rho4 (guess)'
+    tier: calibration
+    unit: logit
+    value: 0.5
+  statecap.competition:
+    note: 'V3-69: party competition above 1961 (alternation in office)'
+    tier: policy
+    unit: index
+    value: 0.0
+  statecap.rho_A:
+    note: 'V3-69: Neon rho5, per unit of capacity (guess)'
+    tier: calibration
+    unit: logit
+    value: 2.0
+  statecap.pds_leak0:
+    note: 'V3-69: PDS leakage at 1961 (Neon: Kerala 0.12-0.22 against all-India 0.35-0.40; unchecked); fixes L_min'
+    tier: calibration
+    unit: share
+    value: 0.17
+  statecap.phi_k:
+    note: 'V3-69: Neon phi_K, leakage per unit of corruption (guess)'
+    tier: calibration
+    unit: share
+    value: 0.5
+  statecap.phi_org:
+    note: 'V3-69: Neon phi_org, leakage cut per unit of beneficiary organisation (guess)'
+    tier: calibration
+    unit: share
+    value: 0.2
+  statecap.org:
+    note: 'V3-69: beneficiaries'' organisation (unions, kisan sabhas, ration committees), 0 to 1'
+    tier: policy
+    unit: index
+    value: 0.5
+  statecap.org0:
+    note: 'V3-69: the 1961 organisation level'
+    tier: calibration
+    unit: index
+    value: 0.5
+  statecap.stakes:
+    note: 'V3-69: resistance stakes of an ordinary Act'
+    tier: calibration
+    unit: index
+    value: 0.2
+  statecap.stakes_land:
+    note: 'V3-69: resistance stakes of a land Act (benami transfers)'
+    tier: calibration
+    unit: index
+    value: 1.0
+  statecap.lag:
+    note: 'V3-69: months from enactment to enforcement, ordinary Acts (guess)'
+    tier: calibration
+    unit: months
+    value: 6
+  statecap.lag_land:
+    note: 'V3-69: land Acts (Neon: Act Dec 1963, vesting 1 Jan 1970)'
+    tier: calibration
+    unit: months
+    value: 72
+  statecap.gamma_r:
+    note: 'V3-69: Neon gamma_R, resistance growth per unit of stakes (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.02
+  statecap.gamma_mob:
+    note: 'V3-69: Neon gamma_mob, resistance cut per unit of organisation (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.02
+  statecap.nu_lit:
+    note: 'V3-69: Neon nu_p, litigation freeze hazard per unit of resistance (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.02
+  statecap.shield:
+    note: 'V3-69: constitutional shield against litigation (a Ninth-Schedule-like protection), 0 to 1'
+    tier: policy
+    unit: share
+    value: 0.0
+  statecap.p_release:
+    note: 'V3-69: Neon p_rel, monthly release hazard of a frozen Act (60-month cap in a draw run)'
+    tier: calibration
+    unit: per month
+    value: 0.03
+  statecap.psi_r:
+    note: 'V3-69: Neon psi_R; with a_ref, tenancy abolition (R about 0) reaches 0.85 and the ceiling surplus (R 0.7) about 0.25 at 1961 capacity, Neon''s anchors'
+    tier: calibration
+    unit: share
+    value: 1.0
+  statecap.a_ref:
+    note: 'V3-69: capacity at which coverage can be complete (Neon''s C_max = A (1 - psi R) cannot reach its own 0.85 anchor with A 0.55)'
+    tier: calibration
+    unit: index
+    value: 0.65
+  statecap.r_cov:
+    note: 'V3-69: Neon r_p, logistic coverage speed per unit of capacity (guess; r A < 1): from the 0.02 seed an ordinary programme reaches half its ceiling in about 4 years at 1961 capacity'
+    tier: calibration
+    unit: per month
+    value: 0.15
+  statecap.fast_prefixes:
+    note: 'V3-69: lever prefixes of rate and price measures (taxes, ration prices, budget and pay rules): no lag and fast coverage, since the treasury applies them at once; their coverage stands for compliance'
+    tier: calibration
+    unit: list
+    value: [tax., ration., food., budget., pub., plan., rice., rbk.]
+  statecap.r_fast:
+    note: 'V3-69: logistic coverage speed per unit of capacity for rate and price measures (about 0.6 at 1961 capacity: most compliance within a year)'
+    tier: calibration
+    unit: per month
+    value: 1.1
