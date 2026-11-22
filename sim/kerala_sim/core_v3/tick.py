@@ -13,6 +13,8 @@ from kerala_sim.world.rng import stream
 
 from .crop_core import CropCore
 from .demography import Demography
+from .cuts import DEFAULT, apply_overlay, cache, cut_of, months_since
+from .cuts import world as world_at
 from .export import export_state
 from .finance import Finance
 from .fiscal import Fiscal
@@ -50,7 +52,9 @@ def next_label(label: str) -> str:
 class Sim:
     def __init__(self, state: V3State, levers: Levers, seed: int = 1962, shocks: bool = False, politics: bool = False, growth: bool = True, legislature: bool = False, government: bool = False, land: bool = False, society: bool = False):
         self.state, self.levers, self.seed, self.shocks = state, levers, int(seed), bool(shocks)
-        self.ledger = LedgerV3(state.ledger_pos, cash_share=float(levers.at("cash_share", "1961-12")))
+        self.cut = cut_of(state)                                                   # V3-73: the cutover label (1961-12 by default)
+        self.cut_year = int(self.cut[:4])
+        self.ledger = LedgerV3(state.ledger_pos, cash_share=float(levers.at("cash_share", self.cut)))
         self.m: dict = {"posts": []}
         self.history: list = []
         self.world = WorldBoundary(); self.crop = CropCore(); self.india = IndiaCore(); self.pricing = PricingCore(); self.production = Production(); self.households = Households()
@@ -90,8 +94,7 @@ class Sim:
         return self.levers.at(name, label or self.state.label)
 
     def n_month(self) -> int:
-        y, m = int(self.state.label[:4]), int(self.state.label[5:7])
-        return (y - 1961) * 12 + m - 12
+        return months_since(self.cut, self.state.label)
 
     def rng(self, channel: str, label: str | None = None):
         """Keyed generator: one stream per (seed, year, channel[:month])."""
@@ -155,15 +158,19 @@ class Sim:
         return self.history
 
 
-def load_state() -> V3State:
-    if CACHE.is_file():
-        return V3State.load(CACHE)
-    st = export_state()
-    CACHE.parent.mkdir(parents=True, exist_ok=True)
-    st.save(CACHE)
+def load_state(cut: str = DEFAULT) -> V3State:
+    """The v3 state at the cut (V3-73), cached in core_v3_out/state_<cut>.pkl."""
+    path = cache("state", cut, CACHE)
+    if path.is_file():
+        return V3State.load(path)
+    st = export_state(cut=cut, world=None if cut == DEFAULT else world_at(cut))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    st.save(path)
     return st
 
 
-def build(seed: int = 1962, shocks: bool = False, levers: Levers | None = None, state: V3State | None = None, politics: bool = False, growth: bool = True, legislature: bool = False, government: bool = False, land: bool = False, society: bool = False) -> Sim:
-    st = (state or load_state()).copy()
-    return Sim(st, levers or Levers.load(), seed=seed, shocks=shocks, politics=politics, growth=growth, legislature=legislature, government=government, land=land, society=society)
+def build(seed: int = 1962, shocks: bool = False, levers: Levers | None = None, state: V3State | None = None, politics: bool = False, growth: bool = True, legislature: bool = False, government: bool = False, land: bool = False, society: bool = False, cut: str = DEFAULT) -> Sim:
+    st = (state or load_state(cut)).copy()
+    lv = levers or Levers.load()
+    apply_overlay(lv, st)                                                          # V3-73: cut-specific calibration values (none at 1961-12)
+    return Sim(st, lv, seed=seed, shocks=shocks, politics=politics, growth=growth, legislature=legislature, government=government, land=land, society=society)

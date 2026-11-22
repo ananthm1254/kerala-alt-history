@@ -19,32 +19,35 @@ from pathlib import Path
 import numpy as np
 
 from ..world.levers import _set
+from .cuts import DEFAULT, cache
 
 OUT = Path(__file__).resolve().parents[2] / "core_v3_out"
 LAND_CACHE = OUT / "land_1961-12.pkl"
 SOC_CACHE = OUT / "society_1961-12.pkl"
 
 
-def load_land():
-    if not LAND_CACHE.is_file():
-        from .export import load_world
-        w = load_world()
+def load_land(cut: str = DEFAULT):
+    path = cache("land", cut, LAND_CACHE)                                  # V3-73: keyed by the cut
+    if not path.is_file():
+        from .cuts import world as world_at
+        w = world_at(cut)
         e = w.by_key["land"]
         hc = w.by_key["households"].cfg
         d = {"st": e.st, "sav_ring": e.sav_ring, "price_ring": e.price_ring, "cost_ring": e.cost_ring,
              "hcfg": {k: hc[k] for k in ("division_order", "community_order", "settlement_order", "rent_share")}}
         OUT.mkdir(parents=True, exist_ok=True)
-        LAND_CACHE.write_bytes(pickle.dumps(d, protocol=4))
-    return pickle.loads(LAND_CACHE.read_bytes())
+        path.write_bytes(pickle.dumps(d, protocol=4))
+    return pickle.loads(path.read_bytes())
 
 
-def load_society():
-    if not SOC_CACHE.is_file():
-        from .export import load_world
-        e = load_world().by_key["society"]
+def load_society(cut: str = DEFAULT):
+    path = cache("society", cut, SOC_CACHE)                                # V3-73: keyed by the cut
+    if not path.is_file():
+        from .cuts import world as world_at
+        e = world_at(cut).by_key["society"]
         OUT.mkdir(parents=True, exist_ok=True)
-        SOC_CACHE.write_bytes(pickle.dumps({"st": e.st, "last_lit": e.last_lit}, protocol=4))
-    return pickle.loads(SOC_CACHE.read_bytes())
+        path.write_bytes(pickle.dumps({"st": e.st, "last_lit": e.last_lit}, protocol=4))
+    return pickle.loads(path.read_bytes())
 
 
 class LandCore:
@@ -54,7 +57,7 @@ class LandCore:
         from ..land import core
         from ..world.engines import land as L
         self.core, self.L = core, L
-        d = load_land()
+        d = load_land(sim.cut)
         self.st, self.hcfg = d["st"], d["hcfg"]
         self.sav_ring, self.price_ring, self.cost_ring = list(d["sav_ring"]), list(d["price_ring"]), list(d["cost_ring"])
         self.dep_prev = float(np.maximum(sim.state.cells.deposits, 0.0).sum())
@@ -113,7 +116,7 @@ class SocietyCore:
     name = "society_core"
 
     def calibrate(self, sim) -> None:
-        d = load_society()
+        d = load_society(sim.cut)
         self.st = d["st"]
         self.lit = d["last_lit"]
         self.rows, self.sev = [], []

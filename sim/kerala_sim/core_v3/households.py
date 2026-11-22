@@ -33,7 +33,7 @@ class Households:
         s, cal, h = sim.state, sim.state.cal, sim.state.hist
         c = s.cells
         mk = s.marks
-        f = mk["flows_1961"]["1961-12"]
+        f = mk["flows_1961"][sim.cut]
         fl = lambda k: sum(v for kk, v in f.items() if kk.startswith(k))
         P = c.persons
         D, U, C_, K = P.shape
@@ -170,7 +170,7 @@ class Households:
         # ration share of each cell's rice by class: tilt scaled so the total matches the World's ration sales
         tilt = np.array(sim.L("ration.class_tilt"), float)
         ration_sales0 = cal["ration_value0"] if "ration_value0" in cal else 0.0
-        f = s.marks["flows_1961"]["1961-12"]
+        f = s.marks["flows_1961"][sim.cut]
         allm = s.marks["flows_1961"]
         ration_sales0 = sum(v for lab in allm for k, v in allm[lab].items() if k.startswith("sales:ration|")) / len(allm)     # 1961 monthly average (V3-32)
         cal["ration_value0"] = ration_sales0
@@ -204,7 +204,7 @@ class Households:
         cal["offset"] = (c.cons / seasf0 - raw) / np.maximum(cal["Ye0"], 1e-9)
         h["C_raw0"] = raw
         # household investment (housing, small enterprise, shares) as a share of saving
-        f = s.marks["flows_1961"]["1961-12"]
+        f = s.marks["flows_1961"][sim.cut]
         inv0 = sum(v for k, v in f.items() if k.startswith(("investment:housing|", "investment:small_enterprise|", "share_issue|")))
         cal["iota"] = inv0 / float(cal["Ye0"].sum())
 

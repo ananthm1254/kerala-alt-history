@@ -17,9 +17,10 @@ MAIN_RUNS = Path("C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/si
 RUN = "world-1961-01_1961-12-steer-s1961"
 
 
-def load_world(runs_root: Path = MAIN_RUNS, run: str = RUN):
+def load_world(runs_root: Path = MAIN_RUNS, run: str = RUN, cut: str | None = None):
     from kerala_sim.world import steer as S
-    st = S.validate({"year": 1962, "seeds": {"canon": 1962}, "start_from": f"{run}/world_approved", "reseed": True,
+    y1 = int(cut[:4]) + 1 if cut else 1962                                   # V3-73: the first simulated year after the cut
+    st = S.validate({"year": y1, "seeds": {"canon": y1}, "start_from": f"{run}/world_approved", "reseed": True,
                      "clear_halt": True, "autonomy": {"autonomous": True}})
     return S.load_world(st, runs_root=Path(runs_root))
 
@@ -79,17 +80,21 @@ def _indicators(run_dir: Path) -> dict:
     return {r["period"]: r for r in rows}
 
 
-def export_state(world=None, runs_root: Path = MAIN_RUNS, run: str = RUN) -> V3State:
+def export_state(world=None, runs_root: Path = MAIN_RUNS, run: str | None = None, cut: str = "1961-12") -> V3State:
+    """V3-73: `cut` is the cutover label (cuts.RUNS names the approved run); the flows are that run's year (months.json, indicators.csv).
+    The marks keep their old names (flows_1961, output_series_1961, ...) so old pickles load: read them as "of the cut year"."""
     from kerala_sim.world.crosswalk import slot_division
+    from .cuts import RUNS
+    run = run or RUNS[cut]
     lv = Levers.load()
-    SETTLEMENT_INCOME = np.array(lv.at("export.settlement_income", "1961-12"), float)     # V3-1
-    PARTICIPATION = np.array(lv.at("export.participation", "1961-12"), float)             # V3-2
-    EMP_PROPENSITY = np.array(lv.at("labour.emp_chance", "1961-12"), float)               # V3-3
-    w = world or load_world(runs_root, run)
+    SETTLEMENT_INCOME = np.array(lv.at("export.settlement_income", cut), float)     # V3-1
+    PARTICIPATION = np.array(lv.at("export.participation", cut), float)             # V3-2
+    EMP_PROPENSITY = np.array(lv.at("labour.emp_chance", cut), float)               # V3-3
+    w = world or load_world(runs_root, run, cut=None if cut == "1961-12" else cut)
     run_dir = Path(runs_root) / run
     fl = _flows_1961(run_dir)
     ind = _indicators(run_dir)
-    last = ind["1961-12"]
+    last = ind[cut]
     hh = w.by_key["households"]
     hm = w.state["households"]["month"]
     D, U, C, K = hh.D, hh.U, hh.C, hh.K
@@ -115,7 +120,11 @@ def export_state(world=None, runs_root: Path = MAIN_RUNS, run: str = RUN) -> V3S
     t_cls, t_div, t_com = (t * inc_total / t.sum() for t in (t_cls, t_div, t_com))
     seed = P * SETTLEMENT_INCOME[None, :, None, None]
     net = rake(seed, [((3,), t_cls), ((0,), t_div), ((2,), t_com)])
-    tax_k = np.array(hm["direct_tax_by_class_lakh"], float)
+    if "direct_tax_by_class_lakh" in hm:
+        tax_k = np.array(hm["direct_tax_by_class_lakh"], float)
+    else:                                                    # V3-73 (estimate): no class split in the World (the 1960-12 cut): the 1961-12 shares x the month's flow
+        d_tax = sum(v for k, v in fl["flows"][cut].items() if k.startswith("tax:direct|"))
+        tax_k = np.array(lv.at("export.direct_tax_class_share", cut), float) * d_tax
     cls_net = net.sum(axis=(0, 1, 2))
     tax = net * (tax_k / np.maximum(cls_net, 1e-300))[None, None, None, :]
     gross = net + tax
@@ -163,7 +172,7 @@ def export_state(world=None, runs_root: Path = MAIN_RUNS, run: str = RUN) -> V3S
         "rice_stock_months": float(last["rice_stock_months"]),
         "unemployment_pct": float(last["labour_unemployment_pct"]),
     }
-    st = V3State(label="1961-12", pop=pop, cells=cells, sec=sec, ledger_pos=pos, sc=sc)
+    st = V3State(label=cut, pop=pop, cells=cells, sec=sec, ledger_pos=pos, sc=sc)
     st.bank_nonfin = sc["bank_capital"] - float(pos[INSTITUTIONS.index("bank")].sum())
     # ---- the World's values at the cutover (round trip and cutover checks)
     imp = w.state["imports"]["month"]
@@ -188,5 +197,6 @@ def export_state(world=None, runs_root: Path = MAIN_RUNS, run: str = RUN) -> V3S
         "gamma": [float(hh.cfg["gamma_1960"][g_]) * float(hh.cfg["price_1952_to_1960"]) for g_ in GOODS],
         "settlement_price": [float(hh.cfg["settlement_price"][u]) for u in SETTLEMENTS], "goods_to_sector": hh.cfg["goods_to_sector"],
         "export_lines": {k: float(v["lakh"]) for k, v in w.state["econ_m"]["exports"]["lines"].items()},
+        "cut_label": cut,
     }
     return st

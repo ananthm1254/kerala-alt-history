@@ -38,9 +38,9 @@ class IndiaCore:
         qmult = L("india.q_bar") * float(np.clip(1.0 + L("india.g_h") * hh + L("india.g_B") * B - L("india.g_z") * z, L("india.q_min"), L("india.q_max")))
         qmult *= (1.0 - ban * (1.0 - L("india.ban_leak")))
         f = float(np.clip(L("india.f_bar") + L("india.psi_B") * max(0.0, -B), 0.0, L("india.f_max")))
-        f0 = float(sim.L("india.f_bar", "1961-12"))
+        f0 = float(sim.L("india.f_bar", sim.cut))
         # Kerala's own tariff change (average rise over the cutover) provokes retaliation
-        tar = np.array(sim.L("import.tariff"), float); tar0 = np.array(sim.L("import.tariff", "1961-12"), float)
+        tar = np.array(sim.L("import.tariff"), float); tar0 = np.array(sim.L("import.tariff", sim.cut), float)
         tau_kl = max(0.0, float((1.0 + tar.mean()) / (1.0 + tar0.mean()) - 1.0))
         tau_x = float(np.clip(L("india.tau_bar") - L("india.th_B") * B + L("india.th_retal") * tau_kl, 0.0, L("india.tau_max")))
         cf = L("india.c_f")
@@ -53,7 +53,7 @@ class IndiaCore:
         sig = float(sim.L("india.sigma_x"))
         share = np.array(sim.L("india.export_share"), float)
         pwr = float(sim.L("india.f_export_pass"))
-        rel = (1.0 + ind["tau_x"]) * (1.0 + pwr * float(sim.L("india.c_f")) * ind["f"]) / (1.0 + pwr * float(sim.L("india.c_f")) * float(sim.L("india.f_bar", "1961-12")))
+        rel = (1.0 + ind["tau_x"]) * (1.0 + pwr * float(sim.L("india.c_f")) * ind["f"]) / (1.0 + pwr * float(sim.L("india.c_f")) * float(sim.L("india.f_bar", sim.cut)))
         return 1.0 - share + share * rel ** (-sig)
 
     def rice_legs(self, sim, D: float, inv_rice: float, q_rice: float) -> tuple[float, float, float, float, float]:

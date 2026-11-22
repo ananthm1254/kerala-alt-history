@@ -1759,6 +1759,10 @@ levers:
     value: 1
   rice.crop_real:
     changes:
+    - from: 1960-07
+      value: 1.0632
+    - from: 1961-07
+      value: 1.0
     - from: 1962-07
       value: 1.0887
     - from: 1963-07
@@ -2589,3 +2593,13 @@ levers:
     tier: calibration
     unit: table
     value: {halls: 340, libraries: 3520, troupes: 400, circulation: 474000, films_year: 8, s_dom: 0.30, books_month: 40}
+  export.direct_tax_class_share:
+    value: [0.47272, 0.00074, 0.04465, 0.01485, 0.07118, 0.39585]
+    unit: share of the households' direct tax by class (owner, tenant, labourer, worker, middle, business)
+    tier: calibration
+    note: 'V3-73 (estimate): used only when the World at the cut carries no direct tax by class (the 1960-12 World: the households tax link was in shadow until July 1961). The shares are the approved 1961-12 World''s, applied to the cut month''s direct tax flow (months.json tax:direct)'
+  ration.cost_recovery:
+    value: 0
+    unit: switch
+    tier: policy
+    note: 'V3-73: 1 = the ration issue price is repriced each month to the scheme''s own unit cost of the month before (home procurement at the open price plus imports at the landed price, per maund supplied), set as a dated change of ration.price (the steer''s food.ration.subsidy_mode 1 at subsidy 0, repriced monthly: the 1961 cost recovery). 0 = ration.price as dated'

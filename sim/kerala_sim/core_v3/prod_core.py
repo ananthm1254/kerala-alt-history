@@ -12,14 +12,18 @@ import pickle
 from pathlib import Path
 
 import numpy as np
+from .cuts import DEFAULT, cache
 
 CACHE = Path(__file__).resolve().parents[2] / "core_v3_out" / "prod_1961.pkl"
 
 
-def load_prod():
-    if not CACHE.is_file():
-        from .export import load_world
-        w = load_world()
+def load_prod(cut: str = DEFAULT):
+    """V3-73: keyed by the cut; va_1961/va_1960/wage1961/y1961 are the values of the cut year and the year before (names kept for the old cache)."""
+    path = cache("prod", cut, CACHE, year_only=True)
+    cy = cut[:4]
+    if not path.is_file():
+        from .cuts import world as world_at
+        w = world_at(cut)
         p = w.by_key["prod"]
         yrs = p.years
         lab = w.get("labour.month", "v3")
@@ -27,12 +31,12 @@ def load_prod():
         va = lambda y: np.array([yrs[y]["year"]["sectors"][s]["va_real_lakh"] for s in p.cat.sectors]) if hasattr(p.cat, "sectors") else None
         from ..prod.catalog import SECTORS
         v = lambda y: np.array([yrs[y]["year"]["sectors"][s]["va_real_lakh"] for s in SECTORS], float)
-        d = {"st": p.st, "twin": p.twin, "base": p.base, "real_index": float(p.real_index), "va_1961": v("1961"), "va_1960": v("1960"),
+        d = {"st": p.st, "twin": p.twin, "base": p.base, "real_index": float(p.real_index), "va_1961": v(cy), "va_1960": v(str(int(cy) - 1)),
              "wage1961": float(np.mean([sw[k] / p.base["_wage"][k] for k in sw if k in p.base["_wage"] and p.base["_wage"][k]])),
              "y1961": {k: x for k, x in w.get("econ.year", "v3").items() if not isinstance(x, (dict, list))}}
-        CACHE.parent.mkdir(parents=True, exist_ok=True)
-        CACHE.write_bytes(pickle.dumps(d, protocol=4))
-    return pickle.loads(CACHE.read_bytes())
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(pickle.dumps(d, protocol=4))
+    return pickle.loads(path.read_bytes())
 
 
 class ProdCore:
@@ -41,7 +45,7 @@ class ProdCore:
     def calibrate(self, sim) -> None:
         from ..prod import catalog
         s, cal, h = sim.state, sim.state.cal, sim.state.hist
-        self.d = load_prod()
+        self.d = load_prod(sim.cut)
         self.par = catalog.load_params()
         self.cat = catalog.load(self.par)
         self.st, self.twin = self.d["st"], self.d["twin"]

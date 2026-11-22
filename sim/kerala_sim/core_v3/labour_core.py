@@ -28,6 +28,7 @@ import numpy as np
 
 from ..world.kits import bargain as bg
 from .state import SECTORS
+from .cuts import DEFAULT, cache
 
 OUT = Path(__file__).resolve().parents[2] / "core_v3_out"
 CACHE = OUT / "labour_1961-12.pkl"
@@ -35,15 +36,16 @@ BLOCS = ("left", "congress", "other")
 DAYS = 26.0
 
 
-def load_labour() -> dict:
-    if not CACHE.is_file():
-        from .export import load_world
-        e = load_world().by_key["labour"]
+def load_labour(cut: str = DEFAULT) -> dict:
+    path = cache("labour", cut, CACHE)                                     # V3-73: keyed by the cut
+    if not path.is_file():
+        from .cuts import world as world_at
+        e = world_at(cut).by_key["labour"]
         d = {"units": {k: dict(v) for k, v in e.units.items()}, "cfg": e.cfg, "agri_w": float(e.agri_w),
              "cpi": dict(e.cpi), "cpi_base": float(e.cpi_base or 1.0)}
         OUT.mkdir(parents=True, exist_ok=True)
-        CACHE.write_bytes(pickle.dumps(d, protocol=4))
-    return pickle.loads(CACHE.read_bytes())
+        path.write_bytes(pickle.dumps(d, protocol=4))
+    return pickle.loads(path.read_bytes())
 
 
 def logit(p: float) -> float:
@@ -60,7 +62,7 @@ class LabourCore:
 
     def calibrate(self, sim) -> None:
         s, L = sim.state, sim.L
-        d = load_labour()
+        d = load_labour(sim.cut)
         self.cfg = d["cfg"]
         self.bp = dict(self.cfg["bargain"])
         spec = L("labour.units")
@@ -74,7 +76,7 @@ class LabourCore:
                 "psi": float(u["psi"]), "kappa": float(u["kappa"]), "applied": bool(u.get("applied", True)), "hl": bool(u.get("headload", False)),
                 "blocs": np.array(u["blocs"], float) / max(sum(u["blocs"]), 1e-12),
                 "W": 1.0, "W0": 1.0, "rounds": True, "mil": float(leg["mil"]) if leg else float(u["mil"]),
-                "next": leg["next"] if leg else str(u["first_due"]), "last": leg["last"] if leg else "1961-12", "W_last": 1.0,
+                "next": leg["next"] if leg else str(u["first_due"]), "last": leg["last"] if leg else sim.cut, "W_last": 1.0,
                 "a": 0.0, "D": 0.0, "on": False, "G": 0.0, "S": 0.0,
             }
         ch = s.hist["cpi_hist"]

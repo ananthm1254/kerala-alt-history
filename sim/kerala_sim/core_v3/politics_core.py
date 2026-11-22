@@ -12,19 +12,21 @@ import pickle
 from pathlib import Path
 
 import numpy as np
+from .cuts import DEFAULT, cache
 
 CACHE = Path(__file__).resolve().parents[2] / "core_v3_out" / "pw_1961-12.pkl"
 IDX_WORKER, IDX_LABOURER, IDX_BUSINESS = 3, 2, 5
 
 
-def load_pw():
-    if CACHE.is_file():
-        return pickle.loads(CACHE.read_bytes())
-    from .export import load_world
-    pw = load_world().by_key["politics"].pw
-    CACHE.parent.mkdir(parents=True, exist_ok=True)
-    CACHE.write_bytes(pickle.dumps(pw, protocol=4))
-    return pickle.loads(CACHE.read_bytes())
+def load_pw(cut: str = DEFAULT):
+    path = cache("pw", cut, CACHE)                                         # V3-73: keyed by the cut
+    if path.is_file():
+        return pickle.loads(path.read_bytes())
+    from .cuts import world as world_at
+    pw = world_at(cut).by_key["politics"].pw
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(pickle.dumps(pw, protocol=4))
+    return pickle.loads(path.read_bytes())
 
 
 class PoliticsCore:
@@ -32,7 +34,7 @@ class PoliticsCore:
 
     def calibrate(self, sim) -> None:
         s, cal, h = sim.state, sim.state.cal, sim.state.hist
-        self.pw = load_pw()
+        self.pw = load_pw(sim.cut)
         pw = self.pw
         S, C, K, L = pw.G.shape
         self.shape = (S, C, K, L)
@@ -46,6 +48,11 @@ class PoliticsCore:
         h["peff_prev"] = Peff0
         h["csa_prev"] = (s.cells.cons / seasf) / np.maximum(P, 1e-9)
         h["gdp_hist"] = []
+        if sim.cut == DEFAULT:
+            self.g_cut = 0.0145                                                   # the World's 1961 real growth (1.45 percent)
+        else:                                                                     # V3-73: the World's real growth in the cut year
+            from .prod_core import load_prod
+            self.g_cut = float(load_prod(sim.cut)["y1961"]["real_growth_pct"]) / 100.0
         h["q_year"] = [float(s.sec.output.sum())] * 0
 
     def _to_seats(self, x, P) -> np.ndarray:
@@ -86,9 +93,9 @@ class PoliticsCore:
         qh.append(q)
         pop_g = float(np.log(P.sum() / s.marks["pop_total"]))
         if len(qh) >= 13:
-            growth_total = float(np.sum(qh[-12:]) / np.sum(qh[-24:-12]) - 1.0) if len(qh) >= 24 else 0.0145
+            growth_total = float(np.sum(qh[-12:]) / np.sum(qh[-24:-12]) - 1.0) if len(qh) >= 24 else self.g_cut
         else:
-            growth_total = 0.0145
+            growth_total = self.g_cut
         pg = (cal["cbr0"] - cal["cdr0"]) / 1000.0
         growth = (1.0 + growth_total) / (1.0 + pg) - 1.0
         u_in = float(sim.L("politics.unemployment_default")) * m["unemp_rate"] / cal.get("u_ref", s.marks["unemployment_rate"])

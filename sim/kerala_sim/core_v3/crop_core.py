@@ -20,6 +20,8 @@ from pathlib import Path
 import numpy as np
 
 from . import kits
+from .cuts import DEFAULT, cache
+from .cuts import world as world_at
 
 CACHE = Path(__file__).resolve().parents[2] / "core_v3_out" / "plantations_1961.pkl"
 SHARES = np.array([0.40, 0.45, 0.15])                   # kits.CROPS: virippu, mundakan, puncha
@@ -30,16 +32,16 @@ PL_CHANNEL = {"rubber": "rubber", "tea": "tea", "coffee": "pepper"}     # world_
 SPICE_LINES = ("pepper", "cardamom")
 
 
-def load_plantations() -> dict:
-    if not CACHE.is_file():
-        from .export import load_world
-        w = load_world()
+def load_plantations(cut: str = DEFAULT) -> dict:
+    path = cache("plantations", cut, CACHE, year_only=True)               # V3-73: keyed by the cut
+    if not path.is_file():
+        w = world_at(cut)
         p = w.by_key["plantations"]
         o = w.get("plantations.output", "v3")
         d = {"models": p.models, "unit_value": dict(p.unit_value), "tonnes": dict(o["tonnes"]), "rel": dict(o["rel_price"]), "label": p.last}
-        CACHE.parent.mkdir(parents=True, exist_ok=True)
-        CACHE.write_bytes(pickle.dumps(d, protocol=4))
-    return pickle.loads(CACHE.read_bytes())
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(pickle.dumps(d, protocol=4))
+    return pickle.loads(path.read_bytes())
 
 
 def coconut_seed(first: int = 1930) -> dict:
@@ -58,14 +60,14 @@ class CropCore:
 
     def calibrate(self, sim) -> None:
         s, cal, h = sim.state, sim.state.cal, sim.state.hist
-        self.on = float(sim.L("crop.on", "1961-12")) > 0
+        self.on = float(sim.L("crop.on", sim.cut)) > 0
         cal["crop_on"] = self.on
         if not self.on:
             return
-        ps = float(sim.L("crop.paddy_share", "1961-12"))
+        ps = float(sim.L("crop.paddy_share", sim.cut))
         cal["season0_rice"] = float(self.profile(11, np.ones(3), ps, 1.0))     # December of the plain profile at this paddy share
         # ---- plantations
-        d = load_plantations()
+        d = load_plantations(sim.cut)
         self.pl = {c: copy.deepcopy(d["models"][c]) for c in PL_CROPS}
         self.pl_uv = d["unit_value"]
         self.pl_rel0 = d["rel"]
@@ -76,7 +78,7 @@ class CropCore:
         h["pl_tonnes"] = dict(d["tonnes"])
         # ---- coconut
         self.co_plant = coconut_seed()
-        self.co_ref = self.co_bearing(1961, sim)
+        self.co_ref = self.co_bearing(sim.cut_year, sim)
         h["co_idx"] = 1.0
         h["co_price_ema"] = 1.0
 
@@ -89,9 +91,9 @@ class CropCore:
 
     def year_factor(self, sim, Y: int) -> float:
         """f(Y): the real crop of agricultural year Y over the model's own rain-weighted index of the same crops."""
-        if Y <= 1961 or sim.shocks:                                # in an ensemble the drawn rain is the weather (CROP-LAYER 2.1)
+        if Y <= sim.cut_year or sim.shocks:                                # in an ensemble the drawn rain is the weather (CROP-LAYER 2.1)
             return 1.0
-        real = float(sim.L("rice.crop_real", f"{Y}-07"))
+        real = float(sim.L("rice.crop_real", f"{Y}-07")) / float(sim.L("rice.crop_real", f"{sim.cut_year}-07"))     # V3-73: over the cut year's crop (1.0 at the 1961-12 cut)
         if real <= 0:
             return 1.0
         ri = self.rain_idx(sim, Y)
@@ -111,11 +113,11 @@ class CropCore:
         """Season factor of calendar month (y, mo) of rice_food."""
         ps = float(sim.L("crop.paddy_share"))
         other = float(sim.L("crop.other_food"))
-        if y <= 1961:
+        if y <= sim.cut_year:
             idx = np.ones(3)
         else:
             cur = self.rain_idx(sim, y)
-            prev = self.rain_idx(sim, y - 1) if y - 1 > 1961 else np.ones(3)        # the 1961-62 crop is the neutral reference (V3-9)
+            prev = self.rain_idx(sim, y - 1) if y - 1 > sim.cut_year else np.ones(3)        # the 1961-62 crop is the neutral reference (V3-9)
             fc, fp = self.year_factor(sim, y), self.year_factor(sim, y - 1)
             vir = cur[0] * fc
             mun = (prev[1] * fp) if mo <= 2 else (cur[1] * fc)
@@ -125,7 +127,7 @@ class CropCore:
 
     # ---- coconut
     def co_bearing(self, Y: int, sim) -> float:
-        lag = int(round(float(sim.L("crop.coconut.bearing_lag", "1961-12"))))
+        lag = int(round(float(sim.L("crop.coconut.bearing_lag", sim.cut))))
         return float(sum(a for yp, a in self.co_plant.items() if yp <= Y - lag))
 
     def step(self, sim) -> None:
@@ -150,12 +152,12 @@ class CropCore:
         # ---- coconut: the price signal each month, the index each January
         rel_co = float(wp["coconut_oil"]) * E / max(cpi_rel, 1e-9)
         h["co_price_ema"] = h["co_price_ema"] + (rel_co - h["co_price_ema"]) / 12.0
-        if mo == 1 and y >= 1962:
+        if mo == 1 and y > sim.cut_year:
             base = float(sim.L("crop.coconut.plant_ha"))
             el = float(sim.L("crop.coconut.plant_elast"))
             self.co_plant[y - 1] = self.co_plant.get(y - 1, 0.0) if y - 1 <= 1961 else base * max(h["co_price_ema"], 1e-6) ** el
             g = float(sim.L("crop.coconut.yield_growth"))
-            h["co_idx"] = self.co_bearing(y, sim) / max(self.co_ref, 1e-9) * (1.0 + g) ** (y - 1961)
+            h["co_idx"] = self.co_bearing(y, sim) / max(self.co_ref, 1e-9) * (1.0 + g) ** (y - sim.cut_year)
         vol["coconut_coir"] = h["co_idx"]
         m["season_crop"], m["crop_volume"] = season, vol
         m["crop"] = {"rice_season": season["rice_food"], "pl_index": vol["plantations"], "co_idx": h["co_idx"], "pl_tonnes": dict(q)}

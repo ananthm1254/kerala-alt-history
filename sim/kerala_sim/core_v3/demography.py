@@ -7,18 +7,20 @@ import pickle
 from pathlib import Path
 
 import numpy as np
+from .cuts import DEFAULT, cache
 
 CACHE = Path(__file__).resolve().parents[2] / "core_v3_out" / "demog_1961-12.pkl"
 
 
-def load_core():
+def load_core(cut: str = DEFAULT):
     """The World demography engine cohort array (80 taluk slots x 3 settlements x 101 ages x 2 sexes x 5 communities) and its 1961-12 offsets, cached."""
-    if not CACHE.is_file():
-        from .export import load_world
-        dm = load_world().by_key["demography"]
-        CACHE.parent.mkdir(parents=True, exist_ok=True)
-        CACHE.write_bytes(pickle.dumps({"core": dm.core, "off": dm.off}, protocol=4))
-    return pickle.loads(CACHE.read_bytes())
+    path = cache("demog", cut, CACHE)                                      # V3-73: keyed by the cut
+    if not path.is_file():
+        from .cuts import world as world_at
+        dm = world_at(cut).by_key["demography"]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(pickle.dumps({"core": dm.core, "off": dm.off}, protocol=4))
+    return pickle.loads(path.read_bytes())
 
 
 
@@ -34,7 +36,7 @@ class Demography:
         cal["pop_w"] = s.cells.cs.copy()
         self.cohort = float(sim.L("demog.cohort")) > 0.0
         if self.cohort:
-            d = load_core()
+            d = load_core(sim.cut)
             self.core, self.off = d["core"], d["off"]
 
     def step_cohort(self, sim) -> None:

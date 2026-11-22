@@ -17,7 +17,7 @@ class Fiscal:
 
     def calibrate(self, sim) -> None:
         s, cal, h = sim.state, sim.state.cal, sim.state.hist
-        f = s.marks["flows_1961"]["1961-12"]
+        f = s.marks["flows_1961"][sim.cut]
         fl = lambda k: sum(v for kk, v in f.items() if kk.startswith(k))
         allm = s.marks["flows_1961"]
         fa = lambda k: sum(v for lab in allm for kk, v in allm[lab].items() if kk.startswith(k)) / len(allm)    # a 1961 monthly average (V3-32)
@@ -37,7 +37,7 @@ class Fiscal:
         cal["Q_m0"] = cal["M_gov0"] * 1e5 / (disc * P_proc)
         cal["P_im_rice_rel"] = disc
         cal["ration_price0"] = cal["P_r0"]
-        cal["sales_rate0"] = float(sim.L("tax.sales.rate", "1961-12"))
+        cal["sales_rate0"] = float(sim.L("tax.sales.rate", sim.cut))
         # tax yields at the cutover: sales, land, customs, excise, other (indirect 360.8 + state enterprises)
         ind_dec = fl("tax:indirect|")
         ind0 = fa("tax:indirect|")
@@ -48,7 +48,7 @@ class Fiscal:
         B_sales0 = float(c0[list(TAX_GOODS)].sum())
         T_sales0 = yields["st"] / 12.0
         T_land0 = yields["lt"] / 12.0
-        tar0 = np.array(sim.L("import.tariff", "1961-12"), float)
+        tar0 = np.array(sim.L("import.tariff", sim.cut), float)
         m_avg = fa("import|firm|row") / fl("import|firm|row")                       # 1961 average imports over December imports
         T_cust0 = float((cal["M0"] * tar0 / (1.0 + tar0)).sum()) * m_avg
         T_exc0 = float(sim.L("tax.excise.yield0_annual")) / 12.0

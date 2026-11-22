@@ -11,18 +11,20 @@ import pickle
 from pathlib import Path
 
 from ..world.contract import Result, Tick
+from .cuts import DEFAULT, cache
 
 CACHE = Path(__file__).resolve().parents[2] / "core_v3_out" / "gov_1961-12.pkl"
 
 
-def load_gov():
-    if not CACHE.is_file():
-        from .export import load_world
-        g = load_world().by_key["government"]
+def load_gov(cut: str = DEFAULT):
+    path = cache("gov", cut, CACHE)                                        # V3-73: keyed by the cut
+    if not path.is_file():
+        from .cuts import world as world_at
+        g = world_at(cut).by_key["government"]
         g.cat = None
-        CACHE.parent.mkdir(parents=True, exist_ok=True)
-        CACHE.write_bytes(pickle.dumps(g, protocol=4))
-    g = pickle.loads(CACHE.read_bytes())
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(pickle.dumps(g, protocol=4))
+    g = pickle.loads(path.read_bytes())
     g.stop_on_fork = False
     return g
 
@@ -63,7 +65,7 @@ class GovernmentCore:
     name = "government_core"
 
     def calibrate(self, sim) -> None:
-        self.gov = load_gov()
+        self.gov = load_gov(sim.cut)
         self.fac = Facade()
         self.proposed: list[dict] = []
         self.adopted: list[dict] = []

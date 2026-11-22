@@ -158,7 +158,7 @@ class DemandCore:
         Dm = (c0[:, None] * cal["Mgs"]).sum(axis=0)
         alloc_i, alloc_g, alloc_p = (np.array(sim.L(k), float) for k in ("alloc.invest", "alloc.gov", "alloc.plan"))
         cal["alloc_i"], cal["alloc_g"], cal["alloc_p"] = alloc_i / alloc_i.sum(), alloc_g / alloc_g.sum(), alloc_p / alloc_p.sum()
-        f = s.marks["flows_1961"]["1961-12"]
+        f = s.marks["flows_1961"][sim.cut]
         fl = lambda k: sum(v for kk, v in f.items() if kk.startswith(k))
         cal["I_hh0"] = cal["hh_invest0"]
         cal["G_purch0"] = fl("gov_purchase:budget|") + fl("gov_purchase:development|")
@@ -203,7 +203,7 @@ class DemandCore:
         mk = s.marks["imports_goods"]
         g9 = {"sugar": mk["sugar"], "other_food": mk["other_food"], "cloth": mk["cloth"], "kerosene_fuel": mk["kerosene_fuel"],
               "fuel_inputs": mk["fuel_inputs"], "raw_cashew": mk["raw_cashew"], "machinery": mk["machinery"],
-              "intermediates": mk["intermediates"] + mk["coal"] + mk["cotton"], "other_consumer": mk["other_consumer"]}
+              "intermediates": mk["intermediates"] + mk.get("coal", 0.0) + mk.get("cotton", 0.0), "other_consumer": mk["other_consumer"]}
         cal["M0"] = np.array([g9[g] for g in IMPORT_GROUPS])
         cal["M_other_firm0"] = fl("import|firm|row") - cal["M0"].sum()
         cal["M_hh0"] = fl("import|hh|row")
@@ -230,7 +230,7 @@ class DemandCore:
         # ---- imports (behavioural, Armington) before demand so that spill into domestic demand is known
         sig = np.array(sim.L("import.sigma"), float)
         tar = np.array(sim.L("import.tariff"), float)
-        tar0 = np.array(sim.L("import.tariff", "1961-12"), float)
+        tar0 = np.array(sim.L("import.tariff", sim.cut), float)
         PMg = m["import_world"] * m["E"] * (1.0 + tar) / (1.0 + tar0)                # landed price index by group
         cg = m["cons_goods"]                                                          # nominal consumer spending by good paid to firms
         Cr = cg / np.maximum(m["Peff"], 1e-9)

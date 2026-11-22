@@ -23,7 +23,7 @@ class Finance:
 
     def calibrate(self, sim) -> None:
         s, cal, h, L = sim.state, sim.state.cal, sim.state.hist, sim.ledger
-        f = s.marks["flows_1961"]["1961-12"]
+        f = s.marks["flows_1961"][sim.cut]
         fl = lambda k: sum(v for kk, v in f.items() if kk.startswith(k))
         hh_dep = L.p("hh", "deposits")
         b0 = float(sim.L("rbk.bank_rate"))                              # V3-52: the dated Bank Rate level at the cutover (0.04; the legacy mark stored 0.03): the spreads are solved against it so the cutover rates are unchanged

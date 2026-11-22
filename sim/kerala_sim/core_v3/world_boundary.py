@@ -28,8 +28,9 @@ class WorldBoundary:
             W[g] = np.array([sum(lines.get(k, 0.0) for k, ch in mp.items() if ch == c) / max(tot, 1e-9) for c in PRICE_CHANNELS])
         cal["export_channel_w"] = W
         kits.rain_arrays()                                  # load the rain table once (pandas stays out of the monthly loop)
-        cal["weather_year"] = {1961: 1961}
-        cal["rice_idx"] = {1961: {"virippu": 1.0, "mundakan": 1.0, "puncha": 1.0}}      # V3-9: the 1961 crops are neutral (legacy December utilisation = the plain profile)
+        cy = sim.cut_year                                    # V3-73: the cut year's crops are the neutral reference
+        cal["weather_year"] = {cy: cy}
+        cal["rice_idx"] = {cy: {"virippu": 1.0, "mundakan": 1.0, "puncha": 1.0}}      # V3-9: the 1961 crops are neutral (legacy December utilisation = the plain profile)
         cal["price_u"] = np.zeros(len(PRICE_CHANNELS))
         cal["world_price"] = np.ones(len(PRICE_CHANNELS))
         cal["border"] = {"plantations": 1.0, "coconut_coir": 1.0, "cashew": 1.0}
@@ -78,6 +79,6 @@ class WorldBoundary:
         sim.m["E"] = E
         sim.m["border"] = {g: (float(w @ wp) + (1.0 - float(w.sum()))) * E for g, w in cal["export_channel_w"].items()}
         # world prices of imported goods: the recorded post-1961 path is not loaded (V3-10): a lever for their annual drift
-        n = (y - 1962) * 12 + mo
+        n = sim.n_month()                                   # months since the cut (V3-73; was (y - 1962) * 12 + mo)
         cal["import_world_idx"] = (1.0 + float(sim.L("world.import_inflation"))) ** (n / 12.0)
         sim.m["import_world"] = cal["import_world_idx"]

@@ -21,24 +21,26 @@ from pathlib import Path
 import numpy as np
 
 from ..world import acts_contract as ac
+from .cuts import DEFAULT, cache
 
 CACHE = Path(__file__).resolve().parents[2] / "core_v3_out" / "leg_1961-12.pkl"
 HELD_NOTE = "held: no v3 owner"
 
 
-def load_leg():
-    if not CACHE.is_file():
-        from .export import load_world
-        CACHE.parent.mkdir(parents=True, exist_ok=True)
-        CACHE.write_bytes(pickle.dumps(load_world().by_key["legislature"].leg, protocol=4))
-    return pickle.loads(CACHE.read_bytes())
+def load_leg(cut: str = DEFAULT):
+    path = cache("leg", cut, CACHE)                                        # V3-73: keyed by the cut
+    if not path.is_file():
+        from .cuts import world as world_at
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(pickle.dumps(world_at(cut).by_key["legislature"].leg, protocol=4))
+    return pickle.loads(path.read_bytes())
 
 
 class LegislatureCore:
     name = "legislature_core"
 
     def calibrate(self, sim) -> None:
-        self.leg = load_leg()
+        self.leg = load_leg(sim.cut)
         self.register: list[dict] = []
         self.inline: dict[str, dict] = {}            # bill key -> {"effects", "commence", "id"}
         self.pending: list[dict] = []                # bills waiting for their introduction month
