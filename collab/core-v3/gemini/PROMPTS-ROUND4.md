@@ -14,7 +14,7 @@ One prompt for Neon at medium. It asks for one engine only, so the answer goes d
 ## Prompt 7: Neon, medium (urban system)
 
 I am building a monthly stock-flow-consistent (SFC) simulation of Kerala as an independent small open economy from the 1960s to the present. It has:
-- about 17 million people in 1961, rising to the mid-30s millions later;
+- about 23 million people in 1962, growing about 2.2% a year then (the kingdom covers today's Kerala plus South Canara);
 - 76 taluks in four divisions;
 - one signed balance sheet, with households, firms, banks, the state and an informal credit sector;
 - a production table by sector: rice, plantations, coir and cashew, fishing, factory industry, construction, trade, transport, public and other services;
