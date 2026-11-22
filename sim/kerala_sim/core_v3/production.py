@@ -22,7 +22,7 @@ class Production:
         s, cal = sim.state, sim.state.cal
         sec = s.sec
         season0 = np.ones(13)
-        season0[RICE] = float(kits.rice_profile()[11])           # December of the plain profile = 1.6104
+        season0[RICE] = float(cal["season0_rice"]) if cal.get("crop_on") else float(kits.rice_profile()[11])      # December of the plain profile (1.6104 at the area paddy share); V3-62: crop.paddy_share
         cal["season0"] = season0
         cal["uref"] = sec.util / season0
         cal["n0"] = sec.output / season0                             # normal (deseasonalised) output at the cutover = demand at the cutover
@@ -40,7 +40,7 @@ class Production:
 
     def season(self, sim) -> np.ndarray:
         se = np.ones(13)
-        se[RICE] = sim.m["rice_profile_m"]
+        se[RICE] = sim.m["season_crop"]["rice_food"] if sim.state.cal.get("crop_on") else sim.m["rice_profile_m"]
         return se
 
     def step(self, sim) -> None:
@@ -51,7 +51,12 @@ class Production:
         q = np.zeros(13)
         sl = SUPPLY_LED
         q[sl] = sec.cap[sl] * season[sl] * cal["uref"][sl]
-        q[RICE] *= float(sim.L("rice.supply_factor"))                           # V3-37: the home rice trend
+        if cal.get("crop_on"):                                                    # V3-62..65: the crop layer (crop_core) owns these three volumes
+            vol = m["crop_volume"]
+            q[1] *= vol["plantations"]
+            q[2] *= vol["coconut_coir"]
+        else:
+            q[RICE] *= float(sim.L("rice.supply_factor"))                       # V3-37: the home rice trend
         dl = DEMAND_LED
         lam = float(sim.L("prod.adjust"))
         inv_star = cal["inv_mult"] * h["sales_ema"]

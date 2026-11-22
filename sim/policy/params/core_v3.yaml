@@ -1752,3 +1752,107 @@ levers:
     tier: policy
     unit: switch
     value: 1
+  crop.on:
+    note: 'V3-62..65: 1 = the crop layer (crop_core: rice by agricultural year on its harvest months, the paddy value share, the wrapped legacy plantations vintages, coconut vintages) drives rice_food, plantations and coconut_coir, whose capacity is then held; 0 = the old path (rice.supply_factor, capacity growth)'
+    tier: policy
+    unit: switch
+    value: 1
+  rice.crop_real:
+    changes:
+    - from: 1962-07
+      value: 1.0887
+    - from: 1963-07
+      value: 1.1416
+    - from: 1964-07
+      value: 1.1348
+    - from: 1965-07
+      value: 1.0093
+    - from: 1966-07
+      value: 1.0969
+    - from: 1967-07
+      value: 1.1374
+    - from: 1968-07
+      value: 1.2659
+    - from: 1969-07
+      value: 1.2410
+    - from: 1970-07
+      value: 1.3135
+    - from: 1971-07
+      value: 1.3681
+    - from: 1972-07
+      value: 1.3924
+    - from: 1973-07
+      value: 1.2721
+    - from: 1974-07
+      value: 1.3498
+    - from: 1975-07
+      value: 1.3453
+    - from: 1976-07
+      value: 1.2690
+    - from: 1977-07
+      value: 1.3101
+    - from: 1978-07
+      value: 1.2879
+    - from: 1979-07
+      value: 1.3152
+    - from: 1980-07
+      value: 1.2871
+    - from: 1981-07
+      value: 1.3559
+    - from: 1982-07
+      value: 1.3218
+    - from: 1983-07
+      value: 1.2223
+    - from: 1984-07
+      value: 1.2709
+    - from: 1985-07
+      value: 1.1871
+    - from: 1986-07
+      value: 1.1473
+    - from: 1987-07
+      value: 1.0449
+    - from: 1988-07
+      value: 1.0247
+    - from: 1989-07
+      value: 1.1548
+    - from: 1990-07
+      value: 1.0996
+    note: 'V3-62: the real rice crop of each agricultural year (dated from Y-07) over the 1961-62 crop (988.2 kt), DES Kerala Compendium 2023 Table 4.10.1 via Hydrogen round 6; put on each crop''s harvest months with the model''s own rain divided out; 0 = the rain alone. A real-shape baseline until the spread-of-new-methods engine owns the yield trend; not canon'
+    tier: calibration
+    unit: index
+    value: 1.0
+  crop.paddy_share:
+    note: 'V3-62: value share of rice in rice_food (rice about Rs 80-85 crore a year at 1961 prices against the sector''s Rs 154 crore); the rest is tapioca, banana, pulses and the other food crops. Estimate; NEEDS-DATA: 1961 farm-gate values. The old kits.PADDY_SHARE was the area share 0.763'
+    tier: calibration
+    unit: share
+    value: 0.55
+  crop.other_food:
+    note: 'V3-62: volume index of the non-rice food crops in rice_food (real tapioca area flat 1960-80)'
+    tier: calibration
+    unit: index
+    value: 1.0
+  crop.spice_idx:
+    note: 'V3-63: volume index of pepper and cardamom inside the plantations sector (not in the legacy vintage engine), at their cutover export weight'
+    tier: calibration
+    unit: index
+    value: 1.0
+  crop.coconut.plant_ha:
+    note: 'V3-64: new coconut planting a year at the cutover real nut price, real-Kerala basis ha (the index is a ratio): the 1955-61 mean of the round 6 area series'
+    tier: calibration
+    unit: ha a year
+    value: 9480
+  crop.coconut.plant_elast:
+    note: 'V3-64: elasticity of new coconut planting to the real nut price (12-month mean); a guess, question for the final Gemini round'
+    tier: calibration
+    unit: elasticity
+    value: 0.3
+  crop.coconut.bearing_lag:
+    note: 'V3-64: years from planting to bearing'
+    tier: calibration
+    unit: years
+    value: 7
+  crop.coconut.yield_growth:
+    note: 'V3-64: yield trend per bearing ha a year (root wilt and palm ageing), fitted to 1961-62..1966-67: output +5.5 percent, bearing area +12 percent'
+    tier: calibration
+    unit: share a year
+    value: -0.012

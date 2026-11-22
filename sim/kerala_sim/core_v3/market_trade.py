@@ -314,6 +314,8 @@ class DemandCore:
         if pull > 0.0 and "prod_gm" in h:
             dcap[sl] = (1.0 - pull) * dcap[sl] + pull * sec.cap[sl] * h["prod_gm"][sl]
         dcap[PAE] = 0.0
+        if cal.get("crop_on"):                                                    # V3-65: land, palms and trees are the crop layer's capacity: held here
+            dcap[:3] = 0.0
         sec.cap = sec.cap + dcap
         m["I_real"] = I_real
         m["gdp_exp"] = float(Nom.sum()) + 0.0

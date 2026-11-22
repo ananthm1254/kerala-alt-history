@@ -243,3 +243,46 @@
   - **Ration:** the kingdom's larger ration inherited from the 1950s runs (about 1.09 Mt in 1961, 3.5-4.7 times real Kerala's PDS at kingdom scale) is kept as canon.
     - `rice.allotment` and `ration.wheat_allot` are multiples of the kingdom's own 1961 central import (220 kt), so they are already in kingdom units, and the real-Kerala growth path is applied to that base. No rescale.
   - The tests for both defaults are retargeted. The base run gives rice 1.68 in 1966 (1961 = 1) and a 1966 CPI of 505.9 (annual mean).
+- **V3-61 (user decisions on the round 6 data, 2026-11-22).**
+  - No prompt 14. The gaps Hydrogen could not fill (Kerala disputes and mandays lost, the year-by-year land-reform series, Plan outlay against spending, Kerala exports split between abroad and the rest of India, emigrant stocks before 1973) are filled by marked estimates, logged where each engine uses them.
+  - **Remittances:** the shape over time follows Kannan and Hari (2020), every year 1972-73 to 1990-91. The level is a logged lever, with Prakash (1998) as the upper bound (about 2.4 times Kannan and Hari in 1980).
+
+## Step 7: the crop and commodity layer (collab/core-v3/CROP-LAYER.md)
+- **V3-62 (rice by agricultural year; the paddy value share).**
+  - `rice.crop_real` (dated from Y-07) is the real crop of agricultural year Y over the 1961-62 crop (988.2 kt).
+    - Source: DES Kerala Compendium 2023 Table 4.10.1, via Hydrogen round 6. This replaces the V3-46 series, whose first two years (10.04 and 10.93 lakh t) differ from this table (9.88 and 10.76).
+    - It is put on each crop's own harvest months, with the model's rain divided out: `idx(Y, s) = rain_idx(Y, s) x crop_real(Y) / sum_s share_s rain_idx(Y, s)`. Mundakan of Y is harvested Nov-Feb; puncha of Y in Mar-Apr of Y+1.
+    - `rice.supply_factor` no longer acts when `crop.on` is 1 (kept, not deleted).
+    - Values to 1990-91 are a real-shape baseline until the spread-of-new-methods engine owns the yield trend. Not canon.
+  - **Why:** the V3-46 factor put the whole 1965-66 crop on calendar 1965. On harvest months the real calendar change is +6.3%, +1.4%, -7.1%, +0.7% in 1963-66, against +5.3%, +2.1%, -12.5%, +5.5% before.
+  - `crop.paddy_share` 0.55 replaces the area share 0.763 (`kits.PADDY_SHARE`). It is the value share of rice in rice_food: rice about Rs 80-85 crore a year at 1961 prices, against the sector's Rs 154 crore. An estimate; NEEDS-DATA.
+  - `crop.other_food` (default 1.0) moves the non-rice food crops.
+  - **Result:** rice_food in 1965 is -4.5% (was -11.7%).
+- **V3-63 (plantations: the legacy vintage engine, wrapped).**
+  - The approved World's rubber, tea and coffee `CropModel`s (planting by planting year, maturity, price-driven new planting and replanting) are cached at 1961-12 (`core_v3_out/plantations_1961.pkl`) and stepped monthly.
+  - **Price:** the growers' real price is the 1961-12 real relative price x the world price channel (coffee rides on pepper) x E / (CPI / CPI_ref).
+  - **Sector volume:** value-weighted tonnes over 1961-12 tonnes (legacy unit values). Pepper and cardamom keep their cutover export weight at `crop.spice_idx` (1.0).
+  - **Known:** the legacy potential steps each January (+3.4% in 1962-01; rubber 2,253 to 2,501 t a month). Monthly interpolation is a later candidate.
+  - **Result:** plantations volume 1.03, 1.06, 1.10, 1.14, 1.17 (Dec 1962-66); rubber +71% by Dec 1966 (real Kerala about +100%, 1960-61 to 1965-66).
+- **V3-64 (coconut vintages).**
+  - Planted area by year comes from the round 6 area series 1955-61, extrapolated back at its 2.0% a year.
+  - Bearing after `crop.coconut.bearing_lag` 7 years.
+  - Yield per bearing ha trends at `crop.coconut.yield_growth` -1.2% a year (root wilt and ageing; fitted to 1961-62 to 1966-67).
+  - New planting from 1962: `crop.coconut.plant_ha` 9,480 ha a year (the 1955-61 mean; real-Kerala basis, the index is a ratio) x the real nut price (12-month mean) ^ `crop.coconut.plant_elast` 0.3 (a guess).
+  - The index steps each January.
+  - **Result:** 1.008, 1.022, 1.018, 1.032, 1.056 (1962-66), against the old kernel-driven +8-10% a year.
+- **V3-65 (who owns growth, and what it does to the economy).**
+  - With `crop.on` 1 (default), rice_food, plantations and coconut_coir capacity is held at the cutover level in market_trade; the crop layer moves their volume. The prod kernel still receives their shares.
+  - **Results 1962-66** (crop.on 1 against 0):
+    - real output growth +4.6, +1.4, -1.7, -0.1 against +5.5, +4.1, -3.6, -0.2;
+    - CPI annual mean 433, 455, 485, 526, 546 against 428, 436, 456, 482, 506 (closer to the real CPI-AL rise of about 50%);
+    - unemployment about the same.
+  - **The reserve cover falls to 0.50 months in 1966 (was above 2.2), with licence cuts at the 0.4 maximum from 1963.**
+    - Coconut-coir exports stay flat (about 4,500 a year) instead of growing to 5,500, because the old kernel growth of coconut was propping up exports.
+    - Home rice is lower, so 1965 imports are higher.
+  - The econ test's cover floor is lowered from 1.5 to 0.25 months; the parity test of `prod.trend_ex_rice` now asks only for the sign, since rice weighs half its sector.
+  - This is a finding for the user, not tuned away: the FX squeeze of 1965-66 is now deep.
+- **Open (not fixed): remittances in expected income.**
+  - households.py line 302 uses `(Yd - R)` while `Yd` already excludes remittances (line 293), so remittances look subtracted twice. The design-vs-Gemini review found it.
+  - Removing the second subtraction breaks the no-jump-at-cutover test, so the cutover form (`Ye0`, `offset`, line 196-204) is consistent with the double form and the cutover `c.income` needs checking too.
+  - Left as it is for the remittance step (society facades), which rebuilds this.

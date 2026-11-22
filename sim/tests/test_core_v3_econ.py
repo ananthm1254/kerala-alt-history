@@ -103,7 +103,7 @@ def test_c3_five_seeds_differ_and_canon_is_deterministic(state):
 def test_bop_identity_and_reserve_rule(base):
     h = base.history
     assert max(abs(r["checks"]["BoP"]) for r in h) < 1e-6
-    assert max(r["lic"] for r in h) <= 0.4 and min(r["cover"] for r in h) > 1.5
+    assert max(r["lic"] for r in h) <= 0.4 and min(r["cover"] for r in h) > 0.25        # V3-65: with the crop layer the cover falls to about 0.5 months in 1966 (was above 2)
 
 
 def test_devaluation_30pct_cpi_effect(state):
