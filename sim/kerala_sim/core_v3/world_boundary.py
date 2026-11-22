@@ -109,4 +109,6 @@ class WorldBoundary:
         # world prices of imported goods: the recorded post-1961 path is not loaded (V3-10): a lever for their annual drift
         n = sim.n_month()                                   # months since the cut (V3-73; was (y - 1962) * 12 + mo)
         cal["import_world_idx"] = (1.0 + float(sim.L("world.import_inflation"))) ** (n / 12.0)
+        wi = float(sim.L("india.import_share"))                                              # V3-201: rupee-priced imports from India move with the rupee's value in KRs
+        cal["import_world_idx"] *= 1.0 - wi + wi * float(sim.L("india.rupee"))
         sim.m["import_world"] = cal["import_world_idx"]

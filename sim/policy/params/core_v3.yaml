@@ -1,11 +1,136 @@
 # Core v3 levers (time trial, branch exp/core-v3). value, unit, tier (policy|calibration), note, optional dated changes [{from: 'YYYY-MM', value}].
 levers:
+  hazard.on:
+    note: "V3-202: 1 = floods, landslides and cyclones damage capacity by their deviation from the baseline and relief flows through the ledger; 0 = the old path (nothing computed)"
+    tier: calibration
+    unit: switch
+    value: 1
+  hazard.rate:
+    note: "V3-202: damaging events a year at a normal monsoon, flood / landslide / cyclone. Flood 0.6: the record 1955-66 has a damaging flood in 7 of 12 years (Hydrogen 9 4B, disasters_kerala.csv), some in combined rows. Landslide 0.8: Neon's 0.025 a month is about 0.3 a year, its calibration 1.5-2.5 fatal events a year for 1961-2009 with a rise after 1975; the 1960s are taken below that average (GUESS). Cyclone 0.15 (Neon: 0.004 a month, 0.05 a year, which the 1955 October depression and the Cyclone-prone coast contradict; GUESS)"
+    tier: calibration
+    unit: events a year
+    value: [0.6, 0.8, 0.15]
+  hazard.loss:
+    note: "V3-202: capital destroyed per event, Rs lakh at 1961 real prices: flood 500 (the 1955-66 events average 5.0 crore, the 1961 flood 18.5), landslide 60, cyclone 300 (GUESS). Expected 393 lakh a year against 2.9-3.9 crore a year in the record for Kerala alone"
+    tier: calibration
+    unit: Rs lakh
+    value: [500.0, 60.0, 300.0]
+  hazard.season:
+    note: "V3-202: share of a year's events by month (rows flood, landslide, cyclone; January to December); flood Jun-Aug peak and landslide Jun-Sep (Neon sigma 3.2 and 2.8), cyclone Oct-Dec (sigma 2.5)"
+    tier: calibration
+    unit: share
+    value:
+    - [0.0, 0.0, 0.0, 0.0, 0.05, 0.25, 0.30, 0.20, 0.10, 0.05, 0.05, 0.0]
+    - [0.0, 0.0, 0.0, 0.0, 0.05, 0.20, 0.30, 0.25, 0.15, 0.05, 0.0, 0.0]
+    - [0.0, 0.0, 0.0, 0.0, 0.10, 0.05, 0.0, 0.0, 0.0, 0.30, 0.35, 0.20]
+  hazard.rain_beta:
+    note: "V3-202: elasticity of the arrival rate to the month's rainfall ratio (Neon: flood +1.8, landslide +2.1 on a 7-day intensity; here the month's total, so the same values are generous), cyclone none"
+    tier: calibration
+    unit: x
+    value: [1.8, 2.1, 0.0]
+  hazard.vuln:
+    note: "V3-202: vulnerability V_hs of the 13 sectors to each hazard (flood, landslide, cyclone), rescaled so the capacity-weighted mean is 1; GUESS shaped by Neon 2.1 (floods hit paddy, coir, housing, roads; landslides plantations and roads; cyclones fisheries, coconut and housing)"
+    tier: calibration
+    unit: x
+    value:
+    - [1.0, 0.3, 0.6, 0.3, 0.5, 0.2, 0.5, 0.4, 0.5, 0.8, 1.0, 0.3, 0.0]
+    - [0.1, 1.0, 0.1, 0.1, 0.0, 0.5, 0.2, 0.2, 0.3, 0.8, 0.3, 0.1, 0.0]
+    - [0.2, 0.3, 1.2, 0.3, 1.5, 0.2, 0.3, 0.2, 0.3, 0.5, 1.0, 0.2, 0.0]
+  hazard.div_w:
+    note: "V3-202: where each hazard lands, by division (travancore, cochin, malabar, canara, islands), sums to 1; GUESS from the record (Kuttanad and the Periyar and Pamba basins; Idukki and Wayanad highlands; the open coast); the South Canara 1961 flood was 11 percent of the Kerala damage"
+    tier: calibration
+    unit: share
+    value:
+    - [0.40, 0.28, 0.25, 0.07, 0.0]
+    - [0.40, 0.05, 0.45, 0.10, 0.0]
+    - [0.35, 0.20, 0.30, 0.15, 0.0]
+  hazard.deaths:
+    note: "V3-202: deaths per event, flood / landslide / cyclone (the record's 1955-66 flood rows average 44; 257 deaths in 63 fatal landslides is 4; cyclone GUESS)"
+    tier: calibration
+    unit: persons
+    value: [44.0, 4.0, 20.0]
+  hazard.houses:
+    note: "V3-202: houses damaged per event (the 1955-66 rows average 5,400 a flood; others GUESS)"
+    tier: calibration
+    unit: houses
+    value: [5400.0, 300.0, 3000.0]
+  hazard.pulse:
+    note: "V3-202: dated multiplier on the event rate, flood / landslide / cyclone: the scenario lever for a named disaster (a 1961-size flood is rate x about 20 in one month); 1 = none"
+    tier: policy
+    unit: x
+    value: [1.0, 1.0, 1.0]
+  hazard.k_gdp:
+    note: "V3-202: capital value over annual capacity, to turn a loss in Rs lakh into a share of the capital stock (GUESS 2.5)"
+    tier: calibration
+    unit: years
+    value: 2.5
+  hazard.sev_sigma:
+    note: "V3-202: sigma of the lognormal event severity in a shocks run (GUESS; Neon uses a GPD tail xi 0.28 for floods)"
+    tier: calibration
+    unit: x
+    value: 0.9
+  hazard.relief_share:
+    note: "V3-202: government relief and reconstruction as a share of the (deviation of) capital loss, paid by the lag profile (GUESS 0.5: the 1961 flood relief memorandum is not in the repo)"
+    tier: policy
+    unit: share
+    value: 0.5
+  hazard.relief_lag:
+    note: "V3-202: share of relief paid this month, the next and the one after"
+    tier: policy
+    unit: share
+    value: [0.5, 0.3, 0.2]
+  hazard.rebuild_share:
+    note: "V3-202: share of the relief that is reconstruction purchases (G_purch) rather than cash transfers to households"
+    tier: policy
+    unit: share
+    value: 0.6
+  india.rupee:
+    note: "V3-201: the Indian rupee's value in KRs, 1.0 at the cutover par. India's devaluation of 6 June 1966 (Rs 4.76 to Rs 7.50 a dollar, repo research/real-1955-1975-kerala-india.md section 4) is 4.76/7.50 = 0.6347 if Kerala keeps its own peg (fx.border_mult 1.0); a Kerala devaluation in step is its own lever (fx.border_mult)"
+    tier: policy
+    unit: x
+    value: 1.0
+    changes:
+    - from: 1966-06
+      value: 0.6347
+  india.import_share:
+    note: "V3-201: share of Kerala's imports (by value) that are rupee-priced goods from India (cloth, sugar, other food, consumer goods); the rest is dollar-priced. GUESS: no import-by-origin series in the repo"
+    tier: calibration
+    unit: share
+    value: 0.6
+  india.demand:
+    note: "V3-201: India's demand for Kerala's exports as a multiplier on the India-bound share (1.0 = the cutover). Dated: the India-China war (20 Oct to 21 Nov 1962: emergency, price controls) 0.98 from 1962-11 to 1963-03; the India-Pakistan war (5 Aug to 23 Sep 1965, dates from memory, not in the repo) 0.96 from 1965-08 to 1965-10. GUESS: the size of both"
+    tier: policy
+    unit: x
+    value: 1.0
+    changes:
+    - from: 1962-11
+      value: 0.98
+    - from: 1963-04
+      value: 1.0
+    - from: 1965-08
+      value: 0.96
+    - from: 1965-11
+      value: 1.0
+  politics.news.world:
+    note: "V3-201: 1 = the dated world-event news (core_v3_world_events.yaml: the China war, Nehru's death, the India-Pakistan war, the devaluation) enters politics; 0 = the old path"
+    tier: policy
+    unit: switch
+    value: 1
   facades.on:
     note: "V3-200: 1 = the community, identity and society_v2 facades step monthly and publish their channels (the government agent reads them from the next month); 0 = nothing computed"
     tier: calibration
     unit: switch
     value: 1
   aid.scale:
+    changes:
+    - from: 1965-09
+      value: 0.8
+    - from: 1966-03
+      value: 1.0
+    - from: 1966-06
+      value: 1.15
+    - from: 1967-01
+      value: 1.0
     note: aid and external credits to the government, 1.0 = the 1961-12 level (56.7 lakh a month = the 680 lakh external line of the 1961 financing mix)
     tier: policy
     unit: x
@@ -1154,6 +1279,19 @@ levers:
     unit: index -1..1
     value: 0.0
   india.pol_stress:
+    changes:
+    - from: 1962-11
+      value: 0.05
+    - from: 1963-04
+      value: 0.0
+    - from: 1964-06
+      value: 0.05
+    - from: 1964-12
+      value: 0.0
+    - from: 1965-09
+      value: 0.1
+    - from: 1966-04
+      value: 0.0
     note: 'V3-50: India''s political food stress PolStress(t), neutral by default'
     tier: policy
     unit: x
@@ -1211,6 +1349,11 @@ levers:
     unit: switch
     value: 1.0
   india.settle_share:
+    changes:
+    - from: 1965-10
+      value: 0.9
+    - from: 1966-06
+      value: 1.0
     note: 'V3-50: share of last month''s India rice bill settled by inflows from India (sales to India, central flows): 1 keeps the cutover reserves flat, 0 makes the leg a full drain'
     tier: calibration
     unit: share
