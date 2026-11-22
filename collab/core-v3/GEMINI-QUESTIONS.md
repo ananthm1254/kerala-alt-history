@@ -11,3 +11,8 @@
   produce a 1964-66 style price spiral (CPI-AL +32% over 1960-61 to 1964-65) without instability.
 3. Domain 2: which catalogue Acts of 1962-66 matter (real Kerala Acts and tax changes, with dates) to seed the government agent's bills; and the names of legacy levers that should map to v3 levers (a legacy to v3 lever table).
 4. Domain 3c: legacy households publish a gross tenant surplus (Rs lakh a month) and the land price follows saving growth; give the real tenant surplus and land price path 1960-66 for Kerala to replace the tuned land.tenant_surplus_share. Also: real adult literacy by year 1961-66 (census 1961 and 1971 only) to check the society series.
+
+## Answered 2026-11-22
+- Data (items 1-4, Domain 1 to 3c): `gemini/HYDROGEN-KERALA-1960-67.md` (Hydrogen, medium; Claude's flags at the end).
+- Design (price formation): `gemini/NEON-PRICE-FORMATION.md` (Neon, medium; Claude's build notes at the end).
+- Not answered: a legacy-to-v3 lever table (that is a code task, not a Gemini question).
