@@ -231,3 +231,9 @@ The crop and commodity detail moves ahead of the round-3 engines, because diffus
 7. Shocks and boundary.
 8. Minor domains.
 9. The remaining economic detail: households beyond the slice, ration leakage if state capacity has not covered it, and the annual-accounts output check (every figure the year cycle's annual write-up reads) before v3 runs a real year.
+
+## 13. Final test: rerun 1961 on v3 (user, 2026-11-22)
+When the build order is done, rerun the year 1961 from its start on v3 and compare it with the approved 1961 run (world-1961-01_1961-12-steer-s1961).
+- **Code:** a cutover at 1961-01, from the approved world at 1960-12 (today's cutover is 1962-01). The export and calibrate steps must accept a cutover date.
+- **Data:** Gemini prompts 10-13 (gemini/PROMPTS-ROUND6.md) for the remaining domains, and prompts 8-9 (PROMPTS-ROUND5.md) for urban.
+- Prompt 8 partly overlaps `data/manual/taluk_pop_1951_1971.csv`, `towns_1951.csv` and `network_1951.csv`. Use the legacy files where they agree, and the new answers for urban populations, areas and later years.
