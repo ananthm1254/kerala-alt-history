@@ -78,3 +78,20 @@ There are two prompts. Paste each into its own new chat: **Neon** for the design
    - the inflation that followed;
    - the aid conditions.
 4. **Sources:** Kerala Economic Review, the Statistics for Planning, CSO, ASI, the Penn World Table, the World Bank World Tables, the IMF IFS, and the growth-accounting literature.
+
+## Prompt C: Hydrogen, medium (data: Malaysia, 1957-2010)
+
+The user's aim (2026-11-22): Malaysia is the realistic path for the kingdom, given the similarities (plantation rubber, then palm oil, a
+multi-community society, export-led industry from about 1970). After 2000, the plan is a tech-led catch-up with South Korea and Taiwan.
+
+> I need real data on Malaysia (West Malaysia/Malaya where the series start earlier) for a historical simulation. Mark every figure
+> **reported** (with source) or **estimated** (with method); annual where it exists; CSV blocks.
+
+1. **Growth:** real GDP growth, GDP per head (constant prices and PPP), and population, 1957-2010.
+2. **Structure:** sector shares of GDP and employment (agriculture split into rubber, palm oil and other; mining and tin; manufacturing; services), by year or every five years.
+3. **Investment and finance:** investment and saving shares of GDP, FDI inflows as a share of GDP, the public development spending of the Malaysia Plans (First to Eighth: size, sector mix).
+4. **Trade:** export growth, export composition (rubber, tin, palm oil, timber, petroleum, manufactures, electronics and semiconductors), the free trade zones from 1971 (Penang, the Bayan Lepas electronics cluster) and their exports and jobs.
+5. **External:** the ringgit's exchange rate and regime changes, reserves in months of imports, external debt; the 1985-86 recession and the 1997-98 crisis (capital controls, the peg at 3.80).
+6. **Human capital and labour:** literacy and enrolment by level, 1957-2000; unemployment; the turning point for wages.
+7. **Policy:** the New Economic Policy (1971) and its targets, the Heavy Industries Corporation (HICOM, Proton), the Multimedia Super Corridor (1996); TFP estimates (Collins and Bosworth, Young, the World Bank's East Asian Miracle).
+8. **Sources:** the Department of Statistics Malaysia, Bank Negara annual reports, the Malaysia Plan documents, the Penn World Table, the World Bank WDI, and the growth-accounting literature.
