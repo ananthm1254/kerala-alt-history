@@ -18,3 +18,4 @@
 - Not answered: a legacy-to-v3 lever table (that is a code task, not a Gemini question).
 5. Price formation: unit-cost shares (a_L, a_T, a_F) of non-tradables in Kerala, and a stock-in-months series for rice, to replace the guessed values and s* (V3-45).
 6. Rice: the unmet ration requirement 1964-66 (asked 7.5 and 9.6 against 4.35 and 7.2 lakh t) and the ration quantity per card after 1 Nov 1964, to build the missing shortfall (V3-46).
+7. Rice: the real 1961 rice balance of Kerala (own crop, private inflows from Andhra and Madras as a share of consumption, central supply) and the open against the ration price in 1961, to recalibrate the cutover balance and build a private-inflow channel (V3-48).

@@ -96,21 +96,35 @@ class Fiscal:
         m["Plan"] = cal["Plan0"] * px * bf * float(sim.L("plan.scale")) + h.get("acts_spend", 0.0)      # V3-41: institutions and programmes set up by Acts
         m["svc"] = cal["svc0"] * sim.m["E"] * sim.m["import_world"]
         # ration (V3-15): quantity follows population; price is a lever; cost = home procurement at the open price + imports at the landed price
-        m["ration_q"] = cal["Q_r0"] * pop_idx * float(sim.L("ration.quantity"))
+        # V3-48: the ration requirement = the cutover offtake x population x (oz a day / 6 oz) x coverage (dated: the 1 Nov 1964 universal ration, the early 1966 cut)
+        m["ration_req"] = cal["Q_r0"] * pop_idx * float(sim.L("ration.quantity")) * float(sim.L("ration.oz_day")) / 6.0 * float(sim.L("ration.coverage"))
+        m["ration_q"] = m["ration_req"]
+        ring = h.setdefault("rice_ring", [])
+        if "q" in h:
+            ring.append(float(h["q"][0]))
+            del ring[:-12]
+        if "rice_ref" not in h and len(ring) == 12:
+            h["rice_ref"] = float(np.mean(ring))
+        m["crop_idx"] = float(np.mean(ring) / h["rice_ref"]) if "rice_ref" in h else 1.0
         m["P_r"] = float(sim.L("ration.price"))
         m["pi_gov"] = pi
 
     def ration_costs(self, sim) -> None:
+        """V3-48: supply = own procurement (a fixed share of the home crop: the cutover quantity scaled by the crop index and the population) + the central
+        allotment (Hydrogen, rice.allotment x the cutover imports); the ration sells what is supplied (capped at the requirement); the unmet requirement is
+        households' demand that falls back on the open market at the open price."""
         s, cal, m = sim.state, sim.state.cal, sim.m
+        pop_idx = s.cells.persons.sum() / s.marks["pop_total"]
         p_rice = m["p"][0]
-        q_d = min(cal["Q_d0"] * (m["ration_q"] / cal["Q_r0"]), m["ration_q"])
-        q_m = m["ration_q"] - q_d
-        cap = float(sim.L("rice.allotment")) * cal["Q_m0"] * (s.cells.persons.sum() / s.marks["pop_total"])
-        m["ration_cut"] = max(0.0, q_m - cap)                                   # V3-37: the central allotment binds; the ration is cut by the shortfall
-        q_m = min(q_m, cap)
-        full = m["ration_q"]
-        m["ration_q"] = q_d + q_m
-        m["ration_frac"] = m["ration_q"] / max(full, 1e-9)
+        R = m["ration_req"]
+        q_d = min(cal["Q_d0"] * pop_idx * m["crop_idx"] ** float(sim.L("ration.proc_elast")), R)
+        cap = float(sim.L("rice.allotment")) * cal["Q_m0"] * pop_idx
+        q_m = min(max(R - q_d, 0.0), cap)
+        S = q_d + q_m
+        m["ration_cut"] = max(0.0, R - S)                                      # the unmet requirement
+        m["ration_q"] = S
+        m["ration_frac"] = S / max(cal["Q_r0"] * pop_idx, 1e-9)               # supplied quantity against the cutover offtake (above 1 with the universal ration)
+        m["ration_unmet"] = m["ration_cut"]
         m["proc"] = q_d * cal["P_proc0"] * p_rice / 1e5
         m["M_gov"] = q_m * cal["P_proc0"] * cal["P_im_rice_rel"] * m["E"] * m["import_world"] / 1e5
 

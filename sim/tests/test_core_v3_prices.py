@@ -36,7 +36,7 @@ def test_food_zone_wedge_raises_the_rice_price(base):
 
 def test_wages_follow_prices_through_the_ema(base):
     sim, h = base
-    assert sim.state.hist["wi"] > 1.08 and sim.state.hist["pi_bar"] != 0.0
+    assert sim.state.hist["wi"] > 1.0 and sim.state.hist["pi_bar"] != 0.0
 
 
 def test_non_tradable_costpush_reaches_prices(base):

@@ -783,11 +783,30 @@ levers:
     - 1.1
     - 0.5
     - 0.15
+  ration.coverage:
+    changes:
+    - from: 1964-11
+      value: 1.5
+    note: 'V3-48: adults covered relative to the cutover fair-price-shop offtake; from the 1 November 1964 Rationing Order the ration was universal (the factor 1.50 is calibrated so the central requirement
+      (requirement less own procurement) is about 80 kt a month, Hydrogen asked 9.6 lakh t a year; question to Gemini)'
+    tier: policy
+    unit: x cutover
+    value: 1.0
   ration.import_discount:
     note: landed price of ration rice imports over the home procurement price (V3-15)
     tier: calibration
     unit: x
     value: 0.95
+  ration.oz_day:
+    changes:
+    - from: 1966-01
+      value: 4.5
+    - from: 1966-03
+      value: 6.0
+    note: 'V3-48: rice ration per covered adult (the 1 November 1964 universal ration was 6 oz of rice a day, Hydrogen); the model''s cutover offtake is taken as the 6 oz level'
+    tier: policy
+    unit: oz a day
+    value: 6.0
   ration.price:
     changes:
     - from: 1962-01
@@ -805,15 +824,20 @@ levers:
     tier: policy
     unit: Rs a maund
     value: 21.3475
+  ration.proc_elast:
+    note: 'V3-48: own procurement follows the home crop (12-month mean of rice output against its 1962 level) to this power'
+    tier: calibration
+    unit: elasticity
+    value: 1.0
   ration.quantity:
-    changes:
-    - from: 1966-01
-      value: 0.75
-    - from: 1966-03
-      value: 1.0
-    note: 'ration quantity relative to the cutover per head; V3-46: Hydrogen: the rice ration cut to 4.5 oz in January-February 1966 (0.75), restored in March'
+    note: 'ration quantity relative to the cutover per head (V3-48: the 1966 cut is now ration.oz_day)'
     tier: policy
     unit: x
+    value: 1.0
+  ration.spill:
+    note: 'V3-48: share of the unmet requirement''s open-market premium that households pay out of other goods'
+    tier: calibration
+    unit: share
     value: 1.0
   rbk.bank_rate_add:
     note: bank rate change decided by the RBK

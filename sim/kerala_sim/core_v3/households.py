@@ -316,6 +316,13 @@ class Households:
         m["ration_sales"] = float(ration.sum())
         goods = spend.sum(axis=(0, 1, 2, 3))
         goods[0] = float((rice - ration).sum())
+        un = float(m.get("ration_unmet", 0.0))                                   # V3-48: the unmet ration requirement is bought in the open market, out of the other goods
+        if un > 0.0:
+            extra = un * cal["P_proc0"] * float(m["p"][0]) / 1e5 * float(sim.L("ration.spill"))
+            extra = min(extra, 0.5 * float(goods[1:].sum()))
+            goods[1:] -= extra * goods[1:] / max(float(goods[1:].sum()), 1e-9)
+            goods[0] += extra
+            m["ration_spill"] = extra
         m["cons_goods"] = goods
         m["C_total"] = float(Cc.sum())
         m["I_hh"] = float(inv.sum())
