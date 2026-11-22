@@ -357,7 +357,7 @@ levers:
     note: 'Neon: pull to import parity (0.03-0.12)'
     tier: calibration
     unit: x
-    value: 0.06
+    value: 0.1
   foodp.phi_s:
     note: 'Neon: rice stock gap (s* - s)/s* to the monthly price change (range 0.04-0.15)'
     tier: calibration
@@ -381,13 +381,13 @@ levers:
   foodp.tau_fz:
     changes:
     - from: 1964-10
-      value: 0.12
+      value: 0.15
     - from: 1965-01
-      value: 0.2
-    - from: 1965-07
-      value: 0.28
-    - from: 1966-01
       value: 0.3
+    - from: 1965-07
+      value: 0.4
+    - from: 1966-01
+      value: 0.4
     note: 'Neon: Food Zone wedge on import parity, 0.05 normally; the 1964-66 zone controls raise it (dated, Hydrogen: zones split Sept-Oct 1964)'
     tier: policy
     unit: share
@@ -574,6 +574,12 @@ levers:
     tier: calibration
     unit: x
     value: 0.0
+  labour.age_part:
+    note: 'V3-47: 1 = the labour force moves with the age and sex structure at the 1961 Census participation by age (0-14 2.2/1.9, 15-34 76.5/32.6, 35-59 94.4/37.3, 60+ 65.6/14.8 percent, male/female);
+      0 = a fixed rate per head'
+    tier: calibration
+    unit: switch
+    value: 1.0
   labour.elasticity:
     note: employment elasticity to deseasonalised output by sector
     tier: calibration
@@ -612,7 +618,18 @@ levers:
     note: 'share of the labour force growth absorbed outside the 13 sectors (self-employment, informal work: V3-30)'
     tier: calibration
     unit: share
-    value: 0.0
+    value: 0.3
+  labour.u_1961:
+    note: 'V3-47: unemployment rate at the cutover, NSS 16th round 1960-61 (Hydrogen 8.8 percent); the labour force is scaled to employment/(1-u); 0 = the legacy 3.7 percent'
+    tier: calibration
+    unit: rate
+    value: 0.088
+  land.k_saving:
+    note: 'V3-47: elasticity of the land price to the 12-month growth of nominal household income (legacy params/land.yaml 0.5, a guess for saving growth); tuned so the price roughly doubles over 1960-61
+      to 1966-67 (Hydrogen sale-deed samples)'
+    tier: calibration
+    unit: elasticity
+    value: 2.0
   land.tenant_surplus_share:
     note: 'V3-44: share of the tenant class gross income taken as the tenants surplus that the land core compares with rent (legacy households publish the gross surplus; v3 has the income); tuned to the
       legacy tenant count'
@@ -772,12 +789,29 @@ levers:
     unit: x
     value: 0.95
   ration.price:
-    note: ration issue price (government.budget.ration.issue_price at 1961-07)
+    changes:
+    - from: 1962-01
+      value: 21.55
+    - from: 1963-01
+      value: 22.14
+    - from: 1964-11
+      value: 24.5
+    - from: 1965-01
+      value: 26.1
+    - from: 1966-01
+      value: 28.9
+    note: ration issue price (government.budget.ration.issue_price at 1961-07); V3-46 dated from Hydrogen ration prices 54.0 (est.), 54.5, 56.0, 62.0, 66.0, 73.0 Rs a quintal for 1961-66, scaled to the
+      model cutover price
     tier: policy
     unit: Rs a maund
     value: 21.3475
   ration.quantity:
-    note: ration quantity relative to the cutover per head
+    changes:
+    - from: 1966-01
+      value: 0.75
+    - from: 1966-03
+      value: 1.0
+    note: 'ration quantity relative to the cutover per head; V3-46: Hydrogen: the rice ration cut to 4.5 oz in January-February 1966 (0.75), restored in March'
     tier: policy
     unit: x
     value: 1.0
@@ -847,13 +881,20 @@ levers:
     value: 0.0
   rice.allotment:
     changes:
-    - from: 1964-07
-      value: 0.85
-    - from: 1965-07
-      value: 0.7
+    - from: 1962-01
+      value: 1.09
+    - from: 1963-01
+      value: 1.16
+    - from: 1964-01
+      value: 1.45
+    - from: 1964-11
+      value: 3.0
+    - from: 1965-01
+      value: 2.94
     - from: 1966-01
-      value: 0.6
-    note: 'V3-37: the centre''s rice allotment for the ration as a multiple of the cutover import quantity (grown with population); default schedule is a logged guess of the 1964-66 cut, question to Gemini'
+      value: 3.07
+    note: 'V3-46: central rice allotment for the ration as a multiple of the cutover import quantity (2.2 lakh t a year in the model against Hydrogen 2.45 for 1961); Hydrogen central rice 2.68, 2.84, 4.35,
+      7.20, 7.52 lakh t for 1962-66 gives 1.09, 1.16, 1.78, 2.94, 3.07 (1964 split: 1.45 to October, 3.0 from the November 1964 ration)'
     tier: policy
     unit: x cutover imports
     value: 1.0
@@ -863,21 +904,26 @@ levers:
     unit: months
     value: 1.5
   rice.import_speed:
-    note: speed of the stabilising imports
+    changes:
+    - from: 1964-10
+      value: 0.0
+    note: 'speed of the stabilising (private and state-trading) imports; V3-46: Hydrogen: the Southern Rice Zone was split in Sept-Oct 1964 and private inflows from Andhra and Madras stopped, so 0 from
+      1964-10'
     tier: calibration
     unit: share a month
     value: 0.5
   rice.supply_factor:
     changes:
     - from: 1963-01
-      value: 0.99
+      value: 1.0705
     - from: 1964-01
-      value: 0.98
+      value: 1.0874
     - from: 1965-01
-      value: 0.965
+      value: 0.9753
     - from: 1966-01
-      value: 0.935
-    note: 'V3-37: home rice output factor (area and yield trend); dated: real Kerala rice fell from 10.68 lakh t in 1960-61 to 9.97 in 1965-66 (-6.6 percent), benchmark series 4'
+      value: 1.019
+    note: 'V3-46: home rice output factor on the model path, dated; Hydrogen rice output (10.04, 10.93, 11.28, 11.21, 9.97, 10.84 lakh t for 1961-66, agricultural years) relative to 1962 divided by the
+      model own path without the factor (1, 0.964, 0.944, 0.935, 0.973); replaces the guessed V3-37 trend'
     tier: calibration
     unit: x
     value: 1.0
@@ -942,7 +988,11 @@ levers:
     unit: x
     value: 1.0
   tax.sales.rate:
-    note: sales tax rate (tax tree tax.sales.rate); a change dated July is assessed from July and collected from August
+    changes:
+    - from: 1963-04
+      value: 0.075
+    note: 'sales tax rate (tax tree tax.sales.rate); a change dated July is assessed from July and collected from August; V3-47: the Kerala General Sales Tax Act 1963 raised the general rate from 2 to 3
+      percent from 1 April 1963 (Hydrogen), so the model rate rises by the same 50 percent'
     tier: policy
     unit: rate
     value: 0.05

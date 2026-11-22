@@ -91,7 +91,7 @@ class PoliticsCore:
             growth_total = 0.0145
         pg = (cal["cbr0"] - cal["cdr0"]) / 1000.0
         growth = (1.0 + growth_total) / (1.0 + pg) - 1.0
-        u_in = float(sim.L("politics.unemployment_default")) * m["unemp_rate"] / s.marks["unemployment_rate"]
+        u_in = float(sim.L("politics.unemployment_default")) * m["unemp_rate"] / cal.get("u_ref", s.marks["unemployment_rate"])
         inp = {"growth": growth, "growth_neutral": 0.0, "inflation": 0.0, "union": float(sim.L("politics.union")), "food": 0.0,
                "events": [], "policy_effects": list(pw.policies_in_force), "unemployment": u_in}
         # ---- one month: take the old living-standard tilt out, step the kernel, add the grievances, put the new tilt back

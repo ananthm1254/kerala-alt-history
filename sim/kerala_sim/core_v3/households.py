@@ -54,6 +54,12 @@ class Households:
         cal["gross0"] = c.gross.copy()
         cal["emp0_cell"] = np.maximum(c.employed, 1e-9)
         cal["lf_rate"] = np.where(P > 0, c.labour_force / np.maximum(P, 1e-9), 0.0)
+        ut = float(sim.L("labour.u_1961"))                                  # V3-47: the unemployment level at the cutover from the NSS 16th round (Hydrogen), by scaling the participation
+        lf_old = float(c.labour_force.sum())
+        if ut > 0.0:
+            cal["lf_rate"] = cal["lf_rate"] * (float(c.employed.sum()) / (1.0 - ut)) / lf_old
+        cal["lf0_total"] = float((P * cal["lf_rate"]).sum())
+        cal["u_ref"] = ut if ut > 0.0 else float(s.marks["unemployment_rate"])
         cal["emp_prop"] = np.array(sim.L("labour.emp_chance"), float)
         cal["rho_pi"] = tot["draw"] / float(s.sec.surplus.sum() - s.sec.surplus[11])
         # ---- seasonal profile by class from the 1961 monthly wage and drawings series

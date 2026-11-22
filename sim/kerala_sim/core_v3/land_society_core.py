@@ -60,10 +60,14 @@ class LandCore:
         self.dep_prev = float(np.maximum(sim.state.cells.deposits, 0.0).sum())
         sim.ext_params = getattr(sim, "ext_params", {})
         self.st["secure0"] = self.st.get("secure0") or core.secure_share(self.st)
+        self.st["rent_pa0"] = None                                    # V3-47: the price base is v3's own first full year of rent (the legacy base came from its household surplus, not v3's income proxy)
+        self.st["rent_ring"] = []
+        self.sav_ring = []
 
     def params(self, sim) -> dict:
         p = copy.deepcopy(self.L.base())
         label = sim.state.label
+        p["price"]["k_saving"] = float(sim.L("land.k_saving"))      # V3-47: the price elasticity to income growth is a v3 lever (legacy 0.5)
         for path, ch in (getattr(sim, "ext_params", {}) or {}).items():
             if not path.startswith("land."):
                 continue
@@ -82,9 +86,8 @@ class LandCore:
         p = self.params(sim)
         st = self.st
         divs = self.hcfg["division_order"]
-        dep = float(np.maximum(s.cells.deposits, 0.0).sum())
-        self.sav_ring = (self.sav_ring + [(dep - self.dep_prev) * 1.0])[-24:]
-        self.dep_prev = dep
+        inc = float(np.asarray(s.cells.gross, float).sum()) if getattr(s.cells, "gross", None) is not None else 0.0
+        self.sav_ring = (self.sav_ring + [inc])[-24:]                 # V3-47: land demand follows the growth of nominal household income (the deposit change was volatile)
         s0, s1 = sum(self.sav_ring[:12]), sum(self.sav_ring[-12:])
         sg = min(2.0, max(-1.0, (s1 - s0) / max(abs(s0), 0.5 * abs(s1)))) if len(self.sav_ring) == 24 and max(abs(s0), abs(s1)) > 0 else 0.0
         pr = self.price_ring

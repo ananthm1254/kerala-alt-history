@@ -53,6 +53,15 @@ class Demography:
             n3[d] = n_slot[s.pop.div_of_slot == d].sum(axis=0)
         s.cells.persons = n3[..., None] * s.cells.cs
         m["births"], m["deaths"] = births, deaths
+        if float(sim.L("labour.age_part")) > 0.0:                          # V3-47: the labour force follows the age and sex structure (1961 Census participation by age)
+            n = s.pop.n.sum(axis=(0, 1, 4))                                   # (21 bands, 2 sexes)
+            if not hasattr(self, "_part"):
+                grp = np.array([0] * 3 + [1] * 4 + [2] * 5 + [3] * 9)
+                tab = np.array([[2.24, 1.87], [76.53, 32.64], [94.44, 37.33], [65.64, 14.79]]) / 100.0
+                self._part = tab[grp]
+                self._lf_ref = float((n * self._part).sum()), float(n.sum())
+            lf = float((n * self._part).sum()) / self._lf_ref[0]
+            m["lf_age_adj"] = lf / (float(n.sum()) / self._lf_ref[1])
 
     def step(self, sim) -> None:
         if getattr(self, "cohort", False):

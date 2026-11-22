@@ -74,16 +74,17 @@ class Production:
         m["L_s"] = L
         # wage index: indexation to lagged inflation, a Phillips term on last month's unemployment, trend real growth
         pi = m.get("pi_lag", 0.0)
-        u_prev = h.get("u_prev", s.marks["unemployment_rate"])
+        u_ref = cal.get("u_ref", s.marks["unemployment_rate"])
+        u_prev = h.get("u_prev", u_ref)
         if float(sim.L("foodp.on")) > 0:                  # V3-45: EMA-lagged indexation, W = W_{t-1} exp(beta pi_bar + psi (u0 - u) + g_A)
             ch = h["cpi_hist"]
             pi1 = float(np.log(ch[-1] / ch[-2])) if len(ch) >= 2 else 0.0
             eta = float(sim.L("foodp.eta_w"))
             h["pi_bar"] = eta * pi1 + (1.0 - eta) * h.get("pi_bar", 0.0)
-            dlw = float(sim.L("foodp.beta_w")) * h["pi_bar"] + float(sim.L("foodp.psi_l")) * (s.marks["unemployment_rate"] - u_prev) + float(sim.L("foodp.g_A"))
+            dlw = float(sim.L("foodp.beta_w")) * h["pi_bar"] + float(sim.L("foodp.psi_l")) * (u_ref - u_prev) + float(sim.L("foodp.g_A"))
             h["wi"] = h["wi"] * np.exp(np.clip(dlw, -0.02, 0.03))
         else:
-            dlw = float(sim.L("wage.index")) * pi + float(sim.L("wage.phillips")) * (s.marks["unemployment_rate"] - u_prev) / 1.0                 + float(sim.L("wage.real_growth")) / 12.0
+            dlw = float(sim.L("wage.index")) * pi + float(sim.L("wage.phillips")) * (u_ref - u_prev) / 1.0                 + float(sim.L("wage.real_growth")) / 12.0
             h["wi"] = h["wi"] * np.exp(np.clip(dlw, -0.02, 0.03))
             ch = h["cpi_hist"]
             if s.label[5:7] == "07" and len(ch) >= 13:                           # V3-40: the July settlement passes a share of the last 12 months' CPI rise into wages
