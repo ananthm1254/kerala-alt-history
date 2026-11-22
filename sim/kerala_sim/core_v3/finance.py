@@ -26,9 +26,11 @@ class Finance:
         f = s.marks["flows_1961"]["1961-12"]
         fl = lambda k: sum(v for kk, v in f.items() if kk.startswith(k))
         hh_dep = L.p("hh", "deposits")
+        b0 = float(sim.L("rbk.bank_rate"))                              # V3-52: the dated Bank Rate level at the cutover (0.04; the legacy mark stored 0.03): the spreads are solved against it so the cutover rates are unchanged
+        cal["bank_rate0"] = b0
         cal["fin"] = {
-            "r_dep_spread": s.sc["bank_rate"] - 12.0 * fl("interest:bank_deposits|") / hh_dep,
-            "r_gb_spread": 12.0 * fl("interest:market_loans|") / L.p("bank", "gov_debt_dom") - s.sc["bank_rate"],
+            "r_dep_spread": b0 - 12.0 * fl("interest:bank_deposits|") / hh_dep,
+            "r_gb_spread": 12.0 * fl("interest:market_loans|") / L.p("bank", "gov_debt_dom") - b0,
             "r_wm": 12.0 * fl("interest:ways_means|") / L.p("rbk", "gov_debt_dom"),
             "r_ext": 12.0 * fl("interest:external_debt|") / -L.p("gov", "gov_debt_ext"),
             "red_dom": fl("repay|gov|bank") / -L.p("gov", "gov_debt_dom"),
@@ -44,7 +46,7 @@ class Finance:
         cal["out_exc0"] = out_exc
         cal["wc_share"] = loans / out_exc                              # V3-18: scaled once so the cutover credit demand equals the cutover loans
         cal["L_tight0"] = 0.0
-        cal["s0"] = s.sc["lending_rate"] - s.sc["bank_rate"] - float(sim.L("credit.s_npl")) * s.sc["npl"]
+        cal["s0"] = s.sc["lending_rate"] - b0 - float(sim.L("credit.s_npl")) * s.sc["npl"]
         cal["firm_dep0"] = L.p("firm", "deposits")
         cal["firm_dep_min"] = float(sim.L("credit.firm_dep_min")) * L.p("firm", "deposits")
         cal["treas_months"] = (L.p("gov", "deposits")) / max(1.0, self._gov_outflow0(f))
@@ -62,7 +64,7 @@ class Finance:
     def pre(self, sim) -> None:
         s, cal, m, L = sim.state, sim.state.cal, sim.m, sim.ledger
         fc = cal["fin"]
-        br = s.sc["bank_rate"] + sim.state.hist["bank_rate_add"] + float(sim.L("rbk.bank_rate_add"))
+        br = float(sim.L("rbk.bank_rate")) + sim.state.hist["bank_rate_add"] + float(sim.L("rbk.bank_rate_add"))        # V3-52: dated Bank Rate + the cover rule's add (separate) + the RBK's discretionary add
         m["bank_rate"] = br
         m["r_dep"] = br - fc["r_dep_spread"]
         loans = L.p("bank", "loans")
@@ -175,8 +177,11 @@ class Finance:
         tight = Ld / max(Lmax, 1e-9)
         m["credit"] = {"Ld": Ld, "Lcar": Lcar, "Lliq": Lliq, "Lmax": Lmax, "loans": loans + dl, "fill": fill, "tight": tight}
         br = m["bank_rate"]
-        m["r_L_next"] = br + cal["s0"] + float(sim.L("credit.s_tight")) * max(0.0, tight - 0.85) + float(sim.L("credit.s_npl")) * npl
+        r_eff = br + cal["s0"] + float(sim.L("credit.s_tight")) * max(0.0, tight - float(sim.L("credit.tight_knee"))) + float(sim.L("credit.s_npl")) * npl      # Neon round 1: r_eff = r_base + nu max(0, L/Lmax - knee)
+        ceil = float(sim.L("credit.rate_ceiling"))                                                   # V3-52: the RBI advance-rate ceiling (0 = none)
+        m["r_L_next"] = min(r_eff, ceil) if ceil > 0.0 else r_eff
         m["r_L"] = m["r_L_next"]
+        m["credit"]["r_uncapped"], m["credit"]["ceiling"], m["credit"]["rate_binds"] = r_eff, ceil, float(ceil > 0.0 and r_eff > ceil)
         s.sc["lending_rate"] = s.sc["lending_rate"] if sim.state.label == "1961-12" else s.sc["lending_rate"]
         # capital: retained profit of the month
         m["bank_capital"] = float(L.pos[II["bank"]].sum() + s.bank_nonfin)

@@ -65,7 +65,10 @@ levers:
     unit: capital/loans
     value: 0.04
   bank.crr:
-    note: cash reserve ratio (Gemini, RBI Act s.42 range)
+    changes:
+    - from: 1962-09
+      value: 0.03
+    note: 'cash reserve ratio (Gemini, RBI Act s.42 range); V3-52: uniform 3 percent from September 1962 to 1967 (Hydrogen round 2; the 1960 impounding steps are before the cutover)'
     tier: policy
     unit: share of deposits
     value: 0.05
@@ -80,7 +83,10 @@ levers:
     unit: share
     value: 0.5
   bank.slr:
-    note: statutory liquidity ratio (Gemini, Banking Companies Act 1949 s.24); 0.25 from Sept 1964 in India (not wired)
+    changes:
+    - from: 1964-09
+      value: 0.25
+    note: 'statutory liquidity ratio (Gemini, Banking Companies Act 1949 s.24); V3-52: 25 percent from 16 Sept 1964 (Hydrogen round 2); enters the liquidity cap Lliq'
     tier: policy
     unit: share of deposits
     value: 0.2
@@ -1284,3 +1290,30 @@ levers:
     - 0.0
     - 0.0
     - 0.0
+  rbk.bank_rate:
+    changes:
+    - from: 1963-01
+      value: 0.045
+    - from: 1964-09
+      value: 0.05
+    - from: 1965-02
+      value: 0.06
+    note: 'V3-52: the dated Bank Rate as a fraction (Hydrogen round 2: 4.0% from 1957; 4.5% from 3 Jan 1963; 5.0% from 26 Sep 1964; 6.0% from 17 Feb 1965 to 2 Mar 1968). The legacy mark stored 0.03 (below the real 4%): the deposit, bond and lending spreads are now solved against 0.04 so the cutover rates are unchanged. The cover rule''s add (h bank_rate_add) and rbk.bank_rate_add stay separate and are added to it'
+    tier: policy
+    unit: rate
+    value: 0.04
+  credit.rate_ceiling:
+    changes:
+    - from: 1964-09
+      value: 0.09
+    - from: 1965-02
+      value: 0.10
+    note: 'V3-52: RBI ceiling on bank advance rates (Hydrogen round 2: banks charged 6.5-9.5 percent, a ceiling of 9% from Sept 1964 and 10% from Feb 1965); the lending rate = Bank Rate + spread, capped at it; 0 = no ceiling'
+    tier: policy
+    unit: rate
+    value: 0.0
+  credit.tight_knee:
+    note: 'V3-52: Neon round 1 effective-rate spread r_eff = r_base + nu max(0, L/Lmax - knee); nu is credit.s_tight; the 0.85 was hard-coded before'
+    tier: calibration
+    unit: share
+    value: 0.85
