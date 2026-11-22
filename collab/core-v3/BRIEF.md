@@ -202,3 +202,15 @@ Three rules apply:
 - Agglomeration scales the statewide sector productivity. There are no 76 production functions.
 - Primacy and housing stabilisers raise halt-card items; they never apply policy by themselves.
 - Taluk data (areas, 1961 urban populations, distances, ports, a town registry) needs a Hydrogen prompt before U1.
+
+**Division redraw (user, 2026-11-22).** The divisions will be redrawn at some future date, and the taluks will stay intact. Rules for the urban engine and all new v3 code:
+- Key every stock on the taluk slot. A division is only a dated lookup, `geography.at(date)` through `taluk_transfer` edits, used for aggregation and reporting.
+- Never store state by division.
+
+What exists now:
+- The cohort population is already held by the 80 taluk slots.
+- **To fix when the redraw comes:**
+  - `export.py` fixes `div_of_slot` at `slot_division(1961)`; it should be re-read when the geography changes.
+  - `crosswalk.DIVISIONS` is a fixed five-name tuple. It is also used by state.py, migration.py, localbodies.py, politics_lb.py and steer.py, so new or renamed divisions need it made dynamic.
+  - Levers set per division (the legacy migration factors, `div_capital_dispersion`) must name a division and its date.
+- The four Second Plan growth poles are tied to taluks (Kochi, Kozhikode, Thiruvananthapuram, Mangalore), not to divisions, so a redraw leaves them in place.
