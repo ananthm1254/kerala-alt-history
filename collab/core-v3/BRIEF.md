@@ -180,3 +180,14 @@ Gemini research: the lead writes a prompt for the user to paste whenever a domai
 
 ## 10. New engines from Gemini round 3 (Neon, 2026-11-22; see gemini/NEON-ROUND3.md)
 Labour relations, state capacity and implementation, diffusion of new methods, culture industries. They go after step 6 and before infrastructure, because state capacity gates every Act and diffusion feeds production. State capacity runs only as a reporter in canon mode until the user approves. Names from the culture event generator are proposed canon.
+
+## 11. Urban engine (user, 2026-11-22)
+- **Why:** urban areas are better at high-productivity sectors.
+- **Unit:** per-taluk urban stocks, with agglomerations that can span taluks.
+- **Growth:** anchored to industrial and public investment and services growth. The four canon Second Plan coastal centres (Cochin, Calicut, Trivandrum, Mangalore; T-0132) are seeded growth poles. Other towns can emerge organically.
+- **City sizes:** the real cities stay and megacities are allowed, but the system stays polycentric like Germany. The target shape is a lever, and it should come from the forces in the model rather than be imposed.
+- **Mechanics:** housing, land, transport, infrastructure and municipal finance.
+- **Order:** built with step 3 (infrastructure), on top of the project gate.
+- **Replaces:** the legacy statewide rural → town → city rates and the static 2011 taluk shares.
+- **Design:** Gemini prompt 7 (gemini/PROMPTS-ROUND4.md).
+- **Canon:** named new places are proposed canon.
