@@ -1747,3 +1747,8 @@ levers:
     tier: policy
     unit: switch
     value: 1
+  prod.trend_ex_rice:
+    note: 'V3-59: 1 = the 12-month trend that drives the production kernel (capacity growth) leaves out the rice sector, whose annual swings are the weather and the India legs, not a growth signal (a proposed fix for the pro-cyclical 1965-66 capacity decline: a rice shortfall lowered the kernel input, which lowered every sector''s capacity growth). 0 = the old rule (default; the user decides)'
+    tier: policy
+    unit: switch
+    value: 0

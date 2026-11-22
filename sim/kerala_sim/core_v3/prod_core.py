@@ -59,7 +59,8 @@ class ProdCore:
         y = self._y
         q = np.asarray(m["q"], float)
         qs = h.get("q_ema")                                                         # V3-49: 12-month EMA of real output (the kernel is driven by the trend, not the month)
-        h["q_ema"] = float(q.sum()) if qs is None else qs + (float(q.sum()) - qs) / 12.0
+        qt = float(q.sum()) - (float(q[0]) if float(sim.L("prod.trend_ex_rice")) > 0 else 0.0)        # V3-59: the growth trend may leave out the weather-driven rice crop
+        h["q_ema"] = qt if qs is None else qs + (qt - qs) / 12.0
         y["q"] += float(q.sum()); y["I"] += float(m.get("I_real", 0.0)); y["out_s"] += np.asarray(m["out"], float)
         y["L"] += np.asarray(m["L_s"], float); y["gdp"] += float(m["gdp"]); y["cpi"] += float(m["cpi"]); y["E"] += float(s.cells.employed.sum()); y["n"] += 1
         fy = h.get("fy") or []

@@ -200,3 +200,40 @@
   | Unemployment 1962-66 | 8.3, 8.5, 7.7, 8.7, 10.5% | 8.3, 8.5, 7.7, 8.9, 10.7% |
 
   Without the cover steps the Bank Rate is the dated 6% from 1965-02 and the lending rate peaks at 7.5%: no ceiling binds. The 1966 CPI is 3% lower and growth is almost the same: the rate steps matter little for output (credit demand does not bind), more for the price level through interest income and the money rate.
+- **V3-59 (1962-66 parity run, the rice supply side, and the 1965 growth hole).** Default run (all of V3-50 to V3-58 on; `rbk.cover_rate_steps` 1, `prod.trend_ex_rice` 0), v3 against the legacy baseline `v3trial-legacy` and Hydrogen (fiscal years ending in the column year: 1962-63 is under 1963). No lever was moved to make the table.
+
+  | | 1962 | 1963 | 1964 | 1965 | 1966 |
+  |---|---|---|---|---|---|
+  | Real growth, v3 (real output) | n/a (first year) | +5.5% | +3.5% | -4.2% | -1.1% |
+  | Real growth, legacy | +0.6% | +1.3% | +1.7% | +2.8% | +2.1% |
+  | Real growth, Hydrogen (NSDP) | +2.2% | +3.7% | +3.3% | +3.0% | +1.5% |
+  | Nominal GDP, v3 (Rs crore) | 743 | 790 | 831 | 825 | 875 |
+  | Nominal GDP, legacy | 745 | 777 | 850 | 986 | 1,081 |
+  | CPI, v3 (1961-12 = 1) | 1.009 | 1.030 | 1.080 | 1.167 | 1.254 |
+  | CPI, legacy (1962 = 1) | 1.00 | 1.054 | 1.158 | 1.262 | 1.260 |
+  | CPI-AL, Hydrogen (1962-63 = 1) | 1.00 | 1.02 | 1.23 | 1.40 | |
+  | Rice price, v3 (1961 = 1) | 1.02 | 1.04 | 1.13 | 1.27 | 1.46 |
+  | Rice price, Hydrogen | 1.03 | 1.08 | 1.33 | 1.86 | 2.34 |
+  | Unemployment, v3 | 8.3% | 8.5% | 7.7% | 8.7% | 10.5% |
+  | Unemployment, legacy | 5.3% | 7.1% | 8.2% | 9.5% | 10.5% |
+  | Unemployment, Hydrogen | about 9% at both ends | | | | |
+  | State own tax, v3 (Rs crore, kingdom scale) | 32.2 | 42.8 | 49.8 | 49.1 | 50.1 |
+  | State own tax, Hydrogen (real Kerala, Rs crore) | 23.1 | 25.0 | 29.2 | 35.3 | 38.6 |
+  | Own tax over GDP, v3 | 4.3% | 5.4% | 6.0% | 5.9% | 5.7% |
+  | Own tax over real NSDP, Hydrogen | 5.2% | 5.5% | 6.2% | 7.2% | 7.8% |
+  | Reserve cover (Dec, months), v3 | 2.98 | 3.39 | 3.10 | 2.64 | 1.97 |
+  | Reserve cover, legacy | 3.31 | 2.44 | 3.63 | 2.51 | 2.35 |
+  | Lending rate, v3 (after the ceiling) | 5.8% | 8.0% | 7.5% | 9.9% | 10.0% |
+  | Lending rate, Hydrogen | banks 6.5-9.5%; ceilings 9% (Sep 1964), 10% (Feb 1965) | | | | |
+  | Informal share of household debt (Dec), v3 | 0.78 | 0.78 | 0.78 | 0.78 | 0.79 |
+  | Informal share, Hydrogen (AIRDIS 1961-62) | 0.80-0.83 | | | | |
+  | Real exchange rate q (mean, 1961-12 = 1), v3 | 1.018 | 1.031 | 1.021 | 0.999 | 0.987 |
+
+  Hydrogen has no series for reserve cover, the real exchange rate, or the informal share after 1961-62; legacy has no lending rate in its output. Both v3 and legacy sit below Hydrogen's price rise from 1964; v3 matches the unemployment level (about 9%) better than legacy's start (5.3%).
+  - **Where the rice supply side diverges from Hydrogen (no tuning).**
+    1. The model's 1961 ration offtake is 1.09 Mt a year (home procurement 0.87 Mt and central 0.22 Mt), against Hydrogen's PDS total of 0.23 Mt in 1961 (0.31 Mt at the kingdom's 1.35x population): the legacy flows make the ration 3.5-4.7x too large and mostly home-procured, so the central rice and wheat are a small part of it.
+    2. Central rice by the `rice.allotment` path (x 220 kt, a population index of 1.10 on top): 240, 255, 376 (3.0 from 1964-11), 647, 675 kt in 1962-66 against Hydrogen's central rice 435 (1964), 720 (1965), 752 (1966) in real-Kerala units; the lever is in real-Kerala tonnes, while V3-54 scaled the private leg to the kingdom: inconsistent, open question below.
+    3. `india.p_rel` 1.05, 1.17, 1.30, 1.45 (1963-66; an estimate of the all-India rise) leads Hydrogen's CPI-AL (1.02, 1.23, 1.40 against 1962-63) in 1963-64 and is then similar: not verified.
+    4. The home crop: `rice.supply_factor` 1.0705, 1.0874, 0.9753, 1.019 (V3-37) gives rice output +5.3%, +2.1%, -12.5%, +5.5% in 1963-66; Hydrogen's agriculture and allied NSDP grows +1.9%, +1.7%, -0.9% over 1963-65 (all agriculture, not rice alone). The model's 1965 rice fall is the largest single divergence.
+  - **Why 1965 real growth is weak (-4.2%, and -7% as nominal GDP over CPI).** Sector outputs (y/y 1965): rice -12.5% (21% of output: -2.6 points), coconut -3.6, trade -3.9, finance -6.8, construction -2.7; in 1966 the demand-led sectors fall 7-10% (other traditional -9.4, manufacturing -9.6, finance -9.6). The mechanism is V3-49: the production kernel is driven by the 12-month trend of real output, so the rice shortfall of 1965 turned the kernel input negative (-2.8%) and the kernel's value-added growth (and so the monthly capacity growth of seven sectors) went below 1 in 1966 (0.91-0.99), a pro-cyclical loop; the 1965 FX squeeze (cover 2.6 months, licence cuts) adds to it. The nominal-over-CPI measure also misses that the 1965 price rise in rice is partly a relative-price move.
+  - **Proposed fix, as a logged lever (default off):** `prod.trend_ex_rice` (V3-59, policy; default 0): 1 leaves the rice sector out of the 12-month trend that drives the kernel, because rice swings with weather and the India legs, not with the growth signal. With 1: real growth +5.5%, +4.1%, -3.2%, -0.3% (1963-66), CPI 427.5, 436.4, 457.0, 489.1, 521.4, unemployment 8.3, 8.5, 7.6, 8.2, 9.7%, rice 1.12, 1.24, 1.41 (1964-66). It lifts 1965 by 1.0 and 1966 by 0.8 point; the rest of the 1965 fall is the rice crop itself (the lever `rice.supply_factor` 0.9753 for 1965 needs a source check against the paddy production series) and the FX squeeze. The default stays 0; the user decides.
