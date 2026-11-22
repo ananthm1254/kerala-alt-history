@@ -1567,3 +1567,98 @@ levers:
     tier: calibration
     unit: share
     value: 0.7
+  rer.on:
+    note: 'V3-56: 1: the real-exchange-rate channels (exports, tradable investment, relative wages, labour composition, remittance NT share) run; 0 reports q and mu_T only'
+    tier: policy
+    unit: switch
+    value: 1
+  rer.eps_x:
+    note: 'V3-56: export elasticity to the real exchange rate (Neon eps_X 0.85, range 0.5-1.3)'
+    tier: calibration
+    unit: elasticity
+    value: 0.85
+  rer.mu_min:
+    note: 'V3-56: minimum tradable margin below which tradable investment stops (estimate; the cutover margin of the tradable sectors is reported in m rer)'
+    tier: calibration
+    unit: share
+    value: 0.0
+  rer.omega_u:
+    note: 'V3-56: monthly drift of non-tradable relative wages per unit of utilisation above the cutover (Neon omega_u; estimate)'
+    tier: calibration
+    unit: x
+    value: 0.05
+  rer.omega_spill:
+    note: 'V3-56: monthly wage spillover from the non-tradable to the tradable wage above psi-bar (Neon 0.04, range 0.02-0.08)'
+    tier: calibration
+    unit: x
+    value: 0.04
+  rer.psi_bar:
+    note: 'V3-56: non-tradable over tradable wage ratio above which the spillover acts (Neon psi-bar; estimate 1.05)'
+    tier: calibration
+    unit: x
+    value: 1.05
+  rer.sigma_L:
+    note: 'V3-56: labour reallocation elasticity to relative wages (Neon 1.5, range 0.8-2.5)'
+    tier: calibration
+    unit: elasticity
+    value: 1.5
+  rer.lambda_L:
+    note: 'V3-56: labour reallocation speed (Neon 0.03 a month)'
+    tier: calibration
+    unit: share a month
+    value: 0.03
+  rer.beta_nt_rem:
+    note: 'V3-56: non-tradable share of spending financed by remittances (Neon 0.68, range 0.60-0.75; dormant before 1973)'
+    tier: calibration
+    unit: share
+    value: 0.68
+  rer.beta_nt_dom:
+    note: 'V3-56: non-tradable share of spending financed by other income (Neon 0.45, range 0.40-0.52)'
+    tier: calibration
+    unit: share
+    value: 0.45
+  rer.nt_goods:
+    note: 'V3-56: which of the six consumer goods count as non-tradable (housing services, other)'
+    tier: calibration
+    unit: switch
+    value: [0, 0, 0, 0, 1, 1]
+  rer.crawl_on:
+    note: 'V3-56: OFF: the managed crawl of the exchange rate (Neon: de/e = clamp(chi1 (pi_NT - pi*) - chi2 (cover - target), band)); the exchange-rate rule is an open canon question'
+    tier: policy
+    unit: switch
+    value: 0
+  rer.chi1:
+    note: 'V3-56: crawl response to non-tradable inflation above target (Neon 0.30)'
+    tier: calibration
+    unit: x
+    value: 0.3
+  rer.chi2:
+    note: 'V3-56: crawl response to reserve cover below target (Neon 0.005)'
+    tier: calibration
+    unit: x
+    value: 0.005
+  rer.band:
+    note: 'V3-56: crawl limit per month (estimate)'
+    tier: calibration
+    unit: share a month
+    value: 0.01
+  rer.pi_star:
+    note: 'V3-56: target monthly inflation of the non-tradables for the crawl (estimate: 4 percent a year)'
+    tier: calibration
+    unit: share a month
+    value: 0.003
+  rer.res_target:
+    note: 'V3-56: target reserve cover, months of imports, for the crawl (the cover rule''s trigger)'
+    tier: calibration
+    unit: months
+    value: 3.25
+  rer.zeta:
+    note: 'V3-56: OFF: sterilisation share of reserve inflows (Neon zeta): the RBK sells paper equal to zeta of the positive reserve change; 0 leaves the old reserve rule'
+    tier: policy
+    unit: share
+    value: 0.0
+  rer.ster_cap_gdp:
+    note: 'V3-56: cap on the sterilisation stock as a share of annual GDP (Neon 0.25)'
+    tier: calibration
+    unit: share
+    value: 0.25

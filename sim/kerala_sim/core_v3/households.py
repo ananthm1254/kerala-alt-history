@@ -135,7 +135,7 @@ class Households:
             Ssub = 0.0
         Crem = C - (Ssub.sum(axis=-1) if qs is not None else 0.0)
         extra = np.maximum(Crem - Fs, 0.0)
-        w = Fg + cal["bmat"][None, None, None, :, :] * extra[..., None]
+        w = Fg + cal.get("bmat_eff", cal["bmat"])[None, None, None, :, :] * extra[..., None]
         w = w * cal["chi"]
         w = w / np.maximum(w.sum(axis=-1, keepdims=True), 1e-300)
         if qs is not None:
@@ -327,6 +327,12 @@ class Households:
         h["V_prev"] = V
         # ---- spending by good, ration and direct imports
         Cg = Cc * (1.0 - cal["sM"])
+        if float(sim.L("rer.on")) > 0:                                  # V3-56: remittance-financed spending is more non-tradable (0.68 against 0.45), as a deviation from the cutover remittance share
+            z = float(R.sum() / max(float(gross.sum()), 1e-9))
+            nt = np.array(sim.L("rer.nt_goods"), float)
+            k = 1.0 + (float(sim.L("rer.beta_nt_rem")) / float(sim.L("rer.beta_nt_dom")) - 1.0) * (z - cal.setdefault("z_rem0", z))
+            bm = cal["bmat"] * np.where(nt > 0, k, 1.0)[None, :]
+            cal["bmat_eff"] = bm / bm.sum(axis=1, keepdims=True)
         w_g = self._shares(sim, Cg, F, Pc)
         spend = Cg[..., None] * w_g
         rice = spend[..., 0]

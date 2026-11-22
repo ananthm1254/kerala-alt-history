@@ -222,6 +222,8 @@ class DemandCore:
         n = sim.n_month()
         # ---- exports
         xs = cal["xs"] * (sim.india.export_factor(sim) if float(sim.L("india.on")) > 0 else 1.0)
+        if float(sim.L("rer.on")) > 0:                                                  # V3-56: exports follow the real exchange rate (last month's q), X = Xbar (q/q0)^eps_X
+            xs = xs * h["rer_q"] ** float(sim.L("rer.eps_x"))
         X_nom = xs * q * np.where(np.arange(13) < 4, m["bd"], p)
         X_nom = np.where(np.arange(13) == 4, xs * q * p, X_nom)
         m["X_s"] = X_nom
@@ -262,7 +264,12 @@ class DemandCore:
         for j, g in enumerate(IMPORT_GROUPS):
             if g in CONS_GOODS_OF_GROUP and spill[j] > 0:
                 Nom += spill[j] * cal["Mgs"][CONS_GOODS_OF_GROUP[g]]                # rationed import demand spills into domestic demand
-        Nom += m["I_hh"] * cal["alloc_i"] + m["G_purch"] * cal["alloc_g"] + m["Plan"] * cal["alloc_p"]
+        ai = cal["alloc_i"].copy()
+        if float(sim.L("rer.on")) > 0 and h["rer_f"] < 1.0:                           # V3-56: a squeezed tradable margin moves household investment demand to the non-tradables
+            moved = ai[:8].sum() * (1.0 - h["rer_f"])
+            ai[:8] *= h["rer_f"]
+            ai[8:] += moved * ai[8:] / max(ai[8:].sum(), 1e-12)
+        Nom += m["I_hh"] * ai + m["G_purch"] * cal["alloc_g"] + m["Plan"] * cal["alloc_p"]
         Nom[RICE] += m["proc"]
         Nom = Nom * cal["theta"] + X_nom
         zg = (1.0 + float(sim.L("z.growth"))) ** (n / 12.0)

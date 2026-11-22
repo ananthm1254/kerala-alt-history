@@ -138,6 +138,7 @@ class Finance:
         m["bop_flows"] = (sum(a for k, f_, t, a in P if f_ == "row") - sum(a for k, f_, t, a in P if t == "row")) + aid - red_ext
         m["bop_dR"] = L.fx_reserves() - fx0
         self._cover_rule(sim)
+        h["bop_dR_prev"] = float(m["bop_dR"])
 
     def _bank_paper_room(self, sim) -> float:
         L = sim.ledger
@@ -202,6 +203,11 @@ class Finance:
         cal, L, m = sim.state.cal, sim.ledger, sim.m
         D = -L.p("bank", "deposits")
         want = float(sim.L("rbk.reserve_target_mult")) * cal["res_ratio0"] * D
+        zeta = float(sim.L("rer.zeta"))                                  # V3-56: sterilisation (off by default): the RBK absorbs zeta of the reserve inflows by selling paper
+        if zeta > 0.0:
+            h = sim.state.hist
+            h["ster"] = min(h.get("ster", 0.0) + zeta * max(0.0, h.get("bop_dR_prev", 0.0)), float(sim.L("rer.ster_cap_gdp")) * 12.0 * float(m.get("gdp", 0.0)))
+            want = max(0.0, want - h["ster"])
         d = want - L.p("bank", "reserves")           # >0: the RBK buys paper from the banks
         if d > 0:
             d = min(d, L.p("bank", "gov_debt_dom"))

@@ -107,14 +107,17 @@ def test_bop_identity_and_reserve_rule(base):
 
 
 def test_devaluation_30pct_cpi_effect(state):
-    def run(dev):
+    def run(dev, rer=0):
         lv = Levers.load()
+        lv.set("rer.on", rer, "1961-12")                                  # V3-56: the price pass-through alone (real-rate channels off)
         if dev:
             lv.set("fx.border_mult", 1.3, "1962-06")
         return build(levers=lv, state=state).run(18)
     b, d = run(False), run(True)
     rise = d[17]["cpi"] / b[17]["cpi"] - 1.0                              # twelve months after the devaluation
     assert 0.06 <= rise <= 0.14, rise                                     # V3-54: a larger imported rice leg lifts pass-through (0.13)
+    b1, d1 = run(False, 1), run(True, 1)
+    assert 0.06 <= d1[17]["cpi"] / b1[17]["cpi"] - 1.0 <= 0.20            # V3-56: with the export response to the real rate the devaluation adds demand (0.17)
     ration_rel = d[17]["Pg"][0] / b[17]["Pg"][0]
     assert ration_rel < 1.25                                             # rice (blended with the fixed ration price) rises least
     assert d[17]["reserves"] > b[17]["reserves"]
