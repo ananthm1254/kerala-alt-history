@@ -19,6 +19,7 @@ from .fiscal import Fiscal
 from .households import Households
 from .informal import InformalCredit
 from .labour_core import LabourCore
+from .culture_core import CultureCore
 from .diffusion_core import DiffusionCore
 from .statecap_core import StateCapCore
 from .project_gate import ProjectGate
@@ -78,6 +79,8 @@ class Sim:
                 self.order.append(c.step)
         self.statecap = StateCapCore()                                            # V3-69: a reporter (statecap.on), after every core it reads
         self.order.append(self.statecap.step)
+        self.culture = CultureCore()                                              # V3-71: indicators only (culture.on), last
+        self.order.append(self.culture.step)
         self._calibrate()
         self._year = {"out": 0.0, "sales": 0.0, "dinv": 0.0, "months": 0}
         self._rice_acct = float(state.sec.inventory[0])
@@ -97,7 +100,7 @@ class Sim:
 
     def _calibrate(self) -> None:
         self.m = {"posts": []}
-        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.gate, self.rer, self.groups, self.demography, self.labour, self.diffusion, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else []), self.statecap):
+        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.gate, self.rer, self.groups, self.demography, self.labour, self.diffusion, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else []), self.statecap, self.culture):
             c.calibrate(self)
         self.state.cal["calibrated"] = True
 

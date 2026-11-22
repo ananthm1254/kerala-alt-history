@@ -2459,3 +2459,133 @@ levers:
     tier: calibration
     unit: share
     value: 0.3
+  culture.on:
+    note: 'V3-71: culture industries core (culture_core) switch; indicators only: the macro run is the same on or off'
+    tier: policy
+    unit: switch
+    value: 0
+  culture.urb_fallback:
+    note: 'V3-71: urban share when the cells have no settlement axis'
+    tier: calibration
+    unit: share
+    value: 0.15
+  culture.eta_u:
+    note: 'V3-71: Neon eta_u, urban lift on cinema spending (guess)'
+    tier: calibration
+    unit: elasticity
+    value: 1.0
+  culture.ent_tax:
+    note: 'V3-71: entertainment tax rate (Neon: 0.20 in 1960, 0.25 in 1970)'
+    tier: policy
+    unit: share
+    value: 0.2
+  culture.eps_tax:
+    note: 'V3-71: Neon epsilon, cinema spending on (1 - tax) (guess)'
+    tier: calibration
+    unit: elasticity
+    value: 1.0
+  culture.b_lit:
+    note: 'V3-71: Neon beta1, Malayalam share per unit of literacy (guess)'
+    tier: calibration
+    unit: logit
+    value: 2.0
+  culture.b_subsidy:
+    note: 'V3-71: Neon beta2 (guess)'
+    tier: calibration
+    unit: logit
+    value: 2.0
+  culture.film_subsidy:
+    note: 'V3-71: film subsidy, as a share of 1961 Malayalam box office (a KSFDC-like body is canon-facing)'
+    tier: policy
+    unit: share
+    value: 0.0
+  culture.b_awards:
+    note: 'V3-71: Neon beta3 (guess)'
+    tier: calibration
+    unit: logit
+    value: 0.5
+  culture.awards:
+    note: 'V3-71: state film awards in place (real Kerala from 1969; canon-facing)'
+    tier: policy
+    unit: switch
+    value: 0
+  culture.b_censor:
+    note: 'V3-71: Neon beta4 (guess)'
+    tier: calibration
+    unit: logit
+    value: 1.0
+  culture.censorship:
+    note: 'V3-71: censorship strictness, 0 to 1 (the 1961 level is the baseline)'
+    tier: policy
+    unit: index
+    value: 0.2
+  culture.b_compete:
+    note: 'V3-71: Neon beta5, other-language (Tamil, Hindi) competition (guess)'
+    tier: calibration
+    unit: logit
+    value: 1.0
+  culture.competition:
+    note: 'V3-71: other-language film competition above 1961'
+    tier: policy
+    unit: index
+    value: 0.0
+  culture.eps_press:
+    note: 'V3-71: Neon epsilon, circulation on real income (guess)'
+    tier: calibration
+    unit: elasticity
+    value: 0.5
+  culture.newsprint_fx:
+    note: 'V3-71: share of newsprint import needs licensed (floor 0.35 from domestic mills)'
+    tier: policy
+    unit: share
+    value: 1.0
+  culture.speed:
+    note: 'V3-71: monthly speed of halls, circulation and troupes toward their targets (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.03
+  culture.lib_grant:
+    note: 'V3-71: new libraries a month from grants (Neon: Grandhasala Sangham 2,600 to 3,600 in 1960-70, real Kerala)'
+    tier: policy
+    unit: libraries a month
+    value: 4.0
+  culture.lib_per_literate:
+    note: 'V3-71: new libraries per new literate person (guess)'
+    tier: calibration
+    unit: per literate
+    value: 0.0003
+  culture.troupe_hall:
+    note: 'V3-71: Neon gamma, troupes lost per cinema hall above 1961 (guess)'
+    tier: calibration
+    unit: per hall
+    value: 0.5
+  culture.event_cap:
+    note: 'V3-71: cap on each event hazard (Neon)'
+    tier: calibration
+    unit: per month
+    value: 0.15
+  culture.h_film:
+    note: 'V3-71: landmark-film hazard per Malayalam film (guess)'
+    tier: calibration
+    unit: per film
+    value: 0.1
+  culture.h_letters:
+    note: 'V3-71: literary-movement hazard at the 1961 book output (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.02
+  culture.h_censor:
+    note: 'V3-71: censorship-row hazard per unit of censorship (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.05
+  culture.h_collapse:
+    note: 'V3-71: studio-collapse hazard per unit fall of cinema spending (guess)'
+    tier: calibration
+    unit: per month
+    value: 0.2
+  culture.base:
+    note: 'V3-71: 1961 levels for the kingdom. Neon 1960 anchors (unchecked) x 1.354 for counts of real Kerala: halls about 250, libraries about 2,600, daily circulation about 350,000; Malayalam films a year 8 (Neon 6-10; language-wide, not scaled); Malayalam box-office share, book titles a month and troupes are guesses'
+    tier: calibration
+    unit: table
+    value: {halls: 340, libraries: 3520, troupes: 400, circulation: 474000, films_year: 8, s_dom: 0.30, books_month: 40}

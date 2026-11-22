@@ -378,3 +378,17 @@
     - Ledger checks are below 1e-6.
   - **Held (published, not posted):** adoption capex and its financing, subsidies and extension spending as government posts, imported inputs through the FX gate.
   - **Tests:** `tests/test_core_v3_diffusion.py` (4).
+- **V3-71 (culture industries: culture_core; indicators only).**
+  - `culture.on` (default 0) publishes `m["culture"]`: cinema spending, the Malayalam box-office share, films a month, halls, daily circulation, libraries, book titles and troupes, by Neon's equations.
+  - Each scale is fixed so the 1961 values are `culture.base`: Neon's 1960 anchors (unchecked) x 1.354 for real-Kerala counts; films language-wide, not scaled.
+  - **It posts nothing and re-splits no demand.** The macro run is identical on or off (tested). The entertainment tax, ticket and paper spending and newsprint imports stay inside the existing aggregates.
+  - **Events** (landmark film, literary movement, censorship row, studio collapse) are drawn only in an ensemble, on `sim.rng("culture")`, with hazards capped at 0.15 a month. 3 were drawn in 1962-66 at seed 1962.
+  - **No names are generated.** The real works and people of Malayalam cinema and letters are real-world facts in this world, and invented ones would be proposed canon. The year cycle fills the name from the real record or from approved canon.
+  - **Result 1962-66** (society core off, so literacy is held):
+    - halls 340 to 306, as real consumption falls in 1965-66;
+    - circulation flat (474,000);
+    - libraries 3,520 to 4,141;
+    - about 7 Malayalam films a year (Neon: about 40-45 by 1970, which needs the literacy and urban growth of the society and urban cores).
+  - `press_idx` feeds statecap's press term.
+  - A Hydrogen prompt for the real 1955-70 record (films a year, halls, circulation, libraries) would firm up the base; optional.
+  - **Tests:** `tests/test_core_v3_culture.py` (3).
