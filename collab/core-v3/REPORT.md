@@ -304,3 +304,21 @@ Commits up to 32968f9a (V3-55 to V3-59). Claude's check: `tests -k core_v3` give
 4. **Ration scale:** the model's 1961 ration (1.09 Mt a year, 0.87 Mt home-procured) is 3.5-4.7 times real Kerala's PDS (0.23 Mt; 0.31 Mt at kingdom scale). `rice.allotment` and `ration.wheat_allot` are effectively in real-Kerala tonnes. This is the same question as the legacy 1950s ration size, and the user decides it before any rice recalibration.
 5. **Labour reallocation** has no output effect, because v3 output does not depend on employment. That is for the crop and commodity layer.
 6. **Estimates needing data:** the gate's skill stocks, the 12-month FX horizon and the programme build times.
+
+## 18. Crop layer and the round-3 engines (2026-11-22)
+**Crop layer** (commits 80be0721, 0572acfc, b9f42ff8; V3-62 to V3-67; CROP-LAYER.md section 8): rice by agricultural year with the paddy
+share, the wrapped legacy plantations vintages and coconut vintages. `crop.on` = 1 by default (user, V3-67).
+
+**Round-3 engines** (commits b9957c05, 4cfe1767, f70e99b4, c66e6100, 8d458c47, 1bf7ee8a; V3-68 to V3-72; ROUND3-ENGINES.md). All four are off
+by default; with them off, 60 default months equal cf43f2fd (the commit before round 3) with `==`. Suite: 107 passed, 1 xfailed.
+
+| Core | Switch | What it does when on | Measured, 1962-66 |
+|---|---|---|---|
+| `labour_core` | `labour.on` | union units (the legacy eight plus construction, headload, agriculture), disputes, lockouts, DA, gheraos, militancy reputation; union wages replace the general index for their share | mandays lost 1.15 to 2.11 M a year; 1966 CPI 502.9 (488.4 off; real 506); real GDP -1.05% in 1966 |
+| `statecap_core` | `statecap.on` | reporter: capacity, corruption, per-Act coverage, litigation freezes, PDS leakage, Plan absorption | changes nothing; A 0.55, K 0.30 to 0.34, PDS leakage 0.184 |
+| `diffusion_core` | `diffusion.on` | adoption of seven methods on taluk slots, policy path against a 1961-policy reference | default levers move GDP about 0.1%; extension 1 and a 30% subsidy: rice x1.017, fisheries x1.077, GDP +0.8% |
+| `culture_core` | `culture.on` | indicators only (cinema, press, libraries, books, troupes); unnamed events in ensembles | halls 340 to 306, libraries 3,520 to 4,141, about 7 films a year |
+
+**Held for the user:** which cores to switch on; `statecap.gate` (applying Acts' gated values); nokkukooli, strike pay and capital flight
+as money; diffusion capex and subsidy posts. **Logged, not fixed:** coir capital flight also cuts the palms the crop layer owns (does not
+fire before 1967); culture halls have no growth trend.

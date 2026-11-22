@@ -237,3 +237,32 @@ When the build order is done, rerun the year 1961 from its start on v3 and compa
 - **Code:** a cutover at 1961-01, from the approved world at 1960-12 (today's cutover is 1962-01). The export and calibrate steps must accept a cutover date.
 - **Data:** Gemini prompts 10-13 (gemini/PROMPTS-ROUND6.md) for the remaining domains, and prompts 8-9 (PROMPTS-ROUND5.md) for urban.
 - Prompt 8 partly overlaps `data/manual/taluk_pop_1951_1971.csv`, `towns_1951.csv` and `network_1951.csv`. Use the legacy files where they agree, and the new answers for urban populations, areas and later years.
+
+## 14. How a new v3 engine is built and handled (standing rules, from round 3, 2026-11-22)
+Every new core follows this checklist; ROUND3-ENGINES.md is the worked example.
+1. **Design note first** (`collab/core-v3/<NAME>.md`): the equations, which Gemini (Neon) recommendation each follows and where it departs,
+   the levers, the tests, and what is held. Close it with a "Built" section (commits, V3 numbers, switches, held items) once done.
+2. **An on-lever, default 0** (`<core>.on`). Off is the old path; the core may still publish its reports in `m["<core>"]`. Switching a core
+   on is the user's call: ask at wrap-up, never decide it.
+3. **Off means bit-identical.** Nothing the core computes may reach another core while it is off, in a plain run or an ensemble
+   (`shocks=True`): gate every flag a facade reads (the labour `striking` fault, V3-72). Before closing a step, make a throwaway worktree at
+   the commit before the step, copy `sim/core_v3_out/*.pkl` into it (the caches are not committed), run 60 default months in both trees and
+   compare GDP, CPI and cover with `==`; then remove the worktree.
+4. **The cutover month is neutral when on:** every effect is measured against the core's own 1961 baseline (relative indices, a 1961-policy
+   reference path), so month 1 moves by rounding only (tolerance 1e-4 at most, with the reason in the test).
+5. **No double count:** where the real series or another core already carries a trend (rice.crop_real, the plantations vintages,
+   prod_core's catch-up, the general wage index), the new core moves only the difference from its reference path, or replaces the share it
+   owns rather than stacking on it.
+6. **Taluk rule (section 11):** state is keyed on the 80 taluk slots; divisions are reports through the dated slot-to-division lookup
+   (`kerala_sim.world.crosswalk.slot_division`). Seed slot state through the 1961 lookup and weight it so the statewide sums are unchanged.
+7. **Draws only in an ensemble,** on the core's own stream (`sim.rng("<core>")`); a plain run uses expected values. Test that the draws are
+   keyed (two runs, same events).
+8. **Reporters stay reporters:** a core that would change canon Acts' dated effects (statecap's gate) publishes the gated values and
+   applies nothing until the user approves the switch.
+9. **No names:** culture and event cores generate no works, people or places; real ones come from the real record, invented ones are
+   proposed canon for the year cycle.
+10. **Every number is a lever** in `sim/policy/params/core_v3.yaml` (with note, tier and unit; guesses marked as guesses), and every choice a
+    logged V3 entry in ASSUMPTIONS.md with the measured result. Money a core cannot yet post stays published, listed as held.
+11. **Tests:** `tests/test_core_v3_<core>.py`: off is the old path, cutover neutrality, the mechanism's sign, the invariants (ledger checks
+    under 1e-6), keyed draws; then the xdist suite over `tests/test_core_v3_*.py`.
+12. **Docs at the end:** this brief's section 12 order, DESIGN-VS-GEMINI.md and COVERAGE.md rows moved out of "not built", REPORT.md.
