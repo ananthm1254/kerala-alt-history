@@ -72,8 +72,14 @@ class IndiaCore:
         h["rice_in_prev"] = I_in
         # rest of the world: ordered when the cover is short, arrives after the lag (queue in hist)
         cmin = L("rice.cover_min")
-        short = max(0.0, L("rice.import_speed") * (cmin * h["sales_ema"][0] - (inv_rice + q_rice + I_in - D)))
-        order = float(min(short, L("row.cap_share") * cal["Dm0"][0] * pop_idx))
+        aid = L("aid.food_share") * cal["Dm0"][0] * pop_idx                         # V3-103: food aid in kind (PL 480 style), a dated lever: a share of the cutover monthly demand, a grant at the landed world price
+        m["rice_aid_q"] = aid
+        short = max(0.0, L("rice.import_speed") * (cmin * h["sales_ema"][0] - (inv_rice + q_rice + I_in + aid - D)))
+        cap_row = L("row.cap_share") * cal["Dm0"][0] * pop_idx
+        if L("row.parity_on") > 0:                                              # V3-100: the world market opens as the home price rises over the landed world price (food is protected from rationing, V3-85)
+            prem = float(np.log(max(p0, 1e-9) / max(cal["P_im_rice_rel"] * m["E"] * m["import_world"], 1e-9)))
+            cap_row *= float(np.clip(1.0 + L("row.cap_gain") * max(0.0, prem - L("row.prem_free")), 1.0, L("row.cap_mult_max")))
+        order = float(min(short, cap_row))
         queue = h["row_queue"]
         queue.append(order)
         arrival = queue.pop(0) if len(queue) > int(L("row.lag_months")) else 0.0

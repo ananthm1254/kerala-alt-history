@@ -106,12 +106,20 @@ class PricingCore:
         stock_m = float(sec.inventory[RICE] / max(h["sales_ema"][RICE], 1e-9))
         s_star = L("foodp.s_star") or float(s.sc["rice_stock_months"])
         in_prev = h.get("rice_in_prev", 0.0) if L("india.on") > 0 else 0.0
-        flow = float(np.clip(h["sales_real"][RICE] / max(sec.cap[RICE] * cal["uref"][RICE] + in_prev + L("inv.price_speed") * (sec.inventory[RICE] - cal["inv_mult"][RICE] * h["sales_ema"][RICE]), 1e-9) - 1.0, -0.5, 0.5))
+        if L("foodp.flow_actual") > 0:                                                # V3-99: the flow gap is demand over the supply that exists (the home crop on its index, India, rest of world and aid, smoothed); the stock gap is the stock term's alone
+            sup = sec.cap[RICE] * cal["uref"][RICE] * (m.get("crop_idx", 1.0) if cal.get("crop_on") else 1.0) + in_prev + h.get("row_arr_ema", 0.0)
+            flow = float(np.clip(h["sales_real"][RICE] / max(sup, 1e-9) - 1.0, -0.5, 0.5))
+        else:
+            flow = float(np.clip(h["sales_real"][RICE] / max(sec.cap[RICE] * cal["uref"][RICE] + in_prev + L("inv.price_speed") * (sec.inventory[RICE] - cal["inv_mult"][RICE] * h["sales_ema"][RICE]), 1e-9) - 1.0, -0.5, 0.5))
         pfm = m["E"] * m["import_world"]
         phi_m = L("foodp.phi_m")
         if L("india.on") > 0:                                                         # V3-50: parity is India's landed price, and it stops pulling when the quota binds
             pfm = m["india"]["landed"]
-            phi_m *= 1.0 - L("india.anchor_release") * h.get("rice_bind", 0.0)
+            if L("foodp.row_anchor") > 0:                                          # V3-101: where the India quota binds the margin is the world market, and the price is pulled to its landed price (shipping and handling wedge), not released
+                bnd = h.get("rice_bind", 0.0)
+                pfm = (1.0 - bnd) * pfm + bnd * cal["P_im_rice_rel"] * m["E"] * m["import_world"] * (1.0 + L("foodp.row_wedge"))
+            else:
+                phi_m *= 1.0 - L("india.anchor_release") * h.get("rice_bind", 0.0)
         wedge = (1.0 + L("foodp.tau_fz")) / (1.0 + L("foodp.tau_0"))
         pi_f = L("foodp.phi_s") * (s_star - stock_m) / s_star + L("foodp.phi_d") * flow + phi_m * float(np.log(wedge * pfm / max(h["p_dom"][RICE], 1e-9)))
         lim = L("foodp.cap_food")
@@ -298,8 +306,10 @@ class DemandCore:
         row_p = cal["P_im_rice_rel"] * m["E"] * m["import_world"]
         if float(sim.L("india.on")) > 0:
             I_in, arr, order, I_des, landed = sim.india.rice_legs(sim, float(D_real[RICE]), float(inv[RICE]), float(q[RICE]))
-            rice_imp_q = I_in + arr
-            m["rice_imp_val_in"], m["rice_imp_val_row"] = I_in * landed, arr * row_p
+            rice_imp_q = I_in + arr + m["rice_aid_q"]
+            h["row_arr_ema"] = h.get("row_arr_ema", 0.0) + (arr - h.get("row_arr_ema", 0.0)) / 6.0       # V3-99: smoothed rest-of-world arrivals (the price flow gap)
+            m["rice_imp_val_in"], m["rice_imp_val_row"] = I_in * landed, (arr + m["rice_aid_q"]) * row_p
+            m["rice_aid_val"] = m["rice_aid_q"] * row_p                                 # V3-103: the aid is a grant: the import is matched by a transfer (fiscal.settle) and is not a draw on the reserve cover (finance)
             m["rice_in"], m["rice_row"], m["rice_row_order"], m["rice_in_des"] = I_in, arr, order, I_des
             m["india_settle"] = float(sim.L("india.settle_share")) * h["in_val_prev"]          # the India trade is settled by sales to India and central flows (V3-50)
             h["in_val_prev"] = m["rice_imp_val_in"]

@@ -119,11 +119,32 @@ class CropCore:
             cur = self.rain_idx(sim, y)
             prev = self.rain_idx(sim, y - 1) if y - 1 > sim.cut_year else np.ones(3)        # the 1961-62 crop is the neutral reference (V3-9)
             fc, fp = self.year_factor(sim, y), self.year_factor(sim, y - 1)
+            rr = sim.state.hist.get("rice_resp")
+            if rr:                                                   # V3-102: the supply response (price, high-yielding varieties) of agricultural year Y, against the real path
+                fc, fp = fc * rr.get(y, 1.0), fp * rr.get(y - 1, 1.0)
             vir = cur[0] * fc
             mun = (prev[1] * fp) if mo <= 2 else (cur[1] * fc)
             pun = prev[2] * fp                                       # the puncha harvested in calendar y belongs to Y = y-1
             idx = np.array([vir, mun, pun])
         return self.profile(mo - 1, idx, ps, other)
+
+    def rice_response(self, sim, Y: int) -> None:
+        """V3-102: the crop of agricultural year Y is sown in April-June, from the last 12 months' real farm price and the irrigation, seed and fertiliser then in hand.
+        Area: (real rice price / its cutover level)^rice.eps_area. High-yielding varieties: the adoption share A is the real path's share (hyv.ref_share, dated, the
+        record the crop_real already carries) x price^hyv.eta x (irrigated area against its reference path)^hyv.eps_irr x the seed and fertiliser lever hyv.supply, capped at
+        hyv.max_share; the yield gain is hyv.uplift x (A - A_ref). Both are 1.0 at the reference conditions, so the real crop is not counted twice."""
+        h, m, L = sim.state.hist, sim.m, (lambda k: float(sim.L(k)))
+        rp = float(np.mean(h.get("rice_rel_hist", [1.0])[-12:]))
+        resp = 1.0
+        if L("rice.resp_on") > 0:
+            resp *= rp ** L("rice.eps_area")
+        if L("hyv.on") > 0:
+            a_ref = L("hyv.ref_share")
+            irr = float(sim.m.get("infra", {}).get("irr_rel", 1.0)) if "infra" in sim.m else 1.0
+            a = float(np.clip(a_ref * rp ** L("hyv.eta") * irr ** L("hyv.eps_irr") * L("hyv.supply"), 0.0, L("hyv.max_share")))
+            resp *= 1.0 + L("hyv.uplift") * (a - a_ref)
+            h.setdefault("hyv_share", {})[Y] = a
+        h.setdefault("rice_resp", {})[Y] = resp
 
     # ---- coconut
     def co_bearing(self, Y: int, sim) -> float:
@@ -136,10 +157,15 @@ class CropCore:
             return
         y, mo = int(s.label[:4]), int(s.label[5:7])
         season, vol = {}, {}
+        if mo == 4 and y > sim.cut_year and (float(sim.L("rice.resp_on")) > 0 or float(sim.L("hyv.on")) > 0):
+            self.rice_response(sim, y)
         season["rice_food"] = self.rice_month(sim, y, mo)
         # ---- plantations
         ch = h["cpi_hist"]
         cpi_rel = float(ch[-1]) / float(cal["cpi_ref"])
+        rh = h.setdefault("rice_rel_hist", [])                                       # V3-102: the real rice price (open price over the CPI, 1.0 at the cutover), for the sowing decision
+        rh.append(float(s.sec.price[0]) / max(cpi_rel, 1e-9))
+        del rh[:-24]
         wp = dict(zip(("rubber", "pepper", "tea", "cashew", "coconut_oil"), cal["world_price"]))
         E = float(m.get("E", 1.0))
         q = {}

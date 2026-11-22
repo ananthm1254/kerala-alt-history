@@ -31,9 +31,12 @@ def run(n, levers=None, shocks=False, seed=1962):
     return sim, rec
 
 
+RICE_OLD = {"foodp.flow_actual": 0, "row.parity_on": 0, "foodp.row_anchor": 0}      # V3-99 to V3-101 (Growth 3) removed the rice price spiral that triggered these devaluations; the Growth 2 tests keep the old rice block
+
+
 @pytest.fixture(scope="module")
 def default():
-    return run(108)
+    return run(108, lv(**RICE_OLD))
 
 
 @pytest.fixture(scope="module")
@@ -63,7 +66,7 @@ def test_old_freeze_reachable_by_lever():
 def test_rer_trigger_realigns_earlier(default):
     sim, _ = default
     first = [b for b in sim.state.hist["dev_log"] if not b.get("credit_only")][0]
-    sim2, _ = run(108, lv(dev__rer_gap=0.0))
+    sim2, _ = run(108, lv(dev__rer_gap=0.0, **RICE_OLD))
     steps2 = [b for b in sim2.state.hist["dev_log"] if not b.get("credit_only")]
     assert not steps2 or first["label"] < steps2[0]["label"]                          # the cover rule alone fires later or not at all in 9 years
     step = first["E_to"] / first["E_from"] - 1.0

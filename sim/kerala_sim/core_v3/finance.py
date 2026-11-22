@@ -345,7 +345,7 @@ class Finance:
         """The peg rule (Gemini part 4): cover under the trigger raises the bank rate +100 bp a quarter (to +300) and cuts consumer licences 10% (to 40%);
         under 2.5 months a halt for the user. Cover = reserves over the mean imports of the last 3 months (the legacy window)."""
         s, h, m, L = sim.state, sim.state.hist, sim.m, sim.ledger
-        imp = float(m["M_g"].sum()) + m["M_other_firm"] + m["rice_imp_val_row"] + m["hh_direct_import"] + m["M_gov"]      # V3-50: the India leg is settled in rupee trade and is not a draw on the reserve cover
+        imp = float(m["M_g"].sum()) + m["M_other_firm"] + m["rice_imp_val_row"] - m.get("rice_aid_val", 0.0) + m["hh_direct_import"] + m["M_gov"]      # V3-50: the India leg is settled in rupee trade and is not a draw on the reserve cover
         h["imports_hist"].append(imp)
         m["imports_total"] = imp
         m["cover"] = L.fx_reserves() / max(np.mean(h["imports_hist"][-3:]), 1e-9)          # reported as the rbk engine does: a 3-month window

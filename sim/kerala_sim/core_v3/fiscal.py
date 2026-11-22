@@ -176,7 +176,7 @@ class Fiscal:
         P.append(("investment:treasury", "gov", "firm", m["Plan"]))
         P.append(("trade:ration_procurement", "gov", "firm", m["proc"]))
         P.append(("import:gov", "gov", "row", m["M_gov"]))
-        P.append(("transfer:grain_aid", "row", "gov", m["wheat_aid"]))
+        P.append(("transfer:grain_aid", "row", "gov", m["wheat_aid"] + m.get("rice_aid_val", 0.0)))
         P.append(("services:foreign", "gov", "row", m["svc"]))
         P.append(("tax:indirect", "firm", "gov", m["tax_ind_cash"]))
         P.append(("tax:state_enterprises", "firm", "gov", m["tax_se_cash"]))

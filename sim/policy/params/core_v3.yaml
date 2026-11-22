@@ -3693,3 +3693,109 @@ levers:
     tier: calibration
     unit: "a month"
     value: 0.0006
+  foodp.flow_actual:
+    note: "V3-99: 1 = the rice price's flow gap is the month's demand over the supply that exists (home crop on its crop index, India leg, smoothed rest-of-world arrivals); the old gap divided by capacity x uref plus the India leg minus the stock gap, which pinned the flow term at its clip once the India leg shrank and the stock stayed under target (the stock gap counted twice). 0 = the old rule"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  row.parity_on:
+    note: "V3-100: 1 = the rest-of-world rice order ceiling rises with the home price premium over the landed world price (row.cap_share x clip(1 + row.cap_gain x (premium - row.prem_free), 1, row.cap_mult_max)); the cap_share ceiling stays the base. 0 = the fixed ceiling"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  row.cap_gain:
+    note: "V3-100: how fast the world-market ceiling opens with the log premium of the home rice price over the landed world price (GUESS)"
+    tier: calibration
+    unit: "per log point"
+    value: 2.0
+  row.prem_free:
+    note: "V3-100: log premium that does not open the ceiling (freight, wedge and the parity band; GUESS)"
+    tier: calibration
+    unit: "log point"
+    value: 0.25
+  row.cap_mult_max:
+    note: "V3-100: the most the ceiling can open to, a multiple of row.cap_share (port and shipping capacity; GUESS, 4 = 32% of the cutover demand a month)"
+    tier: calibration
+    unit: "multiple"
+    value: 4.0
+  foodp.row_anchor:
+    note: "V3-101: 1 = the rice price parity moves from India's landed price to the rest-of-world landed price as the India quota binds (instead of releasing the pull); 0 = the old release (india.anchor_release)"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  foodp.row_wedge:
+    note: "V3-101: shipping, port handling and the zone-control wedge of world rice over its landed border price (GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.15
+  rice.resp_on:
+    note: "V3-102: 1 = the rice area responds to the real rice price (rice.eps_area) in the crop of each agricultural year, measured against the real path in rice.crop_real (neutral at the cutover price); 0 = none"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  rice.eps_area:
+    note: "V3-102: elasticity of the rice crop (area and care) to the 12-month real farm price at sowing; Kerala studies give 0.1-0.3 (GUESS within that range)"
+    tier: calibration
+    unit: "elasticity"
+    value: 0.2
+  hyv.on:
+    note: "V3-102: 1 = the adoption of high-yielding rice varieties (IR8, Jaya, Taichung Native 1 from 1966) moves with price, irrigation and seed and fertiliser supply, against the real path's adoption; 0 = the real path only"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  hyv.eta:
+    note: "V3-102: elasticity of HYV adoption to the real rice price (GUESS)"
+    tier: calibration
+    unit: "elasticity"
+    value: 0.8
+  hyv.eps_irr:
+    note: "V3-102: elasticity of HYV adoption to the irrigated area against its reference path (the infrastructure core's irr_rel; HYV need controlled water; GUESS)"
+    tier: calibration
+    unit: "elasticity"
+    value: 0.6
+  hyv.supply:
+    note: "V3-102: seed and fertiliser supply multiplier on the adoption share (a dated lever: fertiliser imports, the 1966 devaluation, credit; 1.0 = the real path)"
+    tier: policy
+    unit: "multiple"
+    value: 1.0
+  hyv.uplift:
+    note: "V3-102: yield gain of HYV over the local varieties on the area they cover (IR8 and Jaya about 2.5-3 t/ha against 1.6; GUESS 0.6 net of the lower straw and the Kerala wet-season losses)"
+    tier: calibration
+    unit: "share"
+    value: 0.6
+  hyv.max_share:
+    note: "V3-102: the most adoption can reach (the upland and deep-water paddy do not take the dwarf varieties)"
+    tier: calibration
+    unit: "share"
+    value: 0.75
+  aid.food_share:
+    note: "V3-103: food aid in kind (PL 480 rice and wheat, a dated lever; none by default): real rice arriving each month as a share of the cutover monthly demand, bought at the landed world price and matched by a grant (transfer:grain_aid), so it is no draw on the reserve cover. The central wheat in the ration (ration.wheat_aid_share) is separate and is not counted here"
+    tier: policy
+    unit: "share of cutover monthly demand"
+    value: 0.0
+  hyv.ref_share:
+    note: "V3-102: the real HYV share of the rice area by agricultural year, from April of the sowing year (15.6% in 1969-70 and 30% in 1984-85 from Hydrogen round 6 prompt 11; the years between are interpolated ESTIMATES, 1966-69 a recollection of the first spread, no source)"
+    tier: calibration
+    unit: "share of rice area"
+    value: 0.0
+    changes:
+    - from: 1966-04
+      value: 0.02
+    - from: 1967-04
+      value: 0.06
+    - from: 1968-04
+      value: 0.11
+    - from: 1969-04
+      value: 0.156
+    - from: 1970-04
+      value: 0.19
+    - from: 1972-04
+      value: 0.22
+    - from: 1974-04
+      value: 0.24
+    - from: 1976-04
+      value: 0.26
+    - from: 1980-04
+      value: 0.28
+    - from: 1984-04
+      value: 0.3

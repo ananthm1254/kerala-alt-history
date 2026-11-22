@@ -29,9 +29,12 @@ def run(n, levers=None, shocks=False, seed=1962, keep=()):
     return sim, rec
 
 
+RICE_OLD = {"foodp.flow_actual": 0, "row.parity_on": 0, "foodp.row_anchor": 0}      # Growth 3 (V3-99 to V3-101) removed the rice price spiral that caused the devaluation these tests read
+
+
 @pytest.fixture(scope="module")
 def default():
-    return run(108)
+    return run(108, lv(**RICE_OLD))
 
 
 @pytest.fixture(scope="module")
