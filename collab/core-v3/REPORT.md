@@ -125,3 +125,25 @@ Tests: a sales-tax Act is assessed from the month after passage (C7 via an Act);
 Open: (1) the government agent does not yet propose bills; (2) the House does not re-sync with politics_core after an election
 (the two drift apart): **must be fixed before any election year**; (3) ordinances, the Senate and pinned-bill seat effects not wired;
 (4) `switch`/`build` effects wait for later domains.
+
+## 11. Overnight step 3 (commits 9323abf7, cc4a5b37, 75e438c2; lead re-ran tests: 46 passed, 1 xfail; no legacy file changed)
+- **House sync and government agent** (V3-42): the House is rebuilt from politics_core's members after any change (one source of
+  seats); the legacy government agent is wrapped behind a facade of the World (channels v3 lacks read as false). In a 30-month
+  test it proposed a sales-tax Act (passed) and executive tax and wage-floor steps. Opt-in.
+- **Cohort demography** (V3-43): the legacy kernel steps the full grid monthly; population 1962-66 within 0.08% of legacy each year.
+  Held: offset re-solve, migration, event deaths, health and education links. Side effect: unemployment 4.8 → 7.4 (legacy 5.3 →
+  10.5); v3's fixed participation rate misses legacy's age-structure growth of the labour force.
+- **Land and society** (V3-44, opt-in): land kernel wrapped (tenant households within 4% of legacy; the land price index is
+  volatile because a deposit-change proxy stands in for saving growth); society year step wrapped (literacy within 2.3 points).
+  `society_v2`, `community` and `identity` are held: they read many World channels with no pure step and need a facade.
+
+Coverage now: 79 engine keys, 33 replaced (slice level), 13 wrapped, 33 held.
+
+## 12. Where the overnight work stops (lead, 2026-11-22 morning)
+Done overnight: domain 1 fixes, the growth step, domain 2, House sync and the government agent, and the demography, land and society
+wraps. Total worker time about 25 minutes overnight on top of the 1 h 20 min trial; tests 46 passed.
+
+Main open gaps, in order: (1) **prices** (no cost-push; nominal GDP +7% against legacy +45%), a design question for Gemini (Neon);
+(2) labour-force participation by age (unemployment shape); (3) community/identity facade; (4) the land price proxy; (5) the
+domains needing new data or design: agriculture detail, India as a neighbour, the real exchange rate, the blueprint gate, interest
+groups, informal credit, then the minor domains and the parity run. Questions for Gemini are in GEMINI-QUESTIONS.md.
