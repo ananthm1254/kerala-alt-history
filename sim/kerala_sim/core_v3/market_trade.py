@@ -237,6 +237,8 @@ class DemandCore:
         X_nom = xs * q * np.where(np.arange(13) < 4, m["bd"], p)
         X_nom = np.where(np.arange(13) == 4, xs * q * p, X_nom)
         X_nom[7] += m.get("works_X", 0.0)                                              # V3-88: the works' and the export zone's sales abroad
+        if "infra" in m:                                                          # V3-107: port congestion cuts the export volume (infra_core)
+            X_nom = X_nom * m["infra"]["f_port"]
         m["X_s"] = X_nom
         # ---- imports (behavioural, Armington) before demand so that spill into domestic demand is known
         sig = np.array(sim.L("import.sigma"), float)

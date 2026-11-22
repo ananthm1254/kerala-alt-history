@@ -140,10 +140,11 @@ class CropCore:
             resp *= rp ** L("rice.eps_area")
         if L("hyv.on") > 0:
             a_ref = L("hyv.ref_share")
-            irr = float(sim.m.get("infra", {}).get("irr_rel", 1.0)) if "infra" in sim.m else 1.0
+            irr = float(h.get("infra_irr_rel", 1.0))
             a = float(np.clip(a_ref * rp ** L("hyv.eta") * irr ** L("hyv.eps_irr") * L("hyv.supply"), 0.0, L("hyv.max_share")))
             resp *= 1.0 + L("hyv.uplift") * (a - a_ref)
             h.setdefault("hyv_share", {})[Y] = a
+        resp *= float(h.get("infra_irr_rel", 1.0)) ** L("infra.eps_irr_yield")           # V3-106: assured water raises the crop itself (phi_irr of Neon A 3.3, as an elasticity), against the real path
         h.setdefault("rice_resp", {})[Y] = resp
 
     # ---- coconut

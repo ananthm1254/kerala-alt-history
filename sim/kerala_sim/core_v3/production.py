@@ -72,6 +72,8 @@ class Production:
         if lab:
             lost = np.clip(m["lab_psi"] * m["lab_cut"], -0.2, 0.6)
             q = q * (1.0 - lost)
+        if "infra" in m:                                                          # V3-105: power rationing (infra_core) cuts the electricity-using share of each sector's output
+            q = q * m["infra"]["pow_mult"]
         p = m["p"]
         out = q * p
         # ---- employment and wages

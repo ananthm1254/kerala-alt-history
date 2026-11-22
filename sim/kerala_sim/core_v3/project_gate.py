@@ -109,6 +109,7 @@ class ProjectGate:
         # ---- spending, progress, completions
         a_oh, a_m = lv("gate.alpha_oh"), lv("gate.alpha_moth")
         spent, compl = 0.0, 0.0
+        compl_j = {}
         for j in J:
             c = g["coh"][int(j)]
             T = g["T"][int(j)]
@@ -121,12 +122,14 @@ class ProjectGate:
                     p += v / T
                 if p >= 1.0 - 1e-12:
                     compl += w
+                    compl_j[int(j)] = compl_j.get(int(j), 0.0) + w
                 else:
                     keep["p"].append(p); keep["wip"].append(w); keep["moth"].append(md)
             g["coh"][int(j)] = keep
         h["gate_unspent"] = budget - spent
         m["Plan_budget"], m["Plan"] = budget, spent
         m["gate_compl_real"], m["gate_defl"] = compl, max(defl, 1e-9)
+        m["gate_compl_j"] = compl_j                                          # V3-104: completions by selling sector (the infrastructure core's physical stock)
         # ---- capital stock of finished projects (operating labour follows it)
         dk = (1.0 + lv("gate.dep_rate")) ** (1.0 / 12.0) - 1.0
         g["K"] = g["K"] * (1.0 - dk) + dk * compl / g["compl0"]

@@ -3799,3 +3799,283 @@ levers:
       value: 0.28
     - from: 1984-04
       value: 0.3
+  infra.on:
+    note: "V3-104: 1 = the infrastructure core (power, grid, roads, rail, ports, irrigation, water, telecom stocks; Neon round 9 A) runs and constrains output; 0 = the old path, nothing computed"
+    tier: policy
+    unit: "switch"
+    value: 1
+  infra.power.mw0:
+    note: "V3-104: installed hydro at the cutover, MW: Kerala 148 MW in 1960-61 x 1.35 (Neon A section 5 gives 185-200; the legacy development.power gives 116.5 MW of firm supply)"
+    tier: calibration
+    unit: "MW"
+    value: 190.0
+  infra.power.cf:
+    note: "V3-104: gross load factor for the energy report (582 GWh over 148 MW in 1960-61 is 0.45)"
+    tier: calibration
+    unit: "share"
+    value: 0.45
+  infra.power.slack0:
+    note: "V3-104: firm energy over demand at the cutover (index; the legacy shortfall is 0 with 116.5 MW against a 64.8 MW base load, ratio 1.8, while Neon says cuts began in 1962-66; GUESS 1.12)"
+    tier: calibration
+    unit: "index"
+    value: 1.12
+  infra.power.potential_mw:
+    note: "V3-104: technical hydro potential of the 1.35x polity in installed MW (Neon A 2.4: 3,100-3,400 MW read as installed capacity at a 60% load factor, resolving the flagged MW/energy mix)"
+    tier: calibration
+    unit: "MW"
+    value: 3250.0
+  infra.cost_escal:
+    note: "V3-104: the hydro supply curve: unit cost x (1 + this x installed over potential); GUESS"
+    tier: calibration
+    unit: "x"
+    value: 0.8
+  infra.power.dom_share:
+    note: "V3-104: domestic and commercial share of power demand at the cutover (priority tiers; GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.35
+  infra.power.eps_dom:
+    note: "V3-104: elasticity of domestic demand to real income per head (GUESS)"
+    tier: calibration
+    unit: "elasticity"
+    value: 1.0
+  infra.power.eps_ind:
+    note: "V3-104: elasticity of industrial demand to the real output of the electricity-using sectors (GUESS)"
+    tier: calibration
+    unit: "elasticity"
+    value: 1.0
+  infra.power.g_elec:
+    note: "V3-104: trend of demand from electrification and appliances a year (Kerala's demand grew 13.8% a year 1960-70 against about 4% output; GUESS 0.045)"
+    tier: calibration
+    unit: "a year"
+    value: 0.045
+  infra.power.rain_elast:
+    note: "V3-104: elasticity of firm hydro energy to the last 12 months' rain ratio (GUESS; the reservoir mass balance of Neon A 1.2 is held)"
+    tier: calibration
+    unit: "elasticity"
+    value: 0.4
+  infra.power.tdl:
+    note: "V3-104: transmission and distribution loss at the cutover (Neon range 0.10-0.35; GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.18
+  infra.power.tdl_max:
+    note: "V3-104: cap on the loss (Neon A 6.1)"
+    tier: calibration
+    unit: "share"
+    value: 0.45
+  infra.power.tdl_beta:
+    note: "V3-104: loss added per unit of grid overload above 1 (GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.5
+  infra.power.tdl_cond:
+    note: "V3-104: loss added per unit of grid condition lost (GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.3
+  infra.power.rho_min:
+    note: "V3-104: floor of the industrial supply ratio (formal cuts reach 100% in Neon A; the floor stops the model's output going to zero)"
+    tier: calibration
+    unit: "share"
+    value: 0.4
+  infra.power.omega:
+    note: "V3-104: electricity-dependent share of each sector's output (Neon A 3.1: 0.85-0.95 heavy industry, 0.5-0.7 light, 0.1-0.25 traditional; here by the model's 13 sectors, GUESS)"
+    tier: calibration
+    unit: "share"
+    value: [0.03, 0.05, 0.1, 0.5, 0.05, 0.3, 0.35, 0.8, 0.4, 0.3, 0.15, 0.0, 0.2]
+  infra.grid.idx0:
+    note: "V3-104: grid stock index at the cutover"
+    tier: calibration
+    unit: "index"
+    value: 1.0
+  infra.grid.slack0:
+    note: "V3-104: grid capacity over the cutover load (GUESS)"
+    tier: calibration
+    unit: "index"
+    value: 1.15
+  infra.grid.unit_ckt_km:
+    note: "V3-104: circuit-km of HT and LT lines at the cutover, so that 100 ckt-km moves the index (GUESS)"
+    tier: calibration
+    unit: "ckt-km"
+    value: 30000.0
+  infra.cost:
+    note: "V3-104: 1961 unit cost in lakh rupees, in the order power MW, grid 100 ckt-km, roads km (a blend of arterial, district and rural, GUESS), rail route-km, ports 100 kt a year, irrigation 1000 ha (canal, tank, well mix), water MLD, telecom 1000 lines (Neon A 1.3, mid-range)"
+    tier: calibration
+    unit: "lakh a unit"
+    value: [18.0, 10.0, 1.0, 11.5, 57.5, 14.0, 5.0, 27.5]
+  infra.plan_share:
+    note: "V3-104: share of the gate's completions in construction_utilities and trade_transport that is infrastructure proper (the rest is housing and buildings; GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.8
+  infra.split8:
+    note: "V3-104: how the completions in construction_utilities split over the assets (power, grid, roads, rail, ports, irrigation, water, telecom): a Plan choice, dated"
+    tier: policy
+    unit: "share"
+    value: [0.4, 0.1, 0.0, 0.0, 0.0, 0.25, 0.2, 0.05]
+  infra.split9:
+    note: "V3-104: how the completions in trade_transport split over the assets: a Plan choice, dated"
+    tier: policy
+    unit: "share"
+    value: [0.0, 0.0, 0.5, 0.15, 0.3, 0.0, 0.0, 0.05]
+  infra.dep0:
+    note: "V3-104: annual depreciation delta0 by asset (Neon A table, read as annual as its columns say; its header said monthly: resolved); roads the mean of 0.035, 0.045 and 0.060"
+    tier: calibration
+    unit: "a year"
+    value: [0.02, 0.03, 0.045, 0.025, 0.03, 0.035, 0.03, 0.05]
+  infra.psi:
+    note: "V3-104: under-maintenance penalty psi by asset (Neon A table); the monthly worst case 1-(1-d0(1+psi))^(1/12) stays under 0.05 for every asset (asserted), which resolves the flagged breach of the stability bound (it was read per month, the rates are annual)"
+    tier: calibration
+    unit: "x"
+    value: [2.0, 3.0, 5.0, 3.5, 3.0, 3.5, 3.5, 3.0]
+  infra.maint:
+    note: "V3-104: maintenance adequacy mu by asset (actual over required maintenance), a dated lever; 1 = fully maintained"
+    tier: policy
+    unit: "share"
+    value: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  infra.alpha_deg:
+    note: "V3-104: condition loss a month per unit of maintenance shortfall (Neon A 1.1; GUESS)"
+    tier: calibration
+    unit: "a month"
+    value: [0.003, 0.003, 0.003, 0.003, 0.003, 0.003, 0.003, 0.003]
+  infra.q_min:
+    note: "V3-104: floor of the condition index"
+    tier: calibration
+    unit: "index"
+    value: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+  infra.roads.km0:
+    note: "V3-104: road length at the cutover, km (Neon A section 5: 29,500-32,000 for the 1.35x polity)"
+    tier: calibration
+    unit: "km"
+    value: 30000.0
+  infra.roads.surfaced0:
+    note: "V3-104: surfaced share at the cutover (37-40%)"
+    tier: calibration
+    unit: "share"
+    value: 0.38
+  infra.roads.km_per_unit:
+    note: "V3-104: km of road a unit of road capital builds"
+    tier: calibration
+    unit: "km"
+    value: 1.0
+  infra.roads.surfaced_add:
+    note: "V3-104: share of new road km that is surfaced (Neon A 5: the rural expansion lowers the surfaced share; GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.55
+  infra.rail.km0:
+    note: "V3-104: rail route-km at the cutover (Kerala about 900 route-km in 1961 x 1.35; ESTIMATE, no source)"
+    tier: calibration
+    unit: "km"
+    value: 1200.0
+  infra.port.u0:
+    note: "V3-104: port utilisation at the cutover (GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.6
+  infra.port.traffic0_kt:
+    note: "V3-104: port traffic at the cutover in thousand tonnes a year, the unit that converts port capital into capacity (Cochin about 1.2 Mt in 1961 x 1.35; ESTIMATE)"
+    tier: calibration
+    unit: "kt"
+    value: 1600.0
+  infra.port.u_free:
+    note: "V3-104: utilisation above which congestion bites (M/M/1 queue of Neon A 3.5 reduced to a loss of export volume)"
+    tier: calibration
+    unit: "share"
+    value: 0.85
+  infra.port.loss:
+    note: "V3-104: export volume lost per unit of utilisation above u_free, scaled to the headroom (GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.5
+  infra.port.f_min:
+    note: "V3-104: floor of the export factor"
+    tier: calibration
+    unit: "share"
+    value: 0.6
+  infra.port.eps_hint:
+    note: "V3-104: elasticity of effective port capacity to the road and rail hinterland (GUESS)"
+    tier: calibration
+    unit: "elasticity"
+    value: 0.3
+  infra.port.hint_max:
+    note: "V3-104: cap on the hinterland factor"
+    tier: calibration
+    unit: "x"
+    value: 1.3
+  infra.irrig.kha0:
+    note: "V3-104: net irrigated area at the cutover, thousand ha (Neon A: 365-390; the legacy development.irrigation 110,704 acres counts only the Plan-built part)"
+    tier: calibration
+    unit: "kha"
+    value: 377.0
+  infra.eps_irr_yield:
+    note: "V3-104: elasticity of the rice crop to irrigated area against the real path (phi_irr 0.35-0.55 of Neon A 3.3 times the irrigated share of the sown area; GUESS 0.2)"
+    tier: calibration
+    unit: "elasticity"
+    value: 0.2
+  infra.water.cov0:
+    note: "V3-104: piped-water coverage at the cutover (GUESS 0.18; health reads it later, held)"
+    tier: calibration
+    unit: "share"
+    value: 0.18
+  infra.water.lpcd:
+    note: "V3-104: normative litres per head a day"
+    tier: calibration
+    unit: "litres"
+    value: 135.0
+  infra.water.loss:
+    note: "V3-104: non-revenue loss added per unit of condition lost"
+    tier: calibration
+    unit: "share"
+    value: 0.3
+  infra.tel.k0:
+    note: "V3-104: working telephone lines at the cutover, thousand (Kerala about 20 thousand x 1.35; ESTIMATE)"
+    tier: calibration
+    unit: "thousand"
+    value: 27.0
+  infra.tel.demand0:
+    note: "V3-104: demand for lines at the cutover, thousand (below capacity: no waiting list)"
+    tier: calibration
+    unit: "thousand"
+    value: 24.0
+  infra.tel.eps:
+    note: "V3-104: elasticity of line demand to real income per head (GUESS)"
+    tier: calibration
+    unit: "elasticity"
+    value: 1.2
+  infra.elec.v0:
+    note: "V3-104: villages electrified at the cutover (44-48%)"
+    tier: calibration
+    unit: "share"
+    value: 0.46
+  infra.elec.rate:
+    note: "V3-104: speed of village electrification with the grid stock (reported only; GUESS)"
+    tier: calibration
+    unit: "x"
+    value: 0.8
+  infra.irr_ref:
+    note: "V3-106: the real path of the net irrigated area against the cutover (Neon A section 5: 256, 302, 238 and 333 thousand ha in 1960-61, 1970-71, 1980-81 and 1990-91; the years between interpolated, ESTIMATES). HYV adoption and the rice crop respond to the model's area over this path, so the real crop is not counted twice"
+    tier: calibration
+    unit: "index"
+    value: 1.0
+    changes:
+    - from: 1962-01
+      value: 1.0
+    - from: 1966-01
+      value: 1.07
+    - from: 1971-01
+      value: 1.18
+    - from: 1976-01
+      value: 1.06
+    - from: 1981-01
+      value: 0.93
+    - from: 1986-01
+      value: 1.1
+    - from: 1991-01
+      value: 1.3
+  infra.ext:
+    note: "V3-108: additions to each asset from outside the Plan, a share of the cutover stock a year (power, grid, roads, rail, ports, irrigation, water, telecom): KSEB and Centre-financed plants and lines, panchayat roads (real roads rose from 21.5 to 58 thousand km in 1960-70), private wells, central telephone and rail works. The money is NOT posted (held: the utility, local bodies and Centre are outside the ledger); calibrated by hand so the stocks track half the real path and the Plan still matters (GUESS)"
+    tier: policy
+    unit: "a year, share of the cutover stock"
+    value: [0.06, 0.05, 0.08, 0.003, 0.03, 0.02, 0.03, 0.06]
