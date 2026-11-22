@@ -58,6 +58,8 @@ class ProdCore:
         s, cal, h, m = sim.state, sim.state.cal, sim.state.hist, sim.m
         y = self._y
         q = np.asarray(m["q"], float)
+        qs = h.get("q_ema")                                                         # V3-49: 12-month EMA of real output (the kernel is driven by the trend, not the month)
+        h["q_ema"] = float(q.sum()) if qs is None else qs + (float(q.sum()) - qs) / 12.0
         y["q"] += float(q.sum()); y["I"] += float(m.get("I_real", 0.0)); y["out_s"] += np.asarray(m["out"], float)
         y["L"] += np.asarray(m["L_s"], float); y["gdp"] += float(m["gdp"]); y["cpi"] += float(m["cpi"]); y["E"] += float(s.cells.employed.sum()); y["n"] += 1
         fy = h.get("fy") or []
@@ -66,10 +68,14 @@ class ProdCore:
         from ..prod import kernel
         from ..world.engines.prod import world_inputs
         q_year = y["q"]
-        if self.q_prev is None:
-            self.q_prev = 12.0 * float(np.mean(list(s.marks["output_series_1961"].values())))
-        g_real = q_year / self.q_prev - 1.0
-        self.q_prev = q_year
+        actual = (q_year / self.q_prev_raw - 1.0) if getattr(self, "q_prev_raw", None) else None     # v3's own annual real growth, for the record (none for 1962: no v3 base year)
+        self.q_prev_raw = q_year
+        if self.q_prev is None:                                                      # V3-49: the first year has no v3 base: the kernel is fed the legacy 1961 trend
+            g_real = float(self.d["y1961"]["real_growth_pct"]) / 100.0
+        else:
+            g_real = float(np.clip(h["q_ema"] / self.q_prev - 1.0, -0.05, 0.08))
+        self.q_prev = h["q_ema"]
+        h.setdefault("real_growth_actual", []).append(actual)
         self.real_idx *= 1.0 + g_real
         n = y["n"]
         base_y = self.d["y1961"]
@@ -97,5 +103,5 @@ class ProdCore:
         h["prod_gm"] = np.where(cal["q0"] > 0, np.clip(g, 0.8, 1.25) ** (1.0 / 12.0) - 1.0, 0.0)
         h["prod_g_year"] = {str(s.label[:4]): g.tolist()}
         h["prod_idx"].append(self.real_idx)
-        m["prod_year"] = {"g": g, "real_growth": g_real}
+        m["prod_year"] = {"g": g, "real_growth": g_real, "actual": actual}
         self._y = {"q": 0.0, "I": 0.0, "out_s": np.zeros(13), "L": np.zeros(13), "gdp": 0.0, "spend": 0.0, "cpi": 0.0, "n": 0, "E": 0.0}
