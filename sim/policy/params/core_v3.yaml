@@ -1273,3 +1273,14 @@ levers:
     tier: calibration
     unit: share
     value: 1.0
+  hh.sub_share:
+    note: 'V3-51: Stone-Geary subsistence quantity as a share of the cell''s cutover purchase of each good (rice, other food, clothing, fuel and light, housing, other). Households buy it first at any price; the rest of the budget is shared as before. Sets the open-market own-price elasticity of rice demand (Neon/Hydrogen lead 0.2-0.4)'
+    tier: calibration
+    unit: share
+    value:
+    - 0.5
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0

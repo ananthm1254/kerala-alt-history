@@ -127,10 +127,20 @@ class Households:
         u = cal["sp"][None, :, None, None]
         Fg = cal["gam"][None, None, None, None, :] * cal["zeta0"] * u[..., None] * Pc * sim.state.cells.persons[..., None] / 1e5
         Fs = Fg.sum(axis=-1)
-        extra = np.maximum(C - Fs, 0.0)
+        qs = cal.get("qsub_pp")
+        if qs is not None:                                            # V3-51: Stone-Geary subsistence quantities (rice, other food) bought first at any price
+            Ssub = qs * sim.state.cells.persons[..., None] * Pc
+            Ssub = Ssub * np.minimum(1.0, 0.9 * C / np.maximum(Ssub.sum(axis=-1), 1e-300))[..., None]
+        else:
+            Ssub = 0.0
+        Crem = C - (Ssub.sum(axis=-1) if qs is not None else 0.0)
+        extra = np.maximum(Crem - Fs, 0.0)
         w = Fg + cal["bmat"][None, None, None, :, :] * extra[..., None]
         w = w * cal["chi"]
-        return w / np.maximum(w.sum(axis=-1, keepdims=True), 1e-300)
+        w = w / np.maximum(w.sum(axis=-1, keepdims=True), 1e-300)
+        if qs is not None:
+            w = (Ssub + Crem[..., None] * w) / np.maximum(C, 1e-300)[..., None]
+        return w
 
     def _cal_goods(self, sim) -> None:
         s, cal = sim.state, sim.state.cal
@@ -147,6 +157,14 @@ class Households:
             tot = (Cg[..., None] * w).sum(axis=(0, 1, 2, 3))
             cal["chi"] = cal["chi"] * cal["T_goods0"] / np.maximum(tot, 1e-300)
         w = self._shares(sim, Cg, F, ones)
+        sub = np.array(sim.L("hh.sub_share"), float)                  # V3-51: the subsistence quantity as a share of the cell's cutover purchase of the good
+        if sub.any():
+            cal["qsub_pp"] = sub[None, None, None, None, :] * Cg[..., None] * w / np.maximum(c.persons, 1e-9)[..., None]
+            for _ in range(40):
+                w = self._shares(sim, Cg, F, ones)
+                tot = (Cg[..., None] * w).sum(axis=(0, 1, 2, 3))
+                cal["chi"] = cal["chi"] * cal["T_goods0"] / np.maximum(tot, 1e-300)
+            w = self._shares(sim, Cg, F, ones)
         cal["w0"] = w
         rice = Cg * w[..., 0]
         # ration share of each cell's rice by class: tilt scaled so the total matches the World's ration sales
