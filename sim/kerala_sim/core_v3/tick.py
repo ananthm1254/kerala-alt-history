@@ -22,6 +22,7 @@ from .households import Households
 from .informal import InformalCredit
 from .labour_core import LabourCore
 from .culture_core import CultureCore
+from .facades_core import FacadesCore
 from .diffusion_core import DiffusionCore
 from .education_core import EducationCore
 from .health_core import HealthCore
@@ -89,6 +90,8 @@ class Sim:
         self.order.append(self.statecap.step)
         self.culture = CultureCore()                                              # V3-71: indicators only (culture.on), last
         self.order.append(self.culture.step)
+        self.facades = FacadesCore()                                               # V3-200: community, identity and society_v2 facades (facades.on)
+        self.order.append(self.facades.step)
         self.order += [self.education.record, self.health.record]                  # V3-79: the drivers the health and education cores read next month (end of month)
         self._calibrate()
         self._year = {"out": 0.0, "sales": 0.0, "dinv": 0.0, "months": 0}
@@ -108,7 +111,7 @@ class Sim:
 
     def _calibrate(self) -> None:
         self.m = {"posts": []}
-        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.gate, self.works, self.rer, self.groups, self.demography, self.labour, self.diffusion, self.education, self.health, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else []), self.statecap, self.culture):
+        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.gate, self.works, self.rer, self.groups, self.demography, self.labour, self.diffusion, self.education, self.health, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else []), self.statecap, self.culture, self.facades):
             c.calibrate(self)
         self.state.cal["calibrated"] = True
 

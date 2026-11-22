@@ -1,5 +1,10 @@
 # Core v3 levers (time trial, branch exp/core-v3). value, unit, tier (policy|calibration), note, optional dated changes [{from: 'YYYY-MM', value}].
 levers:
+  facades.on:
+    note: "V3-200: 1 = the community, identity and society_v2 facades step monthly and publish their channels (the government agent reads them from the next month); 0 = nothing computed"
+    tier: calibration
+    unit: switch
+    value: 1
   aid.scale:
     note: aid and external credits to the government, 1.0 = the 1961-12 level (56.7 lakh a month = the 680 lakh external line of the 1961 financing mix)
     tier: policy

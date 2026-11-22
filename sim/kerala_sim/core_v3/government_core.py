@@ -87,6 +87,7 @@ class GovernmentCore:
         v["rbk.sheet"] = {"cover_months": float(m.get("cover", 0.0))}
         if len(fy) >= 6:
             v["econ.budget"] = {"revenue": float(sum(x[0] for x in fy)), "expenditure": float(sum(x[1] for x in fy))}
+        v.update(h.get("facade_ch") or {})                                        # V3-200: community.pressure, identity.pressure ... (lagged a month, like the legacy `~` reads)
         f.vals = v
         return f
 
