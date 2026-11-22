@@ -48,7 +48,7 @@ Put the current value and the proposed one on the card for every lever a suggest
 | Budget | `fiscal.budget.measures_in_revenue` (the speech's revenue includes the year's tax measures) | 0; **1 from 1960-07** (A7) | |
 | | `fiscal.recap.forced_lakh` (a budget's own recapitalisation of the industry account, whatever its level); `below_lakh`, `amount_lakh` (the rule) | 0; 50, 100 (A5) | June halt |
 | Annual Plan heads | `fiscal.plan.food_head_in_works` (the food department's handling head shares the works money) | 1; **0 from 1960-07** (A6, Claude's choice for review) | June halt |
-| Food | `food.ration.issue_price` (Rs a maund) | lever 18.32: from 1960 the price charged is the January repricing **minus Rs 2** (A2); quote the price from `agriculture.ration`, not the lever | session halt |
+| Food | `food.ration.issue_price` (Rs a maund) | lever 18.32: from 1960 the price charged is the January repricing **minus Rs 2** (A2); quote the price from `agriculture.ration`, not the lever | June budget halt |
 | | `food.ration.offset_anchor` | 20.32 from 1960-01 (A2; 0 = the bare repricing) | |
 | | `food.ration.reprice_months` (12 January, 3 quarterly, 1 monthly), `food.ration.subsidy_mode` (0 offset, 1 Rs a maund, 2 share of cost), `food.ration.subsidy_rs`, `food.ration.subsidy_share` | 12, 0, 0, 0 (A-RT9d, 1961 builds C17: the dynamic subsidy) | any halt; e.g. monthly at Rs 2 a maund: reprice 1, mode 1, subsidy_rs 2 |
 | | `fiscal.ration.budget_basis` (the July budget's ration line: 0 = 12 x one month, 1 = the last twelve months) | **1 from 1961-01** (A-RT8b) | June halt |

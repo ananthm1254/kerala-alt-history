@@ -20,6 +20,7 @@ BLOCK_KEYS = {"role", "accepted", "halt", "order", "defer", "withdraw", "select_
               "decisions", "speaker", "sittings", "note"}
 ROLE_KEYS = {"as", "portfolio", "office_holder", "from"}
 SPEAKER_KEYS = {"adjournment_admit", "suspend", "casting", "guillotine"}
+SESSION_KINDS = ("spring", "budget", "winter")
 STAGE_OF = {"agenda": "introduce", "introduced": "consider", "reported": "consider", "considered": "clauses", "third": "third"}
 
 
@@ -29,8 +30,11 @@ def validate(block) -> list[str]:
     if not isinstance(block, dict):
         return ["parliament must be a mapping"]
     for k in block:
-        if k not in ("role", "sessions", "note"):
+        if k not in ("role", "sessions", "halt_sessions", "note"):
             errs.append(f"parliament: unknown key '{k}'")
+    hs = block.get("halt_sessions")
+    if hs is not None and not (isinstance(hs, list) and all(x in SESSION_KINDS for x in hs)):
+        errs.append(f"parliament.halt_sessions must be a list of {', '.join(SESSION_KINDS)}")
     if block.get("role") is not None:
         errs += _role_errs(block["role"], "parliament.role")
     for sid, b in (block.get("sessions") or {}).items():
@@ -136,8 +140,18 @@ class Floor:
         return False
 
     # ------------------------------------------------------------------ halts
+    def halts_at(self, sid: str) -> bool:
+        """The session's kind is one the run halts at: `parliament.halt_sessions` (user, 2026-11-22: from 1962 only the budget session,
+        answered with the June budget halt); absent, every session halts (the 1959-61 runs). Special sessions always halt."""
+        hs = self.block.get("halt_sessions")
+        if hs is None:
+            return True
+        kind = str(sid).split("-", 1)[1] if "-" in str(sid) else str(sid)
+        return kind.startswith("special") or kind in hs
+
     def opening_halt(self, sid: str, label: str) -> bool:
-        return (not self.autonomous) and self.role(sid, label) is not None and not self.session(sid).get("accepted")
+        return ((not self.autonomous) and self.role(sid, label) is not None and self.halts_at(sid)
+                and not self.session(sid).get("accepted"))
 
     def sitting_halt(self, sid: str, label: str, n: int) -> bool:
         blk = self.session(sid)

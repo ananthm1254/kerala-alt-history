@@ -1,6 +1,6 @@
 ---
 name: simulate
-description: Simulate the next year of Independent Kerala's history on the World engine with the user in the loop — kickoff ensembles and real-world research, the year proposal, a steering run that halts at each parliamentary session, the June budget and Plan, the election campaign and every major draw (the user acts for or above the body; Claude brings a halt card with data-led bills and proposals), the run review, annual figures and the year's chronology, wiki pages, the batch, the approval with Act papers, and the list of builds for the separate build session. Use for "/simulate 1960", "run the next year", "continue the simulation", or to resume a year part-way. Orchestrates year-research, year-proposal, run-review, year-annual, year-approve and bill-paper; the builds go to skill year-builds.
+description: Simulate the next year of Independent Kerala's history on the World engine with the user in the loop — kickoff ensembles and real-world research, the year proposal, a steering run that halts at the June budget and Plan (with the budget session), the election campaign and every major draw (the user acts for or above the body; Claude brings a halt card with data-led bills and proposals), the run review, annual figures and the year's chronology, wiki pages, the batch, the approval with Act papers, and the list of builds for the separate build session. Use for "/simulate 1960", "run the next year", "continue the simulation", or to resume a year part-way. Orchestrates year-research, year-proposal, run-review, year-annual, year-approve and bill-paper; the builds go to skill year-builds.
 argument-hint: <year, e.g. 1960> (or a month to resume, e.g. 1960-07)
 ---
 
@@ -60,8 +60,9 @@ update this file and its constituent skills when you do. `sim/MONTHLY.md` keeps 
 
 **Phase 3: After the proposal**
 1. Record the decisions (`state/decisions.md`; the steering file `status: approved`; menus in `sim/params/negotiations/YYYY.yaml`).
-2. Make the steer non-autonomous and add the halts (below): the `parliament` block with the user's role, and `stop_at` for June and any
-   other planned stop.
+2. Make the steer non-autonomous and add the halts (below): the `parliament` block with the user's role and
+   **`halt_sessions: [budget]`** (user, 2026-11-22: no halt at the spring and winter sessions), and `stop_at` for June and any other
+   planned stop.
    No separate fact-check of `research/real/YYYY.md` (user, 2026-11-21: "basically a wasteful redo"); the researcher's sources and tags
    stand, and a doubtful fact a decision rests on is checked by Claude on the spot.
 
@@ -90,12 +91,16 @@ The user acts on behalf of, or above, the body in question. Halts are held **inl
 **Scheduled**
 | Halt | Steer | The user acts as | On the card |
 |---|---|---|---|
-| Each parliamentary session's opening (spring Feb, budget Jul, winter Nov) | `parliament.sessions."YYYY-<spring\|budget\|winter>"` | the role in `parliament.role` (minister, Leader of the House or Speaker; 1959: Leader of the House) | the order paper (`tools/order_paper.py`), bills with effects, contested votes, marks |
+| The budget session's opening (July), answered with the June card | `parliament.sessions."YYYY-budget"`; `parliament.halt_sessions: [budget]` | the role in `parliament.role` (minister, Leader of the House or Speaker; 1959: Leader of the House) | the order paper (`tools/order_paper.py`), bills with effects, contested votes, marks |
 | June: the budget and the Planning Board | `autonomy.stop_at` `{month: "YYYY-06", name: budget}` | the Cabinet and the Board | the draft budget, the Annual Plan tranche (D21: pace, borrowing and credit shares), budget-head pins, taxes, the July session's order paper |
 | A marked bill stage | `parliament.sessions.<s>.marks` | the House | the stage and its vote (Finance and Appropriation Bills too, from 1960: A7) |
 | Election campaign, about three months before polling | the general election: `stop_at`; local elections (from 1960): automatic halt 3 months before the poll, answered by steer `campaign` (A3) | the party leadership | standings, issues, alliances, candidates as shocks; for local polls the expected councils by division, effort (within +-0.5) and stand-downs |
 
 A session whose paper has only routine bills may be accepted without a full card: say so in one line and resume.
+
+**No spring or winter session halts** (user, 2026-11-22): those sessions run on with the government's own programme. A bill the user
+wants in one is settled at the June card, the year proposal or another halt, and written into that session's block (`order`, `defer`,
+`marks`); a `marks` entry still halts at its stage, and special sessions still halt.
 
 **Unscheduled** (a non-autonomous run halts on them): a government fall, a party split or founding, a covert exposure, a foreign credit or
 quota offer, the external-debt ceiling, an election result, an Act whose behaviour is not built. Also read `proposals.json` at every halt:

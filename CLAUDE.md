@@ -91,8 +91,9 @@ After the phase 5 notes (D39-D41, already with the design agent) Claude writes d
   `year-research`, `year-proposal`, `run-review`, `year-annual`, `year-approve`, `bill-paper`.
 - **No month pages from 1960** (user, 2026-11-21): the year's events go in a dated "Chronology" in `timeline/YYYY/_year.md`; skill
   `month-pages` is archived in `collab/archive/skills-retired/`.
-- **The halt method (from 1960; user, 2026-11-21, after the 1959 pilot):** the run halts at each parliamentary session, the June
-  budget and Plan, any campaign and every major draw; the user acts for or above the body, from Claude's halt card (data-led bills and
+- **The halt method (from 1960; user, 2026-11-21, after the 1959 pilot):** the run halts at the June budget and Plan (with the
+  July budget session's order paper), any campaign and every major draw; from 1962 no halt at the spring and winter sessions (user,
+  2026-11-22; steer `parliament.halt_sessions: [budget]`); the user acts for or above the body, from Claude's halt card (data-led bills and
   proposals, bill contents settled at the halt). No builds during the year, and only breaking engine faults are fixed mid-year (user, 2026-11-21);
   every other fault and new need goes to `collab/BUILDS-BEFORE-<next year>.md`,
   worked by skill `year-builds` between years. Levers and links reference: `.claude/skills/simulate/levers-and-links.md` and
