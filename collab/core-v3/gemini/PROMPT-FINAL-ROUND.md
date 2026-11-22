@@ -1,4 +1,6 @@
-# Final Gemini round: the prompt (paste everything below the line)
+# Final Gemini round: the combined prompt (archived)
+
+**Superseded 2026-11-22:** split into PROMPT-NEON-FINAL.md (review) and PROMPT-HYDROGEN-ROUND7.md (data). Kept for the record; do not paste.
 
 Built 2026-11-22 from DESIGN-VS-GEMINI.md (open questions 1 and 3-11; 2 is superseded) and CROP-LAYER.md section 7. Where the crop
 layer (V3-62 to V3-65, on by default) changed a number, the prompt gives the current figure.
