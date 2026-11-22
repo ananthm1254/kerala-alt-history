@@ -28,9 +28,9 @@ def test_invariants_hold(base):
             assert abs(r["checks"]["I-6"]) < 1e-9
 
 
-def test_food_zone_wedge_raises_the_rice_price(base):
+def test_closing_indias_quota_raises_the_rice_price(base):
     sim0, _ = base
-    sim1 = build(); sim1.levers.t["foodp.tau_fz"]["changes"] = []; sim1.run(60)
+    sim1 = build(); sim1.levers.t["india.q_bar"]["changes"] = []; sim1.run(60)
     assert sim0.m["p"][0] > sim1.m["p"][0] * 1.01
 
 
