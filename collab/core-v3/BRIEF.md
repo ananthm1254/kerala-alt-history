@@ -228,6 +228,10 @@ The crop and commodity detail moves ahead of the round-3 engines, because diffus
 4. Round-3 engines (section 10): labour relations, state capacity, diffusion, culture. **Done 2026-11-22** (ROUND3-ENGINES.md section 6; V3-68 to V3-72; all off by default).
 5. Infrastructure, with the urban engine (section 11).
 6. Society facades. **Remittances abroad** (a stock of emigrants by skill and destination, wages abroad and remittance shares) goes with migration here, and must be done before the year runs reach 1973.
+6b. **Health and education** (user, 2026-11-22: "add them"): a health core (mortality by age, health capital and access, water, nutrition,
+   epidemics, the fertility transition) and an education core (enrolment, the government and aided school system, teachers, literacy by
+   cohort, colleges and skill stocks), wrapping the legacy `health.py`, `health_links.py` and `education.py` kernels where they fit. Design
+   from Neon and data from Hydrogen, round 8 (`gemini/PROMPTS-ROUND8.md`); feeds demography, labour, diffusion, politics, culture and statecap.
 7. Shocks and boundary.
 8. Minor domains.
 9. The remaining economic detail: households beyond the slice, ration leakage if state capacity has not covered it, and the annual-accounts output check (every figure the year cycle's annual write-up reads) before v3 runs a real year.
