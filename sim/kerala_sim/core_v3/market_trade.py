@@ -244,6 +244,8 @@ class DemandCore:
         real_idx[IMPORT_GROUPS.index("intermediates")] = float((q[6:8].sum()) / cal["q0"][6:8].sum())
         I_real = (m["I_hh"] + m["Plan"]) / float((cal["alloc_i"] * p).sum()) + cal["M0"][IMPORT_GROUPS.index("machinery")]
         real_idx[IMPORT_GROUPS.index("machinery")] = I_real / cal["I_real0"]
+        if "gate_compl_real" in m:                                                    # V3-55: the Plan's capital counts when its projects are completed (WIP -> capital), not when it is spent
+            I_real = I_real + m["gate_compl_real"] - m["Plan"] / m["gate_defl"]
         PD = np.array([m["Peff"][1], m["Peff"][1], m["Peff"][2], m["Peff"][3], p[7], p[7], p[7], p[7], m["Peff"][5]])
         PD = np.where(np.array([False] * 9), 1.0, PD)
         arm = (PMg / np.maximum(PD, 1e-9)) ** (-sig)

@@ -1422,3 +1422,148 @@ levers:
     tier: policy
     unit: share
     value: 0.0
+  gate.on:
+    note: 'V3-55: 1: the Plan''s capital spending goes through the project register; 0 spends the budget as a flow (the old rule)'
+    tier: policy
+    unit: switch
+    value: 1
+  gate.build_months:
+    note: 'V3-55: build time T of the generic Plan programme in each sector, months (estimate: 36; dams and ports 60+, roads and schools 18-24; forestry_mining 36, other_traditional 24, modern_mfg 48, construction_utilities 48, trade_transport 24, finance_realestate 24)'
+    tier: calibration
+    unit: months
+    value: [0, 0, 0, 0, 0, 36, 24, 48, 48, 24, 24, 0, 0]
+  gate.alpha_oh:
+    note: 'V3-55: overhead share of local spending that burns while a project is delayed (Neon 0.25, range 0.15-0.35)'
+    tier: calibration
+    unit: share
+    value: 0.25
+  gate.alpha_moth:
+    note: 'V3-55: overhead of a mothballed project under the zombie freeze (Neon 0.05)'
+    tier: calibration
+    unit: share
+    value: 0.05
+  gate.phi_fx:
+    note: 'V3-55: largest committed FX a month as a share of free reserves for admitting projects (Neon 0.08, range 0.04-0.15)'
+    tier: calibration
+    unit: share
+    value: 0.08
+  gate.fx_horizon:
+    note: 'V3-55: months of the active projects'' FX need that free reserves must cover for full speed (estimate; Neon leaves the horizon open)'
+    tier: calibration
+    unit: months
+    value: 12
+  gate.fin_months:
+    note: 'V3-55: months of the Plan that the treasury''s deposits must cover for full speed (estimate)'
+    tier: calibration
+    unit: months
+    value: 1.0
+  gate.w_plan:
+    note: 'V3-55: admission score weight on the Plan priority (the sector''s Plan share)'
+    tier: calibration
+    unit: x
+    value: 1.0
+  gate.w_gap:
+    note: 'V3-55: admission score weight on the utilisation gap max(0, u - u*)'
+    tier: calibration
+    unit: x
+    value: 0.5
+  gate.w_pol:
+    note: 'V3-55: admission score weight on the political boost gate.pol_boost'
+    tier: calibration
+    unit: x
+    value: 1.0
+  gate.w_fx:
+    note: 'V3-55: admission score weight on the FX burden over free reserves'
+    tier: calibration
+    unit: x
+    value: 1.0
+  gate.u_star:
+    note: 'V3-55: utilisation above which a sector gains admission priority'
+    tier: calibration
+    unit: share
+    value: 0.85
+  gate.pol_boost:
+    note: 'V3-55: political boost to a sector''s projects by sector (0 unless an Act or a steering file sets it)'
+    tier: policy
+    unit: x
+    value: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  gate.labour_mix:
+    note: 'V3-55: construction labour demand by grade E, T, S per lakh of real Plan spending, relative units (estimate: 5, 15, 80 percent)'
+    tier: calibration
+    unit: share
+    value: [0.05, 0.15, 0.8]
+  gate.skill_slack:
+    note: 'V3-55: skilled labour available for construction above the Plan''s need at the cutover (estimate; no Kerala series for 1961)'
+    tier: calibration
+    unit: share
+    value: 0.3
+  gate.op_share0:
+    note: 'V3-55: share of each grade''s stock employed in operating completed projects at the cutover (estimate)'
+    tier: calibration
+    unit: share
+    value: 0.6
+  gate.tau_months:
+    note: 'V3-55: graduation lags of engineers, technicians, skilled workers (Neon 48, 24, 12 months)'
+    tier: calibration
+    unit: months
+    value: [48, 24, 12]
+  gate.attrition:
+    note: 'V3-55: annual attrition of skilled stocks (Neon 3 percent)'
+    tier: calibration
+    unit: rate a year
+    value: 0.03
+  gate.enrol_growth:
+    note: 'V3-55: annual growth of training enrolment (the education lever; estimate, with the 1961 enrolment replacing attrition)'
+    tier: policy
+    unit: rate a year
+    value: 0.03
+  gate.dep_rate:
+    note: 'V3-55: annual depreciation of completed project capital (estimate)'
+    tier: calibration
+    unit: rate a year
+    value: 0.04
+  gate.theta_gulf:
+    note: 'V3-55: Gulf emigration intensity of skilled workers (Neon theta_gulf, about 0 before 1973: Hydrogen round 2)'
+    tier: policy
+    unit: x
+    value: 0.0
+  gate.mu_emig:
+    note: 'V3-55: emigration scale (Neon mu_g; estimate)'
+    tier: calibration
+    unit: x
+    value: 0.005
+  gate.gulf_wage_ratio:
+    note: 'V3-55: foreign over domestic skilled wage in rupees (estimate)'
+    tier: calibration
+    unit: x
+    value: 3.0
+  gate.gulf_rbar:
+    note: 'V3-55: threshold wage ratio for emigration (Neon r-bar; estimate)'
+    tier: calibration
+    unit: x
+    value: 2.0
+  gate.gamma_emig:
+    note: 'V3-55: migration elasticity (Neon 1.2, range 0.8-1.8)'
+    tier: calibration
+    unit: elasticity
+    value: 1.2
+  gate.return_rate:
+    note: 'V3-55: annual return rate of emigrants (Neon 10 percent)'
+    tier: calibration
+    unit: rate a year
+    value: 0.1
+  gate.drain_cap:
+    note: 'V3-55: brain-drain cap: largest monthly emigration as a share of the stock (Neon 2 percent)'
+    tier: calibration
+    unit: share
+    value: 0.02
+  gate.zombie_lo:
+    note: 'V3-55: zombie freeze: admissions stop when the tightest speed ratio is below this (Neon 0.5)'
+    tier: calibration
+    unit: share
+    value: 0.5
+  gate.zombie_hi:
+    note: 'V3-55: zombie freeze lifts when the tightest speed ratio is back to this (Neon 0.7)'
+    tier: calibration
+    unit: share
+    value: 0.7
