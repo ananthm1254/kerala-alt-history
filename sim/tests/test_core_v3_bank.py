@@ -44,3 +44,9 @@ def test_cutover_rates_unchanged_and_invariants():
     h = sim.run(2)
     for r in h:
         assert all(abs(r["checks"][k]) < 1e-9 for k in ("I-1", "I-2", "I-3", "I-4"))
+
+
+def test_cover_rate_steps_switch():
+    sim, rows = run(48, rbk__cover_rate_steps=0)
+    assert abs(rows[-1][2] - 0.06) < 1e-12 and not any(c["rate_binds"] for _, c, _, _ in rows)
+    assert Levers.load().at("rbk.cover_rate_steps", "1962-01") == 1                    # the default is unchanged

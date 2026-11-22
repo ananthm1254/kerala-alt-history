@@ -188,3 +188,15 @@
   - **Clout:** C = (1 - 0.02) C + 0.02 [0.35 wealth share + 0.35 voter share + 0.30 mobilisation], normalised; mobilisation decays 0.015 a month and responds to grievance (unrest, else unemployment; beta 0.05) and literacy (0.47, estimate; beta 0.01), start 0.3. Exponents 1; the response betas and the start are estimates (Neon gives none).
   - **Use:** each catalogue domain (19) gets the logit bias `groups.scale` 0.5 x sum_i Omega_i C_i s_i,d, passed through the agent's own `_steer_bias` (so it adds to the temperature-scaled score of every entry in the domain). Stances are an estimated 7 x 19 table (`groups.stance`: e.g. landlords -1 on land, agricultural unions and tenants +1; industrial unions +1 on labour; communities +1 on community). Omega = 1 for all. The seat-based vote (`legislature_core`) is not read or written: with the same bills and `groups.on` 1 the register and statuses are identical (test).
   - **Effect when on (48 months, government on):** 1 bill proposed in both runs; executive adoptions 12 against 13; the choice changes, the vote does not.
+- **V3-58 (cover-rule switch).** Lever `rbk.cover_rate_steps` (policy; default 1 = unchanged): 0 turns off the cover rule's Bank Rate steps while the dated `rbk.bank_rate` is set (the licence cuts stay). The default is the user's decision. 1962-66 annual (rer and gate on, as in the default run):
+
+  | | steps 1 (default) | steps 0 |
+  |---|---|---|
+  | Lending rate before the ceiling | 5.8, 8.0, 7.7, 10.4, 10.5% | 5.5, 6.0, 6.2, 7.4, 7.5% |
+  | Months the ceiling binds | 0, 0, 3, 12, 12 | none |
+  | Rice (1961 = 1) | 1.02, 1.04, 1.13, 1.27, 1.46 | 1.02, 1.04, 1.12, 1.24, 1.38 |
+  | CPI | 427.5, 436.4, 457.8, 494.5, 531.2 | 427.5, 436.1, 456.7, 487.2, 513.9 |
+  | Real growth (nominal GDP over CPI) 1963-66 | +4.2, +0.2, -8.1, -1.2% | +4.2, +0.2, -8.3, -0.4% |
+  | Unemployment 1962-66 | 8.3, 8.5, 7.7, 8.7, 10.5% | 8.3, 8.5, 7.7, 8.9, 10.7% |
+
+  Without the cover steps the Bank Rate is the dated 6% from 1965-02 and the lending rate peaks at 7.5%: no ceiling binds. The 1966 CPI is 3% lower and growth is almost the same: the rate steps matter little for output (credit demand does not bind), more for the price level through interest income and the money rate.

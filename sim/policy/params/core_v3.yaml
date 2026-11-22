@@ -1742,3 +1742,8 @@ levers:
     tier: calibration
     unit: share
     value: 0.3
+  rbk.cover_rate_steps:
+    note: 'V3-58: 1 (default, unchanged) = the reserve-cover rule also raises the Bank Rate by rbk.rate_step a quarter (up to rbk.rate_max) when the cover is below its trigger; 0 = the cover rule only cuts the consumer licences and the Bank Rate follows the dated lever rbk.bank_rate alone (the lead asked for the switch; the default is the user''s decision)'
+    tier: policy
+    unit: switch
+    value: 1

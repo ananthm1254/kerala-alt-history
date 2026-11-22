@@ -234,7 +234,8 @@ class Finance:
         if mo in (3, 6, 9, 12):
             if cover < thr:
                 h["lic"] = min(float(sim.L("rbk.lic_max")), h["lic"] + float(sim.L("rbk.lic_step")))
-                h["bank_rate_add"] = min(float(sim.L("rbk.rate_max")), h["bank_rate_add"] + float(sim.L("rbk.rate_step")))
+                if float(sim.L("rbk.cover_rate_steps")) > 0:                  # V3-58: 0 leaves the Bank Rate to its dated lever (the licence cuts still act)
+                    h["bank_rate_add"] = min(float(sim.L("rbk.rate_max")), h["bank_rate_add"] + float(sim.L("rbk.rate_step")))
             elif cover > thr + float(sim.L("rbk.cover_release")):
                 h["lic"] = max(0.0, h["lic"] - float(sim.L("rbk.lic_step")))
                 h["bank_rate_add"] = max(0.0, h["bank_rate_add"] - float(sim.L("rbk.rate_step")))

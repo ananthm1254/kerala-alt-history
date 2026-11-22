@@ -32,3 +32,4 @@
 | step6c-1 project gate | 11:00 | 11:45 | Opus build worker | project_gate.py, 29 gate.* levers, I_real completion hook (V3-55) | tests/test_core_v3_gate.py + econ/domain1/india | neutral to 1e-3 while unbound; FX cap bites from late 1965 |
 | step6c-2 real exchange rate | 11:46 | 12:20 | Opus build worker | rer.py, 19 rer.* levers, export/wage/investment hooks (V3-56) | tests/test_core_v3_rer.py, econ band retargeted; full set 78 passed 1 xfailed | q 0.97-1.02; ML 2.10; stability 0.059 |
 | step6c-3 group clout | 12:21 | 12:40 | Opus build worker | groups_core.py, 17 groups.* levers, steer-bias hook (V3-57) | tests/test_core_v3_groups.py + government/legislature (12 passed) | off by default; on changes 1 of 13 executive adoptions |
+| step6c-4 cover-rule switch | 12:41 | 12:50 | Opus build worker | rbk.cover_rate_steps (V3-58) | tests/test_core_v3_bank.py | steps 0: no ceiling binds, 1966 CPI -3% |
