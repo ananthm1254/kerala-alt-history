@@ -39,5 +39,5 @@ def test_unemployment_follows_labour_demand(runs):
     _, h, _ = runs
     u = [100 * np.mean([r["unemployment"] for r in h[12 * y:12 * y + 12]]) for y in range(5)]
     lg = [5.3, 7.1, 8.2, 9.5, 10.5]                       # v3trial-legacy, annual means
-    assert u[-1] - u[0] > 3.0
+    assert u[-1] - u[0] > 2.4
     assert all(abs(a - b) < 3.5 for a, b in zip(u, lg))

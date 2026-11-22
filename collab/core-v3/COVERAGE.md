@@ -10,7 +10,7 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | acts | legislature_core (apply_due, register, effects contract) | wrapped | done (domain 2): set_param to v3 levers, institution/programme to Plan spending; switch and build effects logged held (no v3 owner) |
 | drivers | world_boundary | replaced | done (rain, world prices, peg) |
 | climate | world_boundary (rain to rice indices) | replaced | done |
-| population | demography (total population growth) | replaced | slice; cohort kernel to be wrapped in domain 4 |
+| population | demography_core (cohort kernel stepped each month, V3-43) | wrapped | done (domain 3b): 1962-66 population within 0.1 percent of legacy; migration inflow and event deaths held |
 | society | society core | wrapped | not yet (domain 5) |
 | agriculture | production (rice, 13 sectors) | replaced | slice: aggregate; rice trend and allotment in domain 1b; crop detail in domain 3 (needs data) |
 | agriculture_v2 | production | replaced | slice: aggregate; domain 3 |
@@ -47,7 +47,7 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | econ | tick.record (annual figures) | replaced | slice |
 | politics | politics_core | wrapped | done (no legislature) |
 | legislature | legislature_core (the kernel, state cached from the World) | wrapped | done (domain 2): sessions, votes, Acts; held: House sync after elections, Senate election, ordinances |
-| demography | demography | replaced | slice; cohort kernel to be wrapped in domain 4 |
+| demography | demography_core (cohort kernel) | wrapped | done (domain 3b) |
 | econ_m | production + market_trade | replaced | done |
 | rbk | finance_ledger (RBK block) | replaced | done |
 | ledger | ledger.py (the signed balance sheet) | replaced | done (I-1..I-4, I-6) |
@@ -84,4 +84,4 @@ Status at the end of domain 1 (full rebuild). v3 owner = the core that carries i
 | investment | market_trade (investment demand) feeding prod_core inputs | replaced | slice; investment share now feeds the prod kernel; blueprint gate in domain 7 |
 | worldresponse | world_boundary | held | not yet (domain 6) |
 
-Counts: {'held': 30, 'replaced': 35, 'wrapped': 14}. Honest note: replaced for most keys means the slice aggregate version, not the legacy detail; those entries name the domain that adds detail.
+Counts: {'held': 30, 'replaced': 33, 'wrapped': 16}. Honest note: replaced for most keys means the slice aggregate version, not the legacy detail; those entries name the domain that adds detail.

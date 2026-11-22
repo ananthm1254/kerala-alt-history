@@ -197,6 +197,11 @@ levers:
     tier: calibration
     unit: per 1000 a year
     value: -0.4
+  demog.cohort:
+    note: 'V3-43: 1 = the legacy cohort kernel steps population (single age x sex x community x taluk slot, 1961-12 offsets); 0 = the crude-rate slice rule of V3-20'
+    tier: calibration
+    unit: switch
+    value: 1.0
   demog.fertility_profile:
     note: 'V3-20: births by the women of each five-year band (15-44)'
     tier: calibration
@@ -459,7 +464,7 @@ levers:
     note: 'V3-38: the share of labour-force growth taken up by informal work rises with the trailing 12-month growth of real output (tuned to the legacy 5 to 10 percent shape; a guess, question to Gemini)'
     tier: calibration
     unit: x
-    value: 2.0
+    value: 0.0
   labour.elasticity:
     note: employment elasticity to deseasonalised output by sector
     tier: calibration

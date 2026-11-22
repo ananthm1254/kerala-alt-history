@@ -3,7 +3,22 @@ the legacy cohort-component kernel. Ageing moves 1/60 of each 5-year band up eac
 taluk x settlement x community cell; deaths follow a fixed age profile scaled to the crude rate. The cells' persons follow."""
 from __future__ import annotations
 
+import pickle
+from pathlib import Path
+
 import numpy as np
+
+CACHE = Path(__file__).resolve().parents[2] / "core_v3_out" / "demog_1961-12.pkl"
+
+
+def load_core():
+    """The World demography engine cohort array (80 taluk slots x 3 settlements x 101 ages x 2 sexes x 5 communities) and its 1961-12 offsets, cached."""
+    if not CACHE.is_file():
+        from .export import load_world
+        dm = load_world().by_key["demography"]
+        CACHE.parent.mkdir(parents=True, exist_ok=True)
+        CACHE.write_bytes(pickle.dumps({"core": dm.core, "off": dm.off}, protocol=4))
+    return pickle.loads(CACHE.read_bytes())
 
 
 
@@ -17,8 +32,31 @@ class Demography:
         cal["cbr0"] = s.pop.births_ytd / avg * 1000.0
         cal["cdr0"] = s.pop.deaths_ytd / avg * 1000.0
         cal["pop_w"] = s.cells.cs.copy()
+        self.cohort = float(sim.L("demog.cohort")) > 0.0
+        if self.cohort:
+            d = load_core()
+            self.core, self.off = d["core"], d["off"]
+
+    def step_cohort(self, sim) -> None:
+        """V3-43: the legacy cohort-component kernel (kits.cohort) steps the single-age array with the 1961-12 offsets; v3 pop bands and cell persons follow."""
+        from .export import _bands
+        s, m = sim.state, sim.m
+        out = self.core.step_full(self.off)
+        births, deaths = self.core.births_deaths(out)
+        births, deaths = float(np.sum(births)), float(np.sum(deaths))
+        s.pop.n = _bands(np.asarray(self.core.N, float))
+        s.pop.births_ytd += births
+        s.pop.deaths_ytd += deaths
+        n_slot = self.core.N.sum(axis=(2, 3))
+        n3 = np.zeros(s.cells.persons.shape[:3])
+        for d in range(5):
+            n3[d] = n_slot[s.pop.div_of_slot == d].sum(axis=0)
+        s.cells.persons = n3[..., None] * s.cells.cs
+        m["births"], m["deaths"] = births, deaths
 
     def step(self, sim) -> None:
+        if getattr(self, "cohort", False):
+            return self.step_cohort(sim)
         s, cal, m = sim.state, sim.state.cal, sim.m
         n = sim.n_month()
         n_arr = s.pop.n
