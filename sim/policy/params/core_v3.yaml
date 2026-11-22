@@ -1,5 +1,30 @@
 # Core v3 levers (time trial, branch exp/core-v3). value, unit, tier (policy|calibration), note, optional dated changes [{from: 'YYYY-MM', value}].
 levers:
+  sport.on:
+    note: "V3-205: 1 = the sport reporter (the legacy sport-talent kernel from the v3 state, and international placings) publishes m['sport']; 0 = nothing computed"
+    tier: calibration
+    unit: switch
+    value: 1
+  sport.field_n:
+    note: "V3-205: nations in the field, by Games (olympics_summer, asian_games, commonwealth_games, south_asian_games): 1964 Olympics about 93 nations, 1962 Asian Games 16, 1962 Commonwealth Games 35, South Asian Federation Games 7 (recalled, GUESS)"
+    tier: calibration
+    unit: nations
+    value: [93, 16, 35, 7]
+  sport.field_z_mean:
+    note: "V3-205: logit of the medal probability of the median nation's entrant in each Games (GUESS, ordered as sport.field_n); Kerala's entrants start at the kernel's own p_medal_open"
+    tier: calibration
+    unit: logit
+    value: [-4.0, -2.0, -2.8, -1.2]
+  sport.field_z_sd:
+    note: "V3-205: spread of the field's strength (normal quantiles, GUESS)"
+    tier: calibration
+    unit: logit
+    value: [1.8, 1.5, 1.6, 1.0]
+  sport.p_open_sag:
+    note: "V3-205: opening medal probability of an entrant at the South Asian Federation Games (athletics, football, hockey, swimming), which the legacy kernel does not carry (GUESS: between the Asian Games and the Commonwealth Games rows, higher against a field of 7)"
+    tier: calibration
+    unit: probability
+    value: [0.20, 0.10, 0.30, 0.10]
   urban.on:
     note: "V3-204: 1 = the urban reporter publishes m['urban'] (it applies nothing to the economy); 0 = nothing computed"
     tier: calibration
