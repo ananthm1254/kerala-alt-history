@@ -16,3 +16,4 @@
 - Data (items 1-4, Domain 1 to 3c): `gemini/HYDROGEN-KERALA-1960-67.md` (Hydrogen, medium; Claude's flags at the end).
 - Design (price formation): `gemini/NEON-PRICE-FORMATION.md` (Neon, medium; Claude's build notes at the end).
 - Not answered: a legacy-to-v3 lever table (that is a code task, not a Gemini question).
+5. Price formation: unit-cost shares (a_L, a_T, a_F) of non-tradables in Kerala, and a stock-in-months series for rice, to replace the guessed values and s* (V3-45).

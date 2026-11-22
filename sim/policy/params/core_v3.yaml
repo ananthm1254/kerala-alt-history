@@ -283,6 +283,115 @@ levers:
     tier: calibration
     unit: Rs a head a month
     value: 9.27097
+  foodp.a_L:
+    note: 'unit cost share of labour in non-tradables (Neon gives no value: guess; question to Gemini)'
+    tier: calibration
+    unit: share
+    value: 0.55
+  foodp.a_T:
+    note: unit cost share of tradable inputs (guess); food gets the rest
+    tier: calibration
+    unit: share
+    value: 0.15
+  foodp.beta_w:
+    note: 'Neon: wage indexation to the EMA of inflation (0.55-0.85)'
+    tier: calibration
+    unit: x
+    value: 0.7
+  foodp.cap_food:
+    note: 'Neon: monthly log cap on the rice price'
+    tier: calibration
+    unit: a month
+    value: 0.05
+  foodp.cap_nt:
+    note: 'Neon: monthly cap on the non-tradable price change'
+    tier: calibration
+    unit: a month
+    value: 0.03
+  foodp.eta_w:
+    note: 'Neon: EMA weight of the last month''s inflation (0.15-0.35)'
+    tier: calibration
+    unit: x
+    value: 0.25
+  foodp.g_A:
+    note: 'Neon: trend productivity and real wage growth (0.0005-0.001)'
+    tier: calibration
+    unit: a month
+    value: 0.0006
+  foodp.gamma_dn:
+    note: 'Neon: mark-up response below normal utilisation'
+    tier: calibration
+    unit: x
+    value: 0.08
+  foodp.gamma_up:
+    note: 'Neon: mark-up response above normal utilisation (0.15-0.50)'
+    tier: calibration
+    unit: x
+    value: 0.3
+  foodp.lambda_nt:
+    note: 'Neon: partial adjustment of non-tradable prices (0.10-0.25)'
+    tier: calibration
+    unit: a month
+    value: 0.15
+  foodp.mu0:
+    note: 'Neon: base mark-up (0.15-0.35)'
+    tier: calibration
+    unit: share
+    value: 0.25
+  foodp.nt_costpush_weight:
+    note: 'Neon: non-tradables about 80 percent cost-push, 20 percent demand-supply'
+    tier: calibration
+    unit: share
+    value: 0.8
+  foodp.on:
+    note: 'V3-45: 1 = Neon price formation (flex-price rice, cost-push non-tradables, EMA wages, geometric CPI); 0 = the earlier rule'
+    tier: calibration
+    unit: switch
+    value: 1.0
+  foodp.phi_d:
+    note: 'Neon: rice flow gap D/S - 1 (0.04-0.15)'
+    tier: calibration
+    unit: x
+    value: 0.1
+  foodp.phi_m:
+    note: 'Neon: pull to import parity (0.03-0.12)'
+    tier: calibration
+    unit: x
+    value: 0.06
+  foodp.phi_s:
+    note: 'Neon: rice stock gap (s* - s)/s* to the monthly price change (range 0.04-0.15)'
+    tier: calibration
+    unit: x
+    value: 0.08
+  foodp.psi_l:
+    note: 'Neon: labour tightness in wages'
+    tier: calibration
+    unit: x
+    value: 0.01
+  foodp.s_star:
+    note: Neon target rice stock in months of sales (Neon says 2.0); here the model seasonal mean at the cutover, so the stock gap carries the seasonal cycle but no drift; 0 = the December cutover stock
+    tier: calibration
+    unit: months
+    value: 3.1
+  foodp.tau_0:
+    note: Food Zone wedge in force at the cutover (parity at 1961-12 holds with it)
+    tier: calibration
+    unit: share
+    value: 0.05
+  foodp.tau_fz:
+    changes:
+    - from: 1964-10
+      value: 0.12
+    - from: 1965-01
+      value: 0.2
+    - from: 1965-07
+      value: 0.28
+    - from: 1966-01
+      value: 0.3
+    note: 'Neon: Food Zone wedge on import parity, 0.05 normally; the 1964-66 zone controls raise it (dated, Hydrogen: zones split Sept-Oct 1964)'
+    tier: policy
+    unit: share
+    value: 0.05
   fx.border_mult:
     note: KRs price of foreign currency relative to the peg; 1.30 = a 30% devaluation
     tier: policy

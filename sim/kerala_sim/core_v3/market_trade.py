@@ -50,16 +50,20 @@ class PricingCore:
         new_pt = cal["pt_state"] + float(sim.L("pt.speed")) * (target - cal["pt_state"])
         dpt = new_pt - cal["pt_state"]
         cal["pt_state"] = new_pt
-        p_dom = h["p_dom"] * np.exp(dln)                       # the demand-supply part of the domestic price
-        h["p_dom"] = p_dom
-        p_cost = p_dom * np.exp(new_pt)                        # plus the imported-cost part, a level: it lasts while the landed price stays up (Gemini part 4)
-        om = np.array(sim.L("price.tradable_weight"), float)
-        bd = np.full(13, m["E"] * m["import_world"])
-        for g, i in (("plantations", 1), ("coconut_coir", 2), ("cashew", 3)):
-            bd[i] = m["border"][g]
-        p = om * bd + (1.0 - om) * p_cost
+        if float(sim.L("foodp.on")) > 0:
+            p = self._neon(sim, dln, new_pt, dpt)
+        else:
+            p_dom = h["p_dom"] * np.exp(dln)                       # the demand-supply part of the domestic price
+            h["p_dom"] = p_dom
+            p_cost = p_dom * np.exp(new_pt)                        # plus the imported-cost part, a level: it lasts while the landed price stays up (Gemini part 4)
+            om = np.array(sim.L("price.tradable_weight"), float)
+            bd = np.full(13, m["E"] * m["import_world"])
+            for g, i in (("plantations", 1), ("coconut_coir", 2), ("cashew", 3)):
+                bd[i] = m["border"][g]
+            p = om * bd + (1.0 - om) * p_cost
+            m["bd"] = bd
         p[PAE] = h["wi_pae_idx"] if "wi_pae_idx" in h else 1.0
-        m["p"], m["bd"] = p, bd
+        m["p"] = p
         m["ratio"] = ratio
         h["p"] = p
         sec.price = p
@@ -73,13 +77,68 @@ class PricingCore:
         Peff[list(TAX_GOODS)] *= sales_f
         Peff[0] = q_rat * pr_rel + (1.0 - q_rat) * P_rice_cell_free
         m["Pg"], m["Peff"], m["pr_rel"] = Pg, Peff, pr_rel
-        cpi = s.sc["cpi0"] * float((cal["W_goods"] * Peff).sum())
+        if float(sim.L("foodp.on")) > 0:                                            # V3-45: geometric CPI (Neon)
+            wg = cal["W_goods"] / cal["W_goods"].sum()
+            cpi = s.sc["cpi0"] * float(cal["W_goods"].sum()) * float(np.exp((wg * np.log(np.maximum(Peff, 1e-9))).sum()))
+            h["pf_prev"] = float((cal["W_goods"][:2] * Peff[:2]).sum() / cal["W_goods"][:2].sum())
+        else:
+            cpi = s.sc["cpi0"] * float((cal["W_goods"] * Peff).sum())
         m["cpi"] = cpi
         ch = h["cpi_hist"]
         m["pi_lag"] = float(np.log(ch[-1] / ch[-4]) / 3.0) if len(ch) >= 4 else 0.0
         ch.append(cpi)
         s.sc["cpi"] = cpi
         h["wi_pae_idx"] = h["wi_pae_idx"] if "wi_pae_idx" in h else 1.0
+
+
+    def _neon(self, sim, dln, new_pt, dpt):
+        """V3-45 price formation (Gemini Neon, 2026-11-22). Prices are those of the start of the step (frozen for the month).
+        Rice (flex-price food): pi = phi_s (s* - s)/s* + phi_d (D/S - 1) + phi_m ln((1 + tau_fz)/(1 + tau_0) P_Fm / P_Fd), clipped. The pass-through term of the
+        other sectors is unchanged. The demand-led sectors (other_trad .. finance) follow a cost-push price: UC = a_L W/A + a_T P_T + a_F P_F, target UC (1 + mu)/(1 + mu0)
+        with mu widening asymmetrically with smoothed utilisation, partial adjustment lambda, capped; the sector price is cost-push^omega x demand-supply^(1-omega)."""
+        s, cal, h, m = sim.state, sim.state.cal, sim.state.hist, sim.m
+        sec = s.sec
+        L = lambda k: float(sim.L(k))
+        n = sim.n_month()
+        # ---- rice: flex price
+        stock_m = float(sec.inventory[RICE] / max(h["sales_ema"][RICE], 1e-9))
+        s_star = L("foodp.s_star") or float(s.sc["rice_stock_months"])
+        flow = float(np.clip(h["sales_real"][RICE] / max(sec.cap[RICE] * cal["uref"][RICE] + L("inv.price_speed") * (sec.inventory[RICE] - cal["inv_mult"][RICE] * h["sales_ema"][RICE]), 1e-9) - 1.0, -0.5, 0.5))
+        pfm = m["E"] * m["import_world"]
+        wedge = (1.0 + L("foodp.tau_fz")) / (1.0 + L("foodp.tau_0"))
+        pi_f = L("foodp.phi_s") * (s_star - stock_m) / s_star + L("foodp.phi_d") * flow + L("foodp.phi_m") * float(np.log(wedge * pfm / max(h["p_dom"][RICE], 1e-9)))
+        lim = L("foodp.cap_food")
+        dln = dln.copy()
+        dln[RICE] = float(np.clip(pi_f, -lim, lim))
+        p_dom = h["p_dom"] * np.exp(dln)
+        h["p_dom"] = p_dom
+        p_cost = p_dom * np.exp(new_pt)
+        p_cost[RICE] = p_dom[RICE]                                                    # rice is anchored by parity above, not by the pass-through term
+        # ---- cost-push for the demand-led sectors
+        dl = np.array([6, 7, 8, 9, 10])
+        aL, aT = L("foodp.a_L"), L("foodp.a_T")
+        aF = 1.0 - aL - aT
+        A = float(np.exp(L("foodp.g_A") * n))
+        uc = aL * h["wi"] / A + aT * cal["PM"] + aF * h.get("pf_prev", 1.0)
+        r = np.log(np.clip(h["sales_real"] / np.maximum(sec.cap * cal["uref"], 1e-9), 0.2, 5.0))
+        h["u_sm"] = (1.0 - 1.0 / 3.0) * h["u_sm"] + r / 3.0 if "u_sm" in h else r.copy()                    # three-month smoothing
+        dmu = L("foodp.gamma_up") * np.maximum(0.0, h["u_sm"]) - L("foodp.gamma_dn") * np.maximum(0.0, -h["u_sm"])
+        target = uc * (1.0 + L("foodp.mu0") + dmu) / (1.0 + L("foodp.mu0"))
+        pcp = h.setdefault("p_cp", np.ones(13))
+        step = L("foodp.lambda_nt") * (target - pcp)
+        step = np.clip(step, -L("foodp.cap_nt") * pcp, L("foodp.cap_nt") * pcp)
+        new = pcp + step * np.isin(np.arange(13), dl)
+        h["p_cp"] = new
+        om_w = L("foodp.nt_costpush_weight")
+        p_nt = new ** om_w * p_dom ** (1.0 - om_w)
+        p_cost[dl] = p_nt[dl]
+        om = np.array(sim.L("price.tradable_weight"), float)
+        bd = np.full(13, m["E"] * m["import_world"])
+        for g, i in (("plantations", 1), ("coconut_coir", 2), ("cashew", 3)):
+            bd[i] = m["border"][g]
+        m["bd"] = bd
+        m["food_flow"], m["rice_stock_m"] = flow, stock_m
+        return om * bd + (1.0 - om) * p_cost
 
 
 class DemandCore:
