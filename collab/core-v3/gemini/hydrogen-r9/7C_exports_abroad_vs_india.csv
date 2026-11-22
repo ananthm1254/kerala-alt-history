@@ -1,0 +1,35 @@
+region,year,commodity,foreign_exports_rs_cr,rest_of_india_sales_rs_cr,total_outflow_rs_cr,foreign_share_pct,status,source_or_method
+Kerala,1956,Coir_and_Coir_Products,9.62,4.80,14.42,66.7,estimated,Foreign reported in Coir Board / Economic Review 1959; domestic estimated from Rail & River-Borne Trade accounts
+Kerala,1956,Cashew_Kernels,14.54,1.20,15.74,92.4,estimated,Foreign reported in Cashew EPC / Economic Review 1959; domestic estimated at ~8% of output
+Kerala,1956,Pepper_and_Spices,6.84,5.40,12.24,55.9,estimated,Foreign reported in Cochin Customs / Economic Review 1959; domestic rail/road dispatches to North India
+Kerala,1956,Tea,16.42,6.10,22.52,72.9,estimated,Foreign reported in Tea Board / Economic Review 1959; domestic estimated from UPASI retention ratios
+Kerala,1956,Natural_Rubber,0.02,8.45,8.47,0.2,reported,Rubber Board Indian Rubber Statistics (virtually 100% shipped to Bombay/Calcutta/Madras tyre factories)
+Kerala,1956,Marine_Products,1.18,0.65,1.83,64.5,estimated,Foreign reported in Economic Review 1959; dried fish to Madras/Ceylon
+Kerala,1961,Coir_and_Coir_Products,11.35,6.40,17.75,63.9,estimated,Foreign reported in Economic Review 1962; domestic from DES Rail/Coastal Trade
+Kerala,1961,Cashew_Kernels,18.91,1.65,20.56,92.0,estimated,Foreign reported in Economic Review 1962
+Kerala,1961,Pepper_and_Spices,11.42,7.80,19.22,59.4,estimated,Foreign reported in Economic Review 1962
+Kerala,1961,Tea,17.85,8.20,26.05,68.5,estimated,Foreign reported in Economic Review 1962
+Kerala,1961,Natural_Rubber,0.00,11.80,11.80,0.0,reported,Rubber Board Indian Rubber Statistics 1961-62
+Kerala,1961,Marine_Products,3.92,1.10,5.02,78.1,estimated,Foreign reported in Economic Review 1962
+Kerala,1971,Coir_and_Coir_Products,13.87,12.40,26.27,52.8,estimated,Foreign reported in Economic Review 1972; domestic rail/road dispatches
+Kerala,1971,Cashew_Kernels,61.33,4.80,66.13,92.7,estimated,Foreign reported in Economic Review 1972
+Kerala,1971,Pepper_and_Spices,22.45,16.20,38.65,58.1,estimated,Foreign reported in Economic Review 1972
+Kerala,1971,Tea,26.84,18.40,45.24,59.3,estimated,Foreign reported in Economic Review 1972
+Kerala,1971,Natural_Rubber,0.00,44.60,44.60,0.0,reported,Rubber Board Indian Rubber Statistics 1971-72 (~90% of Kerala output shipped outside state)
+Kerala,1971,Marine_Products,34.12,3.40,37.52,90.9,estimated,Foreign reported in MPEDA / Economic Review 1972
+Kerala,1981,Coir_and_Coir_Products,26.94,38.50,65.44,41.2,estimated,Foreign reported in Economic Review 1982; domestic market surpassed exports in late 1970s
+Kerala,1981,Cashew_Kernels,168.42,14.20,182.62,92.2,estimated,Foreign reported in Economic Review 1982
+Kerala,1981,Pepper_and_Spices,64.18,52.40,116.58,55.1,estimated,Foreign reported in Economic Review 1982
+Kerala,1981,Tea,58.40,62.80,121.20,48.2,estimated,Foreign reported in Economic Review 1982
+Kerala,1981,Natural_Rubber,0.00,178.40,178.40,0.0,reported,Rubber Board Indian Rubber Statistics 1981-82
+Kerala,1981,Marine_Products,142.65,12.80,155.45,91.8,estimated,Foreign reported in MPEDA / Economic Review 1982
+Kerala,1991,Coir_and_Coir_Products,74.12,118.40,192.52,38.5,estimated,Foreign reported in Economic Review 1992
+Kerala,1991,Cashew_Kernels,669.09,48.50,717.59,93.2,estimated,Foreign reported in Economic Review 1992
+Kerala,1991,Pepper_and_Spices,184.60,162.00,346.60,53.3,estimated,Foreign reported in Economic Review 1992
+Kerala,1991,Tea,148.20,186.40,334.60,44.3,estimated,Foreign reported in Economic Review 1992
+Kerala,1991,Natural_Rubber,12.40,742.00,754.40,1.6,reported,Rubber Board Indian Rubber Statistics 1991-92
+Kerala,1991,Marine_Products,444.52,38.20,482.72,92.1,estimated,Foreign reported in MPEDA / Economic Review 1992
+South_Canara,1981,Cashew_Coffee_Tiles_Marine_IronOre,184.20,112.40,296.60,62.1,estimated,"Estimated from NMPT export manifest (Kudremukh iron ore, coffee, cashew, seafood) + domestic Mangalore tiles/cashew/arecanut"
+South_Canara,1991,Cashew_Coffee_Tiles_Marine_IronOre,542.80,318.00,860.80,63.1,estimated,Estimated from NMPT export manifest 1991-92 & Dakshina Kannada District at a Glance
+Kanyakumari,1981,Cashew_MineralSands_Rubber_Coir,28.40,34.20,62.60,45.4,estimated,"Estimated from Colachel port ilmenite/monazite exports, Kuzhithurai/Marthandam cashew processing & rubber dispatches"
+Kanyakumari,1991,Cashew_MineralSands_Rubber_Coir,86.50,94.80,181.30,47.7,estimated,Estimated from Kanyakumari District Statistical Handbook 1991-92 & Indian Rare Earths (Manavalakurichi) sales

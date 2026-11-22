@@ -1,0 +1,12 @@
+region,year,est_river_sand_000t,major_basins,status,source_or_method
+Kerala,1961,420,Periyar_Bharathapuzha_Pamba_Chaliyar,estimated,Estimated from cement & brick consumption (1.8:1 sand-to-cement/masonry ratio; CESS/CWRDM back-cast baseline)
+Kerala,1971,980,Periyar_Bharathapuzha_Pamba_Chaliyar,estimated,Estimated from Kerala PWD/housing construction growth & CESS Periyar/Bharathapuzha riverbed degradation studies
+Kerala,1981,2850,Periyar_Bharathapuzha_Pamba_Muvattupuzha,estimated,Estimated from Gulf-remittance housing boom (1976-81 residential floor-area expansion; CESS Padmalal et al. back-cast)
+Kerala,1986,4620,Periyar_Bharathapuzha_Pamba_Muvattupuzha,estimated,Estimated from CWRDM / CESS river-basin sand audit benchmarks
+Kerala,1991,6840,Periyar_Bharathapuzha_Pamba_Achankovil,estimated,Estimated from CESS (1995/1998) Periyar & Pamba sand mining reports (pre-2001 Sand Act peak ramp-up)
+South_Canara,1971,210,Netravathi_Gurupura_Swarna,estimated,Estimated from Dakshina Kannada cement/tile/construction output
+South_Canara,1981,540,Netravathi_Gurupura_Swarna,estimated,Estimated from Mangalore urban/industrial construction growth
+South_Canara,1991,1180,Netravathi_Gurupura_Swarna,estimated,Estimated from Dakshina Kannada construction & NRE housing demand
+Kanyakumari,1971,95,Tamiraparani_Kodayar_Pazhayar,estimated,Estimated from Kanyakumari district construction & public works cement allocation
+Kanyakumari,1981,220,Tamiraparani_Kodayar_Pazhayar,estimated,Estimated from Kanyakumari housing growth
+Kanyakumari,1991,460,Tamiraparani_Kodayar_Pazhayar,estimated,Estimated from Kanyakumari district building permit & cement consumption ratios

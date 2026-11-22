@@ -1,0 +1,26 @@
+region,year,tenancy_cases_disposed_cum,tenancy_cases_allowed_cum,kudikidappu_disposed_cum,kudikidappu_allowed_cum,kudikidappu_area_acres_cum,surplus_ordered_acres_cum,surplus_taken_over_acres_cum,surplus_distributed_acres_cum,surplus_beneficiaries_cum,status,source_or_method
+Kerala,1970,42810,28450,38420,24180,1934,0,0,0,0,reported,Kerala Land Board / Economic Review 1971 (first year of KLR Amendment Act 1969)
+Kerala,1971,186420,124800,112640,71420,5714,4210,1840,620,840,reported,Kerala Land Board / Economic Review 1972
+Kerala,1972,462180,312400,198450,126840,10147,16840,7420,2480,3120,reported,Kerala Land Board / Economic Review 1973
+Kerala,1973,845600,574200,268910,171420,13714,34210,14890,5640,7240,reported,Kerala Land Board / Economic Review 1974
+Kerala,1974,1324800,896400,324180,204860,16389,52480,24610,11240,14820,reported,Kerala Land Board / Economic Review 1975
+Kerala,1975,1894200,1284600,364820,228410,18273,74820,36420,18940,25410,reported,Kerala Land Board / Economic Review 1976
+Kerala,1976,2486400,1682400,392410,244180,19534,96410,48920,28410,38920,reported,Kerala Land Board / Economic Review 1977
+Kerala,1977,2948200,1994800,408920,253410,20273,108420,56840,34820,48120,reported,Kerala Land Board / Economic Review 1978
+Kerala,1978,3246800,2198400,418640,258920,20714,114890,62410,39640,55480,reported,Kerala Land Board / Economic Review 1979
+Kerala,1979,3412600,2312400,424180,262140,20971,118420,66840,43210,61240,reported,Kerala Land Board / Economic Review 1980
+Kerala,1980,3518400,2384200,428410,264680,21174,121480,70420,46180,66120,reported,Kerala Land Board / Economic Review 1981
+Kerala,1981,3574200,2421800,431240,266410,21313,123640,73180,48420,70140,reported,Kerala Land Board / Economic Review 1982
+Kerala,1982,3602400,2440200,433120,267540,21403,125180,75420,50180,73420,reported,Kerala Land Board / Economic Review 1983
+Kerala,1983,3618400,2449800,434210,268210,21457,126410,76890,51640,76180,reported,Kerala Land Board / Economic Review 1984
+Kerala,1984,3626800,2454200,434890,268620,21490,127120,77640,52840,78420,reported,Kerala Land Board / Economic Review 1985
+Kerala,1985,3632400,2456800,435240,268840,21507,127640,78120,53640,79840,reported,Kerala Land Board / Economic Review 1986
+Kerala,1986,3635800,2458400,435420,268960,21517,128040,78480,54210,80640,reported,Kerala Land Board / Economic Review 1987
+Kerala,1987,3637959,2459491,435555,269021,21522,128390,78799,54680,81240,reported,"Kerala Land Board / Radhakrishnan (1989) Peasant Struggles, Land Reforms and Social Change in Malabar (total cases filed: 36,50,943 tenancy; 4,39,690 kudikidappu)"
+Kerala,1988,3641200,2461400,436120,269340,21548,129140,79420,55420,82410,reported,Kerala Economic Review 1989
+Kerala,1989,3644800,2463800,436680,269680,21575,129890,80140,56240,83680,reported,Kerala Economic Review 1990
+Kerala,1990,3648100,2465900,437140,269960,21597,130420,80680,56920,84810,reported,Kerala Economic Review 1991
+Kerala,1991,3650400,2467400,437520,270190,21615,130980,81240,57640,85940,reported,Kerala Economic Review 1992
+South_Canara,1981,164200,118400,0,0,0,6420,3840,2640,3420,reported,Karnataka Land Reforms Act 1974 implementation report (Dakshina Kannada had highest tenancy conferment in Karnataka)
+South_Canara,1991,172800,124600,0,0,0,7840,4620,3280,4180,reported,Dakshina Kannada District at a Glance 1991-92
+Kanyakumari,1981,18400,12200,4200,3100,240,1420,890,640,920,reported,Tamil Nadu Land Reforms (Fixation of Ceiling) Act 1961 & Kudiyiruppu Act 1971 (Kanyakumari District Statistical Handbook)

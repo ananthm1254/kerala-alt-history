@@ -1,0 +1,20 @@
+region,year,hazard_type,affected_districts,human_deaths,houses_damaged,crop_area_affected_000ha,damage_est_rs_cr,status,source_or_method
+Kerala,1955,Flood_&_Cyclone,Malabar_Travancore_Coast,42,6800,28.5,2.4,estimated,Reconstructed from Malabar District Collectorate & Travancore-Cochin Revenue Dept. Relief Reports (Oct 1955 depression)
+Kerala,1957,Monsoon_Flood_&_Sea_Erosion,Alleppey_Ernakulam_Kozhikode,34,5400,22.0,1.9,reported,Kerala Revenue Dept. Administration Report 1957-58
+Kerala,1958,Landslide_&_Flood,Idukki_HighRanges_Palakkad,28,3100,14.2,1.5,reported,Kerala Revenue Dept. Administration Report 1958-59 (Munnar/Devikulam slides)
+Kerala,1959,Monsoon_Flood_&_Sea_Erosion,Central_&_North_Kerala,46,8900,34.8,3.2,reported,Kerala Revenue Dept. Administration Report 1959-60
+Kerala,1961,Great_Flood_&_Landslides,Statewide_Periyar_Pamba_Chalakudy,115,52400,118.6,18.5,reported,Kerala State Disaster Management Plan (KSDMA) & Govt. of Kerala Flood Relief Memorandum 1961 (worst post-1924 flood)
+Kerala,1964,Monsoon_Flood_&_Sea_Erosion,Alleppey_Quilon_Trichur,29,6200,24.5,2.8,reported,Kerala Revenue Dept. Administration Report 1964-65
+Kerala,1966,Drought_&_Late_Flood,Palakkad_Cannanore_Kuttanad,18,3400,64.0,4.6,reported,Kerala Economic Review 1967 (foodgrain shortfall & relief works)
+Kerala,1968,Severe_Flood_&_Landslides,Calicut_Cannanore_Idukki_Kuttanad,94,38600,92.4,16.2,reported,KSDMA Historical Flood Compendium & Central Water Commission (CWC) Flood Damage Statistics 1968
+Kerala,1974,Monsoon_Flood_&_Landslides,Idukki_Kottayam_Kozhikode,68,24500,68.2,24.8,reported,CWC State-wise Flood Damage Statistics & Kerala Economic Review 1975
+Kerala,1978,Flood_&_Landslides,Ernakulam_Kottayam_Alleppey_Idukki,78,41200,84.5,58.4,reported,CWC Flood Damage Statistics & Kerala Revenue Dept. Memorandum 1978
+Kerala,1981,Flood_&_Landslides,Kozhikode_Wayanad_Idukki,64,29800,56.0,62.0,reported,CWC Flood Damage Statistics 1981
+Kerala,1983,Severe_Drought,Statewide_All_13_Districts,0,0,412.0,185.0,reported,Kerala Economic Review 1984 (worst drought of 20th century; 48% monsoon deficit; power & plantation loss)
+Kerala,1985,Flood_&_Landslides,Idukki_Wayanad_Ernakulam_Alleppey,92,46500,78.4,142.0,reported,CWC Flood Damage Statistics 1985 & KSDMA
+Kerala,1989,Flood_&_Landslides,Wayanad_Kozhikode_Idukki_Thrissur,84,34200,64.8,168.0,reported,CWC Flood Damage Statistics 1989
+Kerala,1991,Monsoon_Flood_&_Landslides,Thiruvananthapuram_Kollam_Idukki_Wayanad,76,31800,59.2,194.0,reported,CWC Flood Damage Statistics 1991 & Economic Review 1992
+South_Canara,1961,Monsoon_Flood,Netravathi_Gurupura_Basins,24,4800,18.2,2.1,reported,South Canara District Gazetteer (1973) (July 1961 Netravathi flood in Bantwal/Mangalore)
+South_Canara,1974,Monsoon_Flood,Bantwal_Belthangady_Udupi,19,3900,15.4,6.8,reported,Karnataka Revenue Dept. / CWC Flood Damage Report 1974
+Kanyakumari,1961,Monsoon_Flood,Kodayar_Pazhayar_Basins,14,3200,11.4,1.4,reported,Kanyakumari District Gazetteer / TN Revenue Dept. Relief Report 1961
+Kanyakumari,1992,Cyclonic_Flood_Nov1991_to_92,Nagercoil_Kalkulam_Vilavancode,18,4600,14.8,19.5,reported,Tamil Nadu Revenue Dept. Disaster Report (Nov 1991 northeast monsoon depression)

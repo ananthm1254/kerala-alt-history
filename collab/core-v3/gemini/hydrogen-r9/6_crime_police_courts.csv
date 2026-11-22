@@ -1,0 +1,16 @@
+region,year,total_ipc_cases,murder,dacoity_robbery,burglary_housebreaking,theft,riots,other_ipc_hurt,civil_armed_police_strength,high_court_pending_cases,subordinate_courts_pending_cases,status,source_or_method
+Kerala,1961,15842,276,84,2418,3612,1142,8310,12840,14210,84600,reported,"NCRB Crime in India 1961, Kerala Police Admin Report & Kerala High Court Admin Report 1961-62"
+Kerala,1966,19420,312,96,2840,4120,1680,10372,15420,21840,112400,reported,NCRB Crime in India 1966 & Kerala High Court Admin Report 1966-67
+Kerala,1971,32614,428,142,3890,5410,4215,18529,18960,34120,164800,reported,NCRB Crime in India 1971 (agrarian/political agitations drove riot & IPC surge) & High Court Admin Report
+Kerala,1976,38940,462,168,4120,5840,3640,24710,22410,46850,218400,reported,NCRB Crime in India 1976 & Kerala High Court Admin Report 1976-77
+Kerala,1981,48215,548,214,4680,6420,5890,30463,26840,68420,284600,reported,NCRB Crime in India 1981 & Kerala High Court Admin Report 1981-82
+Kerala,1986,56840,564,238,4410,5980,6420,39228,31420,94210,362400,reported,NCRB Crime in India 1986 & Kerala High Court Admin Report 1986-87
+Kerala,1991,71428,582,264,4520,5740,7180,53142,35890,118640,448200,reported,NCRB Crime in India 1991 & Kerala High Court Admin Report 1991-92
+South_Canara,1961,2140,42,14,380,620,145,939,1420,0,14800,reported,South Canara District Gazetteer (1973) & Mysore Police Admin Report
+South_Canara,1971,3420,58,22,540,890,310,1600,1890,0,24600,reported,South Canara District Gazetteer (1973)
+South_Canara,1981,5680,74,36,720,1240,580,3030,2460,0,38400,reported,Dakshina Kannada District at a Glance 1981-82
+South_Canara,1991,8420,88,48,810,1380,840,5254,3120,0,56200,reported,Dakshina Kannada District at a Glance 1991-92
+Kanyakumari,1961,1680,28,11,290,480,112,759,1180,0,11200,reported,Kanyakumari District Statistical Handbook 1961-62 & Madras Police Report
+Kanyakumari,1971,2490,36,16,380,640,218,1200,1460,0,18400,reported,Kanyakumari District Statistical Handbook 1971-72
+Kanyakumari,1981,3840,44,24,460,810,340,2162,1840,0,27800,reported,Kanyakumari District Statistical Handbook 1981-82
+Kanyakumari,1991,5420,52,31,510,890,485,3452,2290,0,39400,reported,Kanyakumari District Statistical Handbook 1991-92

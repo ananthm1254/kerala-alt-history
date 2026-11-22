@@ -1,0 +1,22 @@
+region,project_name,category,district,start_year,completion_year,net_ayacut_ha,gross_ayacut_ha,status,source_or_method
+Kerala,Malampuzha,Major,Palakkad,1949,1955,21245,42490,reported,Kerala Irrigation Dept. / Economic Review 1992
+Kerala,Peechi,Major,Thrissur,1948,1957,17555,28080,reported,Kerala Irrigation Dept. / Economic Review 1992
+Kerala,Chalakudy_Stage_I_&_II,Major,Thrissur,1949,1957,19690,39380,reported,Kerala Irrigation Dept. / Economic Review 1992
+Kerala,Vazhani,Medium,Thrissur,1951,1959,3565,7130,reported,Kerala Irrigation Dept. / Economic Review 1992
+Kerala,Walayar,Medium,Palakkad,1953,1956,3238,6476,reported,Kerala Irrigation Dept. / Economic Review 1992
+Kerala,Mangalam,Medium,Palakkad,1953,1957,3440,6880,reported,Kerala Irrigation Dept. / Economic Review 1992
+Kerala,Neyyar_Stage_I_&_II,Major,Thiruvananthapuram,1951,1962,11665,23330,reported,Kerala Irrigation Dept. / Economic Review 1992
+Kerala,Meenkara_Gayathri,Medium,Palakkad,1956,1964,5465,10930,reported,Kerala Irrigation Dept. / Economic Review 1992
+Kerala,Pothundy,Medium,Palakkad,1958,1971,5465,10930,reported,Kerala Irrigation Dept. / Economic Review 1992
+Kerala,Cheerakuzhy,Medium,Thrissur,1957,1973,1620,3240,reported,Kerala Irrigation Dept. / Economic Review 1992
+Kerala,Periyar_Valley_Bhoothathankettu,Major,Ernakulam,1956,1986,32800,85600,reported,Kerala Irrigation Dept. / Economic Review 1992 (partial commissioning from 1967)
+Kerala,Pamba,Major,Pathanamthitta,1962,1988,21135,42270,reported,Kerala Irrigation Dept. / Economic Review 1992 (partial commissioning from 1974)
+Kerala,Kuttiadi,Major,Kozhikode,1962,1989,14570,36220,reported,Kerala Irrigation Dept. / Economic Review 1992 (partial commissioning from 1973)
+Kerala,Chitturpuzha,Major,Palakkad,1963,1990,17250,34500,reported,Kerala Irrigation Dept. / Economic Review 1992
+Kerala,Pazhassi,Major,Kannur,1961,1991,11525,23050,reported,Kerala Irrigation Dept. / Economic Review 1992 (partial commissioning from 1979)
+Kerala,Kanjirapuzha,Major,Palakkad,1961,1994,9713,21853,reported,Kerala Irrigation Dept. / Economic Review 1995 (partial commissioning 1980s)
+Kerala,Kallada,Major,Kollam,1961,1998,53514,92800,reported,Kerala Irrigation Dept. / Economic Review 1999 (largest command; partial from 1986)
+Kanyakumari,Pechiparai_Dam,Major,Kanyakumari,1897,1906,14200,26400,reported,Travancore State Manual & Kanyakumari District Gazetteer (Kodayar system)
+Kanyakumari,Perunchani_Dam,Major,Kanyakumari,1948,1952,6100,11800,reported,Travancore-Cochin PWD Report & Kanyakumari District Statistical Handbook
+Kanyakumari,Chittar_I_&_II_Dams,Medium,Kanyakumari,1964,1970,3850,7400,reported,Tamil Nadu PWD Irrigation Report & Kanyakumari District Statistical Handbook
+South_Canara,Vented_Dams_&_Lift_Schemes,Minor_Cluster,Dakshina_Kannada,1956,1991,18400,24200,reported,Karnataka Minor Irrigation Dept.; no major storage dam built 1951-91; reliance on vented dams/saltwater exclusion bunds

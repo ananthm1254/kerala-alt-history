@@ -1,0 +1,21 @@
+region,year,govt_canals_000ha,pvt_canals_000ha,tanks_000ha,wells_tubewells_000ha,other_lift_000ha,net_irrigated_000ha,gross_irrigated_000ha,net_irrigated_pct_nsa,status,source_or_method
+Kerala,1956,138.4,28.2,31.6,11.8,118.2,328.2,446.5,18.1,reported,Season and Crop Report of Kerala 1956-57 (Bureau of Economics & Statistics)
+Kerala,1961,148.2,29.4,32.1,14.2,132.4,356.3,492.8,18.5,reported,Season and Crop Report of Kerala 1961-62 & Statistics for Planning 1972
+Kerala,1966,168.5,10.2,59.8,4.1,119.3,361.9,508.9,17.5,reported,Season and Crop Report of Kerala 1966-67 (reclassification of private canals/tanks)
+Kerala,1971,201.4,10.1,73.2,5.5,140.8,431.0,601.2,19.8,reported,Season and Crop Report of Kerala 1971-72 & Economic Review 1973
+Kerala,1976,84.6,8.4,56.8,54.2,24.1,228.1,274.2,10.4,reported,Season and Crop Report 1976-77 (post-1975-76 EARAS land-use survey downward revision removing rainfed puncha/filter-point double counting)
+Kerala,1981,98.2,7.8,54.4,56.8,20.8,238.0,380.8,10.9,reported,Kerala Economic Review 1982 (EARAS series)
+Kerala,1986,102.4,6.4,48.2,64.5,74.8,296.3,418.5,13.5,reported,Kerala Economic Review 1987 (includes lift irrigation under Other Sources)
+Kerala,1991,104.8,4.9,49.1,71.2,103.4,333.4,383.2,14.8,reported,Kerala Economic Review 1992
+South_Canara,1961,0.0,0.0,6.4,12.8,38.4,57.6,72.4,29.8,reported,South Canara District Gazetteer (1973); spring channels/katta diversion under Other Sources
+South_Canara,1971,0.0,0.0,7.2,24.6,44.2,76.0,96.8,37.4,reported,South Canara District Gazetteer (1973)
+South_Canara,1981,0.0,0.0,8.1,36.8,41.5,86.4,112.6,41.2,reported,Dakshina Kannada District at a Glance 1981-82
+South_Canara,1991,0.0,0.0,8.4,48.2,39.8,96.4,128.4,44.6,reported,Dakshina Kannada District at a Glance 1991-92
+Kanyakumari,1961,18.4,0.0,9.8,0.4,0.2,28.8,51.2,36.8,reported,Kanyakumari District Statistical Handbook 1961-62 (Kodayar-Pechiparai-Perunchani canal-tank system)
+Kanyakumari,1971,19.6,0.0,10.4,0.8,0.3,31.1,56.4,38.4,reported,Kanyakumari District Statistical Handbook 1971-72
+Kanyakumari,1981,18.9,0.0,9.6,1.4,0.4,30.3,54.8,37.1,reported,Kanyakumari District Statistical Handbook 1981-82
+Kanyakumari,1991,19.2,0.0,9.4,1.9,0.5,31.0,55.6,37.9,reported,Kanyakumari District Statistical Handbook 1991-92
+Shenkottai,1961,1.8,0.0,2.1,0.5,0.1,4.5,7.4,46.9,estimated,Prorated from Tirunelveli District Season & Crop Report by Shenkottai taluk ayacut (Gundar/Hariharanathi anicuts & tanks)
+Shenkottai,1971,1.9,0.0,2.2,0.7,0.1,4.9,8.1,50.5,estimated,Prorated from Tirunelveli District Season & Crop Report
+Shenkottai,1981,2.0,0.0,2.1,0.9,0.1,5.1,8.4,52.0,estimated,Prorated from Tirunelveli District Season & Crop Report
+Shenkottai,1991,2.0,0.0,2.0,1.1,0.1,5.2,8.6,53.1,estimated,Prorated from Tirunelveli-Kattabomman District Statistical Handbook

@@ -61,3 +61,49 @@ Regional movements: `regional.step` (the demand ladder) and `highrange.step` (dr
 ## Gemini prompts
 
 Neon A to D and Hydrogen E are in `gemini/PROMPTS-ROUND9.md`.
+
+## Round 9 received (2026-11-22)
+
+All five answers came back:
+- raw text: `gemini/raw/neon-round9-{A..D}.txt` and `hydrogen-round9.txt`;
+- condensed: `NEON-ROUND9-{A..D}.md` and `HYDROGEN-ROUND9.md`;
+- data: 20 tables (379 rows) in `hydrogen-r9/`.
+
+Each answer covers its prompt. None needs another Gemini round: the missing coefficients become logged guesses at build time (the rule for filling data gaps by estimate).
+
+**What each build must resolve** (scout notes; full lists in each file):
+
+**A, infrastructure:**
+- The depreciation table breaks its own stability bound (rural roads at δ 0.06 against δ < 0.05).
+- The rates are labelled monthly but given as annual.
+- Hydro potential mixes MW and energy.
+- Many coefficients have no value.
+- The export share of power, 35-45% in 1976-82, looks high.
+- There is no household-connection equation.
+
+**B, migration:**
+- The Gulf War return shock would send home 40-55% of the whole Gulf stock, against a target of about 1.2 lakh from Kuwait alone. Scale it to the target.
+- The remittance spending shares sum to about 1.09. Normalise them.
+- The NRE ledger row does not close.
+- One factual error: the 1964 Sirima-Shastri Pact concerned the estate Tamils, not Malayali migrants.
+- Selection and internal-migration coefficients are qualitative only.
+
+**C, shocks:**
+- The landslide base rate (about 0.3 a year) disagrees with its own calibration (1.5-2.5 a year).
+- The strike rate is undefined.
+- The flow matrix was flattened in extraction, so check it against the raw text.
+- There is no calibration for cyclones, chit-fund collapses, scandals or defections, and no numeric world price paths. The world paths come from the existing world boundary.
+- The 1966 devaluation: the scout gives the old rate as 4.76; check it before use.
+
+**D, minor domains:**
+- The fishery's maximum sustainable yield (about 0.23 Mt) is below every calibrated landing figure (0.38-0.69 Mt), so K or r must be refitted.
+- Monthly slot numbers clash between the engines; use the round 8 extra's order instead.
+- The sport international-results draw is missing from Neon's answer (checked in the raw text). Design it in the build.
+
+**E, data:**
+- The capacity table disagrees with the station list in 1961 and 1966.
+- The 1986 power losses look implausible (30%).
+- Village road length has a definitional break between 1961 and 1966.
+- The 1991 Gulf stock and remittance row is back-cast from 1998 and too steep.
+- High court pendency of 0 for South Canara and Kanyakumari means "not recorded", not zero.
+- The remittance shares of NSDP and the 1987 survey figures check out.

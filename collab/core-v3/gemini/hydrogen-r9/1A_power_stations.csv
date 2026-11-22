@@ -1,0 +1,16 @@
+region,station_name,basin_or_type,commission_year,stage_1_mw,cumulative_mw_1991,status,source_or_method
+Kerala,Pallivasal,Mudirapuzha_Hydel,1940,13.50,37.50,reported,KSEB Annual Administration Report; 3x4.5 MW (1940-42) + 3x8 MW (1948-51)
+Kerala,Sengulam,Mudirapuzha_Hydel,1954,48.00,48.00,reported,KSEB Annual Administration Report; 4x12 MW commissioned 1954-55
+Kerala,Peringalkuthu,Chalakudy_Hydel,1957,24.00,32.00,reported,KSEB Annual Administration Report; 3x8 MW (1957) + 4th 8 MW unit (1960)
+Kerala,Neriamangalam,Periyar_Hydel,1961,45.00,45.00,reported,KSEB Annual Administration Report; 3x15 MW commissioned Jan-Jul 1961
+Kerala,Panniar,Mudirapuzha_Hydel,1963,30.00,30.00,reported,KSEB Annual Administration Report; 2x15 MW commissioned Dec 1963-Jan 1964
+Kerala,Sholayar,Chalakudy_Hydel,1966,18.00,54.00,reported,KSEB Annual Administration Report; 3x18 MW commissioned May 1966-Jan 1968
+Kerala,Sabarigiri,Pamba_Hydel,1966,150.00,300.00,reported,KSEB Annual Administration Report; 6x50 MW commissioned Apr 1966-Nov 1967 (uprated later)
+Kerala,Kuttiadi,Kuttiadi_Hydel,1972,75.00,75.00,reported,KSEB Annual Administration Report; 3x25 MW commissioned Sep-Nov 1972
+Kerala,Idukki_Stage_I,Periyar_Hydel,1976,390.00,390.00,reported,KSEB Annual Administration Report; 3x130 MW commissioned Feb-Oct 1976
+Kerala,Idukki_Stage_II,Periyar_Hydel,1985,390.00,390.00,reported,KSEB Annual Administration Report; 3x130 MW commissioned Oct 1985-Sep 1986
+Kerala,Idamalayar,Periyar_Hydel,1987,75.00,75.00,reported,KSEB Annual Administration Report; 2x37.5 MW commissioned Feb 1987
+South_Canara,Local_Diesel_Stations_Mangalore_Udupi,Thermal_Diesel_PreGrid,1951,3.20,0.00,reported,Mysore/Karnataka State Electricity Board (KEB) Statistical Abstract; retired post-Sharavathi 110kV grid link (1966)
+South_Canara,Captive_Industrial_MCF_KIOCL,Thermal_Captive,1976,18.50,42.00,estimated,Estimated from Mangalore Chemicals & Fertilizers (1976) and Kudremukh Iron Ore Co. (1980) installed captive capacities in Karnataka Statistical Abstract
+Kanyakumari,Pechiparai_Perunchani_Micro_&_TN_Grid,Grid_Feed_&_Micro,1956,0.00,0.00,reported,TNEB Administration Report; zero utility generation plant inside district during 1956-91; supplied via 110kV/66kV Thuckalay-Kodayar grid
+Shenkottai,Tirunelveli_Grid_Feed,Grid_Feed,1956,0.00,0.00,reported,TNEB Administration Report; zero utility plant in taluk; fed from Papanasam/Tirunelveli 66kV/11kV network

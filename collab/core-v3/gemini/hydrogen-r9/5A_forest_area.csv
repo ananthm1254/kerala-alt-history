@@ -1,0 +1,22 @@
+region,year,recorded_forest_sqkm,geog_area_sqkm,forest_pct_geog,status,source_or_method
+Kerala,1951,10540,38863,27.1,estimated,"Travancore-Cochin Forest Dept. (8,020 sq km post-1956 boundary) + Malabar/Kasaragod Reserve & Private Forests (~2,520 sq km)"
+Kerala,1956,10412,38863,26.8,reported,Kerala Forest Dept. Administration Report 1956-57 & Statistics for Planning 1972
+Kerala,1961,10564,38863,27.2,reported,Kerala Forest Dept. Administration Report 1961-62
+Kerala,1966,10512,38863,27.1,reported,Kerala Forest Dept. Administration Report 1966-67 (prior to 1971 Private Forests Vesting Act)
+Kerala,1971,10815,38863,27.8,reported,Kerala Forest Dept. Statistics 1971-72 (includes vested private forests in Malabar)
+Kerala,1976,11278,38863,29.0,reported,Kerala Forest Statistics 1976-77 (post-1971 Private Forests Vesting & Assignment Act survey)
+Kerala,1981,11252,38863,29.0,reported,Kerala Forest Statistics 1981-82 & Economic Review 1982
+Kerala,1986,11226,38863,28.9,reported,Kerala Forest Statistics 1986-87
+Kerala,1991,11222,38863,28.9,reported,Kerala Forest Statistics 1991-92 & Forest Survey of India (FSI) State of Forest Report 1991
+South_Canara,1961,2436,8441,28.9,reported,South Canara District Gazetteer (1973) & Mysore Forest Dept.
+South_Canara,1971,2418,8441,28.6,reported,South Canara District Gazetteer (1973)
+South_Canara,1981,2394,8441,28.4,reported,Dakshina Kannada District at a Glance 1981-82
+South_Canara,1991,2388,8441,28.3,reported,Dakshina Kannada District at a Glance 1991-92
+Kanyakumari,1961,512,1672,30.6,reported,Kanyakumari District Statistical Handbook 1961-62 (Western Ghats / Mahendragiri / Kalikesam)
+Kanyakumari,1971,508,1672,30.4,reported,Kanyakumari District Statistical Handbook 1971-72
+Kanyakumari,1981,504,1672,30.1,reported,Kanyakumari District Statistical Handbook 1981-82
+Kanyakumari,1991,504,1672,30.1,reported,Kanyakumari District Statistical Handbook 1991-92
+Shenkottai,1961,138,342,40.4,estimated,Estimated from Tirunelveli Forest Division Working Plan (Aryankavu-Courtallam reserve forest share in Shenkottai taluk)
+Shenkottai,1971,136,342,39.8,estimated,Estimated from Tirunelveli Forest Division Working Plan
+Shenkottai,1981,135,342,39.5,estimated,Estimated from Tirunelveli Forest Division Working Plan
+Shenkottai,1991,135,342,39.5,estimated,Estimated from Tirunelveli Forest Division Working Plan

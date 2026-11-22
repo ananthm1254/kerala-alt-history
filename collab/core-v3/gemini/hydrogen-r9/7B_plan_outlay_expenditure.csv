@@ -1,0 +1,11 @@
+region,plan_period,years,approved_outlay_rs_cr,actual_expenditure_rs_cr,utilization_pct,agri_irrig_share_pct,power_share_pct,industry_share_pct,transport_share_pct,social_services_share_pct,status,source_or_method
+Kerala,First_Five_Year_Plan,1951-56,30.03,25.90,86.2,34.8,39.5,4.2,9.8,11.7,reported,"Kerala State Planning Board (SPB), Five Year Plans of Kerala: Actual Expenditure (adjusted to post-1956 State)"
+Kerala,Second_Five_Year_Plan,1956-61,87.00,80.22,92.2,29.4,27.2,8.4,11.2,23.8,reported,"Kerala SPB, Statistics for Planning 1972 & Budget in Brief"
+Kerala,Third_Five_Year_Plan,1961-66,170.00,182.31,107.2,26.8,33.4,7.9,9.6,22.3,reported,"Kerala SPB, Five Year Plans of Kerala: Actual Expenditure"
+Kerala,Three_Annual_Plans,1966-69,142.54,144.33,101.3,29.2,31.8,8.6,8.9,21.5,reported,"Kerala SPB, Five Year Plans of Kerala: Actual Expenditure"
+Kerala,Fourth_Five_Year_Plan,1969-74,258.40,333.35,129.0,24.6,32.4,9.8,9.4,23.8,reported,"Kerala SPB, Five Year Plans of Kerala: Actual Expenditure"
+Kerala,Fifth_Five_Year_Plan,1974-78,568.96,496.47,87.3,25.8,24.2,12.4,10.2,27.4,reported,"Kerala SPB, Five Year Plans of Kerala: Actual Expenditure (4-year truncated Fifth Plan)"
+Kerala,Rolling_Annual_Plans,1978-80,346.00,388.42,112.3,26.4,21.8,11.9,10.8,29.1,reported,"Kerala SPB, Economic Review 1981"
+Kerala,Sixth_Five_Year_Plan,1980-85,1550.00,1645.28,106.1,24.2,19.4,11.2,11.4,33.8,reported,"Kerala SPB, Economic Review 1986"
+Kerala,Seventh_Five_Year_Plan,1985-90,2100.00,2262.84,107.8,22.8,18.6,10.4,11.8,36.4,reported,"Kerala SPB, Economic Review 1991"
+Kerala,Two_Annual_Plans,1990-92,1342.00,1284.60,95.7,21.4,19.2,9.8,11.2,38.4,reported,"Kerala SPB, Economic Review 1993"

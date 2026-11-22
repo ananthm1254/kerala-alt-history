@@ -1,0 +1,13 @@
+region,year,gulf_emigrant_stock,return_emigrant_stock,remittances_rs_cr,kerala_nsdp_current_rs_cr,remittances_pct_nsdp,status,source_or_method
+Kerala,1971,18500,2400,14.0,1255.0,1.1,estimated,"Zachariah, Mathew & Rajan (CDS WP 297 / 2001); pre-1973 oil shock baseline"
+Kerala,1973,34000,3800,32.0,1648.0,1.9,estimated,CDS Working Paper series (Gulati & Mody 1983; Nair 1986)
+Kerala,1976,98000,11500,185.0,2232.0,8.3,estimated,Prorated between 1973 baseline and 1977-78 Bureau of Economics & Statistics Survey (1.35 lakh Gulf migrants)
+Kerala,1978,135200,18400,315.0,2754.0,11.4,reported,"Dept. of Economics & Statistics (DES), Kerala: Survey on Housing and Employment 1977-78"
+Kerala,1980,186545,31200,482.0,3823.0,12.6,reported,DES Kerala 1980 Migration Survey (total overseas 2.10 lakh; Gulf 90% = 1.87 lakh)
+Kerala,1983,248000,52400,745.0,5523.0,13.5,estimated,P.R. Gopinathan Nair (CDS WP 182 / 1986) & RBI NRE deposit inflows
+Kerala,1987,300900,81719,1084.0,8258.0,13.1,reported,"DES Kerala 1987 Migration Survey (total out-migrants 6.82 lakh; Gulf 3.01 lakh; 1970-86 returnees 81,719)"
+Kerala,1991,568000,142000,1890.0,15102.0,12.5,estimated,"Back-cast from 1998 Kerala Migration Survey (Zachariah, Mathew & Rajan 1999, CDS WP 297) & 1990-91 Gulf War return spike"
+South_Canara,1981,28500,4200,68.0,645.0,10.5,estimated,Estimated from Karnataka DES Gulf Migration Study & Bhatkal/Mangalore/Udupi NRE bank deposit ratios (12% of Kerala stock)
+South_Canara,1991,64000,14500,245.0,2180.0,11.2,estimated,Estimated from Dakshina Kannada Lead Bank (Syndicate/Corporation Bank) NRE deposits & Karnataka migration surveys
+Kanyakumari,1981,14200,2100,32.0,310.0,10.3,estimated,Estimated from Tamil Nadu Migration Survey / Kanyakumari coastal & Nagercoil Gulf remittance bank ratios
+Kanyakumari,1991,31500,6800,112.0,985.0,11.4,estimated,Estimated from Tamil Nadu State Planning Commission & Lead Bank (Indian Overseas Bank) NRE data

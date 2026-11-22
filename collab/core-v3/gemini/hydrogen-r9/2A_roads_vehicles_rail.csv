@@ -1,0 +1,21 @@
+region,year,nh_km,sh_km,mdr_km,odr_village_panchayat_km,total_road_km,motor_vehicles_total,rail_bg_km,rail_mg_km,rail_total_km,status,source_or_method
+Kerala,1956,418,1842,4610,10450,17320,18450,552,334,886,reported,Kerala PWD Administration Report 1956-57 & Southern Railway Statistical Abstract
+Kerala,1961,418,1986,5420,14890,22714,28940,552,334,886,reported,"Statistics for Planning 1972 (Bureau of Economics & Statistics, Kerala)"
+Kerala,1966,418,2134,6180,46820,55552,48620,552,334,886,reported,Kerala Economic Review 1967 (includes Panchayat roads transferred under 1960 Act)
+Kerala,1971,442,2268,6890,64120,73720,86234,552,334,886,reported,Kerala Economic Review 1972 & Transport Commissionerate Annual Report
+Kerala,1976,838,2145,7410,77950,88343,128410,771,115,886,reported,Kerala Economic Review 1977 (NH-17 & NH-47 additions; Ernakulam-Trivandrum MG-to-BG gauge conversion completed Sep 1976)
+Kerala,1981,838,2156,7840,93420,104254,218650,803,115,918,reported,Kerala Economic Review 1982 (Trivandrum-Nagercoil BG line opened 1979 added 32 km inside Kerala)
+Kerala,1986,838,2182,8420,108910,120350,394120,803,115,918,reported,Kerala Economic Review 1987 & Motor Vehicles Dept. Kerala
+Kerala,1991,940,2248,9120,123840,136148,648215,869,115,984,reported,Kerala Economic Review 1992 (Ernakulam-Alleppey BG line 57 km opened 1989; NH-49 added)
+South_Canara,1961,132,384,812,1890,3218,5420,24,0,24,reported,Mysore PWD Statistical Abstract 1961-62 & South Canara District Gazetteer (1973)
+South_Canara,1971,218,412,965,3420,5015,14890,24,0,24,reported,South Canara District Gazetteer (1973) & Karnataka Motor Vehicles Dept.
+South_Canara,1981,246,448,1180,6840,8714,38410,112,0,112,reported,Dakshina Kannada District at a Glance 1981-82 (Hassan-Mangalore BG/MG line opened 1979 added 88 km)
+South_Canara,1991,246,472,1340,9620,11678,108450,112,0,112,reported,Dakshina Kannada District at a Glance 1991-92
+Kanyakumari,1961,58,142,310,1180,1690,2140,0,0,0,reported,Kanyakumari District Statistical Handbook 1961-62 (zero rail km prior to 1979)
+Kanyakumari,1971,58,156,348,1690,2252,4680,0,0,0,reported,Kanyakumari District Statistical Handbook 1971-72
+Kanyakumari,1981,58,168,392,2340,2958,11240,62,0,62,reported,Kanyakumari District Statistical Handbook 1981-82 (Trivandrum-Nagercoil-Kanyakumari BG opened 1979; Nagercoil-Tirunelveli BG opened 1981)
+Kanyakumari,1991,58,184,436,2890,3568,28910,62,0,62,reported,Kanyakumari District Statistical Handbook 1991-92
+Shenkottai,1961,0,28,44,142,214,240,0,19,19,estimated,Estimated from Tirunelveli District Statistical Handbook & Southern Railway Quilon-Shenkottai MG section length inside taluk (19 km)
+Shenkottai,1971,0,28,48,195,271,510,0,19,19,estimated,Estimated from Tirunelveli District Statistical Handbook (NH-208/SH-39 Shenkottai-Aryankavu road)
+Shenkottai,1981,14,24,52,260,350,1180,0,19,19,estimated,Estimated from Tirunelveli District Statistical Handbook (Kollam-Tirumangalam NH-208 notification)
+Shenkottai,1991,14,24,58,318,414,2940,0,19,19,estimated,Estimated from Tirunelveli-Kattabomman District Statistical Handbook

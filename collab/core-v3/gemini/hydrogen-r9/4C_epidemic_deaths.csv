@@ -1,0 +1,18 @@
+region,year,smallpox_deaths,cholera_deaths,malaria_deaths,enteric_diarrhoeal_deaths,total_notified_epidemic_deaths,status,source_or_method
+Kerala,1951,3840,1920,2450,4120,12330,estimated,"Travancore-Cochin & Madras (Malabar) Directorates of Public Health Vital Statistics 1951, adjusted to 1956 Kerala boundaries"
+Kerala,1956,1420,410,680,2890,5400,reported,"Directorate of Health Services (DHS), Kerala, Vital Statistics Bulletin 1956"
+Kerala,1961,890,145,84,2140,3259,reported,DHS Kerala Vital Statistics & Statistics for Planning 1972 (NMEP malaria eradication drop)
+Kerala,1966,184,312,12,1680,2188,reported,DHS Kerala Vital Statistics 1966 (El Tor cholera wave 1965-66)
+Kerala,1971,12,86,4,1240,1342,reported,DHS Kerala Vital Statistics 1971 (Smallpox eradicated in Kerala by 1972)
+Kerala,1976,0,42,8,980,1030,reported,DHS Kerala Vital Statistics 1976 (Zero smallpox)
+Kerala,1981,0,28,11,760,799,reported,DHS Kerala Vital Statistics 1981
+Kerala,1986,0,34,14,610,658,reported,DHS Kerala Vital Statistics 1986
+Kerala,1991,0,19,18,485,522,reported,DHS Kerala Vital Statistics 1991
+South_Canara,1961,112,24,38,310,484,estimated,Prorated from Mysore Public Health Dept. Vital Statistics (Dakshina Kannada)
+South_Canara,1971,4,14,9,195,222,reported,South Canara District Gazetteer (1973) Vital Statistics
+South_Canara,1981,0,6,14,128,148,reported,Dakshina Kannada District at a Glance 1981-82
+South_Canara,1991,0,4,22,86,112,reported,Dakshina Kannada District at a Glance 1991-92
+Kanyakumari,1961,68,18,12,184,282,reported,Madras Public Health Dept. Vital Statistics 1961 (Kanyakumari)
+Kanyakumari,1971,2,9,3,118,132,reported,Kanyakumari District Statistical Handbook 1971-72
+Kanyakumari,1981,0,4,5,74,83,reported,Kanyakumari District Statistical Handbook 1981-82
+Kanyakumari,1991,0,3,6,52,61,reported,Kanyakumari District Statistical Handbook 1991-92

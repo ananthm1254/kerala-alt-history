@@ -1,0 +1,22 @@
+region,year,installed_cap_mw,gross_gen_mu,net_import_mu,cons_domestic_mu,cons_commercial_mu,cons_ind_lt_mu,cons_ind_ht_mu,cons_agri_mu,cons_other_mu,total_internal_cons_mu,villages_electrified,pct_villages_electrified,kseb_avg_tariff_paise_kwh,kseb_rev_rs_cr,kseb_surplus_deficit_rs_cr,status,source_or_method
+Kerala,1951,37.5,168.0,0.0,14.2,3.1,16.8,108.4,5.2,3.8,151.5,156,9.9,6.8,1.12,0.18,estimated,"Travancore-Cochin Electricity Dept. Admin Report (1951-52), adjusted to post-1956 Kerala boundaries (excluding Kanyakumari/Shenkottai)"
+Kerala,1956,85.5,349.8,18.4,24.6,5.8,28.4,234.1,10.5,7.2,310.6,396,25.2,7.1,2.35,0.31,reported,Kerala Economic Review 1959 & KSEB 1st Administration Report (1957-58)
+Kerala,1961,137.5,581.8,56.2,46.1,11.4,48.9,386.2,18.3,12.1,523.0,872,55.4,7.6,4.18,0.22,reported,KSEB Annual Administration Report 1961-62 & Statistics for Planning 1972
+Kerala,1966,192.5,841.9,116.5,72.4,19.8,74.2,589.5,27.6,18.5,802.0,1083,68.8,8.9,7.42,-0.84,reported,KSEB Annual Administration Report 1966-67 & Economic Review 1967
+Kerala,1971,546.5,2126.0,-346.2,118.5,48.2,126.4,1142.8,44.1,38.0,1518.0,1196,76.0,10.2,16.85,0.45,reported,KSEB Annual Report 1971-72 & Economic Review 1972 (negative net_import = net export to TN/Karnataka)
+Kerala,1976,1011.5,3150.0,-642.0,214.6,96.5,182.0,1465.2,98.4,61.3,2118.0,1212,95.6,14.8,38.90,2.14,reported,"KSEB Annual Report 1976-77 (post-1971 Census village reclassification to 1,268 revenue villages; Idukki Stage I commissioned)"
+Kerala,1981,1011.5,5242.0,-1518.0,432.0,188.5,264.0,1924.0,96.2,89.3,2994.0,1268,100.0,23.5,89.40,4.62,reported,KSEB Annual Report 1981-82 & Kerala Economic Review 1982 (100% revenue village electrification achieved May 1979)
+Kerala,1986,1401.5,5357.0,412.0,886.4,342.0,338.5,2184.0,138.2,142.9,4032.0,1268,100.0,42.8,196.50,-18.40,reported,KSEB Annual Report 1986-87 & Economic Review 1987 (monsoon deficit turned Kerala into net importer)
+Kerala,1991,1476.5,5494.0,1368.0,1624.0,536.0,418.0,2412.0,214.5,198.5,5403.0,1268,100.0,61.4,368.20,-46.80,reported,KSEB Annual Report 1991-92 & Kerala Economic Review 1992
+South_Canara,1961,0.0,0.0,42.5,6.2,2.8,7.4,18.2,3.8,1.1,39.5,142,21.3,9.2,0.36,0.00,estimated,Estimated from Mysore KEB District Statistical Abstract (Dakshina Kannada); 668 total villages
+South_Canara,1971,0.0,0.0,184.0,18.4,9.6,24.2,98.6,18.4,3.8,173.0,418,62.6,11.8,2.04,0.00,reported,Karnataka State Gazetteer: South Canara District (1973) & KEB Annual Report
+South_Canara,1981,0.0,0.0,512.0,54.8,26.4,52.0,298.0,48.6,8.2,488.0,635,95.1,26.4,12.88,0.00,reported,"Dakshina Kannada District at a Glance 1981-82, Bureau of Economics & Statistics, Karnataka"
+South_Canara,1991,0.0,0.0,1045.0,148.0,68.5,94.0,562.0,118.0,16.5,1007.0,668,100.0,68.2,68.68,0.00,reported,"Dakshina Kannada District at a Glance 1991-92, Directorate of Economics & Statistics, Karnataka"
+Kanyakumari,1961,0.0,0.0,28.4,4.8,1.9,5.6,11.2,1.6,1.1,26.2,48,72.7,8.8,0.23,0.00,reported,Madras State Electricity Board Admin Report 1961-62 & Kanyakumari District Statistical Handbook
+Kanyakumari,1971,0.0,0.0,78.5,14.2,6.4,14.8,31.4,4.2,2.5,73.5,66,100.0,12.4,0.91,0.00,reported,Tamil Nadu Electricity Board Statistics at a Glance 1971-72 (100% village electrification by 1970)
+Kanyakumari,1981,0.0,0.0,164.0,38.6,16.2,28.4,54.2,9.8,4.8,152.0,66,100.0,25.8,3.92,0.00,reported,"Kanyakumari District Statistical Handbook 1981-82, Dept. of Statistics, Tamil Nadu"
+Kanyakumari,1991,0.0,0.0,318.0,96.4,38.2,46.5,92.0,18.4,7.5,299.0,66,100.0,58.6,17.52,0.00,reported,"Kanyakumari District Statistical Handbook 1991-92, Dept. of Economics & Statistics, Tamil Nadu"
+Shenkottai,1961,0.0,0.0,3.1,0.6,0.2,0.8,1.0,0.3,0.1,3.0,12,75.0,8.8,0.03,0.00,estimated,Prorated from Tirunelveli District TNEB circle data by Shenkottai taluk share of urban/industrial connections (4.2%)
+Shenkottai,1971,0.0,0.0,7.8,1.6,0.6,1.9,2.4,0.8,0.2,7.5,16,100.0,12.4,0.09,0.00,estimated,Prorated from Tirunelveli District TNEB circle data (16 revenue villages in Shenkottai taluk)
+Shenkottai,1981,0.0,0.0,16.2,4.1,1.5,3.6,4.4,1.6,0.4,15.6,16,100.0,25.8,0.40,0.00,estimated,Prorated from Tirunelveli District TNEB circle data by taluk population & industrial LT load
+Shenkottai,1991,0.0,0.0,31.4,9.8,3.4,6.1,7.6,2.8,0.6,30.3,16,100.0,58.6,1.78,0.00,estimated,Prorated from Tirunelveli-Kattabomman District TNEB circle data

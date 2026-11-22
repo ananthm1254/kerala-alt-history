@@ -1,0 +1,17 @@
+region,year,non_motorized_catch_000t,motorized_catch_000t,mechanized_trawler_catch_000t,total_marine_catch_000t,inland_catch_000t,mechanized_trawlers_count,motorized_crafts_count,non_motorized_crafts_count,status,source_or_method
+Kerala,1956,148.2,0.0,4.0,152.2,18.4,24,0,21400,reported,CMFRI Marine Fisheries Information Service & Indo-Norwegian Project (Neendakara) Reports
+Kerala,1961,256.4,0.0,12.2,268.6,24.8,142,0,22800,reported,CMFRI Bulletin / Kerala Fisheries Dept. Admin Report 1961-62
+Kerala,1966,312.8,0.0,33.9,346.7,31.2,485,0,24100,reported,Kerala Fisheries Dept. Admin Report 1966-67 & CMFRI
+Kerala,1971,326.5,0.0,118.8,445.3,42.5,1420,0,25600,reported,CMFRI Special Publication & Kerala Economic Review 1972
+Kerala,1976,214.0,0.0,117.0,331.0,48.2,2240,0,26400,reported,CMFRI Marine Fish Landings in India 1976 & Economic Review 1977
+Kerala,1981,148.2,18.4,107.8,274.4,54.6,2860,640,25200,reported,CMFRI / Kerala Fisheries Dept. (outboard motorization boom began 1980-81; demersal trawling crisis)
+Kerala,1986,96.4,132.8,153.6,382.8,61.4,3420,4850,21400,reported,Kerala Economic Review 1987 & CMFRI
+Kerala,1991,82.5,248.6,233.1,564.2,68.8,3890,9420,17800,reported,Kerala Economic Review 1992 & CMFRI (monsoon trawl ban introduced 1988)
+South_Canara,1961,46.2,0.0,2.4,48.6,3.2,38,0,4850,reported,South Canara District Gazetteer (1973) & CMFRI Mangalore Research Centre
+South_Canara,1971,62.4,0.0,26.8,89.2,4.8,340,0,5120,reported,South Canara District Gazetteer (1973) (Malpe & Mangalore mechanization)
+South_Canara,1981,38.5,12.4,78.6,129.5,6.4,890,280,4640,reported,Dakshina Kannada District at a Glance 1981-82 & CMFRI (purse-seiner expansion)
+South_Canara,1991,24.2,44.8,118.4,187.4,8.2,1240,1420,3820,reported,Dakshina Kannada District at a Glance 1991-92 & CMFRI
+Kanyakumari,1961,21.4,0.0,0.8,22.2,1.4,12,0,3620,reported,Kanyakumari District Statistical Handbook 1961-62 & CMFRI Vizhinjam/Colachel
+Kanyakumari,1971,28.6,0.0,6.4,35.0,1.9,84,0,3940,reported,Kanyakumari District Statistical Handbook 1971-72
+Kanyakumari,1981,22.4,6.8,14.2,43.4,2.4,168,240,3810,reported,Kanyakumari District Statistical Handbook 1981-82 (Muttom/Colachel outboard adoption)
+Kanyakumari,1991,16.8,24.2,21.5,62.5,2.9,245,1180,3240,reported,Kanyakumari District Statistical Handbook 1991-92

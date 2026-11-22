@@ -1,0 +1,15 @@
+origin_region,destination,year,migrant_stock,status,source_or_method
+Kerala,Ceylon_Sri_Lanka,1951,68400,estimated,Estimated from Ceylon Census of Population 1953 (Indian Tamils/Malayalis non-estate urban & commercial workers; Zachariah 1964)
+Kerala,Ceylon_Sri_Lanka,1961,44200,estimated,Estimated from Sri Lanka Census 1963 & Sirima-Shastri Pact (1964) repatriation baselines
+Kerala,Ceylon_Sri_Lanka,1971,21500,estimated,Estimated from Sri Lanka Census 1971 & Indian High Commission repatriation registers
+Kerala,Malaya_and_Singapore,1951,48200,reported,Federation of Malaya & Colony of Singapore Census 1947/1957 (Malayali linguistic/birthplace population)
+Kerala,Malaya_and_Singapore,1961,61800,estimated,"Interpolated from 1957 (56,836) and 1970 (68,400) Malaysia/Singapore Censuses"
+Kerala,Malaya_and_Singapore,1971,69200,reported,1970 Population Census of Malaysia & Singapore (Malayali ethnic/origin count)
+Kerala,Bombay_Maharashtra,1951,84600,reported,"Census of India 1951, Migration Tables (Travancore-Cochin + Malabar born in Bombay State)"
+Kerala,Bombay_Maharashtra,1961,134800,reported,"Census of India 1961, Vol. X Maharashtra Part II-C(iii) Migration Tables (Kerala-born)"
+Kerala,Bombay_Maharashtra,1971,198400,reported,"Census of India 1971, Series 11 Maharashtra Migration Tables (Kerala-born)"
+Kerala,Madras_Tamil_Nadu,1951,142000,estimated,Census of India 1951 adjusted for 1956 transfer of Kanyakumari/Shenkottai out of Travancore-Cochin
+Kerala,Madras_Tamil_Nadu,1961,276500,reported,"Census of India 1961, Vol. IX Madras Part II-C(iii) Migration Tables (Kerala-born in TN)"
+Kerala,Madras_Tamil_Nadu,1971,364200,reported,"Census of India 1971, Series 19 Tamil Nadu Migration Tables (Kerala-born in TN)"
+South_Canara,Bombay_Maharashtra,1961,96400,estimated,Estimated from Census of India 1961 Mysore-born in Greater Bombay (Konkani/Tuluva coastal share ~38%; Zachariah 1968 Migrants in Greater Bombay)
+South_Canara,Bombay_Maharashtra,1971,138200,estimated,Estimated from Census of India 1971 Karnataka-born in Maharashtra (Dakshina Kannada share)

@@ -1,0 +1,13 @@
+region,metric_category,sub_group_or_year,persons_count,share_pct,status,source_or_method
+Kerala,1987_DES_Survey_Destinations,Gulf_Countries,300900,44.1,reported,"DES Kerala (1988), Report of the Survey on the Utilization of Gulf Remittances in Kerala (1987 Survey)"
+Kerala,1987_DES_Survey_Destinations,Other_Foreign_Countries,29800,4.4,reported,"DES Kerala 1987 Migration Survey (total overseas = 3,30,700)"
+Kerala,1987_DES_Survey_Destinations,Rest_of_India,351600,51.5,reported,"DES Kerala 1987 Migration Survey (total out-migrants = 6,82,300)"
+Kerala,1987_DES_Survey_Gulf_Country_Split,UAE,124600,41.4,reported,DES Kerala 1987 Migration Survey
+Kerala,1987_DES_Survey_Gulf_Country_Split,Saudi_Arabia,98400,32.7,reported,DES Kerala 1987 Migration Survey
+Kerala,1987_DES_Survey_Gulf_Country_Split,Oman_Kuwait_Bahrain_Qatar,77900,25.9,reported,DES Kerala 1987 Migration Survey
+Kerala,1987_DES_Survey_Return_Migrants,Returnees_1970_to_1986,81719,100.0,reported,DES Kerala 1987 Migration Survey (Table 2.3)
+Kerala,In_Migration_from_Tamil_Nadu,1951_TN_Born_Stock,164200,100.0,estimated,Census of India 1951 adjusted to 1956 Kerala boundaries (excluding Kanyakumari/Shenkottai)
+Kerala,In_Migration_from_Tamil_Nadu,1961_TN_Born_Stock,192418,100.0,reported,"Census of India 1961, Vol. VII Kerala Part II-C Migration Tables (78% of all inter-state in-migrants)"
+Kerala,In_Migration_from_Tamil_Nadu,1971_TN_Born_Stock,186340,100.0,reported,"Census of India 1971, Series 9 Kerala Migration Tables (concentrated in Idukki/Kottayam estates, Palakkad, Trivandrum)"
+Kerala,In_Migration_from_Tamil_Nadu,1981_TN_Born_Stock,218650,100.0,reported,"Census of India 1981, Series 10 Kerala Migration Tables"
+Kerala,In_Migration_from_Tamil_Nadu,1991_TN_Born_Stock,248920,100.0,reported,"Census of India 1991, Series 12 Kerala Migration Tables"

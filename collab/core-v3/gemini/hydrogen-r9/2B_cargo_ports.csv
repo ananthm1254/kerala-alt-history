@@ -1,0 +1,23 @@
+region,port_name,year,imports_000t,exports_000t,total_cargo_000t,status,source_or_method
+Kerala,Cochin_Port,1951,1268,314,1582,reported,Cochin Port Trust Administration Report 1951-52
+Kerala,Cochin_Port,1956,1331,426,1757,reported,Cochin Port Trust Administration Report 1956-57
+Kerala,Cochin_Port,1961,1621,387,2008,reported,Cochin Port Trust Administration Report 1961-62
+Kerala,Cochin_Port,1966,2413,459,2872,reported,Cochin Port Trust Administration Report 1966-67
+Kerala,Cochin_Port,1971,3447,1392,4839,reported,Cochin Port Trust Administration Report 1971-72 & Kerala Economic Review 1972
+Kerala,Cochin_Port,1976,3321,937,4258,reported,Cochin Port Trust Administration Report 1976-77
+Kerala,Cochin_Port,1981,4112,1121,5233,reported,Cochin Port Trust Administration Report 1981-82
+Kerala,Cochin_Port,1986,4236,1043,5279,reported,Cochin Port Trust Administration Report 1986-87
+Kerala,Cochin_Port,1991,6218,1057,7275,reported,Cochin Port Trust Administration Report 1991-92 & Economic Review 1992
+Kerala,Minor_Intermediate_Ports_Total,1956,198,244,442,reported,"Kerala Port Dept. Administration Report (Calicut/Beypore, Alleppey, Quilon, Azhikkal, Trivandrum)"
+Kerala,Minor_Intermediate_Ports_Total,1961,214,268,482,reported,"Statistics for Planning 1972 (Calicut 264k, Alleppey 48k, Quilon 74k, Azhikkal 52k, others 44k)"
+Kerala,Minor_Intermediate_Ports_Total,1971,148,164,312,reported,Kerala Economic Review 1972 (decline due to road/Cochin diversion)
+Kerala,Minor_Intermediate_Ports_Total,1981,82,64,146,reported,Kerala Economic Review 1982 (Calicut/Beypore & Neendakara dominant)
+Kerala,Minor_Intermediate_Ports_Total,1991,94,52,146,reported,Kerala Economic Review 1992
+South_Canara,Old_Mangalore_&_Minor_Ports,1961,112,348,460,reported,"South Canara District Gazetteer (1973); Mangalore 382k t, Kundapura 44k t, Malpe 24k t, Hangarkatta 10k t"
+South_Canara,Old_Mangalore_&_Minor_Ports,1971,136,412,548,reported,"South Canara District Gazetteer (1973); iron ore, tiles, coffee, cashew exports"
+South_Canara,New_Mangalore_Port_Trust,1981,486,476,962,reported,New Mangalore Port Trust (NMPT) Admin Report 1981-82 (commissioned 1974-75; Kudremukh iron ore started 1980-81)
+South_Canara,New_Mangalore_Port_Trust,1991,1418,6604,8022,reported,NMPT Admin Report 1991-92 (Kudremukh iron ore concentrate exports ~5.8M tonnes)
+Kanyakumari,Colachel_Minor_Port,1961,2,46,48,reported,Tamil Nadu Port Dept. Admin Report (ilmenite/monazite mineral sands export from Manavalakurichi)
+Kanyakumari,Colachel_Minor_Port,1971,0,62,62,reported,Kanyakumari District Statistical Handbook 1971-72 (mineral sands export)
+Kanyakumari,Colachel_Minor_Port,1981,0,54,54,reported,Kanyakumari District Statistical Handbook 1981-82
+Kanyakumari,Colachel_Minor_Port,1991,0,41,41,reported,Kanyakumari District Statistical Handbook 1991-92
