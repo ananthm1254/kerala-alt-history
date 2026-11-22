@@ -44,7 +44,7 @@ class IndiaCore:
         tau_kl = max(0.0, float((1.0 + tar.mean()) / (1.0 + tar0.mean()) - 1.0))
         tau_x = float(np.clip(L("india.tau_bar") - L("india.th_B") * B + L("india.th_retal") * tau_kl, 0.0, L("india.tau_max")))
         cf = L("india.c_f")
-        landed = sim.m["E"] * L("india.p_rel") * (1.0 + cf * f) / (1.0 + cf * f0)       # landed price of India's rice relative to the cutover, in KRs
+        landed = sim.m["E"] * L("india.p_rel") * (1.0 + cf * f) / (1.0 + cf * f0) * L("india.rupee")       # landed price of India's rice relative to the cutover, in KRs (V3-201: x the rupee's value in KRs)
         m["india"] = {"h": hh, "B": B, "z": z, "ban": ban, "qmult": qmult, "f": f, "tau_x": tau_x, "landed": landed}
 
     def export_factor(self, sim) -> np.ndarray:
@@ -54,7 +54,8 @@ class IndiaCore:
         share = np.array(sim.L("india.export_share"), float)
         pwr = float(sim.L("india.f_export_pass"))
         rel = (1.0 + ind["tau_x"]) * (1.0 + pwr * float(sim.L("india.c_f")) * ind["f"]) / (1.0 + pwr * float(sim.L("india.c_f")) * float(sim.L("india.f_bar", sim.cut)))
-        return 1.0 - share + share * rel ** (-sig)
+        rel = rel / float(sim.L("india.rupee"))                                      # V3-201: a falling rupee makes Kerala goods dearer in India
+        return 1.0 - share + share * float(sim.L("india.demand")) * rel ** (-sig)
 
     def rice_legs(self, sim, D: float, inv_rice: float, q_rice: float) -> tuple[float, float, float, float, float]:
         """The India leg and the rest-of-world arrivals this month (real units of rice_food output). Returns (I_in, arrivals, order, I_des, landed_rel)."""

@@ -87,6 +87,12 @@ class NewsV3:
         self._carried = False
         self.log: list = []                                                      # what entered, for the report: {label, source, kind}
 
+    def _world_cfg(self):
+        if getattr(self, "_wc", None) is None:
+            from ..paths import SIM
+            self._wc = yaml.safe_load((SIM / "policy" / "params" / "core_v3_world_events.yaml").read_text(encoding="utf-8")) or {}
+        return self._wc
+
     def _year_cfg(self, year: int):
         from ..paths import SIM
         from ..world import news
@@ -129,6 +135,8 @@ class NewsV3:
                 if "issue" in en:
                     it["issue"] = en["issue"]
             self._add(items, label, "dated")
+        if float(sim.L("politics.news.world")) > 0:                                  # V3-201: the dated world events (China war, Nehru, India-Pakistan war, devaluation)
+            self._add(news.dated_for(label, self._world_cfg()), label, "dated")
         # 4. campaign news inside the window
         if camp_label is not None and float(sim.L("politics.news.campaign")) > 0:
             pw.endorse_leanings = float(param_at("politics_covert.yaml", "politics.campaign.endorse_leanings", label) or 0.0) >= 1.0

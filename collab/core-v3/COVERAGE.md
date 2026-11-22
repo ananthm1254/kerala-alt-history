@@ -4,8 +4,8 @@ Status at the end of step 6c (first written at the end of domain 1; refreshed on
 
 | Engine key | v3 owner | Kind | Status |
 |---|---|---|---|
-| worldfate | boundary: canon-mode fate (real events) | held | not yet (step 7) |
-| canon | boundary: canon record | held | not yet (step 7) |
+| worldfate | boundary: dated levers (V3-201) | replaced | 1962-66 events as dated levers and news; later years by the year cycle |
+| canon | boundary: dated levers (V3-201) | held | not built; the year cycle supplies canon through steering and levers |
 | params | levers (core_v3.yaml, Levers.set) | replaced | done; steering set_param and bills through legislature_core.steer (domain 2) |
 | acts | legislature_core (apply_due, register, effects contract) | wrapped | done (domain 2): set_param to v3 levers, institution/programme to Plan spending; switch and build effects logged held (no v3 owner) |
 | drivers | world_boundary | replaced | done (rain, world prices, peg); recorded post-1961 world prices are not loaded (V3-10); ensemble mode has keyed AR(1) prices and a keyed weather year |
@@ -20,11 +20,11 @@ Status at the end of step 6c (first written at the end of domain 1; refreshed on
 | plantations | production | replaced | slice: one sector; step 3 |
 | labour | households (labour demand, unemployment) + production (wages) | replaced | done (domain 1c): unemployment from labour demand and age participation (V3-38, V3-47), wages by EMA indexation to prices (V3-45); bargaining and strikes in `labour_core` (V3-68, off by default) |
 | government | government_core (agent decision passes wrapped behind a World facade) + fiscal | wrapped | done (domain 3a): bills and executive measures into legislature_core; the agent budget and finance passes are replaced by fiscal; channels it cannot read are left out; interest-group clout can bias the agent's bill choice, off by default (groups_core, V3-57) |
-| community | society core | held | not wrapped: organisation stocks read the catalogue entries stances, the agenda and the government agent policies in force (World channels, no pure step); step 6 |
+| community | facades_core (V3-200) | wrapped | done: organisation stocks step monthly from the agent's adopted and queued policies; hazards expected in a plain run; channels reach government_core one month late |
 | firms_agent | production + finance (firms) | replaced | slice |
 | foreign | market_trade, BoP | replaced | done (step 6): india.py (India's harvest, relations, rice quota, border friction, export tariff, rice legs) and the real-rate export response (V3-50, V3-56); BoP posts on the ledger |
 | capacity_state | infrastructure core | held | not yet (step 5) |
-| identity | society core | held | not wrapped: fed by siting choices and the politics identity axis through World channels; step 6 |
+| identity | facades_core (V3-200) | wrapped | done: loyalty and grievance by division, fed by the politics identity axis and siting; protest events held (not handed to politics news) |
 | capacity | infrastructure core | partly wrapped | physical stocks of teachers and beds are in the education and health cores; the roads and irrigation schemes are in infra_core (V3-104) |
 | payroll | fiscal (pay bill) | replaced | done |
 | transport | infrastructure core | wrapped as stocks | infra_core (V3-104 to V3-108): power, grid, roads, rail, ports, irrigation, water, telecom; taluk keying held |
@@ -32,14 +32,14 @@ Status at the end of step 6c (first written at the end of domain 1; refreshed on
 | commodities | market_trade (prices, rice stock) | replaced | done (flex rice price, V3-45) |
 | development | infrastructure core | wrapped as stocks | infra_core (V3-104 to V3-108): power, grid, roads, rail, ports, irrigation, water, telecom; taluk keying held |
 | builds | fiscal / levers | held | not yet (build effects are logged held: no v3 owner) |
-| exchanges | market_trade | held | not yet (step 7) |
+| exchanges | levers only (V3-203) | replaced | levers (india.*, fx.border_mult, tariffs); no engine, by the user's rule |
 | festivals | society core | held | not yet (step 8) |
-| hazards | world_boundary (shocks, ensemble mode) | held | not yet (step 7) |
-| disasters | world_boundary (shocks) | held | not yet (step 7) |
-| negotiations | legislature_core | held | not yet (step 7) |
+| hazards | hazard_core (V3-202) | replaced | light: floods, landslides, cyclones; strikes in labour_core, epidemics in health_core, news hazards in news_v3 |
+| disasters | hazard_core (V3-202) | replaced | light: capacity damage by deviation from the baseline, relief on the ledger as transfers and purchases; deaths into demography, insurance and erosion held |
+| negotiations | levers only (V3-203) | replaced | the labour core's settlements and the dated india levers; the Nash module is not built |
 | effects | legislature_core (effects contract) | wrapped | done for the D28 contract; the K7 treaty-effects engine is not wired |
 | econ_plan | fiscal (Annual Plan, July step) | replaced | done (domain 1a) |
-| sport | sport core | held | not yet (step 8) |
+| sport | sport_core (V3-205) | wrapped | reporter: talent kernel from v3 state and international placings; the football league is held |
 | people | actors core | held | not yet (step 8) |
 | actors | actors core | held | not yet (step 8) |
 | flows | ledger settlement legs | replaced | done |
@@ -76,11 +76,11 @@ Status at the end of step 6c (first written at the end of domain 1; refreshed on
 | distribution | fiscal (ration, rice) | replaced | done: ration requirement, central rice and PL 480 wheat, unmet need bought in the open market (V3-46, V3-48, V3-50, V3-60); leakage reported by `statecap_core` (V3-69, reporter, off by default) |
 | abroad | remittances (households) | replaced | slice: remittance flow from the cutover (lever remit.growth); emigrant stocks and the Kannan and Hari shape (V3-61) in step 6 |
 | trade | market_trade | replaced | done as worldtrade (step 6); commodity and destination split in step 3 |
-| society_v2 | society core | held | not wrapped: it is a monthly engine reading households.month, payroll posts and community pressure (three World channels and shadow-mode links); needs a facade per channel; step 6 |
+| society_v2 | facades_core (V3-200) | wrapped | done: caste exclusion, communal tension, hurt; payroll posts by community held (no cadre register) |
 | justice | justice core | held | not yet (step 8) |
 | fisheries | production | replaced | slice: one sector; step 3 |
 | environment | environment core | held | not yet (step 8) |
-| sport_talent | sport core | held | not yet (step 8) |
+| sport_talent | sport_core (V3-205) | wrapped | reporter, as sport |
 | investment | market_trade (investment demand) feeding prod_core inputs | replaced | slice; investment share now feeds the prod kernel; the project gate is built (project_gate.py, V3-55: rolling generic programmes, FX, skill and finance rationing); named projects not built |
 | worldresponse | world_boundary | held | not yet (step 7) |
 

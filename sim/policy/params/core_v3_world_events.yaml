@@ -1,0 +1,30 @@
+# Dated world events that reach Kerala's politics as news (V3-201; read by core_v3/news_v3.py while lever politics.news.world is 1).
+# Same shape as params/news_YYYY.yaml `dated`. Sizes are GUESSES, kept small (compare politics_news.yaml: the 1949 devaluation was -0.005 approval).
+# Dates: the China war (20 Oct to 21 Nov 1962) is in sim/data/world/event.csv; the 6 June 1966 devaluation is in research/real-1955-1975-kerala-india.md;
+# Nehru's death (27 May 1964) and the India-Pakistan war (5 Aug to 23 Sep 1965) are NOT in the repo's sources (from memory: confirm before canon).
+dated:
+  - id: W_china_war_1962
+    label: "1962-10"
+    title: "The Sino-Indian war: national emergency, price controls, and a split in the Left over the Chinese question"
+    months: 6
+    salience: {bloc: 0.03}
+    grievance: {prices: 0.02}
+    approval: -0.005
+  - id: W_nehru_death_1964
+    label: "1964-05"
+    title: "Nehru dies (27 May 1964); the succession in Delhi"
+    months: 4
+    salience: {india: 0.02}
+    approval: -0.005
+  - id: W_indopak_war_1965
+    label: "1965-08"
+    title: "The India-Pakistan war (August to September 1965); American aid suspended, food stocks short"
+    months: 4
+    salience: {india: 0.02, bloc: 0.01}
+    grievance: {prices: 0.03}
+  - id: W_devaluation_1966
+    label: "1966-06"
+    title: "India devalues the rupee by 36.5 percent (6 June 1966); Kerala's import and export prices move"
+    months: 6
+    grievance: {prices: 0.04}
+    approval: -0.005

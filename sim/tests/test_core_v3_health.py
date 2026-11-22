@@ -9,6 +9,8 @@ from kerala_sim.core_v3.tick import build, load_state
 def lv(on=1, **kw):
     v = Levers.load()
     v.set("health.on", on, "1961-12")
+    for k in ("health.fp_index", "health.campaign"):                                 # V3-206: the tests below are written for the flat 1961 levels; the real paths are the default
+        v.t[k]["changes"] = []
     for k, (val, frm) in kw.items():
         v.set(k.replace("__", "."), val, frm)
     return v

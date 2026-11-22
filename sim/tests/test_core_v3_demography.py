@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from kerala_sim.core_v3.levers import Levers
 from kerala_sim.core_v3.tick import build
 
 LEG = Path(__file__).resolve().parents[1] / "core_v3_out" / "v3trial-legacy.json"
@@ -12,7 +13,10 @@ LEGACY_DEC_M = {1962: 23.3568, 1963: 23.8236, 1964: 24.2904, 1965: 24.7577, 1966
 
 @pytest.fixture(scope="module")
 def run():
-    sim = build()
+    lv = Levers.load()
+    for k in ("health.fp_index", "health.campaign"):                                    # V3-206: the legacy population is the flat 1961 levels; the real family-planning path is the default now
+        lv.t[k]["changes"] = []
+    sim = build(levers=lv)
     return sim, sim.run(60)
 
 
