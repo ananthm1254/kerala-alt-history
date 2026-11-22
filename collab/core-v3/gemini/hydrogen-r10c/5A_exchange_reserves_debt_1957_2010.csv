@@ -1,0 +1,17 @@
+year,myr_per_usd_avg,exchange_rate_regime,reserves_usd_billion,reserves_months_imports,external_debt_pct_gni,status_and_source
+1957,3.06,Sterling Currency Board (2s 4d),0.45,7.8,6.2,Reported FX/Reserves (BNM); Estimated debt (Colonial Treasury)
+1960,3.06,Sterling Currency Board,0.68,8.5,7.4,Reported FX/Reserves (BNM); Estimated debt
+1965,3.06,Sterling Currency Board,0.89,7.6,10.1,Reported FX/Reserves (BNM); Estimated debt
+1970,3.08,IMF Par Value (Gold/USD),0.66,5.4,13.8,Reported (BNM / World Bank IDS)
+1973,2.44,Managed Float (from Jun 1973),1.34,5.9,14.5,Reported (BNM / World Bank IDS)
+1975,2.40,Trade-Weighted Basket Float,1.52,4.8,19.4,Reported (BNM / World Bank IDS)
+1980,2.18,Trade-Weighted Basket Float,4.39,4.6,28.0,Reported (BNM / World Bank IDS)
+1985,2.48,Trade-Weighted Basket Float,4.91,4.5,68.9,Reported (BNM / World Bank IDS - 1985 recession)
+1986,2.58,Trade-Weighted Basket Float,6.03,6.4,83.4,Reported (BNM / World Bank IDS - peak debt ratio)
+1990,2.70,Trade-Weighted Basket Float,9.75,3.8,36.4,Reported (BNM / World Bank IDS)
+1995,2.50,Trade-Weighted Basket Float,23.77,3.7,40.6,Reported (BNM / World Bank IDS)
+1997,2.81,Managed Float (AFC onset Jul 1997),20.79,3.2,49.8,Reported (BNM / World Bank IDS)
+1998,3.92,Pegged at 3.80 + Capital Controls (Sep 1998),25.56,5.3,62.1,Reported (BNM / World Bank IDS)
+2000,3.80,Fixed Peg (RM 3.80/USD),29.52,4.3,48.6,Reported (BNM / World Bank IDS)
+2005,3.79,Managed Float (de-pegged Jul 21 2005),70.15,7.4,39.2,Reported (BNM / World Bank IDS)
+2010,3.22,Managed Float,106.50,8.1,54.8,Reported (BNM / World Bank IDS)

@@ -1,0 +1,13 @@
+year,gdp_agri_total_pct,gdp_agri_rubber_pct,gdp_agri_palmoil_pct,gdp_agri_other_pct,gdp_mining_total_pct,gdp_mining_tin_pct,gdp_mfg_pct,gdp_services_const_pct,emp_agri_pct,emp_mining_pct,emp_mfg_pct,emp_services_const_pct,status_and_source
+1957,39.3,23.5,1.1,14.7,6.4,5.8,8.5,45.8,58.5,2.8,6.4,32.3,Reported broad (1MP/DOSM Malaya); Estimated sub-splits (commodity weights)
+1960,37.9,21.8,1.4,14.7,5.9,5.2,9.2,47.0,55.2,2.6,7.1,35.1,Reported broad (1MP/DOSM Malaya); Estimated sub-splits
+1965,31.5,16.2,2.1,13.2,8.9,7.8,10.4,49.2,52.1,2.5,8.4,37.0,Reported broad (2MP/DOSM); Estimated sub-splits
+1970,29.0,12.8,3.6,12.6,6.3,4.9,13.9,50.8,50.5,2.6,11.4,35.5,Reported broad (3MP/BNM); Estimated sub-splits
+1975,27.7,9.5,6.4,11.8,4.6,2.8,16.4,51.3,45.3,2.1,13.5,39.1,Reported broad (4MP/BNM); Estimated sub-splits
+1980,22.9,6.8,6.2,9.9,10.1,2.1,19.6,47.4,37.2,1.7,15.5,45.6,Reported broad (5MP/BNM); Estimated sub-splits
+1985,20.8,4.2,6.9,9.7,10.5,0.9,19.7,49.0,31.3,1.0,15.2,52.5,Reported broad (6MP/BNM); Estimated sub-splits
+1990,18.7,3.1,6.1,9.5,9.7,0.4,26.9,44.7,26.0,0.6,19.9,53.5,Reported broad (7MP/BNM); Estimated sub-splits
+1995,13.6,1.9,5.3,6.4,7.4,0.2,33.1,45.9,18.0,0.5,25.9,55.6,Reported broad (8MP/BNM); Estimated sub-splits
+2000,8.8,0.8,3.9,4.1,10.6,0.1,30.9,49.7,15.2,0.4,27.6,56.8,Reported broad (9MP/DOSM); Estimated sub-splits
+2005,8.4,0.9,3.8,3.7,13.3,0.1,30.7,47.6,14.6,0.4,28.7,56.3,Reported broad (10MP/DOSM); Estimated sub-splits
+2010,10.1,1.1,4.8,4.2,10.9,0.1,24.5,54.5,13.3,0.5,17.7,68.5,Reported broad (DOSM 2005-base SNA); Estimated sub-splits

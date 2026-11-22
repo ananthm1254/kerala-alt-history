@@ -36,6 +36,15 @@ the Gemini designs already in `gemini/`. Every new core follows BRIEF section 14
 4. **Migration and remittances (6).** It waits for Neon B; this is the work to finish before 1973.
    - Emigrant stocks by skill and destination; the remittance flow by cell; return migration; internal moves between taluks (feeding the urban core).
    - It replaces the `remit.growth` slice.
+   - **The clash with export-led industry after 1970 (user, 2026-11-22).** The growth path (Malaysia as the aim) and the Gulf boom pull against each
+     other, and the core must carry the clash rather than hide it. It is regional: emigration runs heaviest from Malabar (its networks), and the new
+     industry sits mostly in the other divisions, but it still bites through:
+     - the skilled and semi-skilled drain from the industrial labour pool (selection by skill), raising the wage once the labour reserve thins;
+     - remittances raising reservation wages and the non-traded price level (Dutch disease, Neon round 10 section 7): the real exchange rate appreciates and
+       the exporter mass's entry falls (V3-91);
+     - internal moves between taluks (from industry towns to the Malabar labour gap, and back), feeding the urban core;
+     - the offsets: remittance savings funding investment and construction, the foreign-exchange relief at the reserve floor (V3-85), and return migrants' skills.
+     State on taluk slots, so the regional split comes from the data (emigration rates by taluk, Hydrogen round 6 prompt 12) and is not scripted.
 5. **Society facades (6).** One facade per World channel that `community`, `identity` and `society_v2` read.
    - This is mechanical work, with no design needed.
 6. **Shocks and boundary (7).** It waits for Neon C.

@@ -1,0 +1,12 @@
+year,adult_literacy_pct,primary_gross_enrol_pct,secondary_gross_enrol_pct,tertiary_gross_enrol_pct,unemployment_rate_pct,status_and_source
+1957,51.0,82.0,14.5,0.6,6.0,Reported Census literacy (Malaya); Estimated enrol/unemp (MoE/1MP)
+1960,53.2,86.5,19.2,1.1,6.0,Estimated literacy; Reported MoE enrolment / 1MP unemployment
+1965,56.5,88.0,27.8,1.8,6.5,Estimated literacy; Reported MoE / 2MP
+1970,60.8,88.7,34.2,2.1,7.4,Reported (1970 Census / WDI / UNESCO)
+1975,65.4,92.1,44.5,3.2,6.9,Estimated literacy; Reported (WDI / UNESCO / 3MP)
+1980,69.5,93.6,48.9,4.1,5.6,Reported (1980 Census / WDI / UNESCO)
+1985,76.2,96.8,53.4,5.9,6.9,Estimated literacy; Reported (WDI / DOSM LFS)
+1990,82.9,93.7,56.3,7.3,5.1,Reported (1991 Census / WDI / DOSM LFS)
+1995,86.1,97.2,62.8,11.7,3.1,Estimated literacy; Reported (WDI / DOSM LFS)
+1998,87.8,98.4,68.5,20.3,3.2,Estimated literacy; Reported (WDI / DOSM LFS - AFC shock)
+2000,88.7,97.6,69.5,25.7,3.1,Reported (2000 Census / WDI / DOSM LFS)

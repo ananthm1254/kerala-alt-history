@@ -1,0 +1,8 @@
+study,period,real_gdp_or_output_worker_growth_pct,tfp_growth_pct_pa,tfp_share_of_growth_pct,methodology_and_source
+World Bank (East Asian Miracle 1993),1960-1989,6.7,1.1,16.4,Estimated (Cross-country production function residual; Table 1.8 / Page 1994)
+Young (1994 European Econ Review),1970-1985,4.1,0.4,9.8,"Estimated (Output per worker growth; PWT perpetual inventory K-stock, alpha=0.45)"
+Collins & Bosworth (1996 BPEA),1960-1973,4.2,1.4,33.3,"Estimated (Output per worker growth; Table 4, capital share alpha=0.35, schooling-adjusted L)"
+Collins & Bosworth (1996 BPEA),1973-1984,3.6,0.8,22.2,"Estimated (Output per worker growth; Table 4, alpha=0.35)"
+Collins & Bosworth (1996 BPEA),1984-1994,4.8,2.3,47.9,"Estimated (Output per worker growth; Table 4, alpha=0.35 - post-1986 FDI boom)"
+Collins & Bosworth (1996 BPEA),1960-1994,4.2,1.5,35.7,Estimated (Output per worker growth; Table 4 full-sample average)
+Sarel (1997 IMF WP/97/97),1978-1996,7.3,2.0,27.4,"Estimated (Aggregate GDP growth; sector-specific capital shares, perpetual inventory)"
