@@ -1,4 +1,4 @@
-"""V3-59: the 1962-66 benchmark run reports its series; the trend_ex_rice lever (default 0) lifts the 1965 real growth when switched on."""
+"""V3-59: the 1962-66 benchmark run reports its series; the trend_ex_rice lever (default 1 since V3-60) lifts the 1965 real growth when switched on."""
 from kerala_sim.core_v3.levers import Levers
 from kerala_sim.core_v3.tick import build
 
@@ -9,8 +9,8 @@ def run(v):
     return sim, sim.run(48)
 
 
-def test_trend_ex_rice_default_off_and_helps_1965():
-    assert Levers.load().at("prod.trend_ex_rice", "1962-01") == 0
+def test_trend_ex_rice_default_on_and_helps_1965():
+    assert Levers.load().at("prod.trend_ex_rice", "1962-01") == 1               # V3-60: default on (user, 2026-11-22)
     a, ha = run(0); b, hb = run(1)
     ga, gb = a.state.hist["real_growth_actual"], b.state.hist["real_growth_actual"]
     assert gb[3] > ga[3] + 0.005

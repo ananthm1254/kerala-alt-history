@@ -34,7 +34,7 @@ def test_ceiling_caps_the_lending_rate_and_cover_rule_stays_separate():
     lab, c, br, rl = rows[-1]
     assert abs(br - 0.06) < 1e-12                                  # no cover-rule add: the dated Bank Rate alone
     assert abs(rl - (br + 0.015)) < 2e-3                           # Bank Rate + the cutover spread (lending 5.5% at a 4% Bank Rate)
-    sim2, rows2 = run(48)
+    sim2, rows2 = run(48, rbk__cover_rate_steps=1)
     assert rows2[-1][2] > rows[-1][2]                              # the cover rule's add stacks on top
 
 
@@ -49,4 +49,4 @@ def test_cutover_rates_unchanged_and_invariants():
 def test_cover_rate_steps_switch():
     sim, rows = run(48, rbk__cover_rate_steps=0)
     assert abs(rows[-1][2] - 0.06) < 1e-12 and not any(c["rate_binds"] for _, c, _, _ in rows)
-    assert Levers.load().at("rbk.cover_rate_steps", "1962-01") == 1                    # the default is unchanged
+    assert Levers.load().at("rbk.cover_rate_steps", "1962-01") == 0                    # V3-60: default off (user, 2026-11-22)
