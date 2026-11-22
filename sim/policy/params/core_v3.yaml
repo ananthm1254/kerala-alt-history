@@ -778,10 +778,10 @@ levers:
     - 0.05
     - 0.0
   pt.speed:
-    note: pass-through phased in at 0.30 a month (Gemini part 4)
+    note: 'pass-through phased in at 0.30 a month (Gemini part 4); V3-93: 0.20 a month (Neon round 10 section 4: pass-through theta_pt 0.45-0.70 over 6-12 months; 0.2 gives 63 percent in 5 months and 89 percent in 10)'
     tier: calibration
     unit: a month
-    value: 0.3
+    value: 0.2
   pub.emp_growth:
     note: public employment and pay bill volume
     tier: policy
@@ -3493,7 +3493,203 @@ levers:
     unit: "x"
     value: [0, 0.375, 0, 0, 0]
   growth.alpha_fdi:
-    note: "V3-90: FDI interaction in catch-up (Neon 0.15-0.40). Held at 0: v3 has no foreign direct investment stock until canon foreign-investment works give it"
+    note: "V3-90: FDI interaction in catch-up (Neon 0.15-0.40); V3-95: 0.3, acting on the FDI share of output (fdi.lakh_pa; held at 0 before V3-95)"
     tier: calibration
     unit: "x"
+    value: 0.3
+  gate.fx_mode:
+    note: "V3-92: 1 = the Plan's FX factor is smooth: the reserve above (reserve floor + gate.fx_margin) over gate.fx_slope months of the Plan's committed FX, never under gate.fx_min; 0 = the old gate (reserve above rbk.cover_halt, cover_halt freezes the Plan under rationing)"
+    tier: policy
+    unit: "0/1"
+    value: 1
+  gate.fx_margin:
+    note: "V3-92: months of imports above the reserve floor (rbk.reserve_floor_months) that the gate keeps back before it lends reserves to the Plan (GUESS 0.5)"
+    tier: policy
+    unit: "months of imports"
+    value: 0.5
+  gate.fx_slope:
+    note: "V3-92: months of the Plan's full-speed FX commitments that the headroom must cover for the imported part to run at full speed (the slope of the factor; GUESS 6)"
+    tier: calibration
+    unit: "months"
+    value: 6
+  gate.fx_min:
+    note: "V3-92: the least speed of the FX factor at zero headroom: the local-content spending goes on and the imported part waits for the rationing (GUESS 0.35)"
+    tier: calibration
+    unit: "share"
+    value: 0.35
+  dev.rer_gap:
+    note: "V3-93 (Neon round 10 section 4 and the RER gap): the peg is also realigned when the real exchange rate is overvalued by this much against the cutover (1 - q) while the 3-month cover is under dev.rer_cover, for dev.months months. 0 = cover only (the old rule)"
+    tier: policy
+    unit: "share"
+    value: 0.1
+  dev.rer_cover:
+    note: "V3-93: the cover under which an overvalued real exchange rate triggers a realignment (the rationing holds cover near 1.0-2.5, so the cover rule alone fires late; GUESS 2.5)"
+    tier: policy
+    unit: "months of imports"
+    value: 2.5
+  credit.terms:
+    note: "V3-94: 1 = external credit tranches (IMF stabilisation credit and project credit) carry their own interest, grace and repayment terms on the ledger's external row; 0 = every external credit joins the old stock at the old rate (the old path)"
+    tier: policy
+    unit: "0/1"
+    value: 1
+  dev.imf_rate:
+    note: "V3-94: interest and charges on the IMF stabilisation credit a year (stand-by charges and interest of the 1960s ran about 3-5 percent; GUESS 0.04). The lender is narrative: the year cycle sets the levers"
+    tier: policy
+    unit: "a year"
+    value: 0.04
+  dev.imf_grace:
+    note: "V3-94: months from the drawing to the first repurchase of the stabilisation credit (GUESS 12)"
+    tier: policy
+    unit: "months"
+    value: 12
+  dev.imf_maturity:
+    note: "V3-94: months from the drawing to the last repurchase (Neon 36-60; 48)"
+    tier: policy
+    unit: "months"
+    value: 48
+  credit.proj.share:
+    changes:
+    - from: 1964-01
+      value: 0.2
+    note: "V3-94: project credit drawn as a share of the month's Plan capital spending (Western and multilateral project loans; any lender, who it is is narrative). Default 0.20 from January 1964 (GUESS, a halt proposal): about 0.4 percent of output a year on top of aid.scale's 0.9 percent, against India's ODA at 1.7, Ceylon's 2.3 and Korea's 4.0 percent of output in 1966-73 (Hydrogen round 10, 2A)"
+    tier: policy
+    unit: "share"
     value: 0.0
+  credit.proj.lakh_pa:
+    note: "V3-94: a flat project credit, Rs lakh a year, drawn evenly (dated; 0)"
+    tier: policy
+    unit: "lakh a year"
+    value: 0.0
+  credit.proj.rate:
+    note: "V3-94: interest on project credit a year (concessional: US AID, IDA and consortium project loans of the 1960s ran 0.75-3 percent; GUESS 0.03)"
+    tier: policy
+    unit: "a year"
+    value: 0.03
+  credit.proj.grace:
+    note: "V3-94: months of grace on project credit (GUESS 60)"
+    tier: policy
+    unit: "months"
+    value: 60
+  credit.proj.maturity:
+    note: "V3-94: months from the drawing to the last repayment of project credit (GUESS 300)"
+    tier: policy
+    unit: "months"
+    value: 300
+  fdi.lakh_pa:
+    changes:
+    - from: 1964-01
+      value: 80.0
+    note: "V3-95: foreign direct investment into the firms, Rs lakh a year, dated (direction of 2026-11-22: growth rests on domestic firms; the labour climate deters foreign firms, so FDI is held small by this lever and the year cycle moves it). Default 80 from January 1964 = 0.1 percent of output: Malaysia 2.4-3.8, Taiwan 1.9, Korea 0.4, India 0.04, Ceylon 0.005 percent of output in 1966-73 (Hydrogen round 10 2A and 10 C 3A)"
+    tier: policy
+    unit: "lakh a year"
+    value: 0.0
+  fdi.repat:
+    note: "V3-95: profits remitted abroad on the stock of foreign direct investment, a share of the stock a year (GUESS 0.08)"
+    tier: calibration
+    unit: "a year"
+    value: 0.08
+  invest.kal_on:
+    note: "V3-96: 1 = private investment follows a Kaleckian function (profit rate, utilisation, real interest rate, expected growth, public infrastructure) capped by finance and by machinery FX, with a ramp limit; it replaces growth.inv_beta (not stacked). 0 = the accelerator of V3-91"
+    tier: policy
+    unit: "0/1"
+    value: 1
+  invest.eps_pi:
+    note: "V3-96: elasticity of private investment to the profit rate of the firms against the cutover (Neon gamma_pi 0.15-0.35 over I/K about 0.05: about 1; GUESS 0.8)"
+    tier: calibration
+    unit: "x"
+    value: 0.8
+  invest.eps_u:
+    note: "V3-96: elasticity to the utilisation of the demand-led sectors against the cutover (Neon gamma_u 0.05-0.15; the accelerator's beta was 1.0)"
+    tier: calibration
+    unit: "x"
+    value: 1.0
+  invest.eps_r:
+    note: "V3-96: semi-elasticity to the real lending rate against its cutover level (Neon gamma_r 0.10-0.30 over I/K 0.05: 2-6; GUESS 3)"
+    tier: calibration
+    unit: "x"
+    value: 3.0
+  invest.eps_g:
+    note: "V3-96: semi-elasticity to expected real output growth over invest.g0 (Neon gamma_g 0.20-0.40 over I/K 0.05: 4-8; GUESS 4)"
+    tier: calibration
+    unit: "x"
+    value: 4.0
+  invest.g0:
+    note: "V3-96: the growth the cutover investment already expects (a year; GUESS 0.03)"
+    tier: calibration
+    unit: "a year"
+    value: 0.03
+  invest.phi_inf:
+    note: "V3-96: crowding-in of private investment by the stock of finished Plan projects (K of the project gate against the cutover; Neon phi_inf 0.25-0.55 per unit of public capital over private)"
+    tier: calibration
+    unit: "x"
+    value: 0.25
+  invest.lo:
+    note: "V3-96: lowest multiple of the cutover investment the function may give"
+    tier: calibration
+    unit: "x"
+    value: 0.6
+  invest.hi:
+    note: "V3-96: highest multiple (before the ramp limit and the finance cap)"
+    tier: calibration
+    unit: "x"
+    value: 2.0
+  invest.ramp_pts:
+    note: "V3-96: the most private investment may rise in a year, points of output (Neon: +1.2 to +2.0; Young 1995, Collins and Bosworth 1996)"
+    tier: calibration
+    unit: "points of output"
+    value: 1.5
+  invest.fin_on:
+    note: "V3-96: 1 = investment above the cutover level is capped by finance: the retained profit above its cutover level plus a share of the bank credit room plus foreign direct investment (Neon section 3: RE + credit + FDI); 0 = no finance cap"
+    tier: policy
+    unit: "0/1"
+    value: 1
+  invest.ret_share:
+    note: "V3-96: share of the extra profit that is retained and invested (GUESS 0.6)"
+    tier: calibration
+    unit: "share"
+    value: 0.6
+  invest.credit_share:
+    note: "V3-96: share of the bank credit room (the capital-adequacy and liquidity cap less the loans made) that firms take for investment a month (GUESS 0.1)"
+    tier: calibration
+    unit: "a month"
+    value: 0.1
+  invest.mach_cut:
+    note: "V3-96: share of the machinery FX shortfall (the rationed part of the machinery import) that cuts the real investment: 1 = the machine is not delivered, so the capital is not built; 0 = the old path (rationing cut imports only)"
+    tier: policy
+    unit: "share"
+    value: 1.0
+  lewis.on:
+    note: "V3-97: 1 = the general wage index follows a labour-surplus regime (Lewis; Neon section 2): indexation phi_pi to inflation, and real wage growth and a tight-market push only as unemployment nears the turning point; it replaces the Phillips term and the trend of foodp.psi_l and foodp.g_A (not stacked). The unions' own rounds and dearness allowances (labour_core) still push wages above it. 0 = the old rule"
+    tier: policy
+    unit: "0/1"
+    value: 1
+  lewis.u_ltp:
+    note: "V3-97: the unemployment rate of the Lewis turning point (Neon 0.04-0.055)"
+    tier: calibration
+    unit: "share"
+    value: 0.05
+  lewis.kappa:
+    note: "V3-97: steepness of the regime switch (Neon 60-100)"
+    tier: calibration
+    unit: "x"
+    value: 80
+  lewis.gamma_w:
+    note: "V3-97: wage push of a tight labour market, per unit of (u_ltp/u - 1) a year, after the turning point"
+    tier: calibration
+    unit: "a year"
+    value: 0.5
+  lewis.gamma_a:
+    note: "V3-97: share of manufacturing productivity growth passed into wages after the turning point (Neon gamma_a)"
+    tier: calibration
+    unit: "share"
+    value: 0.3
+  lewis.phi_pi:
+    note: "V3-97: indexation of wages to inflation under the regime (Neon: at most 0.8 below the turning point; the old beta_w was 0.7)"
+    tier: calibration
+    unit: "share"
+    value: 0.7
+  lewis.g_surplus:
+    note: "V3-97: trend real wage growth a month while labour is in surplus (set equal to foodp.g_A so the cutover month is unchanged)"
+    tier: calibration
+    unit: "a month"
+    value: 0.0006

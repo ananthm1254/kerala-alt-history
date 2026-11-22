@@ -240,6 +240,36 @@ class Households:
 
     # ---------------------------------------------------------------- helpers shared by calibration and step
     # ---------------------------------------------------------------- the month
+    def _kaleckian(self, sim, base: float, g_obs) -> float:
+        """V3-96 (Neon round 10 section 3): private investment relative to its cutover path, I/I0 = 1 + e_pi (r_prof/r_prof0 - 1) + e_u (u - 1) - e_r (r_real - r_real0) + e_g (g^e - g0) + phi_inf (K - 1),
+        clipped to [lo, hi]; the rise is limited to `ramp_pts` points of output a year (against the multiple of a year ago), and, with fin_on, to the finance of the extra investment:
+        retained extra profit + a share of the bank credit room + foreign direct investment. The baselines are the first month's values, so the first month is unchanged."""
+        s, cal, h, m = sim.state, sim.state.cal, sim.state.hist, sim.m
+        L = lambda k: float(sim.L(k))
+        sec = s.sec
+        out, sur = float(sec.output.sum() - sec.output[11]), float(sec.surplus.sum() - sec.surplus[11])
+        pi = sur / max(out, 1e-9)
+        ch = h["cpi_hist"]
+        infl = float(ch[-1] / ch[-13] - 1.0) if len(ch) >= 13 else 12.0 * float(m.get("pi_lag", 0.0))
+        r_real = float(m.get("r_L", s.sc["lending_rate"])) - infl
+        k = cal.setdefault("kal", {"pi0": pi, "r0": r_real, "share0": base / max(float(m.get("gdp", 1.0)), 1e-9) if "gdp" in m else base / max(float(cal["gdp0"]), 1e-9), "sur0": sur / max(float(ch[-1] / cal["cpi_ref"]), 1e-9), "hist": []})
+        K = float(cal["gate"]["K"]) if "gate" in cal and L("gate.on") > 0 else 1.0
+        g_e = L("invest.g0") if g_obs is None else float(g_obs)
+        raw = (1.0 + L("invest.eps_pi") * (pi / max(k["pi0"], 1e-9) - 1.0) + L("invest.eps_u") * (h.get("u_dl", 1.0) - 1.0) - L("invest.eps_r") * (r_real - k["r0"])
+               + L("invest.eps_g") * (g_e - L("invest.g0")) + L("invest.phi_inf") * (K - 1.0))
+        mult = float(np.clip(raw, L("invest.lo"), L("invest.hi")))
+        hist = k["hist"]
+        if len(hist) >= 12:
+            mult = min(mult, hist[-12] + L("invest.ramp_pts") / 100.0 / max(k["share0"], 1e-9))
+        fin = float("inf")
+        if mult > 1.0 and L("invest.fin_on") > 0.0:
+            re_extra = L("invest.ret_share") * max(0.0, sur / max(float(ch[-1] / cal["cpi_ref"]), 1e-9) - k["sur0"])
+            fin = 1.0 + (re_extra + L("invest.credit_share") * float(h.get("credit_room", 0.0)) + float(m.get("fdi_in", 0.0))) / max(base, 1e-9)
+            mult = max(1.0, min(mult, fin))
+        hist.append(mult)
+        m["kal"] = {"raw": raw, "mult": mult, "fin_cap": fin, "pi": pi / max(k["pi0"], 1e-9), "r_real": r_real, "g_e": g_e, "K": K}
+        return mult
+
     def step(self, sim) -> None:
         s, cal, h, m = sim.state, sim.state.cal, sim.state.hist, sim.m
         c = s.cells
@@ -321,7 +351,10 @@ class Households:
         Cc = np.where(P > 0, Cc, 0.0)
         sav = Yd + R - Cc
         inv = np.minimum(cal["iota"] * Ye, 0.5 * np.maximum(V + sav, 0.0))      # housing and small-enterprise investment follow expected income (V3-26)
-        inv = inv * float(np.clip(1.0 + float(sim.L("growth.inv_beta")) * (h.get("u_dl", 1.0) - 1.0), 0.7, 1.5))      # V3-91: investment responds to utilisation of the demand-led sectors against the cutover
+        if float(sim.L("invest.kal_on")) > 0.0:                         # V3-96: the Kaleckian function replaces the accelerator below (not stacked)
+            inv = inv * self._kaleckian(sim, float(inv.sum()), g12 if len(qr) >= 24 else None)
+        else:
+            inv = inv * float(np.clip(1.0 + float(sim.L("growth.inv_beta")) * (h.get("u_dl", 1.0) - 1.0), 0.7, 1.5))      # V3-91: investment responds to utilisation of the demand-led sectors against the cutover
         c.cons = Cc
         m["seasf"], m["Pc"] = seasf, Pc
         c.deposits = V + sav - inv

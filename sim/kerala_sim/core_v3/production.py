@@ -93,6 +93,14 @@ class Production:
             eta = float(sim.L("foodp.eta_w"))
             h["pi_bar"] = eta * pi1 + (1.0 - eta) * h.get("pi_bar", 0.0)
             dlw = float(sim.L("foodp.beta_w")) * h["pi_bar"] + float(sim.L("foodp.psi_l")) * (u_ref - u_prev) + float(sim.L("foodp.g_A"))
+            if float(sim.L("lewis.on")) > 0.0:                    # V3-97: the labour-surplus regime replaces the Phillips term and the trend (Neon section 2)
+                u_l = max(float(u_prev), 1e-3)
+                sw = 1.0 / (1.0 + float(np.exp(np.clip(float(sim.L("lewis.kappa")) * (u_l - float(sim.L("lewis.u_ltp"))), -40.0, 40.0))))
+                gA = float(np.mean(h["growth_tfp"][6:11])) if "growth_tfp" in h else 1.0
+                dA = float(np.log(max(float(h["growth_tfp"][7]), 1e-9) / max(h.get("lewis_A_prev", 1.0), 1e-9))) if "growth_tfp" in h else 0.0
+                h["lewis_A_prev"] = float(h["growth_tfp"][7]) if "growth_tfp" in h else 1.0
+                push = float(sim.L("lewis.gamma_w")) / 12.0 * max(0.0, float(sim.L("lewis.u_ltp")) / u_l - 1.0) + float(sim.L("lewis.gamma_a")) * dA
+                dlw = float(sim.L("lewis.phi_pi")) * h["pi_bar"] + (1.0 - sw) * float(sim.L("lewis.g_surplus")) + sw * (push + float(sim.L("foodp.g_A")))
             h["wi"] = h["wi"] * np.exp(np.clip(dlw, -0.02, 0.03))
         else:
             dlw = float(sim.L("wage.index")) * pi + float(sim.L("wage.phillips")) * (u_ref - u_prev) / 1.0                 + float(sim.L("wage.real_growth")) / 12.0

@@ -23,7 +23,7 @@ def test_neutral_when_not_binding():
 
 
 def test_fx_shortage_slows_projects_freezes_and_mothballs():
-    sim, h = mk(14, rbk__cover_halt=5.0)
+    sim, h = mk(14, rbk__cover_halt=5.0, gate__fx_mode=0)               # V3-92: the old freeze (the smooth factor never freezes on FX alone)
     g = [r["gate"] for r in h]
     assert min(x["v"] for x in g) == 0.0 and any(x["freeze"] for x in g)
     assert g[-1]["spent"] < 0.6 * g[-1]["budget"]                      # overhead only (0.05 for the mothballed half, 0.25 x ... for the rest)

@@ -56,6 +56,7 @@ class Finance:
         h["E_float"] = 1.0
         h["dev_mult"], h["dev_below"], h["dev_last"], h["dev_log"], h["dev_credit_due"] = 1.0, 0, -999, [], 0.0
         h["loans_prev"] = loans
+        h["tr"], h["proj_credit_due"], h["fdi_stock"], h["fdi_gdp"] = [], 0.0, 0.0, 0.0                  # V3-94/95: the credit tranches (IMF and project) and the FDI stock
 
     @staticmethod
     def _gov_outflow0(f) -> float:
@@ -77,7 +78,7 @@ class Finance:
             return z, 0.0
         fc = cal["fin"]
         settle = lv("india.settle_share") * h["in_val_prev"] if lv("india.on") > 0 else 0.0
-        F = float(X_total) + float(m["income_sources"][3]) + settle + fc["aid0"] * lv("aid.scale") * m["E"] - fc["red_ext"] * -L.p("gov", "gov_debt_ext") - m["int_ext"] + float(h.get("dev_credit_due", 0.0))
+        F = float(X_total) + float(m["income_sources"][3]) + settle + fc["aid0"] * lv("aid.scale") * m["E"] - m["red_ext_now"] - m["int_ext"] + float(h.get("dev_credit_due", 0.0)) + float(h["proj_credit_due"]) + m["fdi_in"] - m["fdi_repat"]
         R, floor = L.fx_reserves(), self.floor_abs(sim)
         A = max(0.0, F + lv("ration.draw") * (R - floor))
         fixed = float(m["hh_direct_import"]) + float(m["M_gov"]) + float(h.get("rice_val_prev", 0.0))
@@ -118,6 +119,22 @@ class Finance:
         m["int_gb"] = (br + fc["r_gb_spread"]) / 12.0 * L.p("bank", "gov_debt_dom")
         m["int_wm"] = fc["r_wm"] / 12.0 * L.p("rbk", "gov_debt_dom")
         m["int_ext"] = fc["r_ext"] / 12.0 * -L.p("gov", "gov_debt_ext") * m["E"]
+        m["red_ext_now"] = fc["red_ext"] * -L.p("gov", "gov_debt_ext")
+        m["tr_rep"] = []
+        if float(sim.L("credit.terms")) > 0.0 and sim.state.hist["tr"]:             # V3-94: tranches carry their own interest and repayment schedule; the old stock keeps the old rates
+            tr, n = sim.state.hist["tr"], sim.n_month()
+            T_out = sum(t["out"] for t in tr)
+            generic = max(0.0, -L.p("gov", "gov_debt_ext") - T_out)
+            m["int_ext"] = fc["r_ext"] / 12.0 * generic * m["E"] + sum(t["rate"] / 12.0 * t["out"] for t in tr)
+            rep = []
+            for t in tr:
+                age = n - t["n0"]
+                r_ = min(t["out"], t["amt"] / max(t["mat"] - t["grace"], 1.0)) if t["grace"] < age <= t["mat"] else 0.0
+                rep.append(r_)
+            m["tr_rep"] = rep
+            m["red_ext_now"] = fc["red_ext"] * generic + sum(rep)
+        m["fdi_in"] = float(sim.L("fdi.lakh_pa")) / 12.0                                # V3-95: dated FDI inflow and the profit remittance on its stock
+        m["fdi_repat"] = float(sim.L("fdi.repat")) / 12.0 * sim.state.hist["fdi_stock"]
         profit = m["int_loans"] + m["int_gb"] - m["int_hh"]
         m["bank_profit"] = profit
         f_target = cal["firm_dep0"] * h_out_ratio(sim)
@@ -148,12 +165,17 @@ class Finance:
         P.append(("interest:market_loans", "gov", "bank", m["int_gb"]))
         P.append(("interest:ways_means", "gov", "rbk", m["int_wm"]))
         P.append(("interest:external_debt", "gov", "row", m["int_ext"]))
+        if m["fdi_in"] != 0.0 or m["fdi_repat"] != 0.0:                                      # V3-95: foreign direct investment into the firms, and its profits remitted
+            P.append(("transfer:fdi", "row", "firm", m["fdi_in"]))
+            P.append(("transfer:fdi_repat", "firm", "row", m["fdi_repat"]))
+            h["fdi_stock"] += m["fdi_in"] - m["fdi_repat"]
+            h["fdi_gdp"] = 12.0 * m["fdi_in"] / max(12.0 * float(m.get("gdp", 1.0)), 1e-9)
         fx0 = L.fx_reserves()
         rows_in = sum(a for k, f_, t, a in P if f_ == "row")
         rows_out = sum(a for k, f_, t, a in P if t == "row")
         if float(sim.L("ration.on")) > 0.0:                    # V3-85: the backstop. The allowance is an estimate; the floor is a rule: invisibles are cut to hold it
             cr = float(h.get("dev_credit_due", 0.0))
-            net = rows_in - rows_out + fc["aid0"] * float(sim.L("aid.scale")) * m["E"] - fc["red_ext"] * -L.p("gov", "gov_debt_ext") + cr
+            net = rows_in - rows_out + fc["aid0"] * float(sim.L("aid.scale")) * m["E"] - m["red_ext_now"] + cr + float(h["proj_credit_due"])
             over = self.floor_abs(sim) - (fx0 + net)
             if over > 1e-9:
                 for i, (k, f_, t, a) in enumerate(P):
@@ -167,7 +189,7 @@ class Finance:
         # ---- financial side: government borrowing and redemptions
         aid = fc["aid0"] * float(sim.L("aid.scale")) * m["E"]
         red_dom = fc["red_dom"] * -L.p("gov", "gov_debt_dom")
-        red_ext = fc["red_ext"] * -L.p("gov", "gov_debt_ext")
+        red_ext = m["red_ext_now"]
         # redemptions: paid to the banks and the RBK in proportion to their holdings, and abroad
         dom_b, dom_r = L.p("bank", "gov_debt_dom"), L.p("rbk", "gov_debt_dom")
         tot_d = max(dom_b + dom_r, 1e-9)
@@ -177,6 +199,14 @@ class Finance:
         cr = float(h.get("dev_credit_due", 0.0))
         if cr > 0.0:                                             # V3-86: the stabilisation credit agreed with the devaluation (an external loan on the ledger's row bond)
             L.bond("row", cr, ext=True); aid += cr; h["dev_credit_due"] = 0.0
+            if float(sim.L("credit.terms")) > 0.0:
+                h["tr"].append({"kind": "imf", "amt": cr, "out": cr, "n0": sim.n_month(), "rate": float(sim.L("dev.imf_rate")), "grace": float(sim.L("dev.imf_grace")), "mat": float(sim.L("dev.imf_maturity"))})
+        pc = float(h["proj_credit_due"])
+        if pc > 0.0:                                             # V3-94: Western project credit tied to Plan spending (concessional tranche)
+            L.bond("row", pc, ext=True); aid += pc; h["proj_credit_due"] = 0.0
+            h["tr"].append({"kind": "proj", "amt": pc, "out": pc, "n0": sim.n_month(), "rate": float(sim.L("credit.proj.rate")), "grace": float(sim.L("credit.proj.grace")), "mat": float(sim.L("credit.proj.maturity"))})
+        for t, r_ in zip(h["tr"], m["tr_rep"]):
+            t["out"] -= r_
         target = cal["treas_months"] * max(1.0, sum(a for k, f_, t, a in P if f_ == "gov") + red_dom + red_ext)
         need = target - L.p("gov", "deposits")
         m["gov_need"] = need
@@ -196,6 +226,7 @@ class Finance:
         # ---- balance of payments: the change in reserves is the sum of the abroad flows (aid and debt service included)
         m["bop_flows"] = (sum(a for k, f_, t, a in P if f_ == "row") - sum(a for k, f_, t, a in P if t == "row")) + aid - red_ext
         m["bop_dR"] = L.fx_reserves() - fx0
+        h["proj_credit_due"] = (float(sim.L("credit.proj.share")) * float(m["Plan"]) + float(sim.L("credit.proj.lakh_pa")) / 12.0) if float(sim.L("credit.terms")) > 0.0 else 0.0
         self._cover_rule(sim)
         h["bop_dR_prev"] = float(m["bop_dR"])
 
@@ -207,11 +238,12 @@ class Finance:
         s, h, m = sim.state, sim.state.hist, sim.m
         lv = lambda k: float(sim.L(k))
         c3 = float(m["cover"])                                                  # Neon's cover: reserves over the 3-month mean of imports
-        h["dev_below"] = h["dev_below"] + 1 if c3 < lv("dev.cover") else 0
+        gap = max(0.0, 1.0 - float(h.get("rer_q", 1.0)))
+        rer_trig = lv("dev.rer_gap") > 0.0 and gap >= lv("dev.rer_gap") and c3 < lv("dev.rer_cover")          # V3-93: the real exchange rate has been overvalued past the trigger while the cover is under its looser line
+        h["dev_below"] = h["dev_below"] + 1 if (c3 < lv("dev.cover") or rer_trig) else 0
         n = sim.n_month()
         E_now = lv("fx.border_mult") * h["dev_mult"]
         auto = lv("dev.auto") > 0 and int(lv("fx.regime")) == 0
-        gap = max(0.0, 1.0 - float(h.get("rer_q", 1.0)))
         step = float(np.clip(lv("dev.step_base") + lv("dev.step_rer") * gap, lv("dev.step_min"), lv("dev.step_max")))
         due = auto and h["dev_below"] >= lv("dev.months") and n - h["dev_last"] >= lv("dev.min_interval") and E_now < lv("dev.max_total")
         if auto and c3 < lv("dev.credit_cover") and n - h.setdefault("dev_credit_last", -999) >= lv("dev.credit_cooldown") and not due:      # stage 3: the stabilisation credit
@@ -265,6 +297,7 @@ class Finance:
             L.loan("bank", "firm", dl)
         fill = (loans + dl) / max(Ld, 1e-9)
         tight = Ld / max(Lmax, 1e-9)
+        h["credit_room"] = max(0.0, Lmax - (loans + dl))                       # V3-96: the room the firms' investment may borrow into next month
         m["credit"] = {"Ld": Ld, "Lcar": Lcar, "Lliq": Lliq, "Lmax": Lmax, "loans": loans + dl, "fill": fill, "tight": tight}
         br = m["bank_rate"]
         r_eff = br + cal["s0"] + float(sim.L("credit.s_tight")) * max(0.0, tight - float(sim.L("credit.tight_knee"))) + float(sim.L("credit.s_npl")) * npl      # Neon round 1: r_eff = r_base + nu max(0, L/Lmax - knee)

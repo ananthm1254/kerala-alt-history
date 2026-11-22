@@ -266,6 +266,11 @@ class DemandCore:
         M_other = cal["M_other_firm0"] * (m["gdp"] / s.marks["output_month_lakh"]) * m["E"] * m["import_world"]
         rc, ro = sim.finance.ration(sim, M, M_other, float(X_nom.sum()))                   # V3-85: the reserve floor
         M = M * (1.0 - rc)
+        if float(sim.L("invest.mach_cut")) > 0.0:                                     # V3-96: the machinery that is not delivered (licences and rationing) is capital that is not built
+            jm = IMPORT_GROUPS.index("machinery")
+            short = max(0.0, float(Mdem[jm] - M[jm])) / max(float(PMg[jm]), 1e-9)
+            I_real = max(0.3 * I_real, I_real - float(sim.L("invest.mach_cut")) * short)
+            m["mach_short"] = short
         spill = (Mdem - M)
         m["M_g"], m["M_dem"] = M, Mdem
         m["M_other_firm"] = M_other * (1.0 - ro)

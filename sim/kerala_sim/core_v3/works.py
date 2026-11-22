@@ -66,7 +66,7 @@ class Works:
         gY = np.clip((qs / np.maximum(self.q_prev, 1e-9) - 1.0) * 12.0, 0.0, 0.15) if self.q_prev is not None else np.zeros(5)      # annualised output growth of the sector
         self.q_prev = qs.copy()
         verd = np.asarray(sim.L("growth.verdoorn"), float) * gY                                                          # Kaldor-Verdoorn learning by doing
-        logi = L("growth.alpha_H") * lit * (1.0 - ratio) * ratio                                                         # logistic catch-up; the FDI term is held at zero (no FDI stock in v3)
+        logi = (L("growth.alpha_H") + L("growth.alpha_fdi") * float(h.get("fdi_gdp", 0.0))) * lit * (1.0 - ratio) * ratio                 # logistic catch-up; V3-95: the FDI term, alpha_fdi x H x FDI/Y (annual share)
         self.lnA = self.lnA + (L("growth.g_inn") + logi + verd) / 12.0
         K = float(cal["gate"]["K"]) if "gate" in cal and L("gate.on") > 0 else 1.0
         tfp = np.ones(13)

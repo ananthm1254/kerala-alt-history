@@ -58,7 +58,9 @@ class ProjectGate:
         n = sim.n_month()
         # ---- free reserves and the three speed ratios
         imp = float(np.mean(h["imports_hist"][-12:]))
-        R_free = max(0.0, L.fx_reserves() - lv("rbk.cover_halt") * imp)
+        smooth = lv("gate.fx_mode") > 0                                      # V3-92: the FX the Plan can use is the reserve above the floor plus a margin (the rationing's own reserve floor), not above the halt line
+        ref = lv("rbk.reserve_floor_months") + lv("gate.fx_margin") if smooth else lv("rbk.cover_halt")
+        R_free = max(0.0, L.fx_reserves() - ref * imp)
         N = g["N"]
         Lop = g["Lop0"] * g["K"]
         S_L = np.maximum(N - Lop, 0.0)
@@ -67,7 +69,11 @@ class ProjectGate:
         rho_L = np.minimum(1.0, S_L / np.maximum(D_L, 1e-12))
         active_w = {int(j): sum(1.0 for md in g["coh"][int(j)]["moth"] if not md) / g["T"][int(j)] for j in J}
         fxd = g["fx_share"] * budget * sum(a[j] * active_w[int(j)] for j in J)       # committed FX a month of the active cohorts at full speed
-        rho_fx = min(1.0, R_free / max(lv("gate.fx_horizon") * fxd, 1e-9))
+        if smooth:
+            x_fx = min(1.0, R_free / max(lv("gate.fx_slope") * fxd, 1e-9))
+            rho_fx = lv("gate.fx_min") + (1.0 - lv("gate.fx_min")) * x_fx          # a smooth factor: the local-content spending goes on at fx_min, the imported part follows the headroom
+        else:
+            rho_fx = min(1.0, R_free / max(lv("gate.fx_horizon") * fxd, 1e-9))
         gd = L.p("gov", "deposits")
         rho_fin = min(1.0, gd / max(lv("gate.fin_months") * budget, 1e-9))
         rho_min = min(rho_fx, float(rho_L.min()), rho_fin)

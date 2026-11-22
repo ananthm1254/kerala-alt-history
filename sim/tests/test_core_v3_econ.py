@@ -115,7 +115,7 @@ def test_devaluation_30pct_cpi_effect(state):
         return build(levers=lv, state=state).run(18)
     b, d = run(False), run(True)
     rise = d[17]["cpi"] / b[17]["cpi"] - 1.0                              # twelve months after the devaluation
-    assert 0.06 <= rise <= 0.15, rise                                     # V3-54: a larger imported rice leg lifts pass-through (0.13); V3-65: 0.141 with the crop layer
+    assert 0.06 <= rise <= 0.16, rise  # V3-93: 0.153 with the slower pass-through and the Growth 2 pieces;                                     # V3-54: a larger imported rice leg lifts pass-through (0.13); V3-65: 0.141 with the crop layer
     b1, d1 = run(False, 1), run(True, 1)
     assert 0.06 <= d1[17]["cpi"] / b1[17]["cpi"] - 1.0 <= 0.20            # V3-56: with the export response to the real rate the devaluation adds demand (0.17)
     ration_rel = d[17]["Pg"][0] / b[17]["Pg"][0]
