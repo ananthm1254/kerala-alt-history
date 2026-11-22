@@ -214,3 +214,20 @@ What exists now:
   - `crosswalk.DIVISIONS` is a fixed five-name tuple. It is also used by state.py, migration.py, localbodies.py, politics_lb.py and steer.py, so new or renamed divisions need it made dynamic.
   - Levers set per division (the legacy migration factors, `div_capital_dispersion`) must name a division and its date.
 - The four Second Plan growth poles are tied to taluks (Kochi, Kozhikode, Thiruvananthapuram, Mangalore), not to divisions, so a redraw leaves them in place.
+
+## 12. Revised order (user, 2026-11-22: "Yes, move it up")
+The crop and commodity detail moves ahead of the round-3 engines, because diffusion, labour relations (plantation, coir and cashew unions) and the real exchange rate act on crops and commodities. Sections 9 and 10 are otherwise unchanged. The order after step 6 is now:
+1. Parity and calibration of step 6 (step 6c, in progress).
+2. Comparison of the design against Gemini's recommendations, plus the final Gemini round questions.
+3. **Crop and commodity layer.**
+   - Physical area, yield, tonnes and price for each crop: rice, coconut, tapioca, pepper, cardamom, tea, rubber, coffee, cashew and arecanut.
+   - The same for fish catch by boat type, and for coir and cashew processing.
+   - It aggregates into the production sectors and feeds exports by commodity, with the destination split between India and the rest of the world, and dated export duties by commodity.
+   - Reuse the legacy agriculture_v2, plantations (physical tonnes, T-0122) and fisheries kits where possible.
+   - The cutover must be neutral: the sector totals are unchanged.
+4. Round-3 engines (section 10): labour relations, state capacity, diffusion, culture.
+5. Infrastructure, with the urban engine (section 11).
+6. Society facades. **Remittances abroad** (a stock of emigrants by skill and destination, wages abroad and remittance shares) goes with migration here, and must be done before the year runs reach 1973.
+7. Shocks and boundary.
+8. Minor domains.
+9. The remaining economic detail: households beyond the slice, ration leakage if state capacity has not covered it, and the annual-accounts output check (every figure the year cycle's annual write-up reads) before v3 runs a real year.
