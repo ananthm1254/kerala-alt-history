@@ -78,7 +78,7 @@ class Finance:
             return z, 0.0
         fc = cal["fin"]
         settle = lv("india.settle_share") * h["in_val_prev"] if lv("india.on") > 0 else 0.0
-        F = float(X_total) + float(m["income_sources"][3]) + settle + fc["aid0"] * lv("aid.scale") * m["E"] - m["red_ext_now"] - m["int_ext"] + float(h.get("dev_credit_due", 0.0)) + float(h["proj_credit_due"]) + m["fdi_in"] - m["fdi_repat"] - m.get("own_row_net", 0.0)
+        F = float(X_total) + float(m["income_sources"][3]) + settle + fc["aid0"] * lv("aid.scale") * m["E"] - m["red_ext_now"] - m["int_ext"] + float(h.get("dev_credit_due", 0.0)) + float(h["proj_credit_due"]) + m["fdi_in"] - m["fdi_repat"] - m.get("fdi_exit", 0.0) - m.get("own_row_net", 0.0)
         R, floor = L.fx_reserves(), self.floor_abs(sim)
         A = max(0.0, F + lv("ration.draw") * (R - floor))
         fixed = float(m["hh_direct_import"]) + float(m["M_gov"]) + float(h.get("rice_val_prev", 0.0))
@@ -135,6 +135,8 @@ class Finance:
             m["red_ext_now"] = fc["red_ext"] * generic + sum(rep)
         m["fdi_in"] = float(sim.L("fdi.lakh_pa")) / 12.0                                # V3-95: dated FDI inflow and the profit remittance on its stock
         m["fdi_repat"] = float(sim.L("fdi.repat")) / 12.0 * sim.state.hist["fdi_stock"]
+        if float(sim.L("fdi.endo.on")) > 0.0:                                          # V3-253: FDI by sector from the logit, the pipeline and the completed capital (fdi_core)
+            sim.fdi.pre(sim)
         sim.ownership.pre(sim)                                                          # V3-239: the ownership layer (own.on): profit on the change of owners, sales, the FDI profit by sector
         profit = m["int_loans"] + m["int_gb"] - m["int_hh"]
         m["bank_profit"] = profit
@@ -166,10 +168,12 @@ class Finance:
         P.append(("interest:market_loans", "gov", "bank", m["int_gb"]))
         P.append(("interest:ways_means", "gov", "rbk", m["int_wm"]))
         P.append(("interest:external_debt", "gov", "row", m["int_ext"]))
-        if m["fdi_in"] != 0.0 or m["fdi_repat"] != 0.0:                                      # V3-95: foreign direct investment into the firms, and its profits remitted
+        if m["fdi_in"] != 0.0 or m["fdi_repat"] != 0.0 or m.get("fdi_exit", 0.0) != 0.0:                                      # V3-95: foreign direct investment into the firms, and its profits remitted
             P.append(("transfer:fdi", "row", "firm", m["fdi_in"]))
             P.append(("transfer:fdi_repat", "firm", "row", m["fdi_repat"]))
-            h["fdi_stock"] += m["fdi_in"] - m["fdi_repat"]
+            if m.get("fdi_exit", 0.0) != 0.0:
+                P.append(("transfer:fdi_exit", "firm", "row", m["fdi_exit"]))                         # V3-253: capital leaving, paid out in foreign exchange
+            h["fdi_stock"] += m["fdi_in"] - m["fdi_repat"] - m.get("fdi_exit", 0.0)
             h["fdi_gdp"] = 12.0 * m["fdi_in"] / max(12.0 * float(m.get("gdp", 1.0)), 1e-9)
         P.extend(m.get("own_posts", ()))                                                       # V3-239: profit abroad or kept at home, the state's receipt, instalments of a sale
         fx0 = L.fx_reserves()

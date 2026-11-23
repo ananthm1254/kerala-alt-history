@@ -28,6 +28,7 @@ from .hazard_core import HazardCore
 from .export_slide import ExportSlide
 from .export_support import ExportSupport
 from .ownership import Ownership
+from .fdi_core import FdiCore
 from .urban_core import UrbanCore
 from .sport_core import SportCore
 from .diffusion_core import DiffusionCore
@@ -75,6 +76,7 @@ class Sim:
         self.infra = InfraCore()                                                       # V3-104: the physical infrastructure stocks and what they constrain (infra.on)
         self.urban = UrbanCore()                                                   # V3-204: urban reporter (urban.on)
         self.sport = SportCore()                                                   # V3-205: sport reporter (sport.on)
+        self.fdi = FdiCore()                                                       # V3-253: FDI that responds to conditions (fdi.endo.on); called from finance.pre
         self.ownership = Ownership()                                              # V3-239: who owns each sector's surplus; called from finance.pre (own.on)
         self.slide = ExportSlide()                                                 # V3-249: sliding-scale windfall export duty and the Commodity Stabilisation Fund (export.slide.on)
         self.support = ExportSupport()                                             # V3-250: export credit and the export promotion stock (export.credit.on, export.promo.on)
@@ -109,7 +111,7 @@ class Sim:
         self.order.append(self.facades.step)
         self.order.append(self.urban.step)
         self.order.append(self.sport.step)
-        self.order += [self.slide.after, self.support.after, self.infra.after, self.education.record, self.health.record]                  # V3-79: the drivers the health and education cores read next month (end of month)
+        self.order += [self.fdi.after, self.slide.after, self.support.after, self.infra.after, self.education.record, self.health.record]                  # V3-79: the drivers the health and education cores read next month (end of month)
         self._calibrate()
         self._year = {"out": 0.0, "sales": 0.0, "dinv": 0.0, "months": 0}
         self._rice_acct = float(state.sec.inventory[0])
@@ -128,7 +130,7 @@ class Sim:
 
     def _calibrate(self) -> None:
         self.m = {"posts": []}
-        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.portfolio, self.gate, self.works, self.rer, self.groups, self.demography, self.labour, self.diffusion, self.education, self.health, self.infra, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else []), self.statecap, self.culture, self.facades, self.hazards, self.slide, self.support, self.urban, self.sport, self.ownership):
+        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.portfolio, self.gate, self.works, self.rer, self.groups, self.demography, self.labour, self.diffusion, self.education, self.health, self.infra, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else []), self.statecap, self.culture, self.facades, self.hazards, self.slide, self.support, self.urban, self.sport, self.ownership, self.fdi):
             c.calibrate(self)
         self.state.cal["calibrated"] = True
 

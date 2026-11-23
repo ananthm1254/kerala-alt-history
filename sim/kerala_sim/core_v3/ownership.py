@@ -125,5 +125,7 @@ class Ownership:
         w = np.array(sim.L("own.fdi_sector"), float)
         fdi_p = float(m.get("fdi_repat", 0.0)) * w
         fdi_share = np.where(sur > 0, fdi_p / np.maximum(payout * sur, 1e-9), 0.0)
+        if m.get("fdi_endo"):                                                    # V3-253 (closes V3-242): only completed foreign capital is owned; its profit is what fdi_core remits by sector
+            fdi_p, fdi_share = np.asarray(m["fdi"]["rem_i"], float), np.asarray(m["fdi"]["omega"], float)
         m["own"] = {"profit_eu": firm_net["eu"], "profit_in": firm_net["in"], "state_receipt": state_in, "sale_paid_dom": paid_dom, "sale_paid_state": paid_state, "fdi_profit": float(fdi_p.sum()),
                     "row_net": m["own_row_net"] + float(m.get("fdi_repat", 0.0)), "eu_share": sh_eff["eu"].copy(), "in_share": sh_eff["in"].copy(), "fdi_share": fdi_share, "sales": sold_now}

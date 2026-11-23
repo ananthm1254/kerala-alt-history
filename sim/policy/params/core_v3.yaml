@@ -5552,3 +5552,343 @@ levers:
     tier: policy
     unit: "switch"
     value: 1
+  fdi.endo.on:
+    note: "V3-253 (FDI-RESPONSE.md, Neon Prompt C): 1 = foreign direct investment follows a conditional logit over Kerala and six rivals (pipeline, completed capital, profit split, footloose exit; fdi_core.py); 0 = the V3-95 hand-set path (fdi.lakh_pa, fdi.repat x stock), bit-identical"
+    tier: policy
+    unit: "switch"
+    value: 1
+  fdi.calib_target:
+    note: "V3-253: the 1962-65 mean FDI (Rs lakh a year) the Kerala logit constant is solved to at the cutover = the V3-95 path (0, 0, 80, 80 lakh a year; mean 40). A calibration target, not a path"
+    tier: calibration
+    unit: "lakh a year"
+    value: 40.0
+  fdi.const_adj:
+    note: "V3-253: dated scenario shift of Kerala's logit constant on top of the calibrated one (0 = none; +1 = e times the odds)"
+    tier: policy
+    unit: "logit points"
+    value: 0.0
+  fdi.pool:
+    note: "V3-253: the regional pool of manufacturing FDI into developing Asia, USD million a year at 1960, 65, 70, 75, 80, 85 (linear between, flat after): US outflows (BEA) and Japanese notifications (MoF), Hydrogen round 12 item 8 (estimates, flag E for the US series)"
+    tier: calibration
+    unit: "USD million a year"
+    value: {"us": [25, 55, 115, 240, 490, 560], "jp": [12, 32, 96, 367, 724, 460]}
+  fdi.pool.scale:
+    note: "V3-253: multiplier on the whole pool (policy: a global shift in offshoring; 1 = the table)"
+    tier: policy
+    unit: "x"
+    value: 1.0
+  fdi.pool.sector:
+    note: "V3-253: the shares of the pool that sectors can win (GUESS; factories 0.55, other traditional 0.12, IT and business 0.08, trade, transport and tourism 0.10, coir 0.03, cashew 0.03, finance and real estate 0.03, fisheries and construction 0.02 each, plantations and forestry 0.01 each). Replaces own.fdi_sector when fdi.endo.on = 1 (the ownership layer reads completed capital instead)"
+    tier: calibration
+    unit: "share by sector"
+    value: [0.0, 0.01, 0.03, 0.03, 0.02, 0.01, 0.12, 0.55, 0.02, 0.1, 0.03, 0.0, 0.08]
+  fdi.export_class:
+    note: "V3-253: 1 = export-oriented manufacturing class (wage-sensitive, zone-eligible, footloose): coir, cashew, other traditional, factories, IT and business; 0 = resource or home-market FDI (GUESS)"
+    tier: calibration
+    unit: "0/1 by sector"
+    value: [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1]
+  fdi.beta.bw:
+    note: "V3-253: RULC elasticity (Neon: 1.2 electronics and garments, 0.3 agro and heavy); [export class, home-market class]"
+    tier: calibration
+    unit: "elasticity"
+    value: [1.2, 0.3]
+  fdi.beta.bt:
+    note: "V3-253: tax semi-elasticity per unit of effective tax (Neon: 2.0 export zone, 1.0 other; per percentage point 0.02); [export class, home-market class]"
+    tier: calibration
+    unit: "elasticity"
+    value: [2.0, 1.0]
+  fdi.beta.be:
+    note: "V3-253: export incentive effect (GUESS; Neon gives no value); [export class, home-market class]"
+    tier: calibration
+    unit: "elasticity"
+    value: [4.0, 1.0]
+  fdi.beta.bz:
+    note: "V3-253: free-trade-zone effect (Neon 1.1 at full package); [export class, home-market class]"
+    tier: calibration
+    unit: "elasticity"
+    value: [1.1, 0.0]
+  fdi.beta.beq:
+    note: "V3-253: equity and licensing friction (Neon 0.9 export, 0.4 domestic); [export class, home-market class]"
+    tier: calibration
+    unit: "elasticity"
+    value: [0.9, 0.4]
+  fdi.beta.bfx:
+    note: "V3-253: REER elasticity (Neon 0.5); [export class, home-market class]"
+    tier: calibration
+    unit: "elasticity"
+    value: [0.5, 0.5]
+  fdi.beta.binf:
+    note: "V3-253: infrastructure elasticity (Neon 1.0); [export class, home-market class]"
+    tier: calibration
+    unit: "elasticity"
+    value: [1.0, 1.0]
+  fdi.beta.bL:
+    note: "V3-253: militancy penalty per SD of strike days (Neon -0.8 export, -0.4 other); [export class, home-market class]"
+    tier: calibration
+    unit: "elasticity"
+    value: [0.8, 0.4]
+  fdi.beta.bP:
+    note: "V3-253: political stability effect on attractiveness (GUESS); [export class, home-market class]"
+    tier: calibration
+    unit: "elasticity"
+    value: [2.0, 1.0]
+  fdi.beta.bA:
+    note: "V3-253: agglomeration elasticity (Neon 0.7 electronics, 0.4 general); [export class, home-market class]"
+    tier: calibration
+    unit: "elasticity"
+    value: [0.7, 0.4]
+  fdi.mil.sd:
+    note: "V3-253: one standard deviation of strike man-days per 1,000 organised workers across the sites (GUESS 300 from the 1960-85 table, which runs 0-1,190)"
+    tier: calibration
+    unit: "days per 1,000 a year"
+    value: 300.0
+  fdi.mil.normal:
+    note: "V3-253: Kerala's normal strike intensity, days per 1,000 organised workers a year, the 1957-61 mean (Neon: 3-4 times Malaysia's 112-145; India 430-540; GUESS 450). The reputation starts here; the month's intensity is this x labour's mandays lost over their month-1 level"
+    tier: calibration
+    unit: "days per 1,000 a year"
+    value: 450.0
+  fdi.mil.up:
+    note: "V3-253: monthly rate at which the reputation rises to unrest above the normal band (Neon lambda_up 0.25)"
+    tier: calibration
+    unit: "a month"
+    value: 0.25
+  fdi.mil.dn:
+    note: "V3-253: monthly rate at which a bad reputation is lived down (Neon lambda_dn 0.025, half-life about 28 months)"
+    tier: calibration
+    unit: "a month"
+    value: 0.025
+  fdi.mil.band:
+    note: "V3-253: unrest below normal x (1 + band) does not raise the reputation (Neon review point 9: hysteresis acts on excess unrest only; GUESS 0.25)"
+    tier: calibration
+    unit: "share"
+    value: 0.25
+  fdi.rho_m:
+    note: "V3-253: monthly discount rate for the present-value effective tax over the 120-month horizon (GUESS 0.01)"
+    tier: calibration
+    unit: "a month"
+    value: 0.01
+  fdi.hol.theta:
+    note: "V3-253: share of profit eligible for a tax holiday, [export class, home-market class] (GUESS 1.0, 0.4)"
+    tier: calibration
+    unit: "share"
+    value: [1.0, 0.4]
+  fdi.tax.stat:
+    note: "V3-253: Kerala's statutory tax on foreign profit (Neon 1961 tau_eff about 0.50; India 45-55 percent in the table)"
+    tier: policy
+    unit: "rate"
+    value: 0.5
+  fdi.hol.months:
+    note: "V3-253: Kerala's tax holiday in months for eligible profit (0 = none, as 1961)"
+    tier: policy
+    unit: "months"
+    value: 0.0
+  fdi.exp:
+    note: "V3-253: export incentive as a share of export value (Neon 1961: 0.02; cap 0.25)"
+    tier: policy
+    unit: "share"
+    value: 0.02
+  fdi.ftz:
+    note: "V3-253: 1 = an export processing zone is open in Kerala (the zone's build cost through works is held); FTZ_eff = ftz x qadm x (0.35 + 0.65 ucurb)"
+    tier: policy
+    unit: "0/1"
+    value: 0.0
+  fdi.ftz.qadm:
+    note: "V3-253: customs and single-window quality in the zone (0-1; GUESS 0.6)"
+    tier: policy
+    unit: "index"
+    value: 0.6
+  fdi.ftz.ucurb:
+    note: "V3-253: the labour regime in the zone (0 = full union rights as at Kandla, 1 = strike ban as in Malaysia 1967)"
+    tier: policy
+    unit: "index"
+    value: 0.0
+  fdi.eq:
+    note: "V3-253: equity and licensing friction (0 = 100 percent foreign equity allowed, 1 = strict minority cap; Neon 1961: 0.75). own.cap, when set, raises it (cap 0.4 = 1.0)"
+    tier: policy
+    unit: "index"
+    value: 0.75
+  fdi.fxban:
+    note: "V3-253: 1 = a foreign-exchange ban closes the investability gate"
+    tier: policy
+    unit: "0/1"
+    value: 0.0
+  fdi.pol:
+    note: "V3-253: political stability and expropriation risk as the investors see it (0-1; GUESS 0.75). A sale under fdi.pol.mult_ok times the annual profit lowers it for a while"
+    tier: policy
+    unit: "index"
+    value: 0.75
+  fdi.pol.sale_shock:
+    note: "V3-253: fall in POL (share) from a sale at a zero price multiple (Neon -0.35 to -0.5; 0.45)"
+    tier: calibration
+    unit: "share"
+    value: 0.45
+  fdi.pol.mult_ok:
+    note: "V3-253: the price multiple of annual profit above which a sale is no shock (own.price_mult 5)"
+    tier: calibration
+    unit: "x"
+    value: 5.0
+  fdi.pol.recover:
+    note: "V3-253: monthly decay of the sale shock (GUESS 0.03, half-life about 2 years)"
+    tier: calibration
+    unit: "a month"
+    value: 0.03
+  fdi.risk_pol:
+    note: "V3-253: how far the hartal risk (relative to its 1961 level) lowers POL when hartals.on = 1 (GUESS 0.15)"
+    tier: calibration
+    unit: "share"
+    value: 0.15
+  fdi.k.wage_usd0:
+    note: "V3-253: Kerala's 1961 manufacturing wage, USD an hour (GUESS 0.13, just under India's 0.14 in the table)"
+    tier: calibration
+    unit: "USD an hour"
+    value: 0.13
+  fdi.k.prod0:
+    note: "V3-253: Kerala's 1961 manufacturing value added a worker, constant 1980 USD (GUESS 1,150; India 1,120)"
+    tier: calibration
+    unit: "USD a worker"
+    value: 1150.0
+  fdi.s_emp:
+    note: "V3-253: employer provident fund and payroll levy in unit labour cost (0 until a provident fund exists; banking F6)"
+    tier: policy
+    unit: "rate"
+    value: 0.0
+  fdi.reer0:
+    note: "V3-253: Kerala's 1961 real exchange rate in the table's convention (1980 = 100; higher = dearer; GUESS 150 = India's 148-156, 20-30 percent over Taiwan and Korea)"
+    tier: calibration
+    unit: "index"
+    value: 150.0
+  fdi.k_out:
+    note: "V3-253: sector capital over a year's capacity output, to turn completed foreign capital into an ownership share (GUESS 2.0)"
+    tier: calibration
+    unit: "years of output"
+    value: 2.0
+  fdi.kbar:
+    note: "V3-253: scale of foreign capital for the agglomeration term, as a share of the sector's capital value (GUESS 0.05)"
+    tier: calibration
+    unit: "share"
+    value: [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05]
+  fdi.port_kappa:
+    note: "V3-253: slope of the port term of the infrastructure gate, logistic at 85 percent utilisation (GUESS 12)"
+    tier: calibration
+    unit: "slope"
+    value: 12.0
+  fdi.gd:
+    note: "V3-253: monthly approval-to-disbursement rate, [export class, home-market class] (Neon 0.04-0.14; zone sheds 6-9 months)"
+    tier: calibration
+    unit: "a month"
+    value: [0.12, 0.06]
+  fdi.gg:
+    note: "V3-253: monthly conversion of work in progress into productive capital (Neon 0.08-0.20)"
+    tier: calibration
+    unit: "a month"
+    value: [0.14, 0.1]
+  fdi.delta:
+    note: "V3-253: monthly depreciation of foreign capital (Neon 0.012-0.015 assembly; GUESS 0.004 home-market)"
+    tier: calibration
+    unit: "a month"
+    value: [0.012, 0.004]
+  fdi.chi_mil:
+    note: "V3-253: cancellation of the backlog per standard deviation of rise in the reputation in a month (GUESS 0.15)"
+    tier: calibration
+    unit: "share"
+    value: 0.15
+  fdi.chi_pol:
+    note: "V3-253: cancellation of the backlog per 0.1 fall in POL in a month (GUESS 0.30)"
+    tier: calibration
+    unit: "share"
+    value: 0.3
+  fdi.exit.mu:
+    note: "V3-253: switching band: exit starts when Kerala's unit labour cost is this much over the cheapest rival's (Neon 15-25 percent garments, 25-35 semiconductors; 0.25)"
+    tier: calibration
+    unit: "share"
+    value: 0.25
+  fdi.exit.kappa:
+    note: "V3-253: monthly share of capital leaving per unit of excess over the band, [export class, home-market class] (GUESS 0.02, 0: resource FDI does not leave on wages)"
+    tier: calibration
+    unit: "a month"
+    value: [0.02, 0.0]
+  fdi.exit.max:
+    note: "V3-253: the most that leaves in a month (GUESS 0.03)"
+    tier: calibration
+    unit: "a month"
+    value: 0.03
+  fdi.r0:
+    note: "V3-253: base reinvestment share of foreign profit (GUESS 0.35; Neon 0-0.85, Penang and Singapore 35-55 percent of FDI in 1973-85)"
+    tier: calibration
+    unit: "share"
+    value: 0.35
+  fdi.psi1:
+    note: "V3-253: reinvestment share per logit point of Kerala's attractiveness over the rivals' log-sum (GUESS 0.03)"
+    tier: calibration
+    unit: "share"
+    value: 0.03
+  fdi.psi3:
+    note: "V3-253: reinvestment share lost per unit of political instability (GUESS 0.3)"
+    tier: calibration
+    unit: "share"
+    value: 0.3
+  fdi.psi4:
+    note: "V3-253: reinvestment share lost under capital controls (GUESS 0.4)"
+    tier: calibration
+    unit: "share"
+    value: 0.4
+  fdi.capctrl:
+    note: "V3-253: 1 = capital controls on profit (lowers the reinvestment share; GUESS lever)"
+    tier: policy
+    unit: "0/1"
+    value: 0.0
+  fdi.tau_home:
+    note: "V3-253: the investors' home tax rate over which zone transfer pricing pays (GUESS 0.35)"
+    tier: calibration
+    unit: "rate"
+    value: 0.35
+  fdi.tp_leak:
+    note: "V3-253: share of zone profit leaking out through transfer pricing when the zone's tax is over the home rate (Neon 10-20 percent; 0.15; export class with a zone only)"
+    tier: calibration
+    unit: "share"
+    value: 0.15
+  fdi.comp.phi:
+    note: "V3-253: monthly speed at which rivals cut their effective tax towards Kerala's (Neon 0.03-0.08; 12-month lag)"
+    tier: calibration
+    unit: "a month"
+    value: 0.03
+  fdi.comp.max:
+    note: "V3-253: the most a rival will cut its tax rate by (GUESS 0.12)"
+    tier: calibration
+    unit: "rate"
+    value: 0.12
+  fdi.rival.malaysia:
+    note: "V3-253: Malaysia. Anchors at 1960, 65, 70, 75, 80, 85 (linear between). Wage, productivity, tax, REER and strikes from Hydrogen round 12 item 8 (estimates mostly flag E); holiday months are midpoints of the table's ranges, and exp, eq, inf, pol and agg are GUESSES (Neon's text); epz is the first zone year (table), qadm and ucurb GUESSES"
+    tier: calibration
+    unit: "table"
+    value: {"wage": [0.24, 0.28, 0.34, 0.56, 1.08, 1.45], "prod": [2150, 2680, 3420, 4350, 5890, 7120], "tax": [0.4, 0.4, 0.45, 0.45, 0.45, 0.4], "hol": [42, 42, 60, 60, 72, 90], "reer": [106, 104, 99, 103, 100, 112], "strike": [112, 145, 18, 42, 12, 16], "exp": [0.03, 0.04, 0.08, 0.12, 0.12, 0.1], "eq": [0.1, 0.1, 0.15, 0.5, 0.5, 0.35], "inf": [0.7, 0.75, 0.8, 0.85, 0.9, 0.9], "pol": [0.8, 0.8, 0.65, 0.8, 0.85, 0.85], "agg": [0.0, 0.1, 0.3, 0.8, 1.3, 1.6], "epz": 1972.0, "qadm": 0.9, "ucurb": 0.8}
+  fdi.rival.singapore:
+    note: "V3-253: Singapore. Anchors at 1960, 65, 70, 75, 80, 85 (linear between). Wage, productivity, tax, REER and strikes from Hydrogen round 12 item 8 (estimates mostly flag E); holiday months are midpoints of the table's ranges, and exp, eq, inf, pol and agg are GUESSES (Neon's text); epz is the first zone year (table), qadm and ucurb GUESSES"
+    tier: calibration
+    unit: "table"
+    value: {"wage": [0.28, 0.32, 0.38, 0.78, 1.49, 2.47], "prod": [2950, 3620, 5180, 7420, 10850, 13640], "tax": [0.4, 0.4, 0.4, 0.4, 0.4, 0.33], "hol": [60, 60, 75, 75, 75, 100], "reer": [104, 102, 97, 106, 100, 109], "strike": [285, 95, 5, 7, 0, 0], "exp": [0.05, 0.06, 0.1, 0.12, 0.12, 0.12], "eq": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "inf": [0.85, 0.9, 0.95, 0.97, 0.98, 0.98], "pol": [0.6, 0.75, 0.9, 0.92, 0.92, 0.92], "agg": [0.1, 0.3, 0.8, 1.3, 1.6, 1.8], "epz": 1969.0, "qadm": 1.0, "ucurb": 1.0}
+  fdi.rival.taiwan:
+    note: "V3-253: Taiwan. Anchors at 1960, 65, 70, 75, 80, 85 (linear between). Wage, productivity, tax, REER and strikes from Hydrogen round 12 item 8 (estimates mostly flag E); holiday months are midpoints of the table's ranges, and exp, eq, inf, pol and agg are GUESSES (Neon's text); epz is the first zone year (table), qadm and ucurb GUESSES"
+    tier: calibration
+    unit: "table"
+    value: {"wage": [0.11, 0.14, 0.21, 0.45, 1.0, 1.5], "prod": [1680, 2390, 3640, 5120, 7850, 10210], "tax": [0.25, 0.25, 0.25, 0.35, 0.35, 0.3], "hol": [60, 60, 60, 60, 60, 60], "reer": [114, 105, 98, 103, 100, 96], "strike": [0, 0, 0, 0, 0, 0], "exp": [0.05, 0.08, 0.12, 0.12, 0.12, 0.12], "eq": [0.3, 0.3, 0.2, 0.2, 0.2, 0.2], "inf": [0.6, 0.7, 0.8, 0.85, 0.9, 0.9], "pol": [0.7, 0.75, 0.8, 0.8, 0.8, 0.8], "agg": [0.0, 0.2, 0.6, 1.0, 1.4, 1.6], "epz": 1967.0, "qadm": 0.9, "ucurb": 1.0}
+  fdi.rival.korea:
+    note: "V3-253: South Korea. Anchors at 1960, 65, 70, 75, 80, 85 (linear between). Wage, productivity, tax, REER and strikes from Hydrogen round 12 item 8 (estimates mostly flag E); holiday months are midpoints of the table's ranges, and exp, eq, inf, pol and agg are GUESSES (Neon's text); epz is the first zone year (table), qadm and ucurb GUESSES"
+    tier: calibration
+    unit: "table"
+    value: {"wage": [0.09, 0.1, 0.18, 0.33, 0.96, 1.23], "prod": [1450, 1920, 3150, 4680, 7140, 9890], "tax": [0.3, 0.35, 0.45, 0.4, 0.4, 0.33], "hol": [0, 0, 72, 72, 72, 60], "reer": [138, 96, 95, 92, 100, 89], "strike": [14, 9, 4, 3, 18, 14], "exp": [0.03, 0.08, 0.12, 0.12, 0.12, 0.12], "eq": [0.6, 0.6, 0.5, 0.5, 0.5, 0.5], "inf": [0.5, 0.6, 0.75, 0.8, 0.85, 0.9], "pol": [0.5, 0.6, 0.7, 0.7, 0.6, 0.7], "agg": [0.0, 0.0, 0.3, 0.7, 1.1, 1.4], "epz": 1970.0, "qadm": 0.8, "ucurb": 0.9}
+  fdi.rival.ceylon:
+    note: "V3-253: Ceylon (Sri Lanka). Anchors at 1960, 65, 70, 75, 80, 85 (linear between). Wage, productivity, tax, REER and strikes from Hydrogen round 12 item 8 (estimates mostly flag E); holiday months are midpoints of the table's ranges, and exp, eq, inf, pol and agg are GUESSES (Neon's text); epz is the first zone year (table), qadm and ucurb GUESSES"
+    tier: calibration
+    unit: "table"
+    value: {"wage": [0.16, 0.17, 0.16, 0.19, 0.24, 0.28], "prod": [1380, 1540, 1790, 1860, 2120, 2490], "tax": [0.45, 0.5, 0.6, 0.6, 0.5, 0.5], "hol": [60, 60, 60, 0, 90, 90], "reer": [185, 182, 158, 146, 100, 108], "strike": [142, 265, 540, 28, 125, 55], "exp": [0.02, 0.02, 0.02, 0.02, 0.08, 0.08], "eq": [0.7, 0.7, 0.8, 0.9, 0.4, 0.4], "inf": [0.5, 0.55, 0.55, 0.5, 0.6, 0.65], "pol": [0.7, 0.65, 0.55, 0.5, 0.7, 0.6], "agg": [0.0, 0.0, 0.0, 0.0, 0.1, 0.2], "epz": 1978.0, "qadm": 0.6, "ucurb": 0.4}
+  fdi.rival.india:
+    note: "V3-253: India (outside Kerala). Anchors at 1960, 65, 70, 75, 80, 85 (linear between). Wage, productivity, tax, REER and strikes from Hydrogen round 12 item 8 (estimates mostly flag E); holiday months are midpoints of the table's ranges, and exp, eq, inf, pol and agg are GUESSES (Neon's text); epz is the first zone year (table), qadm and ucurb GUESSES"
+    tier: calibration
+    unit: "table"
+    value: {"wage": [0.14, 0.17, 0.19, 0.26, 0.42, 0.48], "prod": [1120, 1340, 1560, 1690, 1840, 2380], "tax": [0.45, 0.5, 0.55, 0.5775, 0.5638, 0.5], "hol": [60, 60, 60, 60, 72, 72], "reer": [148, 156, 124, 112, 100, 95], "strike": [540, 430, 1180, 1110, 985, 1190], "exp": [0.02, 0.03, 0.06, 0.08, 0.08, 0.08], "eq": [0.75, 0.75, 0.8, 1.0, 1.0, 0.9], "inf": [0.5, 0.55, 0.55, 0.55, 0.6, 0.65], "pol": [0.75, 0.7, 0.7, 0.6, 0.65, 0.7], "agg": [0.0, 0.0, 0.1, 0.2, 0.3, 0.4], "epz": 1965.0, "qadm": 0.4, "ucurb": 0.0}
+  fdi.kval_floor:
+    note: "V3-253: a sector with no capacity at the cutover (IT, finance) is sized for the ownership share at this fraction of the mean sector's capital value (GUESS 0.05)"
+    tier: calibration
+    unit: "share"
+    value: 0.05
