@@ -182,3 +182,37 @@ Run it from `sim/` with `python -m kerala_sim.core_v3.rerun_1961 20`. The output
 3. **The budget.** Should drafted budgets go into steer files, so adapters can read them instead of a hard-coded `BUDGETS`?
 4. **Cost-recovery semantics.** v3 reprices to last month's unit cost with no margin. Legacy reprices to its economic-cost line with a handling margin. Which is intended?
 5. **Election divergence.** v3 favours a KSC majority, and the approved House is in its tail. Is this a reason to add news events before any v3 election is trusted?
+
+## 9. Rerun with every core on (2026-11-23, after the audit items and the round-12 cores)
+Same command and seed (1961, shocks off), at commit e1aa225c: the audit build-now items (V3-245 to V3-251), the FDI core and the seven
+round-12 cores (V3-252 to V3-263) and news, all on by default. Suite: 353 passed, 1 xpassed.
+
+| Figure | v3 now | v3 2026-11-22 (section 3) | Legacy 1961 (approved) | Legacy 1960 |
+|---|---|---|---|---|
+| GDP, sum of months (Rs crore) | 745.8 | 742.1 | 758.8 | 745.0 |
+| Real output at cut prices (Rs crore) | 736.6 | 733 | | 745 |
+| CPI, December | 461.2 | 467.2 | 426.7 | 433.5 |
+| Cover, December (months) | 3.17 | 3.37 | 4.08 | 5.21 |
+| Reserves, December (Rs lakh) | 4,628 | 4,719 | 5,182 | 6,618 |
+| Unemployment, December / mean | 9.2% / 8.3% | 8.8% / 8.1% | 3.7% | |
+| Poverty, December | 46.2% | 48.0% | 40.9% | |
+| Revenue / spending excluding ration (Rs lakh) | 4,906 / 7,284 | 4,823 / 7,164 | 5,269 / 8,052 | 5,160 / 6,756 |
+| Ration sales / cost (Rs lakh); price in December | 5,594 / 5,645; Rs 20.49 | 5,688 / 5,765; Rs 21.55 | 6,254 / 6,184; Rs 21.35 | |
+| Exports / imports (Rs lakh) | 13,245 / 16,771 | 12,795 / 16,341 | 13,282 / 16,625 | 13,246 / 15,715 |
+| Population, December (M) | 22.88 | 22.88 | 22.89 | 22.42 |
+| Mandays lost (M) | 1.05 | 1.07 | | |
+| Approval, December | 29.5% | 27.3% | 32.9% | |
+| Election, plain: KSC / CPK / League / TTNC | 95 / 45 / 11 / 9 | 98 / 42 / 11 / 9 | 79 / 63 / 9 / 9 | |
+| Ensemble of 20: KSC mean (range); majorities | 94 (74-104); 18 of 20 | 97 (78-110); 19 of 20 | | |
+
+- **Round-3 on against off** is still the same in one year (GDP 745.8 against 745.9, CPI 461.2 against 461.5), as designed.
+- **Decomposition** (December CPI / cover): no cost recovery 455.4 / 3.05; neutral crop 459.6 / 3.08; v3's own July rule 457.8 / 3.27.
+- **What moved since section 3:** exports are up Rs 450 lakh (export credit and promotion, the sliding duty), CPI is 6 points lower, poverty is
+  1.8 points lower; cover is 0.2 months lower (payroll, justice and environment spending deviations, more imports).
+- **The gaps that remain** are the ones section 5 named: the cut level (January 1961 GDP 7,009 against legacy 7,176, -2.3%; engine fault,
+  V3-111 held), the rice cycle at a December cut, the unemployment concept (8-9% NSS against legacy 3.7%), and a CPK share 4 points short.
+  The approved House (KSC 79) now sits inside the ensemble range (74-104) but in its lower tail.
+- **Verdict (Claude):** the rerun runs end to end with every core on, the ledgers close and the outputs are in the year-annual's reach, but it
+  does not reproduce the approved year closely enough to replace it: v3 1961 is a poorer, dearer, lower-cover year than canon, mostly from the
+  cut level and the rice cycle. Both are engine faults to fix before a real year runs on v3 (they also apply at a 1962-01 cut from the approved
+  1961 World). Switching the year cycle to v3 is the user's decision.
