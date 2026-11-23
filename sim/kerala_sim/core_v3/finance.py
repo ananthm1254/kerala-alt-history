@@ -359,7 +359,17 @@ class Finance:
         m["cover12"] = cover
         thr = float(sim.L("rbk.cover_trigger"))
         mo = int(s.label[5:7])
-        if mo in (3, 6, 9, 12):
+        if mo in (3, 6, 9, 12) and float(sim.L("fx.cover.smooth.on")) > 0.0:                  # V3-251: a smooth band instead of the hard trigger
+            band = max(float(sim.L("rbk.cover_band")), 1e-9)
+            sev = min(1.0, max(0.0, (thr - cover) / band))                                    # 0 at the trigger, 1 a band below it
+            tgt = float(sim.L("rbk.lic_max")) * sev
+            stp = float(sim.L("rbk.lic_step"))
+            h["lic"] = h["lic"] + min(max(tgt - h["lic"], -stp), stp)                          # moves toward its target by at most a step a quarter, up or down (no release margin: the target is continuous in cover)
+            if float(sim.L("rbk.cover_rate_steps")) > 0:
+                rt = float(sim.L("rbk.rate_max")) * sev
+                rs = float(sim.L("rbk.rate_step"))
+                h["bank_rate_add"] = h["bank_rate_add"] + min(max(rt - h["bank_rate_add"], -rs), rs)
+        elif mo in (3, 6, 9, 12):
             if cover < thr:
                 h["lic"] = min(float(sim.L("rbk.lic_max")), h["lic"] + float(sim.L("rbk.lic_step")))
                 if float(sim.L("rbk.cover_rate_steps")) > 0:                  # V3-58: 0 leaves the Bank Rate to its dated lever (the licence cuts still act)

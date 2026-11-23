@@ -5537,3 +5537,13 @@ levers:
     tier: calibration
     unit: "switch"
     value: 1
+  fx.cover.smooth.on:
+    note: "V3-251 (growth check, GROWTH-CHECK-NEON.md section 5): 1 = the licence cut and the Bank Rate add follow the 12-month cover through a linear band (none at the trigger, the full cut a band below it, each quarter moving by at most one step) instead of a whole step the quarter the cover is under the trigger; 0 = the hard threshold (the old path)"
+    tier: policy
+    unit: "switch"
+    value: 1
+  rbk.cover_band:
+    note: "V3-251 (growth check, GROWTH-CHECK-NEON.md section 5): width of the band under rbk.cover_trigger over which the licence cut and the Bank Rate add rise from none to their maxima (GUESS 0.5 months of 12-month imports, the width of the release margin rbk.cover_release)"
+    tier: calibration
+    unit: "months of imports"
+    value: 0.5
