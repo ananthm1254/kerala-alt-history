@@ -19,7 +19,7 @@ def _run(sets, n):
 def test_off_path_publishes_nothing_and_on_is_neutral_in_1962():
     off, ro = _run({"cap.v2.on": 0, "credit.term.on": 0}, 12)
     assert "K" not in off.m and "cap" not in off.state.cal
-    on, rn = _run({}, 12)
+    on, rn = _run({"cap.open_dl.on": 0}, 12)                                # the capital block alone (V3-276 adds spare-capacity trade on top of it)
     assert "K" in on.m and on.m["K"][11] == 0.0
     for a, b in zip(ro, rn):
         assert abs(b["gdp"] / a["gdp"] - 1.0) < 0.01                         # within 1 percent a month (largest 0.6 percent)

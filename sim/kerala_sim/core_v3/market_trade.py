@@ -234,6 +234,14 @@ class DemandCore:
         s.hist["M_prev"] = cal["M0"].copy()
         s.hist["rice_cover_ema"] = s.sc["rice_stock_months"]
         h["lic"] = 0.0
+        # V3-276: cutover capacity, utilisation, and border/home price baseline
+        if "cap0" not in cal:
+            cal["cap0"] = np.asarray(sec.cap, float).copy()
+        cap0 = cal["cap0"]
+        q0 = cal["q0"]
+        cal["ubar"] = np.where(cap0 > 1e-9, q0 / np.maximum(cap0, 1e-9), 1.0)
+        p0 = np.maximum(np.asarray(sec.price, float), 1e-9)
+        cal["border_home_p0"] = 1.0 / p0                                      # at cutover E=1, import_world=1
 
     def step(self, sim) -> None:
         s, cal, h, m = sim.state, sim.state.cal, sim.state.hist, sim.m
@@ -259,6 +267,29 @@ class DemandCore:
             X_nom = X_nom * m["infra"]["f_port"]
             if cal.get("cap_on"):                                                # V3-271: the port capacity an export bonus (capital block)
                 X_nom = X_nom * float(m.get("infra_xport", 1.0))
+        dl_open = bool(cal.get("cap_on") and float(sim.L("cap.open_dl.on")) > 0.0)
+        if dl_open:
+            dl_sectors = np.array([6, 7, 8, 9, 10, 12])
+            spare = np.zeros(13)
+            for s_i in dl_sectors:
+                q_ub = q[s_i] / max(cal["ubar"][s_i], 1e-9)
+                spare[s_i] = max(0.0, float(sec.cap[s_i] - q_ub))
+            chi = np.array(sim.L("cap.exp_share"), float)
+            if float(sim.L("fdi.ftz")) > 0.0:
+                chi[7] += float(sim.L("cap.exp_ftz_add"))
+            eps = float(sim.L("cap.exp_comp_elast"))
+            rho = ((m["E"] * m["import_world"]) / np.maximum(p, 1e-9)) / cal["border_home_p0"]
+            rho_comp = np.maximum(rho, 1e-9) ** eps
+            psi = float(sim.L("cap.exp_mass_elast"))
+            n0_works = max(float(sim.L("growth.N0")), 1e-9)
+            mass_ratio = np.maximum(sim.works.N / n0_works, 1e-9) if hasattr(sim, "works") else 1.0
+            n_mass = mass_ratio ** psi
+            f_port = float(m["infra"]["f_port"]) if ("infra" in m and "f_port" in m["infra"]) else 1.0
+            infra_xport = float(m.get("infra_xport", 1.0))
+            dX = chi * spare * rho_comp * n_mass * f_port * infra_xport
+            dX_nom = dX * p
+            X_nom = X_nom + dX_nom
+            m["X_dl"] = dX_nom.copy()
         m["X_s"] = X_nom
         # ---- imports (behavioural, Armington) before demand so that spill into domestic demand is known
         sig = np.array(sim.L("import.sigma"), float)
@@ -291,6 +322,27 @@ class DemandCore:
             ji = [IMPORT_GROUPS.index("machinery"), IMPORT_GROUPS.index("intermediates")]
             wsh = Mdem[ji] / max(float(Mdem[ji].sum()), 1e-9)
             Mdem[ji] = np.maximum(Mdem[ji] - m["works_Msub"] * wsh, 0.5 * Mdem[ji])
+        # V3-276: import substitution for demand-led sectors before licences
+        if dl_open:
+            sub_map = {"intermediates": 7, "machinery": 7, "cloth": 6, "other_consumer": 7}
+            sigma_sub = float(sim.L("cap.msub_sigma"))
+            msub_floor = float(sim.L("cap.msub_floor"))
+            msub_ceil = float(sim.L("cap.msub_ceil")) if "cap.msub_ceil" in sim.levers.t else 1.25
+            phi_by_group = {}
+            msub_by_group = {}
+            msub_by_sector = np.zeros(13)
+            for g_name, s_idx in sub_map.items():
+                gj = IMPORT_GROUPS.index(g_name)
+                q_ub = q[s_idx] / max(cal["ubar"][s_idx], 1e-9)
+                r_s = sec.cap[s_idx] / max(q_ub, 1e-9)
+                phi_g = float(np.clip(r_s ** (-sigma_sub), msub_floor, msub_ceil))
+                phi_by_group[g_name] = phi_g
+                Mdem_before = float(Mdem[gj])
+                Mdem[gj] = Mdem_before * phi_g
+                msub_val = (1.0 - phi_g) * Mdem_before
+                msub_by_group[g_name] = msub_val
+                msub_by_sector[s_idx] += msub_val
+            m["open_dl"] = {"spare": spare, "dX": dX_nom, "phi": phi_by_group, "msub": msub_by_group}
         # licences and the reserve rule (RBK): consumer goods and machinery are cut, intermediates much less
         lic = h["lic"]
         cut = np.array(sim.L("rbk.lic_pattern"), float) * lic
@@ -322,6 +374,8 @@ class DemandCore:
         Nom = Nom + m.get("works_Nom", 0.0)                                           # V3-88: the works' domestic sales
         zg = (1.0 + float(sim.L("z.growth"))) ** (n / 12.0)
         Nom += cal["Z"] * zg * p
+        if dl_open:
+            Nom += msub_by_sector
         D_real = Nom / np.maximum(p, 1e-9)
         # rice legs: the India leg (arbitrage under the quota), the rest-of-world leg with its shipping lag (V3-50); without india.on the old stabilising import
         inv = sec.inventory.copy()

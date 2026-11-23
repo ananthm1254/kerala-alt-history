@@ -355,6 +355,46 @@ levers:
     tier: calibration
     unit: share
     value: 0.8
+  cap.open_dl.on:
+    note: 'V3-276 (Neon review G1): 1 = spare capacity in tradable demand-led sectors (6, 7, 12) is sold abroad (vent for surplus dX) and replaces imports (phi_g before licences, substituted nominal added to domestic demand Nom), breaking the utilisation trap; 0 = the old path, bit-identical'
+    tier: calibration
+    unit: switch
+    value: 1
+  cap.exp_share:
+    note: 'V3-276: monthly share of spare capacity sold abroad by sector (13 sectors): 6 (other traditional) 0.15, 7 (modern mfg) 0.30, 12 (it/business) 0.35, others 0; Neon G1'
+    tier: calibration
+    unit: share a month
+    value: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.15, 0.3, 0.0, 0.0, 0.0, 0.0, 0.35]
+  cap.exp_ftz_add:
+    note: 'V3-276: addition to sector 7 monthly export share of spare capacity when export processing zone is active (fdi.ftz > 0); Neon G1'
+    tier: calibration
+    unit: share
+    value: 0.15
+  cap.exp_comp_elast:
+    note: 'V3-276: competitiveness price elasticity eps of spare capacity exports to border over home price ratio (rho^eps); Neon G1'
+    tier: calibration
+    unit: elasticity
+    value: 1.5
+  cap.exp_mass_elast:
+    note: 'V3-276: exporter mass elasticity psi of spare capacity exports to works exporter ratio (N/N0)^psi; Neon G1'
+    tier: calibration
+    unit: elasticity
+    value: 0.5
+  cap.msub_sigma:
+    note: 'V3-276: import substitution elasticity sigma_sub of import demand to sector capacity ratio r_s (phi_g = clip(r_s^-sigma_sub)); Neon G1'
+    tier: calibration
+    unit: elasticity
+    value: 1.0
+  cap.msub_floor:
+    note: 'V3-276: lower bound floor on import demand multiplier phi_g under domestic import substitution; Neon G1'
+    tier: calibration
+    unit: multiplier
+    value: 0.45
+  cap.msub_ceil:
+    note: 'V3-276: upper bound ceiling on import demand multiplier phi_g when capacity is short; Neon G1'
+    tier: calibration
+    unit: multiplier
+    value: 1.25
   credit.term.on:
     note: 'V3-269: 1 = bank lending also funds investment as term credit (capital_core.CapitalCore.term, posted in finance._credit): working capital first, then term loans with leverage and directed-credit caps and a DFI window; 0 = working-capital-only credit, bit-identical'
     tier: calibration
