@@ -70,7 +70,7 @@ def test_devaluation_rule_fires_and_is_logged(default):
     assert min(b["label"] for b in log) > "1962-06"
     assert float(sim.L("dev.step_min")) <= rec[-1]["dev"]["proposed_step"] <= float(sim.L("dev.step_max"))           # published for the halt card
     steps = [b for b in log if not b.get("credit_only")]
-    assert steps and all(float(sim.L("dev.step_min")) - 1e-9 <= b["E_to"] / b["E_from"] - 1.0 <= float(sim.L("dev.step_max")) + 1e-9 for b in steps)
+    assert steps and all(float(sim.L("dev.step_min")) - 1e-9 <= b["E_to"] / b["E_from"] - 1.0 <= float(sim.L("dev.step_max")) + 1e-9 or b["E_to"] >= float(sim.L("dev.max_total")) - 1e-9 for b in steps)           # a last step cut short by the total cap may be smaller than step_min (V3-263)
 
 
 def test_devaluation_off_path(off):
