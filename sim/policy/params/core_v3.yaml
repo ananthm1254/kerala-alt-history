@@ -5547,3 +5547,8 @@ levers:
     tier: calibration
     unit: "months of imports"
     value: 0.5
+  ration.gold.on:
+    note: "V3-252: 1 = the reserve-floor backstop counts the households' gold import (posted after it, from the portfolio): the backstop projects it from last month's, and the portfolio caps the month's gold purchase at the reserves above the floor (the realised shortfall guard); 0 = the V3-85 backstop alone (which let the floor break in 1970-09 once the portfolio drained reserves by gold)"
+    tier: policy
+    unit: "switch"
+    value: 1

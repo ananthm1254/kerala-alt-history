@@ -190,6 +190,8 @@ class Portfolio:
             elif lv("bank.gold_export") > 0.0:
                 gold_out = want
             gold_out = min(gold_out, 0.5 * L.p("hh", "deposits"))
+            if lv("ration.gold.on") > 0.0 and lv("ration.on") > 0.0 and gold_out > 0.0:                      # V3-252: gold cannot be bought with reserves below the floor (the realised shortfall guard)
+                gold_out = min(gold_out, max(0.0, L.fx_reserves() - sim.finance.floor_abs(sim)))
             if gold_out != 0.0:
                 L.flow("import:gold", "hh", "row", gold_out, cash=False)
                 G += gold_out
@@ -217,6 +219,7 @@ class Portfolio:
         h["flows"] = fl
         h["wo"] = wo
         m["port_gold_out"] = gold_out
+        s.hist["port_gold_out_prev"] = gold_out
         dm = self._money(L) - money0
         s.sc["hh_money_gap"] -= dm
         V1 = L.p("hh", "currency") + G + L.p("hh", "chitty") + L.p("hh", "deposits") + L.p("hh", "small_sav")

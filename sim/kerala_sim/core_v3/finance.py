@@ -178,7 +178,8 @@ class Finance:
         if float(sim.L("ration.on")) > 0.0:                    # V3-85: the backstop. The allowance is an estimate; the floor is a rule: invisibles are cut to hold it
             cr = float(h.get("dev_credit_due", 0.0))
             net = rows_in - rows_out + fc["aid0"] * float(sim.L("aid.scale")) * m["E"] - m["red_ext_now"] + cr + float(h["proj_credit_due"])
-            over = self.floor_abs(sim) - (fx0 + net)
+            gold_pr = float(h.get("port_gold_out_prev", 0.0)) if float(sim.L("ration.gold.on")) > 0.0 else 0.0                      # V3-252: the households' gold import is posted after this step: project it from last month's
+            over = self.floor_abs(sim) - (fx0 + net - max(gold_pr, 0.0))
             if over > 1e-9:
                 for i, (k, f_, t, a) in enumerate(P):
                     if k == "import" and f_ == "firm":
