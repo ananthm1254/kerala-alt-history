@@ -20,6 +20,7 @@ from pathlib import Path
 import numpy as np
 
 from . import kits
+from kerala_sim.world.kits import vintage
 from .cuts import DEFAULT, cache
 from .cuts import world as world_at
 
@@ -149,6 +150,34 @@ class CropCore:
             resp *= float(h["urban_paddy_rel"])
         h.setdefault("rice_resp", {})[Y] = resp
 
+    # ---- plantation grants
+    def grants(self, sim, y: int) -> float:
+        """V3-244: the dated policy plantings, ha a year / 12 a month, on top of the price response (the way the vintage model's own replanting subsidy works: in the
+        price-response stock and in the reference stock). replant_ha fells the oldest cohorts at or over the replant age and plants the same area new; newplant_ha adds area.
+        Returns the month's grant cost, Rs lakh: grant_per_ha x the hectares actually planted (replanting only counts what was found to fell)."""
+        if float(sim.L("crop.pl.grants.on")) <= 0:
+            return 0.0
+        cost = 0.0
+        for c in PL_CROPS:
+            rep, new = float(sim.L(f"crop.pl.{c}.replant_ha")), float(sim.L(f"crop.pl.{c}.newplant_ha"))
+            if rep == 0.0 and new == 0.0:
+                continue
+            mdl = self.pl[c]
+            ha = 0.0
+            for a in (mdl.area, mdl.base_area):
+                got = vintage.fell_old(mdl.spec, a, y, rep / 12.0) if rep > 0.0 else 0.0
+                vintage.plant(a, y, got + new / 12.0)
+                if a is mdl.area:
+                    ha = got + new / 12.0
+            cost += ha * float(sim.L(f"crop.pl.{c}.grant_per_ha")) / 1.0e5
+        return cost
+
+    def pay_grants(self, sim) -> None:
+        """After fiscal.plan (which sets the month's transfers): the grants are paid government to households, as hazard_core pays relief."""
+        c = sim.m.get("crop_grant", 0.0)
+        if c:
+            sim.m["transfers"] = sim.m["transfers"] + c
+
     # ---- coconut
     def co_bearing(self, Y: int, sim) -> float:
         lag = int(round(float(sim.L("crop.coconut.bearing_lag", sim.cut))))
@@ -175,6 +204,7 @@ class CropCore:
         for c in PL_CROPS:
             rel = self.pl_rel0[c] * float(wp[PL_CHANNEL[c]]) * E / max(cpi_rel, 1e-9)
             q[c] = float(self.pl[c].step(y, mo, rel)["q_t"])
+        cost = self.grants(sim, y)                                                    # V3-244: replanting and new-planting grants (crop.pl.grants.on), paid after fiscal.plan
         h["pl_tonnes"] = q
         I3 = sum(self.pl_uv[c] * q[c] for c in PL_CROPS) / max(self.pl_w0, 1e-9)
         vol["plantations"] = (1.0 - self.spice_w) * I3 + self.spice_w * float(sim.L("crop.spice_idx"))
@@ -189,4 +219,6 @@ class CropCore:
             h["co_idx"] = self.co_bearing(y, sim) / max(self.co_ref, 1e-9) * (1.0 + g) ** (y - sim.cut_year)
         vol["coconut_coir"] = h["co_idx"]
         m["season_crop"], m["crop_volume"] = season, vol
-        m["crop"] = {"rice_season": season["rice_food"], "pl_index": vol["plantations"], "co_idx": h["co_idx"], "pl_tonnes": dict(q)}
+        m["crop"] = {"rice_season": season["rice_food"], "pl_index": vol["plantations"], "co_idx": h["co_idx"], "pl_tonnes": dict(q),
+                     "pl_area_ha": {c: float(self.pl[c].area.sum()) for c in PL_CROPS}, "grant_lakh": cost}
+        m["crop_grant"] = cost

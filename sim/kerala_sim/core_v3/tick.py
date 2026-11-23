@@ -25,6 +25,7 @@ from .labour_core import LabourCore
 from .culture_core import CultureCore
 from .facades_core import FacadesCore
 from .hazard_core import HazardCore
+from .ownership import Ownership
 from .urban_core import UrbanCore
 from .sport_core import SportCore
 from .diffusion_core import DiffusionCore
@@ -72,8 +73,9 @@ class Sim:
         self.infra = InfraCore()                                                       # V3-104: the physical infrastructure stocks and what they constrain (infra.on)
         self.urban = UrbanCore()                                                   # V3-204: urban reporter (urban.on)
         self.sport = SportCore()                                                   # V3-205: sport reporter (sport.on)
+        self.ownership = Ownership()                                              # V3-239: who owns each sector's surplus; called from finance.pre (own.on)
         self.hazards = HazardCore()                                                # V3-202: floods, landslides, cyclones (hazard.on)
-        self.order = [self.world.step, self.diffusion.step, self.crop.step, self.india.step, self.rer.pre, self.finance.pre, self.portfolio.pre, self.education.step, self.health.rates, self.demography.step, self.education.after, self.health.after, self.fiscal.plan, self.education.money, self.health.money, self.hazards.step, self.gate.step, self.labour.step, self.pricing.step, self.fiscal.ration_costs, self.works.step, self.infra.step,
+        self.order = [self.world.step, self.diffusion.step, self.crop.step, self.india.step, self.rer.pre, self.finance.pre, self.portfolio.pre, self.education.step, self.health.rates, self.demography.step, self.education.after, self.health.after, self.fiscal.plan, self.crop.pay_grants, self.education.money, self.health.money, self.hazards.step, self.gate.step, self.labour.step, self.pricing.step, self.fiscal.ration_costs, self.works.step, self.infra.step,
                       self.production.step, self.rer.post, self.households.step, self.demand.step, self.fiscal.settle, self.finance.post, self.informal.step]
         self.growth = ProdCore() if growth else None
         self.order.append(self.groups.step)
@@ -122,7 +124,7 @@ class Sim:
 
     def _calibrate(self) -> None:
         self.m = {"posts": []}
-        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.portfolio, self.gate, self.works, self.rer, self.groups, self.demography, self.labour, self.diffusion, self.education, self.health, self.infra, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else []), self.statecap, self.culture, self.facades, self.hazards, self.urban, self.sport):
+        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.portfolio, self.gate, self.works, self.rer, self.groups, self.demography, self.labour, self.diffusion, self.education, self.health, self.infra, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else []), self.statecap, self.culture, self.facades, self.hazards, self.urban, self.sport, self.ownership):
             c.calibrate(self)
         self.state.cal["calibrated"] = True
 

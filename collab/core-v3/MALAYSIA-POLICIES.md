@@ -160,3 +160,34 @@ The harbour, power and finance were wholly state-owned.
 - **Where new FDI goes.** New FDI (`fdi.lakh_pa` now, the Prompt C mechanism later) adds to the foreign share of its sector. This replaces the
   separate `fdi_stock` repatriation, so there is one profit outflow.
 - **Build order.** After F1 lands. The Prompt C FDI design will plug into this layer.
+
+## Built (2026-11-23): plantation grants and the ownership layer (V3-239 to V3-244)
+
+Switches `crop.pl.grants.on` and `own.on`, default 1; at 0 each is bit-identical to d38f482b (GDP, CPI, cover compared with == over 60 months, plain and
+shocks seed 7), and with both on and no lever set the path is also identical (both do nothing until a lever moves). Code: `core_v3/ownership.py` (the layer),
+`crop_core.py` (`grants`, `pay_grants`, hooked after `fiscal.plan`), `finance.py` (one call in `pre`, one extend in `post`, the allowance F), tests in
+`tests/test_core_v3_ownership.py`. Assumptions V3-239 to V3-244. What was built against the design:
+- Grants: as designed (`crop.pl.<crop>.replant_ha`, `.newplant_ha`, `.grant_per_ha`). Replanting is bounded by the old area (the 1961 rubber seed is young), so
+  it lifts output little; new planting is the lever that moves area.
+- Ownership: replaces the estate-only item 2. `estate.mgmt_penalty` was not built (dropped). New FDI is reported by sector beside the register shares, not added to
+  them, so the one `fdi.repat` outflow is unchanged (V3-242).
+- The 1947 shares mapped to the 13 sectors: plantations 0.4385 European; coconut_coir 0.1332; forestry_mining 0.1494 (and 0.0035 Indian); other_traditional 0.0341
+  (0.0622); modern_mfg 0.0319 (0.1665); trade_transport_tourism 0.0564 (the register's railways and harbour 0.282, scaled 0.2, GUESS); cashew 0.0788 Indian.
+
+Scenario (seed 1962, shocks off, 120 months): the whole European plantation share sold 1965-01 at a price multiple of 5. Cover is the December 12-month cover;
+GDP the year's sum, Rs lakh; the profit outflow is the year's net European plus FDI profit abroad (negative = profit kept at home).
+
+| Year | Cover none | Cover domestic | Cover state | GDP none | GDP domestic | GDP state | Outflow none | Outflow domestic | Outflow state (receipt) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1964 | 2.93 | 2.93 | 2.93 | 87,893 | 87,893 | 87,893 | 2.9 | 2.9 | 2.9 |
+| 1965 | 2.52 | 1.54 | 1.68 | 95,265 | 96,250 | 96,249 | 8.8 | -1,501 | 8.8 (1,510) |
+| 1966 | 2.51 | 2.18 | 1.38 | 100,331 | 102,026 | 104,005 | 14.3 | -1,143 | 14.3 (1,176) |
+| 1967 | 2.41 | 1.94 | 1.82 | 103,806 | 105,494 | 109,660 | 19.4 | -613 | 19.4 (588) |
+| 1968 | 1.60 | 2.31 | 1.70 | 109,528 | 109,922 | 112,430 | 24.1 | -147 | 24.1 (107) |
+| 1969 | 1.90 | 2.44 | 1.53 | 117,377 | 116,212 | 115,971 | 28.4 | -15 | 28.4 (1) |
+| 1970 | 1.31 | 2.16 | 1.37 | 129,637 | 128,221 | 130,336 | 32.3 | -17 | 32.3 (18) |
+| 1971 | 1.37 | 1.85 | 1.18 | 148,298 | 146,781 | 153,968 | 36.0 | -62 | 36.0 (82) |
+
+The price is Rs 7,852 lakh over 1965 (12 instalments), about 8 percent of that year's GDP, which takes the cover from 2.5 to 1.5 in the sale year. The plantation
+surplus in the default path shrinks (wages outrun prices), so by 1969 the retained profit is about nothing: the price multiple is taken on the sale-month profit.
+GDP differences after 1966 are mostly the licensing and devaluation feedback of the cover rule, not the layer itself.

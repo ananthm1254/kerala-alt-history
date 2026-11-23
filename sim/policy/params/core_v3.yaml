@@ -5092,3 +5092,223 @@ levers:
     tier: calibration
     unit: x
     value: 4.0
+  own.on:
+    note: "V3-239: 1 = the ownership layer (profit on a change of foreign shares, sales, the cap, the FDI profit by sector). At 1 with no lever moved it does nothing (the cutover shares are folded into the calibrated flows). 0 = the old path, bit-identical"
+    tier: policy
+    unit: "0/1"
+    value: 1
+  own.payout:
+    note: "V3-239: the share of a sector's operating surplus (monthly, last month) that its owners take out as profit and dividends (GUESS 0.5: gross surplus is before depreciation, interest and tax)"
+    tier: calibration
+    unit: "share"
+    value: 0.5
+  own.pay_months:
+    note: "V3-240: a sale is paid to the seller in this many equal monthly instalments (GUESS 12; a sale row may carry its own months)"
+    tier: policy
+    unit: "months"
+    value: 12
+  own.price_mult:
+    note: "V3-240: default price multiple of a sale: the price is this x the annual profit the share sent abroad (GUESS 5, the design value; a sale row may carry its own mult)"
+    tier: policy
+    unit: "x"
+    value: 5.0
+  own.sale:
+    note: "V3-240: dated sales, a list of rows {sector, owner eu or in, share (fraction of the owner's share then in force), date YYYY-MM, mult (optional), buyer domestic or state, months (optional)}. A row acts in the month of its date. Domestic groups pay from firm deposits, the state from the budget; both pay abroad in foreign exchange. The sold share keeps its profit in the kingdom (to firms; to the budget when the buyer is the state). Canon: the European estates pass to domestic groups in the year runs, date and form set at a halt"
+    tier: policy
+    unit: "list"
+    value: []
+  own.cap:
+    note: "V3-241: a dilution rule, dated (1 = none): European plus Indian shares above it are sold to domestic groups at own.cap_mult (like the old engine's rule_foreign_ownership_dilution, India's FERA 1973 band, 0.40). New FDI is not under the cap (held)"
+    tier: policy
+    unit: "share"
+    value: 1.0
+  own.cap_mult:
+    note: "V3-241: the price multiple of the shares sold under own.cap (GUESS 3, below the voluntary sale: a forced sale)"
+    tier: policy
+    unit: "x"
+    value: 3.0
+  own.fdi_sector:
+    note: "V3-242: the split of new FDI (fdi.lakh_pa) over the 13 sectors (GUESS: factories 0.7, other traditional 0.1, transport and tourism 0.1, IT and business 0.1). Its profit is the one fdi.repat x stock outflow; the layer reports it as a foreign share of each sector's surplus"
+    tier: policy
+    unit: "share by sector"
+    value: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.7, 0.0, 0.1, 0.0, 0.0, 0.1]
+  own.foreign_share.rice_food:
+    note: "V3-239: the share of rice_food surplus owned by European owners. Default = the 1947 register (runs/firms-1938-1947-s1938/sectors.json, capital by owner) mapped to this sector by capital weight and carried to the 1961 cutover unchanged (ASSUMPTION). The value at the cutover is the neutral base; a later dated change moves money"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.foreign_share.plantations:
+    note: "V3-239: the share of plantations surplus owned by European owners. Default = the 1947 register (runs/firms-1938-1947-s1938/sectors.json, capital by owner) mapped to this sector by capital weight and carried to the 1961 cutover unchanged (ASSUMPTION). The value at the cutover is the neutral base; a later dated change moves money"
+    tier: policy
+    unit: "share"
+    value: 0.4385
+  own.foreign_share.coconut_coir:
+    note: "V3-239: the share of coconut_coir surplus owned by European owners. Default = the 1947 register (runs/firms-1938-1947-s1938/sectors.json, capital by owner) mapped to this sector by capital weight and carried to the 1961 cutover unchanged (ASSUMPTION). The value at the cutover is the neutral base; a later dated change moves money"
+    tier: policy
+    unit: "share"
+    value: 0.1332
+  own.foreign_share.cashew:
+    note: "V3-239: the share of cashew surplus owned by European owners. Default = the 1947 register (runs/firms-1938-1947-s1938/sectors.json, capital by owner) mapped to this sector by capital weight and carried to the 1961 cutover unchanged (ASSUMPTION). The value at the cutover is the neutral base; a later dated change moves money"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.foreign_share.fisheries:
+    note: "V3-239: the share of fisheries surplus owned by European owners. Default = the 1947 register (runs/firms-1938-1947-s1938/sectors.json, capital by owner) mapped to this sector by capital weight and carried to the 1961 cutover unchanged (ASSUMPTION). The value at the cutover is the neutral base; a later dated change moves money"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.foreign_share.forestry_mining:
+    note: "V3-239: the share of forestry_mining surplus owned by European owners. Default = the 1947 register (runs/firms-1938-1947-s1938/sectors.json, capital by owner) mapped to this sector by capital weight and carried to the 1961 cutover unchanged (ASSUMPTION). The value at the cutover is the neutral base; a later dated change moves money"
+    tier: policy
+    unit: "share"
+    value: 0.1494
+  own.foreign_share.other_traditional:
+    note: "V3-239: the share of other_traditional surplus owned by European owners. Default = the 1947 register (runs/firms-1938-1947-s1938/sectors.json, capital by owner) mapped to this sector by capital weight and carried to the 1961 cutover unchanged (ASSUMPTION). The value at the cutover is the neutral base; a later dated change moves money"
+    tier: policy
+    unit: "share"
+    value: 0.0341
+  own.foreign_share.modern_mfg:
+    note: "V3-239: the share of modern_mfg surplus owned by European owners. Default = the 1947 register (runs/firms-1938-1947-s1938/sectors.json, capital by owner) mapped to this sector by capital weight and carried to the 1961 cutover unchanged (ASSUMPTION). The value at the cutover is the neutral base; a later dated change moves money"
+    tier: policy
+    unit: "share"
+    value: 0.0319
+  own.foreign_share.construction_utilities:
+    note: "V3-239: the share of construction_utilities surplus owned by European owners. Default = the 1947 register (runs/firms-1938-1947-s1938/sectors.json, capital by owner) mapped to this sector by capital weight and carried to the 1961 cutover unchanged (ASSUMPTION). The value at the cutover is the neutral base; a later dated change moves money"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.foreign_share.trade_transport_tourism:
+    note: "V3-239: the share of trade_transport_tourism surplus owned by European owners. Default = the 1947 register (runs/firms-1938-1947-s1938/sectors.json, capital by owner) mapped to this sector by capital weight and carried to the 1961 cutover unchanged (ASSUMPTION). The value at the cutover is the neutral base; a later dated change moves money"
+    tier: policy
+    unit: "share"
+    value: 0.0564
+  own.foreign_share.finance_realestate:
+    note: "V3-239: the share of finance_realestate surplus owned by European owners. Default = the 1947 register (runs/firms-1938-1947-s1938/sectors.json, capital by owner) mapped to this sector by capital weight and carried to the 1961 cutover unchanged (ASSUMPTION). The value at the cutover is the neutral base; a later dated change moves money"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.foreign_share.public_admin_edu_health:
+    note: "V3-239: the share of public_admin_edu_health surplus owned by European owners. Default = the 1947 register (runs/firms-1938-1947-s1938/sectors.json, capital by owner) mapped to this sector by capital weight and carried to the 1961 cutover unchanged (ASSUMPTION). The value at the cutover is the neutral base; a later dated change moves money"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.foreign_share.it_business:
+    note: "V3-239: the share of it_business surplus owned by European owners. Default = the 1947 register (runs/firms-1938-1947-s1938/sectors.json, capital by owner) mapped to this sector by capital weight and carried to the 1961 cutover unchanged (ASSUMPTION). The value at the cutover is the neutral base; a later dated change moves money"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.india_share.rice_food:
+    note: "V3-239: the share of rice_food surplus owned by Indian owners from outside Kerala (foreign to the kingdom after 1947). Default = the 1947 register mapped by capital weight and carried to 1961. The value at the cutover is the neutral base"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.india_share.plantations:
+    note: "V3-239: the share of plantations surplus owned by Indian owners from outside Kerala (foreign to the kingdom after 1947). Default = the 1947 register mapped by capital weight and carried to 1961. The value at the cutover is the neutral base"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.india_share.coconut_coir:
+    note: "V3-239: the share of coconut_coir surplus owned by Indian owners from outside Kerala (foreign to the kingdom after 1947). Default = the 1947 register mapped by capital weight and carried to 1961. The value at the cutover is the neutral base"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.india_share.cashew:
+    note: "V3-239: the share of cashew surplus owned by Indian owners from outside Kerala (foreign to the kingdom after 1947). Default = the 1947 register mapped by capital weight and carried to 1961. The value at the cutover is the neutral base"
+    tier: policy
+    unit: "share"
+    value: 0.0788
+  own.india_share.fisheries:
+    note: "V3-239: the share of fisheries surplus owned by Indian owners from outside Kerala (foreign to the kingdom after 1947). Default = the 1947 register mapped by capital weight and carried to 1961. The value at the cutover is the neutral base"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.india_share.forestry_mining:
+    note: "V3-239: the share of forestry_mining surplus owned by Indian owners from outside Kerala (foreign to the kingdom after 1947). Default = the 1947 register mapped by capital weight and carried to 1961. The value at the cutover is the neutral base"
+    tier: policy
+    unit: "share"
+    value: 0.0035
+  own.india_share.other_traditional:
+    note: "V3-239: the share of other_traditional surplus owned by Indian owners from outside Kerala (foreign to the kingdom after 1947). Default = the 1947 register mapped by capital weight and carried to 1961. The value at the cutover is the neutral base"
+    tier: policy
+    unit: "share"
+    value: 0.0622
+  own.india_share.modern_mfg:
+    note: "V3-239: the share of modern_mfg surplus owned by Indian owners from outside Kerala (foreign to the kingdom after 1947). Default = the 1947 register mapped by capital weight and carried to 1961. The value at the cutover is the neutral base"
+    tier: policy
+    unit: "share"
+    value: 0.1665
+  own.india_share.construction_utilities:
+    note: "V3-239: the share of construction_utilities surplus owned by Indian owners from outside Kerala (foreign to the kingdom after 1947). Default = the 1947 register mapped by capital weight and carried to 1961. The value at the cutover is the neutral base"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.india_share.trade_transport_tourism:
+    note: "V3-239: the share of trade_transport_tourism surplus owned by Indian owners from outside Kerala (foreign to the kingdom after 1947). Default = the 1947 register mapped by capital weight and carried to 1961. The value at the cutover is the neutral base"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.india_share.finance_realestate:
+    note: "V3-239: the share of finance_realestate surplus owned by Indian owners from outside Kerala (foreign to the kingdom after 1947). Default = the 1947 register mapped by capital weight and carried to 1961. The value at the cutover is the neutral base"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.india_share.public_admin_edu_health:
+    note: "V3-239: the share of public_admin_edu_health surplus owned by Indian owners from outside Kerala (foreign to the kingdom after 1947). Default = the 1947 register mapped by capital weight and carried to 1961. The value at the cutover is the neutral base"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  own.india_share.it_business:
+    note: "V3-239: the share of it_business surplus owned by Indian owners from outside Kerala (foreign to the kingdom after 1947). Default = the 1947 register mapped by capital weight and carried to 1961. The value at the cutover is the neutral base"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  crop.pl.grants.on:
+    note: "V3-244: 1 = the replanting and new-planting grants on rubber, tea and coffee (crop.pl.<crop>.replant_ha, .newplant_ha, .grant_per_ha). All default 0 so on does nothing until a lever moves. 0 = the old path, bit-identical"
+    tier: policy
+    unit: "0/1"
+    value: 1
+  crop.pl.rubber.replant_ha:
+    note: "V3-244: hectares a year of rubber replanted by policy (the oldest cohorts at or over the replant age felled and planted new), on top of the price response; dated. Default 0"
+    tier: policy
+    unit: "ha a year"
+    value: 0.0
+  crop.pl.rubber.newplant_ha:
+    note: "V3-244: hectares a year of new rubber planting by policy, on top of the price response; dated. Default 0"
+    tier: policy
+    unit: "ha a year"
+    value: 0.0
+  crop.pl.rubber.grant_per_ha:
+    note: "V3-244: the grant paid a hectare planted under the policy, Rs, nominal (ESTIMATE: the Rubber Board replanting subsidy was about Rs 1,000 a hectare in the 1960s, GUESS; the same for tea and coffee). Paid government to households after fiscal.plan"
+    tier: calibration
+    unit: "Rs a hectare"
+    value: 1000.0
+  crop.pl.tea.replant_ha:
+    note: "V3-244: hectares a year of tea replanted by policy (the oldest cohorts at or over the replant age felled and planted new), on top of the price response; dated. Default 0"
+    tier: policy
+    unit: "ha a year"
+    value: 0.0
+  crop.pl.tea.newplant_ha:
+    note: "V3-244: hectares a year of new tea planting by policy, on top of the price response; dated. Default 0"
+    tier: policy
+    unit: "ha a year"
+    value: 0.0
+  crop.pl.tea.grant_per_ha:
+    note: "V3-244: the grant paid a hectare planted under the policy, Rs, nominal (ESTIMATE: the Rubber Board replanting subsidy was about Rs 1,000 a hectare in the 1960s, GUESS; the same for tea and coffee). Paid government to households after fiscal.plan"
+    tier: calibration
+    unit: "Rs a hectare"
+    value: 1000.0
+  crop.pl.coffee.replant_ha:
+    note: "V3-244: hectares a year of coffee replanted by policy (the oldest cohorts at or over the replant age felled and planted new), on top of the price response; dated. Default 0"
+    tier: policy
+    unit: "ha a year"
+    value: 0.0
+  crop.pl.coffee.newplant_ha:
+    note: "V3-244: hectares a year of new coffee planting by policy, on top of the price response; dated. Default 0"
+    tier: policy
+    unit: "ha a year"
+    value: 0.0
+  crop.pl.coffee.grant_per_ha:
+    note: "V3-244: the grant paid a hectare planted under the policy, Rs, nominal (ESTIMATE: the Rubber Board replanting subsidy was about Rs 1,000 a hectare in the 1960s, GUESS; the same for tea and coffee). Paid government to households after fiscal.plan"
+    tier: calibration
+    unit: "Rs a hectare"
+    value: 1000.0
