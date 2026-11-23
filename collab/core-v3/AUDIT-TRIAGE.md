@@ -45,3 +45,12 @@ Rows 11 (stock market, 1980s), 12 (company lifecycle; ownership layer covers the
 banking F2-F6), 16 (research stock), 22, 23 (health and education detail), 24 (land price link: with banking F-stage),
 25 (household wealth stocks: F-stage), 27 (generic quotas), 28 (budget release profile), 31 (O&M on new assets),
 33 (named actors), 34 (festivals), 35 (sport league), 36 (High Range colonies: with environment).
+
+## Built (worker, 2026-11-23; paused at the usage limit after item 4)
+Done, bit-identical off: hazard deaths 5f7f3686 (V3-245), Act switch/build effects 24a68564 (V3-246), class mobility 8205a7f4
+(V3-247), urban write-back 353b97a7 (V3-248). Left: export slide duty and fund (research notes in the worker's report: fund 67.27
+lakh at the cutover in the `fund` instrument; old rule 36-month moving base, rate 0.5, release after 3 months below base, 30%
+reserve), export credit and promotion, smooth cover rule.
+Issues: policy decisions `hazard.deaths.scale` (small at record rates; named floods via `hazard.pulse`) and `leg.build.guard`
+(0: an open build is logged only); engine faults: distress-sale trigger never fires in v3; cell income follows cutover shares
+after class moves (capped by the 5% move limit); `urban.mu` gives only ~1,600 net moves a year (V3-214 calibration, to tune).
