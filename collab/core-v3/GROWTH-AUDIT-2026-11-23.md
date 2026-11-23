@@ -52,6 +52,10 @@ New from this audit:
   push unemployment down (with G6).
 
 ## 3. Lever sweep (799 runs, no errors)
+Method note: the first sweep set each lever after `build()`, so levers read at calibration (switches such as `crop.on`, starting
+values ending in 0) never took effect. The rerun (`scratchpad/sweep2.py`, lever set before `build(levers=...)`) changes 73 levers by more
+than 0.05% (for example `crop.on` 0 now gives +0.9% output, `infra.dep0` -2.8%, `growth.N0` -5.1% became -0.25%), and **no growth lever
+below comes alive**. The figures below are from the rerun: 386 levers dead.
 Base: growth 2.14% a year 1963-71, unemployment 6.0% in 1971. A lever is **dead** if 1971 output, unemployment and CPI move under 0.01%
 and cover under 0.001. 372 levers are dead (122 of them policy levers); 112 more policy levers move 1971 output by under 0.3%.
 
@@ -75,12 +79,11 @@ and cover under 0.001. 372 levers are dead (122 of them policy levers); 112 more
 **Top movers** (change in 1971 real output, in unemployment):
 | Lever | Change | Output | Unemployment | Class |
 |---|---|---|---|---|
-| `bank.fail_share` | 0 to 0.1 | +7.5% | +3.5 pts | **bug**: CPI +1,869%; a bank failure share inflates nominal output through prices |
+| `bank.fail_share` | 0 to 0.1 | +7.5% | +3.5 pts | **sweep artefact**: the lever is the share of deposits failing *in the month* (V3-233, a one-month pulse); 0.1 held for nine years fails banks every month, and the deposit-insurance payouts (government transfers with no ceiling) drive CPI +1,869%. Not a bug; a minor engine fault that DI payouts have no limit |
 | `india.rupee` | x1.5 | -6.9% | | expected (the exchange rate) |
 | `fx.border_mult` | x1.5 | -6.2% | | expected |
-| `gate.on` | 1 to 0 | -5.6% | | **bug candidate**: switching the project gate off should drop Plan screening, not cut output; with the gate off infra gets no completions (`m["gate_compl_j"]`), so the off path is not "as before the core" |
+| `gate.on` | 1 to 0 | -5.6% | | **expected, with a caveat**: gate 0 spends the Plan as a flow (the old rule), and infra reads completions only from the gate, so no power, roads or ports get built. It shows that the project route is the Plan's main channel to output; the caveat (infra fed only through the gate) is already in faults.md section 3 |
 | `infra.power.g_elec` | x1.5 | -5.4% | | check sign: faster electricity demand growth lowers output (a power shortage), plausible but large |
-| `growth.N0` | x1.5 | -5.1% | | calibration |
 | `fx.regime`, `dev.auto` | flip | -4.9% | | expected |
 | `rbk.lic_max` | x1.5 | +1.9% | | expected (import licences) |
 | `plan.scale` | x1.5 | **+2.0%** | | engine fault G4/N1: a Plan half as large again buys 0.2% a year |
@@ -88,8 +91,8 @@ and cover under 0.001. 372 levers are dead (122 of them policy levers); 112 more
 | `works.on` | 1 to 0 | -1.8% | | the only route by which projects reach output (works' TFP) |
 
 So the sweep confirms the audit: the levers that a government uses to raise growth (investment, credit, the Plan, export zones, tree
-crops, extension) are dead or weak, and the large movers are prices and exchange-rate levers. Two bug candidates are new (`bank.fail_share`,
-`gate.on` off path); both go into the build list with G1-G7 and N1-N5.
+crops, extension) are dead or weak, and the large movers are prices and exchange-rate levers. Neither large-mover oddity is a bug (`bank.fail_share` is a monthly pulse;
+`gate.on` 0 removes infrastructure completions).
 
 ## 4. Next
 A Neon design question in the Gemini notebook "Kerala Alt History Simulation Research" (it holds the engine docs): how to integrate
