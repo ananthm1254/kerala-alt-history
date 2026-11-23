@@ -145,3 +145,5 @@ needed) or a **policy decision** (the engine works; a government choice would av
 | Skills hold the Plan to about 72% of its pace | Policy decision | education spending and `gate.enrol_growth` (small effect, +0.07) |
 | 1969 rice dip | Neither: a weather and crop outcome | none needed |
 | No banking-deepening or directed-credit policy | Policy decision (once F1-F6 exist) | branch licensing, deposit insurance, deposit-rate floor, priority share, development bank, Plan market loans |
+| Cover rule is a hard threshold: a small drain (F1's gold, Rs 11 lakh in month 1) moves the first licence cut a quarter earlier and GDP about 0.9% for months 9-15; it also makes end-point test comparisons fragile (`test_core_v3_growth3` was weakened to a 1966 mean) | Engine fault | smooth the licence trigger (a band or a logistic in cover); open, after the ownership layer |
+| Gold drain lowers 12-month cover from 1.64 to 1.37 by 1971 (F1 default `bank.gold_leak` 1, standing for smuggled gold) | Policy decision | gold import policy (`bank.gold_leak`, `bank.gold_price`); India banned gold imports, the kingdom chooses |
