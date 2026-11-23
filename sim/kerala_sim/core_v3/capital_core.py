@@ -127,7 +127,14 @@ class CapitalCore:
         rel = np.clip(pi / np.maximum(c["pi0"], 1e-9) - 1.0, -1.0, 2.0)
         qsa = np.asarray(h.get("q_sa_ema", cal["n0"]), float)                # V3-90: the deseasonalised output EMA against normal utilisation (1.0 at the cutover)
         u = np.clip(qsa / np.maximum(np.asarray(sec.cap, float) * np.asarray(cal["uref"], float), 1e-9) - 1.0, -1.0, 1.0)
+        sm = float(sim.L("cap.u_smooth"))
+        if sm > 1.0:                                                          # V3-277 (Neon G2): investors read a year of utilisation, not this month's
+            h["cap_u_ema"] = np.asarray(h.get("cap_u_ema", np.zeros(13)), float) + (u - np.asarray(h.get("cap_u_ema", np.zeros(13)), float)) / sm
+            u = h["cap_u_ema"]
         w = c["s0"] * np.exp(float(sim.L("cap.g_pi")) * rel + float(sim.L("cap.g_u")) * u)
+        gd = float(sim.L("cap.dest_gamma_dir"))
+        if gd != 0.0:                                                         # V3-277: directed credit steers where investment goes, not only who gets the loans
+            w = w * np.maximum(np.asarray(sim.L("bank.directed"), float), 1e-9) ** gd
         w = np.where(c["K0"] > 0.0, w, 0.0)
         w = w / max(float(w.sum()), 1e-12)
         m["cap_w"] = w

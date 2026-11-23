@@ -312,6 +312,11 @@ class Finance:
                 L.loan("bank", "firm", dterm)                                           # new term loans less the month's amortisation
             Lterm_tot = float(Lt.sum())
         Lmax = min(Lcar, Lliq)
+        if float(sim.L("credit.rbi1960.on")) > 0.0:                                  # V3-279 (Neon G3): no capital rule in 1960s India; liquidity (CRR, SLR, a cash buffer) and the RBI's credit-deposit norm bind
+            Lliq = max(0.0, Lliq - float(sim.L("bank.cash_buf")) * D)
+            Lcdr = float(sim.L("bank.cdr_max")) * D * (1.0 - float(sim.L("credit.phi_npl")) * npl) + float(sim.L("credit.refinance"))
+            Lmax = min(Lliq, Lcdr)
+            m["Lcdr"] = Lcdr
         rL = m.get("r_L", s.sc["lending_rate"])
         eps = float(sim.L("credit.rate_elast"))
         out_now = float(m["out"].sum() - m["out"][11])

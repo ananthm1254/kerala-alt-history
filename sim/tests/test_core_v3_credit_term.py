@@ -31,13 +31,13 @@ def test_finance_does_not_bind_in_1962_and_the_room_is_posted():
 
 def test_the_dfi_window_and_slr_move_the_room():
     rooms = {}
-    for name, sets in (("base", {}), ("dfi", {"credit.dfi.lakh_pa": 600.0}), ("phi", {"credit.term.phi": 0.05})):
+    for name, sets in (("base", {}), ("dfi", {"credit.dfi.lakh_pa": 600.0, "credit.dfi.crowd.on": 0}), ("phi", {"credit.term.phi": 0.05})):
         sim = _sim(sets)
         for _ in range(3):
             sim.step()
         rooms[name] = sim.state.hist["term_avail"]
     assert abs(rooms["dfi"] - rooms["base"] - 50.0) < 1e-6
-    assert rooms["phi"] < rooms["base"]          # bank.slr 0.35 does not bind: Lcar is below Lliq at the cutover (report T-0146)
+    assert rooms["phi"] < rooms["base"]          # the room alone: with credit.dfi.crowd.on (V3-279) the window is also drawn on
 
 
 def test_term_allocation_rations_by_directed_weight():
@@ -54,3 +54,27 @@ def test_term_allocation_rations_by_directed_weight():
     w[7] = 3.0; sim.levers.t["bank.directed"]["value"] = list(w)
     got2 = sim.capital.term(sim, 1000.0)
     assert h["term_dL"][7] > dL[7] and abs(got2 - 10.0) < 1e-9
+
+def test_dfi_lending_raises_investment_and_capital():
+    """V3-279 (Neon G4): DFI loans are drawn on and bring promoters' equity: more term credit, investment and capital after 24 months."""
+    out = {}
+    for name, sets in (("base", {}), ("dfi", {"credit.dfi.lakh_pa": 500.0})):
+        sim = _sim(sets)
+        it = 0.0
+        for _ in range(24):
+            sim.step(); it += sim.m.get("I_term", 0.0)
+        out[name] = (it, float(np.sum(sim.state.hist["K"])), float(np.sum(sim.state.hist.get("L_term", 0.0))))
+    assert out["dfi"][0] > out["base"][0] + 0.8 * 500.0 * 2          # most of two years' window is lent
+    assert out["dfi"][1] > out["base"][1] and out["dfi"][2] > out["base"][2]
+
+
+def test_rbi1960_limit_is_liquidity_or_the_cd_norm():
+    """V3-279 (Neon G3): with credit.rbi1960.on the limit is min(liquidity net of the cash buffer, cdr_max x deposits); a tight CD norm binds."""
+    sim = _sim({})
+    sim.step()
+    c = sim.m["credit"]
+    assert c["Lmax"] == min(c["Lliq"], sim.m["Lcdr"]) and c["Lmax"] != c["Lcar"]
+    tight = _sim({"bank.cdr_max": 0.30})
+    for _ in range(6):
+        tight.step()
+    assert tight.m["credit"]["Lmax"] < tight.m["credit"]["Ld"] or tight.m["credit"]["fill"] < 1.0

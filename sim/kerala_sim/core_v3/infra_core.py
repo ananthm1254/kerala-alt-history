@@ -84,7 +84,7 @@ class InfraCore:
         cost = np.asarray(sim.L("infra.cost"), float)                               # lakh (1961 prices) a unit: MW, 100 ckt-km, km, route-km, 100 kt a year, 1000 ha, MLD, 1000 lines
         # ---- depreciation (annual delta0 raised by under-maintenance), monthly
         mu = np.clip(np.asarray(sim.L("infra.maint"), float), 0.0, 1.0)
-        d_a = np.minimum(self.dep * (1.0 + self.psi * (1.0 - mu) ** FACTOR_EXPONENT), 0.95)
+        d_a = np.minimum(self.dep * (1.0 + self.psi * (1.0 - mu) ** float(sim.L("infra.maint_exp"))), 0.95)     # V3-278 (Neon G7): the wear exponent a lever (was 1.5)
         d_m = 1.0 - (1.0 - d_a) ** (1.0 / 12.0)
         self.cond = np.clip(self.cond - np.asarray(sim.L("infra.alpha_deg"), float) * (1.0 - mu), np.asarray(sim.L("infra.q_min"), float), 1.0)
         self.mw *= 1.0 - d_m[POWER]; self.grid *= 1.0 - d_m[GRID]
@@ -168,7 +168,9 @@ class InfraCore:
             x_port = cap_eff / max(h["infra_cap_eff0"], 1e-12) / ph
             X = np.maximum(np.array([x_pow, x_surf, x_port]), 1e-3)
             E = np.vstack([np.asarray(sim.L(k), float) for k in ("infra.prod.e_pow", "infra.prod.e_surf", "infra.prod.e_port")])
-            m["infra_M"] = np.exp(E.T @ np.log(X))
+            lx = np.log(X)
+            dn = np.asarray(sim.L("infra.prod.dn_scale"), float)                     # V3-278 (Neon G7): below the cutover stock the elasticity is scaled down (condition already cuts power, ports and irrigation directly)
+            m["infra_M"] = np.exp(E.T @ np.where(lx < 0.0, dn * lx, lx))
             m["infra_xport"] = float(X[2] ** L("infra.prod.e_xport"))               # export volume bonus from port capacity (applied in market_trade with the capital block)
             m["infra_X"] = X.tolist()
         # ---- reports

@@ -207,7 +207,7 @@ class FdiCore:
         Kf = np.zeros(N) if cut else f["pipe"]["K"]
         return {"rulc": rulc, "tau": tau, "exp": float(L("fdi.exp")), "ftz": np.where(ex > 0, ftz_eff, 0.0), "eq": eq,
                 "reer": float(L("fdi.reer0")) / max(rq, 1e-6), "inf": np.full(N, float(f["inf"] if f["inf"] is not None else 0.8)), "mil": mil, "pol": pol,
-                "Kf": Kf, "Kbar": self.Kbar_rel * kval, "kval": kval, "ex": ex}
+                "Kf": Kf, "Kbar": (np.full(N, float(L("fdi.kbar_lakh"))) if float(L("fdi.kbar_lakh")) > 0.0 else self.Kbar_rel * kval), "kval": kval, "ex": ex}    # V3-280 (Neon G6): an absolute scale (lakh) so a big sector does not dilute the cluster pull
 
     # ------------------------------------------------------------------ the month (from finance.pre)
     def pre(self, sim) -> None:

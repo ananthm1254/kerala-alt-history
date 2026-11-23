@@ -304,6 +304,8 @@ class Households:
         fin = float("inf")
         term = cap_on and L("credit.term.on") > 0.0
         m["I_term"] = 0.0
+        want = 0.0
+        proj = 0.0                                                            # V3-279/280: project investment (DFI loans with their equity, zone co-investment) kept out of the adjustment state
         if mult > 1.0 and (L("invest.fin_on") > 0.0 or term):
             re_extra = L("invest.ret_share") * max(0.0, sur / max(float(ch[-1] / cal["cpi_ref"]), 1e-9) - k["sur0"])
             if L("fix.fin_cap.on") > 0.0 or term:
@@ -311,14 +313,24 @@ class Households:
             if term:                                                          # V3-269: internal funds (retained extra profit, FDI) are spent out of the households' money;
                 fin = 1.0 + (re_extra + float(m.get("fdi_in", 0.0))) / max(base, 1e-9)       # the rest of the desired rise is asked of the banks as term credit (capital_core.term)
                 want = max(0.0, mult - max(1.0, fin)) * base
-                m["I_term"] = sim.capital.term(sim, want) if want > 0.0 else 0.0
                 mult = max(1.0, min(mult, fin))
             else:
                 fin = 1.0 + (re_extra + L("invest.credit_share") * float(h.get("credit_room", 0.0)) + float(m.get("fdi_in", 0.0))) / max(base, 1e-9)
                 mult = max(1.0, min(mult, fin))
+        if term:
+            dfi_m = L("credit.dfi.lakh_pa") / 12.0 if L("credit.dfi.crowd.on") > 0.0 else 0.0      # V3-279 (Neon G4): a development bank's loans finance projects that would not happen otherwise
+            co = L("fdi.ftz.dom_crowd") * float(m.get("fdi_in", 0.0)) if L("fdi.ftz") > 0.0 else 0.0     # V3-280 (Neon G6): local suppliers and joint ventures invest beside the zone's foreign capital
+            ask = want + dfi_m + co
+            m["I_term"] = sim.capital.term(sim, ask) if ask > 0.0 else 0.0
+            fill = min(1.0, m["I_term"] / ask) if ask > 0.0 else 0.0
+            proj = (dfi_m + co) * fill
+            if dfi_m > 0.0:                                                   # the promoters' equity that comes with them, from own funds
+                eq = (L("credit.dfi.crowd_in") - 1.0) * dfi_m * fill
+                mult += eq / max(base, 1e-9)
+                proj += eq
         if not cap_on:
             hist.append(mult)
-        h["inv_prev"] = base * mult + m["I_term"]                          # V3-268: the realised private investment (own funds and term credit) the partial adjustment starts from
+        h["inv_prev"] = base * mult + m["I_term"] - proj                          # V3-268: the realised private investment (own funds and term credit) the partial adjustment starts from
         m["kal"] = {"raw": raw, "mult": mult, "fin_cap": fin, "pi": pi / max(k["pi0"], 1e-9), "r_real": r_real, "g_e": g_e, "K": K, "I_term": m["I_term"]}
         return mult
 

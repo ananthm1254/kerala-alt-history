@@ -12,7 +12,10 @@ SW = ("fdi.endo.on", "payroll.on", "hartals.on", "wp.on", "abkari.on", "fish.on"
 def go(n, off=(), shocks=False, seed=7):
     v = Levers.load()
     for k in off:
-        v.set(k, 0, "1961-12")
+        if isinstance(k, tuple):                                                    # (lever, old value): a value recalibrated later
+            v.set(k[0], k[1], "1961-12")
+        else:
+            v.set(k, 0, "1961-12")
     sim = build(levers=v, seed=seed, shocks=shocks)
     out = []
     for _ in range(n):
@@ -46,7 +49,8 @@ def test_all_off_is_the_pre_round_12_path_in_the_levers():
     assert rows[24][1]["fdi_in"] == pytest.approx(80.0 / 12.0)                          # V3-95: 80 lakh a year from 1964-01
 
 
-ALL_OFF = ("fdi.endo.on", "payroll.on", "hartals.on", "wp.on", "abkari.on", "fish.on", "env.on", "justice.on", "labour.adapt") + ("plan.v2.on", "cap.v2.on", "credit.term.on", "infra.prod.on", "labour.pool.on", "gate.skill_resp.on") + ("foodp.cycle.on",)    # V3-265 rice cycle and the growth blocks V3-268 to V3-274 are on by default
+ALL_OFF = ("fdi.endo.on", "payroll.on", "hartals.on", "wp.on", "abkari.on", "fish.on", "env.on", "justice.on", "labour.adapt") + ("plan.v2.on", "cap.v2.on", "credit.term.on", "infra.prod.on", "labour.pool.on", "gate.skill_resp.on") + ("foodp.cycle.on", "aid.extra.on", "fiscal.aid_in_gap.on", "credit.rbi1960.on", "credit.dfi.crowd.on",
+           ("infra.power.g_elec", 0.045), ("infra.psi", [2.0, 3.0, 5.0, 3.5, 3.0, 3.5, 3.5, 3.0]), ("infra.maint_exp", 1.5))    # V3-275 to V3-280    # V3-265 rice cycle and the growth blocks V3-268 to V3-274 are on by default
 
 
 def test_all_new_cores_off_are_bit_identical_to_the_pre_round_12_commit_for_168_months():

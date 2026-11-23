@@ -321,10 +321,20 @@ levers:
     unit: x
     value: 1.5
   cap.g_u:
-    note: 'V3-268: elasticity of a destination sector share to its utilisation against normal (Neon F rank 1 gamma_u 1.0, GUESS)'
+    note: 'V3-268: elasticity of a destination sector share to its utilisation against normal (Neon F rank 1 gamma_u 1.0, GUESS; V3-277 Neon G2: 0.4 with the 12-month smoothing)'
     tier: calibration
     unit: x
-    value: 1.0
+    value: 0.4
+  cap.u_smooth:
+    note: "V3-277 (Neon G2): months over which investors average utilisation in the destination shares (EMA; 1 or less = this month's, the old rule). cap.g_u cut from 1.0 to 0.4 with it"
+    tier: calibration
+    unit: months
+    value: 12
+  cap.dest_gamma_dir:
+    note: "V3-277 (Neon G2): elasticity of the destination shares to bank.directed (directed credit steers investment, s_s x directed_s^gamma); neutral while directed is all 1"
+    tier: policy
+    unit: x
+    value: 0.6
   cap.crop_proc:
     note: 'V3-268: weight on processing and estate capital in the crop sectors rice_food, plantations and coconut_coir when the crop layer is on (the land, palms and trees are the crop layer capacity; Neon F rank 1 alpha_K 0.20, GUESS)'
     tier: calibration
@@ -375,6 +385,31 @@ levers:
     tier: policy
     unit: Rs lakh a year
     value: 0.0
+  credit.dfi.crowd.on:
+    note: "V3-279 (Neon G4): 1 = development-bank lending (credit.dfi.lakh_pa) is asked as term credit every month whether or not own funds fall short (it finances projects that would not happen otherwise), with promoters' equity on top; 0 = the DFI only adds room"
+    tier: calibration
+    unit: switch
+    value: 1
+  credit.dfi.crowd_in:
+    note: "V3-279 (Neon G4): investment per rupee of DFI loan (1 + promoters' equity; IFCI/ICICI-type project finance about 65:35 debt to equity; Neon 1.35)"
+    tier: policy
+    unit: x
+    value: 1.35
+  credit.rbi1960.on:
+    note: "V3-279 (Neon G3): 1 = the bank credit limit is min(liquidity after CRR, SLR and bank.cash_buf, bank.cdr_max x deposits): the 1960s RBI regime, no capital-adequacy rule; 0 = min(equity/CAR, liquidity)"
+    tier: calibration
+    unit: switch
+    value: 1
+  bank.cash_buf:
+    note: "V3-279: the banks' own till cash and inter-bank buffer, share of deposits, kept beyond the CRR (Neon G 0.03)"
+    tier: calibration
+    unit: share
+    value: 0.03
+  bank.cdr_max:
+    note: "V3-279: the credit-deposit ceiling (RBI credit policy and selective controls; all-India scheduled banks about 0.70 in the early 1960s; Neon 0.72). Kerala's own ratio was far lower (0.37 at the cutover), so it binds only on a credit boom"
+    tier: policy
+    unit: share
+    value: 0.72
   rbk.export_rediscount:
     note: 'V3-269: export-bill rediscount that adds to the banks liquidity cap (Lliq) each month, this share of last month exports of other_traditional and modern_mfg (Korea and Taiwan automatic rediscounting; 0 at the cutover, a policy lever 0-0.5)'
     tier: policy
@@ -4353,10 +4388,10 @@ levers:
     unit: "elasticity"
     value: 1.0
   infra.power.g_elec:
-    note: "V3-104: trend of demand from electrification and appliances a year (Kerala's demand grew 13.8% a year 1960-70 against about 4% output; GUESS 0.045)"
+    note: "V3-104: trend of demand from electrification and appliances a year (Kerala's demand grew 13.8% a year 1960-70 against about 4% output; GUESS 0.045; V3-278 Neon G7: 0.025, the faster rate double-counted growth already in the demand index)"
     tier: calibration
     unit: "a year"
-    value: 0.045
+    value: 0.025
   infra.power.rain_elast:
     note: "V3-104: elasticity of firm hydro energy to the last 12 months' rain ratio (GUESS; the reservoir mass balance of Neon A 1.2 is held)"
     tier: calibration
@@ -4432,11 +4467,21 @@ levers:
     tier: calibration
     unit: "a year"
     value: [0.02, 0.03, 0.045, 0.025, 0.03, 0.035, 0.03, 0.05]
+  infra.maint_exp:
+    note: "V3-278 (Neon G7): exponent of under-maintenance in the wear factor d0 (1 + psi (1 - mu)^x) (was the constant 1.5; 2.0 makes small cuts cheap and deep ones costly)"
+    tier: calibration
+    unit: x
+    value: 2.0
+  infra.prod.dn_scale:
+    note: "V3-278 (Neon G7): scale on the B4 capacity elasticities (power, surface transport, ports) when a stock per head is below its cutover level; condition already enters power supply, ports and irrigation directly, so the full elasticity counted it twice"
+    tier: calibration
+    unit: x
+    value: [0.35, 0.70, 0.40]
   infra.psi:
-    note: "V3-104: under-maintenance penalty psi by asset (Neon A table); the monthly worst case 1-(1-d0(1+psi))^(1/12) stays under 0.05 for every asset (asserted), which resolves the flagged breach of the stability bound (it was read per month, the rates are annual)"
+    note: "V3-104: under-maintenance penalty psi by asset (Neon A table); the monthly worst case 1-(1-d0(1+psi))^(1/12) stays under 0.05 for every asset (asserted), which resolves the flagged breach of the stability bound (it was read per month, the rates are annual); V3-278 Neon G7: cut from [2.0, 3.0, 5.0, 3.5, 3.0, 3.5, 3.5, 3.0], half maintenance cost 11% of 1971 output against a plausible 3-6.5%"
     tier: calibration
     unit: "x"
-    value: [2.0, 3.0, 5.0, 3.5, 3.0, 3.5, 3.5, 3.0]
+    value: [1.2, 1.8, 2.2, 1.5, 1.8, 1.8, 1.8, 1.5]
   infra.maint:
     note: "V3-104: maintenance adequacy mu by asset (actual over required maintenance), a dated lever; 1 = fully maintained"
     tier: policy
@@ -5887,7 +5932,7 @@ levers:
     note: "V3-253: multiplier on the whole pool (policy: a global shift in offshoring; 1 = the table)"
     tier: policy
     unit: "x"
-    value: 1.0
+    value: 1.6
   fdi.pool.sector:
     note: "V3-253: the shares of the pool that sectors can win (GUESS; factories 0.55, other traditional 0.12, IT and business 0.08, trade, transport and tourism 0.10, coir 0.03, cashew 0.03, finance and real estate 0.03, fisheries and construction 0.02 each, plantations and forestry 0.01 each). Replaces own.fdi_sector when fdi.endo.on = 1 (the ownership layer reads completed capital instead)"
     tier: calibration
@@ -5907,7 +5952,7 @@ levers:
     note: "V3-253: tax semi-elasticity per unit of effective tax (Neon: 2.0 export zone, 1.0 other; per percentage point 0.02); [export class, home-market class]"
     tier: calibration
     unit: "elasticity"
-    value: [2.0, 1.0]
+    value: [2.2, 1.0]
   fdi.beta.be:
     note: "V3-253: export incentive effect (GUESS; Neon gives no value); [export class, home-market class]"
     tier: calibration
@@ -5917,12 +5962,12 @@ levers:
     note: "V3-253: free-trade-zone effect (Neon 1.1 at full package); [export class, home-market class]"
     tier: calibration
     unit: "elasticity"
-    value: [1.1, 0.0]
+    value: [1.4, 0.0]
   fdi.beta.beq:
     note: "V3-253: equity and licensing friction (Neon 0.9 export, 0.4 domestic); [export class, home-market class]"
     tier: calibration
     unit: "elasticity"
-    value: [0.9, 0.4]
+    value: [1.0, 0.4]
   fdi.beta.bfx:
     note: "V3-253: REER elasticity (Neon 0.5); [export class, home-market class]"
     tier: calibration
@@ -5947,7 +5992,7 @@ levers:
     note: "V3-253: agglomeration elasticity (Neon 0.7 electronics, 0.4 general); [export class, home-market class]"
     tier: calibration
     unit: "elasticity"
-    value: [0.7, 0.4]
+    value: [0.75, 0.4]
   fdi.mil.sd:
     note: "V3-253: one standard deviation of strike man-days per 1,000 organised workers across the sites (GUESS 300 from the 1960-85 table, which runs 0-1,190)"
     tier: calibration
@@ -6073,6 +6118,16 @@ levers:
     tier: calibration
     unit: "years of output"
     value: 2.0
+  fdi.kbar_lakh:
+    note: "V3-280 (Neon G6): the agglomeration scale Kbar in lakh, the same for every sector (0 = the old fdi.kbar x the sector's capital value, which diluted the pull in big sectors). Neon 150. With it the G6 betas: bz 1.1 -> 1.4, bt 2.0 -> 2.2, beq 0.9 -> 1.0, bA 0.7 -> 0.75 (export class) and fdi.pool.scale 1.0 -> 1.6 (the pool without UK, Commonwealth, Hong Kong and overseas-Indian capital); the 1962-65 level stays fixed by the c calibration"
+    tier: calibration
+    unit: Rs lakh
+    value: 150.0
+  fdi.ftz.dom_crowd:
+    note: "V3-280 (Neon G6): domestic investment (suppliers, joint ventures) per rupee of FDI inflow while an export zone is open, asked as term credit (Masan and Penang linkages; Neon 0.35)"
+    tier: policy
+    unit: x
+    value: 0.35
   fdi.kbar:
     note: "V3-253: scale of foreign capital for the agglomeration term, as a share of the sector's capital value (GUESS 0.05)"
     tier: calibration
