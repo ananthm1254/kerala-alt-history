@@ -1,4 +1,4 @@
-"""V3-258 abkari: off is the old excise line; neutral at the cutover; the 1967 repeal raises excise and tappers; Neon's red flags (licensed trade in dry districts, excise falling on repeal,
+"""V3-258 abkari: off is the old excise line; neutral at the cutover; no prohibition by default (canon), a dry division is a lever; Neon's red flags (licensed trade in dry districts, excise falling on repeal,
 tappers above the workforce); keyed methanol draws; the crackdown paradox."""
 import numpy as np
 import pytest
@@ -38,22 +38,28 @@ def test_cutover_neutral(base):
     assert abs(r0["gdp"] / off[0][0]["gdp"] - 1.0) < 1e-6 and abs(r0["cpi"] / off[0][0]["cpi"] - 1.0) < 1e-6
 
 
-def test_repeal_raises_excise_and_tappers_gradually(base):
+DRY = {"travancore": 0.0, "cochin": 0.0, "malabar": 1.0, "canara": 0.0, "islands": 0.0}
+
+
+def test_no_prohibition_by_default_and_ratio_is_one(base):
     _, rows = base
     a = [x for _, x, _ in rows]
-    assert abs(a[60]["mult"] - 1.0) < 1e-9                                    # 1966-12: the dry regime is the reference
-    assert a[64]["mult"] > 1.0 and a[64]["mult"] < a[80]["mult"]              # 1967-05 on: a ramp, not a jump (the licensed shops open over two years)
-    assert 1.5 < a[83]["mult"] < 2.1                                          # Hydrogen: excise Rs 5.71 crore (1966-67) to 10.01 (1970-71), about 1.75 with growth
-    assert 45000 < a[83]["tappers"] < 75000                                   # Neon band 45k-75k (Hydrogen 56k in 1971)
-    _, off = go(84, [("abkari.on", 0, "1961-12")])
-    assert rows[83][2]["excise"] > 1.3 * off[83][2]["excise"]                 # red flag: excise must not fall when prohibition is lifted
+    assert all(x["dry"] == 0.0 and x["mult"] == 1.0 for x in a)                # canon: the Kingdom never had prohibition (V3-262)
+    assert 35000 < a[83]["tappers"] < 75000                                    # Hydrogen: 56.2k in 1971 (the model follows demand, income and price)
+
+
+def test_a_dry_division_cuts_licensed_volume_and_revenue_and_raises_illicit():
+    _, a = go(40)
+    _, b = go(40, [("abkari.dry", DRY, "1963-01")])
+    assert b[-1][1]["mult"] < 0.95 * a[-1][1]["mult"] and b[-1][2]["excise"] < a[-1][2]["excise"]
+    assert b[-1][1]["QL"][1] < a[-1][1]["QL"][1] and b[-1][1]["QI_idx"] > a[-1][1]["QI_idx"]
+    assert b[-1][1]["tappers"] < a[-1][1]["tappers"]
 
 
 def test_excise_share_of_assessed_taxes_in_neons_bands(base):
     _, rows = base
     sh = [x["excise"] / sum(x.values()) for _, _, x in rows]
-    assert 0.08 < np.mean(sh[:60]) < 0.15                                     # Neon 10-14 percent before 1967
-    assert np.mean(sh[72:84]) > np.mean(sh[:60]) + 0.04                       # a clear jump after the repeal
+    assert 0.05 < np.mean(sh[:60]) < 0.15                                      # Neon 10-14 percent with prohibition; licensed everywhere here
 
 
 def test_no_licensed_trade_in_dry_districts():

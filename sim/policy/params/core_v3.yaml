@@ -6173,13 +6173,10 @@ levers:
     unit: switch
     value: 1
   abkari.dry:
-    note: "V3-258: the DATED PROHIBITION LEVER: the share of each division's population living under prohibition. Real-history default (Hydrogen item 3: Malabar and 4 Travancore-Cochin taluks dry until 1 May 1967, Act 10 of 1967, about 58 percent of the area): Malabar and Canara 1.0 (Canara's South Kanara part was under Madras prohibition: GUESS), Travancore 0.04 (the 4 taluks: GUESS of their population share), lifted statewide from 1967-05. Canon-sensitive: the year cycle decides at its halts"
+    note: "V3-258 (corrected V3-262, canon): the DATED PROHIBITION LEVER: the share of each division population living under prohibition. Default 0 everywhere: approved canon (1952 premise A1(a)) is that the Kingdom of Kerala has never had prohibition (liquor under licence, shops auctioned under the Abkari Act; the 1950 directive was lost 32-33), so the real-history Malabar and Canara prohibition and its 1967 repeal do not exist here. A future year may set a division dry from a date (a policy lever)"
     tier: policy
     unit: share by division
-    value: {travancore: 0.04, cochin: 0.0, malabar: 1.0, canara: 1.0, islands: 0.0}
-    changes:
-    - from: 1967-05
-      value: {travancore: 0.0, cochin: 0.0, malabar: 0.0, canara: 0.0, islands: 0.0}
+    value: {travancore: 0.0, cochin: 0.0, malabar: 0.0, canara: 0.0, islands: 0.0}
   abkari.enforcement:
     note: "V3-258: excise enforcement intensity (Neon 0.45; the state-capacity core's enforcement is not read: held)"
     tier: policy
