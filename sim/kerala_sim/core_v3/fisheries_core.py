@@ -113,7 +113,8 @@ class FisheriesCore:
         m["fish_vol"] = vol
         xm = np.asarray(m.get("xs_mult", np.ones(13)), float).copy()
         xm[SEC] *= float(np.clip(exp_mult, 0.0, 1.5))
-        m["xs_mult"] = xm if np.any(xm != 1.0) else m.get("xs_mult", xm)
+        if np.any(xm != 1.0):
+            m["xs_mult"] = xm
         lam = float(L("fish.kappa_c")) * (self.act.V[2] / max(self.V0[2], 1e-9)) * max(0.0, 1.0 - float(rel[0])) * (1.0 - 0.5 * (ban > 0))
         if sim.shocks:
             k = float(sim.rng("fisheries").poisson(lam))

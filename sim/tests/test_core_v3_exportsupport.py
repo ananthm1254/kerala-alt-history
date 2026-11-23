@@ -6,7 +6,7 @@ import pytest
 from kerala_sim.core_v3.levers import Levers
 from kerala_sim.core_v3.tick import build
 
-OFF = (("export.credit.on", 0.0), ("export.promo.on", 0.0))
+OFF = (("export.credit.on", 0.0), ("export.promo.on", 0.0), ("fish.on", 0), ("wp.on", 0))      # V3-257/259: the fisheries and world-prices cores also publish xs_mult
 
 
 def run(months, sets=(), **kw):
