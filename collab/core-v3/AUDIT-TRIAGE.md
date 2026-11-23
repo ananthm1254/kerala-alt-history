@@ -54,3 +54,12 @@ reserve), export credit and promotion, smooth cover rule.
 Issues: policy decisions `hazard.deaths.scale` (small at record rates; named floods via `hazard.pulse`) and `leg.build.guard`
 (0: an open build is logged only); engine faults: distress-sale trigger never fires in v3; cell income follows cutover shares
 after class moves (capped by the 5% move limit); `urban.mu` gives only ~1,600 net moves a year (V3-214 calibration, to tune).
+Items 5-7 (resumed after the reset): sliding duty and fund fdff9769 + 9e8130a2 (V3-249; Neon review applied: deflated base,
+releases to growers via transfers, `m["export_duty_eff"]`), export credit and promotion ea5f7288 (V3-250), smooth cover band
+bf69786d (V3-251; rice-spiral test re-pinned to its contrast, a stale pin). Fixes 9f735e0e. Full suite: 258 passed, then 1 open
+failure: `test_reserve_floor_holds_plain` (engine fault in the V3-85 import backstop under the smooth band; next worker item 0).
+Effects 1962-71 (nominal): duty -0.02% GDP; support +0.03%; smooth band -2.3% 1971 GDP (end-point sensitive; licence cuts lift
+GDP in this model). Policy decisions: `export.slide.reserve_share` (30% to the fund, 70% revenue: guess, the old Development
+Fund is absent), `export.promo.annual_lakh` (3.17 holds the 1961 stock; 30 is the nominal old scheme), `rbk.cover_band` (0.5,
+guess) and `fx.cover.smooth.on`. Engine fault, small: the cutover release is double counted (~4 lakh/month) until the fund runs
+dry in 1962.
