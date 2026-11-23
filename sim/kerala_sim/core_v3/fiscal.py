@@ -82,6 +82,8 @@ class Fiscal:
             if len(fy) >= 6:                                                     # the July rate step: close the gap to the deficit target (V3-36)
                 rev, spd, gdp, scal = (sum(x[i] for x in fy) for i in range(4))
                 gap = (spd - rev) - float(sim.L("budget.deficit_target_gdp")) * gdp
+                if float(sim.L("fiscal.aid_in_gap.on")) > 0.0:                    # V3-275 (Neon G5): Plan spending paid by extra aid and project credit is financed, not a gap for the tax step
+                    gap -= float(sim.L("fiscal.aid_in_gap.share")) * float(sum(h.get("ext_fin", [])[-12:]))
                 step = float(np.clip(float(sim.L("budget.step_gain")) * gap / max(scal, 1e-9), -float(sim.L("fix.ratchet_down_frac")) * float(sim.L("budget.step_max")) if float(sim.L("fix.ratchet_down.on")) > 0.0 else 0.0, float(sim.L("budget.step_max"))))
                 if float(sim.L("budget.auto_tax_on")) > 0.0:
                     h["tax_mult"] *= 1.0 + step
@@ -125,6 +127,9 @@ class Fiscal:
             daid = aid0 * (float(sim.L("aid.scale")) - 1.0) * float(sim.m["E"])
             proj_cred = float(sim.L("credit.proj.lakh_pa")) / 12.0 if float(sim.L("credit.terms")) > 0.0 else 0.0
             dss = float(m.get("ss_collected", 0.0)) - float(cal.get("ss0", 0.0))
+            ext = float(sim.L("plan.aid_pass")) * max(0.0, daid) + float(sim.L("plan.proj_pass")) * proj_cred
+            h.setdefault("ext_fin", []).append(ext)
+            del h["ext_fin"][:-12]
             m["Plan"] = (plan_base
                          + float(sim.L("plan.rev_pass")) * max(0.0, drev)
                          + float(sim.L("plan.aid_pass")) * max(0.0, daid)

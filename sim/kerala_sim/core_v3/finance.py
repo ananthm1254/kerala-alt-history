@@ -204,7 +204,15 @@ class Finance:
         tot_d = max(dom_b + dom_r, 1e-9)
         L.bond("bank", -red_dom * dom_b / tot_d); L.bond("rbk", -red_dom * dom_r / tot_d)
         L.bond("row", -red_ext, ext=True)
-        L.bond("row", aid, ext=True)
+        x_aid = fc["aid0"] * max(float(sim.L("aid.scale")) - 1.0, 0.0) * m["E"]
+        if float(sim.L("aid.extra.on")) > 0.0 and x_aid > 0.0 and float(sim.L("credit.terms")) > 0.0:     # V3-275 (Neon G5): aid above the cutover is part grant, part concessional credit
+            g = float(sim.L("aid.grant_share")) * x_aid
+            L.flow("transfer:aid_grant", "row", "gov", g)
+            L.bond("row", aid - g, ext=True)
+            h["tr"].append({"kind": "aid", "amt": x_aid - g, "out": x_aid - g, "n0": sim.n_month(), "rate": float(sim.L("aid.extra.rate")), "grace": float(sim.L("aid.extra.grace")), "mat": float(sim.L("aid.extra.maturity"))})
+            m["aid_grant"] = g
+        else:
+            L.bond("row", aid, ext=True)
         cr = float(h.get("dev_credit_due", 0.0))
         if cr > 0.0:                                             # V3-86: the stabilisation credit agreed with the devaluation (an external loan on the ledger's row bond)
             L.bond("row", cr, ext=True); aid += cr; h["dev_credit_due"] = 0.0

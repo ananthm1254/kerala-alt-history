@@ -380,6 +380,41 @@ levers:
     tier: policy
     unit: share of exports
     value: 0.0
+  fiscal.aid_in_gap.on:
+    note: "V3-275 (Neon G5): 1 = the July tax step deducts the Plan spending financed by extra aid and project credit (12-month sum, plan.v2) from the deficit gap, so more aid does not raise taxes; 0 = the old gap"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  fiscal.aid_in_gap.share:
+    note: "V3-275: the share of that external financing deducted (1 = all of it; grants and loans both finance without the bank)"
+    tier: calibration
+    unit: "share"
+    value: 1.0
+  aid.extra.on:
+    note: "V3-275 (Neon G5): 1 = aid above the cutover (aid.scale > 1) arrives as a grant share and a concessional tranche on its own terms (IDA-type), not as generic external debt redeemed at gov.red_ext_rate; 0 = all generic debt"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  aid.grant_share:
+    note: "V3-275: the grant share of extra aid (Neon G 0.70: 1960s US and Commonwealth aid to India was largely grants and PL 480 rupee sales)"
+    tier: calibration
+    unit: "share"
+    value: 0.70
+  aid.extra.rate:
+    note: "V3-275: the interest (service charge) on the loan part of extra aid, a year (IDA 0.75%)"
+    tier: calibration
+    unit: "a year"
+    value: 0.0075
+  aid.extra.grace:
+    note: "V3-275: grace period of the loan part (IDA 10 years)"
+    tier: calibration
+    unit: "months"
+    value: 120
+  aid.extra.maturity:
+    note: "V3-275: maturity of the loan part (IDA 50 years in the 1960s; 40 used)"
+    tier: calibration
+    unit: "months"
+    value: 480
   budget.auto_tax_on:
     note: "V3-270: 1 = automatic July tax rate ratchet closes deficit gap to target; 0 = user-budget mode where automatic ratchet is off"
     tier: policy
