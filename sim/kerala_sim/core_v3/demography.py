@@ -70,6 +70,45 @@ class Demography:
             lf = float((n * self._part).sum()) / self._lf_ref[0]
             m["lf_age_adj"] = lf / (float(n.sum()) / self._lf_ref[1])
 
+    def apply_extra_deaths(self, sim, dd) -> float:
+        """V3-245: persons removed (or, if negative, kept) by a disaster's deviation from the baseline, by division (5), spread over the division's population
+        pro rata to age, sex, settlement and community (GUESS: a flood or slide kills across the age range). Returns the persons applied."""
+        s, m = sim.state, sim.m
+        dd = np.asarray(dd, float)
+        lim = float(sim.L("hazard.deaths.max_share"))
+        done = 0.0
+        if getattr(self, "cohort", False):
+            from .export import _bands
+            N = self.core.N
+            for d in range(5):
+                sl = s.pop.div_of_slot == d
+                tot = float(N[sl].sum())
+                if tot <= 0.0 or dd[d] == 0.0:
+                    continue
+                f = 1.0 - float(np.clip(dd[d] / tot, -lim, lim))
+                N[sl] *= f
+                done += tot * (1.0 - f)
+            s.pop.n = _bands(np.asarray(N, float))
+            n_slot = N.sum(axis=(2, 3))
+        else:
+            n_arr = s.pop.n
+            for d in range(5):
+                sl = s.pop.div_of_slot == d
+                tot = float(n_arr[sl].sum())
+                if tot <= 0.0 or dd[d] == 0.0:
+                    continue
+                f = 1.0 - float(np.clip(dd[d] / tot, -lim, lim))
+                n_arr[sl] *= f
+                done += tot * (1.0 - f)
+            n_slot = n_arr.sum(axis=(2, 3))
+        n3 = np.zeros(s.cells.persons.shape[:3])
+        for d in range(5):
+            n3[d] = n_slot[s.pop.div_of_slot == d].sum(axis=0)
+        s.cells.persons = n3[..., None] * s.cells.cs
+        s.pop.deaths_ytd += done
+        m["deaths"] = m.get("deaths", 0.0) + done
+        return done
+
     def step(self, sim) -> None:
         if getattr(self, "cohort", False):
             return self.step_cohort(sim)

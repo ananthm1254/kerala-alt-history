@@ -5312,3 +5312,18 @@ levers:
     tier: calibration
     unit: "Rs a hectare"
     value: 1000.0
+  hazard.deaths.on:
+    note: "V3-245: 1 = the deviation of each month's disaster deaths from the baseline (events x deaths per event, less the normal-monsoon expectation already inside the 1961 mortality) is taken out of the cohort array, by division through hazard.div_w, so cells.persons, bands and births follow; a dry month gives a few back; 0 = deaths are reported only (the old path)"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  hazard.deaths.scale:
+    note: "V3-245: multiplier on the deaths applied to the cohort (GUESS 1.0; the record's deaths per event are in hazard.deaths)"
+    tier: calibration
+    unit: "x"
+    value: 1.0
+  hazard.deaths.max_share:
+    note: "V3-245: cap on the share of a division's population one month's disaster deaths may remove or restore (a numerical guard, 1 percent; not binding on any record event)"
+    tier: calibration
+    unit: "share"
+    value: 0.01

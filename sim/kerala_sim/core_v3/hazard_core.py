@@ -81,10 +81,14 @@ class HazardCore:
         loss_div = (real[:, None] * w)
         deaths = ev * sev * np.array(L("hazard.deaths"), float)
         houses = ev * sev * np.array(L("hazard.houses"), float)
+        applied = 0.0
+        if float(L("hazard.deaths.on")) > 0:                                      # V3-245: the deviation from the baseline deaths goes into the cohort array
+            ex = (ev * sev - base_n) * np.array(L("hazard.deaths"), float) * float(L("hazard.deaths.scale"))
+            applied = sim.demography.apply_extra_deaths(sim, (ex[:, None] * w).sum(axis=0))
         y = h["hazard_year"]
         y["loss"] += float(real.sum()); y["deaths"] += float(deaths.sum()); y["houses"] += float(houses.sum()); y["relief"] += amt; y["dev"] += float(dev.sum()); y["events"] = y["events"] + ev
         m["hazard"] = {"events": ev.copy(), "loss_lakh": real.copy(), "deviation_lakh": float(dev.sum()), "relief_lakh": amt, "deaths": deaths.copy(), "houses": houses.copy(),
-                       "loss_by_division": loss_div.sum(axis=0), "cap_loss_frac": float(frac @ (np.asarray(s.sec.cap, float)) / max(float(np.asarray(s.sec.cap).sum()), 1e-9))}
+                       "loss_by_division": loss_div.sum(axis=0), "deaths_applied": applied, "cap_loss_frac": float(frac @ (np.asarray(s.sec.cap, float)) / max(float(np.asarray(s.sec.cap).sum()), 1e-9))}
         if mo == 12:
             m["hazard"]["year"] = dict(y)
             h["hazard_year"] = {"loss": 0.0, "deaths": 0.0, "houses": 0.0, "relief": 0.0, "dev": 0.0, "events": np.zeros(3)}
