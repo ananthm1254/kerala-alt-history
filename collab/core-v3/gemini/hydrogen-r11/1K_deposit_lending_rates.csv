@@ -1,0 +1,20 @@
+metric,year,value,unit,source,note
+1-Year Term Deposit Rate (Major SCBs),1955,2.75,percent per annum,RBI Report on Currency and Finance,Reported (market-determined prior to Inter-Bank Agreement of Oct 1958)
+SBI Advance Rate (Prime Lending Benchmark),1955,4.00,percent per annum,RBI Handbook of Statistics,Reported
+1-Year Term Deposit Rate (Major SCBs),1960,3.75,percent per annum,RBI Report on Currency and Finance,Reported (regulated under All-India Inter-Bank Agreement)
+SBI Advance Rate,1960,5.00,percent per annum,RBI Handbook of Statistics,Reported
+1-Year Term Deposit Rate (Major SCBs),1965,6.00,percent per annum,RBI Report on Currency and Finance,Reported (RBI statutory deposit rate directives introduced Sept 1964)
+SBI Advance Rate,1965,7.00,percent per annum,RBI Handbook of Statistics,Reported
+1-Year Term Deposit Rate (Major SCBs),1969,5.50,percent per annum,RBI Handbook of Statistics,Reported (5-year rate at 6.50%)
+SBI Advance Rate,1969,7.00,percent per annum,RBI Handbook of Statistics,Reported
+1-Year Term Deposit Rate (Major SCBs),1971,6.00,percent per annum,RBI Handbook of Statistics,Reported (5-year rate at 7.25%)
+SBI Advance Rate,1971,8.50,percent per annum,RBI Handbook of Statistics,Reported
+Differential Rate of Interest (DIR) Scheme,1972,4.00,percent per annum,RBI / Ministry of Finance,Reported (introduced March 1972 for weaker sections; fixed at 4.00%)
+1-Year Term Deposit Rate (Major SCBs),1974,8.00,percent per annum,RBI Handbook of Statistics,Reported (raised July 1974; 5-year rate raised to 10.00%)
+Minimum Lending Rate (General Advances),1974,12.50,percent per annum,RBI Handbook of Statistics,Reported (raised from 11.00% to 12.50% in July 1974; ceiling rate 16.50% in 1976)
+1-Year Term Deposit Rate (Major SCBs),1977,6.00,percent per annum,RBI Handbook of Statistics,Reported (cut in June 1977; 5-year rate at 10.00%)
+Ceiling Lending Rate (Major SCBs),1977,16.50,percent per annum,RBI Handbook of Statistics,Reported (15.00% from March 1978)
+1-Year Term Deposit Rate (Major SCBs),1979,7.00,percent per annum,RBI Handbook of Statistics,Reported (raised Sept 1979; 5-year rate at 10.00%)
+Ceiling Lending Rate (Major SCBs),1979,18.00,percent per annum,RBI Handbook of Statistics,Reported (raised Sept 1979; 19.50% in July 1980 including interest tax)
+1-Year Term Deposit Rate (Major SCBs),1980,7.00,percent per annum,RBI Handbook of Statistics,"Reported (end-Dec 1980; 3-year 8.50%, 5-year 10.00%)"
+Ceiling Lending Rate (Major SCBs),1980,19.40,percent per annum,RBI Handbook of Statistics,Reported (end-Dec 1980; SBI Advance Rate 16.50%)

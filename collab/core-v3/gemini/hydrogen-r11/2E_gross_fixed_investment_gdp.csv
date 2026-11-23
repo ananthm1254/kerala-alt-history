@@ -1,0 +1,25 @@
+country,year,value,unit,source,note
+South Korea,1955,10.2,percent of GDP,Bank of Korea / World Bank WDI,Reported (Gross Fixed Capital Formation / GDP)
+South Korea,1960,10.8,percent of GDP,World Bank WDI,Reported
+South Korea,1965,14.8,percent of GDP,World Bank WDI,Reported
+South Korea,1970,25.5,percent of GDP,World Bank WDI,Reported
+South Korea,1975,26.8,percent of GDP,World Bank WDI,Reported
+South Korea,1980,32.1,percent of GDP,World Bank WDI,Reported
+Taiwan,1955,11.4,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1960,16.6,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1965,19.1,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1970,21.7,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1975,30.6,percent of GDP,DGBAS (Taiwan) / ADB,Reported (Ten Major Construction Projects)
+Taiwan,1980,30.7,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Malaysia,1955,10.5,percent of GDP,Department of Statistics Malaysia / World Bank,Estimated
+Malaysia,1960,11.9,percent of GDP,World Bank WDI,Reported
+Malaysia,1965,16.3,percent of GDP,World Bank WDI,Reported
+Malaysia,1970,17.7,percent of GDP,World Bank WDI,Reported
+Malaysia,1975,25.1,percent of GDP,World Bank WDI,Reported
+Malaysia,1980,31.1,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1955,12.8,percent of GDP,Central Bank of Ceylon / Snodgrass (1966),Reported
+Ceylon (Sri Lanka),1960,14.5,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1965,12.5,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1970,16.5,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1975,13.6,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1980,31.3,percent of GDP,World Bank WDI,Reported (Mahaweli & public infrastructure surge financed by foreign aid)

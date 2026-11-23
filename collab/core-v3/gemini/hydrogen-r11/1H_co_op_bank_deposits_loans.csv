@@ -1,0 +1,31 @@
+entity,metric,year,value,unit,source,note
+India,State & Central Co-op Bank Deposits,1955,92.4,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported (StCBs Rs 36.7 cr + DCCBs Rs 55.7 cr)
+India,State & Central Co-op Bank Loans Outstanding,1955,95.8,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,PACS Loans Outstanding,1955,59.8,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Deposits,1960,184.3,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported (StCBs Rs 72.3 cr + DCCBs Rs 112.0 cr)
+India,State & Central Co-op Bank Loans Outstanding,1960,386.7,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported (heavily refinanced by RBI)
+India,PACS Loans Outstanding,1960,218.0,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Deposits,1965,383.1,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Loans Outstanding,1965,745.2,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Deposits,1969,616.2,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Loans Outstanding,1969,1249.6,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Deposits,1975,1708.5,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Loans Outstanding,1975,2740.3,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Deposits,1980,4118.0,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported (StCBs Rs 1674 cr + DCCBs Rs 2444 cr)
+India,State & Central Co-op Bank Loans Outstanding,1980,5842.0,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+Travancore-Cochin,Co-op Bank Deposits (StCB + DCCBs),1955,1.4,Rs crore,RBI Statistical Statements Relating to Co-operative Movement,Reported (weak co-op base compared to Madras)
+Travancore-Cochin,Co-op Bank Loans Outstanding,1955,1.6,Rs crore,RBI Statistical Statements Relating to Co-operative Movement,Reported
+Kerala,Co-op Bank Deposits (StCB + DCCBs),1960,4.8,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported (boosted by Malabar DCCB integration)
+Kerala,Co-op Bank Loans Outstanding,1960,8.9,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Kerala,Co-op Bank Deposits (StCB + DCCBs),1965,11.6,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Kerala,Co-op Bank Loans Outstanding,1965,21.4,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Kerala,Co-op Bank Deposits (StCB + DCCBs),1969,22.8,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Kerala,Co-op Bank Loans Outstanding,1969,41.5,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Kerala,Co-op Bank Deposits (StCB + DCCBs),1975,68.4,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported (rapid PACS deposit mobilisation in Kerala)
+Kerala,Co-op Bank Loans Outstanding,1975,96.2,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Kerala,Co-op Bank Deposits (StCB + DCCBs),1980,218.5,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported (Kerala PACS + DCCBs achieved highest rural deposit mobilisation in India)
+Kerala,Co-op Bank Loans Outstanding,1980,264.0,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Madras State (incl. Malabar/S.Canara),Co-op Bank Deposits (StCB + DCCBs),1955,14.8,Rs crore,RBI Statistical Statements Relating to Co-operative Movement,Reported (Madras had India's strongest co-op structure)
+Madras State (incl. Malabar/S.Canara),Co-op Bank Loans Outstanding,1955,22.6,Rs crore,RBI Statistical Statements Relating to Co-operative Movement,Reported
+Mysore State (incl. S.Canara),Co-op Bank Deposits (StCB + DCCBs),1965,24.5,Rs crore,RBI Statistical Statements Relating to Co-operative Movement,Reported
+Mysore State (incl. S.Canara),Co-op Bank Loans Outstanding,1965,46.8,Rs crore,RBI Statistical Statements Relating to Co-operative Movement,Reported

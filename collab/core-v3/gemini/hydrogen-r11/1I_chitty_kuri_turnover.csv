@@ -1,0 +1,10 @@
+entity,metric,year,value,unit,source,note
+Travancore-Cochin,Bank-run & Registered Chitty Capital/Turnover,1955,11.5,Rs crore,Travancore-Cochin Banking Enquiry Commission (1956),Reported/Estimated (166 banks + registered foremen operated kuries; ~Rs 11.5 cr annual sala/turnover)
+Kerala,Registered Private Chitty Turnover,1960,14.8,Rs crore,Kerala Registration Dept / C.P.S. Nayar (1973),Estimated (Travancore-Cochin Chitties Act 1120 ME & Cochin Kuries Act 1107 ME jurisdictions)
+Kerala,Registered Private Chitty Turnover,1965,21.5,Rs crore,C.P.S. Nayar (1973) Chit Finance / Banking Commission (1972),Estimated (expanded after 1960-61 bank failures pushed savers into kuries)
+Kerala,Total Chitty Turnover (Private + KSFE),1970,34.2,Rs crore,Banking Commission Report (1972) / KSFE Annual Reports,Estimated (KSFE incorporated Nov 1969; private chits ~Rs 32.5 cr + KSFE Rs 1.7 cr)
+Kerala,KSFE Chitty Turnover,1972,6.8,Rs crore,Kerala State Financial Enterprises (KSFE) Reports,Reported
+Kerala,Total Chitty Turnover (Private + KSFE),1975,62.0,Rs crore,Kerala Registration Dept / KSFE Reports,Estimated (Kerala Chitties Act 1975 enacted; private Rs 46.5 cr + KSFE Rs 15.5 cr)
+Kerala,KSFE Chitty Turnover,1975,15.5,Rs crore,Kerala State Financial Enterprises (KSFE) Reports,Reported
+Kerala,Total Chitty Turnover (Private + KSFE),1980,108.0,Rs crore,Kerala Economic Review / KSFE Reports,"Estimated (private registrations in Kerala fell due to 1975 Act flight to neighboring states, offset by KSFE growth to Rs 44.2 cr)"
+Kerala,KSFE Chitty Turnover,1980,44.2,Rs crore,Kerala State Financial Enterprises (KSFE) Reports,Reported

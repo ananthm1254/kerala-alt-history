@@ -1,0 +1,25 @@
+country,year,value,unit,source,note
+South Korea,1955,5.2,percent of GDP,Bank of Korea / World Bank WDI,Reported (investment financed largely by US aid)
+South Korea,1960,1.6,percent of GDP,World Bank WDI,Reported
+South Korea,1965,7.4,percent of GDP,World Bank WDI,Reported
+South Korea,1970,15.7,percent of GDP,World Bank WDI,Reported
+South Korea,1975,18.6,percent of GDP,World Bank WDI,Reported
+South Korea,1980,23.8,percent of GDP,World Bank WDI,Reported
+Taiwan,1955,9.0,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1960,12.7,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1965,19.6,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1970,25.6,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1975,26.9,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1980,32.3,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Malaysia,1955,22.4,percent of GDP,Department of Statistics Malaysia / World Bank,Estimated (high export surplus from rubber & tin)
+Malaysia,1960,23.8,percent of GDP,World Bank WDI,Reported (aided by Employees Provident Fund compulsory saving)
+Malaysia,1965,21.5,percent of GDP,World Bank WDI,Reported
+Malaysia,1970,24.3,percent of GDP,World Bank WDI,Reported
+Malaysia,1975,25.8,percent of GDP,World Bank WDI,Reported
+Malaysia,1980,30.9,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1955,18.9,percent of GDP,Central Bank of Ceylon / Snodgrass (1966),Reported (tea boom peak)
+Ceylon (Sri Lanka),1960,11.6,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1965,12.8,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1970,15.8,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1975,8.1,percent of GDP,World Bank WDI,Reported (compressed by terms-of-trade collapse & welfare subsidies)
+Ceylon (Sri Lanka),1980,11.2,percent of GDP,World Bank WDI,Reported

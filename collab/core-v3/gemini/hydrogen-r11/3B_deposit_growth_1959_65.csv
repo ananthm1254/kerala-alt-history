@@ -1,0 +1,15 @@
+entity,year,deposits_rs_crore,yoy_growth_pct,source,note
+Kerala (SCBs),1959,45.8,11.2,RBI Statistical Tables Relating to Banks in India,Reported (pre-crisis baseline)
+Kerala (SCBs),1960,43.2,-5.7,RBI Statistical Tables Relating to Banks in India,Reported (sharp contraction from Rs 47.6 cr peak in June 1960 following Palai liquidation in Aug 1960)
+Kerala (SCBs),1961,48.9,13.2,RBI Statistical Tables Relating to Banks in India,Reported (artificially boosted by absorption of non-scheduled bank deposits into SBT/Canara/SIB)
+Kerala (SCBs),1962,56.4,15.3,RBI Statistical Tables Relating to Banks in India,Reported (confidence restored by DIC launch on 1 Jan 1962 & SBT expansion)
+Kerala (SCBs),1963,66.8,18.4,RBI Statistical Tables Relating to Banks in India,Reported
+Kerala (SCBs),1964,79.1,18.4,RBI Statistical Tables Relating to Banks in India,Reported
+Kerala (SCBs),1965,93.4,18.1,RBI Statistical Tables Relating to Banks in India,Reported
+India (SCBs),1959,1827.0,16.1,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec 1959; Rs 1972.0 cr by mid-1960 before Palai run)
+India (SCBs),1960,1807.0,-1.1,RBI Statistical Tables Relating to Banks in India,Reported (all-India SCB deposits fell >10% from Rs 1972 cr pre-crisis to Rs 1742 cr in the 6 months post-Palai before partial recovery)
+India (SCBs),1961,1961.0,8.5,RBI Statistical Tables Relating to Banks in India,Reported (subdued growth until deposit insurance legislation passed Dec 1961)
+India (SCBs),1962,2185.0,11.4,RBI Statistical Tables Relating to Banks in India,Reported (post-DIC launch recovery)
+India (SCBs),1963,2420.0,10.8,RBI Statistical Tables Relating to Banks in India,Reported
+India (SCBs),1964,2742.0,13.3,RBI Statistical Tables Relating to Banks in India,Reported
+India (SCBs),1965,3073.0,12.1,RBI Statistical Tables Relating to Banks in India,Reported

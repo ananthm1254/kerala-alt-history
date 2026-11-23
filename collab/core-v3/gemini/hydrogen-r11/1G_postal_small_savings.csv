@@ -1,0 +1,18 @@
+entity,metric,year,value,unit,source,note
+India,Small Savings Outstanding,1955,580,Rs crore,RBI Report on Currency and Finance,"Reported (POSB + National Savings Certificates, end-March 1956)"
+India,Small Savings Outstanding,1960,982,Rs crore,RBI Report on Currency and Finance,Reported (end-March 1961)
+India,Small Savings Outstanding,1965,1549,Rs crore,RBI Report on Currency and Finance,Reported (end-March 1966)
+India,Small Savings Outstanding,1969,2031,Rs crore,RBI Report on Currency and Finance,Reported (end-March 1970)
+India,Small Savings Outstanding,1975,3946,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1976)
+India,Small Savings Outstanding,1980,7976,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1981)
+Travancore-Cochin,POSB & Small Savings Outstanding,1955,8.4,Rs crore,T-C Budget / National Savings Organisation,Estimated (includes Travancore Anchal Savings Bank balances merged into Indian P&T)
+Kerala,POSB & Small Savings Outstanding,1960,16.5,Rs crore,Kerala Economic Review / NSO,Estimated (cumulative post-1956 balances)
+Kerala,Net Small Savings Collections,1965,3.2,Rs crore,Kerala Economic Review,Reported (annual net collection FY 1965-66)
+Kerala,Net Small Savings Collections,1969,4.1,Rs crore,Kerala Economic Review,Reported (annual net collection FY 1969-70)
+Kerala,POSB & Small Savings Outstanding,1970,42.8,Rs crore,National Savings Organisation / RBI,Estimated cumulative stock
+Kerala,Net Small Savings Collections,1975,11.6,Rs crore,Kerala Economic Review,Reported (annual net collection FY 1975-76)
+Kerala,POSB & Small Savings Outstanding,1975,98.5,Rs crore,National Savings Organisation / RBI,Estimated cumulative stock
+Kerala,Net Small Savings Collections,1980,28.4,Rs crore,Kerala Economic Review,Reported (annual net collection FY 1980-81)
+Kerala,POSB & Small Savings Outstanding,1980,215.0,Rs crore,National Savings Organisation / RBI,Estimated cumulative stock
+Madras State (incl. Malabar/S.Canara),Net Small Savings Collections,1955,6.8,Rs crore,Madras State Budget / RBI Report on Currency & Finance,Reported (undivided Madras State FY 1955-56)
+Mysore State (incl. S.Canara),Net Small Savings Collections,1965,4.9,Rs crore,RBI Report on Currency and Finance,Reported (FY 1965-66)

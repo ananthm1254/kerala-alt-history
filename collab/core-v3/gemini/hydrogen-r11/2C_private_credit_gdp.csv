@@ -1,0 +1,25 @@
+country,year,value,unit,source,note
+South Korea,1955,5.4,percent of GDP,Bank of Korea / IMF IFS,Reported (domestic credit to private sector by deposit money banks)
+South Korea,1960,11.2,percent of GDP,IMF IFS / World Bank WDI,Reported
+South Korea,1965,12.8,percent of GDP,IMF IFS / World Bank WDI,Reported
+South Korea,1970,32.1,percent of GDP,IMF IFS / World Bank WDI,Reported
+South Korea,1975,35.6,percent of GDP,IMF IFS / World Bank WDI,Reported (Heavy and Chemical Industry [HCI] directed credit expansion)
+South Korea,1980,43.8,percent of GDP,IMF IFS / World Bank WDI,Reported
+Taiwan,1955,8.6,percent of GDP,Central Bank of China (Taiwan) / ADB,Reported
+Taiwan,1960,14.9,percent of GDP,Central Bank of China (Taiwan) / Fry (1995),Reported
+Taiwan,1965,23.5,percent of GDP,Central Bank of China (Taiwan) / Fry (1995),Reported
+Taiwan,1970,31.2,percent of GDP,Central Bank of China (Taiwan) / ADB,Reported
+Taiwan,1975,45.4,percent of GDP,Central Bank of China (Taiwan) / ADB,Reported
+Taiwan,1980,53.1,percent of GDP,Central Bank of China (Taiwan) / ADB,Reported
+Malaysia,1955,7.8,percent of GDP,Bank Negara Malaysia / IMF IFS,Estimated (colonial banks lent heavily to London/Singapore trade bills)
+Malaysia,1960,9.4,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1965,13.6,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1970,18.9,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1975,28.4,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1980,46.5,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1955,7.1,percent of GDP,Central Bank of Ceylon / IMF IFS,Reported
+Ceylon (Sri Lanka),1960,8.4,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1965,10.2,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1970,11.8,percent of GDP,IMF IFS / World Bank WDI,Reported (bank credit absorbed primarily by state corporations & fiscal deficits)
+Ceylon (Sri Lanka),1975,11.1,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1980,16.9,percent of GDP,IMF IFS / World Bank WDI,Reported

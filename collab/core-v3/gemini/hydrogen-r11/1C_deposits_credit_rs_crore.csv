@@ -1,0 +1,49 @@
+entity,metric,year,value,unit,source,note
+India,Aggregate Deposits,1955,1043,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1956 FY basis)
+India,Bank Credit,1955,761,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1956 FY basis)
+India,Aggregate Deposits,1960,1746,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1961; excludes PL-480/665 adjustments)
+India,Bank Credit,1960,1320,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1961)
+India,Aggregate Deposits,1965,2950,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1966)
+India,Bank Credit,1965,2288,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1966)
+India,Aggregate Deposits,1969,4646,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1969)
+India,Bank Credit,1969,3599,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1969)
+India,Aggregate Deposits,1972,7610,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1972)
+India,Bank Credit,1972,5480,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1972)
+India,Aggregate Deposits,1975,12545,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1975)
+India,Bank Credit,1975,8955,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1975)
+India,Aggregate Deposits,1978,23313,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1978)
+India,Bank Credit,1978,15694,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1978)
+India,Aggregate Deposits,1980,33377,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1980)
+India,Bank Credit,1980,22068,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1980)
+Travancore-Cochin,Aggregate Deposits,1955,26.8,Rs crore,Travancore-Cochin Banking Enquiry Commission (1956),Reported (SCBs Rs 26.8 cr; non-scheduled banks held additional ~Rs 9.4 cr)
+Travancore-Cochin,Bank Credit,1955,15.4,Rs crore,Travancore-Cochin Banking Enquiry Commission (1956),Reported (SCBs only)
+Kerala,Aggregate Deposits,1957,38.5,Rs crore,RBI Statistical Tables Relating to Banks in India,Reported (post-reorganisation Kerala)
+Kerala,Bank Credit,1957,22.1,Rs crore,RBI Statistical Tables Relating to Banks in India,Reported
+Kerala,Aggregate Deposits,1960,43.2,Rs crore,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec 1960; contracted from Rs 47.6 cr in mid-1960 due to Palai run)
+Kerala,Bank Credit,1960,27.8,Rs crore,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec 1960)
+Kerala,Aggregate Deposits,1965,93.4,Rs crore,RBI Statistical Tables Relating to Banks in India,Reported
+Kerala,Bank Credit,1965,58.2,Rs crore,RBI Statistical Tables Relating to Banks in India,Reported
+Kerala,Aggregate Deposits,1969,152.5,Rs crore,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1969)
+Kerala,Bank Credit,1969,104.9,Rs crore,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1969)
+Kerala,Aggregate Deposits,1972,246.8,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1972)
+Kerala,Bank Credit,1972,175.4,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1972)
+Kerala,Aggregate Deposits,1975,442.1,Rs crore,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1975; Gulf remittance surge begins)
+Kerala,Bank Credit,1975,318.6,Rs crore,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1975)
+Kerala,Aggregate Deposits,1980,1456.8,Rs crore,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-Dec 1980; NRE deposits drive rapid expansion)
+Kerala,Bank Credit,1980,982.4,Rs crore,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-Dec 1980)
+Malabar (Madras State),Aggregate Deposits,1955,6.4,Rs crore,Madras Statistical Abstract / RBI Statistical Tables,Estimated from Madras district banking returns
+Malabar (Madras State),Bank Credit,1955,4.1,Rs crore,Madras Statistical Abstract / RBI Statistical Tables,Estimated from Madras district banking returns
+Malabar (Kerala),Aggregate Deposits,1969,34.2,Rs crore,RBI Basic Statistical Returns,"Reported (sum of Cannanore, Kozhikode, Malappuram, Palghat)"
+Malabar (Kerala),Bank Credit,1969,21.8,Rs crore,RBI Basic Statistical Returns,Reported
+Malabar (Kerala),Aggregate Deposits,1975,96.5,Rs crore,RBI Basic Statistical Returns,Reported
+Malabar (Kerala),Bank Credit,1975,64.2,Rs crore,RBI Basic Statistical Returns,Reported
+Malabar (Kerala),Aggregate Deposits,1980,358.4,Rs crore,RBI Basic Statistical Returns,Reported (strong NRI remittance inflow in Malappuram/Cannanore)
+Malabar (Kerala),Bank Credit,1980,214.6,Rs crore,RBI Basic Statistical Returns,Reported
+South Canara (Madras State),Aggregate Deposits,1955,8.2,Rs crore,Madras Statistical Abstract / RBI Statistical Tables,Estimated from district SCB returns
+South Canara (Madras State),Bank Credit,1955,4.9,Rs crore,Madras Statistical Abstract / RBI Statistical Tables,Estimated from district SCB returns
+South Canara (Mysore),Aggregate Deposits,1969,46.8,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1969)
+South Canara (Mysore),Bank Credit,1969,28.4,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1969)
+South Canara (Karnataka),Aggregate Deposits,1975,118.4,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1975)
+South Canara (Karnataka),Bank Credit,1975,79.5,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1975)
+South Canara (Karnataka),Aggregate Deposits,1980,296.2,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1980)
+South Canara (Karnataka),Bank Credit,1980,188.7,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1980)
