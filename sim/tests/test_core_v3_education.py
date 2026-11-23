@@ -118,7 +118,10 @@ def test_parity_agitation_and_pay_deviation():
 
 
 def test_graduate_unemployment_rises_when_seats_outgrow_jobs():
-    sim = build(levers=lv(1, education__seat_growth=({"arts": 0.5, "tech": 0.04, "med": 0.05}, "1962-01")), state=load_state())
+    L = lv(1, education__seat_growth=({"arts": 0.5, "tech": 0.04, "med": 0.05}, "1962-01"))
+    for k in ("plan.v2.on", "cap.v2.on", "credit.term.on", "infra.prod.on", "labour.pool.on", "gate.skill_resp.on"):    # V3-268 to V3-274: the growth blocks raise output fast enough to absorb the seats; this test is about the education core alone
+        L.set(k, 0, "1961-12")
+    sim = build(levers=L, state=load_state())
     u0 = sim.education.u["q2"]
     for _ in range(60):
         sim.step()

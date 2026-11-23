@@ -9,6 +9,9 @@ from kerala_sim.core_v3.tick import build
 def run(adapt, n=96):
     v = Levers.load()
     v.set("labour.adapt", adapt, "1961-12")
+    if not adapt:
+        for k in ("plan.v2.on", "cap.v2.on", "credit.term.on", "infra.prod.on", "labour.pool.on", "gate.skill_resp.on"):    # the old baseline: the growth blocks (V3-268 to V3-274) off too
+            v.set(k, 0, "1961-12")
     sim = build(levers=v, seed=1962, shocks=False)
     yr, dens = {}, {}
     for _ in range(n):

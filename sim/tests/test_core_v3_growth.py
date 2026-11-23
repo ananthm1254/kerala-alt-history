@@ -39,8 +39,11 @@ def test_prod_kernel_steps_each_december(runs):
 def test_capacity_follows_the_kernel():
     lv = Levers.load()
     lv.set("prod.cap_pull", 0.0, "1961-12")
+    lv1 = Levers.load()
+    for v in (lv, lv1):
+        v.set("cap.v2.on", 0, "1961-12")                                  # V3-268: the capital stock replaces the kernel pull when on
     off = build(levers=lv); off.run(60)
-    on = build(); on.run(60)
+    on = build(levers=lv1); on.run(60)
     assert on.state.sec.cap[:6].sum() != off.state.sec.cap[:6].sum()
 
 

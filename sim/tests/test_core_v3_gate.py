@@ -14,8 +14,9 @@ def mk(n, **kw):
 
 
 def test_neutral_when_not_binding():
-    s1, h1 = mk(30, infra__on=0)                                          # Growth 3: the infrastructure core adds stock only from the gate's completions, so it is off here (the test is about the gate)
-    s0, h0 = mk(30, gate__on=0, infra__on=0)
+    off = {k.replace(".", "__"): 0 for k in ("plan.v2.on", "cap.v2.on", "credit.term.on", "infra.prod.on", "labour.pool.on", "gate.skill_resp.on")}    # V3-270 to V3-274: the bigger Plan and the skill response bind the gate; the old neutrality is checked with them off
+    s1, h1 = mk(30, infra__on=0, **off)                                          # Growth 3: the infrastructure core adds stock only from the gate's completions, so it is off here (the test is about the gate)
+    s0, h0 = mk(30, gate__on=0, infra__on=0, **off)
     for r1, r0 in zip(h1, h0):
         assert abs(r1["gate"]["spent"] / r1["gate"]["budget"] - 1.0) < 1e-12
         assert abs(r1["cpi"] / r0["cpi"] - 1.0) < 1e-3 and abs(r1["gdp"] / r0["gdp"] - 1.0) < 1e-3

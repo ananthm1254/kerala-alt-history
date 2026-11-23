@@ -103,8 +103,8 @@ def test_works_open_and_raise_capacity(default, off):
 
 
 def test_next_plan_placeholder_scales_the_plan():
-    _, a = run(22, lv(**{"plan.next.size": 1.0}))
-    _, b = run(22, lv(**{"plan.next.size": 2.0}))
+    _, a = run(22, lv(**{"plan.next.size": 1.0, "plan.v2.on": 0}))             # V3-270: the B3 pass-throughs (buoyancy, aid, savings) do not scale with the size
+    _, b = run(22, lv(**{"plan.next.size": 2.0, "plan.v2.on": 0}))
     assert a[20]["plan"] > 0 and b[20]["plan"] > 1.8 * a[20]["plan"]            # 1963-09 is after the start (1963-08)
     assert abs(a[10]["plan"] - b[10]["plan"]) < 1e-9                              # before it the same
 
