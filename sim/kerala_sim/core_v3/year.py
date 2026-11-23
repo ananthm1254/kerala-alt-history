@@ -16,7 +16,7 @@ and `state.json`). Run dirs are not committed (.gitignore `sim/runs/v3-[!a]*/`; 
 
 Halts (1.2 of the plan): the budget month (steer `parliament.halt_sessions`, default [budget]), the campaign month of an election, and the major draws: a hazard with
 deaths above `year.halt.hazard_deaths`, a bank capital loss in one month above `year.halt.fail_lakh`, a ministry falling, a constitutional bill reaching a vote, the
-cover rule's devaluation halt, and any core appending to `sim.m["halts"]` (the Food Security Corporation's debt ceiling, V3-267). A halt stops the run after that month,
+cover rule's devaluation halt, and any core appending to `sim.m["halts"]` (the Food Security Corporation's debt ceiling, V3-266). A halt stops the run after that month,
 writes `halts/YYYY-MM.md` and saves the pickle; `resume` steps on from the next month."""
 from __future__ import annotations
 
