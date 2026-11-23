@@ -87,8 +87,9 @@ class FisheriesCore:
         self.ref.V = self.V0 * cap / self.cap0
         Ha = self._catch(self.act, month, ban, sim)
         Hr = self._catch(self.ref, month, 0.0, sim)
-        for w, H in ((self.act, Ha), (self.ref, Hr)):
-            w.X = np.clip(w.X + self.r / 12.0 * w.X * (1.0 - w.X) - H.sum(axis=0) / self.K, 0.05, 1.2)         # Schaefer in units of K (catch in tonnes a month)
+        r_act = self.r * np.array([1.0, 1.0, float(m.get("env_prawn_est", 1.0))])                   # V3-260: the bund and the backwater prawn nursery (environment core; 1.0 when off)
+        for w, H, rr_ in ((self.act, Ha, r_act), (self.ref, Hr, self.r)):
+            w.X = np.clip(w.X + rr_ / 12.0 * w.X * (1.0 - w.X) - H.sum(axis=0) / self.K, 0.05, 1.2)         # Schaefer in units of K (catch in tonnes a month)
         cp = Ha / np.maximum(self.act.V[:, None] * self.d0[:, None] * np.maximum(self.u, 1e-9), 1e-9)
         cpue = cp.sum(axis=1)
         if self.cpue0 is None:

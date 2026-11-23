@@ -6385,3 +6385,229 @@ levers:
     tier: policy
     unit: share a year
     value: 0.04
+  env.on:
+    note: "V3-260: 1 = the environment core (forest by district, Kuttanad salinity and the bund, sand, hazard multipliers) acts on the crop core puncha, hazard_core event rates, the fisheries prawn recruitment and the budget; 0 = the old path, bit-identical"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  env.area_km2:
+    note: "V3-260: Kerala geographical area, km2 (1961 census 38,863)"
+    tier: calibration
+    unit: "km2"
+    value: 38863.0
+  env.forest_km2_0:
+    note: "V3-260: forest (actual tree cover) at the cutover, km2: Hydrogen item 2 gives about 10,800 in 1955 and 9,650 in 1965 (estimate, Chattopadhyay 1985), interpolated to 1961 = 10,110 (26.0 percent of the area; Neon 25-26 percent in 1962). The recorded forest area (9,050 km2 in 1956, jumping in 1971 with the Private Forests Vesting Act) is a different basis and is not used"
+    tier: calibration
+    unit: "km2"
+    value: 10110.0
+  env.forest_share0:
+    note: "V3-260: the districts shares of the 1961 forest, order Trivandrum, Quilon, Alleppey, Kottayam (with Idukki), Ernakulam, Trichur, Palghat, Kozhikode (with Wayanad and Malappuram), Cannanore. From Hydrogen 1972 concentration (Idukki/Kottayam 2,610, Palakkad 1,360, Cannanore 1,280, Quilon 1,210 of about 11,100 km2); the other districts shares are GUESSES"
+    tier: calibration
+    unit: "share"
+    value: [0.06, 0.109, 0.004, 0.235, 0.06, 0.09, 0.122, 0.205, 0.115]
+  env.plant_w:
+    note: "V3-260: where plantation clearing falls, by district (rubber in Kottayam and Quilon, tea and cardamom in the High Range, coffee in Wayanad: GUESS)"
+    tier: calibration
+    unit: "share"
+    value: [0.02, 0.1, 0.0, 0.5, 0.02, 0.04, 0.1, 0.14, 0.08]
+  env.plant_forest_share:
+    note: "V3-260: the share of the crop core new estate area (rubber, tea, coffee) taken from forest (rubber 0.5: much of it replaced private holdings, tea and coffee 1.0: GUESSES; Hydrogen: 1,150 km2 lost to plantations 1955-75)"
+    tier: calibration
+    unit: "share"
+    value: [0.5, 1.0, 1.0]
+  env.other_plant_ha_yr:
+    note: "V3-260: forest cleared a year for the plantation crops the vintage models do not carry (cardamom, eucalyptus, state plantations). DERIVED: Hydrogen 1,150 km2 over 1955-75 scaled to 1961-75 (805 km2) less the modelled crops share (about 214 km2) = 591 km2 over 14 years = 4,200 ha a year (an estimate)"
+    tier: calibration
+    unit: "ha a year"
+    value: 4200.0
+  env.colonisation_ha_yr:
+    note: "V3-260: DATED POLICY LEVER, forest cleared a year for food-production colonies and allotments (Neon 4,500 ha a year, High Range; Hydrogen: 1,420 km2 lost to colonisation and encroachment 1955-75, of which 630 km2 here)"
+    tier: policy
+    unit: "ha a year"
+    value: 4500.0
+  env.col_w:
+    note: "V3-260: where the colonies fall: High Range (Kottayam and Idukki) 0.55, Wayanad 0.20, Palghat 0.10, Cannanore 0.08, Quilon 0.04, Trichur 0.03 (GUESS)"
+    tier: calibration
+    unit: "share"
+    value: [0.0, 0.04, 0.0, 0.55, 0.0, 0.03, 0.1, 0.2, 0.08]
+  env.encroach_ha_yr0:
+    note: "V3-260: encroachment at the cutover, ha a year (DERIVED: Hydrogen 994 km2 of colonisation and encroachment over 1961-75 less the 630 km2 of dated colonies = 364 km2 over 14 years); it moves with the population index, the guard strength and the remaining forest"
+    tier: calibration
+    unit: "ha a year"
+    value: 2600.0
+  env.encroach_w:
+    note: "V3-260: where encroachment falls, by district (landless pressure and forest edge: GUESS)"
+    tier: calibration
+    unit: "share"
+    value: [0.03, 0.12, 0.0, 0.2, 0.05, 0.08, 0.15, 0.22, 0.15]
+  env.landless_elast:
+    note: "V3-260: elasticity of encroachment to the population index (a proxy for rural landless pressure: GUESS)"
+    tier: calibration
+    unit: "elasticity"
+    value: 1.0
+  env.guard_eff0:
+    note: "V3-260: forest guard effectiveness at the cutover (share of encroachment stopped: GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.5
+  env.guard_share0:
+    note: "V3-260: forest guard and afforestation budget as a share of GDP at the cutover (Neon 0.0012); only the deviation of env.guard_share from it is posted"
+    tier: calibration
+    unit: "share of GDP"
+    value: 0.0012
+  env.guard_share:
+    note: "V3-260: DATED POLICY LEVER, forest guard and afforestation budget as a share of GDP (Neon 0.0012); it raises guard effectiveness and regrowth, and the deviation from the 1961 value is posted as government purchases"
+    tier: policy
+    unit: "share of GDP"
+    value: 0.0012
+  env.regrow_ha_yr:
+    note: "V3-260: natural regrowth and afforestation, ha a year. DERIVED: the gap between Hydrogen gross losses (2,910 km2, 1955-75) and its net tree-cover fall (1,950 km2) is carried here, scaled to 1961-75 (the basis of the two series is not stated; logged)"
+    tier: calibration
+    unit: "ha a year"
+    value: 5600.0
+  env.regrow_w:
+    note: "V3-260: where regrowth falls (the districts forest shares)"
+    tier: calibration
+    unit: "share"
+    value: [0.06, 0.109, 0.004, 0.235, 0.06, 0.09, 0.122, 0.205, 0.115]
+  env.reservoir_ha_yr:
+    note: "V3-260: DATED POLICY LEVER, forest submerged a year by reservoirs, by district. Hydrogen: 340 km2 lost to reservoirs 1955-75 (Idukki 60, Sabarigiri, Idamalayar, Malampuzha, Peechi); the timing and the district split are GUESSES shaped on those projects (Quilon 1962-66, Palghat 1962-64, Idukki and Idamalayar 1968-72, Wayanad 1968-73, Trichur throughout; 244 km2 in all)"
+    tier: policy
+    unit: "ha a year"
+    value: [0, 1000, 0, 0, 0, 400, 600, 0, 0]
+    changes:
+    - from: 1965-01
+      value: [0, 1000, 0, 0, 0, 400, 0, 0, 0]
+    - from: 1967-01
+      value: [0, 0, 0, 0, 0, 400, 0, 0, 0]
+    - from: 1968-01
+      value: [0, 0, 0, 1200, 600, 400, 0, 500, 0]
+    - from: 1973-01
+      value: [0, 0, 0, 0, 0, 400, 0, 500, 0]
+    - from: 1974-01
+      value: [0, 0, 0, 0, 0, 400, 0, 0, 0]
+  env.bund:
+    note: "V3-260: DATED POLICY LEVER, Thanneermukkom bund completion, 0 to 1 (real record: Phase 1 in 1965, closure in 1975; Neon 0, 0.5, 1.0); a bund built earlier or later than the record moves the puncha yield and the prawn nursery"
+    tier: policy
+    unit: "share"
+    value: 0.0
+    changes:
+    - from: 1965-06
+      value: 0.5
+    - from: 1975-06
+      value: 1.0
+  env.bund_ref:
+    note: "V3-260: the bund completion path the real record (and so rice.crop_real) already carries; the puncha multiplier is measured against it. Do not steer; steer env.bund"
+    tier: calibration
+    unit: "share"
+    value: 0.0
+    changes:
+    - from: 1965-06
+      value: 0.5
+    - from: 1975-06
+      value: 1.0
+  env.bund_ramp:
+    note: "V3-260: months a bund phase takes to reach its target completion (GUESS)"
+    tier: calibration
+    unit: "months"
+    value: 12.0
+  env.sal_season:
+    note: "V3-260: seasonal salinity shape by month (Jan-Dec), zero in the monsoon (Hydrogen: 12-22 ppt before the monsoon, below 2 ppt after closure; the shape is a GUESS rising to the pre-monsoon peak)"
+    tier: calibration
+    unit: "index"
+    value: [0.5, 0.7, 0.9, 1.0, 0.8, 0, 0, 0, 0, 0, 0, 0.3]
+  env.psi_b:
+    note: "V3-260: share of the salinity the closed bund stops (Hydrogen: 12-22 ppt against under 2 ppt: 0.8 is conservative)"
+    tier: calibration
+    unit: "share"
+    value: 0.8
+  env.gamma_s:
+    note: "V3-260: puncha yield loss per unit of salinity (the season mean of the index is 0.68 before the bund, so about 20 percent: Neon band 12-25 percent in dry years; GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.3
+  env.gamma_p:
+    note: "V3-260: loss of backwater prawn recruitment at full bund closure (GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.25
+  env.kut_puncha_share:
+    note: "V3-260: Kuttanad share of Kerala puncha crop (about 50,000-56,000 ha of puncha, Hydrogen/Neon; GUESS 0.6)"
+    tier: calibration
+    unit: "share"
+    value: 0.6
+  env.q_exp:
+    note: "V3-260: elasticity of salinity to river discharge (Neon -0.5; the month rain ratio stands for discharge)"
+    tier: calibration
+    unit: "elasticity"
+    value: -0.5
+  env.bund_cost_lakh:
+    note: "V3-260: cost of the bund, Rs lakh real, at full completion (GUESS 700); posted only as the deviation of the bund building from its record"
+    tier: calibration
+    unit: "Rs lakh"
+    value: 700.0
+  env.sand_t_year0:
+    note: "V3-260: river sand extracted a year at the cutover, tonnes (Hydrogen: negligible commercial mining 1955-75, under 0.05 million m3 a year, x 1.6 t per m3)"
+    tier: calibration
+    unit: "tonnes a year"
+    value: 80000.0
+  env.sand_w:
+    note: "V3-260: where sand is taken and replenished, by district (river basins: GUESS)"
+    tier: calibration
+    unit: "share"
+    value: [0.05, 0.15, 0.1, 0.1, 0.15, 0.15, 0.1, 0.15, 0.05]
+  env.sand_reg:
+    note: "V3-260: DATED POLICY LEVER, the regulated share of sand mining (Neon 0.10)"
+    tier: policy
+    unit: "share"
+    value: 0.1
+  env.sand_cap_ratio:
+    note: "V3-260: ceiling of a district extraction as a multiple of its cutover rate (GUESS)"
+    tier: calibration
+    unit: "ratio"
+    value: 3.0
+  env.sed_season:
+    note: "V3-260: monsoon shape of the sediment replenishment (June to October; sums to 1)"
+    tier: calibration
+    unit: "share"
+    value: [0, 0, 0, 0, 0, 0.25, 0.3, 0.2, 0.15, 0.1, 0, 0]
+  env.sed_ratio:
+    note: "V3-260: annual sediment replenishment over the cutover extraction (GUESS 1.6: the rivers were in surplus before the building boom; Hydrogen)"
+    tier: calibration
+    unit: "ratio"
+    value: 1.6
+  env.sand_dref:
+    note: "V3-260: the cumulative sand deficit (tonnes) that adds theta_s to the flood multiplier (GUESS)"
+    tier: calibration
+    unit: "tonnes"
+    value: 150000.0
+  env.theta_f:
+    note: "V3-260: flood multiplier slope on forest loss^1.3 (so a High Range district at 20 percent loss gets about 1.18; Neon band 1.12-1.28 by 1975; GUESS)"
+    tier: calibration
+    unit: "slope"
+    value: 1.5
+  env.theta_s:
+    note: "V3-260: flood multiplier slope on the sand deficit over its reference (GUESS)"
+    tier: calibration
+    unit: "slope"
+    value: 0.1
+  env.theta_l:
+    note: "V3-260: landslide multiplier slope on forest loss^1.5 in the high range (GUESS)"
+    tier: calibration
+    unit: "slope"
+    value: 2.5
+  env.highrange:
+    note: "V3-260: how much of the district is high range for landslides, order as the districts (GUESS: Kottayam/Idukki and Wayanad 1, Cannanore, Quilon 0.5, Palghat 0.3)"
+    tier: calibration
+    unit: "share"
+    value: [0, 0.5, 0, 1.0, 0, 0, 0.3, 1.0, 0.5]
+  env.haz_w_flood:
+    note: "V3-260: weights of the districts in the statewide flood multiplier (Kuttanad, Periyar and Pamba basins: GUESS)"
+    tier: calibration
+    unit: "share"
+    value: [0.1, 0.15, 0.3, 0.2, 0.1, 0.05, 0.03, 0.04, 0.03]
+  env.haz_w_slide:
+    note: "V3-260: weights of the districts in the statewide landslide multiplier (the High Range and Wayanad: GUESS)"
+    tier: calibration
+    unit: "share"
+    value: [0.0, 0.1, 0.0, 0.5, 0.05, 0.05, 0.05, 0.2, 0.05]

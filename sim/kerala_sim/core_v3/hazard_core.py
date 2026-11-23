@@ -52,6 +52,8 @@ class HazardCore:
         mult = rr ** beta / self.norm[:, mo - 1]
         base_n = rate * season                                                    # the baseline events this month (a normal monsoon)
         lam = base_n * mult * pulse
+        if "env_haz" in m:
+            lam = lam * m["env_haz"]                                              # V3-260: forest loss and the sand deficit (environment core), 1.0 at the cutover
         sev = np.ones(3)
         if sim.shocks:
             rng = sim.rng("hazard")

@@ -126,6 +126,8 @@ class CropCore:
             vir = cur[0] * fc
             mun = (prev[1] * fp) if mo <= 2 else (cur[1] * fc)
             pun = prev[2] * fp                                       # the puncha harvested in calendar y belongs to Y = y-1
+            if "env_puncha" in sim.m:
+                pun = pun * sim.m["env_puncha"]                      # V3-260: Kuttanad salinity (the bund lever against its record), 1.0 on the record
             idx = np.array([vir, mun, pun])
         return self.profile(mo - 1, idx, ps, other)
 
