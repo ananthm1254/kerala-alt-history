@@ -242,7 +242,7 @@ class Census:
         act = g.act
         yr = int(sim.state.label[:4])
         n_c = np.asarray(sim.state.pop.n, float).sum(axis=(2, 3, 4)).sum(axis=1)
-        Ntot = np.maximum(n_c + core.mig, 1.0)
+        Ntot = np.maximum(n_c + core.ov(), 1.0)
         Nr = np.maximum(Ntot - core.Nu, 0.0)
         nf_s = core._nonfarm(sim.m.get("q"), sim)
         if self._nf0 is None:

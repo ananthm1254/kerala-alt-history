@@ -44,6 +44,8 @@ class UrbanCore:
         self.c0 = c0.copy()
         self.n_prev = c0.copy()
         self.mig = np.zeros(N)                                                      # cumulative net migration overlay by slot (zero-sum)
+        self.mig_applied = np.zeros(N)                                              # V3-248: the part of it already written into the cohort array (urban.writeback.on)
+        self.pend = np.zeros((N, N)) if float(sim.L("urban.writeback.on")) > 0 else None     # flows (slot j rural -> slot i urban) not yet written back
         self.Mst = np.zeros((N, N))                                                 # migrant stock from slot j (row) into the urban part of slot i (column)
         self.shift_prev = {}
         self._acc = {"L": np.zeros(13), "I": 0.0, "out": np.zeros(13), "n": 0}
@@ -218,11 +220,13 @@ class UrbanCore:
         self.ext = [p for p, k in self._plug if float(sim.L(k)) > 0]               # plugins in force this month (each has its own on-lever)
         self.land = self._land if self._land in self.ext else None
         self.muni = self._muni if self._muni in self.ext else None
+        if self.pend is not None and float(sim.L("urban.writeback.on")) > 0:
+            self.writeback(sim)                                                      # V3-248: last year's moves go into the cohort array before it is read
         n_c = np.asarray(s.pop.n, float).sum(axis=(2, 3, 4)).sum(axis=1)             # cohort total by slot
         grow = np.where(self.n_prev > 0, n_c / np.maximum(self.n_prev, 1e-9), 1.0)
         self.Nu = self.Nu * grow                                                    # urban people grow with their taluk (births and deaths)
         self.n_prev = n_c
-        Ntot = np.maximum(n_c + self.mig, 1e-9)
+        Ntot = np.maximum(n_c + self.ov(), 1e-9)
         # in-situ channel: the logit of the urban share follows the non-farm share of output (the old reporter's channel, now a fraction of the move)
         mo = int(s.label[5:7])
         nf = self._nonfarm(m.get("q"), sim)
@@ -264,7 +268,7 @@ class UrbanCore:
         Iy = a["I"]
         if self.I_ref is None:
             self.I_ref = max(Iy, 1e-9)
-        Ntot = np.maximum(n_c + self.mig, 1e-9)
+        Ntot = np.maximum(n_c + self.ov(), 1e-9)
         self._speed(sim)
         yr = int(sim.state.label[:4])
         # ---- poles: months of the year in which each package is active (dated levers)
@@ -311,7 +315,7 @@ class UrbanCore:
         # ---- migration (rural people of each slot into the urban part of every slot)
         self._migrate(sim, st, Ntot, pz)
         # ---- re-evaluate on the new state and set the multiplier path
-        Ntot2 = np.maximum(n_c + self.mig, 1e-9)
+        Ntot2 = np.maximum(n_c + self.ov(), 1e-9)
         st2 = self._state(sim, self.Nu, Ntot2, self.w, Ls)
         self.diag = self._diagnose(sim, self.Nu, Ntot2)
         for c in self.ext:
@@ -373,6 +377,8 @@ class UrbanCore:
         outv = flow.sum(axis=1)
         self.Nu = self.Nu + into
         self.mig += into - outv
+        if getattr(self, "pend", None) is not None:
+            self.pend += flow
         self.Mst += flow * (1.0 - np.eye(N))
         self.last_flow = flow
         self.last_V = Vi
@@ -424,7 +430,7 @@ class UrbanCore:
     # ------------------------------------------------------------------ outputs
     def _publish(self, sim, n_c) -> None:
         m = sim.m
-        Ntot = np.maximum(n_c + self.mig, 1e-9)
+        Ntot = np.maximum(n_c + self.ov(), 1e-9)
         Nu = self.Nu
         u = Nu / Ntot
         d = np.asarray(self.div)
@@ -463,3 +469,40 @@ class UrbanCore:
         by_div_share = {int(k): float(up[d == k].sum() / max(tot[d == k].sum(), 1e-9)) for k in range(5)}
         m["urban"] = {"pop": float(up.sum()), "share": float(up.sum() / max(tot.sum(), 1e-9)), "taluk_pop": up, "taluk_share": u, "division_pop": by_div, "division_share": by_div_share,
                       "nonfarm_share": self._nonfarm(m.get("q"), sim)}
+
+    # ------------------------------------------------------------------ V3-248: the overlay written into the cohort array (urban.writeback.on)
+    def ov(self):
+        """The overlay still outside the cohort array (all of it when writeback is off: mig - 0.0 is mig, bit for bit)."""
+        return self.mig - self.mig_applied
+
+    def writeback(self, sim) -> None:
+        """Internal moves only (Gulf and other external migration stay out): the flows of the last migration step (rural people of slot j to the urban part of slot i) are taken
+        out of the cohort array's rural settlement of j and put into the town or city settlement of i (split as the slot's existing town and city people). Migrants are drawn by
+        age and sex weights (`urban.wb.age_w` for 0-14, 15-24, 25-34, 35-49, 50+; `urban.wb.sex_w`), so the young adult are over-represented (GUESS), and keep their community.
+        Zero-sum for the kingdom; `n_prev` moves with the cohort so Nu is not scaled by the move a second time."""
+        if not getattr(sim.demography, "cohort", False) or float(self.pend.sum()) <= 0.0:
+            return
+        N0 = sim.demography.core.N
+        flow = self.pend
+        aw = np.repeat(np.asarray(sim.L("urban.wb.age_w"), float), [15, 10, 10, 15, 51])[None, :, None, None]       # (1, 101, 1, 1)
+        sw = np.asarray(sim.L("urban.wb.sex_w"), float)[None, None, :, None]
+        rural = N0[:, 0]                                                             # (80, 101, 2, 5)
+        comp = rural * aw * sw
+        comp = comp / np.maximum(comp.sum(axis=(1, 2, 3), keepdims=True), 1e-9)       # the migrants' composition out of each slot
+        out = flow.sum(axis=1)
+        k = np.where(out > 0, np.minimum(1.0, float(sim.L("urban.wb.max_share")) * rural.sum(axis=(1, 2, 3)) / np.maximum(out, 1e-9)), 1.0)
+        flow = flow * k[:, None]
+        out = flow.sum(axis=1)
+        into_comp = np.einsum("ji,jacs->iacs", flow, comp)                           # (80, 101, 2, 5)
+        urb = N0[:, 1:].sum(axis=(2, 3, 4))
+        wt = np.where(urb.sum(axis=1, keepdims=True) > 0, urb / np.maximum(urb.sum(axis=1, keepdims=True), 1e-9), np.array([[1.0, 0.0]]))      # (80, 2): town, city
+        dN = np.zeros_like(N0)
+        dN[:, 0] = -out[:, None, None, None] * comp
+        dN[:, 1] = into_comp * wt[:, 0][:, None, None, None]
+        dN[:, 2] = into_comp * wt[:, 1][:, None, None, None]
+        sim.demography.add_array(sim, dN)
+        d_slot = (dN.sum(axis=(1, 2, 3, 4)))
+        self.n_prev = self.n_prev + d_slot
+        self.mig_applied = self.mig.copy()
+        self.pend = np.zeros((N, N))
+        sim.m.setdefault("urban_wb", {})["moved"] = float(out.sum())

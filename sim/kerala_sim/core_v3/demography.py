@@ -109,6 +109,35 @@ class Demography:
         m["deaths"] = m.get("deaths", 0.0) + done
         return done
 
+    def add_array(self, sim, dN) -> None:
+        """V3-248: add a change array dN (same shape as the cohort array, summing to zero for an internal move) to the cohort; bands, cells.persons and the cells' deposits and
+        expected income follow: the people who leave a cell take the same share of its money with them, and the money released is shared among the cells that gain in
+        proportion to the persons gained (so the money is conserved and the per-person level carries over)."""
+        from .export import _bands
+        s = sim.state
+        c, h = s.cells, s.hist
+        Pb = c.persons.copy()
+        N = self.core.N
+        N += dN
+        np.maximum(N, 0.0, out=N)
+        s.pop.n = _bands(np.asarray(N, float))
+        n_slot = N.sum(axis=(2, 3))
+        n3 = np.zeros(c.persons.shape[:3])
+        for d in range(5):
+            n3[d] = n_slot[s.pop.div_of_slot == d].sum(axis=0)
+        c.persons = n3[..., None] * c.cs
+        Pa = c.persons
+        lose = np.where(Pb > 0, np.maximum(Pb - Pa, 0.0) / np.maximum(Pb, 1e-12), 0.0)
+        gain = np.maximum(Pa - Pb, 0.0)
+        gs = float(gain.sum())
+        if gs > 0:
+            for a in (c.deposits, h.get("Ye")):
+                if a is None:
+                    continue
+                rel = a * lose
+                a -= rel
+                a += rel.sum() * gain / gs
+
     def step(self, sim) -> None:
         if getattr(self, "cohort", False):
             return self.step_cohort(sim)

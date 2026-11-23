@@ -5412,3 +5412,23 @@ levers:
     tier: calibration
     unit: "share"
     value: 0.5
+  urban.writeback.on:
+    note: "V3-248: 1 = the rural-to-town moves the urban core computes each December are written into the cohort array (rural people of the source taluk slot out, town and city people of the destination slot in; internal moves only, Gulf and other external migration stay out) at the next January, so the cohort, the bands, cells.persons and the published urban share agree; 0 = the zero-sum overlay only (the old path)"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  urban.wb.age_w:
+    note: "V3-248: weights of the migrants' age mix for ages 0-14, 15-24, 25-34, 35-49 and 50 or more, applied to the source slot's rural people (GUESS: young adults over-represented, families bring children, the old stay)"
+    tier: calibration
+    unit: "weights"
+    value: [0.6, 2.0, 2.0, 0.8, 0.2]
+  urban.wb.sex_w:
+    note: "V3-248: weights of the migrants' sex mix, male then female (GUESS 1.2 : 1.0: 1960s Kerala internal migration was male-led)"
+    tier: calibration
+    unit: "weights"
+    value: [1.2, 1.0]
+  urban.wb.max_share:
+    note: "V3-248: cap on the share of a slot's rural people that one year's moves may take out (a numerical guard, 0.5; not binding at urban.out_cap)"
+    tier: calibration
+    unit: "share"
+    value: 0.5
