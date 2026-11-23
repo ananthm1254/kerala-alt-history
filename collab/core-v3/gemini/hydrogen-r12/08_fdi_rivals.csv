@@ -1,0 +1,45 @@
+Economy / Pool,Indicator,1960,1965,1970,1975,1980,1985,Unit,Status,Source,flag
+Malaysia,Mfg. Wage (Nominal USD),~0.24,~0.28,0.34,0.56,1.08,1.45,USD / hour,Estimate,ILO Yearbook of Labour Statistics & Dept. of Statistics Malaysia (converted at period FX),E
+Malaysia,Mfg. Labour Productivity (Value Added/Worker),"~2,150","~2,680","3,420","4,350","5,890","7,120",Constant 1980 USD,Estimate,UNIDO INDSTAT / GGDC 10-Sector Database,E
+Malaysia,Statutory Corp. Tax / Tax Holiday Length,40% / 2–5 yrs,40% / 2–5 yrs,45% / 2–8 yrs,45% / 2–8 yrs,45% / 2–10 yrs,40% / 5–10 yrs,% / Years,Reported,Pioneer Industries Ordinance (1958); Investment Incentives Act (1968) (40% income + 5% dev. tax),
+Malaysia,"Real Effective Exchange Rate (REER, 1980=100)",~106,~104,99,103,100,112,Index (1980=100),Estimate,IMF IFS / Bahmani-Oskooee (1995),E
+Malaysia,"Strike Man-Days Lost per 1,000 Non-Agri. Workers",112,145,18,42,12,16,"Days / 1,000 workers",Estimate,ILO Yearbook & Malaysian Ministry of Labour (1969 Essential Regulations curbed strikes),E
+Malaysia,First Major EPZ / FTZ Opening Date,—,—,—,"1972 (Bayan Lepas FTZ, Penang)",—,—,Year (Milestone),Reported,Penang Development Corporation / ILO-ARTEP,
+Malaysia,Inward FDI Flows (Annual),~35,~60,94,351,934,695,USD Million,Reported,UNCTAD World Investment Report / IMF BOP (1960–65 est. from Bank Negara),
+Singapore,Mfg. Wage (Nominal USD),~0.28,~0.32,0.38,0.78,1.49,2.47,USD / hour,Reported,US BLS International Comparisons of Hourly Compensation Costs / Singapore Dept. of Statistics,
+Singapore,Mfg. Labour Productivity (Value Added/Worker),"~2,950","~3,620","5,180","7,420","10,850","13,640",Constant 1980 USD,Estimate,UNIDO INDSTAT / GGDC 10-Sector Database,E
+Singapore,Statutory Corp. Tax / Tax Holiday Length,40% / 5 yrs,40% / 5 yrs,40% / 5–10 yrs,40% / 5–10 yrs,40% / 5–10 yrs,33% / 5–15 yrs,% / Years,Reported,"Pioneer Industries Ordinance (1959); Economic Expansion Incentives Act (1967, amended 1970/75)",
+Singapore,"Real Effective Exchange Rate (REER, 1980=100)",~104,~102,97,106,100,109,Index (1980=100),Estimate,IMF IFS / Monetary Authority of Singapore,E
+Singapore,"Strike Man-Days Lost per 1,000 Workers",285,95,5,7,0,0,"Days / 1,000 workers",Reported,Singapore Ministry of Labour (1968 Employment Act & Industrial Relations Amendment eliminated strikes),
+Singapore,First Major EPZ / Industrial Export Zone Date,—,—,1968 (Jurong Industrial Estate / FTZ Act 1969),—,—,—,Year (Milestone),Reported,Jurong Town Corporation (JTC) / EDB Singapore,
+Singapore,Inward FDI Flows (Annual),~15,~30,93,292,"1,236","1,047",USD Million,Reported,UNCTAD WIR / IMF BOP (1960–65 est. from EDB manufacturing commitments),
+Taiwan,Mfg. Wage (Nominal USD),~0.11,~0.14,0.21,0.45,1.00,1.50,USD / hour,Reported,US BLS Hourly Compensation Costs / DGBAS Statistical Yearbook of ROC,
+Taiwan,Mfg. Labour Productivity (Value Added/Worker),"~1,680","~2,390","3,640","5,120","7,850","10,210",Constant 1980 USD,Estimate,GGDC 10-Sector Database / Timmer & Szirmai (2000),E
+Taiwan,Statutory Corp. Tax / Tax Holiday Length,25% / 5 yrs,25% / 5 yrs,25% / 5 yrs,35% (25% encouraged) / 5 yrs,35% (22% encouraged) / 5 yrs,30% (20% encouraged) / 5 yrs,% / Years,Reported,"Statute for Encouragement of Investment (Sept. 1960; revised 1970, 1974, 1980)",
+Taiwan,"Real Effective Exchange Rate (REER, 1980=100)",~114,~105,98,103,100,96,Index (1980=100),Estimate,Central Bank of China (Taiwan) / Kuo (1983),E
+Taiwan,"Strike Man-Days Lost per 1,000 Workers",0,0,0,0,0,0,"Days / 1,000 workers",Reported,DGBAS (Martial Law ban on strikes in force 1949–1987),
+Taiwan,First Major EPZ Opening Date,—,—,Dec 1966 (Kaohsiung EPZ),—,—,—,Year (Milestone),Reported,"Ministry of Economic Affairs, ROC (first formal EPZ in East Asia)",
+Taiwan,Inward FDI Flows (Annual),15,42,62,34,166,340,USD Million,Reported,Taiwan Investment Commission (MOEA) / UNCTAD,
+South Korea,Mfg. Wage (Nominal USD),~0.09,~0.10,0.18,0.33,0.96,1.23,USD / hour,Reported,US BLS Hourly Compensation Costs / Bank of Korea Economic Statistics Yearbook,
+South Korea,Mfg. Labour Productivity (Value Added/Worker),"~1,450","~1,920","3,150","4,680","7,140","9,890",Constant 1980 USD,Estimate,GGDC 10-Sector Database / Pilat (1994),E
+South Korea,Statutory Corp. Tax / Tax Holiday Length,30% / —,35% / —,45% / 5 yrs (+3 yrs 50%),40% / 5 yrs (+3 yrs 50%),40% / 5 yrs (+3 yrs 50%),33% / 5 yrs,% / Years,Reported,Foreign Capital Inducement Act (1966),
+South Korea,"Real Effective Exchange Rate (REER, 1980=100)",~138,~96,95,92,100,89,Index (1980=100),Estimate,Bank of Korea / Westphal (1978) (1964 devaluation reset competitiveness),E
+South Korea,"Strike Man-Days Lost per 1,000 Workers",14,9,4,3,18,14,"Days / 1,000 workers",Estimate,ILO Yearbook & Korea Labour Institute (1971 Special Law on National Security restricted strikes),E
+South Korea,First Major EPZ Opening Date,—,—,1970 (Masan Free Export Zone),—,—,—,Year (Milestone),Reported,Ministry of Trade & Industry (ROK) / UNIDO,
+South Korea,Inward FDI Flows (Annual),1,11,66,57,6,234,USD Million,Reported,Bank of Korea / UNCTAD WIR (1980 dip reflects 1979–80 political crisis & heavy-industry credit strategy),
+Ceylon / Sri Lanka,Mfg. Wage (Nominal USD),~0.16,~0.17,0.16,0.19,0.24,0.28,USD / hour,Estimate,ILO Yearbook & Central Bank of Ceylon (1977 devaluation cut USD wage rate),E
+Ceylon / Sri Lanka,Mfg. Labour Productivity (Value Added/Worker),"~1,380","~1,540","1,790","1,860","2,120","2,490",Constant 1980 USD,Estimate,UNIDO INDSTAT / Central Bank of Sri Lanka,E
+Ceylon / Sri Lanka,Statutory Corp. Tax / Tax Holiday Length,45% / 5 yrs,50% / 5 yrs,60% / 5 yrs (restricted),60% / limited,50% / 5–10 yrs (GCEC),50% / 5–10 yrs (GCEC),% / Years,Reported,Inland Revenue Act (1963); Greater Colombo Economic Commission (GCEC) Act (1978),
+Ceylon / Sri Lanka,"Real Effective Exchange Rate (REER, 1980=100)",~185,~182,158,146,100,108,Index (1980=100),Estimate,IMF IFS / Athukorala & Rajapatirana (2000) (major unified float devaluation Nov. 1977),E
+Ceylon / Sri Lanka,"Strike Man-Days Lost per 1,000 Workers",142,265,540,28,125,55,"Days / 1,000 workers",Estimate,Ceylon Dept. of Labour & Central Bank Annual Reports (1970 peak; 1980 general strike),E
+Ceylon / Sri Lanka,First Major EPZ Opening Date,—,—,—,—,1978 (Katunayake IPZ),—,Year (Milestone),Reported,Greater Colombo Economic Commission / BOI Sri Lanka,
+Ceylon / Sri Lanka,Inward FDI Flows (Annual),~2,~0,-0.3,0.1,43.0,26.2,USD Million,Reported,UNCTAD WIR / Central Bank of Sri Lanka (post-1977 liberalisation surge),
+India,Mfg. Wage (Nominal USD),~0.14,~0.17,0.19,0.26,0.42,0.48,USD / hour,Estimate,Labour Bureau Annual Survey of Industries (ASI) / ILO Yearbook,E
+India,Mfg. Labour Productivity (Value Added/Worker),"~1,120","~1,340","1,560","1,690","1,840","2,380",Constant 1980 USD,Estimate,ASI / GGDC 10-Sector Database / Ahluwalia (1991),E
+India,Statutory Corp. Tax / Tax Holiday Length,45% / 5 yrs (Sec. 84),50% / 5 yrs,55% / 5 yrs (Sec. 80J),57.75% / 5 yrs,56.38% / 5–8 yrs,50% / 5–8 yrs,% / Years,Reported,Income Tax Act 1961 (Sec. 84 / 80J); FERA 1973 capped foreign equity at 40%,
+India,"Real Effective Exchange Rate (REER, 1980=100)",~148,~156,124,112,100,95,Index (1980=100),Estimate,RBI / Joshi & Little (1994) India: Macroeconomics and Political Economy 1964–1991 (1966 devaluation of 36.5%),E
+India,"Strike Man-Days Lost per 1,000 Organised Workers",540,430,"1,180","1,110",985,"1,190","Days / 1,000 workers",Estimate,Labour Bureau Indian Labour Statistics & DGE&T organised-sector employment,E
+India,First Major EPZ Opening Date,—,1965 (Kandla FTZ),—,"1973 (SEEPZ, Bombay)",—,—,Year (Milestone),Reported,"Ministry of Commerce, Govt. of India (Kandla was Asia's first FTZ, though constrained by FERA/licensing)",
+India,Inward FDI Flows (Annual),~60,~55,45.5,85.1,79.2,106.1,USD Million,Reported,UNCTAD WIR / RBI Bulletin (1960–65 est. from RBI foreign collaboration surveys; net outflows in 1977–78 post-FERA),
+Regional Pool: US Mfg. FDI,US Direct Investment Outflows to Developing Asia (Manufacturing),~25,~55,115,240,490,560,USD Million / yr,Estimate,US BEA Survey of Current Business (annualized change in US mfg. FDI stock in Asia-Pacific excl. Japan/ANZ),E
+Regional Pool: Japan Mfg. FDI,Japanese Outward Mfg. FDI Notifications to Asia,~12,~32,96,367,724,460,USD Million / yr,Reported,Ministry of Finance (Japan) External Direct Investment Statistics / Kojima (1978) (1972–73 Rettō Kaizō & Yen appreciation wave),

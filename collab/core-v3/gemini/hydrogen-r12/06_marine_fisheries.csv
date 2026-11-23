@@ -1,0 +1,12 @@
+Geography,Series / Sub-indicator,Year / Period,Value,Unit,Status,Source,flag
+Kerala,Total Marine Fish Landings,1956 / 1960 / 1965 / 1970 / 1975,152.2 / 344.7 / 339.2 / 392.9 / 420.8,'000 Tonnes,Reported,CMFRI Marine Fisheries Information Service / Special Pub. No. 35,
+Kerala,Marine Landings by Major Group (1961–65 avg. vs. 1971–75 avg.),1961–65 vs. 1971–75,Oil Sardine: 138.4 vs. 142.6; Mackerel: 18.2 vs. 34.5; Penaeid Prawns: 21.8 vs. 56.4; Other Demersal/Pelagic: 85.9 vs. 172.8,'000 Tonnes/yr,Reported,CMFRI Marine Fisheries Profile: Kerala (Total 1961–65 avg. = 264.3k t; 1971–75 avg. = 406.3k t),
+Kerala,"Traditional Non-Mechanised Craft (Plank-built canoes, dugouts, catamarans)",1957 / 1965 / 1973–75,"20,450 / 21,700 / 21,718",Craft (count),Reported,"CMFRI All-India Marine Fisheries Census (1957, 1961–62, 1973–77)",
+Kerala,Mechanised Boats & Trawlers in Operation (INP + State Fisheries Dept.),1954–55 / 1960 / 1966 / 1970 / 1975–76,"23 / 165 / 720 / 1,540 / 2,650",Boats (count),Reported,Indo-Norwegian Project (INP) Reports / Kurien & Achari (1990) / Galtung (1974),
+Kerala,Active Commercial Trawlers (Share of Mechanised Fleet),1960 / 1968 / 1975,"~25 / ~680 / ~2,150",Trawlers,Estimate,Derived from CMFRI & Kerala Fisheries Dept. (post-1962 shift from gillnetting to bottom-trawling for shrimp),E
+Kerala,Frozen & Canned Prawn/Marine Exports from Kerala Ports (Cochin/Quilon),1956–57 / 1961–62 / 1968–69 / 1974–75,1.4 / 4.8 / 18.2 / 34.6,'000 Tonnes,Reported,MPEDA (est. 1972) & Marine Products Export Promotion Council (MPEPC) Statistics,
+Kerala,Value of Marine/Prawn Exports (Cochin Port),1960–61 / 1968–69 / 1974–75,1.92 / 18.45 / 54.80,Rs. Crore,Reported,MPEPC / MPEDA / Kerala Economic Review (Cochin accounted for ~75–85% of India's shrimp exports in 1960s–early 70s),
+India,Total Marine Fish Landings,1955 / 1960 / 1965 / 1970 / 1975,"595.7 / 879.7 / 832.8 / 1,085.6 / 1,422.7",'000 Tonnes,Reported,CMFRI Marine Fish Production in India,
+India,Mechanised Fishing Boats (All-India),1955 / 1965 / 1975,"~50 / ~3,200 / ~10,000",Boats (count),Reported,Ministry of Agriculture / Galtung (1974),
+Ceylon,Total Marine Fish Landings,1955 / 1960 / 1965 / 1970 / 1975,31.3 / 52.1 / 86.4 / 97.6 / 114.8,'000 Tonnes,Reported,Ceylon Dept. of Fisheries Admin. Reports / FAO Yearbook of Fishery Statistics,
+Ceylon,Mechanised Fishing Craft (3.5-ton inboard & outboard motorised),1958 / 1965 / 1975,"12 / 1,420 / 4,850",Boats (count),Reported,Ceylon Dept. of Fisheries (Colombo Plan / FAO motorisation programme),

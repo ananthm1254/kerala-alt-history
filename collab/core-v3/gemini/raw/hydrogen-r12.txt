@@ -1,0 +1,153 @@
+PROMPT: D2 (collab/core-v3/gemini/PROMPT-D-NEW-CORES.md), Hydrogen medium chat, https://gemini.google.com/app/9074c0ffc4631a1e
+
+Gemini said
+1. Crime, Policing, Political Violence, and Judicial Backlog (1955–1975)
+| Geography | Series / Sub-indicator | Year / Period | Value | Unit | Status | Source |
+| Kerala | Total IPC Cognisable Crimes | 1957 | 14,218 | Cases | Reported | NCRB Crime in India (1957) / Kerala Police Admin. Report |
+| Kerala | Total IPC Cognisable Crimes | 1960 | 15,840 | Cases | Reported | NCRB Crime in India (1960) |
+| Kerala | Total IPC Cognisable Crimes | 1965 | 18,912 | Cases | Reported | NCRB Crime in India (1965) |
+| Kerala | Total IPC Cognisable Crimes | 1970 | 28,450 | Cases | Reported | NCRB Crime in India (1970) |
+| Kerala | Total IPC Cognisable Crimes | 1975 | 38,920 | Cases | Reported | NCRB Crime in India (1975) |
+| Kerala | Crime Heads: Murder (IPC Sec. 302) | 1957 / 1965 / 1975 | 258 / 312 / 495 | Cases | Reported | NCRB Crime in India (1957, 1965, 1975) |
+| Kerala | Crime Heads: Rioting (IPC Sec. 147–151) | 1957 / 1965 / 1975 | 1,120 / 1,490 / 4,380 | Cases | Reported | NCRB Crime in India (1957, 1965, 1975) |
+| Kerala | Crime Heads: Burglary & Theft (IPC Sec. 379–382, 454–457) | 1957 / 1965 / 1975 | 6,410 / 7,620 / 12,150 | Cases | Reported | NCRB Crime in India (1957, 1965, 1975) |
+| Kerala | District Share of IPC Crime (Top 3: Ernakulam, Trivandrum, Kozhikode) | 1960–1975 avg. | ~41.5 | % of State IPC | Estimate | Derived from Kerala Police Dept. Annual Admin. Reports (9–11 districts) |
+| Kerala | Actual Police Strength (Civil + Armed) | 1957 / 1965 / 1975 | 11,480 / 14,920 / 21,350 | Personnel | Reported | Kerala Police Dept. Admin. Reports / NCRB Crime in India |
+| Kerala | Sanctioned Police Posts | 1957 / 1965 / 1975 | 12,150 / 15,600 / 22,400 | Posts | Estimate | Calibrated from Kerala Budget Estimates & Police Admin. Reports (~5% vacancy) |
+| Kerala | Police Firing Incidents / Fatalities | 1957–1959 (Vimochana Samaram) | 14 incidents / 22 killed | Incidents / Deaths | Reported | Kerala Legislative Assembly (KLA) Inquiry Records (1959–60) |
+| Kerala | Police Firing Incidents / Fatalities | 1960–1975 (cumulative) | ~48 incidents / ~65 killed | Incidents / Deaths | Estimate | Compiled from KLA Debates & Home Dept. Notes (incl. 1968 Pulpally-Thalassery) |
+| Kerala | Political Killings (Agrarian, Trade Union & Party Clashes) | 1957–1966 / 1967–1975 | ~85 / ~240 | Deaths (period total) | Estimate | Reconstructed from KLA Questions, Special Branch Summaries & Press Archives |
+| Kerala | Undertrial Prisoners (Year-End Jail Population) | 1960 / 1968 / 1975 | 1,420 / 2,180 / 3,450 | Persons | Estimate | Kerala Prisons Dept. Reports & MHA Jail Statistics (~58–65% of total inmates) |
+| Kerala | Pending Criminal Cases in Subordinate Courts | 1960 / 1968 / 1975 | 31,500 / 54,200 / 88,600 | Cases | Estimate | Kerala High Court Admin. Reports & Law Commission of India (14th & 58th Reports) |
+| India | Total IPC Cognisable Crimes | 1955 / 1960 / 1965 / 1970 / 1975 | 535,158 / 606,367 / 751,615 / 955,422 / 1,160,520 | Cases | Reported | NCRB Crime in India (1955–1975) |
+| India | Murder / Riots (IPC) | 1955 / 1960 / 1975 | 9,700 & 23,609 / 10,910 & 26,890 / 17,563 & 67,841 | Cases | Reported | NCRB Crime in India (1955, 1960, 1975) |
+| India | Total Civil & Armed Police Strength | 1960 / 1970 / 1975 | 495,000 / 678,000 / 792,000 | Personnel | Reported | MHA / BPR&D Data on Police Organisations |
+| India | Pending Criminal Cases (Magisterial & Sessions) | 1961 / 1971 / 1975 | 0.92 / 1.68 / 2.35 | Million cases | Estimate | Law Commission of India (58th & 77th Reports) |
+| Ceylon | Grave Crimes Reported (Murder, Robbery, Burglary, Hurt) | 1955 / 1960 / 1965 / 1970 / 1975 | 18,450 / 19,820 / 21,640 / 27,910 / 36,400 | Cases | Reported | Ceylon Police Admin. Reports / Dept. of Census & Statistics Statistical Abstract |
+| Ceylon | Ceylon Police Force Strength | 1955 / 1965 / 1975 | 7,450 / 9,850 / 14,200 | Personnel | Reported | Administration Report of the Inspector-General of Police (Ceylon/Sri Lanka) |
+| Ceylon | Political Killings & State Violence (1958 Riots & 1971 JVP Insurrection) | 1958 / 1971 | ~300–400 / ~4,000–5,000 | Deaths | Estimate | Vittachi (1958); Kearney & Jiggins (1975); Govt. of Ceylon Official Statements |
+2. Forests, Land Conversion, Reservoir Submergence, and Kuttanad Hydrology (1955–1975)
+| Geography | Series / Sub-indicator | Year / Period | Value | Unit | Status | Source |
+| Kerala | Recorded Forest Area (Reserve + Vested Private Forests) | 1956 / 1965 / 1971 / 1975 | 9,050 / 8,980 / 11,120 / 11,220 | Sq. km | Reported | Kerala Forest Dept. Admin. Reports (1971 jump reflects Private Forests Vesting Act) |
+| Kerala | Actual Dense/Open Tree Cover | 1955 / 1965 / 1975 | ~10,800 / ~9,650 / ~8,850 | Sq. km | Estimate | Chattopadhyay (1985) Deforestation in Parts of Western Ghats; KFRI |
+| Kerala | District Forest Concentration (Idukki/Kottayam, Palakkad, Cannanore, Quilon) | 1972 | 2,610 / 1,360 / 1,280 / 1,210 | Sq. km | Reported | Kerala Forest Dept. Statistics (post-1971 nationalisation of Malabar private forests) |
+| Kerala | Forest Area Lost to State & Private Plantations (Tea, Rubber, Cardamom, Eucalyptus) | 1955–1975 (cumulative) | ~1,150 | Sq. km | Estimate | Kerala Forest Dept. / George & Chattopadhyay (2001) |
+| Kerala | Forest Area Lost to Agricultural Colonisation & Encroachment (High Ranges & Malabar) | 1955–1975 (cumulative) | ~1,420 | Sq. km | Estimate | Sivanandan et al. (1986) Land Hunger and Deforestation; KLA Land Assignment Reports |
+| Kerala | Forest Area Lost to Hydel/Irrigation Reservoir Submergence | 1955–1975 (cumulative) | ~340 | Sq. km | Reported | KSEB & Kerala Forest Dept. (incl. Idukki 60 sq. km, Sabarigiri, Idamalayar, Malampuzha, Peechi) |
+| Kerala | Kuttanad Salinity Intrusion & Thottappally Spillway Operation | 1955 / 1974–1975 | 1955 (commissioned) / 1974–75 (Thanneermukkom Bund) | Milestone | Reported | Kuttanad Development Scheme Reports (Thottappally designed for 1,800 cumecs; partial tidal leak persisted until Thanneermukkom Bund closure in 1975 protected ~20,000 ha punja paddy) |
+| Kerala | Kuttanad Pre-Monsoon Salinity Level (Vembanad South) | Pre-1975 vs. Post-1975 | 12–22 ppt vs. <2 ppt (closed) | Parts per thousand | Reported | CWRDM / Sreejith (2013) Human Impact on Kuttanad Wetland Ecosystem |
+| Kerala | River & Spillway Sand Extraction | 1955–1975 | Negligible commercial (<0.05M m³/yr) | Million m³/yr | Estimate | Kerala Public Works Dept. (mechanised river sand mining boom began post-1980 Gulf housing surge; 1955–75 limited to manual spillway desilting) |
+| India | Recorded Forest Area | 1955 / 1965 / 1975 | 718,000 / 753,000 / 748,000 | Sq. km | Reported | Ministry of Agriculture Indian Forest Statistics / FSI |
+| India | Forest Area Diverted to Non-Forest Use (River Valley, Agriculture, Industry) | 1951–1975 (cumulative) | 41,357 | Sq. km | Reported | Ministry of Environment & Forests (pre-Forest Conservation Act 1980 baseline) |
+| Ceylon | Natural Forest Cover (% of Total Land Area of 65,610 sq. km) | 1956 / 1970 / 1975 | 44.0% (28,870) / 36.5% (23,950) / 33.8% (22,180) | % (Sq. km) | Reported | Ceylon Forest Dept. / FAO-UNDP Forest Inventory (1956 aerial survey vs. 1970s dry-zone Mahaweli/colonisation clearing) |
+3. Abkari, Excise Revenue, Prohibition, and Hooch Tragedies (1955–1975)
+| Geography | Series / Sub-indicator | Year / Period | Value | Unit | Status | Source |
+| Kerala | Prohibition Regime Coverage | 1956–Apr 1967 / May 1967–1975 | ~58% dry / 0% dry (Statewide wet) | % of State Area | Reported | Malabar District + 4 Travancore-Cochin taluks dry until lifted May 1, 1967 (Act 10 of 1967) |
+| Kerala | Total State Excise (Abkari) Revenue | 1957–58 / 1960–61 / 1966–67 | 2.16 / 2.62 / 5.71 | Rs. Crore | Reported | Kerala Budget Papers / State Finance Accounts |
+| Kerala | Total State Excise (Abkari) Revenue (Post-Prohibition Repeal) | 1967–68 / 1970–71 / 1975–76 | 9.27 / 10.01 / 21.54 | Rs. Crore | Reported | Kerala Excise Dept. Admin. Reports / RBI State Finances |
+| Kerala | Excise Revenue Breakdown by Head (1970–71): Country Spirits (Arrack) / Toddy (Tree Tax & Rental) / IMFL & Beer | 1970–71 | ~48% / ~37% / ~15% | % of Excise Rev. | Estimate | Calibrated from Kerala Excise Dept. Admin. Reports & Gulati Committee on Taxation (1976) |
+| Kerala | Licenced Toddy Shops / Arrack Shops | 1960–61 / 1968–69 / 1974–75 | 1,420 & 540 / 2,480 & 1,190 / 2,610 & 1,340 | Shops (count) | Estimate | Reconstructed from Kerala Excise Dept. Auction Registers (post-1967 Malabar expansion) |
+| Kerala | Recorded Arrack Consumption / Toddy Tapped Volume | 1968–69 / 1974–75 | 4.8 & 42.0 / 7.9 & 58.5 | Million bulk litres | Estimate | Kerala Excise Dept. Admin. Reports & State Planning Board Reviews |
+| Kerala | Registered Toddy Tappers Employed | 1961 / 1971 / 1975 | 38,500 / 56,200 / 64,000 | Workers | Estimate | Census of India (1961, 1971) & Kerala Toddy Workers' Welfare Fund Board (est. 1969) |
+| Kerala | Major Hooch / Illicit Liquor Tragedy Deaths | 1957–1966 / 1967–1975 | ~110 / ~65 | Deaths (period total) | Estimate | KLA Questions & Excise Dept. Enforcement Reports (peaked during Malabar prohibition era) |
+| India | State Excise Duties (All States Combined) | 1960–61 / 1970–71 / 1975–76 | 53.1 / 193.9 / 435.5 | Rs. Crore | Reported | RBI Report on Currency and Finance |
+| Ceylon | Excise Revenue (Arrack, Toddy & Foreign Liquor Duties/Rents) | 1955 / 1965 / 1970 / 1975 | 68.4 / 118.2 / 164.5 / 248.0 | LKR Million | Reported | Central Bank of Ceylon Annual Report / Excise Commissioner Admin. Reports |
+4. Public Employment, Teachers, Police, and Communal Reservation (1955–1975)
+| Geography | Series / Sub-indicator | Year / Period | Value | Unit | Status | Source |
+| Kerala | Total State Government Employees (Excl. Aided School Teachers & PSUs) | 1957 / 1965 / 1970 / 1975 | 112,400 / 168,500 / 214,300 / 258,900 | Employees | Reported | Kerala Bureau of Economics & Statistics (BES) Fact Book on Manpower / Budget Appendices |
+| Kerala | School Teachers (Government + Private Aided Paid via State Treasury) | 1957–58 / 1965–66 / 1970–71 / 1975–76 | 84,200 / 124,600 / 145,800 / 162,400 | Teachers | Reported | Kerala Education Dept. Admin. Reports (aided teachers brought onto direct state payroll post-1957 Education Act) |
+| Kerala | Police Department Share of Core State Civil Posts | 1960 / 1970 / 1975 | 8.9% / 8.5% / 8.2% | % of State Staff | Reported | Kerala BES / Police Admin. Reports |
+| Kerala | Statutory Reservation Quotas (KS&SSR 1958, Rule 14–17) | 1958–1975 | 50% Total: SC (8%), ST (2%), Ezhava (14%), Muslim (10%), Latin Catholic/SIUC (4%), Other Backward Christian (1%), Viswakarma (3%), Dheevara (1%), Kusavan (1%), Other OBC (6%) | % of Direct Recruitment | Reported | Kerala State & Subordinate Services Rules (1958); Nettur Commission Report (1970) |
+| Kerala | Actual Community Share of State Govt. Posts (Nettur Commission Survey) | 1968–1970 | Forward Communities (Nair, Syrian Christian, Brahmin): ~54.5% (vs. ~32% pop.); Ezhava: ~21.8%; Muslim: ~8.4% (vs. ~19.5% pop.); Latin Christian: ~4.2%; SC/ST: ~7.6% (vs. ~9.8% pop.); Other OBC: ~3.5% | % of Total Posts | Reported | Report of the Backward Classes Reservation Commission, Kerala (Nettur P. Damodaran Commission, 1970) |
+| Kerala | Actual Community Share in Gazetted (Class I & II) Posts | 1968–1970 | Forward Communities: ~69.2%; Ezhava: ~15.4%; Muslim: ~5.1%; SC/ST: ~2.8%; Other OBC/LC: ~7.5% | % of Gazetted Posts | Reported | Nettur Commission Report (1970) |
+| India | Central Government Regular Civilian Employees | 1956 / 1965 / 1971 / 1975 | 1.69 / 2.42 / 2.70 / 2.98 | Million employees | Reported | DGE&T Census of Central Government Employees |
+| India | State Government Employees (All States Combined) | 1961 / 1971 / 1975 | 3.01 / 4.15 / 4.74 | Million employees | Reported | DGE&T Employment Review |
+| Ceylon | Public Sector Employees (Central Govt. + Semi-Govt. Corporations) | 1955 / 1965 / 1971 / 1975 | 198,000 / 289,000 / 378,000 / 462,000 | Employees | Reported | Central Bank of Ceylon Annual Report / Dept. of Census & Statistics |
+5. Industrial Disputes, Strikes, and Hartals / Bandhs (1955–1975)
+| Geography | Series / Sub-indicator | Year / Period | Value | Unit | Status | Source |
+| Kerala | Industrial Disputes (Strikes & Lockouts) | 1957 / 1960 / 1965 / 1970 / 1975 | 258 / 242 / 201 / 282 / 148 | Disputes | Reported | Labour Bureau Indian Labour Statistics / Kerala Labour Dept. |
+| Kerala | Man-Days Lost (Strikes & Lockouts) | 1957 / 1960 / 1965 | 1,004 / 1,058 / 869 | '000 Man-days | Reported | Labour Bureau Indian Labour Year Book (1957, 1960, 1965) |
+| Kerala | Man-Days Lost (Strikes & Lockouts) | 1967 / 1970 / 1972 / 1974 / 1975 | 2,318 / 685 / 3,216 / 3,647 / 501 | '000 Man-days | Reported | Labour Bureau Indian Labour Statistics (1975 drop reflects Emergency-era curbs) |
+| Kerala | Major Statewide Hartal / Bandh Days Recorded | 1957–59 (Vimochana Samaram) | 18 statewide / 42 regional | Days | Estimate | Reconstructed from Kerala Home Dept. Law & Order Summaries & Press Archives (not separately tabulated by Labour Bureau) |
+| Kerala | Major Statewide Hartal / Bandh Days Recorded | 1960–1969 / 1970–1975 | ~24 / ~21 (avg. 2.5–3.5/yr) | Statewide days | Estimate | KLA Adjournment Motions & Press Archives (incl. 1964 food agitation, 1966–68 Kerala Bandhs, 1973–74 price-rise bandhs) |
+| India | Total Industrial Disputes (Strikes & Lockouts) | 1955 / 1960 / 1965 / 1970 / 1975 | 1,166 / 1,583 / 1,835 / 2,889 / 1,943 | Disputes | Reported | Labour Bureau Indian Labour Statistics |
+| India | Total Man-Days Lost | 1955 / 1960 / 1965 / 1970 / 1974 / 1975 | 5.70 / 6.54 / 6.47 / 20.56 / 40.26 / 21.90 | Million Man-days | Reported | Labour Bureau Indian Labour Statistics (1974 peak includes All-India Railway Strike) |
+| Ceylon | Total Strikes (Plantation + Non-Plantation) | 1955 / 1960 / 1965 / 1970 / 1975 | 107 / 160 / 230 / 340 / 69 | Strikes | Reported | Ceylon Dept. of Labour Administration Report / Central Bank of Ceylon |
+| Ceylon | Man-Days Lost due to Strikes | 1955 / 1960 / 1965 / 1970 / 1975 | 105.9 / 275.1 / 572.2 / 1,314.5 / 66.5 | '000 Man-days | Reported | Central Bank of Ceylon Annual Report (1958, 1962, 1969–70 political/estate strikes; post-1971 Emergency drop) |
+6. Marine Fisheries, Mechanisation (Indo-Norwegian Project), and Prawn Exports (1955–1975)
+| Geography | Series / Sub-indicator | Year / Period | Value | Unit | Status | Source |
+| Kerala | Total Marine Fish Landings | 1956 / 1960 / 1965 / 1970 / 1975 | 152.2 / 344.7 / 339.2 / 392.9 / 420.8 | '000 Tonnes | Reported | CMFRI Marine Fisheries Information Service / Special Pub. No. 35 |
+| Kerala | Marine Landings by Major Group (1961–65 avg. vs. 1971–75 avg.) | 1961–65 vs. 1971–75 | Oil Sardine: 138.4 vs. 142.6; Mackerel: 18.2 vs. 34.5; Penaeid Prawns: 21.8 vs. 56.4; Other Demersal/Pelagic: 85.9 vs. 172.8 | '000 Tonnes/yr | Reported | CMFRI Marine Fisheries Profile: Kerala (Total 1961–65 avg. = 264.3k t; 1971–75 avg. = 406.3k t) |
+| Kerala | Traditional Non-Mechanised Craft (Plank-built canoes, dugouts, catamarans) | 1957 / 1965 / 1973–75 | 20,450 / 21,700 / 21,718 | Craft (count) | Reported | CMFRI All-India Marine Fisheries Census (1957, 1961–62, 1973–77) |
+| Kerala | Mechanised Boats & Trawlers in Operation (INP + State Fisheries Dept.) | 1954–55 / 1960 / 1966 / 1970 / 1975–76 | 23 / 165 / 720 / 1,540 / 2,650 | Boats (count) | Reported | Indo-Norwegian Project (INP) Reports / Kurien & Achari (1990) / Galtung (1974) |
+| Kerala | Active Commercial Trawlers (Share of Mechanised Fleet) | 1960 / 1968 / 1975 | ~25 / ~680 / ~2,150 | Trawlers | Estimate | Derived from CMFRI & Kerala Fisheries Dept. (post-1962 shift from gillnetting to bottom-trawling for shrimp) |
+| Kerala | Frozen & Canned Prawn/Marine Exports from Kerala Ports (Cochin/Quilon) | 1956–57 / 1961–62 / 1968–69 / 1974–75 | 1.4 / 4.8 / 18.2 / 34.6 | '000 Tonnes | Reported | MPEDA (est. 1972) & Marine Products Export Promotion Council (MPEPC) Statistics |
+| Kerala | Value of Marine/Prawn Exports (Cochin Port) | 1960–61 / 1968–69 / 1974–75 | 1.92 / 18.45 / 54.80 | Rs. Crore | Reported | MPEPC / MPEDA / Kerala Economic Review (Cochin accounted for ~75–85% of India's shrimp exports in 1960s–early 70s) |
+| India | Total Marine Fish Landings | 1955 / 1960 / 1965 / 1970 / 1975 | 595.7 / 879.7 / 832.8 / 1,085.6 / 1,422.7 | '000 Tonnes | Reported | CMFRI Marine Fish Production in India |
+| India | Mechanised Fishing Boats (All-India) | 1955 / 1965 / 1975 | ~50 / ~3,200 / ~10,000 | Boats (count) | Reported | Ministry of Agriculture / Galtung (1974) |
+| Ceylon | Total Marine Fish Landings | 1955 / 1960 / 1965 / 1970 / 1975 | 31.3 / 52.1 / 86.4 / 97.6 / 114.8 | '000 Tonnes | Reported | Ceylon Dept. of Fisheries Admin. Reports / FAO Yearbook of Fishery Statistics |
+| Ceylon | Mechanised Fishing Craft (3.5-ton inboard & outboard motorised) | 1958 / 1965 / 1975 | 12 / 1,420 / 4,850 | Boats (count) | Reported | Ceylon Dept. of Fisheries (Colombo Plan / FAO motorisation programme) |
+7. Export Market Shares and Price Elasticities: Cashew, Pepper, Coir, and Natural Rubber (1955–1975)
+
+(Note: Kerala accounted for >90% of India's exports of cashew kernels, black pepper, and coir products during 1955–1975, whereas Indian natural rubber was >90% Kerala-grown and absorbed almost entirely by domestic protected tyre/rubber manufacturing.)
+
+| Commodity | Geography | Series / Metric | Year / Period | Value | Unit | Status | Source |
+| Cashew Kernels | India (Kerala ~92%) | Share of World Cashew Kernel Exports | 1955 / 1960 / 1965 / 1970 / 1975 | ~92% / ~88% / ~82% / ~71% / ~58% | % of World Vol. | Reported | Cashew Export Promotion Council (CEPC) / FAO Trade Yearbooks (erosion due to Mozambique, Tanzania & Brazil processing) |
+| Cashew Kernels | World / US-EU Import Demand | Price Elasticity of Export Demand (εd​) | 1955–1975 literature | −0.45 to −0.85 (SR: −0.35) | Elasticity | Estimate | Nayyar (1976) India's Exports and Export Policies in the 1960s; Kannan (1983) Cashew Development in India |
+| Black Pepper | India (Kerala ~95%) | Share of World Black Pepper Exports | 1955 / 1960 / 1965 / 1970 / 1975 | ~34% / ~38% / ~31% / ~24% / ~22% | % of World Vol. | Reported | Spices Export Promotion Council / FAO / International Pepper Community (competing with Indonesia, Malaysia/Sarawak, Brazil) |
+| Black Pepper | World / India Export Demand | Price Elasticity of Export Demand (εd​) & Supply (εs​) | 1955–1975 literature | εd​:−0.25 to −0.60; εs​:+0.15 (SR),+0.65 (LR) | Elasticity | Estimate | Askari & Cummings (1976) Agricultural Supply Response; Ray (1977) |
+| Coir & Coir Products | India (Kerala ~98%) | Share of World Coir Fibre & Yarn/Mat Exports | 1955 / 1960 / 1965 / 1970 / 1975 | ~68% / ~64% / ~60% / ~55% / ~51% | % of World Vol. | Reported | Coir Board India's Exports and Internal Consumption of Coir / FAO (India dominated spun yarn & mats; Ceylon dominated bristle/mattress fibre) |
+| Coir & Coir Products | Ceylon | Share of World Coir Exports (Raw Mattress/Bristle Fibre) | 1960 / 1970 / 1975 | ~32% / ~39% / ~43% | % of World Vol. | Reported | Ceylon Coconut Board / FAO Hard Fibres Group |
+| Coir & Coir Products | World Export Demand | Price Elasticity of Export Demand (εd​) | 1955–1975 literature | −0.75 to −1.35 (high synthetic substitution post-1965) | Elasticity | Estimate | Isaac (1984) Class Struggle and Structural Change in Coir Industry; FAO Hard Fibres Studies |
+| Natural Rubber | India (Kerala ~92%) | Share of World Natural Rubber Exports | 1955–1975 | <0.1% (Net Importer until 1973; ~0.2% in 1975) | % of World Vol. | Reported | Rubber Board of India Indian Rubber Statistics / IRSG (domestic output rose from 22k t in 1955 to 136k t in 1975, retained behind tariff wall) |
+| Natural Rubber | Ceylon | Share of World Natural Rubber Exports | 1955 / 1960 / 1965 / 1970 / 1975 | ~5.4% / ~5.6% / ~5.3% / ~5.7% / ~5.1% | % of World Vol. | Reported | International Rubber Study Group (IRSG) Rubber Statistical Bulletin / Central Bank of Ceylon |
+| Natural Rubber | World / Ceylon Export Demand & Supply | Price Elasticity of Demand (εd​) & Supply (εs​) | 1955–1975 literature | World εd​:−0.15 to −0.40; Ceylon εs​:+0.10 (SR),+0.45 (LR) | Elasticity | Estimate | Behrman (1971) Econometric Model of World Rubber Market; Bateman (1969) |
+8. Asian FDI Competitors & Regional FDI Pool (1960–1985)
+
+(Includes Malaysia, Singapore, Taiwan, South Korea, Ceylon/Sri Lanka, India, and US + Japanese manufacturing FDI into Developing Asia.)
+
+| Economy / Pool | Indicator | 1960 | 1965 | 1970 | 1975 | 1980 | 1985 | Unit | Status | Source |
+| Malaysia | Mfg. Wage (Nominal USD) | ~0.24 | ~0.28 | 0.34 | 0.56 | 1.08 | 1.45 | USD / hour | Estimate | ILO Yearbook of Labour Statistics & Dept. of Statistics Malaysia (converted at period FX) |
+| Malaysia | Mfg. Labour Productivity (Value Added/Worker) | ~2,150 | ~2,680 | 3,420 | 4,350 | 5,890 | 7,120 | Constant 1980 USD | Estimate | UNIDO INDSTAT / GGDC 10-Sector Database |
+| Malaysia | Statutory Corp. Tax / Tax Holiday Length | 40% / 2–5 yrs | 40% / 2–5 yrs | 45% / 2–8 yrs | 45% / 2–8 yrs | 45% / 2–10 yrs | 40% / 5–10 yrs | % / Years | Reported | Pioneer Industries Ordinance (1958); Investment Incentives Act (1968) (40% income + 5% dev. tax) |
+| Malaysia | Real Effective Exchange Rate (REER, 1980=100) | ~106 | ~104 | 99 | 103 | 100 | 112 | Index (1980=100) | Estimate | IMF IFS / Bahmani-Oskooee (1995) |
+| Malaysia | Strike Man-Days Lost per 1,000 Non-Agri. Workers | 112 | 145 | 18 | 42 | 12 | 16 | Days / 1,000 workers | Estimate | ILO Yearbook & Malaysian Ministry of Labour (1969 Essential Regulations curbed strikes) |
+| Malaysia | First Major EPZ / FTZ Opening Date | — | — | — | 1972 (Bayan Lepas FTZ, Penang) | — | — | Year (Milestone) | Reported | Penang Development Corporation / ILO-ARTEP |
+| Malaysia | Inward FDI Flows (Annual) | ~35 | ~60 | 94 | 351 | 934 | 695 | USD Million | Reported | UNCTAD World Investment Report / IMF BOP (1960–65 est. from Bank Negara) |
+| Singapore | Mfg. Wage (Nominal USD) | ~0.28 | ~0.32 | 0.38 | 0.78 | 1.49 | 2.47 | USD / hour | Reported | US BLS International Comparisons of Hourly Compensation Costs / Singapore Dept. of Statistics |
+| Singapore | Mfg. Labour Productivity (Value Added/Worker) | ~2,950 | ~3,620 | 5,180 | 7,420 | 10,850 | 13,640 | Constant 1980 USD | Estimate | UNIDO INDSTAT / GGDC 10-Sector Database |
+| Singapore | Statutory Corp. Tax / Tax Holiday Length | 40% / 5 yrs | 40% / 5 yrs | 40% / 5–10 yrs | 40% / 5–10 yrs | 40% / 5–10 yrs | 33% / 5–15 yrs | % / Years | Reported | Pioneer Industries Ordinance (1959); Economic Expansion Incentives Act (1967, amended 1970/75) |
+| Singapore | Real Effective Exchange Rate (REER, 1980=100) | ~104 | ~102 | 97 | 106 | 100 | 109 | Index (1980=100) | Estimate | IMF IFS / Monetary Authority of Singapore |
+| Singapore | Strike Man-Days Lost per 1,000 Workers | 285 | 95 | 5 | 7 | 0 | 0 | Days / 1,000 workers | Reported | Singapore Ministry of Labour (1968 Employment Act & Industrial Relations Amendment eliminated strikes) |
+| Singapore | First Major EPZ / Industrial Export Zone Date | — | — | 1968 (Jurong Industrial Estate / FTZ Act 1969) | — | — | — | Year (Milestone) | Reported | Jurong Town Corporation (JTC) / EDB Singapore |
+| Singapore | Inward FDI Flows (Annual) | ~15 | ~30 | 93 | 292 | 1,236 | 1,047 | USD Million | Reported | UNCTAD WIR / IMF BOP (1960–65 est. from EDB manufacturing commitments) |
+| Taiwan | Mfg. Wage (Nominal USD) | ~0.11 | ~0.14 | 0.21 | 0.45 | 1.00 | 1.50 | USD / hour | Reported | US BLS Hourly Compensation Costs / DGBAS Statistical Yearbook of ROC |
+| Taiwan | Mfg. Labour Productivity (Value Added/Worker) | ~1,680 | ~2,390 | 3,640 | 5,120 | 7,850 | 10,210 | Constant 1980 USD | Estimate | GGDC 10-Sector Database / Timmer & Szirmai (2000) |
+| Taiwan | Statutory Corp. Tax / Tax Holiday Length | 25% / 5 yrs | 25% / 5 yrs | 25% / 5 yrs | 35% (25% encouraged) / 5 yrs | 35% (22% encouraged) / 5 yrs | 30% (20% encouraged) / 5 yrs | % / Years | Reported | Statute for Encouragement of Investment (Sept. 1960; revised 1970, 1974, 1980) |
+| Taiwan | Real Effective Exchange Rate (REER, 1980=100) | ~114 | ~105 | 98 | 103 | 100 | 96 | Index (1980=100) | Estimate | Central Bank of China (Taiwan) / Kuo (1983) |
+| Taiwan | Strike Man-Days Lost per 1,000 Workers | 0 | 0 | 0 | 0 | 0 | 0 | Days / 1,000 workers | Reported | DGBAS (Martial Law ban on strikes in force 1949–1987) |
+| Taiwan | First Major EPZ Opening Date | — | — | Dec 1966 (Kaohsiung EPZ) | — | — | — | Year (Milestone) | Reported | Ministry of Economic Affairs, ROC (first formal EPZ in East Asia) |
+| Taiwan | Inward FDI Flows (Annual) | 15 | 42 | 62 | 34 | 166 | 340 | USD Million | Reported | Taiwan Investment Commission (MOEA) / UNCTAD |
+| South Korea | Mfg. Wage (Nominal USD) | ~0.09 | ~0.10 | 0.18 | 0.33 | 0.96 | 1.23 | USD / hour | Reported | US BLS Hourly Compensation Costs / Bank of Korea Economic Statistics Yearbook |
+| South Korea | Mfg. Labour Productivity (Value Added/Worker) | ~1,450 | ~1,920 | 3,150 | 4,680 | 7,140 | 9,890 | Constant 1980 USD | Estimate | GGDC 10-Sector Database / Pilat (1994) |
+| South Korea | Statutory Corp. Tax / Tax Holiday Length | 30% / — | 35% / — | 45% / 5 yrs (+3 yrs 50%) | 40% / 5 yrs (+3 yrs 50%) | 40% / 5 yrs (+3 yrs 50%) | 33% / 5 yrs | % / Years | Reported | Foreign Capital Inducement Act (1966) |
+| South Korea | Real Effective Exchange Rate (REER, 1980=100) | ~138 | ~96 | 95 | 92 | 100 | 89 | Index (1980=100) | Estimate | Bank of Korea / Westphal (1978) (1964 devaluation reset competitiveness) |
+| South Korea | Strike Man-Days Lost per 1,000 Workers | 14 | 9 | 4 | 3 | 18 | 14 | Days / 1,000 workers | Estimate | ILO Yearbook & Korea Labour Institute (1971 Special Law on National Security restricted strikes) |
+| South Korea | First Major EPZ Opening Date | — | — | 1970 (Masan Free Export Zone) | — | — | — | Year (Milestone) | Reported | Ministry of Trade & Industry (ROK) / UNIDO |
+| South Korea | Inward FDI Flows (Annual) | 1 | 11 | 66 | 57 | 6 | 234 | USD Million | Reported | Bank of Korea / UNCTAD WIR (1980 dip reflects 1979–80 political crisis & heavy-industry credit strategy) |
+| Ceylon / Sri Lanka | Mfg. Wage (Nominal USD) | ~0.16 | ~0.17 | 0.16 | 0.19 | 0.24 | 0.28 | USD / hour | Estimate | ILO Yearbook & Central Bank of Ceylon (1977 devaluation cut USD wage rate) |
+| Ceylon / Sri Lanka | Mfg. Labour Productivity (Value Added/Worker) | ~1,380 | ~1,540 | 1,790 | 1,860 | 2,120 | 2,490 | Constant 1980 USD | Estimate | UNIDO INDSTAT / Central Bank of Sri Lanka |
+| Ceylon / Sri Lanka | Statutory Corp. Tax / Tax Holiday Length | 45% / 5 yrs | 50% / 5 yrs | 60% / 5 yrs (restricted) | 60% / limited | 50% / 5–10 yrs (GCEC) | 50% / 5–10 yrs (GCEC) | % / Years | Reported | Inland Revenue Act (1963); Greater Colombo Economic Commission (GCEC) Act (1978) |
+| Ceylon / Sri Lanka | Real Effective Exchange Rate (REER, 1980=100) | ~185 | ~182 | 158 | 146 | 100 | 108 | Index (1980=100) | Estimate | IMF IFS / Athukorala & Rajapatirana (2000) (major unified float devaluation Nov. 1977) |
+| Ceylon / Sri Lanka | Strike Man-Days Lost per 1,000 Workers | 142 | 265 | 540 | 28 | 125 | 55 | Days / 1,000 workers | Estimate | Ceylon Dept. of Labour & Central Bank Annual Reports (1970 peak; 1980 general strike) |
+| Ceylon / Sri Lanka | First Major EPZ Opening Date | — | — | — | — | 1978 (Katunayake IPZ) | — | Year (Milestone) | Reported | Greater Colombo Economic Commission / BOI Sri Lanka |
+| Ceylon / Sri Lanka | Inward FDI Flows (Annual) | ~2 | ~0 | -0.3 | 0.1 | 43.0 | 26.2 | USD Million | Reported | UNCTAD WIR / Central Bank of Sri Lanka (post-1977 liberalisation surge) |
+| India | Mfg. Wage (Nominal USD) | ~0.14 | ~0.17 | 0.19 | 0.26 | 0.42 | 0.48 | USD / hour | Estimate | Labour Bureau Annual Survey of Industries (ASI) / ILO Yearbook |
+| India | Mfg. Labour Productivity (Value Added/Worker) | ~1,120 | ~1,340 | 1,560 | 1,690 | 1,840 | 2,380 | Constant 1980 USD | Estimate | ASI / GGDC 10-Sector Database / Ahluwalia (1991) |
+| India | Statutory Corp. Tax / Tax Holiday Length | 45% / 5 yrs (Sec. 84) | 50% / 5 yrs | 55% / 5 yrs (Sec. 80J) | 57.75% / 5 yrs | 56.38% / 5–8 yrs | 50% / 5–8 yrs | % / Years | Reported | Income Tax Act 1961 (Sec. 84 / 80J); FERA 1973 capped foreign equity at 40% |
+| India | Real Effective Exchange Rate (REER, 1980=100) | ~148 | ~156 | 124 | 112 | 100 | 95 | Index (1980=100) | Estimate | RBI / Joshi & Little (1994) India: Macroeconomics and Political Economy 1964–1991 (1966 devaluation of 36.5%) |
+| India | Strike Man-Days Lost per 1,000 Organised Workers | 540 | 430 | 1,180 | 1,110 | 985 | 1,190 | Days / 1,000 workers | Estimate | Labour Bureau Indian Labour Statistics & DGE&T organised-sector employment |
+| India | First Major EPZ Opening Date | — | 1965 (Kandla FTZ) | — | 1973 (SEEPZ, Bombay) | — | — | Year (Milestone) | Reported | Ministry of Commerce, Govt. of India (Kandla was Asia's first FTZ, though constrained by FERA/licensing) |
+| India | Inward FDI Flows (Annual) | ~60 | ~55 | 45.5 | 85.1 | 79.2 | 106.1 | USD Million | Reported | UNCTAD WIR / RBI Bulletin (1960–65 est. from RBI foreign collaboration surveys; net outflows in 1977–78 post-FERA) |
+| Regional Pool: US Mfg. FDI | US Direct Investment Outflows to Developing Asia (Manufacturing) | ~25 | ~55 | 115 | 240 | 490 | 560 | USD Million / yr | Estimate | US BEA Survey of Current Business (annualized change in US mfg. FDI stock in Asia-Pacific excl. Japan/ANZ) |
+| Regional Pool: Japan Mfg. FDI | Japanese Outward Mfg. FDI Notifications to Asia | ~12 | ~32 | 96 | 367 | 724 | 460 | USD Million / yr | Reported | Ministry of Finance (Japan) External Direct Investment Statistics / Kojima (1978) (1972–73 Rettō Kaizō & Yen appreciation wave) |

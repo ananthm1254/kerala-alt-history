@@ -1,0 +1,11 @@
+Geography,Series / Sub-indicator,Year / Period,Value,Unit,Status,Source,flag
+Kerala,Prohibition Regime Coverage,1956–Apr 1967 / May 1967–1975,~58% dry / 0% dry (Statewide wet),% of State Area,Reported,"Malabar District + 4 Travancore-Cochin taluks dry until lifted May 1, 1967 (Act 10 of 1967)",
+Kerala,Total State Excise (Abkari) Revenue,1957–58 / 1960–61 / 1966–67,2.16 / 2.62 / 5.71,Rs. Crore,Reported,Kerala Budget Papers / State Finance Accounts,
+Kerala,Total State Excise (Abkari) Revenue (Post-Prohibition Repeal),1967–68 / 1970–71 / 1975–76,9.27 / 10.01 / 21.54,Rs. Crore,Reported,Kerala Excise Dept. Admin. Reports / RBI State Finances,
+Kerala,Excise Revenue Breakdown by Head (1970–71): Country Spirits (Arrack) / Toddy (Tree Tax & Rental) / IMFL & Beer,1970–71,~48% / ~37% / ~15%,% of Excise Rev.,Estimate,Calibrated from Kerala Excise Dept. Admin. Reports & Gulati Committee on Taxation (1976),E
+Kerala,Licenced Toddy Shops / Arrack Shops,1960–61 / 1968–69 / 1974–75,"1,420 & 540 / 2,480 & 1,190 / 2,610 & 1,340",Shops (count),Estimate,Reconstructed from Kerala Excise Dept. Auction Registers (post-1967 Malabar expansion),E
+Kerala,Recorded Arrack Consumption / Toddy Tapped Volume,1968–69 / 1974–75,4.8 & 42.0 / 7.9 & 58.5,Million bulk litres,Estimate,Kerala Excise Dept. Admin. Reports & State Planning Board Reviews,E
+Kerala,Registered Toddy Tappers Employed,1961 / 1971 / 1975,"38,500 / 56,200 / 64,000",Workers,Estimate,"Census of India (1961, 1971) & Kerala Toddy Workers' Welfare Fund Board (est. 1969)",E
+Kerala,Major Hooch / Illicit Liquor Tragedy Deaths,1957–1966 / 1967–1975,~110 / ~65,Deaths (period total),Estimate,KLA Questions & Excise Dept. Enforcement Reports (peaked during Malabar prohibition era),E
+India,State Excise Duties (All States Combined),1960–61 / 1970–71 / 1975–76,53.1 / 193.9 / 435.5,Rs. Crore,Reported,RBI Report on Currency and Finance,
+Ceylon,"Excise Revenue (Arrack, Toddy & Foreign Liquor Duties/Rents)",1955 / 1965 / 1970 / 1975,68.4 / 118.2 / 164.5 / 248.0,LKR Million,Reported,Central Bank of Ceylon Annual Report / Excise Commissioner Admin. Reports,

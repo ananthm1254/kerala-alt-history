@@ -1,0 +1,24 @@
+Geography,Series / Sub-indicator,Year / Period,Value,Unit,Status,Source,flag
+Kerala,Total IPC Cognisable Crimes,1957,"14,218",Cases,Reported,NCRB Crime in India (1957) / Kerala Police Admin. Report,
+Kerala,Total IPC Cognisable Crimes,1960,"15,840",Cases,Reported,NCRB Crime in India (1960),
+Kerala,Total IPC Cognisable Crimes,1965,"18,912",Cases,Reported,NCRB Crime in India (1965),
+Kerala,Total IPC Cognisable Crimes,1970,"28,450",Cases,Reported,NCRB Crime in India (1970),
+Kerala,Total IPC Cognisable Crimes,1975,"38,920",Cases,Reported,NCRB Crime in India (1975),
+Kerala,Crime Heads: Murder (IPC Sec. 302),1957 / 1965 / 1975,258 / 312 / 495,Cases,Reported,"NCRB Crime in India (1957, 1965, 1975)",
+Kerala,Crime Heads: Rioting (IPC Sec. 147–151),1957 / 1965 / 1975,"1,120 / 1,490 / 4,380",Cases,Reported,"NCRB Crime in India (1957, 1965, 1975)",
+Kerala,"Crime Heads: Burglary & Theft (IPC Sec. 379–382, 454–457)",1957 / 1965 / 1975,"6,410 / 7,620 / 12,150",Cases,Reported,"NCRB Crime in India (1957, 1965, 1975)",
+Kerala,"District Share of IPC Crime (Top 3: Ernakulam, Trivandrum, Kozhikode)",1960–1975 avg.,~41.5,% of State IPC,Estimate,Derived from Kerala Police Dept. Annual Admin. Reports (9–11 districts),E
+Kerala,Actual Police Strength (Civil + Armed),1957 / 1965 / 1975,"11,480 / 14,920 / 21,350",Personnel,Reported,Kerala Police Dept. Admin. Reports / NCRB Crime in India,
+Kerala,Sanctioned Police Posts,1957 / 1965 / 1975,"12,150 / 15,600 / 22,400",Posts,Estimate,Calibrated from Kerala Budget Estimates & Police Admin. Reports (~5% vacancy),E
+Kerala,Police Firing Incidents / Fatalities,1957–1959 (Vimochana Samaram),14 incidents / 22 killed,Incidents / Deaths,Reported,Kerala Legislative Assembly (KLA) Inquiry Records (1959–60),
+Kerala,Police Firing Incidents / Fatalities,1960–1975 (cumulative),~48 incidents / ~65 killed,Incidents / Deaths,Estimate,Compiled from KLA Debates & Home Dept. Notes (incl. 1968 Pulpally-Thalassery),E
+Kerala,"Political Killings (Agrarian, Trade Union & Party Clashes)",1957–1966 / 1967–1975,~85 / ~240,Deaths (period total),Estimate,"Reconstructed from KLA Questions, Special Branch Summaries & Press Archives",E
+Kerala,Undertrial Prisoners (Year-End Jail Population),1960 / 1968 / 1975,"1,420 / 2,180 / 3,450",Persons,Estimate,Kerala Prisons Dept. Reports & MHA Jail Statistics (~58–65% of total inmates),E
+Kerala,Pending Criminal Cases in Subordinate Courts,1960 / 1968 / 1975,"31,500 / 54,200 / 88,600",Cases,Estimate,Kerala High Court Admin. Reports & Law Commission of India (14th & 58th Reports),E
+India,Total IPC Cognisable Crimes,1955 / 1960 / 1965 / 1970 / 1975,"535,158 / 606,367 / 751,615 / 955,422 / 1,160,520",Cases,Reported,NCRB Crime in India (1955–1975),
+India,Murder / Riots (IPC),1955 / 1960 / 1975,"9,700 & 23,609 / 10,910 & 26,890 / 17,563 & 67,841",Cases,Reported,"NCRB Crime in India (1955, 1960, 1975)",
+India,Total Civil & Armed Police Strength,1960 / 1970 / 1975,"495,000 / 678,000 / 792,000",Personnel,Reported,MHA / BPR&D Data on Police Organisations,
+India,Pending Criminal Cases (Magisterial & Sessions),1961 / 1971 / 1975,0.92 / 1.68 / 2.35,Million cases,Estimate,Law Commission of India (58th & 77th Reports),E
+Ceylon,"Grave Crimes Reported (Murder, Robbery, Burglary, Hurt)",1955 / 1960 / 1965 / 1970 / 1975,"18,450 / 19,820 / 21,640 / 27,910 / 36,400",Cases,Reported,Ceylon Police Admin. Reports / Dept. of Census & Statistics Statistical Abstract,
+Ceylon,Ceylon Police Force Strength,1955 / 1965 / 1975,"7,450 / 9,850 / 14,200",Personnel,Reported,Administration Report of the Inspector-General of Police (Ceylon/Sri Lanka),
+Ceylon,Political Killings & State Violence (1958 Riots & 1971 JVP Insurrection),1958 / 1971,"~300–400 / ~4,000–5,000",Deaths,Estimate,Vittachi (1958); Kearney & Jiggins (1975); Govt. of Ceylon Official Statements,E

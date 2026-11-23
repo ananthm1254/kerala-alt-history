@@ -1,0 +1,10 @@
+Geography,Series / Sub-indicator,Year / Period,Value,Unit,Status,Source,flag
+Kerala,Industrial Disputes (Strikes & Lockouts),1957 / 1960 / 1965 / 1970 / 1975,258 / 242 / 201 / 282 / 148,Disputes,Reported,Labour Bureau Indian Labour Statistics / Kerala Labour Dept.,
+Kerala,Man-Days Lost (Strikes & Lockouts),1957 / 1960 / 1965,"1,004 / 1,058 / 869",'000 Man-days,Reported,"Labour Bureau Indian Labour Year Book (1957, 1960, 1965)",
+Kerala,Man-Days Lost (Strikes & Lockouts),1967 / 1970 / 1972 / 1974 / 1975,"2,318 / 685 / 3,216 / 3,647 / 501",'000 Man-days,Reported,Labour Bureau Indian Labour Statistics (1975 drop reflects Emergency-era curbs),
+Kerala,Major Statewide Hartal / Bandh Days Recorded,1957–59 (Vimochana Samaram),18 statewide / 42 regional,Days,Estimate,Reconstructed from Kerala Home Dept. Law & Order Summaries & Press Archives (not separately tabulated by Labour Bureau),E
+Kerala,Major Statewide Hartal / Bandh Days Recorded,1960–1969 / 1970–1975,~24 / ~21 (avg. 2.5–3.5/yr),Statewide days,Estimate,"KLA Adjournment Motions & Press Archives (incl. 1964 food agitation, 1966–68 Kerala Bandhs, 1973–74 price-rise bandhs)",E
+India,Total Industrial Disputes (Strikes & Lockouts),1955 / 1960 / 1965 / 1970 / 1975,"1,166 / 1,583 / 1,835 / 2,889 / 1,943",Disputes,Reported,Labour Bureau Indian Labour Statistics,
+India,Total Man-Days Lost,1955 / 1960 / 1965 / 1970 / 1974 / 1975,5.70 / 6.54 / 6.47 / 20.56 / 40.26 / 21.90,Million Man-days,Reported,Labour Bureau Indian Labour Statistics (1974 peak includes All-India Railway Strike),
+Ceylon,Total Strikes (Plantation + Non-Plantation),1955 / 1960 / 1965 / 1970 / 1975,107 / 160 / 230 / 340 / 69,Strikes,Reported,Ceylon Dept. of Labour Administration Report / Central Bank of Ceylon,
+Ceylon,Man-Days Lost due to Strikes,1955 / 1960 / 1965 / 1970 / 1975,"105.9 / 275.1 / 572.2 / 1,314.5 / 66.5",'000 Man-days,Reported,"Central Bank of Ceylon Annual Report (1958, 1962, 1969–70 political/estate strikes; post-1971 Emergency drop)",
