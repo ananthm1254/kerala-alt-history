@@ -54,6 +54,7 @@ from .india import IndiaCore
 from .production import Production
 from .state import V3State
 from .world_boundary import WorldBoundary
+from .world_prices_core import WorldPricesCore
 
 CACHE = Path(__file__).resolve().parents[2] / "core_v3_out" / "state_1961-12.pkl"
 
@@ -83,9 +84,10 @@ class Sim:
         self.fdi = FdiCore()                                                       # V3-253: FDI that responds to conditions (fdi.endo.on); called from finance.pre
         self.ownership = Ownership()                                              # V3-239: who owns each sector's surplus; called from finance.pre (own.on)
         self.slide = ExportSlide()                                                 # V3-249: sliding-scale windfall export duty and the Commodity Stabilisation Fund (export.slide.on)
+        self.wprices = WorldPricesCore()                                           # V3-257: world prices that respond to Kerala's supply and the rivals' (wp.on)
         self.support = ExportSupport()                                             # V3-250: export credit and the export promotion stock (export.credit.on, export.promo.on)
         self.hazards = HazardCore()                                                # V3-202: floods, landslides, cyclones (hazard.on)
-        self.order = [self.world.step, self.diffusion.step, self.crop.step, self.india.step, self.rer.pre, self.finance.pre, self.portfolio.pre, self.education.step, self.health.rates, self.demography.step, self.education.after, self.health.after, self.fiscal.plan, self.crop.pay_grants, self.education.money, self.health.money, self.hazards.step, self.slide.step, self.support.step, self.gate.step, self.labour.step, self.pricing.step, self.fiscal.ration_costs, self.works.step, self.infra.step,
+        self.order = [self.world.step, self.wprices.step, self.diffusion.step, self.crop.step, self.india.step, self.rer.pre, self.finance.pre, self.portfolio.pre, self.education.step, self.health.rates, self.demography.step, self.education.after, self.health.after, self.fiscal.plan, self.crop.pay_grants, self.education.money, self.health.money, self.hazards.step, self.slide.step, self.support.step, self.wprices.quota, self.gate.step, self.labour.step, self.pricing.step, self.fiscal.ration_costs, self.works.step, self.infra.step,
                       self.production.step, self.rer.post, self.households.step, self.demand.step, self.fiscal.settle, self.finance.post, self.informal.step]
         self.growth = ProdCore() if growth else None
         self.order.append(self.groups.step)
@@ -116,7 +118,7 @@ class Sim:
         self.order.append(self.hartals.after)
         self.order.append(self.urban.step)
         self.order.append(self.sport.step)
-        self.order += [self.fdi.after, self.slide.after, self.support.after, self.infra.after, self.education.record, self.health.record]                  # V3-79: the drivers the health and education cores read next month (end of month)
+        self.order += [self.fdi.after, self.slide.after, self.support.after, self.wprices.after, self.infra.after, self.education.record, self.health.record]                  # V3-79: the drivers the health and education cores read next month (end of month)
         self._calibrate()
         self._year = {"out": 0.0, "sales": 0.0, "dinv": 0.0, "months": 0}
         self._rice_acct = float(state.sec.inventory[0])
@@ -135,7 +137,7 @@ class Sim:
 
     def _calibrate(self) -> None:
         self.m = {"posts": []}
-        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.portfolio, self.gate, self.works, self.rer, self.groups, self.demography, self.labour, self.diffusion, self.education, self.health, self.infra, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else []), self.statecap, self.culture, self.facades, self.hazards, self.slide, self.support, self.urban, self.sport, self.ownership, self.fdi, self.payroll, self.hartals):
+        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.portfolio, self.gate, self.works, self.rer, self.groups, self.demography, self.labour, self.diffusion, self.education, self.health, self.infra, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else []), self.statecap, self.culture, self.facades, self.hazards, self.slide, self.support, self.wprices, self.urban, self.sport, self.ownership, self.fdi, self.payroll, self.hartals):
             c.calibrate(self)
         self.state.cal["calibrated"] = True
 

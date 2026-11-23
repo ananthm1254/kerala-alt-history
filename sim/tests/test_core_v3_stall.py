@@ -7,7 +7,7 @@ from kerala_sim.core_v3.levers import Levers
 from kerala_sim.core_v3.tick import build
 
 OFF = {"ration.on": 0, "dev.auto": 0, "world.recorded_prices": 0, "works.on": 0, "plan.next.on": 0, "budget.gdp_elast": 0.0, "growth.eps_K": 0.0,
-       "growth.alpha_H": 0.0, "growth.g_inn": 0.0, "growth.verdoorn": [0, 0, 0, 0, 0], "growth.inv_beta": 0.0, "growth.eps_world": [0] * 13, "growth.entry_eta": 0.0, "growth.exit_delta": 0.0, "fdi.endo.on": 0}
+       "growth.alpha_H": 0.0, "growth.g_inn": 0.0, "growth.verdoorn": [0, 0, 0, 0, 0], "growth.inv_beta": 0.0, "growth.eps_world": [0] * 13, "growth.entry_eta": 0.0, "growth.exit_delta": 0.0, "fdi.endo.on": 0, "wp.on": 0}
 
 
 def lv(**kw):
@@ -29,7 +29,7 @@ def run(n, levers=None, shocks=False, seed=1962, keep=()):
     return sim, rec
 
 
-RICE_OLD = {"foodp.flow_actual": 0, "row.parity_on": 0, "foodp.row_anchor": 0}      # Growth 3 (V3-99 to V3-101) removed the rice price spiral that caused the devaluation these tests read
+RICE_OLD = {"foodp.flow_actual": 0, "row.parity_on": 0, "foodp.row_anchor": 0, "wp.on": 0}      # V3-257: the world prices of pepper and cashew are held at the cutover here (wp.on 0). Growth 3 (V3-99 to V3-101) removed the rice price spiral that caused the devaluation these tests read
 
 
 @pytest.fixture(scope="module")

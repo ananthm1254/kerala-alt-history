@@ -6102,3 +6102,68 @@ levers:
     tier: calibration
     unit: switch
     value: 1
+  wp.on:
+    note: "V3-257: 1 = world prices of cashew, pepper, coir and rubber respond to Kerala's export volume and the rivals' lagged supply (world_prices_core); 0 = the world boundary's recorded and drawn prices alone, bit-identical"
+    tier: calibration
+    unit: switch
+    value: 1
+  wp.share0:
+    note: "V3-257: Kerala's share of world exports at the cutover, order cashew, pepper, coir, rubber. Hydrogen item 7, India's 1960 shares (cashew 88, pepper 38, coir 64 percent) x Kerala's part (92, 95, 98 percent); rubber under 0.1 percent (net importer). Reported shares; the Kerala parts are Hydrogen's"
+    tier: calibration
+    unit: share
+    value: [0.81, 0.36, 0.63, 0.001]
+  wp.eps_d:
+    note: "V3-257: absolute price elasticity of world demand, order cashew, pepper, coir, rubber: midpoints of Hydrogen item 7 ranges (cashew 0.45-0.85, pepper 0.25-0.60, coir 0.75-1.35, rubber 0.15-0.40; estimates from the literature). Neon's own ranges (cashew 0.7-1.0, coir 1.1-1.5, rubber 1.5+) are higher; conflict logged, Hydrogen's used (it cites sources)"
+    tier: calibration
+    unit: elasticity
+    value: [0.65, 0.43, 1.05, 0.275]
+  wp.eps_s:
+    note: "V3-257: long-run price elasticity of the rivals' supply, order cashew, pepper, coir, rubber. Pepper 0.65 and rubber 0.45 are Hydrogen's long-run values (short-run 0.15 and 0.10 come out of the gestation lag and the partial adjustment); cashew 0.5 and coir 0.3 are GUESSES (no series); rubber 0 (Hydrogen's 0.45): the recorded rubber path already carries the rivals' response, so a second response would count it twice"
+    tier: calibration
+    unit: elasticity
+    value: [0.5, 0.65, 0.3, 0.0]
+  wp.lag:
+    note: "V3-257: gestation lag in months before a price reaches the rivals' planting, order cashew, pepper, coir, rubber (Neon: cashew 48, pepper 36, coir 12, rubber 72; unchecked)"
+    tier: calibration
+    unit: months
+    value: [48, 36, 12, 72]
+  wp.lam:
+    note: "V3-257: annual speed of the rivals' partial adjustment to their target supply (Neon's lambda; GUESS 0.35, a half-life of about two years)"
+    tier: calibration
+    unit: per year
+    value: [0.35, 0.35, 0.35, 0.35]
+  wp.gk_ref:
+    note: "V3-257: the reference growth of Kerala's export volume, order cashew, pepper, coir, rubber: the growth the old path (wp.on 0) gives each volume index in 1962-71, so that world demand is built to match the baseline supply and the price moves only on departures from it (neutral baseline; BRIEF section 14 point 5). Measured with wp.eps_d huge (no price response): volume index 1.51 (cashew), 1.00 (pepper: a lever), 1.39 (coir sector), 2.06 (rubber tonnes) after 120 months, rounded"
+    tier: calibration
+    unit: per year
+    value: [0.035, 0.0, 0.030, 0.07]
+  wp.g_r_rel:
+    note: "V3-257: the rivals' reference growth over Kerala's, per year, read from the falling Kerala share in Hydrogen item 7 (the ratio rivals/Kerala, 1960 to 1975: cashew 0.14 to 0.72 gives 11.1 percent a year; pepper 1.63 to 3.55 gives 5.2; coir 0.56 to 0.96 gives 3.6); rubber 0 (taker)"
+    tier: calibration
+    unit: per year
+    value: [0.111, 0.052, 0.036, 0.0]
+  wp.g_synth:
+    note: "V3-257: synthetic substitution, a yearly fall of world demand, order cashew, pepper, coir, rubber (Neon: positive for coir and rubber; coir 0.01 is a GUESS; rubber's recorded price path already carries it, so 0)"
+    tier: calibration
+    unit: per year
+    value: [0.0, 0.0, 0.01, 0.0]
+  wp.quota:
+    note: "V3-257: the share of Kerala's exportable surplus released to the world (a marketing board or cartel; Neon's marketing_board_quota), order cashew, pepper, coir, rubber (rubber is not applied). A DATED POLICY LEVER, 1.0 = no restriction. Withheld exports leave Kerala's trade volume too (xs_mult)"
+    tier: policy
+    unit: share
+    value: [1.0, 1.0, 1.0, 1.0]
+  wp.rival_entry:
+    note: "V3-257: a dated shift of the rivals' target supply (Neon's rival_entry_shock), order cashew, pepper, coir, rubber; it enters through the Nerlove adjustment, never as a jump (red flag). 1.0 = none"
+    tier: policy
+    unit: x
+    value: [1.0, 1.0, 1.0, 1.0]
+  wp.kel:
+    note: "V3-257: the elasticity of Kerala's offered export volume to the net-of-duty price, applied to the sliding duty's m['export_duty_eff'] (cashew and pepper channels): offered x (1 - duty)^kel. GUESS 0.3; no second duty is levied"
+    tier: calibration
+    unit: elasticity
+    value: 0.3
+  wp.clamp:
+    note: "V3-257: bounds of the price factor against the world boundary's price (Neon's red flag: no explosion above 5x the base; no non-positive price)"
+    tier: calibration
+    unit: [lo, hi]
+    value: [0.3, 3.0]
