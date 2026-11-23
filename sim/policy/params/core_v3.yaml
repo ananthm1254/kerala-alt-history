@@ -3820,6 +3820,11 @@ levers:
     tier: policy
     unit: "x"
     value: 1.58
+  dev.credit_cap_months:
+    note: "V3-283: a quota on stabilisation credit: the amount outstanding (IMF-kind tranches) stays under this many months of the 12-month import bill; the unattended rule otherwise drew 1.5 months every year while cover was low (five drawings 1966-71, repurchases 2.25% of output in 1971). IMF credit tranches ran to about 125% of quota; India's quota (about $750 million in 1966) x 125% was about 4 months of its imports, the same ratio here. 0 = no cap (the old rule). Whether the kingdom can draw at all is a canon question for the halts"
+    tier: policy
+    unit: months of imports
+    value: 4.0
   dev.credit_months:
     note: "V3-86: stabilisation credit drawn with a step, in months of the 12-month import bill, an external loan at the existing external rate (IMF/World Bank/consortium style; GUESS 1.5)"
     tier: policy

@@ -273,9 +273,13 @@ class Finance:
         auto = lv("dev.auto") > 0 and int(lv("fx.regime")) == 0
         step = float(np.clip(lv("dev.step_base") + lv("dev.step_rer") * gap, lv("dev.step_min"), lv("dev.step_max")))
         due = auto and h["dev_below"] >= lv("dev.months") and n - h["dev_last"] >= lv("dev.min_interval") and E_now < lv("dev.max_total")
-        if auto and c3 < lv("dev.credit_cover") and n - h.setdefault("dev_credit_last", -999) >= lv("dev.credit_cooldown") and not due:      # stage 3: the stabilisation credit
+        imp12m = float(np.mean(h["imports_hist"][-12:]))
+        cap_room = float("inf")
+        if lv("dev.credit_cap_months") > 0.0:                                   # V3-283: a quota: stabilisation credit outstanding stays under dev.credit_cap_months of imports
+            cap_room = max(0.0, lv("dev.credit_cap_months") * imp12m - sum(t["out"] for t in h.get("tr", []) if t["kind"] == "imf"))
+        if auto and c3 < lv("dev.credit_cover") and n - h.setdefault("dev_credit_last", -999) >= lv("dev.credit_cooldown") and not due and cap_room > 0.0:      # stage 3: the stabilisation credit
             h["dev_credit_last"] = n
-            h["dev_credit_due"] = lv("dev.credit_months") * float(np.mean(h["imports_hist"][-12:]))
+            h["dev_credit_due"] = min(lv("dev.credit_months") * imp12m, cap_room)
             h["dev_log"].append({"label": s.label, "credit_only": True, "cover": c3, "credit": h["dev_credit_due"]})
         fired = False
         if due:
@@ -283,7 +287,7 @@ class Finance:
             h["dev_mult"] *= new / E_now; h["reval_frac"] = new / E_now - 1.0
             h["dev_last"], h["dev_below"], fired = n, 0, True
             imp12 = float(np.mean(h["imports_hist"][-12:]))
-            h["dev_credit_due"] = lv("dev.credit_months") * imp12; h["dev_credit_last"] = n
+            h["dev_credit_due"] = min(lv("dev.credit_months") * imp12, cap_room); h["dev_credit_last"] = n
             h["dev_log"].append({"label": s.label, "E_from": E_now, "E_to": new, "cover": cover, "credit": h["dev_credit_due"]})
         m["dev"] = {"fired": fired, "E": lv("fx.border_mult") * h["dev_mult"], "months_below": h["dev_below"], "cover": cover,
                     "proposed_step": step, "credit_months": lv("dev.credit_months"), "log": list(h["dev_log"])}

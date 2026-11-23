@@ -305,6 +305,7 @@ class Households:
         term = cap_on and L("credit.term.on") > 0.0
         m["I_term"] = 0.0
         want = 0.0
+        mult_tot = None
         proj = 0.0                                                            # V3-279/280: project investment (DFI loans with their equity, zone co-investment) kept out of the adjustment state
         if mult > 1.0 and (L("invest.fin_on") > 0.0 or term):
             re_extra = L("invest.ret_share") * max(0.0, sur / max(float(ch[-1] / cal["cpi_ref"]), 1e-9) - k["sur0"])
@@ -328,6 +329,7 @@ class Households:
             m["I_term"] = sim.capital.term(sim, ask) if ask > 0.0 else 0.0
             fill = min(1.0, m["I_term"] / ask) if ask > 0.0 else 0.0
             proj = (dfi_m + co) * fill
+            mult_tot = mult
             mult *= 1.0 - ds                                                  # the households (own funds) pay the rest; the unlent debt part is investment lost
             m["credit_deepen"] = {"ds": ds, "debt": debt, "fill": fill}
             if dfi_m > 0.0:                                                   # the promoters' equity that comes with them, from own funds
@@ -337,7 +339,7 @@ class Households:
         if not cap_on:
             hist.append(mult)
         h["inv_prev"] = base * mult + m["I_term"] - proj                          # V3-268: the realised private investment (own funds and term credit) the partial adjustment starts from
-        m["kal"] = {"raw": raw, "mult": mult, "fin_cap": fin, "pi": pi / max(k["pi0"], 1e-9), "r_real": r_real, "g_e": g_e, "K": K, "I_term": m["I_term"]}
+        m["kal"] = {"raw": raw, "mult": mult if mult_tot is None else mult_tot, "mult_own": mult, "fin_cap": fin, "pi": pi / max(k["pi0"], 1e-9), "r_real": r_real, "g_e": g_e, "K": K, "I_term": m["I_term"]}
         return mult
 
     def step(self, sim) -> None:
