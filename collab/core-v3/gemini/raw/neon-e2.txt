@@ -1,0 +1,1949 @@
+﻿Gemini said
+Diagnosis (Why the Current Engine Stalls and Over-Clears)
+
+Zero investment-to-capacity link: cap_pull = 1.0 kills investment in sectors 0–5; the 0.03 * (q/u_ref - cap) accelerator ignores investment in sectors 6–10; FDI only edits an ownership share; and bank credit is working-capital-only. Doubling aid, Plan spending, and bank room can only boost demand, which runs straight into the fixed capacity ceiling.
+
+Over-clearing labour market: High 
+𝜃
+𝑠
+θ
+s
+	​
+
+ (0.6–0.8) with no capital-deepening/productivity offset creates too many formal jobs per unit of GDP growth, while informal_absorb = 0.3 unconditionally hides 30% of all labour-force growth outside unemployment. Even at 2.4% growth, the model clears unemployment downward—the opposite of historical Kerala, where open unemployment rose from ~9% in 1965–66 to ~12.5% (current daily status) by 1972–73.
+
+1. Capacity Block (All Sectors, Neutral Cutover)
+
+Replace both cap_pull and the demand-led accelerator across sectors 
+𝑠
+∈
+{
+0..10
+,
+12
+}
+s∈{0..10,12} (sector 11 remains payroll-driven) with a capital-stock + WIP gestation pipeline.
+
+Monthly Equations
+
+Total new investment commitment (real):
+
+𝐼
+𝑠
+dom
+(
+𝑡
+)
+=
+𝐼
+𝑠
+priv
+(
+𝑡
+)
++
+𝐼
+𝑠
+plan
+(
+𝑡
+)
++
+𝐼
+𝑠
+aid
+(
+𝑡
+)
+I
+s
+dom
+	​
+
+(t)=I
+s
+priv
+	​
+
+(t)+I
+s
+plan
+	​
+
+(t)+I
+s
+aid
+	​
+
+(t)
+
+Domestic WIP pipeline (1-stage exponential gestation lag 
+𝜏
+𝑠
+τ
+s
+	​
+
+ months):
+
+𝑊
+𝑠
+(
+𝑡
+)
+=
+𝑊
+𝑠
+(
+𝑡
+−
+1
+)
++
+𝐼
+𝑠
+dom
+(
+𝑡
+)
+−
+𝑊
+𝑠
+(
+𝑡
+−
+1
+)
+𝜏
+𝑠
+W
+s
+	​
+
+(t)=W
+s
+	​
+
+(t−1)+I
+s
+dom
+	​
+
+(t)−
+τ
+s
+	​
+
+W
+s
+	​
+
+(t−1)
+	​
+
+
+Completed additions: 
+𝐼
+𝑠
+comp
+(
+𝑡
+)
+=
+𝑊
+𝑠
+(
+𝑡
+−
+1
+)
+𝜏
+𝑠
++
+𝐼
+𝑠
+fdi,comp
+(
+𝑡
+)
+I
+s
+comp
+	​
+
+(t)=
+τ
+s
+	​
+
+W
+s
+	​
+
+(t−1)
+	​
+
++I
+s
+fdi,comp
+	​
+
+(t) (FDI enters directly here because the FDI core already runs its own approval 
+→
+→ WIP 
+→
+→ completed pipeline).
+
+Physical capital stock (annual depreciation 
+𝛿
+𝑠
+δ
+s
+	​
+
+):
+
+𝐾
+𝑠
+(
+𝑡
+)
+=
+(
+1
+−
+𝛿
+𝑠
+12
+)
+𝐾
+𝑠
+(
+𝑡
+−
+1
+)
++
+𝐼
+𝑠
+comp
+(
+𝑡
+)
+K
+s
+	​
+
+(t)=(1−
+12
+δ
+s
+	​
+
+	​
+
+)K
+s
+	​
+
+(t−1)+I
+s
+comp
+	​
+
+(t)
+
+Productive capacity (monthly output ceiling at 
+𝑢
+ref
+u
+ref
+	​
+
+):
+
+cap
+𝑠
+(
+𝑡
+)
+=
+𝐴
+𝑠
+(
+𝑡
+)
+⋅
+𝐾
+𝑠
+(
+𝑡
+)
+12
+𝜈
+𝑠
+⋅
+(
+𝐾
+pub
+(
+𝑡
+)
+𝐾
+0
+pub
+)
+𝜂
+𝑠
+pub
+cap
+s
+	​
+
+(t)=A
+s
+	​
+
+(t)⋅
+12ν
+s
+	​
+
+K
+s
+	​
+
+(t)
+	​
+
+⋅(
+K
+0
+pub
+	​
+
+K
+pub
+(t)
+	​
+
+)
+η
+s
+pub
+	​
+
+
+where 
+𝜈
+𝑠
+ν
+s
+	​
+
+ is the sector incremental capital-output ratio (ICOR), 
+𝐴
+𝑠
+(
+𝑡
+)
+=
+𝐴
+𝑠
+(
+𝑡
+−
+1
+)
+(
+1
++
+𝑔
+𝐴
+,
+𝑠
+/
+12
++
+Δ
+𝑎
+𝑠
+ftz
+)
+A
+s
+	​
+
+(t)=A
+s
+	​
+
+(t−1)(1+g
+A,s
+	​
+
+/12+Δa
+s
+ftz
+	​
+
+) is TFP (including land/yield trends in sectors 0–5 and FTZ/export-learning gains in modern_mfg), and 
+𝜂
+𝑠
+pub
+∈
+[
+0.05
+,
+0.15
+]
+η
+s
+pub
+	​
+
+∈[0.05,0.15] captures crowding-in from public power/ports/irrigation 
+𝐾
+pub
+K
+pub
+.
+
+Neutral Cutover (
+𝑡
+=
+0
+t=0, end-1961)
+
+In calibrate():
+
+Set 
+𝐾
+𝑠
+,
+0
+=
+12
+𝜈
+𝑠
+⋅
+cap
+𝑠
+,
+0
+/
+𝐴
+𝑠
+,
+0
+K
+s,0
+	​
+
+=12ν
+s
+	​
+
+⋅cap
+s,0
+	​
+
+/A
+s,0
+	​
+
+ and 
+𝑊
+𝑠
+,
+0
+=
+𝜏
+𝑠
+𝐼
+𝑠
+,
+0
+dom
+W
+s,0
+	​
+
+=τ
+s
+	​
+
+I
+s,0
+dom
+	​
+
+ so pipeline completions equal cutover investment on month 1.
+
+Back-solve the baseline TFP drift 
+𝑔
+𝐴
+,
+𝑠
+g
+A,s
+	​
+
+ so that at 1961 investment shares (
+𝐼
+𝑠
+,
+0
+comp
+I
+s,0
+comp
+	​
+
+), initial capacity growth matches your cutover rate 
+𝑔
+𝑠
+base
+g
+s
+base
+	​
+
+:
+
+𝑔
+𝐴
+,
+𝑠
+=
+𝑔
+𝑠
+base
+−
+(
+12
+𝐼
+𝑠
+,
+0
+comp
+𝐾
+𝑠
+,
+0
+−
+𝛿
+𝑠
+)
+g
+A,s
+	​
+
+=g
+s
+base
+	​
+
+−(
+K
+s,0
+	​
+
+12I
+s,0
+comp
+	​
+
+	​
+
+−δ
+s
+	​
+
+)
+
+With policies at 1961 levels, the 1962 trajectory is unchanged; any extra Plan, aid, credit, or FDI investment adds 
+Δ
+𝐾
+𝑠
+/
+(
+12
+𝜈
+𝑠
+)
+ΔK
+s
+	​
+
+/(12ν
+s
+	​
+
+) directly to capacity after lag 
+𝜏
+𝑠
+τ
+s
+	​
+
+.
+
+Plausible ICORs (
+𝜈
+𝑠
+ν
+s
+	​
+
+), Gestation Lags (
+𝜏
+𝑠
+τ
+s
+	​
+
+), and Depreciation (
+𝛿
+𝑠
+δ
+s
+	​
+
+)
+
+India's realized aggregate ICOR in the Third (1961–66) and Fourth (1969–74) Plans was ~5.6–5.7 (and higher in drought years), whereas 1960s–70s East Asia achieved aggregate ICORs of ~2.8–3.5 and labour-intensive manufacturing ICORs as low as 1.3–2.5. In your model, do not manually cut ICORs for an East-Asia run—let the aggregate ICOR fall endogenously from ~4.2 to ~3.0 via (i) sector composition shifting toward modern_mfg and FTZs, (ii) higher capacity utilisation, and (iii) lower public-project leakage/gestation lag via state_capacity.
+
+Sector(s)	ICOR 
+ν
+s
+	​
+
+	Lag 
+τ
+s
+	​
+
+ (mo)	Dep 
+δ
+s
+	​
+
+ (/yr)	Basis
+rice_food (0)	3.5	12	0.03	Irrigation/bunds; guess
+plantations (1)	4.0	48	0.03	Rubber/pepper tree gestation
+coconut_coir, cashew (2, 3)	2.0	9	0.05	Light processing; guess
+fisheries, forestry_mining (4, 5)	2.8	12	0.06	Boats/cold-chain/logging; guess
+other_traditional (6)	2.2	6	0.05	Small workshops; guess
+modern_mfg (7)	3.8 (FTZ/FDI: 2.2)	18 (FTZ: 12)	0.06	India ASI vs. Korea light-mfg
+construction_utilities (8)	6.5	36	0.03	Power/hydro/roads (high ICOR)
+trade_transport_tourism (9)	3.2	12	0.06	Vehicles/warehouses; guess
+finance_realestate (10)	5.0	18	0.025	Housing/commercial; guess
+it_business (12)	2.0	6	0.08	Office/equipment; guess
+
+(Note: 2% annual depreciation across all sectors is too low for machinery/vehicles; raising equipment-heavy sectors to 5–8% prevents capital from accumulating forever.)
+
+2. Credit-Financed Private Investment
+
+In 1960s India/Kerala, roughly 55–65% of private investment was self-financed (retained profits + informal equity) and 35–45% debt-financed; under an East-Asia directed-credit regime, debt-financed shares reached 55–65%.
+
+Compact Equations
+
+Unconstrained desired private investment (drop the [1x, 2x] hard cap; use a smooth adjustment speed 
+𝜆
+𝐼
+≈
+0.15
+/
+mo
+λ
+I
+	​
+
+≈0.15/mo so investment can compound over a decade without exploding in a single month):
+
+𝐼
+𝑠
+priv
+,
+∗
+𝐾
+𝑠
+=
+𝐼
+𝑠
+,
+0
+priv
+𝐾
+𝑠
+,
+0
+⋅
+exp
+⁡
+(
+𝛽
+𝜋
+Δ
+𝜋
+𝑠
++
+𝛽
+𝑢
+(
+𝑢
+𝑠
+−
+𝑢
+ref
+)
+−
+𝛽
+𝑟
+(
+𝑟
+term
+−
+𝑟
+0
+)
++
+𝛽
+𝑔
+𝑔
+𝑠
+𝑒
+−
+𝛽
+risk
+𝜌
+𝑠
+lab
+)
+K
+s
+	​
+
+I
+s
+priv,∗
+	​
+
+	​
+
+=
+K
+s,0
+	​
+
+I
+s,0
+priv
+	​
+
+	​
+
+⋅exp(β
+π
+	​
+
+Δπ
+s
+	​
+
++β
+u
+	​
+
+(u
+s
+	​
+
+−u
+ref
+	​
+
+)−β
+r
+	​
+
+(r
+term
+−r
+0
+	​
+
+)+β
+g
+	​
+
+g
+s
+e
+	​
+
+−β
+risk
+	​
+
+ρ
+s
+lab
+	​
+
+)
+
+(Keep your existing elasticities as starting values, except lower expected-growth elasticity from 4 to 2.0–2.5—guess—so it doesn't oscillate once capacity becomes endogenous.)
+
+Split bank lending into working capital + term loans:
+
+Loanable funds ceiling: 
+𝐿
+max
+=
+(
+1
+−
+CRR
+−
+SLR
+)
+𝐷
+bank
+−
+𝐿
+govt
+L
+max
+=(1−CRR−SLR)D
+bank
+	​
+
+−L
+govt
+.
+
+Working capital takes first claim: 
+𝐿
+wc
+=
+∑
+𝑠
+wc_share
+𝑠
+⋅
+𝑄
+𝑠
+L
+wc
+=∑
+s
+	​
+
+wc_share
+s
+	​
+
+⋅Q
+s
+	​
+
+.
+
+Available new term credit per month:
+
+Δ
+𝐿
+term,avail
+=
+max
+⁡
+(
+0
+,
+𝜙
+term
+(
+𝐿
+max
+−
+𝐿
+wc
+−
+𝐿
+term
+(
+𝑡
+−
+1
+)
+)
+)
++
+Δ
+𝐿
+dir
+(
+𝑡
+)
+ΔL
+term,avail
+=max(0,ϕ
+term
+	​
+
+(L
+max
+−L
+wc
+−L
+term
+(t−1)))+ΔL
+dir
+(t)
+
+where 
+𝜙
+term
+≈
+0.15
+–
+0.25
+/
+mo
+ϕ
+term
+	​
+
+≈0.15–0.25/mo (guess) is bank disbursement speed and 
+Δ
+𝐿
+dir
+(
+𝑡
+)
+ΔL
+dir
+(t) is a policy lever for directed/development-bank term credit (e.g., KFC/IDBI-equivalent or export-credit window).
+
+Financing constraint & allocation:
+
+Internal funds per sector: 
+𝐹
+𝑠
+int
+=
+𝜃
+ret
+Π
+𝑠
+dom
+F
+s
+int
+	​
+
+=θ
+ret
+	​
+
+Π
+s
+dom
+	​
+
+ (retained share 
+𝜃
+ret
+≈
+0.6
+θ
+ret
+	​
+
+≈0.6, applied only to the domestic profit share (1 - foreign_share) to avoid double-counting FDI reinvestment).
+
+Credit gap 
+𝐺
+𝑠
+=
+max
+⁡
+(
+0
+,
+𝐼
+𝑠
+priv
+,
+∗
+−
+𝐹
+𝑠
+int
+)
+G
+s
+	​
+
+=max(0,I
+s
+priv,∗
+	​
+
+−F
+s
+int
+	​
+
+) is funded pro-rata (weighted by priority-sector/export-zone preference weights 
+𝑤
+𝑠
+cred
+w
+s
+cred
+	​
+
+) up to 
+Δ
+𝐿
+term,avail
+ΔL
+term,avail
+ and a leverage ceiling 
+𝐿
+𝑠
+term
+≤
+ℓ
+ˉ
+𝑠
+𝐾
+𝑠
+L
+s
+term
+	​
+
+≤
+ℓ
+ˉ
+s
+	​
+
+K
+s
+	​
+
+ (
+ℓ
+ˉ
+𝑠
+≈
+0.5
+–
+0.65
+ℓ
+ˉ
+s
+	​
+
+≈0.5–0.65, guess).
+
+Realized investment: 
+𝐼
+𝑠
+priv
+=
+min
+⁡
+(
+𝐼
+𝑠
+priv
+,
+∗
+,
+𝐹
+𝑠
+int
++
+Δ
+𝐿
+𝑠
+term
+)
+I
+s
+priv
+	​
+
+=min(I
+s
+priv,∗
+	​
+
+,F
+s
+int
+	​
+
++ΔL
+s
+term
+	​
+
+).
+
+Double-entry: Dr firms.cash / Cr banks.term_loans (disbursement), Dr firms.wip / Cr capital_goods_construction (spend), and monthly debt service Dr firms.cash / Cr banks.term_loans (principal 
+𝛿
+𝐿
+𝐿
+term
+δ
+L
+	​
+
+L
+term
+, 
+∼
+1
+/
+84
+∼1/84 per month for 7-year loans) + interest.
+
+3. Labour Block & Educated Unemployment
+Why Educated Unemployment Must Be a Separate Pool
+
+By 1965–66, Kerala's BES survey recorded 9.0% unemployment with 26% of the unemployed already educated (SSLC+ and graduates) and 65% aged 15–24. Educated youth did not accept manual farm or coir work; they queued for salaried/public jobs. Without separating this pool, any boom in construction or light manufacturing unrealistically clears graduate unemployment to 0.5%.   
+Kerala Economy.com
+
+Compact Two-Pool Equations
+
+Labour force with rising educated/female participation & emigration:
+
+Keep cell demographics from demography, but let participation rates 
+𝑝
+𝑐
+(
+𝑡
+)
+p
+c
+	​
+
+(t) rise with the education core's secondary/college share (especially for women: educated female LFPR is higher in formal-job seeking, even when employment is low):
+
+𝑝
+𝑐
+(
+𝑡
+)
+=
+𝑝
+𝑐
+,
+0
++
+𝛾
+ed
+Δ
+ed_share
+𝑐
+(
+𝑡
+)
+p
+c
+	​
+
+(t)=p
+c,0
+	​
+
++γ
+ed
+	​
+
+Δed_share
+c
+	​
+
+(t)
+
+Split total labour force into educated (
+𝐿
+𝐹
+ed
+LF
+ed
+, SSLC+ and graduates from education) and general (
+𝐿
+𝐹
+gen
+=
+𝐿
+𝐹
+−
+𝐿
+𝐹
+ed
+LF
+gen
+=LF−LF
+ed
+), subtracting net emigration 
+𝑀
+emig
+(
+𝑡
+)
+M
+emig
+(t) (lever: ~0.05%/yr of LF in 1962–71, ramping in 1973+ Gulf boom).
+
+Sector labour demand with productivity offset (replacing raw q^theta):
+
+Δ
+ln
+⁡
+𝐿
+𝑠
+∗
+(
+𝑡
+)
+=
+𝜃
+𝑠
+Δ
+ln
+⁡
+𝑞
+𝑠
+sa
+(
+𝑡
+)
+−
+𝛾
+𝑠
+prod
+max
+⁡
+(
+0
+,
+Δ
+ln
+⁡
+𝐾
+𝑠
+(
+𝑡
+)
+𝐿
+𝑠
+(
+𝑡
+−
+1
+)
+)
+ΔlnL
+s
+∗
+	​
+
+(t)=θ
+s
+	​
+
+Δlnq
+s
+sa
+	​
+
+(t)−γ
+s
+prod
+	​
+
+max(0,Δln
+L
+s
+	​
+
+(t−1)
+K
+s
+	​
+
+(t)
+	​
+
+)
+
+with hoarding EMA (0.15/mo). Use labour-surplus 
+𝜃
+𝑠
+θ
+s
+	​
+
+ (calibrated/guesses):
+
+rice_food: 0.15; plantations, coconut_coir, cashew, fisheries, forestry: 0.35–0.45; other_traditional: 0.50; modern_mfg: 0.55 (FTZ export assembly: 0.70); construction_utilities: 0.65; trade_transport: 0.50; finance_realestate, it_business: 0.45.
+
+Capital-deepening offset 
+𝛾
+𝑠
+prod
+≈
+0.15
+–
+0.25
+γ
+s
+prod
+	​
+
+≈0.15–0.25 (guess) prevents capital-intensive growth from over-hiring.
+
+White-collar vs. blue-collar matching & queueing:
+
+Each sector's employment splits into educated-eligible jobs 
+𝐿
+𝑠
+ed
+=
+𝜔
+𝑠
+ed
+𝐿
+𝑠
+L
+s
+ed
+	​
+
+=ω
+s
+ed
+	​
+
+L
+s
+	​
+
+ (high in public_admin_edu_health ~0.85, finance ~0.70, it_business ~0.90; medium in modern_mfg ~0.20, trade ~0.25; near zero in rice/coir/fisheries) and general jobs 
+𝐿
+𝑠
+gen
+=
+(
+1
+−
+𝜔
+𝑠
+ed
+)
+𝐿
+𝑠
+L
+s
+gen
+	​
+
+=(1−ω
+s
+ed
+	​
+
+)L
+s
+	​
+
+.
+
+Educated queue: Unmatched educated workers 
+𝑈
+ed,raw
+=
+max
+⁡
+(
+0
+,
+𝐿
+𝐹
+ed
+−
+∑
+𝑠
+𝐿
+𝑠
+ed
+)
+U
+ed,raw
+=max(0,LF
+ed
+−∑
+s
+	​
+
+L
+s
+ed
+	​
+
+) mostly stay openly unemployed; only a small spill fraction 
+𝜓
+spill
+≈
+0.15
+ψ
+spill
+	​
+
+≈0.15 (guess) accepts general/informal work (rising slowly if 
+𝑈
+ed
+/
+𝐿
+𝐹
+ed
+U
+ed
+/LF
+ed
+ stays above 25%):
+
+𝑈
+ed
+=
+(
+1
+−
+𝜓
+spill
+)
+𝑈
+ed,raw
+U
+ed
+=(1−ψ
+spill
+	​
+
+)U
+ed,raw
+
+Endogenous informal absorption (fix the 0.3 vacuum cleaner):
+
+Remove 0.3 * dLF. Instead, apply informal absorption only to the general pool's excess supply 
+𝐸
+gen
+=
+max
+⁡
+(
+0
+,
+𝐿
+𝐹
+gen
++
+𝜓
+spill
+𝑈
+ed,raw
+−
+∑
+𝑠
+𝐿
+𝑠
+gen
+)
+E
+gen
+=max(0,LF
+gen
++ψ
+spill
+	​
+
+U
+ed,raw
+−∑
+s
+	​
+
+L
+s
+gen
+	​
+
+):
+
+𝐿
+inf
+(
+𝑡
+)
+=
+𝐿
+inf
+(
+𝑡
+−
+1
+)
++
+𝛼
+inf
+⋅
+Δ
+𝐸
+gen
+(
+𝑡
+)
+⋅
+(
+1
+−
+𝐿
+inf
+𝐿
+𝐹
+gen
+)
+L
+inf
+(t)=L
+inf
+(t−1)+α
+inf
+	​
+
+⋅ΔE
+gen
+(t)⋅(1−
+LF
+gen
+L
+inf
+	​
+
+)
+
+with 
+𝛼
+inf
+≈
+0.45
+–
+0.55
+α
+inf
+	​
+
+≈0.45–0.55 (guess, calibrated to 1961 
+𝑢
+=
+8.8
+%
+u=8.8%). Open general unemployment is 
+𝑈
+gen
+=
+𝐸
+gen
+−
+𝐿
+inf
+U
+gen
+=E
+gen
+−L
+inf
+; total unemployment rate 
+𝑢
+=
+(
+𝑈
+gen
++
+𝑈
+ed
+)
+/
+𝐿
+𝐹
+u=(U
+gen
++U
+ed
+)/LF.
+
+Expected 1962–71 Unemployment Paths
+
+(a) At ~2.5% GDP growth: Total 
+𝑢
+u rises from 8.8% (1961) to 11.5–13.5% (1971) (
+𝑢
+gen
+u
+gen
+	​
+
+ edges up to ~9–10.5%; 
+𝑢
+ed
+u
+ed
+	​
+
+ climbs to 22–30% as school/college cohorts outrun public payroll growth)—matching the 1965–66 BES (9.0%) and 1972–73 NSS (12.5% CDS) trajectory.
+
+(b) At ~5.0% GDP growth (East-Asia package): Total 
+𝑢
+u declines gradually to 5.5–7.5% (1971)—general unemployment tightens to 3.5–5.0%, while educated unemployment stays sticky at 11–16% because labour-intensive export manufacturing absorbs mostly general/semi-skilled workers faster than white-collar jobs expand.
+
+4. Lewis Wage Rule for Unionised, Labour-Surplus Kerala
+
+Is u_ltp = 5% right? Not on aggregate 
+𝑢
+u. With Kerala's educated queue adding 2–4 percentage points of structural unemployment, aggregate 
+𝑢
+u can sit at 7–8% while blue-collar labour markets are already tight.
+
+Fix 1 — Split the slack indicator: Drive the Lewis turning point using general unemployment 
+𝑢
+gen
+u
+gen
+	​
+
+ with 
+𝑢
+ltp
+=
+0.045
+u
+ltp
+	​
+
+=0.045 (4.5%, guess, logistic 
+𝜅
+=
+60
+κ=60). Drive white-collar/salaried wages from public_payroll (Pay Commissions + DA) and 
+𝑢
+ed
+u
+ed
+	​
+
+.
+
+Fix 2 — Union bargaining floor in the surplus regime: Even with 
+𝑢
+gen
+>
+5
+%
+u
+gen
+	​
+
+>5%, Kerala's unions (plantations, coir, cashew, toddy, construction) won real wage gains above a classic flat Lewis floor. Use a two-regime monthly wage growth rule for sector 
+𝑠
+s:
+
+𝑔
+𝑤
+,
+𝑠
+=
+𝜙
+𝜋
+,
+𝑠
+𝜋
+lag
++
+𝛽
+union
+,
+𝑠
+union_power
+𝑠
+⋅
+(
+1
+−
+ftz_curb
+𝑠
+)
+⏟
+union push even in surplus
++
+𝑆
+(
+𝑢
+gen
+)
+[
+𝛾
+𝑤
+(
+𝑢
+ltp
+max
+⁡
+(
+𝑢
+gen
+,
+0.015
+)
+−
+1
+)
++
+𝛾
+tfp
+𝑔
+𝐴
+,
+𝑠
+]
+g
+w,s
+	​
+
+=ϕ
+π,s
+	​
+
+π
+lag
+	​
+
++
+union push even in surplus
+β
+union,s
+	​
+
+union_power
+s
+	​
+
+⋅(1−ftz_curb
+s
+	​
+
+)
+	​
+
+	​
+
++S(u
+gen
+	​
+
+)[γ
+w
+	​
+
+(
+max(u
+gen
+	​
+
+,0.015)
+u
+ltp
+	​
+
+	​
+
+−1)+γ
+tfp
+	​
+
+g
+A,s
+	​
+
+]
+
+where 
+𝑆
+(
+𝑢
+gen
+)
+=
+sigmoid
+(
+𝜅
+(
+𝑢
+ltp
+−
+𝑢
+gen
+)
+)
+S(u
+gen
+	​
+
+)=sigmoid(κ(u
+ltp
+	​
+
+−u
+gen
+	​
+
+)).
+
+Suggested parameters (guesses): 
+𝜙
+𝜋
+,
+𝑠
+=
+0.75
+–
+0.85
+ϕ
+π,s
+	​
+
+=0.75–0.85 in unionised sectors (0.55 in informal/agriculture); 
+𝛽
+union
+,
+𝑠
+=
+0.01
+–
+0.025
+/
+yr
+β
+union,s
+	​
+
+=0.01–0.025/yr real drift; lower the Lewis tightness coefficient 
+𝛾
+𝑤
+γ
+w
+	​
+
+ from 0.50 to 0.25–0.30/yr so a 5% growth boom raises real wages smoothly without triggering a runaway wage-price spiral.
+
+5. Red Flags (1962–71 Test Bands) & Calibration Map
+Automated Test Assertions (1962–71)
+Indicator	Baseline (~2.5–3.3% growth)	East-Asia Package (~5–6% growth)	Red Flag (Bug)
+Real GDP growth (CAGR)	2.4–3.5%/yr	4.8–6.5%/yr	Policy package adds 
+<0.8 pp/yr (investment still disconnected)
+Realized aggregate ICOR	3.6–4.8	2.6–3.4	ICOR 
+<1.8 or 
+>7.0 over a 5-year window
+Total investment / GDP	12–16%	20–26%	Private I/GDP flat despite term credit + FDI surge
+Total unemployment (1971)	10.5–13.5%	5.5–8.0%	Falls below 7% in baseline, or below 3.5% in 5% growth run
+Educated unemployment (1971)	20–32%	10–17%	Drops below general 
+u
+gen
+	​
+
+
+Real wage growth (mfg/agri)	0.5–2.0%/yr	2.5–4.5%/yr	Zero real wage growth in unionised sectors, or 
+>10%/yr wage spiral
+Term credit / total bank credit	15–25%	30–45%	Term credit negative or crowds out working capital below wc_share * Q
+Calibration Data Map
+
+ICORs & depreciation (
+𝜈
+𝑠
+,
+𝛿
+𝑠
+ν
+s
+	​
+
+,δ
+s
+	​
+
+): CSO National Accounts Statistics (1960–75 Gross Fixed Capital Formation by industry of use), India Third/Fourth Plan mid-term appraisals, and Kerala Annual Survey of Industries (ASI) fixed capital-to-value-added ratios for modern_mfg and cashew/coir.   
+eGyanKosh
+
+Term credit (
+𝜙
+term
+,
+𝜃
+ret
+,
+ℓ
+ˉ
+𝑠
+ϕ
+term
+	​
+
+,θ
+ret
+	​
+
+,
+ℓ
+ˉ
+s
+	​
+
+): RBI Report on Currency and Finance (1961–75) scheduled bank credit-deposit ratios and purpose-wise advances (industry vs. trade), plus Kerala Financial Corporation (KFC) annual disbursement reports.
+
+Labour force, educated queue & 
+𝜃
+𝑠
+θ
+s
+	​
+
+: 1961 & 1971 Census of India (Kerala industrial classification & literacy/age tables), NSS 16th (1960–61) and 27th (1972–73) Rounds, Kerala BES 1965–66 Employment Survey (9% overall, 26% educated share), and Kerala Employment Exchange live-register growth (SSLC+ and graduates).
+
+Union wage floor (
+𝛽
+union
+,
+𝑠
+,
+𝜙
+𝜋
+,
+𝑠
+β
+union,s
+	​
+
+,ϕ
+π,s
+	​
+
+): Kerala Bureau of Economics & Statistics Agricultural Wages in Kerala (1960–75 daily male/female paddy wages) and Indian Labour Bureau Statistics of Factories (Kerala per-capita annual factory earnings vs. Trivandrum/Ernakulam CPI).

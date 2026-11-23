@@ -1,0 +1,179 @@
+﻿Gemini said
+1. Kerala Unemployment Rates (NSS & State Surveys, 1958–1983) and Employment Exchange Live Register (1956–1985)
+
+(Note: Pre-1972 NSS rounds reported unemployment as a percentage of total population using a 1-week reference period; from the 27th Round [1972–73] onward, the Dantwala Committee framework standardized rates as a percentage of the labour force [age 5+] across Usual Status [US], Current Weekly Status [CWS], and Current Daily Status [CDS].)
+
+Series / Survey	Year / Period	Rural Male	Rural Female	Urban Male	Urban Female	Combined / Educated Detail	Unit	Status	Source
+NSS 14th Round	1958–59	4.2	3.0	3.0	1.4	Rural: 3.6%; Urban: 2.2% (of total pop.)	% of Pop.	Reported	NSS Report No. 62 / Sarvekshana
+NSS 16th Round	1960–61	3.2	3.3	3.5	1.2	Rural: 3.2%; Urban: 2.4% (of total pop.)	% of Pop.	Reported	NSS Report No. 103 / Sarvekshana
+BES Employment Survey	1965–66	—	—	—	—	Total unemployed: 5.47 lakh (9.0% of LF); Educated (Matric+): 26.0% of unemployed (~1.42 lakh)	% of LF / Persons	Reported	Bureau of Economics & Statistics (BES), Kerala (1966)
+NSS 27th Round (US)	1972–73	3.13	1.32	5.90	3.59	Usual Status (chronic open unemployment)	% of LF	Reported	NSSO Sarvekshana, Vol. 3, No. 3 (1980) & Vol. 9, No. 4 (1986)
+NSS 27th Round (CWS)	1972–73	6.22	4.48	7.46	3.68	Current Weekly Status	% of LF	Reported	NSSO Sarvekshana, Vol. 9, No. 4 (April 1986)
+NSS 27th Round (CDS)	1972–73	12.84	7.28	12.53	5.37	Current Daily Status (person-day rate; highest in India)	% of LF	Reported	NSSO Sarvekshana, Vol. 9, No. 4 (April 1986)
+NSS 32nd Round (US)	1977–78	2.83	3.40	5.20	6.43	Usual Principal Status	% of LF	Reported	NSSO Sarvekshana, Vol. 5, Nos. 1–2 (1981) & Vol. 9, No. 4 (1986)
+NSS 32nd Round (CWS)	1977–78	7.48	4.13	8.52	3.10	Current Weekly Status	% of LF	Reported	NSSO Sarvekshana, Vol. 9, No. 4 (April 1986)
+NSS 32nd Round (CDS)	1977–78	13.70	6.61	13.76	4.74	Current Daily Status	% of LF	Reported	NSSO Sarvekshana, Vol. 9, No. 4 (April 1986)
+DES Housing & Emp. Survey	1980	—	—	—	—	Total unemployed: 14.01 lakh (18.0% of LF; Urban: 21.5%; Female LF: 49.0%)	% of LF / Persons	Reported	Dept. of Economics & Statistics (DES), Kerala (1982)
+NSS 38th Round (US)	1983	4.58	2.80	6.04	4.68	Usual Principal Status	% of LF	Reported	NSSO Sarvekshana, Vol. 9, No. 4 (April 1986) / Report No. 341
+NSS 38th Round (CWS)	1983	8.60	4.85	8.21	4.91	Current Weekly Status	% of LF	Reported	NSSO Sarvekshana, Vol. 9, No. 4 (April 1986)
+NSS 38th Round (CDS)	1983	13.39	6.56	12.76	5.29	Current Daily Status	% of LF	Reported	NSSO Sarvekshana, Vol. 9, No. 4 (April 1986)
+NSS Educated Unemployed (Secondary+)	1977–78 / 1983	~18.5 / ~21.0	~34.0 / ~36.5	~16.2 / ~17.8	~32.5 / ~33.8	Matriculates & Graduates (age 15–59, Usual Status)	% of Educ. LF	Estimate	Reconstructed from NSSO Report Nos. 298 & 341 and Mathew (1997)
+Live Register (Total Job-Seekers)	1956 / 1960 / 1965	—	—	—	—	0.96 / 1.51 / 1.42	Lakh persons	Reported	Kerala State Planning Board (KSPB) Economic Review (1967, 1990)
+Live Register (Total Job-Seekers)	1970 / 1975 / 1980 / 1985	—	—	—	—	2.94 / 6.91 / 15.79 / 25.74	Lakh persons	Reported	KSPB Economic Review (1976, 1986, 1990)
+Live Register: Educated (SSLC & Above)	1960 / 1970 / 1975 / 1980 / 1985	—	—	—	—	0.62 (41%) / 1.78 (61%) / 3.74 (54%) / 8.31 (53%) / 13.92 (54%)	Lakh (% of reg.)	Reported	KSPB Economic Review / Directorate of Employment, Kerala
+Live Register: Graduates & Post-Graduates	1965 / 1970 / 1975 / 1980 / 1985	—	—	—	—	0.04 / 0.17 / 0.48 / 0.78 / 1.09	Lakh persons	Reported	KSPB Economic Review (various issues)
+2. Kerala Labour Force and Work Participation (Census 1961, 1971, 1981)
+
+(Conceptual break warning: The 1961 Census counted any seasonal/part-time worker who worked at least 1 hour a day as a worker. The 1971 Census restricted "workers" strictly to those whose main activity was work, causing an artificial drop in female WPR. The 1981 Census restored comparability by separating Main Workers [worked 
+≥
+183
+≥183 days] and Marginal Workers [worked 
+<
+183
+<183 days].)
+
+Census Year / Period	Indicator	Persons	Male	Female	Unit	Status	Source
+1961	Total Population (Actual Census)	16.904	8.362	8.542	Million	Reported	Census of India 1961, Vol. VII, Kerala, Part II-A
+1961	Total Workers (1961 broad definition)	5.630	3.947	1.683	Million	Reported	Census of India 1961, Vol. VII, Kerala, Part II-B(i)
+1961	Work Participation Rate (WPR)	33.31	47.20	19.71	% of Pop.	Reported	Census of India 1961, Vol. VII, Kerala, Part II-B(i)
+1971	Total Population	21.347	10.588	10.759	Million	Reported	Census of India 1971, Series-9, Kerala, Part II-A
+1971	Main Workers (strict primary-activity rule)	6.216	4.765	1.452	Million	Reported	Census of India 1971, Series-9, Kerala, Part II-B(i)
+1971	Secondary Workers (non-workers with secondary work)	0.145	0.042	0.103	Million	Reported	Census of India 1971, Series-9, Kerala (Resurvey / B-Series)
+1971	Work Participation Rate (Main Workers)	29.12	45.00	13.49	% of Pop.	Reported	Census of India 1971, Series-9, Kerala, Part II-B(i)
+1981	Total Population	25.454	12.528	12.926	Million	Reported	Census of India 1981, Series-10, Kerala, Part II-A
+1981	Main Workers (
+≥183 days/year)	6.791	5.141	1.650	Million	Reported	Census of India 1981, Series-10, Kerala, Part II-B (PCA)
+1981	Marginal Workers (
+<183 days/year)	0.980	0.446	0.534	Million	Reported	Census of India 1981, Series-10, Kerala, Part II-B (PCA)
+1981	Total Workers (Main + Marginal)	7.771	5.587	2.184	Million	Reported	Census of India 1981, Series-10, Kerala, Part III-A & B(i)
+1981	WPR — Main Workers Only	26.68	41.04	12.76	% of Pop.	Reported	Census of India 1981, Series-10, Kerala, Part II-B (PCA)
+1981	WPR — Total Workers (Main + Marginal)	30.53	44.60	16.90	% of Pop.	Reported	Census of India 1981, Series-10, Kerala, Part II-B (PCA)
+1961–1971	Compound Annual Growth Rate (CAGR): Population / Main Workers	2.36% / 0.99%	2.39% / 1.90%	2.33% / -1.47%	% / year	Computed	Derived from Census 1961 & 1971 (female drop is definitional)
+1971–1981	CAGR: Population / Main Workers / Total Workers	1.77% / 0.89% / 2.26%	1.69% / 0.76% / 1.60%	1.85% / 1.29% / 4.17%	% / year	Computed	Derived from Census 1971 & 1981
+1961–1981	Economically Active Labour Force (Employed + Unemployed) CAGR	~2.45%	~2.25%	~2.95%	% / year	Estimate	Reconstructed from Census age-15–59 cohort growth + NSS LFPR
+3. Employment by Sector in Kerala (Census 1961, 1971, 1981) and Organised Sector (DGE&T, 1961–1985)
+
+(Note: In Census 1961 and 1971, Plantations [tea, rubber, coffee, cardamom] are grouped inside Industrial Category III [Livestock, Forestry, Fishing, Hunting & Plantations, Orchards and Allied Activities], and Government Administration is inside Category IX [Other Services]; disaggregated plantation and government figures below are drawn from the Tea/Rubber/Coffee Boards and Kerala BES Manpower Fact Books.)
+
+Sector / Series	1961	1971	1981 (Main Workers)	1981 (Main + Marginal)	Unit	Status	Source
+I. Cultivators	1,178	1,106	887	1,063	'000 Workers	Reported	Census of India 1961, 1971, 1981 (PCA & B-Series)
+II. Agricultural Labourers	978 (1,753*)	1,908	1,917	2,298	'000 Workers	Reported	Census of India 1961, 1971, 1981 (*1,753k includes unspecified general labour)
+III. Livestock, Forestry, Fishing, Mining & Plantations	487	464	645	774	'000 Workers	Reported	Census of India 1961, 1971, 1981
+— Of which: Plantation Labour (Rubber, Tea, Coffee, Cardamom)	~215	~245	~285	—	'000 Workers	Estimate	Tea Board, Rubber Board, Coffee Board & Cardamom Board Statistics
+IV. Household Industry	489	265	251	314	'000 Workers	Reported	Census of India 1961, 1971, 1981
+V. Non-Household Manufacturing (Factory + Non-Factory)	529	711	826	972	'000 Workers	Reported	Census of India 1961, 1971, 1981
+— Of which: Registered Working Factories (Factories Act)	172	207	298	—	'000 Workers	Reported	Chief Inspector of Factories & Boilers, Kerala / BES Statistics for Planning
+VI. Construction	71	107	194	224	'000 Workers	Reported	Census of India 1961, 1971, 1981
+VII. Trade and Commerce	322	565	748	793	'000 Workers	Reported	Census of India 1961, 1971, 1981
+VIII. Transport, Storage & Communications	153	242	342	377	'000 Workers	Reported	Census of India 1961, 1971, 1981
+IX. Other Services (incl. Govt., Education, Health)	648	843	981	955*	'000 Workers	Reported	Census of India 1961, 1971, 1981 (*BES 1977/1984 reclassification split)
+— Of which: State Govt. + Aided School Staff	~210	~360	~455	—	'000 Employees	Reported	Kerala BES Fact Book on Manpower / Education Dept. Reports
+Total Workforce	5,630	6,216	6,791	7,771	'000 Workers	Reported	Census of India 1961, 1971, 1981
+DGE&T Organised Sector Employment in Kerala (Establishments employing 
+≥
+10
+≥10 workers in private sector and all public sector, as of March 31)
+Year	Public Sector (Central, State, Quasi-Govt., Local Bodies)	Private Sector (
+≥10 workers)	Total Organised Sector	Public Share	Source
+1961	199.0	351.0	550.0 (Estimate)	~36.2%	DGE&T Employment Review (EMI coverage expanded in 1966)
+1966	256.4	453.2	709.6	36.1%	DGE&T Employment Review / KSPB Economic Review
+1971	314.8	401.6	716.4	43.9%	DGE&T Employment Review / KSPB Economic Review
+1975	379.2	412.5	791.7	47.9%	DGE&T Employment Review / KSPB Economic Review
+1980	485.1	513.8	998.9	48.6%	DGE&T Employment Review / KSPB Economic Review
+1981	501.4	516.3	1,017.7	49.3%	DGE&T Employment Review / KSPB Economic Review
+1985	564.8	512.1	1,076.9	52.4%	DGE&T Employment Review / KSPB Economic Review
+4. Employment Elasticity of Output (
+𝜀
+𝐸
+,
+𝑌
+=
+%
+Δ
+𝐸
+%
+Δ
+𝑌
+ε
+E,Y
+	​
+
+=
+%ΔY
+%ΔE
+	​
+
+) in the Literature (1960s–1970s)
+Economy / Geography	Sector	Period	Elasticity (
+ε
+E,Y
+	​
+
+)	Status	Literature Source (Author & Year)
+Kerala	Aggregate State Domestic Product (SDP)	1961–1971 / 1971–1981	0.31 / 0.94 (high due to stagnant SDP & casualisation)	Estimate	Computed from Census & BES SDP; see Kannan (1990) & Oommen (1993)
+Kerala	Agriculture & Allied	1961–1971 / 1971–1981	0.42 / 1.15 (negative output growth, rising labour)	Estimate	Kannan & Pushpangadan (1988, EPW); Subrahmanian & Pillai (1986)
+Kerala	Registered Factory Manufacturing	1960–1970 / 1970–1980	0.48 / 0.36	Estimate	Subrahmanian & Pillai (1986) Kerala's Industrial Backwardness; ASI data
+India	All Sectors (Aggregate GDP)	1972–73 to 1977–78	0.61	Estimate	Papola (1992) / Planning Commission (1990) Employment: Past Trends and Prospects
+India	All Sectors (Aggregate GDP)	1977–78 to 1983	0.55	Estimate	Papola (1992) / Bhattacharya & Mitra (1993, EPW)
+India	Agriculture	1972–73 to 1983	0.49	Estimate	Planning Commission (1990) / Bhalla (1987)
+India	Manufacturing (Total: Organised + Unorganised)	1972–73 to 1983	0.67 (1972–78: 0.78; 1977–83: 0.55)	Estimate	Papola (1992) / Bhattacharya & Mitra (1993)
+India	Organised Factory Manufacturing (ASI)	1960–1970 / 1970–1980	0.52 / 0.44 (dropped to 0.06 in 1980s)	Estimate	Ahluwalia (1991) Productivity and Growth in Indian Manufacturing; Goldar (1987)
+India	Construction / Transport & Services	1972–73 to 1983	1.00+ (Construction) / 0.72–0.92 (Services)	Estimate	Planning Commission (1990) / Papola (1992)
+Malaysia (Peninsular)	Total Economy / Manufacturing	1960–1970 / 1970–1980	Total: 0.51 & 0.53; Mfg: 0.58 & 0.68	Estimate	World Bank (1976) Malaysia: Second Plan Review; Mazumdar (1981)
+South Korea	Total Economy / Manufacturing	1963–1973 / 1973–1980	Total: 0.41 & 0.38; Mfg: 0.64 & 0.52	Estimate	Kim & Roemer (1979) Growth and Structural Transformation; Bai (1982)
+Taiwan	Total Economy / Manufacturing	1961–1971 / 1971–1981	Total: 0.44 & 0.39; Mfg: 0.69 & 0.54	Estimate	Galenson (1979) Economic Growth and Structural Change in Taiwan; Kuo (1983)
+5. Real and Nominal Daily Wages in Kerala (1956–1985)
+
+(Note: Agricultural wages are state-weighted averages for Paddy Field Labour from the Directorate of Economics & Statistics [DES] / Ministry of Agriculture Agricultural Wages in India [AWI], deflated by the Labour Bureau Consumer Price Index for Agricultural Labourers [CPIAL, Base 1960–61 = 100] to obtain real wages at 1960–61 prices. Factory wages are average daily/annual earnings of workers earning below Rs. 400/month [Rs. 1,000/month post-1976] under the Payment of Wages Act / Annual Survey of Industries [ASI].)
+
+Agricultural / Calendar Year	Agri. Male Money Wage (Rs./day)	Agri. Female Money Wage (Rs./day)	Kerala CPIAL (1960–61 = 100)	Agri. Male Real Wage (1960–61 Rs./day)	Agri. Female Real Wage (1960–61 Rs./day)	Registered Factory Worker Money Wage (Rs./day)	Factory Worker Real Wage (1960–61 Rs./day)	Status	Source
+1956–57	1.54	0.98	93.0 (Est.)	1.66	1.05	3.15	3.39	Reported / Est.	AWI / 2nd ALE (1956–57); Baby (1996); Labour Bureau
+1960–61	1.83	1.19	100.0	1.83	1.19	3.85	3.85	Reported	DES Kerala / AWI; Labour Bureau CPIAL; ASI
+1964–65	2.65	1.72	132.0	2.01	1.30	4.62	3.50	Reported	AWI / Rural Labour Enquiry (1964–65); Jose (1974)
+1967–68	3.86	2.48	172.0	2.24	1.44	6.10	3.55	Reported	AWI; Labour Bureau CPIAL; KSPB Economic Review
+1970–71	4.61	2.81	214.0	2.15	1.31	7.65	3.57	Reported	Jose (1988, EPW); AWI; Labour Bureau CPIAL
+1974–75	7.12	4.65	383.0	1.86	1.21	11.40	2.98	Reported	Jose (1988, EPW); AWI (1974–75 inflation trough)
+1977–78	8.42	5.68	317.0	2.66	1.79	14.85	4.68	Reported	Jose (1988, EPW); AWI (CPIAL drop + Gulf boom jump)
+1980–81	11.13	7.61	379.0	2.94	2.01	20.40	5.38	Reported	Jose (1988, EPW); AWI; ASI / Indian Labour Statistics
+1982–83	13.78	9.52	478.0	2.88	1.99	25.60	5.36	Reported	Jose (1988, EPW); AWI; Labour Bureau CPIAL
+1984–85	16.86	11.45	595.0	2.83	1.92	31.20	5.24	Reported	Jose (1988, EPW); AWI; ASI Factory Sector
+6. Investment (GFCF as % of GDP/SDP) and Incremental Capital-Output Ratios (ICOR) (1960–1985)
+
+(Note on Kerala: Official state-level Gross Fixed Capital Formation [GFCF] accounts were not compiled by CSO or Kerala DES prior to the 1990s. Available series are [a] academic/Planning Board benchmark estimates of net/gross investment in the late 1950s–1960s, and [b] Kerala Five-Year Plan Public Outlays as a percentage of Net State Domestic Product [NSDP].)
+
+Economy	Metric	1960	1965	1970	1975	1980	1985	ICOR (1960s)	ICOR (1970s)	Status	Source
+Kerala	Total Net/Gross Investment (% of NSDP)	~6.0% (1957–58)	~8.5%	~10.2%	No official series	No official series	~14.5% (Est.)	~4.2 (Est.)	~5.8 (Est.)	Estimate / Missing	KSPB Second Five Year Plan / Techno-Economic Survey (1960); Oommen (1993)
+Kerala	State Five-Year Plan Public Outlay (% of NSDP)	4.8% (2nd Plan)	6.2% (3rd Plan)	5.1% (4th Plan)	4.9% (5th Plan)	6.4% (6th Plan)	6.1% (7th Plan)	—	—	Reported	KSPB Economic Review & Five-Year Plan Documents
+India	GFCF (% of GDP)	13.3%	15.8%	14.6%	16.9%	19.3%	20.7%	4.6	5.9	Reported	CSO National Accounts Statistics / World Bank WDI / Chakravarty (1987)
+Malaysia	GFCF (% of GDP)	11.8%	15.6%	17.7%	25.1%	31.1%	29.8%	2.4	3.3	Reported	World Bank WDI / Dept. of Statistics Malaysia / PWT 10.0
+South Korea	GFCF (% of GDP)	10.8%	14.8%	24.7%	25.5%	32.1%	28.8%	2.1	3.1	Reported	Bank of Korea National Accounts / World Bank WDI / PWT 10.0
+Taiwan	GFCF (% of GDP)	16.6%	17.0%	21.7%	30.8%	30.7%	19.1%	1.9	2.8	Reported	DGBAS National Income in Taiwan Area of ROC / PWT 10.0
+Ceylon / Sri Lanka	GFCF (% of GDP)	14.5%	12.6%	17.2%	13.7%	31.2%	23.8%	3.5	4.4 (3.8 post-77)	Reported	Central Bank of Ceylon/Sri Lanka Annual Report / World Bank WDI
+7. Comparative Unemployment Rates (1960–1985) and Lewis Turning Point Dates
+Economy	1960–62	1965–67	1970	1975	1980	1985	Lewis Turning Point (Literature Consensus)	Status	Source
+West Malaysia (Peninsular)	6.0% (1962)	6.8% (1967–68)	7.4% (5.3%*)	6.7%	5.6%	6.9%	Late 1970s – Early 1980s (circa 1978–1982; estate/construction labour shortages emerged, triggering Indonesian recruitment)	Reported	Malaysia Labour Force Surveys; Fifth Malaysia Plan; Mazumdar (1981); Athukorala & Menon (1999)
+South Korea	8.2% (1963)	7.4% (1965)	4.5%	4.1%	5.2%	4.0%	1970–1975 (specifically 1972–1975; agricultural real wages surged post-1970 as rural labour reserves exhausted)	Reported	Bank of Korea Economic Statistics Yearbook; ILO; Bai (1982); Minami (2010)
+Taiwan	4.3% (1963)	3.3% (1965)	1.7%	2.4%	1.2%	2.9%	1968–1971 (specifically 1969–1970; real unskilled & farm wages broke upward sharply in 1968–70)	Reported	DGBAS Yearbook of Manpower Statistics; Kuo (1983); Minami (2010)
+Ceylon / Sri Lanka	10.5% (1959–60)	13.8% (1969–70)	14.0% (1971 Census: 18.7%)	19.7% (1973 CFS)	14.8% (1980–81)	14.1% (1985–86)	Not reached during 1960–1985 (persistent structural & educated labour surplus despite post-1977 FTZ growth)	Reported	Central Bank of Ceylon Consumer Finances Surveys (CFS); Census 1971; ILO (1971) Seers Report
+
+(*Peninsular Malaysia 1970: 7.4% includes passive job-seekers; 5.3% is active job-seekers only.)
+
+8. Emigration from Kerala (1965–1985) and Labour Market Impact
+
+(Note: Annual official departure data by state were not recorded by the Protector of Emigrants prior to the Emigration Act of 1983, and even post-1983 POE data excluded visa-exempt/professional categories. Pre-1976 figures are decadal net migration estimates; 1976–1985 figures are stock/flow reconstructions from the Kerala Department of Economics & Statistics [DES], Commerce Research Bureau, and CDS Trivandrum studies by K.C. Zachariah, B.A. Prakash, and P.R. Gopinathan Nair.)
+
+Year / Period	Stock of Kerala Emigrants in Gulf (Persons)	Annual Gross Outflow to Gulf (Persons/yr)	Net Out-Migration from Kerala (All Destinations, incl. Rest of India)	Remittances to Kerala (Rs. Crore / % of NSDP)	Status	Source
+1961–1971	~15,000–25,000 (1971 stock)	<3,000/yr	~240,000 net out-migrants over decade (~24k/yr, mostly to Bombay, Madras, Bangalore, Delhi)	Negligible (<1% of NSDP)	Estimate	Zachariah (1983) / Census of India 1971 Migration Tables
+1973–1975	~45,000 (1975 stock)	~10,000–15,000/yr	Post-Oct 1973 oil shock construction takeoff in UAE, Saudi Arabia, Oman, Kuwait	~Rs. 60–90 Cr (1975)	Estimate	Gulati & Mody (1983) CDS Working Paper No. 170; Prakash (1978)
+1976	~65,000	~15,000–20,000 (4,200 POE*)	—	~Rs. 135 Cr (~5.5% NSDP)	Estimate	Commerce Research Bureau (1978); Gulati & Mody (1983) (*POE regulated only)
+1977	~110,000	~45,000 (22,900 POE*)	Kerala accounted for ~65% of all Indian Gulf workers	~Rs. 215 Cr (~8.2% NSDP)	Estimate	Commerce Research Bureau (1978); DES Kerala (1982)
+1978	~150,000	~55,000 (69,000 All-India POE*)	—	~Rs. 310 Cr (~10.8% NSDP)	Estimate	Ministry of Labour POE; Prakash (1998, EPW)
+1980	186,545 (DES Census)	~65,000	First full state household count of Gulf emigrants	Rs. 415–824 Cr (~12–18% NSDP)	Reported / Est.	DES Kerala (1982) Survey on Housing and Employment 1980; Prakash (1998)
+1981	230,000 (2.30 lakh)	~60,000	Net decadal out-migration 1971–81 rose to ~520,000 (Gulf + Rest of India)	~Rs. 500–780 Cr (~13–17% NSDP)	Estimate	Zachariah (1984); Gulati & Mody (1983); Prakash (1998)
+1983	270,000 (2.70 lakh)	~55,000	Plateauing of initial construction boom; shift to maintenance/services	~Rs. 650–911 Cr (~14–18% NSDP)	Estimate	Gopinathan Nair (1986) CDS; Prakash (1998, EPW)
+1985	~300,000 (DES 1987: 3.01 lakh)	~45,000	Oil price slump (1983–86) slowed net additions until 1988 recovery	~Rs. 780–1,050 Cr (~15–17% NSDP)	Reported / Est.	DES Kerala (1988) Migration Survey 1987; Zachariah, Mathew & Rajan (2003)
+Literature Findings on Unemployment & Wage Effects (CDS Trivandrum / Prakash / Zachariah)
+
+Direct Absorption of Unemployed: DES (1987) and Gopinathan Nair (1986) found that 38% to 40% of Kerala emigrants were openly unemployed prior to departure (and another ~45% were underemployed casual workers in construction, fishing, and agriculture). Removing ~2.3–3.0 lakh predominantly young male workers between 1975 and 1985 directly shaved ~2.5 to 3.5 percentage points off Kerala's male open unemployment rate.
+
+Indirect Construction Multiplier vs. Structural Mismatch: Remittance-driven housing construction generated substantial secondary demand for masons, carpenters, and headload workers, driving real agricultural/construction wages up by >40% between 1974–75 and 1980–81 (Section 5) and pulling in replacement migrant labour from Tamil Nadu. However, Zachariah, Mathew & Rajan (Kerala's Gulf Connection, CDS, 2002) show that emigration did not lower educated unemployment because early Gulf migrants were predominantly semi-skilled/unskilled (only ~22% had completed SSLC), while educated youth queued for domestic public-sector jobs.
