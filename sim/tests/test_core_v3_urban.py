@@ -51,7 +51,7 @@ def test_urban_share_follows_the_census_path_and_agglomerations_form():
 
 
 def test_tfp_hook_acts_only_through_the_pass_and_is_bounded():
-    s0, s1 = build(levers=lv_with(urban__tfp_pass=0.0)), build()
+    s0, s1 = build(levers=lv_with(urban__tfp_pass=0.0, urban__writeback__on=0)), build()      # V3-248: the writeback moves the cohort, which reaches production through people: held off here, the test is about the TFP pass
     base = build(levers=lv_with(urban__on=0))
     s0.run(30); s1.run(30); base.run(30)
     assert np.array_equal(s0.m["urban"]["tfp"], np.ones(13)) and s0.m["gdp"] == base.m["gdp"]     # pass 0: nothing reaches production

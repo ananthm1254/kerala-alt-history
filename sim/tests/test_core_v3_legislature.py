@@ -54,9 +54,9 @@ def test_steering_set_param():
     assert sim.levers.at("tax.sales.rate", "1962-02") == 0.05 and sim.levers.at("tax.sales.rate", "1962-03") == 0.06
 
 
-def test_unowned_effects_are_held():
+def test_unowned_effects_are_held():      # V3-246: a switch whose link no v3 lever carries and a build no mechanism carries stay held (logged); mapped ones act (test_core_v3_legeffects.py)
     b = {"id": "held_1962", "title": "Held Effects", "introduce": "1962-01",
-         "effects": [{"type": "switch", "link": "land.links.hh_class"}, {"type": "set_param", "param": "nonexistent.lever", "value": 1}, {"type": "build", "id": "B-x"}]}
+         "effects": [{"type": "switch", "link": "justice.links.channels"}, {"type": "set_param", "param": "nonexistent.lever", "value": 1}, {"type": "build", "id": "B-x"}]}
     sim, _ = run([b], months=14)
     rec = [r for r in sim.legislature.register if r["id"] == "held_1962"]
     assert rec and all(f["state"].startswith("held") for f in rec[0]["effects"])
