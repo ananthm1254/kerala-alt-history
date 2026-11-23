@@ -7,7 +7,7 @@ parallel since it only gathers data. Save raw answers to `gemini/raw/neon-r12.tx
 ## Prompt D1 for Neon (design)
 
 You are designing extensions to a monthly stock-flow macro simulation of an independent Kingdom of Kerala (sovereign since
-1947, population about 17 million in 1961, a Westminster parliament, its own rupee and central bank, a planned economy similar
+1947, population about 22.9 million at the end of 1961, a Westminster parliament, its own rupee and central bank, a planned economy similar
 to India's but with stronger unions and literacy). The engine ("Core v3") is compact: each "core" is a small Python class with
 `calibrate()`, `pre()` and `step()` called once a month, reads and writes a shared state, posts every money flow to a
 double-entry ledger, and exposes every number a government might move as a dated lever (for example
