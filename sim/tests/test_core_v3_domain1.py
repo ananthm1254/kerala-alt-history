@@ -19,7 +19,7 @@ def test_determinism(runs):
 
 def test_july_step_raises_rates(runs):
     sim, _, _ = runs
-    assert sim.state.hist["tax_mult"] > 1.1
+    assert sim.state.hist["tax_mult"] > 1.0                    # V3-231: the July step can now fall, so the multiplier no longer only ratchets up (it was > 1.1)
 
 
 def test_deficit_is_policy_set(runs):

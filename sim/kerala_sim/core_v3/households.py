@@ -264,6 +264,8 @@ class Households:
         fin = float("inf")
         if mult > 1.0 and L("invest.fin_on") > 0.0:
             re_extra = L("invest.ret_share") * max(0.0, sur / max(float(ch[-1] / cal["cpi_ref"]), 1e-9) - k["sur0"])
+            if L("fix.fin_cap.on") > 0.0:
+                re_extra *= float(ch[-1] / cal["cpi_ref"])                      # V3-228: the retained-profit term in nominal terms, like credit room, FDI and base
             fin = 1.0 + (re_extra + L("invest.credit_share") * float(h.get("credit_room", 0.0)) + float(m.get("fdi_in", 0.0))) / max(base, 1e-9)
             mult = max(1.0, min(mult, fin))
         hist.append(mult)
@@ -329,7 +331,7 @@ class Households:
         Sidx = np.clip(Sidx, 0.5, 2.0)
         pi_e = float(np.log(h["cpi_hist"][-1] / h["cpi_hist"][-13]) / 12.0) if len(h["cpi_hist"]) >= 13 else m.get("pi_lag", 0.0)
         th = float(sim.L("hh.theta_y"))
-        Ye = (1 - th) * h["Ye"] * (1.0 + pi_e) + th * (Yd - R) / Sidx
+        Ye = (1 - th) * h["Ye"] * (1.0 + pi_e) + th * (Yd - (R if float(sim.L("fix.hh_ye.on")) <= 0.0 else 0.0)) / Sidx
         h["Ye"] = Ye
         ring[mo - 1] = Yd
         # prices seen by the cell

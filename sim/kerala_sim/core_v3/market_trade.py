@@ -12,6 +12,7 @@ import numpy as np
 
 from . import kits
 from .state import GOODS, IMPORT_GROUPS, SECTORS
+DL_FIX = np.array([6, 7, 8, 9, 10, 12])                                # V3-230: the demand-led sectors, as production.DEMAND_LED
 
 PAE, RICE = 11, 0
 CONS_GOODS_OF_GROUP = {"sugar": 1, "other_food": 1, "cloth": 2, "kerosene_fuel": 3, "other_consumer": 5}
@@ -259,6 +260,8 @@ class DemandCore:
         real_idx[IMPORT_GROUPS.index("intermediates")] = float((q[6:8].sum()) / cal["q0"][6:8].sum())
         I_real = (m["I_hh"] + m["Plan"]) / float((cal["alloc_i"] * p).sum()) + cal["M0"][IMPORT_GROUPS.index("machinery")]
         real_idx[IMPORT_GROUPS.index("machinery")] = I_real / cal["I_real0"]
+        if float(sim.L("fix.mach_real.on")) > 0.0:                                   # V3-229: machinery in I_real moves with the machinery demanded (M0 x its index), not the 1961 constant; the rationed part is still cut by invest.mach_cut below
+            I_real = I_real + cal["M0"][IMPORT_GROUPS.index("machinery")] * (real_idx[IMPORT_GROUPS.index("machinery")] - 1.0)
         if "gate_compl_real" in m:                                                    # V3-55: the Plan's capital counts when its projects are completed (WIP -> capital), not when it is spent
             I_real = I_real + m["gate_compl_real"] - m["Plan"] / m["gate_defl"]
         PD = np.array([m["Peff"][1], m["Peff"][1], m["Peff"][2], m["Peff"][3], p[7], p[7], p[7], p[7], m["Peff"][5]])
@@ -332,7 +335,7 @@ class DemandCore:
         Ireal_tot = I_real
         icor, dep = float(sim.L("capacity.icor")), float(sim.L("capacity.depreciation"))
         sl = np.array([0, 1, 2, 3, 4, 5])
-        dl = np.array([6, 7, 8, 9, 10])
+        dl = DL_FIX if float(sim.L("fix.dl_shared.on")) > 0.0 else np.array([6, 7, 8, 9, 10])        # V3-230
         w_cap = np.zeros(13)
         w_cap[sl] = sec.cap[sl] * np.array(sim.L("capacity.share"), float)[sl]
         dcap = w_cap / max(float(sec.cap.sum() - sec.cap[PAE]), 1e-9) * Ireal_tot / (icor * 12.0) - dep / 12.0 * sec.cap

@@ -129,7 +129,10 @@ class Sim:
     def step(self) -> dict:
         s = self.state
         s.label = next_label(s.label)
+        _rl = self.m.get("r_L_next") if float(self.L("fix.rate_carry.on")) > 0.0 else None     # V3-232: carry the lending rate set at last month's end
         self.m = {"posts": []}
+        if _rl is not None:
+            self.m["r_L"] = _rl
         self.ledger.begin_month()
         for fn in self.order:
             fn(self)

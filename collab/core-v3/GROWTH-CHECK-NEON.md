@@ -31,6 +31,8 @@ Each trial fix was switched on alone, then all five together, and compared with 
 
 **Verdict:** fix the five bugs as hygiene. On their own they move growth by about 0.1 point a year.
 
+**Fixed (2026-11-23), with the sixth from section 4:** V3-227 to V3-232, switches `fix.*.on` (default 1; all off is identical to 930d9155). Default path, seed 1962, with urban on: growth 1965-71 +1.8 off, +1.9 on; 1962-66 +2.9 off, +2.6 on. The expected-income fix alone gives the 1962-66 drop. GDP is about 1-2% higher in level, because the old path drifted below its calibration. The July tax step can now fall.
+
 ## 2. What binds in the v2 run (1967-71)
 
 | Year | Growth % | Power to industry (rho_ind) | Plan pace (gate v; limited by skills) | Investment multiple (kal) | Real lending rate |
@@ -121,3 +123,25 @@ narrows the bank margin.
 Historically, the policy worked where it drew savings from the curb market and gold into banks that then lent to firms short of credit,
 with export performance as the condition for cheap credit (Korea after 1965). Testing that needs the round 11 mechanisms (portfolio,
 credit-constrained investment, directed credit with sector rates, investment that builds capacity) and the bank's margin on the ledger.
+
+## 5. Classification of the findings (user rule, 2026-11-23)
+
+Each finding is a **bug** (the code does not do what its design says), an **engine fault** (the design is missing or wrong, so a build is
+needed) or a **policy decision** (the engine works; a government choice would avoid or change it).
+
+| Finding | Class | Action or lever |
+|---|---|---|
+| Remittances subtracted twice in expected income | Bug | fixed, V3-227 |
+| Finance cap mixes real and nominal | Bug | fixed, V3-228 |
+| Machinery in I_real a 1961 constant | Bug | fixed, V3-229 |
+| Sector 12 missing from the capacity step | Bug | fixed, V3-230 |
+| One-way July tax ratchet | Bug | fixed, V3-231 |
+| Lending rate never carried into the next month | Bug | fixed, V3-232 |
+| Investment builds no capacity directly | Engine fault | round 11 stage F4 |
+| Banking passive: no money portfolio, finance never binds, branch reach only reshuffles deposits | Engine fault | round 11 stages F1-F3, F5, F6 |
+| Investment rides on the real rate of the month, so it fades as inflation cools | Engine fault | use trend inflation in the real rate (Neon round 11 section 3; with F3) |
+| Nominal wage drift has no anchor (`rer.py`) | Engine fault | open; to the builds file |
+| Power short for industry from 1967 (rho_ind about 0.7) | Policy decision | power investment: `infra.ext` for power (0.25 from 1965 gives +0.9 point) |
+| Skills hold the Plan to about 72% of its pace | Policy decision | education spending and `gate.enrol_growth` (small effect, +0.07) |
+| 1969 rice dip | Neither: a weather and crop outcome | none needed |
+| No banking-deepening or directed-credit policy | Policy decision (once F1-F6 exist) | branch licensing, deposit insurance, deposit-rate floor, priority share, development bank, Plan market loans |

@@ -79,7 +79,7 @@ class Fiscal:
             if len(fy) >= 6:                                                     # the July rate step: close the gap to the deficit target (V3-36)
                 rev, spd, gdp, scal = (sum(x[i] for x in fy) for i in range(4))
                 gap = (spd - rev) - float(sim.L("budget.deficit_target_gdp")) * gdp
-                step = float(np.clip(float(sim.L("budget.step_gain")) * gap / max(scal, 1e-9), 0.0, float(sim.L("budget.step_max"))))
+                step = float(np.clip(float(sim.L("budget.step_gain")) * gap / max(scal, 1e-9), -float(sim.L("fix.ratchet_down_frac")) * float(sim.L("budget.step_max")) if float(sim.L("fix.ratchet_down.on")) > 0.0 else 0.0, float(sim.L("budget.step_max"))))
                 h["tax_mult"] *= 1.0 + step
                 sim.m["budget_step"] = step
         cpi_rel = h["cpi_hist"][-1] / cal["cpi_ref"]

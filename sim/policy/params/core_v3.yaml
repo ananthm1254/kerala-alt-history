@@ -4864,3 +4864,38 @@ levers:
     tier: calibration
     unit: "label"
     value: "1981-12"
+  fix.hh_ye.on:
+    note: "V3-227: expected income uses disposable income Yd (which already excludes remittances), not Yd - R; 1 = fixed, 0 = the old path (double subtraction)"
+    tier: policy
+    unit: "switch"
+    value: 1
+  fix.fin_cap.on:
+    note: "V3-228: the retained-profit term of the Kaleckian finance cap is put in nominal terms (times cpi_rel) like credit room, FDI and base; 1 = fixed, 0 = old (real)"
+    tier: policy
+    unit: "switch"
+    value: 1
+  fix.mach_real.on:
+    note: "V3-229: I_real adds the month's real machinery imports (M / PMg) in place of the 1961 constant M0; 1 = fixed, 0 = old"
+    tier: policy
+    unit: "switch"
+    value: 1
+  fix.dl_shared.on:
+    note: "V3-230: the capacity step's demand-led list is production.DEMAND_LED (sector 12 included); 1 = fixed, 0 = old [6..10]"
+    tier: policy
+    unit: "switch"
+    value: 1
+  fix.ratchet_down.on:
+    note: "V3-231: the July tax step may fall (lower bound -fix.ratchet_down_frac x budget.step_max); 1 = fixed, 0 = old (never below 0)"
+    tier: policy
+    unit: "switch"
+    value: 1
+  fix.rate_carry.on:
+    note: "V3-232: the lending rate set at the month's end (r_L_next) carries into the next month's m['r_L']; 1 = fixed, 0 = old (readers fell back to the cutover rate)"
+    tier: policy
+    unit: "switch"
+    value: 1
+  fix.ratchet_down_frac:
+    note: "V3-231: the July tax step may fall to -frac x budget.step_max (0.5 = half the largest rise)"
+    tier: policy
+    unit: "share"
+    value: 0.5
