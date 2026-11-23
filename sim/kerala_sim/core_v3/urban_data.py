@@ -33,6 +33,7 @@ class UrbanGeo:
         self.hq = list(t.hq_town) + [""] * (N - n)
         self.area = pad(t.area_km2)
         self.lat, self.lon = pad(t.lat, 10.0), pad(t.lon, 76.0)
+        self.zone = np.array(list(t.zone) + [""] * (N - n))
         self.coast = pad((t.zone == "Coast").astype(float))
         self.pop_file = pad(t.pop1961_file)
         self.u_file = pad(t.urban1961_file / t.pop1961_file)
@@ -47,3 +48,17 @@ class UrbanGeo:
         pm = (self.port_major > 0) | (self.port_cargo > 5e4)                         # ports counted for market access: intermediate or major, or over 50,000 t in 1960-61
         self.port_slots = np.where(pm & self.act)[0]
         self.port_w = self.port_cargo[self.port_slots] / max(float(self.port_cargo[self.port_slots].sum()), 1.0)
+
+        self.rail_lines = self._rails()
+
+    def _rails(self):
+        """The railway lines of the Hydrogen round 5 file as ordered lists of slots (taluks in line order); status_1961 'none' lines are not open at the cutover."""
+        p = CSV.parents[3] / "collab" / "core-v3" / "gemini" / "hydrogen-r5" / "railways.csv"
+        out = []
+        if not p.is_file():
+            return out
+        d = pd.read_csv(p)
+        for _, r in d.iterrows():
+            sl = [self.by_name[x.strip()] for x in str(r.taluks_2011).split(";") if x.strip() in self.by_name]
+            out.append({"line": r.line, "slots": sl, "open_1961": str(r.gauge_1961) != "none"})
+        return out

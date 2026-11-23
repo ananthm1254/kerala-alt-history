@@ -41,6 +41,7 @@ class UrbanCore:
         sc = target * c0.sum() / max(float(urb_file.sum()), 1e-9)
         self.Nu = np.minimum(urb_file * sc, 0.97 * c0)
         self.Nu0 = self.Nu.copy()
+        self.c0 = c0.copy()
         self.n_prev = c0.copy()
         self.mig = np.zeros(N)                                                      # cumulative net migration overlay by slot (zero-sum)
         self.Mst = np.zeros((N, N))                                                 # migrant stock from slot j (row) into the urban part of slot i (column)
@@ -52,7 +53,7 @@ class UrbanCore:
         self.pole_infra = np.zeros(N)                                               # cumulative pole infrastructure money (real lakh), by slot
         self.pole_months = np.zeros(N)
         self.ext = []
-        self.surf0 = None; self._wat0 = None; self.road_rel = 1.0
+        self.surf0 = None; self._wat0 = None; self.road_rel = 1.0; self.rail0 = None
         self._speed(sim)
         # ---- sector employment weights on the slots: w[s, i], each row sums to 1 (V3-208: farm sectors on rural people, others tilted to urban people)
         a = np.asarray(sim.L("urban.a_urb"), float)
@@ -74,6 +75,11 @@ class UrbanCore:
         self._sim = sim
         self.diag = self._diagnose(sim, self.Nu, c0)
         self.flags = {}
+        from .urban_ext import LandHousing, Muni, Census
+        self.land = None; self.muni = None
+        self._land, self._muni, self._census = LandHousing(self, sim), Muni(self, sim), Census(self, sim)
+        self._plug = [(self._land, "urban.land.on"), (self._muni, "urban.muni.on"), (self._census, "urban.census.on")]
+        self.ext = []
 
     def _ls_seed(self, sim):
         q = sim.m.get("L_s")
@@ -106,6 +112,32 @@ class UrbanCore:
         d_own = 0.5 * np.sqrt(np.maximum(self.geo.area, 1.0) * float(L("urban.own_area_share"))) * float(L("urban.circuity"))     # mean own-taluk trip, km
         tau[np.arange(N), np.arange(N)] = d_own / float(L("urban.v_intra"))
         tau = np.where(self.geo.act[:, None] & self.geo.act[None, :], tau, 1e3)
+        if float(L("urban.graph.on")) > 0:                                            # U3: shortest paths on the road graph and the open rail lines (rail shortcuts the road)
+            from scipy.sparse import csr_matrix
+            from scipy.sparse.csgraph import dijkstra
+            act = np.where(self.geo.act)[0]
+            W = np.full((N, N), np.inf)
+            k = int(L("urban.graph.k"))
+            for i in act:
+                nb = act[np.argsort(self.geo.dist[i, act])[1:k + 1]]
+                for j in nb:
+                    W[i, j] = W[j, i] = min(W[i, j], tau[i, j])
+            inf = getattr(sim, "infra", None)
+            rr = 1.0
+            if inf is not None and getattr(inf, "on", False):
+                if getattr(self, "rail0", None) is None:
+                    self.rail0 = max(float(inf.rail), 1e-9)
+                rr = (max(float(inf.rail), 1e-9) / self.rail0) ** float(L("urban.rail_elast"))
+            v_rail = float(L("urban.v_rail")) * rr * float(L("urban.corridor_speed"))
+            for li in L("urban.rail.lines_open"):
+                sl = self.geo.rail_lines[int(li)]["slots"] if int(li) < len(self.geo.rail_lines) else []
+                for a_, b_ in zip(sl[:-1], sl[1:]):
+                    t_r = self.geo.dist[a_, b_] * float(L("urban.rail_circuity")) / v_rail + float(L("urban.rail_dwell"))
+                    W[a_, b_] = W[b_, a_] = min(W[a_, b_], t_r)
+            Wm = np.where(np.isfinite(W), W, 0.0)
+            sp = dijkstra(csr_matrix(Wm), directed=False)
+            off = ~np.eye(N, dtype=bool)
+            tau = np.where(off & np.isfinite(sp) & (sp > 0), np.minimum(tau, sp), tau)
         self.tau = np.maximum(tau, 0.05)
         self.expd = np.exp(-float(L("urban.e_lambda")) * self.tau)
 
@@ -159,7 +191,8 @@ class UrbanCore:
             sh = 0.5 * g.area * act / max(float(g.area[act].sum()), 1e-9) + 0.5 * Nu / max(float(Nu.sum()), 1e-9)
             self.cap_sh = sh / sh.sum()
         pinf = self.pole_infra if pole_infra is None else pole_infra
-        cap = np.maximum(self.cap_sh * self.road_rel + pinf * float(L("urban.cap_per_lakh")), 1e-6)
+        rho = self.muni.rho if getattr(self, "muni", None) is not None else 1.0                # the share of the statewide road growth that reaches each town (municipal finance)
+        cap = np.maximum(self.cap_sh * (1.0 + (self.road_rel - 1.0) * rho) + pinf * float(L("urban.cap_per_lakh")), 1e-6)
         x = (Nu / max(float(self.Nu0.sum()), 1.0)) / cap / float(L("urban.cong_x0"))
         C = 1.0 + float(L("urban.kappa1")) * np.maximum(x, 0.0) ** float(L("urban.kappa2"))
         eps, eta, gam = (np.asarray(L(k), float) for k in ("urban.eps", "urban.eta", "urban.gamma"))
@@ -182,6 +215,9 @@ class UrbanCore:
             return self._reporter(sim)
         s, m, h = sim.state, sim.m, sim.state.hist
         g = self.geo
+        self.ext = [p for p, k in self._plug if float(sim.L(k)) > 0]               # plugins in force this month (each has its own on-lever)
+        self.land = self._land if self._land in self.ext else None
+        self.muni = self._muni if self._muni in self.ext else None
         n_c = np.asarray(s.pop.n, float).sum(axis=(2, 3, 4)).sum(axis=1)             # cohort total by slot
         grow = np.where(self.n_prev > 0, n_c / np.maximum(self.n_prev, 1e-9), 1.0)
         self.Nu = self.Nu * grow                                                    # urban people grow with their taluk (births and deaths)
@@ -277,6 +313,7 @@ class UrbanCore:
         # ---- re-evaluate on the new state and set the multiplier path
         Ntot2 = np.maximum(n_c + self.mig, 1e-9)
         st2 = self._state(sim, self.Nu, Ntot2, self.w, Ls)
+        self.diag = self._diagnose(sim, self.Nu, Ntot2)
         for c in self.ext:
             c.annual(sim, self, st2)
         pas = float(L("urban.tfp_pass"))
@@ -286,7 +323,6 @@ class UrbanCore:
         self.tfp_prev = self.tfp_next.copy()
         self.tfp_next = newm
         self.st = st2
-        self.diag = self._diagnose(sim, self.Nu, Ntot2)
         self.shares = {"loc": sh, "pole_money": pole_money}
         self._acc = {"L": np.zeros(13), "I": 0.0, "out": np.zeros(13), "n": 0}
 

@@ -4514,12 +4514,12 @@ levers:
     unit: "x"
     value: 2.0
   urban.stay_cost:
-    note: "V3-214: utility value of staying put. 3.4 is CALIBRATED on 1961-71 only (kingdom share 16.24 percent at the 1971 census); the plain 1981 result (16.3 percent against the census 18.7) is the out-of-sample miss, the Gulf remittance and construction pull of the 1970s not being built (migration and remittances deferred); the dated change to 2.4 from 1972-01 stands in for that pull and is FITTED to the 1981 census share (in-sample from then on; 1991 and later are the real check). Remove it when the remittance core exists"
+    note: "V3-214: utility value of staying put. 3.72 is CALIBRATED on 1961-71 only (kingdom share 16.18 percent in the engine against 16.24 at the 1971 census; refitted after U2 to U4); the plain 1981 result (about 16.9 percent against the census 18.7, the first fit before U2 to U4) is the out-of-sample miss, the Gulf remittance and construction pull of the 1970s not being built (migration and remittances deferred); the dated change to 3.65 from 1972-01 stands in for that pull and is FITTED to the 1981 census share (in-sample from then on; 1991 and later are the real check). Remove it when the remittance core exists"
     tier: calibration
     unit: "logit"
-    value: 3.4
+    value: 3.72
     changes:
-    - {from: '1972-01', value: 2.4}
+    - {from: '1972-01', value: 3.65}
   urban.phi_dist:
     note: "V3-214: utility cost per hour of travel (GUESS)"
     tier: calibration
@@ -4581,10 +4581,10 @@ levers:
     unit: "x"
     value: 0.4
   urban.agg_share:
-    note: "V3-215: urban share at which a taluk can join an agglomeration (Neon: 0.25)"
+    note: "V3-215: urban share at which a taluk can join an agglomeration. Neon says 0.25; at Kerala densities that chains the whole southern plateau into one 17-percent Kollam component after 1991 (the Kerala continuum), so 0.45 is used, a DIAGNOSTIC definition only (agglomerations feed nothing else)"
     tier: calibration
     unit: "share"
-    value: 0.25
+    value: 0.45
   urban.tau_comm:
     note: "V3-215: peak travel time in hours at which two urbanised taluks are one agglomeration (Neon: 0.75)"
     tier: calibration
@@ -4600,3 +4600,267 @@ levers:
     tier: policy
     unit: "share"
     value: 0.22
+  urban.land.on:
+    note: "V3-216: 1 = the U2 land and housing plugin (urban land conversion, paddy to urban use, dwelling stocks, rents, prices); 0 = the U1 proxies (land follows people by urban.land_elast; price from density)"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  urban.muni.on:
+    note: "V3-222: 1 = municipal finance limits the share of statewide road growth that reaches each town; 0 = every town gets all of it"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  urban.census.on:
+    note: "V3-224: 1 = census-town tests, the census-urban share and the event log; 0 = nothing computed (they feed nothing else)"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  urban.graph.on:
+    note: "V3-221: 1 = travel times are shortest paths on the road graph (k nearest taluks) and the open rail lines; 0 = straight-line times"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  urban.graph.k:
+    note: "V3-221: nearest taluks joined by a road edge (ESTIMATE; no road-distance matrix)"
+    tier: calibration
+    unit: "count"
+    value: 4
+  urban.v_rail:
+    note: "V3-221: average train speed in km/h in 1961 (metre and broad gauge steam and diesel, GUESS); scaled by (rail km / cutover)^rail_elast"
+    tier: calibration
+    unit: "km/h"
+    value: 40.0
+  urban.rail_elast:
+    note: "V3-221: elasticity of train speed to the rail stock of infra_core (doubling, electrification, GUESS)"
+    tier: calibration
+    unit: "x"
+    value: 0.3
+  urban.rail_circuity:
+    note: "V3-221: rail distance over straight-line distance (ESTIMATE)"
+    tier: calibration
+    unit: "x"
+    value: 1.15
+  urban.rail_dwell:
+    note: "V3-221: hours lost at each rail link for stops and transfers (GUESS)"
+    tier: calibration
+    unit: "hours"
+    value: 0.1
+  urban.corridor_speed:
+    note: "V3-221: Neon corridor_inv_share as a speed multiplier on the rail spine (1 = no fast coastal corridor; a user lever: the north-south spine Trivandrum to Mangalore)"
+    tier: policy
+    unit: "x"
+    value: 1.0
+  urban.rail.lines_open:
+    note: "V3-221: indices of the railways.csv lines open (Hydrogen round 5: 0 to 7 were open in 1961; 8 Mangalore-Hassan ghat, 9 Trivandrum-Kanyakumari, 10 Ernakulam-Alleppey-Kayamkulam, 11 Konkan, 12 Guruvayur are not). A line is opened by a dated change of this lever, a proposal for the year cycle"
+    tier: policy
+    unit: "indices"
+    value: [0, 1, 2, 3, 4, 5, 6, 7]
+  urban.paddy_ha0:
+    note: "V3-216: paddy area of the kingdom in 1960-61 in hectares: South Canara 206,400, Kannur 96,200, Kozhikode 109,500, Palakkad 192,100, Thrissur 102,400, Ernakulam 78,900, Kottayam 39,800, Alappuzha 79,400, Kollam 46,100, Thiruvananthapuram 37,400, Shenkottai 4,100, Kanyakumari 58,200 (paddy_area_district.csv; districts with NA counted in their parent). Split over taluks by area x lowland weight (coast 1, midland .7, highland .05): ESTIMATE"
+    tier: calibration
+    unit: "ha"
+    value: 1050500.0
+  urban.dry_share:
+    note: "V3-216: share of a taluk's area that is dry land open to urban conversion (the rest is forest, water, protected and paddy; GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.35
+  urban.hh_size:
+    note: "V3-217: persons per household (1961 census Kerala about 5.6)"
+    tier: calibration
+    unit: "persons"
+    value: 5.5
+  urban.slum0:
+    note: "V3-217: informal share of urban dwellings at the cutover (ESTIMATE; Kerala's 1961 slum share was small)"
+    tier: calibration
+    unit: "share"
+    value: 0.08
+  urban.delta_h:
+    note: "V3-217: depreciation of dwellings a year"
+    tier: calibration
+    unit: "per year"
+    value: 0.015
+  urban.ph_y0:
+    note: "V3-217: house price over annual income at the cutover (GUESS)"
+    tier: calibration
+    unit: "x"
+    value: 4.0
+  urban.slum_elast:
+    note: "V3-217: elasticity of the informal share to the price-to-income ratio (formal demand needs a mortgage that passes the LTV and debt-service tests; GUESS)"
+    tier: calibration
+    unit: "x"
+    value: 1.0
+  urban.xi_r:
+    note: "V3-217: rent response to the demand over stock ratio, a year (Neon 0.02-0.06 a month, so about 0.4 a year; the construction lag is one year)"
+    tier: calibration
+    unit: "x"
+    value: 0.4
+  urban.theta_h:
+    note: "V3-217: weight of the rental capitalisation in the house price (Neon theta_h; GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.6
+  urban.cost_share:
+    note: "V3-217: construction cost share of the replacement-cost leg of the house price (the rest is the land price over FAR; GUESS)"
+    tier: calibration
+    unit: "share"
+    value: 0.5
+  urban.build_inflation:
+    note: "V3-217: real construction cost trend a year (0 = none)"
+    tier: calibration
+    unit: "per year"
+    value: 0.0
+  urban.phi_h:
+    note: "V3-217: Neon phi_h, starts response to the price over cost gap"
+    tier: calibration
+    unit: "x"
+    value: 0.5
+  urban.house_value0:
+    note: "V3-217: value of a dwelling in 1961 at the cutover, Rs lakh (Rs 15,000; GUESS)"
+    tier: calibration
+    unit: "Rs lakh"
+    value: 0.15
+  urban.dwelling_cost:
+    note: "V3-217: cost of a new (public or informal) dwelling, Rs lakh (GUESS)"
+    tier: calibration
+    unit: "Rs lakh"
+    value: 0.12
+  urban.ltv:
+    note: "V3-217: loan to value of formal mortgages"
+    tier: calibration
+    unit: "share"
+    value: 0.6
+  urban.inf_loan_share:
+    note: "V3-217: share of informal building financed by informal loans"
+    tier: calibration
+    unit: "share"
+    value: 0.4
+  urban.pub_housing_budget:
+    note: "V3-217: public housing, state capital in lakh a year, applied to the five taluks with the largest slum share; 0 until the user sets it at a halt (the slum flag only offers it)"
+    tier: policy
+    unit: "lakh/yr"
+    value: 0.0
+  urban.far:
+    note: "V3-217: floor-area ratio relative to 1961 (the land price is divided by it); a dated zoning lever the FAR flag offers, never applied by the engine"
+    tier: policy
+    unit: "x"
+    value: 1.0
+  urban.slum_trigger:
+    note: "V3-217: informal share of urban dwellings above which the public-housing halt flag is raised (Neon 0.25)"
+    tier: calibration
+    unit: "share"
+    value: 0.25
+  urban.ph_y_trigger:
+    note: "V3-217: price-to-income ratio above which the FAR halt flag is raised (Neon 15)"
+    tier: calibration
+    unit: "x"
+    value: 15.0
+  urban.lambda_pad:
+    note: "V3-218: Neon lambda_pad, paddy protection (0 = none, 1 = conversion of paddy blocked entirely). 0 until the real Kerala Conservation of Paddy Land and Wetland Act of 2008 (0.8 from 2008-01, equal to urban.lambda_pad_ref); the year cycle can date its own"
+    tier: policy
+    unit: "share"
+    value: 0.0
+    changes:
+    - {from: '2008-01', value: 0.8}
+  urban.chi_z:
+    note: "V3-218: Neon chi_z, urban land conversion rate a year at a price premium of one (GUESS)"
+    tier: calibration
+    unit: "per year"
+    value: 0.05
+  urban.nu_z:
+    note: "V3-218: Neon nu_z, curvature of conversion in the price premium"
+    tier: calibration
+    unit: "x"
+    value: 1.0
+  urban.m_bar:
+    note: "V3-218: Neon m_bar, the land price premium over agricultural value below which nothing converts"
+    tier: calibration
+    unit: "x"
+    value: 1.0
+  urban.p_agri_growth:
+    note: "V3-218: real growth of agricultural land value a year (GUESS 0)"
+    tier: calibration
+    unit: "per year"
+    value: 0.0
+  urban.land_income_elast:
+    note: "V3-218: elasticity of urban land value to real income per head (GUESS 1, Neon: real land prices rise 6-9 percent a year in high-remittance decades)"
+    tier: calibration
+    unit: "x"
+    value: 1.0
+  urban.lambda_pad_ref:
+    note: "V3-218: the paddy protection of the REAL path (the Kerala Conservation of Paddy Land and Wetland Act 2008 is already inside the real crop series, so the rice crop moves only by the paddy stock over the stock under this reference protection: no double count). 0 until 2008, then 0.8 (ESTIMATE of how much of conversion the Act blocked). Equal to urban.lambda_pad by default, so the default run is neutral"
+    tier: calibration
+    unit: share
+    value: 0.0
+    changes:
+    - {from: '2008-01', value: 0.8}
+  urban.muni_cover0:
+    note: "V3-222: municipal revenue over need at the cutover (the property tax rate is set so; GUESS)"
+    tier: calibration
+    unit: "x"
+    value: 1.1
+  urban.b_bar:
+    note: "V3-222: Neon b_muni, bonds capped at this multiple of revenue (GUESS)"
+    tier: calibration
+    unit: "x"
+    value: 1.5
+  urban.muni_interest:
+    note: "V3-222: interest rate on municipal bonds"
+    tier: calibration
+    unit: "per year"
+    value: 0.08
+  urban.muni_transfer:
+    note: "V3-222: state transfers to towns as a share of their revenue (Neon fiscal_decent_share; a policy lever, 0 by default, not posted)"
+    tier: policy
+    unit: "share"
+    value: 0.0
+  urban.muni_flag_share:
+    note: "V3-222: share of urban people in rationed towns above which a halt flag is raised"
+    tier: calibration
+    unit: "share"
+    value: 0.3
+  urban.ct_nonag_thresh:
+    note: "V3-224: census-town test: male non-farm share of the main workers (census rule 0.75)"
+    tier: calibration
+    unit: "share"
+    value: 0.75
+  urban.ct_dens_thresh:
+    note: "V3-224: census-town test: density per km2 (census rule 400)"
+    tier: calibration
+    unit: "persons/km2"
+    value: 400.0
+  urban.ct_size_share:
+    note: "V3-224: share of a taluk's rural people living in villages of 5,000 or more (the census population test; GUESS, Kerala's large panchayats)"
+    tier: calibration
+    unit: "share"
+    value: 0.6
+  urban.ct_mean_size:
+    note: "V3-224: mean population of a census town, for the count (Kerala's census towns average about 9,000; ESTIMATE)"
+    tier: calibration
+    unit: "persons"
+    value: 9000.0
+  urban.ct_conc:
+    note: "V3-224: concentration of the beta distribution of village non-farm shares inside a taluk (GUESS)"
+    tier: calibration
+    unit: "x"
+    value: 8.0
+  urban.ct_lift:
+    note: "V3-224: elasticity of a taluk's male non-farm share to the kingdom's non-farm share of output"
+    tier: calibration
+    unit: "x"
+    value: 1.0
+  urban.ct_urb_lift:
+    note: "V3-224: lift of the taluk's non-farm share per point of its own urbanisation since the cutover (GUESS)"
+    tier: calibration
+    unit: "x"
+    value: 0.5
+  urban.pole_stall_ratio:
+    note: "V3-225: a pole is stalled when its factory-location share, after the package ends, falls below this share of its level at the end (Neon: ghost growth pole)"
+    tier: calibration
+    unit: "share"
+    value: 0.9
+  urban.ct_base_date:
+    note: "V3-224: label from which census-town growth is added to the functional urban share (the functional stock is calibrated on the 1961, 1971 and 1981 censuses, which already count census towns; the 1991 to 2011 waves are the out-of-sample check)"
+    tier: calibration
+    unit: "label"
+    value: "1981-12"

@@ -15,3 +15,8 @@
 - Large YAML or Markdown blocks in a bash heredoc break on quotes: write the block with the Write tool to the scratchpad, then append it.
 - A throwaway worktree for a bit-identity check has no `sim/core_v3_out/*.pkl` (not committed): copy them in before running.
 - `sim.state` is a slots dataclass: `vars()` fails on it; use `dataclasses.fields` or the known attributes.
+- Only the OneDrive venv (C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe) has yaml, scipy and pytest; the kerala-video venv lacks pytest. Run from the worktree's sim/ with PYTHONPATH=. (core_v3_out/sens.py needs it) and check kerala_sim.__file__ points into kerala-oc.
+- A throwaway bit-identity worktree needs its own sim/core_v3_out/*.pkl copied in and its own cwd (sim/); a background subshell with cd keeps the next command in the old directory.
+- A YAML note with inner double quotes breaks the whole lever file (every test fails with a parse error): no quotes inside notes appended by json.dumps.
+- The Hydrogen towns file counts Cochin as a Corporation row (277,723) PLUS its constituent units: drop the Corporation row or Cochin is counted twice. The world state's taluk populations are 9 to 29 percent above the 1961 file by division, so mixing state populations with file urban counts distorts ranks (Kozhikode overtakes Kochi): scale file counts by one kingdom-wide factor.
+- A softmax with a stay-put option saturates: when the destination sum is much larger than 1 the stay cost has no effect (sign errors hide as a flat result); fit it where the leave share is well below 1.

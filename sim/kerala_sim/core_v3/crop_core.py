@@ -145,6 +145,8 @@ class CropCore:
             resp *= 1.0 + L("hyv.uplift") * (a - a_ref)
             h.setdefault("hyv_share", {})[Y] = a
         resp *= float(h.get("infra_irr_rel", 1.0)) ** L("infra.eps_irr_yield")           # V3-106: assured water raises the crop itself (phi_irr of Neon A 3.3, as an elasticity), against the real path
+        if "urban_paddy_rel" in h:                                                  # V3-218: paddy land to urban use against the real path (urban_core, land plugin): 1 unless lambda_pad departs from the reference
+            resp *= float(h["urban_paddy_rel"])
         h.setdefault("rice_resp", {})[Y] = resp
 
     # ---- coconut

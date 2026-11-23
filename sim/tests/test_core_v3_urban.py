@@ -90,3 +90,45 @@ def test_keyed_slots_and_geography():
     assert g.act.sum() == 76 and g.dist.shape == (80, 80) and np.allclose(g.dist, g.dist.T)
     assert g.dist[g.by_name["Kochi"], g.by_name["Kanayannur"]] < 25.0
     assert (s.urban.tau[g.act][:, g.act] > 0).all()
+
+
+# ---- U2 to U4 (V3-216 to V3-226)
+def test_land_housing_default_is_neutral_for_paddy_and_lambda_blocks_conversion():
+    d = build(); p = build(levers=lv_with(urban__lambda_pad=1.0))
+    d.run(96); p.run(96)
+    lh = d.m["urban"]["land_housing"]
+    assert lh["paddy_rel"] == 1.0 and lh["converted_km2"] > 0           # default protection equals the real path's: the crop series is not moved
+    assert p.urban._land.Zpad.sum() == pytest.approx(p.urban._land.Zpad0.sum(), rel=1e-12)       # lambda_pad 1 blocks conversion of paddy entirely
+    assert p.m["urban"]["land_housing"]["paddy_rel"] > 1.0 and p.state.hist["urban_paddy_rel"] > 1.0
+    assert (d.urban._land.Hf >= 0).all() and (d.urban._land.Hs >= 0).all() and "held" in lh
+
+
+def test_housing_and_land_off_use_the_u1_proxies():
+    s = build(levers=lv_with(urban__land__on=0, urban__muni__on=0, urban__census__on=0))
+    s.run(14)
+    u = s.m["urban"]
+    assert "land_housing" not in u and "muni" not in u and "census" not in u and "urban_paddy_rel" not in s.state.hist
+    assert u["tfp"].shape == (13,)
+
+
+def test_municipal_finance_cover_and_rationing_are_bounded():
+    s = build(); s.run(12)
+    mu = s.m["urban"]["muni"]
+    assert abs(mu["cover"] - 1.1) < 0.1 and (mu["rho"] >= 0).all() and (mu["rho"] <= 1).all() and mu["debt"].min() >= 0
+
+
+def test_rail_shortens_travel_and_the_corridor_lever_acts():
+    a, b = build(), build(levers=lv_with(urban__graph__on=0))
+    c = build(levers=lv_with(urban__corridor_speed=2.0))
+    g = a.urban.geo
+    i, j = g.by_name["Thiruvananthapuram"], g.by_name["Kanayannur"]
+    assert a.urban.tau[i, j] < b.urban.tau[i, j] and c.urban.tau[i, j] < a.urban.tau[i, j]
+    assert np.allclose(a.urban.tau, a.urban.tau.T)
+
+
+def test_census_events_and_overlay():
+    s = build(); s.run(36)
+    ev = s.urban._census.events
+    assert sum(1 for e in ev if e["type"] == "GROWTH_POLE_LAUNCHED") == 4 and any(e["type"] == "AGGLOMERATION_FORMED" for e in ev)
+    assert all(e.get("status") for e in ev) and s.m["urban"]["census"]["census_urban_share"] == pytest.approx(s.m["urban"]["share"], abs=1e-12)    # to 1981 the census share is the functional one
+    assert all(e.get("proposed_place") in (None,) or e["status"] == "PROPOSED canon" for e in ev)         # named places are proposals, never facts
