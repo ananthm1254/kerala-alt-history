@@ -235,6 +235,8 @@ class DemandCore:
         xs = xs * (sim.works.N / float(sim.L("growth.N0")))                                 # V3-91: the exporter mass (entry with sunk-cost hysteresis; 1.0 at the cutover)
         if float(sim.L("rer.on")) > 0:                                                  # V3-56: exports follow the real exchange rate (last month's q), X = Xbar (q/q0)^eps_X
             xs = xs * h["rer_q"] ** float(sim.L("rer.eps_x"))
+        if "xs_mult" in m:                                                             # V3-250: export promotion stock and export credit raise the export share (export_support)
+            xs = xs * m["xs_mult"]
         X_nom = xs * q * np.where(np.arange(13) < 4, m["bd"], p)
         X_nom = np.where(np.arange(13) == 4, xs * q * p, X_nom)
         X_nom[7] += m.get("works_X", 0.0)                                              # V3-88: the works' and the export zone's sales abroad

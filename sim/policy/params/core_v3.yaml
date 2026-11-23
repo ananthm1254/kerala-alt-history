@@ -5462,3 +5462,73 @@ levers:
     tier: policy
     unit: "share"
     value: 0.3
+  export.promo.on:
+    note: "V3-250 (old World export_promo.py and export_credit.py, T-0079 J4 and T-0112): 1 = the Export Promotion Board's stock (spending builds it, it decays) raises Kerala's export share by sector; 0 = no effect, no spending beyond the cutover budget (the old path)"
+    tier: policy
+    unit: "switch"
+    value: 1
+  export.promo.annual_lakh:
+    note: "V3-250 (old World export_promo.py, T-0079 J4): the board's budget, Rs lakh a year, as actually paid at the cutover: 3.17 holds the legacy stock at its 1961-12 level of 18.43 lakh against its 48-month half-life (the legacy file's nominal budget is 20, then 30 from 1957-07, but the Development Fund paid far less: a stock built on 30 a year would stand near 175, not 18; set 30 here to run the nominal scheme). Only the part above the cutover level is new government spending. Dated: a Plan may raise it"
+    tier: policy
+    unit: "Rs lakh a year"
+    value: 3.17
+  export.promo.half_life:
+    note: "V3-250 (old World export_promo.py and export_credit.py, T-0079 J4 and T-0112): half-life of the promotion stock (legacy A-J4b, weak)"
+    tier: calibration
+    unit: "months"
+    value: 48
+  export.promo.half_stock:
+    note: "V3-250 (old World export_promo.py and export_credit.py, T-0079 J4 and T-0112): stock at which the effect is half its ceiling (legacy A-J4c, weak)"
+    tier: calibration
+    unit: "Rs lakh"
+    value: 60.0
+  export.promo.ceiling:
+    note: "V3-250 (old World export_promo.py and export_credit.py, T-0079 J4 and T-0112): ceiling of the export-share gain by sector, in v3 sector order (legacy A-J4d: coir and cashew 0.08, plantations 0.03, modern manufacturing 0.06 from 1957-07). The tea and pepper price premium (0.03) is held: the commodity price channel is the sliding duty's"
+    tier: calibration
+    unit: "share"
+    value: [0, 0.03, 0.08, 0.08, 0, 0, 0, 0.06, 0, 0, 0, 0, 0]
+  export.credit.on:
+    note: "V3-250 (old World export_promo.py and export_credit.py, T-0079 J4 and T-0112): 1 = the RBK refinances bank loans against export orders at a concessional rate; the concession is paid to the exporters (subsidy:export_credit) and raises their exports; 0 = nothing (the old path)"
+    tier: policy
+    unit: "switch"
+    value: 1
+  export.credit.gap_cut:
+    note: "V3-250 (old World export_promo.py and export_credit.py, T-0079 J4 and T-0112): share of the gap between the lending rate and the bank rate the concession cuts (legacy A-FI-X2, about two thirds); 0 ends the scheme. Dated"
+    tier: policy
+    unit: "share"
+    value: 0.6667
+  export.credit.financed_share:
+    note: "V3-250 (old World export_promo.py and export_credit.py, T-0079 J4 and T-0112): share of the order value financed (legacy A-FI-X3, weak: the Korean 0.9)"
+    tier: calibration
+    unit: "share"
+    value: 0.9
+  export.credit.loan_months:
+    note: "V3-250 (old World export_promo.py and export_credit.py, T-0079 J4 and T-0112): months of financed orders outstanding (90-day loans)"
+    tier: calibration
+    unit: "months"
+    value: 3
+  export.credit.ceiling_share:
+    note: "V3-250 (old World export_promo.py and export_credit.py, T-0079 J4 and T-0112): ceiling on the refinance outstanding as a share of the last twelve months' exports (legacy A-FI-X4, Korea 1965: 0.084)"
+    tier: calibration
+    unit: "share"
+    value: 0.084
+  export.credit.takeup:
+    note: "V3-250 (old World export_promo.py and export_credit.py, T-0079 J4 and T-0112): take-up among eligible firms (legacy A-FI-X5: 0.30 rising to 0.60 at month 36 of the scheme, from 1956-07; the scheme is past month 36 at the cutover, so the final 0.6)"
+    tier: calibration
+    unit: "share"
+    value: 0.6
+  export.credit.ref_share:
+    note: "V3-250 (old World export_promo.py and export_credit.py, T-0079 J4 and T-0112): the export share of output at which take-up is the full rate (legacy ref_export_share 0.15)"
+    tier: calibration
+    unit: "share"
+    value: 0.15
+  export.credit.eligible:
+    note: "V3-250 (old World export_promo.py and export_credit.py, T-0079 J4 and T-0112): sectors whose exporters can borrow on the scheme, in v3 sector order (GUESS: plantations, coconut_coir, cashew, other_traditional, modern_mfg; the legacy file lists none)"
+    tier: policy
+    unit: "0/1 by sector"
+    value: [0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0]
+  export.credit.elast:
+    note: "V3-250 (old World export_promo.py and export_credit.py, T-0079 J4 and T-0112): price elasticity of exports to the concession: the relief as a share of the export value cuts the exporters' cost and raises exports by elast x that share (GUESS 2.0: the legacy let the firms engine respond, v3 has no exporter hurdle)"
+    tier: calibration
+    unit: "x"
+    value: 2.0
