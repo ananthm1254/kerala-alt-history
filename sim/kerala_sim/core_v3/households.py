@@ -257,6 +257,8 @@ class Households:
         g_e = L("invest.g0") if g_obs is None else float(g_obs)
         raw = (1.0 + L("invest.eps_pi") * (pi / max(k["pi0"], 1e-9) - 1.0) + L("invest.eps_u") * (h.get("u_dl", 1.0) - 1.0) - L("invest.eps_r") * (r_real - k["r0"])
                + L("invest.eps_g") * (g_e - L("invest.g0")) + L("invest.phi_inf") * (K - 1.0))
+        if L("hartals.on") > 0.0 and "hartals" in h:                      # V3-255: the hurdle premium of the unrest stocks, an interest-rate-like term
+            raw -= L("invest.eps_r") * float(h["hartals"]["rho_bar"])
         mult = float(np.clip(raw, L("invest.lo"), L("invest.hi")))
         hist = k["hist"]
         if len(hist) >= 12:

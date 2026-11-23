@@ -5733,7 +5733,7 @@ levers:
     unit: "a month"
     value: 0.03
   fdi.risk_pol:
-    note: "V3-253: how far the hartal risk (relative to its 1961 level) lowers POL when hartals.on = 1 (GUESS 0.15)"
+    note: "V3-253: how far the hartal risk per 0.1 of hartal risk over its 1961 level (about 4 more hartal days a year) lowers POL when hartals.on = 1 (GUESS 0.15)"
     tier: calibration
     unit: "share"
     value: 0.15
@@ -5982,3 +5982,103 @@ levers:
     tier: calibration
     unit: "beds"
     value: 8.0
+  hartals.on:
+    note: "V3-255: 1 = the hartals core (hartals_core.py): strike reputation and hartal risk as two stocks, lost days combined once in production, a hurdle premium on domestic investment, firm entry and exit; FDI reads both stocks. 0 = nothing from this core reaches another, bit-identical"
+    tier: policy
+    unit: "switch"
+    value: 1
+  hartals.days0:
+    note: "V3-255: statewide hartal and bandh days a year at the cutover (Hydrogen item 5: about 24 in 1960-69, 2.4 a year; an estimate, flag E); the cutover rate is in the 1961 accounts, only the excess costs output"
+    tier: calibration
+    unit: "days a year"
+    value: 2.5
+  hartals.event_days:
+    note: "V3-255: hartal days a community campaign or protest adds in an ensemble month (GUESS 1.5)"
+    tier: calibration
+    unit: "days"
+    value: 1.5
+  hartals.gain:
+    note: "V3-255: elasticity of hartal days to the expected community-event intensity in a plain run (1 = proportional; GUESS)"
+    tier: calibration
+    unit: "x"
+    value: 1.0
+  hartals.d_work:
+    note: "V3-255: workdays in a month"
+    tier: calibration
+    unit: "days"
+    value: 26.0
+  hartals.day_scale:
+    note: "V3-255: hartal days a month that count as a risk signal of 1 (GUESS 3)"
+    tier: calibration
+    unit: "days"
+    value: 3.0
+  hartals.lambda:
+    note: "V3-255: monthly memory of the hartal risk EWMA (Neon 0.92)"
+    tier: calibration
+    unit: "a month"
+    value: 0.92
+  hartals.phi:
+    note: "V3-255: vulnerability of each sector's output to a hartal day (Neon 0.75-0.90 transport, trade, construction, formal manufacturing; 0.10-0.25 agriculture and fisheries; the rest GUESSES)"
+    tier: calibration
+    unit: "share by sector"
+    value: [0.15, 0.25, 0.5, 0.6, 0.15, 0.3, 0.6, 0.85, 0.8, 0.9, 0.8, 0.7, 0.5]
+  hartals.essential_services_act:
+    note: "V3-255: 1 = an essential services act is in force: vulnerability falls 40 percent in the flagged sectors (Neon; a political-friction cost is not modelled: held)"
+    tier: policy
+    unit: "0/1"
+    value: 0.0
+  hartals.essential_mask:
+    note: "V3-255: sectors the essential services act covers (public services, transport and trade, utilities and construction)"
+    tier: calibration
+    unit: "0/1 by sector"
+    value: [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0]
+  hartals.conciliation_capacity:
+    note: "V3-255: conciliation machinery (Neon 0.40); read by the justice core when it exists (hooks neutral until then: posture 1.0, no emits)"
+    tier: policy
+    unit: "index"
+    value: 0.4
+  hartals.beta_r:
+    note: "V3-255: hurdle premium per unit of the weighted unrest signal (Neon 0.08 = 800 bps at 1; Neon's band 1.5-4.5 points in manufacturing)"
+    tier: calibration
+    unit: "rate"
+    value: 0.08
+  hartals.w_strike:
+    note: "V3-255: weight of the strike reputation (excess over normal, in SDs) in the hurdle premium. 0 by default: labour's inv_drag already carries the strike reputation on capacity growth (no double count); FDI reads it through its own term"
+    tier: policy
+    unit: "x"
+    value: 0.0
+  hartals.w_risk:
+    note: "V3-255: weight of the hartal risk (over its cutover level) in the hurdle premium"
+    tier: policy
+    unit: "x"
+    value: 1.0
+  hartals.industrial_offset:
+    note: "V3-255: incentive that offsets the premium for domestic firms (Neon: industrial_incentive_offset; 0 = none)"
+    tier: policy
+    unit: "rate"
+    value: 0.0
+  hartals.footloose:
+    note: "V3-255: sectors whose firms can close or relocate (beedi, cashew, coir, light manufacturing): coir, cashew, other traditional, factories"
+    tier: calibration
+    unit: "0/1 by sector"
+    value: [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0]
+  hartals.theta_in:
+    note: "V3-255: monthly entry of firms per unit of ROIC over the hurdle (GUESS 0.004)"
+    tier: calibration
+    unit: "a month"
+    value: 0.004
+  hartals.theta_out:
+    note: "V3-255: monthly exit of firms per unit of hurdle over ROIC (GUESS 0.01)"
+    tier: calibration
+    unit: "a month"
+    value: 0.01
+  hartals.psi_wage:
+    note: "V3-255: weight of the union wage gap in the exit signal (GUESS 0.5)"
+    tier: calibration
+    unit: "x"
+    value: 0.5
+  hartals.n_elast:
+    note: "V3-255: elasticity of a footloose sector's output to its firm count (GUESS 0.3; labour's capital flight acts on cashew and coir capacity separately: held overlap)"
+    tier: calibration
+    unit: "x"
+    value: 0.3

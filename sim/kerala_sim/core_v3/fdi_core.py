@@ -199,10 +199,10 @@ class FdiCore:
         if float(L("fdi.ftz")) > 0.0:                                                  # inside a zone the union curb offsets the strike reputation (general and port strikes still spill in: 0.3 weight)
             mil = np.where(ex > 0, mil * (0.3 + 0.7 * (1.0 - float(L("fdi.ftz.ucurb")))), mil)
         pol = float(np.clip(float(L("fdi.pol")) * (1.0 - f["pol_shock"]), 0.0, 1.0))
-        if "hartals" in m and float(L("hartals.on")) > 0:                             # the hartals core owns both unrest stocks when on
-            hz = m["hartals"]
+        if not cut and float(L("hartals.on")) > 0 and "hartals" in h:                    # the hartals core owns both unrest stocks when on (last month's)
+            hz = h["hartals"]
             mil = np.where(ex > 0, hz["mil_ftz"], hz["mil"]) * np.ones(N)
-            pol = float(np.clip(pol - float(L("fdi.risk_pol")) * float(hz["risk_rel"]), 0.0, 1.0))
+            pol = float(np.clip(pol - float(L("fdi.risk_pol")) * float(hz["risk_rel"]) / 0.1, 0.0, 1.0))
         kval = self._kval(sim, not cut)
         Kf = np.zeros(N) if cut else f["pipe"]["K"]
         return {"rulc": rulc, "tau": tau, "exp": float(L("fdi.exp")), "ftz": np.where(ex > 0, ftz_eff, 0.0), "eq": eq,
@@ -289,11 +289,11 @@ class FdiCore:
         else:
             S = float(L("fdi.mil.normal"))
         f["S"] = S
-        if "hartals" not in m or float(L("hartals.on")) <= 0:
+        if "hartals" not in h or float(L("hartals.on")) <= 0:
             f["rep_x"] = rep_step(f["rep_x"], S, float(L("fdi.mil.normal")), float(L("fdi.mil.up")), float(L("fdi.mil.dn")), float(L("fdi.mil.band")))
             f["mil"] = float(L("fdi.mil.normal")) + f["rep_x"]
         else:
-            f["mil"] = float(m["hartals"]["mil"])
+            f["mil"] = float(h["hartals"]["mil"])
         inf = m.get("infra")
         if inf is not None:
             port = 1.0 / (1.0 + np.exp(float(L("fdi.port_kappa")) * (float(inf["port_util"]) - 0.85)))

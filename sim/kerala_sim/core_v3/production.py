@@ -71,9 +71,15 @@ class Production:
         if "urban_tfp" in h:                                                      # V3-213: agglomeration productivity of the supply-led sectors (urban_core, urban.on)
             q[sl] = q[sl] * h["urban_tfp"][sl]
         lab = "lab_cut" in m                                                       # V3-68: strikes and lockouts beyond the 1961 level (labour_core, labour.on)
+        hz = h.get("hartals") if float(sim.L("hartals.on")) > 0.0 else None                # V3-255: hartal days enter the same lost-days factor once (labour owns strike days, hartals the hartal days)
+        lost_h = hz["lost"] if hz is not None else 0.0
         if lab:
-            lost = np.clip(m["lab_psi"] * m["lab_cut"], -0.2, 0.6)
+            lost = np.clip(m["lab_psi"] * m["lab_cut"] + lost_h, -0.2, 0.6)
             q = q * (1.0 - lost)
+        elif hz is not None:
+            q = q * (1.0 - np.clip(lost_h, -0.2, 0.6))
+        if hz is not None:
+            q = q * hz["n_mult"]
         if "infra" in m:                                                          # V3-105: power rationing (infra_core) cuts the electricity-using share of each sector's output
             q = q * m["infra"]["pow_mult"]
         p = m["p"]
