@@ -5892,3 +5892,93 @@ levers:
     tier: calibration
     unit: "share"
     value: 0.05
+  payroll.on:
+    note: "V3-254: 1 = the public payroll by six cadres (payroll_core.py): sanctioned posts, PSC hiring within the budget envelope, community reservation, half-yearly DA; it rebuilds fiscal's public wage bill and production's public-administration employment. 0 = the pub.emp_growth path, bit-identical"
+    tier: policy
+    unit: "switch"
+    value: 1
+  payroll.staff0:
+    note: "V3-254: cadre staff in post at the cutover [teachers, police, health, revenue, pwd, clerical]: teachers = the education core's seed (all managements, Hydrogen 84,200 in 1957-58 and 124,600 in 1965-66 for aided and government); the rest of the 140,000 state employees (Hydrogen item 4: 112,400 in 1957, 168,500 in 1965): police 8.9 percent (Hydrogen, 1960), health staff the health core's seed (33,000), the other 94,500 split revenue 25, pwd 35, clerical 40 percent (GUESS)"
+    tier: calibration
+    unit: "persons"
+    value: [136700, 12500, 33000, 23600, 33000, 37800]
+  payroll.pay_share:
+    note: "V3-254: each cadre's share of the cutover public wage bill (the education core's base pay is 0.597 of it, the health core's staff bill 0.132; police, revenue, pwd, clerical GUESS)"
+    tier: calibration
+    unit: "share"
+    value: [0.597, 0.045, 0.132, 0.07, 0.07, 0.086]
+  payroll.share0:
+    note: "V3-254: community shares of staff in post at the cutover [General, Ezhava, Muslim, LC_OBC, SC_ST]: Nettur Commission 1968-70 (General 54.5, Ezhava 21.8, Muslim 8.4, Latin Christian and other OBC 7.7, SC/ST 7.6) moved back for 1961 (SC/ST about 5.5 percent, Neon 4-6; GUESS)"
+    tier: calibration
+    unit: "share"
+    value: [0.585, 0.19, 0.075, 0.095, 0.055]
+  payroll.vac0:
+    note: "V3-254: vacancy rate at the cutover; the norms are solved from the staff and this (Neon review point 7: 5-8 percent)"
+    tier: calibration
+    unit: "share"
+    value: 0.065
+  payroll.lambda_psc:
+    note: "V3-254: share of vacancies the Public Service Commission fills a month (0.036 = the rate at which hiring equals attrition at the cutover vacancy rate: neutral at the cutover)"
+    tier: calibration
+    unit: "a month"
+    value: 0.036
+  payroll.ret:
+    note: "V3-254: retirement rate of staff (GUESS 0.025 a year, 40-year service)"
+    tier: calibration
+    unit: "a year"
+    value: 0.025
+  payroll.quit:
+    note: "V3-254: quit rate of staff (GUESS 0.005 a year)"
+    tier: calibration
+    unit: "a year"
+    value: 0.005
+  payroll.pen_mort:
+    note: "V3-254: mortality of pensioners (GUESS 0.05 a year)"
+    tier: calibration
+    unit: "a year"
+    value: 0.05
+  payroll.pen_ratio:
+    note: "V3-254: pension as a share of last pay (published only; the pension line stays in fiscal's transfers: held)"
+    tier: calibration
+    unit: "share"
+    value: 0.5
+  payroll.env_elast:
+    note: "V3-254: elasticity of the cadres' budget envelope to the real output index, on the old path's volume growth (GUESS 1.0)"
+    tier: policy
+    unit: "x"
+    value: 1.0
+  payroll.hiring_freeze:
+    note: "V3-254: 1 = hiring stopped (dated lever)"
+    tier: policy
+    unit: "0/1"
+    value: 0.0
+  payroll.pay_commission_mult:
+    note: "V3-254: dated multiplier on base pay: a Pay Commission step (1.0 = none; Neon suggests 1.15 in 1966 and 1.25 in 1973, not canon)"
+    tier: policy
+    unit: "x"
+    value: 1.0
+  payroll.reservation:
+    note: "V3-254: reserved share of direct recruitment by group, Kerala State and Subordinate Services Rules 1958 (Hydrogen item 4): SC 8 and ST 2, Ezhava 14, Muslim 10, Latin Catholic and Anglo-Indian 4, OBC Christian 1, Viswakarma 3, Dheevara 1, Kusavan 1, other OBC 6 = 50 percent; LC_OBC = 16"
+    tier: policy
+    unit: "share"
+    value: {"General": 0.0, "Ezhava": 0.14, "Muslim": 0.1, "LC_OBC": 0.16, "SC_ST": 0.1}
+  payroll.qual:
+    note: "V3-254: each group's share of the educated pool that can fill posts [General, Ezhava, Muslim, LC_OBC, SC_ST] (GUESS from the 1961 literacy and schooling gaps)"
+    tier: calibration
+    unit: "share"
+    value: [0.4, 0.25, 0.1, 0.15, 0.1]
+  payroll.merit:
+    note: "V3-254: merit weight of each group in open competition (1 = pro rata to the qualified pool)"
+    tier: calibration
+    unit: "x"
+    value: [1.0, 1.0, 1.0, 1.0, 1.0]
+  payroll.qual_cap:
+    note: "V3-254: a group can supply this multiple of its qualified share of a cadre's hires (GUESS 1.6); what it cannot supply adds to the unfilled reserved backlog"
+    tier: calibration
+    unit: "x"
+    value: 1.6
+  payroll.phc_beds:
+    note: "V3-254: bed-equivalents of one primary health centre in the health-posts driver (GUESS 8)"
+    tier: calibration
+    unit: "beds"
+    value: 8.0

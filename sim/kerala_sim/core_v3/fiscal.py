@@ -91,6 +91,8 @@ class Fiscal:
         ind = float(sim.L("budget.indexation"))
         px = cpi_rel ** ind
         m["W_pub"] = cal["W_pub0"] * h["pay_idx"] * (1.0 + float(sim.L("pub.emp_growth"))) ** (n / 12.0)
+        if float(sim.L("payroll.on")) > 0.0:                                          # V3-254: the six cadres rebuild the public wage bill
+            sim.payroll.plan(sim)
         m["transfers"] = cal["T0"] * px * bf * pop_idx
         qh = h.get("q")                                                            # V3-90: the real output index (12-month EMA over the cutover) that spending can follow
         if qh is not None and "q0" in cal:

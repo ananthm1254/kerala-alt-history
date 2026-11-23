@@ -424,7 +424,7 @@ class EducationCore:
 
     def money(self, sim) -> None:
         """After fiscal.plan: the pay bill above the reference path joins the public wage bill (education.on only)."""
-        if self.acting:
+        if self.acting and not sim.m.get("payroll_on"):                              # V3-254: the payroll core carries the teachers
             sim.m["W_pub"] = sim.m["W_pub"] + self.pay_extra
             sim.m["edu_pay_extra"] = self.pay_extra
 

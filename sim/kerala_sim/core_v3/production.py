@@ -85,7 +85,7 @@ class Production:
         h["q_sa_ema"] = (1.0 - hw) * h["q_sa_ema"] + hw * q_sa if "q_sa_ema" in h else cal["n0"].copy()
         ratio = np.where(cal["n0"] > 0, h["q_sa_ema"] / np.maximum(cal["n0"], 1e-9), 1.0)
         L = cal["emp0"] * ratio ** theta
-        L[PAE] = cal["emp0"][PAE] * (1.0 + float(sim.L("pub.emp_growth"))) ** (n / 12.0)
+        L[PAE] = cal["emp0"][PAE] * ((1.0 + float(sim.L("pub.emp_growth"))) ** (n / 12.0) if "payroll" not in sim.m else sim.m["payroll"]["idx"])          # V3-254: the cadre total carves the public pool out of the old growth path
         m["L_s"] = L
         # wage index: indexation to lagged inflation, a Phillips term on last month's unemployment, trend real growth
         pi = m.get("pi_lag", 0.0)

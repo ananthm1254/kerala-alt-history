@@ -316,7 +316,7 @@ class HealthCore:
                        "waves": len(self.waves)}
 
     def money(self, sim) -> None:
-        if self.acting:
+        if self.acting and not sim.m.get("payroll_on"):                              # V3-254: the payroll core carries the health staff
             sim.m["W_pub"] = sim.m["W_pub"] + self.pay_extra
             sim.m["health_pay_extra"] = self.pay_extra
 
