@@ -6858,3 +6858,13 @@ levers:
     tier: policy
     unit: "Rs lakh"
     value: 100
+  foodp.cycle.on:
+    note: "V3-265: 1 = the rice price's stock term is measured against the seasonal stock norm (the December-cut stock moved along the neutral crop profile, scaled by smoothed demand) so the price cycle closes at a December cut; 0 = the old gap to a constant cover foodp.s_star (stock_m measured on sales_ema, initialised below demand: the first year drifts +6% on the stock term alone)"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  foodp.cycle.end:
+    note: "V3-265: the month from which the old constant-cover rule returns (V3-50: statutory rationing, 24 Oct 1965, makes private wholesale stocks illegal and s* 1.5 months of hand-to-mouth stock from 1965-11)"
+    tier: calibration
+    unit: "month"
+    value: "1965-11"

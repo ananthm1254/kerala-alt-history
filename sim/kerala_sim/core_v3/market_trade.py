@@ -122,7 +122,12 @@ class PricingCore:
             else:
                 phi_m *= 1.0 - L("india.anchor_release") * h.get("rice_bind", 0.0)
         wedge = (1.0 + L("foodp.tau_fz")) / (1.0 + L("foodp.tau_0"))
-        pi_f = L("foodp.phi_s") * (s_star - stock_m) / s_star + L("foodp.phi_d") * flow + phi_m * float(np.log(wedge * pfm / max(h["p_dom"][RICE], 1e-9)))
+        pi_stock = L("foodp.phi_s") * (s_star - stock_m) / s_star
+        if L("foodp.cycle.on") > 0 and "rice_cum" in cal and s.label < str(sim.levers.at("foodp.cycle.end", s.label)):     # V3-265: the gap to this month's seasonal norm, not to a constant cover
+            inv_norm = (cal["rice_inv0"] + cal["n0"][RICE] * float(cal["rice_cum"][int(s.label[5:7]) - 1])) * h["rice_dref"] / cal["rice_ref0"]
+            stock_gap = float((inv_norm - sec.inventory[RICE]) / max(inv_norm, 1e-9))
+            m["rice_stock_gap"] = stock_gap; pi_stock = L("foodp.phi_s") * stock_gap
+        pi_f = pi_stock + L("foodp.phi_d") * flow + phi_m * float(np.log(wedge * pfm / max(h["p_dom"][RICE], 1e-9)))
         lim = L("foodp.cap_food")
         dln = dln.copy()
         dln[RICE] = float(np.clip(pi_f, -lim, lim))
@@ -207,6 +212,12 @@ class DemandCore:
         inv[RICE] = s.sc["rice_stock_months"] * rice_sales0
         sec.inventory = inv
         h["sales_ema"] = cal["n0"].copy()
+        # V3-265 (foodp.cycle.on): the seasonal stock norm of the rice price. The stock the price is measured against is the cutover (December) stock moved along the neutral crop profile
+        # (the home crop arrives on the profile, imports and demand are flat), anchored so that the norm closes at the cutover month; scaled by smoothed demand (rice_dref)
+        prof = kits.rice_profile(); prof = prof / float(prof.mean())
+        cal["rice_cum"] = np.concatenate([[0.0], np.cumsum(prof - 1.0)])                   # cum[k] = the profile surplus over the first k calendar months (cum[12] = 0)
+        cal["rice_inv0"] = float(inv[RICE]); cal["rice_ref0"] = float(cal["n0"][RICE] + cal.get("I0_in", 0.0))
+        h["rice_dref"] = cal["rice_ref0"]
         cal["inv_mult"] = inv / np.maximum(cal["n0"], 1e-9)
         # imports at the cutover by group (nine goods) and the residual a firm pays (services and other)
         mk = s.marks["imports_goods"]
@@ -333,6 +344,8 @@ class DemandCore:
         sec.inventory = inv_new
         h["sales_real"] = D_real
         h["sales_ema"] = h["sales_ema"] + (D_real - h["sales_ema"]) / 12.0
+        if "rice_dref" in h:
+            h["rice_dref"] = h["rice_dref"] + (float(D_real[RICE]) - h["rice_dref"]) / 12.0                                    # V3-265
         # ---- capacity: investment (real) over ICOR less depreciation
         Ireal_tot = I_real
         icor, dep = float(sim.L("capacity.icor")), float(sim.L("capacity.depreciation"))
