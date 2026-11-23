@@ -1,0 +1,4426 @@
+﻿Gemini said
+
+Ordering the redesign by impact on waking up dead policy levers gives five modular blocks plus a verification suite. Every block sits inside Core v3’s existing 13-sector, 450-cell, double-entry ledger architecture, ships behind a dedicated <block>.on switch (default 1, bit-identical off path), and preserves a neutral December 1961 cutover.
+
+Rank 1 — Capital Stock, Vintages, and Sector Capacity (cap.v2.on)
+
+Impact: Highest. Eliminates the two root deadlocks—prod.cap_pull = 1.0 (which pins supply-led sectors 0–5 to the legacy annual kernel) and capacity.accelerator = 0.03 (which lets demand-led sectors 6–10 and 12 follow their own output)—and fixes G1 (FDI adds no capacity) and G4 (Plan capital adds no sector capacity). Wakes up capacity.icor, capacity.share, invest.*, fdi.*, plan.next.alloc, crop.pl.*, fisheries.*, and works.*.   
+prod_core.md
++ 2
+
+1.1 Sector Architecture (Avoiding Double-Counting)
+
+Core v3 already runs physical biological vintages for tree crops (crop_core), marine stocks and fleets (fisheries_core), and physical utilities (infra_core). Map the 13 sectors into four clean capacity regimes so rupees of investment never double-count physical stocks:   
+infra_core.md
+
+Manufacturing, processing, mining, and services (s 
+∈
+{
+3
+,
+5
+,
+6
+,
+7
+,
+8
+,
+9
+,
+10
+,
+12
+}
+∈{3,5,6,7,8,9,10,12}): Perpetual-inventory capital stock 
+𝐾
+𝑠
+(
+𝑡
+)
+K
+s
+	​
+
+(t) fed by a monthly WIP gestation pipeline 
+𝑊
+𝑠
+(
+𝑡
+)
+W
+s
+	​
+
+(t) receiving domestic private, Plan, named works, FDI, and extra-Plan aid investment.
+
+Tree crops (s 
+∈
+{
+1
+ plantations
+,
+2
+ coconut_coir
+}
+∈{1 plantations,2 coconut_coir}): Physical bearing hectares come from crop_core’s age-cohort vintages (rubber, tea, coffee, coconut), upgraded by clone-yield weights (
+𝑦
+clone
+/
+𝑦
+old
+≈
+2.0
+y
+clone
+	​
+
+/y
+old
+	​
+
+≈2.0 for high-yielding rubber, 
+1.5
+1.5 for tea/coconut, GUESS) whenever crop.pl.<crop>.replant_ha or newplant_ha is positive, multiplied by a light processing/estate capital factor 
+(
+𝐾
+𝑠
+/
+𝐾
+𝑠
+,
+0
+)
+𝛼
+𝐾
+,
+𝑠
+(K
+s
+	​
+
+/K
+s,0
+	​
+
+)
+α
+K,s
+	​
+
+ (
+𝛼
+𝐾
+,
+𝑠
+=
+0.20
+α
+K,s
+	​
+
+=0.20, GUESS). When cap.v2.on = 1, sec.cap[1,2] carries this combined index directly and production.py stops multiplying by crop_volume a second time.   
+production.md
+
+Rice (s = 0): Land is fixed (adjusted only by urban_paddy_rel). Capacity tracks land-improvement/farm-equipment capital 
+𝐾
+0
+(
+𝑡
+)
+K
+0
+	​
+
+(t) plus assured irrigation (infra_irr_rel) and HYV adoption (hyv.on) from crop_core, retiring the hard pin to exogenous rice.crop_real(Y):
+
+cap
+0
+(
+𝑡
+)
+=
+cap
+0
+,
+0
+⋅
+𝐴
+0
+(
+𝑡
+)
+⋅
+(
+𝐾
+0
+(
+𝑡
+)
+𝐾
+0
+,
+0
+)
+𝛼
+𝐾
+,
+0
+⋅
+(
+NIA
+𝑡
+𝑞
+irr
+,
+𝑡
+NIA
+0
+)
+𝜀
+irr
+⋅
+(
+1
++
+𝑢
+hyv
+𝑎
+hyv
+(
+𝑡
+)
+)
+⋅
+paddy_rel
+𝑡
+cap
+0
+	​
+
+(t)=cap
+0,0
+	​
+
+⋅A
+0
+	​
+
+(t)⋅(
+K
+0,0
+	​
+
+K
+0
+	​
+
+(t)
+	​
+
+)
+α
+K,0
+	​
+
+⋅(
+NIA
+0
+	​
+
+NIA
+t
+	​
+
+q
+irr,t
+	​
+
+	​
+
+)
+ε
+irr
+	​
+
+⋅(1+u
+hyv
+	​
+
+a
+hyv
+	​
+
+(t))⋅paddy_rel
+t
+	​
+
+
+with 
+𝛼
+𝐾
+,
+0
+=
+0.25
+α
+K,0
+	​
+
+=0.25 (GUESS) and 
+𝜀
+irr
+=
+0.20
+ε
+irr
+	​
+
+=0.20 (existing infra.eps_irr_yield).
+
+Fisheries (s = 4): Real investment into sector 4 (private + credit + Plan mechanisation) converts into vessels at unit cost 
+𝑐
+𝑓
+c
+f
+	​
+
+ and cold-chain capacity 
+𝐶
+C inside fisheries_core, replacing the circular reference V_ref = V0 * cap / cap0. Capacity sec.cap[4] equals sustainable fleet harvest potential capped by the three Schaefer stocks—so over-investing in trawlers hits biological depletion and lowers CPUE.
+
+Public administration (s = 11): Unchanged (payroll-driven via payroll_core / pub.real_growth).   
+production.md
++ 1
+
+1.2 Compact Monthly Capital & Capacity Equations
+
+Separate selling sectors (who builds capital goods: construction sector 8, domestic machinery sector 7, imported machinery—kept on alloc.invest / alloc.plan so DemandCore’s goods-market balance stays untouched) from destination sectors (whose 
+𝐾
+𝑠
+K
+s
+	​
+
+ grows).
+
+Destination allocation of domestic private investment (
+𝐼
+𝑡
+priv
+I
+t
+priv
+	​
+
+):
+
+𝑠
+𝑠
+priv
+(
+𝑡
+)
+=
+𝑠
+𝑠
+,
+0
+priv
+exp
+⁡
+(
+𝛾
+𝜋
+(
+𝜋
+𝑠
+−
+𝜋
+𝑠
+,
+0
+)
++
+𝛾
+𝑢
+(
+𝑢
+𝑠
+−
+𝑢
+ref
+,
+𝑠
+)
++
+𝛾
+rer
+1
+𝑠
+∈
+𝑇
+ln
+⁡
+𝑓
+𝑇
+)
+∑
+𝑘
+𝑠
+𝑘
+,
+0
+priv
+exp
+⁡
+(
+…
+)
+s
+s
+priv
+	​
+
+(t)=
+∑
+k
+	​
+
+s
+k,0
+priv
+	​
+
+exp(…)
+s
+s,0
+priv
+	​
+
+exp(γ
+π
+	​
+
+(π
+s
+	​
+
+−π
+s,0
+	​
+
+)+γ
+u
+	​
+
+(u
+s
+	​
+
+−u
+ref,s
+	​
+
+)+γ
+rer
+	​
+
+1
+s∈T
+	​
+
+lnf
+T
+	​
+
+)
+	​
+
+
+
+with 
+𝛾
+𝜋
+=
+1.5
+γ
+π
+	​
+
+=1.5, 
+𝛾
+𝑢
+=
+1.0
+γ
+u
+	​
+
+=1.0, 
+𝛾
+rer
+=
+1.0
+γ
+rer
+	​
+
+=1.0 (GUESS), where 
+𝑓
+𝑇
+f
+T
+	​
+
+ is rer.py’s tradable margin squeeze. Then 
+𝐼
+𝑠
+priv
+(
+𝑡
+)
+=
+𝑠
+𝑠
+priv
+(
+𝑡
+)
+⋅
+𝐼
+real
+priv
+(
+𝑡
+)
+I
+s
+priv
+	​
+
+(t)=s
+s
+priv
+	​
+
+(t)⋅I
+real
+priv
+	​
+
+(t) (or sector-specific once Block 2’s directed credit applies).   
+rer.md
+
+Real domestic investment commitments entering WIP:
+
+𝐼
+𝑠
+dom
+(
+𝑡
+)
+=
+𝐼
+𝑠
+priv
+(
+𝑡
+)
++
+𝐼
+𝑠
+plan,non-inf
+(
+𝑡
+)
++
+𝐼
+𝑠
+aid,ext
+(
+𝑡
+)
+I
+s
+dom
+	​
+
+(t)=I
+s
+priv
+	​
+
+(t)+I
+s
+plan,non-inf
+	​
+
+(t)+I
+s
+aid,ext
+	​
+
+(t)
+
+No double-counting on Plan & infra: infra_core already takes infra.plan_share (
+0.80
+0.80) of gate_compl_j in sectors 8 and 9 to build physical power/roads/ports/irrigation. Only the remaining 1 - infra.plan_share (20% housing/buildings) in sectors 8–9 plus 100% of Plan completions in productive destination sectors (plan.dest_alloc, mapped from plan.next.alloc when not explicitly overridden) enter 
+𝐼
+𝑠
+plan,non-inf
+I
+s
+plan,non-inf
+	​
+
+.   
+infra_core.md
+
+Machinery FX cut (invest.mach_cut): Applied proportionally to 
+𝐼
+𝑠
+dom
+(
+𝑡
+)
+I
+s
+dom
+	​
+
+(t) for import-intensive sectors before entering WIP, preserving V3-96.   
+policy-levers.md
+
+WIP gestation pipeline (1-stage exponential lag 
+𝜏
+𝑠
+τ
+s
+	​
+
+ months for private/aid; project_gate already supplies lagged completions 
+𝐼
+𝑠
+plan,comp
+I
+s
+plan,comp
+	​
+
+, and fdi_core already runs its own B -> WIP -> K pipeline):
+   
+project_gate.md
+
+𝑊
+𝑠
+(
+𝑡
+)
+=
+𝑊
+𝑠
+(
+𝑡
+−
+1
+)
++
+𝐼
+𝑠
+priv
+(
+𝑡
+)
++
+𝐼
+𝑠
+aid,ext
+(
+𝑡
+)
+−
+𝑊
+𝑠
+(
+𝑡
+−
+1
+)
+𝜏
+𝑠
+W
+s
+	​
+
+(t)=W
+s
+	​
+
+(t−1)+I
+s
+priv
+	​
+
+(t)+I
+s
+aid,ext
+	​
+
+(t)−
+τ
+s
+	​
+
+W
+s
+	​
+
+(t−1)
+	​
+
+𝐼
+𝑠
+comp
+(
+𝑡
+)
+=
+𝑊
+𝑠
+(
+𝑡
+−
+1
+)
+𝜏
+𝑠
++
+𝑞
+𝑃
+⋅
+𝐼
+𝑠
+plan,comp
+(
+𝑡
+)
++
+𝐼
+𝑠
+works,open
+(
+𝑡
+)
++
+𝜈
+𝑠
+𝜈
+𝑠
+fdi
+𝐼
+𝑠
+fdi,comp
+(
+𝑡
+)
+I
+s
+comp
+	​
+
+(t)=
+τ
+s
+	​
+
+W
+s
+	​
+
+(t−1)
+	​
+
++q
+P
+	​
+
+⋅I
+s
+plan,comp
+	​
+
+(t)+I
+s
+works,open
+	​
+
+(t)+
+ν
+s
+fdi
+	​
+
+ν
+s
+	​
+
+	​
+
+I
+s
+fdi,comp
+	​
+
+(t)
+
+where 
+𝐼
+𝑠
+fdi,comp
+=
+𝑔
+𝑔
+,
+𝑠
+WIP
+𝑠
+fdi
+/
+𝑝
+cap
+I
+s
+fdi,comp
+	​
+
+=g
+g,s
+	​
+
+WIP
+s
+fdi
+	​
+
+/p
+cap
+	​
+
+ is real completed foreign capital from fdi_core (deflated to 1961 prices), 
+𝜈
+𝑠
+/
+𝜈
+𝑠
+fdi
+ν
+s
+	​
+
+/ν
+s
+fdi
+	​
+
+ reflects lower ICOR of light export-zone FDI in sector 7, and 
+𝑞
+𝑃
+q
+P
+	​
+
+ is Plan project quality (Rank 3).
+
+Physical capital stock (perpetual inventory, decay form aligned with infra_core):
+   
+infra_core.md
+
+𝑑
+𝑚
+,
+𝑠
+=
+1
+−
+(
+1
+−
+𝛿
+𝑠
+)
+1
+/
+12
+,
+𝐾
+𝑠
+(
+𝑡
+)
+=
+(
+1
+−
+𝑑
+𝑚
+,
+𝑠
+)
+𝐾
+𝑠
+(
+𝑡
+−
+1
+)
++
+𝐼
+𝑠
+comp
+(
+𝑡
+)
++
+𝐼
+𝑠
+,
+0
+own
+−
+ex
+𝑠
+fdi
+(
+𝑡
+)
+−
+flight
+𝑠
+(
+𝑡
+)
+d
+m,s
+	​
+
+=1−(1−δ
+s
+	​
+
+)
+1/12
+,K
+s
+	​
+
+(t)=(1−d
+m,s
+	​
+
+)K
+s
+	​
+
+(t−1)+I
+s
+comp
+	​
+
+(t)+I
+s,0
+own
+	​
+
+−ex
+s
+fdi
+	​
+
+(t)−flight
+s
+	​
+
+(t)
+
+
+Here 
+ex
+𝑠
+fdi
+ex
+s
+fdi
+	​
+
+ is real footloose exit from fdi_core, 
+flight
+𝑠
+flight
+s
+	​
+
+ is relocation from labour_core, and 
+𝐼
+𝑠
+,
+0
+own
+I
+s,0
+own
+	​
+
+ is the fixed cutover unrecorded/own-account maintenance wedge (calibrated below).   
+labour_core.md
+
+Productive capacity (monthly real output ceiling at 
+𝑢
+ref
+,
+𝑠
+u
+ref,s
+	​
+
+):
+
+cap
+𝑠
+(
+𝑡
+)
+=
+𝐴
+𝑠
+(
+𝑡
+)
+⋅
+𝑀
+𝑠
+inf
+(
+𝑡
+)
+⋅
+𝐾
+𝑠
+(
+𝑡
+)
+12
+𝜈
+𝑠
+cap
+s
+	​
+
+(t)=A
+s
+	​
+
+(t)⋅M
+s
+inf
+	​
+
+(t)⋅
+12ν
+s
+	​
+
+K
+s
+	​
+
+(t)
+	​
+
+
+
+where 
+𝐴
+𝑠
+(
+𝑡
+)
+=
+𝐴
+𝑠
+base
+(
+𝑡
+)
+⋅
+diff_tfp
+𝑠
+(
+𝑡
+)
+⋅
+urban_tfp
+𝑠
+(
+𝑡
+)
+⋅
+growth_tfp
+𝑠
+(
+𝑡
+)
+A
+s
+	​
+
+(t)=A
+s
+base
+	​
+
+(t)⋅diff_tfp
+s
+	​
+
+(t)⋅urban_tfp
+s
+	​
+
+(t)⋅growth_tfp
+s
+	​
+
+(t) wires works._tfp (Verdoorn + Nelson-Phelps + FDI catch-up), diffusion_core, and urban_core directly into productive capacity (not just unit cost), and 
+𝑀
+𝑠
+inf
+(
+𝑡
+)
+M
+s
+inf
+	​
+
+(t) is the infrastructure productivity multiplier (Rank 4). Labour-militancy drag inv_drag from labour_core scales desired private investment 
+𝐼
+𝑠
+priv
+,
+∗
+I
+s
+priv,∗
+	​
+
+ directly instead of cutting dcap ad hoc.   
+works.md
++ 3
+
+Kaleckian private investment un-capping: Drop the rigid [0.6, 2.0] ceiling on I/I0 and replace it with a capital-stock-scaled investment rate (adjusting at 
+𝜆
+𝐼
+=
+0.15
+λ
+I
+	​
+
+=0.15/mo, GUESS) so private investment can compound from 5% to 15%+ of GDP over a decade under good policies:
+
+𝐼
+𝑡
+priv
+,
+∗
+𝐾
+𝑡
+−
+1
+priv
+=
+𝑖
+0
+⋅
+exp
+⁡
+(
+𝜀
+𝜋
+(
+𝜋
+/
+𝜋
+0
+−
+1
+)
++
+𝜀
+𝑢
+(
+𝑢
+dl
+−
+1
+)
+−
+𝜀
+𝑟
+(
+𝑟
+real
+−
+𝑟
+0
++
+𝜌
+ˉ
+hartal
+)
++
+𝜀
+𝑔
+(
+𝑔
+𝑒
+−
+𝑔
+0
+)
++
+𝜙
+inf
+(
+𝑀
+inf
+−
+1
+)
+)
+K
+t−1
+priv
+	​
+
+I
+t
+priv,∗
+	​
+
+	​
+
+=i
+0
+	​
+
+⋅exp(ε
+π
+	​
+
+(π/π
+0
+	​
+
+−1)+ε
+u
+	​
+
+(u
+dl
+	​
+
+−1)−ε
+r
+	​
+
+(r
+real
+	​
+
+−r
+0
+	​
+
++
+ρ
+ˉ
+	​
+
+hartal
+	​
+
+)+ε
+g
+	​
+
+(g
+e
+	​
+
+−g
+0
+	​
+
+)+ϕ
+inf
+	​
+
+(M
+inf
+−1))
+
+Lower 
+𝜀
+𝑔
+ε
+g
+	​
+
+ from 4.0 to 2.0 (GUESS) to prevent accelerator oscillation once capacity is endogenous.
+
+New-export channel for FDI/FTZ manufacturing (market_trade.py): In 1961, cal["xs"][7] (modern manufacturing export share) is near zero, so multiplicative scaling traps export-zone output. Add an additive export term for sector 7 proportional to completed export-class FDI capital and works_X: 
+Δ
+𝑋
+7
+fdi
+=
+𝜒
+fdi
+⋅
+(
+𝐾
+7
+fdi,exp
+/
+(
+12
+𝜈
+7
+fdi
+)
+)
+⋅
+(
+𝑞
+/
+𝑞
+0
+)
+𝜀
+𝑋
+ΔX
+7
+fdi
+	​
+
+=χ
+fdi
+	​
+
+⋅(K
+7
+fdi,exp
+	​
+
+/(12ν
+7
+fdi
+	​
+
+))⋅(q/q
+0
+	​
+
+)
+ε
+X
+	​
+
+ (
+𝜒
+fdi
+=
+0.80
+χ
+fdi
+	​
+
+=0.80, GUESS—FTZ plants export ~80% of output).   
+works.md
+
+1.3 Neutral December 1961 Cutover (Retiring cap_pull and the Accelerator)
+
+Because Core v3’s recorded investment at December 1961 is only ~6–7.5% of output (I_hh 4–6% + Plan 1.8%), while real 1960–61 Kerala gross capital formation was ~10–12% (the gap being unrecorded farm improvements, rural dwellings, bullocks, and small-workshop own-account upkeep), dividing recorded investment directly by 
+𝜈
+𝑠
+≈
+3.8
+ν
+s
+	​
+
+≈3.8 would yield negative net investment at 1961 policies. Solve this cleanly in calibrate() without keeping the legacy kernel alive:
+
+Read each sector’s cutover capacity 
+cap
+𝑠
+,
+0
+cap
+s,0
+	​
+
+ and set 
+𝐾
+𝑠
+,
+0
+=
+12
+𝜈
+𝑠
+cap
+𝑠
+,
+0
+K
+s,0
+	​
+
+=12ν
+s
+	​
+
+cap
+s,0
+	​
+
+ and 
+𝑊
+𝑠
+,
+0
+=
+𝜏
+𝑠
+(
+𝐼
+𝑠
+,
+0
+priv
++
+𝐼
+𝑠
+,
+0
+aid
+)
+W
+s,0
+	​
+
+=τ
+s
+	​
+
+(I
+s,0
+priv
+	​
+
++I
+s,0
+aid
+	​
+
+) so month-1 pipeline completions equal cutover investment.
+
+Take the older kernel’s 1961 opening annual sector growth rates 
+𝑔
+𝑠
+,
+0
+hist
+g
+s,0
+hist
+	​
+
+ once as a frozen calibration constant (never stepping the kernel into capacity again).
+
+Back-solve the constant real own-account investment wedge 
+𝐼
+𝑠
+,
+0
+own
+I
+s,0
+own
+	​
+
+ (in 1961 lakh/month) so that at 1961 policies, net monthly capital growth plus baseline TFP 
+𝑔
+𝑠
+,
+0
+tfp
+g
+s,0
+tfp
+	​
+
+ equals 
+𝑔
+𝑠
+,
+0
+hist
+/
+12
+g
+s,0
+hist
+	​
+
+/12:
+
+𝐼
+𝑠
+,
+0
+own
+=
+max
+⁡
+(
+0
+,
+(
+𝑔
+𝑠
+,
+0
+hist
+−
+𝑔
+𝑠
+,
+0
+tfp
+12
++
+𝑑
+𝑚
+,
+𝑠
+)
+𝐾
+𝑠
+,
+0
+−
+𝐼
+𝑠
+,
+0
+comp
+)
+I
+s,0
+own
+	​
+
+=max(0,(
+12
+g
+s,0
+hist
+	​
+
+−g
+s,0
+tfp
+	​
+
+	​
+
++d
+m,s
+	​
+
+)K
+s,0
+	​
+
+−I
+s,0
+comp
+	​
+
+)
+
+(If 
+𝑔
+𝑠
+,
+0
+hist
+<
+0
+g
+s,0
+hist
+	​
+
+<0 as in ageing coconut/cashew, set 
+𝐼
+𝑠
+,
+0
+own
+=
+0
+I
+s,0
+own
+	​
+
+=0 and put the negative drag in biological yield decay crop.coconut.yield_growth or 
+𝑔
+𝑠
+,
+0
+tfp
+g
+s,0
+tfp
+	​
+
+.)
+
+Result: When all levers sit at 1961 defaults, the 1962 trajectory reproduces today’s baseline. When any policy raises recorded investment by 
++
+Δ
+𝐼
+𝑠
++ΔI
+s
+	​
+
+, capital rises by 
++
+Δ
+𝐼
+𝑠
++ΔI
+s
+	​
+
+ and monthly capacity rises by 
++
+Δ
+𝐼
+𝑠
+/
+(
+12
+𝜈
+𝑠
+)
++ΔI
+s
+	​
+
+/(12ν
+s
+	​
+
+) after 
+𝜏
+𝑠
+τ
+s
+	​
+
+ months; if recorded investment falls, 
+𝐼
+𝑠
+,
+0
+own
+I
+s,0
+own
+	​
+
+ stays fixed in 1961 rupees and does not mask the contraction. Set prod.cap_pull = 0 and capacity.accelerator = 0 inside the cap.v2.on = 1 branch.
+
+1.4 Sector ICORs, Gestation Lags, and Historical Benchmarks
+
+Cross-country 1960s aggregate ICOR benchmarks:
+
+India (Third & Fourth Plans, 1961–74): Realized aggregate ICOR 4.8–5.7 (Planning Commission / RBI estimates; pushed above 6 in 1965–67 drought years by heavy steel/power Plans and low utilisation).
+
+Kerala (1960–70): Realized aggregate ICOR 3.8–4.8 (estimated from DES Kerala NSDP and CSO GCF shares; lighter industrial base than all-India, offset by low factory utilisation and long hydro/irrigation delays).
+
+Malaysia (1961–70, First & Second Malaysia Plans): 2.8–3.5 (rubber replanting + tin/timber + light industry + disciplined FELDA/infra execution).
+
+South Korea (1962–71) & Taiwan (1961–70): 2.1–2.8 (dominated by light export assembly—garments, wigs, plywood, electronics—with 6–12 month gestation and multi-shift utilisation).
+
+Design rule: Never lower 
+𝜈
+𝑠
+ν
+s
+	​
+
+ manually for an East-Asia run. Use one fixed technology table below; let realized aggregate ICOR fall endogenously from ~4.3 to ~2.8 via (i) composition shifting toward modern_mfg and FTZs, (ii) higher utilisation (no power/FX cuts), (iii) higher plan.quality, and (iv) infrastructure TFP.
+
+Sector	ICOR 
+𝜈
+𝑠
+ν
+s
+	​
+
+	Lag 
+𝜏
+𝑠
+τ
+s
+	​
+
+ (mo)	Dep 
+𝛿
+𝑠
+δ
+s
+	​
+
+ (/yr)	Status & Calibration Source
+0: rice_food	3.5	12	0.03	GUESS; DES Kerala / Planning Comm. minor irrigation
+1: plantations	4.0	48–72*	0.03	Rubber Board / Tea Board gestation (*handled in crop_core vintages)
+2: coconut_coir, 3: cashew	2.0	9	0.05	GUESS; light agro-processing workshops
+4: fisheries, 5: forestry_mining	2.8	12	0.06	GUESS; Indo-Norwegian boat/cold-chain & logging costs
+6: other_traditional	2.2	6	0.05	GUESS; textiles/beedi/tiles (ASI small-scale)
+7: modern_mfg (FDI/FTZ)	3.8 (2.2)	18 (12)	0.06	India ASI / RBI (domestic); Korea/Taiwan EPZ light mfg (FTZ)
+8: construction_utilities	6.5	36–48	0.03	
+
+India Third Plan power/hydro capital-output ratios (gate.build_months) 
+project_gate.md
+
+
+9: trade_transport_tourism	3.2	12	0.06	GUESS; commercial vehicles & warehouses
+10: finance_realestate	5.0	18	0.025	GUESS; CSO residential/commercial building ICOR & 40-yr life
+12: it_business	2.0	6	0.08	GUESS; office/computing equipment
+Rank 2 — Finance: Term Lending, Directed Credit, and Development Bank (credit.term.on)
+
+Impact: Very high. Fixes G2 (bank credit is working capital only, so Lmax never binds) and wakes up credit.refinance, credit.rate_ceiling, bank.crr, bank.slr, rbk.rate_step, invest.credit_share, invest.fin_on, and export.credit.eligible.
+
+2.1 Why Finance Never Binds Today
+
+In finance._credit, loan demand is strictly working capital (Ld = wc_share * out_ema * rate_term + dep_gap), leaving Lmax far above Ld. Meanwhile rbk.cover_rate_steps defaults to 0 (killing rbk.rate_step), and credit.refinance adds to an already non-binding Lliq.   
+finance.md
++ 2
+
+2.2 Compact Equations (Preserving Ledger Invariants I-1 to I-3)
+
+Split firm bank borrowing into working capital (
+𝐿
+wc
+L
+wc
+, existing rule) plus term investment loans (
+𝐿
+𝑠
+term
+L
+s
+term
+	​
+
+ by sector) and a Development Finance Institution (DFI) window (KFC / KSIDC / Industrial Development Bank):
+
+Bank credit ceiling (reusing existing Lcar and Lliq in finance.py, with no double-counting of SLR):
+   
+finance.md
+
+𝐿
+𝑡
+LIQ
+=
+max
+⁡
+(
+0
+,
+(
+1
+−
+CRR
+𝑡
+−
+SLR
+𝑡
+)
+𝐷
+𝑡
+−
+1
+−
+max
+⁡
+(
+0
+,
+𝐵
+𝑡
+−
+1
+−
+SLR
+𝑡
+𝐷
+𝑡
+−
+1
+)
++
+Refin
+𝑡
+)
+L
+t
+LIQ
+	​
+
+=max(0,(1−CRR
+t
+	​
+
+−SLR
+t
+	​
+
+)D
+t−1
+	​
+
+−max(0,B
+t−1
+	​
+
+−SLR
+t
+	​
+
+D
+t−1
+	​
+
+)+Refin
+t
+	​
+
+)
+𝐿
+𝑡
+max
+⁡
+=
+min
+⁡
+(
+𝐿
+𝑡
+CAR
+,
+𝐿
+𝑡
+LIQ
+)
+,
+Refin
+𝑡
+=
+credit.refinance
++
+𝜙
+xred
+∑
+𝑠
+∈
+{
+6
+,
+7
+}
+𝑋
+𝑠
+,
+𝑡
+−
+1
+L
+t
+max
+	​
+
+=min(L
+t
+CAR
+	​
+
+,L
+t
+LIQ
+	​
+
+),Refin
+t
+	​
+
+=credit.refinance+ϕ
+xred
+	​
+
+s∈{6,7}
+∑
+	​
+
+X
+s,t−1
+	​
+
+
+
+where 
+𝜙
+xred
+ϕ
+xred
+	​
+
+ (rbk.export_rediscount, default 0.0 at 1961; policy lever 0–0.5) models Korea/Taiwan automatic export-bill rediscounting.
+
+Available monthly new term credit (commercial banks + DFI): Working capital takes first claim on 
+𝐿
+𝑡
+max
+⁡
+L
+t
+max
+	​
+
+. Principal amortises at 
+𝛿
+𝐿
+=
+1
+/
+𝑇
+loan
+δ
+L
+	​
+
+=1/T
+loan
+	​
+
+ (
+𝑇
+loan
+=
+72
+T
+loan
+	​
+
+=72 months, GUESS):
+
+Δ
+𝐿
+𝑡
+bank,avail
+=
+max
+⁡
+(
+0
+,
+𝜙
+term
+(
+𝐿
+𝑡
+max
+⁡
+−
+𝐿
+𝑡
+wc
+−
+𝐿
+𝑡
+−
+1
+term
+)
+)
++
+𝛿
+𝐿
+𝐿
+𝑡
+−
+1
+term
+ΔL
+t
+bank,avail
+	​
+
+=max(0,ϕ
+term
+	​
+
+(L
+t
+max
+	​
+
+−L
+t
+wc
+	​
+
+−L
+t−1
+term
+	​
+
+))+δ
+L
+	​
+
+L
+t−1
+term
+	​
+
+Δ
+𝐿
+𝑡
+dfi,avail
+=
+dfi.budget
+𝑡
++
+dfi.rbk_refin
+𝑡
++
+𝜃
+proj,dfi
+credit.proj
+𝑡
++
+𝛿
+𝐿
+dfi
+𝐿
+𝑡
+−
+1
+dfi
+ΔL
+t
+dfi,avail
+	​
+
+=dfi.budget
+t
+	​
+
++dfi.rbk_refin
+t
+	​
+
++θ
+proj,dfi
+	​
+
+credit.proj
+t
+	​
+
++δ
+L
+dfi
+	​
+
+L
+t−1
+dfi
+	​
+
+
+with 
+𝜙
+term
+=
+0.20
+ϕ
+term
+	​
+
+=0.20/mo (GUESS).
+
+Internal funds, credit gap, and directed allocation:
+
+Domestic retained profit per sector: 
+𝐹
+𝑠
+int
+=
+𝜃
+ret
+(
+1
+−
+𝜔
+𝑠
+fdi
+)
+max
+⁡
+(
+0
+,
+Π
+𝑠
+)
+F
+s
+int
+	​
+
+=θ
+ret
+	​
+
+(1−ω
+s
+fdi
+	​
+
+)max(0,Π
+s
+	​
+
+) (
+𝜃
+ret
+=
+invest.ret_share
+=
+0.60
+θ
+ret
+	​
+
+=invest.ret_share=0.60, excluding foreign share 
+𝜔
+𝑠
+fdi
+ω
+s
+fdi
+	​
+
+ so FDI reinvestment is never double-counted).   
+policy-levers.md
+
+Desired term borrowing: 
+𝐺
+𝑠
+=
+max
+⁡
+(
+0
+,
+𝐼
+𝑠
+priv
+,
+∗
+−
+𝐹
+𝑠
+int
+)
+G
+s
+	​
+
+=max(0,I
+s
+priv,∗
+	​
+
+−F
+s
+int
+	​
+
+), capped by a sectoral leverage limit 
+𝐿
+𝑠
+term
+≤
+ℓ
+ˉ
+𝑠
+𝑃
+𝐾
+𝐾
+𝑠
+L
+s
+term
+	​
+
+≤
+ℓ
+ˉ
+s
+	​
+
+P
+K
+	​
+
+K
+s
+	​
+
+ (
+ℓ
+ˉ
+𝑠
+=
+0.55
+ℓ
+ˉ
+s
+	​
+
+=0.55, GUESS).
+
+Directed credit (bank.directed.<sector>, default 1.0 each): When 
+∑
+𝑠
+𝐺
+𝑠
+>
+Δ
+𝐿
+tot,avail
+=
+Δ
+𝐿
+bank,avail
++
+Δ
+𝐿
+dfi,avail
+∑
+s
+	​
+
+G
+s
+	​
+
+>ΔL
+tot,avail
+=ΔL
+bank,avail
++ΔL
+dfi,avail
+, ration credit by priority weights 
+𝑤
+𝑠
+dir
+w
+s
+dir
+	​
+
+:
+
+Δ
+𝐿
+𝑠
+term
+=
+min
+⁡
+(
+𝐺
+𝑠
+,
+𝑤
+𝑠
+dir
+𝐺
+𝑠
+∑
+𝑘
+𝑤
+𝑘
+dir
+𝐺
+𝑘
+⋅
+Δ
+𝐿
+tot,avail
+)
+,
+𝐼
+𝑠
+priv
+=
+min
+⁡
+(
+𝐼
+𝑠
+priv
+,
+∗
+,
+𝐹
+𝑠
+int
++
+Δ
+𝐿
+𝑠
+term
+)
+ΔL
+s
+term
+	​
+
+=min(G
+s
+	​
+
+,
+∑
+k
+	​
+
+w
+k
+dir
+	​
+
+G
+k
+	​
+
+w
+s
+dir
+	​
+
+G
+s
+	​
+
+	​
+
+⋅ΔL
+tot,avail
+),I
+s
+priv
+	​
+
+=min(I
+s
+priv,∗
+	​
+
+,F
+s
+int
+	​
+
++ΔL
+s
+term
+	​
+
+)
+
+Ledger posts: L.loan("bank", "firm", net_dL_bank) (creates matching firm deposits bd, spent on capital goods—I-1..I-3 hold automatically); DFI disbursements post L.loan("se", "firm", net_dL_dfi) (using the existing se institutional row or a dedicated dfi row funded by gov equity / rbk refinance / row project credit).
+
+Rate ceiling, deposit mobilisation, and cover-rule feedback:
+
+When finance binds: Calibrate cutover L_term0 so 
+(
+𝐿
+0
+wc
++
+𝐿
+0
+term
+)
+/
+𝐿
+0
+max
+⁡
+≈
+0.80
+(L
+0
+wc
+	​
+
++L
+0
+term
+	​
+
+)/L
+0
+max
+	​
+
+≈0.80 (near credit.tight_knee = 0.85; calibrated to Hydrogen 11 credit-deposit ratios of 65–72% in Kerala banks). Finance is slack when private animal spirits are weak, and binds whenever (i) Kaleckian investment surges, (ii) bank holdings of government bonds exceed SLR * D (fiscal crowding out), (iii) CRR/SLR is raised, (iv) household deposit share falls in portfolio.py (negative real deposit rates or bank failures), or (v) low FX cover triggers rbk.cover_rate_steps (flip default to 1 under credit.term.on so rbk.rate_step bites).   
+finance.md
+
+Financial repression on credit.rate_ceiling: When credit.rate_ceiling > 0 caps 
+𝑟
+eff
+r
+eff
+	​
+
+ below market-clearing rates, compress bank deposit rate 
+𝑟
+dep
+=
+min
+⁡
+(
+𝑟
+dep
+,
+𝑟
+𝐿
+−
+𝑠
+min
+⁡
+)
+r
+dep
+	​
+
+=min(r
+dep
+	​
+
+,r
+L
+	​
+
+−s
+min
+	​
+
+) (
+𝑠
+min
+⁡
+=
+0.02
+s
+min
+	​
+
+=0.02, GUESS). Lower 
+𝑟
+dep
+r
+dep
+	​
+
+ shifts household portfolios out of deposits into gold and chitties via portfolio.py, shrinking 
+𝐷
+D and 
+𝐿
+LIQ
+L
+LIQ
+—creating realistic McKinnon-Shaw credit rationing instead of free cheap money.
+
+Refinance vs. Cover Rule: Raising credit.refinance or dfi.rbk_refin relaxes 
+𝐿
+LIQ
+L
+LIQ
+ and boosts investment, but creates new deposits 
+→
+→ higher demand & machinery imports 
+→
+→ drains FX reserves unless backed by exports or external aid, eventually triggering rbk.cover_trigger (3.25 months).   
+finance.md
+
+NPL feedback from bad directed credit: Pushing directed credit into low-margin sectors or raising 
+ℓ
+ˉ
+𝑠
+ℓ
+ˉ
+s
+	​
+
+ above 0.60 increments npl at rate 
+𝜅
+npl
+max
+⁡
+(
+0
+,
+ℓ
+ˉ
+−
+0.55
+)
+κ
+npl
+	​
+
+max(0,
+ℓ
+ˉ
+−0.55) (GUESS), feeding back into Lcar and credit.s_npl.   
+finance.md
+
+Rank 3 — The Plan: Size, Financing, Crowding Out, and Project Quality (plan.v2.on)
+
+Impact: High. Fixes G3 (the Plan shrinks from 1.8% to 1.3% of output and ignores revenue, aid, and external project credit) and makes the user’s annual Plan decisions—size, financing mix, sector priorities, and project discipline—visibly separate good Plans from bad ones.
+
+3.1 Plan Envelope Linked to User Choices and Fiscal Space
+
+In fiscal.py, replace the static placeholder plan.next.* formula with an explicit user-governed Plan budget:
+   
+policy-levers.md
++ 1
+
+Plan
+𝑡
+=
+Plan
+𝑡
+base
+⋅
+plan.scale
+⋅
+plan.next.size
++
+𝜆
+rev
+max
+⁡
+(
+0
+,
+Δ
+Rev
+𝑡
+real
+)
+⋅
+𝑝
+𝑥
++
+𝜆
+aid
+Δ
+Aid
+𝑡
++
+𝜆
+proj
+ProjCred
+𝑡
++
+𝜆
+ss
+max
+⁡
+(
+0
+,
+Δ
+𝑃
+𝑡
+ss
+)
+Plan
+t
+	​
+
+=Plan
+t
+base
+	​
+
+⋅plan.scale⋅plan.next.size+λ
+rev
+	​
+
+max(0,ΔRev
+t
+real
+	​
+
+)⋅p
+x
+	​
+
++λ
+aid
+	​
+
+ΔAid
+t
+	​
+
++λ
+proj
+	​
+
+ProjCred
+t
+	​
+
++λ
+ss
+	​
+
+max(0,ΔP
+t
+ss
+	​
+
+)
+
+Baseline term: 
+Plan
+𝑡
+base
+=
+Plan
+0
+⋅
+𝑝
+𝑥
+⋅
+budget_factor
+⋅
+ridx
+plan.next.elast
+Plan
+t
+base
+	​
+
+=Plan
+0
+	​
+
+⋅p
+x
+	​
+
+⋅budget_factor⋅ridx
+plan.next.elast
+, or an explicit user target plan.target_gdp 
+×
+× gdp_ema when plan.target_gdp > 0 (neutral at 0).
+
+Financing pass-through levers (all 0 at 1961 neutral cutover if off; recommended active defaults under plan.v2.on):
+
+plan.rev_pass (
+𝜆
+rev
+=
+0.50
+λ
+rev
+	​
+
+=0.50, policy): share of incremental own-tax revenue above baseline current spending routed into Plan capital. Also allow budget.auto_tax_on (default 1 for backward parity, set 0 in user-budget mode) so the automatic July tax_mult ratchet doesn't silently undo user tax hikes like tax.land.rs_per_acre or tax.sales.rate!   
+fiscal.md
+
+plan.aid_pass (
+𝜆
+aid
+=
+0.70
+λ
+aid
+	​
+
+=0.70, policy): share of incremental external aid (aid - aid0 * E) added to Plan capital instead of merely substituting for domestic bonds.
+
+plan.proj_pass (
+𝜆
+proj
+=
+1.0
+λ
+proj
+	​
+
+=1.0, policy): wires credit.proj.lakh_pa directly into Plan capital spending (waking up a completely dead lever).   
+finance.md
+
+plan.ss_pass (
+𝜆
+ss
+=
+0.60
+λ
+ss
+	​
+
+=0.60, policy): share of net household small-savings / Provident Fund inflows (m["ss_collected"] from portfolio.py) channelled into Plan capex.
+
+3.2 What Happens When the Plan Outruns Finance
+
+Keep finance.py step 4’s financing waterfall, now explicitly visible to the user:
+   
+finance.md
+
+Deficit
+𝑡
+=
+External
+(
+Aid
++
+ProjCred
+)
++
+Δ
+SmallSav
+𝑡
++
+Δ
+𝐵
+𝑡
+bank
++
+Δ
+𝐵
+𝑡
+rbk
+Deficit
+t
+	​
+
+=External(Aid+ProjCred)+ΔSmallSav
+t
+	​
+
++ΔB
+t
+bank
+	​
+
++ΔB
+t
+rbk
+	​
+
+
+Moderate overshoot (bank-financed): 
+Δ
+𝐵
+𝑡
+bank
+ΔB
+t
+bank
+	​
+
+ pushes bank paper above 
+SLR
+⋅
+𝐷
+SLR⋅D, shrinking 
+𝐿
+LIQ
+L
+LIQ
+ rupee-for-rupee in Rank 2 
+⟹
+⟹ private investment crowded out and 
+𝑟
+𝐿
+r
+L
+	​
+
+ climbs.
+
+Large overshoot (RBK-monetised): 
+Δ
+𝐵
+𝑡
+rbk
+ΔB
+t
+rbk
+	​
+
+ injects high-powered money and demand 
+⟹
+⟹ demand-led utilisation exceeds normal 
+⟹
+⟹ CPI inflation rises (market_trade cost-push + food demand) 
+⟹
+⟹ real exchange rate appreciates 
+⟹
+⟹ imports surge and exports lag 
+⟹
+⟹ FX cover drops below 3.25 months 
+⟹
+⟹ licence cuts (lic) hit machinery imports AND project_gate slows speed 
+𝑣
+v (rho_fx falls), burning 25% overhead (gate.alpha_oh) while delaying completions.   
+finance.md
++ 1
+
+Debt-financed overshoot: External debt service (int_ext + red_ext) compounds over years 5–10, tightening FX cover and risking a halt at rbk.cover_halt = 2.5 months.   
+finance.md
+
+3.3 Project Selection Quality, Overruns, and Maintenance Trade-Off
+
+Add three compact policy/state levers (all 1.0 at 1961 cutover):
+
+Project quality (plan.quality, 
+𝑞
+𝑃
+∈
+[
+0.4
+,
+1.3
+]
+q
+P
+	​
+
+∈[0.4,1.3], default 1.0, policy): Multiplies effective real capital created per rupee of Plan completion in Rank 1 (and infrastructure units per rupee in infra_core). Optionally linked to statecap when statecap.gate.on = 1: 
+𝑞
+𝑃
+eff
+=
+𝑞
+𝑃
+⋅
+(
+1
+−
+𝜆
+corr
+(
+𝐾
+corr
+−
+𝐾
+corr
+,
+0
+)
+)
+q
+P
+eff
+	​
+
+=q
+P
+	​
+
+⋅(1−λ
+corr
+	​
+
+(K
+corr
+	​
+
+−K
+corr,0
+	​
+
+)) (
+𝜆
+corr
+=
+0.5
+λ
+corr
+	​
+
+=0.5, GUESS). Good project selection (
+𝑞
+𝑃
+=
+1.2
+q
+P
+	​
+
+=1.2) lowers effective public ICOR; white elephants (
+𝑞
+𝑃
+=
+0.6
+q
+P
+	​
+
+=0.6) raise it by two-thirds.
+
+Gestation & cost overrun (plan.overrun, 
+𝜔
+𝑃
+≥
+1.0
+ω
+P
+	​
+
+≥1.0, default 1.0, policy): Multiplies gate.build_months (
+𝑇
+𝑗
+eff
+=
+𝜔
+𝑃
+𝑇
+𝑗
+T
+j
+eff
+	​
+
+=ω
+P
+	​
+
+T
+j
+	​
+
+) in project_gate and divides real physical output per rupee of WIP by 
+𝜔
+𝑃
+0.5
+ω
+P
+0.5
+	​
+
+ (GUESS) — also wire cost_actual / cost_est in works.py so named-project overruns actually bite.   
+project_gate.md
++ 1
+
+Maintenance starvation (plan.maint_budget_ratio): Link infra.maint (when plan.maint_link.on = 1) to non-Plan O&M allocation relative to the growing infrastructure stock. Cutting O&M to expand new Plan projects raises headline GDP in years 1–2 via construction demand, then accelerates infrastructure wear d_a and erodes power/roads/irrigation TFP in years 4–10.   
+infra_core.md
+
+Rank 4 — Infrastructure into Sector Productivity (infra.prod.on)
+
+Impact: High (medium-run growth multiplier). Today infra_core acts only as a downside rationing cliff (pow_mult <= 1, f_port <= 1, irr_rel on rice), so building a dam, port, or highway never lifts productivity above 1.0—leaving infra.split9 and infra.maint (at 1.0) invisible in baseline runs.   
+infra_core.md
+
+4.1 Hybrid Bottleneck 
+×
+× Cobb-Douglas TFP Multiplier
+
+Retain the existing acute-shortage bottlenecks (pow_mult in production.py for power cuts; f_port in market_trade.py for port congestion above 85% utilisation), and add a continuous positive productivity multiplier 
+𝑀
+𝑠
+inf
+(
+𝑡
+)
+M
+s
+inf
+	​
+
+(t) entering Rank 1’s capacity equation (and works._tfp unit cost):   
+infra_core.md
+
+Condition-weighted physical indices (each strictly 1.0 at December 1961):
+
+𝐼
+𝑡
+pow
+=
+(
+MW
+𝑡
+𝑞
+pow
+,
+𝑡
+MW
+0
+)
+0.65
+(
+grid
+𝑡
+𝑞
+grid
+,
+𝑡
+grid
+0
+)
+0.35
+,
+𝐼
+𝑡
+tr
+=
+(
+surf
+𝑡
+𝑞
+road
+,
+𝑡
+surf
+0
+)
+0.70
+(
+rail
+𝑡
+𝑞
+rail
+,
+𝑡
+rail
+0
+)
+0.30
+,
+𝐼
+𝑡
+port
+=
+port
+𝑡
+𝑞
+port
+,
+𝑡
+port
+0
+I
+t
+pow
+	​
+
+=(
+MW
+0
+	​
+
+MW
+t
+	​
+
+q
+pow,t
+	​
+
+	​
+
+)
+0.65
+(
+grid
+0
+	​
+
+grid
+t
+	​
+
+q
+grid,t
+	​
+
+	​
+
+)
+0.35
+,I
+t
+tr
+	​
+
+=(
+surf
+0
+	​
+
+surf
+t
+	​
+
+q
+road,t
+	​
+
+	​
+
+)
+0.70
+(
+rail
+0
+	​
+
+rail
+t
+	​
+
+q
+rail,t
+	​
+
+	​
+
+)
+0.30
+,I
+t
+port
+	​
+
+=
+port
+0
+	​
+
+port
+t
+	​
+
+q
+port,t
+	​
+
+	​
+
+
+Sector capacity / TFP multiplier (normalized by population index pop_idx for shared networks so sheer demographic growth doesn't manufacture fake TFP, or kept in levels with conservative elasticities; per-capita normalization is cleaner for roads/grid):
+
+𝑀
+𝑠
+inf
+(
+𝑡
+)
+=
+(
+𝐼
+𝑡
+pow
+pop_idx
+𝑡
+0.5
+)
+𝜂
+𝑠
+pow
+⋅
+(
+𝐼
+𝑡
+tr
+pop_idx
+𝑡
+0.5
+)
+𝜂
+𝑠
+tr
+⋅
+(
+𝐼
+𝑡
+port
+)
+𝜂
+𝑠
+port
+M
+s
+inf
+	​
+
+(t)=(
+pop_idx
+t
+0.5
+	​
+
+I
+t
+pow
+	​
+
+	​
+
+)
+η
+s
+pow
+	​
+
+⋅(
+pop_idx
+t
+0.5
+	​
+
+I
+t
+tr
+	​
+
+	​
+
+)
+η
+s
+tr
+	​
+
+⋅(I
+t
+port
+	​
+
+)
+η
+s
+port
+	​
+
+
+Elasticities (anchored to Bom & Ligthart 2014 / Calderon & Serven 2004 meta-analytic aggregate core-infrastructure elasticity of 0.08–0.15; sectoral splits are GUESS):
+
+modern_mfg (7): 
+𝜂
+pow
+=
+0.10
+η
+pow
+=0.10, 
+𝜂
+tr
+=
+0.04
+η
+tr
+=0.04, 
+𝜂
+port
+=
+0.04
+η
+port
+=0.04 (doubling hydro MW + grid lifts industrial TFP ~7%, plus prevents pow_mult rationing and crowds in private investment).
+
+other_traditional (6), cashew (3), coconut_coir (2): 
+𝜂
+pow
+=
+0.05
+η
+pow
+=0.05, 
+𝜂
+tr
+=
+0.05
+η
+tr
+=0.05, 
+𝜂
+port
+=
+0.03
+η
+port
+=0.03.
+
+trade_transport_tourism (9): 
+𝜂
+pow
+=
+0.03
+η
+pow
+=0.03, 
+𝜂
+tr
+=
+0.09
+η
+tr
+=0.09, 
+𝜂
+port
+=
+0.05
+η
+port
+=0.05.
+
+plantations (1), fisheries (4), forestry_mining (5): 
+𝜂
+pow
+=
+0.02
+η
+pow
+=0.02, 
+𝜂
+tr
+=
+0.06
+η
+tr
+=0.06, 
+𝜂
+port
+=
+0.03
+η
+port
+=0.03.
+
+rice_food (0): 
+𝜂
+tr
+=
+0.03
+η
+tr
+=0.03 only (irrigation already enters explicitly via nia in Rank 1 / crop_core—no double-counting).
+
+construction_utilities (8), finance (10), it_business (12): 
+𝜂
+pow
+=
+0.06
+η
+pow
+=0.06, 
+𝜂
+tr
+=
+0.03
+η
+tr
+=0.03, 
+𝜂
+port
+=
+0.0
+η
+port
+=0.0.
+
+Export logistics bonus (market_trade.py): Multiply export volume xs by 
+(
+𝐼
+𝑡
+port
+)
+𝜂
+𝑋
+port
+(I
+t
+port
+	​
+
+)
+η
+X
+port
+	​
+
+ (
+𝜂
+𝑋
+port
+=
+0.10
+η
+X
+port
+	​
+
+=0.10, GUESS), so expanding Cochin/Mangalore port capacity visibly lowers turnaround costs and grows exports even before u_free = 0.85 binds.
+
+4.2 Three Targeted Fixes in infra_core.py
+
+Condition recovery (fixes permanent degradation fault): When new assets 
+Δ
+𝑆
+𝑎
+ΔS
+a
+	​
+
+ are added, blend condition 
+𝑞
+𝑎
+′
+=
+𝑆
+𝑎
+𝑞
+𝑎
++
+Δ
+𝑆
+𝑎
+⋅
+1.0
+𝑆
+𝑎
++
+Δ
+𝑆
+𝑎
+q
+a
+′
+	​
+
+=
+S
+a
+	​
+
++ΔS
+a
+	​
+
+S
+a
+	​
+
+q
+a
+	​
+
++ΔS
+a
+	​
+
+⋅1.0
+	​
+
+, and add maintenance restoration 
++
+𝛼
+rec
+max
+⁡
+(
+0
+,
+𝜇
+𝑎
+−
+0.85
+)
+(
+1
+−
+𝑞
+𝑎
+)
++α
+rec
+	​
+
+max(0,μ
+a
+	​
+
+−0.85)(1−q
+a
+	​
+
+) (
+𝛼
+rec
+=
+0.01
+α
+rec
+	​
+
+=0.01/mo, GUESS).
+
+Gate-off fallback: When gate.on = 0, read m["Plan"] * alloc_p / defl instead of missing m["gate_compl_j"].   
+infra_core.md
++ 1
+
+Thermal power fast-track lever (infra.power.thermal_share): Allow the user to allocate part of Plan power spend to 18-month thermal/diesel units (higher fuel-import intensity, immune to rain_f) vs. 48-month hydro dams, preventing an automatic 1966–70 power cliff during rapid industrialisation.   
+infra_core.md
++ 1
+
+Rank 5 — Labour: Two-Pool Queueing, Endogenous LFPR, and Surplus Elasticities (labour.pool.on)
+
+Impact: High (realism & wage-feedback integrity). Fixes G6: currently, high raw 
+𝜃
+𝑠
+θ
+s
+	​
+
+ (0.6–0.8) plus an unconditional informal vacuum cleaner (0.3 * dLF) make unemployment fall from 9% to 5.6% at 1% per-capita growth, and collapse to 0.5% on a 5% growth path—the opposite of historical Kerala, where open unemployment rose through the 1960s and 1970s.   
+production.md
+
+5.1 Compact Two-Pool Equations
+
+Endogenous labour force with rising female/educated participation & emigration:
+
+Let cell participation 
+𝑝
+𝑐
+(
+𝑡
+)
+p
+c
+	​
+
+(t) rise with secondary/college attainment from education_core (especially for women, whose formal job-seeking LFPR jumped with SSLC/college completion):
+
+
+𝑝
+𝑐
+(
+𝑡
+)
+=
+𝑝
+𝑐
+,
+0
++
+𝛾
+ed
+Δ
+𝑠
+𝑐
+ed
+(
+𝑡
+)
+p
+c
+	​
+
+(t)=p
+c,0
+	​
+
++γ
+ed
+	​
+
+Δs
+c
+ed
+	​
+
+(t)
+
+with 
+𝛾
+ed
+=
+0.25
+γ
+ed
+	​
+
+=0.25 for women and 
+0.08
+0.08 for men (GUESS).
+
+Subtract net emigration 
+𝑀
+emig
+(
+𝑡
+)
+M
+emig
+(t) = project_gate’s M_abroad plus a baseline out-migration lever labour.emig_rate (0.0005/yr of LF in 1962–71, ramping in 1973+ Gulf boom, GUESS).   
+project_gate.md
+
+Split total labour force into educated (
+𝐿
+𝐹
+𝑡
+ed
+LF
+t
+ed
+	​
+
+, anchored to education_core’s skill[q1..q4] SSLC+ and graduate stocks) and general (
+𝐿
+𝐹
+𝑡
+gen
+=
+𝐿
+𝐹
+𝑡
+−
+𝐿
+𝐹
+𝑡
+ed
+LF
+t
+gen
+	​
+
+=LF
+t
+	​
+
+−LF
+t
+ed
+	​
+
+).
+
+Sector labour demand with capital-deepening offset (replacing raw 
+𝑞
+𝜃
+q
+θ
+):
+
+Δ
+ln
+⁡
+𝐿
+𝑠
+∗
+(
+𝑡
+)
+=
+𝜃
+𝑠
+Δ
+ln
+⁡
+𝑞
+𝑠
+sa
+(
+𝑡
+)
+−
+𝛾
+𝑠
+prod
+max
+⁡
+(
+0
+,
+Δ
+ln
+⁡
+𝐾
+𝑠
+(
+𝑡
+)
+𝐿
+𝑠
+(
+𝑡
+−
+1
+)
+)
+ΔlnL
+s
+∗
+	​
+
+(t)=θ
+s
+	​
+
+Δlnq
+s
+sa
+	​
+
+(t)−γ
+s
+prod
+	​
+
+max(0,Δln
+L
+s
+	​
+
+(t−1)
+K
+s
+	​
+
+(t)
+	​
+
+)
+
+
+smoothed with the existing hoarding EMA (0.15/mo).   
+production.md
+
+Labour-surplus 
+𝜃
+𝑠
+θ
+s
+	​
+
+ (calibrated / GUESS): rice_food: 0.15; plantations, coconut_coir, cashew, fisheries, forestry_mining: 0.35–0.45; other_traditional: 0.50; modern_mfg: 0.55 (blended up to 0.70 by FTZ/export-assembly share); construction_utilities: 0.65; trade_transport: 0.50; finance_realestate, it_business: 0.45.
+
+Capital-deepening offset: 
+𝛾
+𝑠
+prod
+∈
+[
+0.15
+,
+0.25
+]
+γ
+s
+prod
+	​
+
+∈[0.15,0.25] (GUESS) prevents capital-intensive heavy industry or mechanised estates from over-hiring.
+
+White-collar vs. blue-collar matching & educated queue:
+
+Split sector employment into educated-eligible jobs 
+𝐿
+𝑠
+ed
+=
+𝜔
+𝑠
+ed
+𝐿
+𝑠
+L
+s
+ed
+	​
+
+=ω
+s
+ed
+	​
+
+L
+s
+	​
+
+ and general jobs 
+𝐿
+𝑠
+gen
+=
+(
+1
+−
+𝜔
+𝑠
+ed
+)
+𝐿
+𝑠
+L
+s
+gen
+	​
+
+=(1−ω
+s
+ed
+	​
+
+)L
+s
+	​
+
+.
+
+Educated job shares 
+𝜔
+𝑠
+ed
+ω
+s
+ed
+	​
+
+ (GUESS, calibrated to 1961 Census occupational tables): public_admin_edu_health: 0.85; it_business: 0.90; finance_realestate: 0.70; trade_transport: 0.25; modern_mfg: 0.20; other_traditional, construction: 0.10; primary sectors 0–5: 0.02–0.05.
+
+Educated queue: Unmatched educated workers 
+𝑈
+ed,raw
+=
+max
+⁡
+(
+0
+,
+𝐿
+𝐹
+ed
+−
+∑
+𝑠
+𝐿
+𝑠
+ed
+)
+U
+ed,raw
+=max(0,LF
+ed
+−∑
+s
+	​
+
+L
+s
+ed
+	​
+
+) queue for salaried/public jobs; only a small spill fraction 
+𝜓
+spill
+=
+0.15
+ψ
+spill
+	​
+
+=0.15 (GUESS, rising slowly if 
+𝑢
+ed
+>
+25
+%
+u
+ed
+	​
+
+>25%) accepts general/informal work:
+
+
+𝑈
+𝑡
+ed
+=
+(
+1
+−
+𝜓
+spill
+)
+𝑈
+𝑡
+ed,raw
+U
+t
+ed
+	​
+
+=(1−ψ
+spill
+	​
+
+)U
+t
+ed,raw
+	​
+
+
+Endogenous informal absorption (retiring the 0.3 * dLF vacuum cleaner):
+Apply informal absorption only to excess general-pool supply 
+𝐸
+𝑡
+gen
+=
+max
+⁡
+(
+0
+,
+𝐿
+𝐹
+𝑡
+gen
++
+𝜓
+spill
+𝑈
+𝑡
+ed,raw
+−
+∑
+𝑠
+𝐿
+𝑠
+gen
+)
+E
+t
+gen
+	​
+
+=max(0,LF
+t
+gen
+	​
+
++ψ
+spill
+	​
+
+U
+t
+ed,raw
+	​
+
+−∑
+s
+	​
+
+L
+s
+gen
+	​
+
+):
+
+
+𝐿
+𝑡
+inf
+=
+𝐿
+𝑡
+−
+1
+inf
++
+𝛼
+inf
+⋅
+Δ
+𝐸
+𝑡
+gen
+⋅
+(
+1
+−
+𝐿
+𝑡
+−
+1
+inf
+𝐿
+𝐹
+𝑡
+gen
+)
+L
+t
+inf
+	​
+
+=L
+t−1
+inf
+	​
+
++α
+inf
+	​
+
+⋅ΔE
+t
+gen
+	​
+
+⋅(1−
+LF
+t
+gen
+	​
+
+L
+t−1
+inf
+	​
+
+	​
+
+)
+
+
+with 
+𝛼
+inf
+≈
+0.45
+–
+0.55
+α
+inf
+	​
+
+≈0.45–0.55 (GUESS, solved in calibrate() so December 1961 total 
+𝑢
+=
+8.8
+%
+u=8.8%, NSS 16th round). Open general unemployment is 
+𝑈
+𝑡
+gen
+=
+𝐸
+𝑡
+gen
+−
+𝐿
+𝑡
+inf
+U
+t
+gen
+	​
+
+=E
+t
+gen
+	​
+
+−L
+t
+inf
+	​
+
+; total unemployment 
+𝑢
+𝑡
+=
+(
+𝑈
+𝑡
+gen
++
+𝑈
+𝑡
+ed
+)
+/
+𝐿
+𝐹
+𝑡
+u
+t
+	​
+
+=(U
+t
+gen
+	​
+
++U
+t
+ed
+	​
+
+)/LF
+t
+	​
+
+.
+
+Lewis wage rule hook: Feed 
+𝑢
+𝑡
+gen
+u
+t
+gen
+	​
+
+ (not total 
+𝑢
+𝑡
+u
+t
+	​
+
+ inflated by queueing arts graduates) into lewis.u_ltp = 0.05. Thus blue-collar wages tighten if rapid manufacturing absorbs general surplus, while educated unemployment remains visible and unionised sectors still respond to labour_core bargaining rounds.   
+production.md
++ 1
+
+5.2 Expected 1962–71 Unemployment Paths
+
+At ~2.5% real GDP growth: Total 
+𝑢
+u rises from 8.8% (1961) to 11.5–13.5% (1971)—general unemployment edges up to 9.0–10.5%, while educated unemployment climbs to 22–30% as school/college cohorts outrun public payroll growth (matching 1965–66 BES 9.0% and 1972–73 NSS 12.5% CDS).
+
+At ~5.0% real GDP growth (East-Asia package): Total 
+𝑢
+u declines gradually to 5.5–7.5% (1971)—general unemployment tightens to 3.5–5.0%, while educated unemployment stays sticky at 11–16% because export manufacturing absorbs general/semi-skilled workers faster than white-collar cadres expand.
+
+Checks, Sweep Diagnostics, Bug Fix, and Calibration Map (G7)
+6.1 Fixing the bank.fail_share = 0.1 Bug & Triaging Sweep Artifacts
+
+bank.fail_share = 0.1 (19× CPI / +7.5% fake output): Two bugs in portfolio.py cause this:
+
+bank.fail_share is applied every month if left non-zero (wiping out 5% of household deposits every month for 120 months—99.8% destruction—instead of acting as a one-month pulse).
+
+portfolio.py writes off household deposits on the ledger while explicitly leaving cells.deposits (V) untouched (absorbing the write-off into hh_money_gap). Households therefore keep spending out of unchanged wealth V while fleeing collapsed banks into gold, which breaches the reserve floor, slashes imports via ration.on, and spills rationed import demand into domestic goods—causing hyperinflation and a spurious demand-led output jump.
+
+Fix: Trigger bank.fail_share only on its dated event month (auto-resetting to 0 after execution) and deduct the uninsured deposit loss fail_share * fail_loss * (1 - di_coverage) pro rata from cells.deposits (V) so cell wealth falls with bank deposits.
+
+Sweep artifacts vs. genuinely dead levers: Before flagging a lever as broken in automated sweeps, account for three non-bug cases:
+
+Zero-default levers (x1.5 = 0): credit.proj.lakh_pa, crop.pl.*, export.subsidy, export.duty, credit.rate_ceiling, diffusion.extension/research/subsidy—must be tested with an additive step (e.g., +0.05 or +500), not x1.5.
+
+Upper-clipped or non-binding defaults: infra.maint defaults to 1.0 and clips to [0, 1]—sweep down to 0.5; hyv.max_share (0.75) never binds when hyv.ref_share peaks at 0.22—sweep hyv.supply instead.   
+infra_core.md
+
+Intentionally shadowed legacy levers: wage.* (inactive when foodp.on = 1), growth.inv_beta (inactive when invest.kal_on = 1), fdi.lakh_pa (inactive when fdi.endo.on = 1), diffusion.*0 (1961 reference baselines), and export.promo.on (neutral at cutover budget 3.17 lakh).   
+production.md
++ 1
+
+6.2 Automated Lever-Response Tests (sim/tests/test_core_v3_growth_levers.py)
+
+Run each single-lever perturbation over 1962–71 (120 months, plain run, all new switches 1) against the 1961-policy baseline:
+
+Policy Lever Perturbation (from 1962-01)	1971 Real GDP vs. Base	1971 Unemp. (
+Δ pp)	1971 CPI vs. Base	1971 Cover (
+Δ mo)
+plan.scale = 1.5 (unfinanced, RBK residual)	+2.5% to +6.0%	-0.4 to -1.5	+4% to +15%	-0.5 to -2.0
+plan.scale = 1.5 + aid.scale = 2.0 (FX-funded)	+5.0% to +10.0%	-1.0 to -2.5	-2% to +5%	+0.2 to +2.0
+plan.quality = 0.65, plan.overrun = 1.4 (bad Plan)	-2.5% to -6.0%	+0.5 to +1.8	+3% to +10%	-0.3 to -1.5
+fdi.ftz = 1, fdi.hol.months = 60, fdi.eq = 0.2, fdi.ftz.ucurb = 0.7	+4.0% to +11.0%	-0.8 to -2.5	-3% to +2%	+0.5 to +2.5
+credit.refinance = +500 lakh + bank.directed.modern_mfg = 2.0	+1.5% to +4.5%	-0.3 to -1.2	+1% to +6%	-0.2 to -1.0
+bank.slr = 0.35 (tighter financial repression)	-1.0% to -3.5%	+0.2 to +1.0	-2% to +1%	+0.1 to +0.8
+infra.maint = 0.5 (deferred maintenance)	-2.0% to -6.0%	+0.4 to +1.5	+2% to +8%	-0.2 to -1.2
+infra.split8[0] = 0.65 + infra.split9[4] = 0.55 (power + ports)	+1.5% to +4.5%	-0.2 to -1.0	-3% to 0%	+0.3 to +1.5
+crop.pl.rubber.replant_ha = 8000 (with 1962 start, clone uplift)	+0.4% to +1.8% (dip yrs 1–5, gain yrs 7–10)	-0.1 to -0.4	-1% to 0%	+0.2 to +0.8
+hyv.supply = 2.0 + diffusion.extension = 1.0	+1.5% to +4.0%	-0.1 to -0.5	-4% to -10%	+0.4 to +1.5
+fx.border_mult = 1.35 (1966 devaluation, with mach_cut ring-fenced)	+2.0% to +6.5%	-0.4 to -1.5	+8% to +18%	+1.0 to +3.0
+bank.fail_share = 0.1 (dated 1964-01 one-month pulse)	-1.5% to -4.5%	+0.3 to +1.2	-3% to +4% (never 19×)	-0.5 to +0.5
+Combined East-Asia package (FTZ + 1966 deval + power/ports + directed credit + HYV)	+22% to +38% (4.5–6.0%/yr CAGR)	-4.0 to -6.5 (to 5.5–7.5%)	within ±15% of base	>= 3.0 mo
+6.3 Hard Red-Flag Bands (1962–71)
+
+Fail the test suite if any of these are breached:
+
+Off-path & Cutover Invariants: Each new switch at 0 matches pre-patch GDP, CPI, cover, and reserves with == over 60 months (plain and seed 7); month 1–12 at 1961 policies matches baseline GDP within 0.2%; ledger invariants I-1 to I-3, HH-3, I-4, BoP, and I-6 hold every month.
+
+1961-Policy Baseline (1962–71): Real GDP CAGR 2.0%–3.6%; investment/GDP 6%–11%; realized aggregate ICOR 3.5–5.5; total unemployment in 1971 10.5%–14.5% (educated 20%–32%); annual CPI inflation 2%–10%.
+
+East-Asia Package (1962–71): Real GDP CAGR 4.5%–6.8% (per head 2.5%–4.8%); investment/GDP rising to 16%–24% by 1971; realized aggregate ICOR 2.5–3.6; 1971 total unemployment 5.0%–8.0% (never < 3.0%!), educated unemployment 10%–18%; FX cover >= 2.0 months.
+
+Bad-Plan / Debt-Crisis Run (plan.scale = 2.0, plan.quality = 0.6, plan.overrun = 1.5, no extra taxes/aid): Real GDP CAGR < 2.5%; CPI rises > +15% above baseline; private investment falls below baseline (crowding out verified); FX cover hits < 2.5 months (halt triggered).   
+finance.md
+
+6.4 Calibration Data-Series Map
+Parameter Block	Calibration Series (Existing Hydrogen Rounds & Primary Sources)	Explicitly Marked Guesses
+Sector ICORs 
+𝜈
+𝑠
+ν
+s
+	​
+
+, 
+𝐾
+𝑠
+,
+0
+K
+s,0
+	​
+
+, 
+𝐼
+𝑠
+,
+0
+own
+I
+s,0
+own
+	​
+
+	HYDROGEN-ROUND10 (Kerala NSDP by sector, ASI factories, investment share, Malaysia/Korea/Taiwan panel), CSO National Accounts Statistics, India Third/Fourth Plan documents	
+𝜈
+𝑠
+ν
+s
+	​
+
+ for sectors 0, 2, 3, 4, 5, 6, 9, 10, 12; 
+𝛿
+𝑠
+δ
+s
+	​
+
+ for equipment sectors; 
+𝛼
+𝐾
+,
+0..2
+α
+K,0..2
+	​
+
+; 
+𝜆
+𝐼
+λ
+I
+	​
+
+, 
+𝜀
+𝑔
+ε
+g
+	​
+
+
+Tree crops & fisheries	HYDROGEN-ROUND6/7 & ROUND12 (Rubber/Tea/Coffee/Coconut area & yield; marine landings, fleets, prawn exports), DES Kerala Compendium	Clone yield ratios 
+𝑦
+clone
+/
+𝑦
+old
+y
+clone
+	​
+
+/y
+old
+	​
+
+; vessel rupee unit cost 
+𝑐
+𝑓
+c
+f
+	​
+
+
+Infrastructure TFP 
+𝜂
+𝑠
+inf
+η
+s
+inf
+	​
+
+	HYDROGEN-ROUND9 (KSEB MW, road km/surfacing, Cochin port tonnage, NIA), Bom & Ligthart (2014) / Calderon & Serven (2004) meta-elasticities	Sector-by-sector splits of 
+𝜂
+pow
+,
+𝜂
+tr
+,
+𝜂
+port
+η
+pow
+,η
+tr
+,η
+port
+; 
+𝜂
+𝑋
+port
+η
+X
+port
+	​
+
+; condition recovery 
+𝛼
+rec
+α
+rec
+	​
+
+
+Term credit, DFI, & deposits	HYDROGEN-ROUND11 (bank offices, deposits, credit-deposit ratio, small savings), RBI Statistical Tables Relating to Banks in India (1960–71), KFC/KSIDC annual reports	
+𝜙
+term
+ϕ
+term
+	​
+
+, 
+𝑇
+loan
+T
+loan
+	​
+
+, leverage ceiling 
+ℓ
+ˉ
+𝑠
+ℓ
+ˉ
+s
+	​
+
+, 
+𝜅
+npl
+κ
+npl
+	​
+
+, minimum bank spread 
+𝑠
+min
+⁡
+s
+min
+	​
+
+
+Plan financing & quality	HYDROGEN-KERALA-1960-67 (Kerala budgets, Plan outlays, central assistance), India Planning Commission mid-term appraisals (project cost/time overruns)	plan.rev_pass / aid_pass (policy choices); statecap corruption penalty 
+𝜆
+corr
+λ
+corr
+	​
+
+; overrun cost exponent 0.5
+Labour pools, 
+𝜃
+𝑠
+θ
+s
+	​
+
+, LFPR	PROMPT-E / NSS 16th (1960–61) & 27th (1972–73) rounds, Kerala BES 1965–66 Unemployment Survey, 1961 & 1971 Census occupational tables, HYDROGEN-ROUND8 (education outturns)	
+
+𝛾
+ed
+γ
+ed
+	​
+
+, 
+𝛾
+𝑠
+prod
+γ
+s
+prod
+	​
+
+, spill share 
+𝜓
+spill
+ψ
+spill
+	​
+
+, informal absorption 
+𝛼
+inf
+α
+inf
+	​
+
+, 1962–71 baseline labour.emig_rate
+
+If you want to start coding right away, which block should we turn into exact Python patch diffs against market_trade.py, households.py, and finance.py first—Rank 1 (cap.v2.on) or the bank.fail_share bugfix + Rank 2 (credit.term.on)?
