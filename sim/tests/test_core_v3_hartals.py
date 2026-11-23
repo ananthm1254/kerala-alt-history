@@ -90,9 +90,11 @@ def test_ftz_curb_offsets_the_strike_reputation_not_the_risk():
     assert z["risk"] == pytest.approx(b[-1]["z"]["risk"], rel=1e-9)                         # the zone's curb does not touch the hartal risk
 
 
-def test_justice_hooks_are_neutral(wave):
-    for r in wave[1]:
-        assert r["z"]["police_posture"] == 1.0 and r["z"]["emits"] == []
+def test_justice_hooks_are_neutral_when_justice_is_off_and_live_when_on(wave):
+    _, rows = run(6, lv(justice__on=0))
+    for r in rows:
+        assert r["z"]["police_posture"] == 1.0 and r["z"]["emits"] == []              # V3-261: with justice off the hooks emit nothing
+    assert all(r["z"]["police_posture"] == 1.0 and r["z"]["emits"] for r in wave[1])   # on, at the default posture: protest days are emitted
 
 
 def test_lost_days_enter_production_once():

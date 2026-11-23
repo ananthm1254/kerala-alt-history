@@ -71,7 +71,7 @@ class EnvironmentCore:
         gdp_prev = float(sim.history[-1]["gdp"]) if sim.history else 0.0
         loss0, D0 = 1.0 - self.F / np.maximum(self.F0, 1e-9), self.D.copy()                  # the hazard multipliers read the stocks at the start of the month (1.0 at the cutover)
         # ---- forest
-        areas = np.array([float(sim.crop.pl[c].area.sum()) for c in PL])
+        areas = np.array([float(sim.crop.pl[c].area.sum()) for c in PL]) if hasattr(sim.crop, "pl") else np.zeros(3)
         if self.area_prev is None:
             self.area_prev = areas.copy()
         dA = np.maximum(areas - self.area_prev, 0.0)
@@ -83,7 +83,7 @@ class EnvironmentCore:
         colon = float(L("env.colonisation_ha_yr")) / 12.0 * np.asarray(L("env.col_w"), float)
         pop_idx = float(sim.state.cells.persons.sum()) / self.pop0
         gs = float(L("env.guard_share"))
-        cap_rel = float(m["statecap"]["A"]) / self.A0 if isinstance(m.get("statecap"), dict) else 1.0
+        cap_rel = float(m["statecap"]["A"]) / self.A0 if (isinstance(m.get("statecap"), dict) and float(L("env.cap_link")) > 0.0) else 1.0
         g0 = float(L("env.guard_eff0"))
         geff = float(np.clip(g0 * (gs / self.guard0) ** 0.5 * min(cap_rel, 1.5), 0.0, 0.95))
         encr = float(L("env.encroach_ha_yr0")) / 12.0 * np.asarray(L("env.encroach_w"), float) * pop_idx ** float(L("env.landless_elast")) * (1.0 - geff) / (1.0 - g0) * self.F / self.F0

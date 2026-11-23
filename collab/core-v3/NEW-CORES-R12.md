@@ -80,3 +80,26 @@ Accepted, to apply in the builds:
 
 Not taken: a separate "policy_mode" flag (decision 5). The year cycle already sets dated levers through steering files; a
 historical run simply has no steering overrides.
+
+
+## Built (2026-11-23)
+
+All seven cores are built, switched on by default (`<core>.on` 1) and tested; each off path is bit-identical to the commit before it (60 months, plain and shocks seed 7), and all the new cores off
+together are bit-identical to commit 719dd532 for 168 months (`tests/test_core_v3_r12cores.py`, fixture `tests/fixtures/pre_r12_series_168.npy`).
+
+| Core | Switch | V3 | Commit |
+|---|---|---|---|
+| public_payroll | `payroll.on` | V3-254 | 7ae845bc |
+| hartals (with the FDI core) | `hartals.on`, `fdi.endo.on` | V3-255, V3-253 | 269f5aa4, a14d0735 |
+| world_prices | `wp.on` | V3-257 | 31c7479c |
+| abkari | `abkari.on` | V3-258, canon correction V3-262 | 73300464, 417ef40b |
+| fisheries | `fish.on` | V3-259 | 45488eb4 |
+| environment | `env.on` | V3-260 | f70593e1 |
+| justice | `justice.on` | V3-261 | 49bde3ca |
+
+Also built: `labour.adapt` (V3-256, the strike-level drift). Numbers and results (backtests against Hydrogen, on-vs-off) are in `ASSUMPTIONS.md` under each V3 number.
+Departures from the plan: the environment and justice state is keyed on nine 1961 districts and five divisions (not taluk slots: forest is land, and the household cells carry divisions); the bund and
+reservoir levers are measured against the real record (no double count with rice.crop_real); abkari's prohibition defaults to none (approved canon, V3-262).
+Held: timber and sand royalties, forest guards as a cadre, politics' approval hit and statecap's rule-of-law (published by justice, not read), prison rations and O&M lines, riot control as a separate crime type,
+the district split inside divisions, pensions in payroll, the world frozen-prawn price and diesel in fisheries.
+Open misses (not retuned): crime and political killings are flat where the real series rose after 1967; Kuttanad closure is outside a 1962-71 check; tappers stay near 38,000 against Hydrogen's 56,200 in 1971.

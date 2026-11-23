@@ -49,3 +49,10 @@ penalty; remittances < 40% of new inflows by year 10 of a wave.
 Rivals' 1960-85 paths (manufacturing wage in USD, labour productivity, statutory and holiday tax, REER, strike days, zone
 opening dates) and the regional pool (US and Japanese manufacturing FDI into developing Asia by year). Until then the rivals'
 paths are dated levers with values from Neon's text and marked guesses.
+
+
+## Built (2026-11-23)
+
+Commit a14d0735 (V3-253): switch `fdi.endo.on` (1; 0 keeps the V3-95 lever path, bit-identical). Logit over Kerala and six rivals with a Kerala-specific constant calibrated to the V3-95 level for 1962-65, a pipeline
+(approvals, WIP, completed capital, exits), and only completed capital updating the ownership share. It reads hartals' two sub-stocks (strike reputation `mil`/`mil_ftz`, hartal risk `risk_rel`) from V3-255
+(commit 269f5aa4). Rivals' paths use Hydrogen's item 8 table (linear between the 1960-85 anchors, flat after 1985 as a held extrapolation); export incentive, equity friction, infrastructure, stability and agglomeration are dated-lever GUESSES from Neon's text. Held: the zone opening dates beyond the table, and the extrapolation after 1985. Details: ASSUMPTIONS V3-253.

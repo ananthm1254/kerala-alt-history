@@ -6823,3 +6823,13 @@ levers:
     tier: calibration
     unit: "slope"
     value: 0.5
+  env.cap_link:
+    note: "V3-260/261: 1 = the environment core reads state capacity (statecap A over A0) in the forest guards' effectiveness; 0 (default) = it does not. HELD (BRIEF section 14 point 8): statecap is a reporter that moves nothing until the user approves its gate"
+    tier: calibration
+    unit: "switch"
+    value: 0
+  justice.cap_link:
+    note: "V3-261: 1 = the justice core reads state capacity (statecap A over A0) in clearance and disposals; 0 (default) = it does not. HELD (BRIEF section 14 point 8): statecap is a reporter that moves nothing until the user approves its gate"
+    tier: calibration
+    unit: "switch"
+    value: 0

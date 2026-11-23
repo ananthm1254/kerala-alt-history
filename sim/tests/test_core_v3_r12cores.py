@@ -44,3 +44,16 @@ def test_each_off_singly_and_together_leave_no_trace(off):
 def test_all_off_is_the_pre_round_12_path_in_the_levers():
     _, rows = go(30, off=SW)
     assert rows[24][1]["fdi_in"] == pytest.approx(80.0 / 12.0)                          # V3-95: 80 lakh a year from 1964-01
+
+
+ALL_OFF = ("fdi.endo.on", "payroll.on", "hartals.on", "wp.on", "abkari.on", "fish.on", "env.on", "justice.on", "labour.adapt")
+
+
+def test_all_new_cores_off_are_bit_identical_to_the_pre_round_12_commit_for_168_months():
+    """Neon review point 11: every new core off together, 168 months, plain and shocks seed 7, GDP, CPI, cover and reserves with ==, against the series
+    of commit 719dd532 (the last before the FDI core; tests/fixtures/pre_r12_series_168.npy, made in a throwaway worktree)."""
+    gold = np.load(__import__("pathlib").Path(__file__).parent / "fixtures" / "pre_r12_series_168.npy")
+    for i, shocks in enumerate((False, True)):
+        _, rows = go(168, off=ALL_OFF, shocks=shocks)
+        got = np.array([(r["gdp"], r["cpi"], r["cover"], r["reserves"]) for r, _ in rows], float)
+        assert (got == gold[i]).all()

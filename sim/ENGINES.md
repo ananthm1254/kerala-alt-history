@@ -1810,3 +1810,27 @@ Design `sim/design/D43-taxation.md`; code `engines/tax.py`, `kits/taxsched.py`; 
 | A-TXE-11 | **Households link.** While `tax.links.households` is live the households' `tax:` posts fall on the classes in the shares of the engine's PIT + AIT + LT incidence (`tax.year direct_share_by_class`), spread inside a class by cell income, instead of the lognormal tail above one exemption; households.month then carries `direct_tax_by_class_lakh` | B (method) | engines/households.step |
 | A-TXE-12 | **Politics link.** tax.month `burden_change_by_class` = `tax.politics.weight` x the change of each class's total tax as a share of its income, published when a lever is priced; politics does not read it yet | weak | engines/tax.step |
 | A-TXE-13 | **Pricing in the link's first month (1961 builds C15).** Switch `tax.links.price_first_month` (1 from 1961-01). In the month `tax.links.budget` first goes live, compliance is fitted on the levers priced before that month, and a lever that moves in that month posts its row. Before it the fit took the new levers as the base and posted nothing, so measures commencing the link's own month (the Land Tax and Abkari Acts, July 1960) were lost (the 1960 June halt's Rs 23 lakh). The timing otherwise works as designed: a measure in month m of year y is a full-year row for year y+1; rows posted January-July y show in the July y speech's measures, rows posted August-December y in the January y+1 plan's revenue (the July y+1 speech's base). **Limitation, not built:** the months of year y after a measure (September-December 1960 for the 4% sales tax, about Rs 89 lakh) are never collected, since the year's plan is made in January; a monthly in-year revenue route is a later build. Test `test_c15_a_lever_moving_in_the_links_first_month_is_priced` | - | firm (rule) |
+
+
+## Core v3 cores of the round 12 programme (branch exp/core-v3; registered 2026-11-23)
+
+These run in the Core v3 monthly engine (`sim/kerala_sim/core_v3/`), not in the World engine of the sections above. Every core has an on-switch (default 1) in `sim/policy/params/core_v3.yaml`, an off path
+that is bit-identical to the commit before it (tested), a design record in `collab/core-v3/ASSUMPTIONS.md` (V3 numbers) and a test file `sim/tests/test_core_v3_<core>.py`. Plans: `collab/core-v3/NEW-CORES-R12.md`, `FDI-RESPONSE.md`.
+
+| Core | File | Switch | V3 | What it owns | Reads / feeds |
+|---|---|---|---|---|---|
+| Foreign ownership | `ownership.py` | `own.on` | V3-239 | who owns each sector's surplus; retained earnings on the domestic share | reads finance; read by the FDI core |
+| Households' portfolio | `portfolio.py` | `bank.port.on` | V3-233 to V3-238 | notes, deposits, chitty, small savings and gold as a softmax portfolio | finance, households |
+| Sliding export duty | `export_slide.py` | `export.slide.on` | V3-249 | sliding-scale windfall duty and the Commodity Stabilisation Fund | reads world prices; read by world_prices |
+| Export credit and promotion | `export_support.py` | `export.credit.on`, `export.promo.on` | V3-250 | export credit, the promotion stock, xs_mult | production exports |
+| FDI response | `fdi_core.py` | `fdi.endo.on` | V3-253 | FDI by a logit over Kerala and six rivals, pipeline, completed capital | reads hartals' reputation and risk; feeds ownership, finance |
+| Public payroll | `payroll_core.py` | `payroll.on` | V3-254 | six cadres, PSC hiring in the budget envelope, reservation, half-yearly DA; police cadre | fiscal.plan, production, education, health; justice reads the police |
+| Hartals | `hartals_core.py` | `hartals.on` | V3-255 | strike reputation, hartal risk, lost days (once, in production), hurdle premium, firm entry and exit | labour, facades; justice posture feeds back |
+| Labour strike level | `labour_core.py` | `labour.adapt` | V3-256 | the 1960s drift of man-days lost | hartals, FDI |
+| World prices | `world_prices_core.py` | `wp.on` | V3-257 | cashew, pepper, coir prices from Kerala and rivals' supply (Nerlove), rubber a taker | export_slide, crop |
+| Abkari | `abkari_core.py` | `abkari.on` | V3-258, V3-262 | licensed and illicit liquor, kist, tappers, methanol; prohibition a dated lever (default none: canon) | fiscal excise (ratio), labour (tappers), justice, health |
+| Fisheries | `fisheries_core.py` | `fish.on` | V3-259 | Schaefer stocks, three fleets, trawl ban, cold chain, clashes | production (sector 4), exports, justice; reads environment |
+| Environment | `environment_core.py` | `env.on` | V3-260 | forest by district, Kuttanad salinity and the bund lever, sand deficit, flood and slide multipliers | crop (puncha), hazard_core, fisheries (prawn nursery), budget |
+| Justice | `justice_core.py` | `justice.on` | V3-261 | crime by division and type, courts, prisons, firings, custodial deaths, Hawkes political killings | hartals (posture), fiscal (fees), reads payroll, abkari, fisheries |
+
+Shared primitives: `core_v3/common.py` (LagBuffer, nerlove, BoundedStock). Joint off test: `tests/test_core_v3_r12cores.py` (all new cores off, 168 months, against `tests/fixtures/pre_r12_series_168.npy`).

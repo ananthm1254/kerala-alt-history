@@ -76,7 +76,7 @@ class JusticeCore:
         wdiv = N / N.sum()
         p = np.full(DIV, dr["pol"] / (N.sum() / 1e5))                                   # police follow population, so police per lakh is the same in every division
         sa = m.get("statecap")
-        cap = float(sa["A"]) / float(L("statecap.A0")) if isinstance(sa, dict) else 1.0
+        cap = float(sa["A"]) / float(L("statecap.A0")) if (isinstance(sa, dict) and float(L("justice.cap_link")) > 0.0) else 1.0
         gdp_prev = float(sim.history[-1]["gdp"]) if sim.history else 0.0
         ridx = float(h.get("gdp_ridx", 1.0))
         if self.base is None:                                                         # the first month is the calibration
