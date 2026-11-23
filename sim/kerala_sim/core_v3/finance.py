@@ -195,6 +195,33 @@ class Finance:
             L.flow(kind, frm, to, float(a))
         if m.get("slide_fund_move"):
             L.fund_move(float(m["slide_fund_move"]))                                       # V3-249: the Commodity Stabilisation Fund account at the RBK
+        # Provident fund (V3-284): contributions, interest, withdrawals, and ledger stock
+        if float(sim.L("pf.on")) > 0.0 and "pf" in m and m["pf"] is not None:
+            pf = m["pf"]
+            ee, er = float(pf["ee"]), float(pf["er"])
+            stock_prev = float(h.get("pf_stock", 0.0))
+            int_pf = (float(sim.L("pf.rate")) / 12.0) * stock_prev
+            withdraw = (float(sim.L("pf.withdraw")) / 12.0) * stock_prev
+            if ee > 0.0:
+                L.pay("hh", "gov", ee, cash=False)
+                L._add("hh", "small_sav", ee); L._add("gov", "small_sav", -ee)
+                s.sc["hh_money_gap"] += ee
+            if er > 0.0:
+                L.pay("firm", "gov", er, cash=False)
+                L.nl[II["firm"]] -= er
+                L.nl[II["hh"]] += er
+                L._add("hh", "small_sav", er); L._add("gov", "small_sav", -er)
+            if int_pf > 0.0:
+                L.nl[II["gov"]] -= int_pf
+                L.nl[II["hh"]] += int_pf
+                L._add("hh", "small_sav", int_pf); L._add("gov", "small_sav", -int_pf)
+            if withdraw > 0.0:
+                L.pay("gov", "hh", withdraw, cash=False)
+                L._add("hh", "small_sav", -withdraw); L._add("gov", "small_sav", withdraw)
+                s.sc["hh_money_gap"] -= withdraw
+            pf_stock_new = stock_prev + ee + er + int_pf - withdraw
+            h["pf_stock"] = pf_stock_new
+            pf["stock"] = pf_stock_new
         # ---- financial side: government borrowing and redemptions
         aid = fc["aid0"] * float(sim.L("aid.scale")) * m["E"]
         red_dom = fc["red_dom"] * -L.p("gov", "gov_debt_dom")

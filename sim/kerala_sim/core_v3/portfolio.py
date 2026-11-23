@@ -93,7 +93,7 @@ class Portfolio:
         if not self.active(sim):
             return
         m, L = sim.m, sim.ledger
-        P = L.p("hh", "small_sav")
+        P = max(0.0, L.p("hh", "small_sav") - sim.state.hist.get("pf_stock", 0.0))
         i = float(sim.L("bank.ss_rate")) / 12.0 * P
         m["int_ss"] = i
         if i != 0.0:
@@ -171,7 +171,7 @@ class Portfolio:
         # ---- gold revaluation (a valuation change of a real memo stock) and wealth
         pg = lv("bank.gold_price")
         G = h["G"] * pg / h["pg"]; h["pg"] = pg
-        N, D, C, P = L.p("hh", "currency"), L.p("hh", "deposits"), L.p("hh", "chitty"), L.p("hh", "small_sav")
+        N, D, C, P = L.p("hh", "currency"), L.p("hh", "deposits"), L.p("hh", "chitty"), max(0.0, L.p("hh", "small_sav") - s.hist.get("pf_stock", 0.0))
         V = N + G + C + D + P
         if not c["inf_on"]:
             S["C"] = C / V
@@ -230,11 +230,11 @@ class Portfolio:
             loss = min(loss, 0.9 * float(dep.sum()))
             s.cells.deposits = s.cells.deposits - loss * dep / max(float(dep.sum()), 1e-9)
             s.sc["hh_money_gap"] -= loss
-        V1 = L.p("hh", "currency") + G + L.p("hh", "chitty") + L.p("hh", "deposits") + L.p("hh", "small_sav")
+        V1 = L.p("hh", "currency") + G + L.p("hh", "chitty") + L.p("hh", "deposits") + P
         gdp12 = 12.0 * float(m.get("gdp", 1.0))
-        m["port"] = {"s": dict(S), "s_target": tgt, "s_actual": {"N": L.p("hh", "currency") / V1, "G": G / V1, "C": L.p("hh", "chitty") / V1, "D": L.p("hh", "deposits") / V1, "P": L.p("hh", "small_sav") / V1},
+        m["port"] = {"s": dict(S), "s_target": tgt, "s_actual": {"N": L.p("hh", "currency") / V1, "G": G / V1, "C": L.p("hh", "chitty") / V1, "D": L.p("hh", "deposits") / V1, "P": P / V1},
                      "V": V1, "tau": h["tau"], "B": B, "offices": h["off"], "pi_e": h["pi_e"], "pi": pi, "flows": fl, "gold_import": gold_out, "ss_collected": fl["P"],
-                     "dep_gdp": -L.p("bank", "deposits") / gdp12, "hh_dep_gdp": L.p("hh", "deposits") / gdp12, "gold_stock": G, "small_sav": L.p("hh", "small_sav"), "writeoff": wo,
+                     "dep_gdp": -L.p("bank", "deposits") / gdp12, "hh_dep_gdp": L.p("hh", "deposits") / gdp12, "gold_stock": G, "small_sav": P, "writeoff": wo,
                      "real_dep_rate": float(m["r_dep"]) - h["pi_e"], "rem": rem}
 
     # ------------------------------------------------------------------ chitty

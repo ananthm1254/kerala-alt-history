@@ -27,7 +27,7 @@ def test_dated_levers():
 
 
 def test_ceiling_caps_the_lending_rate_and_cover_rule_stays_separate():
-    sim, rows = run(48, rbk__rate_step=0.0)
+    sim, rows = run(48, rbk__rate_step=0.0, credit__slack__on=0, credit__tight_term__on=0, credit__deepen__on=0)    # the cutover spread (V3-281/282 move it by design)
     for lab, c, br, rl in rows:
         ceil = c["ceiling"]
         assert (rl <= ceil + 1e-12) if ceil > 0 else True
