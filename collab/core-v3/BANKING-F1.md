@@ -161,3 +161,74 @@ Report it; do not fit to it.
 - Gold smuggling's politics.
 
 F1 alone should move growth very little. Its job is to make deposits respond, ready for F3.
+
+
+## 9. Built (2026-11-23; V3-233 to V3-238 in ASSUMPTIONS.md)
+
+`sim/kerala_sim/core_v3/portfolio.py` (class `Portfolio`: `calibrate`, `pre`, `step`, `move_chitty`); tests `sim/tests/test_core_v3_portfolio.py` (12 tests: the seven of section 7 plus the cutover relabelling, gold and small-savings switches, chitty and INF).
+Hooks: `finance.post` calls `portfolio.step` after `_notes` (which now skips the households) and before `_reserves`; `portfolio.pre` runs after `finance.pre` (interest on small savings); `informal.step` step 5 skips its subscriptions and `form`; `households.py` adds `m['int_ss']` to the cells' interest income; `finance.post`'s BoP identity subtracts `m['port_gold_out']`; the HH-3 check in `tick.py` reads INF's notes; `state.INSTRUMENTS` gains `small_sav`. Off (`bank.port.on` 0) is bit-identical to 145cd56f.
+
+**Departures from the design, and why**
+1. **Gold stock.** The design's stock guess (0.15 of annual GDP) and its neutrality rule (cutover flow = `bank.gold_flow0`) cannot both hold: the stock would be 47 percent of household wealth. Default `bank.port.gold_calib` 1 follows the neutrality rule (stock = flow0 x income / `v_growth0`, 0.04 of GDP); 0 gives the stock guess (V3-235).
+2. **Shares reset each month.** The share path (state) moves by lambda; the holdings are set to it each month (the old rule did this for notes). Gold purchases are the gap between the path's gold and the stock, imported at `bank.gold_leak`.
+3. **Expected inflation** uses the 12-month CPI change, not the annualised monthly change (seasonal CPI).
+4. **Chitty.** The funds' cash (theta_c) is INF's own notes, relabelled out of households' notes at the cutover (needs HH-3 to read INF's notes). The design only said the cash part adds bank liquidity.
+5. **Reserve ratio re-read** after the small-savings relabelling, so month 1 has no open-market move.
+6. **Small savings Rs 18.5 crore** (16.5 x 1.12), not "about 19". **Branch growth 11.8 percent** (305 to 745 offices, 1961-69), not "about 11".
+7. **Interest on small savings** is a post made before households read their income, and enters the cells' interest income (`households.py`), so cutover income does not drop.
+8. **Failure.** Bank capital falls by the failed share as well as the bad assets (design: "banks lose equity").
+9. Not built: the tau_sov lever (held at its cutover value, as the design says), literacy.
+
+**Measured** (default path, seed 1962, shocks off, 120 months; on against `bank.port.on` 0)
+
+| | on | off |
+|---|---|---|
+| Real growth 1965-71 a year | +1.89 | +1.91 |
+| Real growth 1962-66 a year | +2.60 | +2.61 |
+| 12-month cover, Dec 1971 | 1.37 | 1.64 |
+| CPI, Dec 1971 | 793.6 | 801.9 |
+
+Bank deposits (all holders) over GDP, December, percent. Hydrogen 1E (Kerala deposits/NSDP): 10.0 in 1960, 12.1 in 1965, 13.4 in 1969. A guide only, no fit.
+
+| Year | 1962 | 1963 | 1964 | 1965 | 1966 | 1967 | 1968 | 1969 | 1970 | 1971 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| on | 13.61 | 13.50 | 13.25 | 12.59 | 11.56 | 12.59 | 13.82 | 14.17 | 13.43 | 13.57 |
+| households only (on) | 7.59 | 7.57 | 6.78 | 6.22 | 5.86 | 6.88 | 7.71 | 7.65 | 7.23 | 6.46 |
+| off | 15.83 | 16.38 | 15.98 | 15.43 | 14.68 | 15.70 | 16.77 | 16.52 | 15.71 | 16.02 |
+
+Error against Hydrogen: on +0.5 (1965) and +0.8 (1969) points; off +3.3 and +3.1. The path dips to 1966 because trend inflation reaches 9 percent (real deposit rate -4.5 percent) and recovers after (the engine's own inflation path, not a fit).
+
+Household portfolio (actual shares, percent): December 1962 notes 34.8, gold 16.8, chitty 0.9, deposits 37.0, small savings 10.6; December 1971 33.8, 19.4, 0.6, 38.3, 7.9. Trust 0.506 to 0.545 (no insurance); B 1.47 to 3.16 offices per 100,000.
+
+**Scenarios** (December values; on-path baseline in brackets)
+
+| | 1963 | 1965 | 1967 | 1969 | 1971 |
+|---|---|---|---|---|---|
+| Bank Rate +2 from 1963-01: deposit share, points | 37.4 (36.3) | 35.4 (33.2) | 37.0 (34.7) | 42.7 (40.3) | 41.6 (38.3) |
+| same: households' deposits/GDP, percent | 7.88 (7.57) | 6.75 (6.22) | 7.38 (6.88) | 8.26 (7.65) | 7.24 (6.46) |
+| same: GDP against baseline | -0.3% | -0.8% | +1.0% | -0.4% | -1.6% |
+| Branch growth 15% from 1963-01: B | 1.66 (1.61) | 2.13 (1.95) | 2.74 (2.38) | 3.53 (2.89) | 3.85 (3.16) |
+| same: deposit share, points | 36.4 (36.3) | 33.6 (33.2) | 35.7 (34.7) | 41.8 (40.3) | 40.4 (38.3) |
+| same: bank deposits/GDP, percent | 13.51 (13.50) | 12.67 (12.59) | 12.79 (12.59) | 14.54 (14.17) | 13.99 (13.57) |
+
+The rate run's GDP differences are the lending rate and the licence-rule thresholds, not the deposit side. Branch growth moves GDP by under 0.02 percent (F1 only records liquidity). The largest rise in bank deposits/GDP over any 12 months in any run is 2.5 points (limit 3.5).
+
+Failure of 3 percent of deposits in 1964-01 (write-off Rs 106 lakh, 3% x 0.5 x households' deposits):
+
+| | 1964-01 | 1964-06 | 1964-12 | 1965-12 | 1966-12 |
+|---|---|---|---|---|---|
+| Trust, no failure / failure DI 0 | 0.512 / 0.392 | 0.514 / 0.397 | 0.517 / 0.403 | 0.521 / 0.414 | 0.526 / 0.425 |
+| Trust, DI 0.75 no failure / failure | 0.521 / 0.401 | 0.563 / 0.458 | 0.606 / 0.518 | 0.674 / 0.611 | 0.723 / 0.678 |
+| Deposit share fall, DI 0, points | 0.14 | 0.75 | 1.31 | 2.12 | 2.63 |
+| Deposit share fall, DI 0.75, points | 0.14 | 0.72 | 1.18 | 1.79 | 2.12 |
+| Gold share, DI 0: no failure / failure | 17.48 / 17.58 | 17.94 / 18.47 | 18.53 / 19.47 | 20.35 / 21.98 | 21.02 / 23.04 |
+| Gold share, DI 0.75: no failure / failure | 17.48 / 17.57 | 17.81 / 18.30 | 18.10 / 18.90 | 18.96 / 20.20 | 18.59 / 20.01 |
+
+The fall is the same on impact and smaller with insurance as trust recovers faster (DI 0.75 raises trust against the no-insurance baseline by itself: 0.72 against 0.53 by 1966, so the no-failure DI run is the comparator).
+
+**Issues found**
+- Engine property, not a bug: the cover rule is a threshold. The gold drain (Rs 11 lakh in month 1) takes the 12-month cover under the trigger one quarter earlier (month 6 against 9) and the licence cut raises GDP about 0.9 percent in months 9 to 15. Gold imports drain reserves overall (cover 1.37 against 1.64 in 1971): the design's "new drain", worth a look when the user sets `bank.gold_leak`.
+- Policy decision for the user: `bank.branch_growth` default (11.8 percent to 1969, 6 percent after) is a proposed premise; gold_leak 1.0 stands for smuggled imports.
+- Real gold and the nominal flat price: with a flat rupee price and 9 percent trend inflation the gold share rises with the inflation term; a rupee price path is the lever for a real-gold story.
+- Existing tests changed with the engine (intended changes, not faults): `test_core_v3_econ.py` (loans/deposits and the reserve ratio at the cutover are read on deposits less the Rs 1,848 lakh small-savings relabelling: 0.370 and 0.161), `test_core_v3_informal.py` (the 18-month INF on/off CPI gap is 0.4 percent with the portfolio on, because INF's deposits and notes now feed bank liquidity as chitty moves; the 1e-4 bound is kept with `bank.port.on` 0), `test_core_v3_growth3.py::test_food_aid_is_a_grant_and_no_draw_on_reserves` (compares the 1966 mean of reserves, not the last month: the quarterly licence rule moves a single month's reserves by about 1,000 lakh between otherwise similar runs).
+- INF's notes relabelled at the cutover carry a matching equity claim for the owners (no net worth moves; the informal test that INF is square at the cutover holds).

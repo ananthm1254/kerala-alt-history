@@ -125,7 +125,7 @@ def test_devaluation_30pct_cpi_effect(state):
 
 def test_credit_matches_ledger_and_starts_at_the_approved_ratio(base):
     h = base.history
-    assert abs(h[0]["loans"] / h[0]["deposits"] - 3530.0 / 11391.0) < 0.02       # the approved state's ratio, 0.31 (Gemini's 0.50-0.70 band conflicts with it)
+    assert abs(h[0]["loans"] / h[0]["deposits"] - 3530.0 / (11391.0 - 1848.0)) < 0.02       # the approved state's ratio on deposits less the V3-234 small-savings relabelling (Rs 1,848 lakh), 0.31 before it (Gemini's 0.50-0.70 band conflicts with it)
     for r in h:
         assert abs(r["credit"]["loans"] - r["loans"]) < 1e-6                     # the credit core's loans are the ledger's
 
@@ -138,7 +138,7 @@ def test_credit_deposit_ratio_stays_near_the_start(base):
 
 def test_banks_reserves_follow_deposits_by_open_market_operations(base):
     L = base.ledger
-    assert abs(L.p("bank", "reserves") / -L.p("bank", "deposits") - 0.135) < 0.01
+    assert abs(L.p("bank", "reserves") / -L.p("bank", "deposits") - 0.1614) < 0.01  # V3-234: 0.135 of the old deposits, 0.161 of those less the small savings (the ratio is re-read after the relabelling)
     assert L.p("rbk", "gov_debt_dom") > 0 and L.p("bank", "gov_debt_dom") > 0
 
 

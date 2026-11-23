@@ -90,6 +90,8 @@ class InformalCredit:
         Dinf = L.p("inf", "deposits")
         form = min(form, Dinf + sub)
         net_ch = sub - form
+        if sim.portfolio.active(sim):                                      # V3-233: the households' portfolio moved the chitty to its target in finance.post; no flow here
+            net_ch, form = 0.0, -float(h["port"]["flows"]["C"])
         if abs(net_ch) > 0.0:
             L.pay("hh", "inf", net_ch, cash=False)
             L._add("hh", "chitty", net_ch); L._add("inf", "chitty", -net_ch)

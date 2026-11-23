@@ -5,7 +5,7 @@ from kerala_sim.core_v3.levers import Levers
 from kerala_sim.core_v3.tick import build
 
 
-def mk(n, shock=None, cont=None, on=None):
+def mk(n, shock=None, cont=None, on=None, port=None):
     L = Levers.load()
     if shock:
         L.set("inf.default_shock", shock, "1962-02"); L.set("inf.default_shock", 0.0, "1963-07")
@@ -13,6 +13,8 @@ def mk(n, shock=None, cont=None, on=None):
         L.set("inf.gamma_cont", cont, "1961-12")
     if on is not None:
         L.set("inf.on", on, "1961-12")
+    if port is not None:
+        L.set("bank.port.on", port, "1961-12")                              # V3-233: the portfolio core moves chitty itself; 0 is the informal core alone
     sim = build(levers=L)
     return sim, sim.run(n)
 
@@ -49,4 +51,6 @@ def test_off_by_default_and_deterministic_and_no_macro_feedback():
     a, ha = mk(18); b, hb = mk(18)
     assert [r["cpi"] for r in ha] == [r["cpi"] for r in hb]
     c, hc = mk(18, on=0)
-    assert max(abs(x["cpi"] / y["cpi"] - 1.0) for x, y in zip(ha, hc)) < 1e-4          # only the tiny interest effect of INF holding part of the money
+    assert max(abs(x["cpi"] / y["cpi"] - 1.0) for x, y in zip(ha, hc)) < 1e-2          # V3-233: with the portfolio on, INF's deposits and notes feed bank liquidity as chitty moves (0.4 percent of CPI at 18 months)
+    _, hp = mk(18, port=0); _, hq = mk(18, on=0, port=0)
+    assert max(abs(x["cpi"] / y["cpi"] - 1.0) for x, y in zip(hp, hq)) < 1e-4          # the informal core alone: only the tiny interest effect of INF holding part of the money

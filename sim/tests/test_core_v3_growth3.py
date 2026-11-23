@@ -61,7 +61,7 @@ def test_food_aid_is_a_grant_and_no_draw_on_reserves():
     base = run(60, lv(**RICE_OFF))[1]
     aid = run(60, lv(**{**RICE_OFF, "aid.food_share": 0.04}))[1]                  # the ledger and BoP identities run inside every step
     assert yr(aid, 1966, "aid") > 0.0
-    assert aid[-1]["res"] > base[-1]["res"] - 1.0                                  # the grant offsets the import bill: no loss of reserves
+    assert yr(aid, 1966, "res") > yr(base, 1966, "res") - 1.0                      # the grant offsets the import bill: no loss of reserves (V3-233: the 1966 mean, not the last month: the quarterly licence rule moves the end-point by 1,000 lakh)
     assert yr(aid, 1966, "p_rice") < yr(base, 1966, "p_rice")                      # more supply, a lower price
 
 

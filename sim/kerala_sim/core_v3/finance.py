@@ -222,9 +222,11 @@ class Finance:
         # ---- credit (demand-driven, capped), then liquidity: notes and bank reserves
         self._credit(sim)
         self._notes(sim)
+        if sim.portfolio.active(sim):                                    # V3-233: the households' portfolio (trust, shares, gold, small savings, chitty, notes and deposits)
+            sim.portfolio.step(sim)
         self._reserves(sim)
         # ---- balance of payments: the change in reserves is the sum of the abroad flows (aid and debt service included)
-        m["bop_flows"] = (sum(a for k, f_, t, a in P if f_ == "row") - sum(a for k, f_, t, a in P if t == "row")) + aid - red_ext
+        m["bop_flows"] = (sum(a for k, f_, t, a in P if f_ == "row") - sum(a for k, f_, t, a in P if t == "row")) + aid - red_ext - m.get("port_gold_out", 0.0)
         m["bop_dR"] = L.fx_reserves() - fx0
         h["proj_credit_due"] = (float(sim.L("credit.proj.share")) * float(m["Plan"]) + float(sim.L("credit.proj.lakh_pa")) / 12.0) if float(sim.L("credit.terms")) > 0.0 else 0.0
         self._cover_rule(sim)
@@ -312,7 +314,7 @@ class Finance:
     def _notes(self, sim) -> None:
         """Hold the notes share of each private holder's money at its cutover value (the treasury handles notes on the ration flows in the legacy)."""
         cal, L = sim.state.cal, sim.ledger
-        for who in ("hh", "firm"):
+        for who in (("firm",) if sim.portfolio.active(sim) else ("hh", "firm")):          # V3-233: with the portfolio core the households' notes and deposits are set there
             cur, dep = L.p(who, "currency"), L.p(who, "deposits")
             want = cal["cur_share"][who] * (cur + dep)
             d = want - cur

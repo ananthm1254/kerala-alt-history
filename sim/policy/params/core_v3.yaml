@@ -4899,3 +4899,196 @@ levers:
     tier: policy
     unit: "share"
     value: 0.5
+  bank.port.on:
+    note: 'V3-233 (banking F1): the households money portfolio sets the households notes and deposits, chitty, small savings and gold; 1 = on, 0 = the old path (fixed notes share, chitty by the branch-reach formula), bit-identical'
+    tier: policy
+    unit: switch
+    value: 1
+  bank.port.gold.on:
+    note: 'V3-233: gold in the portfolio (a real memo asset bought abroad); 0 = no gold (share 0)'
+    tier: policy
+    unit: switch
+    value: 1
+  bank.port.ss.on:
+    note: 'V3-233: small savings (POSB, certificates) in the portfolio, a government liability; 0 = none (share 0)'
+    tier: policy
+    unit: switch
+    value: 1
+  bank.port.lambda:
+    note: 'V3-233: monthly speed of the share path toward its softmax target (Neon 0.02-0.06)'
+    tier: calibration
+    unit: per month
+    value: 0.04
+  bank.port.beta_rd:
+    note: 'V3-233: response of the deposit share (against notes) to the real deposit rate, deviation from the cutover, clipped to -0.15..+0.20 (Neon 4-8)'
+    tier: calibration
+    unit: x
+    value: 6.0
+  bank.port.beta_b:
+    note: 'V3-233: response of the deposit share to ln((B+b0)/(B0+b0)), B = bank offices per 100,000 people (Neon 0.45-0.85)'
+    tier: calibration
+    unit: x
+    value: 0.65
+  bank.port.beta_tau:
+    note: 'V3-233: response of the deposit share to trust in the banks (Neon 0.8-1.5)'
+    tier: calibration
+    unit: x
+    value: 1.1
+  bank.port.beta_rem:
+    note: 'V3-233: response of the deposit share to the remittance share of household income against the cutover (Neon 1.5-3)'
+    tier: calibration
+    unit: x
+    value: 2.0
+  bank.port.beta_rp:
+    note: 'V3-233: response of the small-savings share to its real rate (design value 4; no range given)'
+    tier: calibration
+    unit: x
+    value: 4.0
+  bank.port.beta_rc:
+    note: 'V3-233: response of the chitty share to its real rate (design value 3)'
+    tier: calibration
+    unit: x
+    value: 3.0
+  bank.port.gamma_bc:
+    note: 'V3-233: chitty loses share as branch density rises (design value 0.4)'
+    tier: calibration
+    unit: x
+    value: 0.4
+  bank.port.beta_pig:
+    note: 'V3-233: gold gains share when expected inflation rises above its cutover level (design value 3)'
+    tier: calibration
+    unit: x
+    value: 3.0
+  bank.port.beta_taug:
+    note: 'V3-233: gold gains share when trust in the banks falls (design value 0.8)'
+    tier: calibration
+    unit: x
+    value: 0.8
+  bank.port.b0:
+    note: 'V3-233: the offset in ln((B+b0)/(B0+b0)) (design 1.0)'
+    tier: calibration
+    unit: offices per 100000
+    value: 1.0
+  bank.port.d_ceiling:
+    note: 'V3-233: the deposit share of household wealth is capped here'
+    tier: calibration
+    unit: share
+    value: 0.70
+  bank.port.n_floor:
+    note: 'V3-233: notes cannot fall below this share of liquid money (notes, deposits, chitty, small savings): transactions need notes'
+    tier: calibration
+    unit: share
+    value: 0.15
+  bank.port.theta_c:
+    note: 'V3-233: the share of the chitty funds liabilities held as notes by the funds (INF notes, relabelled out of household notes at the cutover); moving it changes bank liquidity (design 0.2)'
+    tier: calibration
+    unit: share
+    value: 0.2
+  bank.port.gold_calib:
+    note: 'V3-233: 1 = the gold stock at the cutover is set so that wealth growth buys bank.gold_flow0 (the design neutrality rule, a departure from the stock guess); 0 = the stock guess gold0_gdp x annual GDP'
+    tier: calibration
+    unit: switch
+    value: 1
+  bank.port.gold0_gdp:
+    note: 'V3-233: GUESS: Indian household gold stocks were 10-20 percent of GDP; used only when gold_calib is 0'
+    tier: calibration
+    unit: share of annual GDP
+    value: 0.15
+  bank.port.v_growth0:
+    note: 'V3-233: ESTIMATE of the annual nominal growth of household wealth at the cutover, measured on the old path: households notes and deposits grew 8.4 percent a year over the first 23 months and 5.5 in the first year, rounded to 0.08; with gold_flow0 it fixes the gold stock'
+    tier: calibration
+    unit: rate a year
+    value: 0.08
+  bank.port.ss0_crore:
+    note: 'V3-233: Kerala POSB and small savings outstanding, Rs crore, 1960 (Hydrogen 1G, an estimate)'
+    tier: calibration
+    unit: Rs crore
+    value: 16.5
+  bank.port.ss_sc_uplift:
+    note: 'V3-233: ESTIMATE: South Canara added pro rata by population, about +12 percent'
+    tier: calibration
+    unit: share
+    value: 0.12
+  bank.port.offices0:
+    note: 'V3-233: bank offices at the cutover: Kerala 242 (1961, Hydrogen 1A) plus South Canara about 63 (interpolated from 61 in 1960 and 144 in 1969)'
+    tier: calibration
+    unit: offices
+    value: 305.0
+  bank.branch_growth:
+    changes:
+    - from: 1970-01
+      value: 0.06
+    note: 'V3-233: yearly growth of bank offices. Default = the real Kerala plus South Canara path to 1969 (305 in 1961 to 745 in 1969, 11.8 percent a year, commercial expansion before the social-banking push), then 6 percent a year (GUESS, a no-policy trend). A PROPOSED PREMISE for the user to confirm; the policy lever is a dated value above it (a licensing rule). Drives B in the portfolio'
+    tier: policy
+    unit: rate a year
+    value: 0.118
+  bank.gold_flow0:
+    note: 'V3-233: GUESS: net gold purchases at the cutover as a share of annual household income (old path had no gold leak)'
+    tier: calibration
+    unit: share of annual household income
+    value: 0.003
+  bank.gold_price:
+    note: 'V3-233: gold price index in rupees (1.0 at the cutover), a dated path; flat by default. Revalues the gold stock (a valuation change, not a flow)'
+    tier: policy
+    unit: index
+    value: 1.0
+  bank.gold_leak:
+    note: 'V3-233: share of net gold purchases that is imported (pays the rest of the world, drains reserves); the rest is gold changing hands inside the kingdom (no aggregate change). In 1961 India banned gold imports and real gold came by smuggling; here the choice is the users'
+    tier: policy
+    unit: share
+    value: 1.0
+  bank.gold_export:
+    note: 'V3-233: 1 = net gold sales are exported (the rest of the world pays deposits and reserves rise); 0 = sales stay inside the kingdom (gold stock does not fall)'
+    tier: policy
+    unit: switch
+    value: 0
+  bank.ss_rate:
+    note: 'V3-233: interest on small savings, paid by the government (default 0.04, the cutover rate)'
+    tier: policy
+    unit: rate a year
+    value: 0.04
+  bank.di_coverage:
+    note: 'V3-233: DI, the insured share of deposits. 0 by default: the kingdom has no insurance scheme (India DIC of 1962 is Indias)'
+    tier: policy
+    unit: share
+    value: 0.0
+  bank.fail_share:
+    note: 'V3-233: Fail, the share of deposits in banks that fail in the month; a dated shock, 0 by default (a Palai-like event is 0.03 for one month)'
+    tier: policy
+    unit: share
+    value: 0.0
+  bank.fail_loss:
+    note: 'V3-233: share of the deposits in failed banks that is lost (design 0.5); households lose fail_share x (1 - DI) x loss of their deposits, the insured part paid by the government (transfer:di)'
+    tier: calibration
+    unit: share
+    value: 0.5
+  bank.trust.tau0:
+    note: 'V3-233: trust in the banks at the cutover, after the 1960 Palai failure (design 0.50)'
+    tier: calibration
+    unit: index
+    value: 0.50
+  bank.trust.tau_bar:
+    note: 'V3-233: the level trust recovers toward with deposit insurance (design 0.90)'
+    tier: calibration
+    unit: index
+    value: 0.90
+  bank.trust.tau_base:
+    note: 'V3-233: the level trust recovers toward without insurance (slow recovery, design 0.60)'
+    tier: calibration
+    unit: index
+    value: 0.60
+  bank.trust.k_ins:
+    note: 'V3-233: monthly speed of trust toward tau_bar per unit of DI (design 0.03)'
+    tier: calibration
+    unit: per month
+    value: 0.03
+  bank.trust.k_calm:
+    note: 'V3-233: monthly speed of trust toward tau_base (design 0.005)'
+    tier: calibration
+    unit: per month
+    value: 0.005
+  bank.trust.k_fail:
+    note: 'V3-233: trust lost per unit of failed deposit share (design 4)'
+    tier: calibration
+    unit: x
+    value: 4.0
