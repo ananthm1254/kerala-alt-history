@@ -60,6 +60,8 @@ class ExportSlide:
         s, m, cal, h = sim.state, sim.m, sim.state.cal, sim.state.hist
         L = sim.L
         wp = np.asarray(cal["world_price"], float)
+        idx = float(cal.get("import_world_idx", 1.0)) if float(L("export.slide.deflate")) > 0 else 1.0
+        wr = wp / idx                                                              # the price against the world price level (Neon review: a structural fall is not a cycle)
         rate = np.asarray(L("export.slide.rate"), float)
         fixed = np.asarray(L("export.slide.base"), float)
         nb = int(L("export.slide.months"))
@@ -71,7 +73,7 @@ class ExportSlide:
             pg = float(w @ wp) + (1.0 - float(w.sum()))
             val += float(X[sectors[g]]) * (w * wp) / max(pg, 1e-9)
         base = np.array([float(np.mean(self.ring[i][-nb:])) if fixed[i] <= 0 else fixed[i] for i in range(5)])
-        rel = wp / np.maximum(base, 1e-9)
+        rel = wr / np.maximum(base, 1e-9)
         duty = np.where(rel > 1.0, rate * val * (1.0 - 1.0 / np.maximum(rel, 1e-9)), 0.0)
         self.below = np.where(rel < 1.0, self.below + 1, 0)
         want = np.where((rel < 1.0) & (self.below >= after), rate * val * (1.0 / np.maximum(rel, 1e-9) - 1.0), 0.0)
@@ -80,11 +82,12 @@ class ExportSlide:
         rel_amt = np.minimum(want, self.fund + into)
         self.fund = self.fund + into - rel_amt
         for i in range(5):
-            self.ring[i].append(float(wp[i]))
+            self.ring[i].append(float(wr[i]))
             del self.ring[i][0]
         d, r = float(duty.sum()), float(rel_amt.sum())
         m["transfers"] = m["transfers"] + r
-        m["slide"] = {"duty": d, "release": r, "to_fund": float(into.sum()), "fund": float(self.fund.sum()), "rel": rel.copy(), "base": base, "value": val}
+        m["export_duty_eff"] = np.where(val > 0, duty / np.maximum(val, 1e-9), 0.0)      # the effective duty rate by channel (share of its export value), for the world-prices core to read instead of stacking its own
+        m["slide"] = {"duty": d, "release": r, "to_fund": float(into.sum()), "fund": float(self.fund.sum()), "eff": m["export_duty_eff"].copy(), "rel": rel.copy(), "base": base, "value": val}
         m["slide_fund_move"] = float(into.sum()) - r
         m["slide_duty"] = d
         m["slide_revenue"] = d - float(into.sum())

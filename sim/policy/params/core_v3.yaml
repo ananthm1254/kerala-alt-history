@@ -5532,3 +5532,8 @@ levers:
     tier: calibration
     unit: "x"
     value: 2.0
+  export.slide.deflate:
+    note: "V3-249 amendment (Neon review): 1 = the world price is deflated by the world price level (the import price index, world.import_inflation) before it is set against its 36-month base, so a general rise or fall of world prices is not read as a commodity boom or bust; 0 = nominal prices. Moot while world.import_inflation is 0"
+    tier: calibration
+    unit: "switch"
+    value: 1

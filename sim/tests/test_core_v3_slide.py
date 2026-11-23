@@ -62,3 +62,11 @@ def test_shocks_run_keyed():
     _, a = run(18, shocks=True, seed=7)
     _, b = run(18, shocks=True, seed=7)
     assert [r["gfund"] for r in a] == [r["gfund"] for r in b]
+
+
+def test_effective_duty_is_published_and_deflation_changes_the_base():
+    sim, a = run(18, (("export.slide.base", [0.5, 0.5, 0.5, 0.0, 0.0]),))
+    assert a[5]["slide"]["eff"][0] > 0 and a[5]["slide"]["eff"][0] <= 0.5 and a[5]["slide"]["eff"][4] == 0.0
+    _, d = run(30, (("export.slide.deflate", 0.0),))
+    _, e = run(30)
+    assert [r["slide"]["base"].tolist() for r in d] != [r["slide"]["base"].tolist() for r in e]
