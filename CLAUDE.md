@@ -56,8 +56,8 @@ works, update the relevant file so future sessions know, and mention it to the u
   and always carry the ALTERNATE HISTORY tag.
 
 ## Core v3 (experimental engine rebuild)
-- A compact monthly stock-flow engine on branch `exp/core-v3`, worktree `C:\Users\anant\kerala-oc\core-v3`. The year cycle still runs
-  on the World engine, until the 1961 rerun on v3 (`collab/core-v3/BRIEF.md` section 13) passes.
+- A compact monthly stock-flow engine on branch `exp/core-v3`, worktree `C:\Users\anant\kerala-oc\core-v3`. **From 1962 the year cycle
+  runs on v3** (user, 2026-11-23), through `kerala_sim.core_v3.year` (plan: `collab/core-v3/V3-1962-PLAN.md`); 1952-61 ran on the World engine.
 - Start with `collab/core-v3/BRIEF.md`: section 12 is the build order and section 14 is how a new core is built and handled. The record
   is in `REPORT.md`, `ASSUMPTIONS.md` (V3-n) and `QUIRKS.md`. Levers live in `sim/policy/params/core_v3.yaml`.
 - New v3 cores are switched on by default and tested, with the off path (`<core>.on` 0) kept and tested (user, 2026-11-22). The round-3 cores
