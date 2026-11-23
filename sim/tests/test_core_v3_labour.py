@@ -48,7 +48,7 @@ def test_cutover_month_is_neutral():
 
 def test_baseline_mandays_and_the_price_crisis(run):
     _, md = run
-    base = float(Levers.load().at("labour.mandays0", "1962-01")) / 12.0
+    base = float(Levers.load().at("labour.adapt_mandays0", "1962-01")) / 12.0
     assert abs(md["1962-01"] / base - 1.0) < 0.15
     assert md["1966-12"] > 1.5 * base                             # 1964-66 inflation erodes real wages: more disputes
 

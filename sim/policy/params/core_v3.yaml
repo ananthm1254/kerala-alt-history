@@ -6082,3 +6082,23 @@ levers:
     tier: calibration
     unit: "x"
     value: 0.3
+  labour.adapt:
+    note: "V3-256: 1 = the strike-level fixes of V3-256 (the baseline prevalence includes the lockout onset; rounds are triggered by the erosion net of the DA, not the gross CPI rise; mandays0 re-grounded on Hydrogen item 5); 0 = the V3-68 path, bit-identical"
+    tier: calibration
+    unit: switch
+    value: 1
+  labour.adapt_mandays0:
+    note: "V3-256: mandays lost a year at the 1961 baseline when labour.adapt is on: Hydrogen item 5 real Kerala 1,004 (1957), 1,058 (1960), 869 (1965) thousand, mean about 0.98 million; the V3-68 note's x1.35 kingdom multiplier is dropped (conflict logged: the series is already the state's). An estimate"
+    tier: calibration
+    unit: million mandays a year
+    value: 1.0
+  labour.adapt_trigger_net:
+    note: "V3-256: the net real-wage erosion since the last settlement that calls a bargaining round early when labour.adapt is on (the old gross CPI trigger 0.12 in params/labour.yaml double-counted the DA paid between rounds); GUESS, kept at the legacy 0.12"
+    tier: calibration
+    unit: share
+    value: 0.12
+  labour.adapt_anchor:
+    note: "V3-256: 1 = with labour.adapt, a unit's density target is its own 1961 density (moved only by literacy and the IR-law lever), so 1961 is a steady state (BRIEF section 14 point 4); 0 = the density_target trend (0.30 to 0.55 for coir: a trend no driver produces, about +37 percent on 1971 mandays)"
+    tier: calibration
+    unit: switch
+    value: 1

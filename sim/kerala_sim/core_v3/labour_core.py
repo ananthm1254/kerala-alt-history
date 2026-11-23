@@ -78,7 +78,7 @@ class LabourCore:
                 "blocs": np.array(u["blocs"], float) / max(sum(u["blocs"]), 1e-12),
                 "W": 1.0, "W0": 1.0, "rounds": True, "mil": float(leg["mil"]) if leg else float(u["mil"]),
                 "next": leg["next"] if leg else str(u["first_due"]), "last": leg["last"] if leg else sim.cut, "W_last": 1.0,
-                "a": 0.0, "D": 0.0, "on": False, "G": 0.0, "S": 0.0,
+                "U0": dens, "a": 0.0, "D": 0.0, "on": False, "G": 0.0, "S": 0.0,
             }
         ch = s.hist["cpi_hist"]
         self.infl0 = float(ch[-1] / ch[-13] - 1.0) if len(ch) >= 13 else float(L("labour.infl_base"))     # the inflation the 1961 baseline carries
@@ -86,6 +86,7 @@ class LabourCore:
         self.lit0 = self._lit(sim)
         self.gov0 = self._gov_blocs(sim)
         # baseline: the expected dispute share each unit carries in the 1961 accounts (no gap, base inflation, cutover density and ministry)
+        self.adapt = float(L("labour.adapt")) > 0.0
         lam0, lam1 = float(L("labour.settle_lam0")), float(L("labour.mediation_gain"))
         med = float(L("labour.mediation"))
         self.h1 = 1.0 - math.exp(-lam0 * (1.0 + lam1 * med))
@@ -93,12 +94,12 @@ class LabourCore:
         emp = np.asarray(s.sec.employment, float)
         raw = 0.0
         for u in self.units.values():
-            pr = p0 + self.bp["p0"] / self.bp["round_months"]
+            pr = p0 + self.bp["p0"] / self.bp["round_months"] + (float(L("labour.lockout0")) if self.adapt else 0.0)       # V3-256: the baseline carries the lockout onset the run adds
             raw += u["share"] * pr / (pr + self.h1) * min(0.35, u["U"] * u["phi"]) * emp[u["sec"]] * DAYS * 12.0 / 1e6
-        self.size = min(1.0, float(L("labour.mandays0")) / max(raw, 1e-12))    # dispute size: the baseline mandays lost a year fix the share out in a dispute
+        self.size = min(1.0, float(L("labour.adapt_mandays0" if self.adapt else "labour.mandays0")) / max(raw, 1e-12))    # dispute size: the baseline mandays lost a year fix the share out in a dispute
         for k, u in self.units.items():
             u["beta0"] = logit(p0) - self._x(sim, u, gap=0.0, infl=0.0, du=0.0, gov=self.gov0)
-            pr = p0 + self.bp["p0"] / self.bp["round_months"]
+            pr = p0 + self.bp["p0"] / self.bp["round_months"] + (float(L("labour.lockout0")) if self.adapt else 0.0)
             u["a"] = pr / (pr + self.h1)
             u["S"] = min(0.35, u["U"] * u["phi"] * self.size)
             u["a0"], u["S0"] = u["a"], u["S"]
@@ -177,7 +178,7 @@ class LabourCore:
         rows = []
         for k, u in self.units.items():
             # density and blocs
-            tgt = u["U_t"] * (1.0 + float(L("labour.density_lit")) * (lit - self.lit0)) * (1.0 + float(L("labour.density_law")) * float(L("labour.ir_law")))
+            tgt = (u["U0"] if (self.adapt and float(L("labour.adapt_anchor")) > 0.0) else u["U_t"]) * (1.0 + float(L("labour.density_lit")) * (lit - self.lit0)) * (1.0 + float(L("labour.density_law")) * float(L("labour.ir_law")))
             u["U"] = float(np.clip(u["U"] + a_u * (tgt - u["U"]), 0.0, 0.95))
             bt = u["blocs"] * (1.0 + float(L("labour.bloc_gov_gain")) * (gov - self.gov0))
             u["blocs"] = u["blocs"] + a_b * (bt / max(bt.sum(), 1e-12) - u["blocs"])
@@ -188,7 +189,7 @@ class LabourCore:
                          - float(L("labour.l_irlaw")) * float(L("labour.ir_law")))
             # bargaining round
             p_round, rise = 0.0, 0.0
-            if u["rounds"] and (label >= u["next"] or cpi / self.cpi_last[k] - 1.0 >= self.bp["trigger"]):
+            if u["rounds"] and (label >= u["next"] or (gap >= float(L("labour.adapt_trigger_net")) if self.adapt else cpi / self.cpi_last[k] - 1.0 >= self.bp["trigger"])):
                 cap = float(sec.util[u["sec"]] / max(s.cal["uref"][u["sec"]], 1e-9)) if s.cal["uref"][u["sec"]] > 0 else 1.0
                 dd, oo = bg.demand(self.bp, gap, cap, u["mil"]), bg.offer(self.bp, gap, cap)
                 b = bg.power(self.bp, u["U"], u["mil"]) + float(L("labour.prolabour_gain")) * float(gov[0])
