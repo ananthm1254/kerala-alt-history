@@ -255,22 +255,37 @@ class Households:
         k = cal.setdefault("kal", {"pi0": pi, "r0": r_real, "share0": base / max(float(m.get("gdp", 1.0)), 1e-9) if "gdp" in m else base / max(float(cal["gdp0"]), 1e-9), "sur0": sur / max(float(ch[-1] / cal["cpi_ref"]), 1e-9), "hist": []})
         K = float(cal["gate"]["K"]) if "gate" in cal and L("gate.on") > 0 else 1.0
         g_e = L("invest.g0") if g_obs is None else float(g_obs)
+        cap_on = bool(cal.get("cap_on"))
+        eps_g = L("cap.eps_g") if cap_on else L("invest.eps_g")                # V3-268: the on-branch's growth semi-elasticity
         raw = (1.0 + L("invest.eps_pi") * (pi / max(k["pi0"], 1e-9) - 1.0) + L("invest.eps_u") * (h.get("u_dl", 1.0) - 1.0) - L("invest.eps_r") * (r_real - k["r0"])
-               + L("invest.eps_g") * (g_e - L("invest.g0")) + L("invest.phi_inf") * (K - 1.0))
+               + eps_g * (g_e - L("invest.g0")) + L("invest.phi_inf") * (K - 1.0))
         if L("hartals.on") > 0.0 and "hartals" in h:                      # V3-255: the hurdle premium of the unrest stocks, an interest-rate-like term
             raw -= L("invest.eps_r") * float(h["hartals"]["rho_bar"])
-        mult = float(np.clip(raw, L("invest.lo"), L("invest.hi")))
         hist = k["hist"]
-        if len(hist) >= 12:
-            mult = min(mult, hist[-12] + L("invest.ramp_pts") / 100.0 / max(k["share0"], 1e-9))
+        if cap_on:                                                        # V3-268: partial adjustment to I*, which grows with the capital stock; no hard clip, no ramp pin
+            K0s = np.asarray(cal["cap"]["K0"], float)
+            kr = float(np.asarray(h.get("K", K0s), float).sum()) / max(float(K0s.sum()), 1e-9)
+            i_star = base * max(raw, 0.0) * kr
+            i_prev = float(h.get("inv_prev", base))
+            mult = (i_prev + L("cap.lam_i") * (i_star - i_prev)) / max(base, 1e-9)
+            hist.append(mult)
+            hist_k = k.setdefault("hist_i", [])
+            hist_k.append(base * mult)
+            del hist_k[:-13]
+        else:
+            mult = float(np.clip(raw, L("invest.lo"), L("invest.hi")))
+            if len(hist) >= 12:
+                mult = min(mult, hist[-12] + L("invest.ramp_pts") / 100.0 / max(k["share0"], 1e-9))
         fin = float("inf")
-        if mult > 1.0 and L("invest.fin_on") > 0.0:
+        if mult > 1.0 and L("invest.fin_on") > 0.0 and not (cap_on and L("credit.term.on") > 0.0):   # V3-269: with term credit the financing cap is B2's
             re_extra = L("invest.ret_share") * max(0.0, sur / max(float(ch[-1] / cal["cpi_ref"]), 1e-9) - k["sur0"])
             if L("fix.fin_cap.on") > 0.0:
                 re_extra *= float(ch[-1] / cal["cpi_ref"])                      # V3-228: the retained-profit term in nominal terms, like credit room, FDI and base
             fin = 1.0 + (re_extra + L("invest.credit_share") * float(h.get("credit_room", 0.0)) + float(m.get("fdi_in", 0.0))) / max(base, 1e-9)
             mult = max(1.0, min(mult, fin))
-        hist.append(mult)
+        if not cap_on:
+            hist.append(mult)
+        h["inv_prev"] = base * mult
         m["kal"] = {"raw": raw, "mult": mult, "fin_cap": fin, "pi": pi / max(k["pi0"], 1e-9), "r_real": r_real, "g_e": g_e, "K": K}
         return mult
 

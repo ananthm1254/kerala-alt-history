@@ -39,6 +39,7 @@ from .health_core import HealthCore
 from .statecap_core import StateCapCore
 from .project_gate import ProjectGate
 from .infra_core import InfraCore
+from .capital_core import CapitalCore
 from .works import Works
 from .rer import RealRate
 from .groups_core import GroupsCore
@@ -79,6 +80,7 @@ class Sim:
         self.demand = DemandCore(); self.fiscal = Fiscal(); self.finance = Finance(); self.informal = InformalCredit(); self.portfolio = Portfolio(); self.gate = ProjectGate(); self.rer = RealRate(); self.groups = GroupsCore(); self.demography = Demography(); self.labour = LabourCore(); self.diffusion = DiffusionCore(); self.education = EducationCore(); self.health = HealthCore()
         self.works = Works()
         self.infra = InfraCore()                                                       # V3-104: the physical infrastructure stocks and what they constrain (infra.on)
+        self.capital = CapitalCore()                                               # V3-268: the sector capital stock, the WIP pipeline and capacity = A M K / (12 nu) (cap.v2.on)
         self.urban = UrbanCore()                                                   # V3-204: urban reporter (urban.on)
         self.sport = SportCore()                                                   # V3-205: sport reporter (sport.on)
         self.hartals = HartalsCore()                                               # V3-255: strike reputation, hartal risk, lost days, hurdle premium, firm entry and exit (hartals.on)
@@ -94,7 +96,7 @@ class Sim:
         self.support = ExportSupport()                                             # V3-250: export credit and the export promotion stock (export.credit.on, export.promo.on)
         self.hazards = HazardCore()                                                # V3-202: floods, landslides, cyclones (hazard.on)
         self.order = [self.world.step, self.wprices.step, self.env.step, self.diffusion.step, self.crop.step, self.india.step, self.rer.pre, self.finance.pre, self.portfolio.pre, self.education.step, self.health.rates, self.demography.step, self.education.after, self.health.after, self.fiscal.plan, self.crop.pay_grants, self.education.money, self.health.money, self.hazards.step, self.env.pay, self.justice.pay, self.slide.step, self.support.step, self.wprices.quota, self.abkari.step, self.fish.step, self.gate.step, self.labour.step, self.pricing.step, self.fiscal.ration_costs, self.works.step, self.infra.step,
-                      self.production.step, self.rer.post, self.households.step, self.demand.step, self.fiscal.settle, self.finance.post, self.informal.step]
+                      self.production.step, self.rer.post, self.households.step, self.demand.step, self.fiscal.settle, self.finance.post, self.capital.step, self.informal.step]
         self.growth = ProdCore() if growth else None
         self.order.append(self.groups.step)
         if self.growth is not None:
@@ -144,7 +146,7 @@ class Sim:
 
     def _calibrate(self) -> None:
         self.m = {"posts": []}
-        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.fiscal, self.finance, self.informal, self.portfolio, self.gate, self.works, self.rer, self.groups, self.demography, self.labour, self.diffusion, self.education, self.health, self.infra, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else []), self.statecap, self.culture, self.facades, self.hazards, self.slide, self.support, self.wprices, self.abkari, self.fish, self.env, self.justice, self.urban, self.sport, self.ownership, self.fdi, self.payroll, self.hartals):
+        for c in (self.world, self.crop, self.india, self.pricing, self.production, self.households, self.demand, self.capital, self.fiscal, self.finance, self.informal, self.portfolio, self.gate, self.works, self.rer, self.groups, self.demography, self.labour, self.diffusion, self.education, self.health, self.infra, *([self.growth] if self.growth is not None else []), *([self.politics] if self.politics is not None else []), *([self.legislature] if self.legislature is not None else []), *([self.government] if self.government is not None else []), *([self.land] if self.land is not None else []), *([self.society] if self.society is not None else []), self.statecap, self.culture, self.facades, self.hazards, self.slide, self.support, self.wprices, self.abkari, self.fish, self.env, self.justice, self.urban, self.sport, self.ownership, self.fdi, self.payroll, self.hartals):
             c.calibrate(self)
         self.state.cal["calibrated"] = True
 

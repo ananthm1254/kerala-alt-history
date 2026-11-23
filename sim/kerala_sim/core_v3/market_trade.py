@@ -251,8 +251,14 @@ class DemandCore:
         X_nom = xs * q * np.where(np.arange(13) < 4, m["bd"], p)
         X_nom = np.where(np.arange(13) == 4, xs * q * p, X_nom)
         X_nom[7] += m.get("works_X", 0.0)                                              # V3-88: the works' and the export zone's sales abroad
+        if m.get("cap_on") and "fdi" in m:                                             # V3-268: the completed export-class FDI capital's output is exported
+            kf7 = float(np.asarray(m["fdi"].get("K", np.zeros(13)), float)[7])
+            if kf7 > 0.0 and float(np.asarray(sim.L("fdi.export_class"), float)[7]) > 0.0:
+                X_nom[7] += float(sim.L("cap.fdi_x")) * kf7 / (12.0 * max(float(sim.L("cap.icor_ftz")), 1e-9)) * p[7]
         if "infra" in m:                                                          # V3-107: port congestion cuts the export volume (infra_core)
             X_nom = X_nom * m["infra"]["f_port"]
+            if m.get("cap_on"):                                                   # V3-271: the port capacity an export bonus (capital block)
+                X_nom = X_nom * float(m.get("infra_xport", 1.0))
         m["X_s"] = X_nom
         # ---- imports (behavioural, Armington) before demand so that spill into domestic demand is known
         sig = np.array(sim.L("import.sigma"), float)
@@ -346,26 +352,27 @@ class DemandCore:
         h["sales_ema"] = h["sales_ema"] + (D_real - h["sales_ema"]) / 12.0
         if "rice_dref" in h:
             h["rice_dref"] = h["rice_dref"] + (float(D_real[RICE]) - h["rice_dref"]) / 12.0                                    # V3-265
-        # ---- capacity: investment (real) over ICOR less depreciation
+        # ---- capacity: investment (real) over ICOR less depreciation (the old path; V3-268 cap.v2.on replaces it with the capital stock in capital_core)
         Ireal_tot = I_real
-        icor, dep = float(sim.L("capacity.icor")), float(sim.L("capacity.depreciation"))
-        sl = np.array([0, 1, 2, 3, 4, 5])
-        dl = DL_FIX if float(sim.L("fix.dl_shared.on")) > 0.0 else np.array([6, 7, 8, 9, 10])        # V3-230
-        w_cap = np.zeros(13)
-        w_cap[sl] = sec.cap[sl] * np.array(sim.L("capacity.share"), float)[sl]
-        dcap = w_cap / max(float(sec.cap.sum() - sec.cap[PAE]), 1e-9) * Ireal_tot / (icor * 12.0) - dep / 12.0 * sec.cap
-        # V3-29: in the demand-led sectors capacity follows output (an accelerator), so their prices do not drift with a fixed split of investment
-        lam_c = float(sim.L("capacity.accelerator"))
-        dcap[dl] = np.maximum(lam_c * (q[dl] / np.maximum(cal["uref"][dl], 1e-9) - sec.cap[dl]), -dep / 12.0 * sec.cap[dl])
-        pull = float(sim.L("prod.cap_pull"))                                      # V3-39: the prod kernel's real value-added growth, from the v3 investment
-        if pull > 0.0 and "prod_gm" in h:
-            dcap[sl] = (1.0 - pull) * dcap[sl] + pull * sec.cap[sl] * h["prod_gm"][sl]
-        if "inv_drag" in m:                                                     # V3-68: the militancy reputation drags capacity growth (labour.on)
-            dcap = np.where(dcap > 0, dcap * m["inv_drag"], dcap)
-        dcap[PAE] = 0.0
-        if cal.get("crop_on"):                                                    # V3-65: land, palms and trees are the crop layer's capacity: held here
-            dcap[:3] = 0.0
-        sec.cap = sec.cap + dcap
+        if not cal.get("cap_on"):
+            icor, dep = float(sim.L("capacity.icor")), float(sim.L("capacity.depreciation"))
+            sl = np.array([0, 1, 2, 3, 4, 5])
+            dl = DL_FIX if float(sim.L("fix.dl_shared.on")) > 0.0 else np.array([6, 7, 8, 9, 10])        # V3-230
+            w_cap = np.zeros(13)
+            w_cap[sl] = sec.cap[sl] * np.array(sim.L("capacity.share"), float)[sl]
+            dcap = w_cap / max(float(sec.cap.sum() - sec.cap[PAE]), 1e-9) * Ireal_tot / (icor * 12.0) - dep / 12.0 * sec.cap
+            # V3-29: in the demand-led sectors capacity follows output (an accelerator), so their prices do not drift with a fixed split of investment
+            lam_c = float(sim.L("capacity.accelerator"))
+            dcap[dl] = np.maximum(lam_c * (q[dl] / np.maximum(cal["uref"][dl], 1e-9) - sec.cap[dl]), -dep / 12.0 * sec.cap[dl])
+            pull = float(sim.L("prod.cap_pull"))                                      # V3-39: the prod kernel's real value-added growth, from the v3 investment
+            if pull > 0.0 and "prod_gm" in h:
+                dcap[sl] = (1.0 - pull) * dcap[sl] + pull * sec.cap[sl] * h["prod_gm"][sl]
+            if "inv_drag" in m:                                                     # V3-68: the militancy reputation drags capacity growth (labour.on)
+                dcap = np.where(dcap > 0, dcap * m["inv_drag"], dcap)
+            dcap[PAE] = 0.0
+            if cal.get("crop_on"):                                                    # V3-65: land, palms and trees are the crop layer's capacity: held here
+                dcap[:3] = 0.0
+            sec.cap = sec.cap + dcap
         m["I_real"] = I_real
         m["gdp_exp"] = float(Nom.sum()) + 0.0
         dlx = np.array([6, 7, 8, 9, 10])

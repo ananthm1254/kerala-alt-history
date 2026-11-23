@@ -290,6 +290,96 @@ levers:
     tier: policy
     unit: a year
     value: 0.25
+  cap.v2.on:
+    note: 'V3-268: 1 = capacity comes from the sector capital stock (capital_core.py): WIP pipeline, K = (1-dep/12) K + completions + wedge, capacity = A x M x K/(12 nu); the old investment/ICOR and accelerator capacity rule and prod.cap_pull stop for the on branch; 0 = the old path, bit-identical'
+    tier: calibration
+    unit: switch
+    value: 1
+  cap.icor:
+    note: 'V3-268: incremental capital-output ratio nu by sector, capital over a year of capacity at utilisation 1 (13 sectors in state.SECTORS order): rice 3.5, plantations 4.0, coconut_coir 2.0, cashew 2.0, fisheries 2.8, forestry_mining 2.8, other_traditional 2.2, modern_mfg 3.8, construction_utilities 6.5, trade_transport 3.2, finance_realestate 5.0, public_admin 0 (payroll-led, no capital block), it_business 2.0 (GUESSES: the old engine capacity.icor 2.5 lifted for infrastructure and heavy industry, lowered for the processing sectors)'
+    tier: calibration
+    unit: years (capital/output)
+    value: [3.5, 4.0, 2.0, 2.0, 2.8, 2.8, 2.2, 3.8, 6.5, 3.2, 5.0, 0.0, 2.0]
+  cap.lag:
+    note: 'V3-268: gestation lag tau by sector, months from the investment to the capital it buys (plantations and coconut the long tree lag, construction the dam and building lag, modern manufacturing the plant lag; GUESSES)'
+    tier: calibration
+    unit: months
+    value: [12, 48, 9, 9, 12, 12, 6, 18, 36, 12, 18, 0, 6]
+  cap.dep:
+    note: 'V3-268: depreciation of the sector capital stock, a year: buildings and plant 3-6 percent, plantations and coconut 3 percent (the trees), finance 2.5 percent, IT equipment 8 percent; GUESSES on the legacy capacity.depreciation 0.02'
+    tier: calibration
+    unit: a year
+    value: [0.03, 0.03, 0.05, 0.05, 0.06, 0.06, 0.05, 0.06, 0.03, 0.06, 0.025, 0.0, 0.08]
+  cap.icor_ftz:
+    note: 'V3-268: the ICOR of export-zone FDI capital in modern manufacturing (the zone builds with imported equipment and quick turnround, so a unit of it buys more capacity than domestic capital at cap.icor 3.8; V3-253 marks the export class)'
+    tier: calibration
+    unit: years (capital/output)
+    value: 2.2
+  cap.g_pi:
+    note: 'V3-268: elasticity of a destination sector share to its profit rate against the cutover (Neon F rank 1 gamma_pi 1.5, GUESS)'
+    tier: calibration
+    unit: x
+    value: 1.5
+  cap.g_u:
+    note: 'V3-268: elasticity of a destination sector share to its utilisation against normal (Neon F rank 1 gamma_u 1.0, GUESS)'
+    tier: calibration
+    unit: x
+    value: 1.0
+  cap.crop_proc:
+    note: 'V3-268: weight on processing and estate capital in the crop sectors rice_food, plantations and coconut_coir when the crop layer is on (the land, palms and trees are the crop layer capacity; Neon F rank 1 alpha_K 0.20, GUESS)'
+    tier: calibration
+    unit: exponent
+    value: 0.2
+  cap.lam_i:
+    note: 'V3-268: partial adjustment of private investment to its desired level a month (the hard clip and the ramp pin are replaced; Neon/V3-96 style, GUESS)'
+    tier: calibration
+    unit: share a month
+    value: 0.15
+  cap.eps_g:
+    note: 'V3-268: the on-branch semi-elasticity of private investment to expected real output growth over invest.g0 (invest.eps_g is 4.0; the capital block halves it, Neon F rank 1 GUESS)'
+    tier: calibration
+    unit: x
+    value: 2.0
+  cap.fdi_x:
+    note: 'V3-268: share of the completed export-class FDI capital output that is exported from modern manufacturing (the export-zone line; Neon F rank 1 GUESS)'
+    tier: calibration
+    unit: share
+    value: 0.8
+  credit.term.on:
+    note: 'V3-269: 1 = bank lending also funds investment as term credit (capital_core.CapitalCore.term, posted in finance._credit): working capital first, then term loans with leverage and directed-credit caps and a DFI window; 0 = working-capital-only credit, bit-identical'
+    tier: calibration
+    unit: switch
+    value: 1
+  credit.term.phi:
+    note: 'V3-269: share of the free loan room (Lmax less working capital and term loans) lent as new term credit a month (Neon F rank 2, GUESS)'
+    tier: calibration
+    unit: share a month
+    value: 0.2
+  credit.term.months:
+    note: 'V3-269: amortisation period of a term loan (Neon F rank 2, GUESS)'
+    tier: calibration
+    unit: months
+    value: 72
+  credit.term.lev_max:
+    note: 'V3-269: leverage cap, term loans of a sector over its capital stock K (Neon F rank 2, GUESS)'
+    tier: calibration
+    unit: x
+    value: 0.55
+  bank.directed:
+    note: 'V3-269: priority weight of each sector in the rationing of term credit when demand exceeds the room (13 ones; a policy lever for directed credit, Neon F rank 2)'
+    tier: policy
+    unit: weight
+    value: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  credit.dfi.lakh_pa:
+    note: 'V3-269: a development bank or refinance window (KFC, KSIDC, IDB) lending this much a year to investment, outside the commercial banks (Neon F rank 2; 0 at the cutover)'
+    tier: policy
+    unit: Rs lakh a year
+    value: 0.0
+  rbk.export_rediscount:
+    note: 'V3-269: export-bill rediscount that adds to the banks liquidity cap (Lliq) each month, this share of last month exports of other_traditional and modern_mfg (Korea and Taiwan automatic rediscounting; 0 at the cutover, a policy lever 0-0.5)'
+    tier: policy
+    unit: share of exports
+    value: 0.0
   capacity.accelerator:
     note: 'demand-led sectors: capacity moves to output / normal utilisation at this speed (V3-29)'
     tier: calibration

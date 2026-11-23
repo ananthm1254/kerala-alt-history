@@ -127,7 +127,8 @@ class Works:
         # capacity: modern manufacturing grows by the change in the works' full-run rate (real lakh a month at the base price, over the sector's utilisation norm)
         d_out = (out_m + epz_m) - (self.prev_out + self.prev_epz)
         self.prev_out, self.prev_epz = out_m, epz_m
-        if d_out != 0.0:
+        m["works"]["d_cap"] = d_out / float(s.cal["uref"][MFG])                        # V3-268: with cap.v2.on the capital block turns this into capital
+        if d_out != 0.0 and not s.cal.get("cap_on"):
             s.sec.cap[MFG] += d_out / float(s.cal["uref"][MFG])
         p7 = float(m["p"][MFG])
         nom = z.copy()
