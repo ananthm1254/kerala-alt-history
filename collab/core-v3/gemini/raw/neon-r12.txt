@@ -1,0 +1,371 @@
+PROMPT: D1 (collab/core-v3/gemini/PROMPT-D-NEW-CORES.md), Neon medium chat, https://gemini.google.com/app/9bb8538feeb16764
+
+Gemini said
+Core v3 Integration Invariants
+
+To guarantee bit-identical baselines when any core's on-switch (enabled.<core> = False) is off, every core obeys three rules:
+
+Neutral defaults: Outgoing multipliers default to 1.0, additive risk/cost terms to 0.0, and override hooks fall back to existing core formulas.
+
+Fiscal disaggregation, not double-counting: When a core posts public spending (e.g., police, payroll, afforestation), it reclassifies an equivalent slice of fiscal's baseline general-administration/sectoral envelope in calibrate() so  t=0  flows match; only deviations from baseline move the deficit.
+
+Execution order: pre() resolves dated levers, annual auctions/budgets, and exogenous shocks; step() updates stocks, flows, and posts double-entry ledger entries (Dr / Cr). All 1962–75 expected bands below scale to your Kingdom of Kerala baseline (~22.9M population in end-1961, growing to ~29.5–30.5M by 1975).
+
+1. Justice (justice)
+
+Models crime incidence, policing, judicial congestion, incarceration, state violence, and self-exciting political killings by district  d  and crime type  k \in \{\text{property}, \text{violent}, \text{political}, \text{excise}\} .
+
+State variables: True crimes  C_{d,k} , reported crimes  R_{d,k} , cleared cases  L_{d,k} , court backlog  B_d , average case delay  \tau_d  (months), prison population  J_d  (undertrials  J^u_d  + convicts  J^c_d ), police firings  F_d , custodial deaths  D^{\text{cust}}_d , political killings  K^{\text{pol}}_d , and Hawkes excitation state  H_d .
+
+Monthly equations:
+
+Incidence:
+
+ C_{d,k} = \bar{c}_{d,k} \frac{N_d}{10^5} \cdot \left(\frac{u_d}{u_0}\right)^{\alpha_k} \left(\frac{\text{pov}_d}{\text{pov}_0}\right)^{\beta_k} \left(\frac{P_d/N_d}{p_0}\right)^{-\gamma_k} \left(1 + \delta_k \text{prot}_d\right) 
+
+(for  k=\text{excise} , replace poverty/protest drivers with illicit liquor volume  I_d  from abkari and enforcement intensity).
+
+Reporting & clearance:  R_{d,k} = r_{d,k} C_{d,k}  with  r_{d,k} = \text{clip}(r_{0,k} + \phi_1 \text{lit}_d + \phi_2 \text{urb}_d, 0.1, 0.95) . Clearance follows Michaelis–Menten saturation:  L_{d,k} = R_{d,k} \cdot c_{0,k} \frac{p_d}{p_d + \kappa_k} \cdot \text{cap}_d , where  p_d = P_d / (N_d/10^5) .
+
+Courts & backlog: Monthly disposal  D^{\text{court}}_d = \eta_{\text{court}} G^{\text{court}}_d \cdot \text{cap}_d . Backlog  B_d(t) = \max(0, B_d(t-1) + \sum_k \omega_k L_{d,k} - D^{\text{court}}_d) , delay  \tau_d = B_d / \max(D^{\text{court}}_d, 1) .
+
+Prisons:  J^u_d(t) = J^u_d(t-1) + \theta_a \sum_k L_{d,k} - (b_{\text{bail}} + \frac{1}{\max(\tau_d, 1)}) J^u_d(t-1) ;  J^c_d(t) = J^c_d(t-1) + \theta_{\text{conv}} D^{\text{court}}_d - \frac{1}{\bar{s}} J^c_d(t-1) .
+
+State violence: Expected firings  \lambda^{\text{fire}}_d = \psi_0 \cdot \text{sev}(\text{prot}_d) \cdot \text{force\_posture} \cdot (p_d/p_0)^{-0.3}  (understaffed police resort to lethal force sooner); custodial deaths  \lambda^{\text{cust}}_d = \psi_1 (J^u_d + J^c_d) \cdot \max(1, J_d / J^{\text{cap}}_d) \cdot \text{force\_posture} .
+
+Inter-party political killings (discrete Hawkes):  H_d(t) = \rho H_d(t-1) + K^{\text{pol}}_d(t-1) , intensity  \lambda^{\text{pol}}_d(t) = \mu_d(t) + \alpha_H H_d(t) , where  \mu_d  rises near elections (politics) and with land/labour unrest (land_tenure, hartals), and branching ratio  \alpha_H / (1-\rho) \lt 1 .
+
+Links:
+
+In: demography ( N_d ), labour ( u_d ), households ( \text{pov}_d ), education ( \text{lit}_d ), urban ( \text{urb}_d ), community_orgs / hartals ( \text{prot}_d ), fiscal ( G^{\text{court}}_d , police budget), state_capacity ( \text{cap}_d ), public_payroll (police headcount  P_d ), abkari (illicit volume  I_d ), politics (election proximity).
+
+Out: politics (firings, custodial deaths, political killings hit government approval), hartals (police response feeds riot risk), state_capacity (clearance & delay feed rule-of-law index), fiscal (fines/court fees).
+
+Money flows (double-entry):
+
+Court fees & fines: Dr households.cash / Cr fiscal.nontax_rev.
+
+Police & court non-wage O&M + prison rations (and wages only if public_payroll is off): Dr fiscal.justice_exp / Cr production.services (or households.wages).
+
+Levers (suggested 1962 values): justice.police_per_lakh: {1962-01: 95}, justice.court_budget_share_gdp: {1962-01: 0.0025}, justice.prison_capacity_total: {1962-01: 6500}, justice.use_of_force_posture: {1962-01: 1.0} (drop to 0.5 under "police neutralization" doctrine, 1.4 under President's Rule/emergency), justice.bail_liberalization: {1962-01: 0.25}.
+
+Calibration & 1960s data: Anchor base crime rates and charge-sheet clearance (~50% all-India cognizable crime charge-sheeted in 1967, thefts/house-breaking ~55% of IPC volume) from NCRB Crime in India (1961–75 Kerala tables) and Kerala Police Administration Reports; court pendency from Kerala High Court Annual Reports; political killings from legislative assembly replies and press chronologies (Kannur/Alappuzha clusters).   
+National Crime Records Bureau
+
+Expected bands (1962–75): Cognizable IPC crime rate 130–240 per lakh/yr (rising with reporting); clearance rate 45–65%; average court delay 14–36 months; prison occupancy 85–135% of capacity; police firings 2–15 incidents/yr (spiking in agitation years); political killings 5–35/yr with sharp district clustering.
+
+Red flags: Hawkes branching ratio  \alpha_H/(1-\rho) \ge 1  causing runaway killings; court backlog growing without bound while  \tau_d  exceeds 120 months; negative undertrial stocks from bail exceeding stock; police firings occurring in zero-protest months.
+
+2. Environment (environment)
+
+Models forest cover dynamics by district, Kuttanad salinity intrusion into puncha rice, river sand mining, and ecological feedback into flood and landslide hazards.
+
+State variables: Forest area  F_d  (ha) by district  d , baseline forest  F_{d,0} , Kuttanad salinity index  S_{\text{kut}} \in [0,1] , Thanneermukkom bund completion  B_{\text{bund}} \in [0,1] , cumulative riverbed sand deficit  M^{\text{cum}}_d  (tonnes), and hazard multipliers  m^{\text{flood}}_d, m^{\text{slide}}_d .
+
+Monthly equations:
+
+Forest cover:
+
+ F_d(t) = \text{clip}\!\left(F_d(t-1) - L^{\text{plant}}_d - L^{\text{col}}_d - L^{\text{encr}}_d - L^{\text{res}}_d + R^{\text{affor}}_d,\; 0,\; F_{d,0}\right) 
+
+where  L^{\text{plant}}_d  is net new estate area from plantations in forest districts;  L^{\text{col}}_d  is dated colonisation/food-drive clearing lever;  L^{\text{res}}_d  is dated hydro-reservoir submergence (e.g., Idukki/Sabarigiri);  L^{\text{encr}}_d = \eta_e \cdot \text{landless\_pressure}_d \cdot (1 - \text{guard\_eff}_d) \cdot (F_d/F_{d,0}) ; and  R^{\text{affor}}_d  is driven by fiscal forestry capex.
+
+Kuttanad salinity: Seasonal dry-month tidal intrusion ( m \in \{\text{Dec..May}\} ):
+
+ S_{\text{kut}}(t) = \text{clip}\!\left(\bar{s}(m) \cdot (1 - \psi_b B_{\text{bund}}(t)) \cdot \left(\frac{Q^{\text{riv}}(t)}{Q^{\text{riv}}_0}\right)^{-0.5},\; 0,\; 1\right) 
+
+Yield multiplier passed to crops for Kuttanad puncha rice (sown Oct–Nov, harvested Feb–Apr):  m^{\text{puncha}} = 1 - \gamma_s S_{\text{kut}} . Bund closure also imposes a backwater prawn recruitment penalty  m^{\text{prawn\_est}} = 1 - \gamma_p B_{\text{bund}}  passed to fisheries.
+
+River sand mining: Monthly extraction  M_d = \min(\theta_{\text{sand}} Y^{\text{const}}_d \cdot (1 - \text{reg}_d),\; \bar{M}_d) ; net deficit  M^{\text{cum}}_d(t) = \max(0, M^{\text{cum}}_d(t-1) + M_d - R^{\text{sed}}_d(m)) , where  R^{\text{sed}}_d(m)  is monsoon sediment replenishment.
+
+Hazard multipliers: Let forest loss fraction  \ell_d = 1 - F_d / F_{d,0} .
+
+ m^{\text{flood}}_d = 1 + \theta_f \ell_d^{1.3} + \theta_s \frac{M^{\text{cum}}_d}{M^{\text{ref}}_d}, \qquad m^{\text{slide}}_d = 1 + \theta_l \ell_d^{1.5} \cdot \mathbb{I}_{\text{highrange}}(d) 
+
+Links:
+
+In: plantations (new acreage), land_tenure / households (rural landless pressure), production (construction output  Y^{\text{const}}_d ), fiscal (afforestation & bund capex), state_capacity (forest guard effectiveness), hazards (monthly rainfall/river discharge  Q^{\text{riv}} ).
+
+Out: crops ( m^{\text{puncha}}  for Alappuzha/Kottayam rice), hazards ( m^{\text{flood}}_d, m^{\text{slide}}_d ), fisheries ( m^{\text{prawn\_est}} ), fiscal (timber/sand royalties).
+
+Money flows (double-entry):
+
+Timber, minor forest produce, and sand royalties: Dr production.forestry_const / Cr fiscal.nontax_rev.
+
+Afforestation and Thanneermukkom bund capex/O&M: Dr fiscal.env_exp / Cr production.construction.
+
+Levers (suggested 1962 values): env.colonisation_ha_yr: {1962-01: 4500} (High Range food-production allotments), env.reservoir_submergence_ha: {1966-01: 6000} (major hydro), env.thanneermukkom_completion: {1962-01: 0.0, 1965-06: 0.5, 1975-06: 1.0}, env.forest_guard_budget_share: {1962-01: 0.0012}, env.sand_mining_regulation: {1962-01: 0.10}.
+
+Calibration & 1960s data: Kerala State Planning Board 1960 report puts forest cover at ~25.8% of geographical area (~2.43M acres, yielding ~Rs 3 crore/yr revenue); calibrate district-level loss against Kerala Forest Department Administration Reports (1960–75) and Kuttanad puncha area (~50,000–56,000 ha) and bund phases (Phase 1 1965, Phase 2 1975).   
+Kerala State Planning Board
++ 1
+
+Expected bands (1962–75): Aggregate forest share declining from ~25–26% (1962) to ~21–23% (1975); Kuttanad puncha salinity loss dropping from 12–25% in dry years pre-1965 to 3–8% by 1975; flood/landslide multipliers rising from 1.00 to 1.12–1.28 in high-range districts; forest royalty 2–4% of state non-tax revenue.
+
+Red flags: Forest area exceeding  F_{d,0}  or hitting zero in any district; salinity spiking during SW monsoon (June–Sept); sand deficit exploding exponentially without construction growth; puncha rice yield dropping to zero.
+
+3. Abkari (abkari)
+
+Models licensed and illicit liquor markets (toddy  T , arrack  A , foreign liquor  FL ), district-level prohibition, the annual shop-rental (kist) auction, toddy tapper employment, and methanol poisonings.
+
+State variables: Monthly volumes  Q^L_{d,j}  (licensed) and  Q^I_{d}  (illicit arrack/hooch) for  j \in \{T, A, FL\} , retail prices  p_{d,j} , annual auction kist commitment  K_d(y)  and cumulative arrears  A^{\text{kist}}_d , toddy tappers employed  E^{\text{tap}}_d , and methanol poisoning casualties  M^{\text{meth}}_d .
+
+Monthly equations:
+
+Pricing:  p_{d,j} = c_j + \tau_j + \mu_j + \frac{K_d/12}{\max(\hat{Q}^L_d, 1)} , where  \tau_j  is excise duty per bulk litre.
+
+Demand & prohibition switch: Let  P_d \in \{0,1\}  be the dated prohibition lever (dry district  = 1 ). Desired total alcohol-equivalent demand per adult male:
+
+ Q^*_{d,j} = q_{0,j} N^{\text{am}}_d \left(\frac{y^{\text{disp}}_d}{y_0}\right)^{\eta_j} \left(\frac{p_{d,j}}{p_{0,j}}\right)^{-\varepsilon_j} 
+
+If  P_d = 0 :  Q^L_{d,j} = Q^*_{d,j} \cdot (1 - s^{\text{ill}}_d)  and  Q^I_d = s^{\text{ill}}_d (Q^*_{d,A} + 0.5 Q^*_{d,T}) , where illicit share  s^{\text{ill}}_d = \text{sigmoid}(\beta_0 + \beta_1 (p_{d,A} - p^{\text{ill}}) - \beta_2 \text{enf}_d) .
+If  P_d = 1 :  Q^L_{d,j} = 0  (except minor permit quota for  FL ) and  Q^I_d = \sigma_{\text{proh}} (Q^*_{d,A} + 0.6 Q^*_{d,T}) \cdot (1 - 0.35 \text{enf}_d) .
+
+Yearly shop rental auction (runs in pre() every April): Expected annual contractor surplus  \Pi^e_d = \sum_{j \in \{T,A\}} \hat{Q}^L_{d,j} (p_{d,j} - c_j - \tau_j - w_{\text{shop}}) ; auction clears at  K_d(y) = \text{comp}_d \cdot \Pi^e_d \cdot (1 - P_d) . Monthly payment  = \min(K_d/12, \text{cash\_avail}_d) , unpaid remainder enters arrears  A^{\text{kist}}_d .
+
+Toddy tappers:  E^{\text{tap}}_d = Q^L_{d,T} / \bar{q}_{\text{tap}}  (litres/tapper-month).
+
+Methanol poisoning: Expected monthly incidents  \lambda^{\text{meth}}_d = \kappa_m \cdot Q^I_d \cdot (1 + \theta_{\text{crack}} \text{enf}_d) , capturing the paradox that crackdowns on village stills push illicit syndicates toward adulterated industrial spirit; casualties drawn from compound Poisson (mean 15–40 per event).
+
+Links:
+
+In: demography ( N^{\text{am}}_d ), households ( y^{\text{disp}}_d ), prices (general CPI for  c_j ), state_capacity ( \text{enf}_d ), legislature (Abkari Extension Act lifting prohibition).
+
+Out: fiscal (excise duties + kist rentals), labour & households ( E^{\text{tap}}_d  and tapper wages), justice (excise cases  \propto Q^I_d \cdot \text{enf}_d ), health (methanol deaths/hospitalizations, chronic liver morbidity), politics (prohibition lobby vs. fiscal/tapper lobby, hooch-tragedy scandals).
+
+Money flows (double-entry):
+
+Licensed liquor sales: Dr households.cash / Cr production.beverages_trade.
+
+Excise duty + monthly kist rental: Dr production.beverages_trade / Cr fiscal.excise_rev.
+
+Tapper wages: Dr production.beverages_trade / Cr households.wages (rural informal/Ezhava-weighted cells).
+
+Illicit sales (tax-free informal circulation): Dr households.cash / Cr households.informal_income (logged to state_capacity.informal_share).
+
+Levers (suggested 1962 values): abkari.prohibition_districts: {1962-01: [Malabar_districts, Trivandrum_parts], 1967-05: []} (historically Cochin Abkari Act extended statewide in May 1967, lifting Malabar prohibition), abkari.duty_arrack_rs_per_l: {1962-01: 4.5}, abkari.duty_fl_rs_per_l: {1962-01: 18.0}, abkari.tree_tax_toddy_rs: {1962-01: 12.0}, abkari.enforcement_intensity: {1962-01: 0.45}.
+
+Calibration & 1960s data: Kerala Budget Documents & Excise Department Administration Reports (1961–75) for state excise share of own-tax revenue (jumping sharply after the 1967 prohibition repeal); Toddy Workers' Welfare Fund estimates for tapper headcount (~40,000–60,000 scaled to 22.9M pop).
+
+Expected bands (1962–75): Abkari revenue 10–14% of state own-tax revenue pre-1967, jumping to 18–25% post-1967 repeal; illicit share 55–80% in dry districts vs. 15–30% in wet districts; kist arrears 5–15% of annual demand; toddy tappers 45k–75k; 0–3 major methanol tragedies per decade.
+
+Red flags: Licensed revenue non-zero in dry districts; kist auction bids exceeding 100% of gross retail revenue; excise revenue falling when prohibition is lifted; tapper employment exceeding rural adult male workforce.
+
+4. Public Payroll by Cadre (public_payroll)
+
+Models sanctioned posts, recruitment, vacancies, attrition, wage/DA bills, and community-wise reservation quotas across six cadres  c \in \{\text{teachers}, \text{police}, \text{health}, \text{revenue}, \text{pwd}, \text{clerical}\} .
+
+State variables: Sanctioned posts  S_c , filled posts  E_{c,g}  by community  g \in \{\text{General}, \text{Ezhava}, \text{Muslim}, \text{LC\_OBC}, \text{SC\_ST}\} , vacancies  V_c , unfilled reserved backlog (NCA)  U_{c,g} , base pay  w^{\text{base}}_c , dearness allowance rate  \text{da}(t) , and retired pensioner stock  R^{\text{pen}}_c .
+
+Monthly equations:
+
+Sanctioned posts (updated annually in pre() April):
+
+ S_c = \text{round}\!\left(\text{norm}_c \cdot \text{driver}_c\right) 
+
+Drivers: teachers  \leftarrow  enrolled pupils (education), police  \leftarrow   N/10^5  (demography), health  \leftarrow  hospital beds + PHCs (health), revenue  \leftarrow  households (households), pwd  \leftarrow  road km / public capital (urban), clerical  \leftarrow \sum_{c' \neq \text{clerical}} S_{c'} .
+
+Attrition & vacancies:  A_{c,g} = (\delta^{\text{ret}}_c + \delta^{\text{quit}}_c) E_{c,g} ;  R^{\text{pen}}_c(t) = R^{\text{pen}}_c(t-1)(1 - \mu_{\text{mort}}) + \sum_g \delta^{\text{ret}}_c E_{c,g} ;  V_c = \max(0, S_c - \sum_g E_{c,g}) .
+
+Budget-constrained recruitment: Monthly hiring ceiling from fiscal payroll envelope  H^{\text{bud}}_c = \max(0, \frac{B^{\text{pay}}_c - W^{\text{curr}}_c}{w_c}) ; actual hires  H_c = \min(\lambda_{\text{psc}} V_c,\; H^{\text{bud}}_c) .
+
+Reservation + merit allocation: Split  H_c  into Reserved  H^{\text{res}}_c = q_{\text{res}} H_c  and Open Merit  H^{\text{mer}}_c = (1 - q_{\text{res}}) H_c .
+
+Open merit:  h^{\text{mer}}_{c,g} = H^{\text{mer}}_c \cdot \frac{\text{qual}_{c,g} \cdot m_g}{\sum_{g'} \text{qual}_{c,g'} \cdot m_{g'}} , where  \text{qual}_{c,g}  is the eligible educated labour pool from education/labour.
+
+Reserved quota: target  h^{\text{res},*}_{c,g} = \omega_g H^{\text{res}}_c + \min(U_{c,g}, 0.25 \omega_g H^{\text{res}}_c) , capped by remaining  \text{qual}_{c,g} ; shortfall adds to NCA backlog  U_{c,g} .
+
+Pay & DA:  w_c(t) = w^{\text{base}}_c(t) \cdot (1 + \text{da}(t)) , where  \text{da}(t) = \text{da\_index} \cdot \max(0, \frac{\text{CPI}(t)}{\text{CPI}_0} - 1)  and  w^{\text{base}}_c  steps up on Pay Commission dates. Total monthly wage bill  W = \sum_{c,g} w_c E_{c,g} .
+
+Links:
+
+In: education (enrolment, qualified pool by community), health (beds), demography ( N ), urban (infra), prices (CPI for DA), fiscal (payroll budget ceiling  B^{\text{pay}}_c ).
+
+Out: justice (police headcount), education (actual teacher-pupil ratio), health (staffed beds), state_capacity (vacancy rate degrades capacity), households (salaried income by community cell), politics (community representation gap & public-sector union pay disputes).
+
+Money flows (double-entry):
+
+Net salaries: Dr fiscal.payroll_exp / Cr households.wages (distributed by community  g ).
+
+Employee PF deduction (e.g., 6%): Dr fiscal.payroll_exp / Cr finance.pf_deposits (household asset).
+
+Pensions: Dr fiscal.pension_exp / Cr households.transfers.
+
+Levers (suggested 1962 values): payroll.norms: {teachers_per_1000_pupils: 28, police_per_lakh: 95, health_per_lakh: 110, revenue_per_lakh: 65, pwd_per_lakh: 45, clerical_ratio: 0.22}, payroll.reservation_total: {1962-01: 0.40} (split: Ezhava 0.14, Muslim 0.10, LC/OBC 0.06, SC/ST 0.10; raised to 0.50 later), payroll.da_indexation: {1962-01: 0.70}, payroll.pay_commission_mult: {1962-01: 1.0, 1966-01: 1.15, 1973-07: 1.25}, payroll.hiring_freeze: {1962-01: 0}.
+
+Calibration & 1960s data: Kerala Civil Lists, Kerala Public Service Commission (KPSC) Annual Reports (1961–75) for advice lists & NCA backlogs, Kerala State Pay Commission Reports (1965, 1973), and Kerala Budget Establishment schedules (aided-school teachers + government employees).
+
+Expected bands (1962–75): Total public payroll 1.6–2.4% of population (~380k–580k posts including aided teachers); wage + pension bill 38–52% of revenue expenditure; vacancy rates 5–18% (spiking under fiscal squeezes); SC/ST representation rising slowly from ~4–6% (1962) toward ~8–10% (1975) with persistent NCA in technical/health cadres.
+
+Red flags:  \sum_g E_{c,g} \gt S_c  (over-hiring above sanction); wage bill exceeding 85% of total revenue without triggering hiring freeze; negative vacancies or community shares summing to  \neq 1 ; DA going negative during mild deflation.
+
+5. Hartals and Protest Consequences (hartals)
+
+Converts community_orgs protest events into sector-district lost output days, police response, an investment hurdle risk premium, and firm entry/exit (including capital flight).
+
+State variables: Lost workdays  L_{d,s}  by district  d  and sector  s  (13 sectors), rolling labour/unrest risk index  R^{\text{lab}}_s \in [0, 1] , sector investment hurdle premium  \rho^{\text{lab}}_s , active formal establishment count  N^{\text{firm}}_s , and cumulative capital-flight index  K^{\text{flight}}_s .
+
+Monthly equations:
+
+Lost output days: Read protest events from community_orgs classified as general hartal/bandh ( h_d  days), sectoral strike ( k_{d,s}  worker-days), and riot/blockade ( r_d  days):
+
+ L_{d,s} = \min\!\left(D^{\text{work}},\; \phi^{\text{hartal}}_s h_d + \frac{k_{d,s}}{\max(E_{d,s}, 1)} + \phi^{\text{riot}}_s r_d\right) 
+
+Vulnerability  \phi^{\text{hartal}}_s  is high (0.75–0.90) for transport, trade, construction, and formal manufacturing; low (0.10–0.25) for agriculture and fisheries. Capacity multiplier passed to production:  m^{\text{work}}_{d,s} = 1 - L_{d,s} / D^{\text{work}} .
+
+Police response: Escalation probability  p^{\text{clash}}_d = \text{sigmoid}(\gamma_0 + \gamma_1 (h_d + r_d) + \gamma_2 \text{force\_posture} - \gamma_3 \text{conciliation\_eff}) , sending riot arrests and firing triggers to justice.
+
+Investment hurdle risk: Exponentially weighted moving average (memory  \lambda \approx 0.92 , ~1-year half-life):
+
+ R^{\text{lab}}_s(t) = \lambda R^{\text{lab}}_s(t-1) + (1-\lambda)\left(w_1 \frac{\bar{L}_s}{D^{\text{work}}} + w_2 \bar{h} + w_3 \bar{r}\right) 
+
+Adds  \rho^{\text{lab}}_s = \beta_r R^{\text{lab}}_s(t)  to production/finance investment hurdle rate  r^{\text{hurdle}}_s = r^{\text{fin}} + \delta_s + \rho^{\text{lab}}_s .
+
+Firm entry & exit/relocation:
+
+ \Delta N^{\text{firm}}_s = \theta_{\text{in}} N^{\text{firm}}_s \max(0, \text{ROIC}_s - r^{\text{hurdle}}_s) - \theta_{\text{out}} N^{\text{firm}}_s \max(0, r^{\text{hurdle}}_s - \text{ROIC}_s + \psi_{\text{wage}} \text{wage\_gap}_s) 
+
+Captures footloose industries (beedi, cashew, coir, light mfg) shutting or relocating out of Kerala when minimum wages + militancy outpace neighbouring markets.
+
+Links:
+
+In: community_orgs (protest/strike events), labour (employment  E_{d,s} , union wages), justice (use_of_force_posture), finance ( r^{\text{fin}} ), production ( \text{ROIC}_s ).
+
+Out: production ( m^{\text{work}}_{d,s} ,  r^{\text{hurdle}}_s ,  N^{\text{firm}}_s ), justice (protest severity & clashes), politics (disruption fatigue & police-clash backlash), labour (layoffs from firm exits).
+
+Money flows (double-entry):
+
+Strike wage loss is realized via lower production output/payroll (no phantom transfer).
+
+Riot/hartal property damage repair: Dr production.cap_loss (or fiscal.relief_exp) / Cr production.construction (for insured/repaired fraction  \chi_{\text{rep}} ).
+
+Levers (suggested 1962 values): hartals.essential_services_act: {1962-01: 0} (cuts public-sector/transport  \phi^{\text{hartal}}_s  by 40% when active, raises political friction), hartals.conciliation_capacity: {1962-01: 0.40}, hartals.risk_hurdle_sensitivity: {1962-01: 0.08} (800 bps max hurdle premium), hartals.industrial_incentive_offset: {1962-01: 0.0}.
+
+Calibration & 1960s data: Indian Labour Bureau Statistics of Industrial Disputes & Kerala Labour Commissionerate reports (mandays lost in strikes/lockouts), Kerala State Planning Board 1960 factory count (~2,273 registered factories in 1959, mostly small), and historical beedi/cashew branch closures (e.g., 228 Malabar beedi branches closing after 1957–58 minimum wage rules).   
+Labour Bureau
+
+Expected bands (1962–75): 0.8–3.5 million mandays lost/yr (spiking in 1967–70 and 1973–74 inflation waves); 3–12 statewide hartal days/yr; investment hurdle premium  \rho^{\text{lab}}_s  of 1.5–4.5 percentage points in manufacturing; factory growth lagging GDP growth (private domestic investment stuck around 4–7% of NSDP).
+
+Red flags:  m^{\text{work}}_{d,s} \le 0  (zero output for an entire month); hurdle premium exceeding 20% permanently; firm count collapsing to zero in non-footloose sectors (utilities, public sector); double-counting strike wage losses in both labour and production.
+
+6. Fisheries (fisheries)
+
+Models three marine stock groups under a discrete Schaefer model, three competing fleets, a seasonal monsoon trawling ban, coastal fleet clashes, and cold-chain-constrained prawn exports.
+
+State variables: Biomass  X_g  (tonnes) for  g \in \{\text{pelagic}, \text{demersal}, \text{prawns}\} , fleet sizes  V_f  (vessels) for  f \in \{\text{country}, \text{motorised}, \text{trawler}\} , cold-chain freezing capacity  C^{\text{cold}}  (tonnes/month), monthly catch  H_{f,g} , prawn exports  Q^{\text{exp}}_{\text{prawn}} , and coastal clash count  K^{\text{fish}} .
+
+Monthly equations:
+
+Effort & monsoon ban: Fishing days  d_f(m)  drop in SW monsoon (Jun–Aug) for country/motorised boats; for trawlers,  d_{\text{trawler}}(m) = \bar{d}_{\text{trawler}}(m) \cdot (1 - \text{ban}(m)) . Effective effort  E_{f,g} = V_f \cdot d_f(m) \cdot u_{f,g}  (trawlers target prawns/demersals; country craft target pelagics/inshore prawns).
+
+Catch & Schaefer dynamics:
+
+ H_{f,g} = \min\!\left(q_{f,g} E_{f,g} X_g,\; \bar{h}_g X_g \frac{q_{f,g} E_{f,g}}{\sum_{f'} q_{f',g} E_{f',g}}\right) 
+ X_g(t+1) = \text{clip}\!\left(X_g(t) + \frac{r_g}{12} X_g(t)\left(1 - \frac{X_g(t)}{K_g}\right) \cdot m^{\text{env}}_g(t) - \sum_f H_{f,g},\; 0.05 K_g,\; 1.2 K_g\right) 
+
+where  m^{\text{env}}_{\text{prawns}} = m^{\text{prawn\_est}}  from environment (bund salinity impact) and  m^{\text{env}}_{\text{pelagic}}  includes monsoon upwelling noise.
+
+Fleet & cold-chain investment:  \Delta V_f = \iota_f \max(0, \pi_f - r^{\text{fin}}) V_f + S^{\text{boat}}_f - \delta_f V_f  (where  S^{\text{boat}}_f  is Indo-Norwegian/state mechanisation subsidy). Cold chain grows via  \Delta C^{\text{cold}} = \iota_c \max(0, \text{util}_{\text{cold}} - 0.85) C^{\text{cold}} + I^{\text{pub}}_{\text{cold}} - \delta_c C^{\text{cold}} .
+
+Prawn export cap:  Q^{\text{exp}}_{\text{prawn}} = \min(\theta_{\text{grade}} \sum_f H_{f,\text{prawns}},\; C^{\text{cold}}) ; surplus sells domestically at discount  \alpha_{\text{dom}} \lt 1 .
+
+Trawler vs. country clashes:  \lambda^{\text{clash}} = \kappa_c \cdot \left(\frac{V_{\text{trawler}}}{V^{\text{ref}}}\right) \cdot \max\!\left(0,\; 1 - \frac{\text{CPUE}_{\text{country}}}{\text{CPUE}_0}\right) \cdot (1 - 0.5 \text{ban}(m)) .
+
+Links:
+
+In: environment ( m^{\text{prawn\_est}} ), hazards (cyclone/rough-sea days), prices (diesel/fuel, domestic fish CPI), trade (world frozen prawn price), fiscal (mechanisation & cold-chain subsidies), finance (credit).
+
+Out: production (fisheries sector output), trade (frozen prawn FX exports), households (coastal crew income & dietary protein), community_orgs & justice (coastal clashes  K^{\text{fish}} ), politics (demand for monsoon trawl ban).
+
+Money flows (double-entry):
+
+Prawn export receipts: Dr finance.fx_reserves / Cr production.fisheries (via trade).
+
+Domestic fish sales: Dr households.cash / Cr production.fisheries.
+
+Fuel, ice, gear inputs: Dr production.fisheries / Cr production.energy_mfg.
+
+Crew share wages: Dr production.fisheries / Cr households.wages (coastal cells).
+
+Vessel/cold-chain capex & state subsidies: Dr production.fisheries_capex + Dr fiscal.fisheries_sub / Cr production.capital_goods.
+
+Levers (suggested 1962 values): fisheries.monsoon_trawl_ban_days: {1962-01: 0} (historical Kerala ban only arrived in 1988, so 0 in 1962 is the baseline lever to test early-ban counterfactuals), fisheries.trawler_subsidy_rate: {1962-01: 0.25} (Indo-Norwegian Project phase), fisheries.cold_chain_public_capex_cr: {1962-01: 0.4}, fisheries.inshore_exclusion_enforcement: {1962-01: 0.15}.
+
+Calibration & 1960s data: CMFRI (Central Marine Fisheries Research Institute, Kochi) Indian Journal of Fisheries bulletins—specifically Banerji & Chakraborti (1970) on 1957–69 Kerala prawn CPUE and effort—plus Indo-Norwegian Project reports (Neendakara/Kochi boat & processing ramp) and MPEDA/Cochin port marine export statistics.   
+Indian Agricultural Research Journals - Indian Council Of Agricultural Research
+
+Expected bands (1962–75): Total marine landings 280k–480k tonnes/yr (high pelagic variance); trawler fleet growing from ~150–250 (1962) to ~2,000–3,000 (1975); prawn landings peaking ~60k–85k tonnes/yr with falling CPUE by early 1970s; frozen prawn exports rising from ~Rs 3–5 crore (1962) to ~Rs 35–60 crore (1975); country-craft CPUE declining 15–35% by 1975 without a ban.
+
+Red flags: Biomass  X_g \le 0  or exceeding  1.2 K_g ; prawn exports exceeding total prawn catch or cold-chain capacity; trawler catch non-zero during a full-month ban; clashes occurring when  V_{\text{trawler}} = 0 .
+
+7. World Price Response (world_prices)
+
+Endogenizes world FOB prices for Kerala's four strategic exports—cashew kernels, black pepper, coir products, and natural rubber—via inverse world demand elasticity and lagged rival supply response.
+
+State variables: World FOB price  P^w_i  (USD/tonne), world demand index  D^w_i , rival export supply  Q^{\text{rival}}_i  (tonnes/month), Kerala export volume  Q^{\text{ker}}_i , lagged price pipeline  \mathbf{P}^w_i(t-1 \dots t-\tau_i) , and Kerala world market share  s^{\text{ker}}_i  for  i \in \{\text{cashew}, \text{pepper}, \text{coir}, \text{rubber}\} .
+
+Monthly equations:
+
+World demand trend:  D^w_i(t) = D^w_{i,0} (1 + g^d_i - g^{\text{synth}}_i)^{t/12} , where  g^{\text{synth}}_i  captures synthetic substitution (positive for coir and rubber, zero for pepper/cashew).
+
+Inverse demand (runs in pre() / step() before trade clears):
+
+ P^w_i(t) = P^w_{i,0} \cdot \left(\frac{Q^{\text{ker}}_i(t) + Q^{\text{rival}}_i(t)}{D^w_i(t)}\right)^{-1/\varepsilon^d_i} \cdot \xi^{\text{world}}_i(t) 
+
+where  \varepsilon^d_i \gt 0  is absolute price elasticity of world demand and  \xi^{\text{world}}_i  is an optional exogenous commodity-boom shock (e.g., 1973–74 commodity spike).
+
+Lagged rival supply response (Nerlovian perennial adjustment):
+
+ Q^{\text{rival},*}_i(t) = Q^{\text{rival}}_{i,0} (1 + g^r_i)^{t/12} \left(\frac{\bar{P}^w_i(t - \tau_i)}{P^w_{i,0}}\right)^{\varepsilon^s_i} 
+ Q^{\text{rival}}_i(t+1) = Q^{\text{rival}}_i(t) + \frac{\lambda_i}{12} \left(Q^{\text{rival},*}_i(t) - Q^{\text{rival}}_i(t)\right) 
+
+Gestation lags  \tau_i : coir 12 mo, pepper 36 mo, cashew 48 mo, rubber 72 mo.
+
+Domestic export parity price:  P^{\text{dom}}_i(t) = P^w_i(t) \cdot e(t) \cdot (1 - \tau^{\text{exp}}_i) - \text{freight}_i , where  e(t)  is the Kerala Rupee exchange rate (finance/trade) and  \tau^{\text{exp}}_i  is the export duty lever.
+
+Links:
+
+In: crops & plantations & production ( Q^{\text{ker}}_i , including Kollam cashew processing), trade & finance (exchange rate  e(t) ).
+
+Out: trade (overrides exogenous world price  P^w_i  for these 4 goods), prices ( P^{\text{dom}}_i  feeds domestic commodity prices), plantations & crops (planting/replanting incentives), fiscal (export duty revenue).
+
+Money flows (double-entry):
+
+No separate ledger lines—this core is a price-formation engine. All cash flows post through trade (Dr finance.fx_reserves / Cr production.export_rev) and fiscal (Dr production.export_rev / Cr fiscal.export_duty), ensuring zero double-counting.
+
+Levers (suggested 1962 values): world_prices.export_duty_rate: {cashew: 0.02, pepper: 0.05, coir: 0.05, rubber: 0.00} (rubber is mostly domestic/subcontinental), world_prices.marketing_board_quota: {cashew: 1.0, pepper: 1.0, coir: 1.0, rubber: 1.0} (fraction of exportable surplus released—enables cartel/supply-management experiments), world_prices.rival_entry_shock: {1962-01: 1.0}.
+
+Calibration & 1960s data: FAO Trade Yearbooks (1960–75), Indian Spices Board / Cashew Export Promotion Council / Coir Board / Rubber Board annual statistics. 1962 Kerala world export shares: cashew kernels ~65–75% (Kollam processing), coir yarn/mats ~55–65%, black pepper ~25–35%, natural rubber ~2–3% (price-taker globally, price-maker only within South Asia). Elasticities  \varepsilon^d_i : pepper 0.4–0.6, cashew 0.7–1.0, coir 1.1–1.5 (synthetics), rubber 1.5+ (global).
+
+Expected bands (1962–75): Export-duty / cartel restriction on pepper or cashew raises world price 8–20% in years 1–3, then erodes as rivals (Indonesia, Sarawak, Mozambique, Brazil) expand after  \tau_i  months; coir world share gradually declines 10–20 percentage points due to synthetic fibres; rubber tracks world prices closely ( \Delta P^w / \Delta Q^{\text{ker}} \approx 0 ).
+
+Red flags:  P^w_i \le 0  or exploding above  5 \times P^w_{i,0}  on a minor harvest dip; rubber exports moving global rubber prices by more than 2%; rival supply jumping instantaneously without respecting gestation lag  \tau_i ; Kerala export share exceeding 1.0.
+
+Ranking and Shared Architecture
+Value Ranking for a Realistic 1962–75 History
+
+Public Payroll by Cadre (public_payroll) — Highest value. In a high-literacy, Westminster-parliament Kerala with its own currency, the state payroll is the central transmission belt linking demography, education/health service delivery, communal politics (reservation), and fiscal-deficit/inflation stress. Without it, fiscal crises and patronage politics lack their main engine.
+
+Hartals and Protest Consequences (hartals) — Very high value. Bridges the existing community_orgs log into real macroeconomics. Explaining why high-literacy, high-union Kerala suffered weak private industrial investment and capital flight (beedi, cashew, coir) in 1962–75 requires turning unrest into lost output days and an investment hurdle premium.
+
+World Price Response (world_prices) — High value. An independent Kingdom of Kerala lives or dies by its Balance of Payments (importing food grains while exporting pepper, cashew, coir, and prawns). Making Kerala a price-maker in cashew/coir/pepper prevents unrealistic "infinite export expansion at fixed world prices" and makes exchange-rate and export-duty policy genuinely interesting.   
+Kerala State Planning Board
+
+Abkari (abkari) — High fiscal & political value. Liquor excise and kist auctions were 15–25% of state own-tax revenue once Malabar prohibition ended in 1967, creating a classic real-world trade-off between fiscal solvency, tapper livelihoods, illicit hooch tragedies, and social-reform politics.
+
+Fisheries (fisheries) — Medium-high value. Captures the single fastest-growing foreign-exchange earner of 1962–75 (the Indo-Norwegian mechanisation and frozen prawn boom) alongside the ecological/social conflict between trawlers and artisanal fishers.
+
+Environment (environment) — Medium value (high long-run, moderate 1962–75). Essential for Kuttanad puncha rice (Thanneermukkom Bund 1965–75) and high-range deforestation feeding monsoon hazards, though its macro-GDP footprint over a 13-year window is smaller than payroll, labour unrest, or trade.   
+Kerala State Planning Board
+
+Justice (justice) — Medium-low macro value, high political flavour. Crime, courts, and prisons have small direct GDP/BoP footprints, though police firings and self-exciting political killings add crucial political realism once hartals and abkari are active.
+
+Code-Sharing Map
+
+To keep every core inside 200–400 lines, extract four small reusable primitives into core_v3/common/ (~150 lines total):
+
+| Shared Primitive | Cores Using It | What It Encapsulates |
+| BoundedStockFlow | environment, fisheries, justice (courts/prisons), public_payroll (posts/NCA) | Clamped discrete-time stock update S(t+1)=clip(S(t)+in−out,Smin​,Smax​) with automatic conservation assertions and zero-floor guards. |
+| EventIntensityEngine | justice (firings, killings), abkari (methanol), fisheries (clashes), hartals (police clashes) | Deterministic/seeded Poisson & discrete Hawkes self-exciting intensity generator (step_hawkes(H, rho, mu, alpha)) with built-in branching-ratio assertion α/(1−ρ)<1. |
+| FiscalReclassifier | justice, environment, public_payroll, fisheries | Handles the Core v3 on-switch invariant: subtracts t=0 calibrated spend from fiscal's baseline envelope on calibrate() and posts balanced Dr/Cr ledger tuples on step(). |
+| LaggedElasticity | world_prices (rival supply), hartals (EWMA risk hurdle), abkari (adaptive kist expectations) | Ring-buffer gestation lag (τ months) + Nerlovian partial adjustment / EWMA smoothing, avoiding ad-hoc history arrays inside individual cores. |
