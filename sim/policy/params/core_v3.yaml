@@ -5327,3 +5327,23 @@ levers:
     tier: calibration
     unit: "share"
     value: 0.01
+  leg.effects.build.on:
+    note: "V3-246: 1 = a `switch` or `build` effect of an Act acts (a switch sets the v3 lever its link maps to; a build runs its lever settings, or is logged open); 0 = both are logged `held`, no v3 owner (the old path)"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  leg.build.guard:
+    note: "V3-246: 1 = while an Act's build is open (not in leg.build.map) the Act's other effects are skipped, as the legacy autonomous run did (A-AC-5); 0 = they are carried out and the open build is only logged for the halt card. A POLICY DECISION for the user, default 0 so no canon Act's dated effects change"
+    tier: policy
+    unit: "switch"
+    value: 0
+  leg.switch.map:
+    note: "V3-246: the old World's link switches (`<link>.live_from`, set to the year of the Act) mapped to the v3 lever that carries the link (set to the effect's value, default 1, from the due month). GUESS: only the links whose v3 mechanism has a lever are mapped; an unmapped link is logged held. An effect may carry its own `lever` instead"
+    tier: calibration
+    unit: "map link to lever"
+    value: {"education.links.graduates_middle": "hh.mobility.on", "education.links.payroll_driver": "education.on", "infra.links.network": "infra.on", "infra.links.power": "infra.on", "health_links.links.staffing": "health.on", "land.links.hh_class": "hh.mobility.on", "environment.links.flood": "hazard.on", "environment.links.landslide": "hazard.on"}
+  leg.build.map:
+    note: "V3-246: the Act builds (policy/builds.yaml ids) v3 carries, each with the lever settings [[lever, value], ...] made from the due month (an empty list: carried by a mechanism that is always on). A land build is carried only when the land core is on. A build whose levers do not exist is open. GUESS: B-commodity-fund is carried by the sliding export duty and the stabilisation fund (export.slide.on, V3-250), B-state-credit and B-devaluation-duties are not"
+    tier: calibration
+    unit: "map build to settings"
+    value: {"B-land-rent": [], "B-land-purchase": [], "B-land-ceiling": [], "B-commodity-fund": [["export.slide.on", 1]]}

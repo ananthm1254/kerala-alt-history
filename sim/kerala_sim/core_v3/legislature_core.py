@@ -9,7 +9,10 @@
     set_param    a dated change of a v3 lever (core_v3.yaml) from the due month (value, or delta, optionally relative); a parameter that is not
                  a v3 lever is logged `held` (no v3 owner)
     institution / programme   an annual cost (setup in the first year; programmes build up linearly) added to the Annual Plan spending of fiscal_core
-    switch / build            `held`: no v3 owner yet (listed in COVERAGE.md)
+    switch / build            V3-246 (leg.effects.build.on 1): a switch sets the v3 lever the link maps to (`leg.switch.map`, or the effect's own `lever`) to its value
+                 (default 1) from the due month; a build is carried when `leg.build.map` names it (its lever settings are made from the due month), else it is logged
+                 open (and, with `leg.build.guard` 1, the entry's other effects are skipped while it is open, as the legacy autonomous run did). With the switch 0 they
+                 are `held`: no v3 owner (listed in COVERAGE.md)
 * Steering: `steer(dict)` accepts `set_param` directives ({id, set_param, value, from}) which set the lever from that month, and `bills`.
 Held for later: the government agent that proposes bills, the House following the politics members after an election (_sync_house), the
 Senate election, ordinances and the pinned-bill seat effects. Canon mode is deterministic: the kernel's randomness is keyed per (seed, year, month)."""
@@ -104,10 +107,18 @@ class LegislatureCore:
         for s in due_specs:
             self.pending.remove(s)
             self._enter(sim, s)
+        on = float(sim.levers.at("leg.effects.build.on", label)) > 0.0
+        guard = on and float(sim.levers.at("leg.build.guard", label)) > 0.0
         for rec in self.register:
             for f in rec["effects"]:
                 if f["state"] != "scheduled" or f["due"] > label:
                     continue
+                if guard and f.get("type") != "build" and not f.get("independent"):
+                    ob = [g["id"] for g in rec["effects"] if g.get("type") == "build" and not self._carried(sim, g.get("id"), label)]
+                    if ob:
+                        f["state"] = "skipped: build open"
+                        self.log.append(f"{label} {rec['id']}: {f.get('type')} not carried out, build(s) {', '.join(ob)} open")
+                        continue
                 f["state"] = self._apply(sim, rec, f, label)
         spend = 0.0
         for b in self.bodies:
@@ -145,7 +156,37 @@ class LegislatureCore:
             self.bodies.append({"type": t, "name": f.get("name"), "act": rec["id"], "setup_lakh": float(s), "annual_lakh": float(a), "first_year": first,
                                 "build_up_years": float(f.get("build_up_years", 1) or 1)})
             return "applied"
-        return HELD_NOTE                        # switch, build: no v3 owner yet
+        if t in ("switch", "build") and float(sim.levers.at("leg.effects.build.on", label)) > 0.0:
+            return self._apply_switch_build(sim, rec, f, label)
+        return HELD_NOTE                        # switch, build: no v3 owner (leg.effects.build.on 0)
+
+    def _carried(self, sim, bid, label: str) -> bool:
+        """V3-246: a build is carried when leg.build.map names it and every lever it sets exists (a land build also needs the land core on)."""
+        mp = sim.levers.at("leg.build.map", label) or {}
+        if bid not in mp:
+            return False
+        if str(bid).startswith("B-land") and sim.land is None:
+            return False
+        return all(lv in sim.levers.t for lv, _ in mp[bid])
+
+    def _apply_switch_build(self, sim, rec: dict, f: dict, label: str) -> str:
+        """V3-246: the v3 owner of the switch and build effects of an Act. A switch sets one v3 lever (the effect's `lever`, else `leg.switch.map[link]`) to its
+        `value` (1) from the due month; a build runs the lever settings `leg.build.map[id]` names. Neither is ever silent: an unmapped switch is `held`, an
+        uncarried build is `open` and goes to the log for the halt card."""
+        if f.get("type") == "switch":
+            lever = f.get("lever") or (sim.levers.at("leg.switch.map", label) or {}).get(f.get("link"))
+            if not lever or lever not in sim.levers.t:
+                self.log.append(f"{label} {rec['id']}: switch {f.get('link')} has no v3 lever (held)")
+                return HELD_NOTE
+            sim.levers.set(lever, f.get("value", 1), label)
+            return "applied"
+        bid = f.get("id")
+        if not self._carried(sim, bid, label):
+            self.log.append(f"{label} {rec['id']}: build {bid} open (no v3 mechanism)")
+            return "held: build open"
+        for lever, val in sim.levers.at("leg.build.map", label)[bid]:
+            sim.levers.set(lever, val, label)
+        return "applied"
 
     def _sync_house(self, sim) -> None:
         """One source of seats: after an election or a by-election the House is rebuilt from politics_core members (the legacy _sync_house, A-LG-H1)."""
