@@ -102,19 +102,19 @@ Read (written elsewhere): `E`, `L_s`, `P_r`, `Peff`, `Pg`, `W_pub`, `bank_div`, 
 
 ## V3 numbers cited
 
-- V3-16: (no ASSUMPTIONS entry found)
-- V3-26: (no ASSUMPTIONS entry found)
-- V3-28: (no ASSUMPTIONS entry found)
-- V3-32: (no ASSUMPTIONS entry found)
+- V3-16: V3-16: consumption offset: one offset per cell, o = (C0 / seasonal factor - formula) / Ye0, so the cutover month reproduces the World's consumption.
+- V3-26: V3-26: household investment (housing, small enterprise, shares: 311.6 lakh at the cutover) follows expected income (iota 0.0536), not saving; tying it to
+- V3-28: V3-28: demand is calibrated to the seasonally adjusted consumer spending (C0 / seasonal factor), because December is a seasonal high; calibrating to it made
+- V3-32: V3-32: fiscal flows are calibrated to the 1961 monthly averages (indirect tax 363, ration sales 521, procurement 416, imports of the scheme, the mean of 1961 output), not to the
 - V3-38: **V3-38 (unemployment from labour demand).** The share of labour-force growth taken up outside the 13 sectors is now `labour.informal_absorb + labour.absorb_growth x g12` (g12 = real output of the last 12 months over the 12 before, clipped to 0..1; base 0.0...
 - V3-47: **V3-47 (labour force, sales tax, land price).** `labour.u_1961` 0.088 (NSS 16th round, Hydrogen): the cell labour force is scaled so that cutover unemployment is 8.8 percent (employment unchanged); `labour.age_part`: the labour force then moves with the ag...
 - V3-48: **V3-48 (ration requirement and the rice balance).** Requirement R = cutover offtake x population x (`ration.oz_day`/6) x `ration.coverage` (dated: 6 oz from the 1 November 1964 Rationing Order, 4.5 oz in January-February 1966, coverage 1.0 then 1.5 from 19...
 - V3-50: **V3-50 (India as a decision-maker; the rice balance recalibrated).** New `india.py` (IndiaCore) and levers `india.*`, `row.*`, `rice.open_premium`, `ration.wheat_*`.
 - V3-51: **V3-51 (inelastic staple demand: a Stone-Geary subsistence quantity of rice).** Lever `hh.sub_share` (calibration, vector over rice, other food, clothing, fuel and light, housing, other; 0.5, 0, 0, 0, 0, 0) in `households._shares`.
 - V3-56: **V3-56 (real exchange rate and Dutch disease).** New `rer.py` (RealRate: `pre` after the world boundary, `post` after production) and 19 `rer.*` levers; `rer.on` 1 runs the channels, 0 only reports.
-- V3-91: (no ASSUMPTIONS entry found)
-- V3-96: (no ASSUMPTIONS entry found)
-- V3-228: (no ASSUMPTIONS entry found)
+- V3-91: **V3-91 (growth: exports and investment, Neon sections 1 and 3).** Export shares grow with world income (`world.income_growth` 4.5% x `growth.eps_world`: primary 0.7, other traditional 1.5, manufactures 2.0) and, for other traditional and modern manufacturi...
+- V3-96: **V3-96 (private investment, Neon section 3).** `invest.kal_on` 1: household and small-enterprise investment (the engine's whole private capital formation, 0.092 of output with the Plan; Neon's 13-15 percent is not adopted) is multiplied by clip(1 + e_pi (p...
+- V3-228: **V3-228 `fix.fin_cap.on`:** the retained-profit term of the Kaleckian finance cap is multiplied by cpi_rel, so it is nominal like the credit room, FDI and base.
 - V3-247: **V3-247 (yearly class mobility in the cells; AUDIT-OLD-ENGINE rows 1 and 3; `hh.mobility.on` 1 and `hh.mobility.*`; `Households.january`, `record_mobility`, `_mv`; `prod_core` stores `hist["prod_disp"]`).** Each January (before the month's cells are read) ...
 - V3-255: **V3-255 (hartals, strike reputation and the hurdle premium; Neon r12 section 5, review points 3, 5, 9, 10; Hydrogen r12 item 5; `hartals.on` 1, `hartals.*` levers, `hartals_core.py`; hooks in `Production.step`, `Households._kaleckian`, `FdiCore`).** Two su...
 

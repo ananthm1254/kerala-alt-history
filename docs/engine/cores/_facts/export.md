@@ -39,9 +39,9 @@ Read (written elsewhere): `posts`
 
 ## V3 numbers cited
 
-- V3-1: (no ASSUMPTIONS entry found)
-- V3-2: (no ASSUMPTIONS entry found)
-- V3-3: (no ASSUMPTIONS entry found)
+- V3-1: V3-1 (weak): the World stores no cell incomes. Cell net income is the persons (division x settlement x community x class) times a settlement tilt
+- V3-2: V3-2 (weak): participation by class (0.38 owner/tenant, 0.42 labourer, 0.40 worker, 0.30 middle/business), scaled so the cells' labour force equals labour.month.
+- V3-3: V3-3 (weak): employment chance by class (labourer 0.90, worker 0.96, others 1.0), scaled so employed = labour.month; unemployment is then a cell quantity.
 - V3-73: **V3-73 (the cutover date as a parameter; rerun of 1961, BRIEF section 13).**
 
 ## Tests importing it

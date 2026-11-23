@@ -73,14 +73,14 @@ Read (written elsewhere): `E`, `env_puncha`, `season_crop`
 
 ## V3 numbers cited
 
-- V3-9: (no ASSUMPTIONS entry found)
+- V3-9: V3-9: the 1961 rice crops are neutral (crop indices 1.0): the legacy December utilisation 1.6104 is exactly the plain seasonal profile (paddy share 0.763 x the
 - V3-62: **V3-62 (rice by agricultural year; the paddy value share).**
 - V3-65: **V3-65 (who owns growth, and what it does to the economy).**
 - V3-73: **V3-73 (the cutover date as a parameter; rerun of 1961, BRIEF section 13).**
-- V3-102: (no ASSUMPTIONS entry found)
-- V3-106: (no ASSUMPTIONS entry found)
+- V3-102: **V3-102 (supply response).** `rice.resp_on`, `rice.eps_area` 0.2 (area and care respond to the 12-month real farm price at sowing in April; GUESS in the 0.1-0.3 range); `hyv.on`, `hyv.ref_share` (real HYV share of rice area, dated; 15.6% in 1969-70 and 30%...
+- V3-106: **V3-106 (irrigation).** Net irrigated area over its real path `infra.irr_ref` (Neon A: 256, 302, 238, 333 thousand ha; between years interpolated ESTIMATES): HYV adoption (`hyv.eps_irr`) and the rice crop (`infra.eps_irr_yield` 0.2, GUESS).
 - V3-218: (no ASSUMPTIONS entry found)
-- V3-244: (no ASSUMPTIONS entry found)
+- V3-244: **V3-244 (plantation grants).** `crop.pl.<rubber/tea/coffee>.replant_ha` and `.newplant_ha` (ha a year, dated, default 0) are applied each month in `crop_core` to the vintage model's stocks, as its own replanting subsidy is: in the price-response stock and ...
 - V3-260: **V3-260 (round 12, item 4): environment core (`env.on`, 1; levers `env.*`; `environment_core.py`; hooks in `crop_core.py` (puncha), `hazard_core.py` (event rates), `fisheries_core.py` (prawn recruitment), `tick.py` (step before the crop core, `pay` after f...
 
 ## Tests importing it

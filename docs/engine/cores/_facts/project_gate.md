@@ -72,9 +72,9 @@ Read (written elsewhere): `Plan_budget`, `gate_compl_real`, `u_gate`
 ## V3 numbers cited
 
 - V3-55: **V3-55 (project gate).** New `project_gate.py` (ProjectGate, runs right after `fiscal.plan`) and 29 `gate.*` levers. `gate.on` 0 restores the flow.
-- V3-89: (no ASSUMPTIONS entry found)
-- V3-92: (no ASSUMPTIONS entry found)
-- V3-104: (no ASSUMPTIONS entry found)
+- V3-89: **V3-89 (next plan, PLACEHOLDER not canon).** `plan.next.*`: from 1963-08 the Plan is `size` x the Second Plan real level x (real output index)^`elast`, with `alloc` as its sector mix (default the Second Plan shares). The user sets it in the year cycle.
+- V3-92: **V3-92 (the gate under rationing, Growth 2).** The Plan's FX factor was `min(1, R_free / (12 months x committed FX))` with R_free the reserve above `rbk.cover_halt` (2.5 months), while the rationing of V3-85 holds cover between 1.0 and 2.5: so rho_fx was 0...
+- V3-104: **V3-104 (infrastructure core).** `infra_core.py`, `infra.on` 1: statewide stocks of power MW, grid, roads, rail, ports, irrigation, water, telephones with a condition index; seeds from Neon round 9 A and Hydrogen round 9 x 1.35 (190 MW, 30,000 km, 377 thou...
 
 ## Tests importing it
 

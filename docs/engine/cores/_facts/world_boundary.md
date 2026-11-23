@@ -44,11 +44,11 @@ Read (written elsewhere): none
 
 ## V3 numbers cited
 
-- V3-9: (no ASSUMPTIONS entry found)
-- V3-10: (no ASSUMPTIONS entry found)
+- V3-9: V3-9: the 1961 rice crops are neutral (crop indices 1.0): the legacy December utilisation 1.6104 is exactly the plain seasonal profile (paddy share 0.763 x the
+- V3-10: V3-10 (weak): the recorded post-1961 world prices are not loaded. Canon mode holds the five world commodity prices at their cutover levels and drifts the
 - V3-73: **V3-73 (the cutover date as a parameter; rerun of 1961, BRIEF section 13).**
-- V3-86: (no ASSUMPTIONS entry found)
-- V3-87: (no ASSUMPTIONS entry found)
+- V3-86: **V3-86 (unattended devaluation and stabilisation credit, Neon stages 3 and 4).** Realignment when the 3-month cover is under `dev.cover` (1.25; Neon says 1.0, the floor here is 1.0) for `dev.months` (3), cooldown 12 months, step clamp(0.20 + 0.5 RER gap, 0...
+- V3-87: **V3-87 (recorded world prices, replaces the flat path of V3-10).** Rubber, tea and coconut oil follow the Pink Sheet (relative to the cut year mean, gaps interpolated, last value held after 1980); pepper has no series at the cutover and cashew none, so bot...
 - V3-201: **V3-201 (world events 1962-66 as they reach Kerala; user rule 2026-11-22: levers, not a war model).** Dated levers on the existing boundary channels, listed in `worldev.py` (`strip()` gives the old path): `aid.scale` (US aid suspended after the India-Pakis...
 
 ## Tests importing it

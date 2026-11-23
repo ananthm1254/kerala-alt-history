@@ -101,8 +101,8 @@ Read (written elsewhere): `E`, `X_s`, `gate_compl_j`, `import_world`, `imports_t
 
 ## V3 numbers cited
 
-- V3-104: (no ASSUMPTIONS entry found)
-- V3-108: (no ASSUMPTIONS entry found)
+- V3-104: **V3-104 (infrastructure core).** `infra_core.py`, `infra.on` 1: statewide stocks of power MW, grid, roads, rail, ports, irrigation, water, telephones with a condition index; seeds from Neon round 9 A and Hydrogen round 9 x 1.35 (190 MW, 30,000 km, 377 thou...
+- V3-108: **V3-108 (depreciation, maintenance, outside additions).** Neon A's annual rates, monthly 1-(1-d)^(1/12); the flagged breach of the stability bound and the monthly/annual mix resolved (rates annual; bound on the monthly rate, asserted at calibration, worst ...
 - V3-110: (no ASSUMPTIONS entry found)
 
 ## Tests importing it

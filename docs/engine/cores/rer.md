@@ -18,6 +18,12 @@ Reports the real exchange rate and the tradable margin every month and runs the 
 | `h["E_crawl"]`, `h["cover_prev"]` | index; months | managed crawl multiplier (off) and last cover |
 | `h["ster"]` | Rs lakh | sterilisation stock (off) |
 
+## Model
+- **Real exchange rate (definition, Neon round 2 section 2).** `q = E x P*_T / P_NT`, relative to the cutover, with `P_NT` the cutover-weighted price of non-tradable sectors 8-12 and `P*_T` the world import price index.
+- **Dutch-disease channels (ad hoc rules, Neon round 2).** Export volume `(q/q0)^eps_X` on the exported share; investment shifts from tradable to non-tradable sectors by the factor `f_T = clip((mu_T - mu_min)/(mu_T0 - mu_min), 0, 1)`; wages follow utilisation with an elasticity `omega_u`, and spill over to tradables above the threshold `psi_bar` with `omega_spill`.
+- **Labour composition (partial adjustment, EMA-type):** target `f* = rel^sigma_L` (normalised), then `g += lambda_L (f* - g)`.
+- **Managed crawl (ad hoc rule, off by default):** `d = chi1 (pi_nt - pi_star) - chi2 (cover - res_target)`, clipped to ±`rer.band`.
+
 ## How it works (each month; yearly steps marked)
 1. **pre (after the world boundary).** Managed crawl (only if `rer.crawl_on`): `d = chi1 x (pi_nt - pi_star) - chi2 x (cover - res_target)`, clipped to ±`rer.band`; `E_crawl *= exp(d)`. The exchange rate `m["E"]` and the border prices are multiplied by `E_crawl` (off, so 1.0).
 2. **post (after production).**

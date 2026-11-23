@@ -118,8 +118,8 @@ Read (written elsewhere): `E`, `infra`, `labour`
 
 ## V3 numbers cited
 
-- V3-95: (no ASSUMPTIONS entry found)
-- V3-242: (no ASSUMPTIONS entry found)
+- V3-95: **V3-95 (FDI, a lever not a mechanism).** `fdi.lakh_pa` is a dated inflow into the firms (flow `transfer:fdi`, row to firm; no liability recorded on the ledger), with profits remitted at `fdi.repat` 8 percent of the stock a year (`transfer:fdi_repat`). It i...
+- V3-242: **V3-242 (new FDI).** `own.fdi_sector` (GUESS: modern_mfg 0.7, other_traditional, trade_transport_tourism and it_business 0.1 each) splits fdi.lakh_pa over sectors; the profit stays the one `fdi.repat` x stock outflow (kind `transfer:fdi_repat`, unchanged s...
 - V3-253: **V3-253 (the FDI response core; FDI-RESPONSE.md; Neon Prompt C and review points 4, 8, 9; `fdi.endo.on` 1, `fdi.*` levers, `fdi_core.py`; hooks in `Finance.pre`/`post`, `Ownership.pre`; closes V3-242).** Per sector the regional pool (US plus Japanese manuf...
 
 ## Tests importing it

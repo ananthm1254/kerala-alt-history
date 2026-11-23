@@ -15,6 +15,18 @@ Models the windfall export duty of the 1950s: when a commodity's world price ris
 | `self.ring` | list of 36 per channel | price relative to the cutover, last 36 months (the moving base) |
 | `h["slide_X"]` | vector of 13 sectors | last month's exports (duty base) |
 
+## Model
+- **Sliding-scale windfall duty (price-band rule):** a share of the price above a moving base is taxed away. With `rel = wp / b` the duty is
+  `rate x V x (1 - 1/rel)` above the base (`export.slide.rate`, 1950 rule for rubber, pepper and tea). Ad hoc rule with a 1950 source.
+- **Commodity stabilisation fund (buffer stock with a moving base):** the fund takes `export.slide.reserve_share` of the duty and pays the shortfall
+  after `export.slide.release_after` months below base, the base being the mean of the last `export.slide.months` months (or `export.slide.base` if fixed). Ad hoc rule.
+- **Ledger instrument:** the fund is a reclassification of government deposits (`fund` account), so it is stock-flow consistent with the fiscal core.
+
+Equations with their levers:
+- Duty (above base): `duty_c = rate_c x V_c x (1 - 1/rel_c)`, with `rate_c = export.slide.rate[c]` and `rel_c = wr_c / base_c`.
+- Release (below base for `export.slide.release_after` months): `want_c = rate_c x V_c x (1/rel_c - 1)`, paid `min(want, fund + into)`.
+- Fund: `into_c = export.slide.reserve_share x duty_c`; `fund_c <- fund_c + into_c - rel_amt_c`.
+
 ## How it works (each month; yearly steps marked)
 1. **Calibration (once).** Legacy fund (`fund`), below-base runs and 36 months of price history are read from the approved World at the cut (`load_slide`, cached). The fund is scaled to the ledger's `gov fund` balance (the ledger is authoritative).
 2. **Channel value.** Export value `val_c = sum over groups g of X_g x (w_gc x wp_c) / p_g`, where `X_g` is last month's exports of the group (plantations, coir and coconut, cashew), `w_gc` the channel weight, `wp_c` the world price, and `p_g` the group's border price. Last month's exports because the duty is fixed before this month's exports exist.

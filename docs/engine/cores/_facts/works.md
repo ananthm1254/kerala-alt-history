@@ -25,18 +25,23 @@ The hydro scheme's 45 MW is held (v3 has no power constraint). Cached at core_v3
 | 77 | `_exporters` | V3-91 (Neon round 10 section 1, extensive margin): the exporter mass N of other_traditional and modern_mfg enters wit... |
 | 93 | `step` |  |
 
-## Levers named (15)
+## Levers named (20)
 
 | Lever | Value | Unit | Tier | Dated changes | Note |
 |---|---|---|---|---|---|
 | `export.subsidy` | [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | share | policy |  | V3-91: dated export subsidy s^x_j(t) by sector (13), a rise in the effective export price E P* (1 + s) / P; default 0, a halt sets it (Korean-style duty draw... |
 | `gate.on` | 1 | switch | policy |  | V3-55: 1: the Plan's capital spending goes through the project register; 0 spends the budget as a flow (the old rule) |
+| `growth.F0` | 0.15 | ln | calibration |  | V3-91: sunk entry cost as the log real-exchange margin needed for a 50% entry chance (GUESS 0.15; the export zone cuts it by exp(-theta_epz)) |
+| `growth.N0` | 0.3 | share | calibration |  | V3-91: the cutover share of capacity connected to foreign buyers (exporter mass N, Neon section 1) for other_traditional and modern_mfg (GUESS 0.30) |
+| `growth.alpha_H` | 0.0275 | a year | calibration |  | V3-90 (Neon round 10 section 2): catch-up speed of the logistic convergence, 0.015-0.04 a year (mid 0.0275), times H_eff = the literacy ratio (lit_scale) |
 | `growth.alpha_fdi` | 0.3 | x | calibration |  | V3-90: FDI interaction in catch-up (Neon 0.15-0.40); V3-95: 0.3, acting on the FDI share of output (fdi.lakh_pa; held at 0 before V3-95) |
 | `growth.entry_eta` | 0.0275 | a month | calibration |  | V3-91: exporter entry hazard a month (Neon 0.015-0.04; mid 0.0275) |
+| `growth.eps_K` | 0.12 | elasticity | calibration |  | V3-90: elasticity of the demand-led sectors' productivity to the stock of finished Plan projects (the gate's K, 1 at the cutover): public capital. Literature... |
 | `growth.exit_delta` | 0.01 | a month | calibration |  | V3-91: exporter exit hazard a month when the margin is negative (Neon 0.005-0.015; mid 0.01) |
 | `growth.frontier_g` | 0.0175 | a year | calibration |  | V3-90: frontier productivity growth (Neon 1.5-2.0% a year; mid 1.75%) |
 | `growth.g_inn` | 0.003 | a year | calibration |  | V3-90: own-innovation growth of productivity a year (GUESS 0.003); the economy-wide trend foodp.g_A stays, so this is the sector-specific part only |
 | `growth.ratio0` | 0.35 | ratio | calibration |  | V3-90: productivity of the demand-led sectors over the frontier at the cutover, r0 = A/A* (GUESS 0.35) |
+| `growth.sigma_F` | 0.1 | ln | calibration |  | V3-91: spread of the entry cost across firms (GUESS 0.10) |
 | `growth.theta_epz` | 0.5 | x | calibration |  | V3-91: cut in the sunk entry cost once the export processing zone is open (GUESS 0.5) |
 | `growth.verdoorn` | [0, 0.375, 0, 0, 0] | x | calibration |  | V3-90: Kaldor-Verdoorn coefficient, other_traditional modern_mfg construction_utilities trade_transport finance_realestate; Neon 0.25-0.50 in manufacturing o... |
 | `works.epz_export_lakh` | 100.0 | lakh a year | calibration |  | V3-88: exports of manufactures from the Cochin export processing zone at full run, Rs lakh a year, a new export line (GUESS: of the order of the export mill'... |
@@ -57,10 +62,10 @@ Read (written elsewhere): `gate`, `p`, `works_Nom`
 
 ## V3 numbers cited
 
-- V3-88: (no ASSUMPTIONS entry found)
-- V3-90: (no ASSUMPTIONS entry found)
-- V3-91: (no ASSUMPTIONS entry found)
-- V3-95: (no ASSUMPTIONS entry found)
+- V3-88: **V3-88 (the Second Plan works carried across the cutover).** Fault: the approved World register at 1961-12 held six works building (electric steel 21 of 39 months done, Walayar cement 18/55, light engineering 15/28, Cochin export zone 18/35, Alupuram enlar...
+- V3-90: **V3-90 (growth: productivity, Neon section 2).** Five demand-led sectors: logistic catch-up (alpha_H 0.0275 x literacy ratio, ratio0 0.35 GUESS, frontier 1.75%), Kaldor-Verdoorn 0.375 in modern manufacturing, own innovation 0.3% (GUESS), and eps_K 0.12 on ...
+- V3-91: **V3-91 (growth: exports and investment, Neon sections 1 and 3).** Export shares grow with world income (`world.income_growth` 4.5% x `growth.eps_world`: primary 0.7, other traditional 1.5, manufactures 2.0) and, for other traditional and modern manufacturi...
+- V3-95: **V3-95 (FDI, a lever not a mechanism).** `fdi.lakh_pa` is a dated inflow into the firms (flow `transfer:fdi`, row to firm; no liability recorded on the ledger), with profits remitted at `fdi.repat` 8 percent of the stock a year (`transfer:fdi_repat`). It i...
 
 ## Tests importing it
 

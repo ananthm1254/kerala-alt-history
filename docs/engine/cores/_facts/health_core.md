@@ -40,7 +40,7 @@ disability and h_prod, the travel-decay matrix (a catchment mix replaces it).
 | 327 | `record` |  |
 | 336 | `_e0` |  |
 
-## Levers named (38)
+## Levers named (40)
 
 | Lever | Value | Unit | Tier | Dated changes | Note |
 |---|---|---|---|---|---|
@@ -49,6 +49,8 @@ disability and h_prod, the travel-decay matrix (a catchment mix replaces it).
 | `health.adds0` | {'beds': 801, 'doctors': 84, 'nurses': 146, 'phc': 8, 'sa... | net a year at plan index 1 ... | calibration |  | V3-79: the 1960-70 net pace of Hydrogen 1C (beds 13640 to 21650, PHCs 82 to 162, doctors 940 to 1780; nurses at the 1960-65 pace 1450 to 2180) and 1D water (... |
 | `health.campaign` | {'cholera': 1.0, 'malaria': 1.0, 'smallpox': 1.0} | effort against 1961 | policy | 1962-01: {'cholera': 1.5, 'smallpox'... | V3-79: campaign effort (1 = the 1961 programme): E moves to 1 - (1 - E0)/effort, effort scaled by (PHCs per head)^0.3 and drug availability. The real NSEP (f... |
 | `health.catchment_mix` | 0.3 | share | calibration |  | V3-79: share of a slot's access pooled over its division (stands for Neon's travel-decay matrix, held; GUESS) |
+| `health.dK` | 0.0025 | a month | calibration |  | V3-79: depreciation of beds and PHCs (Neon: 3 percent a year) |
+| `health.dN` | 0.003 | a month | calibration |  | V3-79: attrition of doctors and nurses (GUESS, 3.6 percent a year) |
 | `health.drug_cost0` | 106.0 | Rs lakh a year, real Kerala | calibration |  | V3-79: drugs and consumables bought by government 1961 (GUESS: 20 percent of health revenue); published, not posted (held) |
 | `health.drug_floor` | 0.9 | share of requirement | policy |  | V3-79: priority floor of the FX allocated to essential drugs against the reserve rule's licence cut (Neon failure mode 4) |
 | `health.drug_fx_share` | 0.42 | share | calibration |  | V3-79: imported share of drugs (Neon 0.35-0.50) |
@@ -98,7 +100,7 @@ Read (written elsewhere): `C_total`, `D_real`, `E`, `births`, `cpi`, `deaths`, `
 ## V3 numbers cited
 
 - V3-79: **V3-79 to V3-84: health and education cores (step 6b, HEALTH-EDUCATION.md).** Both ON by default (user, 2026-11-22: new v3 engines on by default); off (levers 0) is bit-identical to the commit before (60 months, plain and shocks; GDP, CPI, cover, pop, birt...
-- V3-82: (no ASSUMPTIONS entry found)
+- V3-82: **V3-82 (money, no double count).** Only the deviation from the 1961 path is posted, onto m["W_pub"] (fiscal.settle posts it): staff and teachers above T0 (1 + pub.emp_growth)^t, opening stocks, times the aided parity ratio; zero in month 1. Held, published...
 - V3-254: **V3-254 (the public payroll by six cadres; Neon r12 section 4, review points 2, 6, 7; Hydrogen r12 item 4; `payroll.on` 1, `payroll.*` levers, `payroll_core.py`; hooks in `Fiscal.plan`, `Production.step`, `EducationCore.money`, `HealthCore.money`).** Six c...
 
 ## Tests importing it

@@ -20,6 +20,13 @@ The households' money portfolio. Households hold notes, gold, chitty subscriptio
 | `cal["port"]` | dict | `active`, switches, alphas, reference levels (`r_dep0`, `r_p0`, `r_ch0`, `pi0`, `rem0`, `B0`, `tau0`), cutover shares |
 | `s.sc["hh_money_gap"]` | Rs lakh | constant memo gap: the ledger's household money less the cells' money (HH-3) |
 
+## Model
+- **Multinomial-logit (softmax) portfolio target with partial adjustment.** Target shares over the assets are `tgt_a = exp(u_a) / sum_b exp(u_b)` with utilities `u_a` set by the real returns and trust terms; the actual share moves a fraction `lambda` of the gap each month (`bank.port.lambda`, 0.04). Source: BANKING-F1 (collab/core-v3/BANKING-F1.md).
+- **Utilities (as in How it works, step 6):** `u_D = alpha_D + beta_rd clip((r_dep - r_dep0) - dpi) + beta_b ln((B + b0)/(B0 + b0)) + beta_tau (tau - tau0) + beta_rem (rem - rem0)`; `u_P = alpha_P + beta_rp clip((ss_rate - r_p0) - dpi)`; `u_C = alpha_C + beta_rc clip((r_chitty - r_ch0) - dpi) - gamma_bc ln(...)`; `u_G = alpha_G + beta_pig dpi - beta_taug (tau - tau0)`; `u_N = 0` (numeraire).
+- **Partial adjustment (EMA-type):** `S_a(t+1) = S_a(t) + lambda (tgt_a - S_a(t))`, then renormalised.
+- **Expected inflation (ad hoc rule):** `pi_e = 0.85 pi_e + 0.15 pi`, with `pi` the year-on-year CPI change; it enters `dpi = pi_e - pi0`.
+- **Calibration:** every alpha is set so the cutover shares are reproduced exactly.
+
 ## How it works (each month; yearly steps marked)
 1. **Calibration (once, after finance and informal).** Turns the INF chitty liabilities into notes: `K0 = theta_c x chitty` (`theta_c` 0.2). Small savings `P0 = ss0_crore x (1 + ss_sc_uplift) x 100`, capped at 0.9 x household deposits and bank paper; relabelled out of deposits and bank paper into `small_sav` (a government liability). Gold `G0 = gold_flow0 x inc_ann / v_growth0` (flow-neutral, `gold_calib` 1), or `gold0_gdp x GDP` otherwise. Alphas: `alpha_a = ln(s_a / s_N)` at the cutover shares (notes the numeraire, alpha_N = 0). Reproduced to 1e-12 (tested).
 2. **pre (after finance.pre).** Interest on small savings: `int_ss = ss_rate/12 x small_sav` posted from government to households.

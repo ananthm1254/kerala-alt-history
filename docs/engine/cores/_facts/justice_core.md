@@ -31,7 +31,7 @@ reform as an act, the Police Act, riot control as a separate type, politics and 
 | 68 | `step` | End of the month (after the facades and hartals). |
 | 177 | `pay` | After fiscal.plan: last month's court-budget and police-multiplier deviations are posted as government purchases (zer... |
 
-## Levers named (43)
+## Levers named (44)
 
 | Lever | Value | Unit | Tier | Dated changes | Note |
 |---|---|---|---|---|---|
@@ -78,6 +78,7 @@ reform as an act, the Police Act, riot control as a separate type, politics and 
 | `labour.election` | 0 | switch | policy |  | V3-68: 1 in an election campaign period (dated; set at the halts), else 0 |
 | `payroll.on` | 1 | switch | policy |  | V3-254: 1 = the public payroll by six cadres (payroll_core.py): sanctioned posts, PSC hiring within the budget envelope, community reservation, half-yearly D... |
 | `payroll.staff0` | [136700, 12500, 33000, 23600, 33000, 37800] | persons | calibration |  | V3-254: cadre staff in post at the cutover [teachers, police, health, revenue, pwd, clerical]: teachers = the education core's seed (all managements, Hydroge... |
+| `statecap.A0` | 0.55 | index | calibration |  | V3-69: administrative capacity at 1961 (Neon A0) |
 
 Levers built by f-string (prefixes): `justice.`
 

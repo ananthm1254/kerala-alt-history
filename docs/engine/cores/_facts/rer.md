@@ -23,7 +23,7 @@ Off by default (canon question for the user): the managed crawl of the rate (rer
 | 37 | `pre` | After the world boundary: the managed crawl (off by default) acts on the rate the month's prices see. |
 | 50 | `post` | After production: q, mu_T, relative wages, employment composition (used by next month's wages and demand). |
 
-## Levers named (11)
+## Levers named (13)
 
 | Lever | Value | Unit | Tier | Dated changes | Note |
 |---|---|---|---|---|---|
@@ -31,6 +31,7 @@ Off by default (canon question for the user): the managed crawl of the rate (rer
 | `rer.chi1` | 0.3 | x | calibration |  | V3-56: crawl response to non-tradable inflation above target (Neon 0.30) |
 | `rer.chi2` | 0.005 | x | calibration |  | V3-56: crawl response to reserve cover below target (Neon 0.005) |
 | `rer.crawl_on` | 0 | switch | policy |  | V3-56: OFF: the managed crawl of the exchange rate (Neon: de/e = clamp(chi1 (pi_NT - pi*) - chi2 (cover - target), band)); the exchange-rate rule is an open ... |
+| `rer.lambda_L` | 0.03 | share a month | calibration |  | V3-56: labour reallocation speed (Neon 0.03 a month) |
 | `rer.mu_min` | 0.0 | share | calibration |  | V3-56: minimum tradable margin below which tradable investment stops (estimate; the cutover margin of the tradable sectors is reported in m rer) |
 | `rer.omega_spill` | 0.04 | x | calibration |  | V3-56: monthly wage spillover from the non-tradable to the tradable wage above psi-bar (Neon 0.04, range 0.02-0.08) |
 | `rer.omega_u` | 0.05 | x | calibration |  | V3-56: monthly drift of non-tradable relative wages per unit of utilisation above the cutover (Neon omega_u; estimate) |
@@ -38,6 +39,7 @@ Off by default (canon question for the user): the managed crawl of the rate (rer
 | `rer.pi_star` | 0.003 | share a month | calibration |  | V3-56: target monthly inflation of the non-tradables for the crawl (estimate: 4 percent a year) |
 | `rer.psi_bar` | 1.05 | x | calibration |  | V3-56: non-tradable over tradable wage ratio above which the spillover acts (Neon psi-bar; estimate 1.05) |
 | `rer.res_target` | 3.25 | months | calibration |  | V3-56: target reserve cover, months of imports, for the crawl (the cover rule's trigger) |
+| `rer.sigma_L` | 1.5 | elasticity | calibration |  | V3-56: labour reallocation elasticity to relative wages (Neon 1.5, range 0.8-2.5) |
 
 ## sim.m keys
 

@@ -20,12 +20,13 @@ e P_IN (1 + c_f f); the rest-of-world leg (Burma, Thailand) is ordered when the 
 | 50 | `export_factor` | Armington cut of the exports to India: the tariff (and, by a lever, the border friction) on the India-bound share of ... |
 | 60 | `rice_legs` | The India leg and the rest-of-world arrivals this month (real units of rice_food output). Returns (I_in, arrivals, or... |
 
-## Levers named (36)
+## Levers named (40)
 
 | Lever | Value | Unit | Tier | Dated changes | Note |
 |---|---|---|---|---|---|
 | `aid.food_share` | 0.0 | share of cutover monthly de... | policy |  | V3-103: food aid in kind (PL 480 rice and wheat, a dated lever; none by default): real rice arriving each month as a share of the cutover monthly demand, bou... |
 | `import.tariff` | [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1] | rate | policy |  | tariff by import group (V3-21: no source in the World; customs yield is calibrated to it) |
+| `india.B` | 0.0 | index -1..1 | policy |  | V3-50: relations with India, neutral by default (alternate-history state, not data; Kerala's enacted bills move it) |
 | `india.arb_max` | 3.0 | x | calibration |  | V3-50: ceiling of the arbitrage multiplier on the inflow share (estimate) |
 | `india.ban_leak` | 0.3 | share | calibration |  | V3-50: share of the quota that still crosses in a drought ban (smuggling and central-sanctioned movements; estimate) |
 | `india.c_f` | 0.15 | x | calibration |  | Neon round 2: cost of border friction on the landed price (0.08-0.25) |
@@ -34,12 +35,14 @@ e P_IN (1 + c_f f); the rest-of-world leg (Burma, Thailand) is ordered when the 
 | `india.f_bar` | 0.0 | x | policy | 1964-11: 0.5 | V3-50: border friction fbar: zero before the Southern Zone closure, 0.5 from the 1 Nov 1964 closure (c_f x f = 7.5 percent on the landed price; estimate) |
 | `india.f_export_pass` | 0.0 | share | calibration |  | V3-50: share of the border friction that also falls on Kerala's exports to India (Neon: 1.0; 0 by default so the closure does not cut plantation sales withou... |
 | `india.f_max` | 1.5 | x | calibration |  | V3-50: friction ceiling (estimate) |
+| `india.g_B` | 0.4 | x | calibration |  | Neon round 2: quota response to relations B |
 | `india.g_h` | 2.5 | x | calibration |  | Neon round 2: quota response to the harvest anomaly |
 | `india.g_z` | 0.8 | x | calibration |  | Neon round 2: quota response to food stress z |
 | `india.h` | 0.0 | log anomaly | policy | 1965-07: -0.18; 1966-07: -0.14 | V3-50: India's harvest anomaly h, canon path (estimate from the recalled all-India foodgrain output 89.4 Mt in 1964-65, 72.3 in 1965-66, 74.2 in 1966-67 agai... |
 | `india.h_crit` | -0.12 | log anomaly | calibration |  | Neon round 2 section 3: drought-ban threshold |
 | `india.p_rel` | 1.0 | x cutover | policy | 1963-01: 1.05; 1964-01: 1.17; 1965-01: 1.3; 1966-01: 1.45 | V3-50: India's rice price relative to the cutover, in rupees (estimate: the all-India foodgrain wholesale rise, about +50 percent 1961-66; unverified) |
 | `india.pol_stress` | 0.0 | x | policy | 1962-11: 0.05; 1963-04: 0.0; 1964-06: 0.05; 1964-12: 0.0; 1965-09: 0.1; 1966-04: 0.0 | V3-50: India's political food stress PolStress(t), neutral by default |
+| `india.psi_B` | 0.5 | x | calibration |  | V3-50: friction added per unit of bad relations (estimate; Neon gives no value) |
 | `india.q_bar` | 1.35 | x cutover inflow | policy | 1964-11: 0.2; 1965-11: 0.25 | V3-50: India's rice quota ceiling Qbar as a multiple of the cutover private inflow (headroom 35 percent: the free Southern Zone trade); cut from the 1 Nov 19... |
 | `india.q_max` | 1.5 | x | calibration |  | V3-50: clamp ceiling of the quota multiplier (Neon names the clamp, not the bounds) |
 | `india.q_min` | 0.1 | x | calibration |  | V3-50: clamp floor of the quota multiplier (Neon names the clamp, not the bounds) |
@@ -50,6 +53,7 @@ e P_IN (1 + c_f f); the rest-of-world leg (Burma, Thailand) is ordered when the 
 | `india.sigma_x` | 1.8 | x | calibration |  | Neon round 2: Armington elasticity of exports to India (1.2-3.0) |
 | `india.tau_bar` | 0.0 | share | policy |  | V3-50: India's baseline tariff on Kerala exports (zero by default) |
 | `india.tau_max` | 0.6 | share | calibration |  | Neon round 2 guard rail: tariff at or below 0.60 |
+| `india.th_B` | 0.1 | x | calibration |  | V3-50: tariff response to relations (estimate) |
 | `india.th_retal` | 0.6 | x | calibration |  | Neon round 2: retaliation to Kerala's tariff (0.3-1.0) |
 | `rice.cover_min` | 1.5 | months | policy |  | state trading imports rice when the stock falls under this cover |
 | `rice.import_floor` | 0.0 | share of cutover monthly de... | policy |  | V3-113: a floor on the monthly rest-of-world rice order, a share of the cutover monthly demand (the central allotment is a minimum whatever the cover; 0 = none) |
@@ -75,9 +79,9 @@ Read (written elsewhere): `E`, `import_world`, `p`
 
 - V3-50: **V3-50 (India as a decision-maker; the rice balance recalibrated).** New `india.py` (IndiaCore) and levers `india.*`, `row.*`, `rice.open_premium`, `ration.wheat_*`.
 - V3-85: **V3-85 to V3-91: the stall fix (STALL-FIX.md; levers in core_v3.yaml; tests/test_core_v3_stall.py).** All on by default; each off path is tested (`ration.on`, `dev.auto`, `world.recorded_prices`, `works.on`, `plan.next.on`, `budget.gdp_elast`, `growth.*` a...
-- V3-100: (no ASSUMPTIONS entry found)
-- V3-103: (no ASSUMPTIONS entry found)
-- V3-113: (no ASSUMPTIONS entry found)
+- V3-100: **V3-100 (world-market ceiling).** `row.parity_on` 1: the monthly rest-of-world order ceiling `row.cap_share` x clip(1 + `row.cap_gain` (2) x (ln home price/landed world price - `row.prem_free` (0.25)), 1, `row.cap_mult_max` (4)). Gains and the free premium...
+- V3-103: **V3-103 (food aid).** `aid.food_share` (dated policy lever, default 0): PL 480 rice in kind as a share of the cutover monthly demand, at the landed world price, matched by a `transfer:grain_aid` grant and excluded from the reserve cover's import window. Se...
+- V3-113: **V3-113 (rice import floor).** `rice.import_floor`: a minimum monthly world order, share of the cutover demand, 0 by default.
 - V3-201: **V3-201 (world events 1962-66 as they reach Kerala; user rule 2026-11-22: levers, not a war model).** Dated levers on the existing boundary channels, listed in `worldev.py` (`strip()` gives the old path): `aid.scale` (US aid suspended after the India-Pakis...
 
 ## Tests importing it

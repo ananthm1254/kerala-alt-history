@@ -103,7 +103,7 @@ Read (written elsewhere): `cpi`, `q`
 
 ## V3 numbers cited
 
-- V3-216: (no ASSUMPTIONS entry found)
+- V3-216: **V3-216 to V3-220 (U2 land and housing).** Paddy 1960-61 (1,050,500 ha, district file) split over taluks by area x lowland weight (ESTIMATE). Conversion = chi_z x urban land x (premium - 1), premium = land price over agricultural value; land price from den...
 - V3-218: (no ASSUMPTIONS entry found)
 - V3-226: (no ASSUMPTIONS entry found)
 

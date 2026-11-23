@@ -40,10 +40,11 @@ Held (published, not posted): the nokkukooli surcharge, strike pay and capital f
 | 147 | `_m_signal` | Neon's reputation signal: the struck share and the gheraos of the firms' sectors against their 1961 levels (1 + omega... |
 | 154 | `step` |  |
 
-## Levers named (52)
+## Levers named (53)
 
 | Lever | Value | Unit | Tier | Dated changes | Note |
 |---|---|---|---|---|---|
+| `foodp.g_A` | 0.0006 | a month | calibration |  | Neon: trend productivity and real wage growth (0.0005-0.001) |
 | `foodp.on` | 1.0 | switch | calibration |  | V3-45: 1 = Neon price formation (flex-price rice, cost-push non-tradables, EMA wages, geometric CPI); 0 = the earlier rule |
 | `labour.adapt` | 1 | switch | calibration |  | V3-256: 1 = the strike-level fixes of V3-256 (the baseline prevalence includes the lockout onset; rounds are triggered by the erosion net of the DA, not the ... |
 | `labour.adapt_anchor` | 1 | switch | calibration |  | V3-256: 1 = with labour.adapt, a unit's density target is its own 1961 density (moved only by literacy and the IR-law lever), so 1961 is a steady state (BRIE... |

@@ -51,7 +51,7 @@ Read (written elsewhere): `Pc`, `q`, `seasf`, `unemp_rate`
 
 ## V3 numbers cited
 
-- V3-27: (no ASSUMPTIONS entry found)
+- V3-27: V3-27: consumption follows the income seasonality fully (hh.cons_seasonality 1.0), deviating from Gemini part 1's smoothed consumption. The legacy household
 - V3-73: **V3-73 (the cutover date as a parameter; rerun of 1961, BRIEF section 13).**
 - V3-74: **V3-74 (general elections in v3: `elections_v3.py`).**
 - V3-75: **V3-75 (the steer adapter: `steer_v3.py`; ration cost recovery; steer opinion events; forbid).**

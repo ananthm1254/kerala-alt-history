@@ -23,7 +23,7 @@ price response (Gemini part 4: M_g = mu_g D_g (P^M/P^D)^-sigma), cut by licences
 | 168 | `calibrate` |  |
 | 238 | `step` |  |
 
-## Levers named (55)
+## Levers named (59)
 
 | Lever | Value | Unit | Tier | Dated changes | Note |
 |---|---|---|---|---|---|
@@ -36,11 +36,14 @@ price response (Gemini part 4: M_g = mu_g D_g (P^M/P^D)^-sigma), cut by licences
 | `capacity.share` | [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1... | x | calibration |  | relative weight of each sector in new capacity, on top of its existing capacity (weights = capacity x this x (D/S)^pressure) |
 | `fix.dl_shared.on` | 1 | switch | policy |  | V3-230: the capacity step's demand-led list is production.DEMAND_LED (sector 12 included); 1 = fixed, 0 = old [6..10] |
 | `fix.mach_real.on` | 1 | switch | policy |  | V3-229: I_real adds the month's real machinery imports (M / PMg) in place of the 1961 constant M0; 1 = fixed, 0 = old |
+| `foodp.a_L` | 0.55 | share | calibration |  | unit cost share of labour in non-tradables (Neon gives no value: guess; question to Gemini) |
+| `foodp.a_T` | 0.15 | share | calibration |  | unit cost share of tradable inputs (guess); food gets the rest |
 | `foodp.cap_food` | 0.05 | a month | calibration |  | Neon: monthly log cap on the rice price |
 | `foodp.cap_nt` | 0.03 | a month | calibration |  | Neon: monthly cap on the non-tradable price change |
 | `foodp.cycle.end` | 1965-11 | month | calibration |  | V3-265: the month from which the old constant-cover rule returns (V3-50: statutory rationing, 24 Oct 1965, makes private wholesale stocks illegal and s* 1.5 ... |
 | `foodp.cycle.on` | 1 | switch | calibration |  | V3-265: 1 = the rice price's stock term is measured against the seasonal stock norm (the December-cut stock moved along the neutral crop profile, scaled by s... |
 | `foodp.flow_actual` | 1 | switch | calibration |  | V3-99: 1 = the rice price's flow gap is the month's demand over the supply that exists (home crop on its crop index, India leg, smoothed rest-of-world arriva... |
+| `foodp.g_A` | 0.0006 | a month | calibration |  | Neon: trend productivity and real wage growth (0.0005-0.001) |
 | `foodp.gamma_dn` | 0.08 | x | calibration |  | Neon: mark-up response below normal utilisation |
 | `foodp.gamma_up` | 0.3 | x | calibration |  | Neon: mark-up response above normal utilisation (0.15-0.50) |
 | `foodp.lambda_nt` | 0.15 | a month | calibration |  | Neon: partial adjustment of non-tradable prices (0.10-0.25) |
@@ -55,6 +58,7 @@ price response (Gemini part 4: M_g = mu_g D_g (P^M/P^D)^-sigma), cut by licences
 | `foodp.s_star` | 3.1 | months | calibration | 1965-11: 1.5 | V3-50: from 1965-11 hand-to-mouth stocks (1-3 weeks, Hydrogen round 2) once statutory rationing made private wholesale stocks illegal (24 Oct 1965): 1.5 mont... |
 | `foodp.tau_0` | 0.05 | share | calibration |  | Food Zone wedge in force at the cutover (parity at 1961-12 holds with it) |
 | `foodp.tau_fz` | 0.05 | share | policy |  | V3-50: the zone closure steps (0.15, 0.3, 0.4 from 1964-10) are replaced by india.q_bar and india.f_bar; Neon: Food Zone wedge on import parity, 0.05 normall... |
+| `growth.N0` | 0.3 | share | calibration |  | V3-91: the cutover share of capacity connected to foreign buyers (exporter mass N, Neon section 1) for other_traditional and modern_mfg (GUESS 0.30) |
 | `growth.eps_world` | [0, 0.7, 0.7, 0.7, 0.7, 0.7, 1.5, 2.0, 0, 0, 0, 0, 0] | elasticity | calibration |  | V3-91 (Neon round 10 section 1): world income elasticity of each sector's exports, 13 sectors; primary 0.5-0.9 (0.7), light and other manufactures 1.5-2.5 (m... |
 | `import.sigma` | [0.8, 0.8, 2.0, 0.8, 0.8, 0.8, 1.2, 1.2, 2.0] | elasticity | calibration |  | Armington by import group: sugar other_food cloth kerosene fuel_inputs raw_cashew machinery intermediates other_consumer |
 | `import.tariff` | [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1] | rate | policy |  | tariff by import group (V3-21: no source in the World; customs yield is calibrated to it) |
@@ -97,8 +101,8 @@ Read (written elsewhere): `D_real`, `E`, `G_purch`, `I_hh`, `M_g`, `Peff`, `Pg`,
 
 ## V3 numbers cited
 
-- V3-13: (no ASSUMPTIONS entry found)
-- V3-29: (no ASSUMPTIONS entry found)
+- V3-13: V3-13: sector demand = consumption + investment + government + exports + a calibrated residual. A sector whose cutover demand exceeds its normal output sells
+- V3-29: V3-29: demand-led sectors' capacity follows output (accelerator 0.03 a month); a fixed split of investment drifted their prices.
 - V3-39: **V3-39 (growth step: the wrapped prod kernel).** `prod_core.py` loads the World's own prod engine state at 1961-12 (cached in core_v3_out/prod_1961.pkl, legacy files not edited) and each December runs `kernel.step` (and the frozen twin) with inputs built f...
 - V3-45: **V3-45 (price formation, Neon).** Stickiness check first: the earlier v3 prices had NO unit-cost term at all. The domestic price was demand-supply plus the imported-cost pass-through, and the nominal wage index (`wi`) entered only incomes and surplus, so n...
 - V3-50: **V3-50 (India as a decision-maker; the rice balance recalibrated).** New `india.py` (IndiaCore) and levers `india.*`, `row.*`, `rice.open_premium`, `ration.wheat_*`.
@@ -107,16 +111,16 @@ Read (written elsewhere): `D_real`, `E`, `G_purch`, `I_hh`, `M_g`, `Peff`, `Pg`,
 - V3-65: **V3-65 (who owns growth, and what it does to the economy).**
 - V3-68: **V3-68 (labour relations: labour_core).**
 - V3-85: **V3-85 to V3-91: the stall fix (STALL-FIX.md; levers in core_v3.yaml; tests/test_core_v3_stall.py).** All on by default; each off path is tested (`ration.on`, `dev.auto`, `world.recorded_prices`, `works.on`, `plan.next.on`, `budget.gdp_elast`, `growth.*` a...
-- V3-88: (no ASSUMPTIONS entry found)
-- V3-90: (no ASSUMPTIONS entry found)
-- V3-91: (no ASSUMPTIONS entry found)
-- V3-96: (no ASSUMPTIONS entry found)
-- V3-99: (no ASSUMPTIONS entry found)
-- V3-101: (no ASSUMPTIONS entry found)
-- V3-103: (no ASSUMPTIONS entry found)
-- V3-107: (no ASSUMPTIONS entry found)
-- V3-229: (no ASSUMPTIONS entry found)
-- V3-230: (no ASSUMPTIONS entry found)
+- V3-88: **V3-88 (the Second Plan works carried across the cutover).** Fault: the approved World register at 1961-12 held six works building (electric steel 21 of 39 months done, Walayar cement 18/55, light engineering 15/28, Cochin export zone 18/35, Alupuram enlar...
+- V3-90: **V3-90 (growth: productivity, Neon section 2).** Five demand-led sectors: logistic catch-up (alpha_H 0.0275 x literacy ratio, ratio0 0.35 GUESS, frontier 1.75%), Kaldor-Verdoorn 0.375 in modern manufacturing, own innovation 0.3% (GUESS), and eps_K 0.12 on ...
+- V3-91: **V3-91 (growth: exports and investment, Neon sections 1 and 3).** Export shares grow with world income (`world.income_growth` 4.5% x `growth.eps_world`: primary 0.7, other traditional 1.5, manufactures 2.0) and, for other traditional and modern manufacturi...
+- V3-96: **V3-96 (private investment, Neon section 3).** `invest.kal_on` 1: household and small-enterprise investment (the engine's whole private capital formation, 0.092 of output with the Plan; Neon's 13-15 percent is not adopted) is multiplied by clip(1 + e_pi (p...
+- V3-99: **V3-99 (the rice price's flow gap).** `foodp.flow_actual` 1: the gap is monthly demand over the supply that exists (home crop on its index, India leg, smoothed world arrivals), not over cutover capacity plus the India leg minus the stock gap, which counted...
+- V3-101: **V3-101 (parity anchor).** `foodp.row_anchor` 1: where the India quota binds the rice price is pulled to the landed rest-of-world price x (1 + `foodp.row_wedge` 0.15, GUESS), instead of releasing the pull (`india.anchor_release`). Measured with V3-99, V3-1...
+- V3-103: **V3-103 (food aid).** `aid.food_share` (dated policy lever, default 0): PL 480 rice in kind as a share of the cutover monthly demand, at the landed world price, matched by a `transfer:grain_aid` grant and excluded from the reserve cover's import window. Se...
+- V3-107: **V3-107 (ports and hinterland).** Export volume x f_port: congestion above `infra.port.u_free` 0.85 utilisation (cutover 0.60, GUESS), the hinterland a power of surfaced road km and rail km. Roads, rail and telecom have no other effect yet.
+- V3-229: **V3-229 `fix.mach_real.on`:** machinery in I_real is the 1961 constant M0 times the machinery demand index, not M0 fixed. The rationed part is still cut by `invest.mach_cut` (V3-96), measured against that demand, so nothing is cut twice. The relative-price...
+- V3-230: **V3-230 `fix.dl_shared.on`:** the capacity step uses `market_trade.DL_FIX` (= production.DEMAND_LED, sector 12 included). The cost-push block keeps [6..10]: adding IT there would dilute the demand-led TFP mean; revisit when IT exists.
 - V3-250: **V3-250 (export credit and the export promotion stock; AUDIT-OLD-ENGINE row 14; `export.credit.on` 1, `export.promo.on` 1, `export.credit.*`, `export.promo.*`; `export_support.py`, a one-line hook in `market_trade.step`).** Promotion (legacy `kits/export_p...
 - V3-265: **V3-265 (WIP, paused): the rice price cycle at a December cut (V3-111).** Diagnosis (ENGINE FAULT): the rice stock term of the flex price is `(s* - inventory/sales_ema)/s*` with s* = 3.10 months and `sales_ema[rice]` initialised at the home output n0 (1,28...
 

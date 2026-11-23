@@ -16,6 +16,21 @@ Two state supports for exporters. Promotion: the Export Promotion Board's spendi
 | `self.Xp` | vector of 13 | last month's sector exports |
 | `self.cred0` | vector of 13 | cutover credit ratio (relief over exports) |
 
+## Model
+- **Goodwill stock with decay and saturation (Nerlove-Arrow type):** promotion spending builds a stock `S` that decays with half-life
+  `export.promo.half_life`; its effect saturates as `S / (S + export.promo.half_stock)`. Standard advertising-stock form (the legacy kit `export_promo.py` is the source named in the header).
+- **Concessional refinance (ad hoc):** the subsidy is the rate gap `max(lend - bank, 0)` times `export.credit.gap_cut` on the outstanding finance;
+  outstanding finance is a take-up and financed-share rule, capped at `export.credit.ceiling_share` of 12-month exports.
+- **Price response (ad hoc):** a multiplier on each sector's export share, `(1 + elast x relief/X) / (1 + elast x cred0)`, with `export.credit.elast`.
+  A ratio-linear multiplier normalised to 1 at the cutover (not a named elasticity form).
+
+Equations with their levers:
+- Stock: `S <- S x 0.5^(1/export.promo.half_life) + export.promo.annual_lakh/12`; effect `x = S / (S + export.promo.half_stock)`.
+- Share multiplier: `mult_s = (1 + ceiling_s x x) / (1 + ceiling_s x x0)`, `ceiling_s = export.promo.ceiling[s]`.
+- Relief: `relief = export.credit.gap_cut x max(lend - bank, 0) / 12 x demand x scale`.
+- Outstanding: `dem_s = export.credit.financed_share x export.credit.takeup x min(1, (X_s / output_s) / export.credit.ref_share) x X_s x export.credit.eligible_s x export.credit.loan_months`.
+- Ceiling: `scale = min(1, export.credit.ceiling_share x sum(12-month exports) / sum(dem))`.
+
 ## How it works (each month; yearly steps marked)
 1. **Promotion (if `export.promo.on`).**
    - Stock: `S = S x 0.5^(1/half_life) + annual_lakh/12` (half-life 48 months).

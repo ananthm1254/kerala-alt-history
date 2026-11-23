@@ -20,6 +20,20 @@ The state's budget. Each July it sets the spending heads and the tax rate level;
 | `cal["kappa"]`, `cal["kappa_se"]`, `cal["t0"]` | yields per unit of base | tax yields calibrated to the cutover (V3-14) |
 | `cal["Q_r0"]`, `cal["Q_d0"]`, `cal["Q_m0"]`, `cal["P_proc0"]` | maunds a month; Rs per maund | ration quantities and procurement price at the cutover |
 
+## Model
+- **Fiscal-rule feedback (proportional rate-setting, July):** the July budget moves the tax-rate level toward a deficit target, a proportional step with a
+  ratchet on cuts (`budget.step_gain`, `budget.deficit_target_gdp`, `budget.step_max`, `fix.ratchet_down_frac`). Ad hoc rule (V3-36, V3-231).
+- **Indexed spending (CPI-indexed heads with real growth):** transfers, purchases and Plan capital move with the CPI through `budget.indexation`, with real growth `budget.real_growth` and output elasticity `budget.gdp_elast` (V3-90). Ad hoc rule.
+- **Tax yield (base x rate x buoyancy):** each tax is a calibrated yield `kappa` on its base, scaled by the discretionary level `tax_mult` and by output growth raised to `tax.buoyancy - 1` (V3-14, V3-36).
+- **Ration allotment (quantity rationing with a min-function supply):** requirement met from own procurement, then central rice and wheat allotments, the shortfall being the cut (V3-48, V3-50). Ad hoc rule.
+- **Stock-flow-consistent ledger:** every government flow posts to the ledger, with the taxes collected the month after assessment (`tax_due`). Standard SFC accounting.
+
+Equations with their levers (the step text below gives the full form):
+- `step = clip(budget.step_gain x gap / scalar_revenue, lo, budget.step_max)`; `tax_mult <- tax_mult x (1 + step)` (July).
+- `a_sales = tm x kappa_sales x tax.sales.rate x base`, with `tm = tax_mult x (GDP / gdp0)^(tax.buoyancy - 1)`.
+- `transfers = T0 x px x budget_factor x pop_idx`, with `px = cpi_rel^budget.indexation`.
+- `q_d = min(Q_d0 x pop_idx x crop_idx^ration.proc_elast, R)`, `R = Q_r0 x pop_idx x ration.quantity x (ration.oz_day/6) x ration.coverage`.
+
 ## How it works (each month; yearly steps marked)
 1. **July budget (yearly step, month 07).**
    - `budget_factor *= 1 + budget.real_growth`.

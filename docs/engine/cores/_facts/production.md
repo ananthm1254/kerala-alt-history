@@ -16,12 +16,13 @@ follow last month's sales with partial adjustment (the demand-led sectors), limi
 | 41 | `season` |  |
 | 46 | `step` |  |
 
-## Levers named (24)
+## Levers named (25)
 
 | Lever | Value | Unit | Tier | Dated changes | Note |
 |---|---|---|---|---|---|
 | `foodp.beta_w` | 0.7 | x | calibration |  | Neon: wage indexation to the EMA of inflation (0.55-0.85) |
 | `foodp.eta_w` | 0.25 | x | calibration |  | Neon: EMA weight of the last month's inflation (0.15-0.35) |
+| `foodp.g_A` | 0.0006 | a month | calibration |  | Neon: trend productivity and real wage growth (0.0005-0.001) |
 | `foodp.on` | 1.0 | switch | calibration |  | V3-45: 1 = Neon price formation (flex-price rice, cost-push non-tradables, EMA wages, geometric CPI); 0 = the earlier rule |
 | `foodp.psi_l` | 0.01 | x | calibration |  | Neon: labour tightness in wages |
 | `hartals.on` | 1 | switch | policy |  | V3-255: 1 = the hartals core (hartals_core.py): strike reputation and hartal risk as two stocks, lost days combined once in production, a hurdle premium on d... |
@@ -58,8 +59,8 @@ Read (written elsewhere): `crop_volume`, `diff_tfp`, `fish_vol`, `infra`, `lab_c
 
 ## V3 numbers cited
 
-- V3-11: (no ASSUMPTIONS entry found)
-- V3-12: (no ASSUMPTIONS entry found)
+- V3-11: V3-11: the prod kernel stays out; production is monthly. Supply-led sectors (crops, plantations, fisheries, forestry) produce capacity x season x weather;
+- V3-12: V3-12: employed outside the 13 sectors' count (58.7 thousand) is held; employment follows deseasonalised output through a 15% moving average (labour hoarding);
 - V3-37: **V3-37 (rice supply trend and central allotment).** `rice.supply_factor` (dated, 1.0 -> 0.935 by 1966) scales the home rice crop to the real fall of 6.6 percent between 1960-61 and 1965-66 (benchmark series 4). `rice.allotment` (dated, 1.0 -> 0.85 from 196...
 - V3-40: **V3-40 (July wage indexation).** Each July sector wages rise by `wage.july_index` x the last 12 months' CPI rise (clipped -5..30 percent); default 1.0. It adds a wage-price loop on top of the monthly indexation, but its effect on the CPI is small (Dec 1966...
 - V3-45: **V3-45 (price formation, Neon).** Stickiness check first: the earlier v3 prices had NO unit-cost term at all. The domestic price was demand-supply plus the imported-cost pass-through, and the nominal wage index (`wi`) entered only incomes and surplus, so n...
@@ -67,9 +68,9 @@ Read (written elsewhere): `crop_volume`, `diff_tfp`, `fish_vol`, `infra`, `lab_c
 - V3-62: **V3-62 (rice by agricultural year; the paddy value share).**
 - V3-68: **V3-68 (labour relations: labour_core).**
 - V3-70: **V3-70 (spread of new methods: diffusion_core).**
-- V3-97: (no ASSUMPTIONS entry found)
-- V3-105: (no ASSUMPTIONS entry found)
-- V3-213: (no ASSUMPTIONS entry found)
+- V3-97: **V3-97 (Lewis wage regime, Neon section 2).** `lewis.on` 1: in the general wage index the Phillips term and the trend of V3-45 are replaced by dlw = phi_pi x inflation EMA + (1 - s)(g_surplus) + s (push + g_A), s = 1/(1 + exp(kappa (u - u_ltp))) with u_ltp...
+- V3-105: **V3-105 (power).** Output x ((1 - omega_s) + omega_s rho) with the priority tiers (`infra.power.*`; omega by sector a GUESS), demand from electricity-using output, income per head and the trend `infra.power.g_elec` 0.045 (GUESS from Kerala's 13.8% demand g...
+- V3-213: **V3-213 (the hook).** `h["urban_tfp"]` (13 multipliers, `tfp_pass` x (A_bar/A_bar_0 - 1), clipped .9 to 1.1, moving linearly through the year) multiplies supply-led output in `production.py` and divides demand-led unit cost in `market_trade.py` (as `diff_t...
 - V3-254: **V3-254 (the public payroll by six cadres; Neon r12 section 4, review points 2, 6, 7; Hydrogen r12 item 4; `payroll.on` 1, `payroll.*` levers, `payroll_core.py`; hooks in `Fiscal.plan`, `Production.step`, `EducationCore.money`, `HealthCore.money`).** Six c...
 - V3-255: **V3-255 (hartals, strike reputation and the hurdle premium; Neon r12 section 5, review points 3, 5, 9, 10; Hydrogen r12 item 5; `hartals.on` 1, `hartals.*` levers, `hartals_core.py`; hooks in `Production.step`, `Households._kaleckian`, `FdiCore`).** Two su...
 - V3-259: **V3-259 (fisheries; Neon r12 section 6; Hydrogen r12 item 6; `fish.on` 1, `fish.*`, `fisheries.ban_days` (policy, 0), `fisheries.subsidy_rate`, `fisheries.cold_capex`; `fisheries_core.py`; hooks in `production.py` (q[4]) and xs_mult[4]).** Three Schaefer s...

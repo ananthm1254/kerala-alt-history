@@ -34,12 +34,14 @@ Each month:
 | 119 | `_act_step` |  |
 | 89 | `leak` |  |
 
-## Levers named (44)
+## Levers named (48)
 
 | Lever | Value | Unit | Tier | Dated changes | Note |
 |---|---|---|---|---|---|
 | `labour.literacy_fallback` | 0.55 | share | calibration |  | V3-68: adult literacy used when the society core is off (held at the cutover) |
 | `ration.price` | 21.3475 | Rs a maund | policy | 1962-01: 21.55; 1963-01: 22.14; 1964-11: 24.5; 1965-01: 26.1; 1966-01: 28.9 | ration issue price (government.budget.ration.issue_price at 1961-07); V3-46 dated from Hydrogen ration prices 54.0 (est.), 54.5, 56.0, 62.0, 66.0, 73.0 Rs a ... |
+| `statecap.A0` | 0.55 | index | calibration |  | V3-69: administrative capacity at 1961 (Neon A0) |
+| `statecap.K0` | 0.3 | index | calibration |  | V3-69: corruption at 1961 (Neon K0) |
 | `statecap.a_it` | 0.002 | per month | calibration |  | V3-69: Neon alpha4, capacity gain a month per unit of IT use (guess) |
 | `statecap.a_lit` | 0.5 | per unit | calibration |  | V3-69: Neon alpha3, capacity gain per unit of literacy growth (guess) |
 | `statecap.a_pay` | 0.002 | per month | calibration |  | V3-69: Neon alpha2, capacity gain a month per unit of public pay against private wages above 1961 (guess) |
@@ -48,6 +50,7 @@ Each month:
 | `statecap.audit` | 0.0 | index | policy |  | V3-69: audit and vigilance effort above 1961 |
 | `statecap.churn` | 0.0 | index | policy |  | V3-69: transfer churn above 1961 (0 to 1) |
 | `statecap.competition` | 0.0 | index | policy |  | V3-69: party competition above 1961 (alternation in office) |
+| `statecap.d_A` | 0.01 | per month | calibration |  | V3-69: Neon delta_A, the capacity loss rate per unit of patronage, churn and instability (guess) |
 | `statecap.fast_prefixes` | ['tax.', 'ration.', 'food.', 'budget.', 'pub.', 'plan.', ... | list | calibration |  | V3-69: lever prefixes of rate and price measures (taxes, ration prices, budget and pay rules): no lag and fast coverage, since the treasury applies them at o... |
 | `statecap.gamma_mob` | 0.02 | per month | calibration |  | V3-69: Neon gamma_mob, resistance cut per unit of organisation (guess) |
 | `statecap.gamma_r` | 0.02 | per month | calibration |  | V3-69: Neon gamma_R, resistance growth per unit of stakes (guess) |
@@ -70,6 +73,7 @@ Each month:
 | `statecap.psi_r` | 1.0 | share | calibration |  | V3-69: Neon psi_R; with a_ref, tenancy abolition (R about 0) reaches 0.85 and the ceiling surplus (R 0.7) about 0.25 at 1961 capacity, Neon's anchors |
 | `statecap.r_cov` | 0.15 | per month | calibration |  | V3-69: Neon r_p, logistic coverage speed per unit of capacity (guess; r A < 1): from the 0.02 seed an ordinary programme reaches half its ceiling in about 4 ... |
 | `statecap.r_fast` | 1.1 | per month | calibration |  | V3-69: logistic coverage speed per unit of capacity for rate and price measures (about 0.6 at 1961 capacity: most compliance within a year) |
+| `statecap.rho_A` | 2.0 | logit | calibration |  | V3-69: Neon rho5, per unit of capacity (guess) |
 | `statecap.rho_audit` | 1.0 | logit | calibration |  | V3-69: Neon rho2 (guess) |
 | `statecap.rho_comp` | 0.5 | logit | calibration |  | V3-69: Neon rho4 (guess) |
 | `statecap.rho_press` | 1.0 | logit | calibration |  | V3-69: Neon rho3, per unit of press circulation growth (culture core when on) (guess) |

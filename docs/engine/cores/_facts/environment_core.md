@@ -33,7 +33,7 @@ royalties are held (royalty index published). No draws (the rain is the only dri
 | 64 | `step` | Start of the month, before the crop core: the stocks, the puncha and prawn multipliers, the hazard multipliers. |
 | 139 | `pay` | After fiscal.plan (which sets G_purch): the capex deviation is posted as government purchases of construction. |
 
-## Levers named (42)
+## Levers named (43)
 
 | Lever | Value | Unit | Tier | Dated changes | Note |
 |---|---|---|---|---|---|
@@ -79,6 +79,7 @@ royalties are held (royalty index published). No draws (the rain is the only dri
 | `env.theta_f` | 1.5 | slope | calibration |  | V3-260: flood multiplier slope on forest loss^1.3 (so a High Range district at 20 percent loss gets about 1.18; Neon band 1.12-1.28 by 1975; GUESS) |
 | `env.theta_l` | 2.5 | slope | calibration |  | V3-260: landslide multiplier slope on forest loss^1.5 in the high range (GUESS) |
 | `env.theta_s` | 0.1 | slope | calibration |  | V3-260: flood multiplier slope on the sand deficit over its reference (GUESS) |
+| `statecap.A0` | 0.55 | index | calibration |  | V3-69: administrative capacity at 1961 (Neon A0) |
 
 ## sim.m keys
 

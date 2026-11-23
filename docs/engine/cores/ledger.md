@@ -18,6 +18,15 @@ The one balance sheet of core v3. It holds every position as a signed matrix (in
 
 Institutions (`state.INSTITUTIONS`): `hh`, `firm`, `se`, `coop`, `bank`, `gov`, `rbk`, `row`, `inf` (informal, V3-53). Instruments (`state.INSTRUMENTS`) include `deposits`, `currency`, `reserves`, `loans`, `gov_debt_dom`, `gov_debt_ext`, `chitty`, `equity`, `fund`, `small_sav` (V3-233).
 
+## Model
+- **Stock-flow-consistent (SFC) double-entry ledger.** Every payment is a post between two institutions in one instrument, so each instrument nets to zero over institutions. Invariants of D2 section 5 (I-1 to I-6, named in the facts sheet). Source: D2 section 5 (project design note).
+- **Invariant I-1 (net lending sums to zero):** `sum_i NL_i = 0` over institutions, each month.
+- **Invariant I-2 (instruments balance):** for each instrument `x`, `sum_i P_i,x = 0`, where `P` is the signed position (assets positive, liabilities negative).
+- **Invariant I-3 (stocks follow flows):** `dNFA_i = NL_i` for each institution, where NFA is net financial assets.
+- **Settlement legs (ad hoc rule):** a payment moves reserves when it crosses media (bank system, treasury, foreign exchange): `reserves_bank -> treasury -> abroad` as the payment routes.
+- **Annual close (I-6):** the 12 months sum to the closed year (`tick.annual_close`).
+- No lever sets a quantity here; the ledger records the flows from the other cores.
+
 ## How it works (each month; yearly steps marked)
 1. **Month start (`begin_month`).** `nl` is zeroed, `nfa0` is the sum of each institution's positions, `posts` and `by_kind` are cleared.
 2. **Media (`MEDIUM`).** `hh`, `firm`, `se`, `coop`, `inf` settle in deposits (`bd`); `bank` settles in `bank`; `gov` and `rbk` in treasury deposits (`td`); `row` in foreign exchange (`fx`).
