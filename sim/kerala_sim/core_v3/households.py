@@ -320,10 +320,16 @@ class Households:
         if term:
             dfi_m = L("credit.dfi.lakh_pa") / 12.0 if L("credit.dfi.crowd.on") > 0.0 else 0.0      # V3-279 (Neon G4): a development bank's loans finance projects that would not happen otherwise
             co = L("fdi.ftz.dom_crowd") * float(m.get("fdi_in", 0.0)) if L("fdi.ftz") > 0.0 else 0.0     # V3-280 (Neon G6): local suppliers and joint ventures invest beside the zone's foreign capital
-            ask = want + dfi_m + co
+            ds = 0.0
+            if L("credit.deepen.on") > 0.0:                                   # V3-281: credit deepening: a rising share of all private investment is financed by bank term loans
+                ds = L("credit.deepen.target") * min(1.0, sim.n_month() / max(L("credit.deepen.months"), 1.0))
+            debt = ds * base * mult
+            ask = want + dfi_m + co + debt
             m["I_term"] = sim.capital.term(sim, ask) if ask > 0.0 else 0.0
             fill = min(1.0, m["I_term"] / ask) if ask > 0.0 else 0.0
             proj = (dfi_m + co) * fill
+            mult *= 1.0 - ds                                                  # the households (own funds) pay the rest; the unlent debt part is investment lost
+            m["credit_deepen"] = {"ds": ds, "debt": debt, "fill": fill}
             if dfi_m > 0.0:                                                   # the promoters' equity that comes with them, from own funds
                 eq = (L("credit.dfi.crowd_in") - 1.0) * dfi_m * fill
                 mult += eq / max(base, 1e-9)

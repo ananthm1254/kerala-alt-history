@@ -25,7 +25,7 @@ def test_finance_does_not_bind_in_1962_and_the_room_is_posted():
     binds = []
     for _ in range(12):
         sim.step(); binds.append(bool(sim.m.get("credit_term", {}).get("bind", False)))
-    assert not any(binds)                                      # at 1961 levers the banks' room is never short in 1962
+    assert not any(binds[1:])                                  # at 1961 levers the banks' room is never short in 1962 (month 1 has no posted room yet; V3-281 asks a small debt share from it)
     assert sim.state.hist["term_avail"] > 0.0
 
 
@@ -78,3 +78,24 @@ def test_rbi1960_limit_is_liquidity_or_the_cd_norm():
     for _ in range(6):
         tight.step()
     assert tight.m["credit"]["Lmax"] < tight.m["credit"]["Ld"] or tight.m["credit"]["fill"] < 1.0
+
+
+def test_credit_deepens_and_slr_is_held():
+    """V3-281/282: with credit deepening on, term loans grow toward a debt share of investment; banks hold at least the SLR in paper,
+    and a higher SLR (from 1965) raises the lending rate by 1967."""
+    def go(slr=None, n=72):
+        lv = Levers.load()
+        if slr is not None:
+            lv.set("bank.slr", slr, "1965-01")
+        sim = build(seed=1962, levers=lv)
+        for _ in range(n):
+            sim.step()
+        return sim
+    a, b = go(), go(0.35)
+    L = a.ledger
+    D = -L.p("bank", "deposits")
+    assert float(np.sum(a.state.hist["L_term"])) > 1000.0                       # the term-loan stock by 1967
+    assert L.p("bank", "gov_debt_dom") >= 0.24 * D                               # SLR 0.25 from 1964-09 held (approached at bank.slr_speed a month while deposits grow)
+    Db = -b.ledger.p("bank", "deposits")
+    assert b.ledger.p("bank", "gov_debt_dom") >= 0.33 * Db
+    assert b.m["r_L"] > a.m["r_L"]

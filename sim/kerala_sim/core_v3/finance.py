@@ -235,6 +235,14 @@ class Finance:
         else:
             back = min(-need, L.p("rbk", "gov_debt_dom"))
             L.bond("rbk", -back)
+        if float(sim.L("bank.slr_enforce.on")) > 0.0:                                   # V3-282: the SLR is a holding rule: banks below it buy government paper from the RBK
+            Dn = -L.p("bank", "deposits")
+            gap = float(sim.L("bank.slr")) * Dn - L.p("bank", "gov_debt_dom")
+            if gap > 0.0:
+                x = min(float(sim.L("bank.slr_speed")) * gap, L.p("rbk", "gov_debt_dom"))
+                if x > 0.0:
+                    L.bond("bank", x); L.bond("rbk", -x)
+                    m["slr_buy"] = x
         m["gov_deficit"] = -(sum(a for k, f_, t, a in P if t == "gov") - sum(a for k, f_, t, a in P if f_ == "gov") - 0.0)
         # ---- credit (demand-driven, capped), then liquidity: notes and bank reserves
         self._credit(sim)
@@ -339,6 +347,8 @@ class Finance:
             L.loan("bank", "firm", dl)
         fill = (loans + dl) / max(Ld, 1e-9)
         tight = Ld / max(Lmax, 1e-9)
+        if term and float(sim.L("credit.tight_term.on")) > 0.0:                         # V3-282: the term-loan stock uses the same limit, so it counts in the tightness that prices credit
+            tight = (Ld + Lterm_tot) / max(Lmax, 1e-9)
         h["credit_room"] = max(0.0, Lmax - (loans + dl))                       # V3-96: the room the firms' investment may borrow into next month
         if term:                                                                        # next month's term-credit room: a share of the free room, the amortisation rolled over, and the DFI window
             h["term_avail"] = (max(0.0, float(sim.L("credit.term.phi")) * (Lmax - (loans + dl) - Lterm_tot)) + float(repay.sum())
@@ -348,6 +358,10 @@ class Finance:
         m["credit"] = {"Ld": Ld, "Lcar": Lcar, "Lliq": Lliq, "Lmax": Lmax, "loans": loans + dl + (Lterm_tot if term else 0.0), "fill": fill, "tight": tight}
         br = m["bank_rate"]
         r_eff = br + cal["s0"] + float(sim.L("credit.s_tight")) * max(0.0, tight - float(sim.L("credit.tight_knee"))) + float(sim.L("credit.s_npl")) * npl      # Neon round 1: r_eff = r_base + nu max(0, L/Lmax - knee)
+        if float(sim.L("credit.slack.on")) > 0.0:                                                    # V3-281: banks with idle liquidity cut the spread to find borrowers (lagged)
+            tgt = float(sim.L("credit.s_slack")) * max(0.0, float(sim.L("credit.slack_knee")) - tight)
+            h["slack_adj"] = h.get("slack_adj", 0.0) + (tgt - h.get("slack_adj", 0.0)) / max(float(sim.L("credit.slack_lag")), 1.0)
+            r_eff = max(br + float(sim.L("credit.spread_min")), r_eff - h["slack_adj"])
         ceil = float(sim.L("credit.rate_ceiling"))                                                   # V3-52: the RBI advance-rate ceiling (0 = none)
         m["r_L_next"] = min(r_eff, ceil) if ceil > 0.0 else r_eff
         m["r_L"] = m["r_L_next"]
@@ -380,6 +394,8 @@ class Finance:
         d = want - L.p("bank", "reserves")           # >0: the RBK buys paper from the banks
         if d > 0:
             d = min(d, L.p("bank", "gov_debt_dom"))
+            if float(sim.L("bank.slr_enforce.on")) > 0.0:                         # V3-282: the RBK does not buy the banks' paper below the SLR (the shortfall stays an overdraft, and the credit limit binds)
+                d = max(0.0, min(d, L.p("bank", "gov_debt_dom") - float(sim.L("bank.slr")) * D))
             L.pay("rbk", "bank", d, cash=False)
             L._add("bank", "gov_debt_dom", -d); L._add("rbk", "gov_debt_dom", d)
         elif d < 0:

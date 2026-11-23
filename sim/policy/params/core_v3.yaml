@@ -395,6 +395,61 @@ levers:
     tier: policy
     unit: x
     value: 1.35
+  credit.deepen.on:
+    note: "V3-281: 1 = credit deepening: a share of all private investment is financed by bank term loans and asked of the banks every month; what they cannot lend (SLR, CRR, the CD norm, room) is investment lost. A sovereign Kerala keeps its deposits at home (no all-India banks lending them elsewhere), so its banks must find domestic borrowers; 0 = term credit only tops up a shortfall of own funds"
+    tier: calibration
+    unit: switch
+    value: 1
+  credit.deepen.target:
+    note: "V3-281: the debt-financed share of private investment reached after credit.deepen.months (0 at the cutover). Comparators: bank credit to the private sector rose from about 9% to 25% of GDP in Malaysia 1965-75 and faster in Taiwan and Korea; GUESS 0.20 for bank term loans (DFI lending is separate)"
+    tier: policy
+    unit: share
+    value: 0.20
+  credit.deepen.months:
+    note: "V3-281: months from the cutover over which the debt share ramps to its target (bank branches, term-lending habits)"
+    tier: policy
+    unit: months
+    value: 120
+  credit.slack.on:
+    note: "V3-281: 1 = banks with idle liquidity (Ld/Lmax under credit.slack_knee) cut the lending spread, lagged; 0 = the spread only rises when credit is tight"
+    tier: calibration
+    unit: switch
+    value: 1
+  credit.s_slack:
+    note: "V3-281: spread cut per unit of slack below the knee (GUESS 0.04: half the room idle cuts about 1.2 points)"
+    tier: calibration
+    unit: a year per unit
+    value: 0.04
+  credit.slack_knee:
+    note: "V3-281: the Ld/Lmax below which banks compete for borrowers"
+    tier: calibration
+    unit: share
+    value: 0.80
+  credit.slack_lag:
+    note: "V3-281: months for the spread to follow the slack"
+    tier: calibration
+    unit: months
+    value: 24
+  credit.spread_min:
+    note: "V3-281: the floor of the lending rate over the bank rate"
+    tier: calibration
+    unit: a year
+    value: 0.005
+  bank.slr_enforce.on:
+    note: "V3-282: 1 = the SLR is a holding requirement: banks below bank.slr x deposits buy government paper from the RBK (bank.slr_speed of the gap a month), so a higher SLR finances the state without the central bank (less monetisation) and leaves less room for loans; 0 = the SLR only enters the liquidity limit, where it drops out once banks hold more paper than required (the old engine)"
+    tier: calibration
+    unit: switch
+    value: 1
+  credit.tight_term.on:
+    note: "V3-282: 1 = the tightness that prices credit (spread above credit.tight_knee, the slack discount below credit.slack_knee) counts the term-loan stock with working-capital demand against the limit; 0 = working capital only (term loans were invisible to the lending rate, so a binding SLR moved no rate)"
+    tier: calibration
+    unit: switch
+    value: 1
+  bank.slr_speed:
+    note: "V3-282: share of an SLR shortfall made good in a month"
+    tier: calibration
+    unit: share a month
+    value: 0.25
   credit.rbi1960.on:
     note: "V3-279 (Neon G3): 1 = the bank credit limit is min(liquidity after CRR, SLR and bank.cash_buf, bank.cdr_max x deposits): the 1960s RBI regime, no capital-adequacy rule; 0 = min(equity/CAR, liquidity)"
     tier: calibration
