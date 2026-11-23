@@ -20,3 +20,4 @@
 - A YAML note with inner double quotes breaks the whole lever file (every test fails with a parse error): no quotes inside notes appended by json.dumps.
 - The Hydrogen towns file counts Cochin as a Corporation row (277,723) PLUS its constituent units: drop the Corporation row or Cochin is counted twice. The world state's taluk populations are 9 to 29 percent above the 1961 file by division, so mixing state populations with file urban counts distorts ranks (Kozhikode overtakes Kochi): scale file counts by one kingdom-wide factor.
 - A softmax with a stay-put option saturates: when the destination sum is much larger than 1 the stay cost has no effect (sign errors hide as a flat result); fit it where the leave share is well below 1.
+- Run the full test suite in parallel: `pytest -q -n 12 tests -k core_v3` (pytest-xdist, OneDrive venv; about 90 s against many minutes serially; user 2026-11-23).
