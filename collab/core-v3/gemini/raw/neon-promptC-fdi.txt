@@ -1,0 +1,332 @@
+Gemini
+Kerala SFC Simulation: FDI & Policy Architecture
+https://share.gemini.google/8Zk6gwAjDmtZ
+Created with Deeper analysis November 23, 2026 at 03:13 PM
+Published November 23, 2026 at 03:41 PM
+You said > I am building a monthly stock-flow-consistent simulation of an independent Kerala from 1962 (about…
+
+> I am building a monthly stock-flow-consistent simulation of an independent Kerala from 1962 (about 23 million people, its own currency pegged
+
+> to the rupee, 13 sectors, strong and politically active labour unions, a Five-Year Plan, and an export processing zone at Cochin as a
+
+> possible policy). Foreign direct investment is now a hand-set inflow. Design a mechanism in which FDI into each sector responds to:
+
+> - policy: tax holidays (the Pioneer Industries Ordinance, the Investment Incentives Act), export incentives, free trade zones (with or
+
+> without union curbs inside them), equity and licensing rules (Malaysia's ICA), and the exchange rate;
+
+> - conditions: the labour climate (strike days, a militancy reputation), power and port capacity, wages and productivity relative to
+
+> competing sites (Malaysia, Singapore, Taiwan, Korea, Ceylon, India), political stability, and the existing FDI stock (agglomeration).
+
+>
+
+> Use the 1960s-80s experience of Malaysia (Penang's Bayan Lepas zone and the 1972-75 semiconductor firms), Singapore, Taiwan's Kaohsiung zone,
+
+> Korea's Masan zone, Ceylon's 1978 zone, and India's Kandla zone. Give the equations, parameter ranges from the literature (cite them),
+
+> calibration so that the 1961 baseline is unchanged (FDI near zero), the lags, profit remittance and reinvestment, technology spillovers to
+
+> domestic firms, and failure modes:
+
+> - enclaves with few local links;
+
+> - footloose plants leaving when wages rise;
+
+> - tax competition.
+
+>
+
+> Also cover two smaller items:
+
+> 1. A government buy-out of foreign-owned plantations (the British estates): cost, financing, profit remittances saved, management risk.
+
+> 2. A compulsory provident fund invested in government bonds: payroll rates, the saving effect against crowding out, and its use for Plan
+
+> finance.
+
+>
+
+> Give a levers table with realistic ranges and when a government of the period could plausibly set each, and the expected range of outcomes
+
+> (FDI/GDP, manufactured exports, jobs) with the time lags. Also say what would show the model overstates the effect.
+
+1. Endogenous Sectoral FDI Architecture (Monthly SFC)
+
+To capture competition against Malaysia, Singapore, Taiwan, South Korea, Ceylon, and India—while keeping the 1961 baseline near zero and allowing footloose exit—model sectoral FDI ( i \in \{1,\dots,13\} ) as a two-stage location-choice and stock-adjustment process. Foreign multinationals allocate a time-varying regional pool of greenfield/expansion commitments across  J = 7  competing Asian sites ( j = K  for Kerala,  j \in \mathcal{C}  for the 6 rivals), subject to a hard "investability gate" and distributed construction lags.
+
+A. Site Attractiveness Index ( V_{i,j,t} )
+
+For each sector  i  and site  j  in month  t , define the log-profitability / attractiveness score  V_{i,j,t} :
+
+ V_{i,j,t} = -\beta_{w,i}\ln(\text{RULC}_{i,j,t}) - \beta_{\tau,i}\tau^{\text{eff}}_{i,j,t} + \beta_{e,i}\text{EXP}_{i,j,t} + \beta_{z,i}\text{FTZ}^{\text{eff}}_{i,j,t} - \beta_{\text{eq},i}\text{EQ}_{i,j,t} + \beta_{\text{fx},i}\ln(\text{REER}_{j,t}) + \beta_{\text{inf},i}\ln(\text{INF}_{j,t}) - \beta_{L,i}\text{MIL}_{j,t} + \beta_{P,i}\text{POL}_{j,t} + \beta_{A,i}\ln\!\left(1 + \frac{K^f_{i,j,t-1}}{\bar{K}_i}\right) 
+
+Where each determinant is constructed as follows:
+
+Relative Unit Labour Cost ( \text{RULC}_{i,j,t} ):
+
+ \text{RULC}_{i,j,t} = \frac{W_{i,j,t} \cdot (1 + s^{\text{emp}}_{j,t})}{e_{j,t} \cdot q_{i,j,t}} 
+
+Here  W_{i,j,t}  is the nominal monthly wage,  s^{\text{emp}}_{j,t}  is the employer payroll tax/provident fund rate,  e_{j,t}  is the nominal exchange rate (local currency per USD), and  q_{i,j,t}  is sectoral labour productivity. For export sectors (electronics, garments, rubber products),  \beta_{w,i}  is high; for resource/domestic-market sectors, it is low.
+
+Effective Corporate Tax Rate ( \tau^{\text{eff}}_{i,j,t} ):
+Captures Pioneer Industries Ordinance (1958) / Investment Incentives Act (1968) tax holidays by computing the present-value effective tax rate over a 10-year project horizon  H = 120  months with discount rate  \rho_m :
+
+ \tau^{\text{eff}}_{i,j,t} = \tau^{\text{stat}}_{j,t} \cdot \left(1 - \theta^{\text{hol}}_{i,j,t} \cdot \frac{1 - (1+\rho_m)^{-h_{i,j,t}}}{1 - (1+\rho_m)^{-H}}\right) 
+
+where  \theta^{\text{hol}} \in [0,1]  is eligibility share and  h_{i,j,t}  is the holiday length in months (e.g., 24–60 months under Malaysia's 1958 PIO; up to 96–120 months under the 1968 IIA with labour-utilization/location extensions).
+
+Export Incentives ( \text{EXP}_{i,j,t} ):
+Effective subsidy equivalent as a fraction of export value (duty drawback efficiency + double tax deduction + subsidized export credit), capped at  [0, 0.25] .
+
+Free Trade Zone Effectiveness ( \text{FTZ}^{\text{eff}}_{i,j,t} ):
+An FTZ is not a binary switch. Following Warr (1989) and Aggarwal (2006) on Kandla vs. Bayan Lepas/Kaohsiung, interact zone availability with customs/single-window quality ( Q^{\text{adm}}_t \in [0,1] ) and labour regime inside the zone ( U^{\text{curb}}_t \in [0,1] , where  0  = full union strike rights as in Kandla/Kerala baseline,  1  = strike ban / Pioneer union moratorium as in Malaysia's 1967 Industrial Relations Act & Singapore's 1968 Acts):
+
+ \text{FTZ}^{\text{eff}}_{i,K,t} = \text{FTZ}_{i,K,t} \cdot Q^{\text{adm}}_t \cdot \left(0.35 + 0.65\,U^{\text{curb}}_t\right) 
+
+Without union curbs or streamlined customs, Cochin behaves like Kandla (1965): duty-free status alone delivers only ~35% of the zone premium.
+
+Equity & Licensing Friction ( \text{EQ}_{i,j,t} \in [0,1] ):
+Measures mandatory local equity caps (e.g., India's FERA 40% cap, or Malaysia's 1975 Industrial Coordination Act 30% Bumiputera equity + licensing discretion). Set  \text{EQ} = 0  for 100% foreign equity allowed in export sectors (Penang/Kaohsiung/Masan/Katunayake);  \text{EQ} = 0.5  for ICA-style licensing friction;  \text{EQ} = 1.0  for strict minority foreign equity caps.
+
+Exchange Rate ( \text{REER}_{j,t} ):
+Real exchange rate (higher = more depreciated / cheaper local assets and nontradables, per Froot & Stein 1991). While Kerala maintains the INR peg, domestic inflation above rival inflation appreciates Kerala's REER and erodes attractiveness; a devaluation (e.g., matching or breaking from India's June 1966 36.5% devaluation) boosts  V_{i,K,t} .
+
+Power & Port Infrastructure ( \text{INF}_{j,t} \in (0,1] ):
+Leontief-style bottleneck index combining grid reliability ( 1 - \text{outage rate} ) and Cochin port turnaround / container-berth capacity utilization ( u^{\text{port}}_t ):
+
+ \text{INF}_{K,t} = \min\!\left(\text{PWR}_{K,t},\; \text{PORT}_{K,t}\right), \quad \text{PORT}_{K,t} = \frac{1}{1 + \exp\big(\kappa_p (u^{\text{port}}_t - 0.85)\big)} 
+
+Semiconductor and garment assembly require reliable power and air/sea turnaround (Penang's 1972 wave relied on Bayan Lepas airport right next to the FTZ).
+
+Labour Militancy Reputation ( \text{MIL}_{K,t} ) with Hysteresis:
+Investors react slowly to falling strike days but rapidly to rising strike days. Let  S_{K,t}  be monthly mandays lost per 1,000 formal workers:
+
+ \text{MIL}_{K,t} = \begin{cases} \lambda_{\text{up}} S_{K,t} + (1 - \lambda_{\text{up}})\text{MIL}_{K,t-1} & \text{if } S_{K,t} > \text{MIL}_{K,t-1} \\ \lambda_{\text{dn}} S_{K,t} + (1 - \lambda_{\text{dn}})\text{MIL}_{K,t-1} & \text{if } S_{K,t} \le \text{MIL}_{K,t-1} \end{cases} 
+
+with  \lambda_{\text{up}} \approx 0.25 /month (reputation ruined in ~4 months) and  \lambda_{\text{dn}} \approx 0.025 /month (half-life of ~28 months—it takes 4–5 quiet years to live down a militant reputation). If FTZ union curbs are enacted, compute  \text{MIL}^{\text{FTZ}}_{K,t}  with a weight of  0.3\,\text{MIL}_{K,t} + 0.7\,\text{MIL}^{\text{zone}}_{K,t}  (general strikes and port strikes still spill into the zone).
+
+Political Stability ( \text{POL}_{K,t} \in [0,1] ):
+Captures expropriation risk, coalition turnover, and central-state/sovereign policy reversals (e.g., uncompensated nationalization drops  \text{POL}_{K,t}  sharply with slow recovery).
+
+Agglomeration ( \ln(1 + K^f_{i,j,t-1}/\bar{K}_i) ):
+Captures demonstration effects and shared supplier/labour pools (Penang's "Eight Samurai" semiconductor cluster in 1972–75 triggered self-reinforcing inflows).
+
+B. Allocation, Investability Gate & Lags
+
+Step 1 — Regional Pool & Conditional Logit Share:
+Let  P^{\text{reg}}_{i,t}  be the exogenous monthly real USD pool of export-oriented/regional FDI targeting South & East Asia (historically very small in 1962–66, surging after 1968 US semiconductor offshoring and 1971–75 Japanese/US waves). Kerala's committed share is:
+
+ s_{i,K,t} = \Gamma_{i,K,t} \cdot \frac{\exp(V_{i,K,t})}{\sum_{j=1}^{7} \exp(V_{i,j,t})} 
+
+where  \Gamma_{i,K,t} \in [0,1]  is a smooth investability gate ensuring that below a minimum threshold of political stability, convertibility, and power/port viability, no amount of tax holidays induces greenfield FDI:
+
+ \Gamma_{i,K,t} = \frac{1}{1 + \exp\!\big(-15(\text{POL}_{K,t} - 0.35)\big)} \cdot \frac{1}{1 + \exp\!\big(-15(\text{INF}_{K,t} - 0.30)\big)} \cdot \left(1 - \mathbf{1}_{\text{FX\_ban}}\right) 
+
+Step 2 — Decision, Construction & Gestation Lags:
+Monthly commitments  C^f_{i,t} = s_{i,K,t} \cdot P^{\text{reg}}_{i,t} \cdot e_{K,t}  (in Kerala currency) do not become capital instantly. Use a two-stage Erlang/geometric pipeline:
+
+Approval-to-Disbursement (BoP Financial Inflow  FDI^{\text{new}}_{i,t} ): Mean lag of 9–18 months (shorter for light garments/electronics assembly in ready-built FTZ sheds: 6–9 months; longer for chemicals/engineering: 18–30 months). Track the commitment backlog  B^f_{i,t} :
+
+ FDI^{\text{new}}_{i,t} = \gamma_{d,i}\, B^f_{i,t-1}, \qquad B^f_{i,t} = (1 - \gamma_{d,i} - \chi_{i,t})B^f_{i,t-1} + C^f_{i,t} 
+
+where  \gamma_{d,i} \in [0.04, 0.14] /month and  \chi_{i,t}  is the cancellation rate (spiking if  \text{MIL}_{K,t}  jumps or  \text{POL}_{K,t}  drops mid-construction).
+
+Capital-in-Place Gestation: Disbursed FDI enters work-in-progress  WIP^f_{i,t}  and converts to productive foreign capital  K^f_{i,t}  at rate  \gamma_{g,i} \in [0.08, 0.20] /month (5–12 months to full production):
+
+ K^f_{i,t} = (1 - \delta_i)K^f_{i,t-1} + \gamma_{g,i} WIP^f_{i,t-1} - \text{DIVEST}_{i,t} 
+C. SFC Stock-Flow Accounting Identities
+
+In your monthly Transaction Flow Matrix (TFM) and Balance Sheet Matrix (BSM), keep foreign-owned firms distinct (or track the foreign equity share  \omega_{i,t} = K^f_{i,t} / (K^d_{i,t} + K^f_{i,t}) ):
+
+Balance of Payments (IMF BPM6 / Godley-Lavoie convention):
+
+Current Account (Primary Income Outflow): Total after-tax foreign profits  \Pi^f_{t} = \text{REM}^f_t + \text{RE}^f_t  (both remitted dividends and retained earnings are debited on the CA).
+
+Financial Account (FDI Inflow):  FDI^{\text{tot}}_t = \sum_i \left(FDI^{\text{new}}_{i,t} + \text{RE}^f_{i,t} - \text{DIVEST}_{i,t}\right) .
+
+Net FX Cash Flow: Retained earnings  \text{RE}^f_t  cancel out of the cash BoP ( \Delta R_t  only moves by  FDI^{\text{new}}_t - \text{DIVEST}_t - \text{REM}^f_t + \text{Trade}_t ), while increasing the stock of foreign equity liabilities  E^f_t  in the RoW balance sheet:
+
+ E^f_t = E^f_{t-1} + FDI^{\text{new}}_t + \text{RE}^f_t - \text{DIVEST}_t + CG^f_t 
+2. Empirical Parameter Ranges & 1961 Baseline Calibration
+| Parameter | Meaning | Empirical Range | Recommended Kerala Calibration | Literature Anchor |
+| β w,i 	​ | RULC elasticity | 0.5 – 1.8 (export mfg)     0.1 – 0.4 (domestic) | 1.2 (electronics/garments)     0.3 (agro/heavy) | Wheeler & Mody (1992); Coughlin et al. (1991); Blonigen (2005) |
+| β τ,i 	​ | Tax semi-elasticity (per 1 pp cut in  τ eff ) | 1.5 – 4.5 (mean ~3.3 in OECD; 1.0–2.5 in developing) | 2.0 (export FTZ)     1.0 (non-FTZ) | de Mooij & Ederveen (2003, 2008); Klemm & Van Parys (2012) |
+| β A,i 	​ | Agglomeration elasticity | 0.4 – 1.2 (US/global)     0.5 – 0.9 (developing) | 0.7 (electronics)     0.4 (general mfg) | Wheeler & Mody (1992); Head, Ries & Swenson (1995); Rasiah (1995) |
+| β inf,i 	​ | Infrastructure elasticity | 0.5 – 1.5 | 1.0 (ports/power bottleneck) | Wheeler & Mody (1992); Loree & Guisinger (1995) |
+| β fx,i 	​ | REER (depreciation) elasticity | 0.3 – 0.8 | 0.5 | Froot & Stein (1991); Blonigen (1997, 2005) |
+| β L,i 	​ | Militancy / strike penalty | −0.3 to −1.2 per SD of strike days | −0.8 (export mfg)     −0.4 (other) | Singh & Jun (1995); Kuruvilla (1996); Hilber & Voicu (2009) |
+| β eq,i 	​ | Equity/ICA licensing penalty | −0.4 to −1.2 (full cap vs. 100%) | −0.9 (export electronics)     −0.4 (domestic) | Jomo (1990) & Rasiah (1995) on Malaysia's 1975 ICA dip |
+| β z,i 	​ | FTZ full-package shift | +0.6 to +1.4 | +1.1 (if  Q adm =U curb =1) | Warr (1989); Aggarwal (2006) |
+Calibrating the 1961 Baseline ( FDI \approx 0 )
+
+To guarantee the 1961–62 baseline stays unaltered without ad hoc overrides, initialize Kerala's 1961 state variables to historical values:
+
+No FTZ:  \text{FTZ}_{i,K,1961} = 0 ,  \text{EXP}_{i,K,1961} = 0.02 .
+
+High Statutory Tax & Equity Friction:  \tau^{\text{eff}} \approx 0.50 ,  \text{EQ} = 0.75  (Indian-style licensing/industrial policy inheritance).
+
+High Initial Militancy Stock: Initialize  \text{MIL}_{K,1961}  at the 1957–61 Kerala average (roughly 3–4× the Malaysian/Taiwanese strike intensity following the 1957–59 political mobilization).
+
+Zero Manufacturing Agglomeration:  K^f_{i,K,1961} = 0  for manufacturing (existing foreign capital sits exclusively in the legacy British plantation sector, which does not generate manufacturing agglomeration).
+
+Overvalued Currency Peg:  \text{REER}_{K,1961}  overvalued by ~20–30% relative to Taiwan/Korea post-1960/64 reforms.
+
+Result: In 1961,  V_{i,K,1961} \ll V_{i,\text{rivals},1961}  and the global offshoring pool  P^{\text{reg}}_{i,1961}  is tiny, yielding  s_{i,K,1961} < 0.002  and monthly manufacturing FDI  \approx 0  (below 0.05% of GDP), matching the historical baseline.
+
+3. Profit Remittance, Reinvestment & Technology Spillovers
+A. Profit Allocation & Reinvestment
+
+Foreign firms earn gross sectoral profits  \Pi^{\text{gross}}_{i,t} = \omega_{i,t} \cdot \Pi_{i,t}  (with an optional productivity markup over domestic firms). After-tax foreign profit is  \Pi^f_{i,t} = (1 - \tau^{\text{eff}}_{i,t})\Pi^{\text{gross}}_{i,t} .
+
+The reinvestment share  r^f_{i,t} \in [0, 0.85]  is endogenous—mature enclaves with rising wages remit almost everything, while booming clusters reinvest heavily (in Penang and Singapore during 1973–85, reinvested earnings accounted for 35–55% of total FDI):
+
+ r^f_{i,t} = \text{clip}\!\Big(r_0 + \psi_1 \big(V_{i,K,t} - \bar{V}_{i,\mathcal{C},t}\big) + \psi_2 \Delta \ln Y_{i,t} - \psi_3 (1 - \text{POL}_{K,t}) - \psi_4 \text{CAPCTRL}_t,\; 0,\; 0.85\Big) 
+
+ \text{RE}^f_{i,t} = r^f_{i,t}\,\Pi^f_{i,t}  (flows directly into  WIP^f_{i,t}  with a shorter 3–6 month expansion lag).
+
+ \text{REM}^f_{i,t} = (1 - r^f_{i,t})\,\Pi^f_{i,t}  (remitted abroad in FX).
+
+Transfer pricing note: When  \tau^{\text{eff}}_{i,K,t} > \tau^{\text{home}} , allow 10–20% of nominal profits in FTZ electronics to leak via inflated imported intermediate prices (Warr 1989 documents this across Kaohsiung, Masan, and Penang).
+
+B. Technology Spillovers to Domestic Firms
+
+Empirical literature (Aitken & Harrison 1999; Javorcik 2004; Borensztein, De Gregorio & Lee 1998) establishes two rules you must build in: (1) horizontal spillovers within the same sector are near zero or negative (foreign firms poach skilled workers and steal domestic market share), and (2) positive spillovers come mainly through backward vertical linkages (foreign assemblers training local suppliers) and require domestic absorptive capacity.
+
+Update domestic sectoral TFP  A^d_{i,t}  monthly:
+
+ \frac{\Delta A^d_{i,t}}{A^d_{i,t-1}} = g^{\text{base}}_{i} + \underbrace{\phi_{\text{back}} \cdot \text{HC}_t \cdot \text{LINK}^{\text{back}}_{i,t} \cdot \ln\!\left(\frac{A^f_{i,t-1}}{A^d_{i,t-1}}\right)}_{\text{Backward vertical spillover (positive)}} + \underbrace{\phi_{\text{horiz}} \cdot \omega_{i,t-1}}_{\text{Horizontal effect (small or } < 0\text{)}} 
+
+Backward linkage exposure:  \text{LINK}^{\text{back}}_{i,t} = \sum_{k} a_{i,k,t}\,\omega_{k,t}  where  a_{i,k,t}  is the domestic input-output coefficient from domestic sector  i  to foreign-present sector  k . If Cochin is a pure import-export enclave ( a_{i,k,t} \approx 0 ), spillovers collapse to zero.
+
+Absorptive capacity ( \text{HC}_t ): Kerala's historical advantage is its high literacy and secondary schooling (60%+ adult literacy in 1961 vs. ~28% all-India). Set  \text{HC}_t \in [0.4, 1.0]  as an increasing function of secondary/technical education share.
+
+Calibration:  \phi_{\text{back}} \in [0.001, 0.004] /month (yielding ~1–4% annual TFP gain in supplier sectors when linkages reach 25–30%, consistent with Javorcik 2004);  \phi_{\text{horiz}} \in [-0.0005, +0.0002] /month.
+
+4. Modelling the Three Failure Modes
+1. Enclaves with Few Local Links
+
+In Warr's (1989) empirical breakdown, local raw-material content was initially <5% in Penang (1972–78) and ~5–10% in Katunayake (1978–85), whereas Kaohsiung rose from 2% (1967) to ~28% (1979) and Masan reached ~33% by 1979 because Taiwan and Korea allowed duty-free "deemed exports" from domestic suppliers and actively upgraded local machine shops.
+
+Model the foreign sector's domestic intermediate sourcing share  \lambda^{\text{dom}}_{i,t}  dynamically:
+
+ \lambda^{\text{dom}}_{i,t} = \lambda^{\text{dom}}_{i,t-1} + \eta_\lambda \left(\lambda^*_{i,t} - \lambda^{\text{dom}}_{i,t-1}\right), \qquad \lambda^*_{i,t} = \bar{\lambda}_i \cdot \left(\frac{A^d_{\text{sup},t}}{A^f_{i,t}}\right)^{\theta_1} \cdot \left(1 - \text{TAR}_{\text{DTA},t}\right)^{\theta_2} \cdot \left(1 + \theta_3 \text{SUPP\_PROG}_t\right) 
+
+ \text{TAR}_{\text{DTA},t}  is the tariff/customs friction between the Domestic Tariff Area (DTA) and the FTZ. If Kerala replicates India's Kandla rules (no easy duty-drawback for domestic suppliers selling into the FTZ),  \lambda^*_{i,t}  stays stuck at 5–10%: exports surge on paper, but domestic value added stays under 20–25% (just wages + utilities) and spillovers fail.
+
+2. Footloose Plants Leaving When Wages Rise
+
+Electronics assembly and garments have low sunk costs and high capital depreciation ( \delta_i \approx 0.012 – 0.015 /month). When Kerala's RULC rises above the cheapest rival by a switching band  \mu_i  (typically 15–25% for garments, 25–35% for semiconductors):
+
+ \text{DIVEST}_{i,t} = \begin{cases} 0 & \text{if } \text{RULC}_{i,K,t} \le (1 + \mu_i)\min_{j\in\mathcal{C}} \text{RULC}_{i,j,t} \\ \kappa_{\text{exit},i} \cdot \left(\frac{\text{RULC}_{i,K,t}}{(1+\mu_i)\min_j \text{RULC}_{i,j,t}} - 1\right) \cdot K^f_{i,t-1} & \text{otherwise} \end{cases} 
+
+Even before active divestment triggers,  r^f_{i,t} \to 0  and  C^f_{i,t} \to 0 , so the sector hollows out at rate  \delta_i  (~15%/year) unless productivity  q_{i,K,t}  upgrades into higher-value stages (as Singapore did in 1979–85 and Penang did in the 1980s).
+
+3. Tax Competition ("Race to the Bottom")
+
+Competing sites do not hold  \tau^{\text{eff}}_{i,j,t}  fixed. Add a lagged rival reaction function (with a 12–24 month legislative lag):
+
+ \tau^{\text{eff}}_{i,j,t} = \tau^{\text{eff}}_{i,j,t-1} - \phi_{\text{comp}} \max\!\left(0,\; \tau^{\text{eff}}_{i,j,t-1} - \tau^{\text{eff}}_{i,K,t-12}\right) \qquad (\phi_{\text{comp}} \in [0.03, 0.08]/\text{month}) 
+
+When Kerala cuts  \tau^{\text{eff}}  via a 10-year tax holiday, rivals match within 2 years. Because the regional pool  P^{\text{reg}}_{i,t}  is largely inelastic to host-country tax rates, Kerala's long-run share gain decays toward zero while its fiscal revenue from infra-marginal foreign firms permanently drops—turning tax holidays into a pure transfer to multinationals (and, for US firms under worldwide credit taxation prior to deferral, partially to the US Treasury).
+
+5. Two Additional Policy Modules
+Item 1: Government Buy-Out of Foreign-Owned Plantations (British Estates)
+
+In 1961–62, sterling companies (e.g., Kannan Devan / James Finlay, Harrisons & Crosfield, Malayalam Plantations) controlled a large share of Kerala's tea, rubber, and cardamom acreage, generating steady export earnings and steady dividend outflows.
+
+Valuation & Cost: Historically, negotiated market-based buyouts (Malaysia's 1981 Guthrie "Dawn Raid" via PNB; India's 1976 Tata-Finlay rupee transfer) cost 6–10× annual net profits (roughly 1.5–3.0% of Kerala's 1962 GDP depending on acreage included). Unilateral expropriation with low compensation (Sri Lanka's 1975 Land Reform Amendment, which paid ~£15–20/acre—a fraction of market value—in deferred sterling installments) cuts the fiscal bill by 60–80% but triggers a severe  \text{POL}_{K,t}  shock (−0.35 to −0.50 for 5–10 years), effectively killing manufacturing FDI.
+
+Financing & SFC Balance-Sheet Impact:
+
+Option A (FX Reserves Cash): Immediate one-off drop in Central Bank FX reserves  \Delta R_t = -V_{\text{est}} . Risky under a fixed INR peg.
+
+Option B (Deferred Sterling Bonds, 10–15 yr at 5–7%): Government issues foreign-currency debt  B^f_{\text{gov},t}  to RoW. No upfront reserve crash; annual debt service (interest + principal) replaces dividend remittances.
+
+Option C (Local-Currency Bonds / Forced Rupee Retention): Treated by investors as partial expropriation (hits  \text{POL}_{K,t}  by −0.15 to −0.25).
+
+Profit Remittances Saved vs. Net BoP: Pre-buyout, British estates remitted ~10–15% of gross export revenues (or ~60–75% of after-tax profits). Under Option B at 6% interest and 8× earnings valuation, net FX savings are negative in years 1–7 (amortization + interest > saved dividends) and turn permanently positive only after year 8–10—assuming export output does not fall.
+
+Management & Productivity Risk: Model post-buyout plantation TFP  A_{\text{plant},t}  as a function of governance regime:
+
+Politicized State Corporation (Sri Lanka 1975 JEC/SPC model): Overstaffing (+15–25% wage bill), deferred replanting/fertilizer maintenance, and a 15–30% cumulative drop in yields over 5–10 years. Net FX impact turns negative because lost tea/rubber exports outweigh saved profit remittances.
+
+Commercialized Trust / Retained Management Contract (Malaysia PNB / Sime Darby model): Temporary 3–5% transition dip over 18 months, recovering to baseline if replanting capex is ring-fenced and expatriate/professional managers are retained on 5-year contracts.
+
+Item 2: Compulsory Provident Fund Invested in Government Bonds
+
+Modeled on Malaysia's EPF (1951: 5% employee + 5% employer, rising to 6%/7% in 1975 and 9%/11% by 1980) and Singapore's CPF (1955: 5%+5%, ramped aggressively from 1968 to 15%+15% by 1974 and 20%+20% by 1981).
+
+Coverage & Payroll Mechanics: In 1960s Kerala, formal wage employment (plantations, factories, government, schools, banks) is only ~25–35% of the labour force (higher than all-India due to plantations and schools, lower than Singapore). Monthly fund inflow:
+
+ PF^{\text{in}}_t = \left(s^{\text{ee}}_t + s^{\text{er}}_t\right) \cdot W^{\text{form}}_t \cdot N^{\text{form}}_t 
+
+Because the fund is young, withdrawals  PF^{\text{out}}_t  (retirement/death) are tiny (~10–15% of inflows in the first 15 years), generating a massive net investable surplus of 1.5–3.5% of GDP/year at a combined 10–15% rate.
+
+Saving Effect vs. Crowding Out:
+In your household consumption function, compulsory saving does not raise national saving 1-for-1:
+
+ \Delta S^{\text{vol}}_t = -\phi_{\text{crowd}} \cdot \left(s^{\text{ee}}_t W^{\text{form}}_t N^{\text{form}}_t\right) 
+
+Empirical estimates for Malaysia and Singapore (Husain 1995; Faruqee & Husain 1998; Asher 1994) place the voluntary-saving offset  \phi_{\text{crowd}}  at 0.25–0.45—lower than in developed economies because most 1960s workers are liquidity-constrained and had near-zero financial saving. Thus, 55–75% of employee contributions represent net new national saving, compressing household consumption and curbing inflation (critical for defending the INR peg).
+
+Cost-push caveat: The employer share  s^{\text{er}}_t  enters  \text{RULC}_{i,K,t}  directly. Pushing  s^{\text{er}}_t  above 10–12% before productivity rises erodes FTZ competitiveness (Singapore had to slash employer CPF rates from 25% to 10% in the 1985–86 recession for exactly this reason).
+
+Five-Year Plan Finance (SFC Accounting):
+The Provident Fund is a captive domestic non-bank institution required to hold 70–90% of its portfolio in long-term Kerala Government Plan Bonds ( B^{\text{PF}}_t ) at a regulated real interest rate of ~1–3%:
+
+ \Delta B^{\text{PF}}_t = \theta_{\text{gov}} \left(PF^{\text{in}}_t - PF^{\text{out}}_t + i^{\text{PF}}_t B^{\text{PF}}_{t-1}\right) 
+
+In the SFC matrix, this replaces Central Bank monetization ( \Delta H_t ) and foreign borrowing ( \Delta B^f_t ). It allows the government to finance 40–70% of Five-Year Plan infrastructure (power, Cochin port, roads) without money-supply inflation or BoP deficits—directly feeding back into  \text{INF}_{K,t}  and unlocking FDI.
+
+6. Policy Levers Table & Plausible Historical Timing (1962–1985)
+| Policy Lever | Model Variable | Realistic Range | Plausible Timing in Independent Kerala | Historical Parallel |
+| Tax Holiday | h i,K,t 	​   (months) | 0 – 120 mo (2–5 yr standard; 8–10 yr pioneer) | 1962–65 (Pioneer Act); 1968–72 (IIA-style export extension) | Malaysia PIO (1958), IIA (1968) |
+| Export Incentives | EXP i,K,t 	​ | 0 – 0.20 (duty drawback + credit) | 1965–70 (as ISI limits hit BoP) | Taiwan (1960), Korea (1964), Malaysia (1968) |
+| Cochin FTZ + Single Window | FTZ×Q adm | 0 (none) to 1.0 (full single-window) | 1966–72 (announcement to opening: 3–4 yr build) | Kandla (1965), Kaohsiung (1966), Masan (1970), Bayan Lepas (1972) |
+| FTZ Union Curbs | U t curb 	​ | 0 (full strike rights) to 1.0 (no-strike / pioneer ban) | 1968–78 (politically hardest in Kerala; requires either a right/centrist coalition or a major BoP crisis pact) | Singapore (1968), Malaysia (1967/71), Ceylon (1978) |
+| Equity & Licensing | EQ i,K,t 	​ | 0 (100% foreign in FTZ) to 1.0 (40% cap) | 1962–70 (high); 1970–78 (carve-out for 100% export firms) | Malaysia ICA (1975) vs. FTZ carve-outs; India FERA (1973) |
+| Exchange Rate Peg | e K,t 	​   (devaluation) | 0% (hold INR peg) to +35–55% step devaluation | 1966 (follow India's 36.5% devaluation) or 1971–73 (Nixon shock / break peg) | India (1966), Korea (1964), Sri Lanka (1977) |
+| Plantation Buy-Out | BUYOUT t 	​ | 0% to 100% of sterling estates | 1965–76 (high nationalist/leftist pressure; commercial trust plausible only under technocratic coalition) | Sri Lanka (1975), India Tata-Finlay (1976), Malaysia Guthrie (1981) |
+| Provident Fund Rate | s t ee 	​  +s t er 	​ | 10% (5+5) up to 25% (12.5+12.5) | 1962–66 (start at 10% via existing Indian EPF base); ramp to 15–20% in 1970s | Malaysia EPF (1951–80), Singapore CPF (1955–80) |
+7. Expected Range of Outcomes & Time Lags
+
+Assuming a 1962 population of ~23M (labour force ~7.5–8.0M) and an active reform package launched around 1968–71 (in time for the 1972–75 electronics/garment offshoring wave):
+
+| Scenario | Annual FDI / GDP | Manufactured Exports (% of Total Exports) | Direct FTZ / FDI Jobs | Time Lag to Visible Take-Off |
+| 1. Baseline / Status Quo (No FTZ, high militancy, overvalued peg) | 0.0 – 0.15% | < 10% (stagnant coir/cashew) | < 5,000 | — |
+| 2. Kandla-Style FTZ (Cochin FTZ built, no union curbs, red tape, high  EQ) | 0.2 – 0.5% | 12 – 20% | 8,000 – 25,000 | 5 – 8 years (slow trickle; mostly domestic-market arbitrage) |
+| 3. Katunayake / Garment Path (FTZ + union curbs + devaluation, weak power/linkages) | 0.8 – 1.8% | 30 – 45% (low local VA: ~20–25%) | 50,000 – 120,000 | 3 – 5 years after zone opening |
+| 4. Penang / Kaohsiung Path (FTZ + union pact + power/port via PF bonds + 100% export equity + supplier links) | 2.0 – 4.0% (peaks ~5% in wave years) | 50 – 70% (local VA rising from 20% to 40% over 12 yr) | 120,000 – 280,000 (plus ~1.3–1.8× indirect service/supplier jobs) | 2–3 yr (commitments) → 4–6 yr (exports/jobs) → 8–12 yr (agglomeration & domestic spillovers) |
+8. Diagnostics: What Would Show the Model Overstates the Effect
+
+Run these stress checks against your simulation outputs; if any trigger, your parameters are too optimistic:
+
+Instantaneous FDI Surge Before 1968: If manufacturing FDI exceeds 0.5% of GDP before 1967, your regional pool  P^{\text{reg}}_{i,t}  or tax elasticity  \beta_{\tau}  is too high—global electronics/garment offshoring to Asia barely existed before Kaohsiung (1966) and the US semiconductor shift (1968–72).
+
+Tax Holidays Overcoming Strikes or Power Outages: If cutting  \tau^{\text{eff}}  to 0% still generates >1% of GDP in FDI while  \text{MIL}_{K,t}  is at 1960s Kerala levels or  \text{INF}_{K,t} < 0.4 , your investability gate  \Gamma  is too weak or  \beta_\tau  dominates  \beta_L  and  \beta_{\text{inf}} . Historically, Kandla offered full duty/tax breaks from 1965 and stayed nearly empty for a decade.
+
+High Domestic Value-Added Too Early: If FTZ net exports (exports minus imported intermediates) exceed 35–40% of gross FTZ exports within the first 5 years, your enclave leakage is under-modeled. Even Kaohsiung and Masan started at 15–25% net local value added.
+
+Immediate TFP Jump in Domestic Sectors: If aggregate domestic manufacturing TFP rises by >1.5%/year within 3 years of FDI arrival, you have over-parameterized horizontal spillovers ( \phi_{\text{horiz}} ) or bypassed the backward-linkage lag.
+
+Pain-Free Plantation Expropriation: If an uncompensated or low-compensation British estate buyout leaves manufacturing FDI inflows unaffected in the subsequent 5 years, your  \text{POL}_{K,t}  penalty is too small.
+
+Zero BoP Drag from Profit Remittances in Years 8–15: By year 10 of a successful FDI wave, annual profit remittances  \text{REM}^f_t  should reach 40–70% of gross new FDI inflows; if they remain tiny, your capital return or remittance propensity is miscalibrated.
+
+Provident Fund Raising National Saving 1-for-1 Without Wage Friction: If a 20% payroll PF rate boosts domestic saving by the full 20% of formal payroll and leaves export competitiveness untouched, you have omitted both voluntary-saving crowding out ( \phi_{\text{crowd}} ) and the employer payroll wedge in  \text{RULC}_{i,K,t} .
+
+Sign in
+
+Gemini may display inaccurate info, including about people, so double-check its responses.
+
+Google Privacy Policy
+Opens in a new window
+Google Terms of Service
+Opens in a new window
+Your privacy & Gemini Apps
+Opens in a new window
+About Gemini
+Subscriptions
+For Business
+Sign in
