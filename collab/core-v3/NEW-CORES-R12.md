@@ -49,3 +49,34 @@ move the deficit), and a lag/EWMA buffer.
 - Payroll bands (1.6-2.4% of population in posts; wage and pension bill 38-52% of revenue spending) look high for 1962; test
   against Hydrogen item 4 before using them as bands.
 - Hurdle sensitivity "0.08 (800 bps max)" and the band 1.5-4.5 points: consistent.
+
+## Neon's review of these decisions (2026-11-23, same chat, medium) and what is accepted
+
+Accepted, to apply in the builds:
+1. **Sliding duty and world prices:** world_prices reads the fund's sliding duty (no second duty); the 36-month base on a
+   deflated world price or with capped upward drift; the fund reserve is a ledger asset; releases have one stated destination.
+   (Sent to the worker building the duty.)
+2. **Payroll carve-out covers all six cadres:** subtract the cadres from labour's public-sector pool and their wage and pension
+   slices from fiscal when on; DA passes through with a lag (half-yearly) to avoid a monthly DA-deficit spiral.
+3. **One place for lost days:** labour owns strike and lockout days, hartals owns hartal, bandh and riot days; production
+   combines them once: m_work = 1 - min(D, L_strike + L_hartal)/D.
+4. **FDI and ownership:** only completed foreign capital (not WIP) updates the ownership share; production retains earnings only
+   on the domestic share; footloose exit lowers the share, lays off workers and debits reserves on repatriation.
+5. **Two unrest sub-stocks in hartals (decision 2 revised):** strike reputation (labour events; the hysteresis; partly offset by
+   the FTZ union curb) and hartal risk (community events; faster decay; not offset by the curb). Production's hurdle uses a
+   weighted sum; FDI reads both.
+6. **Reclassifier tracks the envelope:** carve out a proportional share of the growing budget line (or freeze the replaced
+   line's own growth rule) so the on path does not count baseline growth twice.
+7. **Payroll cutover:** back-solve the norms (or a scalar) from the cutover teachers and health staff plus a 5-8% vacancy rate,
+   so month 1 has no hiring jump.
+8. **Rivals:** a Kerala-specific logit constant calibrated so 1962-65 FDI matches the V3-95 level; rivals' tax competition is an
+   offset from the table, not an overwrite.
+9. **Hysteresis applies to excess unrest only:** the +0.25 step acts on max(0, unrest - normal); test that a stationary
+   1962-65 stream keeps the reputation near its start.
+10. **Neutral hooks:** with justice off, hartals' police response uses posture 1.0 and emits nothing.
+11. **Tests to add:** every new core toggled off singly and together over 168 months (bit-identical); a monthly ledger balance
+    check across the new cores; an FDI pipeline test (one approval, gate off mid-WIP, then exit: no negative stocks, share in
+    [0,1], outflow only after completion, disbursements = WIP + capital + depreciation + exits).
+
+Not taken: a separate "policy_mode" flag (decision 5). The year cycle already sets dated levers through steering files; a
+historical run simply has no steering overrides.
