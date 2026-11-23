@@ -6,7 +6,7 @@ import pytest
 from kerala_sim.core_v3.levers import Levers
 from kerala_sim.core_v3.tick import build
 
-SW = ("fdi.endo.on", "payroll.on", "hartals.on", "wp.on", "abkari.on", "fish.on", "env.on")
+SW = ("fdi.endo.on", "payroll.on", "hartals.on", "wp.on", "abkari.on", "fish.on", "env.on", "justice.on")
 
 
 def go(n, off=(), shocks=False, seed=7):
@@ -17,7 +17,7 @@ def go(n, off=(), shocks=False, seed=7):
     out = []
     for _ in range(n):
         r = sim.step()
-        out.append((r, {k: sim.m.get(k) for k in ("fdi", "payroll", "hartals", "fdi_in", "fdi_exit", "world_prices", "abkari", "fisheries", "environment")}))
+        out.append((r, {k: sim.m.get(k) for k in ("fdi", "payroll", "hartals", "fdi_in", "fdi_exit", "world_prices", "abkari", "fisheries", "environment", "justice")}))
     return sim, out
 
 
@@ -31,10 +31,10 @@ def test_all_on_ensemble_balances_every_month():
     assert (f["omega"] >= 0).all() and (f["omega"] <= 1).all() and (f["K"] >= -1e-9).all() and (f["WIP"] >= -1e-9).all() and (f["B"] >= -1e-9).all()
 
 
-@pytest.mark.parametrize("off", [("fdi.endo.on",), ("payroll.on",), ("hartals.on",), ("wp.on",), ("abkari.on",), ("fish.on",), ("env.on",), SW])
+@pytest.mark.parametrize("off", [("fdi.endo.on",), ("payroll.on",), ("hartals.on",), ("wp.on",), ("abkari.on",), ("fish.on",), ("env.on",), ("justice.on",), SW])
 def test_each_off_singly_and_together_leave_no_trace(off):
     _, rows = go(12, off=off)
-    key = {"fdi.endo.on": "fdi", "payroll.on": "payroll", "hartals.on": "hartals", "wp.on": "world_prices", "abkari.on": "abkari", "fish.on": "fisheries", "env.on": "environment"}
+    key = {"fdi.endo.on": "fdi", "payroll.on": "payroll", "hartals.on": "hartals", "wp.on": "world_prices", "abkari.on": "abkari", "fish.on": "fisheries", "env.on": "environment", "justice.on": "justice"}
     for sw in off:
         assert all(m[key[sw]] is None for _, m in rows)
     if "fdi.endo.on" in off:

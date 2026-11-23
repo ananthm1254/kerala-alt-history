@@ -6608,3 +6608,218 @@ levers:
     tier: calibration
     unit: "share"
     value: [0.0, 0.1, 0.0, 0.5, 0.05, 0.05, 0.05, 0.2, 0.05]
+  justice.on:
+    note: "V3-261: 1 = the justice core (crime by division and type, courts, prisons, firings, political killings) runs, takes hartals police posture and fiscal court fees and fines; 0 = the old path, bit-identical"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  justice.reported0:
+    note: "V3-261: IPC cognizable crimes reported a year at the cutover (Hydrogen item 1: 15,840 in 1960 and 18,912 in 1965, interpolated to 1961 = 16,450; Neon band 130-240 per lakh is above Hydrogen's 97 per lakh: Hydrogen used)"
+    tier: calibration
+    unit: "cases a year"
+    value: 16450.0
+  justice.div_rel:
+    note: "V3-261: relative reported crime rate by division, order travancore, cochin, malabar, canara, islands (Hydrogen: Ernakulam, Trivandrum and Kozhikode carry 41.5 percent of IPC crime; the values are GUESSES, normalised to the population-weighted mean)"
+    tier: calibration
+    unit: "ratio"
+    value: [1.1, 1.3, 0.85, 0.6, 0.4]
+  justice.type_share:
+    note: "V3-261: shares of reported IPC crime at the cutover, order property, violent (murder, riot, hurt), other (Hydrogen 1957 and 1965: burglary and theft 45 and 40 percent; the split of the rest is a GUESS)"
+    tier: calibration
+    unit: "share"
+    value: [0.42, 0.28, 0.3]
+  justice.r0:
+    note: "V3-261: share of true crime that is reported at the cutover, by type (GUESSES: murder and riot are nearly always reported, theft much less)"
+    tier: calibration
+    unit: "share"
+    value: [0.6, 0.85, 0.7]
+  justice.phi_lit:
+    note: "V3-261: reporting rises with literacy (per point of literacy above the cutover; GUESS)"
+    tier: calibration
+    unit: "slope"
+    value: 0.15
+  justice.phi_urb:
+    note: "V3-261: reporting rises with the urban share (GUESS)"
+    tier: calibration
+    unit: "slope"
+    value: 0.1
+  justice.alpha:
+    note: "V3-261: elasticity of true crime to unemployment, by type (GUESSES)"
+    tier: calibration
+    unit: "elasticity"
+    value: [0.35, 0.15, 0.1]
+  justice.beta:
+    note: "V3-261: elasticity of true crime to poverty, by type (GUESSES)"
+    tier: calibration
+    unit: "elasticity"
+    value: [0.45, 0.2, 0.1]
+  justice.gamma:
+    note: "V3-261: elasticity of true crime to police per lakh, by type (deterrence; GUESSES)"
+    tier: calibration
+    unit: "elasticity"
+    value: [0.25, 0.15, 0.1]
+  justice.delta:
+    note: "V3-261: crime rises with protest intensity (hartal days over their cutover rate), by type: riots sit in violent crime (GUESSES)"
+    tier: calibration
+    unit: "slope"
+    value: [0.05, 0.35, 0.0]
+  justice.lit0:
+    note: "V3-261: literacy by division at the cutover (1961 census: Kerala 47 percent; Malabar about 33; the split is a GUESS)"
+    tier: calibration
+    unit: "share"
+    value: [0.52, 0.5, 0.33, 0.38, 0.4]
+  justice.cl0:
+    note: "V3-261: share of reported crime cleared (charge-sheeted) at the cutover, by type (Neon: about 50 percent all-India in 1967, thefts about 55; band 45-65; GUESSES)"
+    tier: calibration
+    unit: "share"
+    value: [0.45, 0.6, 0.55]
+  justice.kappa:
+    note: "V3-261: police per lakh at which clearance reaches half its ceiling (Michaelis-Menten; GUESS)"
+    tier: calibration
+    unit: "police per lakh"
+    value: 40.0
+  justice.police_mult:
+    note: "V3-261: DATED POLICY LEVER, a multiplier on the police on the street over the payroll cadre (1 = as the cadre; above 1 the extra wage bill is posted as government purchases)"
+    tier: policy
+    unit: "ratio"
+    value: 1.0
+  justice.use_of_force_posture:
+    note: "V3-261: DATED POLICY LEVER, police use-of-force posture (Neon: 0.5 under a police neutralisation doctrine, 1.4 under President's Rule or an emergency); scales firings and custodial deaths and, through hartals.posture_gain, the length of hartals"
+    tier: policy
+    unit: "index"
+    value: 1.0
+  justice.court_other_yr:
+    note: "V3-261: other cases entering the courts a year at the cutover (non-cognizable and special-law cases; GUESS, so that the delay starts near 26 months)"
+    tier: calibration
+    unit: "cases a year"
+    value: 6000.0
+  justice.backlog0:
+    note: "V3-261: criminal cases pending in the subordinate courts at the cutover (Hydrogen: 31,500 in 1960 and 54,200 in 1968, interpolated: an estimate)"
+    tier: calibration
+    unit: "cases"
+    value: 34300.0
+  justice.omega:
+    note: "V3-261: court cases per cleared IPC case (GUESS 1)"
+    tier: calibration
+    unit: "ratio"
+    value: 1.0
+  justice.court_share:
+    note: "V3-261: DATED POLICY LEVER, court budget as a share of GDP (Neon 0.0025); court disposals scale with it over its 1961 value; only the deviation from the 1961 value is posted"
+    tier: policy
+    unit: "share of GDP"
+    value: 0.0025
+  justice.court_share0:
+    note: "V3-261: the court budget share at the cutover (the reference)"
+    tier: calibration
+    unit: "share of GDP"
+    value: 0.0025
+  justice.bail:
+    note: "V3-261: monthly release rate of undertrials on bail (GUESS)"
+    tier: calibration
+    unit: "per month"
+    value: 0.03
+  justice.undertrial0:
+    note: "V3-261: undertrial prisoners at the cutover (Hydrogen: 1,420 in 1960, 2,180 in 1968, interpolated: an estimate)"
+    tier: calibration
+    unit: "persons"
+    value: 1515.0
+  justice.convict_ratio:
+    note: "V3-261: convicts per undertrial at the cutover (Hydrogen: undertrials 58-65 percent of inmates)"
+    tier: calibration
+    unit: "ratio"
+    value: 0.667
+  justice.stay:
+    note: "V3-261: mean months a convict stays inside (GUESS)"
+    tier: calibration
+    unit: "months"
+    value: 18.0
+  justice.prison_cap:
+    note: "V3-261: DATED POLICY LEVER, prison capacity, persons. Hydrogen implies inmates of about 2,400 (1960) and 5,700 (1975); Neon's 6,500 would give 35 percent occupancy: CONFLICT, the capacity is a GUESS of 3,000 rising with the jail population"
+    tier: policy
+    unit: "persons"
+    value: 3000.0
+    changes:
+    - from: 1967-01
+      value: 3600.0
+    - from: 1972-01
+      value: 4500.0
+  justice.psi_fire:
+    note: "V3-261: police firing incidents a year at the cutover protest rate (Hydrogen: about 48 incidents in 1960-75, 3 a year; Neon band 2-15)"
+    tier: calibration
+    unit: "incidents a year"
+    value: 3.0
+  justice.fire_sev:
+    note: "V3-261: convexity of firings in protest intensity (zero protest, zero firings; GUESS)"
+    tier: calibration
+    unit: "exponent"
+    value: 1.5
+  justice.deaths_per_firing:
+    note: "V3-261: deaths per firing (Hydrogen: about 65 killed in 48 incidents 1960-75)"
+    tier: calibration
+    unit: "deaths"
+    value: 1.35
+  justice.psi_cust:
+    note: "V3-261: custodial deaths a month per prisoner (GUESS: about 6 a year at 2,500 prisoners)"
+    tier: calibration
+    unit: "per month"
+    value: 0.0002
+  justice.hawkes_rho:
+    note: "V3-261: monthly decay of the political-killing excitation (GUESS)"
+    tier: calibration
+    unit: "ratio"
+    value: 0.9
+  justice.hawkes_alpha:
+    note: "V3-261: Hawkes excitation per killing; the branching ratio alpha/(1 - rho) must be below 1 (0.4 here; the build fails otherwise)"
+    tier: calibration
+    unit: "per killing"
+    value: 0.04
+  justice.pol_yr0:
+    note: "V3-261: political killings a year at the cutover (Hydrogen: about 85 in 1957-66, an estimate; about 240 in 1967-75, 27 a year)"
+    tier: calibration
+    unit: "deaths a year"
+    value: 8.5
+  justice.pol_w:
+    note: "V3-261: division weights of the background political-killing rate (the Malabar and Cannanore cluster; GUESS)"
+    tier: calibration
+    unit: "share"
+    value: [0.25, 0.1, 0.6, 0.04, 0.01]
+  justice.k_el:
+    note: "V3-261: rise of the background rate in an election campaign (labour.election = 1; GUESS)"
+    tier: calibration
+    unit: "ratio"
+    value: 0.8
+  justice.k_hartal:
+    note: "V3-261: rise of the background rate per unit of hartal excess over the cutover rate (GUESS)"
+    tier: calibration
+    unit: "ratio"
+    value: 0.3
+  justice.k_lab:
+    note: "V3-261: rise of the background rate per unit of strike man-days above the cutover level (GUESS)"
+    tier: calibration
+    unit: "ratio"
+    value: 0.3
+  justice.fee_share:
+    note: "V3-261: the share of the other-revenue line that is court fees and fines (GUESS); the line moves with the courts disposals over real GDP"
+    tier: calibration
+    unit: "share"
+    value: 0.05
+  justice.excise_per_lakh:
+    note: "V3-261: Abkari Act cases reported a year per lakh at the cutover (GUESS; not in the IPC totals); they follow abkari's illicit volume"
+    tier: calibration
+    unit: "cases per lakh"
+    value: 40.0
+  justice.clash_cases:
+    note: "V3-261: violent cases per trawler-country craft clash (GUESS)"
+    tier: calibration
+    unit: "cases"
+    value: 15.0
+  justice.clash_w:
+    note: "V3-261: division weights of clash cases (the coast; GUESS)"
+    tier: calibration
+    unit: "share"
+    value: [0.6, 0.2, 0.2, 0.0, 0.0]
+  hartals.posture_gain:
+    note: "V3-261: a police posture above 1 lengthens hartal disruption by this share per unit (GUESS)"
+    tier: calibration
+    unit: "slope"
+    value: 0.5

@@ -162,7 +162,7 @@ class Fiscal:
         a_land = tm * k["land"] * land_scale * float(m["out"][:2].sum())
         a_cust = float((m["M_g"] * tar / (1.0 + tar)).sum())
         a_exc = tm * k["excise"] * exc_scale * float(cg[5]) * float(m.get("abkari_exc", 1.0))             # V3-258: abkari's revenue over its cutover-policy reference
-        a_oth = tm * k["other"] * m["gdp"]
+        a_oth = tm * k["other"] * m["gdp"] * float(m.get("justice_rev", 1.0))
         m["assess"] = {"sales": a_sales, "land": a_land, "customs": a_cust, "excise": a_exc, "other": a_oth}
         due = h["tax_due"]
         m["tax_ind_cash"] = due["ind"]

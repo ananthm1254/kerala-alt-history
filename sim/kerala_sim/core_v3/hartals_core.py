@@ -59,6 +59,9 @@ class HartalsCore:
             if self.ev0 is None:
                 self.ev0 = max(ev, 1e-9)
             days = d0 * float(np.clip(1.0 + float(L("hartals.gain")) * (ev / self.ev0 - 1.0), 0.0, 6.0))
+        post = float(h["justice"]["posture"]) if float(L("justice.on")) > 0.0 else 1.0            # V3-261: last month police posture (1.0 when justice is off)
+        if post != 1.0:
+            days = days * max(0.0, 1.0 + float(L("hartals.posture_gain")) * (post - 1.0))
         excess = days - d0
         # strike reputation (labour's events), hysteresis on excess unrest only
         lab = m.get("labour")
@@ -98,4 +101,4 @@ class HartalsCore:
         z["n_mult"] = z["N"] ** float(L("hartals.n_elast"))
         z["days"] = days
         m["hartals"] = {"days": days, "excess_days": excess, "lost_days": excess, "mil": z["mil"], "mil_ftz": z["mil_ftz"], "risk": z["risk"], "risk_rel": z["risk_rel"], "lost": z["lost"].copy(),
-                        "rho": rho, "rho_bar": z["rho_bar"], "N": z["N"].copy(), "police_posture": 1.0, "emits": [], "strike_S": S, "rep_x": z["rep_x"]}
+                        "rho": rho, "rho_bar": z["rho_bar"], "N": z["N"].copy(), "police_posture": post, "emits": ([{"kind": "protest_days", "days": days}] if float(L("justice.on")) > 0.0 else []), "strike_S": S, "rep_x": z["rep_x"]}
