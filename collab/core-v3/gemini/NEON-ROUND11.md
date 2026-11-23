@@ -251,7 +251,7 @@ They go in after the urban build lands.
 | F3 | Credit-constrained investment: ω^cc by sector, term credit ψ_term with refinance, excess liquidity ρ^exc, the binding spread, a neutral 1961 calibration | F1 |
 | F4 | Capacity from investment by sector, with gestation lags and ICORs; the kernel's investment term dropped (pure TFP); a neutral cutover | F3; the urban core's TFP hook |
 | F5 | Directed credit: priority share, development bank, guarantees, allocation quality with an export test, endogenous NPLs on bank equity | F3, F4 |
-| F6 | Plan finance: market-loan share against the SLR, crowding out, the repression tax, RBK advances to base money | F1, F3 |
+| F6 | Plan finance: market-loan share against the SLR, crowding out, the repression tax, RBK advances to base money; a provident fund (payroll levy invested in government bonds; MALAYSIA-POLICIES.md) | F1, F3 |
 
 Each stage follows BRIEF section 14:
 - a design note;

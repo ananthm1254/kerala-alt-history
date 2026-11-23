@@ -66,3 +66,39 @@ help.
 >
 > Give a levers table with realistic ranges and when a government of the period could plausibly set each, and the expected range of outcomes
 > (FDI/GDP, manufactured exports, jobs) with the time lags. Also say what would show the model overstates the effect.
+
+## Checked and designed (2026-11-23; the user asked for the small items to be done)
+
+Prompt C goes to Neon (user). The small items, checked against the code:
+
+1. **Replanting and new-planting grants: engine fault (small), build after F1.**
+   - **Check.** The vintage plantation model (`world/kits/vintage.py`) already has a replanting subsidy: `Spec.sub_from`, `sub_to` and
+     `sub_ha_yr`, which fell the oldest cohorts and replant them, in both the price-response and the reference stocks. v3 does not expose
+     it as a lever, and has no extra new-planting lever. Coconut has `crop.coconut.plant_ha`.
+   - **Build.**
+     - Dated levers `crop.pl.<rubber|tea|coffee>.replant_ha` and `.newplant_ha` (ha a year, default 0), applied each month in `crop_core`
+       to the model's stocks, as the existing subsidy is.
+     - `crop.pl.grant_per_ha` (Rs a hectare, by crop; ESTIMATE from the Rubber Board's replanting subsidy, about Rs 1,000 a hectare in the
+       1960s, GUESS) gives the cost.
+     - The cost is paid government to households, added to `m["transfers"]` after `fiscal.plan`, as `hazard_core` does.
+   - **Off path.** Bit-identical at 0. Oil palm is not a crop in the model; adding it is a later build if the user wants an oil-palm push.
+2. **Foreign ownership of the estates, and a buy-out: engine fault, build after F1.**
+   - **Check.** All plantation profit goes to Kerala households as drawings. Nothing is remitted abroad, and `fdi.repat` acts only on new FDI
+     (its stock starts at 0). The 1961 calibration of incomes and the balance of payments matches the data, so the real remittances of the
+     British estates are folded into the calibrated flows.
+   - **Build (neutral by construction).** Model only the change from the cutover ownership:
+     - `estate.foreign_share` by crop, a dated lever. The cutover values are ESTIMATES: tea about 0.7 (Kannan Devan under Finlay, Malayalam
+       Plantations, Harrisons), rubber about 0.25, coffee about 0.15.
+     - A buy-out lowers it.
+     - The government pays `estate.price_mult` (GUESS 5) x the share's annual profit abroad, in foreign exchange, funded by the budget.
+     - Thereafter it receives that profit share as non-tax revenue, instead of it leaving the country.
+     - The receipt is the difference (cutover share - current share) x plantation profit x `estate.payout`.
+     - `estate.mgmt_penalty` (default 0) lets a yield loss under state management be set.
+     - If the share rises (new foreign estates), the extra profit flows out.
+   - **Off path.** With `estate.on` 0 nothing moves.
+3. **Provident fund: engine fault, goes into banking F6** (Plan finance).
+   - A payroll levy on formal wages (`pf.rate`, employer and employee, dated, default 0 unless the user sets the kingdom's own scheme)
+     invested in government bonds: a liability of the government, an asset of households.
+   - It lowers the Plan's other borrowing.
+   - In F2 it raises measured household saving by the part that is not offset (`pf.offset`, Neon range to come).
+   - Recorded in the F6 row of `gemini/NEON-ROUND11.md`'s build plan.
