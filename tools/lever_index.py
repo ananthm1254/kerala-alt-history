@@ -38,6 +38,8 @@ def load_params(only_file: str | None = None) -> dict:
             continue
         with open(f, encoding="utf-8") as fh:
             d = yaml.safe_load(fh) or {}
+        if stem.startswith("core_v3") and isinstance(d.get("levers"), dict):    # Core v3 (from 1962): levers nested under `levers:`, `value` for the default, read by the v3 engine
+            d = {k: dict(v, default=v.get("value"), _v3=True) for k, v in d["levers"].items() if isinstance(v, dict)}
         for k, v in d.items():
             if isinstance(v, dict):
                 out[k] = dict(v, _file=stem)
@@ -124,7 +126,7 @@ def main(argv=None) -> int:
         nx = f"{nxt.get('from')}: {nxt.get('value')}" if nxt else ""
         note = str(p.get("note") or "").replace("|", "/").replace("\n", " ")
         rows.append((k, p["_file"], str(p.get("unit", "")), repr(val) if not isinstance(val, (int, float, str)) else str(val),
-                     state, nx, is_read(k, paths, prefixes), note[: a.notes] if a.notes else ""))
+                     state, nx, "v3" if p.get("_v3") else is_read(k, paths, prefixes), note[: a.notes] if a.notes else ""))
     if not rows:
         print("no lever matches", file=sys.stderr)
         return 1

@@ -89,6 +89,28 @@ months left in year y are not collected (a later build).
 Look-ahead for a card (B6): `python -m kerala_sim.world lookahead YYYY --to YYYY-MM --out <scratch>.json` (the halted run in memory,
 autonomous; writes nothing). `world propose` shows the budget, Plan, financing bands and the links in force (B7).
 
+## Core v3 growth levers (from 1962; V3-268 to V3-281; `python tools/lever_index.py --file core_v3 --grep ...`)
+The 1962 cycle runs on Core v3 (`sim/policy/params/core_v3.yaml`, levers under `levers:`; the index marks them `v3`). Set them as dated
+changes at or after the halt month, as every steer does: a value overwritten from the start would be absorbed by the December 1961
+calibrations. Scenario effects below are 1971 real output against the baseline, from the growth table of 2026-11-24 (guides, not promises).
+| Decision | Lever (default) | What it does | Effect seen |
+|---|---|---|---|
+| Plan size | `plan.target_gdp` (0 = the old base), `plan.scale` (1) | the Plan as a share of output, or a multiple of the old base | 5% of output: +9.6%, CPI 2.14x by 1971 against 1.76x; FX cover falls to 1.3 months |
+| Plan quality | `plan.quality` (1), `plan.overrun` (1) | capital delivered per rupee; build time and cost overrun | x2 Plan at quality 0.6, overrun 1.5: -0.5%, higher CPI |
+| Tax rule | `budget.auto_tax_on` (1) | the July tax step closing the deficit gap; 0 = the user sets taxes | |
+| Aid | `aid.scale`, `aid.grant_share` (0.70), `aid.extra.rate`/`grace`/`maturity` (0.75%, 120, 480 months) | aid above the 1961 level: grant share and IDA-type credit | aid x2 lifts output and cover through 1970 on a 5% Plan |
+| Development bank | `credit.dfi.lakh_pa` (0), `credit.dfi.crowd_in` (1.35) | project loans outside the banks, with promoters' equity | 500 lakh a year: +0.4% |
+| Directed credit | `bank.directed` (13 weights, 1), `cap.dest_gamma_dir` (0.6) | rations term credit and steers where investment goes | |
+| Bank rules | `bank.slr` (0.20), `bank.crr`, `bank.cdr_max` (0.72), `rbk.export_rediscount` | the 1960s RBI limit (liquidity or the credit-deposit norm) | rarely binds: Kerala's banks lent 37% of deposits |
+| Export zone | `fdi.ftz` (0), `fdi.ftz.qadm` (0.6), `fdi.ftz.ucurb` (0), `fdi.eq` (0.75), `fdi.hol.months` (0), `fdi.ftz.dom_crowd` (0.35) | zone, its administration, union curb inside it, equity cap, tax holiday, local co-investment | Kandla-style about 0; full reform (0.9, 0.75, 0.10, 60 months): +1.5% |
+| Licences | `rbk.lic_pattern` (9 groups; machinery 1.0) | import licence cuts by group; protect machinery with a low value | |
+| Maintenance | `infra.maint` (8 assets, 1) | under-maintenance wears infrastructure and condition | half maintenance: -3.3% |
+| Skilled labour | `gate.enrol_resp` (1.0), `gate.ed_draw` (0.05) | training and recruiting answer a Plan's skill shortage | |
+| Provident Fund | `pf.on` (0) and `pf.*` (T-0150, building) | payroll saving lent to the Plan without the bank | |
+| Open sectors | `cap.open_dl.on` and `cap.exp_share`, `cap.msub_*` (T-0149, building) | spare capacity exported or replacing imports | |
+Switches that keep the old engine (calibration, normally left on): `cap.v2.on`, `credit.term.on`, `plan.v2.on`, `infra.prod.on`,
+`labour.pool.on`, `gate.skill_resp.on`, `fiscal.aid_in_gap.on`, `aid.extra.on`, `credit.rbi1960.on`, `credit.dfi.crowd.on`.
+
 ## Links in force at 1 January 1960
 **Live from 1959-01** (the D42 dated set, brought forward by the user for the 1959 pilot): K2 remittance and politics; X2 Kuttanad,
 flood, landslide; X1 fisheries output; K7 staffing, sanitation, research; K8 world price, capacity payroll; K1 land: household rent,
