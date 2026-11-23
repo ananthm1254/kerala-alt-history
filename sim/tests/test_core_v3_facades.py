@@ -9,6 +9,8 @@ from kerala_sim.core_v3.tick import build
 def test_off_publishes_nothing_and_changes_nothing():
     a, b = build(), build()
     b.levers.set("facades.on", 0, "1961-12")
+    for x in (a, b):
+        x.levers.set("hartals.on", 0, "1961-12")                                    # V3-255: the hartals core reads the facades' protest events, so the economy is only unchanged with it off
     a.run(3); b.run(3)
     assert "society_facades" in a.m and "society_facades" not in b.m
     assert a.m["gdp"] == b.m["gdp"] and a.m["cpi"] == b.m["cpi"]                 # the facades apply nothing to the economy

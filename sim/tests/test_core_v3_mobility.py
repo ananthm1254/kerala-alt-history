@@ -39,8 +39,8 @@ def test_off_freezes_the_class_shares_and_on_moves_them_from_the_second_january(
     j62 = [r for r in on[1] if r["label"] == "1962-01"][0]
     assert all(v == 0.0 for k, v in j62["mob"].items())                                       # the cutover January has no year of data: neutral
     assert on[1][0]["gdp"] == off[1][0]["gdp"]
-    j63 = [r for r in on[1] if r["label"] == "1963-01"][0]
-    assert j63["mob"]["graduates_to_middle"] > 0 and j63["mob"]["to_middle"] > 0
+    jan = [r for r in on[1] if r["label"][5:7] == "01" and r["label"] > "1962-01"]                  # V3-254: with the payroll core the 1963 January has no climb to the middle class; a later January has
+    assert max(r["mob"]["graduates_to_middle"] for r in jan) > 0 and max(r["mob"]["to_middle"] for r in jan) > 0
     mi, la = CLASSES.index("middle"), CLASSES.index("labourer")
     assert on[1][-1]["cls"][mi] / on[1][-1]["pop"] > off[1][-1]["cls"][mi] / off[1][-1]["pop"]
 

@@ -8,6 +8,8 @@ from kerala_sim.core_v3.tick import build
 @pytest.fixture(scope="module")
 def runs():
     a, b = build(), build()
+    for x in (a, b):
+        x.levers.set("payroll.on", 0, "1961-12")                              # V3-254: the July step is read against the old public wage path (the payroll core's lagged DA and slower hiring close part of the gap)
     return a, a.run(60), b.run(60)
 
 

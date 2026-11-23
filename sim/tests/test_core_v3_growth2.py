@@ -7,7 +7,7 @@ import pytest
 from kerala_sim.core_v3.levers import Levers
 from kerala_sim.core_v3.tick import build
 
-OFF = {"gate.fx_mode": 0, "dev.rer_gap": 0.0, "pt.speed": 0.3, "credit.terms": 0, "fdi.lakh_pa": 0.0, "growth.alpha_fdi": 0.0, "invest.kal_on": 0, "invest.mach_cut": 0.0, "lewis.on": 0}
+OFF = {"gate.fx_mode": 0, "dev.rer_gap": 0.0, "pt.speed": 0.3, "credit.terms": 0, "fdi.lakh_pa": 0.0, "growth.alpha_fdi": 0.0, "invest.kal_on": 0, "invest.mach_cut": 0.0, "lewis.on": 0, "fdi.endo.on": 0}                 # V3-253: the V3-95 hand-set FDI path is what these tests read
 
 
 def lv(**kw):
@@ -93,10 +93,10 @@ def test_credit_terms_repay_and_cost():
 
 
 def test_fdi_flows_and_remittance():
-    sim, rec = run(48, lv(**{"fdi.lakh_pa": 1200.0}))
+    sim, rec = run(48, lv(**{"fdi.lakh_pa": 1200.0, "fdi.endo.on": 0}))
     assert sim.state.hist["fdi_stock"] > 0.0 and rec[-1]["fdi_in"] == 100.0
     assert sim.ledger.by_kind.get("transfer:fdi", 0.0) == 100.0 and sim.ledger.by_kind.get("transfer:fdi_repat", 0.0) > 0.0
-    sim0, rec0 = run(48, lv(**{"fdi.lakh_pa": 0.0}))
+    sim0, rec0 = run(48, lv(**{"fdi.lakh_pa": 0.0, "fdi.endo.on": 0}))
     assert sim0.state.hist["fdi_stock"] == 0.0
 
 

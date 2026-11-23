@@ -10,6 +10,7 @@ from kerala_sim.core_v3.tick import build, load_state
 def lv(on=1, **kw):
     v = Levers.load()
     v.set("education.on", on, "1961-12")
+    v.set("payroll.on", 0, "1961-12")                                       # V3-254: these tests are about the education core's own pay deviation, which the payroll core carries when on
     for k, (val, frm) in kw.items():
         v.set(k.replace("__", "."), val, frm)
     return v
