@@ -184,3 +184,10 @@ Assumes an active reform package from about 1968-71 (ahead of the 1972-75 offsho
 6. **Unverified external figures.** The Sri Lanka 1975 £15-20/acre price, the Malaysia 1967 IRA strike ban and the Singapore CPF rate path are cited without sources. Not checked.
 7. **Ranges and calibrations.** Every 1961 calibration value (β_w, β_τ, β_A, β_inf, β_fx, β_L, β_eq, β_z, EQ, τ^eff, EXP) sits inside its stated range. No share above 1 and no range with its low end above its high end. The ω, r^f (clip [0, 0.85]) and λ bounds are internally consistent.
 8. **Undefined term.** CG^f in the E^f identity is not defined.
+
+## Claude's notes on the checks (2026-11-23)
+- Sign convention for the build: the parameter table's negative betas are the effect sizes; the build uses V = ... + beta_L*MIL + beta_eq*EQ with beta < 0 (one sign, no double negative).
+- Literacy "60%+": real 1961 Kerala was about 47%, but the alternate kingdom's adult literacy is 64.7% (world-state, Dec 1961), so the figure fits this world.
+- EXP cap: the lever ceiling 0.20 is used; 0.25 is the hard bound in the equation.
+- CG^f (foreign capital gains) is undefined: set to 0 at first, logged as an assumption.
+- Sri Lanka 1975 estate price, Malaysia 1967 strike ban, Singapore CPF path: not checked; check only if a decision rests on them.
