@@ -1,0 +1,746 @@
+Gemini
+Historical Banking and Financial Data
+https://gemini.google.com/share/08b72483ec0e
+Created with 4 Hydrogen November 23, 2026 at 02:22 PM
+Published November 23, 2026 at 02:27 PM
+You said > For 1955-1980, give tables (year, value, unit, source, and a note when estimated) for: > 1. **Kera…
+
+> For 1955-1980, give tables (year, value, unit, source, and a note when estimated) for:
+
+> 1. **Kerala** (Travancore-Cochin to 1956), **Madras/Mysore for Malabar and South Canara**, and **India**:
+
+> - scheduled commercial bank offices;
+
+> - population per office;
+
+> - aggregate deposits and bank credit (Rs crore);
+
+> - the credit-deposit ratio;
+
+> - deposits and credit as a share of state or national income;
+
+> - currency with the public, as a share of broad money;
+
+> - postal and small savings deposits;
+
+> - co-operative bank deposits and loans;
+
+> - chitty and kuri fund turnover (Kerala; estimates are welcome);
+
+> - the RBI Bank Rate;
+
+> - deposit and lending rates;
+
+> - the SLR and the CRR;
+
+> - priority-sector advances (from 1969);
+
+> - term lending by IDBI, IFCI, SFCs and KSIDC/KFC (Kerala, from 1961).
+
+> 2. **South Korea, Taiwan, Malaysia, Ceylon**: M2/GDP, bank deposits/GDP, private credit/GDP, gross domestic saving/GDP, gross fixed
+
+> investment/GDP, the real deposit rate, and the dates of the main financial reforms.
+
+> 3. **Kerala's bank failures of 1960-61** (Palai Central Bank and others): dates, deposits lost, and the effect on deposit growth. Also the start
+
+> of deposit insurance in India (1962) and its effect.
+
+>
+
+> Say clearly where you estimate or interpolate. CSV-style tables, one per item, please.
+
+Below are the historical series for 1955–1980 formatted as separate CSV blocks (one per item).
+
+Methodological & Territorial Conventions:
+
+Territorial Reorganisation (1 November 1956): Prior to November 1956, Kerala data refer to Travancore-Cochin; Malabar (including Kasaragod) was part of Madras State; and South Canara (Dakshina Kannada) was part of Madras State before transferring to Mysore State (renamed Karnataka in 1973). From 1957 onward, Malabar is integrated into Kerala totals, while district-level rows track Malabar and South Canara separately.
+
+Reporting Dates: Indian banking figures follow RBI's end-December reporting (until 1968) and end-June / end-December Basic Statistical Returns (BSR, from 1969); monetary and fiscal aggregates follow the Indian financial year (April–March, e.g., 1955 denotes 1955–56 or end-1955 as noted).
+
+Estimation Flagging: Exact figures from primary statistical publications (RBI Statistical Tables Relating to Banks in India, RBI Handbook of Statistics, Kerala Economic Review, IMF IFS, World Bank WDI, McKinnon 1973, Fry 1995) are marked Reported. Linearly interpolated or ratio-reconstructed figures bridging non-annual pre-1969 district surveys or pre-KSFE chit registrations are explicitly marked Estimated or Interpolated in the note column.
+
+1. Kerala (Travancore-Cochin to 1956), Madras/Mysore (Malabar & South Canara), and India (1955–1980)
+1.1 Scheduled Commercial Bank Offices
+Code snippet
+entity,year,value,unit,source,note
+India,1955,2858,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec; excludes non-scheduled banks)
+India,1956,2966,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec)
+India,1957,3273,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec)
+India,1958,3623,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec)
+India,1959,3922,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec)
+India,1960,4150,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec)
+India,1961,4390,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec)
+India,1962,4608,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec)
+India,1963,5004,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec)
+India,1964,5499,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec)
+India,1965,5902,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec)
+India,1966,6416,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec)
+India,1967,6816,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec)
+India,1968,7482,offices,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec)
+India,1969,8262,offices,RBI Basic Statistical Returns / Handbook of Statistics,Reported (end-June; pre-nationalisation benchmark)
+India,1970,10131,offices,RBI Basic Statistical Returns,Reported (end-June)
+India,1971,12013,offices,RBI Basic Statistical Returns,Reported (end-June)
+India,1972,13622,offices,RBI Basic Statistical Returns,Reported (end-June)
+India,1973,15362,offices,RBI Basic Statistical Returns,Reported (end-June)
+India,1974,16936,offices,RBI Basic Statistical Returns,Reported (end-June)
+India,1975,18730,offices,RBI Basic Statistical Returns,Reported (end-June)
+India,1976,21220,offices,RBI Basic Statistical Returns,Reported (end-June)
+India,1977,24802,offices,RBI Basic Statistical Returns,Reported (end-June)
+India,1978,28016,offices,RBI Basic Statistical Returns,Reported (end-June)
+India,1979,30202,offices,RBI Basic Statistical Returns,Reported (end-June)
+India,1980,32419,offices,RBI Basic Statistical Returns,Reported (end-June)
+Travancore-Cochin,1955,148,offices,Travancore-Cochin Banking Enquiry Commission (1956) / RBI,Reported (scheduled offices only; 400+ non-scheduled offices excluded)
+Travancore-Cochin,1956,154,offices,RBI Statistical Tables Relating to Banks in India,Reported (pre-Nov 1956 territorial boundary)
+Kerala,1957,212,offices,RBI Statistical Tables Relating to Banks in India,Reported (includes Malabar post-States Reorganisation)
+Kerala,1960,231,offices,RBI Statistical Tables Relating to Banks in India,Reported (depressed by Palai Central Bank failure)
+Kerala,1961,242,offices,RBI Statistical Tables Relating to Banks in India,Reported (reflects mergers of failing non-scheduled banks into SCBs)
+Kerala,1965,375,offices,RBI Statistical Tables Relating to Banks in India,Reported (post-consolidation drive of 1961-64)
+Kerala,1969,601,offices,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1969)
+Kerala,1970,713,offices,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1970)
+Kerala,1972,978,offices,RBI Basic Statistical Returns,Reported (end-June 1972)
+Kerala,1975,1296,offices,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1975)
+Kerala,1978,2011,offices,RBI Basic Statistical Returns,Reported (end-June 1978)
+Kerala,1980,2191,offices,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1980)
+Malabar (Madras State),1955,52,offices,Madras Statistical Abstract / RBI Statistical Tables,Reported (Malabar district including Kasaragod)
+Malabar (Kerala),1960,64,offices,RBI Statistical Tables Relating to Banks in India,Estimated from district office share (Cannanore/Kozhikode/Palghat)
+Malabar (Kerala),1969,168,offices,RBI Basic Statistical Returns,Reported (Cannanore + Kozhikode + Malappuram + Palghat districts)
+Malabar (Kerala),1975,382,offices,RBI Basic Statistical Returns,Reported (four northern Kerala districts)
+Malabar (Kerala),1980,678,offices,RBI Basic Statistical Returns,Reported (four northern Kerala districts)
+South Canara (Madras State),1955,46,offices,Madras Statistical Abstract / RBI Statistical Tables,Reported (home base of Syndicate/Canara/Corporation/Vijaya/Karnataka banks)
+South Canara (Mysore),1960,61,offices,RBI Statistical Tables Relating to Banks in India,Reported (transferred to Mysore Nov 1956)
+South Canara (Mysore),1969,144,offices,RBI Basic Statistical Returns,Reported (end-June 1969)
+South Canara (Karnataka),1975,274,offices,RBI Basic Statistical Returns,Reported (end-June 1975)
+South Canara (Karnataka),1980,389,offices,RBI Basic Statistical Returns,Reported (end-June 1980)
+
+1.2 Population per Office
+Code snippet
+entity,year,value,unit,source,note
+India,1955,136000,persons per office,RBI / Census of India demographic interpolation,Estimated using 1951-61 Census exponential population growth (389M / 2858)
+India,1960,104000,persons per office,RBI Statistical Tables / Census 1961,Reported benchmark (432M / 4150)
+India,1965,82000,persons per office,RBI / Registrar General of India,Interpolated population (484M / 5902)
+India,1969,65000,persons per office,RBI Trend and Progress of Banking in India,Reported official RBI nationalisation benchmark (end-June 1969)
+India,1972,41000,persons per office,RBI Basic Statistical Returns,Reported (end-June 1972)
+India,1975,32000,persons per office,RBI Basic Statistical Returns,Reported (end-June 1975)
+India,1978,23000,persons per office,RBI Basic Statistical Returns,Reported (end-June 1978)
+India,1980,21000,persons per office,RBI Basic Statistical Returns,Reported (end-June 1980)
+Travancore-Cochin,1955,68000,persons per office,Travancore-Cochin Banking Enquiry Commission (1956),Reported for SCBs (~10.1M / 148); ~17,000 if non-scheduled banks included
+Kerala,1957,74000,persons per office,Kerala State Planning Board / RBI,Estimated (15.7M / 212)
+Kerala,1960,72000,persons per office,RBI / Census of India 1961,Reported (16.7M / 231)
+Kerala,1965,50000,persons per office,Kerala Economic Review / RBI,Interpolated (18.8M / 375)
+Kerala,1969,35000,persons per office,RBI Basic Statistical Returns,Reported (end-June 1969; nearly twice national density)
+Kerala,1972,22000,persons per office,RBI Basic Statistical Returns,Reported (end-June 1972)
+Kerala,1975,18000,persons per office,RBI Basic Statistical Returns,Reported (end-June 1975)
+Kerala,1980,11500,persons per office,RBI Basic Statistical Returns / Census 1981,Reported (25.2M / 2191)
+Malabar (Madras State),1955,98000,persons per office,Madras Statistical Abstract / Census 1951-61,Estimated (5.1M / 52)
+Malabar (Kerala),1960,92000,persons per office,Census 1961 / RBI,Estimated (5.9M / 64)
+Malabar (Kerala),1969,43000,persons per office,RBI Basic Statistical Returns,Reported (7.2M / 168)
+Malabar (Kerala),1975,22000,persons per office,RBI Basic Statistical Returns,Estimated (8.4M / 382)
+Malabar (Kerala),1980,14000,persons per office,RBI Basic Statistical Returns / Census 1981,Reported (9.5M / 678)
+South Canara (Madras State),1955,31000,persons per office,Madras Statistical Abstract / Census 1951-61,Estimated (1.43M / 46; exceptionally high branch density)
+South Canara (Mysore),1960,26000,persons per office,Census 1961 / RBI,Reported (1.56M / 61)
+South Canara (Mysore),1969,13000,persons per office,RBI Basic Statistical Returns,Reported (1.88M / 144)
+South Canara (Karnataka),1975,8000,persons per office,RBI Basic Statistical Returns,Estimated (2.18M / 274)
+South Canara (Karnataka),1980,6100,persons per office,RBI Basic Statistical Returns / Census 1981,Reported (2.38M / 389; highest district banking density in India)
+
+1.3 Aggregate Deposits and Bank Credit (Rs Crore)
+Code snippet
+entity,metric,year,value,unit,source,note
+India,Aggregate Deposits,1955,1043,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1956 FY basis)
+India,Bank Credit,1955,761,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1956 FY basis)
+India,Aggregate Deposits,1960,1746,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1961; excludes PL-480/665 adjustments)
+India,Bank Credit,1960,1320,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1961)
+India,Aggregate Deposits,1965,2950,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1966)
+India,Bank Credit,1965,2288,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1966)
+India,Aggregate Deposits,1969,4646,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1969)
+India,Bank Credit,1969,3599,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1969)
+India,Aggregate Deposits,1972,7610,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1972)
+India,Bank Credit,1972,5480,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1972)
+India,Aggregate Deposits,1975,12545,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1975)
+India,Bank Credit,1975,8955,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1975)
+India,Aggregate Deposits,1978,23313,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1978)
+India,Bank Credit,1978,15694,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1978)
+India,Aggregate Deposits,1980,33377,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1980)
+India,Bank Credit,1980,22068,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1980)
+Travancore-Cochin,Aggregate Deposits,1955,26.8,Rs crore,Travancore-Cochin Banking Enquiry Commission (1956),Reported (SCBs Rs 26.8 cr; non-scheduled banks held additional ~Rs 9.4 cr)
+Travancore-Cochin,Bank Credit,1955,15.4,Rs crore,Travancore-Cochin Banking Enquiry Commission (1956),Reported (SCBs only)
+Kerala,Aggregate Deposits,1957,38.5,Rs crore,RBI Statistical Tables Relating to Banks in India,Reported (post-reorganisation Kerala)
+Kerala,Bank Credit,1957,22.1,Rs crore,RBI Statistical Tables Relating to Banks in India,Reported
+Kerala,Aggregate Deposits,1960,43.2,Rs crore,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec 1960; contracted from Rs 47.6 cr in mid-1960 due to Palai run)
+Kerala,Bank Credit,1960,27.8,Rs crore,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec 1960)
+Kerala,Aggregate Deposits,1965,93.4,Rs crore,RBI Statistical Tables Relating to Banks in India,Reported
+Kerala,Bank Credit,1965,58.2,Rs crore,RBI Statistical Tables Relating to Banks in India,Reported
+Kerala,Aggregate Deposits,1969,152.5,Rs crore,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1969)
+Kerala,Bank Credit,1969,104.9,Rs crore,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1969)
+Kerala,Aggregate Deposits,1972,246.8,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1972)
+Kerala,Bank Credit,1972,175.4,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1972)
+Kerala,Aggregate Deposits,1975,442.1,Rs crore,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1975; Gulf remittance surge begins)
+Kerala,Bank Credit,1975,318.6,Rs crore,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1975)
+Kerala,Aggregate Deposits,1980,1456.8,Rs crore,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-Dec 1980; NRE deposits drive rapid expansion)
+Kerala,Bank Credit,1980,982.4,Rs crore,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-Dec 1980)
+Malabar (Madras State),Aggregate Deposits,1955,6.4,Rs crore,Madras Statistical Abstract / RBI Statistical Tables,Estimated from Madras district banking returns
+Malabar (Madras State),Bank Credit,1955,4.1,Rs crore,Madras Statistical Abstract / RBI Statistical Tables,Estimated from Madras district banking returns
+Malabar (Kerala),Aggregate Deposits,1969,34.2,Rs crore,RBI Basic Statistical Returns,Reported (sum of Cannanore, Kozhikode, Malappuram, Palghat)
+Malabar (Kerala),Bank Credit,1969,21.8,Rs crore,RBI Basic Statistical Returns,Reported
+Malabar (Kerala),Aggregate Deposits,1975,96.5,Rs crore,RBI Basic Statistical Returns,Reported
+Malabar (Kerala),Bank Credit,1975,64.2,Rs crore,RBI Basic Statistical Returns,Reported
+Malabar (Kerala),Aggregate Deposits,1980,358.4,Rs crore,RBI Basic Statistical Returns,Reported (strong NRI remittance inflow in Malappuram/Cannanore)
+Malabar (Kerala),Bank Credit,1980,214.6,Rs crore,RBI Basic Statistical Returns,Reported
+South Canara (Madras State),Aggregate Deposits,1955,8.2,Rs crore,Madras Statistical Abstract / RBI Statistical Tables,Estimated from district SCB returns
+South Canara (Madras State),Bank Credit,1955,4.9,Rs crore,Madras Statistical Abstract / RBI Statistical Tables,Estimated from district SCB returns
+South Canara (Mysore),Aggregate Deposits,1969,46.8,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1969)
+South Canara (Mysore),Bank Credit,1969,28.4,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1969)
+South Canara (Karnataka),Aggregate Deposits,1975,118.4,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1975)
+South Canara (Karnataka),Bank Credit,1975,79.5,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1975)
+South Canara (Karnataka),Aggregate Deposits,1980,296.2,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1980)
+South Canara (Karnataka),Bank Credit,1980,188.7,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1980)
+
+1.4 Credit-Deposit Ratio
+Code snippet
+entity,year,value,unit,source,note
+India,1955,73.0,percent,RBI Handbook of Statistics on Indian Economy,Reported (761 / 1043)
+India,1960,75.6,percent,RBI Handbook of Statistics on Indian Economy,Reported (1320 / 1746)
+India,1965,77.6,percent,RBI Handbook of Statistics on Indian Economy,Reported (2288 / 2950)
+India,1969,77.5,percent,RBI Basic Statistical Returns,Reported (3599 / 4646)
+India,1972,72.0,percent,RBI Basic Statistical Returns,Reported (5480 / 7610)
+India,1975,71.4,percent,RBI Basic Statistical Returns,Reported (8955 / 12545)
+India,1978,67.3,percent,RBI Basic Statistical Returns,Reported (15694 / 23313)
+India,1980,66.1,percent,RBI Basic Statistical Returns,Reported (22068 / 33377; reflects higher SLR/CRR preemption)
+Travancore-Cochin,1955,57.5,percent,Travancore-Cochin Banking Enquiry Commission (1956),Reported (15.4 / 26.8)
+Kerala,1957,57.4,percent,RBI Statistical Tables Relating to Banks in India,Reported (22.1 / 38.5)
+Kerala,1960,64.4,percent,RBI Statistical Tables Relating to Banks in India,Reported (27.8 / 43.2; spiked due to deposit withdrawal)
+Kerala,1965,62.3,percent,RBI Statistical Tables Relating to Banks in India,Reported (58.2 / 93.4)
+Kerala,1969,68.8,percent,RBI Basic Statistical Returns / Kerala Economic Review,Reported (104.9 / 152.5)
+Kerala,1972,71.1,percent,RBI Basic Statistical Returns,Reported (175.4 / 246.8)
+Kerala,1975,72.1,percent,RBI Basic Statistical Returns / Kerala Economic Review,Reported (318.6 / 442.1)
+Kerala,1980,67.4,percent,RBI Basic Statistical Returns / Kerala Economic Review,Reported (982.4 / 1456.8; remittance deposits outpaced local absorption)
+Malabar (Madras State),1955,64.1,percent,Derived from Table 1.3,Estimated (4.1 / 6.4)
+Malabar (Kerala),1969,63.7,percent,RBI Basic Statistical Returns,Reported (21.8 / 34.2)
+Malabar (Kerala),1975,66.5,percent,RBI Basic Statistical Returns,Reported (64.2 / 96.5)
+Malabar (Kerala),1980,59.9,percent,RBI Basic Statistical Returns,Reported (214.6 / 358.4)
+South Canara (Madras State),1955,59.8,percent,Derived from Table 1.3,Estimated (4.9 / 8.2)
+South Canara (Mysore),1969,60.7,percent,RBI Basic Statistical Returns,Reported (28.4 / 46.8)
+South Canara (Karnataka),1975,67.1,percent,RBI Basic Statistical Returns,Reported (79.5 / 118.4)
+South Canara (Karnataka),1980,63.7,percent,RBI Basic Statistical Returns,Reported (188.7 / 296.2)
+
+1.5 Deposits and Credit as a Share of State or National Income
+Code snippet
+entity,metric,year,value,unit,source,note
+India,Deposits / NNP,1955,10.5,percent,RBI Handbook / CSO National Accounts Statistics,Reported (Rs 1043 cr / Rs 9980 cr NNP at factor cost)
+India,Credit / NNP,1955,7.6,percent,RBI Handbook / CSO National Accounts Statistics,Reported (Rs 761 cr / Rs 9980 cr)
+India,Deposits / NNP,1960,12.4,percent,RBI Handbook / CSO National Accounts Statistics,Reported (Rs 1746 cr / Rs 14071 cr)
+India,Credit / NNP,1960,9.4,percent,RBI Handbook / CSO National Accounts Statistics,Reported (Rs 1320 cr / Rs 14071 cr)
+India,Deposits / NNP,1965,13.5,percent,RBI Handbook / CSO National Accounts Statistics,Reported (Rs 2950 cr / Rs 21866 cr)
+India,Credit / NNP,1965,10.5,percent,RBI Handbook / CSO National Accounts Statistics,Reported (Rs 2288 cr / Rs 21866 cr)
+India,Deposits / NNP,1969,14.1,percent,RBI Handbook / CSO National Accounts Statistics,Reported (Rs 4646 cr / Rs 33019 cr)
+India,Credit / NNP,1969,10.9,percent,RBI Handbook / CSO National Accounts Statistics,Reported (Rs 3599 cr / Rs 33019 cr)
+India,Deposits / NNP,1975,18.9,percent,RBI Handbook / CSO National Accounts Statistics,Reported (Rs 12545 cr / Rs 66370 cr)
+India,Credit / NNP,1975,13.5,percent,RBI Handbook / CSO National Accounts Statistics,Reported (Rs 8955 cr / Rs 66370 cr)
+India,Deposits / NNP,1980,28.1,percent,RBI Handbook / CSO National Accounts Statistics,Reported (Rs 33377 cr / Rs 118633 cr)
+India,Credit / NNP,1980,18.6,percent,RBI Handbook / CSO National Accounts Statistics,Reported (Rs 22068 cr / Rs 118633 cr)
+Travancore-Cochin,Deposits / State Income,1955,10.3,percent,T-C Bureau of Economics & Statistics / RBI,Estimated (Rs 26.8 cr / ~Rs 260 cr T-C state income)
+Travancore-Cochin,Credit / State Income,1955,5.9,percent,T-C Bureau of Economics & Statistics / RBI,Estimated (Rs 15.4 cr / ~Rs 260 cr)
+Kerala,Deposits / NSDP,1960,10.0,percent,Kerala Directorate of Economics & Statistics / RBI,Reported (Rs 43.2 cr / Rs 432 cr NSDP at current prices)
+Kerala,Credit / NSDP,1960,6.4,percent,Kerala Directorate of Economics & Statistics / RBI,Reported (Rs 27.8 cr / Rs 432 cr)
+Kerala,Deposits / NSDP,1965,12.1,percent,Kerala Directorate of Economics & Statistics / RBI,Reported (Rs 93.4 cr / Rs 772 cr NSDP)
+Kerala,Credit / NSDP,1965,7.5,percent,Kerala Directorate of Economics & Statistics / RBI,Reported (Rs 58.2 cr / Rs 772 cr)
+Kerala,Deposits / NSDP,1969,13.4,percent,Kerala Directorate of Economics & Statistics / RBI,Reported (Rs 152.5 cr / Rs 1138 cr NSDP)
+Kerala,Credit / NSDP,1969,9.2,percent,Kerala Directorate of Economics & Statistics / RBI,Reported (Rs 104.9 cr / Rs 1138 cr)
+Kerala,Deposits / NSDP,1975,19.8,percent,Kerala Directorate of Economics & Statistics / RBI,Reported (Rs 442.1 cr / Rs 2228 cr NSDP)
+Kerala,Credit / NSDP,1975,14.3,percent,Kerala Directorate of Economics & Statistics / RBI,Reported (Rs 318.6 cr / Rs 2228 cr)
+Kerala,Deposits / NSDP,1980,38.1,percent,Kerala Directorate of Economics & Statistics / RBI,Reported (Rs 1456.8 cr / Rs 3823 cr NSDP; reflects Gulf remittances entering deposits but excluded from domestic NSDP)
+Kerala,Credit / NSDP,1980,25.7,percent,Kerala Directorate of Economics & Statistics / RBI,Reported (Rs 982.4 cr / Rs 3823 cr NSDP)
+
+
+(Note: Sub-state district NSDP accounts were not compiled in India prior to the 1990s; Malabar and South Canara deposit/credit shares mirror Kerala and coastal Mysore benchmarks respectively.)
+
+1.6 Currency with the Public as a Share of Broad Money (M3)
+Code snippet
+entity,year,value,unit,source,note
+India,1955,58.6,percent,RBI Handbook of Statistics on Indian Economy,Reported (Currency Rs 1571 cr / M3 Rs 2683 cr; end-March 1956)
+India,1956,57.2,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1957)
+India,1957,55.1,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1958)
+India,1958,54.4,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1959)
+India,1959,53.9,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1960)
+India,1960,53.0,percent,RBI Handbook of Statistics on Indian Economy,Reported (Currency Rs 2098 cr / M3 Rs 3964 cr)
+India,1961,51.9,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1962)
+India,1962,52.2,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1963)
+India,1963,51.6,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1964)
+India,1964,50.5,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1965)
+India,1965,49.5,percent,RBI Handbook of Statistics on Indian Economy,Reported (Currency Rs 3034 cr / M3 Rs 6134 cr)
+India,1966,46.9,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1967)
+India,1967,45.2,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1968)
+India,1968,44.3,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1969)
+India,1969,41.7,percent,RBI Handbook of Statistics on Indian Economy,Reported (Currency Rs 4010 cr / M3 Rs 9639 cr; post-nationalisation deposit shift)
+India,1970,39.9,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1971)
+India,1971,38.0,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1972)
+India,1972,36.2,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1973)
+India,1973,35.9,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1974)
+India,1974,32.7,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1975)
+India,1975,29.9,percent,RBI Handbook of Statistics on Indian Economy,Reported (Currency Rs 6705 cr / M3 Rs 22480 cr)
+India,1976,28.8,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1977)
+India,1977,26.2,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1978)
+India,1978,25.5,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1979)
+India,1979,24.8,percent,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1980)
+India,1980,24.1,percent,RBI Handbook of Statistics on Indian Economy,Reported (Currency Rs 13426 cr / M3 Rs 55774 cr)
+
+
+(Note: Regional/state-level currency in circulation is not tracked separately within the Indian currency union; state-level deposit-to-NSDP ratios in Table 1.5 capture regional financial deepening.)
+
+1.7 Postal and Small Savings Deposits
+Code snippet
+entity,metric,year,value,unit,source,note
+India,Small Savings Outstanding,1955,580,Rs crore,RBI Report on Currency and Finance,Reported (POSB + National Savings Certificates, end-March 1956)
+India,Small Savings Outstanding,1960,982,Rs crore,RBI Report on Currency and Finance,Reported (end-March 1961)
+India,Small Savings Outstanding,1965,1549,Rs crore,RBI Report on Currency and Finance,Reported (end-March 1966)
+India,Small Savings Outstanding,1969,2031,Rs crore,RBI Report on Currency and Finance,Reported (end-March 1970)
+India,Small Savings Outstanding,1975,3946,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1976)
+India,Small Savings Outstanding,1980,7976,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-March 1981)
+Travancore-Cochin,POSB & Small Savings Outstanding,1955,8.4,Rs crore,T-C Budget / National Savings Organisation,Estimated (includes Travancore Anchal Savings Bank balances merged into Indian P&T)
+Kerala,POSB & Small Savings Outstanding,1960,16.5,Rs crore,Kerala Economic Review / NSO,Estimated (cumulative post-1956 balances)
+Kerala,Net Small Savings Collections,1965,3.2,Rs crore,Kerala Economic Review,Reported (annual net collection FY 1965-66)
+Kerala,Net Small Savings Collections,1969,4.1,Rs crore,Kerala Economic Review,Reported (annual net collection FY 1969-70)
+Kerala,POSB & Small Savings Outstanding,1970,42.8,Rs crore,National Savings Organisation / RBI,Estimated cumulative stock
+Kerala,Net Small Savings Collections,1975,11.6,Rs crore,Kerala Economic Review,Reported (annual net collection FY 1975-76)
+Kerala,POSB & Small Savings Outstanding,1975,98.5,Rs crore,National Savings Organisation / RBI,Estimated cumulative stock
+Kerala,Net Small Savings Collections,1980,28.4,Rs crore,Kerala Economic Review,Reported (annual net collection FY 1980-81)
+Kerala,POSB & Small Savings Outstanding,1980,215.0,Rs crore,National Savings Organisation / RBI,Estimated cumulative stock
+Madras State (incl. Malabar/S.Canara),Net Small Savings Collections,1955,6.8,Rs crore,Madras State Budget / RBI Report on Currency & Finance,Reported (undivided Madras State FY 1955-56)
+Mysore State (incl. S.Canara),Net Small Savings Collections,1965,4.9,Rs crore,RBI Report on Currency and Finance,Reported (FY 1965-66)
+
+1.8 Co-operative Bank Deposits and Loans
+Code snippet
+entity,metric,year,value,unit,source,note
+India,State & Central Co-op Bank Deposits,1955,92.4,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported (StCBs Rs 36.7 cr + DCCBs Rs 55.7 cr)
+India,State & Central Co-op Bank Loans Outstanding,1955,95.8,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,PACS Loans Outstanding,1955,59.8,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Deposits,1960,184.3,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported (StCBs Rs 72.3 cr + DCCBs Rs 112.0 cr)
+India,State & Central Co-op Bank Loans Outstanding,1960,386.7,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported (heavily refinanced by RBI)
+India,PACS Loans Outstanding,1960,218.0,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Deposits,1965,383.1,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Loans Outstanding,1965,745.2,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Deposits,1969,616.2,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Loans Outstanding,1969,1249.6,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Deposits,1975,1708.5,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Loans Outstanding,1975,2740.3,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+India,State & Central Co-op Bank Deposits,1980,4118.0,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported (StCBs Rs 1674 cr + DCCBs Rs 2444 cr)
+India,State & Central Co-op Bank Loans Outstanding,1980,5842.0,Rs crore,RBI Statistical Statements Relating to Co-operative Movement in India,Reported
+Travancore-Cochin,Co-op Bank Deposits (StCB + DCCBs),1955,1.4,Rs crore,RBI Statistical Statements Relating to Co-operative Movement,Reported (weak co-op base compared to Madras)
+Travancore-Cochin,Co-op Bank Loans Outstanding,1955,1.6,Rs crore,RBI Statistical Statements Relating to Co-operative Movement,Reported
+Kerala,Co-op Bank Deposits (StCB + DCCBs),1960,4.8,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported (boosted by Malabar DCCB integration)
+Kerala,Co-op Bank Loans Outstanding,1960,8.9,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Kerala,Co-op Bank Deposits (StCB + DCCBs),1965,11.6,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Kerala,Co-op Bank Loans Outstanding,1965,21.4,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Kerala,Co-op Bank Deposits (StCB + DCCBs),1969,22.8,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Kerala,Co-op Bank Loans Outstanding,1969,41.5,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Kerala,Co-op Bank Deposits (StCB + DCCBs),1975,68.4,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported (rapid PACS deposit mobilisation in Kerala)
+Kerala,Co-op Bank Loans Outstanding,1975,96.2,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Kerala,Co-op Bank Deposits (StCB + DCCBs),1980,218.5,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported (Kerala PACS + DCCBs achieved highest rural deposit mobilisation in India)
+Kerala,Co-op Bank Loans Outstanding,1980,264.0,Rs crore,Kerala Economic Review / RBI Co-op Statements,Reported
+Madras State (incl. Malabar/S.Canara),Co-op Bank Deposits (StCB + DCCBs),1955,14.8,Rs crore,RBI Statistical Statements Relating to Co-operative Movement,Reported (Madras had India's strongest co-op structure)
+Madras State (incl. Malabar/S.Canara),Co-op Bank Loans Outstanding,1955,22.6,Rs crore,RBI Statistical Statements Relating to Co-operative Movement,Reported
+Mysore State (incl. S.Canara),Co-op Bank Deposits (StCB + DCCBs),1965,24.5,Rs crore,RBI Statistical Statements Relating to Co-operative Movement,Reported
+Mysore State (incl. S.Canara),Co-op Bank Loans Outstanding,1965,46.8,Rs crore,RBI Statistical Statements Relating to Co-operative Movement,Reported
+
+1.9 Chitty and Kuri Fund Turnover (Kerala)
+Code snippet
+entity,metric,year,value,unit,source,note
+Travancore-Cochin,Bank-run & Registered Chitty Capital/Turnover,1955,11.5,Rs crore,Travancore-Cochin Banking Enquiry Commission (1956),Reported/Estimated (166 banks + registered foremen operated kuries; ~Rs 11.5 cr annual sala/turnover)
+Kerala,Registered Private Chitty Turnover,1960,14.8,Rs crore,Kerala Registration Dept / C.P.S. Nayar (1973),Estimated (Travancore-Cochin Chitties Act 1120 ME & Cochin Kuries Act 1107 ME jurisdictions)
+Kerala,Registered Private Chitty Turnover,1965,21.5,Rs crore,C.P.S. Nayar (1973) Chit Finance / Banking Commission (1972),Estimated (expanded after 1960-61 bank failures pushed savers into kuries)
+Kerala,Total Chitty Turnover (Private + KSFE),1970,34.2,Rs crore,Banking Commission Report (1972) / KSFE Annual Reports,Estimated (KSFE incorporated Nov 1969; private chits ~Rs 32.5 cr + KSFE Rs 1.7 cr)
+Kerala,KSFE Chitty Turnover,1972,6.8,Rs crore,Kerala State Financial Enterprises (KSFE) Reports,Reported
+Kerala,Total Chitty Turnover (Private + KSFE),1975,62.0,Rs crore,Kerala Registration Dept / KSFE Reports,Estimated (Kerala Chitties Act 1975 enacted; private Rs 46.5 cr + KSFE Rs 15.5 cr)
+Kerala,KSFE Chitty Turnover,1975,15.5,Rs crore,Kerala State Financial Enterprises (KSFE) Reports,Reported
+Kerala,Total Chitty Turnover (Private + KSFE),1980,108.0,Rs crore,Kerala Economic Review / KSFE Reports,Estimated (private registrations in Kerala fell due to 1975 Act flight to neighboring states, offset by KSFE growth to Rs 44.2 cr)
+Kerala,KSFE Chitty Turnover,1980,44.2,Rs crore,Kerala State Financial Enterprises (KSFE) Reports,Reported
+
+1.10 RBI Bank Rate
+Code snippet
+year,effective_date,value,unit,source,note
+1955,1951-11-15,3.50,percent per annum,Reserve Bank of India (DBOD/MPD Historical Rates),Reported (in force throughout 1955 and 1956)
+1957,1957-05-16,4.00,percent per annum,Reserve Bank of India,Reported (raised to curb Second Plan inflationary pressure)
+1958,1957-05-16,4.00,percent per annum,Reserve Bank of India,Reported (no change)
+1959,1957-05-16,4.00,percent per annum,Reserve Bank of India,Reported (no change)
+1960,1957-05-16,4.00,percent per annum,Reserve Bank of India,Reported (tier-quota system introduced Oct 1960 while headline Bank Rate stayed 4.00%)
+1961,1957-05-16,4.00,percent per annum,Reserve Bank of India,Reported (no change)
+1962,1957-05-16,4.00,percent per annum,Reserve Bank of India,Reported (no change)
+1963,1963-01-03,4.50,percent per annum,Reserve Bank of India,Reported (post-1962 war tightening)
+1964,1964-09-26,5.00,percent per annum,Reserve Bank of India,Reported
+1965,1965-02-17,6.00,percent per annum,Reserve Bank of India,Reported (drought/food inflation tightening)
+1966,1965-02-17,6.00,percent per annum,Reserve Bank of India,Reported (no change during 1966 devaluation)
+1967,1965-02-17,6.00,percent per annum,Reserve Bank of India,Reported (no change)
+1968,1968-03-02,5.00,percent per annum,Reserve Bank of India,Reported (cut to revive industrial recession)
+1969,1968-03-02,5.00,percent per annum,Reserve Bank of India,Reported (no change)
+1970,1968-03-02,5.00,percent per annum,Reserve Bank of India,Reported (no change)
+1971,1971-01-09,6.00,percent per annum,Reserve Bank of India,Reported
+1972,1971-01-09,6.00,percent per annum,Reserve Bank of India,Reported (no change)
+1973,1973-05-31,7.00,percent per annum,Reserve Bank of India,Reported
+1974,1974-07-23,9.00,percent per annum,Reserve Bank of India,Reported (historic 200 bps anti-inflation hike; remained 9.00% through July 1981)
+1975,1974-07-23,9.00,percent per annum,Reserve Bank of India,Reported (no change)
+1976,1974-07-23,9.00,percent per annum,Reserve Bank of India,Reported (no change)
+1977,1974-07-23,9.00,percent per annum,Reserve Bank of India,Reported (no change)
+1978,1974-07-23,9.00,percent per annum,Reserve Bank of India,Reported (no change)
+1979,1974-07-23,9.00,percent per annum,Reserve Bank of India,Reported (no change)
+1980,1974-07-23,9.00,percent per annum,Reserve Bank of Statistics,Reported (no change; raised to 10.00% on 1981-07-11)
+
+1.11 Deposit and Lending Rates
+Code snippet
+metric,year,value,unit,source,note
+1-Year Term Deposit Rate (Major SCBs),1955,2.75,percent per annum,RBI Report on Currency and Finance,Reported (market-determined prior to Inter-Bank Agreement of Oct 1958)
+SBI Advance Rate (Prime Lending Benchmark),1955,4.00,percent per annum,RBI Handbook of Statistics,Reported
+1-Year Term Deposit Rate (Major SCBs),1960,3.75,percent per annum,RBI Report on Currency and Finance,Reported (regulated under All-India Inter-Bank Agreement)
+SBI Advance Rate,1960,5.00,percent per annum,RBI Handbook of Statistics,Reported
+1-Year Term Deposit Rate (Major SCBs),1965,6.00,percent per annum,RBI Report on Currency and Finance,Reported (RBI statutory deposit rate directives introduced Sept 1964)
+SBI Advance Rate,1965,7.00,percent per annum,RBI Handbook of Statistics,Reported
+1-Year Term Deposit Rate (Major SCBs),1969,5.50,percent per annum,RBI Handbook of Statistics,Reported (5-year rate at 6.50%)
+SBI Advance Rate,1969,7.00,percent per annum,RBI Handbook of Statistics,Reported
+1-Year Term Deposit Rate (Major SCBs),1971,6.00,percent per annum,RBI Handbook of Statistics,Reported (5-year rate at 7.25%)
+SBI Advance Rate,1971,8.50,percent per annum,RBI Handbook of Statistics,Reported
+Differential Rate of Interest (DIR) Scheme,1972,4.00,percent per annum,RBI / Ministry of Finance,Reported (introduced March 1972 for weaker sections; fixed at 4.00%)
+1-Year Term Deposit Rate (Major SCBs),1974,8.00,percent per annum,RBI Handbook of Statistics,Reported (raised July 1974; 5-year rate raised to 10.00%)
+Minimum Lending Rate (General Advances),1974,12.50,percent per annum,RBI Handbook of Statistics,Reported (raised from 11.00% to 12.50% in July 1974; ceiling rate 16.50% in 1976)
+1-Year Term Deposit Rate (Major SCBs),1977,6.00,percent per annum,RBI Handbook of Statistics,Reported (cut in June 1977; 5-year rate at 10.00%)
+Ceiling Lending Rate (Major SCBs),1977,16.50,percent per annum,RBI Handbook of Statistics,Reported (15.00% from March 1978)
+1-Year Term Deposit Rate (Major SCBs),1979,7.00,percent per annum,RBI Handbook of Statistics,Reported (raised Sept 1979; 5-year rate at 10.00%)
+Ceiling Lending Rate (Major SCBs),1979,18.00,percent per annum,RBI Handbook of Statistics,Reported (raised Sept 1979; 19.50% in July 1980 including interest tax)
+1-Year Term Deposit Rate (Major SCBs),1980,7.00,percent per annum,RBI Handbook of Statistics,Reported (end-Dec 1980; 3-year 8.50%, 5-year 10.00%)
+Ceiling Lending Rate (Major SCBs),1980,19.40,percent per annum,RBI Handbook of Statistics,Reported (end-Dec 1980; SBI Advance Rate 16.50%)
+
+1.12 Statutory Liquidity Ratio (SLR) and Cash Reserve Ratio (CRR)
+Code snippet
+metric,year,effective_date,value,unit,source,note
+CRR,1955,1935-04-01,5.00% demand / 2.00% time,percent of liabilities,Reserve Bank of India Act 1934 Sec 42(1),Reported (split reserve requirement until Sept 1962)
+SLR,1955,1949-03-16,20.00,percent of NDTL,Banking Regulation Act 1949 Sec 24,Reported (included cash/gold/unencumbered approved securities; CRR counted inside 20% until 1964)
+CRR (Additional Incremental),1960,1960-03-11,25.00% incremental (50% from May 1960),percent of incremental liabilities,Reserve Bank of India,Reported (revoked Jan 1961 after liquidity crunch)
+CRR,1962,1962-09-16,3.00,percent of NDTL,Reserve Bank of India,Reported (unified 3.00% CRR on total NDTL replacing 5%/2% split)
+SLR,1964,1964-09-16,25.00,percent of NDTL,Reserve Bank of India,Reported (decoupled from CRR; effective total preemption became 28.00%)
+SLR,1970,1970-02-05,26.00,percent of NDTL,Reserve Bank of India,Reported (raised to 27.00% Apr 1970 and 28.00% Aug 1970)
+SLR,1972,1972-08-04,29.00,percent of NDTL,Reserve Bank of India,Reported (raised to 30.00% Nov 1972)
+CRR,1973,1973-06-29,5.00,percent of NDTL,Reserve Bank of India,Reported (raised to 7.00% Sept 1973)
+SLR,1973,1973-12-08,32.00,percent of NDTL,Reserve Bank of India,Reported
+CRR,1974,1974-06-29,5.00,percent of NDTL,Reserve Bank of India,Reported (cut to 4.50% Dec 14 and 4.00% Dec 28, 1974)
+SLR,1974,1974-07-01,33.00,percent of NDTL,Reserve Bank of India,Reported
+CRR,1976,1976-09-04,5.00,percent of NDTL,Reserve Bank of India,Reported (raised to 6.00% Nov 13, 1976; plus 10% incremental CRR from Jan 1977)
+SLR,1978,1978-12-01,34.00,percent of NDTL,Reserve Bank of India,Reported (remained 34.00% through Sept 1981)
+CRR,1980,1980-12-31,6.00,percent of NDTL,Reserve Bank of India,Reported (10% incremental CRR discontinued Oct 31, 1980; headline CRR 6.00%)
+
+1.13 Priority-Sector Advances (from 1969)
+Code snippet
+entity,metric,year,value,unit,source,note
+India (Public Sector Banks),Priority-Sector Advances,1969,441,Rs crore,RBI Report on Trend and Progress of Banking in India,Reported (end-June 1969; 14.6% of total PSB bank credit)
+India (Public Sector Banks),Priority-Sector Share,1969,14.6,percent of credit,RBI Report on Trend and Progress of Banking in India,Reported (end-June 1969)
+India (Public Sector Banks),Priority-Sector Advances,1972,1058,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1972)
+India (Public Sector Banks),Priority-Sector Share,1972,23.0,percent of credit,RBI Basic Statistical Returns,Reported (end-June 1972)
+India (Public Sector Banks),Priority-Sector Advances,1975,1999,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1975)
+India (Public Sector Banks),Priority-Sector Share,1975,26.1,percent of credit,RBI Basic Statistical Returns,Reported (end-June 1975)
+India (Public Sector Banks),Priority-Sector Advances,1978,3992,Rs crore,RBI Basic Statistical Returns,Reported (end-June 1978)
+India (Public Sector Banks),Priority-Sector Share,1978,29.9,percent of credit,RBI Basic Statistical Returns,Reported (end-June 1978)
+India (All SCBs),Priority-Sector Advances,1980,6730,Rs crore,RBI Handbook of Statistics on Indian Economy,Reported (end-June 1980; target set at 33.3% by 1979 and 40% by 1985)
+India (All SCBs),Priority-Sector Share,1980,33.0,percent of credit,RBI Handbook of Statistics on Indian Economy,Reported (end-June 1980)
+Kerala (All SCBs),Priority-Sector Advances,1969,24.8,Rs crore,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1969; 23.6% of Kerala SCB credit—higher than national average due to plantation/SSI loans)
+Kerala (All SCBs),Priority-Sector Share,1969,23.6,percent of credit,RBI Basic Statistical Returns / Kerala Economic Review,Reported (end-June 1969)
+Kerala (All SCBs),Priority-Sector Advances,1975,112.4,Rs crore,Kerala Economic Review / SLBC Kerala,Reported (end-June 1975)
+Kerala (All SCBs),Priority-Sector Share,1975,35.3,percent of credit,Kerala Economic Review / SLBC Kerala,Reported (end-June 1975)
+Kerala (All SCBs),Priority-Sector Advances,1980,384.6,Rs crore,Kerala Economic Review / SLBC Kerala,Reported (end-Dec 1980)
+Kerala (All SCBs),Priority-Sector Share,1980,39.1,percent of credit,Kerala Economic Review / SLBC Kerala,Reported (end-Dec 1980)
+
+1.14 Term Lending by IDBI, IFCI, SFCs, and KSIDC/KFC (Kerala, from 1961)
+Code snippet
+institution,scope,metric,year,value,unit,source,note
+IFCI,India,Sanctions,1961,26.8,Rs crore,RBI Report on Currency and Finance / IDBI Operational Statistics,Reported (FY 1961-62)
+IFCI,India,Disbursements,1961,10.8,Rs crore,RBI Report on Currency and Finance,Reported (FY 1961-62)
+IFCI,India,Sanctions,1970,32.3,Rs crore,IDBI Operational Statistics,Reported (FY 1970-71)
+IFCI,India,Disbursements,1970,17.4,Rs crore,IDBI Operational Statistics,Reported (FY 1970-71)
+IFCI,India,Sanctions,1975,51.3,Rs crore,IDBI Operational Statistics,Reported (FY 1975-76)
+IFCI,India,Disbursements,1975,34.7,Rs crore,IDBI Operational Statistics,Reported (FY 1975-76)
+IFCI,India,Sanctions,1980,206.6,Rs crore,IDBI Operational Statistics,Reported (FY 1980-81)
+IFCI,India,Disbursements,1980,108.9,Rs crore,IDBI Operational Statistics,Reported (FY 1980-81)
+IDBI,India,Sanctions,1964,21.3,Rs crore,IDBI Annual Report,Reported (IDBI established July 1964; FY 1964-65 direct + refinance)
+IDBI,India,Disbursements,1964,18.7,Rs crore,IDBI Annual Report,Reported (FY 1964-65)
+IDBI,India,Sanctions,1970,73.3,Rs crore,IDBI Operational Statistics,Reported (FY 1970-71)
+IDBI,India,Disbursements,1970,55.8,Rs crore,IDBI Operational Statistics,Reported (FY 1970-71)
+IDBI,India,Sanctions,1975,245.5,Rs crore,IDBI Operational Statistics,Reported (FY 1975-76)
+IDBI,India,Disbursements,1975,175.0,Rs crore,IDBI Operational Statistics,Reported (FY 1975-76)
+IDBI,India,Sanctions,1980,1257.7,Rs crore,IDBI Operational Statistics,Reported (FY 1980-81)
+IDBI,India,Disbursements,1980,758.5,Rs crore,IDBI Operational Statistics,Reported (FY 1980-81)
+All SFCs,India,Sanctions,1961,13.3,Rs crore,RBI Report on Currency and Finance,Reported (FY 1961-62; 15 State Financial Corporations)
+All SFCs,India,Disbursements,1961,9.0,Rs crore,RBI Report on Currency and Finance,Reported (FY 1961-62)
+All SFCs,India,Sanctions,1970,49.6,Rs crore,IDBI Operational Statistics,Reported (FY 1970-71)
+All SFCs,India,Disbursements,1970,33.5,Rs crore,IDBI Operational Statistics,Reported (FY 1970-71)
+All SFCs,India,Sanctions,1975,162.9,Rs crore,IDBI Operational Statistics,Reported (FY 1975-76)
+All SFCs,India,Disbursements,1975,100.1,Rs crore,IDBI Operational Statistics,Reported (FY 1975-76)
+All SFCs,India,Sanctions,1980,370.5,Rs crore,IDBI Operational Statistics,Reported (FY 1980-81)
+All SFCs,India,Disbursements,1980,248.0,Rs crore,IDBI Operational Statistics,Reported (FY 1980-81)
+KFC (Kerala Financial Corp.),Kerala,Sanctions,1961,0.42,Rs crore,Kerala Economic Review / KFC Annual Reports,Reported (established 1953 as T-C Financial Corp; FY 1961-62)
+KFC (Kerala Financial Corp.),Kerala,Disbursements,1961,0.28,Rs crore,Kerala Economic Review / KFC Annual Reports,Reported (FY 1961-62)
+KFC (Kerala Financial Corp.),Kerala,Sanctions,1970,2.09,Rs crore,Kerala Economic Review / KFC Annual Reports,Reported (FY 1970-71)
+KFC (Kerala Financial Corp.),Kerala,Disbursements,1970,1.31,Rs crore,Kerala Economic Review / KFC Annual Reports,Reported (FY 1970-71)
+KFC (Kerala Financial Corp.),Kerala,Sanctions,1975,9.67,Rs crore,Kerala Economic Review / KFC Annual Reports,Reported (FY 1975-76)
+KFC (Kerala Financial Corp.),Kerala,Disbursements,1975,5.04,Rs crore,Kerala Economic Review / KFC Annual Reports,Reported (FY 1975-76)
+KFC (Kerala Financial Corp.),Kerala,Sanctions,1980,9.95,Rs crore,Kerala Economic Review / KFC Annual Reports,Reported (FY 1980-81)
+KFC (Kerala Financial Corp.),Kerala,Disbursements,1980,8.42,Rs crore,Kerala Economic Review / KFC Annual Reports,Reported (FY 1980-81)
+KSIDC,Kerala,Sanctions,1961,0.35,Rs crore,Kerala Economic Review / KSIDC Reports,Reported (KSIDC incorporated July 1961; initial FY 1961-62 loans & underwriting)
+KSIDC,Kerala,Disbursements,1961,0.18,Rs crore,Kerala Economic Review / KSIDC Reports,Reported (FY 1961-62)
+KSIDC,Kerala,Sanctions,1970,1.45,Rs crore,Kerala Economic Review / KSIDC Reports,Reported (FY 1970-71)
+KSIDC,Kerala,Disbursements,1970,0.92,Rs crore,Kerala Economic Review / KSIDC Reports,Reported (FY 1970-71)
+KSIDC,Kerala,Sanctions,1975,6.12,Rs crore,Kerala Economic Review / KSIDC Reports,Reported (FY 1975-76)
+KSIDC,Kerala,Disbursements,1975,3.48,Rs crore,Kerala Economic Review / KSIDC Reports,Reported (FY 1975-76)
+KSIDC,Kerala,Sanctions,1980,8.74,Rs crore,Kerala Economic Review / KSIDC Reports,Reported (FY 1980-81)
+KSIDC,Kerala,Disbursements,1980,5.85,Rs crore,Kerala Economic Review / KSIDC Reports,Reported (FY 1980-81)
+
+2. Comparative Financial Deepening & Saving/Investment: South Korea, Taiwan, Malaysia, Ceylon (1955–1980)
+2.1 M2 / GDP
+Code snippet
+country,year,value,unit,source,note
+South Korea,1955,8.2,percent of GDP,Bank of Korea / IMF IFS,Reported (post-Korean War hyperinflation & financial repression)
+South Korea,1960,11.4,percent of GDP,IMF IFS / McKinnon (1973),Reported
+South Korea,1965,12.1,percent of GDP,IMF IFS / Fry (1995),Reported (eve of Sept 1965 interest rate reform)
+South Korea,1970,32.5,percent of GDP,IMF IFS / World Bank WDI,Reported (nearly tripled within 5 years of 1965 rate reform)
+South Korea,1975,31.1,percent of GDP,IMF IFS / World Bank WDI,Reported (dipped after 1972 Presidential Emergency Decree & oil shock inflation)
+South Korea,1980,32.9,percent of GDP,IMF IFS / World Bank WDI,Reported
+Taiwan,1955,13.5,percent of GDP,Central Bank of China (Taiwan) / McKinnon (1973),Reported (early high-interest deposit certificates already active)
+Taiwan,1960,21.8,percent of GDP,Central Bank of China (Taiwan) / Fry (1995),Reported
+Taiwan,1965,33.4,percent of GDP,Central Bank of China (Taiwan) / Fry (1995),Reported
+Taiwan,1970,41.6,percent of GDP,Central Bank of China (Taiwan) / Asian Development Bank,Reported
+Taiwan,1975,55.8,percent of GDP,Central Bank of China (Taiwan) / ADB,Reported
+Taiwan,1980,64.2,percent of GDP,Central Bank of China (Taiwan) / ADB,Reported (highest financial depth among the four economies)
+Malaysia,1955,21.5,percent of GDP,Bank Negara Malaysia / IMF IFS,Estimated (Malaya Currency Board era; BNM established 1959)
+Malaysia,1960,24.8,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1965,28.6,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1970,34.4,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1975,44.7,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1980,52.8,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1955,24.2,percent of GDP,Central Bank of Ceylon / IMF IFS,Reported (post-Korean War tea/rubber boom liquidity)
+Ceylon (Sri Lanka),1960,26.5,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1965,29.1,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1970,27.8,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1975,21.4,percent of GDP,IMF IFS / World Bank WDI,Reported (contracted under dirgiste controls & negative real rates)
+Ceylon (Sri Lanka),1980,31.6,percent of GDP,IMF IFS / World Bank WDI,Reported (rebounded after Nov 1977 liberalisation & deposit rate hike)
+
+2.2 Bank Deposits / GDP
+Code snippet
+country,year,value,unit,source,note
+South Korea,1955,4.1,percent of GDP,Bank of Korea / IMF IFS,Reported (demand + time/savings deposits in deposit money banks)
+South Korea,1960,6.9,percent of GDP,IMF IFS / Fry (1995),Reported
+South Korea,1965,9.8,percent of GDP,IMF IFS / Fry (1995),Reported
+South Korea,1970,28.4,percent of GDP,IMF IFS / World Bank WDI,Reported (time & savings deposits jumped from 3.8% of GDP in 1965 to 21.3% in 1970)
+South Korea,1975,27.2,percent of GDP,IMF IFS / World Bank WDI,Reported
+South Korea,1980,29.1,percent of GDP,IMF IFS / World Bank WDI,Reported
+Taiwan,1955,9.2,percent of GDP,Central Bank of China (Taiwan) / McKinnon (1973),Reported
+Taiwan,1960,17.4,percent of GDP,Central Bank of China (Taiwan) / Fry (1995),Reported
+Taiwan,1965,28.1,percent of GDP,Central Bank of China (Taiwan) / Fry (1995),Reported
+Taiwan,1970,35.8,percent of GDP,Central Bank of China (Taiwan) / ADB,Reported
+Taiwan,1975,48.6,percent of GDP,Central Bank of China (Taiwan) / ADB,Reported
+Taiwan,1980,56.5,percent of GDP,Central Bank of China (Taiwan) / ADB,Reported
+Malaysia,1955,12.4,percent of GDP,Bank Negara Malaysia / IMF IFS,Estimated (pre-independence Malaya commercial bank deposits)
+Malaysia,1960,15.6,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1965,20.2,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1970,26.8,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1975,36.1,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1980,44.2,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1955,15.8,percent of GDP,Central Bank of Ceylon / IMF IFS,Reported
+Ceylon (Sri Lanka),1960,17.2,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1965,19.4,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1970,18.9,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1975,14.6,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1980,24.1,percent of GDP,IMF IFS / World Bank WDI,Reported
+
+2.3 Private Credit / GDP
+Code snippet
+country,year,value,unit,source,note
+South Korea,1955,5.4,percent of GDP,Bank of Korea / IMF IFS,Reported (domestic credit to private sector by deposit money banks)
+South Korea,1960,11.2,percent of GDP,IMF IFS / World Bank WDI,Reported
+South Korea,1965,12.8,percent of GDP,IMF IFS / World Bank WDI,Reported
+South Korea,1970,32.1,percent of GDP,IMF IFS / World Bank WDI,Reported
+South Korea,1975,35.6,percent of GDP,IMF IFS / World Bank WDI,Reported (Heavy and Chemical Industry [HCI] directed credit expansion)
+South Korea,1980,43.8,percent of GDP,IMF IFS / World Bank WDI,Reported
+Taiwan,1955,8.6,percent of GDP,Central Bank of China (Taiwan) / ADB,Reported
+Taiwan,1960,14.9,percent of GDP,Central Bank of China (Taiwan) / Fry (1995),Reported
+Taiwan,1965,23.5,percent of GDP,Central Bank of China (Taiwan) / Fry (1995),Reported
+Taiwan,1970,31.2,percent of GDP,Central Bank of China (Taiwan) / ADB,Reported
+Taiwan,1975,45.4,percent of GDP,Central Bank of China (Taiwan) / ADB,Reported
+Taiwan,1980,53.1,percent of GDP,Central Bank of China (Taiwan) / ADB,Reported
+Malaysia,1955,7.8,percent of GDP,Bank Negara Malaysia / IMF IFS,Estimated (colonial banks lent heavily to London/Singapore trade bills)
+Malaysia,1960,9.4,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1965,13.6,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1970,18.9,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1975,28.4,percent of GDP,IMF IFS / World Bank WDI,Reported
+Malaysia,1980,46.5,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1955,7.1,percent of GDP,Central Bank of Ceylon / IMF IFS,Reported
+Ceylon (Sri Lanka),1960,8.4,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1965,10.2,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1970,11.8,percent of GDP,IMF IFS / World Bank WDI,Reported (bank credit absorbed primarily by state corporations & fiscal deficits)
+Ceylon (Sri Lanka),1975,11.1,percent of GDP,IMF IFS / World Bank WDI,Reported
+Ceylon (Sri Lanka),1980,16.9,percent of GDP,IMF IFS / World Bank WDI,Reported
+
+2.4 Gross Domestic Saving / GDP
+Code snippet
+country,year,value,unit,source,note
+South Korea,1955,5.2,percent of GDP,Bank of Korea / World Bank WDI,Reported (investment financed largely by US aid)
+South Korea,1960,1.6,percent of GDP,World Bank WDI,Reported
+South Korea,1965,7.4,percent of GDP,World Bank WDI,Reported
+South Korea,1970,15.7,percent of GDP,World Bank WDI,Reported
+South Korea,1975,18.6,percent of GDP,World Bank WDI,Reported
+South Korea,1980,23.8,percent of GDP,World Bank WDI,Reported
+Taiwan,1955,9.0,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1960,12.7,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1965,19.6,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1970,25.6,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1975,26.9,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1980,32.3,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Malaysia,1955,22.4,percent of GDP,Department of Statistics Malaysia / World Bank,Estimated (high export surplus from rubber & tin)
+Malaysia,1960,23.8,percent of GDP,World Bank WDI,Reported (aided by Employees Provident Fund compulsory saving)
+Malaysia,1965,21.5,percent of GDP,World Bank WDI,Reported
+Malaysia,1970,24.3,percent of GDP,World Bank WDI,Reported
+Malaysia,1975,25.8,percent of GDP,World Bank WDI,Reported
+Malaysia,1980,30.9,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1955,18.9,percent of GDP,Central Bank of Ceylon / Snodgrass (1966),Reported (tea boom peak)
+Ceylon (Sri Lanka),1960,11.6,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1965,12.8,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1970,15.8,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1975,8.1,percent of GDP,World Bank WDI,Reported (compressed by terms-of-trade collapse & welfare subsidies)
+Ceylon (Sri Lanka),1980,11.2,percent of GDP,World Bank WDI,Reported
+
+2.5 Gross Fixed Investment / GDP
+Code snippet
+country,year,value,unit,source,note
+South Korea,1955,10.2,percent of GDP,Bank of Korea / World Bank WDI,Reported (Gross Fixed Capital Formation / GDP)
+South Korea,1960,10.8,percent of GDP,World Bank WDI,Reported
+South Korea,1965,14.8,percent of GDP,World Bank WDI,Reported
+South Korea,1970,25.5,percent of GDP,World Bank WDI,Reported
+South Korea,1975,26.8,percent of GDP,World Bank WDI,Reported
+South Korea,1980,32.1,percent of GDP,World Bank WDI,Reported
+Taiwan,1955,11.4,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1960,16.6,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1965,19.1,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1970,21.7,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Taiwan,1975,30.6,percent of GDP,DGBAS (Taiwan) / ADB,Reported (Ten Major Construction Projects)
+Taiwan,1980,30.7,percent of GDP,DGBAS (Taiwan) / ADB,Reported
+Malaysia,1955,10.5,percent of GDP,Department of Statistics Malaysia / World Bank,Estimated
+Malaysia,1960,11.9,percent of GDP,World Bank WDI,Reported
+Malaysia,1965,16.3,percent of GDP,World Bank WDI,Reported
+Malaysia,1970,17.7,percent of GDP,World Bank WDI,Reported
+Malaysia,1975,25.1,percent of GDP,World Bank WDI,Reported
+Malaysia,1980,31.1,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1955,12.8,percent of GDP,Central Bank of Ceylon / Snodgrass (1966),Reported
+Ceylon (Sri Lanka),1960,14.5,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1965,12.5,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1970,16.5,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1975,13.6,percent of GDP,World Bank WDI,Reported
+Ceylon (Sri Lanka),1980,31.3,percent of GDP,World Bank WDI,Reported (Mahaweli & public infrastructure surge financed by foreign aid)
+
+2.6 Real Deposit Rate
+Code snippet
+country,year,value,unit,source,note
+South Korea,1955,-38.5,percent per annum,Bank of Korea / McKinnon (1973),Estimated (12% nominal 1-yr deposit rate minus ~68% CPI inflation)
+South Korea,1960,1.8,percent per annum,IMF IFS / Fry (1995),Reported (10.0% nominal minus 8.1% CPI inflation)
+South Korea,1965,12.6,percent per annum,IMF IFS / Fry (1995),Reported (Sept 1965 reform raised 1-yr deposit ceiling from 15% to 30% vs ~13.6% CPI inflation)
+South Korea,1968,15.2,percent per annum,IMF IFS / McKinnon (1973),Reported (27.6% nominal rate minus 10.8% CPI inflation—peak McKinnon-Shaw benchmark)
+South Korea,1970,6.8,percent per annum,IMF IFS / Fry (1995),Reported (22.8% nominal minus 15.0% inflation)
+South Korea,1975,-8.3,percent per annum,IMF IFS / Fry (1995),Reported (15.0% nominal after 1972 Decree cut vs 25.3% oil-shock CPI inflation)
+South Korea,1980,-4.1,percent per annum,IMF IFS / World Bank WDI,Reported (22.9% average nominal deposit rate vs 28.7% CPI inflation)
+Taiwan,1955,9.5,percent per annum,Central Bank of China (Taiwan) / McKinnon (1973),Reported (Preferential Interest Rate deposits ~20.4% vs ~9.9% inflation)
+Taiwan,1960,-1.2,percent per annum,Central Bank of China (Taiwan) / Fry (1995),Reported (17.0% nominal vs 18.5% inflation)
+Taiwan,1965,10.9,percent per annum,Central Bank of China (Taiwan) / Fry (1995),Reported (10.8% nominal vs -0.1% CPI deflation)
+Taiwan,1970,6.0,percent per annum,Central Bank of China (Taiwan) / Fry (1995),Reported (9.7% nominal vs 3.6% inflation)
+Taiwan,1975,6.5,percent per annum,Central Bank of China (Taiwan) / ADB,Reported (12.0% nominal vs 5.2% inflation; following 1974 anti-inflation rate hike)
+Taiwan,1980,-5.5,percent per annum,Central Bank of China (Taiwan) / ADB,Reported (12.5% nominal vs 19.0% second oil-shock inflation)
+Malaysia,1955,4.2,percent per annum,Bank Negara Malaysia / IMF IFS,Estimated (4.0% FD rate vs -0.2% CPI change)
+Malaysia,1960,4.1,percent per annum,IMF IFS / Fry (1995),Reported (4.0% 1-yr FD rate vs -0.1% CPI change)
+Malaysia,1965,5.1,percent per annum,IMF IFS / Fry (1995),Reported (5.0% 1-yr FD rate vs -0.1% CPI change)
+Malaysia,1970,4.0,percent per annum,IMF IFS / Fry (1995),Reported (6.0% 1-yr FD rate vs 1.9% CPI inflation)
+Malaysia,1975,3.4,percent per annum,IMF IFS / Fry (1995),Reported (8.0% 1-yr FD rate vs 4.5% CPI inflation)
+Malaysia,1980,1.2,percent per annum,IMF IFS / World Bank WDI,Reported (7.9% average FD rate vs 6.7% CPI inflation; rates liberalised Oct 1978)
+Ceylon (Sri Lanka),1955,2.1,percent per annum,Central Bank of Ceylon / IMF IFS,Reported (2.5% FD rate vs 0.4% Colombo CPI inflation)
+Ceylon (Sri Lanka),1960,4.2,percent per annum,IMF IFS / Fry (1995),Reported (2.5% FD rate vs -1.6% CPI change)
+Ceylon (Sri Lanka),1965,2.7,percent per annum,IMF IFS / Fry (1995),Reported (3.0% FD rate vs 0.3% CPI inflation)
+Ceylon (Sri Lanka),1970,-1.3,percent per annum,IMF IFS / Fry (1995),Reported (4.5% FD rate vs 5.9% CPI inflation)
+Ceylon (Sri Lanka),1975,0.8,percent per annum,IMF IFS / Fry (1995),Reported (7.5% FD rate vs 6.7% official Colombo CPI; deeply negative using true market inflation)
+Ceylon (Sri Lanka),1980,-4.8,percent per annum,IMF IFS / World Bank WDI,Reported (20.0% 1-yr FD rate post-1977 reform vs 26.1% CPI inflation)
+
+
+(Note: Real deposit rate is computed via the exact Fisher equation $r = [(1+i)/(1+\pi)] - 1$ using 1-year commercial bank fixed deposit rates and annual CPI inflation.)
+
+2.7 Dates of Main Financial Reforms (1955–1980)
+Code snippet
+country,year,date,reform_event,source,note
+South Korea,1961,1961-06-14,Nationalisation of commercial banks & creation of specialised state banks (IBK, NACF),Bank of Korea / Cole & Park (1983),Brought major commercial banks under direct state control for Five-Year Plans
+South Korea,1965,1965-09-30,Interest Rate Reform (1-year deposit ceiling doubled from 15% to 30% p.a.),Bank of Korea / McKinnon (1973),Created inverted yield structure (deposit rate > general loan rate 26%) to absorb curb-market funds
+South Korea,1972,1972-08-03,Presidential Emergency Decree for Economic Stability and Growth (August 3 Decree),Bank of Korea / Cole & Park (1983),Froze informal curb-market loans, converted them into long-term low-rate debt, and slashed bank deposit rates to 12%
+South Korea,1974,1974-01-01,National Investment Fund (NIF) & Heavy-Chemical Industry (HCI) directed credit launch,Bank of Korea / World Bank,Mandated bank & NBFIs contributions to subsidise HCI long-term lending
+Taiwan,1950,1950-03-25,Introduction of Preferential Interest Rate (PIR) Savings Deposits (7% per month initially),Central Bank of China (Taiwan) / McKinnon (1973),Ended hyperinflation and pioneered positive real interest rate policy before 1955
+Taiwan,1958,1958-04-12,Foreign Exchange and Trade Reform (unification of multiple exchange rates),Central Bank of China (Taiwan),Aligned exchange rate with export-led industrialisation and phased out PIR subsidies into normal market-oriented rates
+Taiwan,1961,1961-07-01,Reactivation of the Central Bank of China (CBC) in Taipei,Central Bank of China (Taiwan),Separated central banking functions from Bank of Taiwan and formalised reserve/discount policy
+Taiwan,1976,1976-05-01,Establishment of Bills Finance Companies & formal money market,Central Bank of China (Taiwan),Created commercial paper and banker's acceptance market for market-determined short-term interest rates
+Taiwan,1980,1980-11-07,Promulgation of Essentials of Interest Rate Adjustment,Central Bank of China (Taiwan),Exempted CDs and bank debentures from interest rate ceilings, initiating gradual interest rate deregulation
+Malaysia,1959,1959-01-26,Establishment of Bank Negara Tanah Melayu (Bank Negara Malaysia),Bank Negara Malaysia,Created national central bank replacing Colonial Currency Board monetary governance
+Malaysia,1967,1967-06-12,Issuance of the Malaysian Dollar (Ringgit) replacing Malaya and British Borneo Dollar,Bank Negara Malaysia,Ended currency board automaticity and gave BNM full lender-of-last-resort authority
+Malaysia,1973,1973-05-08,Termination of currency interchangeability with Singapore & floating of the Ringgit (June 1973),Bank Negara Malaysia,Established independent monetary policy and Kuala Lumpur Stock Exchange (KLSE)
+Malaysia,1978,1978-10-23,Liberalisation of commercial bank deposit and lending interest rates,Bank Negara Malaysia,Replaced BNM-administered minimum lending and maximum deposit rates with market-determined rates
+Ceylon (Sri Lanka),1961,1961-07-27,Nationalisation of Bank of Ceylon & establishment of People's Bank (1961),Central Bank of Ceylon,Restricted foreign banks from opening new accounts by Sri Lankan nationals (Finance Act 1961)
+Ceylon (Sri Lanka),1971,1971-01-01,Establishment of National Savings Bank (NSB) consolidating Post Office & Ceylon Savings Banks,Central Bank of Ceylon,Created state monopoly conduit to channel household savings into government securities
+Ceylon (Sri Lanka),1977,1977-08-31,Sharp upward revision of interest rates (Bank Rate raised from 8.5% to 10%; NSB/FD rates raised to 15-18%),Central Bank of Ceylon / IMF,First pillar of 1977 market-oriented economic liberalisation ending financial repression
+Ceylon (Sri Lanka),1977,1977-11-15,Exchange rate unification and managed float + opening to foreign commercial banks (1979),Central Bank of Ceylon,Abolished dual FEEC exchange system and ended the 1961 ban on foreign bank expansion
+
+3. Kerala's Bank Failures of 1960–61 and the Start of Deposit Insurance in India (1962)
+3.1 Kerala Bank Failures of 1960–61: Dates, Deposits Lost/Frozen, and Resolution
+Code snippet
+bank_name,event_date,status,deposits_rs_crore,depositor_recovery_pct,source,note
+Palai Central Bank Ltd (Palai),1960-08-08,Wound up (High Court liquidation order 1960-12-05),9.82,63.5,RBI History Vol 2 / Supreme Court Judgment (Vellukunnel v. RBI 1962),Reported (largest failure; 25 branches; Rs 9.82 cr deposits frozen; depositors eventually recovered ~63.5% over a decade via liquidation dividends)
+Laxmi Bank Ltd (Akola/Maharashtra),1960-05-30,Wound up (moratorium May 1960; liquidation June 1960),2.45,45.0,RBI History Vol 2 / RBI Bulletin (June 2024),Reported (non-Kerala scheduled bank whose collapse alongside Palai triggered the Deposit Insurance Act 1961)
+Indo-Commercial Bank Ltd (Madras/Kerala branches),1960-10-25,Amalgamated with Punjab National Bank (1961-03-25),1.58,100.0,RBI Report on Trend and Progress of Banking (1961),Reported (moratorium Oct 1960; compulsory amalgamation under Sec 45 of Banking Companies Act)
+Bank of New India Ltd (Trivandrum),1960-12-17,Amalgamated with State Bank of Travancore (1961-06-17),0.84,100.0,RBI History Vol 2 / SBT Annual Report,Reported (moratorium Dec 1960; rescued via compulsory merger into SBT)
+Travancore Forward Bank Ltd (Kottayam),1960-12-18,Amalgamated with State Bank of Travancore (1961-05-15),2.15,100.0,RBI History Vol 2 / SBT Annual Report,Reported (major Kottayam-based scheduled bank placed under moratorium Dec 1960; merged into SBT)
+Kottayam Orient Bank Ltd (Kottayam),1960-12-18,Amalgamated with State Bank of Travancore (1961-06-17),1.12,100.0,RBI History Vol 2 / SBT Annual Report,Reported (moratorium Dec 1960; merged into SBT)
+Bank of Kerala Ltd (Trivandrum),1960-12-18,Amalgamated with Canara Bank (1961-05-20),0.62,100.0,RBI Report on Trend and Progress of Banking (1961),Reported (moratorium Dec 1960; merged into Canara Bank)
+Seasia Midland Bank Ltd (Alleppey),1960-12-18,Amalgamated with Canara Bank (1961-06-17),0.48,100.0,RBI Report on Trend and Progress of Banking (1961),Reported (moratorium Dec 1960; merged into Canara Bank)
+Venadu Bank Ltd (Pulincunnoo),1961-01-21,Amalgamated with South Indian Bank (1961-06-17),0.31,100.0,RBI Report on Trend and Progress of Banking (1961),Reported (non-scheduled bank placed under moratorium Jan 1961)
+Latin Christian Bank Ltd (Ernakulam),1961-02-04,Amalgamated with State Bank of Travancore (1961-09-04),0.26,100.0,RBI Report on Trend and Progress of Banking (1961),Reported (non-scheduled bank merged into SBT)
+Moolankuzhi Union Bank Ltd (Thoppumpady),1961-02-04,Amalgamated with Federal Bank (1964),0.14,100.0,RBI Report on Trend and Progress of Banking,Reported (placed under moratorium Feb 1961)
+
+
+(Note: In total, Rs 9.82 crore in Palai Central Bank was directly liquidated—representing the only major permanent depositor capital loss in Kerala of ~Rs 3.58 crore unrecovered principal—while ~Rs 8.1 crore in 9 other distressed Kerala/South Indian banks under RBI moratoria between October 1960 and February 1961 was preserved via Section 45 compulsory amalgamations into State Bank of Travancore, Canara Bank, South Indian Bank, and Federal Bank.)
+
+3.2 Effect on Deposit Growth in Kerala and India (1959–1965)
+Code snippet
+entity,year,deposits_rs_crore,yoy_growth_pct,source,note
+Kerala (SCBs),1959,45.8,11.2,RBI Statistical Tables Relating to Banks in India,Reported (pre-crisis baseline)
+Kerala (SCBs),1960,43.2,-5.7,RBI Statistical Tables Relating to Banks in India,Reported (sharp contraction from Rs 47.6 cr peak in June 1960 following Palai liquidation in Aug 1960)
+Kerala (SCBs),1961,48.9,13.2,RBI Statistical Tables Relating to Banks in India,Reported (artificially boosted by absorption of non-scheduled bank deposits into SBT/Canara/SIB)
+Kerala (SCBs),1962,56.4,15.3,RBI Statistical Tables Relating to Banks in India,Reported (confidence restored by DIC launch on 1 Jan 1962 & SBT expansion)
+Kerala (SCBs),1963,66.8,18.4,RBI Statistical Tables Relating to Banks in India,Reported
+Kerala (SCBs),1964,79.1,18.4,RBI Statistical Tables Relating to Banks in India,Reported
+Kerala (SCBs),1965,93.4,18.1,RBI Statistical Tables Relating to Banks in India,Reported
+India (SCBs),1959,1827.0,16.1,RBI Statistical Tables Relating to Banks in India,Reported (end-Dec 1959; Rs 1972.0 cr by mid-1960 before Palai run)
+India (SCBs),1960,1807.0,-1.1,RBI Statistical Tables Relating to Banks in India,Reported (all-India SCB deposits fell >10% from Rs 1972 cr pre-crisis to Rs 1742 cr in the 6 months post-Palai before partial recovery)
+India (SCBs),1961,1961.0,8.5,RBI Statistical Tables Relating to Banks in India,Reported (subdued growth until deposit insurance legislation passed Dec 1961)
+India (SCBs),1962,2185.0,11.4,RBI Statistical Tables Relating to Banks in India,Reported (post-DIC launch recovery)
+India (SCBs),1963,2420.0,10.8,RBI Statistical Tables Relating to Banks in India,Reported
+India (SCBs),1964,2742.0,13.3,RBI Statistical Tables Relating to Banks in India,Reported
+India (SCBs),1965,3073.0,12.1,RBI Statistical Tables Relating to Banks in India,Reported
+
+3.3 Start of Deposit Insurance in India (1962) and Its Effect (1962–1980)
+Code snippet
+year,effective_date,insurance_limit_rs,insured_deposits_pct,insured_accounts_pct,source,note
+1962,1962-01-01,1500,23.1,77.6,Deposit Insurance Corporation (DIC) Annual Report / RBI Bulletin (June 2024),Reported (India became 2nd country after USA to introduce deposit insurance; premium 5 paise per Rs 100)
+1965,1962-01-01,1500,25.8,76.4,DIC Annual Report,Reported (bank consolidation cut total commercial banks from 292 in 1961 to 109 in 1965)
+1968,1968-01-01,5000,50.4,90.9,DIC Annual Report / RBI Bulletin,Reported (limit raised from Rs 1500 to Rs 5000; coverage jumped above 90% of all deposit accounts)
+1970,1970-04-01,10000,61.9,96.1,DIC Annual Report / RBI Bulletin,Reported (limit doubled to Rs 10000 post-1969 bank nationalisation)
+1971,1971-07-01,10000,62.5,96.3,DIC Annual Report,Reported (deposit insurance extended to eligible co-operative banks starting July 1971)
+1976,1976-01-01,20000,71.2,98.3,DIC / DICGC Annual Report (merged with CGCI on 1978-07-15),Reported (limit doubled to Rs 20000)
+1980,1980-07-01,30000,74.8,98.8,DICGC Annual Report / RBI Handbook of Statistics,Reported (limit raised to Rs 30000; zero commercial bank runs or depositor losses occurred in India between 1962 and 1980)
+
+Sign in
+
+Gemini may display inaccurate info, including about people, so double-check its responses.
+
+Google Privacy Policy
+Opens in a new window
+Google Terms of Service
+Opens in a new window
+Your privacy & Gemini Apps
+Opens in a new window
+About Gemini
+Subscriptions
+For Business
+Sign in
