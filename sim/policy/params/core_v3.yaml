@@ -868,6 +868,11 @@ levers:
     - 0.5
     - 0.0
     - 0.5
+  labour.emig_rate:
+    note: 'V3-272: baseline net emigration rate of labour force (1962-72) (Hydrogen, GUESS)'
+    tier: calibration
+    unit: share a year
+    value: 0.0005
   labour.emp_chance:
     note: 'V3-3: employment chance by class (owner tenant labourer worker middle business), scaled to the employment the sectors demand'
     tier: calibration
@@ -889,6 +894,77 @@ levers:
     tier: calibration
     unit: share
     value: 0.3
+  labour.pool.alpha_inf:
+    note: 'V3-272: informal absorption rate of excess general labour supply'
+    tier: calibration
+    unit: share
+    value: 0.5
+  labour.pool.gamma_f:
+    note: 'V3-272: female participation response to educated share rise (GUESS)'
+    tier: calibration
+    unit: response
+    value: 0.25
+  labour.pool.gamma_m:
+    note: 'V3-272: male participation response to educated share rise (GUESS)'
+    tier: calibration
+    unit: response
+    value: 0.08
+  labour.pool.gamma_prod:
+    note: 'V3-272: capital-deepening productivity offset on sector labour demand'
+    tier: calibration
+    unit: elasticity
+    value: 0.2
+  labour.pool.omega_ed:
+    note: 'V3-272: educated job share by sector (SSLC and above): primary 0.03, other trad 0.10, modern mfg 0.20, construction 0.10, trade 0.25, finance 0.70, public admin 0.85, it 0.90'
+    tier: calibration
+    unit: share
+    value:
+    - 0.03
+    - 0.03
+    - 0.03
+    - 0.03
+    - 0.03
+    - 0.03
+    - 0.1
+    - 0.2
+    - 0.1
+    - 0.25
+    - 0.7
+    - 0.85
+    - 0.9
+  labour.pool.on:
+    note: 'V3-272: labour market two pools (educated queue, endogenous informal absorption); 0 = old path, 1 = two pools'
+    tier: policy
+    unit: switch
+    value: 1
+  labour.pool.psi:
+    note: 'V3-272: spillover share of unmatched educated job seekers accepting general work'
+    tier: calibration
+    unit: share
+    value: 0.15
+  labour.pool.theta:
+    note: 'V3-272: sector labour demand elasticities with surplus labour: rice 0.15, primary 0.40, other trad 0.50, modern mfg 0.55, construction 0.65, trade 0.50, finance and it 0.45, public admin 0.0'
+    tier: calibration
+    unit: elasticity
+    value:
+    - 0.15
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.55
+    - 0.65
+    - 0.5
+    - 0.45
+    - 0.0
+    - 0.45
+  labour.pool.u_ed0:
+    note: 'V3-272: initial educated unemployment rate at cutover (BES 1965-66, Hydrogen)'
+    tier: calibration
+    unit: rate
+    value: 0.15
   labour.u_1961:
     note: 'V3-47: unemployment rate at the cutover, NSS 16th round 1960-61 (Hydrogen 8.8 percent); the labour force is scaled to employment/(1-u); 0 = the legacy 3.7 percent'
     tier: calibration

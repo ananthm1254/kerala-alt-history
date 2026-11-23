@@ -62,6 +62,31 @@ class Households:
         cal["u_ref"] = ut if ut > 0.0 else float(s.marks["unemployment_rate"])
         cal["emp_prop"] = np.array(sim.L("labour.emp_chance"), float)
         cal["rho_pi"] = tot["draw"] / float(s.sec.surplus.sum() - s.sec.surplus[11])
+        if float(sim.L("labour.pool.on")) > 0.0:
+            if not hasattr(sim.education, "skill"):
+                sim.education.calibrate(sim)
+            skill0 = float(sum(sim.education.skill.values()))
+            cal["skill0"] = skill0
+            cal["ed_share0"] = skill0 / max(float(P.sum()), 1e-9)
+            omega_ed = np.asarray(sim.L("labour.pool.omega_ed"), float)
+            psi = float(sim.L("labour.pool.psi"))
+            L_ed_dem0 = float((omega_ed * cal["emp0"]).sum())
+            u_ed_target = float(sim.L("labour.pool.u_ed0"))
+            LF_ed0 = L_ed_dem0 / max(1e-9, 1.0 - u_ed_target / max(1e-9, 1.0 - psi))
+            cal["LF_ed0"] = LF_ed0
+            LF_gen0 = max(0.0, cal["lf0_total"] - LF_ed0)
+            cal["LF_gen0"] = LF_gen0
+            L_gen_dem0 = float(((1.0 - omega_ed) * cal["emp0"]).sum() + cal["emp_other"])
+            U_ed_raw0 = max(0.0, LF_ed0 - L_ed_dem0)
+            U_ed0 = (1.0 - psi) * U_ed_raw0
+            E_gen0 = max(0.0, LF_gen0 + psi * U_ed_raw0 - L_gen_dem0)
+            cal["E_gen0"] = E_gen0
+            cal["u_ed_ref"] = U_ed0 / max(LF_ed0, 1e-9)
+            cal["u_gen_ref"] = E_gen0 / max(LF_gen0, 1e-9)
+            cal["alpha_inf"] = float(sim.L("labour.pool.alpha_inf"))
+            h["u_gen_prev"] = cal["u_gen_ref"]
+            h["E_gen_prev"] = E_gen0
+            h["L_inf"] = 0.0
         # ---- seasonal profile by class from the 1961 monthly wage and drawings series
         flows = mk["flows_1961"]
         labs = sorted(flows)
@@ -307,13 +332,61 @@ class Households:
         P = c.persons
         sec = s.sec
         # ---- employment: sectors demand L_total; the cells' labour force supplies; class chance spreads the unemployment
-        LF = P * cal["lf_rate"]
         qr = h.setdefault("q_ring", [])
         qr.append(float(m["q"].sum()))
         g12 = float(sum(qr[-12:]) / sum(qr[-24:-12]) - 1.0) if len(qr) >= 24 else 0.0
-        absorb = float(np.clip(float(sim.L("labour.informal_absorb")) + float(sim.L("labour.absorb_growth")) * g12, 0.0, 1.0))   # V3-38
-        m["absorb"] = absorb
-        E_total = float(m["L_s"].sum() + cal["emp_other"] + absorb * (LF.sum() - s.marks["labour_force"]))
+        if float(sim.L("labour.pool.on")) > 0.0:
+            edu = m.get("education")
+            skill_t = float(sum(edu["skill"].values())) if edu and "skill" in edu else float(sum(sim.education.skill.values()))
+            ed_share_t = skill_t / max(float(P.sum()), 1e-9)
+            d_ed = ed_share_t - cal["ed_share0"]
+            f_share = float(s.pop.n[:, :, :, 0, :].sum()) / max(float(s.pop.n.sum()), 1e-9)
+            gamma_blend = float(sim.L("labour.pool.gamma_f")) * f_share + float(sim.L("labour.pool.gamma_m")) * (1.0 - f_share)
+            p_c = cal["lf_rate"] + gamma_blend * d_ed
+            t_yr = sim.n_month() / 12.0
+            gate_abroad = float(getattr(getattr(sim, "gate", None), "g", {}).get("M_abroad", np.zeros(1)).sum())
+            emig_share = t_yr * float(sim.L("labour.emig_rate")) + gate_abroad / max(float((P * p_c).sum()), 1e-9)
+            LF = P * p_c * max(0.0, 1.0 - emig_share)
+            LF_tot = float(LF.sum())
+
+            skill0 = cal["skill0"]
+            LF_ed = cal["LF_ed0"] * (skill_t / max(skill0, 1e-9)) * (LF_tot / max(cal["lf0_total"], 1e-9)) ** 0.5
+            LF_ed = min(LF_tot, max(0.0, LF_ed))
+            LF_gen = max(0.0, LF_tot - LF_ed)
+
+            omega_ed = np.asarray(sim.L("labour.pool.omega_ed"), float)
+            psi = float(sim.L("labour.pool.psi"))
+            L_s = m["L_s"]
+            L_ed_dem = float((omega_ed * L_s).sum())
+            L_gen_dem = float(((1.0 - omega_ed) * L_s).sum() + cal["emp_other"])
+
+            U_ed_raw = max(0.0, LF_ed - L_ed_dem)
+            U_ed = (1.0 - psi) * U_ed_raw
+
+            E_gen = max(0.0, LF_gen + psi * U_ed_raw - L_gen_dem)
+            E_gen_prev = h.get("E_gen_prev", cal["E_gen0"])
+            dE_gen = E_gen - E_gen_prev
+            h["E_gen_prev"] = E_gen
+
+            alpha_inf = cal.get("alpha_inf", float(sim.L("labour.pool.alpha_inf")))
+            L_inf = h.get("L_inf", 0.0)
+            dL_inf = alpha_inf * dE_gen * (1.0 - L_inf / max(LF_gen, 1e-9))
+            L_inf = max(0.0, min(L_inf + dL_inf, E_gen))
+            h["L_inf"] = L_inf
+
+            U_gen = max(0.0, E_gen - L_inf)
+            U = U_gen + U_ed
+            E_total = max(0.0, LF_tot - U)
+
+            m["u_gen"] = float(U_gen / max(LF_gen, 1e-9))
+            m["u_ed"] = float(U_ed / max(LF_ed, 1e-9))
+            h["u_gen_prev"] = m["u_gen"]
+            m["absorb"] = float(L_inf)
+        else:
+            LF = P * cal["lf_rate"]
+            absorb = float(np.clip(float(sim.L("labour.informal_absorb")) + float(sim.L("labour.absorb_growth")) * g12, 0.0, 1.0))   # V3-38
+            m["absorb"] = absorb
+            E_total = float(m["L_s"].sum() + cal["emp_other"] + absorb * (LF.sum() - s.marks["labour_force"]))
         w = LF * cal["emp_prop"][None, None, None, :]
         E = np.minimum(w * min(E_total / max(w.sum(), 1e-9), 1.0 / cal["emp_prop"].min()), LF)
         for _ in range(8):
