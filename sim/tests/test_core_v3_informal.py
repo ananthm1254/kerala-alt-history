@@ -51,6 +51,6 @@ def test_off_by_default_and_deterministic_and_no_macro_feedback():
     a, ha = mk(18); b, hb = mk(18)
     assert [r["cpi"] for r in ha] == [r["cpi"] for r in hb]
     c, hc = mk(18, on=0)
-    assert max(abs(x["cpi"] / y["cpi"] - 1.0) for x, y in zip(ha, hc)) < 1e-2          # V3-233: with the portfolio on, INF's deposits and notes feed bank liquidity as chitty moves (0.4 percent of CPI at 18 months)
+    assert max(abs(x["cpi"] / y["cpi"] - 1.0) for x, y in zip(ha, hc)) < 1e-2          # V3-233: with the portfolio on the CPI gap is 0.4 percent at 18 months (the licence path differs: the cover-rule threshold)
     _, hp = mk(18, port=0); _, hq = mk(18, on=0, port=0)
     assert max(abs(x["cpi"] / y["cpi"] - 1.0) for x, y in zip(hp, hq)) < 1e-4          # the informal core alone: only the tiny interest effect of INF holding part of the money
