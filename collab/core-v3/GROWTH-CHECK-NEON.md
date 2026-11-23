@@ -86,3 +86,38 @@ Each trial fix was switched on alone, then all five together, and compared with 
    - A priority-sector share of bank lending and a development bank (term loans to named sectors at a concessional rate, refinanced by the RBK).
    - It adds capacity in those sectors, so it needs investment to build capacity (section 1).
 5. **Plan finance.** Market loans and small-savings schemes fund the Plan works; with liquidity binding, they crowd out private credit.
+
+## 4. Interest-rate policy: dearer deposits and bonds, cheaper credit (user's question, 2026-11-23)
+
+**A sixth bug, found here: the lending rate never reaches investment.**
+- `finance._credit` sets `m["r_L"]` and `m["r_L_next"]` at the end of the month.
+- `tick.step` then resets `sim.m`, so the next month's households (`_kaleckian`), the credit demand and the loan interest all fall back to
+  the fixed cutover rate, `s.sc["lending_rate"]` (0.055).
+- As a result, the Bank Rate, the RBI ceiling and credit tightness never reach investment.
+
+The trial fix carries `r_L_next` into the new month. On its own it changes growth by about 0.0 point, but cover falls from 2.48 to 2.03 in
+1971 (default path), through the interest flows. It goes on the bug list with the five above.
+
+**Scenarios.** All runs have the trial fix on. Each rate is held over the real dated changes (1963-01, 1964-09, 1965-02). "Cheap" is a
+ceiling on bank lending rates. "High deposit" is a Bank Rate of 7%, which raises the deposit and bond rates; under a ceiling it also
+narrows the bank margin.
+
+| Scenario | Default: growth 1965-71 | I/Q | Deposits/GDP 1971 | Loans/GDP 1971 | v2: growth 1965-71 | I/Q |
+|---|---|---|---|---|---|---|
+| Rates as in history | +1.82 | 0.081 | 0.130 | 0.034 | +5.19 | 0.105 |
+| Cheap credit, ceiling 6% | +1.83 | 0.083 | 0.137 | 0.037 | +5.18 | 0.107 |
+| Cheap credit, ceiling 5% | +1.82 | 0.084 | 0.138 | 0.040 | +5.16 | 0.107 |
+| High deposit and bond rate (Bank Rate 7%) | +1.81 | 0.080 | 0.140 | 0.032 | +5.17 | 0.104 |
+| High deposit rate + 6% ceiling | +1.76 | 0.082 | 0.142 | 0.037 | +5.10 | 0.107 |
+| High deposit rate + 5% ceiling | +1.77 | 0.083 | 0.147 | 0.040 | +5.08 | 0.107 |
+
+**Verdict: no growth effect, within 0.1 point.** The rate is not what the engine is short of:
+- Investment's semi-elasticity of 3 acts on a small private base.
+- Finance rarely binds.
+- Deposits barely respond: there is no money portfolio and no saving response.
+- One spread ties the deposit, bond and lending rates together, so a high deposit rate also raises the cost of credit unless a ceiling cuts
+  it off. The cost of the narrower margin (banks' profit, or a subsidy) is not costed.
+
+Historically, the policy worked where it drew savings from the curb market and gold into banks that then lent to firms short of credit,
+with export performance as the condition for cheap credit (Korea after 1965). Testing that needs the round 11 mechanisms (portfolio,
+credit-constrained investment, directed credit with sector rates, investment that builds capacity) and the bank's margin on the ledger.
