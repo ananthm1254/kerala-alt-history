@@ -102,11 +102,12 @@ class Works:
             return
         v = float(m.get("gate", {}).get("v", 1.0)) if float(sim.L("gate.on")) > 0 else 1.0
         v *= L("works.pace")
+        overrun = max(1.0, float(sim.L("plan.overrun"))) if "plan.overrun" in sim.levers.t else 1.0
         out_m = dom_m = exp_m = epz_m = 0.0
         for r in self.rows:
             if r["age"] is None:
                 r["done"] += v
-                if r["done"] >= r["remaining"]:
+                if r["done"] >= r["remaining"] * overrun:
                     r["age"] = 0.0
                     self.log.append((s.label, r["id"]))
                     m["works"]["opened"].append(r["id"])
