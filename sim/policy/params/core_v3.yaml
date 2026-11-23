@@ -4011,6 +4011,46 @@ levers:
     tier: policy
     unit: "switch"
     value: 1
+  infra.prod.on:
+    note: "V3-271 (Neon F rank 4): 1 = the infrastructure stocks raise sector capacity through m['infra_M'] (read by the capital block, cap.v2.on), new assets come in at condition 1, maintenance above infra.prod.mu_restore restores condition, Plan quality scales the assets built, and with the gate off the Plan's capital still builds stocks; 0 = as before"
+    tier: policy
+    unit: "switch"
+    value: 1
+  infra.prod.e_pow:
+    note: "V3-271: elasticity of sector capacity to the power index (0.65 firm MW x condition + 0.35 grid, per head), by sector; Bom and Ligthart 2014 aggregate 0.08-0.15, sector split a guess (Neon F 4.1)"
+    tier: calibration
+    unit: "elasticity"
+    value: [0.0, 0.02, 0.05, 0.05, 0.02, 0.02, 0.05, 0.10, 0.06, 0.03, 0.06, 0.0, 0.06]
+  infra.prod.e_surf:
+    note: "V3-271: elasticity of sector capacity to the transport index (0.70 surfaced roads + 0.30 rail route-km, x condition, per head), by sector (guess, Neon F 4.1)"
+    tier: calibration
+    unit: "elasticity"
+    value: [0.03, 0.06, 0.05, 0.05, 0.06, 0.06, 0.05, 0.04, 0.03, 0.09, 0.03, 0.0, 0.03]
+  infra.prod.e_port:
+    note: "V3-271: elasticity of sector capacity to effective port capacity (per head), by sector (guess, Neon F 4.1)"
+    tier: calibration
+    unit: "elasticity"
+    value: [0.0, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.04, 0.0, 0.05, 0.0, 0.0, 0.0]
+  infra.prod.e_xport:
+    note: "V3-271: elasticity of export volume to the port index (m['infra_xport'], applied in market_trade with the capital block; guess 0.10, Neon F 4.1)"
+    tier: calibration
+    unit: "elasticity"
+    value: 0.10
+  infra.prod.per_head:
+    note: "V3-271: 1 = the infrastructure indices are per head (population index), so stocks must grow with the people to keep capacity; 0 = levels"
+    tier: calibration
+    unit: "switch"
+    value: 1
+  infra.prod.restore:
+    note: "V3-271: monthly condition recovery per point of maintenance ratio above infra.prod.mu_restore (guess 0.01, Neon F 4.2)"
+    tier: calibration
+    unit: "per month"
+    value: 0.01
+  infra.prod.mu_restore:
+    note: "V3-271: the maintenance ratio above which condition recovers (guess 0.85)"
+    tier: calibration
+    unit: "ratio"
+    value: 0.85
   infra.power.mw0:
     note: "V3-104: installed hydro at the cutover, MW: Kerala 148 MW in 1960-61 x 1.35 (Neon A section 5 gives 185-200; the legacy development.power gives 116.5 MW of firm supply)"
     tier: calibration

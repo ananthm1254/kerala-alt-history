@@ -68,6 +68,10 @@ class InfraCore:
         assert float(worst.max()) < 0.05 + 1e-12, worst
 
     # ---- helpers
+    def _stocks(self) -> np.ndarray:
+        """The eight physical stocks in ASSETS order (roads as surfaced km, the stock that wears)."""
+        return np.array([self.mw, self.grid, self.surf, self.rail, self.port, self.nia, self.wat, self.tel], float)
+
     def _split(self, sim, j: int) -> np.ndarray:
         return np.asarray(sim.L("infra.split8" if j == 8 else "infra.split9"), float)
 
@@ -90,9 +94,17 @@ class InfraCore:
         self.nia *= 1.0 - d_m[IRRIG]; self.wat *= 1.0 - d_m[WATER]; self.tel *= 1.0 - d_m[TELECOM]
         # ---- additions: the gate's completions by sector (real lakh at 1961 prices), the works' MW
         add = np.zeros(8)
-        for j, w in m.get("gate_compl_j", {}).items():
+        prod_on = L("infra.prod.on") > 0
+        compl_j = m.get("gate_compl_j")
+        if compl_j is None and prod_on and L("gate.on") <= 0:                        # V3-271: with the gate off the Plan is a flow; its capital spending by sector still builds stocks
+            a = np.asarray(cal.get("alloc_p", np.zeros(13)), float)
+            px8 = max(float(np.asarray(m.get("p", np.ones(13)), float)[8]), 1e-9)
+            compl_j = {j: float(m.get("Plan", 0.0)) * a[j] / px8 for j in (8, 9) if j < len(a)}
+        for j, w in (compl_j or {}).items():
             if int(j) in (8, 9):
                 add += float(w) * L("infra.plan_share") * self._split(sim, int(j))
+        if prod_on:
+            add *= float(m.get("plan_quality", 1.0))                                 # V3-271: project quality (T-0147) scales the assets a rupee of Plan builds
         units = add / np.maximum(cost, 1e-9)
         esc = 1.0 + L("infra.cost_escal") * max(0.0, self.mw - L("infra.power.mw0")) / max(L("infra.power.potential_mw"), 1.0)      # the hydro supply curve: dearer as prime sites go (Neon A 2.4)
         units[POWER] = add[POWER] / cost[POWER] / esc
@@ -101,7 +113,8 @@ class InfraCore:
                 for r in sim.works.rows:
                     if r["id"] == rid and r.get("mw", 0.0) > 0:
                         units[POWER] += float(r["mw"])
-        ext = np.asarray(sim.L("infra.ext"), float) / 12.0                         # V3-108: additions from outside the Plan (utility borrowing, local bodies, private wells): a share of the cutover stock a year; their money is held (not posted)
+        old = self._stocks()
+        ext = np.asarray(sim.L("infra.ext"), float) / 12.0                        # V3-108: additions from outside the Plan (utility borrowing, local bodies, private wells): a share of the cutover stock a year; their money is held (not posted)
         self.mw += units[POWER] + ext[POWER] * L("infra.power.mw0")
         self.grid += ext[GRID] * L("infra.grid.idx0"); self.rail += ext[RAIL] * L("infra.rail.km0")
         self.roads += ext[ROADS] * L("infra.roads.km0"); self.surf += ext[ROADS] * L("infra.roads.km0") * L("infra.roads.surfaced_add")
@@ -112,6 +125,11 @@ class InfraCore:
         self.roads += units[ROADS] * L("infra.roads.km_per_unit"); self.surf += units[ROADS] * L("infra.roads.km_per_unit") * L("infra.roads.surfaced_add")
         self.port += units[PORTS] * 100.0 / L("infra.port.traffic0_kt")
         self.nia += units[IRRIG]; self.wat += units[WATER]; self.tel += units[TELECOM]
+        if prod_on:                                                                  # V3-271: new assets come in at condition 1, and maintenance above the threshold restores condition
+            new = self._stocks()
+            self.cond = np.where(new > old, (self.cond * old + (new - old)) / np.maximum(new, 1e-12), self.cond)
+            mu_v = np.broadcast_to(mu, (8,))
+            self.cond = np.minimum(1.0, self.cond + L("infra.prod.restore") * np.maximum(0.0, mu_v - L("infra.prod.mu_restore")) * (1.0 - self.cond))
         # ---- the demand for power (index, 1 at the cutover) and the supply
         qn = np.asarray(h.get("q_sa_ema", cal["n0"]), float)
         ysa = float(qn.sum() / cal["n0"].sum())
@@ -141,6 +159,18 @@ class InfraCore:
         cap_eff = self.port * self.cond[PORTS] * min(hint ** L("infra.port.eps_hint"), L("infra.port.hint_max"))
         u = float(h.get("infra_trade_real", 1.0)) / max(cap_eff, 1e-9)
         f_port = float(np.clip(1.0 - L("infra.port.loss") * max(0.0, u - L("infra.port.u_free")) / max(1.0 - L("infra.port.u_free"), 1e-9), L("infra.port.f_min"), 1.0))
+        # ---- V3-271 (Neon F rank 4): the stocks raise sector capacity, M_s = X_pow^e_pow X_surf^e_surf X_port^e_port, each index 1 at the cutover
+        if prod_on:
+            h.setdefault("infra_cap_eff0", cap_eff)
+            ph = pop if L("infra.prod.per_head") > 0 else 1.0
+            x_pow = (0.65 * self.mw * self.cond[POWER] / L("infra.power.mw0") + 0.35 * self.grid * self.cond[GRID] / L("infra.grid.idx0")) / ph
+            x_surf = (0.70 * self.surf * self.cond[ROADS] / (L("infra.roads.surfaced0") * L("infra.roads.km0")) + 0.30 * self.rail * self.cond[RAIL] / L("infra.rail.km0")) / ph
+            x_port = cap_eff / max(h["infra_cap_eff0"], 1e-12) / ph
+            X = np.maximum(np.array([x_pow, x_surf, x_port]), 1e-3)
+            E = np.vstack([np.asarray(sim.L(k), float) for k in ("infra.prod.e_pow", "infra.prod.e_surf", "infra.prod.e_port")])
+            m["infra_M"] = np.exp(E.T @ np.log(X))
+            m["infra_xport"] = float(X[2] ** L("infra.prod.e_xport"))               # export volume bonus from port capacity (applied in market_trade with the capital block)
+            m["infra_X"] = X.tolist()
         # ---- reports
         persons = max(float(s.cells.persons.sum()), 1.0)
         wat_cov = float(min(1.0, self.wat * self.cond[WATER] * 1e6 / (L("infra.water.lpcd") * persons) * (1.0 - L("infra.water.loss") * (1.0 - self.cond[WATER]))))
