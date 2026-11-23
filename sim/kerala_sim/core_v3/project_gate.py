@@ -19,8 +19,9 @@ class ProjectGate:
         lv = lambda k: float(sim.L(k))
         a = np.asarray(cal["alloc_p"], float)
         J = np.where(a > 0)[0]
-        T = np.asarray(sim.L("gate.build_months"), float)
-        g = {"J": J, "a": a, "T": {int(j): int(round(T[j])) for j in J}}
+        overrun = max(1.0, float(sim.L("plan.overrun"))) if "plan.overrun" in sim.levers.t else 1.0
+        T_base = np.asarray(sim.L("gate.build_months"), float)
+        g = {"J": J, "a": a, "T_base": {int(j): float(T_base[j]) for j in J}, "T": {int(j): max(1, int(round(T_base[j] * overrun))) for j in J}}
         from .state import IMPORT_GROUPS
         mach = float(cal["M0"][IMPORT_GROUPS.index("machinery")])
         g["fx_share"] = mach / (cal["I_hh0"] + cal["Plan0"] + mach)             # the imported share of capital spending at the cutover (derived)
@@ -54,6 +55,8 @@ class ProjectGate:
         budget = float(m["Plan"])
         defl = float(h["cpi_hist"][-1] / cal["cpi_ref"])
         a, J = np.asarray(cal["alloc_p"], float), g["J"]                  # V3-89: the Plan's mix may change at the next plan (cal alloc_p)
+        overrun = max(1.0, float(sim.L("plan.overrun"))) if "plan.overrun" in sim.levers.t else 1.0
+        g["T"] = {int(j): max(1, int(round(g["T_base"][j] * overrun))) for j in J}
         g["a"] = a
         n = sim.n_month()
         # ---- free reserves and the three speed ratios
@@ -128,11 +131,13 @@ class ProjectGate:
             g["coh"][int(j)] = keep
         h["gate_unspent"] = budget - spent
         m["Plan_budget"], m["Plan"] = budget, spent
-        m["gate_compl_real"], m["gate_defl"] = compl, max(defl, 1e-9)
-        m["gate_compl_j"] = compl_j                                          # V3-104: completions by selling sector (the infrastructure core's physical stock)
+        compl_eff = compl / (overrun ** 0.5)
+        compl_j_eff = {int(k): v / (overrun ** 0.5) for k, v in compl_j.items()}
+        m["gate_compl_real"], m["gate_defl"] = compl_eff, max(defl, 1e-9)
+        m["gate_compl_j"] = compl_j_eff                                          # V3-104: completions by selling sector (the infrastructure core's physical stock)
         # ---- capital stock of finished projects (operating labour follows it)
         dk = (1.0 + lv("gate.dep_rate")) ** (1.0 / 12.0) - 1.0
-        g["K"] = g["K"] * (1.0 - dk) + dk * compl / g["compl0"]
+        g["K"] = g["K"] * (1.0 - dk) + dk * compl_eff / g["compl0"]
         # ---- skills
         tau = [int(x) for x in sim.L("gate.tau_months")]
         enrol = g["dm"] * g["N0"] * (1.0 + lv("gate.enrol_growth")) ** (n / 12.0)

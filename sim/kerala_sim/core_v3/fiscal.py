@@ -58,6 +58,8 @@ class Fiscal:
                         "excise": T_exc0 / float(c0[5]), "other": T_oth0 / out0}
         cal["kappa_se"] = cal["se0"] / out0
         cal["t0"] = {"sales": T_sales0, "land": T_land0, "customs": T_cust0, "excise": T_exc0, "other": T_oth0}
+        cal["dir0"] = fa("tax:direct|")
+        cal["rev0"] = ind0 + cal["se0"] + cal["dir0"] + fa("tax:export_duty|")
         h["tax_due"] = {"ind": ind_dec, "se": fl("tax:state_enterprises|")}   # December's assessments are collected in January
         h["pay_idx"] = 1.0
         h["wi_pae_idx"] = 1.0
@@ -65,6 +67,7 @@ class Fiscal:
         h["tax_mult"] = 1.0                                                      # the discretionary rate level set at each July budget (V3-36)
         h["fy"] = []                                                             # (revenue, spending, output) of the last months, for the budget step
         cal["gdp0"] = out0
+        h["gdp_ring"] = list(s.marks["output_series_1961"].values())
         cal["cpi_ref"] = s.sc["cpi"]
         s.sc["cpi0"] = s.sc["cpi"] / float((cal["W_goods"] * np.ones(6)).sum())
 
@@ -80,8 +83,13 @@ class Fiscal:
                 rev, spd, gdp, scal = (sum(x[i] for x in fy) for i in range(4))
                 gap = (spd - rev) - float(sim.L("budget.deficit_target_gdp")) * gdp
                 step = float(np.clip(float(sim.L("budget.step_gain")) * gap / max(scal, 1e-9), -float(sim.L("fix.ratchet_down_frac")) * float(sim.L("budget.step_max")) if float(sim.L("fix.ratchet_down.on")) > 0.0 else 0.0, float(sim.L("budget.step_max"))))
-                h["tax_mult"] *= 1.0 + step
-                sim.m["budget_step"] = step
+                if float(sim.L("budget.auto_tax_on")) > 0.0:
+                    h["tax_mult"] *= 1.0 + step
+                    sim.m["budget_step"] = step
+    
+                else:
+                    sim.m["budget_step"] = 0.0
+
         cpi_rel = h["cpi_hist"][-1] / cal["cpi_ref"]
         pi = m.get("pi_lag", 0.0) if "pi_lag" in m else float(np.log(h["cpi_hist"][-1] / h["cpi_hist"][-4]) / 3.0)
         h["pay_idx"] *= np.exp(float(sim.L("pub.pay_index")) * pi + float(sim.L("pub.pay_real")) / 12.0)
@@ -105,7 +113,26 @@ class Fiscal:
             a0 = cal.setdefault("alloc_p0", np.asarray(cal["alloc_p"], float).copy())
             a1 = np.asarray(sim.L("plan.next.alloc"), float) * (a0 > 0)
             cal["alloc_p"] = a1 / a1.sum() if a1.sum() > 0 else a0
-        m["Plan"] = cal["Plan0"] * px * bf * float(sim.L("plan.scale")) * plan_mult + h.get("acts_spend", 0.0)      # V3-41: institutions and programmes set up by Acts
+        m["plan_quality"] = float(sim.L("plan.quality"))
+        plan_today = cal["Plan0"] * px * bf * float(sim.L("plan.scale")) * plan_mult
+        if float(sim.L("plan.v2.on")) > 0.0:
+            target_gdp = float(sim.L("plan.target_gdp"))
+            gdp_avg12 = float(np.mean(h["gdp_ring"])) if "gdp_ring" in h and h["gdp_ring"] else cal["gdp0"]
+            plan_base = target_gdp * gdp_avg12 if target_gdp > 0.0 else plan_today
+            fy = h.get("fy", [])[-12:]
+            drev = (float(np.mean([x[3] for x in fy])) - cal["rev0"] * px * ridx) if len(fy) >= 6 else 0.0
+            aid0 = float(cal.get("fin", {}).get("aid0", 0.0))
+            daid = aid0 * (float(sim.L("aid.scale")) - 1.0) * float(sim.m["E"])
+            proj_cred = float(sim.L("credit.proj.lakh_pa")) / 12.0 if float(sim.L("credit.terms")) > 0.0 else 0.0
+            dss = float(m.get("ss_collected", 0.0)) - float(cal.get("ss0", 0.0))
+            m["Plan"] = (plan_base
+                         + float(sim.L("plan.rev_pass")) * max(0.0, drev)
+                         + float(sim.L("plan.aid_pass")) * max(0.0, daid)
+                         + float(sim.L("plan.proj_pass")) * proj_cred
+                         + float(sim.L("plan.ss_pass")) * max(0.0, dss)
+                         + h.get("acts_spend", 0.0))
+        else:
+            m["Plan"] = plan_today + h.get("acts_spend", 0.0)
         m["svc"] = cal["svc0"] * sim.m["E"] * sim.m["import_world"]
         # ration (V3-15): quantity follows population; price is a lever; cost = home procurement at the open price + imports at the landed price
         # V3-48: the ration requirement = the cutover offtake x population x (oz a day / 6 oz) x coverage (dated: the 1 Nov 1964 universal ration, the early 1966 cut)
@@ -179,6 +206,7 @@ class Fiscal:
         m["revenue"] += duty + plant + agri + m.get("slide_revenue", 0.0)          # V3-249: the windfall duty not put into the fund is revenue
         m["ration_subsidy"] = m["proc"] + m["M_gov"] - m["ration_sales"]
         h["fy"].append((m["revenue"], m["W_pub"] + m["transfers"] + m["G_purch"] + m["Plan"] + m["proc"] + m["M_gov"] + m["svc"], m["gdp"], m["revenue"] - m["ration_sales"] - m["tax_se_cash"] * 0.0))
+        h["gdp_ring"] = (h.get("gdp_ring", []) + [float(m["gdp"])])[-12:]
         P = m["posts"]
         P.append(("wage:public", "gov", "hh", m["W_pub"]))
         P.append(("transfer:other", "gov", "hh", m["transfers"]))

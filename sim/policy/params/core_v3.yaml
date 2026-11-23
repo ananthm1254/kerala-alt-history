@@ -380,6 +380,11 @@ levers:
     tier: policy
     unit: share of exports
     value: 0.0
+  budget.auto_tax_on:
+    note: "V3-270: 1 = automatic July tax rate ratchet closes deficit gap to target; 0 = user-budget mode where automatic ratchet is off"
+    tier: policy
+    unit: "0/1"
+    value: 1
   capacity.accelerator:
     note: 'demand-led sectors: capacity moves to output / normal utilisation at this speed (V3-29)'
     tier: calibration
@@ -3634,6 +3639,46 @@ levers:
     tier: calibration
     unit: "months"
     value: 36.0
+  plan.v2.on:
+    note: "V3-270: 1 = Annual Plan size follows fiscal space (revenue buoyancy, aid, project credit, small savings) with user GDP target and project quality/overrun levers; 0 = static real Plan (the old path)"
+    tier: policy
+    unit: "0/1"
+    value: 1
+  plan.rev_pass:
+    note: "V3-270: share of incremental own-tax revenue above baseline current spending routed into Plan capital"
+    tier: policy
+    unit: "share"
+    value: 0.5
+  plan.aid_pass:
+    note: "V3-270: share of incremental external aid above cutover routed into Plan capital instead of substituting for domestic debt"
+    tier: policy
+    unit: "share"
+    value: 0.7
+  plan.proj_pass:
+    note: "V3-270: share of project credit drawn routed into Plan capital"
+    tier: policy
+    unit: "share"
+    value: 1.0
+  plan.ss_pass:
+    note: "V3-270: share of net household small-savings inflows routed into Plan capex"
+    tier: policy
+    unit: "share"
+    value: 0.6
+  plan.target_gdp:
+    note: "V3-270: target Plan size as a share of nominal output (12-month average); 0 = off, neutral"
+    tier: policy
+    unit: "share of output"
+    value: 0.0
+  plan.quality:
+    note: "V3-270: project selection and execution quality (range 0.4-1.3); published as m['plan_quality'] for capital and infrastructure cores"
+    tier: policy
+    unit: "scalar"
+    value: 1.0
+  plan.overrun:
+    note: "V3-270: project gestation and cost overrun multiplier (>= 1.0); multiplies build months and scales completion capital by 1/overrun^0.5"
+    tier: policy
+    unit: "scalar"
+    value: 1.0
   plan.next.on:
     note: "V3-89: PLACEHOLDER, not canon: the plan after the Second Five-Year Plan (which ends 31 Jul 1963) has not been decided; the user sets it in the year cycle. 1 = from plan.next.start the Plan's capital spending is scaled by plan.next.size and follows real output; 0 = the Second Plan's real level for ever (the old path)"
     tier: policy
