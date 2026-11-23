@@ -30,3 +30,24 @@ only for these runs (nothing committed to `core_v3.yaml`). Real growth is real o
    and the extra public capital adds little capacity. Check the Plan capital to capacity link (infra_core, works).
 5. **Devaluation's price response is too strong (engine fault, the known C12).** A 30% devaluation gives a 1963-64 boom (7.3% a year) and
    then a price spiral (CPI 950 in 1971) and a stall (0.3% a year 1965-71). Check against Ceylon 1967 and India 1966.
+
+## The user's East-Asia steer (v2, `sim/gemini-code-1795373887167.yaml`) on today's engine, split by lever tier
+Same runs (seed 1962, plain, commit 1a83bf4d); the two `from "1963-07"` lines read with the colon restored.
+
+| Run | Levers applied | Real growth 1963-71 | 1965-71 | Per head | CPI 1971 | Cover 1971 | Unemployment 1971 |
+|---|---|---|---|---|---|---|---|
+| base | none | 2.40% | 1.87 | 0.95 | 754 | 1.70 | 5.6% |
+| v2, all | all 34 levers | 5.11% | 4.78 | 3.58 | 1,016 | 2.63 | 0.6% |
+| v2, policy tier only | the 25 policy levers | 2.70% | 1.79 | 1.21 | 1,099 | 1.23 | 7.9% |
+| v2, calibration tier only | `labour.elasticity`, `lewis.u_ltp`, `lewis.gamma_w`, `lewis.phi_pi`, `capacity.accelerator`, `rer.band`, `rer.chi1`, `works.epz_*` | 2.91% | 2.49 | 1.44 | 749 | 3.53 | 6.2% |
+| v2 with FDI fixed (`fdi.endo.on` 0) | all | 5.11% | 4.78 | 3.58 | 991 | 2.67 | 0.6% |
+| v2 plus an export zone with curbs from 1966 | all + zone | 5.11% | 4.79 | 3.58 | 997 | 2.39 | 0.6% |
+
+- **The 5% path needs the calibration changes.** Policy alone adds 0.3 points; calibration alone 0.5; together 2.7 (they interact: the
+  policies create demand and exports, the recalibrated labour market and accelerator turn it into capacity and jobs). So the question is
+  an engine one: are the default labour-surplus (Lewis) wage response, the sector labour elasticities and the capacity accelerator right?
+  If the v2 values are the realistic ones they become defaults on evidence (a logged V3-n with sources), not steer settings; if the defaults
+  are right, a Malaysia path is not reachable by policy alone. ENGINE QUESTION (calibration), to settle with data (Hydrogen) and Neon.
+- **Unemployment 0.6% by 1971 on v2** is implausible for Kerala (labour surplus exhausted within ten years): a sign the v2 Lewis values
+  overshoot.
+- **FDI does not matter even on v2** (fault G1): with FDI fixed, endogenous, or a zone drawing Rs 2,524 lakh, growth is 5.11% each time.
