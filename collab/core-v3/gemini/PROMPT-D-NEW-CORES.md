@@ -59,5 +59,9 @@ Gather sourced series (tables with year, value, unit, source) for:
    exports, trawler numbers.
 7. World market shares: Kerala/India share of world cashew, pepper, coir and natural rubber exports, and price elasticity
    estimates from the literature.
+8. FDI competitors, 1960-1985, for Malaysia, Singapore, Taiwan, South Korea, Ceylon/Sri Lanka and India: manufacturing wage
+   in US dollars, manufacturing labour productivity, statutory corporate tax and tax-holiday length, real effective exchange rate
+   index, strike man-days per 1,000 workers, export processing zone opening dates, and inward FDI by year; plus US and Japanese
+   manufacturing FDI into developing Asia by year (the regional pool).
 
 Mark estimates as estimates. Give one combined table per topic.
