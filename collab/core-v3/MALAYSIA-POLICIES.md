@@ -114,3 +114,49 @@ Prompt C goes to Neon (user). The small items, checked against the code:
    - It lowers the Plan's other borrowing.
    - In F2 it raises measured household saving by the part that is not offset (`pf.offset`, Neon range to come).
    - Recorded in the F6 row of `gemini/NEON-ROUND11.md`'s build plan.
+
+## Update (2026-11-23): foreign ownership for every sector (user)
+
+The user asked to bring foreign ownership back, noting that it matters for other industries too. Canon, recorded in `state/decisions.md`
+on main: the European-owned estates pass to Kerala domestic groups during the year runs, with the date and form decided at a halt.
+
+**The 1947 register by sector** (`runs/firms-1938-1947-s1938/sectors.json`, share of capital). "Outside" means Indian owners from outside
+Kerala, who are foreign to the kingdom after 1947.
+
+| Sector | European | Outside (India) | Mission |
+|---|---|---|---|
+| plantations (tea, coffee) | 0.50 | - | - |
+| rubber | 0.22 | - | - |
+| railways | 0.36 | - | - |
+| coir | 0.13 | - | - |
+| minerals | 0.15 | - | - |
+| food and oil | 0.09 | 0.06 | - |
+| textiles | 0.06 | 0.08 | - |
+| engineering | 0.05 | 0.03 | - |
+| chemicals and metals | - | 0.37 | - |
+| cashew | - | 0.08 | - |
+| tiles | - | 0.04 | 0.23 (Basel Mission) |
+
+The harbour, power and finance were wholly state-owned.
+
+**Design: one ownership layer, replacing the estate-only item 2 above.**
+- **Owners.** The share of each v3 sector's operating surplus owned abroad, by owner: European, India and new FDI.
+  - Map the register's sectors onto the 13 v3 sectors by capital weight.
+  - Carry the 1947 shares to 1961, an ASSUMPTION.
+  - The mission share is treated as domestic. The Basel Mission's tile works passed to the Commonwealth Trust, Indian-registered.
+- **Profit outflow.** Each month the foreign-owned share of surplus x `own.payout` leaves:
+  - the European share to the rest of the world, kind `transfer:profit_abroad`;
+  - the India share through the India settlement, which is still a balance-of-payments outflow.
+- **Neutrality.** The cutover outflow is folded into the calibrated 1961 flows, as in item 2. Only the change in shares, and the profit on new
+  FDI, moves money, so the cutover month is unchanged.
+- **Levers.**
+  - `own.foreign_share.<sector>` and `own.india_share.<sector>`, dated.
+  - A sale: `own.sale` (sector, owner, share, date, price multiple, buyer: domestic groups or the state).
+    - Domestic groups pay out of firm deposits, which can draw bank credit after F3.
+    - The state pays from the budget.
+    - In both cases the payment leaves in foreign exchange.
+  - `own.cap` with a date: a dilution rule, like the old engine's `rule_foreign_ownership_dilution` (India's FERA 1973 band). Foreign
+    owners above the cap sell the excess to domestic groups.
+- **Where new FDI goes.** New FDI (`fdi.lakh_pa` now, the Prompt C mechanism later) adds to the foreign share of its sector. This replaces the
+  separate `fdi_stock` repatriation, so there is one profit outflow.
+- **Build order.** After F1 lands. The Prompt C FDI design will plug into this layer.
