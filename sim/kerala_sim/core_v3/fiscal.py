@@ -84,6 +84,8 @@ class Fiscal:
                 gap = (spd - rev) - float(sim.L("budget.deficit_target_gdp")) * gdp
                 if float(sim.L("fiscal.aid_in_gap.on")) > 0.0:                    # V3-275 (Neon G5): Plan spending paid by extra aid and project credit is financed, not a gap for the tax step
                     gap -= float(sim.L("fiscal.aid_in_gap.share")) * float(sum(h.get("ext_fin", [])[-12:]))
+                elif float(sim.L("pf.on")) > 0.0:
+                    gap -= float(sum(h.get("ext_fin", [])[-12:]))
                 step = float(np.clip(float(sim.L("budget.step_gain")) * gap / max(scal, 1e-9), -float(sim.L("fix.ratchet_down_frac")) * float(sim.L("budget.step_max")) if float(sim.L("fix.ratchet_down.on")) > 0.0 else 0.0, float(sim.L("budget.step_max"))))
                 if float(sim.L("budget.auto_tax_on")) > 0.0:
                     h["tax_mult"] *= 1.0 + step
@@ -103,6 +105,20 @@ class Fiscal:
         m["W_pub"] = cal["W_pub0"] * h["pay_idx"] * (1.0 + float(sim.L("pub.emp_growth"))) ** (n / 12.0)
         if float(sim.L("payroll.on")) > 0.0:                                          # V3-254: the six cadres rebuild the public wage bill
             sim.payroll.plan(sim)
+        if float(sim.L("pf.on")) > 0.0:                                              # V3-281: Employees' Provident Fund payroll saving
+            sec_indices = list(sim.L("pf.sectors")) if "pf.sectors" in sim.levers.t else [6, 7, 8, 9, 10, 12]
+            wb_sec = float(np.sum(s.sec.wage_bill[sec_indices]))
+            W_cov = float(sim.L("pf.formal_share")) * wb_sec + float(m["W_pub"])
+            ee = float(sim.L("pf.rate_ee")) * W_cov
+            er = float(sim.L("pf.rate_er")) * W_cov
+            stock_prev = float(h.get("pf_stock", 0.0))
+            int_pf = (float(sim.L("pf.rate")) / 12.0) * stock_prev
+            withdraw = (float(sim.L("pf.withdraw")) / 12.0) * stock_prev
+            net_inflow = ee + er + int_pf - withdraw
+            to_plan = float(sim.L("plan.pf_pass")) * net_inflow
+            m["pf"] = {"W_cov": W_cov, "ee": ee, "er": er, "stock": stock_prev + net_inflow, "to_plan": to_plan}
+        else:
+            m["pf"] = None
         m["transfers"] = cal["T0"] * px * bf * pop_idx
         qh = h.get("q")                                                            # V3-90: the real output index (12-month EMA over the cutover) that spending can follow
         if qh is not None and "q0" in cal:
@@ -128,6 +144,8 @@ class Fiscal:
             proj_cred = float(sim.L("credit.proj.lakh_pa")) / 12.0 if float(sim.L("credit.terms")) > 0.0 else 0.0
             dss = float(m.get("ss_collected", 0.0)) - float(cal.get("ss0", 0.0))
             ext = float(sim.L("plan.aid_pass")) * max(0.0, daid) + float(sim.L("plan.proj_pass")) * proj_cred
+            if float(sim.L("pf.on")) > 0.0 and "pf" in m and m["pf"] is not None:
+                ext += float(m["pf"]["to_plan"])
             h.setdefault("ext_fin", []).append(ext)
             del h["ext_fin"][:-12]
             m["Plan"] = (plan_base
@@ -135,6 +153,7 @@ class Fiscal:
                          + float(sim.L("plan.aid_pass")) * max(0.0, daid)
                          + float(sim.L("plan.proj_pass")) * proj_cred
                          + float(sim.L("plan.ss_pass")) * max(0.0, dss)
+                         + (float(m["pf"]["to_plan"]) if (float(sim.L("pf.on")) > 0.0 and "pf" in m and m["pf"] is not None) else 0.0)
                          + h.get("acts_spend", 0.0))
         else:
             m["Plan"] = plan_today + h.get("acts_spend", 0.0)

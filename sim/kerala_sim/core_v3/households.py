@@ -437,6 +437,14 @@ class Households:
         R = sh[..., 3] * remit
         Ynet = gross - tax
         Yd = Ynet - R                                               # disposable income excluding remittances (Gemini part 1)
+        if float(sim.L("pf.on")) > 0.0 and "pf" in m and m["pf"] is not None:
+            ee = float(m["pf"]["ee"])
+            sec_indices = list(sim.L("pf.sectors")) if "pf.sectors" in sim.levers.t else [6, 7, 8, 9, 10, 12]
+            sec_priv_wb = float(np.sum(s.sec.wage_bill[sec_indices]))
+            w_cell = float(sim.L("pf.formal_share")) * sec_priv_wb * sh[..., 0] + m["W_pub"] * sh[..., 1]
+            ee_cell = ee * (w_cell / max(float(w_cell.sum()), 1e-9))
+            pf_deduct = ee_cell * (1.0 - float(sim.L("pf.crowd_out")))
+            Yd = Yd - pf_deduct
         m["tax_hh"] = float(tax.sum())
         c.gross, c.tax, c.income = gross, tax, Ynet
         # ---- seasonal index from the trailing 12 months of the cell's own income, expected income, consumption

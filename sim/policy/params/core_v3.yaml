@@ -7234,3 +7234,48 @@ levers:
     tier: calibration
     unit: "month"
     value: "1965-11"
+  pf.on:
+    note: "V3-281: 1 = Employees' Provident Fund payroll saving finances Plan spending without bank borrowing; 0 = off"
+    tier: policy
+    unit: switch
+    value: 0
+  pf.formal_share:
+    note: "V3-281: share of private employment in sectors 6-10 and 12 covered by the Provident Fund (formal payroll share)"
+    tier: calibration
+    unit: share
+    value: 0.35
+  pf.rate_ee:
+    note: "V3-281: employee contribution rate deducted from disposable income (5% of covered payroll)"
+    tier: policy
+    unit: rate
+    value: 0.05
+  pf.rate_er:
+    note: "V3-281: employer contribution rate paid by firms to the fund (5% of covered payroll)"
+    tier: policy
+    unit: rate
+    value: 0.05
+  pf.rate:
+    note: "V3-281: annual interest rate credited to Provident Fund balances by the government"
+    tier: policy
+    unit: "rate a year"
+    value: 0.04
+  pf.withdraw:
+    note: "V3-281: annual withdrawal rate (retirement and separation payouts back to households)"
+    tier: calibration
+    unit: "rate a year"
+    value: 0.02
+  pf.crowd_out:
+    note: "V3-281: share of employee contribution offset by reduced voluntary household saving (consumption falls by (1 - crowd_out) x ee)"
+    tier: calibration
+    unit: share
+    value: 0.35
+  pf.sectors:
+    note: "V3-281: sectors covered by private formal payroll (sectors 6-10 and 12)"
+    tier: calibration
+    unit: indices
+    value: [6, 7, 8, 9, 10, 12]
+  plan.pf_pass:
+    note: "V3-281: share of net Provident Fund inflow passed through to expand Plan spending (the remaining 15% reduces bank borrowing)"
+    tier: policy
+    unit: share
+    value: 0.85

@@ -1,4 +1,4 @@
-status: open
+status: done
 runner: agy (Gemini Flash), branch agy/T-0150 from exp/core-v3
 created: 2026-11-24 by Claude (Neon growth review G, item G8)
 
