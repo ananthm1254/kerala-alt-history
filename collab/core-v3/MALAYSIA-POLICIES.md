@@ -83,12 +83,24 @@ Prompt C goes to Neon (user). The small items, checked against the code:
      - The cost is paid government to households, added to `m["transfers"]` after `fiscal.plan`, as `hazard_core` does.
    - **Off path.** Bit-identical at 0. Oil palm is not a crop in the model; adding it is a later build if the user wants an oil-palm push.
 2. **Foreign ownership of the estates, and a buy-out: engine fault, build after F1.**
+   - **The old World engine (checked at the user's question).**
+     - It holds foreign ownership in two places:
+       - the company register: `foreign_sterling` owners, whose dividends are published in `finance.companies`;
+       - the prod layer's split of operating surplus by owner type: household, group, state, foreign, co-operative (`prod.dist`).
+     - Neither posts money abroad:
+       - the register's dividends are read only for the share of investment that is financed (`firms_agent`);
+       - the households engine uses the owner split only to place household surplus across divisions and classes. These are shares;
+         `econ` keeps the totals.
+     - I found no profit outflow among the World engine's balance-of-payments posts (`econ_m`), so the foreign share decided who in
+       Kerala got the income, not whether it left. This was traced by search, not by a run.
+     - v3 ported neither.
    - **Check.** All plantation profit goes to Kerala households as drawings. Nothing is remitted abroad, and `fdi.repat` acts only on new FDI
      (its stock starts at 0). The 1961 calibration of incomes and the balance of payments matches the data, so the real remittances of the
      British estates are folded into the calibrated flows.
    - **Build (neutral by construction).** Model only the change from the cutover ownership:
-     - `estate.foreign_share` by crop, a dated lever. The cutover values are ESTIMATES: tea about 0.7 (Kannan Devan under Finlay, Malayalam
-       Plantations, Harrisons), rubber about 0.25, coffee about 0.15.
+     - `estate.foreign_share` by crop, a dated lever. The cutover values come from the World engine's firms run
+       (`runs/firms-1938-1947-s1938/sectors.json`, the 1947 capital by owner): European owners held 0.50 of the tea and coffee estates'
+       capital and 0.22 of rubber. Carry them to 1961 unchanged, an ASSUMPTION; Indian buyers took over some sterling estates in the 1950s.
      - A buy-out lowers it.
      - The government pays `estate.price_mult` (GUESS 5) x the share's annual profit abroad, in foreign exchange, funded by the budget.
      - Thereafter it receives that profit share as non-tax revenue, instead of it leaving the country.
