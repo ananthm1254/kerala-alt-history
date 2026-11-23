@@ -174,7 +174,7 @@ class Fiscal:
         plant = float(sim.L("tax.plantation.rate")) * float(m["out"][1])
         agri = float(sim.L("tax.agri_income.rate")) * max(0.0, float(m["surplus"][:3].sum()) - float(sim.L("tax.agri_income.exempt_lakh")))
         m["tax_new"] = {"export_duty": duty, "plantation": plant, "agri_income": agri}
-        m["revenue"] += duty + plant + agri
+        m["revenue"] += duty + plant + agri + m.get("slide_revenue", 0.0)          # V3-249: the windfall duty not put into the fund is revenue
         m["ration_subsidy"] = m["proc"] + m["M_gov"] - m["ration_sales"]
         h["fy"].append((m["revenue"], m["W_pub"] + m["transfers"] + m["G_purch"] + m["Plan"] + m["proc"] + m["M_gov"] + m["svc"], m["gdp"], m["revenue"] - m["ration_sales"] - m["tax_se_cash"] * 0.0))
         P = m["posts"]
@@ -189,6 +189,8 @@ class Fiscal:
         P.append(("tax:indirect", "firm", "gov", m["tax_ind_cash"]))
         P.append(("tax:state_enterprises", "firm", "gov", m["tax_se_cash"]))
         P.append(("tax:direct", "hh", "gov", m["tax_hh"]))
+        if m.get("slide_duty"):
+            P.append(("tax:windfall_duty", "firm", "gov", m["slide_duty"]))
         if m["tax_new"]["export_duty"] or m["tax_new"]["plantation"] or m["tax_new"]["agri_income"]:
             P.append(("tax:export_duty", "firm", "gov", m["tax_new"]["export_duty"]))
             P.append(("tax:plantation", "firm", "gov", m["tax_new"]["plantation"]))

@@ -111,6 +111,11 @@ class LedgerV3:
             self.pay("gov", holder, -a, cash=False)
         self._add(holder, instr, a); self._add("gov", instr, -a)
 
+    def fund_move(self, a: float) -> None:
+        """V3-249: the treasury puts `a` into (a < 0: takes out of) its Commodity Stabilisation Fund account at the RBK: deposits become the fund claim; net financial assets unchanged."""
+        self._add("gov", "deposits", -a); self._add("rbk", "deposits", a)
+        self._add("gov", "fund", a); self._add("rbk", "fund", -a)
+
     def to_currency(self, holder: str, a: float) -> None:
         """Holder converts deposits into notes (a < 0: notes into deposits); banks pay or receive reserves."""
         self._add(holder, "deposits", -a); self._add("bank", "deposits", a)

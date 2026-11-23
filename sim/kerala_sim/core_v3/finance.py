@@ -188,6 +188,8 @@ class Finance:
                         break
         for kind, frm, to, a in P:
             L.flow(kind, frm, to, float(a))
+        if m.get("slide_fund_move"):
+            L.fund_move(float(m["slide_fund_move"]))                                       # V3-249: the Commodity Stabilisation Fund account at the RBK
         # ---- financial side: government borrowing and redemptions
         aid = fc["aid0"] * float(sim.L("aid.scale")) * m["E"]
         red_dom = fc["red_dom"] * -L.p("gov", "gov_debt_dom")
