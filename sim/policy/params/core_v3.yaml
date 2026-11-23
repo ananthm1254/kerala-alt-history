@@ -6167,3 +6167,106 @@ levers:
     tier: calibration
     unit: [lo, hi]
     value: [0.3, 3.0]
+  abkari.on:
+    note: "V3-258: 1 = the abkari core (licensed and illicit liquor, prohibition by division, tappers, methanol) scales fiscal's excise line by the ratio of its revenue index to a cutover-policy reference path; 0 = the old excise line, bit-identical"
+    tier: calibration
+    unit: switch
+    value: 1
+  abkari.dry:
+    note: "V3-258: the DATED PROHIBITION LEVER: the share of each division's population living under prohibition. Real-history default (Hydrogen item 3: Malabar and 4 Travancore-Cochin taluks dry until 1 May 1967, Act 10 of 1967, about 58 percent of the area): Malabar and Canara 1.0 (Canara's South Kanara part was under Madras prohibition: GUESS), Travancore 0.04 (the 4 taluks: GUESS of their population share), lifted statewide from 1967-05. Canon-sensitive: the year cycle decides at its halts"
+    tier: policy
+    unit: share by division
+    value: {travancore: 0.04, cochin: 0.0, malabar: 1.0, canara: 1.0, islands: 0.0}
+    changes:
+    - from: 1967-05
+      value: {travancore: 0.0, cochin: 0.0, malabar: 0.0, canara: 0.0, islands: 0.0}
+  abkari.enforcement:
+    note: "V3-258: excise enforcement intensity (Neon 0.45; the state-capacity core's enforcement is not read: held)"
+    tier: policy
+    unit: index 0-1
+    value: 0.45
+  abkari.duty_rel:
+    note: "V3-258: duty level against the 1961 schedule, order toddy (tree tax), arrack, foreign liquor; a dated policy lever, 1.0 at the cutover (Neon's Rs 12 tree tax, Rs 4.5 arrack, Rs 18 foreign are 1962 values and are the base)"
+    tier: policy
+    unit: x
+    value: [1.0, 1.0, 1.0]
+  abkari.eta:
+    note: "V3-258: income elasticity of demand, order toddy, arrack, foreign liquor (GUESSES: 0.3, 0.6, 1.2; Neon gave none)"
+    tier: calibration
+    unit: elasticity
+    value: [0.3, 0.6, 1.2]
+  abkari.eps:
+    note: "V3-258: price elasticity of demand, order toddy, arrack, foreign liquor (GUESSES: 0.4, 0.6, 0.8)"
+    tier: calibration
+    unit: elasticity
+    value: [0.4, 0.6, 0.8]
+  abkari.cost_sh:
+    note: "V3-258: the cost share of the retail price at the cutover, order toddy, arrack, foreign (GUESS: 0.30, 0.25, 0.30)"
+    tier: calibration
+    unit: share
+    value: [0.30, 0.25, 0.30]
+  abkari.duty_sh:
+    note: "V3-258: the duty share of the retail price at the cutover, order toddy (tree tax), arrack, foreign (GUESS: 0.15, 0.45, 0.55; the rest is margin and kist)"
+    tier: calibration
+    unit: share
+    value: [0.15, 0.45, 0.55]
+  abkari.q0:
+    note: "V3-258: whole-population demand at the cutover in arrack-equivalent units, order toddy, arrack, foreign (GUESS: toddy 1.5, arrack 1.0, foreign 0.1; Hydrogen's litres 1968-69 are toddy 42 and arrack 4.8 million but in different strengths). Only ratios enter, through the illicit volume"
+    tier: calibration
+    unit: index
+    value: [1.5, 1.0, 0.1]
+  abkari.p_ill:
+    note: "V3-258: the illicit price against the CPI-deflated licensed arrack price (GUESS 0.6)"
+    tier: calibration
+    unit: x
+    value: 0.6
+  abkari.s_ill_wet:
+    note: "V3-258: the illicit share of wet districts at the cutover (Neon band 15-30 percent; midpoint 0.22)"
+    tier: calibration
+    unit: share
+    value: 0.22
+  abkari.b1:
+    note: "V3-258: the logit slope of the illicit share on the licensed arrack price gap (GUESS 2.0)"
+    tier: calibration
+    unit: logit
+    value: 2.0
+  abkari.b2:
+    note: "V3-258: the logit fall of the illicit share per unit of enforcement (GUESS 1.5)"
+    tier: calibration
+    unit: logit
+    value: 1.5
+  abkari.sigma_proh:
+    note: "V3-258: the share of desired demand that dry districts meet from illicit sources (Neon's sigma_proh; GUESS 0.7: Neon's illicit share band 55-80 percent in dry districts)"
+    tier: calibration
+    unit: share
+    value: 0.7
+  abkari.rev_w:
+    note: "V3-258: the cutover weights of arrack, toddy and foreign liquor in the excise revenue (Hydrogen item 3, 1970-71 heads: about 48, 37 and 15 percent: an estimate applied to 1961)"
+    tier: calibration
+    unit: share
+    value: [0.48, 0.37, 0.15]
+  abkari.meth_per_decade_dry:
+    note: "V3-258: methanol incidents a decade at the cutover (about 4: Hydrogen's ~110 hooch deaths over 1957-66 at about 25 deaths an incident)"
+    tier: calibration
+    unit: incidents per decade
+    value: 4.4
+  abkari.theta_crack:
+    note: "V3-258: Neon's crackdown paradox: the rise of methanol incidents per unit of enforcement (GUESS 0.5)"
+    tier: calibration
+    unit: x
+    value: 0.5
+  abkari.meth_deaths:
+    note: "V3-258: deaths per methanol incident (Neon: 15-40; midpoint 25)"
+    tier: calibration
+    unit: deaths
+    value: 25.0
+  abkari.tappers0:
+    note: "V3-258: registered toddy tappers at the cutover: 38,500 (Hydrogen item 3, Census 1961; an estimate; 56,200 in 1971)"
+    tier: calibration
+    unit: workers
+    value: 38500.0
+  abkari.ramp_months:
+    note: "V3-258: months a change of the prohibition lever takes to reach the licensed trade (shops are auctioned each April and open over the first cycles: Hydrogen's licensed shops rose 1,960 in 1960-61 to 3,670 in 1968-69); the effective dry share moves at 1/ramp a month. GUESS 24"
+    tier: calibration
+    unit: months
+    value: 24
