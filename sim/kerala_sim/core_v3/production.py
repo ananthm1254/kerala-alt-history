@@ -93,12 +93,29 @@ class Production:
         h["q_sa_ema"] = (1.0 - hw) * h["q_sa_ema"] + hw * q_sa if "q_sa_ema" in h else cal["n0"].copy()
         ratio = np.where(cal["n0"] > 0, h["q_sa_ema"] / np.maximum(cal["n0"], 1e-9), 1.0)
         L = cal["emp0"] * ratio ** theta
+        if float(sim.L("labour.pool.on")) > 0.0:
+            theta_p = np.array(sim.L("labour.pool.theta"), float)
+            K = sim.m.get("K")
+            if K is not None:
+                K_arr = np.asarray(K, float)
+                K0 = cal.setdefault("K0", K_arr.copy())
+                L_prev = h.get("L_s_prev", cal["emp0"])
+                d_ln_kl = np.log(np.maximum(K_arr / np.maximum(L_prev, 1e-9), 1e-9) / np.maximum(K0 / np.maximum(cal["emp0"], 1e-9), 1e-9))
+                offset = float(sim.L("labour.pool.gamma_prod")) * np.maximum(0.0, d_ln_kl)
+                h["K_prev"] = K_arr.copy()
+            else:
+                offset = 0.0
+            L = cal["emp0"] * (ratio ** theta_p) * np.exp(-offset)
         L[PAE] = cal["emp0"][PAE] * ((1.0 + float(sim.L("pub.emp_growth"))) ** (n / 12.0) if "payroll" not in sim.m else sim.m["payroll"]["idx"])          # V3-254: the cadre total carves the public pool out of the old growth path
         m["L_s"] = L
+        h["L_s_prev"] = L.copy()
         # wage index: indexation to lagged inflation, a Phillips term on last month's unemployment, trend real growth
         pi = m.get("pi_lag", 0.0)
         u_ref = cal.get("u_ref", s.marks["unemployment_rate"])
         u_prev = h.get("u_prev", u_ref)
+        if float(sim.L("labour.pool.on")) > 0.0:
+            u_ref = cal.get("u_gen_ref", u_ref)
+            u_prev = h.get("u_gen_prev", u_ref)
         if float(sim.L("foodp.on")) > 0:                  # V3-45: EMA-lagged indexation, W = W_{t-1} exp(beta pi_bar + psi (u0 - u) + g_A)
             ch = h["cpi_hist"]
             pi1 = float(np.log(ch[-1] / ch[-2])) if len(ch) >= 2 else 0.0

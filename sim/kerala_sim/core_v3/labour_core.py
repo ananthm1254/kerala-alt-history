@@ -161,6 +161,9 @@ class LabourCore:
         da_rise = max(0.0, float(ch[-3] / ch[-4] - 1.0)) if len(ch) >= 4 else 0.0              # the CPI rise of month t-3 (3-month DA lag)
         u_ref = s.cal.get("u_ref", s.marks["unemployment_rate"])
         du = float(h.get("u_prev", u_ref)) - float(u_ref)
+        if float(sim.L("labour.pool.on")) > 0.0:
+            u_ref = s.cal.get("u_gen_ref", u_ref)
+            du = float(h.get("u_gen_prev", u_ref)) - float(u_ref)
         gov = self._gov_blocs(sim)
         lit = self._lit(sim)
         shocks = bool(sim.shocks)
