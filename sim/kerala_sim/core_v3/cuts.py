@@ -15,6 +15,28 @@ RUNS = {
     "1960-12": "world-1960-01_1960-12-steer-s1960",
 }
 _WORLDS: dict = {}
+V3_PREFIX = "v3:"                                                # V3-264: the cut kind of a year approved on v3, "v3:1962-12" (from 1963 the start is v3's own approved December)
+
+
+APPROVED = OUT.parent / "runs" / "v3-approved"                    # where `core_v3.year approve` writes (uncommitted pickles)
+
+
+def is_v3_cut(cut: str) -> bool:
+    return str(cut).startswith(V3_PREFIX)
+
+
+def v3_cut_path(cut: str) -> Path:
+    """The approved pickle of a `v3:YYYY-12` cut (the whole Sim, written by core_v3.year approve)."""
+    return APPROVED / str(cut)[len(V3_PREFIX):] / "sim.pkl"
+
+
+def load_v3_cut(cut: str):
+    """The approved v3 Sim of a `v3:YYYY-12` cut. The sim keeps the cutover label of the World cut it started from (every core's baselines are relative to it)."""
+    import pickle
+    p = v3_cut_path(cut)
+    if not p.is_file():
+        raise FileNotFoundError(f"no approved v3 state for {cut} ({p}); approve that year first (python -m kerala_sim.core_v3.year approve RUN)")
+    return pickle.loads(p.read_bytes())
 
 
 def cut_of(x) -> str:

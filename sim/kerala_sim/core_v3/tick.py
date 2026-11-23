@@ -13,7 +13,7 @@ from kerala_sim.world.rng import stream
 
 from .crop_core import CropCore
 from .demography import Demography
-from .cuts import DEFAULT, apply_overlay, cache, cut_of, months_since
+from .cuts import DEFAULT, apply_overlay, cache, cut_of, is_v3_cut, load_v3_cut, months_since
 from .cuts import world as world_at
 from .export import export_state
 from .finance import Finance
@@ -214,6 +214,9 @@ def load_state(cut: str = DEFAULT) -> V3State:
 
 
 def build(seed: int = 1962, shocks: bool = False, levers: Levers | None = None, state: V3State | None = None, politics: bool = False, growth: bool = True, legislature: bool = False, government: bool = False, land: bool = False, society: bool = False, cut: str = DEFAULT) -> Sim:
+    if is_v3_cut(cut):                                                             # V3-264: a year approved on v3: the whole Sim, as pickled at its December
+        sim = load_v3_cut(cut); sim.seed, sim.shocks = int(seed), bool(shocks)
+        return sim
     st = (state or load_state(cut)).copy()
     lv = levers or Levers.load()
     apply_overlay(lv, st)                                                          # V3-73: cut-specific calibration values (none at 1961-12)

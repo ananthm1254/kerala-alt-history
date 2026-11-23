@@ -1,0 +1,504 @@
+"""The year-cycle adapter of core v3 (V3-1962-PLAN section 1; V3-264): the World CLI's verbs on v3.
+
+    python -m kerala_sim.core_v3.year kickoff 1962 [--seeds 20]
+    python -m kerala_sim.core_v3.year propose 1962
+    python -m kerala_sim.core_v3.year run 1962 --stop-at 1962-12 [--seed 1962] [--path approved] [--force]
+    python -m kerala_sim.core_v3.year resume RUN [--stop-at 1962-12]
+    python -m kerala_sim.core_v3.year check RUN
+    python -m kerala_sim.core_v3.year approve RUN
+    python -m kerala_sim.core_v3.year lookahead 1962 --to 1962-09
+
+A year starts from the approved state of the year before: `sim/runs/v3-approved/YYYY-12/sim.pkl` (the whole `Sim`, pickled; the cut kind `v3:YYYY-12` in cuts.py)
+and, for 1962, from the approved 1961 World (the default cut 1961-12). The steer (`sim/steer/YYYY.yaml`, the main checkout, read only) is applied by steer_v3
+on the path "approved"; every item is applied once (ids kept in `state.hist["steer_done"]`), so `resume` can reread the file the halt's answers were added to.
+The run dir is the World's shape (`inputs.yaml`, `months.json`, `indicators.csv`, `summary.md`, `check.md`, `reports/`, `snapshots/YYYY-MM/sim.pkl`, plus `halts/`
+and `state.json`). Run dirs are not committed (.gitignore `sim/runs/v3-[!a]*/`; the approved pickles likewise).
+
+Halts (1.2 of the plan): the budget month (steer `parliament.halt_sessions`, default [budget]), the campaign month of an election, and the major draws: a hazard with
+deaths above `year.halt.hazard_deaths`, a bank capital loss in one month above `year.halt.fail_lakh`, a ministry falling, a constitutional bill reaching a vote, the
+cover rule's devaluation halt, and any core appending to `sim.m["halts"]` (the Food Security Corporation's debt ceiling, V3-267). A halt stops the run after that month,
+writes `halts/YYYY-MM.md` and saves the pickle; `resume` steps on from the next month."""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime
+import json
+import pickle
+import shutil
+import sys
+from pathlib import Path
+
+import numpy as np
+
+from . import cuts, steer_v3
+from .tick import Sim, build, next_label
+
+SIMDIR = Path(__file__).resolve().parents[2]
+RUNS = SIMDIR / "runs"
+FLAGS = dict(politics=True, legislature=True, government=True, land=True, society=True)
+SESSION_MONTH = {"spring": "02", "budget": "06", "winter": "11"}
+FIRST_WORLD_YEAR = 1962                                                  # the first year that starts from the approved World (the default cut 1961-12)
+
+
+def _jsonable(o):
+    if hasattr(o, "tolist"):
+        return o.tolist()
+    if isinstance(o, (set, tuple)):
+        return list(o)
+    return str(o)
+
+
+# ---------------------------------------------------------------- starting states
+def approved_dir(year: int) -> Path:
+    return cuts.APPROVED / f"{year}-12"
+
+
+def approved_path(year: int) -> Path:
+    return cuts.v3_cut_path(f"v3:{year}-12")
+
+
+def run_dir_name(year: int, seed: int) -> str:
+    return f"v3-{year}-01_{year}-12-steer-s{seed}"
+
+
+def load_steer(year: int) -> dict:
+    try:
+        return steer_v3.load(year) or {}
+    except FileNotFoundError:
+        return {}
+
+
+def carry_open_bills(sim: Sim, prev_steer: dict) -> list:
+    """D1 (V3-264): the World's kernel already holds the pinned bills still open at the cut, but their effects live in the legislature core's `inline` table,
+    which a World cut does not carry. Re-register the effects of every pinned bill of the previous year's steer that is open in the kernel."""
+    leg, out = getattr(sim, "legislature", None), []
+    if leg is None:
+        return out
+    for sh in prev_steer.get("shocks") or []:
+        v = sh.get("value") or {}
+        if v.get("type") != "pinned_bill":
+            continue
+        key = f"pinned-{sh['id']}"
+        b = leg.leg.bills.get(key)
+        if b is not None and b.status == "open" and key not in leg.inline:
+            leg.inline[key] = {"id": sh["id"], "effects": list(v.get("effects") or []), "commence": v.get("commence"), "title": b.title}
+            out.append(f"{sh['id']} (pass by {v.get('pass_by')}, commence {v.get('commence')})")
+    return out
+
+
+def start_sim(year: int, seed: int | None = None, shocks: bool = False) -> tuple[Sim, list]:
+    """The sim at 1 January `year`: the approved pickle of year-1, or the approved World cut for the first year."""
+    seed = int(seed if seed is not None else year)
+    p = approved_path(year - 1)
+    if p.is_file():
+        sim = build(seed=seed, shocks=shocks, cut=f"v3:{year - 1}-12")          # the cut kind v3:YYYY-12 (cuts.py): the approved Sim
+        return sim, [f"approved v3 state {year - 1}-12 ({p})"]
+    if year != FIRST_WORLD_YEAR:
+        raise SystemExit(f"no approved v3 state for {year - 1}-12 ({p}); approve {year - 1} first")
+    sim = build(seed=seed, shocks=shocks, **FLAGS)
+    carried = carry_open_bills(sim, load_steer(year - 1))
+    return sim, [f"approved World 1961-12 (cut), open pinned bills carried: {', '.join(carried) or 'none'}"]
+
+
+def apply_steer(sim: Sim, steer: dict, path: str = "approved", year: int | None = None) -> list:
+    """steer_v3.apply for the items not applied yet (idempotent, so resume can reread an extended steer)."""
+    done = sim.state.hist.setdefault("steer_done", set())
+    rows: list = []
+    sub: dict = {"year": steer.get("year", year or 0)}
+    ids: list = []
+    for k in ("directives", "shocks"):
+        items = [x for x in steer.get(k) or [] if x.get("id", "?") not in done]
+        if items:
+            sub[k] = items; ids += [x.get("id", "?") for x in items]
+    cab = [c for c in steer.get("cabinet") or [] if f"cab:{c.get('name')}:{c.get('from')}" not in done]
+    if cab:
+        sub["cabinet"] = cab; ids += [f"cab:{c.get('name')}:{c.get('from')}" for c in cab]
+    el = {k: v for k, v in (steer.get("elections") or {}).items() if f"elections.{k}" not in done}
+    if el:
+        sub["elections"] = el; ids += [f"elections.{k}" for k in el]
+    if len(sub) > 1:
+        rows = steer_v3.apply(sim, sub, path=path, budget=False)
+    done.update(ids)
+    sim.state.hist.setdefault("steer_rows", []).extend(rows)
+    return rows
+
+
+# ---------------------------------------------------------------- the month's record
+def post_rows(m: dict) -> list:
+    return [{"kind": k, "frm": a, "to": b, "amount_lakh": round(float(v), 5), "engine": "core_v3"} for k, a, b, v in m["posts"]]
+
+
+def indicators(sim: Sim, r: dict) -> dict:
+    """The World's indicator names where v3 has the figure (the mapping table; columns with no v3 owner are left out, see summary.md)."""
+    m, s = sim.m, sim.state
+    pw = getattr(getattr(sim, "politics", None), "pw", None)
+    ind = {"period": r["label"], "econ_m_output_value_lakh": r["gdp"], "cpi_1939_100": r["cpi"], "rbk_cover_months": r["cover"], "labour_unemployment_pct": 100.0 * r["unemployment"],
+           "hh_poverty_pct": 100.0 * r["poverty"], "population_m": r["pop"] / 1e6, "ledger_rbk_reserves_lakh": r["reserves"], "ration_sales_lakh": r["ration_sales"],
+           "ration_subsidy_lakh": r["ration_subsidy"], "ration_procurement_lakh": float(m["proc"] + m["M_gov"]), "export_total_lakh": r["X"], "imports_total_lakh": r["M"],
+           "revenue_total_lakh": r["revenue"], "rice_price_p0": float(m["p"][0]), "ration_price": float(m["P_r"]), "gov_deficit_lakh": float(m.get("gov_deficit", 0.0)),
+           "bank_capital_lakh": float(m["bank_capital"]), "bank_loans_lakh": r["loans"], "bank_deposits_lakh": r["deposits"]}
+    if r.get("approval") is not None:
+        ind["govt_approval_pct"] = 100.0 * float(r["approval"])
+    if pw is not None:
+        for k, v in pw.intention().items():
+            ind[f"intention_{k}"] = round(100.0 * float(v), 3)
+    if m.get("literacy") is not None:
+        ind["adult_literacy"] = float(m["literacy"])
+    return ind
+
+
+def month_json(sim: Sim, r: dict) -> dict:
+    h = sim.state.hist
+    ev = [{"date": f"{r['label']}", "section": "politics", "marker": "(S: v3)", "text": t} for t in (getattr(sim.legislature, "log", []) or []) if str(t).startswith(r["label"])]
+    return {"events": ev, "indicators": indicators(sim, r), "posts": post_rows(sim.m), "checks": {k: float(v) for k, v in r["checks"].items() if isinstance(v, (int, float, np.floating))},
+            "halts": [list(x) for x in sim.m.get("halts", [])]}
+
+
+# ---------------------------------------------------------------- halts
+def _seen(sim: Sim) -> dict:
+    h = sim.state.hist
+    if "year_seen" not in h:
+        leg = sim.legislature.leg
+        h["year_seen"] = {"gov": tuple(sorted(leg.house.gov)), "pm": leg.house.pm, "const": {k: (b.stage, b.status) for k, b in leg.bills.items() if b.kind == "constitutional"}, "bank_cap": float(sim.m.get("bank_capital", 0.0)) if sim.m else None}
+    return h["year_seen"]
+
+
+def prime_seen(sim: Sim) -> None:
+    _seen(sim)
+
+
+def detect_halts(sim: Sim, steer: dict) -> list:
+    """The halts that fire after this month's step, as (kind, text)."""
+    L, label, m = sim.L, sim.state.label, sim.m
+    out: list = []
+    seen = _seen(sim)
+    if float(L("year.halt.on")) <= 0:
+        return out
+    sessions = (steer.get("parliament") or {}).get("halt_sessions") or ["budget"]
+    for ses in sessions:
+        mo = SESSION_MONTH.get(str(ses))
+        if mo and label[5:7] == (mo if ses != "budget" else f"{int(L('year.halt.budget_month')):02d}"):
+            out.append(("session", f"the {ses} halt: {'the July budget and the Annual Plan tranche, with the budget session order paper' if ses == 'budget' else 'the session order paper'}"))
+    for y, e in (steer.get("elections") or {}).items():
+        em = str(e.get("month") or "")
+        if em:
+            yy, mm = int(em[:4]), int(em[5:7]) - int(L("year.halt.campaign_lead"))
+            while mm < 1:
+                yy, mm = yy - 1, mm + 12
+            first = sim.state.hist.get("year_first_month") or label
+            if label == max(f"{yy:04d}-{mm:02d}", first):
+                out.append(("campaign", f"the campaign month of the {y} election ({em}, system {e.get('system')}, cutoff {e.get('cutoff')})"))
+    hz = m.get("hazard")
+    if hz is not None:
+        dths = float(np.sum(hz["deaths"]))
+        if dths > float(L("year.halt.hazard_deaths")):
+            out.append(("hazard", f"a hazard with {dths:,.0f} deaths (limit {float(L('year.halt.hazard_deaths')):,.0f}); losses Rs {float(np.sum(hz['loss_lakh'])):,.0f} lakh, {float(np.sum(hz['houses'])):,.0f} houses"))
+    cap = float(m["bank_capital"])
+    if seen.get("bank_cap") is not None and seen["bank_cap"] - cap > float(L("year.halt.fail_lakh")):
+        out.append(("failure", f"bank capital fell Rs {seen['bank_cap'] - cap:,.0f} lakh in the month (limit Rs {float(L('year.halt.fail_lakh')):,.0f} lakh)"))
+    seen["bank_cap"] = cap
+    if m.get("halt"):
+        out.append(("cover", f"the cover rule's halt: {m['halt']} (cover {m['cover']:.2f} months)"))
+    house = sim.legislature.leg.house
+    gov = tuple(sorted(house.gov))
+    if gov != seen["gov"] or house.pm != seen["pm"]:
+        out.append(("ministry", f"the ministry changed: {', '.join(seen['gov'])} under {seen['pm']} -> {', '.join(gov)} under {house.pm}"))
+        seen["gov"], seen["pm"] = gov, house.pm
+    for k, b in sim.legislature.leg.bills.items():
+        if b.kind != "constitutional":
+            continue
+        now, was = (b.stage, b.status), seen["const"].get(k)
+        seen["const"][k] = now
+        if was is not None and now != was and (b.status in ("act", "defeated") or b.stage in ("third", "passed", "council", "assent")):
+            out.append(("constitutional", f"the constitutional bill {b.title} reached a vote: stage {now[0]}, status {now[1]}"))
+    for kind, text in m.get("halts", []):
+        out.append((kind, text))
+    return out
+
+
+def open_bills(sim: Sim) -> list:
+    rows = []
+    for k, b in sim.legislature.leg.bills.items():
+        if b.status == "open" and b.stage != "agenda" and (b.canon_session or b.kind in ("constitutional", "government")):
+            rows.append((k, b.title, b.kind, b.stage, b.canon_session or ""))
+    return rows
+
+
+def halt_card(sim: Sim, rec: dict, halts: list, run: Path) -> Path:
+    s, m, L = sim.state, sim.m, sim.L
+    fy = s.hist["fy"][-6:]
+    house = sim.legislature.leg.house
+    ob = open_bills(sim)
+    lines = [f"# Halt card {s.label}", "", "## What fired"] + [f"- **{k}**: {t}" for k, t in halts]
+    lines += ["", "## The month's figures", f"- GDP Rs {rec['gdp']:,.0f} lakh; CPI {rec['cpi']:.1f}; cover {rec['cover']:.2f} months; reserves Rs {rec['reserves']:,.0f} lakh",
+              f"- unemployment {100 * rec['unemployment']:.1f}%; poverty {100 * rec['poverty']:.1f}%; approval {100 * float(rec.get('approval') or 0):.1f}%",
+              f"- ration price Rs {float(m['P_r']):.2f}; rice price index {float(m['p'][0]):.3f}; ration sales Rs {rec['ration_sales']:,.0f} lakh; subsidy Rs {rec['ration_subsidy']:,.0f} lakh",
+              f"- government: {', '.join(house.gov)} under {house.pm}; deficit this month Rs {float(m.get('gov_deficit', 0.0)):,.0f} lakh"]
+    if any(k in ("session",) for k, _ in halts):
+        rev, spd = sum(x[0] for x in fy), sum(x[1] for x in fy)
+        lines += ["", "## Budget preview (the last six months, Rs lakh)", f"- revenue {rev:,.0f}; spending {spd:,.0f}; gap {spd - rev:,.0f}",
+                  f"- Plan scale {float(L('plan.scale')):.3f}; sales tax rate {float(L('tax.sales.rate')):.3f}; budget.step_max {float(L('budget.step_max')):.3f}; cover {rec['cover']:.2f} months"]
+    lines += ["", "## Open bills"] + ([f"- {t} ({kind}, stage {stage}{', canon session ' + cs if cs else ''}) [{k}]" for k, t, kind, stage, cs in ob] or ["- none"])
+    lines += ["", "## For Claude's card", "Answers go into the steer file (`sim/steer/YYYY.yaml`: directives, shocks, cabinet, bills); then `python -m kerala_sim.core_v3.year resume <run>`."]
+    p = run / "halts" / f"{s.label}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return p
+
+
+# ---------------------------------------------------------------- the run
+def save_snapshot(sim: Sim, run: Path) -> None:
+    d = run / "snapshots" / sim.state.label
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "sim.pkl").write_bytes(pickle.dumps(sim, protocol=4))
+
+
+def write_run(run: Path, sim: Sim, months: dict, meta: dict) -> None:
+    run.mkdir(parents=True, exist_ok=True)
+    (run / "months.json").write_text(json.dumps(months, default=_jsonable, indent=1), encoding="utf-8")
+    cols: list = []
+    for v in months.values():
+        for k in v["indicators"]:
+            if k not in cols:
+                cols.append(k)
+    with open(run / "indicators.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for v in months.values():
+            w.writerow(v["indicators"])
+    (run / "state.json").write_text(json.dumps(meta, default=_jsonable, indent=1), encoding="utf-8")
+
+
+def advance(run: Path, sim: Sim, months: dict, meta: dict, steer: dict, stop_at: str | None, halts_on: bool = True) -> dict:
+    """Step month by month to `stop_at` (inclusive) or the first halt; writes the run dir and the month's pickle."""
+    prime_seen(sim)
+    sim.state.hist.setdefault("year_first_month", next_label(sim.state.label))
+    year = int(meta["year"])
+    last = f"{year}-12"
+    stop_at = stop_at or last
+    meta["halted"] = None
+    while sim.state.label < min(stop_at, last):
+        sim.m.pop("halts", None)
+        rec = sim.step()
+        months[rec["label"]] = month_json(sim, rec)
+        meta["last_month"] = rec["label"]
+        halts = detect_halts(sim, steer) if halts_on else []
+        save_snapshot(sim, run)
+        if halts:
+            card = halt_card(sim, rec, halts, run)
+            meta["halted"] = {"label": rec["label"], "halts": halts, "card": str(card)}
+            months[rec["label"]]["halts"] = [list(h) for h in halts]
+            break
+    write_run(run, sim, months, meta)
+    write_inputs(run, sim, meta)
+    write_summary(run, sim, months, meta)
+    return meta
+
+
+def write_inputs(run: Path, sim: Sim, meta: dict) -> None:
+    import yaml
+    d = {"run_id": run.name, "engine": "core_v3", "period": f"{meta['year']}-01_{meta['year']}-12", "seed": meta["seed"], "path": meta.get("path"), "date_run": datetime.date.today().isoformat(),
+         "start": meta.get("start"), "stop_at": meta.get("stop_at"), "steer_rows": sim.state.hist.get("steer_rows", [])}
+    (run / "inputs.yaml").write_text(yaml.safe_dump(json.loads(json.dumps(d, default=_jsonable)), sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+
+def write_summary(run: Path, sim: Sim, months: dict, meta: dict) -> None:
+    first, last = min(months), max(months)
+    a, b = months[first]["indicators"], months[last]["indicators"]
+    lines = [f"# {run.name}", "", f"Core v3 steering run, {first} to {last}, seed {meta['seed']}, path {meta.get('path')}. Start: {meta.get('start')}.", ""]
+    if meta.get("halted"):
+        lines += [f"Halted after {meta['halted']['label']}: " + "; ".join(f"{k}" for k, _ in meta["halted"]["halts"]) + f" (card `halts/{meta['halted']['label']}.md`)", ""]
+    lines += ["| Figure | first month | last month |", "|---|---|---|"]
+    for k in ("econ_m_output_value_lakh", "cpi_1939_100", "rbk_cover_months", "ledger_rbk_reserves_lakh", "labour_unemployment_pct", "hh_poverty_pct", "govt_approval_pct", "ration_price", "rice_price_p0"):
+        if k in a:
+            lines.append(f"| {k} | {a[k]:,.3f} | {b[k]:,.3f} |")
+    rows = sim.state.hist.get("steer_rows", [])
+    lines += ["", f"Steer items: {len(rows)}; applied {sum(r['status'] == 'applied' for r in rows)}, mapped {sum(r['status'] == 'mapped' for r in rows)}, dropped {sum(r['status'] == 'dropped' for r in rows)}, not supported {sum(r['status'] == 'not supported' for r in rows)}.",
+              "", "World columns with no v3 owner (left out of indicators.csv): acts_on_register, rain_mm, gov_* counters, foreign_rel_mean, w1e_*, pfc_drawn_lakh, nl_* (plantation tonnes), health_malaria_r_mean, plantation_index, disasters_*, cbr, cdr (reports in months.json only).",
+              "The December pickle is `snapshots/YYYY-12/sim.pkl`; `approve` copies it to `sim/runs/v3-approved/`."]
+    (run / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def cmd_run(year: int, stop_at: str | None, seed: int | None, path: str, force: bool, shocks: bool = False, halts_on: bool = True, name: str | None = None) -> Path:
+    seed = int(seed if seed is not None else year)
+    run = RUNS / (name or run_dir_name(year, seed))
+    if run.exists():
+        if not force:
+            raise SystemExit(f"{run} exists; use resume, or --force to replace it")
+        shutil.rmtree(run)
+    sim, start = start_sim(year, seed, shocks)
+    steer = load_steer(year)
+    rows = apply_steer(sim, steer, path, year)
+    meta = {"year": year, "seed": seed, "path": path, "start": start, "stop_at": stop_at, "halted": None}
+    months: dict = {}
+    advance(run, sim, months, meta, steer, stop_at, halts_on)
+    report(run, meta)
+    return run
+
+
+def load_run(run: Path) -> tuple[Sim, dict, dict]:
+    meta = json.loads((run / "state.json").read_text(encoding="utf-8"))
+    months = json.loads((run / "months.json").read_text(encoding="utf-8"))
+    sim = pickle.loads((run / "snapshots" / meta["last_month"] / "sim.pkl").read_bytes())
+    return sim, months, meta
+
+
+def cmd_resume(run: Path, stop_at: str | None) -> Path:
+    sim, months, meta = load_run(run)
+    steer = load_steer(int(meta["year"]))
+    apply_steer(sim, steer, meta.get("path", "approved"), int(meta["year"]))
+    meta["stop_at"] = stop_at or meta.get("stop_at")
+    advance(run, sim, months, meta, steer, stop_at or meta.get("stop_at"))
+    report(run, meta)
+    return run
+
+
+def report(run: Path, meta: dict) -> None:
+    h = meta.get("halted")
+    print(f"{run.name}: through {meta.get('last_month')}" + (f"; HALT {h['label']}: " + "; ".join(k for k, _ in h["halts"]) + f" -> {h['card']}" if h else ""))
+
+
+# ---------------------------------------------------------------- check and approve
+def cmd_check(run: Path) -> tuple[list, Path]:
+    sim, months, meta = load_run(run)
+    rows: list = []
+    worst = {}
+    for lab, v in months.items():
+        for k, x in v["checks"].items():
+            if k in ("negative",):
+                continue
+            worst[k] = max(worst.get(k, 0.0), abs(float(x)))
+    for k, x in sorted(worst.items()):
+        tol = 1e-3 if k == "HH-3" else 1e-6                                   # HH-3 is an absolute gap in Rs lakh, the rest are relative
+        rows.append(("error" if x > tol else "ok", f"ledger-{k}", "", f"worst absolute value {x:.3g} over the run (tolerance {tol:g})"))
+    neg = [lab for lab, v in months.items() if v["checks"].get("negative")]
+    rows.append(("error" if neg else "ok", "no-negative-stocks", ",".join(neg[:3]), "a stock went negative" if neg else "no negative stocks"))
+    c = sim.state.cells
+    bad = [n for n in ("cs",) if float(np.nanmin(getattr(c, n))) < -1e-9 or float(np.nanmax(getattr(c, n))) > 1 + 1e-9]
+    rows.append(("error" if bad else "ok", "shares-in-0-1", "", "class shares leave [0, 1]" if bad else "class shares inside [0, 1]"))
+    rows.append(("warn", "office-dead", "", "registry has no death dates; rule skipped"))
+    rep = sim.state.hist.get("steer_rows", [])
+    for r in rep:
+        if r["status"] == "not supported":
+            rows.append(("warn", "steer-unapplied", r["id"], r["how"][:160]))
+    leg = sim.legislature
+    for sp in leg.pending:
+        rows.append(("warn", "bill-not-yet-introduced", str(sp.get("id")), f"pending introduction {sp.get('introduce')}"))
+    out = run / "check.md"
+    out.write_text(f"# Consistency checks: {run.name}\n\n| Severity | Rule ID | Label | Message |\n|---|---|---|---|\n" + "\n".join(f"| {a} | {b} | {c_} | {d} |" for a, b, c_, d in rows) + "\n", encoding="utf-8")
+    return rows, out
+
+
+def cmd_approve(run: Path) -> Path:
+    meta = json.loads((run / "state.json").read_text(encoding="utf-8"))
+    year = int(meta["year"])
+    if meta.get("last_month") != f"{year}-12":
+        raise SystemExit(f"{run.name} stops at {meta.get('last_month')}; approve needs the run through {year}-12")
+    rows, _ = cmd_check(run)
+    if any(r[0] == "error" for r in rows):
+        raise SystemExit("check.md has errors; not approved")
+    dst = approved_dir(year)
+    dst.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(run / "snapshots" / f"{year}-12" / "sim.pkl", dst / "sim.pkl")
+    months = json.loads((run / "months.json").read_text(encoding="utf-8"))
+    ind = cuts.APPROVED / "indicators.csv"
+    old = list(csv.DictReader(open(ind, encoding="utf-8"))) if ind.is_file() else []
+    old = [r for r in old if not r["period"].startswith(f"{year}-")]
+    new = [v["indicators"] for v in months.values()]
+    cols = list(dict.fromkeys([k for r in old + new for k in r]))
+    with open(ind, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader(); w.writerows(old + new)
+    dec = months[f"{year}-12"]["indicators"]
+    (dst / "approved.json").write_text(json.dumps({"run": run.name, "year": year, "seed": meta["seed"], "approved": datetime.date.today().isoformat(),
+                                                   "december": {k: dec[k] for k in ("econ_m_output_value_lakh", "cpi_1939_100", "rbk_cover_months", "ledger_rbk_reserves_lakh")}}, indent=1), encoding="utf-8")
+    print(f"approved {run.name} -> {dst}")
+    return dst
+
+
+# ---------------------------------------------------------------- ensembles
+BANDS = ("econ_m_output_value_lakh", "cpi_1939_100", "rbk_cover_months", "ledger_rbk_reserves_lakh", "labour_unemployment_pct", "hh_poverty_pct", "govt_approval_pct")
+
+
+def ensemble(year: int, n: int, steer: dict | None = None, to: str | None = None) -> dict:
+    to = to or f"{year}-12"
+    res: dict = {k: [] for k in BANDS}
+    gdp_year: list = []
+    seats: list = []
+    for i in range(n):
+        sim, _ = start_sim(year, 7000 + i, True)
+        if steer:
+            apply_steer(sim, steer, "approved", year)
+        g = 0.0
+        while sim.state.label < to:
+            r = sim.step()
+            g += r["gdp"]
+        ind = indicators(sim, r)
+        for k in BANDS:
+            if k in ind:
+                res[k].append(ind[k])
+        gdp_year.append(g)
+        for e in sim.state.hist.get("elections", []):
+            if str(e.get("label", e.get("month", "")))[:4] == str(year) or True:
+                seats.append(e.get("seats"))
+    out = {"year": year, "to": to, "n": n, "bands": {k: {"p10": float(np.percentile(v, 10)), "p50": float(np.percentile(v, 50)), "p90": float(np.percentile(v, 90))} for k, v in res.items() if v},
+           "gdp_sum_lakh": {"p10": float(np.percentile(gdp_year, 10)), "p50": float(np.percentile(gdp_year, 50)), "p90": float(np.percentile(gdp_year, 90))}, "seats": seats}
+    return out
+
+
+def cmd_kickoff(year: int, n: int, name: str = "kickoff", steer: dict | None = None, to: str | None = None) -> Path:
+    e = ensemble(year, n, steer, to)
+    d = RUNS / f"v3-{name}-{year}-s{year}"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "ensemble.json").write_text(json.dumps(e, indent=1, default=_jsonable), encoding="utf-8")
+    lines = [f"# v3 {name} {year}: ensemble of {n} seeds (shocks on) to {e['to']}", "", "| Figure | p10 | median | p90 |", "|---|---|---|---|"]
+    for k, v in e["bands"].items():
+        lines.append(f"| {k} | {v['p10']:,.2f} | {v['p50']:,.2f} | {v['p90']:,.2f} |")
+    g = e["gdp_sum_lakh"]
+    lines.append(f"| GDP, sum of months to {e['to']} (Rs lakh) | {g['p10']:,.0f} | {g['p50']:,.0f} | {g['p90']:,.0f} |")
+    if e["seats"]:
+        lines += ["", f"Elections in the window: {len(e['seats'])} draws; first: {e['seats'][0]}"]
+    (d / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+    return d
+
+
+def cmd_propose(year: int, n: int) -> Path:
+    steer = load_steer(year)
+    run = cmd_run(year, f"{year}-06", year, "approved", True, name=f"v3-propose-{year}-run", halts_on=False)
+    d = cmd_kickoff(year, n, "propose", steer, f"{year}-12")
+    shutil.copy2(run / "summary.md", d / "plain_run_summary.md")
+    return d
+
+
+def main(argv: list | None = None) -> None:
+    ap = argparse.ArgumentParser(prog="core_v3.year")
+    sub = ap.add_subparsers(dest="verb", required=True)
+    for v in ("kickoff", "propose"):
+        p = sub.add_parser(v); p.add_argument("year", type=int); p.add_argument("--seeds", type=int, default=20)
+    p = sub.add_parser("run"); p.add_argument("year", type=int); p.add_argument("--stop-at"); p.add_argument("--seed", type=int); p.add_argument("--path", default="approved"); p.add_argument("--force", action="store_true")
+    p = sub.add_parser("resume"); p.add_argument("run"); p.add_argument("--stop-at")
+    for v in ("check", "approve"):
+        p = sub.add_parser(v); p.add_argument("run")
+    p = sub.add_parser("lookahead"); p.add_argument("year", type=int); p.add_argument("--to", required=True); p.add_argument("--seed", type=int)
+    a = ap.parse_args(argv)
+    runp = lambda s: Path(s) if Path(s).is_dir() else RUNS / s
+    if a.verb == "kickoff":
+        cmd_kickoff(a.year, a.seeds)
+    elif a.verb == "propose":
+        cmd_propose(a.year, a.seeds)
+    elif a.verb == "run":
+        cmd_run(a.year, a.stop_at, a.seed, a.path, a.force)
+    elif a.verb == "resume":
+        cmd_resume(runp(a.run), a.stop_at)
+    elif a.verb == "check":
+        rows, out = cmd_check(runp(a.run)); print(f"{out}: {sum(r[0] == 'error' for r in rows)} errors, {sum(r[0] == 'warn' for r in rows)} warnings")
+    elif a.verb == "approve":
+        cmd_approve(runp(a.run))
+    elif a.verb == "lookahead":
+        cmd_run(a.year, a.to, a.seed, "approved", True, halts_on=False, name=f"v3-lookahead-{a.year}-to-{a.to[5:]}")
+
+
+if __name__ == "__main__":
+    main()

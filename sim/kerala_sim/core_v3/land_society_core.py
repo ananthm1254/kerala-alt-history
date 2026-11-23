@@ -53,6 +53,15 @@ def load_society(cut: str = DEFAULT):
 class LandCore:
     name = "land_core"
 
+    def __getstate__(self) -> dict:                                  # V3-264: modules are not picklable; the year adapter pickles the whole Sim at each halt
+        d = dict(self.__dict__); d.pop("core", None); d.pop("L", None)
+        return d
+
+    def __setstate__(self, d: dict) -> None:
+        from ..land import core
+        from ..world.engines import land as L
+        self.__dict__.update(d); self.core, self.L = core, L
+
     def calibrate(self, sim) -> None:
         from ..land import core
         from ..world.engines import land as L

@@ -62,3 +62,7 @@ sim/runs/_*/
 
 # core v3 time trial scratch
 sim/core_v3_out/
+
+# Core v3 year-cycle run dirs and approved pickles (V3-264): outputs stay out of git
+sim/runs/v3-[!a]*/
+sim/runs/v3-approved/*/sim.pkl

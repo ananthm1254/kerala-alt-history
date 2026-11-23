@@ -6833,3 +6833,28 @@ levers:
     tier: calibration
     unit: "switch"
     value: 0
+  year.halt.on:
+    note: "V3-264: 1 = the year adapter (core_v3.year) halts a run at the budget month, an election campaign and the major draws; 0 = it never halts (a lookahead)"
+    tier: policy
+    unit: "switch"
+    value: 1
+  year.halt.budget_month:
+    note: "V3-264: the month (1-12) after which the budget halt falls: June, the halt method's June budget and Plan (the July session's order paper)"
+    tier: policy
+    unit: "month"
+    value: 6
+  year.halt.campaign_lead:
+    note: "V3-264: the campaign halt falls this many months before the election month (the run halts after the month before the campaign month); GUESS 2"
+    tier: policy
+    unit: "months"
+    value: 2
+  year.halt.hazard_deaths:
+    note: "V3-264: a hazard month with deaths above this halts the run (GUESS 300: the 1961 Periyar flood order of magnitude was lower, a 1924-type flood far higher)"
+    tier: policy
+    unit: "persons"
+    value: 300
+  year.halt.fail_lakh:
+    note: "V3-264: a fall of bank capital in one month above this halts the run as a bank failure (Rs lakh; GUESS 100)"
+    tier: policy
+    unit: "Rs lakh"
+    value: 100
