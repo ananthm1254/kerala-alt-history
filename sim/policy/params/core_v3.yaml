@@ -6270,3 +6270,118 @@ levers:
     tier: calibration
     unit: months
     value: 24
+  fish.on:
+    note: "V3-259: 1 = the fisheries core (Schaefer stocks, three fleets, cold chain) multiplies the fisheries sector's output and its exports by catch over a reference-path catch; 0 = the old sector path, bit-identical"
+    tier: calibration
+    unit: switch
+    value: 1
+  fish.x0:
+    note: "V3-259: stocks at the cutover as shares of the carrying capacity, order pelagic, demersal, prawns (GUESS 0.8: moderately fished; K is solved so the stocks are in equilibrium at the cutover)"
+    tier: calibration
+    unit: share of K
+    value: [0.8, 0.8, 0.8]
+  fish.v0:
+    note: "V3-259: fleets at the cutover, order country craft, motorised boats, trawlers. Country craft 21,000 (Hydrogen item 6: 20,450 in 1957, 21,700 in 1965); mechanised boats 165 in 1960 of which about 25 trawlers: motorised 170 and trawlers 37 in 1961 (the trawler count interpolated on Hydrogen's 25 in 1960 and about 680 in 1968; Neon's 150-250 trawlers in 1962 conflicts: Hydrogen's used)"
+    tier: calibration
+    unit: vessels
+    value: [21000.0, 170.0, 37.0]
+  fish.u:
+    note: "V3-259: targeting by fleet (rows country, motorised, trawler) and stock (columns pelagic, demersal, prawns); trawlers target prawns and demersals, country craft pelagics (Neon). GUESSES"
+    tier: calibration
+    unit: weight
+    value: [[1.0, 0.6, 0.5], [0.8, 0.8, 0.6], [0.2, 1.0, 1.0]]
+  fish.share0:
+    note: "V3-259: each fleet's share of each stock's catch at the cutover (rows country, motorised, trawler; columns pelagic, demersal, prawns). GUESSES shaped on Hydrogen's 25 trawlers of 165 mechanised boats and the prawn shift to trawling after 1962"
+    tier: calibration
+    unit: share
+    value: [[0.95, 0.85, 0.75], [0.045, 0.10, 0.10], [0.005, 0.05, 0.15]]
+  fish.group_share0:
+    note: "V3-259: the stocks' shares of the landings at the cutover: Hydrogen item 6, 1961-65 averages: pelagic (sardine and mackerel) 156.6, other demersal and pelagic 85.9, prawns 21.8 thousand tonnes, normalised (the three do not sum to the 344.7 total: Hydrogen's own check)"
+    tier: calibration
+    unit: share
+    value: [0.59, 0.325, 0.085]
+  fish.landings0:
+    note: "V3-259: marine landings at the cutover, tonnes a year (Hydrogen item 6: 344.7 thousand in 1960, 339.2 in 1965)"
+    tier: calibration
+    unit: tonnes a year
+    value: 340000.0
+  fish.days:
+    note: "V3-259: relative fishing days a month by fleet at the cutover (the scale cancels in the catchability)"
+    tier: calibration
+    unit: index
+    value: [1.0, 1.0, 1.0]
+  fish.season:
+    note: "V3-259: monthly effort factor, mean 1 (the south-west monsoon June-August halves the days of the small craft; GUESS)"
+    tier: calibration
+    unit: index
+    value: [1.0556, 1.0556, 1.0556, 1.0556, 1.0556, 0.5, 0.5, 0.5, 1.0556, 1.0556, 1.0556, 1.0556]
+  fish.r:
+    note: "V3-259: intrinsic growth by stock, order pelagic, demersal, prawns (GUESSES 0.9, 0.5, 1.5)"
+    tier: calibration
+    unit: per year
+    value: [0.9, 0.5, 1.5]
+  fish.hbar:
+    note: "V3-259: the most of a stock one month's catch can take (GUESS 0.35)"
+    tier: calibration
+    unit: share a month
+    value: 0.35
+  fish.pi0:
+    note: "V3-259: the return on a vessel at the cutover CPUE, order country, motorised, trawler (GUESSES 0.13, 0.30, 0.30); the trawlers' subsidy adds `fisheries.subsidy_rate`"
+    tier: calibration
+    unit: per year
+    value: [0.13, 0.30, 0.30]
+  fish.iota:
+    note: "V3-259: speed of fleet investment on the return above the finance rate (GUESSES 0.2, 0.8, 1.0)"
+    tier: calibration
+    unit: x
+    value: [0.2, 0.8, 1.0]
+  fish.delta:
+    note: "V3-259: yearly retirement of vessels (GUESS 0.01, 0.03, 0.03)"
+    tier: calibration
+    unit: per year
+    value: [0.01, 0.03, 0.03]
+  fish.r_fin:
+    note: "V3-259: the finance rate vessels must beat (GUESS 0.12)"
+    tier: calibration
+    unit: per year
+    value: 0.12
+  fish.theta:
+    note: "V3-259: the share of the prawn catch of export grade (Hydrogen: 4.8 thousand tonnes exported in 1961-62 against about 22 thousand tonnes landed: 0.22)"
+    tier: calibration
+    unit: share
+    value: 0.22
+  fish.cold0_x:
+    note: "V3-259: cold-chain capacity at the cutover over the prawns of export grade (GUESS 1.25, a quarter spare)"
+    tier: calibration
+    unit: x
+    value: 1.25
+  fish.iota_c:
+    note: "V3-259: speed of cold-chain investment when its use passes 85 percent (GUESS 0.5)"
+    tier: calibration
+    unit: per year
+    value: 0.5
+  fish.delta_c:
+    note: "V3-259: yearly wear of the cold chain (GUESS 0.03)"
+    tier: calibration
+    unit: per year
+    value: 0.03
+  fish.kappa_c:
+    note: "V3-259: clashes a month at a doubled trawler fleet and a fall of the country craft's CPUE to zero (GUESS 0.1; published for justice)"
+    tier: calibration
+    unit: events a month
+    value: 0.1
+  fisheries.ban_days:
+    note: "V3-259: DATED POLICY LEVER, days of the monsoon trawl ban (spread over June-August; 0 = none; the real Kerala ban came in 1988, 47 days)"
+    tier: policy
+    unit: days a year
+    value: 0
+  fisheries.subsidy_rate:
+    note: "V3-259: DATED POLICY LEVER, the mechanisation subsidy added to a fleet's return, order country, motorised, trawler (Neon's 0.25 for the Indo-Norwegian phase applies to the trawlers)"
+    tier: policy
+    unit: per year
+    value: [0.0, 0.0, 0.25]
+  fisheries.cold_capex:
+    note: "V3-259: DATED POLICY LEVER, public cold-chain investment as a share of the cutover capacity a year (Neon: Rs 0.4 crore a year; GUESS 0.04)"
+    tier: policy
+    unit: share a year
+    value: 0.04

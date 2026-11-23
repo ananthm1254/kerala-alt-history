@@ -57,6 +57,8 @@ class Production:
             q[2] *= vol["coconut_coir"]
         else:
             q[RICE] *= float(sim.L("rice.supply_factor"))                       # V3-37: the home rice trend
+        if "fish_vol" in m:
+            q[4] *= m["fish_vol"]                                                   # V3-259: the fisheries core's catch over its reference path
         dl = DEMAND_LED
         lam = float(sim.L("prod.adjust"))
         inv_star = cal["inv_mult"] * h["sales_ema"]
