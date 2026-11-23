@@ -227,7 +227,7 @@ The crop and commodity detail moves ahead of the round-3 engines, because diffus
    - The cutover must be neutral: the sector totals are unchanged.
 4. Round-3 engines (section 10): labour relations, state capacity, diffusion, culture. **Done 2026-11-22** (ROUND3-ENGINES.md section 6; V3-68 to V3-72; all off by default).
 5. Infrastructure, with the urban engine (section 11).
-6. Society facades. **Remittances abroad** (a stock of emigrants by skill and destination, wages abroad and remittance shares) goes with migration here, and must be done before the year runs reach 1973.
+6. Society facades. **Remittances abroad** (a stock of emigrants by skill and destination, wages abroad and remittance shares) goes with migration here, and must be done before the year runs reach 1973. **Deferred (user, 2026-11-23): skipped for now; build it before the year runs reach 1970.**
 6b. **DONE 2026-11-22 (HEALTH-EDUCATION.md; V3-79 to V3-84; on by default).** **Health and education** (user, 2026-11-22: "add them"): a health core (mortality by age, health capital and access, water, nutrition,
    epidemics, the fertility transition) and an education core (enrolment, the government and aided school system, teachers, literacy by
    cohort, colleges and skill stocks), wrapping the legacy `health.py`, `health_links.py` and `education.py` kernels where they fit. Design

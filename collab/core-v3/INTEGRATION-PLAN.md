@@ -33,7 +33,7 @@ the Gemini designs already in `gemini/`. Every new core follows BRIEF section 14
 3. **Infrastructure core (5b).** It waits for Neon A.
    - In the meantime: wrap the legacy `capacity` and `transport` stocks as kernels.
    - Project-gate completions add to the stocks. Today the gate's generic programmes build nothing physical; with this core they do.
-4. **Migration and remittances (6).** It waits for Neon B; this is the work to finish before 1973.
+4. **Migration and remittances (6).** It waits for Neon B; this is the work to finish before 1973. **Deferred (user, 2026-11-23): skipped for now, built before the year runs reach 1970.**
    - Emigrant stocks by skill and destination; the remittance flow by cell; return migration; internal moves between taluks (feeding the urban core).
    - It replaces the `remit.growth` slice.
    - **The clash with export-led industry after 1970 (user, 2026-11-22).** The growth path (Malaysia as the aim) and the Gulf boom pull against each
