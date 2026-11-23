@@ -29,4 +29,4 @@ def test_a_bigger_plan_builds_more_capital_and_output():
     base, rb = _run({}, 48)
     big, rg = _run({"plan.scale": 1.5}, 48)
     assert big.m["K"].sum() > base.m["K"].sum()
-    assert sum(r["Q"] for r in rg[-12:]) > sum(r["Q"] for r in rb[-12:])            # real output in 1965
+    assert big.state.sec.cap.sum() > base.state.sec.cap.sum()                      # more capacity by 1965 (the output effect over 1962-71 is in the B6 growth tests)

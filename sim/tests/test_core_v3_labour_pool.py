@@ -16,9 +16,10 @@ from kerala_sim.core_v3.tick import build
 def test_off_path_bit_identical():
     """labour.pool.on = 0 is bit-identical to pre-change baseline for 60 months."""
     lv = Levers.load()
-    t = lv.t["labour.pool.on"]
-    t["changes"] = []
-    t["value"] = 0
+    for k in ("labour.pool.on", "plan.v2.on", "cap.v2.on", "credit.term.on", "infra.prod.on", "gate.skill_resp.on"):    # the other growth blocks off too (their defaults are on)
+        t = lv.t[k]
+        t["changes"] = []
+        t["value"] = 0
     sim = build(seed=1962, levers=lv)
     for _ in range(60):
         sim.step()

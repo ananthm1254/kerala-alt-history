@@ -141,6 +141,10 @@ class ProjectGate:
         # ---- skills
         tau = [int(x) for x in sim.L("gate.tau_months")]
         enrol = g["dm"] * g["N0"] * (1.0 + lv("gate.enrol_growth")) ** (n / 12.0)
+        resp = lv("gate.skill_resp.on") > 0.0                                # V3-274: the skilled pool answers a shortage: intake expands (graduating after tau) and the educated unemployed are recruited
+        short = np.maximum(D_L - S_L, 0.0) if resp else np.zeros(3)
+        if resp:
+            enrol = enrol * (1.0 + lv("gate.enrol_resp") * np.clip(short / np.maximum(D_L, 1e-12), 0.0, 1.0))
         grad = np.zeros(3)
         for i in range(3):
             g["ring"][i].append(float(enrol[i]))
@@ -151,6 +155,9 @@ class ProjectGate:
         ret = lv("gate.return_rate") / 12.0 * g["M_abroad"]
         g["M_abroad"] = g["M_abroad"] + emig - ret
         g["N"] = (1.0 - g["dm"]) * N + grad + ret - emig
+        if resp:
+            ued = float(h.get("u_ed_prev", cal.get("u_ed_ref", 1.0))) / max(float(cal.get("u_ed_ref", 1.0)), 1e-9) if "u_ed_ref" in cal else 1.0
+            g["N"] = g["N"] + lv("gate.ed_draw") * short * float(np.clip(ued, 0.0, 2.0))
         m["gate"] = {"v": v, "rho_fx": rho_fx, "rho_L": rho_L.tolist(), "rho_fin": rho_fin, "R_free": R_free, "committed_fx": fxd, "freeze": g["freeze"], "admitted": admitted,
                      "active": sum(len(g["coh"][int(j)]["p"]) for j in J), "spent": spent, "budget": budget, "unspent": budget - spent, "compl_real": compl, "K": g["K"],
                      "N": g["N"].tolist(), "op_cap": float(np.min(np.minimum(1.0, g["N"] / np.maximum(g["Lop0"] * g["K"], 1e-12)))), "queue": sum(g["queue"].values())}

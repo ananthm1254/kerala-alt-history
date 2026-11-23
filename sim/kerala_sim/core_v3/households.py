@@ -380,6 +380,7 @@ class Households:
 
             m["u_gen"] = float(U_gen / max(LF_gen, 1e-9))
             m["u_ed"] = float(U_ed / max(LF_ed, 1e-9))
+            h["u_ed_prev"] = m["u_ed"]                                         # V3-274: read by the project gate next month
             h["u_gen_prev"] = m["u_gen"]
             m["absorb"] = float(L_inf)
         else:

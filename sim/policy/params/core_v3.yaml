@@ -1906,6 +1906,21 @@ levers:
     tier: calibration
     unit: rate a year
     value: 0.03
+  gate.skill_resp.on:
+    note: 'V3-274: 1 = the gate''s skilled pool answers a shortage (D_L above S_L): training intake rises by gate.enrol_resp x the shortage share (graduating after gate.tau_months) and gate.ed_draw of the shortage a month is recruited from the educated unemployed, scaled by u_ed/u_ed_ref of labour.pool (1 without it); 0 = fixed enrolment growth, bit-identical'
+    tier: calibration
+    unit: switch
+    value: 1
+  gate.enrol_resp:
+    note: 'V3-274: rise of training intake per unit shortage share (1 = intake doubles when demand is twice supply; GUESS, the 1960s expansion of engineering and polytechnic seats under the Plans)'
+    tier: calibration
+    unit: x
+    value: 1.0
+  gate.ed_draw:
+    note: 'V3-274: share of the skilled shortage recruited a month from the educated unemployed (graduates and matriculates retrained on the job; GUESS)'
+    tier: calibration
+    unit: share a month
+    value: 0.05
   gate.enrol_growth:
     note: 'V3-55: annual growth of training enrolment (the education lever; estimate, with the 1961 enrolment replacing attrition)'
     tier: policy

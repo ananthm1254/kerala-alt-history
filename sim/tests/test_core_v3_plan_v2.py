@@ -16,7 +16,7 @@ def mk(n: int = 12, **kw):
 
 def test_off_path_bit_identical():
     """plan.v2.on at 0 is bit-identical to the pre-change baseline for 60 months."""
-    sim_off, h_off = mk(60, plan__v2__on=0)
+    sim_off, h_off = mk(60, plan__v2__on=0, cap__v2__on=0, credit__term__on=0, infra__prod__on=0, labour__pool__on=0, gate__skill_resp__on=0)   # the later growth blocks off too (their defaults are on)
     # The pre-change baseline hash and first/60th month figures for (gdp, cpi, cover, Plan)
     expected_m1 = (7035.42715610054, 424.79183759121617, 3.4352131144412215, 113.26406599999986)
     expected_m60 = (10528.623961662423, 581.7301684000655, 2.2858384215530396, 149.65809436524495)
