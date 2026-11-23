@@ -1,0 +1,68 @@
+# Malaysia's 1960s-70s policies against the engine (exploration, 2026-11-23)
+
+**Not canon; exploration only.** Source: a Gemini conversation the user had, https://share.gemini.google/lcPMJc5D0eA3. Raw text is in
+`gemini/raw/malaysia-policy.txt`. Its facts are Gemini's and are not checked here; check one only if a decision rests on it.
+
+**User's frame:** Malaysia is Kerala's rival and growth benchmark. Kerala would struggle to draw much foreign investment into industry at first
+(strong unions, the labour climate), but that can change later.
+
+Each item is classed as the user asked:
+- **Policy:** the engine can already take it as a dated lever.
+- **Engine fault:** the mechanism is missing, so the policy could not matter yet.
+- **Not applicable:** no Kerala analogue worth building.
+
+| Malaysian policy | Kerala analogue | Engine now | Class |
+|---|---|---|---|
+| FELDA land settlement and the switch from rubber to oil palm | Kerala's hill land is small, and most frontier is forest; the nearer analogue is replanting grants (rubber, coconut) and a modest oil-palm or rubber push in the eastern hills (real Kerala: the Rubber Board's replanting subsidy; Oil Palm India, 1977) | The crop core has plantation models and coconut planting levers (`crop.coconut.plant_ha`); I found no lever for replanting grants or a switch between crops | **Engine fault (small):** a replanting or crop-switch lever on the crop core |
+| EPF: compulsory payroll savings invested in government bonds | A Kerala provident fund (real India had the EPF Act 1952; the kingdom's own scheme is a canon question) | Nothing | **Engine fault:** belongs in banking F6 (Plan finance) as a funding source, and in F2 (saving). Cheap to add there |
+| Muda-style irrigation and double cropping with high-yield rice | Kerala's Kuttanad and Palakkad paddy, the Malampuzha and Peechi schemes | `infra.irrig.*` exists in the infrastructure core | **Policy:** the Plan's irrigation spending; check that it reaches double cropping and yield in the crop core |
+| Pioneer Industries Ordinance (1958) and Investment Incentives Act (1968): tax holidays tied to exports and jobs | Tax holidays and export incentives for new firms | `export.subsidy` (V3-91) and `import.tariff` exist; FDI is a fixed dated amount (`fdi.lakh_pa`) that responds to nothing | **Engine fault:** FDI is set by hand. It needs a supply of FDI that responds to incentives, the labour climate, power and ports, wages and the exchange rate. This is where Kerala's union disadvantage should show, and where it can change later |
+| Free Trade Zones (1971): duty-free, 100% foreign-owned, union curbs inside the zone | A Cochin export zone | `works.epz_export_lakh` (V3-88) adds a fixed export line | **Engine fault, the same as above:** the zone should draw FDI through the FDI mechanism, not as a fixed line. Curbing unions in a zone is a **policy** with a political cost (the labour and politics cores) |
+| The electronics wave (the "Eight Samurai", 1972-75) | A later IT or electronics push | Sector 12 (IT) exists but has no workers at the cutover | Later; the post-2000 tech catch-up plan |
+| NEP: redistribution through growth, equity targets for a group, quotas in education and jobs | Kerala's communal reservations (already in Travancore since 1936); land reform is Kerala's main redistribution | The society, land and education cores | **Policy and canon**, not a new mechanism. The Malaysian lesson worth keeping is the cost: quotas and licensing lowered domestic private investment and sent skilled people abroad |
+| ICA (1975): licences on domestic firms tied to equity and hiring quotas | Industrial licensing (real India's licence raj) | `statecap` counts licence rents | **Policy:** a licensing-burden lever with a cost to private investment would fit when needed |
+| State trust agencies buying foreign plantations (PERNAS, PNB; the 1981 Guthrie raid) | Buying out British estates (Harrisons, Malayalam Plantations, Kannan Devan; real Kerala's estates passed to Indian owners in the 1970s) | `fdi.repat` remits profit on a stock that starts at zero. I did not find the British estates' profit outflow modelled as foreign ownership | **Engine fault (needs a check):** foreign ownership of the estates, with its profit remittances, and a buy-out lever (a cost to the budget, less profit sent abroad) |
+| PETRONAS (1974): oil rents | Kerala has no oil. Its mineral sands at Chavara are small. Its windfall is the Gulf remittance boom | Migration and remittances are deferred to before 1970 | Not applicable as oil; the Gulf boom plays this role |
+| A competitive exchange rate and low inflation | The peg and devaluation | The `rer`, `dev` and `rbk` cores | **Policy:** already levers |
+
+## What to take
+
+1. **FDI that responds to the climate.** This is the most useful item and the one most tied to the user's point.
+   - Today FDI is a hand-set amount.
+   - A mechanism would make the inflow depend on: tax holidays and export incentives; a zone; the labour climate (the labour core's militancy
+     reputation, which already drags capacity and drives capital flight); power and port capacity; wages relative to rivals; the exchange rate.
+   - The FDI stock would raise productivity through the existing catch-up term (`growth.alpha_fdi`) and would remit profits.
+   - Kerala would then draw little FDI in the 1960s because of its unions, and more if a government chose zones, industrial-relations law
+     or incentives. It would pay the political cost of those choices.
+2. **A provident fund**, inside banking F6: a payroll levy invested in government bonds, as a non-inflationary source for the Plan.
+3. **Foreign ownership of the plantations, and a buy-out lever** (check first what the engine already does with estate profits).
+4. **Replanting and crop-switch grants** on the crop core: small.
+
+Items 2 and 4 are small and can go into the banking stages and the builds file without outside help. Item 1 is a real design job, and Neon would
+help.
+
+## Prompt C for Neon (if the user wants it)
+
+> I am building a monthly stock-flow-consistent simulation of an independent Kerala from 1962 (about 23 million people, its own currency pegged
+> to the rupee, 13 sectors, strong and politically active labour unions, a Five-Year Plan, and an export processing zone at Cochin as a
+> possible policy). Foreign direct investment is now a hand-set inflow. Design a mechanism in which FDI into each sector responds to:
+> - policy: tax holidays (the Pioneer Industries Ordinance, the Investment Incentives Act), export incentives, free trade zones (with or
+>   without union curbs inside them), equity and licensing rules (Malaysia's ICA), and the exchange rate;
+> - conditions: the labour climate (strike days, a militancy reputation), power and port capacity, wages and productivity relative to
+>   competing sites (Malaysia, Singapore, Taiwan, Korea, Ceylon, India), political stability, and the existing FDI stock (agglomeration).
+>
+> Use the 1960s-80s experience of Malaysia (Penang's Bayan Lepas zone and the 1972-75 semiconductor firms), Singapore, Taiwan's Kaohsiung zone,
+> Korea's Masan zone, Ceylon's 1978 zone, and India's Kandla zone. Give the equations, parameter ranges from the literature (cite them),
+> calibration so that the 1961 baseline is unchanged (FDI near zero), the lags, profit remittance and reinvestment, technology spillovers to
+> domestic firms, and failure modes:
+> - enclaves with few local links;
+> - footloose plants leaving when wages rise;
+> - tax competition.
+>
+> Also cover two smaller items:
+> 1. A government buy-out of foreign-owned plantations (the British estates): cost, financing, profit remittances saved, management risk.
+> 2. A compulsory provident fund invested in government bonds: payroll rates, the saving effect against crowding out, and its use for Plan
+>    finance.
+>
+> Give a levers table with realistic ranges and when a government of the period could plausibly set each, and the expected range of outcomes
+> (FDI/GDP, manufactured exports, jobs) with the time lags. Also say what would show the model overstates the effect.
