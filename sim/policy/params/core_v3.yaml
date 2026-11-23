@@ -5057,6 +5057,16 @@ levers:
     tier: policy
     unit: share
     value: 0.0
+  bank.fail_hold:
+    note: 'V3-267: 0 (default): bank.fail_share is a one-month pulse, firing in the month the lever steps up; 1: the old rule, banks fail every month the lever is above 0'
+    tier: calibration
+    unit: switch
+    value: 0
+  bank.fail_cells:
+    note: 'V3-267: 1 (default): the uninsured loss (1 - DI) x write-off also leaves the cells'' deposits pro rata, so households cannot spend lost deposits; 0: the cells keep it (the V3-233 rule, the gap absorbs it)'
+    tier: calibration
+    unit: switch
+    value: 1
   bank.fail_loss:
     note: 'V3-233: share of the deposits in failed banks that is lost (design 0.5); households lose fail_share x (1 - DI) x loss of their deposits, the insured part paid by the government (transfer:di)'
     tier: calibration

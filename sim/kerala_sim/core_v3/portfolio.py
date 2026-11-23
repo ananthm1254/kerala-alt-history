@@ -150,7 +150,9 @@ class Portfolio:
         tau = h["tau"] + lv("bank.trust.k_ins") * di * (lv("bank.trust.tau_bar") - h["tau"]) + lv("bank.trust.k_calm") * (lv("bank.trust.tau_base") - h["tau"]) - lv("bank.trust.k_fail") * fs
         h["tau"] = float(np.clip(tau, 0.0, 1.0))
         wo = 0.0
-        if fs > 0.0:
+        fire = fs > 0.0 and (fs != h.get("fs_prev", 0.0) or lv("bank.fail_hold") > 0.0)   # V3-267: a one-month pulse when the lever steps up; held values fail no further banks
+        h["fs_prev"] = fs
+        if fire:
             wo = min(fs * lv("bank.fail_loss") * L.p("hh", "deposits"), 0.9 * L.p("hh", "deposits"))
             cap = float(L.pos[4].sum() + s.bank_nonfin)
             L._add("hh", "deposits", -wo); L._add("bank", "deposits", wo)           # a write-off: a valuation change (I-3 reads it through nfa0), not a flow
@@ -222,6 +224,12 @@ class Portfolio:
         s.hist["port_gold_out_prev"] = gold_out
         dm = self._money(L) - money0
         s.sc["hh_money_gap"] -= dm
+        if wo > 0.0 and lv("bank.fail_cells") > 0.0:                               # V3-267: the uninsured loss also leaves the cells' deposits, so households cannot spend it
+            loss = (1.0 - di) * wo
+            dep = np.maximum(s.cells.deposits, 0.0)
+            loss = min(loss, 0.9 * float(dep.sum()))
+            s.cells.deposits = s.cells.deposits - loss * dep / max(float(dep.sum()), 1e-9)
+            s.sc["hh_money_gap"] -= loss
         V1 = L.p("hh", "currency") + G + L.p("hh", "chitty") + L.p("hh", "deposits") + L.p("hh", "small_sav")
         gdp12 = 12.0 * float(m.get("gdp", 1.0))
         m["port"] = {"s": dict(S), "s_target": tgt, "s_actual": {"N": L.p("hh", "currency") / V1, "G": G / V1, "C": L.p("hh", "chitty") / V1, "D": L.p("hh", "deposits") / V1, "P": L.p("hh", "small_sav") / V1},
