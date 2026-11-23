@@ -209,10 +209,14 @@ round-12 cores (V3-252 to V3-263) and news, all on by default. Suite: 353 passed
 - **Decomposition** (December CPI / cover): no cost recovery 455.4 / 3.05; neutral crop 459.6 / 3.08; v3's own July rule 457.8 / 3.27.
 - **What moved since section 3:** exports are up Rs 450 lakh (export credit and promotion, the sliding duty), CPI is 6 points lower, poverty is
   1.8 points lower; cover is 0.2 months lower (payroll, justice and environment spending deviations, more imports).
-- **The gaps that remain** are the ones section 5 named: the cut level (January 1961 GDP 7,009 against legacy 7,176, -2.3%; engine fault,
-  V3-111 held), the rice cycle at a December cut, the unemployment concept (8-9% NSS against legacy 3.7%), and a CPK share 4 points short.
-  The approved House (KSC 79) now sits inside the ensemble range (74-104) but in its lower tail.
-- **Verdict (Claude):** the rerun runs end to end with every core on, the ledgers close and the outputs are in the year-annual's reach, but it
-  does not reproduce the approved year closely enough to replace it: v3 1961 is a poorer, dearer, lower-cover year than canon, mostly from the
-  cut level and the rice cycle. Both are engine faults to fix before a real year runs on v3 (they also apply at a 1962-01 cut from the approved
-  1961 World). Switching the year cycle to v3 is the user's decision.
+- **The gaps that remain.** Correction to section 5.5 (checked 2026-11-23): the cut is level-neutral. v3's cut month is the legacy
+  December 1960 exactly (6,982.9 lakh; the 853.9 crore a year quoted in 5.5 was not this series). The gap is the in-year path. v3 against
+  legacy 1961, month by month: Jan 0.977, Feb 0.999, Mar 0.992, Apr 0.972, May 0.968, Jun 0.955, Jul 0.921, Aug 0.942, Sep 0.993, Oct 1.030,
+  Nov 1.015, Dec 1.027. So legacy's January step (+2.8% on December) is missing, and v3 has a lean-season trough from April to August, when
+  dearer rice (cost recovery, the crop fall, the rice cycle at a December cut) squeezes other spending, with a rebound after the harvest.
+  Also still open: the unemployment concept (8-9% NSS against legacy 3.7%) and a CPK share 4 points short. The approved House (KSC 79) now
+  sits inside the ensemble range (74-104), in its lower tail.
+- **Verdict (Claude):** the rerun runs end to end with every core on, the ledgers close and the outputs are within the year-annual's reach.
+  It does not reproduce the approved year closely: v3 1961 is a poorer, dearer, lower-cover year than canon (GDP -1.7%, CPI +8%, cover
+  -0.9 months), mostly through the lean-season rice squeeze. That is a modelled mechanism, not a fudge to fix, but the rice cycle at a
+  December cut (V3-111, held) is an engine fault to fix before a real year runs on v3. Switching the year cycle to v3 is the user's decision.
