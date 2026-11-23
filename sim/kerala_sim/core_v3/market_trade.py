@@ -251,13 +251,13 @@ class DemandCore:
         X_nom = xs * q * np.where(np.arange(13) < 4, m["bd"], p)
         X_nom = np.where(np.arange(13) == 4, xs * q * p, X_nom)
         X_nom[7] += m.get("works_X", 0.0)                                              # V3-88: the works' and the export zone's sales abroad
-        if m.get("cap_on") and "fdi" in m:                                             # V3-268: the completed export-class FDI capital's output is exported
+        if cal.get("cap_on") and "fdi" in m:                                           # V3-268: the completed export-class FDI capital's output is exported
             kf7 = float(np.asarray(m["fdi"].get("K", np.zeros(13)), float)[7])
             if kf7 > 0.0 and float(np.asarray(sim.L("fdi.export_class"), float)[7]) > 0.0:
                 X_nom[7] += float(sim.L("cap.fdi_x")) * kf7 / (12.0 * max(float(sim.L("cap.icor_ftz")), 1e-9)) * p[7]
         if "infra" in m:                                                          # V3-107: port congestion cuts the export volume (infra_core)
             X_nom = X_nom * m["infra"]["f_port"]
-            if m.get("cap_on"):                                                   # V3-271: the port capacity an export bonus (capital block)
+            if cal.get("cap_on"):                                                # V3-271: the port capacity an export bonus (capital block)
                 X_nom = X_nom * float(m.get("infra_xport", 1.0))
         m["X_s"] = X_nom
         # ---- imports (behavioural, Armington) before demand so that spill into domestic demand is known
@@ -277,7 +277,7 @@ class DemandCore:
         real_idx[IMPORT_GROUPS.index("fuel_inputs")] = qa
         real_idx[IMPORT_GROUPS.index("raw_cashew")] = sec_q[3]
         real_idx[IMPORT_GROUPS.index("intermediates")] = float((q[6:8].sum()) / cal["q0"][6:8].sum())
-        I_real = (m["I_hh"] + m["Plan"]) / float((cal["alloc_i"] * p).sum()) + cal["M0"][IMPORT_GROUPS.index("machinery")]
+        I_real = (m["I_hh"] + m.get("I_term", 0.0) + m["Plan"]) / float((cal["alloc_i"] * p).sum()) + cal["M0"][IMPORT_GROUPS.index("machinery")]
         real_idx[IMPORT_GROUPS.index("machinery")] = I_real / cal["I_real0"]
         if float(sim.L("fix.mach_real.on")) > 0.0:                                   # V3-229: machinery in I_real moves with the machinery demanded (M0 x its index), not the 1961 constant; the rationed part is still cut by invest.mach_cut below
             I_real = I_real + cal["M0"][IMPORT_GROUPS.index("machinery")] * (real_idx[IMPORT_GROUPS.index("machinery")] - 1.0)
@@ -316,7 +316,7 @@ class DemandCore:
             moved = ai[:8].sum() * (1.0 - h["rer_f"])
             ai[:8] *= h["rer_f"]
             ai[8:] += moved * ai[8:] / max(ai[8:].sum(), 1e-12)
-        Nom += m["I_hh"] * ai + m["G_purch"] * cal["alloc_g"] + m["Plan"] * cal["alloc_p"]
+        Nom += (m["I_hh"] + m.get("I_term", 0.0)) * ai +m["G_purch"] * cal["alloc_g"] + m["Plan"] * cal["alloc_p"]
         Nom[RICE] += m["proc"]
         Nom = Nom * cal["theta"] + X_nom
         Nom = Nom + m.get("works_Nom", 0.0)                                           # V3-88: the works' domestic sales

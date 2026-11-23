@@ -277,16 +277,24 @@ class Households:
             if len(hist) >= 12:
                 mult = min(mult, hist[-12] + L("invest.ramp_pts") / 100.0 / max(k["share0"], 1e-9))
         fin = float("inf")
-        if mult > 1.0 and L("invest.fin_on") > 0.0 and not (cap_on and L("credit.term.on") > 0.0):   # V3-269: with term credit the financing cap is B2's
+        term = cap_on and L("credit.term.on") > 0.0
+        m["I_term"] = 0.0
+        if mult > 1.0 and (L("invest.fin_on") > 0.0 or term):
             re_extra = L("invest.ret_share") * max(0.0, sur / max(float(ch[-1] / cal["cpi_ref"]), 1e-9) - k["sur0"])
-            if L("fix.fin_cap.on") > 0.0:
+            if L("fix.fin_cap.on") > 0.0 or term:
                 re_extra *= float(ch[-1] / cal["cpi_ref"])                      # V3-228: the retained-profit term in nominal terms, like credit room, FDI and base
-            fin = 1.0 + (re_extra + L("invest.credit_share") * float(h.get("credit_room", 0.0)) + float(m.get("fdi_in", 0.0))) / max(base, 1e-9)
-            mult = max(1.0, min(mult, fin))
+            if term:                                                          # V3-269: internal funds (retained extra profit, FDI) are spent out of the households' money;
+                fin = 1.0 + (re_extra + float(m.get("fdi_in", 0.0))) / max(base, 1e-9)       # the rest of the desired rise is asked of the banks as term credit (capital_core.term)
+                want = max(0.0, mult - max(1.0, fin)) * base
+                m["I_term"] = sim.capital.term(sim, want) if want > 0.0 else 0.0
+                mult = max(1.0, min(mult, fin))
+            else:
+                fin = 1.0 + (re_extra + L("invest.credit_share") * float(h.get("credit_room", 0.0)) + float(m.get("fdi_in", 0.0))) / max(base, 1e-9)
+                mult = max(1.0, min(mult, fin))
         if not cap_on:
             hist.append(mult)
-        h["inv_prev"] = base * mult
-        m["kal"] = {"raw": raw, "mult": mult, "fin_cap": fin, "pi": pi / max(k["pi0"], 1e-9), "r_real": r_real, "g_e": g_e, "K": K}
+        h["inv_prev"] = base * mult + m["I_term"]                          # V3-268: the realised private investment (own funds and term credit) the partial adjustment starts from
+        m["kal"] = {"raw": raw, "mult": mult, "fin_cap": fin, "pi": pi / max(k["pi0"], 1e-9), "r_real": r_real, "g_e": g_e, "K": K, "I_term": m["I_term"]}
         return mult
 
     def step(self, sim) -> None:

@@ -116,66 +116,50 @@ class CapitalCore:
             h["L_wc"] = sim.ledger.p("bank", "loans")
 
     # ------------------------------------------------------------------ the private investment split
-    def prepare(self, sim) -> dict:
-        """The desired private investment by destination sector (real lakh a month), before the finance cap of B2."""
+    def shares(self, sim) -> np.ndarray:
+        """The destination shares of private investment this month, s_s = s0_s exp(g_pi (pi_s/pi_s0 - 1) + g_u (u_s - 1)), normalised (cached in m)."""
         s, cal, h, m = sim.state, sim.state.cal, sim.state.hist, sim.m
-        if "cap_prep" in m:
-            return m["cap_prep"]
+        if "cap_w" in m:
+            return m["cap_w"]
         c, sec = cal["cap"], s.sec
-        p = np.maximum(np.asarray(m["p"], float), 1e-9)
         out = np.maximum(np.asarray(sec.output, float), 1e-9)
         pi = np.asarray(sec.surplus, float) / out
-        rel = pi / np.maximum(c["pi0"], 1e-9) - 1.0
+        rel = np.clip(pi / np.maximum(c["pi0"], 1e-9) - 1.0, -1.0, 2.0)
         qsa = np.asarray(h.get("q_sa_ema", cal["n0"]), float)                # V3-90: the deseasonalised output EMA against normal utilisation (1.0 at the cutover)
-        u = qsa / np.maximum(np.asarray(sec.cap, float) * np.asarray(cal["uref"], float), 1e-9) - 1.0
+        u = np.clip(qsa / np.maximum(np.asarray(sec.cap, float) * np.asarray(cal["uref"], float), 1e-9) - 1.0, -1.0, 1.0)
         w = c["s0"] * np.exp(float(sim.L("cap.g_pi")) * rel + float(sim.L("cap.g_u")) * u)
         w = np.where(c["K0"] > 0.0, w, 0.0)
         w = w / max(float(w.sum()), 1e-12)
-        I_tot = float(m.get("I_hh", 0.0)) / max(float((np.asarray(cal["alloc_i"], float) * p).sum()), 1e-9)
-        I = I_tot * w
-        if "inv_drag" in m:                                                 # V3-68: the militancy reputation drags investment, not the capital stock
-            I = I * float(m["inv_drag"])
-        m["cap_prep"] = {"I_des": I, "I_tot": I_tot, "w": w}
-        return m["cap_prep"]
+        m["cap_w"] = w
+        return w
 
-    # ------------------------------------------------------------------ B2 hook: the term-credit cap on this month's investment
-    def term(self, sim, Lmax: float, Lwc: float) -> dict:
-        """Allocate term credit against the desired investment (V3-269, credit.term.on) and return the realised investment by sector.
-        Called from Finance._credit once Lmax and the working-capital stock are known; the loan itself is posted there."""
+    # ------------------------------------------------------------------ B2: term credit for the part of desired investment own funds do not cover
+    def term(self, sim, want: float) -> float:
+        """V3-269 (credit.term.on): allocate this month's term credit against `want` (nominal lakh, the desired investment above own funds;
+        households._kaleckian). The room is last month's (finance._credit sets h["term_avail"]); each sector asks want x its destination share,
+        capped by leverage L_term_s <= lev_max x K_s; when the asks exceed the room they are rationed by bank.directed x ask. Returns the
+        nominal term-funded investment; finance posts the loans and the repayments."""
         s, cal, h, m = sim.state, sim.state.cal, sim.state.hist, sim.m
-        prep = self.prepare(sim)
-        I = np.asarray(prep["I_des"], float)
+        w = self.shares(sim)
+        pI = max(float((np.asarray(cal["alloc_i"], float) * np.maximum(np.asarray(m["p"], float), 1e-9)).sum()), 1e-9)
         Lterm = np.asarray(h.get("L_term", Z13), float)
-        off = {"L_term": Lterm, "dL": Z13.copy(), "repay": Z13.copy(), "post": 0.0, "bind": False, "avail": 0.0, "gap": 0.0, "I": I, "F": Z13.copy(), "G": Z13.copy()}
-        if float(sim.L("credit.term.on")) <= 0:
-            return off
-        phi = float(sim.L("credit.term.phi"))
-        months = max(float(sim.L("credit.term.months")), 1.0)
-        lev = float(sim.L("credit.term.lev_max"))
-        dfi = float(sim.L("credit.dfi.lakh_pa")) / 12.0
-        repay = Lterm / months
-        avail = max(0.0, phi * (float(Lmax) - float(Lwc) - float(Lterm.sum()))) + float(repay.sum()) + dfi
-        # internal funds: the retained share of the domestic profit (the foreign share is excluded, so FDI profit is not counted twice)
-        p = np.maximum(np.asarray(m["p"], float), 1e-9)
-        omega = np.asarray(m.get("fdi", {}).get("omega", np.zeros(13)), float)
-        sur = np.maximum(np.asarray(s.sec.surplus, float), 0.0)
-        F = float(sim.L("invest.ret_share")) * sur * (1.0 - np.clip(omega, 0.0, 1.0)) / p
         K = np.asarray(h.get("K", Z13), float)
-        G = np.minimum(np.maximum(0.0, I - F), np.maximum(0.0, lev * np.maximum(K, 0.0) - Lterm))
-        wd = np.asarray(sim.L("bank.directed"), float) * G
-        bind = float(G.sum()) > avail + 1e-12
-        if bind:
+        room = np.maximum(0.0, float(sim.L("credit.term.lev_max")) * K * pI - Lterm)
+        G = np.minimum(want * w, room)
+        avail = float(h.get("term_avail", 0.0))
+        if float(G.sum()) > avail:
+            wd = np.asarray(sim.L("bank.directed"), float) * G
             dL = np.minimum(G, wd / max(float(wd.sum()), 1e-12) * avail)
+            left = avail - float(dL.sum())                                   # a second pass: what the capped sectors leave goes to the others by ask
+            if left > 1e-12:
+                more = G - dL
+                dL = dL + np.minimum(more, more / max(float(more.sum()), 1e-12) * left)
         else:
-            dL = G.copy()
-        I_real = np.minimum(I, F + dL)
-        Lterm_new = Lterm + dL - repay
-        post = float(dL.sum() - repay.sum())
-        m["credit_term"] = {"L_term": Lterm_new.copy(), "avail": avail, "gap": float(G.sum()) - avail, "bind": bool(bind), "dL": dL.copy(),
-                            "repay": repay.copy(), "post": post, "F": F, "G": G, "I": I_real.copy(), "Lwc": float(Lwc), "Lmax": float(Lmax),
-                            "dfi": dfi}
-        h["L_term"] = Lterm_new
-        return m["credit_term"]
+            dL = G
+        h["term_dL"] = dL
+        m["credit_term"] = {"want": float(want), "ask": float(G.sum()), "avail": avail, "gap": float(want - dL.sum()), "bind": bool(float(G.sum()) > avail + 1e-9),
+                            "dL": dL.copy(), "L_term": Lterm.copy()}
+        return float(dL.sum())
 
     # ------------------------------------------------------------------ the month
     def step(self, sim) -> None:
@@ -185,9 +169,12 @@ class CapitalCore:
         sec = s.sec
         c = cal["cap"]
         nu, tau, dep, K0 = c["nu"], c["tau"], c["dep"], c["K0"]
-        prep = self.prepare(sim)
-        ct = m.get("credit_term")
-        I_priv = np.asarray(ct["I"], float) if ct is not None else np.asarray(prep["I_des"], float)
+        pI = max(float((np.asarray(cal["alloc_i"], float) * np.maximum(np.asarray(m["p"], float), 1e-9)).sum()), 1e-9)
+        I_priv = float(m.get("I_hh", 0.0)) / pI * self.shares(sim)              # own-funded private investment by destination (real)
+        if m.get("I_term", 0.0) > 0.0:                                         # V3-269: the term-funded part, by the sector that borrowed it
+            I_priv = I_priv + np.asarray(h.get("term_dL", Z13), float) / pI
+        if "inv_drag" in m:                                                    # V3-68: the militancy reputation drags investment (it buys less capital), not the stock
+            I_priv = I_priv * float(m["inv_drag"])
         # ---- capacity damage carried in during the month (hazards cut sec.cap): move it into K
         prev = np.asarray(h.get("cap_formula", c["cap0"]), float)
         dmg = np.where(prev > 1e-9, np.asarray(sec.cap, float) / np.maximum(prev, 1e-9), 1.0)

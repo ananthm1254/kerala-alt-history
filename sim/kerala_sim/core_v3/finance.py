@@ -287,6 +287,22 @@ class Finance:
         npl = s.sc["npl"]
         Lcar = eq / car * (1.0 - float(sim.L("credit.phi_npl")) * npl)
         Lliq = max(0.0, (1.0 - crr - slr) * D - max(0.0, B - slr * D) + float(sim.L("credit.refinance")))
+        term = bool(cal.get("cap_on")) and float(sim.L("credit.term.on")) > 0.0          # V3-269: term credit (capital_core.term)
+        if term:
+            rx = float(sim.L("rbk.export_rediscount"))
+            if rx > 0.0:                                                                # the export-bill rediscount adds to the banks' liquidity, x last month's exports of sectors 6-7
+                Lliq += rx * float(np.asarray(h.get("X_prev", np.zeros(13)), float)[6:8].sum())
+            h["X_prev"] = np.asarray(m.get("X_s", np.zeros(13)), float).copy()
+            Lt = np.asarray(h.get("L_term", np.zeros(13)), float)
+            repay = Lt / max(float(sim.L("credit.term.months")), 1.0)
+            dLt = np.asarray(h.get("term_dL", np.zeros(13)), float) if m.get("I_term", 0.0) > 0.0 else np.zeros(13)
+            h.pop("term_dL", None)
+            Lt = Lt + dLt - repay
+            h["L_term"] = Lt
+            dterm = float(dLt.sum() - repay.sum())
+            if dterm != 0.0:
+                L.loan("bank", "firm", dterm)                                           # new term loans less the month's amortisation
+            Lterm_tot = float(Lt.sum())
         Lmax = min(Lcar, Lliq)
         rL = m.get("r_L", s.sc["lending_rate"])
         eps = float(sim.L("credit.rate_elast"))
@@ -296,6 +312,8 @@ class Finance:
         Ld = cal["wc_share"] * out_exc * (max(rL, 1e-4) / s.sc["lending_rate"]) ** (-eps)
         gapdem = max(0.0, cal["firm_dep_min"] - L.p("firm", "deposits"))
         Ld += gapdem
+        if term:                                                                        # working capital keeps first claim on the room; the term stock is not pulled back to Ld
+            loans = L.p("bank", "loans") - Lterm_tot
         Lstar = min(Ld, Lmax)
         psi = float(sim.L("credit.speed"))
         Lnew = loans + psi * (Lstar - loans)
@@ -309,7 +327,12 @@ class Finance:
         fill = (loans + dl) / max(Ld, 1e-9)
         tight = Ld / max(Lmax, 1e-9)
         h["credit_room"] = max(0.0, Lmax - (loans + dl))                       # V3-96: the room the firms' investment may borrow into next month
-        m["credit"] = {"Ld": Ld, "Lcar": Lcar, "Lliq": Lliq, "Lmax": Lmax, "loans": loans + dl, "fill": fill, "tight": tight}
+        if term:                                                                        # next month's term-credit room: a share of the free room, the amortisation rolled over, and the DFI window
+            h["term_avail"] = (max(0.0, float(sim.L("credit.term.phi")) * (Lmax - (loans + dl) - Lterm_tot)) + float(repay.sum())
+                               + float(sim.L("credit.dfi.lakh_pa")) / 12.0)
+            h["credit_room"] = max(0.0, h["credit_room"] - Lterm_tot)
+            m["credit_term_post"] = {"L_term": Lterm_tot, "dL": float(dLt.sum()), "repay": float(repay.sum()), "avail_next": h["term_avail"]}
+        m["credit"] = {"Ld": Ld, "Lcar": Lcar, "Lliq": Lliq, "Lmax": Lmax, "loans": loans + dl + (Lterm_tot if term else 0.0), "fill": fill, "tight": tight}
         br = m["bank_rate"]
         r_eff = br + cal["s0"] + float(sim.L("credit.s_tight")) * max(0.0, tight - float(sim.L("credit.tight_knee"))) + float(sim.L("credit.s_npl")) * npl      # Neon round 1: r_eff = r_base + nu max(0, L/Lmax - knee)
         ceil = float(sim.L("credit.rate_ceiling"))                                                   # V3-52: the RBI advance-rate ceiling (0 = none)

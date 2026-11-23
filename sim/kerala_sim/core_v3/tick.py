@@ -186,7 +186,7 @@ class Sim:
         s, m, L = self.state, self.m, self.ledger
         return {"label": s.label, "gdp": m["gdp"], "cpi": m["cpi"], "poverty": m["poverty"], "unemployment": m["unemp_rate"], "cover": m["cover"], "cover12": m["cover12"], "ration_sales": m["ration_sales"], "ration_subsidy": m["ration_subsidy"], "assess_sum": float(sum(m["assess"].values())), "gov_nl": float(L.nl[6]),
                 "reserves": L.fx_reserves(), "loans": L.bank_loans(), "deposits": L.bank_deposits(), "revenue": m["revenue"], "C": m["C_total"],
-                "I": m["I_hh"] + m["Plan"], "X": float(m["X_s"].sum()), "M": m["imports_total"], "hh_money": float(s.cells.deposits.sum()),
+                "I": m["I_hh"] + m.get("I_term", 0.0) + m["Plan"], "X": float(m["X_s"].sum()), "M": m["imports_total"], "hh_money": float(s.cells.deposits.sum()),
                 "halt": m["halt"], "lic": m["lic"], "credit": m["credit"], "checks": chk, "notes": L.notes(), "bank_rate": m["bank_rate"], "inf": dict(m["inf"]) if "inf" in m else None, "gate": dict(m["gate"]) if "gate" in m else None, "rer": dict(m["rer"]) if "rer" in m else None,
                 "gov_need": m["gov_need"], "ration_subsidy": m["ration_subsidy"], "Pg": m["Pg"].copy(), "births": m["births"],
                 "pop": float(s.cells.persons.sum()), "cap": float(s.sec.cap.sum()), "inv_min": float(s.sec.inventory.min()),
