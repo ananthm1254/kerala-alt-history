@@ -276,6 +276,9 @@ class Households:
         s, cal, h, m = sim.state, sim.state.cal, sim.state.hist, sim.m
         c = s.cells
         mo = int(s.label[5:7])
+        mob = float(sim.L("hh.mobility.on")) > 0.0
+        if mob and mo == 1:
+            self.january(sim)                                           # V3-247: the yearly class mobility, before the month's cells are read
         P = c.persons
         sec = s.sec
         # ---- employment: sectors demand L_total; the cells' labour force supplies; class chance spreads the unemployment
@@ -358,6 +361,8 @@ class Households:
         else:
             inv = inv * float(np.clip(1.0 + float(sim.L("growth.inv_beta")) * (h.get("u_dl", 1.0) - 1.0), 0.7, 1.5))      # V3-91: investment responds to utilisation of the demand-led sectors against the cutover
         c.cons = Cc
+        if mob:
+            self.record_mobility(sim, F, Cc)
         m["seasf"], m["Pc"] = seasf, Pc
         c.deposits = V + sav - inv
         h["V_prev"] = V
@@ -398,3 +403,107 @@ class Households:
         m["pov_cell"] = pr
         m["P_floor"] = floor_rel
         m["hh_money_cells"] = float(c.deposits.sum())
+
+    # ------------------------------------------------------------------ V3-247: yearly class mobility (hh.mobility.on)
+    def record_mobility(self, sim, F, Cc) -> None:
+        """Month-end bookkeeping for the January rules: employment of the worker and white-collar sectors, the degree-level outturn, and the months a cell could not
+        meet its consumption floor (cash below the floor by more than 1 percent: the legacy A-HH-8 'unmet need')."""
+        h, m, s = sim.state.hist, sim.m, sim.state
+        w = np.asarray(sim.L("hh.mobility.worker_sectors"), float)
+        wc = np.asarray(sim.L("hh.mobility.white_sectors"), float)
+        e = np.asarray(s.sec.employment, float)
+        h.setdefault("mob_emp", []).append((float(e @ w), float(e @ wc)))
+        gr = (m.get("education") or {}).get("grads") or {}
+        h.setdefault("mob_grad", []).append(float(gr.get("q2", 0.0) + gr.get("q3", 0.0) + gr.get("q4", 0.0)))
+        short = ((F - Cc) > 0.01 * F) & (s.cells.persons > 0)
+        um = h.get("mob_unmet")
+        h["mob_unmet"] = short.astype(float) if um is None else um + short
+
+    @staticmethod
+    def _mv(cs, dep, ye, src: int, dst: int, amt):
+        """Move the class share `amt` (>= 0, per cell) from class src to dst inside every (division, settlement, community); the moved persons carry the same share of the
+        source class's deposits and expected income with them (per-person values of the source unchanged). Returns the share moved per cell."""
+        amt = np.clip(amt, 0.0, cs[..., src])
+        phi = np.where(cs[..., src] > 1e-12, amt / np.maximum(cs[..., src], 1e-12), 0.0)
+        for a in (dep, ye):
+            d = a[..., src] * phi
+            a[..., src] -= d
+            a[..., dst] += d
+        cs[..., src] -= amt
+        cs[..., dst] += amt
+        return amt
+
+    def january(self, sim) -> None:
+        """V3-247 (AUDIT-OLD-ENGINE rows 1 and 3): the legacy households' January transitions (_january, _graduates_to_middle, _displaced) on `cells.cs`:
+        labourers <-> workers with the year's worker-sector job growth (cap 5 percent a year), any class -> middle with white-collar job growth (cap 5 percent),
+        the owners of cells in distress months sell up, graduates enter the middle class, and workers the prod kernel displaced last year fall to labourer.
+        The first January after the cutover has no year of data and moves nobody (neutral cutover)."""
+        s, h, m = sim.state, sim.state.hist, sim.m
+        c = s.cells
+        ring = h.get("mob_emp") or []
+        K = {k: i for i, k in enumerate(CLASSES)}
+        L = lambda k: sim.L(k)
+        moved = {"labourer_to_worker": 0.0, "to_middle": 0.0, "distress_sales": 0.0, "graduates_to_middle": 0.0, "displaced_to_labourer": 0.0}
+        if len(ring) < 12:
+            h["mob_last"] = {"g_workers": 0.0, "g_white_collar": 0.0, **moved}
+            return
+        cal = s.cal
+        N3 = c.persons.sum(axis=-1)
+        cs, dep, ye = np.array(s.cells.cs, float), c.deposits, h["Ye"]
+        cur = np.mean(ring[-12:], axis=0)
+        prev = np.mean(ring[-24:-12], axis=0) if len(ring) >= 24 else np.array([float(cal["emp0"] @ np.asarray(L("hh.mobility.worker_sectors"), float)), float(cal["emp0"] @ np.asarray(L("hh.mobility.white_sectors"), float))])
+        g_w = float(cur[0] / prev[0] - 1.0) if prev[0] > 0 else 0.0
+        g_m = float(cur[1] / prev[1] - 1.0) if prev[1] > 0 else 0.0
+        gm_src = np.asarray(L("hh.mobility.middle_from"), float)
+        ds_dst = np.asarray(L("hh.mobility.distress_to"), float)
+        lw, wi, mi, oi = K["labourer"], K["worker"], K["middle"], K["owner"]
+        ppg = float(L("hh.mobility.persons_per_graduate"))
+        if float(L("hh.mobility.replace_hh9")) > 0.0 and ppg > 0.0:
+            g_m = 0.0
+        # labourer <-> worker
+        cap = float(L("hh.mobility.lab_cap"))
+        f = np.clip(g_w * cs[..., wi], -cap * cs[..., wi], cap * cs[..., lw])
+        a = self._mv(cs, dep, ye, lw, wi, np.maximum(f, 0.0))
+        b = self._mv(cs, dep, ye, wi, lw, np.maximum(-f, 0.0))
+        moved["labourer_to_worker"] = float(((a - b) * N3).sum())
+        # any -> middle with white-collar growth
+        fm = np.minimum(max(g_m, 0.0) * cs[..., mi], float(L("hh.mobility.middle_cap")) * cs[..., mi] + 1e-12)
+        for k in range(len(CLASSES)):
+            if gm_src[k] > 0:
+                moved["to_middle"] += float((self._mv(cs, dep, ye, k, mi, np.minimum(fm * gm_src[k], cs[..., k] * 0.5)) * N3).sum())
+        # distress sales of owners
+        um = h.get("mob_unmet")
+        if um is not None:
+            hit = um[..., oi] >= float(L("hh.mobility.distress_months"))
+            sell = np.where(hit, float(L("hh.mobility.distress_rate")) * cs[..., oi], 0.0)
+            for k in range(len(CLASSES)):
+                if ds_dst[k] > 0:
+                    moved["distress_sales"] += float((self._mv(cs, dep, ye, oi, k, sell * ds_dst[k]) * N3).sum())
+        # graduates into the middle class: last year's degree-level outturn, pro rata to persons (GUESS)
+        grads = float(sum(h.get("mob_grad", [])[-12:])) * ppg
+        if grads > 0:
+            want = np.where(N3 > 0, grads / max(float(N3.sum()), 1e-9), 0.0)
+            for k in range(len(CLASSES)):
+                if gm_src[k] > 0:
+                    moved["graduates_to_middle"] += float((self._mv(cs, dep, ye, k, mi, np.minimum(want * gm_src[k], cs[..., k] * 0.5)) * N3).sum())
+        # workers displaced by the production kernel's labour-saving switches (December's year) fall to labourer, by division
+        pd = h.get("prod_disp")
+        share = float(L("hh.mobility.displaced_share"))
+        if pd is not None and pd["year"] == int(s.label[:4]) - 1 and share > 0 and pd["workers"] > 0:
+            ppw = float(N3.sum()) / pd["workers"]
+            for d in range(cs.shape[0]):
+                wp = N3[d] * cs[d][..., wi]
+                tot = float(wp.sum())
+                if pd["div_k"][d] <= 0 or tot <= 0:
+                    continue
+                persons = min(share * pd["div_k"][d] * 1000.0 * ppw, float(L("hh.mobility.displaced_cap")) * tot)
+                amt = np.zeros_like(cs[..., wi])
+                amt[d] = persons / tot * cs[d][..., wi]
+                moved["displaced_to_labourer"] += float((self._mv(cs, dep, ye, wi, lw, amt) * N3).sum())
+        cs = np.maximum(cs, 0.0)
+        cs = cs / np.maximum(cs.sum(axis=-1, keepdims=True), 1e-300)
+        c.cs = cs
+        c.persons = N3[..., None] * cs
+        h["mob_unmet"] = None
+        h["mob_last"] = {"g_workers": g_w, "g_white_collar": g_m, **moved}
+        m["mobility"] = h["mob_last"]

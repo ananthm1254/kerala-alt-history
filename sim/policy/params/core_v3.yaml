@@ -5347,3 +5347,68 @@ levers:
     tier: calibration
     unit: "map build to settings"
     value: {"B-land-rent": [], "B-land-purchase": [], "B-land-ceiling": [], "B-commodity-fund": [["export.slide.on", 1]]}
+  hh.mobility.on:
+    note: "V3-247 (legacy households.yaml transitions): 1 = every January the class shares of the cells (cells.cs) move: labourers <-> workers with worker-sector job growth, any class -> middle with white-collar job growth, owners in distress months sell up, graduates enter the middle class, workers the prod kernel displaced fall to labourer; the moved persons carry their share of deposits and expected income. The first January after the cutover moves nobody. 0 = class shares frozen at the cut (the old path)"
+    tier: policy
+    unit: "switch"
+    value: 1
+  hh.mobility.lab_cap:
+    note: "V3-247 (legacy households.yaml transitions): cap on the labourer-worker move, as a share of the class in a year (legacy labourer_to_worker_cap 0.05)"
+    tier: calibration
+    unit: "share a year"
+    value: 0.05
+  hh.mobility.middle_cap:
+    note: "V3-247 (legacy households.yaml transitions): cap on the yearly entry to the middle class, as a share of the middle class (legacy middle_cap 0.05)"
+    tier: calibration
+    unit: "share a year"
+    value: 0.05
+  hh.mobility.middle_from:
+    note: "V3-247 (legacy households.yaml transitions): where the middle class draws from, by class (owner, tenant, labourer, worker, middle, business); legacy middle_from labourer 0.2, worker 0.6, business 0.2; at most half of a source class moves in a year"
+    tier: calibration
+    unit: "weights"
+    value: [0.0, 0.0, 0.2, 0.6, 0.0, 0.2]
+  hh.mobility.worker_sectors:
+    note: "V3-247 (legacy households.yaml transitions): the sectors whose job growth moves labourers into the worker class (the legacy worker_growth_sectors: plantations, coconut_coir, cashew, other_traditional, modern_mfg, construction_utilities, trade_transport_tourism, forestry_mining, fisheries), in v3 sector order"
+    tier: calibration
+    unit: "0/1 by sector"
+    value: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+  hh.mobility.white_sectors:
+    note: "V3-247 (legacy households.yaml transitions): the sectors whose job growth moves people into the middle class (legacy white_collar_sectors: public_admin_edu_health, finance_realestate, it_business), in v3 sector order"
+    tier: calibration
+    unit: "0/1 by sector"
+    value: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1]
+  hh.mobility.distress_months:
+    note: "V3-247 (legacy households.yaml transitions): months in the year in which an owner cell's consumption floor was unmet by more than 1 percent that start the cell's distress sales (legacy distress_months 3, A-HH-8)"
+    tier: calibration
+    unit: "months"
+    value: 3
+  hh.mobility.distress_rate:
+    note: "V3-247 (legacy households.yaml transitions): share of an owner cell that sells up in a year when the distress streak holds (legacy distress_rate 0.04)"
+    tier: calibration
+    unit: "share a year"
+    value: 0.04
+  hh.mobility.distress_to:
+    note: "V3-247 (legacy households.yaml transitions): where owners who sell up land, by class (owner, tenant, labourer, worker, middle, business); legacy tenant 0.5, labourer 0.5"
+    tier: calibration
+    unit: "weights"
+    value: [0.0, 0.5, 0.5, 0.0, 0.0, 0.0]
+  hh.mobility.persons_per_graduate:
+    note: "V3-247 (legacy households.yaml transitions): persons entering the middle class per degree-level graduate of the year (legacy A-ED-21: 1.0, the graduate alone); 0 turns the graduate channel off. The graduates are spread over cells pro rata to persons (GUESS)"
+    tier: calibration
+    unit: "persons"
+    value: 1.0
+  hh.mobility.replace_hh9:
+    note: "V3-247 (legacy households.yaml transitions): 1 = the graduate channel replaces the white-collar job-growth rule for the middle class (the legacy A-ED-21 design's intent); 0 = both act (legacy default)"
+    tier: policy
+    unit: "switch"
+    value: 0
+  hh.mobility.displaced_share:
+    note: "V3-247 (legacy households.yaml transitions): share of the year's workers displaced by labour-saving techniques (prod kernel, by division) who fall from worker to labourer in January (legacy displaced_to_labourer 0.6, A-LK-6); 0 turns it off"
+    tier: calibration
+    unit: "share"
+    value: 0.6
+  hh.mobility.displaced_cap:
+    note: "V3-247 (legacy households.yaml transitions): cap: at most this share of a division's worker-class persons falls in one January (legacy 0.5)"
+    tier: calibration
+    unit: "share"
+    value: 0.5

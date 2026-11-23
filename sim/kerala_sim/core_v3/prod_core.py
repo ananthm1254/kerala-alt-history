@@ -101,6 +101,8 @@ class ProdCore:
         inp["p_border"] = float(inp["econ_sector"]["p_level"])
         self.st, out = kernel.step(self.st, self.cat, self.par, inp)
         self.twin, _ = kernel.step(self.twin, self.cat, self.par, {**inp, "frozen": True})
+        if "displaced_ds" in out:                                                    # V3-247: the kernel's displaced workers (thousands, by division) and the year's mean workers, read by households' January mobility
+            h["prod_disp"] = {"year": int(s.label[:4]), "div_k": np.asarray(out["displaced_ds"], float).sum(axis=1), "workers": float(y["E"] / max(n, 1))}
         va = np.asarray(out["va_real_s"], float)
         prev = self.d["va_1961"] if "va_cur" not in h else h["va_cur"]
         g = np.where(prev > 0, va / np.maximum(prev, 1e-9), 1.0)
