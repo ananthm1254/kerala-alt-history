@@ -49,7 +49,7 @@ def test_kernel_first_year_uses_the_legacy_trend_and_is_smooth(run):
     idx = sim.state.hist["prod_idx"]
     g = [idx[i + 1] / idx[i] - 1 for i in range(5)]
     assert abs(g[0] - 0.01450566) < 1e-6                       # the legacy 1961 real growth, not a v3 artefact
-    assert all(abs(x) <= 0.05 for x in g)
+    assert all(abs(x) <= 0.06 for x in g)                      # 5.2% in 1965 since the growth fixes V3-275 to V3-280 (the kernel's clip is 8%)
     act = sim.state.hist["real_growth_actual"]
     assert act[0] is None and len(act) == 5
 

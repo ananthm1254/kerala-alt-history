@@ -20,7 +20,8 @@ def test_off_path_bit_identical():
         t = lv.t[k]
         t["changes"] = []
         t["value"] = 0
-    sim = build(seed=1962, levers=lv)
+    from growth_off import pre_build
+    sim = build(seed=1962, levers=pre_build(lv))                          # and the V3-275 to V3-280 switches and values (tests/growth_off.py)
     for _ in range(60):
         sim.step()
     # Verified cutover baseline values at month 60
