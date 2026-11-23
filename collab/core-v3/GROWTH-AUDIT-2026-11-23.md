@@ -51,8 +51,45 @@ New from this audit:
 - **N5 engine fault:** construction and trade add workers faster than output (falling productivity), which absorbs labour and helps
   push unemployment down (with G6).
 
-## 3. Lever sweep
-(results below when the sweep finishes)
+## 3. Lever sweep (799 runs, no errors)
+Base: growth 2.14% a year 1963-71, unemployment 6.0% in 1971. A lever is **dead** if 1971 output, unemployment and CPI move under 0.01%
+and cover under 0.001. 372 levers are dead (122 of them policy levers); 112 more policy levers move 1971 output by under 0.3%.
+
+**Dead levers that a growth decision would use** (the list Prompt F asks to bring to life):
+- capacity and investment: `capacity.icor`, `capacity.share`, `capacity.pressure`, `invest.ret_share`, `invest.credit_share`,
+  `invest.fin_on`, `invest.hi`, `invest.ramp_pts`, `invest.phi_inf`, `growth.inv_beta`, `growth.eps_K`, `growth.frontier_g`,
+  `growth.alpha_fdi`, `alloc.gov`, `alloc.invest`, `alloc.plan`, `plan.next.alloc`, `fix.fin_cap.on` (engine fault: cap, G4, N1);
+- credit and banking: `credit.refinance`, `credit.proj.lakh_pa`, `credit.rate_ceiling`, `credit.s_tight`, `bank.crr`, `bank.slr`,
+  `bank.port.*`, `rbk.rate_step`, `rbk.rate_max` (engine fault: G2);
+- tree crops: `crop.on`, all `crop.pl.*` (rubber, tea and coffee replanting and new planting, grants), `crop.coconut.plant_elast`,
+  `hyv.max_share` (engine fault: N2);
+- FDI and exports: `fdi.ftz`, `fdi.ftz.qadm`, `fdi.ftz.ucurb`, `fdi.lakh_pa`, `fdi.hol.months`, `fdi.exp`, `fdi.capctrl`,
+  `export.subsidy`, `export.duty`, `export.promo.on`, `export.credit.eligible` (engine fault: G1);
+- knowledge and infrastructure: `diffusion.extension0`, `diffusion.research0`, `diffusion.subsidy0`, `infra.split9`, `infra.maint` and
+  most `infra.*` capacity levers (engine fault: infrastructure reaches neither capacity nor TFP enough to register);
+- labour and wages: `wage.index`, `wage.phillips`, `wage.real_growth`, `labour.u_1961`, `hh.alpha1`, `hh.alpha2`, `hh.lambda`
+  (engine fault: G6, the wage block does not feed employment or prices);
+- others: `tax.land.rs_per_acre`, `tax.agri_income.exempt_lakh`, all `statecap.*`, all `own.*` switches, `urban.*` budgets, `india.on`.
+  Statecap, culture, news and the halt levers are dead by design for output (their effects are elsewhere or held).
+
+**Top movers** (change in 1971 real output, in unemployment):
+| Lever | Change | Output | Unemployment | Class |
+|---|---|---|---|---|
+| `bank.fail_share` | 0 to 0.1 | +7.5% | +3.5 pts | **bug**: CPI +1,869%; a bank failure share inflates nominal output through prices |
+| `india.rupee` | x1.5 | -6.9% | | expected (the exchange rate) |
+| `fx.border_mult` | x1.5 | -6.2% | | expected |
+| `gate.on` | 1 to 0 | -5.6% | | **bug candidate**: switching the project gate off should drop Plan screening, not cut output; with the gate off infra gets no completions (`m["gate_compl_j"]`), so the off path is not "as before the core" |
+| `infra.power.g_elec` | x1.5 | -5.4% | | check sign: faster electricity demand growth lowers output (a power shortage), plausible but large |
+| `growth.N0` | x1.5 | -5.1% | | calibration |
+| `fx.regime`, `dev.auto` | flip | -4.9% | | expected |
+| `rbk.lic_max` | x1.5 | +1.9% | | expected (import licences) |
+| `plan.scale` | x1.5 | **+2.0%** | | engine fault G4/N1: a Plan half as large again buys 0.2% a year |
+| `budget.real_growth` | 0 to 0.1 | +1.7% | | weak, same cause |
+| `works.on` | 1 to 0 | -1.8% | | the only route by which projects reach output (works' TFP) |
+
+So the sweep confirms the audit: the levers that a government uses to raise growth (investment, credit, the Plan, export zones, tree
+crops, extension) are dead or weak, and the large movers are prices and exchange-rate levers. Two bug candidates are new (`bank.fail_share`,
+`gate.on` off path); both go into the build list with G1-G7 and N1-N5.
 
 ## 4. Next
 A Neon design question in the Gemini notebook "Kerala Alt History Simulation Research" (it holds the engine docs): how to integrate
