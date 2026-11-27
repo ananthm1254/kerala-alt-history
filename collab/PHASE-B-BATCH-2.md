@@ -38,7 +38,7 @@ Research files live in `research/gemini/` and `research/`; the runbook §3 table
    dispatch, the input registry, agriculture's `value`, `money.month["cpi_kerala"]`, the disasters engine).
 2. Add to the progress file: `## Batch 2 (collab/PHASE-B-BATCH-2.md): stack on phaseB/T-0055. Now T-0060.`
 
-How to run Python: interpreter `C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\.venv\Scripts\python.exe`,
+How to run Python: interpreter `C:\Users\anant\kerala-alt-history\.venv\Scripts\python.exe`,
 working directory `<worktree>\sim`, `PYTHONPATH=.`. Never `pip install` (pytest-xdist was installed once, on the user's say-so, 2026-10-27). Copy git-ignored data a test needs
 (`sim/data/raw/econ/`, `sim/data/processed/econ/`) from the main checkout into the worktree; never edit it there.
 

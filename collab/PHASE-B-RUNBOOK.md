@@ -75,7 +75,7 @@ Strictly one task at a time. Each task starts from `main` after its dependencies
    turn with `WAITING T-NNNN: <what>`.
 2. **Worktree.** From the main checkout run
    `git worktree add C:\Users\anant\kerala-agy\wt\T-NNNN -b phaseB/T-NNNN main`. Work only inside that worktree.
-   - Python: `C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\.venv\Scripts\python.exe`, as the
+   - Python: `C:\Users\anant\kerala-alt-history\.venv\Scripts\python.exe`, as the
      interpreter only, with the working directory `<worktree>\sim` and `PYTHONPATH=.`. Never `pip install` (pytest-xdist is installed, 2026-10-27).
    - A test that needs a git-ignored data file (`sim/data/raw/econ/`, `sim/data/processed/econ/`): copy it from the
      main checkout into the worktree. Never edit it there.
@@ -125,7 +125,7 @@ Strictly one task at a time. Each task starts from `main` after its dependencies
 
 ## 6. Firm rules (builder)
 - **Never** push, merge, rebase or delete branches. Never commit on `main`. Never edit files in the main checkout
-  (`C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history`). Read there, and copy ignored data out.
+  (`C:\Users\anant\kerala-alt-history`). Read there, and copy ignored data out.
 - Never touch `canon/`, `state/`, `timeline/`, `wiki/`, `CLAUDE.md`, `AGENTS.md`, `.claude/`, `collab/PROTOCOL.md`,
   `collab/BOARD.md` or this file.
 - **Real facts only**, from the tagged research files ([S] as is, [W] flagged `weak`). A gap is a `weak` assumption

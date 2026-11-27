@@ -59,7 +59,7 @@ in order.
    `collab/reports/T-0053.md` as the batch baseline. Do not rerun it per task.
 
 How to run Python (every task): interpreter
-`C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\.venv\Scripts\python.exe`, working directory
+`C:\Users\anant\kerala-alt-history\.venv\Scripts\python.exe`, working directory
 `<worktree>\sim`, `PYTHONPATH=.`. Never `pip install`. Copy any git-ignored data a test needs
 (`sim/data/raw/econ/`, `sim/data/processed/econ/`) from the main checkout into the worktree. Never edit it there.
 

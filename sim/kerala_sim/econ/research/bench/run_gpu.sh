@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # GPU benchmark matrix: torch worker in the video venv (py3.11, torch 2.11+cu128). Aborts if any process holds VRAM.
 export PYTHONDONTWRITEBYTECODE=1
-B='C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\sim\kerala_sim\econ\research\bench\bench_ensemble.py'
-L='C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\sim\kerala_sim\econ\research\bench\logs\runs.jsonl'
+B='C:\Users\anant\kerala-alt-history\sim\kerala_sim\econ\research\bench\bench_ensemble.py'
+L='C:\Users\anant\kerala-alt-history\sim\kerala_sim\econ\research\bench\logs\runs.jsonl'
 TV=/c/Users/anant/kerala-video/.venv/Scripts/python.exe
 PY=/c/Users/anant/kerala-econ/venv-bench/Scripts/python.exe
 cd /c/Users/anant/kerala-econ
