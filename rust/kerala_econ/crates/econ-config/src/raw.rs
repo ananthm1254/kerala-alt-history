@@ -260,6 +260,13 @@ pub struct RawCells {
     pub opening_income: [f64; 4],
     pub income_class_weight: [[f64; 6]; 4],
     pub income_set_weight: [f64; 3],
+    /// A calibrated 450-cell table replacing the factorised placeholders (all three, or none).
+    #[serde(default)]
+    pub table_persons: Vec<f64>,
+    #[serde(default)]
+    pub table_income: Vec<f64>,
+    #[serde(default)]
+    pub table_wealth: Vec<f64>,
 }
 
 #[derive(Clone, Debug, Deserialize)]

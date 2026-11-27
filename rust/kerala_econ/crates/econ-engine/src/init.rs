@@ -36,7 +36,7 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
     for i in 0..N_CELLS {
         let k = cell_dims(i).3;
         ye[i] = cfg.cells.income0[i];
-        wealth[i] = 12.0 * b.by_class.lambda[k] * ye[i];
+        wealth[i] = cfg.cells.wealth0.get(i).copied().unwrap_or(12.0 * b.by_class.lambda[k] * ye[i]);
         let floor = cfg.cells.adult_equiv[i] * hh::subsistence_rs(cfg, i) * p_floor / LAKH;
         let spend = (floor + b.by_class.alpha1[k] * (ye[i] - floor).max(0.0)).min(ye[i] + b.draw_psi * wealth[i]);
         sol[i] = spend * LAKH / (cfg.cells.adult_equiv[i] * hh::subsistence_rs(cfg, i));

@@ -42,3 +42,31 @@ def test_snapshot_round_trip():
     first = eng.tick_month(inp)
     eng.restore_bytes(blob)
     assert eng.tick_month(inp) == first
+
+
+def test_pyo3_phase4_contract_and_performance():
+    def build():
+        return kerala_econ.Engine.from_config_dir(CONFIG, seed=1962)
+
+    eng = build()
+    cat = eng.catalogue()
+    inp = month_input(cat)
+    assert len(cat["regions"]) == 7 and len(cat["banks"]) == 4 and len(cat["companies"]) == 5
+    for _ in range(60):
+        eng.tick_month(inp)
+    blob = eng.snapshot_bytes()
+    t0 = time.perf_counter()
+    outs = [eng.tick_month(inp) for _ in range(120)]
+    per_tick = (time.perf_counter() - t0) / 120
+    last = outs[-1]
+    assert [c["id"] for c in last["companies"]] == cat["companies"]
+    assert [b["id"] for b in last["banks"]] == cat["banks"]
+    assert len(last["region_exports"]) == 7 and len(last["portfolio"]) == 5
+    assert set(last["halt_flags"]) == {"fx_cover_crisis", "bank_stress", "fiscal_monetisation"}
+    assert all(o["ledger_max_row_err"] <= 1e-9 for o in outs)
+    other = build()
+    other.restore_bytes(blob)
+    assert [other.tick_month(inp) for _ in range(120)] == outs
+    assert other.snapshot_bytes() == eng.snapshot_bytes()
+    assert per_tick < 2.5e-3, f"{per_tick * 1e3:.3f} ms a tick"
+    print(f"{per_tick * 1e3:.3f} ms a tick")

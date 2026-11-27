@@ -50,6 +50,18 @@ fn domestic_power_priority_moves_the_hydro_cut_to_industry() {
 }
 
 #[test]
+fn the_core_v3_cutover_overlay_runs_but_misses_the_one_percent_price_target() {
+    let overlay = std::fs::read_to_string(config_dir().join("cutover_1961.toml")).unwrap();
+    let mut e = engine(Some(&overlay));
+    let input = baseline(&e);
+    let out = run(&mut e, 12, &input);
+    assert!(out.iter().all(|o| o.ledger_max_row_err <= 1e-9));
+    let cpi = out.last().unwrap().cpi;
+    // The spec asks for under 1%. Measured: -3.3% (DEVIATIONS D-36). This bound only guards against it getting worse.
+    assert!((cpi - 1.0).abs() < 0.04, "year-1 price drift {}", cpi - 1.0);
+}
+
+#[test]
 fn grid_lever_cuts_line_losses_without_also_cutting_the_input_coefficient() {
     let mut base = engine(None);
     let mut better = base.clone();

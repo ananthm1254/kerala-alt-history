@@ -110,6 +110,8 @@ pub struct Cells {
     pub income_shares: Vec<[f64; 4]>,
     /// Opening monthly disposable income, Rs lakh.
     pub income0: Vec<f64>,
+    /// Opening liquid wealth from a calibrated table; empty = the target buffer.
+    pub wealth0: Vec<f64>,
     /// Opening distributed surplus, Rs lakh a month.
     pub opening_surplus: f64,
 }
@@ -612,12 +614,21 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     sum_to_one(c.set_share, "cells.set_share")?;
     sum_to_one(c.com_share, "cells.com_share")?;
     sum_to_one(c.cls_share, "cells.cls_share")?;
-    let persons: Vec<f64> = (0..N_CELLS)
+    let tables = [&c.table_persons, &c.table_income, &c.table_wealth];
+    let tabled = tables.iter().any(|t| !t.is_empty());
+    require(
+        !tabled || tables.iter().all(|t| t.len() == N_CELLS && t.iter().all(|x| x.is_finite() && *x >= 0.0)),
+        "cells tables need all three of table_persons, table_income and table_wealth, 450 values each",
+    )?;
+    let mut persons: Vec<f64> = (0..N_CELLS)
         .map(|i| {
             let (d, s, m, k) = cell_dims(i);
             c.persons * c.div_share[d] * c.set_share[s] * c.com_share[m] * c.cls_share[k]
         })
         .collect();
+    if tabled {
+        persons.copy_from_slice(&c.table_persons);
+    }
     require(persons.iter().all(|&p| p > 0.0), "every cell needs people")?;
     let mut income_shares = vec![[0.0; 4]; N_CELLS];
     let mut income0 = vec![0.0; N_CELLS];
@@ -639,7 +650,11 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             }
         }
     }
+    if tabled {
+        income0.copy_from_slice(&c.table_income);
+    }
     let cells = Cells {
+        wealth0: c.table_wealth.clone(),
         adult_equiv: persons.iter().map(|p| p * c.adult_equiv_ratio).collect(),
         persons,
         income_shares,
