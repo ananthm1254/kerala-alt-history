@@ -67,7 +67,27 @@ None of these are estimates of Kerala. Weaknesses seen at month 60:
 - Goods, recipes, needs and SoL tiers are pure TOML: test 11 adds a good, a recipe and a CES input group with no Rust change.
 - Core v3 passes the shadow engine **only the rain ratio**. A real coupling needs a unit mapping (v3's scale and the fixtures' scale differ), a cell mapping, and an agreed list of which engine owns which variable.
 
-## 6. Suggested topics for the next design
+## 6. Config schema accepted beyond the spec (use these shapes in new TOML)
+Unknown keys are rejected.
+
+| Where | Field | Meaning (default) |
+|---|---|---|
+| `[[good]]` | `energy` | The energy-efficiency lever applies to this input (false) |
+| `[[good]]` | `import_share_max` | Largest share of a month's demand that imports may fill (0) |
+| `[[good]]` | `export_share` | Share of stock above target exported each month (0) |
+| `[[recipe]]` | `grid_eff_lever` | Lever for line losses (absent: the material lever) |
+| `[[recipe]]` | `shed_rank` | Priority when an input is short; lower is served first (0) |
+| `[[recipe]]` | `season` | 12 monthly output factors for supply-led recipes (all 1) |
+| `[[recipe]]` | `byproducts` | `[{ good, qty }]` per unit of output (none) |
+| `[[recipe]]` | `substitutable_inputs` | `[{ name, sigma, qty, items = [{ good, alpha }] }]`; `qty` is the group's total units per unit of output |
+
+`cells.toml`: `[cells]` has `persons`, `adult_equiv_ratio`, `div_share[5]`, `set_share[3]`, `com_share[5]`, `cls_share[6]`, `opening_income[4]` (wage, surplus, public, remittance; Rs lakh a month), `income_class_weight[4][6]`, `income_set_weight[3]`. `[opening]` has `firm_deposits`, `gov_deposits`, `fx_reserves`.
+
+`engine.toml` keys added to the spec's: `price_eps`, `sales_ema_alpha`, `ema_tracks_demand`, `init_utilisation`, `bottleneck_threshold`, `rain_clip`, `season_index_clip`, `condition_min`, `tdl_min`, `tdl_max`, `tdl_cond`, `ration_budget_cap`, `ration_stock_months`, `floor_staple_good`, `floor_fuel_good`, `floor_staple_weight`, `floor_ration_share`, `staging` (`graph`/`tier`), `rationing` (`priority`/`proportional`).
+
+Levers the engine itself requires: `tax.pit_scale`, `tax.sales_rate`, `ration.issue_price`, `ration.qty_per_ae`, `ration.offtake`, `import.tariff_default`.
+
+## 7. Suggested topics for the next design
 1. Cutover calibration from Core v3's 1961-12 state (cells, capacities, input coefficients, prices, balance sheet) and a backtest target.
 2. Investment, capital stock and capacity growth, including power projects.
 3. The labour market and wage index.

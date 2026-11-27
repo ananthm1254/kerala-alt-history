@@ -59,6 +59,10 @@ works, update the relevant file so future sessions know, and mention it to the u
 - `atlas/` is a MapLibre web atlas: terrain, divisions and taluks, towns, constituencies (with what-if delimitations), demography,
   by approved year. Rebuild after each approved year with `atlas/build/years.py --scenarios` (KV_HOME venv); see `atlas/README.md`.
 
+## Rust engine (kerala_econ)
+- `rust/kerala_econ/` (Phase 1-2, uncalibrated). The legacy Python core v3 stays the engine of record. Lever `econ_rs.on` (default 0, V3-285)
+  adds a shadow tick only. See `rust/kerala_econ/README.md` and `DEVIATIONS.md`.
+
 ## Subagents (usage budget)
 The user hits session limits on multi-agent runs, so spawns are capped and tiered.
 - **Hard cap** (hook `.claude/hooks/subagent-limit.js`, limits in `.claude/settings.json` `env`):

@@ -14,6 +14,10 @@ Lever `econ_rs.on` in `sim/policy/params/core_v3.yaml` (V3-285), dated like any 
 There is no setting that makes `kerala_econ` replace v3: it covers a small part of what v3 does.
 Steer it with a `set_param` directive, or `levers.set("econ_rs.on", 1, "1962-01")`.
 
+Limits of the on setting in a year run:
+- The shadow record stays in the Sim's `history` (the pickle). `year.py` does not write it to `months.json` or `indicators.csv`.
+- A Sim pickled before V3-285 has no such lever in its table. It runs legacy as normal, but `levers.set` cannot switch it on.
+
 ## Build and test (Windows, from this folder)
 Needs Rust (stable, MSVC) and VS 2022 Build Tools (C++).
 

@@ -27,6 +27,7 @@ The spec file is unedited. "Switch" means the as-written behaviour is still sele
 - The opening balance sheet's balancing bank asset is government bonds.
 
 ## Contract and layout differences
+- CES input groups (the spec gives no TOML shape) are `{ name, sigma, qty, items = [{ good, alpha }] }`; `qty` is the group's total units per unit of output, split by the CES shares. Recipes may also have `byproducts = [{ good, qty }]` and a 12-value `season`.
 - `LedgerMatrix`, `Institution` and `Instrument` are in `econ-ledger` and re-exported by `econ-types`; `pos` is `[[f64; 6]; 6]`. There is no `Ledger::post` or `verify_invariants`: postings are `transfer` and `issue`, and the engine checks both invariants.
 - `EconState` adds `firm_surplus`. `MonthlyInput.rain_ratio` is optional (none = 1.0) and unknown input keys are rejected.
 - `MonthlyOutput` adds `good_imports`, `good_exports`, `recipe_unit_cost`, `recipe_energy_intensity`, `saving_rate`, `need_spend_share`, `fx_reserves`, `hh_reconciliation_err`.
