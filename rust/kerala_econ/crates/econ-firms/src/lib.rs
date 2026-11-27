@@ -256,9 +256,11 @@ pub fn desired(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64], m
     out
 }
 
-/// Cash a company can put into investment without eating its running-cost buffer.
-pub fn own_funds(cfg: &CompiledConfig, c: &CompanyState) -> f64 {
-    (c.deposits - cfg.firms.cash_buffer_months * c.running_cost).max(0.0)
+/// Cash a company can put into investment without eating its buffer for running costs and debt service
+/// (`rate` is the annual lending rate).
+pub fn own_funds(cfg: &CompiledConfig, c: &CompanyState, rate: f64) -> f64 {
+    let service = c.term_loan / cfg.firms.amort_months.max(1.0) + (c.wc_loan + c.term_loan) * rate / 12.0;
+    (c.deposits - cfg.firms.cash_buffer_months * (c.running_cost + service)).max(0.0)
 }
 
 pub fn leverage_room(cfg: &CompiledConfig, c: &CompanyState) -> f64 {

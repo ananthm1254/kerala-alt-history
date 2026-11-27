@@ -235,7 +235,7 @@ pub(crate) fn invest(
     // Term-loan requests share what room working capital left, by directed weight.
     let room = fin::credit_room(cfg, &st.ledger, &st.finance, levers);
     let own: Vec<f64> =
-        (0..nc).map(|k| firms::own_funds(cfg, &st.finance.companies[k]).max(inject[k])).collect();
+        (0..nc).map(|k| firms::own_funds(cfg, &st.finance.companies[k], term_rate).max(inject[k])).collect();
     let request: Vec<f64> = (0..nc)
         .map(|k| (wanted[k] - own[k]).max(0.0).min(firms::leverage_room(cfg, &st.finance.companies[k])))
         .collect();
@@ -265,7 +265,8 @@ pub(crate) fn invest(
             .map(|w| (w.recipe, (w.replacement + w.expansion) * price))
             .collect();
         if inject[k] > 0.0 {
-            if let Some(i) = target[k].or_else(|| st.finance.companies[k].can_expand.first().copied()) {
+            // A grant goes to the first recipe the company lists as expandable.
+            if let Some(i) = st.finance.companies[k].can_expand.first().copied() {
                 plan.push((i, inject[k]));
             }
         }

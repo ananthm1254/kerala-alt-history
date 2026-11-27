@@ -405,7 +405,8 @@ impl Engine {
                 "{year}-{month:02}: company or bank books differ from the ledger by {sub:e}"
             )));
         }
-        if !(residual <= tol && recon <= tol) {
+        // Rounding in the household sums grows with the money stock: the limit is `ledger_tol` up to 10,000 lakh.
+        if !(residual <= tol * (money / 1e4).max(1.0) && recon <= tol * (money / 1e4).max(1.0)) {
             return Err(EconError::LedgerInvariantViolation(format!(
                 "{year}-{month:02}: instrument residual {residual:e}, household reconciliation {recon:e}"
             )));
