@@ -66,6 +66,11 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         ledger.issue(Bank, Gov, GovBond, household + o.firm_deposits + o.gov_deposits - o.fx_reserves);
     }
 
+    let mut prev_output = vec![0.0; ng];
+    for (r, q) in cfg.recipes.iter().zip(&rec_output) {
+        prev_output[r.output] += q;
+    }
+
     let ring = |v: &[f64]| v.iter().flat_map(|&x| std::iter::repeat(x).take(RING)).collect::<Vec<f64>>();
     let payout = b.surplus_payout_share.max(1e-12);
     let mut st = EconState {
@@ -81,6 +86,8 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         rec_util: vec![cfg.engine.init_utilisation; nr],
         rec_unit_cost: vec![0.0; nr],
         rec_condition: vec![1.0; nr],
+        rec_supply_factor: vec![1.0; nr],
+        good_prev_output: prev_output,
         hh_persons: cfg.cells.persons.clone(),
         hh_adult_equiv: cfg.cells.adult_equiv.clone(),
         hh_inc_ring: ring(&cfg.cells.income0),

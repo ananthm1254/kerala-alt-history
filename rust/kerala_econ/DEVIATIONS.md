@@ -36,3 +36,15 @@ The spec file is unedited. "Switch" means the as-written behaviour is still sele
 - No random numbers are drawn in Phase 2, so there are no ChaCha streams yet; the seed is stored.
 - The tick reads no files and parses no TOML, but it does allocate vectors, clones the state for rollback, and looks up the names given in the input (lever patches, goods).
 - PyO3 is built as abi3 (Python 3.10+). `econ-py` is outside the workspace's default members.
+
+## Phase 3-4 spec (`docs/new_engine/phase3_4.md`)
+
+### Milestone 2.5
+| Id | Spec | What was done |
+|---|---|---|
+| D-10 | D-1: drop tiers. | `engine.staging` removed; `tier` is unused metadata. An unstorable input whose every producer runs no earlier than its user draws on last month's output. |
+| D-11 | D-2: `util.dom_priority_share`. | Read as: that share of the domestic grid's hydro need is served ahead of every rank; the rest queues at its normal rank. Named in `engine.toml`. |
+| D-12 | D-5: cutover price-cost identity. | **Spec fault in the fixtures:** at base prices of 1.0, grid power, aluminium and rubber goods cost more than they sell for. Base prices changed: hydro_power_raw 0.70, aluminium 1.45, rubber_goods 1.40. Markups are then back-solved (wage if the markup would fall below `calibrate_min_markup`). |
+| D-13 | Weakness #3: spoilage and `supply_price_elast`. | Planted area follows `(price / base / CPI) ^ elasticity` at `engine.supply_adjust` a month, clipped. |
+| D-14 | D-8: `unmet_demand_weight` 0.65. | As written; replaces `ema_tracks_demand` (0 = the first spec). |
+| D-15 | `TickWorkspace` scratch buffers. | **Not done:** a tick is under 1 ms, so the allocations were left. |

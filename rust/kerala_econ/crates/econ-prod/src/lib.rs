@@ -100,7 +100,13 @@ pub fn produce(
             )
             .max(0.0);
             match r.mode {
-                Mode::SupplyLed => qmax * r.season[month],
+                Mode::SupplyLed => {
+                    let real = st.good_price[r.output] / g.base_price / st.cpi.max(TINY);
+                    let want = real.max(TINY).powf(r.supply_price_elast);
+                    let factor = st.rec_supply_factor[i] + e.supply_adjust * (want - st.rec_supply_factor[i]);
+                    st.rec_supply_factor[i] = factor.clamp(e.supply_factor_clip[0], e.supply_factor_clip[1]);
+                    qmax * r.season[month] * st.rec_supply_factor[i]
+                }
                 Mode::DemandLed => {
                     let demand = st.good_sales_ema[r.output];
                     let gap = g.inv_target_months * demand - st.good_inventory[r.output];
@@ -120,10 +126,19 @@ pub fn produce(
     }
 
     let mut available = st.good_inventory.clone();
+    // Last month's unstorable output, for the inputs that close a cycle.
+    let mut lagged = st.good_prev_output.clone();
     let mut output = vec![0.0; nr];
     let mut bottleneck = vec![None; nr];
     let mut produced = vec![0.0; ng];
     let mut input_used = vec![0.0; ng];
+    // Requirement served ahead of every rank, as a share of the recipe's need of that input.
+    let first = |j: usize, g: usize| -> f64 {
+        cfg.dom_priority
+            .iter()
+            .find(|x| x.0 == j && x.1 == g)
+            .map_or(0.0, |x| levers[x.2].clamp(0.0, 1.0))
+    };
 
     for (s, stage) in cfg.stages.iter().enumerate() {
         // The ration of every input is fixed from the pool as it stood when the stage began.
@@ -132,27 +147,39 @@ pub fn produce(
             .map(|&i| {
                 let mut worst = (1.0_f64, None);
                 for &(g, _) in &req[i] {
+                    let back = cfg.recipes[i].lagged_inputs.contains(&g);
+                    let pool = if back { lagged[g] } else { available[g] };
+                    // Users of the same pool not yet served.
+                    let waiting = cfg
+                        .recipes
+                        .iter()
+                        .enumerate()
+                        .filter(|(_, o)| o.stage >= s && o.lagged_inputs.contains(&g) == back);
                     let rho = match cfg.engine.rationing {
                         Rationing::Proportional => {
-                            let demand: f64 = stage.iter().map(|&j| plan[j] * need_of(&req[j], g)).sum();
-                            (available[g].max(0.0) / demand.max(TINY)).min(1.0)
+                            let demand: f64 =
+                                waiting.filter(|(_, o)| o.stage == s).map(|(j, _)| plan[j] * need_of(&req[j], g)).sum();
+                            (pool.max(0.0) / demand.max(TINY)).min(1.0)
                         }
                         Rationing::Priority => {
-                            // Users not yet served, in this or a later stage: higher priority is held back whole,
-                            // equal priority shares what is left pro rata.
-                            let rank = cfg.recipes[i].shed_rank;
-                            let (mut higher, mut equal) = (0.0, 0.0);
-                            for (j, other) in cfg.recipes.iter().enumerate() {
-                                if other.stage >= s {
-                                    let d = plan[j] * need_of(&req[j], g);
-                                    if other.shed_rank < rank {
-                                        higher += d;
-                                    } else if other.shed_rank == rank {
-                                        equal += d;
-                                    }
+                            // Protected shares first; then higher priority is held back whole and equal
+                            // priority shares what is left pro rata.
+                            let rank = cfg.recipes[i].ranks[g];
+                            let (mut protected, mut higher, mut equal) = (0.0, 0.0, 0.0);
+                            for (j, other) in waiting {
+                                let d = plan[j] * need_of(&req[j], g);
+                                let f = first(j, g);
+                                protected += d * f;
+                                if other.ranks[g] < rank {
+                                    higher += d * (1.0 - f);
+                                } else if other.ranks[g] == rank {
+                                    equal += d * (1.0 - f);
                                 }
                             }
-                            ((available[g] - higher).max(0.0) / equal.max(TINY)).min(1.0)
+                            let served_first = (pool.max(0.0) / protected.max(TINY)).min(1.0);
+                            let rest = ((pool - protected - higher).max(0.0) / equal.max(TINY)).min(1.0);
+                            let f = first(i, g);
+                            f * served_first + (1.0 - f) * rest
                         }
                     };
                     if plan[i] > 0.0 && rho < worst.0 {
@@ -169,7 +196,8 @@ pub fn produce(
             }
             for &(g, a) in &req[i] {
                 let used = output[i] * a;
-                available[g] = (available[g] - used).max(0.0);
+                let pool = if cfg.recipes[i].lagged_inputs.contains(&g) { &mut lagged } else { &mut available };
+                pool[g] = (pool[g] - used).max(0.0);
                 input_used[g] += used;
             }
         }
@@ -196,6 +224,8 @@ pub fn produce(
         st.rec_util[i] = if st.rec_capacity[i] > 0.0 { output[i] / st.rec_capacity[i] } else { 0.0 };
         st.rec_unit_cost[i] = unit_cost[i];
     }
+
+    st.good_prev_output.copy_from_slice(&produced);
 
     Production {
         output,
@@ -293,11 +323,9 @@ pub fn clear_markets(
         let w = good.tradable_weight;
         let price = ((1.0 - w) * domestic + w * landed[g]).max(e.price_floor);
 
-        let observed = if e.ema_tracks_demand {
-            demand
-        } else {
-            prod.input_used[g] + c.priority_filled[g] + sales
-        };
+        closing *= 1.0 - good.spoilage_rate;
+        let sold = prod.input_used[g] + c.priority_filled[g] + sales;
+        let observed = sold + e.unmet_demand_weight * (demand - sold).max(0.0);
         st.good_sales_ema[g] += e.sales_ema_alpha * (observed - st.good_sales_ema[g]);
         st.good_inventory[g] = closing;
         st.good_price[g] = price;

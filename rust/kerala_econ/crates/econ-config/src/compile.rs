@@ -21,6 +21,7 @@ pub struct Good {
     pub cost_push_weight: f64,
     pub import_share_max: f64,
     pub export_share: f64,
+    pub spoilage_rate: f64,
     /// Output-weighted markup of the producing recipes at capacity.
     pub markup: f64,
 }
@@ -61,9 +62,12 @@ pub struct Recipe {
     pub tfp_lever: usize,
     pub grid_eff_lever: usize,
     pub shed_rank: u8,
+    /// Shed rank by good id (`shed_rank` unless overridden).
+    pub ranks: Vec<u8>,
+    pub supply_price_elast: f64,
     pub season: [f64; 12],
-    /// An essential input sits in the same or a later declared tier.
-    pub uses_opening_inventory: bool,
+    /// Inputs that close a dependency cycle through an unstorable good: they draw on last month's output.
+    pub lagged_inputs: Vec<usize>,
 }
 
 #[derive(Clone, Debug)]
@@ -122,6 +126,8 @@ pub struct CompiledConfig {
     pub floor_fuel: usize,
     /// The good of the ration-priority need, if there is one.
     pub ration_good: Option<usize>,
+    /// (recipe, input good, lever): the share of this recipe's need of the input served ahead of everyone.
+    pub dom_priority: Vec<(usize, usize, usize)>,
 }
 
 fn invalid<T>(msg: impl Into<String>) -> Result<T, ConfigError> {
@@ -199,6 +205,31 @@ fn graph_stages(recipes: &[Recipe], n_goods: usize) -> Vec<usize> {
     (0..recipes.len()).map(|r| depth(r, recipes, &producers, &mut memo, &mut open)).collect()
 }
 
+/// Makes `(1 + markup) * unit cost == base price` at base input prices and a wage index of 1. The markup is solved
+/// first; if inputs and wage already exceed the price, the markup is set to the minimum and the wage is solved.
+fn calibrate_cutover(recipes: &mut [Recipe], goods: &[RawGood], min_markup: f64) -> Result<(), ConfigError> {
+    for r in recipes.iter_mut() {
+        let mut materials: f64 = r.essential.iter().map(|i| i.qty * goods[i.good].base_price).sum();
+        for group in &r.ces {
+            let total: f64 = group.items.iter().map(|x| x.1).sum();
+            materials += group.items.iter().map(|&(g, a)| group.qty * a / total * goods[g].base_price).sum::<f64>();
+        }
+        let price = goods[r.output].base_price;
+        let markup = price / (materials + r.wage_per_unit).max(1e-12) - 1.0;
+        if markup >= min_markup {
+            r.markup = markup;
+        } else {
+            r.markup = min_markup;
+            r.wage_per_unit = price / (1.0 + min_markup) - materials;
+            require(
+                r.wage_per_unit >= 0.0,
+                format!("recipe {}: its inputs cost more than its base price allows", r.id),
+            )?;
+        }
+    }
+    Ok(())
+}
+
 pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     let e = &raw.engine;
     let bs = &raw.buffer_stock;
@@ -253,6 +284,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         require((0.0..=1.0).contains(&g.cost_push_weight), format!("good {}: cost_push_weight", g.id))?;
         require((0.0..=1.0).contains(&g.import_share_max), format!("good {}: import_share_max", g.id))?;
         require((0.0..=1.0).contains(&g.export_share), format!("good {}: export_share", g.id))?;
+        require((0.0..1.0).contains(&g.spoilage_rate), format!("good {}: spoilage_rate", g.id))?;
     }
 
     // Recipes.
@@ -281,7 +313,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             id: r.id.clone(),
             output,
             tier: r.tier,
-            stage: r.tier as usize,
+            stage: 0,
             mode: r.mode,
             init_capacity: r.init_capacity,
             umax: r.umax,
@@ -289,7 +321,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             wage_per_unit: r.wage_per_unit,
             rain_elasticity: r.rain_elasticity,
             tdl_base: r.tdl_base,
-            uses_opening_inventory: essential.iter().any(|i| raw_goods[i.good].tier >= r.tier),
+            lagged_inputs: Vec::new(),
             essential,
             ces,
             byproducts: inputs(&r.byproducts)?,
@@ -301,19 +333,54 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
                 None => mat,
             },
             shed_rank: r.shed_rank,
+            ranks: {
+                let mut v = vec![r.shed_rank; raw_goods.len()];
+                for (name, rank) in &r.shed_rank_by_good {
+                    v[good(name)?] = *rank;
+                }
+                v
+            },
+            supply_price_elast: r.supply_price_elast,
             season: r.season.unwrap_or([1.0; 12]),
         });
     }
-    if e.staging == Staging::Graph {
-        let st = graph_stages(&recipes, raw_goods.len());
-        for (r, s) in recipes.iter_mut().zip(st) {
-            r.stage = s;
-        }
+    let st = graph_stages(&recipes, raw_goods.len());
+    for (r, s) in recipes.iter_mut().zip(st) {
+        r.stage = s;
+    }
+    // An unstorable input whose every producer runs no earlier than its user is last month's output.
+    let lagged: Vec<Vec<usize>> = recipes
+        .iter()
+        .map(|r| {
+            let inputs = r.essential.iter().map(|i| i.good).chain(r.ces.iter().flat_map(|g| g.items.iter().map(|x| x.0)));
+            inputs
+                .filter(|&g| {
+                    let mut producers = recipes.iter().filter(|p| p.output == g).peekable();
+                    !raw_goods[g].storable && producers.peek().is_some() && producers.all(|p| p.stage >= r.stage)
+                })
+                .collect()
+        })
+        .collect();
+    for (r, l) in recipes.iter_mut().zip(lagged) {
+        r.lagged_inputs = l;
     }
     let n_stages = recipes.iter().map(|r| r.stage + 1).max().unwrap_or(0);
     let mut stages = vec![Vec::new(); n_stages];
     for (i, r) in recipes.iter().enumerate() {
         stages[r.stage].push(i);
+    }
+
+    require((0.0..=1.0).contains(&e.unmet_demand_weight), "unmet_demand_weight must be in [0, 1]")?;
+    if e.auto_calibrate_cutover {
+        calibrate_cutover(&mut recipes, &raw_goods, e.calibrate_min_markup)?;
+    }
+    let mut dom_priority = Vec::new();
+    {
+        let (dg, di) = (good(&e.dom_priority_good)?, good(&e.dom_priority_input)?);
+        let share = lever(&e.dom_priority_lever)?;
+        for (i, _) in recipes.iter().enumerate().filter(|(_, r)| r.output == dg) {
+            dom_priority.push((i, di, share));
+        }
     }
 
     let goods: Vec<Good> = raw_goods
@@ -340,6 +407,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
                 cost_push_weight: g.cost_push_weight,
                 import_share_max: g.import_share_max,
                 export_share: g.export_share,
+                spoilage_rate: g.spoilage_rate,
                 markup: if den > 0.0 { num / den } else { 0.0 },
             }
         })
@@ -444,5 +512,6 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         opening: raw.opening,
         stages,
         ration_good,
+        dom_priority,
     })
 }

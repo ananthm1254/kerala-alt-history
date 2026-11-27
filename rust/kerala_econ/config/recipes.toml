@@ -70,6 +70,7 @@ tfp_lever = "prod.tfp.services"
 
 [[recipe]]
 id = "paddy_farming"
+supply_price_elast = 0.5
 output_good = "rice"
 tier = 0
 mode = "supply_led"
@@ -87,6 +88,7 @@ tfp_lever = "prod.tfp.agri"
 
 [[recipe]]
 id = "tapioca_farming"
+supply_price_elast = 0.4
 output_good = "tapioca"
 tier = 0
 mode = "supply_led"
@@ -104,6 +106,7 @@ tfp_lever = "prod.tfp.agri"
 
 [[recipe]]
 id = "rubber_estates"
+supply_price_elast = 0.2
 output_good = "raw_rubber"
 tier = 0
 mode = "supply_led"

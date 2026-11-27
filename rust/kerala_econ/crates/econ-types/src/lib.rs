@@ -46,6 +46,10 @@ pub struct EconState {
     pub rec_util: Vec<f64>,
     pub rec_unit_cost: Vec<f64>,
     pub rec_condition: Vec<f64>,
+    /// Planted-area factor of supply-led recipes.
+    pub rec_supply_factor: Vec<f64>,
+    /// Output of each good last month (all producers).
+    pub good_prev_output: Vec<f64>,
 
     pub hh_persons: Vec<f64>,
     pub hh_adult_equiv: Vec<f64>,

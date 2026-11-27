@@ -9,7 +9,14 @@ prod_adjust = 0.35
 onam_month = 9
 sales_ema_alpha = 0.15
 # false = the EMA follows realised sales (as the spec writes it); true = it follows demand, unmet included.
-ema_tracks_demand = true
+unmet_demand_weight = 0.65
+auto_calibrate_cutover = true
+calibrate_min_markup = 0.05
+supply_adjust = 0.08
+supply_factor_clip = [0.5, 1.5]
+dom_priority_good = "electricity_dom"
+dom_priority_input = "hydro_power_raw"
+dom_priority_lever = "util.dom_priority_share"
 init_utilisation = 0.75
 bottleneck_threshold = 0.999
 rain_clip = [0.2, 4.0]
@@ -24,7 +31,5 @@ floor_staple_good = "rice"
 floor_fuel_good = "firewood_kerosene"
 floor_staple_weight = 0.85
 floor_ration_share = 0.30
-# "tier" = recipes run by their declared tier (spec as written); "graph" = by input dependency depth.
-staging = "graph"
 # "proportional" = equal cut to all users of a short input; "priority" = by recipe shed_rank.
 rationing = "priority"

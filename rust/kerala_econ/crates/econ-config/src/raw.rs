@@ -5,13 +5,6 @@ use serde::Deserialize;
 
 #[derive(Copy, Clone, Debug, Deserialize, PartialEq)]
 #[serde(rename_all = "snake_case")]
-pub enum Staging {
-    Tier,
-    Graph,
-}
-
-#[derive(Copy, Clone, Debug, Deserialize, PartialEq)]
-#[serde(rename_all = "snake_case")]
 pub enum Rationing {
     Proportional,
     Priority,
@@ -29,7 +22,17 @@ pub struct EngineParams {
     pub prod_adjust: f64,
     pub onam_month: u8,
     pub sales_ema_alpha: f64,
-    pub ema_tracks_demand: bool,
+    /// Share of unmet demand counted in the sales average: 0 = sales only (the first spec), 1 = full demand.
+    pub unmet_demand_weight: f64,
+    pub auto_calibrate_cutover: bool,
+    /// Markup kept when a recipe's wage has to be back-solved instead of its markup.
+    pub calibrate_min_markup: f64,
+    /// Monthly speed of the planted-area response of supply-led crops.
+    pub supply_adjust: f64,
+    pub supply_factor_clip: [f64; 2],
+    pub dom_priority_good: String,
+    pub dom_priority_input: String,
+    pub dom_priority_lever: String,
     pub init_utilisation: f64,
     pub bottleneck_threshold: f64,
     pub rain_clip: [f64; 2],
@@ -44,7 +47,6 @@ pub struct EngineParams {
     pub floor_fuel_good: String,
     pub floor_staple_weight: f64,
     pub floor_ration_share: f64,
-    pub staging: Staging,
     pub rationing: Rationing,
 }
 
@@ -52,8 +54,14 @@ pub struct EngineParams {
 #[serde(deny_unknown_fields)]
 pub struct RawGood {
     pub id: String,
+    /// Metadata only (D-1).
+    #[serde(default)]
+    #[allow(dead_code)]
     pub tier: u8,
     pub sector: u8,
+    /// Share of closing stock lost each month.
+    #[serde(default)]
+    pub spoilage_rate: f64,
     #[serde(default)]
     pub energy: bool,
     pub storable: bool,
@@ -109,6 +117,7 @@ pub enum Mode {
 pub struct RawRecipe {
     pub id: String,
     pub output_good: String,
+    #[serde(default)]
     pub tier: u8,
     pub mode: Mode,
     pub init_capacity: f64,
@@ -130,6 +139,12 @@ pub struct RawRecipe {
     /// Under priority rationing: lower ranks are served first, equal ranks share pro rata.
     #[serde(default)]
     pub shed_rank: u8,
+    /// Per-input overrides of `shed_rank`.
+    #[serde(default)]
+    pub shed_rank_by_good: BTreeMap<String, u8>,
+    /// Elasticity of a supply-led recipe's planted area to its real price.
+    #[serde(default)]
+    pub supply_price_elast: f64,
     /// Monthly output factors of a supply-led recipe (default all 1).
     #[serde(default)]
     pub season: Option<[f64; 12]>,

@@ -1,4 +1,5 @@
 [levers]
+"util.dom_priority_share" = { default = 0.70, changes = [] }
 "tax.pit_scale"          = { default = 1.00, changes = [] }
 "tax.sales_rate"         = { default = 0.05, changes = [] }
 "ration.issue_price"     = { default = 0.80, changes = [] } # Relative to cutover rice price

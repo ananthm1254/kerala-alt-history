@@ -13,13 +13,40 @@ fn with(file: &str, from: &str, to: &str) -> Engine {
 }
 
 #[test]
-fn tier_staging_as_written_starves_the_port() {
-    let mut old = with("engine.toml", "staging = \"graph\"", "staging = \"tier\"");
-    let mut new = engine(None);
-    let input = baseline(&new);
-    let port = new.config().recipe_id("cochin_port_ops").unwrap();
-    assert_eq!(old.tick_month(&input).unwrap().recipe_output[port], 0.0);
-    assert!(new.tick_month(&input).unwrap().recipe_output[port] > 0.0);
+fn graph_staging_feeds_the_port_in_the_first_month() {
+    let mut e = engine(None);
+    let input = baseline(&e);
+    let port = e.config().recipe_id("cochin_port_ops").unwrap();
+    assert!(e.tick_month(&input).unwrap().recipe_output[port] > 0.0);
+}
+
+#[test]
+fn cutover_calibration_prices_every_recipe_at_cost_plus_markup() {
+    let e = engine(None);
+    let c = e.config();
+    for r in &c.recipes {
+        let materials: f64 = r.essential.iter().map(|i| i.qty * c.goods[i.good].base_price).sum();
+        let full = (1.0 + r.markup) * (materials + r.wage_per_unit);
+        assert!((full - c.goods[r.output].base_price).abs() < 1e-4, "{}: {full}", r.id);
+        assert!(r.markup >= 0.0 && r.wage_per_unit >= 0.0, "{}", r.id);
+    }
+}
+
+#[test]
+fn domestic_power_priority_moves_the_hydro_cut_to_industry() {
+    let share = |v: f64| {
+        let mut e = engine(None);
+        let mut input = baseline(&e);
+        run(&mut e, 12, &input);
+        input.rain_ratio = Some(0.3);
+        patch(&mut input, "util.dom_priority_share", v);
+        let o = e.tick_month(&input).unwrap();
+        let id = |n: &str| e.config().recipe_id(n).unwrap();
+        (o.recipe_output[id("grid_domestic")], o.recipe_output[id("grid_industrial")])
+    };
+    let (dom_lo, ind_lo) = share(0.0);
+    let (dom_hi, ind_hi) = share(1.0);
+    assert!(dom_hi > dom_lo && ind_hi < ind_lo, "domestic {dom_lo} -> {dom_hi}, industry {ind_lo} -> {ind_hi}");
 }
 
 #[test]

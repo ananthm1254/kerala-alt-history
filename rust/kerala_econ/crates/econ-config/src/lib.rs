@@ -7,7 +7,7 @@ use econ_types::LeverPatch;
 mod compile;
 mod raw;
 pub use compile::*;
-pub use raw::{BufferStock, ByClass, EngineParams, Opening, Rationing, Staging};
+pub use raw::{BufferStock, ByClass, EngineParams, Opening, Rationing};
 
 pub const CONFIG_FILES: [&str; 6] = [
     "engine.toml",
