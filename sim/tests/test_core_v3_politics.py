@@ -10,7 +10,7 @@ from kerala_sim.core_v3.levers import Levers
 from kerala_sim.core_v3.tick import build, load_state
 
 PKG = Path(__file__).resolve().parents[1] / "kerala_sim" / "core_v3"
-LEGACY_IND = Path("C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/sim/runs/world-1961-01_1961-12-steer-s1961/indicators.csv")
+LEGACY_IND = Path("C:/Users/anant/kerala-alt-history/sim/runs/world-1961-01_1961-12-steer-s1961/indicators.csv")
 
 
 @pytest.fixture(scope="module")

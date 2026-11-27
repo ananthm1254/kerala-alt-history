@@ -11,10 +11,10 @@ monthly economic loop, and **reuses** existing kernels as libraries where they a
 
 ## 1. Paths and rules (read first)
 - Worktree: `C:/Users/anant/kerala-oc/core-v3` (cd there; work only there). **Never** touch the main checkout at
-  `C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history` except to **read** its `sim/runs/` (the runs are not committed).
-- Python: `C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe` (the worktree has no venv). Run from
+  `C:/Users/anant/kerala-alt-history` except to **read** its `sim/runs/` (the runs are not committed).
+- Python: `C:/Users/anant/kerala-alt-history/.venv/Scripts/python.exe` (the worktree has no venv). Run from
   `sim/` with `PYTHONPATH=.`.
-- The snapshot: `C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/sim/runs/world-1961-01_1961-12-steer-s1961/world_approved`
+- The snapshot: `C:/Users/anant/kerala-alt-history/sim/runs/world-1961-01_1961-12-steer-s1961/world_approved`
   (World.save format: per-engine folders + `arrays.npz`). Load it with the existing loader (`kerala_sim/world/state.py` `World.load`,
   or `kerala_sim/world/steer.py` `load_world` with `runs_root=`); do not hand-parse.
 - `KSIM_RUNS` for any legacy run: the main checkout's `sim/runs` (never an empty folder). Legacy outputs must use a unique tag

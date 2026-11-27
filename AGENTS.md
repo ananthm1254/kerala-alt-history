@@ -19,7 +19,7 @@ Read its "Firm rules" section. Its "Subagents" and "Video pipeline" parts are fo
 4. Research: real facts only, every line sourced and tagged `[S]` checked, `[W]` weak, `[C]` conflicting, `[?]` not
    found. Never invent a number, date or person.
 5. Simulations: run them the way the task says. Use Python at
-   `C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\.venv\Scripts\python.exe`. Report every run id.
+   `C:\Users\anant\kerala-alt-history\.venv\Scripts\python.exe`. Report every run id.
    Never hand-edit outputs, and never change parameters the task does not name.
    Tests: run the full suite in parallel, from `sim/`: `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup | tail -15`
    (about 5 minutes; a serial run takes far longer). While working on one item, run only that item's tests and the

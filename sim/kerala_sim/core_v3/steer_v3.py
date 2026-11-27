@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-STEER_DIR = Path("C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/sim/steer")
+STEER_DIR = Path("C:/Users/anant/kerala-alt-history/sim/steer")
 DROP = {"recommended": {"tax-households-live-1961-07": "halt 2, 7: the user took (b); the recommended (a) keeps the households tax link in shadow"}}
 RATION_KEYS = ("food.ration.reprice_months", "food.ration.subsidy_mode", "food.ration.subsidy_rs")
 # the accepted budgets (from the approved run's World: the 1960-12 and 1961-12 tax engine levers and Annual Plan caps)

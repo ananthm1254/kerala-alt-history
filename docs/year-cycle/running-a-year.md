@@ -14,10 +14,10 @@ The builds between years are skill `year-builds`. This page gives the v3 command
 - Worktree `C:\Users\anant\kerala-oc\core-v3`, branch `exp/core-v3`. All commands run from its `sim/` folder:
   ```
   cd /c/Users/anant/kerala-oc/core-v3/sim
-  PY=/c/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe
+  PY=/c/Users/anant/kerala-alt-history/.venv/Scripts/python.exe
   PYTHONPATH=. $PY -m kerala_sim.core_v3.year <verb> ...
   ```
-- The steer files are read from the **main checkout**: `C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\sim\steer\YYYY.yaml`
+- The steer files are read from the **main checkout**: `C:\Users\anant\kerala-alt-history\sim\steer\YYYY.yaml`
   (`steer_v3.STEER_DIR`, read only). Canon, the timeline, the wiki and `state/` are in the main checkout too.
 - Where a year stands: `python tools/year_status.py YYYY` (main checkout).
 - Usage: check the 5-hour and weekly limits between phases. Above 95% of the 5-hour window, commit, set a wake-up and pause. Spawns are

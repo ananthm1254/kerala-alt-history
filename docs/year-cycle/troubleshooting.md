@@ -14,7 +14,7 @@ The full list of code oddities is `collab/core-v3/QUIRKS.md`; this page has the 
   copy the pickles in, or the first build re-exports from the World.
 
 ## Tests and the off path
-- Python: `C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe`, run from the worktree's `sim/` with `PYTHONPATH=.`.
+- Python: `C:/Users/anant/kerala-alt-history/.venv/Scripts/python.exe`, run from the worktree's `sim/` with `PYTHONPATH=.`.
 - Full v3 suite: `pytest -q -n 12 tests -k core_v3 -p no:cacheprovider`. Build workers run only their item's tests; the full suite runs
   once at the end of a build session.
 - **Bit-identity check** for a new core's off path: make a throwaway worktree of the commit before

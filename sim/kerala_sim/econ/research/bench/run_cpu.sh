@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # CPU benchmark matrix (Git Bash). Logs JSON lines to logs/runs.jsonl. Outputs (npz) go to C:\Users\anant\kerala-econ\bench-out.
 export PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR='C:\Users\anant\kerala-econ\numba-cache'
-B='C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\sim\kerala_sim\econ\research\bench\bench_ensemble.py'
-L='C:\Users\anant\OneDrive\Documents\Claude\kerala-alt-history\sim\kerala_sim\econ\research\bench\logs\runs.jsonl'
+B='C:\Users\anant\kerala-alt-history\sim\kerala_sim\econ\research\bench\bench_ensemble.py'
+L='C:\Users\anant\kerala-alt-history\sim\kerala_sim\econ\research\bench\logs\runs.jsonl'
 PY=/c/Users/anant/kerala-econ/venv-bench/Scripts/python.exe          # py3.14 + numpy 2.5.4 + numba 0.68
-SIM=/c/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/.venv/Scripts/python.exe   # sim venv (numpy 2.5.3)
+SIM=/c/Users/anant/kerala-alt-history/.venv/Scripts/python.exe   # sim venv (numpy 2.5.3)
 cd /c/Users/anant/kerala-econ
 r() { echo ">> $*" >&2; "$@" --log "$L"; }
 # canon deterministic path (D=1, zero shocks)

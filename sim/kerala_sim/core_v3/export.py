@@ -13,7 +13,7 @@ from .levers import Levers
 from .state import (CLASSES, GOODS, INSTITUTIONS, INSTRUMENTS, N_BANDS, SECTORS, SETTLEMENTS,
                     Cells, Population, Sectors, V3State)
 
-MAIN_RUNS = Path("C:/Users/anant/OneDrive/Documents/Claude/kerala-alt-history/sim/runs")
+MAIN_RUNS = Path("C:/Users/anant/kerala-alt-history/sim/runs")
 RUN = "world-1961-01_1961-12-steer-s1961"
 
 
