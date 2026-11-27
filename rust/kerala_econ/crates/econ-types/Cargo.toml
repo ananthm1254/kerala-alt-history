@@ -1,0 +1,9 @@
+[package]
+name = "econ-types"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+econ-ledger = { path = "../econ-ledger" }

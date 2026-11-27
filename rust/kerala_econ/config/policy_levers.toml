@@ -1,0 +1,16 @@
+[levers]
+"tax.pit_scale"          = { default = 1.00, changes = [] }
+"tax.sales_rate"         = { default = 0.05, changes = [] }
+"ration.issue_price"     = { default = 0.80, changes = [] } # Relative to cutover rice price
+"ration.qty_per_ae"      = { default = 0.000025, changes = [] }
+"ration.offtake"         = { default = 0.85, changes = [] }
+"import.tariff_default"  = { default = 0.10, changes = [] }
+"prod.eff.default"       = { default = 1.00, changes = [] }
+"prod.eff.hydro_mat"     = { default = 1.00, changes = [] }
+"prod.eff.grid_tdl"      = { default = 1.00, changes = [] }
+"prod.eff.aluminium_mat" = { default = 1.00, changes = [] }
+"prod.eff.aluminium_power" = { default = 1.00, changes = [] }
+"prod.tfp.utilities"     = { default = 1.00, changes = [] }
+"prod.tfp.agri"          = { default = 1.00, changes = [] }
+"prod.tfp.mfg"           = { default = 1.00, changes = [] }
+"prod.tfp.services"      = { default = 1.00, changes = [] }

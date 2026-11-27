@@ -11,6 +11,7 @@ import numpy as np
 
 from kerala_sim.world.rng import stream
 
+from . import econ_rs_core
 from .crop_core import CropCore
 from .demography import Demography
 from .cuts import DEFAULT, apply_overlay, cache, cut_of, is_v3_cut, load_v3_cut, months_since
@@ -179,6 +180,8 @@ class Sim:
             self._year = {"out": 0.0, "sales": 0.0, "dinv": 0.0, "months": 0}
         s.ledger_pos = self.ledger.pos.copy()
         rec = self.record(chk)
+        if econ_rs_core.is_on(self):                                                   # V3-285: the Rust engine in shadow (econ_rs.on, default 0); reads only
+            rec["econ_rs"] = econ_rs_core.shadow(self)
         self.history.append(rec)
         return rec
 

@@ -1,0 +1,180 @@
+# Reporting sector indices match Core v3 (0..12)
+# tier: 0 = primary/hydro, 1 = utilities/basic intermed, 2 = mfg, 3 = services/const
+
+[[good]]
+id = "hydro_power_raw"
+energy = true
+tier = 0
+sector = 8
+storable = false
+sales_taxable = false
+tradable_weight = 0.0
+base_price = 1.0
+init_inventory = 0.0
+inv_target_months = 0.0
+price_eta = 0.10
+price_clamp = 0.04
+cost_push_weight = 0.85
+
+[[good]]
+id = "electricity_ind"
+energy = true
+tier = 1
+sector = 8
+storable = false
+sales_taxable = false
+tradable_weight = 0.0
+base_price = 1.0
+init_inventory = 0.0
+inv_target_months = 0.0
+price_eta = 0.12
+price_clamp = 0.04
+cost_push_weight = 0.85
+
+[[good]]
+id = "electricity_dom"
+energy = true
+tier = 1
+sector = 8
+storable = false
+sales_taxable = false
+tradable_weight = 0.0
+base_price = 1.0
+init_inventory = 0.0
+inv_target_months = 0.0
+price_eta = 0.10
+price_clamp = 0.04
+cost_push_weight = 0.85
+
+[[good]]
+id = "port_handling"
+tier = 1
+sector = 9
+storable = false
+sales_taxable = false
+tradable_weight = 0.0
+base_price = 1.0
+init_inventory = 0.0
+inv_target_months = 0.0
+price_eta = 0.12
+price_clamp = 0.04
+cost_push_weight = 0.80
+
+[[good]]
+id = "rice"
+import_share_max = 0.50
+tier = 0
+sector = 0
+storable = true
+sales_taxable = false
+tradable_weight = 0.25
+base_price = 1.0
+init_inventory = 600.0
+inv_target_months = 2.5
+price_eta = 0.15
+price_clamp = 0.05
+cost_push_weight = 0.30
+
+[[good]]
+id = "tapioca"
+tier = 0
+sector = 0
+storable = true
+sales_taxable = false
+tradable_weight = 0.0
+base_price = 1.0
+init_inventory = 80.0
+inv_target_months = 0.8
+price_eta = 0.15
+price_clamp = 0.05
+cost_push_weight = 0.30
+
+[[good]]
+id = "raw_rubber"
+export_share = 0.25
+tier = 0
+sector = 1
+storable = true
+sales_taxable = false
+tradable_weight = 0.65
+base_price = 1.0
+init_inventory = 120.0
+inv_target_months = 1.2
+price_eta = 0.15
+price_clamp = 0.05
+cost_push_weight = 0.40
+
+[[good]]
+id = "firewood_kerosene"
+import_share_max = 0.25
+tier = 0
+sector = 5
+storable = true
+sales_taxable = true
+tradable_weight = 0.25
+base_price = 1.0
+init_inventory = 100.0
+inv_target_months = 1.0
+price_eta = 0.12
+price_clamp = 0.04
+cost_push_weight = 0.50
+
+[[good]]
+id = "textiles"
+import_share_max = 0.25
+tier = 2
+sector = 7
+storable = true
+sales_taxable = true
+tradable_weight = 0.35
+base_price = 1.0
+init_inventory = 150.0
+inv_target_months = 1.0
+price_eta = 0.15
+price_clamp = 0.04
+cost_push_weight = 0.75
+
+[[good]]
+id = "aluminium"
+import_share_max = 0.25
+export_share = 0.25
+tier = 2
+sector = 7
+storable = true
+sales_taxable = true
+tradable_weight = 0.50
+base_price = 1.0
+init_inventory = 60.0
+inv_target_months = 0.8
+price_eta = 0.15
+price_clamp = 0.04
+cost_push_weight = 0.80
+
+[[good]]
+id = "rubber_goods"
+import_share_max = 0.25
+tier = 2
+sector = 7
+storable = true
+sales_taxable = true
+tradable_weight = 0.30
+base_price = 1.0
+init_inventory = 70.0
+inv_target_months = 0.8
+price_eta = 0.15
+price_clamp = 0.04
+cost_push_weight = 0.75
+
+[[good]]
+id = "services_retail"
+tier = 3
+sector = 9
+storable = false
+sales_taxable = true
+tradable_weight = 0.0
+base_price = 1.0
+init_inventory = 0.0
+inv_target_months = 0.0
+price_eta = 0.12
+price_clamp = 0.03
+cost_push_weight = 0.85

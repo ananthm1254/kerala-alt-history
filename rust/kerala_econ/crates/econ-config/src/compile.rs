@@ -1,0 +1,448 @@
+//! Validation and compilation of the raw TOML into dense, index-based tables.
+use econ_types::{cell_dims, N_CELLS, N_SECTORS};
+
+pub use crate::raw::Mode;
+use crate::raw::*;
+use crate::{month_index, ConfigError, Lever};
+
+#[derive(Clone, Debug)]
+pub struct Good {
+    pub id: String,
+    pub sector: usize,
+    pub energy: bool,
+    pub storable: bool,
+    pub sales_taxable: bool,
+    pub tradable_weight: f64,
+    pub base_price: f64,
+    pub init_inventory: f64,
+    pub inv_target_months: f64,
+    pub price_eta: f64,
+    pub price_clamp: f64,
+    pub cost_push_weight: f64,
+    pub import_share_max: f64,
+    pub export_share: f64,
+    /// Output-weighted markup of the producing recipes at capacity.
+    pub markup: f64,
+}
+
+#[derive(Copy, Clone, Debug)]
+pub struct Input {
+    pub good: usize,
+    pub qty: f64,
+}
+
+#[derive(Clone, Debug)]
+pub struct CesGroup {
+    pub sigma: f64,
+    pub qty: f64,
+    /// (good, alpha)
+    pub items: Vec<(usize, f64)>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Recipe {
+    pub id: String,
+    pub output: usize,
+    pub tier: u8,
+    /// Execution stage: recipes of one stage draw on the same pool before any of its output is added.
+    pub stage: usize,
+    pub mode: Mode,
+    pub init_capacity: f64,
+    pub umax: f64,
+    pub markup: f64,
+    pub wage_per_unit: f64,
+    pub rain_elasticity: f64,
+    pub tdl_base: f64,
+    pub essential: Vec<Input>,
+    pub ces: Vec<CesGroup>,
+    pub byproducts: Vec<Input>,
+    pub mat_eff_lever: usize,
+    pub en_eff_lever: usize,
+    pub tfp_lever: usize,
+    pub grid_eff_lever: usize,
+    pub shed_rank: u8,
+    pub season: [f64; 12],
+    /// An essential input sits in the same or a later declared tier.
+    pub uses_opening_inventory: bool,
+}
+
+#[derive(Clone, Debug)]
+pub struct Need {
+    pub id: String,
+    pub sigma: f64,
+    pub ration_good: Option<usize>,
+    /// (good, weight, availability)
+    pub goods: Vec<(usize, f64, f64)>,
+}
+
+#[derive(Clone, Debug)]
+pub struct SolTier {
+    pub sol: f64,
+    /// Share by need index.
+    pub shares: Vec<f64>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Cells {
+    pub persons: Vec<f64>,
+    pub adult_equiv: Vec<f64>,
+    /// `[cell][wage, surplus, public, remittance]`; each source sums to 1 over the cells.
+    pub income_shares: Vec<[f64; 4]>,
+    /// Opening monthly disposable income, Rs lakh.
+    pub income0: Vec<f64>,
+    /// Opening distributed surplus, Rs lakh a month.
+    pub opening_surplus: f64,
+}
+
+#[derive(Copy, Clone, Debug)]
+pub struct CoreLevers {
+    pub pit_scale: usize,
+    pub sales_rate: usize,
+    pub ration_price: usize,
+    pub ration_qty: usize,
+    pub ration_offtake: usize,
+    pub tariff: usize,
+}
+
+#[derive(Clone, Debug)]
+pub struct CompiledConfig {
+    pub engine: EngineParams,
+    pub goods: Vec<Good>,
+    pub recipes: Vec<Recipe>,
+    pub needs: Vec<Need>,
+    pub sol_tiers: Vec<SolTier>,
+    pub buffer: BufferStock,
+    pub levers: Vec<Lever>,
+    pub core: CoreLevers,
+    pub cells: Cells,
+    pub opening: Opening,
+    /// Recipe indices by stage.
+    pub stages: Vec<Vec<usize>>,
+    pub floor_staple: usize,
+    pub floor_fuel: usize,
+    /// The good of the ration-priority need, if there is one.
+    pub ration_good: Option<usize>,
+}
+
+fn invalid<T>(msg: impl Into<String>) -> Result<T, ConfigError> {
+    Err(ConfigError::Invalid(msg.into()))
+}
+
+fn require(ok: bool, msg: impl Into<String>) -> Result<(), ConfigError> {
+    if ok {
+        Ok(())
+    } else {
+        invalid(msg)
+    }
+}
+
+fn sorted_unique<T>(mut v: Vec<T>, key: impl Fn(&T) -> &str, what: &str) -> Result<Vec<T>, ConfigError> {
+    v.sort_by(|a, b| key(a).cmp(key(b)));
+    if let Some(w) = v.windows(2).find(|w| key(&w[0]) == key(&w[1])) {
+        return invalid(format!("duplicate {what} id {}", key(&w[0])));
+    }
+    Ok(v)
+}
+
+fn sum_to_one(xs: impl IntoIterator<Item = f64>, what: &str) -> Result<(), ConfigError> {
+    let s: f64 = xs.into_iter().sum();
+    if (s - 1.0).abs() <= 1e-6 {
+        Ok(())
+    } else {
+        Err(ConfigError::InvalidShareSum(format!("{what} sums to {s}")))
+    }
+}
+
+fn parse_month(s: &str) -> Result<i32, ConfigError> {
+    let parts = s.split_once('-').and_then(|(y, m)| Some((y.parse::<i32>().ok()?, m.parse::<u8>().ok()?)));
+    match parts {
+        Some((y, m)) if (1..=12).contains(&m) => Ok(month_index(y, m)),
+        _ => invalid(format!("lever date {s} is not YYYY-MM")),
+    }
+}
+
+/// Stage = longest chain of input producers below a recipe. An input whose producer is already on the chain
+/// (a cycle) is drawn from opening stock instead.
+fn graph_stages(recipes: &[Recipe], n_goods: usize) -> Vec<usize> {
+    let mut producers = vec![Vec::new(); n_goods];
+    for (r, rec) in recipes.iter().enumerate() {
+        producers[rec.output].push(r);
+        for b in &rec.byproducts {
+            producers[b.good].push(r);
+        }
+    }
+    fn depth(r: usize, rs: &[Recipe], prod: &[Vec<usize>], memo: &mut [Option<usize>], open: &mut [bool]) -> usize {
+        if let Some(d) = memo[r] {
+            return d;
+        }
+        open[r] = true;
+        let inputs: Vec<usize> = rs[r]
+            .essential
+            .iter()
+            .map(|i| i.good)
+            .chain(rs[r].ces.iter().flat_map(|g| g.items.iter().map(|x| x.0)))
+            .collect();
+        let mut d = 0;
+        for g in inputs {
+            for &p in &prod[g] {
+                if !open[p] {
+                    d = d.max(depth(p, rs, prod, memo, open) + 1);
+                }
+            }
+        }
+        open[r] = false;
+        memo[r] = Some(d);
+        d
+    }
+    let mut memo = vec![None; recipes.len()];
+    let mut open = vec![false; recipes.len()];
+    (0..recipes.len()).map(|r| depth(r, recipes, &producers, &mut memo, &mut open)).collect()
+}
+
+pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
+    let e = &raw.engine;
+    let bs = &raw.buffer_stock;
+    require(e.base_year == 1961 && e.base_month == 12, "the cutover month is fixed at 1961-12")?;
+    require(e.price_floor > 0.0, "price_floor must be > 0")?;
+    require(e.ledger_tol > 0.0, "ledger_tol must be > 0")?;
+    require(bs.theta_y > 0.0 && bs.theta_y <= 1.0, "theta_y must be in (0, 1]")?;
+    require(bs.by_class.alpha2.iter().all(|&a| a > 0.0 && a < 1.0), "alpha2 must be in (0, 1)")?;
+    require(bs.by_class.within_cell_sigma.iter().all(|&s| s > 0.0), "within_cell_sigma must be > 0")?;
+    require(bs.subsistence_rs_head0 > 0.0, "subsistence_rs_head0 must be > 0")?;
+
+    // Levers (BTreeMap keys are already sorted).
+    let mut levers = Vec::new();
+    for (name, l) in &raw.levers {
+        let mut changes = l
+            .changes
+            .iter()
+            .map(|c| Ok((parse_month(&c.from)?, c.value)))
+            .collect::<Result<Vec<_>, ConfigError>>()?;
+        changes.sort_by_key(|c| c.0);
+        require(
+            l.default.is_finite() && changes.iter().all(|c| c.1.is_finite()),
+            format!("lever {name} is not finite"),
+        )?;
+        levers.push(Lever { name: name.clone(), default: l.default, changes });
+    }
+    let lever = |n: &str| {
+        levers
+            .binary_search_by(|l| l.name.as_str().cmp(n))
+            .map_err(|_| ConfigError::UnknownLever(n.to_string()))
+    };
+    let core = CoreLevers {
+        pit_scale: lever("tax.pit_scale")?,
+        sales_rate: lever("tax.sales_rate")?,
+        ration_price: lever("ration.issue_price")?,
+        ration_qty: lever("ration.qty_per_ae")?,
+        ration_offtake: lever("ration.offtake")?,
+        tariff: lever("import.tariff_default")?,
+    };
+
+    // Goods.
+    let raw_goods = sorted_unique(raw.good.clone(), |g| &g.id, "good")?;
+    let good = |n: &str| {
+        raw_goods
+            .binary_search_by(|g| g.id.as_str().cmp(n))
+            .map_err(|_| ConfigError::UnknownGood(n.to_string()))
+    };
+    for g in &raw_goods {
+        require((g.sector as usize) < N_SECTORS, format!("good {}: sector out of range", g.id))?;
+        require(g.base_price > 0.0, format!("good {}: base_price must be > 0", g.id))?;
+        require((0.0..=1.0).contains(&g.tradable_weight), format!("good {}: tradable_weight", g.id))?;
+        require((0.0..=1.0).contains(&g.cost_push_weight), format!("good {}: cost_push_weight", g.id))?;
+        require((0.0..=1.0).contains(&g.import_share_max), format!("good {}: import_share_max", g.id))?;
+        require((0.0..=1.0).contains(&g.export_share), format!("good {}: export_share", g.id))?;
+    }
+
+    // Recipes.
+    let raw_recipes = sorted_unique(raw.recipe.clone(), |r| &r.id, "recipe")?;
+    let inputs = |v: &[RawInput]| -> Result<Vec<Input>, ConfigError> {
+        v.iter().map(|i| Ok(Input { good: good(&i.good)?, qty: i.qty })).collect()
+    };
+    let mut recipes = Vec::new();
+    for r in &raw_recipes {
+        let output = good(&r.output_good)?;
+        let essential = inputs(&r.essential_inputs)?;
+        let mut ces = Vec::new();
+        for g in &r.substitutable_inputs {
+            require(g.sigma > 0.0 && !g.items.is_empty(), format!("recipe {}: CES group {}", r.id, g.name))?;
+            let items = g
+                .items
+                .iter()
+                .map(|x| Ok((good(&x.good)?, x.alpha)))
+                .collect::<Result<Vec<_>, ConfigError>>()?;
+            ces.push(CesGroup { sigma: g.sigma, qty: g.qty, items });
+        }
+        require(r.init_capacity >= 0.0 && r.umax > 0.0, format!("recipe {}: capacity", r.id))?;
+        require(essential.iter().all(|i| i.qty > 0.0), format!("recipe {}: input qty must be > 0", r.id))?;
+        let mat = lever(&r.mat_eff_lever)?;
+        recipes.push(Recipe {
+            id: r.id.clone(),
+            output,
+            tier: r.tier,
+            stage: r.tier as usize,
+            mode: r.mode,
+            init_capacity: r.init_capacity,
+            umax: r.umax,
+            markup: r.markup,
+            wage_per_unit: r.wage_per_unit,
+            rain_elasticity: r.rain_elasticity,
+            tdl_base: r.tdl_base,
+            uses_opening_inventory: essential.iter().any(|i| raw_goods[i.good].tier >= r.tier),
+            essential,
+            ces,
+            byproducts: inputs(&r.byproducts)?,
+            mat_eff_lever: mat,
+            en_eff_lever: lever(&r.en_eff_lever)?,
+            tfp_lever: lever(&r.tfp_lever)?,
+            grid_eff_lever: match &r.grid_eff_lever {
+                Some(n) => lever(n)?,
+                None => mat,
+            },
+            shed_rank: r.shed_rank,
+            season: r.season.unwrap_or([1.0; 12]),
+        });
+    }
+    if e.staging == Staging::Graph {
+        let st = graph_stages(&recipes, raw_goods.len());
+        for (r, s) in recipes.iter_mut().zip(st) {
+            r.stage = s;
+        }
+    }
+    let n_stages = recipes.iter().map(|r| r.stage + 1).max().unwrap_or(0);
+    let mut stages = vec![Vec::new(); n_stages];
+    for (i, r) in recipes.iter().enumerate() {
+        stages[r.stage].push(i);
+    }
+
+    let goods: Vec<Good> = raw_goods
+        .iter()
+        .enumerate()
+        .map(|(gi, g)| {
+            let (mut num, mut den) = (0.0, 0.0);
+            for r in recipes.iter().filter(|r| r.output == gi) {
+                num += r.markup * r.init_capacity;
+                den += r.init_capacity;
+            }
+            Good {
+                id: g.id.clone(),
+                sector: g.sector as usize,
+                energy: g.energy,
+                storable: g.storable,
+                sales_taxable: g.sales_taxable,
+                tradable_weight: g.tradable_weight,
+                base_price: g.base_price,
+                init_inventory: g.init_inventory,
+                inv_target_months: g.inv_target_months,
+                price_eta: g.price_eta,
+                price_clamp: g.price_clamp,
+                cost_push_weight: g.cost_push_weight,
+                import_share_max: g.import_share_max,
+                export_share: g.export_share,
+                markup: if den > 0.0 { num / den } else { 0.0 },
+            }
+        })
+        .collect();
+
+    // Needs and SoL tiers.
+    let raw_needs = sorted_unique(raw.need.clone(), |n| &n.id, "need")?;
+    let mut needs = Vec::new();
+    let mut ration_good = None;
+    for n in &raw_needs {
+        require(n.sigma > 0.0, format!("need {}: sigma must be > 0", n.id))?;
+        let items = n
+            .goods
+            .iter()
+            .map(|x| Ok((good(&x.id)?, x.weight, x.availability)))
+            .collect::<Result<Vec<_>, ConfigError>>()?;
+        require(
+            items.iter().any(|x| x.1 * x.2 > 0.0),
+            format!("need {}: no available good", n.id),
+        )?;
+        let rg = match (n.ration_priority, &n.ration_good) {
+            (true, Some(g)) => {
+                require(ration_good.is_none(), "only one need may be ration_priority")?;
+                let g = good(g)?;
+                require(items.iter().any(|x| x.0 == g), format!("need {}: ration_good not in goods", n.id))?;
+                ration_good = Some(g);
+                Some(g)
+            }
+            (true, None) => return invalid(format!("need {}: ration_priority needs a ration_good", n.id)),
+            (false, _) => None,
+        };
+        needs.push(Need { id: n.id.clone(), sigma: n.sigma, ration_good: rg, goods: items });
+    }
+
+    require(!raw.sol_tiers.is_empty(), "sol_tiers is empty")?;
+    if raw.sol_tiers.windows(2).any(|w| w[1].sol <= w[0].sol) {
+        return Err(ConfigError::UnsortedSolTiers);
+    }
+    let mut sol_tiers = Vec::new();
+    for t in &raw.sol_tiers {
+        let what = format!("sol_tiers sol={}", t.sol);
+        if t.shares.len() != needs.len() || needs.iter().any(|n| !t.shares.contains_key(&n.id)) {
+            return Err(ConfigError::InvalidShareSum(format!("{what} must cover every need exactly")));
+        }
+        sum_to_one(t.shares.values().copied(), &what)?;
+        sol_tiers.push(SolTier { sol: t.sol, shares: needs.iter().map(|n| t.shares[&n.id]).collect() });
+    }
+
+    // Cells: a factorised placeholder grid.
+    let c = &raw.cells;
+    sum_to_one(c.div_share, "cells.div_share")?;
+    sum_to_one(c.set_share, "cells.set_share")?;
+    sum_to_one(c.com_share, "cells.com_share")?;
+    sum_to_one(c.cls_share, "cells.cls_share")?;
+    let persons: Vec<f64> = (0..N_CELLS)
+        .map(|i| {
+            let (d, s, m, k) = cell_dims(i);
+            c.persons * c.div_share[d] * c.set_share[s] * c.com_share[m] * c.cls_share[k]
+        })
+        .collect();
+    require(persons.iter().all(|&p| p > 0.0), "every cell needs people")?;
+    let mut income_shares = vec![[0.0; 4]; N_CELLS];
+    let mut income0 = vec![0.0; N_CELLS];
+    for src in 0..4 {
+        let w: Vec<f64> = (0..N_CELLS)
+            .map(|i| {
+                let (_, s, _, k) = cell_dims(i);
+                persons[i] * c.income_class_weight[src][k] * c.income_set_weight[s]
+            })
+            .collect();
+        let total: f64 = w.iter().sum();
+        require(total > 0.0, "an income source has no recipients")?;
+        for i in 0..N_CELLS {
+            income_shares[i][src] = w[i] / total;
+            let k = cell_dims(i).3;
+            // Remittances are kept out of disposable income.
+            if src < 3 {
+                income0[i] += c.opening_income[src] * w[i] / total * (1.0 - bs.by_class.pit_rate[k]);
+            }
+        }
+    }
+    let cells = Cells {
+        adult_equiv: persons.iter().map(|p| p * c.adult_equiv_ratio).collect(),
+        persons,
+        income_shares,
+        income0,
+        opening_surplus: c.opening_income[1],
+    };
+
+    Ok(CompiledConfig {
+        floor_staple: good(&e.floor_staple_good)?,
+        floor_fuel: good(&e.floor_fuel_good)?,
+        engine: raw.engine,
+        goods,
+        recipes,
+        needs,
+        sol_tiers,
+        buffer: raw.buffer_stock,
+        levers,
+        core,
+        cells,
+        opening: raw.opening,
+        stages,
+        ration_good,
+    })
+}

@@ -1,0 +1,212 @@
+[[recipe]]
+id = "hydro_generation"
+output_good = "hydro_power_raw"
+tier = 0
+mode = "supply_led"
+init_capacity = 260.0
+umax = 1.0
+markup = 0.15
+wage_per_unit = 0.25
+rain_elasticity = 0.40
+tdl_base = 0.0
+essential_inputs = []
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.hydro_mat"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.utilities"
+
+[[recipe]]
+id = "grid_industrial"
+output_good = "electricity_ind"
+tier = 1
+mode = "demand_led"
+init_capacity = 180.0
+umax = 1.05
+markup = 0.12
+wage_per_unit = 0.12
+rain_elasticity = 0.0
+tdl_base = 0.18
+essential_inputs = [{ good = "hydro_power_raw", qty = 1.0 }]
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+grid_eff_lever = "prod.eff.grid_tdl"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.utilities"
+
+[[recipe]]
+id = "grid_domestic"
+output_good = "electricity_dom"
+tier = 1
+mode = "demand_led"
+init_capacity = 90.0
+umax = 1.05
+markup = 0.10
+wage_per_unit = 0.12
+rain_elasticity = 0.0
+tdl_base = 0.18
+essential_inputs = [{ good = "hydro_power_raw", qty = 1.0 }]
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+grid_eff_lever = "prod.eff.grid_tdl"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.utilities"
+
+[[recipe]]
+id = "cochin_port_ops"
+output_good = "port_handling"
+tier = 1
+mode = "demand_led"
+init_capacity = 120.0
+umax = 1.10
+markup = 0.18
+wage_per_unit = 0.35
+rain_elasticity = 0.0
+tdl_base = 0.0
+essential_inputs = [{ good = "electricity_ind", qty = 0.05 }]
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.services"
+
+[[recipe]]
+id = "paddy_farming"
+output_good = "rice"
+tier = 0
+mode = "supply_led"
+init_capacity = 1200.0
+umax = 1.0
+markup = 0.25
+wage_per_unit = 0.55
+rain_elasticity = 0.25
+tdl_base = 0.0
+essential_inputs = []
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.agri"
+
+[[recipe]]
+id = "tapioca_farming"
+output_good = "tapioca"
+tier = 0
+mode = "supply_led"
+init_capacity = 260.0
+umax = 1.0
+markup = 0.20
+wage_per_unit = 0.55
+rain_elasticity = 0.10
+tdl_base = 0.0
+essential_inputs = []
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.agri"
+
+[[recipe]]
+id = "rubber_estates"
+output_good = "raw_rubber"
+tier = 0
+mode = "supply_led"
+init_capacity = 220.0
+umax = 1.0
+markup = 0.30
+wage_per_unit = 0.45
+rain_elasticity = 0.10
+tdl_base = 0.0
+essential_inputs = []
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.agri"
+
+[[recipe]]
+id = "fuel_supply"
+output_good = "firewood_kerosene"
+tier = 0
+mode = "demand_led"
+init_capacity = 320.0
+umax = 1.15
+markup = 0.20
+wage_per_unit = 0.50
+rain_elasticity = 0.0
+tdl_base = 0.0
+essential_inputs = []
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.agri"
+
+[[recipe]]
+id = "aluminium_smelting"
+output_good = "aluminium"
+tier = 2
+mode = "demand_led"
+init_capacity = 140.0
+umax = 1.05
+markup = 0.22
+wage_per_unit = 0.25
+rain_elasticity = 0.0
+tdl_base = 0.0
+essential_inputs = [
+  { good = "electricity_ind", qty = 0.85 },   # Highly power-intensive
+  { good = "port_handling",   qty = 0.10 },
+]
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.aluminium_mat"
+en_eff_lever = "prod.eff.aluminium_power"
+tfp_lever = "prod.tfp.mfg"
+shed_rank = 1   # bulk power user: cut first when an input runs short
+
+[[recipe]]
+id = "rubber_manufacturing"
+output_good = "rubber_goods"
+tier = 2
+mode = "demand_led"
+init_capacity = 160.0
+umax = 1.10
+markup = 0.22
+wage_per_unit = 0.35
+rain_elasticity = 0.0
+tdl_base = 0.0
+essential_inputs = [
+  { good = "raw_rubber",      qty = 0.65 },
+  { good = "electricity_ind", qty = 0.15 },
+]
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.mfg"
+
+[[recipe]]
+id = "textile_mills"
+output_good = "textiles"
+tier = 2
+mode = "demand_led"
+init_capacity = 420.0
+umax = 1.15
+markup = 0.20
+wage_per_unit = 0.45
+rain_elasticity = 0.0
+tdl_base = 0.0
+essential_inputs = [{ good = "electricity_ind", qty = 0.06 }]
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.mfg"
+
+[[recipe]]
+id = "retail_services"
+output_good = "services_retail"
+tier = 3
+mode = "demand_led"
+init_capacity = 900.0
+umax = 1.20
+markup = 0.25
+wage_per_unit = 0.55
+rain_elasticity = 0.0
+tdl_base = 0.0
+essential_inputs = [{ good = "electricity_ind", qty = 0.02 }]
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.services"

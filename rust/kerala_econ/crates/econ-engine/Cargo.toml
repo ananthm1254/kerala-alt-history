@@ -1,0 +1,11 @@
+[package]
+name = "econ-engine"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+bincode = { workspace = true }
+econ-types = { path = "../econ-types" }
+econ-config = { path = "../econ-config" }
+econ-prod = { path = "../econ-prod" }
+econ-households = { path = "../econ-households" }

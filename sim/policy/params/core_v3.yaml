@@ -7374,6 +7374,16 @@ levers:
     tier: calibration
     unit: indices
     value: [6, 7, 8, 9, 10, 12]
+  econ_rs.on:
+    note: "V3-285: 1 = also tick the Rust engine kerala_econ in shadow each month (needs the module installed, rust/kerala_econ/README.md); its headlines go in the month record under econ_rs and nothing flows back. 0 (default) = the legacy engine alone, which never imports the module"
+    tier: policy
+    unit: switch
+    value: 0
+  econ_rs.flows:
+    note: "V3-285: the shadow Rust engine's monthly external flows, Rs lakh, on its own synthetic scale (not Kerala estimates); read only when econ_rs.on is 1"
+    tier: calibration
+    unit: lakh a month
+    value: {public_wage_bill: 250.0, services_purchases: 200.0, remittances: 60.0}
   plan.pf_pass:
     note: "V3-284: share of net Provident Fund inflow added on top of the Plan (a bigger Plan); the rest lowers the state's borrowing need (bank and RBK paper). Default 0 (main session at merge): the fund finances the Plan the user set without the bank, Neon G8's purpose; 0.85 was the worker's brief and made a 5% Plan + PF a bigger Plan with more inflation"
     tier: policy

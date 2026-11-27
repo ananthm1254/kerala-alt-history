@@ -1,0 +1,240 @@
+//! Serde shapes of the TOML files.
+use std::collections::BTreeMap;
+
+use serde::Deserialize;
+
+#[derive(Copy, Clone, Debug, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+pub enum Staging {
+    Tier,
+    Graph,
+}
+
+#[derive(Copy, Clone, Debug, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+pub enum Rationing {
+    Proportional,
+    Priority,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct EngineParams {
+    pub base_year: i32,
+    pub base_month: u8,
+    pub ledger_tol: f64,
+    pub price_floor: f64,
+    pub price_eps: f64,
+    pub inv_gap_speed: f64,
+    pub prod_adjust: f64,
+    pub onam_month: u8,
+    pub sales_ema_alpha: f64,
+    pub ema_tracks_demand: bool,
+    pub init_utilisation: f64,
+    pub bottleneck_threshold: f64,
+    pub rain_clip: [f64; 2],
+    pub season_index_clip: [f64; 2],
+    pub condition_min: f64,
+    pub tdl_min: f64,
+    pub tdl_max: f64,
+    pub tdl_cond: f64,
+    pub ration_budget_cap: f64,
+    pub ration_stock_months: f64,
+    pub floor_staple_good: String,
+    pub floor_fuel_good: String,
+    pub floor_staple_weight: f64,
+    pub floor_ration_share: f64,
+    pub staging: Staging,
+    pub rationing: Rationing,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawGood {
+    pub id: String,
+    pub tier: u8,
+    pub sector: u8,
+    #[serde(default)]
+    pub energy: bool,
+    pub storable: bool,
+    pub sales_taxable: bool,
+    pub tradable_weight: f64,
+    pub base_price: f64,
+    pub init_inventory: f64,
+    pub inv_target_months: f64,
+    pub price_eta: f64,
+    pub price_clamp: f64,
+    pub cost_push_weight: f64,
+    /// Largest share of a month's demand that imports may fill.
+    #[serde(default)]
+    pub import_share_max: f64,
+    /// Share of stock above target exported each month.
+    #[serde(default)]
+    pub export_share: f64,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawInput {
+    pub good: String,
+    pub qty: f64,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawCesItem {
+    pub good: String,
+    pub alpha: f64,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawCesGroup {
+    pub name: String,
+    pub sigma: f64,
+    /// Total units of the group per unit of output.
+    pub qty: f64,
+    pub items: Vec<RawCesItem>,
+}
+
+#[derive(Copy, Clone, Debug, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+pub enum Mode {
+    SupplyLed,
+    DemandLed,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawRecipe {
+    pub id: String,
+    pub output_good: String,
+    pub tier: u8,
+    pub mode: Mode,
+    pub init_capacity: f64,
+    pub umax: f64,
+    pub markup: f64,
+    pub wage_per_unit: f64,
+    pub rain_elasticity: f64,
+    pub tdl_base: f64,
+    pub essential_inputs: Vec<RawInput>,
+    pub substitutable_inputs: Vec<RawCesGroup>,
+    #[serde(default)]
+    pub byproducts: Vec<RawInput>,
+    pub mat_eff_lever: String,
+    pub en_eff_lever: String,
+    pub tfp_lever: String,
+    /// Grid-loss efficiency lever of a transmission recipe; if absent the material lever is read for it too.
+    #[serde(default)]
+    pub grid_eff_lever: Option<String>,
+    /// Under priority rationing: lower ranks are served first, equal ranks share pro rata.
+    #[serde(default)]
+    pub shed_rank: u8,
+    /// Monthly output factors of a supply-led recipe (default all 1).
+    #[serde(default)]
+    pub season: Option<[f64; 12]>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ByClass {
+    pub alpha1: [f64; 6],
+    pub alpha2: [f64; 6],
+    pub lambda: [f64; 6],
+    pub pit_rate: [f64; 6],
+    pub ration_class_tilt: [f64; 6],
+    pub within_cell_sigma: [f64; 6],
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BufferStock {
+    pub theta_y: f64,
+    pub draw_psi: f64,
+    pub remit_save: f64,
+    pub cons_seasonality: f64,
+    pub onam_pulse: f64,
+    pub sol_ema_weight: f64,
+    pub subsistence_rs_head0: f64,
+    pub pov_zeta: f64,
+    pub settlement_mult: [f64; 3],
+    pub surplus_payout_share: f64,
+    pub by_class: ByClass,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawSolTier {
+    pub sol: f64,
+    pub shares: BTreeMap<String, f64>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawNeedGood {
+    pub id: String,
+    pub weight: f64,
+    pub availability: f64,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawNeed {
+    pub id: String,
+    pub sigma: f64,
+    pub ration_priority: bool,
+    #[serde(default)]
+    pub ration_good: Option<String>,
+    pub goods: Vec<RawNeedGood>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawCells {
+    pub persons: f64,
+    pub adult_equiv_ratio: f64,
+    pub div_share: [f64; 5],
+    pub set_share: [f64; 3],
+    pub com_share: [f64; 5],
+    pub cls_share: [f64; 6],
+    pub opening_income: [f64; 4],
+    pub income_class_weight: [[f64; 6]; 4],
+    pub income_set_weight: [f64; 3],
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Opening {
+    pub firm_deposits: f64,
+    pub gov_deposits: f64,
+    pub fx_reserves: f64,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawLeverChange {
+    pub from: String,
+    pub value: f64,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawLever {
+    pub default: f64,
+    #[serde(default)]
+    pub changes: Vec<RawLeverChange>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawConfig {
+    pub engine: EngineParams,
+    pub good: Vec<RawGood>,
+    pub recipe: Vec<RawRecipe>,
+    pub buffer_stock: BufferStock,
+    pub sol_tiers: Vec<RawSolTier>,
+    pub need: Vec<RawNeed>,
+    pub levers: BTreeMap<String, RawLever>,
+    pub cells: RawCells,
+    pub opening: Opening,
+}

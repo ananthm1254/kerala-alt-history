@@ -1,0 +1,80 @@
+[buffer_stock]
+theta_y = 0.25
+draw_psi = 0.50
+remit_save = 0.25
+cons_seasonality = 0.50
+onam_pulse = 0.12
+sol_ema_weight = 0.35
+subsistence_rs_head0 = 9.27097
+pov_zeta = 1.00
+settlement_mult = [1.00, 1.06, 1.12]   # rural, town, city
+surplus_payout_share = 0.70
+
+[buffer_stock.by_class]
+# [owner, tenant, labourer, worker, middle, business]
+alpha1 = [0.86, 0.94, 0.97, 0.93, 0.84, 0.76]
+alpha2 = [0.04, 0.08, 0.08, 0.06, 0.04, 0.03]
+lambda = [0.35, 0.15, 0.10, 0.22, 0.45, 0.65]
+pit_rate = [0.02, 0.005, 0.0, 0.01, 0.05, 0.12]
+ration_class_tilt = [0.30, 1.00, 1.20, 1.10, 0.50, 0.15]
+within_cell_sigma = [0.42, 0.38, 0.35, 0.40, 0.48, 0.60]
+
+[[sol_tiers]]
+sol = 0.8
+shares = { staple_food = 0.66, fuel_power = 0.12, clothing = 0.10, durables = 0.02, services = 0.10 }
+
+[[sol_tiers]]
+sol = 1.5
+shares = { staple_food = 0.50, fuel_power = 0.11, clothing = 0.13, durables = 0.08, services = 0.18 }
+
+[[sol_tiers]]
+sol = 3.5
+shares = { staple_food = 0.26, fuel_power = 0.10, clothing = 0.14, durables = 0.20, services = 0.30 }
+
+[[sol_tiers]]
+sol = 8.0
+shares = { staple_food = 0.12, fuel_power = 0.08, clothing = 0.12, durables = 0.28, services = 0.40 }
+
+[[need]]
+id = "staple_food"
+sigma = 1.8
+ration_priority = true
+ration_good = "rice"
+goods = [
+  { id = "rice",    weight = 0.80, availability = 1.0 },
+  { id = "tapioca", weight = 0.20, availability = 1.0 },
+]
+
+[[need]]
+id = "fuel_power"
+sigma = 2.0
+ration_priority = false
+goods = [
+  { id = "firewood_kerosene", weight = 0.75, availability = 1.0 },
+  { id = "electricity_dom",   weight = 0.25, availability = 0.46 },
+]
+
+[[need]]
+id = "clothing"
+sigma = 1.5
+ration_priority = false
+goods = [
+  { id = "textiles", weight = 1.0, availability = 1.0 },
+]
+
+[[need]]
+id = "durables"
+sigma = 1.4
+ration_priority = false
+goods = [
+  { id = "rubber_goods", weight = 0.55, availability = 1.0 },
+  { id = "aluminium",    weight = 0.45, availability = 1.0 },
+]
+
+[[need]]
+id = "services"
+sigma = 1.2
+ration_priority = false
+goods = [
+  { id = "services_retail", weight = 1.0, availability = 1.0 },
+]

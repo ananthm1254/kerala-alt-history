@@ -1,0 +1,175 @@
+//! TOML schemas, the config compiler (strings are interned to dense indices once, at boot) and dated levers.
+//! Ids are positions in name-sorted lists, so they are the same on every platform.
+use std::path::Path;
+
+use econ_types::LeverPatch;
+
+mod compile;
+mod raw;
+pub use compile::*;
+pub use raw::{BufferStock, ByClass, EngineParams, Opening, Rationing, Staging};
+
+pub const CONFIG_FILES: [&str; 6] = [
+    "engine.toml",
+    "goods.toml",
+    "recipes.toml",
+    "sol_consumption.toml",
+    "policy_levers.toml",
+    "cells.toml",
+];
+
+#[derive(Debug, thiserror::Error)]
+pub enum ConfigError {
+    #[error("cannot read {0}: {1}")]
+    Io(String, std::io::Error),
+    #[error("TOML: {0}")]
+    Parse(String),
+    #[error("unknown good: {0}")]
+    UnknownGood(String),
+    #[error("unknown lever: {0}")]
+    UnknownLever(String),
+    #[error("shares do not sum to 1: {0}")]
+    InvalidShareSum(String),
+    #[error("sol_tiers must be strictly ascending in sol")]
+    UnsortedSolTiers,
+    #[error("invalid config: {0}")]
+    Invalid(String),
+}
+
+/// Month index: 1961-12 is 0, 1962-01 is 1.
+pub fn month_index(year: i32, month: u8) -> i32 {
+    (year - 1961) * 12 + (month as i32 - 12)
+}
+
+#[derive(Clone, Debug)]
+pub struct Lever {
+    pub name: String,
+    pub default: f64,
+    /// (month index, value), ascending.
+    pub changes: Vec<(i32, f64)>,
+}
+
+impl Lever {
+    pub fn at(&self, idx: i32) -> f64 {
+        let n = self.changes.partition_point(|c| c.0 <= idx);
+        if n == 0 {
+            self.default
+        } else {
+            self.changes[n - 1].1
+        }
+    }
+}
+
+impl CompiledConfig {
+    /// Resolve every lever for a month; patches apply to this resolution only.
+    pub fn resolve_levers(&self, idx: i32, patches: &[LeverPatch], out: &mut Vec<f64>) -> Result<(), ConfigError> {
+        out.clear();
+        out.extend(self.levers.iter().map(|l| l.at(idx)));
+        for p in patches {
+            let id = self.lever_id(&p.key).ok_or_else(|| ConfigError::UnknownLever(p.key.clone()))?;
+            if !p.value.is_finite() {
+                return Err(ConfigError::Invalid(format!("lever patch {} is not finite", p.key)));
+            }
+            out[id] = p.value;
+        }
+        Ok(())
+    }
+
+    pub fn lever_id(&self, name: &str) -> Option<usize> {
+        self.levers.binary_search_by(|l| l.name.as_str().cmp(name)).ok()
+    }
+    pub fn good_id(&self, name: &str) -> Option<usize> {
+        self.goods.binary_search_by(|g| g.id.as_str().cmp(name)).ok()
+    }
+    pub fn recipe_id(&self, name: &str) -> Option<usize> {
+        self.recipes.binary_search_by(|r| r.id.as_str().cmp(name)).ok()
+    }
+    pub fn need_id(&self, name: &str) -> Option<usize> {
+        self.needs.binary_search_by(|n| n.id.as_str().cmp(name)).ok()
+    }
+}
+
+/// The TOML text of each config file, in `CONFIG_FILES` order.
+#[derive(Clone, Debug)]
+pub struct ConfigSources(pub Vec<String>);
+
+impl ConfigSources {
+    pub fn read(dir: &Path) -> Result<Self, ConfigError> {
+        CONFIG_FILES
+            .iter()
+            .map(|f| {
+                let p = dir.join(f);
+                std::fs::read_to_string(&p).map_err(|e| ConfigError::Io(p.display().to_string(), e))
+            })
+            .collect::<Result<Vec<_>, _>>()
+            .map(ConfigSources)
+    }
+
+    pub fn file_mut(&mut self, name: &str) -> &mut String {
+        let i = CONFIG_FILES.iter().position(|f| *f == name).expect("known config file");
+        &mut self.0[i]
+    }
+}
+
+pub struct ConfigCompiler;
+
+impl ConfigCompiler {
+    pub fn load(dir: &Path, overlay_toml: Option<&str>) -> Result<CompiledConfig, ConfigError> {
+        Self::compile(&ConfigSources::read(dir)?, overlay_toml)
+    }
+
+    /// The files have distinct top-level keys and are merged into one table; the overlay is then deep-merged on it.
+    /// Arrays of tables whose items have an `id` merge by id, so an overlay can add or amend goods, recipes and needs.
+    pub fn compile(src: &ConfigSources, overlay_toml: Option<&str>) -> Result<CompiledConfig, ConfigError> {
+        let parse = |s: &str, name: &str| {
+            s.parse::<toml::Table>().map_err(|e| ConfigError::Parse(format!("{name}: {e}")))
+        };
+        let mut all = toml::Table::new();
+        for (name, text) in CONFIG_FILES.iter().zip(&src.0) {
+            for (k, v) in parse(text, name)? {
+                if all.insert(k.clone(), v).is_some() {
+                    return Err(ConfigError::Parse(format!("{name}: top-level key {k} appears twice")));
+                }
+            }
+        }
+        if let Some(o) = overlay_toml {
+            merge_table(&mut all, parse(o, "overlay")?);
+        }
+        let raw: raw::RawConfig = toml::Value::Table(all)
+            .try_into()
+            .map_err(|e: toml::de::Error| ConfigError::Parse(e.to_string()))?;
+        compile::compile(raw)
+    }
+}
+
+fn merge_table(base: &mut toml::Table, over: toml::Table) {
+    for (k, v) in over {
+        match base.get_mut(&k) {
+            Some(old) => merge_value(old, v),
+            None => {
+                base.insert(k, v);
+            }
+        }
+    }
+}
+
+fn item_id(v: &toml::Value) -> Option<&str> {
+    v.as_table().and_then(|t| t.get("id")).and_then(|i| i.as_str())
+}
+
+fn merge_value(base: &mut toml::Value, over: toml::Value) {
+    use toml::Value::{Array, Table};
+    match (base, over) {
+        (Table(b), Table(o)) => merge_table(b, o),
+        (Array(b), Array(o)) if !o.is_empty() && o.iter().chain(b.iter()).all(|v| item_id(v).is_some()) => {
+            for item in o {
+                let id = item_id(&item).unwrap_or_default().to_string();
+                match b.iter_mut().find(|x| item_id(x) == Some(id.as_str())) {
+                    Some(x) => merge_value(x, item),
+                    None => b.push(item),
+                }
+            }
+        }
+        (b, o) => *b = o,
+    }
+}

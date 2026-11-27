@@ -1,0 +1,306 @@
+//! Staged production with input bottlenecks, then goods-market clearing and pricing.
+use econ_config::{CompiledConfig, Mode, Rationing, Recipe};
+use econ_types::{EconState, N_SECTORS};
+
+const TINY: f64 = 1e-12;
+
+#[derive(Clone, Debug)]
+pub struct Production {
+    pub output: Vec<f64>,
+    pub bottleneck: Vec<Option<u16>>,
+    pub unit_cost: Vec<f64>,
+    pub energy_intensity: Vec<f64>,
+    /// Stock of each good left after all intermediate draws (opening stock + output).
+    pub available: Vec<f64>,
+    pub produced: Vec<f64>,
+    pub input_planned: Vec<f64>,
+    pub input_used: Vec<f64>,
+    pub wage_bill: f64,
+}
+
+/// Maximum output this month, after condition, efficiency, weather, lost days and (for grids) line losses.
+fn max_output(cfg: &CompiledConfig, r: &Recipe, st_cap: f64, cond: f64, levers: &[f64], rain: f64, lost: f64) -> f64 {
+    let e = &cfg.engine;
+    let env = if r.rain_elasticity > 0.0 {
+        rain.clamp(e.rain_clip[0], e.rain_clip[1]).powf(r.rain_elasticity)
+    } else {
+        1.0
+    };
+    let grid = if r.tdl_base > 0.0 {
+        let eta = levers[r.grid_eff_lever];
+        let cond_c = cond.clamp(e.condition_min, 1.0);
+        let tdl = (r.tdl_base * (2.0 - eta) + e.tdl_cond * (1.0 - cond_c)).clamp(e.tdl_min, e.tdl_max);
+        (1.0 - tdl) / (1.0 - r.tdl_base)
+    } else {
+        1.0
+    };
+    st_cap * cond * levers[r.tfp_lever] * r.umax * env * (1.0 - lost.clamp(0.0, 0.8)) * grid
+}
+
+/// Effective (good, units per unit of output) requirements, CES groups resolved at last month's prices.
+fn requirements(cfg: &CompiledConfig, r: &Recipe, price: &[f64], levers: &[f64]) -> Vec<(usize, f64)> {
+    let mat = levers[r.mat_eff_lever].max(TINY);
+    let en = levers[r.en_eff_lever].max(TINY);
+    let eff = |g: usize, a: f64| a / (mat * if cfg.goods[g].energy { en } else { 1.0 });
+    let mut req: Vec<(usize, f64)> = r.essential.iter().map(|i| (i.good, eff(i.good, i.qty))).collect();
+    for group in &r.ces {
+        let w: Vec<f64> = group
+            .items
+            .iter()
+            .map(|&(g, alpha)| alpha * (price[g] / cfg.goods[g].base_price).powf(1.0 - group.sigma))
+            .collect();
+        let total: f64 = w.iter().sum();
+        for (&(g, _), wj) in group.items.iter().zip(&w) {
+            let a = eff(g, group.qty * wj / total.max(TINY));
+            match req.iter_mut().find(|x| x.0 == g) {
+                Some(x) => x.1 += a,
+                None => req.push((g, a)),
+            }
+        }
+    }
+    req.retain(|x| x.1 > 0.0);
+    req
+}
+
+/// Updates `rec_output`, `rec_util` and `rec_unit_cost`; the goods stocks are only written by `clear_markets`.
+pub fn produce(
+    cfg: &CompiledConfig,
+    st: &mut EconState,
+    levers: &[f64],
+    rain: f64,
+    lost_days: &[f64; N_SECTORS],
+) -> Production {
+    let (nr, ng) = (cfg.recipes.len(), cfg.goods.len());
+    let e = &cfg.engine;
+    let month = (st.month - 1) as usize;
+    let req: Vec<Vec<(usize, f64)>> = cfg.recipes.iter().map(|r| requirements(cfg, r, &st.good_price, levers)).collect();
+
+    // Demand-led recipes of a good share its target by capacity.
+    let mut cap_by_good = vec![0.0; ng];
+    for (i, r) in cfg.recipes.iter().enumerate() {
+        if r.mode == Mode::DemandLed {
+            cap_by_good[r.output] += st.rec_capacity[i];
+        }
+    }
+    let plan: Vec<f64> = cfg
+        .recipes
+        .iter()
+        .enumerate()
+        .map(|(i, r)| {
+            let g = &cfg.goods[r.output];
+            let sector = g.sector;
+            let qmax = max_output(
+                cfg,
+                r,
+                st.rec_capacity[i],
+                st.rec_condition[i],
+                levers,
+                rain,
+                lost_days[sector],
+            )
+            .max(0.0);
+            match r.mode {
+                Mode::SupplyLed => qmax * r.season[month],
+                Mode::DemandLed => {
+                    let demand = st.good_sales_ema[r.output];
+                    let gap = g.inv_target_months * demand - st.good_inventory[r.output];
+                    let share = st.rec_capacity[i] / cap_by_good[r.output].max(TINY);
+                    let target = share * (demand + e.inv_gap_speed * gap).max(0.0);
+                    ((1.0 - e.prod_adjust) * st.rec_output[i] + e.prod_adjust * target).clamp(0.0, qmax)
+                }
+            }
+        })
+        .collect();
+
+    let mut input_planned = vec![0.0; ng];
+    for i in 0..nr {
+        for &(g, a) in &req[i] {
+            input_planned[g] += plan[i] * a;
+        }
+    }
+
+    let mut available = st.good_inventory.clone();
+    let mut output = vec![0.0; nr];
+    let mut bottleneck = vec![None; nr];
+    let mut produced = vec![0.0; ng];
+    let mut input_used = vec![0.0; ng];
+
+    for (s, stage) in cfg.stages.iter().enumerate() {
+        // The ration of every input is fixed from the pool as it stood when the stage began.
+        let ratios: Vec<(f64, Option<usize>)> = stage
+            .iter()
+            .map(|&i| {
+                let mut worst = (1.0_f64, None);
+                for &(g, _) in &req[i] {
+                    let rho = match cfg.engine.rationing {
+                        Rationing::Proportional => {
+                            let demand: f64 = stage.iter().map(|&j| plan[j] * need_of(&req[j], g)).sum();
+                            (available[g].max(0.0) / demand.max(TINY)).min(1.0)
+                        }
+                        Rationing::Priority => {
+                            // Users not yet served, in this or a later stage: higher priority is held back whole,
+                            // equal priority shares what is left pro rata.
+                            let rank = cfg.recipes[i].shed_rank;
+                            let (mut higher, mut equal) = (0.0, 0.0);
+                            for (j, other) in cfg.recipes.iter().enumerate() {
+                                if other.stage >= s {
+                                    let d = plan[j] * need_of(&req[j], g);
+                                    if other.shed_rank < rank {
+                                        higher += d;
+                                    } else if other.shed_rank == rank {
+                                        equal += d;
+                                    }
+                                }
+                            }
+                            ((available[g] - higher).max(0.0) / equal.max(TINY)).min(1.0)
+                        }
+                    };
+                    if plan[i] > 0.0 && rho < worst.0 {
+                        worst = (rho, Some(g));
+                    }
+                }
+                worst
+            })
+            .collect();
+        for (&i, &(rho, short)) in stage.iter().zip(&ratios) {
+            output[i] = plan[i] * rho;
+            if output[i] < e.bottleneck_threshold * plan[i] {
+                bottleneck[i] = short.map(|g| g as u16);
+            }
+            for &(g, a) in &req[i] {
+                let used = output[i] * a;
+                available[g] = (available[g] - used).max(0.0);
+                input_used[g] += used;
+            }
+        }
+        for &i in stage {
+            let r = &cfg.recipes[i];
+            available[r.output] += output[i];
+            produced[r.output] += output[i];
+            for b in &r.byproducts {
+                available[b.good] += output[i] * b.qty;
+                produced[b.good] += output[i] * b.qty;
+            }
+        }
+    }
+
+    let mut unit_cost = vec![0.0; nr];
+    let mut energy_intensity = vec![0.0; nr];
+    let mut wage_bill = 0.0;
+    for (i, r) in cfg.recipes.iter().enumerate() {
+        let materials: f64 = req[i].iter().map(|&(g, a)| a * st.good_price[g]).sum();
+        unit_cost[i] = materials + r.wage_per_unit * st.wage_index;
+        energy_intensity[i] = req[i].iter().filter(|x| cfg.goods[x.0].energy).map(|x| x.1).sum();
+        wage_bill += output[i] * r.wage_per_unit * st.wage_index;
+        st.rec_output[i] = output[i];
+        st.rec_util[i] = if st.rec_capacity[i] > 0.0 { output[i] / st.rec_capacity[i] } else { 0.0 };
+        st.rec_unit_cost[i] = unit_cost[i];
+    }
+
+    Production {
+        output,
+        bottleneck,
+        unit_cost,
+        energy_intensity,
+        available,
+        produced,
+        input_planned,
+        input_used,
+        wage_bill,
+    }
+}
+
+fn need_of(req: &[(usize, f64)], good: usize) -> f64 {
+    req.iter().find(|x| x.0 == good).map_or(0.0, |x| x.1)
+}
+
+#[derive(Clone, Debug)]
+pub struct Clearing {
+    /// Share of ordinary final demand met, by good.
+    pub ratio: Vec<f64>,
+    /// Units delivered to the priority buyer (the ration store).
+    pub priority_filled: Vec<f64>,
+    pub supply: Vec<f64>,
+    pub demand: Vec<f64>,
+    pub imports: Vec<f64>,
+    pub exports: Vec<f64>,
+}
+
+/// Clears final demand (`priority` is served first), sets inventories, the sales average and the new prices.
+/// `landed[g]` is the border price including tariff.
+pub fn clear_markets(
+    cfg: &CompiledConfig,
+    st: &mut EconState,
+    prod: &Production,
+    priority: &[f64],
+    final_demand: &[f64],
+    landed: &[f64],
+) -> Clearing {
+    let ng = cfg.goods.len();
+    let e = &cfg.engine;
+    let mut c = Clearing {
+        ratio: vec![1.0; ng],
+        priority_filled: vec![0.0; ng],
+        supply: vec![0.0; ng],
+        demand: vec![0.0; ng],
+        imports: vec![0.0; ng],
+        exports: vec![0.0; ng],
+    };
+    for (g, good) in cfg.goods.iter().enumerate() {
+        let wanted = priority[g] + final_demand[g];
+        let home = prod.available[g];
+        c.imports[g] = (wanted - home).max(0.0).min(good.import_share_max * wanted);
+        let stock = home + c.imports[g];
+        c.priority_filled[g] = priority[g].min(stock);
+        let left = stock - c.priority_filled[g];
+        let sales = left.min(final_demand[g]);
+        if final_demand[g] > TINY {
+            c.ratio[g] = sales / final_demand[g];
+        }
+        let mut closing = (left - sales).max(0.0);
+        let target = good.inv_target_months * st.good_sales_ema[g];
+        if good.storable {
+            c.exports[g] = good.export_share * (closing - target).max(0.0);
+            closing -= c.exports[g];
+        } else {
+            closing = 0.0;
+        }
+
+        // Price: demand against the supply available above the target stock.
+        let supply = st.good_inventory[g] + prod.produced[g] + c.imports[g];
+        let demand = prod.input_planned[g] + wanted;
+        c.supply[g] = supply;
+        c.demand[g] = demand;
+        let usable = (supply - if good.storable { target } else { 0.0 }).max(0.0);
+        let gap = ((demand + e.price_eps) / (usable + e.price_eps)).ln();
+        let old = st.good_price[g];
+        let raw = old * (good.price_eta * gap).clamp(-good.price_clamp, good.price_clamp).exp();
+        let (mut cost, mut cost_cap, mut q, mut k) = (0.0, 0.0, 0.0, 0.0);
+        for (i, r) in cfg.recipes.iter().enumerate().filter(|(_, r)| r.output == g) {
+            let full = (1.0 + r.markup) * prod.unit_cost[i];
+            cost += full * prod.output[i];
+            q += prod.output[i];
+            cost_cap += full * st.rec_capacity[i];
+            k += st.rec_capacity[i];
+        }
+        let domestic = if q > TINY {
+            (1.0 - good.cost_push_weight) * raw + good.cost_push_weight * cost / q
+        } else if k > TINY {
+            (1.0 - good.cost_push_weight) * raw + good.cost_push_weight * cost_cap / k
+        } else {
+            raw
+        };
+        let w = good.tradable_weight;
+        let price = ((1.0 - w) * domestic + w * landed[g]).max(e.price_floor);
+
+        let observed = if e.ema_tracks_demand {
+            demand
+        } else {
+            prod.input_used[g] + c.priority_filled[g] + sales
+        };
+        st.good_sales_ema[g] += e.sales_ema_alpha * (observed - st.good_sales_ema[g]);
+        st.good_inventory[g] = closing;
+        st.good_price[g] = price;
+    }
+    c
+}

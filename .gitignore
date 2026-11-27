@@ -63,6 +63,9 @@ sim/runs/_*/
 # core v3 time trial scratch
 sim/core_v3_out/
 
+# Rust engine (kerala_econ) build output
+rust/kerala_econ/target/
+
 # Core v3 year-cycle run dirs and approved pickles (V3-264): outputs stay out of git
 sim/runs/v3-[!a]*/
 sim/runs/v3-approved/*/sim.pkl

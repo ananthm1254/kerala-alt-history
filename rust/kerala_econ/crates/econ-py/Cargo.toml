@@ -1,0 +1,15 @@
+[package]
+name = "econ-py"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "kerala_econ"
+crate-type = ["cdylib"]
+test = false
+
+[dependencies]
+pyo3 = { workspace = true }
+pythonize = { workspace = true }
+econ-types = { path = "../econ-types" }
+econ-engine = { path = "../econ-engine" }

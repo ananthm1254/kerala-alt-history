@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/econ-types",
+    "crates/econ-config",
+    "crates/econ-ledger",
+    "crates/econ-prod",
+    "crates/econ-households",
+    "crates/econ-engine",
+    "crates/econ-py",
+]
+# econ-py needs a Python interpreter; build it with maturin.
+default-members = [
+    "crates/econ-types",
+    "crates/econ-config",
+    "crates/econ-ledger",
+    "crates/econ-prod",
+    "crates/econ-households",
+    "crates/econ-engine",
+]
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
+bincode = "1.3"
+thiserror = "1.0"
+rand = "0.8"
+pyo3 = { version = "0.22", features = ["extension-module", "abi3-py310"] }
+pythonize = "0.22"
+
+[profile.release]
+lto = true
+codegen-units = 1

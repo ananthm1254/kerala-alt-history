@@ -1,0 +1,30 @@
+[engine]
+base_year = 1961
+base_month = 12
+ledger_tol = 1e-9
+price_floor = 0.05
+price_eps = 1e-6
+inv_gap_speed = 0.20
+prod_adjust = 0.35
+onam_month = 9
+sales_ema_alpha = 0.15
+# false = the EMA follows realised sales (as the spec writes it); true = it follows demand, unmet included.
+ema_tracks_demand = true
+init_utilisation = 0.75
+bottleneck_threshold = 0.999
+rain_clip = [0.2, 4.0]
+season_index_clip = [0.5, 2.0]
+condition_min = 0.5
+tdl_min = 0.05
+tdl_max = 0.40
+tdl_cond = 0.20
+ration_budget_cap = 0.98
+ration_stock_months = 1.0
+floor_staple_good = "rice"
+floor_fuel_good = "firewood_kerosene"
+floor_staple_weight = 0.85
+floor_ration_share = 0.30
+# "tier" = recipes run by their declared tier (spec as written); "graph" = by input dependency depth.
+staging = "graph"
+# "proportional" = equal cut to all users of a short input; "priority" = by recipe shed_rank.
+rationing = "priority"

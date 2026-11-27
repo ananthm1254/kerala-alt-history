@@ -1,0 +1,10 @@
+[package]
+name = "econ-ledger"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+
+[dev-dependencies]
+rand = { workspace = true }
