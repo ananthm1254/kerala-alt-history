@@ -1,10 +1,10 @@
 # kerala_econ
 
-Rust economic engine, Phase 1 and 2 of `docs/new_engine/phase1_2.md`. Changes from that spec: `DEVIATIONS.md`.
+Rust economic engine, Phases 1 to 4 (`docs/new_engine/phase1_2.md`, `phase3_4.md`). Changes from those specs: `DEVIATIONS.md`.
 It is **not calibrated** and is not the engine of record. The legacy Python core v3 is.
 
 ## Engine switch
-Lever `econ_rs.on` in `sim/policy/params/core_v3.yaml` (V3-285), dated like any lever.
+Lever `econ_rs.on` in `sim/policy/params/core_v3.yaml` (V3-285, V3-286), dated like any lever.
 
 | Value | What runs |
 |---|---|
@@ -17,9 +17,10 @@ Steer it with a `set_param` directive, or `levers.set("econ_rs.on", 1, "1962-01"
 Limits of the on setting in a year run:
 - The shadow record stays in the Sim's `history` (the pickle). `year.py` does not write it to `months.json` or `indicators.csv`.
 - A Sim pickled before V3-285 has no such lever in its table. It runs legacy as normal, but `levers.set` cannot switch it on.
+- A Sim whose shadow ran on the Phase 2 module holds an old snapshot, which the new module refuses.
 
 ## Build and test (Windows, from this folder)
-Needs Rust (stable, MSVC) and VS 2022 Build Tools (C++).
+Needs Rust (stable, MSVC, `cargo` on PATH) and VS 2022 Build Tools (C++).
 
 ```powershell
 cargo test
@@ -38,8 +39,13 @@ C:\Users\anant\kerala-econ-venv\Scripts\python.exe -m pytest tests\py -q
 
 The switch test is `sim/tests/test_core_v3_econ_rs.py`; its two on-path tests are skipped without the module.
 
-## Layout
-`econ-ledger` (accounts) <- `econ-types` (state, input, output) <- `econ-config` (TOML compiler, levers) <- `econ-prod`,
-`econ-households` <- `econ-engine` (the monthly tick; acceptance tests in its `tests/`) <- `econ-py` (Python module).
+## Cutover overlay
+`tools/export_econ_rs_cutover.py` (run with the sim's Python) writes `config/cutover_1961.toml`: Core v3's 1961-12
+distribution over the 450 cells at the fixtures' money level. Pass its text as `overlay_toml`.
 
-`config/cells.toml` is **synthetic placeholder data**.
+## Layout
+`econ-ledger` (7x9 accounts) <- `econ-types` <- `econ-config` (TOML compiler, levers) <- `econ-prod`, `econ-households`,
+`econ-world` (trade, FX), `econ-firms` (companies, investment, FDI), `econ-finance` (banks, debt, portfolio) <-
+`econ-engine` (the monthly tick; acceptance tests in its `tests/`) <- `econ-py` (Python module).
+
+`config/cells.toml` and the figures in `world.toml`, `companies.toml` and `banks.toml` are **placeholders**.
