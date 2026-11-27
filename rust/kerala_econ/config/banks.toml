@@ -1,0 +1,55 @@
+# Plug-and-play commercial banks, RBK rules, public debt and the household portfolio. PLACEHOLDERS throughout.
+[finance]
+spread_dep = 0.015
+spread_wc = 0.025
+spread_term = 0.015
+spread_npl = 0.10
+spread_bond = 0.0
+small_savings_premium = 0.005
+chitty_premium = 0.03
+car = 0.09
+car_halt = 0.04
+phi_npl = 1.0
+npl_decay = 0.97
+bank_payout = 0.50
+# Banks hold public debt up to this share of deposits above their opening share.
+bond_appetite = 0.01
+dfi_lakh_pa = 0.0
+monetise_warn = 0.25
+bank_trust_npl_weight = 3.0
+# Wage bridge until a labour market exists: annual wage growth = pi weight x annual inflation + gap weight x (utilisation - threshold).
+wage_pi_weight = 0.7
+wage_util_weight = 0.15
+wage_util_threshold = 0.90
+
+[portfolio]
+# [currency, deposits, small savings, chitty, gold] shares of financial assets plus gold at the cutover.
+share0 = [0.10, 0.66, 0.08, 0.13, 0.03]
+adj_speed = 0.05
+# Utility per unit of real annual return, by asset.
+return_beta = [8.0, 8.0, 8.0, 8.0, 0.0]
+gold_inflation_beta = 12.0
+# Utility per unit of lost bank trust.
+trust_beta = [1.0, -2.0, 0.0, 0.0, 1.5]
+gold_price = 1.0
+gold_inflation_annual = 0.02
+
+[[bank]]
+id = "travancore_bank"
+deposit_share = 0.35
+opening_equity = 700.0
+
+[[bank]]
+id = "federal_bank"
+deposit_share = 0.15
+opening_equity = 300.0
+
+[[bank]]
+id = "south_indian_bank"
+deposit_share = 0.12
+opening_equity = 240.0
+
+[[bank]]
+id = "other_banks"
+deposit_share = 0.38
+opening_equity = 760.0

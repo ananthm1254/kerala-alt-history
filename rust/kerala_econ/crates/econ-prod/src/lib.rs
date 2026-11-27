@@ -72,6 +72,7 @@ pub fn produce(
     rain: f64,
     lost_days: &[f64; N_SECTORS],
     export_share: &[f64],
+    controls: &Controls,
 ) -> Production {
     let (nr, ng) = (cfg.recipes.len(), cfg.goods.len());
     let e = &cfg.engine;
@@ -119,6 +120,13 @@ pub fn produce(
                 }
             }
         })
+        .collect();
+
+    // Arrears hold a company's plan down; a state mandate holds it up, within what the plant can do.
+    let plan: Vec<f64> = plan
+        .iter()
+        .enumerate()
+        .map(|(i, q)| (q * controls.limit[i]).max(controls.floor[i].min(st.rec_capacity[i] * cfg.recipes[i].umax)))
         .collect();
 
     let mut input_planned = vec![0.0; ng];
@@ -282,6 +290,14 @@ pub struct Clearing {
     pub exports: Vec<f64>,
 }
 
+/// Company arrears and state mandates, by recipe, and price ceilings by good (infinite = none).
+#[derive(Clone, Debug)]
+pub struct Controls {
+    pub floor: Vec<f64>,
+    pub limit: Vec<f64>,
+    pub price_cap: Vec<f64>,
+}
+
 /// What trade does to a month's clearing, all by good in units.
 #[derive(Clone, Debug)]
 pub struct TradeFlows {
@@ -305,6 +321,7 @@ pub fn clear_markets(
     final_demand: &[f64],
     trade: &TradeFlows,
     landed: &[f64],
+    price_cap: &[f64],
 ) -> Clearing {
     let ng = cfg.goods.len();
     let e = &cfg.engine;
@@ -358,7 +375,7 @@ pub fn clear_markets(
             raw
         };
         let w = good.tradable_weight;
-        let price = ((1.0 - w) * domestic + w * landed[g]).max(e.price_floor);
+        let price = ((1.0 - w) * domestic + w * landed[g]).max(e.price_floor).min(price_cap[g]);
 
         closing *= 1.0 - good.spoilage_rate;
         let shipped_trade = trade.extra_demand[g].min(stock);

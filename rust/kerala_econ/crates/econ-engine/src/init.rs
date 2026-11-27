@@ -51,20 +51,60 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
     let total: f64 = weights.iter().sum();
     weights.iter_mut().for_each(|w| *w /= total);
 
+    let rec_capacity: Vec<f64> = cfg.recipes.iter().map(|r| r.init_capacity).collect();
+    let companies = econ_firms::cutover(cfg, &rec_capacity, cfg.opening.firm_deposits, cfg.cells.opening_surplus);
+    let p = &cfg.portfolio;
+    let household: f64 = wealth.iter().sum();
+    // Financial holdings are the cells' wealth; gold sits beside them as a quantity.
+    let split: Vec<f64> = (0..4).map(|a| household * p.share0[a] / (1.0 - p.share0[4])).collect();
+    let gold_qty = household * p.share0[4] / (1.0 - p.share0[4]) / p.gold_price;
+    let equity: f64 = cfg.banks.iter().map(|b| b.opening_equity).sum();
+
     let mut ledger = LedgerMatrix::default();
+    let opening_bond_share;
     {
         use Institution::*;
         use Instrument::*;
         let o = &cfg.opening;
-        let household: f64 = wealth.iter().sum();
-        ledger.issue(Hh, Bank, Dep, household);
+        // Notes are backed by central-bank holdings of public debt.
+        ledger.issue(Hh, Rbk, Cur, split[0]);
+        ledger.issue(Rbk, Gov, GovBond, split[0]);
+        ledger.issue(Hh, Bank, Dep, split[1]);
+        ledger.issue(Hh, Gov, SmallSav, split[2]);
+        ledger.issue(Hh, Inf, InfClaim, split[3]);
+        ledger.issue(Inf, Bank, Dep, split[3]);
         ledger.issue(Firm, Bank, Dep, o.firm_deposits);
         ledger.issue(Gov, Bank, Dep, o.gov_deposits);
         ledger.issue(Rbk, Row, Fx, o.fx_reserves);
         ledger.issue(Bank, Rbk, Res, o.fx_reserves);
-        // The banks' other opening asset is public debt.
-        ledger.issue(Bank, Gov, GovBond, household + o.firm_deposits + o.gov_deposits - o.fx_reserves);
+        let wc: f64 = companies.iter().map(|c| c.wc_loan).sum();
+        let term: f64 = companies.iter().map(|c| c.term_loan).sum();
+        ledger.issue(Bank, Firm, WcLoan, wc);
+        ledger.issue(Bank, Firm, TermLoan, term);
+        // The banks' other opening asset is public debt, enough to leave them their equity.
+        let owed = econ_finance::deposits(&ledger);
+        let bonds = owed + equity - o.fx_reserves - wc - term;
+        ledger.issue(Bank, Gov, GovBond, bonds);
+        opening_bond_share = bonds / owed;
     }
+    let finance = FinanceState {
+        banks: cfg
+            .banks
+            .iter()
+            .map(|b| BankState {
+                id: b.id.clone(),
+                deposit_share: b.deposit_share,
+                equity: b.opening_equity,
+                ..Default::default()
+            })
+            .collect(),
+        companies,
+        util_ema: vec![cfg.engine.init_utilisation; nr],
+        gold_qty,
+        opening_bond_share,
+        asset_const: econ_finance::asset_constants(cfg, levers),
+        ..Default::default()
+    };
 
     let mut prev_output = vec![0.0; ng];
     for (r, q) in cfg.recipes.iter().zip(&rec_output) {
@@ -88,6 +128,7 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         rec_condition: vec![1.0; nr],
         rec_supply_factor: vec![1.0; nr],
         good_prev_output: prev_output,
+        finance,
         world: econ_world::init(cfg, levers[cfg.core.tariff]),
         hh_persons: cfg.cells.persons.clone(),
         hh_adult_equiv: cfg.cells.adult_equiv.clone(),
@@ -95,7 +136,7 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         hh_sol_ring: ring(&sol),
         hh_sol_ema: sol,
         hh_ye: ye,
-        hh_money_gap: ledger.get(Institution::Hh, Instrument::Dep) - wealth.iter().sum::<f64>(),
+        hh_money_gap: econ_finance::holdings(&ledger, 0.0).iter().sum::<f64>() - wealth.iter().sum::<f64>(),
         hh_wealth: wealth,
         ledger,
         cpi: 1.0,

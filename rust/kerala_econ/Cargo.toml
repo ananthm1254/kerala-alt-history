@@ -6,6 +6,8 @@ members = [
     "crates/econ-ledger",
     "crates/econ-prod",
     "crates/econ-world",
+    "crates/econ-firms",
+    "crates/econ-finance",
     "crates/econ-households",
     "crates/econ-engine",
     "crates/econ-py",
@@ -17,6 +19,8 @@ default-members = [
     "crates/econ-ledger",
     "crates/econ-prod",
     "crates/econ-world",
+    "crates/econ-firms",
+    "crates/econ-finance",
     "crates/econ-households",
     "crates/econ-engine",
 ]

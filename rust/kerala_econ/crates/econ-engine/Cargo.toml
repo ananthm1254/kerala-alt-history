@@ -4,6 +4,10 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+serde = { workspace = true }
+toml = { workspace = true }
+econ-firms = { path = "../econ-firms" }
+econ-finance = { path = "../econ-finance" }
 econ-world = { path = "../econ-world" }
 bincode = { workspace = true }
 econ-types = { path = "../econ-types" }

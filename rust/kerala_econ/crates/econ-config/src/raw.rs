@@ -3,6 +3,7 @@ use std::collections::BTreeMap;
 
 use serde::Deserialize;
 
+use crate::finance::{FdiParams, FinanceParams, FirmParams, PortfolioParams, RawBank, RawCompany};
 use crate::world::{FxParams, RawCommodity, RawRegion, RawShocks, TradeParams};
 
 #[derive(Copy, Clone, Debug, Deserialize, PartialEq)]
@@ -37,6 +38,10 @@ pub struct EngineParams {
     pub dom_priority_good: String,
     pub dom_priority_input: String,
     pub dom_priority_lever: String,
+    /// The wage bridge to inflation and tight capacity, until a labour market exists.
+    pub wage_bridge_on: bool,
+    /// Reporting names of the 13 sectors, for the directed-credit levers.
+    pub sector_names: Vec<String>,
     pub init_utilisation: f64,
     pub bottleneck_threshold: f64,
     pub rain_clip: [f64; 2],
@@ -132,6 +137,16 @@ pub enum Mode {
     DemandLed,
 }
 
+fn default_icor() -> f64 {
+    3.0
+}
+fn default_build() -> usize {
+    12
+}
+fn default_dep() -> f64 {
+    0.06
+}
+
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawRecipe {
@@ -165,6 +180,16 @@ pub struct RawRecipe {
     /// Elasticity of a supply-led recipe's planted area to its real price.
     #[serde(default)]
     pub supply_price_elast: f64,
+    /// Capital over a year of output at full capacity.
+    #[serde(default = "default_icor")]
+    pub icor: f64,
+    #[serde(default = "default_build")]
+    pub build_months: usize,
+    #[serde(default = "default_dep")]
+    pub dep_annual: f64,
+    /// Share of capital spending that is imported machinery.
+    #[serde(default)]
+    pub fx_capex_share: f64,
     /// Monthly output factors of a supply-led recipe (default all 1).
     #[serde(default)]
     pub season: Option<[f64; 12]>,
@@ -277,4 +302,10 @@ pub struct RawConfig {
     pub shocks: RawShocks,
     pub region: Vec<RawRegion>,
     pub commodity_world: Vec<RawCommodity>,
+    pub firms: FirmParams,
+    pub fdi: FdiParams,
+    pub company: Vec<RawCompany>,
+    pub finance: FinanceParams,
+    pub portfolio: PortfolioParams,
+    pub bank: Vec<RawBank>,
 }

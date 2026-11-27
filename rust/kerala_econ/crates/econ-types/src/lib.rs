@@ -42,6 +42,104 @@ pub struct WorldState {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct HaltFlags {
     pub fx_cover_crisis: bool,
+    pub bank_stress: bool,
+    pub fiscal_monetisation: bool,
+}
+
+/// Household assets: currency, deposits, small savings, chitty and informal claims, gold.
+pub const N_ASSETS: usize = 5;
+/// Owners of a company: state, domestic private, Indian external, foreign.
+pub const N_OWNERS: usize = 4;
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct CompanyState {
+    pub id: String,
+    /// 0 soe, 1 private_dom, 2 foreign_fdi, 3 sme_pool.
+    pub kind: u8,
+    pub bank: usize,
+    pub ownership: [f64; N_OWNERS],
+    pub payout: f64,
+    pub reinvest_share: f64,
+    pub max_leverage: f64,
+    pub can_expand: Vec<usize>,
+    /// Capacity by recipe, units a month.
+    pub capacity: Vec<f64>,
+    /// Sub-ledger of the Firm sector's deposits and loans.
+    pub deposits: f64,
+    pub wc_loan: f64,
+    pub term_loan: f64,
+    pub arrears_months: u32,
+    /// Output cut after missed debt service, 1 = none.
+    pub util_cap: f64,
+    /// Last month's operating cash flow and running costs.
+    pub op_cash: f64,
+    pub running_cost: f64,
+    /// (recipe, capacity units by months to completion; slot 0 matures next).
+    pub wip: Vec<(usize, Vec<f64>)>,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct BankState {
+    pub id: String,
+    pub deposit_share: f64,
+    pub equity: f64,
+    /// Recent write-offs, decaying.
+    pub bad_loans: f64,
+    /// This month's profit, part of it paid out next month.
+    pub profit: f64,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct FinanceState {
+    pub companies: Vec<CompanyState>,
+    pub banks: Vec<BankState>,
+    /// Smoothed utilisation by recipe, for investment.
+    pub util_ema: Vec<f64>,
+    pub gold_qty: f64,
+    /// Bank holdings of public debt over deposits at the cutover.
+    pub opening_bond_share: f64,
+    /// Softmax constants that reproduce the cutover shares.
+    pub asset_const: [f64; N_ASSETS],
+    pub fdi_backlog: f64,
+    /// Public debt the central bank has had to buy, and all deficit borrowing, cumulated.
+    pub monetised: f64,
+    pub borrowed: f64,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct CompanyOut {
+    pub id: String,
+    pub deposits: f64,
+    pub wc_loan: f64,
+    pub term_loan: f64,
+    pub capacity: f64,
+    pub wip: f64,
+    pub output_value: f64,
+    pub op_cash: f64,
+    pub capex: f64,
+    pub new_term_loan: f64,
+    pub interest: f64,
+    pub corp_tax: f64,
+    pub dividends_gov: f64,
+    pub dividends_hh: f64,
+    pub repatriated: f64,
+    pub default_amount: f64,
+    pub arrears_months: u32,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct BankOut {
+    pub id: String,
+    pub equity: f64,
+    pub deposits: f64,
+    pub loans: f64,
+    pub npl_ratio: f64,
+    pub car: f64,
+    pub credit_room: f64,
+    pub wc_rate: f64,
+    pub term_rate: f64,
+    pub new_wc: f64,
+    pub new_term: f64,
 }
 
 /// (division, settlement, community, class) of a cell index.
@@ -82,6 +180,7 @@ pub struct EconState {
     /// Output of each good last month (all producers).
     pub good_prev_output: Vec<f64>,
     pub world: WorldState,
+    pub finance: FinanceState,
 
     pub hh_persons: Vec<f64>,
     pub hh_adult_equiv: Vec<f64>,
@@ -185,4 +284,19 @@ pub struct MonthlyOutput {
     pub stab_fund: Vec<f64>,
     pub slide_rate: Vec<f64>,
     pub halt_flags: HaltFlags,
+    pub companies: Vec<CompanyOut>,
+    pub banks: Vec<BankOut>,
+    pub bank_rate: f64,
+    pub deposit_rate: f64,
+    pub bond_stock: f64,
+    pub small_savings: f64,
+    pub gov_interest: f64,
+    pub monetised_this_month: f64,
+    /// Shares of currency, deposits, small savings, chitty and gold.
+    pub portfolio: [f64; N_ASSETS],
+    pub gold_qty: f64,
+    pub investment: f64,
+    pub fdi_commitments: f64,
+    pub fdi_disbursed: f64,
+    pub wage_index: f64,
 }

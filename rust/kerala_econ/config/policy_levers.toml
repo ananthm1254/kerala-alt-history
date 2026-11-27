@@ -1,4 +1,19 @@
 [levers]
+"rbk.bank_rate" = { default = 0.05, changes = [] }
+"rbk.crr" = { default = 0.05, changes = [] }
+"rbk.slr" = { default = 0.25, changes = [] }
+"bank.rate_cap" = { default = 0.0, changes = [] }       # 0 = none
+"tax.corp_rate" = { default = 0.20, changes = [] }
+"invest.scale" = { default = 1.0, changes = [] }        # scales investment beyond replacement
+"soe.bailout_on" = { default = 0.0, changes = [] }
+"fdi.endo_on" = { default = 1.0, changes = [] }
+"fdi.ftz" = { default = 0.0, changes = [] }
+"fdi.tax_holiday" = { default = 0.0, changes = [] }     # share of corporate tax forgiven in the site choice
+"fdi.unrest" = { default = 0.2, changes = [] }
+"finance.pi_e_override" = { default = -1.0, changes = [] }       # annual expected inflation; -1 = from the CPI
+"finance.bank_trust_override" = { default = -1.0, changes = [] } # 0..1; -1 = from bad loans
+"fx.capital_licence_cap" = { default = 1.0, changes = [] }
+"fx.gold_licence_cap" = { default = 1.0, changes = [] }
 "fx.regime" = { default = 0.0, changes = [] }          # 0 peg, 1 managed crawl, 2 float
 "fx.peg_rate" = { default = 1.0, changes = [] }
 "fx.auto_devalue_on" = { default = 0.0, changes = [] }

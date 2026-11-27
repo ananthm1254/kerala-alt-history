@@ -5,13 +5,15 @@ use std::path::Path;
 use econ_types::LeverPatch;
 
 mod compile;
+mod finance;
 mod raw;
 mod world;
+pub use finance::{CompanyKind, FdiParams, FinanceParams, FirmParams, Ownership, PortfolioParams, RawBank, RawCompany, RawFacility};
 pub use compile::*;
 pub use world::{Commodity, FxParams, Region, TradeParams, World};
 pub use raw::{BufferStock, ByClass, EngineParams, Opening, Rationing};
 
-pub const CONFIG_FILES: [&str; 7] = [
+pub const CONFIG_FILES: [&str; 9] = [
     "engine.toml",
     "goods.toml",
     "recipes.toml",
@@ -19,6 +21,8 @@ pub const CONFIG_FILES: [&str; 7] = [
     "policy_levers.toml",
     "cells.toml",
     "world.toml",
+    "companies.toml",
+    "banks.toml",
 ];
 
 #[derive(Debug, thiserror::Error)]

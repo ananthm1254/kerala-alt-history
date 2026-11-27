@@ -113,7 +113,12 @@ fn test_sliding_duty_and_stabilisation_fund() {
 const RICE_DEFICIT: &str = r#"
 [[recipe]]
 id = "paddy_farming"
-init_capacity = 700.0
+init_capacity = 600.0
+
+[[good]]
+id = "rice"
+# A short stock target, so that a deficit does not hold the price at its monthly limit with or without the quota.
+inv_target_months = 0.3
 "#;
 
 #[test]
@@ -130,9 +135,14 @@ fn test_india_food_zone_quota_and_port_congestion() {
     assert!(from_india > 0.0, "the deficit configuration imports no rice");
     let zone = run(&mut cut, 12, &with(&input, &[("trade.india_rice_quota", 0.2 * from_india)]));
     clean(&zone);
-    let (a, b) = (normal.last().unwrap(), zone.last().unwrap());
-    assert!(b.good_prices[rice] > a.good_prices[rice], "price {} -> {}", a.good_prices[rice], b.good_prices[rice]);
-    assert!(b.poverty_headcount > a.poverty_headcount, "poverty {} -> {}", a.poverty_headcount, b.poverty_headcount);
+    let mean = |o: &[MonthlyOutput], f: &dyn Fn(&MonthlyOutput) -> f64| o.iter().map(f).sum::<f64>() / o.len() as f64;
+    for (what, f) in [
+        ("rice price", &(|m: &MonthlyOutput| m.good_prices[rice]) as &dyn Fn(&MonthlyOutput) -> f64),
+        ("poverty", &|m: &MonthlyOutput| m.poverty_headcount),
+    ] {
+        let (a, b) = (mean(&normal, f), mean(&zone, f));
+        assert!(b > a, "{what}: {a} -> {b}");
+    }
 
     // Port: trade uses it, and a smaller port throttles the sea lanes more than the land corridor.
     let (mut full, input) = warmed(None, 12);
@@ -152,7 +162,7 @@ fn test_india_food_zone_quota_and_port_congestion() {
 
 #[test]
 fn test_fx_cover_rule_and_devaluation_pass_through() {
-    let (e, input) = warmed(Some("[opening]\nfx_reserves = 900.0\n"), 3);
+    let (e, input) = warmed(Some("[opening]\nfx_reserves = 4500.0\n"), 3);
     let drain: Vec<(String, f64)> = e
         .config()
         .goods

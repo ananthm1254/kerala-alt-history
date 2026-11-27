@@ -1,5 +1,9 @@
 //! Validation and compilation of the raw TOML into dense, index-based tables.
+use std::collections::BTreeMap;
+
 use econ_types::{cell_dims, N_CELLS, N_SECTORS};
+
+use crate::finance::{FdiParams, FinanceParams, FirmParams, PortfolioParams, RawBank, RawCompany};
 
 pub use crate::raw::Mode;
 use crate::world::{compile_world, World};
@@ -73,6 +77,10 @@ pub struct Recipe {
     /// Shed rank by good id (`shed_rank` unless overridden).
     pub ranks: Vec<u8>,
     pub supply_price_elast: f64,
+    pub icor: f64,
+    pub build_months: usize,
+    pub dep_annual: f64,
+    pub fx_capex_share: f64,
     pub season: [f64; 12],
     /// Inputs that close a dependency cycle through an unstorable good: they draw on last month's output.
     pub lagged_inputs: Vec<usize>,
@@ -119,6 +127,30 @@ pub struct CoreLevers {
     pub fx_auto_on: usize,
     pub fx_auto_step: usize,
     pub quota: usize,
+    pub bank_rate: usize,
+    pub rate_cap: usize,
+    pub crr: usize,
+    pub slr: usize,
+    pub corp_rate: usize,
+    pub invest_scale: usize,
+    pub bailout: usize,
+    pub fdi_on: usize,
+    pub fdi_ftz: usize,
+    pub fdi_holiday: usize,
+    pub fdi_unrest: usize,
+    pub pi_override: usize,
+    pub trust_override: usize,
+    pub capital_cap: usize,
+    pub gold_cap: usize,
+}
+
+#[derive(Copy, Clone, Debug)]
+pub struct CompanyLevers {
+    pub price_cap_rel: usize,
+    pub min_util: usize,
+    pub capex_inject: usize,
+    /// -1 = the file's state share.
+    pub state_share: usize,
 }
 
 /// Lever ids of the per-good families.
@@ -138,6 +170,14 @@ const GOOD_FAMILIES: [(&str, f64); 5] = [
     ("trade.export_duty.", 0.0),
     ("world.price_shock.", 1.0),
     ("world.rival_entry.", 1.0),
+];
+
+/// (prefix, default) of the lever families declared for every company.
+pub const COMPANY_FAMILIES: [(&str, f64); 4] = [
+    ("soe.price_cap_rel.", 0.0),
+    ("soe.min_util.", 0.0),
+    ("soe.capex_inject.", 0.0),
+    ("own.state.", -1.0),
 ];
 
 const FX_CLASS_NAMES: [&str; 5] = ["food_essential", "intermediate", "capital_machinery", "consumer", "luxury"];
@@ -163,6 +203,17 @@ pub struct CompiledConfig {
     /// (recipe, input good, lever): the share of this recipe's need of the input served ahead of everyone.
     pub dom_priority: Vec<(usize, usize, usize)>,
     pub good_levers: Vec<GoodLevers>,
+    /// By company id, for every company in the files.
+    pub company_levers: BTreeMap<String, CompanyLevers>,
+    /// Directed-credit weight lever by sector.
+    pub directed: Vec<usize>,
+    pub firms: FirmParams,
+    pub fdi: FdiParams,
+    pub fdi_recipes: Vec<usize>,
+    pub companies: Vec<RawCompany>,
+    pub finance: FinanceParams,
+    pub portfolio: PortfolioParams,
+    pub banks: Vec<RawBank>,
     pub world: World,
 }
 
@@ -279,10 +330,20 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
 
     // Levers (BTreeMap keys are already sorted). Families are declared for every good, so that a misspelt member
     // is still an unknown lever.
+    let e0 = &raw.engine;
     let mut declared = raw.levers.clone();
     for g in &raw.good {
         for (prefix, default) in GOOD_FAMILIES {
             declared.entry(format!("{prefix}{}", g.id)).or_insert(RawLever { default, changes: Vec::new() });
+        }
+    }
+    require(e0.sector_names.len() == N_SECTORS, "engine.sector_names needs 13 names")?;
+    for s in &e0.sector_names {
+        declared.entry(format!("bank.directed_weight.{s}")).or_insert(RawLever { default: 1.0, changes: Vec::new() });
+    }
+    for co in &raw.company {
+        for (prefix, default) in COMPANY_FAMILIES {
+            declared.entry(format!("{prefix}{}", co.id)).or_insert(RawLever { default, changes: Vec::new() });
         }
     }
     let mut levers = Vec::new();
@@ -316,6 +377,21 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         fx_auto_on: lever("fx.auto_devalue_on")?,
         fx_auto_step: lever("fx.auto_devalue_step")?,
         quota: lever("trade.india_rice_quota")?,
+        bank_rate: lever("rbk.bank_rate")?,
+        rate_cap: lever("bank.rate_cap")?,
+        crr: lever("rbk.crr")?,
+        slr: lever("rbk.slr")?,
+        corp_rate: lever("tax.corp_rate")?,
+        invest_scale: lever("invest.scale")?,
+        bailout: lever("soe.bailout_on")?,
+        fdi_on: lever("fdi.endo_on")?,
+        fdi_ftz: lever("fdi.ftz")?,
+        fdi_holiday: lever("fdi.tax_holiday")?,
+        fdi_unrest: lever("fdi.unrest")?,
+        pi_override: lever("finance.pi_e_override")?,
+        trust_override: lever("finance.bank_trust_override")?,
+        capital_cap: lever("fx.capital_licence_cap")?,
+        gold_cap: lever("fx.gold_licence_cap")?,
     };
 
     // Goods.
@@ -394,6 +470,16 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
                 v
             },
             supply_price_elast: r.supply_price_elast,
+            icor: {
+                require(
+                    r.icor > 0.0 && r.build_months >= 1 && (0.0..1.0).contains(&r.dep_annual) && (0.0..=1.0).contains(&r.fx_capex_share),
+                    format!("recipe {}: investment parameters", r.id),
+                )?;
+                r.icor
+            },
+            build_months: r.build_months,
+            dep_annual: r.dep_annual,
+            fx_capex_share: r.fx_capex_share,
             season: r.season.unwrap_or([1.0; 12]),
         });
     }
@@ -574,7 +660,48 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     }
     let world = compile_world(raw.fx, raw.trade, raw.shocks, raw.region, raw.commodity_world, &raw_goods)?;
 
+    let mut company_levers = BTreeMap::new();
+    for co in &raw.company {
+        let id = |i: usize| lever(&format!("{}{}", COMPANY_FAMILIES[i].0, co.id));
+        let l = CompanyLevers { price_cap_rel: id(0)?, min_util: id(1)?, capex_inject: id(2)?, state_share: id(3)? };
+        require(company_levers.insert(co.id.clone(), l).is_none(), format!("duplicate company {}", co.id))?;
+        co.check()?;
+        require(raw.bank.iter().any(|b| b.id == co.bank), format!("company {}: unknown bank", co.id))?;
+        for name in co.can_expand_recipes.iter().chain(co.facilities.iter().map(|f| &f.recipe)) {
+            require(recipes.iter().any(|r| r.id == *name), format!("company {}: unknown recipe {name}", co.id))?;
+        }
+    }
+    let directed = raw
+        .engine
+        .sector_names
+        .iter()
+        .map(|s| lever(&format!("bank.directed_weight.{s}")))
+        .collect::<Result<Vec<_>, _>>()?;
+    for name in [&raw.firms.pool_company, &raw.fdi.company] {
+        require(raw.company.iter().any(|x| x.id == *name), format!("unknown company {name}"))?;
+    }
+    let fdi_recipes = raw
+        .fdi
+        .recipes
+        .iter()
+        .map(|n| {
+            recipes.iter().position(|r| r.id == *n).ok_or_else(|| ConfigError::Invalid(format!("fdi recipe {n}")))
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    sum_to_one(raw.bank.iter().map(|b| b.deposit_share), "bank deposit shares")?;
+    sum_to_one(raw.portfolio.share0, "portfolio.share0")?;
+    require(raw.portfolio.share0.iter().all(|x| *x > 0.0), "portfolio.share0 must be positive")?;
+
     Ok(CompiledConfig {
+        company_levers,
+        directed,
+        firms: raw.firms,
+        fdi: raw.fdi,
+        fdi_recipes,
+        companies: raw.company,
+        finance: raw.finance,
+        portfolio: raw.portfolio,
+        banks: raw.bank,
         good_levers,
         world,
         floor_staple: good(&e.floor_staple_good)?,

@@ -39,10 +39,34 @@ version = "0.1.0"
 dependencies = [
  "bincode",
  "econ-config",
+ "econ-finance",
+ "econ-firms",
  "econ-households",
  "econ-prod",
  "econ-types",
  "econ-world",
+ "serde",
+ "toml",
+]
+
+[[package]]
+name = "econ-finance"
+version = "0.1.0"
+dependencies = [
+ "econ-config",
+ "econ-types",
+ "serde",
+ "toml",
+]
+
+[[package]]
+name = "econ-firms"
+version = "0.1.0"
+dependencies = [
+ "econ-config",
+ "econ-types",
+ "serde",
+ "toml",
 ]
 
 [[package]]

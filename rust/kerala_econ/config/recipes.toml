@@ -1,5 +1,9 @@
 [[recipe]]
 id = "hydro_generation"
+icor = 5.0
+build_months = 36
+dep_annual = 0.04
+fx_capex_share = 0.45
 output_good = "hydro_power_raw"
 tier = 0
 mode = "supply_led"
@@ -17,6 +21,10 @@ tfp_lever = "prod.tfp.utilities"
 
 [[recipe]]
 id = "grid_industrial"
+icor = 3.8
+build_months = 18
+dep_annual = 0.05
+fx_capex_share = 0.3
 output_good = "electricity_ind"
 tier = 1
 mode = "demand_led"
@@ -35,6 +43,10 @@ tfp_lever = "prod.tfp.utilities"
 
 [[recipe]]
 id = "grid_domestic"
+icor = 3.8
+build_months = 18
+dep_annual = 0.05
+fx_capex_share = 0.3
 output_good = "electricity_dom"
 tier = 1
 mode = "demand_led"
@@ -53,6 +65,10 @@ tfp_lever = "prod.tfp.utilities"
 
 [[recipe]]
 id = "cochin_port_ops"
+icor = 4.5
+build_months = 24
+dep_annual = 0.04
+fx_capex_share = 0.25
 output_good = "port_handling"
 tier = 1
 mode = "demand_led"
@@ -70,6 +86,10 @@ tfp_lever = "prod.tfp.services"
 
 [[recipe]]
 id = "paddy_farming"
+icor = 3.5
+build_months = 12
+dep_annual = 0.05
+fx_capex_share = 0.05
 supply_price_elast = 0.5
 output_good = "rice"
 tier = 0
@@ -88,6 +108,10 @@ tfp_lever = "prod.tfp.agri"
 
 [[recipe]]
 id = "tapioca_farming"
+icor = 2.2
+build_months = 6
+dep_annual = 0.08
+fx_capex_share = 0.02
 supply_price_elast = 0.4
 output_good = "tapioca"
 tier = 0
@@ -106,6 +130,10 @@ tfp_lever = "prod.tfp.agri"
 
 [[recipe]]
 id = "rubber_estates"
+icor = 4.0
+build_months = 60
+dep_annual = 0.04
+fx_capex_share = 0.02
 supply_price_elast = 0.2
 output_good = "raw_rubber"
 tier = 0
@@ -124,6 +152,10 @@ tfp_lever = "prod.tfp.agri"
 
 [[recipe]]
 id = "fuel_supply"
+icor = 2.4
+build_months = 6
+dep_annual = 0.08
+fx_capex_share = 0.05
 output_good = "firewood_kerosene"
 tier = 0
 mode = "demand_led"
@@ -141,6 +173,10 @@ tfp_lever = "prod.tfp.agri"
 
 [[recipe]]
 id = "aluminium_smelting"
+icor = 5.2
+build_months = 36
+dep_annual = 0.06
+fx_capex_share = 0.45
 output_good = "aluminium"
 tier = 2
 mode = "demand_led"
@@ -162,6 +198,10 @@ shed_rank = 1   # bulk power user: cut first when an input runs short
 
 [[recipe]]
 id = "rubber_manufacturing"
+icor = 2.6
+build_months = 12
+dep_annual = 0.08
+fx_capex_share = 0.3
 output_good = "rubber_goods"
 tier = 2
 mode = "demand_led"
@@ -182,6 +222,10 @@ tfp_lever = "prod.tfp.mfg"
 
 [[recipe]]
 id = "textile_mills"
+icor = 2.4
+build_months = 12
+dep_annual = 0.08
+fx_capex_share = 0.3
 output_good = "textiles"
 tier = 2
 mode = "demand_led"
@@ -199,6 +243,10 @@ tfp_lever = "prod.tfp.mfg"
 
 [[recipe]]
 id = "retail_services"
+icor = 2.2
+build_months = 6
+dep_annual = 0.08
+fx_capex_share = 0.05
 output_good = "services_retail"
 tier = 3
 mode = "demand_led"

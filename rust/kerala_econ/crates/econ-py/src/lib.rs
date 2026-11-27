@@ -35,6 +35,10 @@ impl Engine {
         Ok(PyBytes::new_bound(py, &blob))
     }
 
+    fn spawn_company_toml(&mut self, blueprint: &str) -> PyResult<()> {
+        self.inner.spawn_company_toml(blueprint).map_err(value_err)
+    }
+
     fn restore_bytes(&mut self, blob: &[u8]) -> PyResult<()> {
         self.inner.restore_bytes(blob).map_err(value_err)
     }
@@ -46,6 +50,9 @@ impl Engine {
         d.set_item("goods", c.goods.iter().map(|g| g.id.as_str()).collect::<Vec<_>>())?;
         d.set_item("recipes", c.recipes.iter().map(|r| r.id.as_str()).collect::<Vec<_>>())?;
         d.set_item("needs", c.needs.iter().map(|n| n.id.as_str()).collect::<Vec<_>>())?;
+        d.set_item("companies", self.inner.state().finance.companies.iter().map(|x| x.id.as_str()).collect::<Vec<_>>())?;
+        d.set_item("banks", c.banks.iter().map(|b| b.id.as_str()).collect::<Vec<_>>())?;
+        d.set_item("regions", c.world.regions.iter().map(|r| r.id.as_str()).collect::<Vec<_>>())?;
         d.set_item("levers", c.levers.iter().map(|l| l.name.as_str()).collect::<Vec<_>>())?;
         d.set_item("remittance_shares", c.cells.income_shares.iter().map(|s| s[3]).collect::<Vec<_>>())?;
         Ok(d)

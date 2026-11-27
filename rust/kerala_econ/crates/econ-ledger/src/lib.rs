@@ -1,5 +1,5 @@
 //! Double-entry stock-flow ledger. An instrument is positive to its holder and negative to its issuer,
-//! so every instrument sums to zero across the six institutions.
+//! so every instrument sums to zero across the seven institutions.
 use serde::{Deserialize, Serialize};
 
 #[repr(u8)]
@@ -10,15 +10,18 @@ pub enum Institution {
     Gov = 2,
     Bank = 3,
     Rbk = 4,
-    Row = 5,
+    /// The informal credit and chitty pool.
+    Inf = 5,
+    Row = 6,
 }
-pub const N_INST: usize = 6;
+pub const N_INST: usize = 7;
 pub const INSTITUTIONS: [Institution; N_INST] = [
     Institution::Hh,
     Institution::Firm,
     Institution::Gov,
     Institution::Bank,
     Institution::Rbk,
+    Institution::Inf,
     Institution::Row,
 ];
 
@@ -30,16 +33,22 @@ pub enum Instrument {
     Res = 2,
     GovBond = 3,
     Fx = 4,
-    Loan = 5,
+    WcLoan = 5,
+    TermLoan = 6,
+    SmallSav = 7,
+    InfClaim = 8,
 }
-pub const N_INSTR: usize = 6;
+pub const N_INSTR: usize = 9;
 pub const INSTRUMENTS: [Instrument; N_INSTR] = [
     Instrument::Cur,
     Instrument::Dep,
     Instrument::Res,
     Instrument::GovBond,
     Instrument::Fx,
-    Instrument::Loan,
+    Instrument::WcLoan,
+    Instrument::TermLoan,
+    Instrument::SmallSav,
+    Instrument::InfClaim,
 ];
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
