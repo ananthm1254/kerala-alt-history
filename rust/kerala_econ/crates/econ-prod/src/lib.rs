@@ -16,6 +16,8 @@ pub struct Production {
     pub input_planned: Vec<f64>,
     pub input_used: Vec<f64>,
     pub wage_bill: f64,
+    /// Units diverted to export before later stages could draw them.
+    pub export_plan: Vec<f64>,
 }
 
 /// Maximum output this month, after condition, efficiency, weather, lost days and (for grids) line losses.
@@ -69,6 +71,7 @@ pub fn produce(
     levers: &[f64],
     rain: f64,
     lost_days: &[f64; N_SECTORS],
+    export_share: &[f64],
 ) -> Production {
     let (nr, ng) = (cfg.recipes.len(), cfg.goods.len());
     let e = &cfg.engine;
@@ -140,6 +143,18 @@ pub fn produce(
             .map_or(0.0, |x| levers[x.2].clamp(0.0, 1.0))
     };
 
+    // The stage after which a good's supply of the month is complete (goods nobody makes: before the first).
+    let last_stage: Vec<Option<usize>> = (0..ng)
+        .map(|g| {
+            cfg.recipes
+                .iter()
+                .filter(|r| r.output == g || r.byproducts.iter().any(|b| b.good == g))
+                .map(|r| r.stage)
+                .max()
+        })
+        .collect();
+    let mut export_plan = vec![0.0; ng];
+
     for (s, stage) in cfg.stages.iter().enumerate() {
         // The ration of every input is fixed from the pool as it stood when the stage began.
         let ratios: Vec<(f64, Option<usize>)> = stage
@@ -210,6 +225,16 @@ pub fn produce(
                 produced[b.good] += output[i] * b.qty;
             }
         }
+        // Export diversion: ahead of every later stage's draw. Tradable supply is this month's output plus any
+        // stock above the target buffer.
+        for g in 0..ng {
+            if export_share[g] > 0.0 && last_stage[g] == Some(s) {
+                let buffer = cfg.goods[g].inv_target_months * st.good_sales_ema[g];
+                let tradable = (produced[g] + (st.good_inventory[g] - buffer).max(0.0)).min(available[g].max(0.0));
+                export_plan[g] = export_share[g] * tradable;
+                available[g] -= export_plan[g];
+            }
+        }
     }
 
     let mut unit_cost = vec![0.0; nr];
@@ -237,6 +262,7 @@ pub fn produce(
         input_planned,
         input_used,
         wage_bill,
+        export_plan,
     }
 }
 
@@ -256,14 +282,28 @@ pub struct Clearing {
     pub exports: Vec<f64>,
 }
 
+/// What trade does to a month's clearing, all by good in units.
+#[derive(Clone, Debug)]
+pub struct TradeFlows {
+    /// Imports that arrived.
+    pub imports: Vec<f64>,
+    /// Exports that shipped.
+    pub exports: Vec<f64>,
+    /// Exports planned but left on the quay by port congestion: back into home stock.
+    pub returned: Vec<f64>,
+    /// Demand on top of production and households: here the port units trade asks for.
+    pub extra_demand: Vec<f64>,
+}
+
 /// Clears final demand (`priority` is served first), sets inventories, the sales average and the new prices.
-/// `landed[g]` is the border price including tariff.
+/// `landed[g]` is the composite import price, tariff and freight in.
 pub fn clear_markets(
     cfg: &CompiledConfig,
     st: &mut EconState,
     prod: &Production,
     priority: &[f64],
     final_demand: &[f64],
+    trade: &TradeFlows,
     landed: &[f64],
 ) -> Clearing {
     let ng = cfg.goods.len();
@@ -273,14 +313,12 @@ pub fn clear_markets(
         priority_filled: vec![0.0; ng],
         supply: vec![0.0; ng],
         demand: vec![0.0; ng],
-        imports: vec![0.0; ng],
-        exports: vec![0.0; ng],
+        imports: trade.imports.clone(),
+        exports: trade.exports.clone(),
     };
     for (g, good) in cfg.goods.iter().enumerate() {
         let wanted = priority[g] + final_demand[g];
-        let home = prod.available[g];
-        c.imports[g] = (wanted - home).max(0.0).min(good.import_share_max * wanted);
-        let stock = home + c.imports[g];
+        let stock = prod.available[g] + trade.returned[g] + c.imports[g];
         c.priority_filled[g] = priority[g].min(stock);
         let left = stock - c.priority_filled[g];
         let sales = left.min(final_demand[g]);
@@ -289,16 +327,15 @@ pub fn clear_markets(
         }
         let mut closing = (left - sales).max(0.0);
         let target = good.inv_target_months * st.good_sales_ema[g];
-        if good.storable {
-            c.exports[g] = good.export_share * (closing - target).max(0.0);
-            closing -= c.exports[g];
-        } else {
+        // Port units trade used are gone before the month's close.
+        if !good.storable {
             closing = 0.0;
         }
 
         // Price: demand against the supply available above the target stock.
         let supply = st.good_inventory[g] + prod.produced[g] + c.imports[g];
-        let demand = prod.input_planned[g] + wanted;
+        let abroad = prod.export_plan[g] + trade.extra_demand[g];
+        let demand = prod.input_planned[g] + wanted + abroad;
         c.supply[g] = supply;
         c.demand[g] = demand;
         let usable = (supply - if good.storable { target } else { 0.0 }).max(0.0);
@@ -324,7 +361,8 @@ pub fn clear_markets(
         let price = ((1.0 - w) * domestic + w * landed[g]).max(e.price_floor);
 
         closing *= 1.0 - good.spoilage_rate;
-        let sold = prod.input_used[g] + c.priority_filled[g] + sales;
+        let shipped_trade = trade.extra_demand[g].min(stock);
+        let sold = prod.input_used[g] + c.priority_filled[g] + sales + c.exports[g] + shipped_trade;
         let observed = sold + e.unmet_demand_weight * (demand - sold).max(0.0);
         st.good_sales_ema[g] += e.sales_ema_alpha * (observed - st.good_sales_ema[g]);
         st.good_inventory[g] = closing;

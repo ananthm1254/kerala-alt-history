@@ -6,16 +6,19 @@ use econ_types::LeverPatch;
 
 mod compile;
 mod raw;
+mod world;
 pub use compile::*;
+pub use world::{Commodity, FxParams, Region, TradeParams, World};
 pub use raw::{BufferStock, ByClass, EngineParams, Opening, Rationing};
 
-pub const CONFIG_FILES: [&str; 6] = [
+pub const CONFIG_FILES: [&str; 7] = [
     "engine.toml",
     "goods.toml",
     "recipes.toml",
     "sol_consumption.toml",
     "policy_levers.toml",
     "cells.toml",
+    "world.toml",
 ];
 
 #[derive(Debug, thiserror::Error)]
@@ -115,7 +118,14 @@ pub struct ConfigCompiler;
 
 impl ConfigCompiler {
     pub fn load(dir: &Path, overlay_toml: Option<&str>) -> Result<CompiledConfig, ConfigError> {
-        Self::compile(&ConfigSources::read(dir)?, overlay_toml)
+        let mut cfg = Self::compile(&ConfigSources::read(dir)?, overlay_toml)?;
+        let history = cfg.world.fx.price_history_csv.clone();
+        if !history.is_empty() {
+            let p = dir.join(&history);
+            let text = std::fs::read_to_string(&p).map_err(|e| ConfigError::Io(p.display().to_string(), e))?;
+            cfg.world.attach_history(&text)?;
+        }
+        Ok(cfg)
     }
 
     /// The files have distinct top-level keys and are merged into one table; the overlay is then deep-merged on it.

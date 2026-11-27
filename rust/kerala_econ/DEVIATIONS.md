@@ -48,3 +48,17 @@ The spec file is unedited. "Switch" means the as-written behaviour is still sele
 | D-13 | Weakness #3: spoilage and `supply_price_elast`. | Planted area follows `(price / base / CPI) ^ elasticity` at `engine.supply_adjust` a month, clipped. |
 | D-14 | D-8: `unmet_demand_weight` 0.65. | As written; replaces `ema_tracks_demand` (0 = the first spec). |
 | D-15 | `TickWorkspace` scratch buffers. | **Not done:** a tick is under 1 ms, so the allocations were left. |
+
+### Phase 3
+| Id | Spec | What was done |
+|---|---|---|
+| D-16 | Region weights. | **Spec fault:** several goods' demand weights did not sum to 1 (rice 0.15, rubber_goods 1.05, textiles 1.10, aluminium 0.85). All are normalised at compile. No region supplied rubber_goods, though it is imported: uk_europe and east_se_asia added. |
+| D-17 | Unset symbols (phi0, delta, X_ref, S_ref, freight, elasticities, licence ramp, float rule). | **All values are placeholders.** The CET share parameter reproduces `cet_share0` at cutover parity; `armington_share0` is delta; X_ref is the first month's exports; rival reference supply follows the world-demand trend; rival ratios are against the cutover level. Float: the rate moves with the reserve-cover gap. Licences ramp from luxury down, one quarter of the halt-safe band each, to `licence_floor`. |
+| D-18 | The Phase 2 price blend toward the import price. | **Conflict:** with it, the domestic price of an export good follows the world price within months and cancels the diversion. `tradable_weight` is 0 for exportable goods and rice. |
+| D-19 | World prices. | Cutover prices are set so an importable good's landed composite equals its base price. The world price is index = history file or drift, x shock x Kerala price-maker factor x lever `world.price_shock.<good>`. |
+| D-20 | Export diversion timing. | Applied inside production, after a good's last producing stage. Tradable supply = the month's output plus stock above the target buffer. Domestic use may still draw the buffer, so a squeeze builds over months. |
+| D-21 | Sliding-duty subsidy ("grower subsidy" but added to export parity). | **Spec ambiguity:** followed the formula: paid per unit exported, never beyond the fund. The fund is a state earmark of Treasury deposits (the ledger has no sub-accounts). |
+| D-22 | Armington + deficit fill "combine". | The larger of the two (adding them double counts); a home glut above the buffer displaces substitution imports. Regions other than the quota one can add `import_spare_capacity` of their normal share. |
+| D-23 | Rice pile-up. | Spoilage and the crop response alone did not bound it: the price stayed near base. Rice `cost_push_weight` 0.30 -> 0.08, `tradable_weight` 0.25 -> 0. Stock now peaks near 4,000 and settles near 2,800 (60 months); the price swings 0.71-1.14. |
+| D-24 | Raw rubber trade settings. | `cet_omega` 4.5, `cet_share0` 0.25, chosen so test 1's 1.5x export jump is physically possible. |
+| D-25 | Tests. | Phase 2 test 4 (Engel curve): `rubber_estates` added to the "ample capacity" overlay (rubber is now diverted abroad). D-6 import test rewritten. Phase 3 tests 1, 4, 5 use warm-ups and scenarios chosen by the builder (24 months; paddy 700; 60% crop loss, rice price x4, no remittances, no exports). |

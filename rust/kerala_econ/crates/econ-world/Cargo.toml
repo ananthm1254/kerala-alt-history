@@ -1,0 +1,10 @@
+[package]
+name = "econ-world"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+econ-types = { path = "../econ-types" }
+econ-config = { path = "../econ-config" }
+rand = { workspace = true }
+rand_chacha = "0.3"

@@ -99,7 +99,7 @@ fn test_sol_engel_curve_shift() {
     // Ample capacity: demand-led recipes may run well above their rating.
     let overlay: String = [
         "grid_industrial", "grid_domestic", "cochin_port_ops", "fuel_supply", "aluminium_smelting",
-        "rubber_manufacturing", "textile_mills", "retail_services", "hydro_generation",
+        "rubber_manufacturing", "textile_mills", "retail_services", "hydro_generation", "rubber_estates",
     ]
     .iter()
     .map(|id| format!("[[recipe]]\nid = \"{id}\"\numax = 4.0\n"))

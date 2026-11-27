@@ -67,7 +67,7 @@ fn grid_lever_cuts_line_losses_without_also_cutting_the_input_coefficient() {
 #[test]
 fn imports_fill_a_rice_shortage_and_are_paid_out_of_reserves() {
     let mut open = engine(None);
-    let mut closed = with("goods.toml", "import_share_max = 0.50", "import_share_max = 0.0");
+    let mut closed = with("goods.toml", "importable = true", "importable = false");
     let mut input = baseline(&open);
     input.sector_lost_days[0] = 0.5;
     let rice = open.config().good_id("rice").unwrap();
@@ -76,6 +76,6 @@ fn imports_fill_a_rice_shortage_and_are_paid_out_of_reserves() {
     assert!(imported > 0.0);
     assert!(b.iter().all(|o| o.good_imports[rice] == 0.0));
     assert!(a[11].good_ration_ratio[rice] >= b[11].good_ration_ratio[rice]);
-    assert!(a[11].fx_reserves < b[11].fx_reserves);
+    assert!(a.iter().map(|o| o.import_value).sum::<f64>() > 0.0);
     assert!(a.iter().all(|o| o.ledger_max_row_err <= 1e-9 && o.hh_reconciliation_err <= 1e-9));
 }

@@ -5,6 +5,7 @@ use econ_config::{CompiledConfig, ConfigCompiler, ConfigError};
 use econ_households as hh;
 use econ_prod as prod;
 use econ_types::*;
+use econ_world as world;
 
 mod init;
 
@@ -138,8 +139,20 @@ impl Engine {
             gov_value[good(name)?] += *v;
         }
 
-        // 2. Production.
-        let p = prod::produce(cfg, st, levers, input.rain_ratio.unwrap_or(1.0), &input.sector_lost_days);
+        // World step: exchange rate, world prices and this month's trade terms.
+        let last_slot = ((month + 10) % 12) as usize;
+        let year_ago = st.cpi_ring[(month - 1) as usize];
+        let quote = world::step(cfg, st, levers, self.seed, &border_index, st.cpi_ring[last_slot] / year_ago - 1.0);
+
+        // 2. Production, with export diversion between its stages.
+        let p = prod::produce(
+            cfg,
+            st,
+            levers,
+            input.rain_ratio.unwrap_or(1.0),
+            &input.sector_lost_days,
+            &quote.export_share,
+        );
 
         // 3. Factor income.
         let dividends = cfg.buffer.surplus_payout_share * st.firm_surplus.max(0.0);
@@ -162,11 +175,31 @@ impl Engine {
         let gov_units: Vec<f64> = (0..ng).map(|g| gov_value[g] / st.good_price[g]).collect();
         let final_demand: Vec<f64> = (0..ng).map(|g| d.by_good[g] + gov_units[g]).collect();
 
-        // 5. Market clearing.
-        let border: Vec<f64> = (0..ng).map(|g| cfg.goods[g].base_price * border_index[g]).collect();
-        let tariff = levers[cfg.core.tariff];
-        let landed: Vec<f64> = border.iter().map(|b| b * (1.0 + tariff)).collect();
-        let c = prod::clear_markets(cfg, st, &p, &priority, &final_demand, &landed);
+        // 5. Trade plans, the port, then market clearing.
+        let nw = cfg.world.regions.len();
+        let port = cfg.world.port_good;
+        let mut ex: Vec<Vec<f64>> =
+            (0..ng).map(|g| (0..nw).map(|r| p.export_plan[g] * quote.export_split[g][r]).collect()).collect();
+        let mut im: Vec<Vec<f64>> = (0..ng)
+            .map(|g| {
+                let demand = p.input_planned[g] + priority[g] + final_demand[g];
+                let buffer = cfg.goods[g].inv_target_months * st.good_sales_ema[g];
+                world::import_plan(
+                    cfg, &st.world, &quote, levers, g, st.good_price[g], demand, p.available[g], buffer,
+                )
+            })
+            .collect();
+        let shipping = world::clear_port(cfg, &mut ex, &mut im, p.available[port]);
+        let total = |v: &[Vec<f64>]| -> Vec<f64> { v.iter().map(|x| x.iter().sum()).collect() };
+        let (exports, imports) = (total(&ex), total(&im));
+        let returned: Vec<f64> = (0..ng).map(|g| (p.export_plan[g] - exports[g]).max(0.0)).collect();
+        let mut extra_demand = vec![0.0; ng];
+        extra_demand[port] = shipping.demand;
+        let flows = prod::TradeFlows { imports, exports, returned, extra_demand };
+        let landed: Vec<f64> = (0..ng)
+            .map(|g| if cfg.goods[g].importable { quote.landed_composite[g] } else { st.good_price[g] })
+            .collect();
+        let c = prod::clear_markets(cfg, st, &p, &priority, &final_demand, &flows, &landed);
         if let Some(rg) = cfg.ration_good {
             st.good_ration_stock[rg] = (ration_open - d.ration_total).max(0.0) + c.priority_filled[rg];
         }
@@ -179,12 +212,44 @@ impl Engine {
         let gov_goods: f64 = (0..ng).map(|g| gov_units[g] * c.ratio[g] * st.good_price[g]).sum();
         let procurement: f64 = (0..ng).map(|g| c.priority_filled[g] * st.good_price[g]).sum();
         st.ledger.transfer(Gov, Firm, Dep, gov_goods + procurement);
-        let import_cost: f64 = (0..ng).map(|g| c.imports[g] * border[g]).sum();
-        let tariff_paid = import_cost * tariff;
-        let export_value: f64 = (0..ng).map(|g| c.exports[g] * border[g]).sum();
+        // Balance of payments. Prices at the border are in rupees; the regions' freight is part of the bill.
+        let tariff = levers[cfg.core.tariff];
+        let (mut import_cost, mut tariff_paid, mut export_value) = (0.0, 0.0, 0.0);
+        let (mut export_duty, mut slide_duty, mut subsidy_paid) = (0.0, 0.0, 0.0);
+        let mut region_exports = vec![0.0; nw];
+        let mut region_imports = vec![0.0; nw];
+        for g in 0..ng {
+            let mut fob_g = 0.0;
+            for r in 0..nw {
+                let reg = &cfg.world.regions[r];
+                let border = quote.fx_rate * reg.fx_rel_base * quote.price[g];
+                let fob = ex[g][r] * (border - reg.base_freight).max(0.0);
+                fob_g += fob;
+                import_cost += im[g][r] * (border + reg.base_freight);
+                tariff_paid += im[g][r] * border * tariff;
+                region_exports[r] += ex[g][r];
+                region_imports[r] += im[g][r];
+            }
+            if fob_g <= 0.0 {
+                continue;
+            }
+            export_value += fob_g;
+            let duty = fob_g * quote.export_duty[g];
+            let slide = fob_g * quote.slide_rate[g].min(1.0 - quote.export_duty[g]);
+            export_duty += duty;
+            slide_duty += slide;
+            if let Some(ci) = cfg.world.of_good[g] {
+                st.world.stab_fund[g] += slide * cfg.world.commodities[ci].p.slide_reserve_share;
+            }
+            let subsidy = (quote.stab_subsidy[g] * flows.exports[g]).min(st.world.stab_fund[g]);
+            st.world.stab_fund[g] -= subsidy;
+            subsidy_paid += subsidy;
+        }
         external_flow(st, Firm, export_value - import_cost);
-        st.ledger.transfer(Firm, Gov, Dep, tariff_paid);
-        st.firm_surplus = hr.market_net + gov_goods + procurement + export_value - import_cost - tariff_paid - p.wage_bill;
+        st.ledger.transfer(Firm, Gov, Dep, tariff_paid + export_duty + slide_duty);
+        st.ledger.transfer(Gov, Firm, Dep, subsidy_paid);
+        st.firm_surplus = hr.market_net + gov_goods + procurement + export_value + subsidy_paid
+            - import_cost - tariff_paid - export_duty - slide_duty - p.wage_bill;
 
         // 7. Deficit funding.
         let gov_cash = st.ledger.get(Gov, Dep);
@@ -216,14 +281,32 @@ impl Engine {
             )));
         }
 
+        let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost, st.ledger.get(Rbk, Fx));
+
         let mut out = MonthlyOutput {
             month_idx: st.month_idx,
             year,
             month,
             cpi: st.cpi,
             cpi_yoy,
-            fiscal_revenue: inc.tax + hr.sales_tax + hr.ration_paid + tariff_paid,
-            fiscal_expenditure: public + gov_goods + procurement,
+            fiscal_revenue: inc.tax + hr.sales_tax + hr.ration_paid + tariff_paid + export_duty + slide_duty,
+            fiscal_expenditure: public + gov_goods + procurement + subsidy_paid,
+            world_price: quote.price.clone(),
+            fx_rate: quote.fx_rate,
+            reserve_cover_months: cover.months,
+            fx_licence: st.world.licence,
+            export_value,
+            import_value: import_cost,
+            region_exports,
+            region_imports,
+            port_trade_demand: shipping.demand,
+            port_ratio: shipping.other_ratio,
+            export_duty_revenue: export_duty,
+            slide_duty_revenue: slide_duty,
+            stab_subsidy_paid: subsidy_paid,
+            stab_fund: st.world.stab_fund.clone(),
+            slide_rate: quote.slide_rate.clone(),
+            halt_flags: HaltFlags { fx_cover_crisis: cover.crisis },
             good_prices: st.good_price.clone(),
             good_supply: c.supply,
             good_demand: c.demand,

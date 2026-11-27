@@ -12,6 +12,37 @@ pub const N_CLS: usize = 6;
 pub const N_CELLS: usize = N_DIV * N_SET * N_COM * N_CLS;
 pub const N_SECTORS: usize = 13;
 pub const RING: usize = 12;
+/// FX licence classes: food_essential, intermediate, capital_machinery, consumer, luxury.
+pub const FX_CLASSES: usize = 5;
+
+/// Persistent state of the world side.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct WorldState {
+    /// Rupees per foreign unit; 1 at the cutover.
+    pub fx_rate: f64,
+    pub shock: Vec<f64>,
+    /// `[commodity * regions + region]`.
+    pub rival_supply: Vec<f64>,
+    pub factor_history: Vec<Vec<f64>>,
+    pub price_history: Vec<Vec<f64>>,
+    pub months_below: Vec<u32>,
+    /// Stabilisation fund by good: an earmark inside the Treasury's deposits.
+    pub stab_fund: Vec<f64>,
+    pub export_ref: Vec<f64>,
+    pub export_last: Vec<f64>,
+    pub parity_ref: Vec<f64>,
+    pub price0: Vec<f64>,
+    /// Average monthly import bill; negative until the first month.
+    pub cif_ema: f64,
+    pub licence: [f64; FX_CLASSES],
+    /// Cumulated automatic devaluations on top of the peg lever.
+    pub peg_step: f64,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct HaltFlags {
+    pub fx_cover_crisis: bool,
+}
 
 /// (division, settlement, community, class) of a cell index.
 pub fn cell_dims(i: usize) -> (usize, usize, usize, usize) {
@@ -50,6 +81,7 @@ pub struct EconState {
     pub rec_supply_factor: Vec<f64>,
     /// Output of each good last month (all producers).
     pub good_prev_output: Vec<f64>,
+    pub world: WorldState,
 
     pub hh_persons: Vec<f64>,
     pub hh_adult_equiv: Vec<f64>,
@@ -135,4 +167,22 @@ pub struct MonthlyOutput {
     pub fx_reserves: f64,
     pub ledger_max_row_err: f64,
     pub hh_reconciliation_err: f64,
+    pub world_price: Vec<f64>,
+    pub fx_rate: f64,
+    pub reserve_cover_months: f64,
+    pub fx_licence: [f64; FX_CLASSES],
+    pub export_value: f64,
+    pub import_value: f64,
+    /// Units shipped to and from each region, all goods.
+    pub region_exports: Vec<f64>,
+    pub region_imports: Vec<f64>,
+    /// Port units asked for by trade, and the share of non-food maritime volume shipped.
+    pub port_trade_demand: f64,
+    pub port_ratio: f64,
+    pub export_duty_revenue: f64,
+    pub slide_duty_revenue: f64,
+    pub stab_subsidy_paid: f64,
+    pub stab_fund: Vec<f64>,
+    pub slide_rate: Vec<f64>,
+    pub halt_flags: HaltFlags,
 }

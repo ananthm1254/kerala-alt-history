@@ -1,0 +1,404 @@
+//! The outside world: regional prices with rival supply and Kerala's own price-making weight, keyed shocks, export
+//! parity and diversion shares, Armington imports under licences and quotas, port congestion, the sliding export
+//! duty with its stabilisation fund, and the exchange-rate and reserve-cover rules.
+use econ_config::{CompiledConfig, World};
+use econ_types::{EconState, WorldState, FX_CLASSES};
+use rand::{RngCore, SeedableRng};
+use rand_chacha::ChaCha8Rng;
+
+const TINY: f64 = 1e-12;
+
+/// A deterministic stream for one (seed, name, month).
+pub fn keyed_rng(seed: u64, name: &str, month: u32) -> ChaCha8Rng {
+    let mut key = [0u8; 32];
+    key[..8].copy_from_slice(&seed.to_le_bytes());
+    key[8..12].copy_from_slice(&month.to_le_bytes());
+    // FNV-1a of the stream name.
+    let h = name.bytes().fold(0xcbf29ce484222325_u64, |h, b| (h ^ b as u64).wrapping_mul(0x100000001b3));
+    key[12..20].copy_from_slice(&h.to_le_bytes());
+    ChaCha8Rng::from_seed(key)
+}
+
+fn normal(rng: &mut ChaCha8Rng) -> f64 {
+    let unit = |r: &mut ChaCha8Rng| ((r.next_u64() >> 11) as f64 + 0.5) / (1u64 << 53) as f64;
+    let (a, b) = (unit(rng), unit(rng));
+    (-2.0 * a.ln()).sqrt() * (std::f64::consts::TAU * b).cos()
+}
+
+/// Freight from or to a region: the port charge on the maritime part plus the region's own freight.
+pub fn freight(cfg: &CompiledConfig, good: usize, region: usize, port_price: f64) -> f64 {
+    let r = &cfg.world.regions[region];
+    cfg.goods[good].port_intensity * r.port_share * port_price + r.base_freight
+}
+
+/// World prices at the cutover (foreign units, exchange rate 1): chosen so the composite landed price of an
+/// importable good equals its base price, and for others so export parity before freight equals it.
+pub fn cutover_price(cfg: &CompiledConfig, good: usize, tariff: f64) -> f64 {
+    let g = &cfg.goods[good];
+    let Some(c) = cfg.world.of_good[good].map(|i| &cfg.world.commodities[i]) else {
+        return g.base_price;
+    };
+    let port = cfg.goods[cfg.world.port_good].base_price;
+    if g.importable {
+        let fr: f64 = c.supply_w.iter().enumerate().map(|(w, a)| a * freight(cfg, good, w, port)).sum();
+        let rel: f64 = c.supply_w.iter().enumerate().map(|(w, a)| a * cfg.world.regions[w].fx_rel_base).sum();
+        ((g.base_price - fr) / (rel * (1.0 + tariff))).max(0.05 * g.base_price)
+    } else {
+        g.base_price
+    }
+}
+
+fn parity(cfg: &CompiledConfig, good: usize, region: usize, e: f64, price: f64, duty: f64, subsidy: f64, port: f64) -> f64 {
+    e * cfg.world.regions[region].fx_rel_base * price * (1.0 - duty) + subsidy - freight(cfg, good, region, port)
+}
+
+/// Demand-weighted export parity at the cutover, which fixes the CET share parameter.
+fn cutover_parity(cfg: &CompiledConfig, good: usize, price: f64) -> f64 {
+    let Some(c) = cfg.world.of_good[good].map(|i| &cfg.world.commodities[i]) else {
+        return cfg.goods[good].base_price;
+    };
+    let port = cfg.goods[cfg.world.port_good].base_price;
+    c.demand_w.iter().enumerate().map(|(w, b)| b * parity(cfg, good, w, 1.0, price, 0.0, 0.0, port)).sum()
+}
+
+pub fn init(cfg: &CompiledConfig, tariff: f64) -> WorldState {
+    let ng = cfg.goods.len();
+    let (nc, nw) = (cfg.world.commodities.len(), cfg.world.regions.len());
+    let p0: Vec<f64> = (0..ng).map(|g| cutover_price(cfg, g, tariff)).collect();
+    let months = cfg.world.trade.slide_base_months.max(1);
+    WorldState {
+        fx_rate: 1.0,
+        shock: vec![0.0; nc],
+        rival_supply: vec![1.0; nc * nw],
+        factor_history: cfg.world.commodities.iter().map(|c| vec![1.0; c.p.rival_lag_months + 12]).collect(),
+        price_history: cfg.world.commodities.iter().map(|c| vec![p0[c.good]; months]).collect(),
+        months_below: vec![0; nc],
+        stab_fund: vec![0.0; ng],
+        export_ref: vec![0.0; ng],
+        export_last: vec![0.0; ng],
+        parity_ref: (0..ng).map(|g| cutover_parity(cfg, g, p0[g])).collect(),
+        price0: p0,
+        cif_ema: -1.0,
+        licence: [1.0; FX_CLASSES],
+        peg_step: 1.0,
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Quote {
+    /// World price by good in foreign units (non-traded goods: base price).
+    pub price: Vec<f64>,
+    /// World price over its trend, from Kerala's and the rivals' supply.
+    pub factor: Vec<f64>,
+    pub fx_rate: f64,
+    /// Share of tradable supply that producers want to ship abroad, after government controls.
+    pub export_share: Vec<f64>,
+    /// `[good][region]` split of exports; sums to 1 for an exportable good.
+    pub export_split: Vec<Vec<f64>>,
+    pub export_duty: Vec<f64>,
+    pub slide_rate: Vec<f64>,
+    /// Stabilisation subsidy per unit exported.
+    pub stab_subsidy: Vec<f64>,
+    /// `[good][region]` landed price of an import, tariff and freight in.
+    pub landed: Vec<Vec<f64>>,
+    /// Composite landed price at normal sourcing.
+    pub landed_composite: Vec<f64>,
+}
+
+/// Stage 1: moves the exchange rate, shocks, rival supply and world prices, and quotes this month's trade terms.
+/// `st.good_price` still holds last month's prices.
+pub fn step(
+    cfg: &CompiledConfig,
+    st: &mut EconState,
+    levers: &[f64],
+    seed: u64,
+    border_index: &[f64],
+    cpi_yoy: f64,
+) -> Quote {
+    let w: &World = &cfg.world;
+    let (ng, nw) = (cfg.goods.len(), w.regions.len());
+    let t = st.month_idx as f64;
+    let ws = &mut st.world;
+    let l = &cfg.core;
+
+    // Exchange rate.
+    let peg = levers[l.fx_peg] * ws.peg_step;
+    ws.fx_rate = match levers[l.fx_regime].round() as i64 {
+        1 => {
+            let gap = (cpi_yoy.ln_1p() - w.fx.world_inflation_annual.ln_1p()) / 12.0;
+            ws.fx_rate * (w.fx.crawl_speed * gap).clamp(-w.fx.max_monthly_move, w.fx.max_monthly_move).exp()
+        }
+        2 => {
+            let reserves = st.ledger.get(econ_types::Institution::Rbk, econ_types::Instrument::Fx);
+            let cover = if ws.cif_ema > TINY { reserves / ws.cif_ema } else { w.fx.cover_safe_months };
+            let gap = (w.fx.cover_safe_months - cover) / w.fx.cover_safe_months.max(TINY);
+            ws.fx_rate * (w.fx.float_speed * gap).clamp(-w.fx.max_monthly_move, w.fx.max_monthly_move).exp()
+        }
+        _ => peg,
+    };
+
+    // Correlated AR(1) shocks; identically zero unless switched on.
+    let groups = w.cholesky.len();
+    let shocks_on = cfg.engine.shocks_on;
+    let mut rng = keyed_rng(seed, "world_prices", st.month_idx);
+    let eps: Vec<f64> = (0..groups).map(|_| if shocks_on { normal(&mut rng) } else { 0.0 }).collect();
+    let correlated: Vec<f64> =
+        (0..groups).map(|i| (0..=i).map(|j| w.cholesky[i][j] * eps[j]).sum()).collect();
+
+    let mut price: Vec<f64> = ws.price0.clone();
+    let mut factor = vec![1.0; ng];
+    for (ci, c) in w.commodities.iter().enumerate() {
+        let g = c.good;
+        let name = &cfg.goods[g].id;
+        ws.shock[ci] =
+            if shocks_on { c.p.shock_rho * ws.shock[ci] + c.p.shock_sigma * correlated[c.shock_group] } else { 0.0 };
+        let inflation = c.p.base_inflation_annual.unwrap_or(w.fx.world_inflation_annual);
+        let trend = w.history_at(name, st.year, st.month).unwrap_or_else(|| (1.0 + inflation).powf(t / 12.0));
+        // World demand from regional growth, less synthetic substitution.
+        let growth: f64 = w
+            .regions
+            .iter()
+            .zip(&c.demand_w)
+            .map(|(r, b)| b * (1.0 + r.gdp_growth_annual).powf(t / 12.0))
+            .sum();
+        let demand = if growth > 0.0 { growth } else { 1.0 } * (1.0 - c.p.synth_drag_annual).powf(t / 12.0);
+
+        let price_maker = c.p.kerala_share0 >= w.trade.price_maker_min_share;
+        if price_maker {
+            // Rivals plan on the price of `lag` months ago and adjust part of the way each month.
+            let history = &ws.factor_history[ci];
+            let lagged = history[..12].iter().sum::<f64>() / 12.0;
+            let speed = 1.0 - (1.0 - c.p.rival_lam_annual).powf(1.0 / 12.0);
+            let entry = levers[cfg.good_levers[g].rival_entry];
+            let target = demand * entry * lagged.max(TINY).powf(c.p.eps_s);
+            let mut rivals = 0.0;
+            for r in 0..nw {
+                let s = &mut ws.rival_supply[ci * nw + r];
+                *s += speed * (target - *s);
+                rivals += c.supply_w[r] * *s;
+            }
+            if c.supply_w.iter().sum::<f64>() == 0.0 {
+                rivals = target;
+            }
+            let own = if ws.export_ref[g] > TINY { ws.export_last[g] / ws.export_ref[g] } else { 1.0 };
+            let supply = c.p.kerala_share0 * own + (1.0 - c.p.kerala_share0) * rivals;
+            factor[g] = (demand / supply.max(0.05)).powf(1.0 / c.p.eps_d).clamp(c.p.price_clamp[0], c.p.price_clamp[1]);
+        }
+        let history = &mut ws.factor_history[ci];
+        history.remove(0);
+        history.push(factor[g]);
+        price[g] = ws.price0[g] * trend * ws.shock[ci].exp() * factor[g]
+            * levers[cfg.good_levers[g].price_shock]
+            * border_index[g];
+    }
+
+    let port_price = st.good_price[w.port_good];
+    let tariff = levers[l.tariff];
+    let mut q = Quote {
+        fx_rate: ws.fx_rate,
+        export_share: vec![0.0; ng],
+        export_split: vec![vec![0.0; nw]; ng],
+        export_duty: vec![0.0; ng],
+        slide_rate: vec![0.0; ng],
+        stab_subsidy: vec![0.0; ng],
+        landed: vec![vec![0.0; nw]; ng],
+        landed_composite: vec![0.0; ng],
+        price,
+        factor,
+    };
+    for (ci, c) in w.commodities.iter().enumerate() {
+        let g = c.good;
+        let good = &cfg.goods[g];
+        let p = q.price[g];
+        if c.p.slide_enabled {
+            // The base is compared in cutover-year foreign money.
+            let deflator = (1.0 + w.fx.world_inflation_annual).powf(t / 12.0);
+            let history = &mut ws.price_history[ci];
+            let base = history.iter().sum::<f64>() / history.len() as f64 * deflator;
+            if p > base {
+                q.slide_rate[g] = (c.p.slide_rate * (p - base) / p).clamp(0.0, w.trade.slide_max_rate);
+                ws.months_below[ci] = 0;
+            } else if p < base * (1.0 - 1e-9) {
+                ws.months_below[ci] += 1;
+                if ws.months_below[ci] >= c.p.slide_release_months && ws.stab_fund[g] > 0.0 {
+                    let gap = c.p.slide_rate * (base - p) * q.fx_rate;
+                    let units = ws.export_last[g].max(1.0);
+                    q.stab_subsidy[g] = gap.min(ws.stab_fund[g] / units);
+                }
+            } else {
+                ws.months_below[ci] = 0;
+            }
+            history.remove(0);
+            history.push(p / deflator);
+        }
+        for r in 0..nw {
+            let rel = w.regions[r].fx_rel_base;
+            q.landed[g][r] = q.fx_rate * rel * p * (1.0 + tariff) + freight(cfg, g, r, port_price);
+        }
+        q.landed_composite[g] = (0..nw).map(|r| c.supply_w[r] * q.landed[g][r]).sum();
+
+        if good.exportable {
+            q.export_duty[g] = levers[cfg.good_levers[g].export_duty].clamp(0.0, 1.0);
+            let duty = (q.export_duty[g] + q.slide_rate[g]).min(1.0);
+            let net: Vec<f64> =
+                (0..nw).map(|r| parity(cfg, g, r, q.fx_rate, p, duty, q.stab_subsidy[g], port_price)).collect();
+            let composite: f64 = (0..nw).map(|r| c.demand_w[r] * net[r]).sum();
+            // Sales go to regions by their demand size and net price.
+            let weights: Vec<f64> = (0..nw)
+                .map(|r| {
+                    c.demand_w[r] * (w.trade.region_choice_elast * (net[r].max(1e-4) / composite.max(1e-4)).ln()).exp()
+                })
+                .collect();
+            let total: f64 = weights.iter().sum();
+            q.export_split[g] = weights.iter().map(|x| x / total.max(TINY)).collect();
+            // CET: the share parameter reproduces `cet_share0` at cutover parity and base domestic price.
+            let s0 = good.cet_share0.clamp(0.0, 0.999);
+            let rel_now = composite.max(1e-4) / st.good_price[g].max(1e-4);
+            let rel_ref = ws.parity_ref[g].max(1e-4) / good.base_price;
+            let ratio = s0 / (1.0 - s0) * (rel_now / rel_ref).powf(good.cet_omega);
+            let raw = ratio / (1.0 + ratio);
+            let reserve = levers[cfg.good_levers[g].dom_reserve_min].clamp(0.0, 1.0);
+            let quota = levers[cfg.good_levers[g].export_quota].clamp(0.0, 1.0);
+            q.export_share[g] = raw.min(1.0 - reserve).min(quota);
+        }
+    }
+    q
+}
+
+/// Wanted imports by region (units) for one good. `demand` is domestic demand, `home` the domestic supply left for it
+/// and `buffer` the stock the good aims to keep.
+pub fn import_plan(
+    cfg: &CompiledConfig,
+    ws: &WorldState,
+    q: &Quote,
+    levers: &[f64],
+    good: usize,
+    price: f64,
+    demand: f64,
+    home: f64,
+    buffer: f64,
+) -> Vec<f64> {
+    let w = &cfg.world;
+    let nw = w.regions.len();
+    let g = &cfg.goods[good];
+    let mut out = vec![0.0; nw];
+    let Some(c) = w.of_good[good].map(|i| &w.commodities[i]) else { return out };
+    if !g.importable || demand <= TINY {
+        return out;
+    }
+    let d = g.armington_share0;
+    let m = d * q.landed_composite[good].max(TINY).powf(1.0 - g.armington_sigma);
+    let h = (1.0 - d) * (price / g.base_price * g.base_price).max(TINY).powf(1.0 - g.armington_sigma);
+    let share = m / (m + h).max(TINY);
+    // A home glut above the buffer displaces substitution imports.
+    let substitution = (share * demand - (home - demand - buffer).max(0.0)).max(0.0);
+    let deficit = (demand - home).max(0.0).min(g.max_deficit_import_share * demand);
+    let wanted = substitution.max(deficit) * ws.licence[g.fx_class];
+    if wanted <= TINY {
+        return out;
+    }
+    let capped = good == w.quota_good;
+    let mut placed = 0.0;
+    for r in 0..nw {
+        out[r] = c.supply_w[r] * wanted;
+        if capped && r == w.quota_region {
+            out[r] = out[r].min(levers[cfg.core.quota].max(0.0));
+        }
+        placed += out[r];
+    }
+    // What the quota refuses can move to other regions, within their spare capacity.
+    let mut short = wanted - placed;
+    if short > TINY {
+        let mut order: Vec<usize> = (0..nw).filter(|&r| r != w.quota_region && c.supply_w[r] > 0.0).collect();
+        order.sort_by(|&a, &b| q.landed[good][a].total_cmp(&q.landed[good][b]));
+        for r in order {
+            let extra = short.min(w.trade.import_spare_capacity * c.supply_w[r] * wanted);
+            out[r] += extra;
+            short -= extra;
+        }
+    }
+    out
+}
+
+#[derive(Clone, Debug)]
+pub struct PortClearing {
+    /// Port units that trade asked for.
+    pub demand: f64,
+    /// Share of maritime volume shipped: (food, other).
+    pub food_ratio: f64,
+    pub other_ratio: f64,
+}
+
+/// Maritime flows need port units; essential food is handled first. Scales the flows in place.
+pub fn clear_port(
+    cfg: &CompiledConfig,
+    exports: &mut [Vec<f64>],
+    imports: &mut [Vec<f64>],
+    port_available: f64,
+) -> PortClearing {
+    let w = &cfg.world;
+    let units = |flows: &[Vec<f64>], food: bool| -> f64 {
+        flows
+            .iter()
+            .enumerate()
+            .filter(|(g, _)| (cfg.goods[*g].fx_class == 0) == food)
+            .map(|(g, by_region)| {
+                let sea: f64 = by_region.iter().zip(&w.regions).map(|(x, r)| x * r.port_share).sum();
+                sea * cfg.goods[g].port_intensity
+            })
+            .sum()
+    };
+    let food = units(exports, true) + units(imports, true);
+    let other = units(exports, false) + units(imports, false);
+    let food_ratio = if food > TINY { (port_available / food).min(1.0).max(0.0) } else { 1.0 };
+    let left = (port_available - food).max(0.0);
+    let other_ratio = if other > TINY { (left / other).min(1.0) } else { 1.0 };
+    for flows in [exports, imports] {
+        for (g, by_region) in flows.iter_mut().enumerate() {
+            let rho = if cfg.goods[g].fx_class == 0 { food_ratio } else { other_ratio };
+            for (x, r) in by_region.iter_mut().zip(&w.regions) {
+                // The land part of a region's trade does not pass the port.
+                *x *= 1.0 - r.port_share * (1.0 - rho);
+            }
+        }
+    }
+    PortClearing { demand: food + other, food_ratio, other_ratio }
+}
+
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Cover {
+    pub months: f64,
+    pub crisis: bool,
+}
+
+/// End of month: the import bill average, reserve cover, next month's licences and any automatic devaluation.
+pub fn close(cfg: &CompiledConfig, ws: &mut WorldState, levers: &[f64], exports: &[f64], cif: f64, reserves: f64) -> Cover {
+    let f = &cfg.world.fx;
+    for (g, x) in exports.iter().enumerate() {
+        ws.export_last[g] = *x;
+        if ws.export_ref[g] <= TINY {
+            ws.export_ref[g] = *x;
+        }
+    }
+    ws.cif_ema = if ws.cif_ema < 0.0 { cif } else { ws.cif_ema + f.cif_ema_alpha * (cif - ws.cif_ema) };
+    let months = if ws.cif_ema > TINY { (reserves / ws.cif_ema).min(999.0) } else { 999.0 };
+    let span = (f.cover_safe_months - f.cover_halt_months).max(TINY);
+    let x = ((months - f.cover_halt_months) / span).clamp(0.0, 1.0);
+    // Classes lose licences from luxury down: each ramps over one quarter of the band. Food holds while reserves last.
+    for class in 1..FX_CLASSES {
+        let position = match class {
+            4 => 3.0, // luxury goes first
+            3 => 2.0, // consumer
+            2 => 1.0, // capital machinery
+            _ => 0.0, // intermediate
+        };
+        let ramp = (4.0 * x - position).clamp(0.0, 1.0);
+        ws.licence[class] = f.licence_floor[class] + (1.0 - f.licence_floor[class]) * ramp;
+    }
+    ws.licence[0] = if reserves > 0.0 { 1.0 } else { 0.0 };
+    let crisis = months < f.cover_halt_months;
+    if crisis && levers[cfg.core.fx_auto_on] > 0.5 {
+        ws.peg_step *= 1.0 + levers[cfg.core.fx_auto_step].max(0.0);
+    }
+    Cover { months, crisis }
+}

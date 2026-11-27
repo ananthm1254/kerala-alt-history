@@ -1,4 +1,9 @@
 [levers]
+"fx.regime" = { default = 0.0, changes = [] }          # 0 peg, 1 managed crawl, 2 float
+"fx.peg_rate" = { default = 1.0, changes = [] }
+"fx.auto_devalue_on" = { default = 0.0, changes = [] }
+"fx.auto_devalue_step" = { default = 0.15, changes = [] }
+"trade.india_rice_quota" = { default = 1.0e9, changes = [] }   # units a month
 "util.dom_priority_share" = { default = 0.70, changes = [] }
 "tax.pit_scale"          = { default = 1.00, changes = [] }
 "tax.sales_rate"         = { default = 0.05, changes = [] }

@@ -2,6 +2,7 @@
 use econ_types::{cell_dims, N_CELLS, N_SECTORS};
 
 pub use crate::raw::Mode;
+use crate::world::{compile_world, World};
 use crate::raw::*;
 use crate::{month_index, ConfigError, Lever};
 
@@ -19,8 +20,15 @@ pub struct Good {
     pub price_eta: f64,
     pub price_clamp: f64,
     pub cost_push_weight: f64,
-    pub import_share_max: f64,
-    pub export_share: f64,
+    pub exportable: bool,
+    pub importable: bool,
+    pub port_intensity: f64,
+    pub fx_class: usize,
+    pub cet_omega: f64,
+    pub cet_share0: f64,
+    pub armington_sigma: f64,
+    pub armington_share0: f64,
+    pub max_deficit_import_share: f64,
     pub spoilage_rate: f64,
     /// Output-weighted markup of the producing recipes at capacity.
     pub markup: f64,
@@ -106,7 +114,33 @@ pub struct CoreLevers {
     pub ration_qty: usize,
     pub ration_offtake: usize,
     pub tariff: usize,
+    pub fx_regime: usize,
+    pub fx_peg: usize,
+    pub fx_auto_on: usize,
+    pub fx_auto_step: usize,
+    pub quota: usize,
 }
+
+/// Lever ids of the per-good families.
+#[derive(Copy, Clone, Debug)]
+pub struct GoodLevers {
+    pub export_quota: usize,
+    pub dom_reserve_min: usize,
+    pub export_duty: usize,
+    pub price_shock: usize,
+    pub rival_entry: usize,
+}
+
+/// (prefix, default) of the lever families declared for every good.
+const GOOD_FAMILIES: [(&str, f64); 5] = [
+    ("trade.export_quota.", 1.0),
+    ("trade.dom_reserve_min.", 0.0),
+    ("trade.export_duty.", 0.0),
+    ("world.price_shock.", 1.0),
+    ("world.rival_entry.", 1.0),
+];
+
+const FX_CLASS_NAMES: [&str; 5] = ["food_essential", "intermediate", "capital_machinery", "consumer", "luxury"];
 
 #[derive(Clone, Debug)]
 pub struct CompiledConfig {
@@ -128,6 +162,8 @@ pub struct CompiledConfig {
     pub ration_good: Option<usize>,
     /// (recipe, input good, lever): the share of this recipe's need of the input served ahead of everyone.
     pub dom_priority: Vec<(usize, usize, usize)>,
+    pub good_levers: Vec<GoodLevers>,
+    pub world: World,
 }
 
 fn invalid<T>(msg: impl Into<String>) -> Result<T, ConfigError> {
@@ -241,9 +277,16 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     require(bs.by_class.within_cell_sigma.iter().all(|&s| s > 0.0), "within_cell_sigma must be > 0")?;
     require(bs.subsistence_rs_head0 > 0.0, "subsistence_rs_head0 must be > 0")?;
 
-    // Levers (BTreeMap keys are already sorted).
+    // Levers (BTreeMap keys are already sorted). Families are declared for every good, so that a misspelt member
+    // is still an unknown lever.
+    let mut declared = raw.levers.clone();
+    for g in &raw.good {
+        for (prefix, default) in GOOD_FAMILIES {
+            declared.entry(format!("{prefix}{}", g.id)).or_insert(RawLever { default, changes: Vec::new() });
+        }
+    }
     let mut levers = Vec::new();
-    for (name, l) in &raw.levers {
+    for (name, l) in &declared {
         let mut changes = l
             .changes
             .iter()
@@ -268,6 +311,11 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         ration_qty: lever("ration.qty_per_ae")?,
         ration_offtake: lever("ration.offtake")?,
         tariff: lever("import.tariff_default")?,
+        fx_regime: lever("fx.regime")?,
+        fx_peg: lever("fx.peg_rate")?,
+        fx_auto_on: lever("fx.auto_devalue_on")?,
+        fx_auto_step: lever("fx.auto_devalue_step")?,
+        quota: lever("trade.india_rice_quota")?,
     };
 
     // Goods.
@@ -282,8 +330,13 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         require(g.base_price > 0.0, format!("good {}: base_price must be > 0", g.id))?;
         require((0.0..=1.0).contains(&g.tradable_weight), format!("good {}: tradable_weight", g.id))?;
         require((0.0..=1.0).contains(&g.cost_push_weight), format!("good {}: cost_push_weight", g.id))?;
-        require((0.0..=1.0).contains(&g.import_share_max), format!("good {}: import_share_max", g.id))?;
-        require((0.0..=1.0).contains(&g.export_share), format!("good {}: export_share", g.id))?;
+        let share = [g.cet_share0, g.armington_share0, g.max_deficit_import_share];
+        require(share.iter().all(|x| (0.0..1.0001).contains(x)), format!("good {}: trade shares", g.id))?;
+        require(!g.importable || g.armington_sigma > 0.0, format!("good {}: armington_sigma", g.id))?;
+        require(g.port_intensity >= 0.0 && g.cet_omega >= 0.0, format!("good {}: port_intensity or cet_omega", g.id))?;
+        if let Some(c) = &g.fx_class {
+            require(FX_CLASS_NAMES.contains(&c.as_str()), format!("good {}: fx_class {c}", g.id))?;
+        }
         require((0.0..1.0).contains(&g.spoilage_rate), format!("good {}: spoilage_rate", g.id))?;
     }
 
@@ -405,8 +458,19 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
                 price_eta: g.price_eta,
                 price_clamp: g.price_clamp,
                 cost_push_weight: g.cost_push_weight,
-                import_share_max: g.import_share_max,
-                export_share: g.export_share,
+                exportable: g.exportable,
+                importable: g.importable,
+                port_intensity: g.port_intensity,
+                fx_class: g
+                    .fx_class
+                    .as_ref()
+                    .and_then(|c| FX_CLASS_NAMES.iter().position(|x| x == c))
+                    .unwrap_or(1),
+                cet_omega: g.cet_omega,
+                cet_share0: g.cet_share0,
+                armington_sigma: g.armington_sigma,
+                armington_share0: g.armington_share0,
+                max_deficit_import_share: g.max_deficit_import_share,
                 spoilage_rate: g.spoilage_rate,
                 markup: if den > 0.0 { num / den } else { 0.0 },
             }
@@ -497,7 +561,22 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         opening_surplus: c.opening_income[1],
     };
 
+    let mut good_levers = Vec::new();
+    for g in &raw_goods {
+        let id = |i: usize| lever(&format!("{}{}", GOOD_FAMILIES[i].0, g.id));
+        good_levers.push(GoodLevers {
+            export_quota: id(0)?,
+            dom_reserve_min: id(1)?,
+            export_duty: id(2)?,
+            price_shock: id(3)?,
+            rival_entry: id(4)?,
+        });
+    }
+    let world = compile_world(raw.fx, raw.trade, raw.shocks, raw.region, raw.commodity_world, &raw_goods)?;
+
     Ok(CompiledConfig {
+        good_levers,
+        world,
         floor_staple: good(&e.floor_staple_good)?,
         floor_fuel: good(&e.floor_fuel_good)?,
         engine: raw.engine,

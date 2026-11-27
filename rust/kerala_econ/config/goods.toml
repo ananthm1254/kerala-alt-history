@@ -62,19 +62,24 @@ cost_push_weight = 0.80
 
 [[good]]
 id = "rice"
+importable = true
+port_intensity = 0.20
+fx_class = "food_essential"
+armington_sigma = 3.0
+armington_share0 = 0.04
+max_deficit_import_share = 0.50
 spoilage_rate = 0.015
-import_share_max = 0.50
 tier = 0
 sector = 0
 storable = true
 sales_taxable = false
-tradable_weight = 0.25
+tradable_weight = 0.0
 base_price = 1.0
 init_inventory = 600.0
 inv_target_months = 2.5
 price_eta = 0.15
 price_clamp = 0.05
-cost_push_weight = 0.30
+cost_push_weight = 0.08
 
 [[good]]
 id = "tapioca"
@@ -93,12 +98,16 @@ cost_push_weight = 0.30
 
 [[good]]
 id = "raw_rubber"
-export_share = 0.25
+exportable = true
+port_intensity = 0.30
+fx_class = "intermediate"
+cet_omega = 4.5
+cet_share0 = 0.25
 tier = 0
 sector = 1
 storable = true
 sales_taxable = false
-tradable_weight = 0.65
+tradable_weight = 0.0
 base_price = 1.0
 init_inventory = 120.0
 inv_target_months = 1.2
@@ -108,7 +117,12 @@ cost_push_weight = 0.40
 
 [[good]]
 id = "firewood_kerosene"
-import_share_max = 0.25
+importable = true
+port_intensity = 0.20
+fx_class = "intermediate"
+armington_sigma = 2.0
+armington_share0 = 0.10
+max_deficit_import_share = 0.30
 tier = 0
 sector = 5
 storable = true
@@ -123,12 +137,20 @@ cost_push_weight = 0.50
 
 [[good]]
 id = "textiles"
-import_share_max = 0.25
+exportable = true
+importable = true
+port_intensity = 0.20
+fx_class = "consumer"
+cet_omega = 1.5
+cet_share0 = 0.15
+armington_sigma = 2.0
+armington_share0 = 0.08
+max_deficit_import_share = 0.20
 tier = 2
 sector = 7
 storable = true
 sales_taxable = true
-tradable_weight = 0.35
+tradable_weight = 0.0
 base_price = 1.0
 init_inventory = 150.0
 inv_target_months = 1.0
@@ -138,13 +160,20 @@ cost_push_weight = 0.75
 
 [[good]]
 id = "aluminium"
-import_share_max = 0.25
-export_share = 0.25
+exportable = true
+importable = true
+port_intensity = 0.40
+fx_class = "capital_machinery"
+cet_omega = 2.0
+cet_share0 = 0.25
+armington_sigma = 2.5
+armington_share0 = 0.10
+max_deficit_import_share = 0.25
 tier = 2
 sector = 7
 storable = true
 sales_taxable = true
-tradable_weight = 0.50
+tradable_weight = 0.0
 base_price = 1.45
 init_inventory = 60.0
 inv_target_months = 0.8
@@ -154,12 +183,20 @@ cost_push_weight = 0.80
 
 [[good]]
 id = "rubber_goods"
-import_share_max = 0.25
+exportable = true
+importable = true
+port_intensity = 0.30
+fx_class = "consumer"
+cet_omega = 1.5
+cet_share0 = 0.20
+armington_sigma = 2.0
+armington_share0 = 0.08
+max_deficit_import_share = 0.20
 tier = 2
 sector = 7
 storable = true
 sales_taxable = true
-tradable_weight = 0.30
+tradable_weight = 0.0
 base_price = 1.40
 init_inventory = 70.0
 inv_target_months = 0.8

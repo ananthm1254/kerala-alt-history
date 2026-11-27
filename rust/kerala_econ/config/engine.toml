@@ -11,6 +11,7 @@ sales_ema_alpha = 0.15
 # false = the EMA follows realised sales (as the spec writes it); true = it follows demand, unmet included.
 unmet_demand_weight = 0.65
 auto_calibrate_cutover = true
+shocks_on = false
 calibrate_min_markup = 0.05
 supply_adjust = 0.08
 supply_factor_clip = [0.5, 1.5]

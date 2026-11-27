@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+econ-world = { path = "../econ-world" }
 bincode = { workspace = true }
 econ-types = { path = "../econ-types" }
 econ-config = { path = "../econ-config" }

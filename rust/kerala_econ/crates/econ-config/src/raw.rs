@@ -3,6 +3,8 @@ use std::collections::BTreeMap;
 
 use serde::Deserialize;
 
+use crate::world::{FxParams, RawCommodity, RawRegion, RawShocks, TradeParams};
+
 #[derive(Copy, Clone, Debug, Deserialize, PartialEq)]
 #[serde(rename_all = "snake_case")]
 pub enum Rationing {
@@ -25,6 +27,8 @@ pub struct EngineParams {
     /// Share of unmet demand counted in the sales average: 0 = sales only (the first spec), 1 = full demand.
     pub unmet_demand_weight: f64,
     pub auto_calibrate_cutover: bool,
+    /// Correlated world-price shocks (ensemble runs).
+    pub shocks_on: bool,
     /// Markup kept when a recipe's wage has to be back-solved instead of its markup.
     pub calibrate_min_markup: f64,
     /// Monthly speed of the planted-area response of supply-led crops.
@@ -73,12 +77,28 @@ pub struct RawGood {
     pub price_eta: f64,
     pub price_clamp: f64,
     pub cost_push_weight: f64,
-    /// Largest share of a month's demand that imports may fill.
     #[serde(default)]
-    pub import_share_max: f64,
-    /// Share of stock above target exported each month.
+    pub exportable: bool,
     #[serde(default)]
-    pub export_share: f64,
+    pub importable: bool,
+    /// Port units needed to ship one unit by sea.
+    #[serde(default)]
+    pub port_intensity: f64,
+    /// food_essential, intermediate, capital_machinery, consumer or luxury.
+    #[serde(default)]
+    pub fx_class: Option<String>,
+    #[serde(default)]
+    pub cet_omega: f64,
+    /// Export share of tradable supply at cutover prices.
+    #[serde(default)]
+    pub cet_share0: f64,
+    #[serde(default)]
+    pub armington_sigma: f64,
+    #[serde(default)]
+    pub armington_share0: f64,
+    /// Largest share of demand that imports may add to cover a home shortage.
+    #[serde(default)]
+    pub max_deficit_import_share: f64,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -252,4 +272,9 @@ pub struct RawConfig {
     pub levers: BTreeMap<String, RawLever>,
     pub cells: RawCells,
     pub opening: Opening,
+    pub fx: FxParams,
+    pub trade: TradeParams,
+    pub shocks: RawShocks,
+    pub region: Vec<RawRegion>,
+    pub commodity_world: Vec<RawCommodity>,
 }

@@ -88,6 +88,7 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         rec_condition: vec![1.0; nr],
         rec_supply_factor: vec![1.0; nr],
         good_prev_output: prev_output,
+        world: econ_world::init(cfg, levers[cfg.core.tariff]),
         hh_persons: cfg.cells.persons.clone(),
         hh_adult_equiv: cfg.cells.adult_equiv.clone(),
         hh_inc_ring: ring(&cfg.cells.income0),
