@@ -111,6 +111,7 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         prev_output[r.output] += q;
     }
 
+    let rec_output_copy = rec_output.clone();
     let ring = |v: &[f64]| v.iter().flat_map(|&x| std::iter::repeat(x).take(RING)).collect::<Vec<f64>>();
     let payout = b.surplus_payout_share.max(1e-12);
     let mut st = EconState {
@@ -146,6 +147,8 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         good_unmet: vec![0.0; ng],
         food_import_bill: 0.0,
         firm_surplus: cfg.cells.opening_surplus / payout,
+        labour: econ_labour::init(cfg, &rec_output_copy, &cfg.cells.persons),
+        construction: econ_construction::init(cfg),
     };
     if let Some(rg) = cfg.ration_good {
         st.good_ration_stock[rg] =

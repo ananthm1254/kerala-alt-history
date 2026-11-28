@@ -1,0 +1,8 @@
+[package]
+name = "econ-labour"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+econ-types = { path = "../econ-types" }
+econ-config = { path = "../econ-config" }

@@ -8,6 +8,8 @@ use crate::finance::{
 };
 
 pub use crate::raw::Mode;
+use crate::construction::{compile_construction, ConstructionCfg};
+use crate::labour::{compile_labour, LabourCfg};
 use crate::world::{compile_world, World};
 use crate::raw::*;
 use crate::{month_index, ConfigError, Lever};
@@ -166,6 +168,21 @@ pub struct CoreLevers {
     pub plan_on: usize,
     pub comp_share: usize,
     pub maint_scale: usize,
+    pub labour_on: usize,
+    pub min_wage_rel: usize,
+    pub train_scale: usize,
+    pub gulf_rate: usize,
+    pub militancy: usize,
+    pub pop_growth: usize,
+    pub tfp_on: usize,
+    pub tfp_base: usize,
+    pub tfp_edu: usize,
+    pub tfp_fdi: usize,
+    pub tfp_lbd: usize,
+    pub construction_on: usize,
+    pub pub_housing: usize,
+    pub res_scale: usize,
+    pub plan_capital: usize,
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -198,7 +215,23 @@ const GOOD_FAMILIES: [(&str, f64); 5] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 9] = [
+const ENGINE_LEVERS: [(&str, f64); 24] = [
+    // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
+    ("labour.on", 0.0),
+    ("labour.min_wage_rel", 0.0),
+    ("labour.train_scale", 1.0),
+    ("labour.gulf_rate", 0.0),
+    ("labour.militancy", 0.0),
+    ("labour.pop_growth_annual", -1.0),
+    ("tfp.on", 1.0),
+    ("tfp.base_scale", 1.0),
+    ("tfp.edu_scale", 1.0),
+    ("tfp.fdi_scale", 1.0),
+    ("tfp.lbd_scale", 1.0),
+    ("construction.on", 0.0),
+    ("construction.pub_housing_budget", 0.0),
+    ("construction.res_scale", 1.0),
+    ("construction.plan_capital_share", -1.0),
     ("bank.resolution_mode", 0.0),
     ("fiscal.rule_on", 1.0),
     ("fiscal.debt_gdp_target", -1.0),
@@ -247,6 +280,9 @@ pub struct CompiledConfig {
     pub sectors: Vec<Sector>,
     /// Labour groups, indexed by `LabourId`.
     pub labour_groups: Vec<String>,
+    /// Labour divisions' behaviour, mobility edges and the `[labour]` block.
+    pub labour: LabourCfg,
+    pub construction: ConstructionCfg,
     /// Directed-credit weight levers by `SectorId`: the legacy sector's, then the sector's own if it has one.
     pub directed: Vec<(usize, Option<usize>)>,
     pub underwriting: Underwriting,
@@ -398,11 +434,8 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     };
     require(sectors.len() <= u16::MAX as usize, "too many sectors")?;
     require(sectors.iter().all(|s| s.legacy < N_LEGACY_SECTORS), "a sector's legacy_13_sector is out of range")?;
-    let labour_groups: Vec<String> = if raw.labour_division.is_empty() {
-        vec!["general".to_string()]
-    } else {
-        raw.labour_division.iter().map(|l| l.id.clone()).collect()
-    };
+    let labour = compile_labour(&raw.labour_division, &raw.mobility_edge, raw.labour.clone())?;
+    let labour_groups: Vec<String> = labour.divisions.iter().map(|d| d.id.clone()).collect();
     require(labour_groups.len() <= u8::MAX as usize, "too many labour groups")?;
     for (name, default) in ENGINE_LEVERS {
         declared.entry(name.to_string()).or_insert(RawLever { default, changes: Vec::new() });
@@ -473,6 +506,21 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         plan_on: lever("plan.envelope_on")?,
         comp_share: lever("own.comp_share")?,
         maint_scale: lever("firm.maint_scale")?,
+        labour_on: lever("labour.on")?,
+        min_wage_rel: lever("labour.min_wage_rel")?,
+        train_scale: lever("labour.train_scale")?,
+        gulf_rate: lever("labour.gulf_rate")?,
+        militancy: lever("labour.militancy")?,
+        pop_growth: lever("labour.pop_growth_annual")?,
+        tfp_on: lever("tfp.on")?,
+        tfp_base: lever("tfp.base_scale")?,
+        tfp_edu: lever("tfp.edu_scale")?,
+        tfp_fdi: lever("tfp.fdi_scale")?,
+        tfp_lbd: lever("tfp.lbd_scale")?,
+        construction_on: lever("construction.on")?,
+        pub_housing: lever("construction.pub_housing_budget")?,
+        res_scale: lever("construction.res_scale")?,
+        plan_capital: lever("construction.plan_capital_share")?,
     };
 
     // Goods.
@@ -834,7 +882,18 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     sum_to_one(raw.portfolio.share0, "portfolio.share0")?;
     require(raw.portfolio.share0.iter().all(|x| *x > 0.0), "portfolio.share0 must be positive")?;
 
+    let recipe_ids: Vec<String> = recipes.iter().map(|r| r.id.clone()).collect();
+    let construction = compile_construction(
+        &raw.archetype,
+        raw.construction.clone(),
+        &|n: &str| good(n).ok(),
+        &|n: &str| labour_groups.iter().position(|x| x == n),
+        &recipe_ids,
+    )?;
+
     Ok(CompiledConfig {
+        labour,
+        construction,
         company_levers,
         directed,
         sectors,

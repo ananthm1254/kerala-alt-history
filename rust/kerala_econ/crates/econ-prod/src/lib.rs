@@ -255,11 +255,12 @@ pub fn produce(
     let mut labour_wage_bill = vec![0.0; cfg.labour_groups.len()];
     for (i, r) in cfg.recipes.iter().enumerate() {
         let materials: f64 = req[i].iter().map(|&(g, a)| a * st.good_price[g]).sum();
-        unit_cost[i] = materials + r.wage_per_unit * st.wage_index;
+        unit_cost[i] = materials + controls.unit_wage[i];
         energy_intensity[i] = req[i].iter().filter(|x| cfg.goods[x.0].energy).map(|x| x.1).sum();
-        let wages = output[i] * r.wage_per_unit * st.wage_index;
+        let wages = output[i] * controls.unit_wage[i];
         wage_bill += wages;
-        for &(group, share) in &r.labour_mix {
+        let split = controls.wage_split.as_ref().map_or(&r.labour_mix, |s| &s[i]);
+        for &(group, share) in split {
             labour_wage_bill[group.ix()] += share * wages;
         }
         st.rec_output[i] = output[i];
@@ -308,8 +309,13 @@ pub struct Controls {
     pub floor: Vec<f64>,
     pub limit: Vec<f64>,
     pub price_cap: Vec<f64>,
-    /// Management efficiency of each recipe's plant, scaling its effective capacity.
+    /// Management efficiency of each recipe's plant, scaling its effective capacity (with labour on: times
+    /// productivity and the skill cap; for the rent good, times the housing stock).
     pub mgmt: Vec<f64>,
+    /// Wage cost per unit of output by recipe.
+    pub unit_wage: Vec<f64>,
+    /// Split of each recipe's wage bill by labour group, when wages differ by group (else `labour_mix`).
+    pub wage_split: Option<Vec<Vec<(econ_types::LabourId, f64)>>>,
 }
 
 /// What trade does to a month's clearing, all by good in units.

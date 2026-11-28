@@ -1,0 +1,379 @@
+//! Labour market and productivity (Milestone 5): working-age population by occupational division (external
+//! demography or a standalone drift), participation, public posts claimed first, plant demand with hoarding,
+//! construction crews, the educated queue and informal absorption, directed mobility and re-skilling with
+//! training lags, Lewis and skill wages, and endogenous TFP.
+//!
+//! Persons are counted from wage bills: a recipe's wage per unit of output, split by its `labour_mix`, divided by
+//! the division's monthly wage per person (`base_wage_rs x wage_rel`).
+use econ_config::CompiledConfig;
+use econ_types::*;
+
+const TINY: f64 = 1e-12;
+const LAKH: f64 = 1e5;
+
+/// Persons a recipe employs per unit of output and division at the cutover, `[recipe * n_div + div]`.
+pub fn persons_per_unit(cfg: &CompiledConfig) -> Vec<f64> {
+    let nk = cfg.labour.divisions.len();
+    let mut v = vec![0.0; cfg.recipes.len() * nk];
+    for (r, rec) in cfg.recipes.iter().enumerate() {
+        for &(k, share) in &rec.labour_mix {
+            v[r * nk + k.ix()] = rec.wage_per_unit * share * LAKH / person_wage(cfg, k.ix());
+        }
+    }
+    v
+}
+
+/// Rs a month earned by one person of a division at the cutover.
+pub fn person_wage(cfg: &CompiledConfig, k: usize) -> f64 {
+    cfg.labour.p.base_wage_rs * cfg.labour.divisions[k].wage_rel
+}
+
+/// Persons the public payroll employs by division.
+pub fn public_posts(cfg: &CompiledConfig, bill: f64, pay_index: f64) -> Vec<f64> {
+    let l = &cfg.labour;
+    (0..l.divisions.len())
+        .map(|k| bill * l.public_mix[k] * LAKH / (person_wage(cfg, k) * l.p.public_wage_premium * pay_index.max(TINY)))
+        .collect()
+}
+
+fn urban_share(cfg: &CompiledConfig, persons: &[f64]) -> f64 {
+    let total: f64 = persons.iter().sum();
+    let urban: f64 = persons.iter().enumerate().filter(|(i, _)| cell_dims(*i).1 == cfg.labour.p.urban_set).map(|x| x.1).sum();
+    urban / total.max(TINY)
+}
+
+fn educated_share(cfg: &CompiledConfig, lf: &[f64]) -> f64 {
+    let total: f64 = lf.iter().sum();
+    let ed: f64 = lf.iter().zip(&cfg.labour.divisions).filter(|x| x.1.educated).map(|x| x.0).sum();
+    ed / total.max(TINY)
+}
+
+/// The cutover labour market. `rec_output` is the opening output of every recipe.
+pub fn init(cfg: &CompiledConfig, rec_output: &[f64], persons: &[f64]) -> LabourState {
+    let l = &cfg.labour;
+    let (nk, nr) = (l.divisions.len(), cfg.recipes.len());
+    let ppu = persons_per_unit(cfg);
+    let hoard: Vec<f64> = (0..nr * nk).map(|i| rec_output[i / nk] * ppu[i]).collect();
+    let public = public_posts(cfg, cfg.cells.opening_public, 1.0);
+    let people: f64 = persons.iter().sum();
+    let mut pop = vec![0.0; nk];
+    let mut lf = vec![0.0; nk];
+    for (k, d) in l.divisions.iter().enumerate() {
+        let data = people * l.p.working_age_share * d.share_1961;
+        let demand: f64 = (0..nr).map(|r| hoard[r * nk + k]).sum::<f64>() + public[k];
+        if l.p.lf_mode == 0 && demand > 0.0 {
+            lf[k] = demand / (1.0 - l.p.u0_raw[d.educated as usize]);
+            pop[k] = lf[k] / d.lfpr0;
+        } else {
+            pop[k] = data;
+            lf[k] = data * d.lfpr0;
+        }
+    }
+    LabourState {
+        edu_idx0: educated_share(cfg, &lf),
+        urban0: urban_share(cfg, persons),
+        lfpr: l.divisions.iter().map(|d| d.lfpr0).collect(),
+        wage: vec![1.0; nk],
+        emp_public: public,
+        emp_formal: vec![0.0; nk],
+        emp_construction: vec![0.0; nk],
+        informal: vec![0.0; nk],
+        unemployed: vec![0.0; nk],
+        rho: vec![1.0; nk],
+        pipeline: l.edges.iter().map(|e| vec![0.0; e.lag]).collect(),
+        tfp: vec![1.0; nr],
+        skill_cap: vec![1.0; nr],
+        tfp_growth: 0.0,
+        export_share: vec![0.0; cfg.goods.len()],
+        edge_ratio0: Vec::new(),
+        months: 0,
+        entrant_share: {
+            let total: f64 = pop.iter().sum();
+            pop.iter().map(|p| p / total.max(TINY)).collect()
+        },
+        pop,
+        lf,
+        hoard,
+    }
+}
+
+/// What the month's market clearing reads.
+pub struct MonthInputs<'a> {
+    pub external: Option<&'a LabourInput>,
+    /// Plant capacity and smoothed utilisation by recipe: the plan behind desired employment.
+    pub capacity: &'a [f64],
+    pub util_ema: &'a [f64],
+    pub public_bill: f64,
+    pub pay_index: f64,
+    /// Persons construction crews ask for, by division.
+    pub crew: &'a [f64],
+    /// Each recipe's output price over its base price.
+    pub out_price: &'a [f64],
+    pub cpi: f64,
+    pub pi_year: f64,
+    pub persons: &'a [f64],
+}
+
+/// The month's population, matching, informal absorption, mobility and wages. Called before production; it sets
+/// `skill_cap` and `rho`.
+pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &MonthInputs) {
+    let l = &cfg.labour;
+    let c = &cfg.core;
+    let (nk, nr) = (l.divisions.len(), cfg.recipes.len());
+    let ext = m.external;
+    ls.months += 1;
+
+    // Supply: arrivals from training, then population and participation.
+    for (e, edge) in l.edges.iter().enumerate() {
+        let ring = &mut ls.pipeline[e];
+        let arrived = ring.remove(0);
+        ring.push(0.0);
+        ls.pop[edge.to] += arrived;
+    }
+    match ext.filter(|x| x.working_age_by_div.len() == nk) {
+        Some(x) => ls.pop.copy_from_slice(&x.working_age_by_div),
+        None => {
+            let growth = if levers[c.pop_growth] >= 0.0 { levers[c.pop_growth] } else { l.p.pop_growth_annual };
+            let total: f64 = ls.pop.iter().sum();
+            let attrition: f64 = ls.pop.iter().zip(&l.divisions).map(|(p, d)| p * d.attrition_annual / 12.0).sum();
+            let entrants = (total * ((1.0 + growth).max(0.0).powf(1.0 / 12.0) - 1.0) + attrition).max(0.0);
+            // Educated divisions gain weight among new entrants year by year.
+            let years = ls.months as f64 / 12.0;
+            // Entrants keep the cutover make-up of the labour force, tilted towards the educated divisions.
+            let w: Vec<f64> = l
+                .divisions
+                .iter()
+                .zip(&ls.entrant_share)
+                .map(|(d, s)| s * if d.educated { (l.p.entrant_edu_drift * years).exp() } else { 1.0 })
+                .collect();
+            let wsum: f64 = w.iter().sum();
+            let gulf = levers[c.gulf_rate].max(0.0) / 12.0;
+            let gw: f64 = l.divisions.iter().map(|d| d.gulf_propensity * d.share_1961).sum();
+            for (k, d) in l.divisions.iter().enumerate() {
+                let out = ls.pop[k] * d.attrition_annual / 12.0;
+                // Emigration: the lever's annual rate of all working-age, spread by propensity.
+                let emig = match ext.filter(|x| x.net_emigration_by_div.len() == nk) {
+                    Some(x) => x.net_emigration_by_div[k],
+                    None if gw > 0.0 => gulf * total * d.gulf_propensity * d.share_1961 / gw,
+                    None => 0.0,
+                };
+                ls.pop[k] = (ls.pop[k] - out - emig + entrants * w[k] / wsum.max(TINY)).max(0.0);
+            }
+        }
+    }
+    let health = ext.map_or(1.0, |x| x.health_work_cap).clamp(0.7, 1.1);
+    let edu_gap = educated_share(cfg, &ls.lf) - ls.edu_idx0;
+    for (k, d) in l.divisions.iter().enumerate() {
+        let real = (ls.wage[k] / m.cpi.max(TINY)).max(TINY).ln();
+        let beta = if d.educated { l.p.lfpr_edu_beta } else { 0.0 };
+        ls.lfpr[k] = (d.lfpr0 + beta * edu_gap + l.p.lfpr_wage_gamma * real).clamp(0.25, 0.90);
+        ls.lf[k] = ls.pop[k] * ls.lfpr[k] * health;
+    }
+
+    // Demand: public posts first, then plant (hoarded towards this month's plan) and construction crews.
+    let ppu = persons_per_unit(cfg);
+    let lambda = l.p.hoard_lambda;
+    let agg = agglomeration(cfg, ls, m.persons);
+    let eps = l.p.demand_wage_elast;
+    for r in 0..nr {
+        let plan = m.capacity[r] * m.util_ema[r];
+        let tfp = (ls.tfp[r] * agg).max(TINY);
+        for k in 0..nk {
+            let i = r * nk + k;
+            let dear = (ls.wage[k] / m.out_price[r].max(TINY)).max(TINY).powf(-eps);
+            ls.hoard[i] = (1.0 - lambda) * ls.hoard[i] + lambda * plan * ppu[i] / tfp * dear;
+        }
+    }
+    let public = match ext.filter(|x| x.public_posts_by_div.len() == nk) {
+        Some(x) => x.public_posts_by_div.clone(),
+        None => public_posts(cfg, m.public_bill, m.pay_index),
+    };
+    let general_lf: f64 = ls.lf.iter().zip(&l.divisions).filter(|x| !x.1.educated).map(|x| x.0).sum();
+    let general_inf: f64 = ls.informal.iter().zip(&l.divisions).filter(|x| !x.1.educated).map(|x| x.0).sum();
+    let crowd = general_inf / general_lf.max(TINY) / l.p.informal_cap;
+    let absorb = l.p.informal_absorb_base * (1.0 - crowd).max(0.0);
+    let mut avail = vec![0.0; nk];
+    let mut wanted = vec![0.0; nk];
+    for k in 0..nk {
+        ls.emp_public[k] = public[k].min(ls.lf[k]);
+        avail[k] = ls.lf[k] - ls.emp_public[k];
+        wanted[k] = (0..nr).map(|r| ls.hoard[r * nk + k]).sum::<f64>() + m.crew[k];
+    }
+    let (filled, raw_left) = fill(cfg, &avail, &wanted, &ls.lf);
+    for (k, d) in l.divisions.iter().enumerate() {
+        ls.rho[k] = if wanted[k] > TINY { filled[k] / wanted[k] } else { 1.0 };
+        ls.emp_formal[k] = filled[k];
+        ls.emp_construction[k] = m.crew[k] * ls.rho[k];
+        let raw = raw_left[k];
+        ls.informal[k] = if d.educated {
+            d.spillover * raw
+        } else {
+            absorb * (raw - l.p.u_fric * ls.lf[k]).max(0.0)
+        };
+        ls.unemployed[k] = raw - ls.informal[k];
+    }
+    // The scarcest skill a recipe depends on caps its output.
+    for r in 0..nr {
+        ls.skill_cap[r] = cfg.recipes[r]
+            .labour_mix
+            .iter()
+            .filter(|x| x.1 >= l.p.cap_min_share)
+            .map(|x| ls.rho[x.0.ix()])
+            .fold(1.0, f64::min);
+    }
+
+    // Mobility: the surplus of a division (unemployed and informal) moves along its edges.
+    let rate = |k: usize| ls.unemployed[k] / ls.lf[k].max(TINY);
+    let expected = |k: usize| (ls.wage[k] * (1.0 - rate(k)).max(TINY)).ln();
+    if ls.edge_ratio0.len() != l.edges.len() {
+        ls.edge_ratio0 = l.edges.iter().map(|e| expected(e.to) - expected(e.from)).collect();
+    }
+    let mut leaving = vec![0.0; nk];
+    let mut moves = vec![0.0; l.edges.len()];
+    for (e, edge) in l.edges.iter().enumerate() {
+        let x = expected(edge.to) - expected(edge.from) - ls.edge_ratio0[e];
+        let pull = l.p.mobility_base + edge.elast * x + l.p.shortage_pull * (1.0 - ls.rho[edge.to]);
+        let scale = if edge.upgrading { levers[c.train_scale].max(0.0) } else { 1.0 };
+        moves[e] = edge.max_flow * pull.clamp(0.0, 1.0) * scale;
+        leaving[edge.from] += moves[e];
+    }
+    for (e, edge) in l.edges.iter().enumerate() {
+        let k = edge.from;
+        let surplus = ls.unemployed[k] + ls.informal[k];
+        // Shares above one are scaled down so a division never sends more than its surplus.
+        let share = moves[e] / leaving[k].max(1.0);
+        let movers = (share * surplus).min(ls.pop[k]);
+        ls.pop[k] -= movers;
+        let last = ls.pipeline[e].len() - 1;
+        ls.pipeline[e][last] += movers;
+    }
+
+    // Wages: Lewis for the general pool (its pooled u), own-tier tightness for the educated divisions.
+    let p = &l.p;
+    let militancy = levers[c.militancy] + ext.map_or(0.0, |x| x.union_militancy);
+    let u_gen = rates(cfg, ls).1;
+    for (k, d) in l.divisions.iter().enumerate() {
+        let u = if d.educated { rate(k) } else { u_gen };
+        let thr = d.u_threshold;
+        let psi = 1.0 / (1.0 + (p.kappa * (u - thr)).exp());
+        let tight = psi * p.phi_u * (thr / u.max(0.015) - 1.0).max(0.0);
+        let g = (p.phi_pi * m.pi_year + p.g_surp0 + tight + p.phi_tfp * ls.tfp_growth
+            + p.phi_union * militancy * d.union_baseline)
+            / 12.0;
+        ls.wage[k] = (ls.wage[k] * (1.0 + g)).max(levers[c.min_wage_rel] * m.cpi);
+    }
+}
+
+/// Matching within the month. A division's own workers fill its jobs first. The general pool is one market: its
+/// surplus above frictional unemployment fills any general division's shortage. An educated division's shortage
+/// is filled by the surplus of educated divisions paid at least as much (over-qualified workers take the job).
+/// Returns the jobs filled by division and each division's workers left without a job.
+fn fill(cfg: &CompiledConfig, avail: &[f64], wanted: &[f64], lf: &[f64]) -> (Vec<f64>, Vec<f64>) {
+    let divs = &cfg.labour.divisions;
+    let nk = divs.len();
+    let fric = cfg.labour.p.u_fric;
+    let mut filled: Vec<f64> = (0..nk).map(|k| wanted[k].min(avail[k])).collect();
+    let mut left: Vec<f64> = (0..nk).map(|k| avail[k] - filled[k]).collect();
+    let spare = |k: usize, left: &[f64]| (left[k] - fric * lf[k]).max(0.0);
+    // General pool.
+    let short: f64 = (0..nk).filter(|&k| !divs[k].educated).map(|k| wanted[k] - filled[k]).sum();
+    let surplus: f64 = (0..nk).filter(|&k| !divs[k].educated).map(|k| spare(k, &left)).sum();
+    let moved = short.min(surplus);
+    if moved > TINY {
+        let give: Vec<f64> = (0..nk).map(|k| if divs[k].educated { 0.0 } else { moved * spare(k, &left) / surplus }).collect();
+        for k in (0..nk).filter(|&k| !divs[k].educated) {
+            filled[k] += moved * (wanted[k] - filled[k]) / short;
+            left[k] -= give[k];
+        }
+    }
+    // Educated divisions, best paid first; donors are paid at least as much.
+    let mut order: Vec<usize> = (0..nk).filter(|&k| divs[k].educated).collect();
+    order.sort_by(|a, b| divs[*b].wage_rel.total_cmp(&divs[*a].wage_rel));
+    for &k in &order {
+        let need = wanted[k] - filled[k];
+        if need <= TINY {
+            continue;
+        }
+        let donors: Vec<usize> =
+            order.iter().copied().filter(|&j| j != k && divs[j].wage_rel >= divs[k].wage_rel).collect();
+        let pool: f64 = donors.iter().map(|&j| spare(j, &left)).sum();
+        let moved = need.min(pool);
+        if moved <= TINY {
+            continue;
+        }
+        let gives: Vec<(usize, f64)> = donors.iter().map(|&j| (j, moved * spare(j, &left) / pool)).collect();
+        for (j, g) in gives {
+            left[j] -= g;
+        }
+        filled[k] += moved;
+    }
+    (filled, left)
+}
+
+/// Urban agglomeration factor on productivity.
+pub fn agglomeration(cfg: &CompiledConfig, ls: &LabourState, persons: &[f64]) -> f64 {
+    let u = urban_share(cfg, persons);
+    if ls.urban0 > TINY && u > TINY {
+        (1.0 + cfg.labour.p.agglomeration * (u / ls.urban0).ln()).max(0.5)
+    } else {
+        1.0
+    }
+}
+
+/// Steps productivity by recipe from base drift, education, foreign ownership and exporting. `fdi_share` is the
+/// foreign-owned share of each recipe's capacity.
+pub fn step_tfp(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], fdi_share: &[f64], output: &[f64]) {
+    let c = &cfg.core;
+    let p = &cfg.labour.p;
+    let edu = educated_share(cfg, &ls.lf) - ls.edu_idx0;
+    let (mut num, mut den) = (0.0, 0.0);
+    for (r, rec) in cfg.recipes.iter().enumerate() {
+        let s = cfg.sectors[cfg.goods[rec.output].sector.ix()].legacy;
+        let g = p.tfp_g_base[s] * levers[c.tfp_base]
+            + p.tfp_beta_edu[s] * edu * levers[c.tfp_edu]
+            + p.tfp_beta_fdi[s] * fdi_share[r] * levers[c.tfp_fdi]
+            + p.tfp_beta_lbd[s] * ls.export_share[rec.output].clamp(0.0, 1.0) * levers[c.tfp_lbd];
+        ls.tfp[r] *= 1.0 + g / 12.0;
+        num += g * output[r] * cfg.goods[rec.output].base_price;
+        den += output[r] * cfg.goods[rec.output].base_price;
+    }
+    ls.tfp_growth = if den > TINY { num / den } else { 0.0 };
+}
+
+/// Effective productivity of each recipe: level times agglomeration.
+pub fn effective_tfp(cfg: &CompiledConfig, ls: &LabourState, persons: &[f64]) -> Vec<f64> {
+    let agg = agglomeration(cfg, ls, persons);
+    ls.tfp.iter().map(|t| t * agg).collect()
+}
+
+/// Wage cost per unit of output and its split by division (shares of the unit wage).
+pub fn unit_wages(cfg: &CompiledConfig, ls: &LabourState, tfp: &[f64]) -> (Vec<f64>, Vec<Vec<(LabourId, f64)>>) {
+    let mut unit = Vec::with_capacity(cfg.recipes.len());
+    let mut split = Vec::with_capacity(cfg.recipes.len());
+    for (r, rec) in cfg.recipes.iter().enumerate() {
+        let parts: Vec<(LabourId, f64)> =
+            rec.labour_mix.iter().map(|&(k, s)| (k, s * ls.wage[k.ix()])).collect();
+        let total: f64 = parts.iter().map(|x| x.1).sum();
+        unit.push(rec.wage_per_unit * total / tfp[r].max(TINY));
+        split.push(parts.iter().map(|&(k, x)| (k, x / total.max(TINY))).collect());
+    }
+    (unit, split)
+}
+
+/// Open unemployment rates: all, general pool, educated pool.
+pub fn rates(cfg: &CompiledConfig, ls: &LabourState) -> (f64, f64, f64) {
+    let (mut u, mut lf) = ([0.0; 2], [0.0; 2]);
+    for (k, d) in cfg.labour.divisions.iter().enumerate() {
+        u[d.educated as usize] += ls.unemployed[k];
+        lf[d.educated as usize] += ls.lf[k];
+    }
+    let r = |a: f64, b: f64| if b > TINY { a / b } else { 0.0 };
+    (r(u[0] + u[1], lf[0] + lf[1]), r(u[0], lf[0]), r(u[1], lf[1]))
+}
+
+/// Employment-weighted mean wage index (plant, construction and informal work).
+pub fn mean_wage(ls: &LabourState) -> f64 {
+    let w: f64 = ls.emp_formal.iter().zip(&ls.wage).map(|(e, w)| e * w).sum();
+    let e: f64 = ls.emp_formal.iter().sum();
+    if e > TINY { w / e } else { 1.0 }
+}

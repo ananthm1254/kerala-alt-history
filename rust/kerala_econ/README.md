@@ -46,7 +46,9 @@ distribution over the 450 cells at the fixtures' money level. Pass its text as `
 
 ## Layout
 `econ-ledger` (7x9 accounts) <- `econ-types` <- `econ-config` (TOML compiler, levers) <- `econ-prod`, `econ-households`,
-`econ-world` (trade, FX), `econ-firms` (companies, investment, FDI), `econ-finance` (banks, debt, portfolio) <-
+`econ-world` (trade, FX), `econ-firms` (companies, investment, FDI), `econ-finance` (banks, debt, portfolio),
+`econ-labour` (divisions, matching, mobility, wages, TFP; lever `labour.on`), `econ-construction` (projects, housing; lever
+`construction.on`) <-
 `econ-engine` (the monthly tick; acceptance tests in its `tests/`) <- `econ-py` (Python module).
 
 `config/cells.toml` and the figures in `world.toml`, `companies.toml` and `banks.toml` are **placeholders**.

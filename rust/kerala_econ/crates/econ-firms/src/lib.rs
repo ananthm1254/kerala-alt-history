@@ -76,6 +76,7 @@ pub fn from_raw(cfg: &CompiledConfig, raw: &RawCompany) -> Result<CompanyState, 
         running_cost: 0.0,
         dividend_freeze: 0,
         dynamic_levers: None,
+        committed: 0.0,
     })
 }
 
@@ -404,7 +405,7 @@ pub fn desired(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64], m
 /// (`rate` is the annual lending rate).
 pub fn own_funds(cfg: &CompiledConfig, c: &CompanyState, rate: f64) -> f64 {
     let service = c.term_loan / cfg.firms.amort_months.max(1.0) + (c.wc_loan + c.term_loan) * rate / 12.0;
-    (c.deposits - cfg.firms.cash_buffer_months * (c.running_cost + service)).max(0.0)
+    (c.deposits - c.committed - cfg.firms.cash_buffer_months * (c.running_cost + service)).max(0.0)
 }
 
 pub fn leverage_room(cfg: &CompiledConfig, c: &CompanyState) -> f64 {

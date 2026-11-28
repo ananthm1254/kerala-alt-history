@@ -14,3 +14,5 @@ econ-types = { path = "../econ-types" }
 econ-config = { path = "../econ-config" }
 econ-prod = { path = "../econ-prod" }
 econ-households = { path = "../econ-households" }
+econ-labour = { path = "../econ-labour" }
+econ-construction = { path = "../econ-construction" }

@@ -43,6 +43,8 @@ pub(crate) struct Month {
     pub capex_orders: f64,
     pub capex_fill: f64,
     pub fx_bound: bool,
+    /// Capital spending becomes construction projects (`construction.on`).
+    pub works_on: bool,
 }
 
 /// A bank lends to a company (negative: is repaid). `term` picks the loan book.
@@ -305,6 +307,16 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
 /// machinery that the month's goods market fills. Without them it is paid at once: imported machinery abroad, a
 /// construction wage to households, the rest to the pool company's suppliers.
 fn build(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month, k: usize, recipe: usize, spend: f64, months: usize) {
+    if m.works_on {
+        // Housing services are built by the housing loop, not by their landlords' plant.
+        if cfg.construction.rent_good == Some(cfg.recipes[recipe].output) {
+            return;
+        }
+        if let Some(a) = cfg.construction.recipe_archetype[recipe] {
+            crate::works::open(cfg, st, a, 0, k, Some(recipe), spend, months);
+            return;
+        }
+    }
     let share = cfg.recipes[recipe].fx_capex_share;
     if let Some((c, mach)) = cfg.capex_goods {
         let domestic = spend * (1.0 - share);

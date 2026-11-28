@@ -41,6 +41,113 @@ pub struct WorldState {
     pub peg_step: f64,
 }
 
+/// Labour market and productivity (Milestone 5). Vectors by `LabourId` unless named otherwise; persons.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct LabourState {
+    /// Working-age population.
+    pub pop: Vec<f64>,
+    pub lfpr: Vec<f64>,
+    pub lf: Vec<f64>,
+    /// Nominal wage index, 1 at the cutover.
+    pub wage: Vec<f64>,
+    /// Plant employment by recipe and division, `[recipe * n_div + div]` (hoarded towards need).
+    pub hoard: Vec<f64>,
+    pub emp_public: Vec<f64>,
+    /// Plant and construction jobs filled.
+    pub emp_formal: Vec<f64>,
+    pub emp_construction: Vec<f64>,
+    pub informal: Vec<f64>,
+    pub unemployed: Vec<f64>,
+    /// Share of plant and construction demand that could be staffed.
+    pub rho: Vec<f64>,
+    /// Movers in training on each mobility edge, slot 0 arrives next.
+    pub pipeline: Vec<Vec<f64>>,
+    /// Productivity level by recipe, 1 at the cutover, and the cap the scarcest skill puts on output.
+    pub tfp: Vec<f64>,
+    pub skill_cap: Vec<f64>,
+    /// Educated share of the labour force and urban share of persons at the cutover.
+    pub edu_idx0: f64,
+    pub urban0: f64,
+    /// Output-weighted annual TFP growth of the last month.
+    pub tfp_growth: f64,
+    /// Exports over output by good, last month.
+    pub export_share: Vec<f64>,
+    /// Expected-wage ratio of each edge at the cutover (log).
+    pub edge_ratio0: Vec<f64>,
+    /// Months since the cutover.
+    pub months: u32,
+    /// Make-up of new entrants before the education drift: the cutover working-age population.
+    pub entrant_share: Vec<f64>,
+}
+
+/// A construction project in progress.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct Project {
+    pub archetype: usize,
+    /// 0 company, 1 government, 2 households.
+    pub owner: u8,
+    pub company: usize,
+    /// Recipe whose capacity an industrial project builds.
+    pub recipe: Option<usize>,
+    /// Planned value, Rs lakh at the start's prices, and months at full speed.
+    pub value: f64,
+    pub months: usize,
+    /// Share done, 0 to 1.
+    pub progress: f64,
+    /// Money paid and its value at cutover prices.
+    pub spent: f64,
+    pub real_spent: f64,
+    /// CPI when the project started: its planned value at cutover prices is `value / cpi0`.
+    pub cpi0: f64,
+    /// Material units a month at full speed, in BoM order; crew wage index at the start, in crew order.
+    pub mat_units: Vec<f64>,
+    pub crew_wage0: Vec<f64>,
+    pub stall_months: u32,
+    pub no_money_months: u32,
+    pub mothballed: bool,
+    /// This month: speed the crew and money allow, and the speed achieved.
+    pub v_lab: f64,
+    pub v: f64,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct ConstructionState {
+    pub projects: Vec<Project>,
+    /// Dwellings by housing tier.
+    pub housing: Vec<f64>,
+    /// Housing services at the cutover.
+    pub housing_services0: f64,
+    /// Finished value at cutover prices by archetype.
+    pub completed: Vec<f64>,
+}
+
+/// External demography and labour feeds (Core v3). Empty vectors fall back to the standalone drift.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct LabourInput {
+    pub working_age_by_div: Vec<f64>,
+    /// Work capacity after morbidity, in [0.7, 1.1].
+    pub health_work_cap: f64,
+    /// Net monthly emigration by division, persons (positive = outflow).
+    pub net_emigration_by_div: Vec<f64>,
+    /// Public posts filled by division, persons (empty = from the payroll bill).
+    pub public_posts_by_div: Vec<f64>,
+    /// Union militancy index, 0 = calm (added to the `labour.militancy` lever).
+    pub union_militancy: f64,
+}
+
+impl Default for LabourInput {
+    fn default() -> Self {
+        LabourInput {
+            working_age_by_div: Vec::new(),
+            health_work_cap: 1.0,
+            net_emigration_by_div: Vec::new(),
+            public_posts_by_div: Vec::new(),
+            union_militancy: 0.0,
+        }
+    }
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct HaltFlags {
     pub fx_cover_crisis: bool,
@@ -118,6 +225,9 @@ pub struct CompanyState {
     pub dividend_freeze: u32,
     /// Levers of a company spawned at run time, in `COMPANY_FAMILIES` order (boot companies use the lever table).
     pub dynamic_levers: Option<[f64; N_COMPANY_LEVERS]>,
+    /// Unpaid value of the company's construction projects: kept out of the funds it can commit again.
+    #[serde(default)]
+    pub committed: f64,
 }
 
 impl CompanyState {
@@ -315,6 +425,10 @@ pub struct EconState {
     pub food_import_bill: f64,
     /// Last month's firm sales receipts less wages: the surplus paid out this month.
     pub firm_surplus: f64,
+    #[serde(default)]
+    pub labour: LabourState,
+    #[serde(default)]
+    pub construction: ConstructionState,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -336,6 +450,7 @@ pub struct MonthlyInput {
     pub gov_purchases_by_good: Vec<(String, f64)>,
     pub cell_remittances: Vec<f64>,
     pub lever_patches: Vec<LeverPatch>,
+    pub labour: Option<LabourInput>,
 }
 
 impl Default for MonthlyInput {
@@ -352,6 +467,7 @@ impl Default for MonthlyInput {
             gov_purchases_by_good: Vec::new(),
             cell_remittances: Vec::new(),
             lever_patches: Vec::new(),
+            labour: None,
         }
     }
 }
@@ -456,4 +572,38 @@ pub struct MonthlyOutput {
     pub fx_floor_binding: bool,
     /// Target portfolio shares of each household class.
     pub class_portfolio: Vec<[f64; N_ASSETS]>,
+    /// Labour by division (`LabourId` order): labour force, plant and construction jobs, public posts, informal
+    /// work, open unemployment rate, wage index and the share of demand staffed.
+    pub labour_force: Vec<f64>,
+    pub labour_formal: Vec<f64>,
+    pub labour_public: Vec<f64>,
+    pub labour_informal: Vec<f64>,
+    pub labour_unemp_rate: Vec<f64>,
+    pub labour_wage: Vec<f64>,
+    pub labour_rho: Vec<f64>,
+    /// Open unemployment: all, general pool, educated pool.
+    pub unemp_total: f64,
+    pub unemp_gen: f64,
+    pub unemp_ed: f64,
+    /// Output-weighted productivity level and its annual growth.
+    pub tfp_mean: f64,
+    pub tfp_growth: f64,
+    pub recipe_tfp: Vec<f64>,
+    pub recipe_skill_cap: Vec<f64>,
+    /// Construction: projects running, stalled, mothballed; money paid; work done at cutover prices.
+    pub projects_active: usize,
+    pub projects_stalled: usize,
+    pub projects_mothballed: usize,
+    pub construction_spend: f64,
+    pub construction_real_work: f64,
+    /// Persons the projects' crews asked for, by division.
+    pub construction_crew_demand: Vec<f64>,
+    /// Lowest material fill of the month's projects (1 = no shortage).
+    pub construction_material_fill: f64,
+    /// Dwellings by tier, housing services over the cutover, and the rent good's price.
+    pub housing_stock: Vec<f64>,
+    pub housing_rel: f64,
+    pub rent_price: f64,
+    /// Finished value at cutover prices by archetype, cumulated.
+    pub construction_completed: Vec<f64>,
 }

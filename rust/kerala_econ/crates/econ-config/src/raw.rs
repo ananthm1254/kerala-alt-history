@@ -6,6 +6,8 @@ use serde::Deserialize;
 use crate::finance::{
     Distress, FdiParams, FinanceParams, FirmParams, Fiscal, PortfolioParams, RawBank, RawCompany, Resolution, Underwriting,
 };
+use crate::construction::{ConstructionParams, RawArchetype};
+use crate::labour::{LabourParams, RawLabour, RawMobilityEdge};
 use crate::world::{FxParams, RawCommodity, RawRegion, RawShocks, TradeParams};
 
 #[derive(Copy, Clone, Debug, Deserialize, PartialEq)]
@@ -97,12 +99,6 @@ pub enum SectorRef {
 pub struct RawSector {
     pub id: String,
     pub legacy_13_sector: u16,
-}
-
-/// An entry of the optional labour-group registry. Other keys are catalogue metadata.
-#[derive(Clone, Debug, Deserialize)]
-pub struct RawLabour {
-    pub id: String,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -349,6 +345,14 @@ pub struct RawConfig {
     pub sector: Vec<RawSector>,
     #[serde(default)]
     pub labour_division: Vec<RawLabour>,
+    #[serde(default)]
+    pub mobility_edge: Vec<RawMobilityEdge>,
+    #[serde(default)]
+    pub labour: LabourParams,
+    #[serde(default)]
+    pub archetype: Vec<RawArchetype>,
+    #[serde(default)]
+    pub construction: ConstructionParams,
     #[serde(default)]
     pub underwriting: Underwriting,
     #[serde(default)]

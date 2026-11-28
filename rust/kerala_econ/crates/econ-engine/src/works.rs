@@ -1,0 +1,314 @@
+//! The money side of construction projects (`econ-construction` holds the physical rules).
+//!
+//! Before income: each running project's crew and money set the speed it can work at this month (`v_lab`); the
+//! crew is paid at that speed, imported machinery is paid abroad and design fees go to the pool company, and the
+//! materials at that speed join final demand. After clearing: the scarcest material sets the speed achieved
+//! (`v`); materials are paid for at that speed and what was delivered beyond it goes back to stock. A project
+//! under the stall threshold makes no progress and takes no materials. Finished projects become plant, dwellings
+//! or public works.
+use econ_config::CompiledConfig;
+use econ_construction as cons;
+use econ_firms as firms;
+use econ_types::*;
+use econ_world as world;
+
+use crate::capital::Month;
+use crate::external_flow;
+
+const TINY: f64 = 1e-12;
+use Institution::*;
+use Instrument::*;
+
+/// The month's construction payments by flow, posted to the ledger in one entry each (many small postings would
+/// pile up rounding in the instrument rows).
+#[derive(Default)]
+struct Postings {
+    firm_hh: f64,
+    gov_hh: f64,
+    gov_firm: f64,
+    hh_firm: f64,
+    abroad_firm: f64,
+    abroad_gov: f64,
+    abroad_hh: f64,
+    hh_paid: f64,
+}
+
+impl Postings {
+    fn post(self, st: &mut EconState) {
+        st.ledger.transfer(Firm, Hh, Dep, self.firm_hh);
+        st.ledger.transfer(Gov, Hh, Dep, self.gov_hh);
+        st.ledger.transfer(Gov, Firm, Dep, self.gov_firm);
+        st.ledger.transfer(Hh, Firm, Dep, self.hh_firm);
+        external_flow(st, Firm, -self.abroad_firm);
+        external_flow(st, Gov, -self.abroad_gov);
+        external_flow(st, Hh, -self.abroad_hh);
+        hh_pay(st, self.hh_paid);
+    }
+}
+
+#[derive(Default)]
+pub(crate) struct Works {
+    /// Material units the projects asked for at their crew speed, by good.
+    pub units: Vec<f64>,
+    /// Paid this month, Rs lakh, and of it by the government.
+    pub spend: f64,
+    pub gov_spend: f64,
+    pub real_work: f64,
+    pub stalled: usize,
+    pub mothballed: usize,
+    pub material_fill: f64,
+}
+
+/// Persons the running projects' crews need at full speed.
+pub(crate) fn crew_demand(cfg: &CompiledConfig, st: &EconState) -> Vec<f64> {
+    let mut out = vec![0.0; cfg.labour.divisions.len()];
+    for p in st.construction.projects.iter().filter(|p| cons::active(p)) {
+        cons::crew_persons(cfg, p, &mut out);
+    }
+    out
+}
+
+/// Takes `amount` from a household-owned project's payers: cells' wealth, pro rata to what is positive.
+fn hh_pay(st: &mut EconState, amount: f64) {
+    let total: f64 = st.hh_wealth.iter().map(|w| w.max(0.0)).sum();
+    for w in &mut st.hh_wealth {
+        *w -= amount * w.max(0.0) / total.max(TINY);
+    }
+}
+
+/// Before income: speeds the crew and money allow, crew wages, machinery imports and design fees.
+pub(crate) fn start_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month, w: &mut Works) {
+    let ng = cfg.goods.len();
+    w.units = vec![0.0; ng];
+    w.material_fill = 1.0;
+    let pool = firms::pool_index(cfg, &st.finance.companies);
+    let burn = cfg.construction.p.overhead_burn_rate;
+    let mut headroom = (world::fx_headroom(cfg, st.ledger.get(Rbk, Fx)) - st.food_import_bill).max(0.0);
+    // Money each company has left for its projects this month.
+    let mut cash: Vec<f64> = st.finance.companies.iter().map(|c| c.deposits.max(0.0)).collect();
+    let mut hh_cash = st.ledger.get(Hh, Dep).max(0.0);
+    let projects = std::mem::take(&mut st.construction.projects);
+    let mut kept = Vec::with_capacity(projects.len());
+    let mut post = Postings::default();
+    for mut p in projects {
+        p.v_lab = 0.0;
+        p.v = 0.0;
+        if !cons::active(&p) {
+            if p.mothballed {
+                // A mothballed project restarts once its owner can pay a month of it.
+                let need = cons::parts(cfg, &p, &st.good_price, &st.labour.wage).total();
+                let can = match p.owner {
+                    0 => cash[p.company] >= need,
+                    2 => hh_cash >= need,
+                    _ => true,
+                };
+                if can {
+                    p.mothballed = false;
+                    p.no_money_months = 0;
+                } else {
+                    w.mothballed += 1;
+                    kept.push(p);
+                    continue;
+                }
+            } else {
+                kept.push(p);
+                continue;
+            }
+        }
+        let parts = cons::parts(cfg, &p, &st.good_price, &st.labour.wage);
+        let full = parts.total();
+        let mut v = cons::crew_speed(cfg, &p, &st.labour.rho).min(1.0);
+        // After a stall only part of the crew is kept on site.
+        if p.stall_months > 0 {
+            v = v.min(burn);
+        }
+        let funds = match p.owner {
+            0 => cash[p.company],
+            2 => hh_cash,
+            _ => f64::INFINITY,
+        };
+        let fin = (funds / full.max(TINY)).min(1.0);
+        if fin < 1e-9 {
+            p.no_money_months += 1;
+            if p.no_money_months >= cfg.construction.p.mothball_months {
+                p.mothballed = true;
+                w.mothballed += 1;
+            }
+            kept.push(p);
+            continue;
+        }
+        p.no_money_months = 0;
+        v = v.min(fin);
+        if parts.fx > TINY {
+            let fx = (headroom / (parts.fx * v).max(TINY)).min(1.0);
+            if fx < 1.0 {
+                m.fx_bound = true;
+            }
+            v *= fx;
+        }
+        p.v_lab = v;
+        let (crew, design, fx) = (parts.crew * v, parts.design * v, parts.fx * v);
+        headroom -= fx;
+        // Design fees go to the pool company (professional services); machinery is paid abroad.
+        match p.owner {
+            0 => {
+                let c = &mut st.finance.companies[p.company];
+                c.deposits -= crew + design + fx;
+                cash[p.company] -= crew + design + fx + parts.materials * v;
+                post.firm_hh += crew;
+                post.abroad_firm += fx;
+                m.companies[p.company].capex += crew + design + fx;
+            }
+            1 => {
+                post.gov_hh += crew;
+                post.gov_firm += design;
+                post.abroad_gov += fx;
+                w.gov_spend += crew + design + fx;
+            }
+            _ => {
+                post.hh_firm += design;
+                post.abroad_hh += fx;
+                post.hh_paid += crew + design + fx;
+                hh_cash -= crew + design + fx + parts.materials * v;
+            }
+        }
+        // Within the Firm sector the fee moves no ledger money; from outside it was transferred above.
+        st.finance.companies[pool].deposits += design;
+        m.construction_wages += crew;
+        p.spent += crew + design + fx;
+        w.spend += crew + design + fx;
+        m.investment += crew + design + fx;
+        let a = &cfg.construction.archetypes[p.archetype];
+        for ((g, _), u) in a.bom.iter().zip(&p.mat_units) {
+            w.units[*g] += u * v;
+        }
+        kept.push(p);
+    }
+    st.construction.projects = kept;
+    post.post(st);
+}
+
+/// After clearing: speed achieved, materials paid, progress, finished projects. Returns what home industry was
+/// paid by owners outside the Firm sector plus what companies paid suppliers (it joins the sector's takings).
+pub(crate) fn finish_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month, w: &mut Works, ratio: &[f64]) -> f64 {
+    let thr = cfg.construction.p.stall_threshold;
+    let mut home = 0.0;
+    let projects = std::mem::take(&mut st.construction.projects);
+    let mut kept = Vec::with_capacity(projects.len());
+    let mut post = Postings::default();
+    for mut p in projects {
+        if p.v_lab <= 0.0 {
+            kept.push(p);
+            continue;
+        }
+        let fill = cons::material_speed(cfg, &p, ratio);
+        w.material_fill = w.material_fill.min(fill);
+        let mut v = p.v_lab * fill;
+        if v < thr {
+            v = 0.0;
+            p.stall_months += 1;
+            w.stalled += 1;
+        } else {
+            p.stall_months = 0;
+        }
+        p.v = v;
+        let a = &cfg.construction.archetypes[p.archetype];
+        let mut paid = 0.0;
+        let min = cfg.construction.p.speed_min_share;
+        for ((g, share), u) in a.bom.iter().zip(&p.mat_units) {
+            let delivered = u * p.v_lab * ratio[*g];
+            // Minor materials are used as far as they were delivered.
+            let used = if *share >= min { u * v } else { (u * v).min(delivered) };
+            paid += used * st.good_price[*g];
+            if cfg.goods[*g].storable {
+                st.good_inventory[*g] += (delivered - used).max(0.0) * (1.0 - cfg.goods[*g].spoilage_rate);
+            }
+        }
+        match p.owner {
+            0 => {
+                st.finance.companies[p.company].deposits -= paid;
+                m.companies[p.company].capex += paid;
+            }
+            1 => {
+                post.gov_firm += paid;
+                w.gov_spend += paid;
+            }
+            _ => {
+                post.hh_firm += paid;
+                post.hh_paid += paid;
+            }
+        }
+        home += paid;
+        p.spent += paid;
+        w.spend += paid;
+        m.investment += paid;
+        let real = v / p.months as f64 * p.value / p.cpi0.max(TINY);
+        p.real_spent += real;
+        w.real_work += real;
+        p.progress += v / p.months as f64;
+        if p.progress >= 1.0 - 1e-12 {
+            match cons::finish(cfg, &mut st.construction, &p) {
+                cons::Finished::Plant { company, recipe, real } => {
+                    firms::push_project(cfg, &mut st.finance.companies[company], recipe, real, 1);
+                }
+                cons::Finished::PublicPlant { recipe, real } => {
+                    // The state's operator of the recipe: the company with the largest state share that runs it.
+                    let owner = st
+                        .finance
+                        .companies
+                        .iter()
+                        .enumerate()
+                        .filter(|(_, c)| c.facilities.iter().any(|f| f.recipe == recipe) || c.can_expand.contains(&recipe))
+                        .max_by(|a, b| a.1.ownership[0].total_cmp(&b.1.ownership[0]))
+                        .map(|x| x.0);
+                    if let Some(k) = owner {
+                        firms::push_project(cfg, &mut st.finance.companies[k], recipe, real, 1);
+                    }
+                }
+                cons::Finished::Dwellings | cons::Finished::Works => {}
+            }
+        } else {
+            kept.push(p);
+        }
+    }
+    st.construction.projects = kept;
+    post.post(st);
+    // What companies still owe their projects is kept out of the funds they can commit again.
+    for c in &mut st.finance.companies {
+        c.committed = 0.0;
+    }
+    for p in st.construction.projects.iter().filter(|p| p.owner == 0) {
+        st.finance.companies[p.company].committed += (p.value - p.spent).max(0.0);
+    }
+    home
+}
+
+/// Opens a project for an owner (`company` is read for owner 0).
+pub(crate) fn open(
+    cfg: &CompiledConfig,
+    st: &mut EconState,
+    archetype: usize,
+    owner: u8,
+    company: usize,
+    recipe: Option<usize>,
+    value: f64,
+    months: usize,
+) {
+    if value <= TINY {
+        return;
+    }
+    let mut p =
+        cons::new_project(cfg, archetype, owner, company, recipe, value, months, &st.good_price, &st.labour.wage);
+    p.cpi0 = st.cpi;
+    if owner == 0 {
+        st.finance.companies[company].committed += value;
+    }
+    st.construction.projects.push(p);
+}
+
+/// Splits a value over archetypes by a mix and opens the projects.
+pub(crate) fn open_mix(cfg: &CompiledConfig, st: &mut EconState, mix: &[(usize, f64)], owner: u8, value: f64) {
+    for &(a, share) in mix {
+        open(cfg, st, a, owner, 0, None, value * share, 0);
+    }
+}

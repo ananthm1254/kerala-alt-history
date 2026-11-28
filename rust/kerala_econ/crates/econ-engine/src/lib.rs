@@ -4,7 +4,9 @@ use std::path::Path;
 use econ_config::{CompiledConfig, ConfigCompiler, ConfigError, RawCompany, COMPANY_FAMILIES};
 use econ_finance as fin;
 use econ_firms as firms;
+use econ_construction as cons;
 use econ_households as hh;
+use econ_labour as lab;
 use econ_prod as prod;
 use econ_types::*;
 use econ_world as world;
@@ -12,9 +14,10 @@ use econ_world as world;
 mod capital;
 mod init;
 mod policy;
+mod works;
 
 /// Snapshot format tag; blobs of another layout are refused.
-const SNAPSHOT_TAG: &[u8; 4] = b"KE05";
+const SNAPSHOT_TAG: &[u8; 4] = b"KE06";
 
 const TINY: f64 = 1e-12;
 
@@ -265,7 +268,72 @@ impl Engine {
         let plant_weights = firms::plant_weights(&st.finance.companies);
         let rates = fin::rates(cfg, levers);
         let (floor, price_cap, limit) = firms::mandates(cfg, &st.finance.companies, levers);
-        let controls = prod::Controls { floor, limit, price_cap, mgmt };
+        let pi_override = levers[cfg.core.pi_override];
+        let pi_year = if pi_override >= 0.0 { pi_override } else { st.cpi_ring[last_slot] / year_ago - 1.0 };
+        let public_bill = policy::pay_bill(cfg, st, levers, input.public_wage_bill, pi_year);
+
+        // Labour market and productivity, before production: they cap and price what plant can do.
+        let labour_on = levers[cfg.core.labour_on] > 0.5;
+        let works_on = levers[cfg.core.construction_on] > 0.5;
+        let nr = cfg.recipes.len();
+        let mut mgmt = mgmt;
+        let (unit_wage, wage_split) = if labour_on {
+            if input.cell_persons.is_empty() {
+                let g = if levers[cfg.core.pop_growth] >= 0.0 {
+                    levers[cfg.core.pop_growth]
+                } else {
+                    cfg.labour.p.pop_growth_annual
+                };
+                let f = (1.0 + g).max(0.0).powf(1.0 / 12.0);
+                st.hh_persons.iter_mut().for_each(|x| *x *= f);
+                st.hh_adult_equiv.iter_mut().for_each(|x| *x *= f);
+            }
+            let crew = if works_on { works::crew_demand(cfg, st) } else { vec![0.0; cfg.labour.divisions.len()] };
+            if levers[cfg.core.tfp_on] > 0.5 {
+                let mut foreign = vec![0.0; nr];
+                for c in &st.finance.companies {
+                    for f in c.facilities.iter().filter(|f| !f.mothballed) {
+                        foreign[f.recipe] += f.capacity * c.ownership[3];
+                    }
+                }
+                let fdi: Vec<f64> = (0..nr).map(|r| foreign[r] / st.rec_capacity[r].max(TINY)).collect();
+                lab::step_tfp(cfg, &mut st.labour, levers, &fdi, &st.rec_output);
+            }
+            let out_price: Vec<f64> =
+                cfg.recipes.iter().map(|r| st.good_price[r.output] / cfg.goods[r.output].base_price).collect();
+            let inputs = lab::MonthInputs {
+                out_price: &out_price,
+                external: input.labour.as_ref(),
+                capacity: &st.rec_capacity,
+                util_ema: &st.finance.util_ema,
+                public_bill,
+                pay_index: st.fiscal.pay_index,
+                crew: &crew,
+                cpi: st.cpi,
+                pi_year,
+                persons: &st.hh_persons,
+            };
+            lab::clear(cfg, &mut st.labour, levers, &inputs);
+            let tfp = lab::effective_tfp(cfg, &st.labour, &st.hh_persons);
+            for i in 0..nr {
+                mgmt[i] *= tfp[i] * st.labour.skill_cap[i];
+            }
+            let (u, s) = lab::unit_wages(cfg, &st.labour, &tfp);
+            (u, Some(s))
+        } else {
+            (cfg.recipes.iter().map(|r| r.wage_per_unit * st.wage_index).collect(), None)
+        };
+        // Housing services follow the dwelling stock.
+        let rent_good = cfg.construction.rent_good.filter(|_| works_on);
+        if let Some(rg) = rent_good {
+            let rel = cons::housing_rel(cfg, &st.construction);
+            for (i, r) in cfg.recipes.iter().enumerate() {
+                if r.output == rg {
+                    mgmt[i] *= rel;
+                }
+            }
+        }
+        let controls = prod::Controls { floor, limit, price_cap, mgmt, unit_wage, wage_split };
 
         // 2. Production, with export diversion between its stages.
         let p = prod::produce(
@@ -281,9 +349,7 @@ impl Engine {
         // Money before income: debt service and payouts, then investment, whose building wages are paid now.
         let nb = st.finance.banks.len();
         let (mut new_wc, mut new_term) = (vec![0.0; nb], vec![0.0; nb]);
-        let mut m = capital::Month::default();
-        let pi_override = levers[cfg.core.pi_override];
-        let pi_year = if pi_override >= 0.0 { pi_override } else { st.cpi_ring[last_slot] / year_ago - 1.0 };
+        let mut m = capital::Month { works_on, ..Default::default() };
         // Maintenance is spent on the plant that has just worked; it is paid when the month's books close.
         firms::maintain(cfg, &mut st.finance.companies, st.cpi, levers[cfg.core.maint_scale]);
         capital::settle(cfg, st, levers, &mut m, &mut new_wc);
@@ -294,9 +360,13 @@ impl Engine {
             if wanted > TINY { (p.produced[g] / wanted).min(1.0) } else { 1.0 }
         });
         capital::foreign_investment(cfg, st, levers, &mut m, power);
+        // Construction projects: crew, machinery and design at the speed crew and money allow.
+        let mut w = works::Works::default();
+        if works_on {
+            works::start_month(cfg, st, &mut m, &mut w);
+        }
 
         // 3. Factor income.
-        let public_bill = policy::pay_bill(cfg, st, levers, input.public_wage_bill, pi_year);
         // Chitty and informal lenders pay their savers, out of what borrowers (the pool of small firms) pay them.
         let mut chitty = Vec::new();
         let mut chitty_paid = 0.0;
@@ -343,10 +413,25 @@ impl Engine {
         }
         let plan_purchases =
             if input.gov_purchases_by_good.is_empty() { policy::plan_envelope(cfg, st, levers) } else { 0.0 };
-        gov_value[cfg.plan_good] += plan_purchases;
+        let mut plan_works = 0.0;
+        if works_on {
+            let share = levers[cfg.core.plan_capital];
+            let share = if share >= 0.0 { share } else { cfg.construction.p.plan_capital_share };
+            if !cfg.construction.plan_mix.is_empty() {
+                plan_works = plan_purchases * share.clamp(0.0, 1.0);
+                works::open_mix(cfg, st, &cfg.construction.plan_mix, 1, plan_works);
+            }
+            if let Some(a) = cfg.construction.public_housing {
+                works::open(cfg, st, a, 1, 0, None, levers[cfg.core.pub_housing].max(0.0), 0);
+            }
+        }
+        gov_value[cfg.plan_good] += plan_purchases - plan_works;
         let gov_units: Vec<f64> = (0..ng).map(|g| gov_value[g] / st.good_price[g]).collect();
         let mut final_demand: Vec<f64> = (0..ng).map(|g| d.by_good[g] + gov_units[g]).collect();
         capital::order_demand(cfg, &m, &mut final_demand);
+        for (d, u) in final_demand.iter_mut().zip(&w.units) {
+            *d += u;
+        }
 
         // 5. Trade plans, the port, then market clearing.
         let nw = cfg.world.regions.len();
@@ -435,9 +520,17 @@ impl Engine {
 
         // Capital orders are paid for at what the market delivered; home suppliers' takings join the sector's.
         st.firm_surplus += capital::settle_orders(cfg, st, &mut m, &c.ratio);
+        if works_on {
+            st.firm_surplus += works::finish_month(cfg, st, &mut m, &mut w, &c.ratio);
+        }
+        if labour_on {
+            for g in 0..ng {
+                st.labour.export_share[g] = if p.produced[g] > TINY { c.exports[g] / p.produced[g] } else { 0.0 };
+            }
+        }
 
         // Company books, plant by plant: what each sold, bought, paid in wages and duty.
-        let unit_wage: Vec<f64> = cfg.recipes.iter().map(|r| r.wage_per_unit * st.wage_index).collect();
+        let unit_wage = controls.unit_wage.clone();
         let unit_materials: Vec<f64> =
             (0..cfg.recipes.len()).map(|i| (p.unit_cost[i] - unit_wage[i]).max(0.0)).collect();
         let sell_through: Vec<f64> = (0..ng)
@@ -526,8 +619,18 @@ impl Engine {
             .map(|b| BankOut { recapitalised: resolved.recap[b], merged: resolved.merged[b], ..Default::default() })
             .collect();
         firms::mature(cfg, &mut st.finance.companies);
+        if works_on {
+            cons::depreciate(cfg, &mut st.construction);
+            // Households start houses out of this month's income, more when rents are high; they build next month.
+            let resources = inc.disposable.iter().sum::<f64>() + inc.by_source[3];
+            let real_rent = rent_good.map_or(1.0, |g| st.good_price[g] / cfg.goods[g].base_price / st.cpi.max(TINY));
+            let starts = cons::residential_starts(cfg, levers, resources, real_rent);
+            works::open_mix(cfg, st, &cfg.construction.res_mix, 2, starts);
+        }
         capital::report(cfg, st, levers, &mut m, &revenue, &new_wc, &new_term);
-        if cfg.engine.wage_bridge_on {
+        if labour_on {
+            st.wage_index = lab::mean_wage(&st.labour);
+        } else if cfg.engine.wage_bridge_on {
             let f = &cfg.finance;
             let util = st.rec_util.iter().sum::<f64>() / st.rec_util.len().max(1) as f64;
             // Annual rates, a twelfth a month.
@@ -584,7 +687,8 @@ impl Engine {
             fiscal_revenue: inc.tax + hr.sales_tax + hr.ration_paid + tariff_paid + export_duty + slide_duty
                 + m.corp_tax + m.soe_dividends,
             fiscal_expenditure: public + gov_goods + procurement + subsidy_paid + m.gov_interest + m.gov_grants
-                + nationalisation_comp,
+                + nationalisation_comp
+                + w.gov_spend,
             bank_rate: rates.bank,
             deposit_rate: rates.deposit,
             bond_stock: -st.ledger.get(Gov, GovBond),
@@ -647,6 +751,41 @@ impl Engine {
             ..Default::default()
         };
         out.fiscal_balance = out.fiscal_revenue - out.fiscal_expenditure;
+        if labour_on {
+            let ls = &st.labour;
+            out.labour_force = ls.lf.clone();
+            out.labour_formal = ls.emp_formal.clone();
+            out.labour_public = ls.emp_public.clone();
+            out.labour_informal = ls.informal.clone();
+            out.labour_unemp_rate = ls.unemployed.iter().zip(&ls.lf).map(|(u, f)| u / f.max(TINY)).collect();
+            out.labour_wage = ls.wage.clone();
+            out.labour_rho = ls.rho.clone();
+            (out.unemp_total, out.unemp_gen, out.unemp_ed) = lab::rates(cfg, ls);
+            let tfp = lab::effective_tfp(cfg, ls, &st.hh_persons);
+            let (mut num, mut den) = (0.0, 0.0);
+            for (i, r) in cfg.recipes.iter().enumerate() {
+                num += tfp[i] * p.output[i] * cfg.goods[r.output].base_price;
+                den += p.output[i] * cfg.goods[r.output].base_price;
+            }
+            out.tfp_mean = if den > TINY { num / den } else { 1.0 };
+            out.tfp_growth = ls.tfp_growth;
+            out.recipe_tfp = tfp;
+            out.recipe_skill_cap = ls.skill_cap.clone();
+        }
+        if works_on {
+            let cs = &st.construction;
+            out.projects_active = cs.projects.iter().filter(|p| cons::active(p)).count();
+            out.projects_stalled = w.stalled;
+            out.projects_mothballed = w.mothballed;
+            out.construction_spend = w.spend;
+            out.construction_real_work = w.real_work;
+            out.construction_crew_demand = works::crew_demand(cfg, st);
+            out.construction_material_fill = w.material_fill;
+            out.housing_stock = cs.housing.clone();
+            out.housing_rel = cons::housing_rel(cfg, cs);
+            out.rent_price = rent_good.map_or(0.0, |g| st.good_price[g]);
+            out.construction_completed = cs.completed.clone();
+        }
 
         // The legacy 13-sector rollup of the registry.
         let mut cap = [0.0; N_LEGACY_SECTORS];

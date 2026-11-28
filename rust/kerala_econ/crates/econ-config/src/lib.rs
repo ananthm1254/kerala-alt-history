@@ -5,7 +5,9 @@ use std::path::Path;
 use econ_types::LeverPatch;
 
 mod compile;
+mod construction;
 mod finance;
+mod labour;
 mod raw;
 mod world;
 pub use finance::{
@@ -14,6 +16,9 @@ pub use finance::{
 };
 pub use compile::*;
 pub use world::{Commodity, FxParams, Region, TradeParams, World};
+pub use construction::{Archetype, ConstructionCfg, ConstructionParams, Stream};
+pub use labour::{Division, Edge, LabourCfg, LabourParams};
+pub(crate) const N_LEGACY: usize = econ_types::N_LEGACY_SECTORS;
 pub use raw::{BufferStock, ByClass, EngineParams, Opening, PriceRule, Rationing};
 
 pub const CONFIG_FILES: [&str; 9] = [

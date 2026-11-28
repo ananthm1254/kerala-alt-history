@@ -1,0 +1,171 @@
+# Overlay: Milestone 5 construction on the starter fixture. Use with labour5.toml and the lever patch
+# `construction.on = 1`. A cement industry, a rental housing service in the services need, four archetypes on the
+# starter goods (aluminium stands for steel, firewood for timber) and a housing stock. Every figure is a PLACEHOLDER.
+
+[construction]
+default_industrial = "ind_factory"
+rent_good = "housing_rent"
+tiers = ["basic_kutcha", "standard_pucca", "modern_urban"]
+dwelling_cost = [0.05, 0.20, 0.50]
+housing_dep_annual = [0.04, 0.02, 0.025]
+rent_per_dwelling = [0.05, 0.20, 0.50]
+housing_stock0 = [200000.0, 80000.0, 6000.0]
+res_income_share = 0.012
+res_rent_elast = 1.0
+res_mix = { res_kutcha = 0.45, res_pucca = 0.55 }
+plan_capital_share = 0.30
+plan_mix = { civ_dam = 1.0 }
+
+[[good]]
+id = "cement"
+sector = 7
+storable = true
+sales_taxable = true
+tradable_weight = 0.0
+base_price = 1.0
+init_inventory = 60.0
+inv_target_months = 1.0
+price_eta = 0.12
+price_clamp = 0.04
+cost_push_weight = 0.75
+importable = true
+port_intensity = 0.25
+fx_class = "intermediate"
+armington_sigma = 2.0
+armington_share0 = 0.15
+max_deficit_import_share = 0.20
+
+[[good]]
+id = "housing_rent"
+sector = 10
+storable = false
+sales_taxable = false
+tradable_weight = 0.0
+base_price = 1.0
+init_inventory = 0.0
+inv_target_months = 0.0
+price_eta = 0.10
+price_clamp = 0.04
+cost_push_weight = 0.30
+
+[[commodity_world]]
+id = "cement"
+shock_group = "manufactures"
+shock_rho = 0.85
+shock_sigma = 0.02
+kerala_share0 = 0.0
+eps_d = 1.0
+eps_s = 0.8
+rival_lag_months = 24
+rival_lam_annual = 0.3
+
+[[region]]
+id = "india"
+supply_weights = { cement = 0.6 }
+
+[[region]]
+id = "east_se_asia"
+supply_weights = { cement = 0.4 }
+
+[[recipe]]
+id = "cement_kiln"
+output_good = "cement"
+mode = "demand_led"
+init_capacity = 160.0
+umax = 1.2
+markup = 0.15
+wage_per_unit = 0.20
+rain_elasticity = 0.0
+tdl_base = 0.0
+essential_inputs = [{ good = "electricity_ind", qty = 0.08 }, { good = "firewood_kerosene", qty = 0.10 }]
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.mfg"
+icor = 3.0
+build_months = 18
+fx_capex_share = 0.30
+labour_mix = { industrial_craft_mech = 0.4, elementary_headload = 0.4, engineers_scientists_it = 0.1, clerical_admin_support = 0.1 }
+
+[[recipe]]
+id = "housing_rental"
+output_good = "housing_rent"
+mode = "demand_led"
+init_capacity = 190.0
+umax = 1.05
+markup = 0.60
+wage_per_unit = 0.05
+rain_elasticity = 0.0
+tdl_base = 0.0
+essential_inputs = [{ good = "electricity_dom", qty = 0.01 }]
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.services"
+icor = 6.0
+build_months = 12
+labour_mix = { elementary_headload = 0.6, clerical_admin_support = 0.4 }
+
+[[company]]
+id = "sme_pool"
+can_expand_recipes = ["paddy_farming", "tapioca_farming", "rubber_estates", "fuel_supply", "rubber_manufacturing", "textile_mills", "retail_services", "cement_kiln", "housing_rental"]
+facilities = [
+  { recipe = "paddy_farming", capacity = 1200.0 },
+  { recipe = "tapioca_farming", capacity = 260.0 },
+  { recipe = "rubber_estates", capacity = 220.0 },
+  { recipe = "fuel_supply", capacity = 320.0 },
+  { recipe = "rubber_manufacturing", capacity = 160.0 },
+  { recipe = "textile_mills", capacity = 420.0 },
+  { recipe = "retail_services", capacity = 900.0 },
+  { recipe = "cement_kiln", capacity = 160.0 },
+  { recipe = "housing_rental", capacity = 190.0 },
+]
+
+[[need]]
+id = "services"
+goods = [{ id = "housing_rent", weight = 0.45, availability = 1.0 }]
+
+[[archetype]]
+id = "res_kutcha"
+stream = "Res"
+build_months = 3
+cost_share_materials = 0.62
+cost_share_labour = 0.36
+cost_share_design_prof_services = 0.02
+fx_share = 0.0
+materials_bom = { cement = 0.15, firewood_kerosene = 0.82, electricity_ind = 0.03 }
+labour_crew = { construction_trades = 0.55, elementary_headload = 0.45 }
+
+[[archetype]]
+id = "res_pucca"
+stream = "Res"
+build_months = 6
+cost_share_materials = 0.66
+cost_share_labour = 0.28
+cost_share_design_prof_services = 0.06
+fx_share = 0.03
+materials_bom = { cement = 0.55, aluminium = 0.10, firewood_kerosene = 0.32, electricity_ind = 0.03 }
+labour_crew = { engineers_scientists_it = 0.06, construction_trades = 0.56, elementary_headload = 0.38 }
+
+[[archetype]]
+id = "ind_factory"
+stream = "Ind"
+build_months = 12
+cost_share_materials = 0.70
+cost_share_labour = 0.22
+cost_share_design_prof_services = 0.08
+fx_share = 0.25
+materials_bom = { cement = 0.45, aluminium = 0.20, firewood_kerosene = 0.32, electricity_ind = 0.03 }
+labour_crew = { engineers_scientists_it = 0.10, industrial_craft_mech = 0.15, construction_trades = 0.45, elementary_headload = 0.30 }
+
+[[archetype]]
+id = "civ_dam"
+stream = "Civil"
+build_months = 24
+cost_share_materials = 0.62
+cost_share_labour = 0.30
+cost_share_design_prof_services = 0.08
+fx_share = 0.12
+capacity_recipe = "hydro_generation"
+materials_bom = { cement = 0.70, aluminium = 0.15, firewood_kerosene = 0.12, electricity_ind = 0.03 }
+labour_crew = { engineers_scientists_it = 0.12, construction_trades = 0.38, elementary_headload = 0.50 }
