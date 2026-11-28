@@ -1,9 +1,11 @@
 //! Validation and compilation of the raw TOML into dense, index-based tables.
 use std::collections::BTreeMap;
 
-use econ_types::{cell_dims, N_CELLS, N_SECTORS};
+use econ_types::{cell_dims, LabourId, SectorId, N_CELLS, N_COMPANY_LEVERS, N_LEGACY_SECTORS};
 
-use crate::finance::{FdiParams, FinanceParams, FirmParams, PortfolioParams, RawBank, RawCompany};
+use crate::finance::{
+    Distress, FdiParams, FinanceParams, FirmParams, Fiscal, PortfolioParams, RawBank, RawCompany, Resolution, Underwriting,
+};
 
 pub use crate::raw::Mode;
 use crate::world::{compile_world, World};
@@ -13,7 +15,7 @@ use crate::{month_index, ConfigError, Lever};
 #[derive(Clone, Debug)]
 pub struct Good {
     pub id: String,
-    pub sector: usize,
+    pub sector: SectorId,
     pub energy: bool,
     pub storable: bool,
     pub sales_taxable: bool,
@@ -82,8 +84,17 @@ pub struct Recipe {
     pub dep_annual: f64,
     pub fx_capex_share: f64,
     pub season: [f64; 12],
+    /// Shares of the wage bill by labour group, summing to 1.
+    pub labour_mix: Vec<(LabourId, f64)>,
     /// Inputs that close a dependency cycle through an unstorable good: they draw on last month's output.
     pub lagged_inputs: Vec<usize>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Sector {
+    pub id: String,
+    /// Column of the legacy 13-sector rollup, used only in `MonthlyOutput` and legacy-width inputs.
+    pub legacy: usize,
 }
 
 #[derive(Clone, Debug)]
@@ -114,6 +125,8 @@ pub struct Cells {
     pub wealth0: Vec<f64>,
     /// Opening distributed surplus, Rs lakh a month.
     pub opening_surplus: f64,
+    /// Opening public payroll, Rs lakh a month: the base of the indexed pay bill.
+    pub opening_public: f64,
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -144,6 +157,15 @@ pub struct CoreLevers {
     pub trust_override: usize,
     pub capital_cap: usize,
     pub gold_cap: usize,
+    pub resolution_mode: usize,
+    pub fiscal_on: usize,
+    pub debt_target: usize,
+    pub da_pass_through: usize,
+    pub pub_employment: usize,
+    pub pub_index_on: usize,
+    pub plan_on: usize,
+    pub comp_share: usize,
+    pub maint_scale: usize,
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -174,8 +196,22 @@ const GOOD_FAMILIES: [(&str, f64); 5] = [
     ("world.rival_entry.", 1.0),
 ];
 
+/// Levers the engine declares itself, with their defaults; a config file may set any of them.
+/// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
+const ENGINE_LEVERS: [(&str, f64); 9] = [
+    ("bank.resolution_mode", 0.0),
+    ("fiscal.rule_on", 1.0),
+    ("fiscal.debt_gdp_target", -1.0),
+    ("pub.da_pass_through", 0.80),
+    ("pub.employment_growth_annual", 0.0),
+    ("pub.index_on", 1.0),
+    ("plan.envelope_on", 1.0),
+    ("own.comp_share", 1.0),
+    ("firm.maint_scale", 1.0),
+];
+
 /// (prefix, default) of the lever families declared for every company.
-pub const COMPANY_FAMILIES: [(&str, f64); 4] = [
+pub const COMPANY_FAMILIES: [(&str, f64); N_COMPANY_LEVERS] = [
     ("soe.price_cap_rel.", 0.0),
     ("soe.min_util.", 0.0),
     ("soe.capex_inject.", 0.0),
@@ -207,8 +243,19 @@ pub struct CompiledConfig {
     pub good_levers: Vec<GoodLevers>,
     /// By company id, for every company in the files.
     pub company_levers: BTreeMap<String, CompanyLevers>,
-    /// Directed-credit weight lever by sector.
-    pub directed: Vec<usize>,
+    /// Sector registry, indexed by `SectorId`.
+    pub sectors: Vec<Sector>,
+    /// Labour groups, indexed by `LabourId`.
+    pub labour_groups: Vec<String>,
+    /// Directed-credit weight levers by `SectorId`: the legacy sector's, then the sector's own if it has one.
+    pub directed: Vec<(usize, Option<usize>)>,
+    pub underwriting: Underwriting,
+    pub distress: Distress,
+    pub resolution: Resolution,
+    pub fiscal: Fiscal,
+    /// (construction good, machinery good) when capital spending is demand for goods.
+    pub capex_goods: Option<(usize, usize)>,
+    pub plan_good: usize,
     pub firms: FirmParams,
     pub fdi: FdiParams,
     pub fdi_recipes: Vec<usize>,
@@ -339,7 +386,30 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             declared.entry(format!("{prefix}{}", g.id)).or_insert(RawLever { default, changes: Vec::new() });
         }
     }
-    require(e0.sector_names.len() == N_SECTORS, "engine.sector_names needs 13 names")?;
+    require(e0.sector_names.len() == N_LEGACY_SECTORS, "engine.sector_names needs 13 names")?;
+    // With no registry the legacy sectors are the registry.
+    let sectors: Vec<Sector> = if raw.sector.is_empty() {
+        e0.sector_names.iter().enumerate().map(|(i, s)| Sector { id: s.clone(), legacy: i }).collect()
+    } else {
+        sorted_unique(raw.sector.clone(), |s| &s.id, "sector")?
+            .into_iter()
+            .map(|s| Sector { id: s.id, legacy: s.legacy_13_sector as usize })
+            .collect()
+    };
+    require(sectors.len() <= u16::MAX as usize, "too many sectors")?;
+    require(sectors.iter().all(|s| s.legacy < N_LEGACY_SECTORS), "a sector's legacy_13_sector is out of range")?;
+    let labour_groups: Vec<String> = if raw.labour_division.is_empty() {
+        vec!["general".to_string()]
+    } else {
+        raw.labour_division.iter().map(|l| l.id.clone()).collect()
+    };
+    require(labour_groups.len() <= u8::MAX as usize, "too many labour groups")?;
+    for (name, default) in ENGINE_LEVERS {
+        declared.entry(name.to_string()).or_insert(RawLever { default, changes: Vec::new() });
+    }
+    for s in &sectors {
+        declared.entry(format!("bank.directed_weight.{}", s.id)).or_insert(RawLever { default: 1.0, changes: Vec::new() });
+    }
     for s in &e0.sector_names {
         declared.entry(format!("bank.directed_weight.{s}")).or_insert(RawLever { default: 1.0, changes: Vec::new() });
     }
@@ -394,6 +464,15 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         trust_override: lever("finance.bank_trust_override")?,
         capital_cap: lever("fx.capital_licence_cap")?,
         gold_cap: lever("fx.gold_licence_cap")?,
+        resolution_mode: lever("bank.resolution_mode")?,
+        fiscal_on: lever("fiscal.rule_on")?,
+        debt_target: lever("fiscal.debt_gdp_target")?,
+        da_pass_through: lever("pub.da_pass_through")?,
+        pub_employment: lever("pub.employment_growth_annual")?,
+        pub_index_on: lever("pub.index_on")?,
+        plan_on: lever("plan.envelope_on")?,
+        comp_share: lever("own.comp_share")?,
+        maint_scale: lever("firm.maint_scale")?,
     };
 
     // Goods.
@@ -404,7 +483,6 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             .map_err(|_| ConfigError::UnknownGood(n.to_string()))
     };
     for g in &raw_goods {
-        require((g.sector as usize) < N_SECTORS, format!("good {}: sector out of range", g.id))?;
         require(g.base_price > 0.0, format!("good {}: base_price must be > 0", g.id))?;
         require((0.0..=1.0).contains(&g.tradable_weight), format!("good {}: tradable_weight", g.id))?;
         require((0.0..=1.0).contains(&g.cost_push_weight), format!("good {}: cost_push_weight", g.id))?;
@@ -417,6 +495,16 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         }
         require((0.0..1.0).contains(&g.spoilage_rate), format!("good {}: spoilage_rate", g.id))?;
     }
+
+    let sector_of = |g: &RawGood| -> Result<SectorId, ConfigError> {
+        let found = match &g.sector {
+            SectorRef::Named(n) => sectors.iter().position(|s| s.id == *n),
+            SectorRef::Legacy(i) if raw.sector.is_empty() => Some(*i as usize).filter(|i| *i < sectors.len()),
+            SectorRef::Legacy(_) => None,
+        };
+        found.map(|i| SectorId(i as u16)).ok_or_else(|| ConfigError::Invalid(format!("good {}: unknown sector", g.id)))
+    };
+    let good_sectors = raw_goods.iter().map(&sector_of).collect::<Result<Vec<_>, _>>()?;
 
     // Recipes.
     let raw_recipes = sorted_unique(raw.recipe.clone(), |r| &r.id, "recipe")?;
@@ -483,6 +571,21 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             dep_annual: r.dep_annual,
             fx_capex_share: r.fx_capex_share,
             season: r.season.unwrap_or([1.0; 12]),
+            labour_mix: if r.labour_mix.is_empty() {
+                vec![(LabourId(0), 1.0)]
+            } else {
+                sum_to_one(r.labour_mix.values().copied(), &format!("recipe {} labour_mix", r.id))?;
+                r.labour_mix
+                    .iter()
+                    .map(|(name, share)| {
+                        labour_groups
+                            .iter()
+                            .position(|x| x == name)
+                            .map(|i| (LabourId(i as u8), *share))
+                            .ok_or_else(|| ConfigError::Invalid(format!("recipe {}: unknown labour group {name}", r.id)))
+                    })
+                    .collect::<Result<Vec<_>, _>>()?
+            },
         });
     }
     let st = graph_stages(&recipes, raw_goods.len());
@@ -535,7 +638,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             }
             Good {
                 id: g.id.clone(),
-                sector: g.sector as usize,
+                sector: good_sectors[gi],
                 energy: g.energy,
                 storable: g.storable,
                 sales_taxable: g.sales_taxable,
@@ -660,6 +763,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         income_shares,
         income0,
         opening_surplus: c.opening_income[1],
+        opening_public: c.opening_income[2],
     };
 
     let mut good_levers = Vec::new();
@@ -686,12 +790,35 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             require(recipes.iter().any(|r| r.id == *name), format!("company {}: unknown recipe {name}", co.id))?;
         }
     }
-    let directed = raw
-        .engine
-        .sector_names
+    let directed = sectors
         .iter()
-        .map(|s| lever(&format!("bank.directed_weight.{s}")))
-        .collect::<Result<Vec<_>, _>>()?;
+        .map(|s| {
+            let name = &raw.engine.sector_names[s.legacy];
+            let base = lever(&format!("bank.directed_weight.{name}"))?;
+            let own = if s.id == *name { None } else { Some(lever(&format!("bank.directed_weight.{}", s.id))?) };
+            Ok((base, own))
+        })
+        .collect::<Result<Vec<_>, ConfigError>>()?;
+    let capex_goods = match (&raw.firms.capex_construction_good, &raw.firms.capex_machinery_good) {
+        (Some(c), Some(m)) => Some((good(c)?, good(m)?)),
+        (None, None) => None,
+        _ => return invalid("capex_construction_good and capex_machinery_good go together"),
+    };
+    require((0.0..=1.0).contains(&raw.firms.capex_const_share), "capex_const_share must be in [0, 1]")?;
+    let plan_good = match &raw.fiscal.plan_good {
+        Some(n) => good(n)?,
+        None => capex_goods
+            .map(|c| c.0)
+            .or_else(|| raw_goods.iter().position(|g| !g.storable && g.sales_taxable))
+            .unwrap_or(0),
+    };
+    require(raw.underwriting.dscr_min > 0.0, "dscr_min must be > 0")?;
+    let rs = &raw.resolution;
+    require(rs.car_fail < rs.car_warn && rs.car_warn < rs.car_target, "resolution: car_fail < car_warn < car_target")?;
+    require(
+        raw.portfolio.class_share0.iter().all(|c| c.iter().all(|x| *x > 0.0) && (c.iter().sum::<f64>() - 1.0).abs() < 1e-6),
+        "portfolio.class_share0 rows must be positive and sum to 1",
+    )?;
     for name in [&raw.firms.pool_company, &raw.fdi.company] {
         require(raw.company.iter().any(|x| x.id == *name), format!("unknown company {name}"))?;
     }
@@ -710,6 +837,14 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     Ok(CompiledConfig {
         company_levers,
         directed,
+        sectors,
+        labour_groups,
+        underwriting: raw.underwriting,
+        distress: raw.distress,
+        resolution: raw.resolution,
+        fiscal: raw.fiscal,
+        capex_goods,
+        plan_good,
         firms: raw.firms,
         fdi: raw.fdi,
         fdi_recipes,

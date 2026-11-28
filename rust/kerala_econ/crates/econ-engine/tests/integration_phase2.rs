@@ -102,7 +102,12 @@ fn test_sol_engel_curve_shift() {
         "rubber_manufacturing", "textile_mills", "retail_services", "hydro_generation", "rubber_estates",
     ]
     .iter()
-    .map(|id| format!("[[recipe]]\nid = \"{id}\"\numax = 4.0\n"))
+    .map(|id| {
+        // Phase 4.5 (D-48): the lenders' coverage gate slows the power board's building in a boom, so the dams need
+        // more headroom for capacity to stay ample.
+        let umax = if *id == "hydro_generation" { 5.0 } else { 4.0 };
+        format!("[[recipe]]\nid = \"{id}\"\numax = {umax:?}\n")
+    })
     .collect();
     let mut poor = engine(Some(&overlay));
     let mut rich = poor.clone();

@@ -1,0 +1,99 @@
+# Overlay: a construction trade and a capital-goods industry, so that capital spending is demand for goods.
+# An overlay and not part of config/, which stays the Phase 1-4 fixture set. Every figure is a PLACEHOLDER.
+
+[firms]
+capex_construction_good = "construction"
+capex_machinery_good = "capital_machinery"
+capex_const_share = 0.70
+
+[[good]]
+id = "construction"
+sector = 8
+storable = false
+sales_taxable = false
+tradable_weight = 0.0
+base_price = 1.0
+init_inventory = 0.0
+inv_target_months = 0.0
+price_eta = 0.12
+price_clamp = 0.04
+cost_push_weight = 0.80
+
+[[good]]
+id = "capital_machinery"
+sector = 7
+storable = true
+sales_taxable = false
+tradable_weight = 0.0
+base_price = 1.0
+init_inventory = 100.0
+inv_target_months = 1.0
+price_eta = 0.12
+price_clamp = 0.04
+cost_push_weight = 0.75
+importable = true
+port_intensity = 0.20
+fx_class = "capital_machinery"
+armington_sigma = 2.5
+armington_share0 = 0.65
+max_deficit_import_share = 0.30
+
+[[commodity_world]]
+id = "capital_machinery"
+shock_group = "manufactures"
+shock_rho = 0.85
+shock_sigma = 0.02
+kerala_share0 = 0.0
+eps_d = 1.1
+eps_s = 0.9
+rival_lag_months = 24
+rival_lam_annual = 0.3
+
+[[region]]
+id = "uk_europe"
+supply_weights = { capital_machinery = 0.55 }
+
+[[region]]
+id = "usa_americas"
+supply_weights = { capital_machinery = 0.30 }
+
+[[region]]
+id = "ussr_comecon"
+supply_weights = { capital_machinery = 0.15 }
+
+[[recipe]]
+id = "building_trades"
+output_good = "construction"
+mode = "demand_led"
+init_capacity = 480.0
+umax = 1.25
+markup = 0.12
+wage_per_unit = 0.70
+rain_elasticity = 0.0
+tdl_base = 0.0
+essential_inputs = [{ good = "aluminium", qty = 0.01 }, { good = "electricity_ind", qty = 0.02 }]
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.services"
+icor = 1.5
+build_months = 6
+
+[[recipe]]
+id = "machine_shops"
+output_good = "capital_machinery"
+mode = "demand_led"
+init_capacity = 110.0
+umax = 1.20
+markup = 0.20
+wage_per_unit = 0.55
+rain_elasticity = 0.0
+tdl_base = 0.0
+essential_inputs = [{ good = "aluminium", qty = 0.03 }, { good = "electricity_ind", qty = 0.03 }]
+substitutable_inputs = []
+mat_eff_lever = "prod.eff.default"
+en_eff_lever = "prod.eff.default"
+tfp_lever = "prod.tfp.mfg"
+icor = 3.0
+build_months = 18
+fx_capex_share = 0.40

@@ -1,14 +1,29 @@
-//! Companies as sub-ledgers of the Firm sector: the cash-flow waterfall, insolvency, investment through a
-//! build pipeline behind a finance gate and an imported-machinery gate, state mandates and foreign direct investment.
+//! Companies as sub-ledgers of the Firm sector, each a set of plants with their own accounts: plant condition,
+//! operating accounts, the lenders' coverage test, investment through a build pipeline behind a finance gate and an
+//! imported-machinery gate, state mandates and foreign direct investment.
 //! Every company's deposits and loans sum to the Firm sector's ledger positions.
-use econ_config::{CompanyKind, CompiledConfig, ConfigError, RawCompany};
+use econ_config::{CompanyKind, CompiledConfig, ConfigError, RawCompany, COMPANY_FAMILIES};
 use econ_types::*;
 
 const TINY: f64 = 1e-12;
+/// A loan limit meaning "no limit from this test".
+pub const NO_LIMIT: f64 = f64::MAX;
 
-fn capital_per_unit(cfg: &CompiledConfig, recipe: usize) -> f64 {
+/// Book value of one unit a month of capacity, Rs lakh at cutover prices.
+pub fn capital_per_unit(cfg: &CompiledConfig, recipe: usize) -> f64 {
     let r = &cfg.recipes[recipe];
     r.icor * 12.0 * cfg.goods[r.output].base_price
+}
+
+/// A new plant in good condition, with an empty pipeline.
+pub fn facility(cfg: &CompiledConfig, recipe: usize, capacity: f64) -> Facility {
+    Facility {
+        recipe,
+        capacity,
+        condition: 1.0,
+        wip: vec![0.0; cfg.recipes[recipe].build_months],
+        ..Default::default()
+    }
 }
 
 /// A company from its blueprint, with no money yet.
@@ -21,9 +36,16 @@ pub fn from_raw(cfg: &CompiledConfig, raw: &RawCompany) -> Result<CompanyState, 
         .iter()
         .position(|b| b.id == raw.bank)
         .ok_or_else(|| bad(format!("company {}: unknown bank {}", raw.id, raw.bank)))?;
-    let mut capacity = vec![0.0; cfg.recipes.len()];
+    if !(raw.mgmt_efficiency > 0.0 && raw.mgmt_efficiency.is_finite()) {
+        return Err(bad(format!("company {}: mgmt_efficiency must be > 0", raw.id)));
+    }
+    let mut facilities: Vec<Facility> = Vec::new();
     for f in &raw.facilities {
-        capacity[recipe(&f.recipe)?] += f.capacity;
+        let i = recipe(&f.recipe)?;
+        match facilities.iter_mut().find(|x| x.recipe == i) {
+            Some(x) => x.capacity += f.capacity,
+            None => facilities.push(facility(cfg, i, f.capacity)),
+        }
     }
     let o = raw.ownership;
     Ok(CompanyState {
@@ -39,80 +61,129 @@ pub fn from_raw(cfg: &CompiledConfig, raw: &RawCompany) -> Result<CompanyState, 
         payout: raw.dividend_payout,
         reinvest_share: raw.reinvest_share,
         max_leverage: raw.max_leverage,
+        mgmt_efficiency: raw.mgmt_efficiency,
         can_expand: raw.can_expand_recipes.iter().map(recipe).collect::<Result<_, _>>()?,
-        capacity,
+        facilities,
         deposits: 0.0,
         wc_loan: 0.0,
         term_loan: 0.0,
         arrears_months: 0,
         util_cap: 1.0,
+        ebitda: 0.0,
+        merchant_cash: 0.0,
         op_cash: 0.0,
+        ebitda_ema: 0.0,
         running_cost: 0.0,
-        wip: Vec::new(),
+        dividend_freeze: 0,
+        dynamic_levers: None,
     })
 }
 
-/// Fills a recipe's pipeline with the replacement investment that keeps capacity level while new projects build.
-pub fn preload_pipeline(cfg: &CompiledConfig, c: &mut CompanyState, recipe: usize) {
-    let r = &cfg.recipes[recipe];
-    if c.wip.iter().any(|w| w.0 == recipe) {
-        return;
-    }
-    let each = c.capacity[recipe] * r.dep_annual / 12.0;
-    c.wip.push((recipe, vec![each; r.build_months]));
+/// Fills a plant's pipeline with the replacement investment that keeps capacity level while new projects build.
+pub fn preload_pipeline(cfg: &CompiledConfig, f: &mut Facility) {
+    let r = &cfg.recipes[f.recipe];
+    f.wip = vec![f.capacity * r.dep_annual / 12.0; r.build_months];
 }
 
 /// The cutover companies: configured ones, with the unowned capacity given to the pool company.
 pub fn cutover(cfg: &CompiledConfig, rec_capacity: &[f64], firm_deposits: f64, opening_surplus: f64) -> Vec<CompanyState> {
     let mut v: Vec<CompanyState> =
         cfg.companies.iter().map(|r| from_raw(cfg, r).expect("companies are checked at compile")).collect();
-    let pool = v.iter().position(|c| c.id == cfg.firms.pool_company).expect("checked at compile");
+    let pool = pool_index(cfg, &v);
     for (i, &cap) in rec_capacity.iter().enumerate() {
-        let named: f64 = v.iter().map(|c| c.capacity[i]).sum();
+        let named: f64 = v.iter().map(|c| c.capacity_of(i)).sum();
         if named > cap + TINY {
             // A recipe overlaid smaller than its named facilities: they shrink to fit.
             let k = cap / named;
-            v.iter_mut().for_each(|c| c.capacity[i] *= k);
-        } else {
-            v[pool].capacity[i] += cap - named;
+            v.iter_mut().flat_map(|c| &mut c.facilities).filter(|f| f.recipe == i).for_each(|f| f.capacity *= k);
+        } else if cap - named > TINY {
+            match v[pool].facilities.iter_mut().find(|f| f.recipe == i) {
+                Some(f) => f.capacity += cap - named,
+                None => v[pool].facilities.push(facility(cfg, i, cap - named)),
+            }
         }
     }
     let weight: f64 = cfg.companies.iter().map(|c| c.deposit_weight).sum();
-    let total_capital: f64 =
-        v.iter().map(|c| (0..rec_capacity.len()).map(|i| c.capacity[i] * capital_per_unit(cfg, i)).sum::<f64>()).sum();
+    let total_capital: f64 = v.iter().map(|c| capital_value(cfg, c)).sum();
     for (c, raw) in v.iter_mut().zip(&cfg.companies) {
         c.deposits = firm_deposits * raw.deposit_weight / weight.max(TINY);
         c.term_loan = raw.init_term_loan;
         c.wc_loan = raw.init_wc_loan;
-        let capital: f64 = (0..rec_capacity.len()).map(|i| c.capacity[i] * capital_per_unit(cfg, i)).sum();
-        c.op_cash = opening_surplus * capital / total_capital.max(TINY);
-        for i in 0..rec_capacity.len() {
-            if c.capacity[i] > 0.0 {
-                preload_pipeline(cfg, c, i);
-            }
-        }
+        c.op_cash = opening_surplus * capital_value(cfg, c) / total_capital.max(TINY);
+        c.ebitda = c.op_cash;
+        c.facilities.sort_by_key(|f| f.recipe);
+        c.facilities.iter_mut().for_each(|f| preload_pipeline(cfg, f));
     }
     v
 }
 
-pub fn recipe_capacity(companies: &[CompanyState], n: usize) -> Vec<f64> {
-    (0..n).map(|i| companies.iter().map(|c| c.capacity[i]).sum()).collect()
+pub fn pool_index(cfg: &CompiledConfig, companies: &[CompanyState]) -> usize {
+    companies.iter().position(|c| c.id == cfg.firms.pool_company).unwrap_or(0)
 }
 
-/// State share after the `own.state` lever, the other owners scaled to keep the total at 1.
-pub fn ownership(cfg: &CompiledConfig, c: &CompanyState, levers: &[f64]) -> [f64; N_OWNERS] {
-    let mut o = c.ownership;
-    if let Some(l) = cfg.company_levers.get(&c.id) {
-        let s = levers[l.state_share];
-        if s >= 0.0 {
-            let s = s.min(1.0);
-            let rest = 1.0 - o[0];
-            for k in 1..N_OWNERS {
-                o[k] = if rest > TINY { o[k] * (1.0 - s) / rest } else if k == 1 { 1.0 - s } else { 0.0 };
-            }
-            o[0] = s;
-        }
+fn working(companies: &[CompanyState]) -> impl Iterator<Item = (&CompanyState, &Facility)> {
+    companies.iter().flat_map(|c| c.facilities.iter().map(move |f| (c, f))).filter(|(_, f)| !f.mothballed)
+}
+
+pub fn recipe_capacity(companies: &[CompanyState], n: usize) -> Vec<f64> {
+    let mut v = vec![0.0; n];
+    working(companies).for_each(|(_, f)| v[f.recipe] += f.capacity);
+    v
+}
+
+/// (condition, management efficiency) of each recipe's working plant, capacity-weighted.
+pub fn plant_factors(companies: &[CompanyState], n: usize) -> (Vec<f64>, Vec<f64>) {
+    let (mut cap, mut sound, mut managed) = (vec![0.0; n], vec![0.0; n], vec![0.0; n]);
+    for (c, f) in working(companies) {
+        cap[f.recipe] += f.capacity;
+        sound[f.recipe] += f.capacity * f.condition;
+        managed[f.recipe] += f.capacity * f.condition * c.mgmt_efficiency;
     }
+    let condition = (0..n).map(|i| if cap[i] > TINY { sound[i] / cap[i] } else { 1.0 }).collect();
+    let mgmt = (0..n).map(|i| if sound[i] > TINY { managed[i] / sound[i] } else { 1.0 }).collect();
+    (condition, mgmt)
+}
+
+/// Book value of all a company's plant, mothballed included, Rs lakh at cutover prices.
+pub fn capital_value(cfg: &CompiledConfig, c: &CompanyState) -> f64 {
+    c.facilities.iter().map(|f| f.capacity * capital_per_unit(cfg, f.recipe)).sum()
+}
+
+/// A company's levers: [price cap, minimum utilisation, capital injection, state share (-1 = as it stands)].
+/// A company from the boot files reads the lever table; one spawned later carries its own.
+pub fn company_levers(cfg: &CompiledConfig, c: &CompanyState, levers: &[f64]) -> [f64; N_COMPANY_LEVERS] {
+    if let Some(v) = c.dynamic_levers {
+        return v;
+    }
+    match cfg.company_levers.get(&c.id) {
+        Some(l) => [levers[l.price_cap_rel], levers[l.min_util], levers[l.capex_inject], levers[l.state_share]],
+        None => default_company_levers(),
+    }
+}
+
+pub fn default_company_levers() -> [f64; N_COMPANY_LEVERS] {
+    let mut v = [0.0; N_COMPANY_LEVERS];
+    for (x, (_, d)) in v.iter_mut().zip(COMPANY_FAMILIES) {
+        *x = d;
+    }
+    v
+}
+
+/// Ownership with the state share set to `share`, the other owners scaled to keep the total at 1.
+pub fn with_state_share(ownership: [f64; N_OWNERS], share: f64) -> [f64; N_OWNERS] {
+    let mut o = ownership;
+    let s = share.clamp(0.0, 1.0);
+    let rest = 1.0 - o[0];
+    for k in 1..N_OWNERS {
+        o[k] = if rest > TINY {
+            o[k] * (1.0 - s) / rest
+        } else if k == 1 {
+            1.0 - s
+        } else {
+            0.0
+        };
+    }
+    o[0] = s;
     o
 }
 
@@ -125,19 +196,15 @@ pub fn mandates(cfg: &CompiledConfig, companies: &[CompanyState], levers: &[f64]
     let mut cap = vec![f64::INFINITY; cfg.goods.len()];
     let mut limit = vec![0.0; nr];
     for c in companies {
-        let l = cfg.company_levers.get(&c.id);
-        for i in 0..nr {
-            if c.capacity[i] <= 0.0 {
-                continue;
-            }
-            limit[i] += c.capacity[i] / total[i] * c.util_cap;
-            if let Some(l) = l {
-                floor[i] += levers[l.min_util].clamp(0.0, 1.0) * c.capacity[i];
-                // A cap binds the good's market price when this company holds most of the capacity.
-                if levers[l.price_cap_rel] > 0.0 && c.capacity[i] > 0.5 * total[i] {
-                    let g = cfg.recipes[i].output;
-                    cap[g] = cap[g].min(levers[l.price_cap_rel] * cfg.goods[g].base_price);
-                }
+        let [price_cap_rel, min_util, _, _] = company_levers(cfg, c, levers);
+        for f in c.facilities.iter().filter(|f| !f.mothballed && f.capacity > 0.0) {
+            let i = f.recipe;
+            limit[i] += f.capacity / total[i] * c.util_cap;
+            floor[i] += min_util.clamp(0.0, 1.0) * f.capacity;
+            // A cap binds the good's market price when this company holds most of the capacity.
+            if price_cap_rel > 0.0 && c.capacity_of(i) > 0.5 * total[i] {
+                let g = cfg.recipes[i].output;
+                cap[g] = cap[g].min(price_cap_rel * cfg.goods[g].base_price);
             }
         }
     }
@@ -149,40 +216,115 @@ pub fn mandates(cfg: &CompiledConfig, companies: &[CompanyState], levers: &[f64]
     (floor, cap, limit)
 }
 
-/// Splits the sector's actual operating cash over the companies: each gets the margin of its share of every recipe,
-/// and what is left over (unsold output, trade margins, procurement) follows revenue.
-pub fn allocate(
-    cfg: &CompiledConfig,
-    companies: &mut [CompanyState],
-    output: &[f64],
-    price: &[f64],
-    unit_input_cost: &[f64],
-    unit_wage: &[f64],
-    actual: f64,
-) -> Vec<f64> {
-    let total = recipe_capacity(companies, cfg.recipes.len());
-    let n = companies.len();
-    let (mut est, mut revenue, mut cost) = (vec![0.0; n], vec![0.0; n], vec![0.0; n]);
-    for (k, c) in companies.iter().enumerate() {
-        for (i, r) in cfg.recipes.iter().enumerate() {
-            if total[i] > TINY && c.capacity[i] > 0.0 {
-                let q = output[i] * c.capacity[i] / total[i];
-                revenue[k] += q * price[r.output];
-                cost[k] += q * (unit_input_cost[i] + unit_wage[i]);
-                est[k] += q * (price[r.output] - unit_input_cost[i] - unit_wage[i]);
+/// A month's maintenance of every plant: the bill is a share of book value; what a company cannot pay (or the
+/// lever withholds) wears the plant, and full payment repairs it. Returns each company's payments.
+pub fn maintain(cfg: &CompiledConfig, companies: &mut [CompanyState], price_level: f64, scale: f64) -> Vec<f64> {
+    let p = &cfg.firms;
+    let floor = cfg.engine.condition_min;
+    let rate = p.maint_rate_annual / 12.0;
+    companies
+        .iter_mut()
+        .map(|c| {
+            let due: Vec<f64> = c
+                .facilities
+                .iter()
+                .map(|f| if f.mothballed { 0.0 } else { rate * f.capacity * capital_per_unit(cfg, f.recipe) * price_level })
+                .collect();
+            let bill: f64 = due.iter().sum::<f64>() * scale.max(0.0);
+            let afford = if bill > TINY { (c.deposits.max(0.0) / bill).min(1.0) } else { 1.0 };
+            let mu = scale.max(0.0) * afford;
+            let mut paid = 0.0;
+            for (f, d) in c.facilities.iter_mut().zip(due) {
+                f.maintenance = d * mu;
+                paid += f.maintenance;
+                if !f.mothballed {
+                    let step = if mu < 1.0 { -p.cond_decay * (1.0 - mu) } else { p.cond_recover * mu };
+                    f.condition = (f.condition + step).clamp(floor, 1.0);
+                }
             }
+            paid
+        })
+        .collect()
+}
+
+/// The month's market figures the plant accounts are written from.
+pub struct Books<'a> {
+    /// Output by recipe, units.
+    pub output: &'a [f64],
+    /// Share of this month's home output and imports of each good that found a buyer, at most 1.
+    pub sell_through: &'a [f64],
+    /// Average price realised on a unit sold, at home or abroad, before indirect taxes, by good.
+    pub price: &'a [f64],
+    /// Duties paid on a unit sold, by good.
+    pub unit_tax: &'a [f64],
+    /// Input bill and wage bill per unit of output, by recipe.
+    pub unit_materials: &'a [f64],
+    pub unit_wage: &'a [f64],
+}
+
+/// Effective capacity of every plant `[company][plant]`: the weights that share a recipe's output over its plants.
+pub fn plant_weights(companies: &[CompanyState]) -> Vec<Vec<f64>> {
+    companies
+        .iter()
+        .map(|c| {
+            c.facilities
+                .iter()
+                .map(|f| if f.mothballed { 0.0 } else { f.capacity * f.condition * c.mgmt_efficiency })
+                .collect()
+        })
+        .collect()
+}
+
+/// Writes each plant's revenue, input, wage and tax lines (maintenance is already on it). `weights` are the
+/// effective capacities as they stood in production.
+pub fn facility_accounts(cfg: &CompiledConfig, companies: &mut [CompanyState], weights: &[Vec<f64>], books: &Books) {
+    let mut total = vec![0.0; cfg.recipes.len()];
+    for (c, w) in companies.iter().zip(weights) {
+        for (f, x) in c.facilities.iter().zip(w) {
+            total[f.recipe] += x;
         }
     }
-    let residual = actual - est.iter().sum::<f64>();
-    let all: f64 = revenue.iter().sum();
-    let pool = companies.iter().position(|c| c.id == cfg.firms.pool_company).unwrap_or(0);
-    for (k, c) in companies.iter_mut().enumerate() {
-        let share = if all > TINY { revenue[k] / all } else if k == pool { 1.0 } else { 0.0 };
-        c.op_cash = est[k] + residual * share;
-        c.running_cost = cost[k];
-        c.deposits += c.op_cash;
+    for (c, w) in companies.iter_mut().zip(weights) {
+        for (f, x) in c.facilities.iter_mut().zip(w) {
+            let i = f.recipe;
+            let r = &cfg.recipes[i];
+            let q = if total[i] > TINY { books.output[i] * x / total[i] } else { 0.0 };
+            let (mut revenue, mut tax) = (0.0, 0.0);
+            let outputs = std::iter::once((r.output, 1.0)).chain(r.byproducts.iter().map(|b| (b.good, b.qty)));
+            for (g, per_unit) in outputs {
+                let sold = q * per_unit * books.sell_through[g];
+                revenue += sold * books.price[g];
+                tax += sold * books.unit_tax[g];
+            }
+            f.revenue = revenue;
+            f.indirect_tax = tax;
+            f.materials = q * books.unit_materials[i];
+            f.wages = q * books.unit_wage[i];
+        }
     }
-    revenue
+}
+
+/// Posts the month's operating cash to the companies. Each company's EBITDA is the exact sum of its plants'.
+/// Maintenance is bought from the pool company's workshops. `actual` is the cash the whole sector really took in,
+/// less wages: what no plant's accounts explain (stock built or run down, resale of imports, trade margins) is the
+/// pool company's traders' margin, reported on its own line. Returns each company's sales.
+pub fn close_books(cfg: &CompiledConfig, companies: &mut [CompanyState], actual: f64) -> Vec<f64> {
+    let pool = pool_index(cfg, companies);
+    let workshop: f64 = companies.iter().flat_map(|c| &c.facilities).map(|f| f.maintenance).sum();
+    let plants: f64 = companies.iter().flat_map(|c| &c.facilities).map(Facility::ebitda).sum();
+    let merchant = actual - plants - workshop;
+    companies
+        .iter_mut()
+        .enumerate()
+        .map(|(k, c)| {
+            c.ebitda = c.facilities.iter().map(Facility::ebitda).sum();
+            c.merchant_cash = if k == pool { merchant } else { 0.0 };
+            c.op_cash = c.ebitda + if k == pool { merchant + workshop } else { 0.0 };
+            c.running_cost = c.facilities.iter().map(|f| f.materials + f.wages + f.maintenance).sum();
+            c.deposits += c.op_cash;
+            c.facilities.iter().map(|f| f.revenue).sum()
+        })
+        .collect()
 }
 
 /// What each owner is paid by one company this month.
@@ -201,14 +343,14 @@ pub fn profit_payout(cfg: &CompiledConfig, c: &CompanyState, levers: &[f64], int
     let tax = pretax * (levers[cfg.core.corp_rate] * cfg.firms.corp_tax_by_kind[c.kind as usize]).clamp(0.0, 1.0);
     // Nothing is paid out of money the company does not hold.
     let free = (c.deposits - interest - amortisation - tax).max(0.0);
-    let dividend = (c.payout * (pretax - tax)).clamp(0.0, free);
-    let o = ownership(cfg, c, levers);
-    Payout { tax: tax.min(c.deposits.max(0.0)), gov: dividend * o[0], hh: dividend * o[1],
-        abroad: dividend * (o[2] + o[3]) * (1.0 - c.reinvest_share) }
-}
-
-fn capital_value(cfg: &CompiledConfig, c: &CompanyState) -> f64 {
-    (0..cfg.recipes.len()).map(|i| c.capacity[i] * capital_per_unit(cfg, i)).sum()
+    let dividend = if c.dividend_freeze > 0 { 0.0 } else { (c.payout * (pretax - tax)).clamp(0.0, free) };
+    let o = c.ownership;
+    Payout {
+        tax: tax.min(c.deposits.max(0.0)),
+        gov: dividend * o[0],
+        hh: dividend * o[1],
+        abroad: dividend * (o[2] + o[3]) * (1.0 - c.reinvest_share),
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -220,18 +362,19 @@ pub struct Wish {
     pub expansion: f64,
 }
 
-/// Desired investment: replacement everywhere a company has capacity, and expansion in its most rewarding recipe.
+/// Desired investment: replacement everywhere a company has working plant, and expansion in its most rewarding recipe.
 pub fn desired(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64], margin: &[f64], levers: &[f64], real_rate: f64) -> Vec<Wish> {
     let f = &cfg.firms;
     let mut out = Vec::new();
     for (k, c) in companies.iter().enumerate() {
         let mut best: Option<(f64, usize)> = None;
         for &i in &c.can_expand {
-            if c.capacity[i] <= 0.0 {
+            let cap = c.capacity_of(i);
+            if cap <= 0.0 {
                 continue;
             }
             // Annual operating margin over the book value of the capacity.
-            let profit = margin[i] * 12.0 * c.capacity[i] * util[i] / (c.capacity[i] * capital_per_unit(cfg, i)).max(TINY);
+            let profit = margin[i] * 12.0 * cap * util[i] / (cap * capital_per_unit(cfg, i)).max(TINY);
             let pull = f.alpha_util * (util[i] - f.target_utilisation)
                 + f.alpha_profit * (profit - real_rate - f.risk_premium);
             if pull > best.map_or(0.0, |b| b.0) {
@@ -239,10 +382,11 @@ pub fn desired(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64], m
             }
         }
         for i in 0..cfg.recipes.len() {
-            if c.capacity[i] <= 0.0 {
+            let cap = c.capacity_of(i);
+            if cap <= 0.0 {
                 continue;
             }
-            let book = c.capacity[i] * capital_per_unit(cfg, i);
+            let book = cap * capital_per_unit(cfg, i);
             let replacement = book * cfg.recipes[i].dep_annual / 12.0;
             let expansion = match best {
                 Some((pull, j)) if j == i => {
@@ -264,7 +408,37 @@ pub fn own_funds(cfg: &CompiledConfig, c: &CompanyState, rate: f64) -> f64 {
 }
 
 pub fn leverage_room(cfg: &CompiledConfig, c: &CompanyState) -> f64 {
-    (c.max_leverage * capital_value(cfg, c) - c.wc_loan - c.term_loan).max(0.0)
+    (c.max_leverage * capital_value(cfg, c).max(1.0) - c.wc_loan - c.term_loan).max(0.0)
+}
+
+/// Debts over the book value of plant.
+pub fn leverage(cfg: &CompiledConfig, c: &CompanyState) -> f64 {
+    (c.wc_loan + c.term_loan) / capital_value(cfg, c).max(1.0)
+}
+
+/// Debt-service coverage: earnings over service, 999 when nothing is due.
+pub fn coverage(earnings: f64, service: f64) -> f64 {
+    if service > TINY {
+        (earnings / service).min(999.0)
+    } else {
+        999.0
+    }
+}
+
+/// The largest new loan L that keeps (earnings + gain L) / (service + due L) at or above `min`: `gain` is the extra
+/// monthly earnings and `due` the extra monthly debt service per rupee lent. A company already below `min` gets
+/// nothing.
+pub fn covered_loan(earnings: f64, service: f64, gain: f64, due: f64, min: f64) -> f64 {
+    let headroom = earnings - min * service;
+    if headroom < 0.0 {
+        return 0.0;
+    }
+    let slope = min * due - gain;
+    if slope <= TINY {
+        NO_LIMIT
+    } else {
+        headroom / slope
+    }
 }
 
 /// The imported-machinery gate: the imported slice of a project needs capital-goods licences.
@@ -272,37 +446,38 @@ pub fn licence_scale(fx_share: f64, licence: f64) -> f64 {
     1.0 - fx_share * (1.0 - licence.clamp(0.0, 1.0))
 }
 
-/// Puts a funded project (real value at cutover prices) into the recipe's pipeline.
-pub fn push_project(cfg: &CompiledConfig, c: &mut CompanyState, recipe: usize, real_value: f64) {
-    let n = cfg.recipes[recipe].build_months;
+/// Puts a funded project (real value at cutover prices) into the pipeline of the company's first working plant of
+/// the recipe, `build_months` from completion. A company without one gets a new, empty plant.
+pub fn push_project(cfg: &CompiledConfig, c: &mut CompanyState, recipe: usize, real_value: f64, build_months: usize) {
     let units = real_value / capital_per_unit(cfg, recipe);
-    match c.wip.iter_mut().find(|w| w.0 == recipe) {
-        Some(w) => w.1[n - 1] += units,
+    let k = match c.facilities.iter().position(|f| f.recipe == recipe && !f.mothballed) {
+        Some(k) => k,
         None => {
-            let mut ring = vec![0.0; n];
-            ring[n - 1] = units;
-            c.wip.push((recipe, ring));
+            c.facilities.push(facility(cfg, recipe, 0.0));
+            c.facilities.len() - 1
         }
+    };
+    let ring = &mut c.facilities[k].wip;
+    let n = build_months.max(1);
+    if ring.len() < n {
+        ring.resize(n, 0.0);
     }
+    ring[n - 1] += units;
 }
 
-/// Month end: capacity wears and the oldest cohort of each pipeline comes on stream.
+/// Month end: working capacity wears and the oldest cohort of each pipeline comes on stream.
 pub fn mature(cfg: &CompiledConfig, companies: &mut [CompanyState]) {
-    for c in companies {
-        let wear: Vec<f64> = (0..c.capacity.len()).map(|i| c.capacity[i] * cfg.recipes[i].dep_annual / 12.0).collect();
-        for (cap, w) in c.capacity.iter_mut().zip(wear) {
-            *cap -= w;
-        }
-        for (i, ring) in &mut c.wip {
-            c.capacity[*i] += ring[0];
-            ring.remove(0);
-            ring.push(0.0);
+    for f in companies.iter_mut().flat_map(|c| &mut c.facilities).filter(|f| !f.mothballed) {
+        f.capacity -= f.capacity * cfg.recipes[f.recipe].dep_annual / 12.0;
+        if !f.wip.is_empty() {
+            f.capacity += f.wip.remove(0);
+            f.wip.push(0.0);
         }
     }
 }
 
 pub fn pipeline_units(c: &CompanyState) -> f64 {
-    c.wip.iter().map(|w| w.1.iter().sum::<f64>()).sum()
+    c.facilities.iter().map(|f| f.wip.iter().sum::<f64>()).sum()
 }
 
 /// Kerala's attractiveness and the share of the monthly world pool of foreign investment it wins.

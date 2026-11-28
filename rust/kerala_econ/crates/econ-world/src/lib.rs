@@ -365,6 +365,66 @@ pub fn clear_port(
     PortClearing { demand: food + other, food_ratio, other_ratio }
 }
 
+/// Rupee cost of imports (price, tariff excluded, region freight in) and export earnings of one month's flows.
+fn flow_values(cfg: &CompiledConfig, q: &Quote, good: usize, region: usize, imported: f64, exported: f64) -> (f64, f64) {
+    let reg = &cfg.world.regions[region];
+    let border = q.fx_rate * reg.fx_rel_base * q.price[good];
+    (imported * (border + reg.base_freight), exported * (border - reg.base_freight).max(0.0))
+}
+
+/// Payments abroad that reserves can still cover without crossing the floor (infinite with the floor off).
+pub fn fx_headroom(cfg: &CompiledConfig, reserves: f64) -> f64 {
+    if cfg.world.fx.hard_floor_on {
+        (reserves - cfg.world.fx.fx_hard_floor).max(0.0)
+    } else {
+        f64::INFINITY
+    }
+}
+
+/// Cuts this month's imports so that reserves plus export earnings less the import bill stay at or above the floor.
+/// Essential food is cleared first; the other imports share what is left. Returns whether anything was cut.
+pub fn apply_fx_floor(
+    cfg: &CompiledConfig,
+    q: &Quote,
+    exports: &[Vec<f64>],
+    imports: &mut [Vec<f64>],
+    reserves: f64,
+) -> bool {
+    let (mut earned, mut food, mut other) = (0.0, 0.0, 0.0);
+    for g in 0..cfg.goods.len() {
+        for r in 0..cfg.world.regions.len() {
+            let (cost, fob) = flow_values(cfg, q, g, r, imports[g][r], exports[g][r]);
+            earned += fob;
+            if cfg.goods[g].fx_class == 0 {
+                food += cost;
+            } else {
+                other += cost;
+            }
+        }
+    }
+    if !cfg.world.fx.hard_floor_on {
+        return false;
+    }
+    let headroom = (reserves + earned - cfg.world.fx.fx_hard_floor).max(0.0);
+    // A hair inside the headroom, so that rounding cannot take reserves through the floor.
+    let share = |bill: f64, room: f64| if bill > room { (room / bill) * (1.0 - 1e-12) } else { 1.0 };
+    let food_kept = share(food, headroom);
+    let other_kept = share(other, (headroom - food * food_kept).max(0.0));
+    for (g, by_region) in imports.iter_mut().enumerate() {
+        let kept = if cfg.goods[g].fx_class == 0 { food_kept } else { other_kept };
+        by_region.iter_mut().for_each(|x| *x *= kept);
+    }
+    food_kept < 1.0 || other_kept < 1.0
+}
+
+/// The rupee bill of this month's essential food imports.
+pub fn food_bill(cfg: &CompiledConfig, q: &Quote, imports: &[Vec<f64>]) -> f64 {
+    (0..cfg.goods.len())
+        .filter(|&g| cfg.goods[g].fx_class == 0)
+        .map(|g| (0..cfg.world.regions.len()).map(|r| flow_values(cfg, q, g, r, imports[g][r], 0.0).0).sum::<f64>())
+        .sum()
+}
+
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Cover {
     pub months: f64,
@@ -395,7 +455,8 @@ pub fn close(cfg: &CompiledConfig, ws: &mut WorldState, levers: &[f64], exports:
         let ramp = (4.0 * x - position).clamp(0.0, 1.0);
         ws.licence[class] = f.licence_floor[class] + (1.0 - f.licence_floor[class]) * ramp;
     }
-    ws.licence[0] = if reserves > 0.0 { 1.0 } else { 0.0 };
+    // With the hard floor on, food is rationed by the floor itself, which reads this month's export earnings.
+    ws.licence[0] = if f.hard_floor_on || reserves > 0.0 { 1.0 } else { 0.0 };
     let crisis = months < f.cover_halt_months;
     if crisis && levers[cfg.core.fx_auto_on] > 0.5 {
         ws.peg_step *= 1.0 + levers[cfg.core.fx_auto_step].max(0.0);

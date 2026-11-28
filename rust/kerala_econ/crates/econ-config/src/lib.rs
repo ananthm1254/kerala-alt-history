@@ -8,10 +8,13 @@ mod compile;
 mod finance;
 mod raw;
 mod world;
-pub use finance::{CompanyKind, FdiParams, FinanceParams, FirmParams, Ownership, PortfolioParams, RawBank, RawCompany, RawFacility};
+pub use finance::{
+    CompanyKind, Distress, FdiParams, FinanceParams, FirmParams, Fiscal, Ownership, PortfolioParams, RawBank, RawCompany,
+    RawFacility, Resolution, Underwriting,
+};
 pub use compile::*;
 pub use world::{Commodity, FxParams, Region, TradeParams, World};
-pub use raw::{BufferStock, ByClass, EngineParams, Opening, Rationing};
+pub use raw::{BufferStock, ByClass, EngineParams, Opening, PriceRule, Rationing};
 
 pub const CONFIG_FILES: [&str; 9] = [
     "engine.toml",

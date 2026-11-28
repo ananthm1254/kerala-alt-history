@@ -174,8 +174,11 @@ fn test_bank_car_slr_credit_rationing_and_directed_credit() {
     assert!(tight.iter().all(|m| m.companies.iter().all(|c| c.deposits >= -1e-9)));
 
     // The pool company and the factories' lender: send rationed term credit to manufacturing.
+    // Phase 4.5 (D-48): directed weights only matter when bank capital is what binds. The smelter's lender is made
+    // thinner, and the coverage gate (tested in integration_phase4_5.rs) is off, or it would refuse the smelter first.
     let overlay = format!(
-        "{THIN_BANKS}\n[[company]]\nid = \"alupuram_smelter\"\nbank = \"other_banks\"\n"
+        "{}\n[[company]]\nid = \"alupuram_smelter\"\nbank = \"other_banks\"\n[underwriting]\non = false\n",
+        THIN_BANKS.replace("opening_equity = 330.0", "opening_equity = 210.0")
     );
     let (e, input) = warmed(Some(&overlay), 6);
     let share = |o: &[MonthlyOutput]| {
@@ -213,7 +216,8 @@ fn test_firm_insolvency_npl_and_bank_equity_hit() {
 fn test_sovereign_debt_service_and_monetisation_flag() {
     let (e, input) = warmed(None, 6);
     let mut big = input.clone();
-    big.public_wage_bill *= 2.0;
+    // Phase 4.5 (D-48): tripled (was doubled). With company borrowing gated, the banks absorb more of a deficit.
+    big.public_wage_bill *= 3.0;
     let a = go(&e, 60, &input);
     let b = go(&e, 60, &big);
     let (x, y) = (a.last().unwrap(), b.last().unwrap());

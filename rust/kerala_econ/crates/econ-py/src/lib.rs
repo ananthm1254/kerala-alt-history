@@ -39,6 +39,10 @@ impl Engine {
         self.inner.spawn_company_toml(blueprint).map_err(value_err)
     }
 
+    fn add_facility_project(&mut self, company_id: &str, recipe_id: &str, capex_lakh: f64, build_months: u16) -> PyResult<()> {
+        self.inner.add_facility_project(company_id, recipe_id, capex_lakh, build_months).map_err(value_err)
+    }
+
     fn restore_bytes(&mut self, blob: &[u8]) -> PyResult<()> {
         self.inner.restore_bytes(blob).map_err(value_err)
     }

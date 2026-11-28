@@ -27,6 +27,8 @@ pub fn income(
     dividends: f64,
     public: f64,
     remittances: &[f64],
+    // Untaxed informal and chitty returns by cell, or none.
+    chitty: &[f64],
 ) -> Income {
     let b = &cfg.buffer;
     let m = (st.month - 1) as usize;
@@ -53,7 +55,7 @@ pub fn income(
         let earned: f64 = parts.iter().sum();
         // Remittances are untaxed and kept outside disposable income.
         let tax = earned * (b.by_class.pit_rate[k] * levers[cfg.core.pit_scale]).clamp(0.0, 1.0);
-        let yd = earned - tax;
+        let yd = earned - tax + chitty.get(i).copied().unwrap_or(0.0);
         let ring = &mut st.hh_inc_ring[i * RING..(i + 1) * RING];
         let mean = ring.iter().sum::<f64>() / RING as f64;
         let season = if mean > TINY { (ring[m] / mean).clamp(lo, hi) } else { 1.0 };

@@ -118,25 +118,71 @@ fn utilities(cfg: &CompiledConfig, r: &Rates, pi: f64, trust: f64) -> [f64; N_AS
     u
 }
 
-/// Softmax constants that make the cutover shares the target at the cutover's rates, no inflation and full trust.
-pub fn asset_constants(cfg: &CompiledConfig, levers: &[f64]) -> [f64; N_ASSETS] {
-    let u = utilities(cfg, &rates(cfg, levers), 0.0, 1.0);
-    let mut k = [0.0; N_ASSETS];
-    for a in 0..N_ASSETS {
-        k[a] = cfg.portfolio.share0[a].ln() - u[a];
-    }
-    k
+pub const N_CLASSES: usize = 6;
+
+fn normalised(mut s: [f64; N_ASSETS]) -> [f64; N_ASSETS] {
+    let total: f64 = s.iter().sum();
+    s.iter_mut().for_each(|x| *x /= total.max(TINY));
+    s
 }
 
-pub fn target_shares(cfg: &CompiledConfig, fin: &FinanceState, r: &Rates, pi: f64, trust: f64) -> [f64; N_ASSETS] {
-    let u = utilities(cfg, r, pi, trust);
-    let mut s = [0.0; N_ASSETS];
-    for a in 0..N_ASSETS {
-        s[a] = (fin.asset_const[a] + u[a]).exp();
+/// Softmax constants of each household class. The class mixes are fitted so that, weighted by the classes' opening
+/// wealth, they give exactly the cutover shares at the cutover's rates, no inflation and full trust. With
+/// `portfolio.by_class` off every class holds the aggregate mix.
+pub fn class_constants(cfg: &CompiledConfig, levers: &[f64], class_wealth: &[f64; N_CLASSES]) -> Vec<[f64; N_ASSETS]> {
+    let p = &cfg.portfolio;
+    let u = utilities(cfg, &rates(cfg, levers), 0.0, 1.0);
+    let total: f64 = class_wealth.iter().sum();
+    let base: Vec<[f64; N_ASSETS]> =
+        (0..N_CLASSES).map(|k| if p.by_class { p.class_share0[k] } else { p.share0 }).collect();
+    let mut tilt = [1.0; N_ASSETS];
+    let fitted = |k: usize, tilt: &[f64; N_ASSETS]| {
+        let mut s = base[k];
+        s.iter_mut().zip(tilt).for_each(|(x, m)| *x *= m);
+        normalised(s)
+    };
+    for _ in 0..200 {
+        let mut mix = [0.0; N_ASSETS];
+        for k in 0..N_CLASSES {
+            let s = fitted(k, &tilt);
+            (0..N_ASSETS).for_each(|a| mix[a] += class_wealth[k] / total.max(TINY) * s[a]);
+        }
+        (0..N_ASSETS).for_each(|a| tilt[a] *= p.share0[a] / mix[a].max(TINY));
     }
-    let total: f64 = s.iter().sum();
-    s.iter_mut().for_each(|x| *x /= total);
-    s
+    (0..N_CLASSES)
+        .map(|k| {
+            let s = fitted(k, &tilt);
+            let mut c = [0.0; N_ASSETS];
+            (0..N_ASSETS).for_each(|a| c[a] = s[a].ln() - u[a]);
+            c
+        })
+        .collect()
+}
+
+/// Target shares of each class, and of households together weighted by the classes' wealth.
+pub fn target_shares(
+    cfg: &CompiledConfig,
+    fin: &FinanceState,
+    r: &Rates,
+    pi: f64,
+    trust: f64,
+    class_wealth: &[f64; N_CLASSES],
+) -> ([f64; N_ASSETS], Vec<[f64; N_ASSETS]>) {
+    let u = utilities(cfg, r, pi, trust);
+    let rows: Vec<[f64; N_ASSETS]> = fin
+        .class_const
+        .iter()
+        .map(|c| {
+            let mut s = [0.0; N_ASSETS];
+            (0..N_ASSETS).for_each(|a| s[a] = (c[a] + u[a]).exp());
+            normalised(s)
+        })
+        .collect();
+    let mut mix = [0.0; N_ASSETS];
+    for (k, row) in rows.iter().enumerate() {
+        (0..N_ASSETS).for_each(|a| mix[a] += class_wealth[k] * row[a]);
+    }
+    (normalised(mix), rows)
 }
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -155,6 +201,8 @@ pub fn rebalance(
     target: [f64; N_ASSETS],
     gold_price: f64,
     gold_licence: f64,
+    // The most that may be spent on imported gold this month (the reserve headroom).
+    gold_limit: f64,
 ) -> Rebalance {
     let now = holdings(ledger, fin.gold_qty * gold_price);
     let total: f64 = now.iter().sum();
@@ -164,7 +212,7 @@ pub fn rebalance(
         change[a] = speed * (target[a] * total - now[a]);
     }
     if change[4] > 0.0 {
-        change[4] *= gold_licence.clamp(0.0, 1.0);
+        change[4] = (change[4] * gold_licence.clamp(0.0, 1.0)).min(gold_limit.max(0.0));
     }
     // Moves out of deposits cannot overdraw them.
     let out: f64 = change.iter().filter(|x| **x > 0.0).sum();

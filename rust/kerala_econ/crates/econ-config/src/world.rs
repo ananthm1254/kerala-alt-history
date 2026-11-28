@@ -19,6 +19,11 @@ pub struct FxParams {
     pub licence_floor: [f64; 5],
     #[serde(default)]
     pub price_history_csv: String,
+    /// Payments abroad are cut within the month so that reserves never fall below the floor.
+    #[serde(default = "yes")]
+    pub hard_floor_on: bool,
+    #[serde(default)]
+    pub fx_hard_floor: f64,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -53,6 +58,10 @@ pub struct RawRegion {
     pub demand_weights: BTreeMap<String, f64>,
     #[serde(default)]
     pub supply_weights: BTreeMap<String, f64>,
+}
+
+fn yes() -> bool {
+    true
 }
 
 fn default_clamp() -> [f64; 2] {

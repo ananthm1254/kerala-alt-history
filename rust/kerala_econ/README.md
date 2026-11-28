@@ -1,6 +1,7 @@
 # kerala_econ
 
-Rust economic engine, Phases 1 to 4 (`docs/new_engine/phase1_2.md`, `phase3_4.md`). Changes from those specs: `DEVIATIONS.md`.
+Rust economic engine, Phases 1 to 4.5 (`docs/new_engine/phase1_2.md`, `phase3_4.md`, `phase_4_5_5_6.md`; latest report `phase4_5_REPORT.md`). Changes from those specs: `DEVIATIONS.md`.
+`config/kerala_full/` is the researched catalogue (`tools/gen_kerala_full.py`, `tools/validate_catalog.py`); the engine cannot load it yet.
 It is **not calibrated** and is not the engine of record. The legacy Python core v3 is.
 
 ## Engine switch

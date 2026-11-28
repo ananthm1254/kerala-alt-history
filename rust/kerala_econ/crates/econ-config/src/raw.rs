@@ -3,7 +3,9 @@ use std::collections::BTreeMap;
 
 use serde::Deserialize;
 
-use crate::finance::{FdiParams, FinanceParams, FirmParams, PortfolioParams, RawBank, RawCompany};
+use crate::finance::{
+    Distress, FdiParams, FinanceParams, FirmParams, Fiscal, PortfolioParams, RawBank, RawCompany, Resolution, Underwriting,
+};
 use crate::world::{FxParams, RawCommodity, RawRegion, RawShocks, TradeParams};
 
 #[derive(Copy, Clone, Debug, Deserialize, PartialEq)]
@@ -13,9 +15,32 @@ pub enum Rationing {
     Priority,
 }
 
+#[derive(Copy, Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+pub enum PriceRule {
+    /// Bounded flow-gap and inventory-gap pressure: bigger shortages move prices more.
+    #[default]
+    FlowInventory,
+    /// The Phase 1-4 rule: log of demand over stock-adjusted supply.
+    LogRatio,
+}
+
+fn default_flow_weight() -> f64 {
+    0.70
+}
+fn default_inv_weight() -> f64 {
+    0.30
+}
+
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct EngineParams {
+    #[serde(default)]
+    pub price_rule: PriceRule,
+    #[serde(default = "default_flow_weight")]
+    pub price_flow_weight: f64,
+    #[serde(default = "default_inv_weight")]
+    pub price_inv_weight: f64,
     pub base_year: i32,
     pub base_month: u8,
     pub ledger_tol: f64,
@@ -59,6 +84,27 @@ pub struct EngineParams {
     pub rationing: Rationing,
 }
 
+/// A good's sector: a registry id, or (with no `[[sector]]` registry) a legacy sector number.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(untagged)]
+pub enum SectorRef {
+    Legacy(u16),
+    Named(String),
+}
+
+/// An entry of the optional sector registry. Other keys are catalogue metadata.
+#[derive(Clone, Debug, Deserialize)]
+pub struct RawSector {
+    pub id: String,
+    pub legacy_13_sector: u16,
+}
+
+/// An entry of the optional labour-group registry. Other keys are catalogue metadata.
+#[derive(Clone, Debug, Deserialize)]
+pub struct RawLabour {
+    pub id: String,
+}
+
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawGood {
@@ -67,7 +113,7 @@ pub struct RawGood {
     #[serde(default)]
     #[allow(dead_code)]
     pub tier: u8,
-    pub sector: u8,
+    pub sector: SectorRef,
     /// Share of closing stock lost each month.
     #[serde(default)]
     pub spoilage_rate: f64,
@@ -190,6 +236,9 @@ pub struct RawRecipe {
     /// Share of capital spending that is imported machinery.
     #[serde(default)]
     pub fx_capex_share: f64,
+    /// Share of the wage bill by labour group (default: all in the first group).
+    #[serde(default)]
+    pub labour_mix: BTreeMap<String, f64>,
     /// Monthly output factors of a supply-led recipe (default all 1).
     #[serde(default)]
     pub season: Option<[f64; 12]>,
@@ -296,6 +345,18 @@ pub struct RawLever {
 #[serde(deny_unknown_fields)]
 pub struct RawConfig {
     pub engine: EngineParams,
+    #[serde(default)]
+    pub sector: Vec<RawSector>,
+    #[serde(default)]
+    pub labour_division: Vec<RawLabour>,
+    #[serde(default)]
+    pub underwriting: Underwriting,
+    #[serde(default)]
+    pub distress: Distress,
+    #[serde(default)]
+    pub resolution: Resolution,
+    #[serde(default)]
+    pub fiscal: Fiscal,
     pub good: Vec<RawGood>,
     pub recipe: Vec<RawRecipe>,
     pub buffer_stock: BufferStock,

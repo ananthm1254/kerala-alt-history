@@ -1,7 +1,7 @@
 //! The monthly tick: resolve levers, produce, pay incomes, form demand, clear, settle, fund, assert.
 use std::path::Path;
 
-use econ_config::{CompiledConfig, ConfigCompiler, ConfigError, RawCompany};
+use econ_config::{CompiledConfig, ConfigCompiler, ConfigError, RawCompany, COMPANY_FAMILIES};
 use econ_finance as fin;
 use econ_firms as firms;
 use econ_households as hh;
@@ -11,9 +11,10 @@ use econ_world as world;
 
 mod capital;
 mod init;
+mod policy;
 
 /// Snapshot format tag; blobs of another layout are refused.
-const SNAPSHOT_TAG: &[u8; 4] = b"KE04";
+const SNAPSHOT_TAG: &[u8; 4] = b"KE05";
 
 const TINY: f64 = 1e-12;
 
@@ -61,7 +62,8 @@ impl Engine {
 
     /// Adds companies from `[[company]]` blueprints (an Act or a new project). Their opening money is paid in by
     /// their owners: the Treasury, households and abroad; opening loans come from their bank. Their plant stands
-    /// at once. Lever families (`soe.*`, `own.*`) exist only for companies in the boot files.
+    /// at once. A spawned company carries its own `soe.*` and `own.state.*` levers: a lever patch naming it sets one,
+    /// and the value stays until patched again.
     pub fn spawn_company_toml(&mut self, blueprint: &str) -> Result<(), EconError> {
         let bad = |m: String| EconError::BadInput(m);
         #[derive(serde::Deserialize)]
@@ -76,10 +78,10 @@ impl Engine {
                 return Err(bad(format!("company {} exists already", raw.id)));
             }
             let mut c = firms::from_raw(&self.cfg, raw).map_err(|e| bad(e.to_string()))?;
-            for i in 0..c.capacity.len() {
-                if c.capacity[i] > 0.0 {
-                    firms::preload_pipeline(&self.cfg, &mut c, i);
-                }
+            c.facilities.iter_mut().for_each(|f| firms::preload_pipeline(&self.cfg, f));
+            // A company of the boot files that is spawned again after an overlay keeps the file levers.
+            if !self.cfg.company_levers.contains_key(&c.id) {
+                c.dynamic_levers = Some(firms::default_company_levers());
             }
             use Institution::*;
             use Instrument::*;
@@ -106,6 +108,37 @@ impl Engine {
         fin::fund_deficit(&self.cfg, &mut next.ledger, &mut next.finance, &self.levers);
         next.rec_capacity = firms::recipe_capacity(&next.finance.companies, self.cfg.recipes.len());
         self.st = next;
+        Ok(())
+    }
+
+    /// Orders a new plant, or an extension, from outside the market's own investment plans. It is carried out in the
+    /// next tick: paid from the company's free cash, then from term credit behind the lenders' gates, subject to
+    /// machinery licences, and it comes on stream `build_months` later.
+    pub fn add_facility_project(
+        &mut self,
+        company_id: &str,
+        recipe_id: &str,
+        capex_lakh: f64,
+        build_months: u16,
+    ) -> Result<(), EconError> {
+        let bad = |m: String| EconError::BadInput(m);
+        let company = self
+            .st
+            .finance
+            .companies
+            .iter()
+            .position(|c| c.id == company_id)
+            .ok_or_else(|| bad(format!("unknown company {company_id}")))?;
+        let recipe = self.cfg.recipe_id(recipe_id).ok_or_else(|| bad(format!("unknown recipe {recipe_id}")))?;
+        if !(capex_lakh > 0.0 && capex_lakh.is_finite() && build_months >= 1) {
+            return Err(bad("a project needs positive capital spending and at least a month to build".into()));
+        }
+        self.st.finance.pending.push(PendingProject {
+            company,
+            recipe,
+            capex: capex_lakh,
+            build_months: build_months as usize,
+        });
         Ok(())
     }
 
@@ -136,6 +169,13 @@ impl Engine {
             if !v.is_empty() && (v.len() != N_CELLS || v.iter().any(|x| !x.is_finite() || *x < 0.0)) {
                 return bad(format!("{name} needs {N_CELLS} finite non-negative values, or none"));
             }
+        }
+        let n = input.sector_lost_days.len();
+        if n != 0 && n != N_LEGACY_SECTORS && n != self.cfg.sectors.len() {
+            return bad(format!(
+                "sector_lost_days needs {} values (by sector), {N_LEGACY_SECTORS} (by legacy sector) or none",
+                self.cfg.sectors.len()
+            ));
         }
         let numbers = input
             .sector_lost_days
@@ -181,9 +221,23 @@ impl Engine {
         st.month_idx += 1;
         st.year = year;
         st.month = month;
-        cfg.resolve_levers(st.month_idx as i32, &input.lever_patches, &mut self.levers)
+        let patches = apply_company_patches(cfg, st, &input.lever_patches)?;
+        cfg.resolve_levers(st.month_idx as i32, &patches, &mut self.levers)
             .map_err(|e| EconError::BadInput(e.to_string()))?;
+        policy::debt_rule(cfg, st, &mut self.levers);
         let levers = &self.levers;
+        let lost_days: Vec<f64> = {
+            let given = &input.sector_lost_days;
+            cfg.sectors
+                .iter()
+                .enumerate()
+                .map(|(i, s)| {
+                    let column = if given.len() == cfg.sectors.len() { i } else { s.legacy };
+                    given.get(column).copied().unwrap_or(0.0)
+                })
+                .collect()
+        };
+        let nationalisation_comp = policy::nationalise(cfg, st, levers);
         if !input.cell_persons.is_empty() {
             st.hh_persons.copy_from_slice(&input.cell_persons);
         }
@@ -206,9 +260,12 @@ impl Engine {
 
         // Capacity is the sum of the companies' plant.
         st.rec_capacity = firms::recipe_capacity(&st.finance.companies, cfg.recipes.len());
+        let (condition, mgmt) = firms::plant_factors(&st.finance.companies, cfg.recipes.len());
+        st.rec_condition = condition;
+        let plant_weights = firms::plant_weights(&st.finance.companies);
         let rates = fin::rates(cfg, levers);
         let (floor, price_cap, limit) = firms::mandates(cfg, &st.finance.companies, levers);
-        let controls = prod::Controls { floor, limit, price_cap };
+        let controls = prod::Controls { floor, limit, price_cap, mgmt };
 
         // 2. Production, with export diversion between its stages.
         let p = prod::produce(
@@ -216,7 +273,7 @@ impl Engine {
             st,
             levers,
             input.rain_ratio.unwrap_or(1.0),
-            &input.sector_lost_days,
+            &lost_days,
             &quote.export_share,
             &controls,
         );
@@ -227,7 +284,10 @@ impl Engine {
         let mut m = capital::Month::default();
         let pi_override = levers[cfg.core.pi_override];
         let pi_year = if pi_override >= 0.0 { pi_override } else { st.cpi_ring[last_slot] / year_ago - 1.0 };
+        // Maintenance is spent on the plant that has just worked; it is paid when the month's books close.
+        firms::maintain(cfg, &mut st.finance.companies, st.cpi, levers[cfg.core.maint_scale]);
         capital::settle(cfg, st, levers, &mut m, &mut new_wc);
+        capital::auctions(cfg, st, &mut m);
         capital::invest(cfg, st, levers, &mut m, pi_year, &mut new_term);
         let power = cfg.good_id(&cfg.engine.dom_priority_good).map_or(1.0, |g| {
             let wanted = p.input_planned[g];
@@ -236,9 +296,34 @@ impl Engine {
         capital::foreign_investment(cfg, st, levers, &mut m, power);
 
         // 3. Factor income.
+        let public_bill = policy::pay_bill(cfg, st, levers, input.public_wage_bill, pi_year);
+        // Chitty and informal lenders pay their savers, out of what borrowers (the pool of small firms) pay them.
+        let mut chitty = Vec::new();
+        let mut chitty_paid = 0.0;
+        if cfg.finance.chitty_return_on {
+            let rate = (rates.chitty - cfg.finance.inf_default_rate).max(0.0) / 12.0;
+            let weights: Vec<f64> = (0..N_CELLS)
+                .map(|i| {
+                    let k = cell_dims(i).3;
+                    let share =
+                        if cfg.portfolio.by_class { cfg.portfolio.class_share0[k][3] } else { cfg.portfolio.share0[3] };
+                    st.hh_wealth[i].max(0.0) * share
+                })
+                .collect();
+            let total: f64 = weights.iter().sum();
+            if total > TINY {
+                let due = rate * st.ledger.get(Hh, InfClaim).max(0.0);
+                chitty = weights.iter().map(|w| due * w / total).collect();
+                chitty_paid = chitty.iter().sum();
+                st.ledger.transfer(Firm, Inf, Dep, chitty_paid);
+                st.ledger.transfer(Inf, Hh, Dep, chitty_paid);
+                let pool = firms::pool_index(cfg, &st.finance.companies);
+                st.finance.companies[pool].deposits -= chitty_paid;
+            }
+        }
         let inc = hh::income(
-            cfg, st, levers, p.wage_bill + m.construction_wages, m.property_income, input.public_wage_bill,
-            &input.cell_remittances,
+            cfg, st, levers, p.wage_bill + m.construction_wages, m.property_income, public_bill,
+            &input.cell_remittances, &chitty,
         );
         let [_, _, public, remit] = inc.by_source;
         // Building wages and property income have been paid already.
@@ -256,8 +341,12 @@ impl Engine {
             let target = cfg.engine.ration_stock_months * entitled;
             priority[rg] = (target - (ration_open - d.ration_total)).max(0.0);
         }
+        let plan_purchases =
+            if input.gov_purchases_by_good.is_empty() { policy::plan_envelope(cfg, st, levers) } else { 0.0 };
+        gov_value[cfg.plan_good] += plan_purchases;
         let gov_units: Vec<f64> = (0..ng).map(|g| gov_value[g] / st.good_price[g]).collect();
-        let final_demand: Vec<f64> = (0..ng).map(|g| d.by_good[g] + gov_units[g]).collect();
+        let mut final_demand: Vec<f64> = (0..ng).map(|g| d.by_good[g] + gov_units[g]).collect();
+        capital::order_demand(cfg, &m, &mut final_demand);
 
         // 5. Trade plans, the port, then market clearing.
         let nw = cfg.world.regions.len();
@@ -274,6 +363,9 @@ impl Engine {
             })
             .collect();
         let shipping = world::clear_port(cfg, &mut ex, &mut im, p.available[port]);
+        // Reserves cannot be spent below the floor within the month.
+        m.fx_bound |= world::apply_fx_floor(cfg, &quote, &ex, &mut im, st.ledger.get(Rbk, Fx));
+        st.food_import_bill = world::food_bill(cfg, &quote, &im);
         let total = |v: &[Vec<f64>]| -> Vec<f64> { v.iter().map(|x| x.iter().sum()).collect() };
         let (exports, imports) = (total(&ex), total(&im));
         let returned: Vec<f64> = (0..ng).map(|g| (p.export_plan[g] - exports[g]).max(0.0)).collect();
@@ -304,6 +396,8 @@ impl Engine {
         let (mut export_duty, mut slide_duty, mut subsidy_paid) = (0.0, 0.0, 0.0);
         let mut region_exports = vec![0.0; nw];
         let mut region_imports = vec![0.0; nw];
+        // By good: export earnings with the grower subsidy, and the duties on exports.
+        let (mut abroad_value, mut abroad_tax) = (vec![0.0; ng], vec![0.0; ng]);
         for g in 0..ng {
             let mut fob_g = 0.0;
             for r in 0..nw {
@@ -330,6 +424,8 @@ impl Engine {
             let subsidy = (quote.stab_subsidy[g] * flows.exports[g]).min(st.world.stab_fund[g]);
             st.world.stab_fund[g] -= subsidy;
             subsidy_paid += subsidy;
+            abroad_value[g] = fob_g + subsidy;
+            abroad_tax[g] = duty + slide;
         }
         external_flow(st, Firm, export_value - import_cost);
         st.ledger.transfer(Firm, Gov, Dep, tariff_paid + export_duty + slide_duty);
@@ -337,14 +433,59 @@ impl Engine {
         st.firm_surplus = hr.market_net + gov_goods + procurement + export_value + subsidy_paid
             - import_cost - tariff_paid - export_duty - slide_duty - p.wage_bill;
 
-        // Company books: this month's operating cash, working capital for the overdrawn, plant coming on stream.
-        let input_cost: Vec<f64> = (0..cfg.recipes.len())
-            .map(|i| (p.unit_cost[i] - cfg.recipes[i].wage_per_unit * st.wage_index).max(0.0))
-            .collect();
+        // Capital orders are paid for at what the market delivered; home suppliers' takings join the sector's.
+        st.firm_surplus += capital::settle_orders(cfg, st, &mut m, &c.ratio);
+
+        // Company books, plant by plant: what each sold, bought, paid in wages and duty.
         let unit_wage: Vec<f64> = cfg.recipes.iter().map(|r| r.wage_per_unit * st.wage_index).collect();
-        let revenue = firms::allocate(
-            cfg, &mut st.finance.companies, &p.output, &st.good_price, &input_cost, &unit_wage, st.firm_surplus,
-        );
+        let unit_materials: Vec<f64> =
+            (0..cfg.recipes.len()).map(|i| (p.unit_cost[i] - unit_wage[i]).max(0.0)).collect();
+        let sell_through: Vec<f64> = (0..ng)
+            .map(|g| {
+                let new = p.produced[g] + c.imports[g];
+                if new > TINY { (c.sold[g] / new).min(1.0) } else { 0.0 }
+            })
+            .collect();
+        let realised: Vec<f64> = (0..ng)
+            .map(|g| {
+                if c.sold[g] <= TINY {
+                    return st.good_price[g];
+                }
+                let at_home = (c.sold[g] - c.exports[g]).max(0.0);
+                (at_home * st.good_price[g] + abroad_value[g]) / c.sold[g]
+            })
+            .collect();
+        let unit_tax: Vec<f64> =
+            (0..ng).map(|g| if c.sold[g] > TINY { abroad_tax[g] / c.sold[g] } else { 0.0 }).collect();
+        // Plants bought or ordered during the month have produced nothing yet.
+        let mut weights = plant_weights;
+        for (w, co) in weights.iter_mut().zip(&st.finance.companies) {
+            if w.len() != co.facilities.len() {
+                *w = firms::plant_weights(std::slice::from_ref(co)).remove(0);
+            }
+        }
+        let books = firms::Books {
+            output: &p.output,
+            sell_through: &sell_through,
+            price: &realised,
+            unit_tax: &unit_tax,
+            unit_materials: &unit_materials,
+            unit_wage: &unit_wage,
+        };
+        firms::facility_accounts(cfg, &mut st.finance.companies, &weights, &books);
+        let revenue = firms::close_books(cfg, &mut st.finance.companies, st.firm_surplus);
+        let ema = cfg.underwriting.ebitda_ema_weight.clamp(0.0, 1.0);
+        for co in &mut st.finance.companies {
+            // The first month has no history: lenders start from its real accounts, not the cutover allocation.
+            let weight = if st.month_idx == 1 { 1.0 } else { ema };
+            co.ebitda_ema += weight * (co.op_cash - co.ebitda_ema);
+        }
+        st.good_unmet = (0..ng)
+            .map(|g| {
+                let home = p.input_planned[g] + priority[g] + final_demand[g];
+                if home > TINY { ((home - p.produced[g]) / home).clamp(0.0, 1.0) } else { 0.0 }
+            })
+            .collect();
         capital::bridge(st, &mut new_wc);
         for i in 0..cfg.recipes.len() {
             let u = st.finance.util_ema[i];
@@ -360,18 +501,30 @@ impl Engine {
         } else {
             (1.0 - cfg.finance.bank_trust_npl_weight * bad / (all_loans + bad).max(TINY)).max(0.0)
         };
-        let target = fin::target_shares(cfg, &st.finance, &rates, pi_year, trust);
+        let by_class = class_wealth(&st.hh_wealth);
+        let (target, class_portfolio) = fin::target_shares(cfg, &st.finance, &rates, pi_year, trust, &by_class);
         let gold_price = st.world.fx_rate
             * cfg.portfolio.gold_price
             * (1.0 + cfg.portfolio.gold_inflation_annual).powf(st.month_idx as f64 / 12.0);
         let gold_licence = st.world.licence[4].min(levers[cfg.core.gold_cap]);
-        let folio = fin::rebalance(cfg, &mut st.ledger, &mut st.finance, target, gold_price, gold_licence);
-        // Gold bought leaves the cells' financial wealth.
-        let wealth: f64 = st.hh_wealth.iter().map(|w| w.max(0.0)).sum();
-        for w in &mut st.hh_wealth {
-            *w -= folio.gold_import * w.max(0.0) / wealth.max(TINY);
+        let gold_limit = world::fx_headroom(cfg, st.ledger.get(Rbk, Fx));
+        let small_before = st.ledger.get(Hh, SmallSav);
+        let folio =
+            fin::rebalance(cfg, &mut st.ledger, &mut st.finance, target, gold_price, gold_licence, gold_limit);
+        st.fiscal.small_savings_inflow = st.ledger.get(Hh, SmallSav) - small_before;
+        // Gold bought leaves the cells' financial wealth, most from the classes that favour it.
+        let weights: Vec<f64> = (0..N_CELLS)
+            .map(|i| st.hh_wealth[i].max(0.0) * class_portfolio[cell_dims(i).3][4])
+            .collect();
+        let total: f64 = weights.iter().sum();
+        for (w, x) in st.hh_wealth.iter_mut().zip(&weights) {
+            *w -= folio.gold_import * x / total.max(TINY);
         }
         let monetised = fin::fund_deficit(cfg, &mut st.ledger, &mut st.finance, levers);
+        let resolved = policy::resolve_banks(cfg, st, levers);
+        m.banks = (0..nb)
+            .map(|b| BankOut { recapitalised: resolved.recap[b], merged: resolved.merged[b], ..Default::default() })
+            .collect();
         firms::mature(cfg, &mut st.finance.companies);
         capital::report(cfg, st, levers, &mut m, &revenue, &new_wc, &new_term);
         if cfg.engine.wage_bridge_on {
@@ -412,6 +565,14 @@ impl Engine {
             )));
         }
 
+        // The check above bounds each month's new error. What it let through is rounding in the cell sums: it goes
+        // back into cell wealth, so that it cannot pile up over the years.
+        let drift = money - (st.hh_wealth.iter().sum::<f64>() + st.hh_money_gap);
+        let positive: f64 = st.hh_wealth.iter().map(|w| w.max(0.0)).sum();
+        for w in &mut st.hh_wealth {
+            *w += drift * w.max(0.0) / positive.max(TINY);
+        }
+
         let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost, st.ledger.get(Rbk, Fx));
 
         let mut out = MonthlyOutput {
@@ -422,7 +583,8 @@ impl Engine {
             cpi_yoy,
             fiscal_revenue: inc.tax + hr.sales_tax + hr.ration_paid + tariff_paid + export_duty + slide_duty
                 + m.corp_tax + m.soe_dividends,
-            fiscal_expenditure: public + gov_goods + procurement + subsidy_paid + m.gov_interest + m.gov_grants,
+            fiscal_expenditure: public + gov_goods + procurement + subsidy_paid + m.gov_interest + m.gov_grants
+                + nationalisation_comp,
             bank_rate: rates.bank,
             deposit_rate: rates.deposit,
             bond_stock: -st.ledger.get(Gov, GovBond),
@@ -451,8 +613,10 @@ impl Engine {
             stab_fund: st.world.stab_fund.clone(),
             slide_rate: quote.slide_rate.clone(),
             halt_flags: HaltFlags {
-                fx_cover_crisis: cover.crisis,
-                bank_stress: m.banks.iter().any(|b| b.car < cfg.finance.car_halt),
+                fx_cover_crisis: cover.crisis || m.fx_bound,
+                bank_stress: resolved.total_recap > 0.0
+                    || resolved.merged.iter().any(|x| *x)
+                    || m.banks.iter().any(|b| !b.merged && b.car < cfg.finance.car_halt),
                 fiscal_monetisation: st.finance.monetised
                     > cfg.finance.monetise_warn * st.finance.borrowed.max(TINY),
             },
@@ -467,21 +631,36 @@ impl Engine {
             fx_reserves: st.ledger.get(Rbk, Fx),
             ledger_max_row_err: residual,
             hh_reconciliation_err: recon,
+            labour_wage_bill: p.labour_wage_bill.clone(),
+            public_wage_bill: public,
+            public_debt: policy::public_debt(st),
+            tax_rule_mult: if levers[cfg.core.fiscal_on] > 0.5 { st.fiscal.tax_rule_mult } else { 1.0 },
+            plan_purchases,
+            chitty_paid,
+            bank_recap: resolved.total_recap,
+            uninsured_loss: resolved.uninsured_loss,
+            nationalisation_comp,
+            capex_orders: m.capex_orders,
+            capex_fill: m.capex_fill,
+            fx_floor_binding: m.fx_bound,
+            class_portfolio,
             ..Default::default()
         };
         out.fiscal_balance = out.fiscal_revenue - out.fiscal_expenditure;
 
-        let mut cap = [0.0; N_SECTORS];
-        let mut raw_out = [0.0; N_SECTORS];
+        // The legacy 13-sector rollup of the registry.
+        let mut cap = [0.0; N_LEGACY_SECTORS];
+        let mut raw_out = [0.0; N_LEGACY_SECTORS];
         for (i, r) in cfg.recipes.iter().enumerate() {
             let g = &cfg.goods[r.output];
             let q = p.output[i];
-            out.sector_output_real[g.sector] += q * g.base_price;
-            out.sector_output_nom[g.sector] += q * st.good_price[r.output];
-            raw_out[g.sector] += q;
-            cap[g.sector] += st.rec_capacity[i];
+            let column = cfg.sectors[g.sector.ix()].legacy;
+            out.sector_output_real[column] += q * g.base_price;
+            out.sector_output_nom[column] += q * st.good_price[r.output];
+            raw_out[column] += q;
+            cap[column] += st.rec_capacity[i];
         }
-        for s in 0..N_SECTORS {
+        for s in 0..N_LEGACY_SECTORS {
             let real = out.sector_output_real[s];
             out.sector_price[s] = if real > TINY { out.sector_output_nom[s] / real } else { 0.0 };
             out.sector_util[s] = if cap[s] > TINY { raw_out[s] / cap[s] } else { 0.0 };
@@ -490,6 +669,12 @@ impl Engine {
         let used_nom: f64 = (0..ng).map(|g| p.input_used[g] * st.good_price[g]).sum();
         let used_real: f64 = (0..ng).map(|g| p.input_used[g] * cfg.goods[g].base_price).sum();
         out.nominal_gdp = out.sector_output_nom.iter().sum::<f64>() - used_nom;
+        st.fiscal.nominal_gdp = out.nominal_gdp;
+        st.fiscal.revenue = out.fiscal_revenue;
+        if st.fiscal.gdp0 <= 0.0 {
+            st.fiscal.gdp0 = out.nominal_gdp;
+            st.fiscal.revenue0 = out.fiscal_revenue;
+        }
         out.real_gdp = out.sector_output_real.iter().sum::<f64>() - used_real;
 
         let people: f64 = st.hh_persons.iter().sum();
@@ -514,6 +699,37 @@ impl Engine {
         out.cell_deprived = hr.deprived;
         Ok(out)
     }
+}
+
+/// Takes out the patches that name a lever of a company spawned at run time and stores them with the company,
+/// where they stay until patched again. The rest are returned for this month's resolution.
+fn apply_company_patches(
+    cfg: &CompiledConfig,
+    st: &mut EconState,
+    patches: &[LeverPatch],
+) -> Result<Vec<LeverPatch>, EconError> {
+    let mut rest = Vec::with_capacity(patches.len());
+    for p in patches {
+        let spawned = st.finance.companies.iter_mut().filter(|_| cfg.lever_id(&p.key).is_none()).find_map(|c| {
+            let slot = COMPANY_FAMILIES.iter().position(|(prefix, _)| p.key.strip_prefix(prefix) == Some(&c.id))?;
+            c.dynamic_levers.as_mut().map(|l| (l, slot))
+        });
+        match spawned {
+            Some((levers, slot)) if p.value.is_finite() => levers[slot] = p.value,
+            Some(_) => return Err(EconError::BadInput(format!("lever patch {} is not finite", p.key))),
+            None => rest.push(p.clone()),
+        }
+    }
+    Ok(rest)
+}
+
+/// Household wealth (what is positive of it) by class.
+fn class_wealth(wealth: &[f64]) -> [f64; fin::N_CLASSES] {
+    let mut v = [0.0; fin::N_CLASSES];
+    for (i, w) in wealth.iter().enumerate() {
+        v[cell_dims(i).3] += w.max(0.0);
+    }
+    v
 }
 
 /// A payment from abroad to a domestic holder (negative: to abroad), through the central bank's reserves.

@@ -3,9 +3,140 @@ use serde::Deserialize;
 
 use crate::ConfigError;
 
+/// Lenders' gates on new term credit.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Underwriting {
+    pub on: bool,
+    pub dscr_min: f64,
+    pub ebitda_ema_weight: f64,
+}
+
+impl Default for Underwriting {
+    fn default() -> Self {
+        Underwriting { on: true, dscr_min: 1.25, ebitda_ema_weight: 0.25 }
+    }
+}
+
+/// Corporate distress: restructuring of viable firms, auction of unviable ones. Off = the Phase 4 default rule.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Distress {
+    pub on: bool,
+    pub restruct_haircut: f64,
+    pub dividend_freeze_months: u32,
+    pub auction_haircut: f64,
+    pub auction_lag_months: u32,
+    pub entry_unmet_thresh: f64,
+    pub auction_discount: f64,
+}
+
+impl Default for Distress {
+    fn default() -> Self {
+        Distress {
+            on: true,
+            restruct_haircut: 0.35,
+            dividend_freeze_months: 12,
+            auction_haircut: 0.60,
+            auction_lag_months: 6,
+            entry_unmet_thresh: 0.15,
+            auction_discount: 0.40,
+        }
+    }
+}
+
+/// Bank corrective action and resolution.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Resolution {
+    pub on: bool,
+    pub car_warn: f64,
+    pub car_fail: f64,
+    pub car_target: f64,
+    pub insured_share: f64,
+    /// Under corrective action, new term credit is at most this share of the month's term repayments.
+    pub pca_term_growth: f64,
+}
+
+impl Default for Resolution {
+    fn default() -> Self {
+        Resolution { on: true, car_warn: 0.06, car_fail: 0.025, car_target: 0.08, insured_share: 0.70, pca_term_growth: 0.50 }
+    }
+}
+
+/// The debt rule and the plan envelope. Switched by the levers `fiscal.rule_on` and `plan.envelope_on`.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Fiscal {
+    pub debt_gdp_target: f64,
+    pub step_max: f64,
+    pub step_gain: f64,
+    pub ratchet_band: f64,
+    /// Ceiling of the tax multiplier.
+    pub mult_max: f64,
+    pub rev_buoy: f64,
+    pub ss_share: f64,
+    pub min_share_gdp: f64,
+    /// The good plan purchases buy (default: the construction good, else the first non-storable taxable good).
+    pub plan_good: Option<String>,
+}
+
+impl Default for Fiscal {
+    fn default() -> Self {
+        Fiscal {
+            debt_gdp_target: 0.55,
+            step_max: 0.08,
+            step_gain: 0.25,
+            ratchet_band: 0.05,
+            mult_max: 3.0,
+            rev_buoy: 0.50,
+            ss_share: 0.60,
+            min_share_gdp: 0.04,
+            plan_good: None,
+        }
+    }
+}
+
+fn default_maint_rate() -> f64 {
+    0.01
+}
+fn default_cond_decay() -> f64 {
+    0.02
+}
+fn default_cond_recover() -> f64 {
+    0.01
+}
+fn default_const_share() -> f64 {
+    0.70
+}
+fn one() -> f64 {
+    1.0
+}
+fn yes() -> bool {
+    true
+}
+fn default_inf_default() -> f64 {
+    0.02
+}
+
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct FirmParams {
+    /// Annual maintenance bill over the book value of plant, bought from the pool company.
+    #[serde(default = "default_maint_rate")]
+    pub maint_rate_annual: f64,
+    /// Condition lost a month with no maintenance, and regained a month with full maintenance.
+    #[serde(default = "default_cond_decay")]
+    pub cond_decay: f64,
+    #[serde(default = "default_cond_recover")]
+    pub cond_recover: f64,
+    /// With both goods named, capital spending is demand for them; with neither, the Phase 4 wage-and-pool split.
+    #[serde(default)]
+    pub capex_construction_good: Option<String>,
+    #[serde(default)]
+    pub capex_machinery_good: Option<String>,
+    #[serde(default = "default_const_share")]
+    pub capex_const_share: f64,
     pub pool_company: String,
     pub corp_tax_by_kind: [f64; 4],
     pub amort_months: f64,
@@ -84,6 +215,9 @@ pub struct RawCompany {
     #[serde(default)]
     pub reinvest_share: f64,
     pub max_leverage: f64,
+    /// Scales the effective capacity of the company's plant.
+    #[serde(default = "one")]
+    pub mgmt_efficiency: f64,
     #[serde(default)]
     pub can_expand_recipes: Vec<String>,
     #[serde(default)]
@@ -133,6 +267,11 @@ pub struct FinanceParams {
     pub wage_pi_weight: f64,
     pub wage_util_weight: f64,
     pub wage_util_threshold: f64,
+    /// Chitty and informal lenders pay households their rate less this default rate, collected from borrowers.
+    #[serde(default = "yes")]
+    pub chitty_return_on: bool,
+    #[serde(default = "default_inf_default")]
+    pub inf_default_rate: f64,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -145,6 +284,25 @@ pub struct PortfolioParams {
     pub trust_beta: [f64; 5],
     pub gold_price: f64,
     pub gold_inflation_annual: f64,
+    /// Portfolios by household class. Off = one aggregate portfolio.
+    #[serde(default = "yes")]
+    pub by_class: bool,
+    /// `[class][asset]` shares before they are fitted to `share0`.
+    #[serde(default = "default_class_share")]
+    pub class_share0: [[f64; 5]; 6],
+}
+
+/// PLACEHOLDER mixes of [currency, deposits, small savings, chitty, gold] for
+/// [owner, tenant, labourer, worker, middle, business].
+fn default_class_share() -> [[f64; 5]; 6] {
+    [
+        [0.12, 0.55, 0.08, 0.15, 0.10],
+        [0.22, 0.45, 0.06, 0.22, 0.05],
+        [0.45, 0.20, 0.03, 0.29, 0.03],
+        [0.30, 0.45, 0.10, 0.12, 0.03],
+        [0.05, 0.66, 0.18, 0.07, 0.04],
+        [0.05, 0.64, 0.04, 0.10, 0.17],
+    ]
 }
 
 #[derive(Clone, Debug, Deserialize)]

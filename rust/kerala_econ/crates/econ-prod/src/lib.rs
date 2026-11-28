@@ -1,6 +1,6 @@
 //! Staged production with input bottlenecks, then goods-market clearing and pricing.
-use econ_config::{CompiledConfig, Mode, Rationing, Recipe};
-use econ_types::{EconState, N_SECTORS};
+use econ_config::{CompiledConfig, Mode, PriceRule, Rationing, Recipe};
+use econ_types::EconState;
 
 const TINY: f64 = 1e-12;
 
@@ -16,6 +16,8 @@ pub struct Production {
     pub input_planned: Vec<f64>,
     pub input_used: Vec<f64>,
     pub wage_bill: f64,
+    /// The same bill by labour group (`LabourId` order).
+    pub labour_wage_bill: Vec<f64>,
     /// Units diverted to export before later stages could draw them.
     pub export_plan: Vec<f64>,
 }
@@ -70,7 +72,8 @@ pub fn produce(
     st: &mut EconState,
     levers: &[f64],
     rain: f64,
-    lost_days: &[f64; N_SECTORS],
+    // One value per registry sector (`SectorId` order).
+    lost_days: &[f64],
     export_share: &[f64],
     controls: &Controls,
 ) -> Production {
@@ -100,9 +103,10 @@ pub fn produce(
                 st.rec_condition[i],
                 levers,
                 rain,
-                lost_days[sector],
+                lost_days[sector.ix()],
             )
-            .max(0.0);
+            .max(0.0)
+                * controls.mgmt[i];
             match r.mode {
                 Mode::SupplyLed => {
                     let real = st.good_price[r.output] / g.base_price / st.cpi.max(TINY);
@@ -248,11 +252,16 @@ pub fn produce(
     let mut unit_cost = vec![0.0; nr];
     let mut energy_intensity = vec![0.0; nr];
     let mut wage_bill = 0.0;
+    let mut labour_wage_bill = vec![0.0; cfg.labour_groups.len()];
     for (i, r) in cfg.recipes.iter().enumerate() {
         let materials: f64 = req[i].iter().map(|&(g, a)| a * st.good_price[g]).sum();
         unit_cost[i] = materials + r.wage_per_unit * st.wage_index;
         energy_intensity[i] = req[i].iter().filter(|x| cfg.goods[x.0].energy).map(|x| x.1).sum();
-        wage_bill += output[i] * r.wage_per_unit * st.wage_index;
+        let wages = output[i] * r.wage_per_unit * st.wage_index;
+        wage_bill += wages;
+        for &(group, share) in &r.labour_mix {
+            labour_wage_bill[group.ix()] += share * wages;
+        }
         st.rec_output[i] = output[i];
         st.rec_util[i] = if st.rec_capacity[i] > 0.0 { output[i] / st.rec_capacity[i] } else { 0.0 };
         st.rec_unit_cost[i] = unit_cost[i];
@@ -270,6 +279,7 @@ pub fn produce(
         input_planned,
         input_used,
         wage_bill,
+        labour_wage_bill,
         export_plan,
     }
 }
@@ -288,6 +298,8 @@ pub struct Clearing {
     pub demand: Vec<f64>,
     pub imports: Vec<f64>,
     pub exports: Vec<f64>,
+    /// Units that found a buyer or user, at home, abroad or in the port.
+    pub sold: Vec<f64>,
 }
 
 /// Company arrears and state mandates, by recipe, and price ceilings by good (infinite = none).
@@ -296,6 +308,8 @@ pub struct Controls {
     pub floor: Vec<f64>,
     pub limit: Vec<f64>,
     pub price_cap: Vec<f64>,
+    /// Management efficiency of each recipe's plant, scaling its effective capacity.
+    pub mgmt: Vec<f64>,
 }
 
 /// What trade does to a month's clearing, all by good in units.
@@ -332,6 +346,7 @@ pub fn clear_markets(
         demand: vec![0.0; ng],
         imports: trade.imports.clone(),
         exports: trade.exports.clone(),
+        sold: vec![0.0; ng],
     };
     for (g, good) in cfg.goods.iter().enumerate() {
         let wanted = priority[g] + final_demand[g];
@@ -356,9 +371,21 @@ pub fn clear_markets(
         c.supply[g] = supply;
         c.demand[g] = demand;
         let usable = (supply - if good.storable { target } else { 0.0 }).max(0.0);
-        let gap = ((demand + e.price_eps) / (usable + e.price_eps)).ln();
+        let pressure = match e.price_rule {
+            PriceRule::LogRatio => ((demand + e.price_eps) / (usable + e.price_eps)).ln(),
+            PriceRule::FlowInventory => {
+                let flow = prod.produced[g] + c.imports[g];
+                let flow_gap = (demand - flow) / demand.max(flow).max(1e-6);
+                let inv_gap = if good.storable {
+                    ((target - st.good_inventory[g]) / target.max(1e-6)).tanh()
+                } else {
+                    0.0
+                };
+                e.price_flow_weight * flow_gap + e.price_inv_weight * inv_gap
+            }
+        };
         let old = st.good_price[g];
-        let raw = old * (good.price_eta * gap).clamp(-good.price_clamp, good.price_clamp).exp();
+        let raw = old * (good.price_eta * pressure).clamp(-good.price_clamp, good.price_clamp).exp();
         let (mut cost, mut cost_cap, mut q, mut k) = (0.0, 0.0, 0.0, 0.0);
         for (i, r) in cfg.recipes.iter().enumerate().filter(|(_, r)| r.output == g) {
             let full = (1.0 + r.markup) * prod.unit_cost[i];
@@ -380,6 +407,7 @@ pub fn clear_markets(
         closing *= 1.0 - good.spoilage_rate;
         let shipped_trade = trade.extra_demand[g].min(stock);
         let sold = prod.input_used[g] + c.priority_filled[g] + sales + c.exports[g] + shipped_trade;
+        c.sold[g] = sold;
         let observed = sold + e.unmet_demand_weight * (demand - sold).max(0.0);
         st.good_sales_ema[g] += e.sales_ema_alpha * (observed - st.good_sales_ema[g]);
         st.good_inventory[g] = closing;

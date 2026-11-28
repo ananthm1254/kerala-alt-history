@@ -1,14 +1,27 @@
-//! The money side of the tick: interest, debt service and defaults, payouts, investment, bank and company telemetry.
+//! The money side of the tick: interest, debt service and distress, payouts, investment behind the lenders' gates,
+//! capital orders cleared against real goods, auctions of shut plant, and bank and company telemetry.
 use econ_config::CompiledConfig;
 use econ_finance as fin;
 use econ_firms as firms;
 use econ_types::*;
+use econ_world as world;
 
 use crate::external_flow;
 
 const TINY: f64 = 1e-12;
 use Institution::*;
 use Instrument::*;
+
+/// A capital project waiting for this month's goods market: what it wants from home industry and from abroad.
+pub(crate) struct Order {
+    company: usize,
+    recipe: usize,
+    domestic: f64,
+    imported: f64,
+    build_months: usize,
+    /// Units of the construction and machinery goods asked for.
+    units: [f64; 2],
+}
 
 #[derive(Default)]
 pub(crate) struct Month {
@@ -24,10 +37,16 @@ pub(crate) struct Month {
     pub investment: f64,
     pub fdi_commit: f64,
     pub fdi_disbursed: f64,
+    /// Term repayments received by each bank.
+    pub repaid: Vec<f64>,
+    pub orders: Vec<Order>,
+    pub capex_orders: f64,
+    pub capex_fill: f64,
+    pub fx_bound: bool,
 }
 
 /// A bank lends to a company (negative: is repaid). `term` picks the loan book.
-fn lend(st: &mut EconState, k: usize, amount: f64, term: bool) {
+pub(crate) fn lend(st: &mut EconState, k: usize, amount: f64, term: bool) {
     let book = if term { TermLoan } else { WcLoan };
     st.ledger.issue(Bank, Firm, book, amount);
     st.ledger.issue(Firm, Bank, Dep, amount);
@@ -57,17 +76,123 @@ fn write_off(st: &mut EconState, k: usize, share: f64) -> f64 {
     wc + term
 }
 
+/// A company that has missed payments for too long. A viable one keeps its plant and has part of its debt forgiven;
+/// an unviable one has most of it written off and its plant shut until a buyer comes. The pool company stands for
+/// thousands of farms and shops and is only ever restructured.
+fn resolve_distress(cfg: &CompiledConfig, st: &mut EconState, k: usize, out: &mut CompanyOut) {
+    if !cfg.distress.on {
+        // The Phase 4 rule: write off and scrap the same share of loans and plant.
+        let share = cfg.firms.default_share.clamp(0.0, 1.0);
+        out.default_amount = write_off(st, k, share);
+        st.finance.companies[k].facilities.iter_mut().for_each(|f| f.capacity *= 1.0 - share);
+        return;
+    }
+    let d = &cfg.distress;
+    let c = &st.finance.companies[k];
+    let viable = c.ebitda_ema > 0.0 || k == firms::pool_index(cfg, &st.finance.companies);
+    if viable {
+        out.default_amount = write_off(st, k, d.restruct_haircut.clamp(0.0, 1.0));
+        let c = &mut st.finance.companies[k];
+        c.dividend_freeze = d.dividend_freeze_months;
+        c.util_cap = 1.0;
+        out.restructured = true;
+    } else {
+        out.default_amount = write_off(st, k, d.auction_haircut.clamp(0.0, 1.0));
+        let c = &mut st.finance.companies[k];
+        let bank = c.bank;
+        for f in c.facilities.iter_mut().filter(|f| !f.mothballed) {
+            f.mothballed = true;
+            f.mothball_months = d.auction_lag_months;
+            f.creditor_bank = bank;
+        }
+    }
+}
+
+/// Shut plant past its waiting time is sold when home demand for its good goes unmet and it would earn a margin.
+/// The buyer is the soundest other domestic company: it pays a share of book value, borrowing what it lacks from the
+/// creditor bank. The money first repays the old owner's remaining loans; the rest is the bank's recovery.
+pub(crate) fn auctions(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month) {
+    if !cfg.distress.on {
+        return;
+    }
+    let d = &cfg.distress;
+    for k in 0..st.finance.companies.len() {
+        let mut j = 0;
+        while j < st.finance.companies[k].facilities.len() {
+            let f = &mut st.finance.companies[k].facilities[j];
+            if !f.mothballed || f.mothball_months > 0 {
+                f.mothball_months = f.mothball_months.saturating_sub(1);
+                j += 1;
+                continue;
+            }
+            let (recipe, capacity, creditor) = (f.recipe, f.capacity, f.creditor_bank);
+            let good = cfg.recipes[recipe].output;
+            let wanted = st.good_unmet[good] > d.entry_unmet_thresh;
+            let pays = st.rec_unit_cost[recipe] > 0.0 && st.good_price[good] > st.rec_unit_cost[recipe];
+            let buyer = (0..st.finance.companies.len())
+                .filter(|&b| {
+                    let c = &st.finance.companies[b];
+                    b != k && c.kind != 2 && c.arrears_months == 0 && c.facilities.iter().all(|f| !f.mothballed)
+                })
+                .max_by(|&a, &b| st.finance.companies[a].deposits.total_cmp(&st.finance.companies[b].deposits));
+            let (true, true, Some(b)) = (wanted, pays, buyer) else {
+                j += 1;
+                continue;
+            };
+            let price = d.auction_discount * capacity * firms::capital_per_unit(cfg, recipe);
+            let short = (price - st.finance.companies[b].deposits.max(0.0)).max(0.0);
+            // Acquisition credit comes from the buyer's own bank.
+            lend(st, b, short, true);
+            // Repay what the old owner still owes the creditor, then book the rest as recovery.
+            let seller_bank = st.finance.companies[k].bank;
+            st.finance.companies[b].deposits -= price;
+            let mut rest = price;
+            if seller_bank == creditor {
+                for term in [false, true] {
+                    let owed = if term { st.finance.companies[k].term_loan } else { st.finance.companies[k].wc_loan };
+                    let pay = owed.min(rest);
+                    let book = if term { TermLoan } else { WcLoan };
+                    // The buyer's deposit extinguishes the seller's loan.
+                    st.ledger.issue(Bank, Firm, book, -pay);
+                    st.ledger.issue(Firm, Bank, Dep, -pay);
+                    let c = &mut st.finance.companies[k];
+                    if term {
+                        c.term_loan -= pay;
+                    } else {
+                        c.wc_loan -= pay;
+                    }
+                    rest -= pay;
+                }
+            }
+            st.ledger.transfer(Firm, Bank, Dep, rest);
+            st.finance.banks[creditor].equity += rest;
+            st.finance.banks[creditor].profit += rest;
+            let mut plant = st.finance.companies[k].facilities.remove(j);
+            plant.mothballed = false;
+            let buyer = &mut st.finance.companies[b];
+            if !buyer.can_expand.contains(&recipe) {
+                buyer.can_expand.push(recipe);
+            }
+            buyer.facilities.push(plant);
+            m.companies[b].acquired_capacity += capacity;
+        }
+    }
+}
+
 /// Interest on public debt and deposits, company debt service (with the working-capital bridge, arrears and
-/// default), corporate tax and dividends, and bank dividends.
+/// distress), corporate tax and dividends, and bank dividends.
 pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m: &mut Month, bank_new_wc: &mut [f64]) {
     let r = fin::rates(cfg, levers);
     let nb = st.finance.banks.len();
+    m.repaid = vec![0.0; nb];
     for b in &mut st.finance.banks {
         b.bad_loans *= cfg.finance.npl_decay;
     }
-    // Bank dividends out of last month's profit.
+    // Bank dividends out of last month's profit; none under corrective action.
     for b in 0..nb {
-        let pay = cfg.finance.bank_payout * st.finance.banks[b].profit.max(0.0);
+        let loans = fin::bank_loans(&st.finance, b);
+        let weak = cfg.resolution.on && st.finance.banks[b].equity < cfg.resolution.car_warn * loans;
+        let pay = if weak { 0.0 } else { cfg.finance.bank_payout * st.finance.banks[b].profit.max(0.0) };
         let pay = pay.min(st.finance.banks[b].equity.max(0.0));
         st.ledger.transfer(Bank, Hh, Dep, pay);
         st.finance.banks[b].equity -= pay;
@@ -121,8 +246,14 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
         earn(st, b, paid_interest);
         let repaid = amort.min(st.finance.companies[k].deposits.max(0.0));
         lend(st, k, -repaid, true);
+        m.repaid[b] += repaid;
 
-        let mut default_amount = 0.0;
+        let mut out = CompanyOut {
+            id: st.finance.companies[k].id.clone(),
+            interest: paid_interest,
+            debt_service: interest + amort,
+            ..Default::default()
+        };
         {
             let c = &mut st.finance.companies[k];
             if missed {
@@ -141,56 +272,194 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
                 st.finance.companies[k].deposits += grant;
                 m.gov_grants += grant;
             } else {
-                let share = cfg.firms.default_share.clamp(0.0, 1.0);
-                default_amount = write_off(st, k, share);
-                // The defaulted share of the plant is mothballed.
-                let c = &mut st.finance.companies[k];
-                c.capacity.iter_mut().for_each(|x| *x *= 1.0 - share);
+                resolve_distress(cfg, st, k, &mut out);
             }
             st.finance.companies[k].arrears_months = 0;
         }
 
-        let p = firms::profit_payout(cfg, &st.finance.companies[k], levers, paid_interest, 0.0);
+        let mut p = firms::profit_payout(cfg, &st.finance.companies[k], levers, paid_interest, 0.0);
+        // Profit that cannot be converted stays in the company.
+        let headroom = world::fx_headroom(cfg, st.ledger.get(Rbk, Fx));
+        if p.abroad > headroom {
+            p.abroad = headroom;
+            m.fx_bound = true;
+        }
         st.ledger.transfer(Firm, Gov, Dep, p.tax + p.gov);
         st.ledger.transfer(Firm, Hh, Dep, p.hh);
         external_flow(st, Firm, -p.abroad);
-        st.finance.companies[k].deposits -= p.tax + p.gov + p.hh + p.abroad;
+        let c = &mut st.finance.companies[k];
+        c.deposits -= p.tax + p.gov + p.hh + p.abroad;
+        c.dividend_freeze = c.dividend_freeze.saturating_sub(1);
         m.property_income += p.hh;
         m.corp_tax += p.tax;
         m.soe_dividends += p.gov;
-        let c = &st.finance.companies[k];
-        m.companies.push(CompanyOut {
-            id: c.id.clone(),
-            interest: paid_interest,
-            corp_tax: p.tax,
-            dividends_gov: p.gov,
-            dividends_hh: p.hh,
-            repatriated: p.abroad,
-            default_amount,
-            ..Default::default()
-        });
+        out.corp_tax = p.tax;
+        out.dividends_gov = p.gov;
+        out.dividends_hh = p.hh;
+        out.repatriated = p.abroad;
+        m.companies.push(out);
     }
 }
 
-/// Spends on a project: imported machinery goes abroad, the construction wage to households (paid with this month's
-/// wages), the rest to supplying firms in the pool company.
-fn build(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month, k: usize, recipe: usize, spend: f64) {
-    let imported = spend * cfg.recipes[recipe].fx_capex_share;
+/// Spends on a project. With capital goods in the catalogue the home part becomes an order for construction and
+/// machinery that the month's goods market fills. Without them it is paid at once: imported machinery abroad, a
+/// construction wage to households, the rest to the pool company's suppliers.
+fn build(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month, k: usize, recipe: usize, spend: f64, months: usize) {
+    let share = cfg.recipes[recipe].fx_capex_share;
+    if let Some((c, mach)) = cfg.capex_goods {
+        let domestic = spend * (1.0 - share);
+        let const_share = cfg.firms.capex_const_share;
+        let units = [domestic * const_share / st.good_price[c], domestic * (1.0 - const_share) / st.good_price[mach]];
+        m.capex_orders += domestic;
+        m.orders.push(Order { company: k, recipe, domestic, imported: spend * share, build_months: months, units });
+        return;
+    }
+    // Machinery imports leave this month's food bill in reserve.
+    let headroom = (world::fx_headroom(cfg, st.ledger.get(Rbk, Fx)) - st.food_import_bill).max(0.0);
+    let kept = if spend * share > headroom {
+        m.fx_bound = true;
+        headroom / (spend * share)
+    } else {
+        1.0
+    };
+    let spend = spend * kept;
+    let imported = spend * share;
     external_flow(st, Firm, -imported);
     let wages = (spend - imported) * cfg.firms.capex_wage_share;
     st.ledger.transfer(Firm, Hh, Dep, wages);
     m.construction_wages += wages;
     let supplies = spend - imported - wages;
-    let pool = st.finance.companies.iter().position(|c| c.id == cfg.firms.pool_company).unwrap_or(0);
+    let pool = firms::pool_index(cfg, &st.finance.companies);
     st.finance.companies[k].deposits -= spend;
     st.finance.companies[pool].deposits += supplies;
     let real = spend / st.cpi.max(TINY);
-    firms::push_project(cfg, &mut st.finance.companies[k], recipe, real);
+    firms::push_project(cfg, &mut st.finance.companies[k], recipe, real, months);
     m.investment += spend;
     m.companies[k].capex += spend;
 }
 
-/// Capital spending: wishes, SOE grants, bank term credit by directed weight, and the machinery-licence gate.
+/// Adds the month's capital orders to final demand.
+pub(crate) fn order_demand(cfg: &CompiledConfig, m: &Month, final_demand: &mut [f64]) {
+    if let Some((c, mach)) = cfg.capex_goods {
+        for o in &m.orders {
+            final_demand[c] += o.units[0];
+            final_demand[mach] += o.units[1];
+        }
+    }
+}
+
+/// Settles the orders at the cleared market. A project goes ahead in the proportion the scarcer capital good was
+/// delivered: both goods are paid for in that proportion, anything over is left in stock, and the unspent money
+/// stays in the investor's account. Returns what home industry was paid.
+pub(crate) fn settle_orders(
+    cfg: &CompiledConfig,
+    st: &mut EconState,
+    m: &mut Month,
+    ratio: &[f64],
+) -> f64 {
+    m.capex_fill = 1.0;
+    let Some((c, mach)) = cfg.capex_goods else { return 0.0 };
+    let goods = [c, mach];
+    let ordered: [f64; 2] = [0, 1].map(|j| m.orders.iter().map(|o| o.units[j]).sum());
+    let fill = [0, 1]
+        .iter()
+        .filter(|&&j| ordered[j] > TINY)
+        .map(|&j| ratio[goods[j]])
+        .fold(1.0_f64, f64::min)
+        .clamp(0.0, 1.0);
+    m.capex_fill = fill;
+    for j in 0..2 {
+        let g = goods[j];
+        if cfg.goods[g].storable {
+            st.good_inventory[g] += (ratio[g] - fill).max(0.0) * ordered[j] * (1.0 - cfg.goods[g].spoilage_rate);
+        }
+    }
+    let abroad: f64 = m.orders.iter().map(|o| o.imported * fill).sum();
+    let headroom = world::fx_headroom(cfg, st.ledger.get(Rbk, Fx));
+    let convertible = if abroad > headroom {
+        m.fx_bound = true;
+        headroom / abroad
+    } else {
+        1.0
+    };
+    let mut home = 0.0;
+    for o in std::mem::take(&mut m.orders) {
+        let paid_home = fill * (o.units[0] * st.good_price[c] + o.units[1] * st.good_price[mach]);
+        let imported = o.imported * fill * convertible;
+        external_flow(st, Firm, -imported);
+        st.finance.companies[o.company].deposits -= paid_home + imported;
+        home += paid_home;
+        // The plant that comes of it: the planned project, scaled by what was delivered.
+        let done = if o.imported > 0.0 { fill * convertible } else { fill };
+        let real = (o.domestic + o.imported) * done / st.cpi.max(TINY);
+        firms::push_project(cfg, &mut st.finance.companies[o.company], o.recipe, real, o.build_months);
+        m.investment += paid_home + imported;
+        m.companies[o.company].capex += paid_home + imported;
+    }
+    home
+}
+
+/// A lender's test of one company's new term credit: nothing to a company in arrears, and no more than keeps
+/// forward debt-service coverage at the floor. Returns (largest loan, extra earnings and extra service per rupee).
+fn underwrite(
+    cfg: &CompiledConfig,
+    st: &EconState,
+    m: &Month,
+    k: usize,
+    plan: &[(usize, f64)],
+    margin: &[f64],
+    term_rate: f64,
+) -> (f64, f64, f64) {
+    let c = &st.finance.companies[k];
+    let price = st.cpi.max(TINY);
+    let total: f64 = plan.iter().map(|p| p.1).sum();
+    // Monthly margin the plant bought with one rupee would earn at current prices and normal utilisation.
+    let gain: f64 = plan
+        .iter()
+        .map(|&(i, x)| {
+            let units = 1.0 / (firms::capital_per_unit(cfg, i) * price).max(TINY);
+            x / total.max(TINY) * margin[i].max(0.0) * cfg.firms.target_utilisation * units
+        })
+        .sum();
+    let due = term_rate / 12.0 + 1.0 / cfg.firms.amort_months.max(1.0);
+    if !cfg.underwriting.on {
+        return (firms::NO_LIMIT, gain, due);
+    }
+    if c.arrears_months > 0 {
+        return (0.0, gain, due);
+    }
+    let limit =
+        firms::covered_loan(c.ebitda_ema, m.companies[k].debt_service, gain, due, cfg.underwriting.dscr_min);
+    (limit, gain, due)
+}
+
+/// Draws an approved term loan and records the coverage and leverage it was approved at.
+#[allow(clippy::too_many_arguments)]
+fn draw_term(
+    cfg: &CompiledConfig,
+    st: &mut EconState,
+    m: &mut Month,
+    k: usize,
+    amount: f64,
+    gain: f64,
+    due: f64,
+    bank_new_term: &mut [f64],
+) {
+    if amount <= 1e-9 {
+        return;
+    }
+    let ema = st.finance.companies[k].ebitda_ema;
+    let service = m.companies[k].debt_service;
+    lend(st, k, amount, true);
+    bank_new_term[st.finance.companies[k].bank] += amount;
+    m.companies[k].new_term_loan += amount;
+    m.companies[k].new_loan_dscr = firms::coverage(ema + gain * amount, service + due * amount);
+    m.companies[k].debt_service += due * amount;
+    m.companies[k].lending_leverage = firms::leverage(cfg, &st.finance.companies[k]);
+}
+
+/// Capital spending: projects ordered from outside, wishes, SOE grants, bank term credit behind the lenders' gates
+/// and by directed weight, and the machinery-licence gate.
 pub(crate) fn invest(
     cfg: &CompiledConfig,
     st: &mut EconState,
@@ -200,15 +469,30 @@ pub(crate) fn invest(
     bank_new_term: &mut [f64],
 ) {
     let nr = cfg.recipes.len();
-    let margin: Vec<f64> = (0..nr).map(|i| st.good_price[cfg.recipes[i].output] - st.rec_unit_cost[i]).collect();
     // No cost data before the first month's production.
-    let margin: Vec<f64> =
-        (0..nr).map(|i| if st.rec_unit_cost[i] > 0.0 { margin[i] } else { 0.0 }).collect();
+    let margin: Vec<f64> = (0..nr)
+        .map(|i| if st.rec_unit_cost[i] > 0.0 { st.good_price[cfg.recipes[i].output] - st.rec_unit_cost[i] } else { 0.0 })
+        .collect();
     let (_, term_rate) = fin::lending_rates(cfg, levers, 0.0);
-    let wishes =
-        firms::desired(cfg, &st.finance.companies, &st.finance.util_ema, &margin, levers, term_rate - pi_e);
+    let licence = st.world.licence[2].min(levers[cfg.core.capital_cap]);
     let nc = st.finance.companies.len();
     let price = st.cpi.max(TINY);
+
+    for p in std::mem::take(&mut st.finance.pending) {
+        let k = p.company;
+        let own = firms::own_funds(cfg, &st.finance.companies[k], term_rate);
+        let (limit, gain, due) = underwrite(cfg, st, m, k, &[(p.recipe, p.capex)], &margin, term_rate);
+        let loan = (p.capex - own).max(0.0).min(firms::leverage_room(cfg, &st.finance.companies[k])).min(limit);
+        draw_term(cfg, st, m, k, loan, gain, due, bank_new_term);
+        let spend =
+            p.capex.min(own + loan) * firms::licence_scale(cfg.recipes[p.recipe].fx_capex_share, licence);
+        if spend > TINY {
+            build(cfg, st, m, k, p.recipe, spend, p.build_months);
+        }
+    }
+
+    let wishes =
+        firms::desired(cfg, &st.finance.companies, &st.finance.util_ema, &margin, levers, term_rate - pi_e);
     let (mut wanted, mut weight, mut inject) = (vec![0.0; nc], vec![1.0; nc], vec![0.0; nc]);
     let mut target = vec![None; nc];
     for w in &wishes {
@@ -221,10 +505,9 @@ pub(crate) fn invest(
         let c = &st.finance.companies[k];
         let main = target[k].or_else(|| c.can_expand.first().copied());
         if let Some(i) = main {
-            weight[k] = levers[cfg.directed[cfg.goods[cfg.recipes[i].output].sector]].max(0.0);
-        }
-        if let (Some(l), Some(_)) = (cfg.company_levers.get(&c.id), main) {
-            inject[k] = levers[l.capex_inject].max(0.0);
+            let (legacy, own) = cfg.directed[cfg.goods[cfg.recipes[i].output].sector.ix()];
+            weight[k] = (levers[legacy] * own.map_or(1.0, |l| levers[l])).max(0.0);
+            inject[k] = firms::company_levers(cfg, c, levers)[2].max(0.0);
         }
         if inject[k] > 0.0 {
             st.ledger.transfer(Gov, Firm, Dep, inject[k]);
@@ -236,21 +519,39 @@ pub(crate) fn invest(
     let room = fin::credit_room(cfg, &st.ledger, &st.finance, levers);
     let own: Vec<f64> =
         (0..nc).map(|k| firms::own_funds(cfg, &st.finance.companies[k], term_rate).max(inject[k])).collect();
-    let request: Vec<f64> = (0..nc)
-        .map(|k| (wanted[k] - own[k]).max(0.0).min(firms::leverage_room(cfg, &st.finance.companies[k])))
-        .collect();
+    let mut gains = vec![(0.0, 0.0); nc];
+    let mut request = vec![0.0; nc];
+    for k in 0..nc {
+        let bank_rate = fin::lending_rates(cfg, levers, fin::npl_ratio(&st.finance, st.finance.companies[k].bank)).1;
+        let plan: Vec<(usize, f64)> = wishes
+            .iter()
+            .filter(|w| w.company == k)
+            .map(|w| (w.recipe, w.replacement + w.expansion))
+            .collect();
+        let (limit, gain, due) = underwrite(cfg, st, m, k, &plan, &margin, bank_rate);
+        gains[k] = (gain, due);
+        request[k] = (wanted[k] - own[k])
+            .max(0.0)
+            .min(firms::leverage_room(cfg, &st.finance.companies[k]))
+            .min(limit);
+    }
     let mut grant = vec![0.0; nc];
     for b in 0..st.finance.banks.len() {
         let mine: Vec<usize> = (0..nc).filter(|&k| st.finance.companies[k].bank == b).collect();
+        let loans = fin::bank_loans(&st.finance, b);
+        let mut room = room[b];
+        // Corrective action: new term credit is held below what is being repaid.
+        if cfg.resolution.on && st.finance.banks[b].equity < cfg.resolution.car_warn * loans {
+            room = room.min(cfg.resolution.pca_term_growth * m.repaid[b]);
+        }
         let asked: f64 = mine.iter().map(|&k| request[k]).sum();
-        if asked <= room[b] {
+        if asked <= room {
             mine.iter().for_each(|&k| grant[k] = request[k]);
         } else {
             let scaled: f64 = mine.iter().map(|&k| request[k] * weight[k]).sum();
-            mine.iter().for_each(|&k| grant[k] = (room[b] * request[k] * weight[k] / scaled.max(TINY)).min(request[k]));
+            mine.iter().for_each(|&k| grant[k] = (room * request[k] * weight[k] / scaled.max(TINY)).min(request[k]));
         }
     }
-    let licence = st.world.licence[2].min(levers[cfg.core.capital_cap]);
     for k in 0..nc {
         // A Treasury grant is spent on the company's main project on top of what it wanted.
         let total = wanted[k] + inject[k];
@@ -276,12 +577,10 @@ pub(crate) fn invest(
             .collect();
         let bill: f64 = spend.iter().map(|x| x.1).sum();
         let draw = grant[k].min((bill - own[k].max(inject[k])).max(0.0));
-        lend(st, k, draw, true);
-        bank_new_term[st.finance.companies[k].bank] += draw;
-        m.companies[k].new_term_loan = draw;
+        draw_term(cfg, st, m, k, draw, gains[k].0, gains[k].1, bank_new_term);
         for (i, x) in spend {
             if x > 0.0 {
-                build(cfg, st, m, k, i, x);
+                build(cfg, st, m, k, i, x, cfg.recipes[i].build_months);
             }
         }
     }
@@ -314,7 +613,7 @@ pub(crate) fn foreign_investment(
     for &i in &cfg.fdi_recipes {
         let x = each * firms::licence_scale(cfg.recipes[i].fx_capex_share, licence);
         if x > 0.0 {
-            build(cfg, st, m, k, i, x);
+            build(cfg, st, m, k, i, x, cfg.recipes[i].build_months);
         }
     }
 }
@@ -342,6 +641,7 @@ pub(crate) fn report(
 ) {
     let room = fin::credit_room(cfg, &st.ledger, &st.finance, levers);
     let total = fin::deposits(&st.ledger);
+    let recapitalised: Vec<(f64, bool)> = m.banks.iter().map(|b| (b.recapitalised, b.merged)).collect();
     m.banks = st
         .finance
         .banks
@@ -351,30 +651,44 @@ pub(crate) fn report(
             let loans = fin::bank_loans(&st.finance, b);
             let npl = fin::npl_ratio(&st.finance, b);
             let (wc_rate, term_rate) = fin::lending_rates(cfg, levers, npl);
+            let car = if loans > TINY { bank.equity / loans } else { 1.0 };
+            let (recap, merged) = recapitalised.get(b).copied().unwrap_or((0.0, false));
             BankOut {
                 id: bank.id.clone(),
                 equity: bank.equity,
                 deposits: bank.deposit_share * total,
                 loans,
                 npl_ratio: npl,
-                car: if loans > TINY { bank.equity / loans } else { 1.0 },
+                car,
                 credit_room: room[b],
                 wc_rate,
                 term_rate,
                 new_wc: new_wc[b],
                 new_term: new_term[b],
+                corrective_action: cfg.resolution.on && !bank.merged && car < cfg.resolution.car_warn,
+                recapitalised: recap,
+                merged: merged || bank.merged,
             }
         })
         .collect();
     for (k, c) in st.finance.companies.iter().enumerate() {
         let out = &mut m.companies[k];
+        let working: f64 = c.facilities.iter().filter(|f| !f.mothballed).map(|f| f.capacity).sum();
         out.deposits = c.deposits;
         out.wc_loan = c.wc_loan;
         out.term_loan = c.term_loan;
-        out.capacity = c.capacity.iter().sum();
+        out.capacity = working;
+        out.mothballed_capacity = c.facilities.iter().filter(|f| f.mothballed).map(|f| f.capacity).sum();
+        out.condition = c.facilities.iter().filter(|f| !f.mothballed).map(|f| f.capacity * f.condition).sum::<f64>()
+            / working.max(TINY);
         out.wip = firms::pipeline_units(c);
         out.output_value = revenue[k];
         out.op_cash = c.op_cash;
+        out.ebitda = c.ebitda;
+        out.merchant_cash = c.merchant_cash;
+        out.maintenance = c.facilities.iter().map(|f| f.maintenance).sum();
+        out.ebitda_ema = c.ebitda_ema;
         out.arrears_months = c.arrears_months;
+        out.state_share = c.ownership[0];
     }
 }

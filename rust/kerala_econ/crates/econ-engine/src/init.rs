@@ -100,9 +100,9 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
             .collect(),
         companies,
         util_ema: vec![cfg.engine.init_utilisation; nr],
+        class_const: econ_finance::class_constants(cfg, levers, &crate::class_wealth(&wealth)),
         gold_qty,
         opening_bond_share,
-        asset_const: econ_finance::asset_constants(cfg, levers),
         ..Default::default()
     };
 
@@ -142,6 +142,9 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         cpi: 1.0,
         cpi_ring: [1.0; RING],
         wage_index: 1.0,
+        fiscal: FiscalState::default(),
+        good_unmet: vec![0.0; ng],
+        food_import_bill: 0.0,
         firm_surplus: cfg.cells.opening_surplus / payout,
     };
     if let Some(rg) = cfg.ration_good {
