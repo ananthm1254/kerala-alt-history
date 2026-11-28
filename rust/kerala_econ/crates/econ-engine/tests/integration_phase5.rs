@@ -187,3 +187,52 @@ fn test_construction_boom_crowding_and_rent_loop() {
         assert!(o.ledger_max_row_err.is_finite() && o.hh_reconciliation_err <= 1e-6);
     }
 }
+
+const TALUKS: &str = include_str!("fixtures/taluks5.toml");
+
+#[test]
+fn test_spatial_malabar_local_shock_and_commuting() {
+    let overlay = format!("{LABOUR}\n{TALUKS}");
+    let run_case = |shock: bool, upgrade: bool| {
+        let mut e = engine(Some(&overlay));
+        if upgrade {
+            e.upgrade_link("kochi_kanayannur", "kozhikode", 3.0).unwrap();
+        }
+        let input = base(&e);
+        let mut out = run(&mut e, 24, &input);
+        let mut shocked = input.clone();
+        if shock {
+            shocked.taluk_capacity_mult = vec![("kozhikode".into(), 0.5), ("kasaragod".into(), 0.5)];
+        }
+        out.extend(run(&mut e, 6, &shocked));
+        (e, out)
+    };
+    let (e, calm) = run_case(false, false);
+    let (_, hit) = run_case(true, false);
+    let z = |id: &str| e.config().spatial.taluks.iter().position(|t| t.id == id).unwrap();
+    let (tvm, kochi, kzk, ksd) = (z("trivandrum"), z("kochi_kanayannur"), z("kozhikode"), z("kasaragod"));
+    let drop = |k: usize| hit[29].taluk_output[k] / calm[29].taluk_output[k] - 1.0;
+    // Malabar plant loses far more output than the south.
+    assert!(drop(kzk) < -0.3 && drop(ksd) < -0.3, "{} {}", drop(kzk), drop(ksd));
+    assert!(drop(tvm) > drop(kzk) + 0.25 && drop(kochi) > drop(kzk) + 0.25, "{} {}", drop(tvm), drop(kochi));
+    // Malabar prices rise more than Trivandrum's and Kochi's.
+    let rise = |k: usize| hit[29].taluk_cpi[k] / calm[29].taluk_cpi[k];
+    assert!(rise(kzk) - 1.0 > 1.2 * (rise(tvm) - 1.0) && rise(ksd) - 1.0 > 1.2 * (rise(kochi) - 1.0), "{} {} {} {}", rise(kzk), rise(ksd), rise(tvm), rise(kochi));
+    assert!(hit[29].taluk_local_fill[kzk] < calm[29].taluk_local_fill[kzk]);
+    // A faster Kochi-Kozhikode road lets workers commute and narrows wage dispersion.
+    let (_, road) = run_case(false, true);
+    assert!(road[23].wage_dispersion < calm[23].wage_dispersion, "{} vs {}", road[23].wage_dispersion, calm[23].wage_dispersion);
+    for o in calm.iter().chain(&hit).chain(&road) {
+        assert!(o.taluk_cpi.iter().chain(&o.taluk_output).all(|x| x.is_finite()));
+    }
+}
+
+#[test]
+fn test_travel_times_are_shortest_paths() {
+    let e = engine(Some(TALUKS));
+    let tau = &e.state().spatial.tau;
+    let n = e.config().spatial.taluks.len();
+    // Trivandrum to Kasaragod: 4 + 2.5 + 6 + 5 hours along the chain.
+    assert!((tau[n - 1] - 17.5).abs() < 1e-12 || (tau[(n - 1) * n] - 17.5).abs() < 1e-12);
+    assert!(e.state().spatial.tau_port.iter().all(|t| t.is_finite()));
+}

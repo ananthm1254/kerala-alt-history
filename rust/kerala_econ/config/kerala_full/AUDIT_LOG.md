@@ -35,7 +35,7 @@ unknown id.
 | F-11 | CES rows give each option the same number. | Read as the group's total share (the only reading under which the row sums to 1). |
 
 ## Not checked, or still open
-- **The Rust engine cannot load this directory yet.** The recipes use value shares (`leontief_inputs`,
+- ~~The Rust engine cannot load this directory yet.~~ It can since Stage 4 (below). Original note: the recipes use value shares (`leontief_inputs`,
   `labour_cost_share`, `markup_base` as a share of price), not the engine's `essential_inputs`, `wage_per_unit` and
   markup over cost (`m = share / (1 - share)`). There is also no `cells.toml`. The loader and calibrator belong to
   Milestones 5 and 6.
@@ -48,3 +48,16 @@ unknown id.
   mapping or two more classes.
 - SoL needs list goods of later eras (apparel, consumer electronics and others). The loader must set their
   availability to 0 before they unlock and renormalise.
+
+
+## Stage 4: the engine loads the catalogue
+- `econ-config/src/catalog.rs` maps the schema at load; `cells.toml` and `overlay.toml` are hand-written engine-side
+  files, and `taluks.toml` comes from `tools/gen_taluks.py`. `tools/validate_catalog.py` skips these three.
+- The 180-month smoke run and its findings: `rust/kerala_econ/FULL_CATALOG_DIAGNOSTIC.md`.
+
+| Id | Finding | Fix |
+|---|---|---|
+| F-12 | The SME pool had `can_expand_recipes = []`, so most of the 1961 plant (the residual the engine gives the pool) could never be expanded. | The generator lists every 1961 recipe that no named company holds. |
+| F-13 | 1961 CES groups list later-era options (`thermal_renew_power` for grid power, `natural_gas_lng` for fertiliser). | Kept in the files; the loader gives them weight 0 until they unlock. |
+| F-14 | No opening trade shares. Every importable good got the 10% default import share, including the seven with no 1961 maker. | The loader opens goods with no 1961 maker wholly imported; the others keep the default. Opening export shares are still the 0.2 default (see the prawns price in the diagnostic). |
+| F-15 | Calibration questions, not fixed: ICOR on gross output makes plant about 5.4 times annual GDP and replacement about 25% of GDP; building goods and small craft items are Leontief inputs of service and quarry recipes, so one shortage stops schools, hospitals and administration. | For the catalogue's next research round. |

@@ -8,6 +8,7 @@ use crate::finance::{
 };
 use crate::construction::{ConstructionParams, RawArchetype};
 use crate::labour::{LabourParams, RawLabour, RawMobilityEdge};
+use crate::spatial::{RawLocation, RawTaluk, SpatialParams};
 use crate::world::{FxParams, RawCommodity, RawRegion, RawShocks, TradeParams};
 
 #[derive(Copy, Clone, Debug, Deserialize, PartialEq)]
@@ -33,6 +34,9 @@ fn default_flow_weight() -> f64 {
 fn default_inv_weight() -> f64 {
     0.30
 }
+fn default_spatial_mode() -> String {
+    "single".into()
+}
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -43,6 +47,9 @@ pub struct EngineParams {
     pub price_flow_weight: f64,
     #[serde(default = "default_inv_weight")]
     pub price_inv_weight: f64,
+    /// "single" (one statewide node) or "taluk" (the `[[taluk]]` registry).
+    #[serde(default = "default_spatial_mode")]
+    pub spatial_mode: String,
     pub base_year: i32,
     pub base_month: u8,
     pub ledger_tol: f64,
@@ -146,6 +153,9 @@ pub struct RawGood {
     /// Largest share of demand that imports may add to cover a home shortage.
     #[serde(default)]
     pub max_deficit_import_share: f64,
+    /// "local" (clears by taluk in taluk mode) or "state".
+    #[serde(default)]
+    pub spatial_clear: Option<String>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -238,6 +248,9 @@ pub struct RawRecipe {
     /// Monthly output factors of a supply-led recipe (default all 1).
     #[serde(default)]
     pub season: Option<[f64; 12]>,
+    /// The engine solves this recipe's opening capacity from cutover demand (catalogues without capacities).
+    #[serde(default)]
+    pub calibrate_capacity: bool,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -353,6 +366,12 @@ pub struct RawConfig {
     pub archetype: Vec<RawArchetype>,
     #[serde(default)]
     pub construction: ConstructionParams,
+    #[serde(default)]
+    pub taluk: Vec<RawTaluk>,
+    #[serde(default)]
+    pub location: Vec<RawLocation>,
+    #[serde(default)]
+    pub spatial: SpatialParams,
     #[serde(default)]
     pub underwriting: Underwriting,
     #[serde(default)]

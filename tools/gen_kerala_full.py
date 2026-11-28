@@ -195,7 +195,7 @@ def main():
             demand_regions=demand, rival_supply_regions=rivals)))
     write("world.toml", "Research section 6; [fx], [trade], [shocks] and [[region]] are starter PLACEHOLDERS.", blocks)
 
-    write_companies()
+    write_companies([r["id"] for r in md.recipes() if r["era"] == "1961"])
     write_banks()
     write_engine()
     write_levers(sorted(tfp_levers))
@@ -214,18 +214,21 @@ COMPANIES = [
 ]
 
 
-def write_companies():
+def write_companies(recipes_1961):
     base = starter("companies.toml")
     firms = base["firms"]
     fdi = dict(base["fdi"], recipes=["textile_mill_1961", "rubber_tyre_plant"])
     blocks = [table("[firms]", firms), table("[fdi]", fdi)]
     old = {c["id"]: c for c in base["company"]}
+    named = {r for c in COMPANIES for r in c[5]}
     for cid, kind, bank, own, leverage, recipes in COMPANIES:
         src = old[cid]
+        # F-12: the pool holds every unowned 1961 plant (econ-firms gives it the residual capacity) and expands it.
+        expand = [r for r in recipes_1961 if r not in named] if kind == "sme_pool" else recipes
         blocks.append(table("[[company]]", dict(
             id=cid, name=src["name"], kind=kind, bank=bank, ownership=own,
             deposit_weight=src["deposit_weight"], dividend_payout=src["dividend_payout"],
-            max_leverage=leverage, can_expand_recipes=recipes,
+            max_leverage=leverage, can_expand_recipes=expand,
             facilities=[{"recipe": r, "capacity_share": 1.0} for r in recipes], source_tag="[PLACEHOLDER]")))
     write("companies.toml", "All figures are PLACEHOLDERS (the research has no company data).", blocks)
 

@@ -10,6 +10,7 @@ use crate::finance::{
 pub use crate::raw::Mode;
 use crate::construction::{compile_construction, ConstructionCfg};
 use crate::labour::{compile_labour, LabourCfg};
+use crate::spatial::{compile_spatial, SpatialCfg};
 use crate::world::{compile_world, World};
 use crate::raw::*;
 use crate::{month_index, ConfigError, Lever};
@@ -38,6 +39,8 @@ pub struct Good {
     pub armington_share0: f64,
     pub max_deficit_import_share: f64,
     pub spoilage_rate: f64,
+    /// Clears by taluk in taluk mode (bulky or unstorable local goods).
+    pub local: bool,
     /// Output-weighted markup of the producing recipes at capacity.
     pub markup: f64,
 }
@@ -90,6 +93,8 @@ pub struct Recipe {
     pub labour_mix: Vec<(LabourId, f64)>,
     /// Inputs that close a dependency cycle through an unstorable good: they draw on last month's output.
     pub lagged_inputs: Vec<usize>,
+    /// Opening capacity solved at boot from cutover demand.
+    pub calibrate: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -283,6 +288,7 @@ pub struct CompiledConfig {
     /// Labour divisions' behaviour, mobility edges and the `[labour]` block.
     pub labour: LabourCfg,
     pub construction: ConstructionCfg,
+    pub spatial: SpatialCfg,
     /// Directed-credit weight levers by `SectorId`: the legacy sector's, then the sector's own if it has one.
     pub directed: Vec<(usize, Option<usize>)>,
     pub underwriting: Underwriting,
@@ -589,6 +595,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             rain_elasticity: r.rain_elasticity,
             tdl_base: r.tdl_base,
             lagged_inputs: Vec::new(),
+            calibrate: r.calibrate_capacity,
             essential,
             ces,
             byproducts: inputs(&r.byproducts)?,
@@ -640,15 +647,15 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     for (r, s) in recipes.iter_mut().zip(st) {
         r.stage = s;
     }
-    // An unstorable input whose every producer runs no earlier than its user is last month's output.
+    // An unstorable input with any producer running no earlier than its user is last month's output (the pool at
+    // the user's stage would miss that producer's month).
     let lagged: Vec<Vec<usize>> = recipes
         .iter()
         .map(|r| {
             let inputs = r.essential.iter().map(|i| i.good).chain(r.ces.iter().flat_map(|g| g.items.iter().map(|x| x.0)));
             inputs
                 .filter(|&g| {
-                    let mut producers = recipes.iter().filter(|p| p.output == g).peekable();
-                    !raw_goods[g].storable && producers.peek().is_some() && producers.all(|p| p.stage >= r.stage)
+                    !raw_goods[g].storable && recipes.iter().any(|p| p.output == g && p.stage >= r.stage)
                 })
                 .collect()
         })
@@ -711,6 +718,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
                 armington_share0: g.armington_share0,
                 max_deficit_import_share: g.max_deficit_import_share,
                 spoilage_rate: g.spoilage_rate,
+                local: g.spatial_clear.as_deref() == Some("local"),
                 markup: if den > 0.0 { num / den } else { 0.0 },
             }
         })
@@ -891,9 +899,17 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         &recipe_ids,
     )?;
 
+    let spatial = compile_spatial(&raw.engine.spatial_mode, &raw.taluk, &raw.location, raw.spatial.clone(), &recipe_ids)?;
+    for g in &raw_goods {
+        if let Some(c) = &g.spatial_clear {
+            require(c == "local" || c == "state", format!("good {}: spatial_clear {c}", g.id))?;
+        }
+    }
+
     Ok(CompiledConfig {
         labour,
         construction,
+        spatial,
         company_levers,
         directed,
         sectors,

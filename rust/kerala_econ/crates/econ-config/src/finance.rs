@@ -191,7 +191,11 @@ pub struct Ownership {
 #[serde(deny_unknown_fields)]
 pub struct RawFacility {
     pub recipe: String,
+    #[serde(default)]
     pub capacity: f64,
+    /// A share of the recipe's opening capacity instead of a quantity (set when capacities are calibrated).
+    #[serde(default)]
+    pub capacity_share: Option<f64>,
 }
 
 #[derive(Clone, Debug, Deserialize)]

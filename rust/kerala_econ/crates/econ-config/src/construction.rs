@@ -51,6 +51,9 @@ fn d_speed_share() -> f64 {
 fn d_burn() -> f64 {
     0.25
 }
+fn d_true() -> bool {
+    true
+}
 fn d_mothball() -> u32 {
     3
 }
@@ -79,6 +82,10 @@ pub struct ConstructionParams {
     /// Months without money after which a project is mothballed.
     #[serde(default = "d_mothball")]
     pub mothball_months: u32,
+    /// Opens the cutover with the steady-state pipeline of replacement and housing projects under way (one
+    /// vintage a month over each build time), so that plant retired from month 1 is matched by plant finished.
+    #[serde(default = "d_true")]
+    pub seed_pipeline: bool,
     /// Archetype of a company's capital spending on a recipe, unless the recipe names its own.
     #[serde(default)]
     pub default_industrial: Option<String>,

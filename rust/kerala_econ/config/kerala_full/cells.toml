@@ -1,0 +1,27 @@
+# Hand-written (not generated). The 450 household cells of the full catalogue: the starter fixture's factorised
+# PLACEHOLDER grid, with the Kingdom's 1961 census population (sum of the 76 taluks in taluks.toml) and its
+# division shares. Opening wage and surplus income are re-solved at boot from calibrated output (the engine's
+# capacity calibrator); public payroll and remittances below are PLACEHOLDERS.
+[cells]
+persons = 19576465.0
+adult_equiv_ratio = 0.80
+div_share = [0.4855, 0.1177, 0.2011, 0.1019, 0.0938]   # Travancore, Cochin, South Malabar, North Malabar, South Canara
+set_share = [0.82, 0.10, 0.08]                          # rural, town, city (ESTIMATE)
+com_share = [0.20, 0.20, 0.20, 0.20, 0.20]
+cls_share = [0.22, 0.12, 0.34, 0.18, 0.10, 0.04]        # owner, tenant, labourer, worker, middle, business
+
+# Opening monthly income by source, Rs lakh: wage, surplus, public payroll, remittance (wage and surplus are
+# starting guesses only).
+opening_income = [2200.0, 1300.0, 400.0, 100.0]
+income_class_weight = [
+    [0.4, 0.7, 1.0, 1.3, 1.6, 0.5],
+    [1.5, 0.5, 0.05, 0.05, 1.2, 9.0],
+    [0.2, 0.1, 0.2, 0.8, 5.0, 0.3],
+    [1.0, 0.6, 0.8, 1.0, 1.5, 1.5],
+]
+income_set_weight = [1.00, 1.15, 1.30]
+
+[opening]
+firm_deposits = 9000.0
+gov_deposits = 1500.0
+fx_reserves = 7000.0

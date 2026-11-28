@@ -1,0 +1,66 @@
+# Overlay: the 5-taluk spatial fixture of the spec (Trivandrum, Kochi-Kanayannur, Kuttanad, Kozhikode, Kasaragod).
+# Power clears by taluk. Population shares, link hours and plant locations are PLACEHOLDERS.
+
+[engine]
+spatial_mode = "taluk"
+
+[[good]]
+id = "electricity_ind"
+spatial_clear = "local"
+
+[[good]]
+id = "electricity_dom"
+spatial_clear = "local"
+
+[[taluk]]
+id = "trivandrum"
+division = 0
+is_urban_pole = true
+init_pop_share = 0.30
+neighbours = [{ id = "kuttanad", hours = 4.0 }]
+
+[[taluk]]
+id = "kuttanad"
+division = 0
+init_pop_share = 0.15
+neighbours = [{ id = "kochi_kanayannur", hours = 2.5 }]
+
+[[taluk]]
+id = "kochi_kanayannur"
+division = 1
+is_urban_pole = true
+is_port_node = true
+init_pop_share = 0.25
+neighbours = [{ id = "kozhikode", hours = 6.0 }]
+
+[[taluk]]
+id = "kozhikode"
+division = 2
+is_port_node = true
+init_pop_share = 0.20
+neighbours = [{ id = "kasaragod", hours = 5.0 }]
+
+[[taluk]]
+id = "kasaragod"
+division = 3
+init_pop_share = 0.10
+
+[[location]]
+recipe = "aluminium_smelting"
+shares = { kochi_kanayannur = 1.0 }
+
+[[location]]
+recipe = "rubber_manufacturing"
+shares = { kochi_kanayannur = 0.6, kozhikode = 0.4 }
+
+[[location]]
+recipe = "textile_mills"
+shares = { kozhikode = 0.5, trivandrum = 0.3, kasaragod = 0.2 }
+
+[[location]]
+recipe = "paddy_farming"
+shares = { kuttanad = 0.6, trivandrum = 0.2, kozhikode = 0.2 }
+
+[[location]]
+recipe = "cochin_port_ops"
+shares = { kochi_kanayannur = 1.0 }

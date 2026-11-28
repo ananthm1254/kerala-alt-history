@@ -1,0 +1,53 @@
+# Hand-written (not generated): the engine-side settings of the full catalogue, merged over the generated files
+# after their schema is mapped (econ-config `catalog.rs`). Every figure is a PLACEHOLDER unless tagged.
+
+[engine]
+spatial_mode = "taluk"
+# The labour market sets wages; the bridge is off while `labour.on` is 1.
+wage_bridge_on = false
+
+[levers]
+"labour.on" = { default = 1.0, changes = [] }
+"construction.on" = { default = 1.0, changes = [] }
+
+[fiscal]
+plan_good = "svc_public_admin"
+
+[construction]
+default_industrial = "ind_light_ftz_shed"
+rent_good = "svc_housing_rent"
+tiers = ["basic_kutcha", "standard_pucca", "modern_urban"]
+# Rs lakh a dwelling at 1961 prices (ESTIMATE: Rs 1,500 / 8,000 / 25,000).
+dwelling_cost = [0.015, 0.08, 0.25]
+housing_dep_annual = [0.04, 0.02, 0.025]
+rent_per_dwelling = [0.015, 0.08, 0.25]
+# Dwellings (ESTIMATE: about 3.3 million occupied houses for 19.6 million people, ~6 a house).
+housing_stock0 = [2100000.0, 1150000.0, 40000.0]
+res_income_share = 0.03
+res_rent_elast = 1.0
+res_mix = { res_rural_kutcha = 0.45, res_pucca_house = 0.50, res_urban_highrise = 0.05 }
+plan_capital_share = 0.35
+plan_mix = { civ_hydro_dam = 0.30, civ_highway_bridge = 0.30, com_edu_campus = 0.20, com_district_hospital = 0.20 }
+public_housing = "res_public_lowcost"
+
+[construction.recipe_archetype]
+alupuram_smelter = "ind_metal_smelter"
+cochin_oil_refinery = "ind_heavy_process"
+fact_fertiliser_chem = "ind_heavy_process"
+travancore_tio2_plant = "ind_heavy_process"
+walayar_cement_kiln = "ind_heavy_process"
+electric_arc_steel = "ind_metal_smelter"
+hydro_dam_gen = "civ_hydro_dam"
+grid_dist_industrial = "civ_thermal_grid"
+grid_dist_domestic = "civ_thermal_grid"
+port_cochin_ops = "civ_port_canal_water"
+freight_road_rail = "civ_highway_bridge"
+water_supply_grid = "civ_port_canal_water"
+tourism_hospitality = "com_hotel_retail"
+retail_wholesale_ops = "com_hotel_retail"
+private_schools_colleges = "com_edu_campus"
+private_hospitals = "com_district_hospital"
+
+[[archetype]]
+id = "civ_hydro_dam"
+capacity_recipe = "hydro_dam_gen"

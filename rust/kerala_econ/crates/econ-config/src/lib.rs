@@ -4,10 +4,12 @@ use std::path::Path;
 
 use econ_types::LeverPatch;
 
+mod catalog;
 mod compile;
 mod construction;
 mod finance;
 mod labour;
+mod spatial;
 mod raw;
 mod world;
 pub use finance::{
@@ -18,6 +20,7 @@ pub use compile::*;
 pub use world::{Commodity, FxParams, Region, TradeParams, World};
 pub use construction::{Archetype, ConstructionCfg, ConstructionParams, Stream};
 pub use labour::{Division, Edge, LabourCfg, LabourParams};
+pub use spatial::{travel_times, SpatialCfg, SpatialParams, Taluk};
 pub(crate) const N_LEGACY: usize = econ_types::N_LEGACY_SECTORS;
 pub use raw::{BufferStock, ByClass, EngineParams, Opening, PriceRule, Rationing};
 
@@ -104,20 +107,40 @@ impl CompiledConfig {
     }
 }
 
-/// The TOML text of each config file, in `CONFIG_FILES` order.
+/// Files read when present: the registries and blueprints of the full catalogue.
+pub const OPTIONAL_FILES: [&str; 4] = ["sectors.toml", "labour_groups.toml", "construction.toml", "taluks.toml"];
+/// A hand-written file deep-merged over the others (after the catalogue schema is mapped): the engine-side
+/// settings of a generated catalogue, kept out of its generated files.
+pub const DIR_OVERLAY: &str = "overlay.toml";
+
+/// The TOML text of each config file, in `CONFIG_FILES` order, then the optional files found (name, text).
 #[derive(Clone, Debug)]
-pub struct ConfigSources(pub Vec<String>);
+pub struct ConfigSources(pub Vec<String>, pub Vec<(String, String)>, pub Option<String>);
 
 impl ConfigSources {
     pub fn read(dir: &Path) -> Result<Self, ConfigError> {
-        CONFIG_FILES
+        let main = CONFIG_FILES
             .iter()
             .map(|f| {
                 let p = dir.join(f);
                 std::fs::read_to_string(&p).map_err(|e| ConfigError::Io(p.display().to_string(), e))
             })
-            .collect::<Result<Vec<_>, _>>()
-            .map(ConfigSources)
+            .collect::<Result<Vec<_>, _>>()?;
+        let mut extra = Vec::new();
+        for f in OPTIONAL_FILES {
+            let p = dir.join(f);
+            if p.exists() {
+                let text = std::fs::read_to_string(&p).map_err(|e| ConfigError::Io(p.display().to_string(), e))?;
+                extra.push((f.to_string(), text));
+            }
+        }
+        let p = dir.join(DIR_OVERLAY);
+        let overlay = if p.exists() {
+            Some(std::fs::read_to_string(&p).map_err(|e| ConfigError::Io(p.display().to_string(), e))?)
+        } else {
+            None
+        };
+        Ok(ConfigSources(main, extra, overlay))
     }
 
     pub fn file_mut(&mut self, name: &str) -> &mut String {
@@ -147,12 +170,20 @@ impl ConfigCompiler {
             s.parse::<toml::Table>().map_err(|e| ConfigError::Parse(format!("{name}: {e}")))
         };
         let mut all = toml::Table::new();
-        for (name, text) in CONFIG_FILES.iter().zip(&src.0) {
+        let files = CONFIG_FILES.iter().copied().zip(src.0.iter()).chain(src.1.iter().map(|(n, t)| (n.as_str(), t)));
+        for (name, text) in files {
             for (k, v) in parse(text, name)? {
                 if all.insert(k.clone(), v).is_some() {
                     return Err(ConfigError::Parse(format!("{name}: top-level key {k} appears twice")));
                 }
             }
+        }
+        // The research catalogue's schema is mapped onto the engine's before any overlay.
+        if catalog::is_catalogue(&all) {
+            catalog::adapt(&mut all)?;
+        }
+        if let Some(o) = &src.2 {
+            merge_table(&mut all, parse(o, DIR_OVERLAY)?);
         }
         if let Some(o) = overlay_toml {
             merge_table(&mut all, parse(o, "overlay")?);

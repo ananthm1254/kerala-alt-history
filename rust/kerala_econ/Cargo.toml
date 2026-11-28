@@ -11,6 +11,7 @@ members = [
     "crates/econ-households",
     "crates/econ-labour",
     "crates/econ-construction",
+    "crates/econ-spatial",
     "crates/econ-engine",
     "crates/econ-py",
 ]
@@ -26,6 +27,7 @@ default-members = [
     "crates/econ-households",
     "crates/econ-labour",
     "crates/econ-construction",
+    "crates/econ-spatial",
     "crates/econ-engine",
 ]
 

@@ -1,7 +1,7 @@
 # kerala_econ
 
 Rust economic engine, Phases 1 to 4.5 (`docs/new_engine/phase1_2.md`, `phase3_4.md`, `phase_4_5_5_6.md`; latest report `phase4_5_REPORT.md`). Changes from those specs: `DEVIATIONS.md`.
-`config/kerala_full/` is the researched catalogue (`tools/gen_kerala_full.py`, `tools/validate_catalog.py`); the engine cannot load it yet.
+`config/kerala_full/` is the researched catalogue (`tools/gen_kerala_full.py`, `tools/validate_catalog.py`); the engine loads it through `econ-config/src/catalog.rs` and calibrates its capacities at boot (`FULL_CATALOG_DIAGNOSTIC.md`).
 It is **not calibrated** and is not the engine of record. The legacy Python core v3 is.
 
 ## Engine switch
@@ -48,7 +48,7 @@ distribution over the 450 cells at the fixtures' money level. Pass its text as `
 `econ-ledger` (7x9 accounts) <- `econ-types` <- `econ-config` (TOML compiler, levers) <- `econ-prod`, `econ-households`,
 `econ-world` (trade, FX), `econ-firms` (companies, investment, FDI), `econ-finance` (banks, debt, portfolio),
 `econ-labour` (divisions, matching, mobility, wages, TFP; lever `labour.on`), `econ-construction` (projects, housing; lever
-`construction.on`) <-
+`construction.on`), `econ-spatial` (taluk graph, local clearing, commuting; `engine.spatial_mode = "taluk"`) <-
 `econ-engine` (the monthly tick; acceptance tests in its `tests/`) <- `econ-py` (Python module).
 
 `config/cells.toml` and the figures in `world.toml`, `companies.toml` and `banks.toml` are **placeholders**.

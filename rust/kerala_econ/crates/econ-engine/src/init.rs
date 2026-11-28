@@ -149,6 +149,7 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         firm_surplus: cfg.cells.opening_surplus / payout,
         labour: econ_labour::init(cfg, &rec_output_copy, &cfg.cells.persons),
         construction: econ_construction::init(cfg),
+        spatial: if cfg.spatial.on { econ_spatial::init(cfg) } else { SpatialState::default() },
     };
     if let Some(rg) = cfg.ration_good {
         st.good_ration_stock[rg] =

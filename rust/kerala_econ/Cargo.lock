@@ -53,6 +53,7 @@ dependencies = [
  "econ-households",
  "econ-labour",
  "econ-prod",
+ "econ-spatial",
  "econ-types",
  "econ-world",
  "serde",
@@ -119,6 +120,14 @@ dependencies = [
  "econ-types",
  "pyo3",
  "pythonize",
+]
+
+[[package]]
+name = "econ-spatial"
+version = "0.1.0"
+dependencies = [
+ "econ-config",
+ "econ-types",
 ]
 
 [[package]]

@@ -306,6 +306,48 @@ pub(crate) fn open(
     st.construction.projects.push(p);
 }
 
+/// The cutover pipeline (`construction.seed_pipeline`): for every flow the cutover keeps up (each company's
+/// replacement of its plant, and households' houses), the projects started in each of the last build-time months,
+/// part done and part paid. Their past spending happened before the cutover and posts nothing.
+pub(crate) fn seed_pipeline(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]) {
+    let c = &cfg.construction;
+    let mut flows: Vec<(usize, u8, usize, Option<usize>, f64, usize)> = Vec::new();
+    for (k, co) in st.finance.companies.iter().enumerate() {
+        for (r, rec) in cfg.recipes.iter().enumerate() {
+            let cap = co.capacity_of(r);
+            if cap <= 0.0 || c.rent_good == Some(rec.output) {
+                continue;
+            }
+            if let Some(a) = c.recipe_archetype[r] {
+                let value = cap * firms::capital_per_unit(cfg, r) * rec.dep_annual / 12.0;
+                flows.push((a, 0, k, Some(r), value, rec.build_months));
+            }
+        }
+    }
+    let income: f64 = cfg.cells.income0.iter().sum();
+    let starts = cons::residential_starts(cfg, levers, income, 1.0);
+    for &(a, s) in &c.res_mix {
+        flows.push((a, 2, 0, None, starts * s, 0));
+    }
+    for (a, owner, k, recipe, value, months) in flows {
+        if value <= TINY {
+            continue;
+        }
+        let p0 = cons::new_project(cfg, a, owner, k, recipe, value, months, &st.good_price, &st.labour.wage);
+        for j in 1..p0.months {
+            let mut p = p0.clone();
+            p.progress = j as f64 / p.months as f64;
+            p.spent = value * p.progress;
+            p.real_spent = p.spent;
+            p.cpi0 = st.cpi;
+            if owner == 0 {
+                st.finance.companies[k].committed += value - p.spent;
+            }
+            st.construction.projects.push(p);
+        }
+    }
+}
+
 /// Splits a value over archetypes by a mix and opens the projects.
 pub(crate) fn open_mix(cfg: &CompiledConfig, st: &mut EconState, mix: &[(usize, f64)], owner: u8, value: f64) {
     for &(a, share) in mix {

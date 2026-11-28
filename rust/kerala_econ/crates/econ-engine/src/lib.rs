@@ -8,16 +8,18 @@ use econ_construction as cons;
 use econ_households as hh;
 use econ_labour as lab;
 use econ_prod as prod;
+use econ_spatial as spatial;
 use econ_types::*;
 use econ_world as world;
 
+mod calibrate;
 mod capital;
 mod init;
 mod policy;
 mod works;
 
 /// Snapshot format tag; blobs of another layout are refused.
-const SNAPSHOT_TAG: &[u8; 4] = b"KE06";
+const SNAPSHOT_TAG: &[u8; 4] = b"KE07";
 
 const TINY: f64 = 1e-12;
 
@@ -39,10 +41,14 @@ impl Engine {
     }
 
     /// Phase 2 draws no random numbers; the seed is carried for the later keyed streams.
-    pub fn new(cfg: CompiledConfig, seed: u64) -> Result<Self, ConfigError> {
+    pub fn new(mut cfg: CompiledConfig, seed: u64) -> Result<Self, ConfigError> {
         let mut levers = Vec::new();
         cfg.resolve_levers(0, &[], &mut levers)?;
-        let (st, cpi_weights) = init::cutover(&cfg, &levers);
+        calibrate::calibrate(&mut cfg, &levers);
+        let (mut st, cpi_weights) = init::cutover(&cfg, &levers);
+        if levers[cfg.core.construction_on] > 0.5 && cfg.construction.p.seed_pipeline {
+            works::seed_pipeline(&cfg, &mut st, &levers);
+        }
         let cons = hh::consumer_prices(&cfg, &st.good_price, &levers);
         let cpi_base = raw_cpi(&cfg, &cons, &levers, &cpi_weights);
         Ok(Engine { cfg, st, seed, levers, cpi_weights, cpi_base })
@@ -145,6 +151,23 @@ impl Engine {
         Ok(())
     }
 
+    /// Sets the travel hours of a road or rail link between two taluks (an upgrade, or a new link); travel times
+    /// are recomputed at once. Taluk mode only.
+    pub fn upgrade_link(&mut self, a: &str, b: &str, hours: f64) -> Result<(), EconError> {
+        let bad = |m: String| EconError::BadInput(m);
+        let sp = &self.cfg.spatial;
+        if !sp.on {
+            return Err(bad("upgrade_link needs spatial_mode taluk".into()));
+        }
+        let pos = |id: &str| sp.taluks.iter().position(|t| t.id == id).ok_or_else(|| bad(format!("unknown taluk {id}")));
+        let (x, y) = (pos(a)?, pos(b)?);
+        if !(hours > 0.0 && hours.is_finite()) || x == y {
+            return Err(bad("a link needs two taluks and positive hours".into()));
+        }
+        spatial::set_link(&self.cfg, &mut self.st.spatial, x, y, hours);
+        Ok(())
+    }
+
     pub fn restore_bytes(&mut self, blob: &[u8]) -> Result<(), EconError> {
         let body = blob.strip_prefix(SNAPSHOT_TAG.as_slice()).ok_or_else(|| {
             EconError::Snapshot("snapshot was taken by another version of kerala_econ".into())
@@ -188,6 +211,12 @@ impl Engine {
             .chain([input.public_wage_bill])
             .chain(input.gov_purchases_by_good.iter().map(|x| x.1))
             .chain(input.border_price_overrides.iter().map(|x| x.1));
+        for (t, _) in &input.taluk_capacity_mult {
+            if !self.cfg.spatial.taluks.iter().any(|z| z.id == *t) {
+                return bad(format!("unknown taluk {t}"));
+            }
+        }
+        let numbers = numbers.chain(input.taluk_capacity_mult.iter().map(|x| x.1));
         for x in numbers {
             if !x.is_finite() || x < 0.0 {
                 return bad(format!("negative or non-finite input value {x}"));
@@ -323,6 +352,18 @@ impl Engine {
         } else {
             (cfg.recipes.iter().map(|r| r.wage_per_unit * st.wage_index).collect(), None)
         };
+        // Taluk mode: plant standing in a shocked taluk works at the shock's multiplier.
+        let taluk_mult: Vec<f64> = cfg
+            .spatial
+            .taluks
+            .iter()
+            .map(|t| input.taluk_capacity_mult.iter().filter(|x| x.0 == t.id).map(|x| x.1).product())
+            .collect();
+        if cfg.spatial.on {
+            for (m, f) in mgmt.iter_mut().zip(spatial::capacity_factor(cfg, &taluk_mult)) {
+                *m *= f;
+            }
+        }
         // Housing services follow the dwelling stock.
         let rent_good = cfg.construction.rent_good.filter(|_| works_on);
         if let Some(rg) = rent_good {
@@ -442,9 +483,9 @@ impl Engine {
             .map(|g| {
                 let demand = p.input_planned[g] + priority[g] + final_demand[g];
                 let buffer = cfg.goods[g].inv_target_months * st.good_sales_ema[g];
-                world::import_plan(
-                    cfg, &st.world, &quote, levers, g, st.good_price[g], demand, p.available[g], buffer,
-                )
+                // Home supply before this month's input draws, the same basis as `demand`.
+                let home = p.available[g] + p.input_used[g];
+                world::import_plan(cfg, &st.world, &quote, levers, g, st.good_price[g], demand, home, buffer)
             })
             .collect();
         let shipping = world::clear_port(cfg, &mut ex, &mut im, p.available[port]);
@@ -677,6 +718,20 @@ impl Engine {
         }
 
         let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost, st.ledger.get(Rbk, Fx));
+        let local = cfg.spatial.on.then(|| {
+            let x = spatial::Inputs {
+                mult: &taluk_mult,
+                output: &p.output,
+                demand: &c.demand,
+                final_demand: &final_demand,
+                ratio: &c.ratio,
+                price: &st.good_price,
+                cpi_weights: &self.cpi_weights,
+                cpi: st.cpi,
+                labour: labour_on.then_some(&st.labour),
+            };
+            spatial::step(cfg, &st.spatial, &x)
+        });
 
         let mut out = MonthlyOutput {
             month_idx: st.month_idx,
@@ -751,6 +806,13 @@ impl Engine {
             ..Default::default()
         };
         out.fiscal_balance = out.fiscal_revenue - out.fiscal_expenditure;
+        if let Some(l) = local {
+            out.taluk_output = l.output;
+            out.taluk_cpi = l.cpi;
+            out.taluk_wage = l.wage;
+            out.taluk_local_fill = l.local_fill;
+            out.wage_dispersion = l.wage_dispersion;
+        }
         if labour_on {
             let ls = &st.labour;
             out.labour_force = ls.lf.clone();

@@ -121,6 +121,16 @@ pub struct ConstructionState {
     pub completed: Vec<f64>,
 }
 
+/// Travel times of the taluk graph (Milestone 5, `spatial_mode = "taluk"`).
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct SpatialState {
+    /// Links in force (a, b, hours): the config's, with upgrades applied.
+    pub links: Vec<(usize, usize, f64)>,
+    /// Shortest travel hours, `[from * n + to]`, and from each taluk to the nearest port.
+    pub tau: Vec<f64>,
+    pub tau_port: Vec<f64>,
+}
+
 /// External demography and labour feeds (Core v3). Empty vectors fall back to the standalone drift.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
@@ -429,6 +439,8 @@ pub struct EconState {
     pub labour: LabourState,
     #[serde(default)]
     pub construction: ConstructionState,
+    #[serde(default)]
+    pub spatial: SpatialState,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -451,6 +463,8 @@ pub struct MonthlyInput {
     pub cell_remittances: Vec<f64>,
     pub lever_patches: Vec<LeverPatch>,
     pub labour: Option<LabourInput>,
+    /// Capacity multipliers by taluk this month (a local power failure, a flood), taluk mode only.
+    pub taluk_capacity_mult: Vec<(String, f64)>,
 }
 
 impl Default for MonthlyInput {
@@ -468,6 +482,7 @@ impl Default for MonthlyInput {
             cell_remittances: Vec::new(),
             lever_patches: Vec::new(),
             labour: None,
+            taluk_capacity_mult: Vec::new(),
         }
     }
 }
@@ -606,4 +621,11 @@ pub struct MonthlyOutput {
     pub rent_price: f64,
     /// Finished value at cutover prices by archetype, cumulated.
     pub construction_completed: Vec<f64>,
+    /// Taluk mode: output at base prices, consumer price index, wage index (state = 1) and the lowest fill of a
+    /// local good, by taluk; and the population-weighted coefficient of variation of the wage index.
+    pub taluk_output: Vec<f64>,
+    pub taluk_cpi: Vec<f64>,
+    pub taluk_wage: Vec<f64>,
+    pub taluk_local_fill: Vec<f64>,
+    pub wage_dispersion: f64,
 }
