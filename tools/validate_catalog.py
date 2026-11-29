@@ -74,8 +74,9 @@ def main(directory):
             cfg[name] = tomllib.loads(path.read_text(encoding="utf-8"))
         except (OSError, tomllib.TOMLDecodeError) as e:
             errors.append(f"{path.name}: {e}")
-    # Engine-side files, not research tables: the cells and overlay (hand-written) and taluks (tools/gen_taluks.py).
-    engine_side = {"cells", "overlay", "taluks"}
+    # Engine-side files, not research tables: the cells and overlay (hand-written), taluks (tools/gen_taluks.py) and the
+    # cutover targets (tools/export_econ_rs_cutover.py).
+    engine_side = {"cells", "overlay", "taluks", "cutover_1961"}
     extra = {p.stem for p in directory.glob("*.toml")} - set(FILES) - engine_side
     check(not extra, f"unchecked TOML files: {sorted(extra)}")
     if errors:

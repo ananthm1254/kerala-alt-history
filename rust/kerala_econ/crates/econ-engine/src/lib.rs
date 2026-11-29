@@ -21,7 +21,7 @@ mod policy;
 mod works;
 
 /// Snapshot format tag; blobs of another layout are refused.
-const SNAPSHOT_TAG: &[u8; 4] = b"KE13";
+const SNAPSHOT_TAG: &[u8; 4] = b"KE14";
 
 const TINY: f64 = 1e-12;
 
@@ -189,7 +189,15 @@ impl Engine {
             let mut e = Self::assemble(cfg.clone(), seed, levers.to_vec());
             let input = e.opening_input();
             let Ok(o) = e.tick_month(&input) else { break };
-            if !calibrate::refine(cfg, &o) {
+            // Milestone 8.5 (D-132): the households' anchors move with the opening, and the passes go on until both hold.
+            let anchored = !cfg.cutover.hh_anchor || calibrate::anchor_households(cfg, &o);
+            // Milestone 8.5 (D-133): the plan's opening base follows the boot month's GDP.
+            let gdp_moved = cfg.fiscal.cutover_anchor && {
+                let old = std::mem::replace(&mut cfg.fiscal.gdp_anchor, o.nominal_gdp);
+                (o.nominal_gdp / old.max(TINY) - 1.0).abs() > 1e-3
+            };
+            let anchored = anchored && !gdp_moved;
+            if !calibrate::refine(cfg, &o) && anchored {
                 break;
             }
         }
@@ -664,14 +672,14 @@ impl Engine {
         // Maintenance is spent on the plant that has just worked; it is paid when the month's books close.
         firms::maintain(cfg, &mut st.finance.companies, st.cpi, levers[cfg.core.maint_scale]);
         capital::settle(cfg, st, levers, &mut m, &mut new_wc);
-        capital::auctions(cfg, st, &mut m);
+        capital::auctions(cfg, st, levers, &mut m);
         capital::auto_infra(cfg, st, levers, &mut m);
         capital::invest(cfg, st, levers, &mut m, pi_year, &mut new_term);
         let power = cfg.good_id(&cfg.engine.dom_priority_good).map_or(1.0, |g| {
             let wanted = p.input_planned[g];
             if wanted > TINY { (p.produced[g] / wanted).min(1.0) } else { 1.0 }
         });
-        capital::foreign_investment(cfg, st, levers, &mut m, power);
+        capital::foreign_investment(cfg, st, levers, &mut m, power, lost_days.iter().sum());
         // Construction projects: crew, machinery and design at the speed crew and money allow.
         let mut w = works::Works::default();
         if works_on {
@@ -740,6 +748,11 @@ impl Engine {
         gov_value[cfg.plan_good] += plan_purchases - plan_works;
         let gov_units: Vec<f64> = (0..ng).map(|g| gov_value[g] / st.good_price[g]).collect();
         let mut final_demand: Vec<f64> = (0..ng).map(|g| d.by_good[g] + gov_units[g]).collect();
+        // Milestone 8.5 (D-135): the larger companies' head-office services, bought from home plant only.
+        let hq = capital::hq_overhead(cfg, st);
+        if let Some((g, units, _)) = &hq {
+            final_demand[*g] += units;
+        }
         capital::order_demand(cfg, &m, &mut final_demand);
         for (d, u) in final_demand.iter_mut().zip(&w.units) {
             *d += u;
@@ -752,7 +765,8 @@ impl Engine {
             (0..ng).map(|g| (0..nw).map(|r| p.export_plan[g] * quote.export_split[g][r]).collect()).collect();
         let mut im: Vec<Vec<f64>> = (0..ng)
             .map(|g| {
-                let demand = p.input_planned[g] + priority[g] + final_demand[g];
+                let demand = p.input_planned[g] + priority[g] + final_demand[g]
+                    - hq.as_ref().filter(|h| h.0 == g).map_or(0.0, |h| h.1);
                 let buffer = cfg.goods[g].inv_target_months * st.good_sales_ema[g];
                 // Home supply before this month's input draws, the same basis as `demand`.
                 let home = p.available[g] + p.input_used[g];
@@ -888,6 +902,13 @@ impl Engine {
         };
         firms::facility_accounts(cfg, &mut st.finance.companies, &weights, &books);
         let revenue = firms::close_books(cfg, &mut st.finance.companies, st.firm_surplus);
+        // Milestone 8.5 (D-135): the clients pay for the head-office services the market gave them. The sale is in
+        // the office's plant accounts; the sector's cash did not move, so the payment goes back to the pool's
+        // merchant line, which absorbed it.
+        let hq_paid = match &hq {
+            Some((g, units, weights)) => capital::charge_hq(cfg, st, units * c.ratio[*g] * st.good_price[*g], weights),
+            None => (0.0, 0.0),
+        };
         let ema = cfg.underwriting.ebitda_ema_weight.clamp(0.0, 1.0);
         for co in &mut st.finance.companies {
             // The first month has no history: lenders start from its real accounts, not the cutover allocation.
@@ -900,7 +921,7 @@ impl Engine {
                 if home > TINY { ((home - p.produced[g]) / home).clamp(0.0, 1.0) } else { 0.0 }
             })
             .collect();
-        capital::bridge(st, &mut new_wc);
+        capital::bridge(cfg, st, &mut new_wc);
         for i in 0..cfg.recipes.len() {
             let u = st.finance.util_ema[i];
             st.finance.util_ema[i] = u + cfg.firms.util_ema_alpha * (st.rec_util[i] - u);
@@ -1004,6 +1025,8 @@ impl Engine {
         for w in &mut st.hh_wealth {
             *w += drift * w.max(0.0) / positive.max(TINY);
         }
+        // Milestone 8.5 (D-52 audit): what was put back, summed over the run.
+        st.cum_hh_rounding_adj += drift;
 
         let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost, st.ledger.get(Rbk, Fx));
         // Milestone 8: where purchasing power stands (wage bills where plant stands, the public payroll, remittances
@@ -1068,6 +1091,8 @@ impl Engine {
             investment: m.investment,
             fdi_commitments: m.fdi_commit,
             fdi_disbursed: m.fdi_disbursed,
+            fdi_strike_rep: st.finance.strike_rep,
+            strike_intensity: m.strike_intensity,
             wage_index: st.wage_index,
             world_price: quote.price.clone(),
             fx_rate: quote.fx_rate,
@@ -1204,18 +1229,34 @@ impl Engine {
         // Value added: output less the intermediate inputs used.
         let used_nom: f64 = (0..ng).map(|g| p.input_used[g] * st.good_price[g]).sum();
         let used_real: f64 = (0..ng).map(|g| p.input_used[g] * cfg.goods[g].base_price).sum();
-        out.nominal_gdp = out.sector_output_nom.iter().sum::<f64>() - used_nom;
+        // Milestone 8.5 (D-135): head-office services are the companies' intermediate use.
+        out.nominal_gdp = out.sector_output_nom.iter().sum::<f64>() - used_nom - hq_paid.0;
+        out.hq_overhead = hq_paid.0;
         // Milestone 7 (D-110): value added outside the recipes: government compensation of employees and the
         // construction crews' wages and design fees (deflated by the CPI in the real series).
         let extra_va = if cfg.engine.gdp_full_accounts { public_bill + m.construction_wages + m.construction_fees } else { 0.0 };
         out.nominal_gdp += extra_va;
         st.fiscal.nominal_gdp = out.nominal_gdp;
         st.fiscal.revenue = out.fiscal_revenue;
-        if st.fiscal.gdp0 <= 0.0 {
+        if cfg.fiscal.cutover_anchor {
+            // Milestone 8.5 (D-133): the revenue base is the first year's mean.
+            let ring = &mut st.fiscal.rev_ring;
+            if ring.len() == RING {
+                ring.remove(0);
+            }
+            ring.push(out.fiscal_revenue);
+            if st.fiscal.revenue0 <= 0.0 && ring.len() == RING {
+                st.fiscal.revenue0 = ring.iter().sum::<f64>() / RING as f64;
+            }
+            if st.fiscal.gdp0 <= 0.0 {
+                st.fiscal.gdp0 = out.nominal_gdp;
+            }
+        } else if st.fiscal.gdp0 <= 0.0 {
             st.fiscal.gdp0 = out.nominal_gdp;
             st.fiscal.revenue0 = out.fiscal_revenue;
         }
-        out.real_gdp = out.sector_output_real.iter().sum::<f64>() - used_real + extra_va / st.cpi.max(TINY);
+        out.real_gdp =
+            out.sector_output_real.iter().sum::<f64>() - used_real - hq_paid.1 + extra_va / st.cpi.max(TINY);
 
         let people: f64 = st.hh_persons.iter().sum();
         let weighted = |v: &[f64]| v.iter().zip(&st.hh_persons).map(|(x, n)| x * n).sum::<f64>() / people.max(TINY);
@@ -1224,6 +1265,9 @@ impl Engine {
         let resources: f64 = inc.disposable.iter().sum::<f64>() + remit;
         let saved: f64 = hr.saving.iter().sum();
         out.saving_rate = if resources > TINY { saved / resources } else { 0.0 };
+        out.hh_wage_income = inc.by_source[0];
+        out.cum_hh_rounding_adj = st.cum_hh_rounding_adj;
+        out.hh_property_income = inc.by_source[1];
         let spent: f64 = hr.need_spend.iter().sum();
         out.need_spend_share = hr.need_spend.iter().map(|x| x / spent.max(TINY)).collect();
 

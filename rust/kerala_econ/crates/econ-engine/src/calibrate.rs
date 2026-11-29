@@ -90,7 +90,8 @@ pub(crate) const N_EXPORT_GROUPS: usize = 4;
 pub(crate) const N_CORR: usize = N_IMPORT_GROUPS + N_EXPORT_GROUPS;
 
 pub(crate) fn import_group(good: &econ_config::Good) -> usize {
-    match good.fx_class {
+    // Milestone 8.5 (D-134): by the group Core v3 counts the good in, which can differ from its licence class.
+    match good.trade_group {
         0 => 0,
         1 => {
             if good.energy {
@@ -301,6 +302,28 @@ pub(crate) fn refine(cfg: &mut CompiledConfig, o: &MonthlyOutput) -> bool {
         }
     }
     true
+}
+
+/// Milestone 8.5 (D-132, `cutover.hh_anchor`): the boot month's wage and property income paid to households over
+/// the wage bill and surplus the opening income was set from become the opening income's correction
+/// (`cells.income_paid`): the calibration's surplus is the whole margin, but households are paid it after corporate
+/// tax, the state's and outside owners' shares and interest, and construction crews' wages come on top of the wage
+/// bill. Its realised SoL becomes the opening SoL ring. Returns true once both corrections move under 0.1%.
+pub(crate) fn anchor_households(cfg: &mut CompiledConfig, o: &MonthlyOutput) -> bool {
+    let [wages, surplus] = cfg.cells.income_cal;
+    if o.cell_sol.len() != N_CELLS || wages <= TINY || surplus <= TINY {
+        return true;
+    }
+    let new = [o.hh_wage_income / wages, o.hh_property_income / surplus];
+    let old = cfg.cells.income_paid;
+    let gap = (0..2).map(|j| (new[j] / old[j].max(TINY) - 1.0).abs()).fold(0.0, f64::max);
+    if std::env::var("KE_CAL_DEBUG").is_ok() {
+        eprintln!("HH ANCHOR paid {new:.4?} (was {old:.4?}) gap {gap:.5}");
+    }
+    cfg.cells.income_paid = new;
+    cfg.cells.sol0 = o.cell_sol.clone();
+    set_opening_income(cfg, wages, surplus);
+    gap < 1e-3
 }
 
 /// Milestone 6: spread wage, surplus and public income over the cells so that their disposable income keeps the
@@ -530,12 +553,15 @@ fn set_opening_income(cfg: &mut CompiledConfig, wages: f64, surplus: f64) {
     let pit = cfg.buffer.by_class.pit_rate;
     let c = &mut cfg.cells;
     let public = c.opening_public;
+    // Milestone 8.5 (D-132): the shares of the wage bill and surplus households are paid (1 unless `cutover.hh_anchor`).
+    let [wp, sp] = c.income_paid;
     for i in 0..N_CELLS {
         let s = c.income_shares[i];
         let k = cell_dims(i).3;
-        c.income0[i] = (s[0] * wages + s[1] * surplus + s[2] * public) * (1.0 - pit[k]);
+        c.income0[i] = (s[0] * wages * wp + s[1] * surplus * sp + s[2] * public) * (1.0 - pit[k]);
     }
     c.opening_surplus = surplus;
+    c.income_cal = [wages, surplus];
 }
 
 /// Milestone 7 (D-111): solves `pov_zeta` so that the mean poverty headcount over the engine's first `cutover.poverty_months` months

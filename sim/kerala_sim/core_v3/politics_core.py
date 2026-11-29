@@ -87,7 +87,16 @@ class PoliticsCore:
             peff = np.where(P > 0, rs["p_eff"] / np.maximum(h.setdefault("peff_rs0", rs["p_eff"].copy()), 1e-12), 1.0)
         loss, gain = np.maximum(0.0, -dsol), np.maximum(0.0, dsol)
         dlnp = np.log(peff / h["peff_prev"])
-        dlnc = np.log(np.maximum(csa, 1e-12) / np.maximum(h["csa_prev"], 1e-12))
+        if rs is not None:
+            # Milestone 8.5 (D-132): the wage signal on the Rust cells' own seasonally adjusted spending per adult equivalent
+            # (SoL times their price level), against its own last month, not v3's seasonal factor and v3's cutover spending.
+            csa_rs = np.where(P > 0, rs["sol"] * rs["p_eff"], 0.0)
+            prev = h.get("csa_rs_prev")
+            prev = csa_rs if prev is None else prev
+            dlnc = np.where(P > 0, np.log(np.maximum(csa_rs, 1e-12) / np.maximum(prev, 1e-12)), 0.0)
+            h["csa_rs_prev"] = csa_rs
+        else:
+            dlnc = np.log(np.maximum(csa, 1e-12) / np.maximum(h["csa_prev"], 1e-12))
         h["peff_prev"], h["csa_prev"] = peff, csa
         gp, gw, tol = float(sim.L("politics.gamma_p")), float(sim.L("politics.gamma_w")), float(sim.L("politics.pi_tol"))
         h_prices = gp * np.maximum(0.0, dlnp - tol)

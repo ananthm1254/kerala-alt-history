@@ -13,11 +13,25 @@ pub struct Underwriting {
     /// Coverage floor for the replacement part of a company's plan (none = `dscr_min`): lenders refinance the
     /// upkeep of plant that already earns at a lower floor than they fund expansion.
     pub dscr_replace_min: Option<f64>,
+    /// Milestone 8.5 (D-136): a private or foreign company's working capital is held to this many months of its
+    /// running cost; the overdraft beyond it is not bridged, so the payments it would have covered fall into arrears
+    /// (0 = no cap; the pools and state companies are not capped).
+    pub max_wc_months: f64,
+    /// Milestone 8.5 (D-136): the buyer at a bankruptcy auction borrows only what keeps its coverage, with the plant's
+    /// margin, at `dscr_replace_min` (or `dscr_min`). Off = the acquisition loan is not underwritten.
+    pub auction_dscr_on: bool,
 }
 
 impl Default for Underwriting {
     fn default() -> Self {
-        Underwriting { on: true, dscr_min: 1.25, ebitda_ema_weight: 0.25, dscr_replace_min: None }
+        Underwriting {
+            on: true,
+            dscr_min: 1.25,
+            ebitda_ema_weight: 0.25,
+            dscr_replace_min: None,
+            max_wc_months: 0.0,
+            auction_dscr_on: false,
+        }
     }
 }
 
@@ -82,6 +96,13 @@ pub struct Fiscal {
     pub min_share_gdp: f64,
     /// The good plan purchases buy (default: the construction good, else the first non-storable taxable good).
     pub plan_good: Option<String>,
+    /// Milestone 8.5 (D-133): the plan envelope opens on the calibrated opening income (the base the cutover
+    /// calibration sizes plan demand to), so month 1 buys its plan, and buoyancy compares the trailing twelve months'
+    /// revenue with the first year's mean rather than one month's. Off = the first month's GDP and revenue.
+    pub cutover_anchor: bool,
+    /// The boot month's nominal GDP, set by the refine passes when `cutover_anchor` is on (0 = Σ opening income).
+    #[serde(skip)]
+    pub gdp_anchor: f64,
 }
 
 impl Default for Fiscal {
@@ -96,6 +117,8 @@ impl Default for Fiscal {
             ss_share: 0.60,
             min_share_gdp: 0.04,
             plan_good: None,
+            cutover_anchor: false,
+            gdp_anchor: 0.0,
         }
     }
 }
@@ -209,6 +232,15 @@ pub struct FirmParams {
     /// Off: soft inputs are ordinary Leontief inputs again.
     #[serde(default = "yes")]
     pub soft_inputs_on: bool,
+    /// Milestone 8.5 (D-135): head-office services. The named companies (not the pools) with plant in
+    /// `hq_client_sectors` (legacy 13-sector indices) buy `hq_overhead_share` of last month's sales of that plant as
+    /// `hq_good`, from home plant only and at most what it made last month. None or a zero share = off.
+    #[serde(default)]
+    pub hq_good: Option<String>,
+    #[serde(default)]
+    pub hq_overhead_share: f64,
+    #[serde(default)]
+    pub hq_client_sectors: Vec<usize>,
 }
 
 fn default_soft_wear() -> f64 {
@@ -260,6 +292,30 @@ pub struct FdiParams {
     pub w_rer: f64,
     pub w_infra: f64,
     pub w_unrest: f64,
+    /// Milestone 8.5 (D-138, Core v3 V3-253): the strike reputation. Strike intensity is the month's working days lost
+    /// over the first month's (1 = normal); the reputation's excess over normal rises at `strike_rep_up` a month
+    /// towards the intensity above normal x (1 + `strike_rep_band`) and is lived down at `strike_rep_dn`, so a
+    /// stationary stream at the normal level never moves it. `w_strike` is its weight in the site choice. Off by default.
+    #[serde(default)]
+    pub strike_rep_on: bool,
+    #[serde(default = "d_rep_up")]
+    pub strike_rep_up: f64,
+    #[serde(default = "d_rep_dn")]
+    pub strike_rep_dn: f64,
+    #[serde(default = "d_rep_band")]
+    pub strike_rep_band: f64,
+    #[serde(default)]
+    pub w_strike: f64,
+}
+
+fn d_rep_up() -> f64 {
+    0.25
+}
+fn d_rep_dn() -> f64 {
+    0.025
+}
+fn d_rep_band() -> f64 {
+    0.25
 }
 
 #[derive(Copy, Clone, Debug, Deserialize, PartialEq, serde::Serialize)]

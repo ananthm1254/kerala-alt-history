@@ -35,6 +35,8 @@ pub struct Good {
     pub importable: bool,
     pub port_intensity: f64,
     pub fx_class: usize,
+    /// Milestone 8.5 (D-134): the class Core v3's import groups count the good in (the cutover calibration).
+    pub trade_group: usize,
     pub cet_omega: f64,
     pub cet_share0: f64,
     pub armington_sigma: f64,
@@ -86,6 +88,8 @@ pub struct Recipe {
     pub tfp_lever: usize,
     pub grid_eff_lever: usize,
     pub shed_rank: u8,
+    /// Milestone 8.5: the recipe's explicit export-order flag (None = the share or path rule).
+    pub export_oriented: Option<bool>,
     /// Shed rank by good id (`shed_rank` unless overridden).
     pub ranks: Vec<u8>,
     pub supply_price_elast: f64,
@@ -145,6 +149,13 @@ pub struct Cells {
     pub opening_remit: f64,
     /// Calibration keeps the table's income distribution (`cells.keep_table_distribution`).
     pub keep_table: bool,
+    /// Milestone 8.5 (D-132, `cutover.hh_anchor`): the boot month's realised wage and property income over the
+    /// calibrated wage bill and surplus (1 = the calibration's own figures), and its realised SoL by cell, the opening
+    /// SoL ring (empty = the opening spend rule).
+    pub income_paid: [f64; 2],
+    /// The wage bill and surplus the opening income was last set from.
+    pub income_cal: [f64; 2],
+    pub sol0: Vec<f64>,
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -341,6 +352,8 @@ pub struct CompiledConfig {
     /// (construction good, machinery good) when capital spending is demand for goods.
     pub capex_goods: Option<(usize, usize)>,
     pub plan_good: usize,
+    /// Milestone 8.5 (D-135): the head-office good the larger companies buy (`firms.hq_good`).
+    pub hq_good: Option<usize>,
     pub firms: FirmParams,
     pub fdi: FdiParams,
     pub fdi_recipes: Vec<usize>,
@@ -610,6 +623,9 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         if let Some(c) = &g.fx_class {
             require(FX_CLASS_NAMES.contains(&c.as_str()), format!("good {}: fx_class {c}", g.id))?;
         }
+        if let Some(c) = &g.trade_group {
+            require(FX_CLASS_NAMES.contains(&c.as_str()), format!("good {}: trade_group {c}", g.id))?;
+        }
         require((0.0..1.0).contains(&g.spoilage_rate), format!("good {}: spoilage_rate", g.id))?;
     }
 
@@ -679,6 +695,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
                 None => mat,
             },
             shed_rank: r.shed_rank,
+            export_oriented: r.export_oriented,
             ranks: {
                 let mut v = vec![r.shed_rank; raw_goods.len()];
                 for (name, rank) in &r.shed_rank_by_good {
@@ -783,6 +800,12 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
                 fx_class: g
                     .fx_class
                     .as_ref()
+                    .and_then(|c| FX_CLASS_NAMES.iter().position(|x| x == c))
+                    .unwrap_or(1),
+                trade_group: g
+                    .trade_group
+                    .as_ref()
+                    .or(g.fx_class.as_ref())
                     .and_then(|c| FX_CLASS_NAMES.iter().position(|x| x == c))
                     .unwrap_or(1),
                 cet_omega: g.cet_omega,
@@ -899,6 +922,9 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         opening_public: c.opening_income[2],
         opening_remit: c.opening_income[3],
         keep_table: tabled && c.keep_table_distribution,
+        income_paid: [1.0, 1.0],
+        income_cal: [0.0, 0.0],
+        sol0: Vec::new(),
     };
 
     let mut good_levers = Vec::new();
@@ -1019,6 +1045,11 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         }
     }
 
+    let hq_good = match &raw.firms.hq_good {
+        Some(id) if raw.firms.hq_overhead_share > 0.0 => Some(good(id)?),
+        _ => None,
+    };
+    require((0.0..=1.0).contains(&raw.firms.hq_overhead_share), "firms.hq_overhead_share".to_string())?;
     Ok(CompiledConfig {
         households: raw.households.clone(),
         auto_infra,
@@ -1035,6 +1066,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         fiscal: raw.fiscal,
         capex_goods,
         plan_good,
+        hq_good,
         firms: raw.firms,
         fdi: raw.fdi,
         fdi_recipes,

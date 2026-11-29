@@ -340,6 +340,12 @@ pub struct FinanceState {
     /// Bank holdings of public debt over deposits at the cutover.
     pub opening_bond_share: f64,
     pub fdi_backlog: f64,
+    /// Milestone 8.5 (D-138): the first month's working days lost (the normal strike level) and the strike
+    /// reputation's excess over normal.
+    #[serde(default)]
+    pub strike_ref: f64,
+    #[serde(default)]
+    pub strike_rep: f64,
     /// Public debt the central bank has had to buy, and all deficit borrowing, cumulated.
     pub monetised: f64,
     pub borrowed: f64,
@@ -374,6 +380,9 @@ pub struct FiscalState {
     /// First-month revenue and GDP, the bases of buoyancy and the plan.
     pub revenue0: f64,
     pub gdp0: f64,
+    /// Milestone 8.5 (`fiscal.cutover_anchor`): the last twelve months' revenue, oldest first (empty = off).
+    #[serde(default)]
+    pub rev_ring: Vec<f64>,
 }
 
 impl Default for FiscalState {
@@ -387,6 +396,7 @@ impl Default for FiscalState {
             small_savings_inflow: 0.0,
             revenue0: 0.0,
             gdp0: 0.0,
+            rev_ring: Vec::new(),
         }
     }
 }
@@ -505,6 +515,9 @@ pub struct EconState {
     pub hh_sol_ring: Vec<f64>,
     pub hh_inc_ring: Vec<f64>,
     pub hh_money_gap: f64,
+    /// Milestone 8.5 (D-52 audit): the signed sum of the monthly HH-3 rounding put back into cell wealth.
+    #[serde(default)]
+    pub cum_hh_rounding_adj: f64,
 
     pub cpi: f64,
     /// CPI of the last 12 months, indexed by calendar month - 1.
@@ -666,6 +679,13 @@ pub struct MonthlyOutput {
     pub cell_deprived: Vec<f64>,
     /// Aggregate saving over disposable income plus remittances.
     pub saving_rate: f64,
+    /// Milestone 8.5: household income paid this month by source (wages with construction wages, property income).
+    /// Milestone 8.5: the running sum of the HH-3 rounding put back into cell wealth (`EconState`).
+    pub cum_hh_rounding_adj: f64,
+    /// Milestone 8.5 (D-135): head-office services bought by the companies this month, Rs lakh.
+    pub hq_overhead: f64,
+    pub hh_wage_income: f64,
+    pub hh_property_income: f64,
     /// Household spending share by need, in compiled need order (sorted by id).
     pub need_spend_share: Vec<f64>,
     pub fx_reserves: f64,
@@ -706,6 +726,9 @@ pub struct MonthlyOutput {
     pub investment: f64,
     pub fdi_commitments: f64,
     pub fdi_disbursed: f64,
+    /// Milestone 8.5 (D-138): the strike reputation's excess over normal (0 = normal) and this month's intensity.
+    pub fdi_strike_rep: f64,
+    pub strike_intensity: f64,
     pub wage_index: f64,
     /// Wage bill of production by labour group (`LabourId` order).
     pub labour_wage_bill: Vec<f64>,

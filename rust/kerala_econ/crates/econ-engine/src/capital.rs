@@ -50,6 +50,8 @@ pub(crate) struct Month {
     pub works_on: bool,
     /// Milestone 8: term credit lent under development-bank refinance, and infrastructure projects queued.
     pub dfi_disbursed: f64,
+    /// Milestone 8.5 (D-138): this month's strike intensity (1 = normal).
+    pub strike_intensity: f64,
     pub auto_infra_starts: f64,
     pub auto_infra_capex: f64,
 }
@@ -134,7 +136,7 @@ fn resolve_distress(cfg: &CompiledConfig, st: &mut EconState, k: usize, out: &mu
 /// Shut plant past its waiting time is sold when home demand for its good goes unmet and it would earn a margin.
 /// The buyer is the soundest other domestic company: it pays a share of book value, borrowing what it lacks from the
 /// creditor bank. The money first repays the old owner's remaining loans; the rest is the bank's recovery.
-pub(crate) fn auctions(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month) {
+pub(crate) fn auctions(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m: &mut Month) {
     if !cfg.distress.on {
         return;
     }
@@ -164,6 +166,12 @@ pub(crate) fn auctions(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month) 
             };
             let price = d.auction_discount * capacity * firms::capital_per_unit(cfg, recipe);
             let short = (price - st.finance.companies[b].deposits.max(0.0)).max(0.0);
+            // Milestone 8.5 (D-136): the acquisition loan is underwritten at the replacement floor, with the plant's
+            // margin at the opening utilisation counted in the buyer's earnings.
+            if cfg.underwriting.auction_dscr_on && !auction_loan_covered(cfg, st, levers, b, short, capacity, recipe) {
+                j += 1;
+                continue;
+            }
             // Acquisition credit comes from the buyer's own bank.
             lend(st, b, short, true);
             // Repay what the old owner still owes the creditor, then book the rest as recovery.
@@ -200,6 +208,32 @@ pub(crate) fn auctions(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month) 
             m.companies[b].acquired_capacity += capacity;
         }
     }
+}
+
+/// Milestone 8.5 (D-136): whether a buyer can borrow `short` for plant of `capacity` units of `recipe`: its forward
+/// coverage, with the plant's margin at the opening utilisation in its earnings and the new loan's service in its
+/// debt service, stays at `underwriting.dscr_replace_min` (or `dscr_min`).
+pub(crate) fn auction_loan_covered(
+    cfg: &CompiledConfig,
+    st: &EconState,
+    levers: &[f64],
+    b: usize,
+    short: f64,
+    capacity: f64,
+    recipe: usize,
+) -> bool {
+    if short <= TINY {
+        return true;
+    }
+    let c = &st.finance.companies[b];
+    let good = cfg.recipes[recipe].output;
+    let (wc_rate, term_rate) = fin::lending_rates(cfg, levers, fin::npl_ratio(&st.finance, c.bank));
+    let amort = cfg.firms.amort_months.max(1.0);
+    let service = (c.wc_loan * wc_rate + c.term_loan * term_rate) / 12.0 + c.term_loan / amort;
+    let margin = capacity * cfg.engine.init_utilisation * (st.good_price[good] - st.rec_unit_cost[recipe]);
+    let due = term_rate / 12.0 + 1.0 / amort;
+    let min = cfg.underwriting.dscr_replace_min.unwrap_or(cfg.underwriting.dscr_min);
+    firms::covered_loan(c.ebitda_ema + margin, service, 0.0, due, min) >= short
 }
 
 /// Interest on public debt and deposits, company debt service (with the working-capital bridge, arrears and
@@ -273,8 +307,8 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
         let amort = c.term_loan / cfg.firms.amort_months.max(1.0);
         let mut short = interest + amort - c.deposits.max(0.0);
         if short > TINY {
-            // Working capital has first claim on the bank's room.
-            let top_up = short.min(room[b]);
+            // Working capital has first claim on the bank's room (Milestone 8.5: within the company's cap).
+            let top_up = short.min(room[b]).min(wc_allowance(cfg, &st.finance.companies[k]));
             lend(st, k, top_up, false);
             room[b] -= top_up;
             bank_new_wc[b] += top_up;
@@ -911,13 +945,25 @@ pub(crate) fn foreign_investment(
     levers: &[f64],
     m: &mut Month,
     infra: f64,
+    lost_days: f64,
 ) {
+    // Milestone 8.5 (D-138): the strike reputation moves whether or not investors are looking this month.
+    if cfg.fdi.strike_rep_on {
+        let f = &mut st.finance;
+        if f.strike_ref <= 0.0 && lost_days > 0.0 {
+            f.strike_ref = lost_days;
+        }
+        let intensity = if f.strike_ref > 0.0 { lost_days / f.strike_ref } else { 1.0 };
+        let p = &cfg.fdi;
+        f.strike_rep = firms::strike_rep_step(f.strike_rep, intensity, 1.0, p.strike_rep_up, p.strike_rep_dn, p.strike_rep_band);
+        m.strike_intensity = intensity;
+    }
     if levers[cfg.core.fdi_on] < 0.5 {
         return;
     }
     let world_level = (1.0 + cfg.world.fx.world_inflation_annual).powf(st.month_idx as f64 / 12.0);
     let unit_cost = st.wage_index / (st.world.fx_rate * world_level).max(TINY);
-    let share = firms::fdi_share(cfg, levers, unit_cost, st.world.fx_rate, st.cpi, infra);
+    let share = firms::fdi_share(cfg, levers, unit_cost, st.world.fx_rate, st.cpi, infra, st.finance.strike_rep);
     // Milestone 7 (D-109): the regional pool grows (`fdi.pool_growth_annual`).
     let pool = cfg.fdi.global_pool * (1.0 + cfg.fdi.pool_growth_annual).powf(st.month_idx as f64 / 12.0);
     m.fdi_commit = share * pool;
@@ -951,15 +997,86 @@ pub(crate) fn foreign_investment(
     }
 }
 
-/// Covers any company the month left overdrawn with working capital, whatever its bank's room.
-pub(crate) fn bridge(st: &mut EconState, bank_new_wc: &mut [f64]) {
+/// Covers any company the month left overdrawn with working capital, whatever its bank's room, up to
+/// `underwriting.max_wc_months` of its running cost (Milestone 8.5, D-136): the overdraft beyond the cap stays, and
+/// the next month's debt service, which finds no cash, falls into arrears.
+pub(crate) fn bridge(cfg: &CompiledConfig, st: &mut EconState, bank_new_wc: &mut [f64]) {
     for k in 0..st.finance.companies.len() {
-        let short = -st.finance.companies[k].deposits;
+        let short = (-st.finance.companies[k].deposits).min(wc_allowance(cfg, &st.finance.companies[k]));
         if short > 0.0 {
             lend(st, k, short, false);
             bank_new_wc[st.finance.companies[k].bank] += short;
         }
     }
+}
+
+/// Milestone 8.5 (D-136): new working capital a company may still draw under `underwriting.max_wc_months` (no limit
+/// at 0). The cap binds private and foreign companies; the pools and state companies, which are only ever
+/// restructured (D-120), keep the bridge.
+pub(crate) fn wc_allowance(cfg: &CompiledConfig, c: &CompanyState) -> f64 {
+    let months = cfg.underwriting.max_wc_months;
+    if months <= 0.0 || c.kind == 0 || c.kind == 3 {
+        f64::INFINITY
+    } else {
+        (months * c.running_cost.max(0.0) - c.wc_loan).max(0.0)
+    }
+}
+
+/// Milestone 8.5 (D-135): this month's head-office purchases: the good, the units asked for, and each company's
+/// weight in the bill (its client plant's sales last month). The ask is `firms.hq_overhead_share` of those sales at
+/// the good's price, held to what home plant made of the good last month (nothing before there is any).
+pub(crate) fn hq_overhead(cfg: &CompiledConfig, st: &EconState) -> Option<(usize, f64, Vec<f64>)> {
+    let g = cfg.hq_good?;
+    let f = &cfg.firms;
+    let home: f64 = (0..cfg.recipes.len()).filter(|&r| cfg.recipes[r].output == g).map(|r| st.rec_output[r]).sum();
+    if home <= TINY {
+        return None;
+    }
+    let weights: Vec<f64> = st
+        .finance
+        .companies
+        .iter()
+        .map(|c| {
+            if c.kind == 3 {
+                return 0.0;
+            }
+            c.facilities
+                .iter()
+                .filter(|x| {
+                    let out = cfg.recipes[x.recipe].output;
+                    out != g && f.hq_client_sectors.contains(&cfg.sectors[cfg.goods[out].sector.ix()].legacy)
+                })
+                .map(|x| x.revenue.max(0.0))
+                .sum()
+        })
+        .collect();
+    let units = (f.hq_overhead_share * weights.iter().sum::<f64>() / st.good_price[g].max(TINY)).min(home);
+    (units > TINY).then_some((g, units, weights))
+}
+
+/// Milestone 8.5 (D-135): the clients pay `value` for their head-office services by their weights, and the pool's
+/// merchant line, which absorbed the office's sale, is made whole. Firm to firm, so the ledger does not move.
+/// Returns the value and its real units at base prices.
+pub(crate) fn charge_hq(cfg: &CompiledConfig, st: &mut EconState, value: f64, weights: &[f64]) -> (f64, f64) {
+    let total: f64 = weights.iter().sum();
+    let Some(g) = cfg.hq_good else { return (0.0, 0.0) };
+    if value <= TINY || total <= TINY {
+        return (0.0, 0.0);
+    }
+    let pool = firms::pool_index(cfg, &st.finance.companies);
+    for (k, w) in weights.iter().enumerate() {
+        let x = value * w / total;
+        let c = &mut st.finance.companies[k];
+        c.deposits -= x;
+        c.op_cash -= x;
+        c.ebitda -= x;
+        c.running_cost += x;
+    }
+    let p = &mut st.finance.companies[pool];
+    p.deposits += value;
+    p.op_cash += value;
+    p.merchant_cash += value;
+    (value, value / st.good_price[g].max(TINY) * cfg.goods[g].base_price)
 }
 
 /// Month-end bank and company figures.
@@ -1023,5 +1140,28 @@ pub(crate) fn report(
         out.ebitda_ema = c.ebitda_ema;
         out.arrears_months = c.arrears_months;
         out.state_share = c.ownership[0];
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_auction_loan_is_underwritten() {
+        let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../config");
+        let e = crate::Engine::from_config_dir(&dir, None, 1).unwrap();
+        let (cfg, levers) = (e.config(), e.levers.clone());
+        let mut st = e.state().clone();
+        let r = 0;
+        st.good_price[cfg.recipes[r].output] = 2.0 * st.rec_unit_cost[r].max(0.5);
+        let b = 0;
+        // A buyer that earns well can borrow a small sum; nobody can borrow without limit against a small plant.
+        st.finance.companies[b].ebitda_ema = 100.0;
+        assert!(auction_loan_covered(cfg, &st, &levers, b, 1.0, 1.0, r));
+        assert!(!auction_loan_covered(cfg, &st, &levers, b, 1e9, 1.0, r));
+        // A loss-making buyer cannot borrow at all, however good the plant's margin is at a tiny size.
+        st.finance.companies[b].ebitda_ema = -100.0;
+        assert!(!auction_loan_covered(cfg, &st, &levers, b, 1.0, 1e-3, r));
     }
 }

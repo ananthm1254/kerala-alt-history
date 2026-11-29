@@ -118,12 +118,18 @@ pub(crate) fn adapt(all: &mut Table) -> Result<(), ConfigError> {
         if let Some(s) = g.remove("spoilage_rate_mo") {
             g.insert("spoilage_rate".into(), s);
         }
-        let mapped = match class.as_str() {
-            "energy_fuel" => "intermediate",
-            "service_export" => "consumer",
-            c => c,
+        let map = |c: &str| -> String {
+            match c {
+                "energy_fuel" => "intermediate",
+                "service_export" => "consumer",
+                c => c,
+            }
+            .to_string()
         };
-        g.insert("fx_class".into(), Value::String(mapped.into()));
+        g.insert("fx_class".into(), Value::String(map(&class)));
+        if let Some(t) = g.get("trade_group").and_then(|x| x.as_str()).map(map) {
+            g.insert("trade_group".into(), Value::String(t));
+        }
         let mut set = |k: &str, v: Value| {
             g.entry(k.to_string()).or_insert(v);
         };

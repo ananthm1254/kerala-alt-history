@@ -152,6 +152,10 @@ pub struct RawGood {
     /// food_essential, intermediate, capital_machinery, consumer or luxury.
     #[serde(default)]
     pub fx_class: Option<String>,
+    /// Milestone 8.5 (D-134): Core v3's import or export group the cutover calibration counts the good in, when it
+    /// differs from its licence class (`fx_class`). None = the licence class.
+    #[serde(default)]
+    pub trade_group: Option<String>,
     #[serde(default)]
     pub cet_omega: f64,
     /// Export share of tradable supply at cutover prices.
@@ -215,6 +219,10 @@ fn default_dep() -> f64 {
 pub struct RawRecipe {
     pub id: String,
     pub output_good: String,
+    /// Milestone 8.5 (D-119 follow-up): whether the line takes export orders. None = the good's opening export share
+    /// (`trade.export_order_cet_min`), or the line was opened on a development path.
+    #[serde(default)]
+    pub export_oriented: Option<bool>,
     #[serde(default)]
     pub tier: u8,
     pub mode: Mode,
@@ -434,6 +442,11 @@ pub struct CutoverTargets {
     /// Pass 2 rounds that rescale the opening to the engine's own first-month demand (0 = off).
     #[serde(default)]
     pub refine_passes: usize,
+    /// Milestone 8.5 (D-132): the refine passes open the households on what the boot month pays them (the wage bill
+    /// with construction wages, and property income after corporate tax, the state's and outside owners' shares and
+    /// interest, where the calibration assumes the whole margin), and the SoL ring at the realised SoL. Off by default.
+    #[serde(default)]
+    pub hh_anchor: bool,
     /// Milestone 7 (D-106): Core v3's imports by FX group (food_essential, energy_fuel, intermediate,
     /// capital_machinery, consumer), Rs lakh a month. With `import_passes` > 0 the calibrator solves one Armington
     /// factor per group so that the engine's own imports `import_months` months in hold these (scaled to

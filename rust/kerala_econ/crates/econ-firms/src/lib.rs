@@ -563,7 +563,12 @@ pub fn push_project_at(
     taluk: Option<u16>,
 ) {
     let units = real_value / capital_per_unit(cfg, recipe);
-    let k = match c.facilities.iter().position(|f| f.recipe == recipe && !f.mothballed && f.taluk == taluk) {
+    let working = |f: &Facility| f.recipe == recipe && !f.mothballed;
+    // Milestone 8.5 (D-137): an untargeted project of a company whose plant of the recipe all stands in a named taluk
+    // extends that plant (a Kochi head office grows in Kochi) instead of opening a new plant at the base shares.
+    let at = c.facilities.iter().position(|f| working(f) && f.taluk == taluk);
+    let at = if taluk.is_none() { at.or_else(|| c.facilities.iter().position(working)) } else { at };
+    let k = match at {
         Some(k) => k,
         None => {
             c.facilities.push(Facility { taluk, ..facility(cfg, recipe, 0.0) });
@@ -593,8 +598,24 @@ pub fn pipeline_units(c: &CompanyState) -> f64 {
     c.facilities.iter().map(|f| f.wip.iter().sum::<f64>()).sum()
 }
 
+/// Milestone 8.5 (D-138, Core v3's `rep_step`): one month of the strike reputation's excess over normal. Only the
+/// intensity above `normal x (1 + band)` counts; the excess rises towards it at `up` and falls at `dn` (10:1 by
+/// default: quick to lose, slow to regain).
+pub fn strike_rep_step(rep: f64, intensity: f64, normal: f64, up: f64, dn: f64, band: f64) -> f64 {
+    let x = (intensity - normal * (1.0 + band)).max(0.0);
+    rep + up * (x - rep).max(0.0) - dn * (rep - x).max(0.0)
+}
+
 /// Kerala's attractiveness and the share of the monthly world pool of foreign investment it wins.
-pub fn fdi_share(cfg: &CompiledConfig, levers: &[f64], rel_unit_cost: f64, fx_rate: f64, price_level: f64, infra: f64) -> f64 {
+pub fn fdi_share(
+    cfg: &CompiledConfig,
+    levers: &[f64],
+    rel_unit_cost: f64,
+    fx_rate: f64,
+    price_level: f64,
+    infra: f64,
+    strike_rep: f64,
+) -> f64 {
     let f = &cfg.fdi;
     let l = &cfg.core;
     let tax = levers[l.corp_rate] * (1.0 - levers[l.fdi_holiday].clamp(0.0, 1.0));
@@ -603,7 +624,8 @@ pub fn fdi_share(cfg: &CompiledConfig, levers: &[f64], rel_unit_cost: f64, fx_ra
         + f.w_ftz * levers[l.fdi_ftz]
         + f.w_rer * rer
         + f.w_infra * infra
-        - f.w_unrest * levers[l.fdi_unrest];
+        - f.w_unrest * levers[l.fdi_unrest]
+        - f.w_strike * strike_rep;
     let rivals: f64 = f.rival_attractiveness.iter().map(|x| x.exp()).sum();
     v.exp() / (v.exp() + rivals)
 }

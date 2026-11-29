@@ -154,16 +154,18 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         hh_persons: cfg.cells.persons.clone(),
         hh_adult_equiv: cfg.cells.adult_equiv.clone(),
         hh_inc_ring: ring(&cfg.cells.income0),
-        hh_sol_ring: ring(&sol),
+        // Milestone 8.5 (D-132, `cutover.hh_anchor`): the trailing year opens at the boot month's realised SoL.
+        hh_sol_ring: if cfg.cells.sol0.len() == N_CELLS { ring(&cfg.cells.sol0) } else { ring(&sol) },
         hh_sol_ema: sol,
         hh_ye: ye,
         hh_money_gap: econ_finance::holdings(&ledger, 0.0).iter().sum::<f64>() - wealth.iter().sum::<f64>(),
         hh_wealth: wealth,
+        cum_hh_rounding_adj: 0.0,
         ledger,
         cpi: 1.0,
         cpi_ring: [1.0; RING],
         wage_index: 1.0,
-        fiscal: FiscalState::default(),
+        fiscal: opening_fiscal(cfg),
         good_unmet: vec![0.0; ng],
         food_import_bill: 0.0,
         firm_surplus: cfg.cells.opening_surplus / payout,
@@ -181,4 +183,16 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
             cfg.engine.ration_stock_months * hh::ration_entitlement(cfg, &st, levers).iter().sum::<f64>();
     }
     (st, weights)
+}
+
+/// Milestone 8.5 (D-133, `fiscal.cutover_anchor`): the plan envelope's base is the boot month's GDP (found by the
+/// refine passes; the opening income before them), so the first month buys the plan the months after it buy; the
+/// revenue base is the first twelve months' mean (`rev_ring`). Off: both are taken from the first month's output.
+fn opening_fiscal(cfg: &CompiledConfig) -> FiscalState {
+    let mut f = FiscalState::default();
+    if cfg.fiscal.cutover_anchor {
+        f.gdp0 = if cfg.fiscal.gdp_anchor > 0.0 { cfg.fiscal.gdp_anchor } else { cfg.cells.income0.iter().sum() };
+        f.rev_ring = Vec::with_capacity(RING);
+    }
+    f
 }

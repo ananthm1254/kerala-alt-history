@@ -31,6 +31,10 @@ WORLD_PROXY = {
     "traditional_craft_misc": "coir_yarn_mats", "svc_media_broadcast": "svc_it_software_bpo",
     "svc_edu_private": "svc_prof_eng_rd", "svc_health_private": "svc_prof_eng_rd",
 }
+# F-16 (Milestone 8.5, D-134): medicines are the hospitals' input and a priority import under licensing, not a
+# consumer luxury (ASSUMPTION: the research put the good in the consumer licence class, which import licences cut first).
+# The good keeps the research class as its `trade_group`, the Core v3 import group the cutover calibration counts it in.
+FX_CLASS_FIX = {"pharma_biotech": "intermediate"}
 # F-7: the only rival-supply vector the research gives is the black pepper snippet.
 RIVALS = {
     "black_pepper": [0.12, 0.00, 0.14, 0.00, 0.00, 0.68, 0.06],
@@ -97,6 +101,8 @@ def main():
         if g["id"] in ERA_FIX:
             g["era"] = "1961"
         g["sector_id"] = SECTOR_SPLIT.get(g["id"], g["sector_id"])
+        if g["id"] in FX_CLASS_FIX:
+            g["trade_group"], g["fx_class"] = g["fx_class"], FX_CLASS_FIX[g["id"]]
     by_id = {g["id"]: g for g in goods}
     services = md.services()
 
@@ -106,6 +112,7 @@ def main():
         f = dict(id=g["id"], sector_id=g["sector_id"], legacy_13_sector=g["legacy_13"], unit=g["unit"],
                  base_price=1.0, storable=g["storable"], spoilage_rate_mo=g["spoilage"], spatial_clear=g["spatial"],
                  exportable=g["exportable"], importable=g["importable"], fx_class=g["fx_class"],
+                 **({"trade_group": g["trade_group"]} if "trade_group" in g else {}),
                  port_intensity=g["port_intensity"], cet_omega=g["cet_omega"],
                  armington_sigma=g["armington_sigma"], era_unlock=g["era"], source_tag=g["source"])
         blocks.append(table("[[good]]", f))

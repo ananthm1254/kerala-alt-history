@@ -66,7 +66,14 @@ pub(crate) fn plan_envelope(cfg: &CompiledConfig, st: &EconState, levers: &[f64]
         return 0.0;
     }
     let r = &cfg.fiscal;
-    let buoyancy = if f.revenue0 > TINY { f.revenue / f.revenue0 - 1.0 } else { 0.0 };
+    // Milestone 8.5 (D-133): with the cutover anchor, the trailing twelve months against the first year's mean
+    // (zero until the first year is in), so one month's seasonal or cutover revenue does not set the plan.
+    let revenue = if cfg.fiscal.cutover_anchor && !f.rev_ring.is_empty() {
+        f.rev_ring.iter().sum::<f64>() / f.rev_ring.len() as f64
+    } else {
+        f.revenue
+    };
+    let buoyancy = if f.revenue0 > TINY { revenue / f.revenue0 - 1.0 } else { 0.0 };
     let plan = r.min_share_gdp * f.gdp0 * (1.0 + r.rev_buoy * buoyancy) + r.ss_share * f.small_savings_inflow.max(0.0);
     plan.max(r.min_share_gdp * f.nominal_gdp)
 }

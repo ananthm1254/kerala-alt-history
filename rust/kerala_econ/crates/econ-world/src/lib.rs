@@ -299,15 +299,20 @@ pub fn step(
 }
 
 /// Milestone 7.5 (D-119): whether a recipe makes for export orders: a demand-led line of an exportable good that is
-/// on a development path (once opened) or whose good sells at least `trade.export_order_cet_min` abroad.
+/// flagged `export_oriented`, or, unflagged, is on a development path (once opened) or whose good sells at least
+/// `trade.export_order_cet_min` abroad (Milestone 8.5: the flag decides, so a 1961 line can be kept out and a line
+/// opened by `UnlockRecipe` brought in whatever its good's opening share).
 pub fn export_oriented(cfg: &CompiledConfig, st: &EconState, r: usize) -> bool {
     let rec = &cfg.recipes[r];
     let g = &cfg.goods[rec.output];
-    rec.mode == econ_config::Mode::DemandLed
-        && g.exportable
-        && cfg.world.of_good[rec.output].is_some()
-        && (g.cet_share0 >= cfg.world.trade.export_order_cet_min
-            || (st.unlocked.contains(&r) && cfg.paths.iter().any(|p| p.1.contains(&r))))
+    let base = rec.mode == econ_config::Mode::DemandLed && g.exportable && cfg.world.of_good[rec.output].is_some();
+    base && match rec.export_oriented {
+        Some(flag) => flag,
+        None => {
+            g.cet_share0 >= cfg.world.trade.export_order_cet_min
+                || (st.unlocked.contains(&r) && cfg.paths.iter().any(|p| p.1.contains(&r)))
+        }
+    }
 }
 
 /// Whether inputs imported for export orders clear under the bonded licence: `trade.bonded_export`, or a free-trade

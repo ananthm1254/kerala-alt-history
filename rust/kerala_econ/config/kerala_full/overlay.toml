@@ -22,6 +22,8 @@ wage_bridge_on = false
 
 [fiscal]
 plan_good = "svc_public_admin"
+# Milestone 8.5 (D-133): the plan opens on the calibrated income and buoyancy reads a twelve-month revenue mean.
+cutover_anchor = true
 
 # Milestone 5.5 (phase6_gemini_inputs section 1). The starter fixtures keep the old rules (all off there).
 [firms]
@@ -41,9 +43,18 @@ sme_pool_payout = 1.0
 sme_pool_gross_profit = true
 # Milestone 8: the power, grid and port plant the state operators build when it runs hot or short (`soe.auto_infra_on`).
 auto_infra_recipes = ["hydro_dam_gen", "grid_dist_industrial", "grid_dist_domestic", "port_cochin_ops", "thermal_gas_solar_gen"]
+# Milestone 8.5 (D-135, ESTIMATE): the named companies in modern manufacturing, trade and transport, finance and IT buy
+# head-office services (management, engineering, accounts) worth 2% of their plant's sales, from offices at home.
+hq_good = "svc_prof_eng_rd"
+hq_overhead_share = 0.02
+hq_client_sectors = [7, 9, 10, 12]
 
 [underwriting]
 dscr_replace_min = 1.05
+# Milestone 8.5 (D-136, ASSUMPTION): working capital up to four months of running cost; an auction buyer's loan is
+# underwritten at the replacement floor.
+max_wc_months = 4.0
+auction_dscr_on = true
 
 [finance]
 # The cutover ledger puts most bank assets in government bonds; banks run a quarter of the excess down to lend,
@@ -96,6 +107,10 @@ w_ftz = 1.6
 unlocked_route_share = 0.7
 unlocked_cet_share = 0.8
 unlocked_world_growth = 0.09
+# Milestone 8.5 (D-138, Core v3 V3-253): the strike reputation, lost quickly and regained slowly (0.25 against 0.025 a
+# month), on unrest above 1.25 times the normal level only; weight ESTIMATE 0.5 per unit of excess intensity.
+strike_rep_on = true
+w_strike = 0.5
 
 [labour]
 # Milestone 7.5 (D-115, replaces D-107's enlarged reserve): the general divisions' labour force comes from the data
@@ -191,6 +206,8 @@ labour_crew = { industrial_craft_mech = 0.5, plant_operators_drivers = 0.2, elem
 [cutover]
 # Milestone 6: pass 2 rounds that rescale the opening to the engine's own first-month demand at base prices.
 refine_passes = 6
+# Milestone 8.5 (D-132): the households open at the boot month's realised disposable income and SoL.
+hh_anchor = true
 
 # Milestone 6: development paths a directive (`UnlockPath`) opens together (ESTIMATE groupings after the
 # comparators: Malaysia's FTZ assembly and rubber chain, Korea's heavy and chemical industry drive, Taiwan's
@@ -258,6 +275,52 @@ export_orders_on = true
 # The brief's 0.50 would put cashew, coir and coconut oil on orders too: their home markets then ran out of stock
 # (inventories to zero within the year) and the cutover moved 11%; kerala_full keeps orders to the opened path lines.
 export_order_cet_min = 0.95
+
+# Milestone 8.5 (D-119 follow-up): the lines that take export orders are named, whatever their good's opening export
+# share or how they were opened (a path or `UnlockRecipe`); the 1961 cashew, coir and copra lines never do.
+[[recipe]]
+id = "cashew_manual_kollam"
+export_oriented = false
+
+[[recipe]]
+id = "coir_retting_handloom"
+export_oriented = false
+
+[[recipe]]
+id = "copra_mill_pressing"
+export_oriented = false
+
+[[recipe]]
+id = "garment_ftz_export"
+export_oriented = true
+
+[[recipe]]
+id = "latex_glove_line"
+export_oriented = true
+
+[[recipe]]
+id = "penang_osat_pkg"
+export_oriented = true
+
+[[recipe]]
+id = "keltron_consumer_elec"
+export_oriented = true
+
+[[recipe]]
+id = "tsmc_wafer_fab"
+export_oriented = true
+
+[[recipe]]
+id = "pharma_formulation"
+export_oriented = true
+
+[[recipe]]
+id = "auto_components_plant"
+export_oriented = true
+
+[[recipe]]
+id = "technopark_it_bpo"
+export_oriented = true
 
 # Milestone 7.5 (D-119, ESTIMATE): light, high-value manufactures use little port capacity per rupee (was 0.25, the
 # bulk-goods figure, which put sea freight at a quarter of their value and the export parity 40% under the home price).
