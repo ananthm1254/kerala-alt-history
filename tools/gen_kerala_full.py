@@ -32,7 +32,16 @@ WORLD_PROXY = {
     "svc_edu_private": "svc_prof_eng_rd", "svc_health_private": "svc_prof_eng_rd",
 }
 # F-7: the only rival-supply vector the research gives is the black pepper snippet.
-RIVALS = {"black_pepper": [0.12, 0.00, 0.14, 0.00, 0.00, 0.68, 0.06]}
+RIVALS = {
+    "black_pepper": [0.12, 0.00, 0.14, 0.00, 0.00, 0.68, 0.06],
+    # Milestone 5.5 (phase6_gemini_inputs 1.2): ESTIMATES of where Kerala's competing supply comes from, replacing
+    # the copy of demand. Order: india, uk_europe, usa_americas, ussr_comecon, gulf_mena, east_se_asia, row_other.
+    "crude_oil": [0.00, 0.00, 0.00, 0.15, 0.75, 0.10, 0.00],
+    "paddy_rice": [0.65, 0.00, 0.15, 0.00, 0.00, 0.20, 0.00],
+    "capital_machinery": [0.00, 0.40, 0.30, 0.15, 0.00, 0.15, 0.00],
+    "raw_cashew_nuts": [0.00, 0.00, 0.00, 0.00, 0.00, 0.10, 0.90],
+    "raw_rubber": [0.00, 0.00, 0.00, 0.00, 0.00, 0.90, 0.10],
+}
 
 LEGACY_NAMES = ["rice_food", "plantations", "coconut_coir", "cashew", "fisheries", "forestry_mining",
                 "other_traditional", "modern_mfg", "construction_utilities", "trade_transport_tourism",
@@ -210,7 +219,35 @@ COMPANIES = [
     ("alupuram_smelter", "private_dom", "south_indian_bank", {"dom_priv": 0.6, "indian_ext": 0.4}, 2.5,
      ["alupuram_smelter"]),
     ("fdi_sector", "foreign_fdi", "other_banks", {"foreign_fdi": 1.0}, 1.0, []),
-    ("sme_pool", "sme_pool", "other_banks", {"dom_priv": 1.0}, 1.0, []),
+]
+# Milestone 5.5 (E-2): ten sector-cluster pools in place of one `sme_pool`. Each pool holds and expands the unowned
+# 1961 plant of its recipes (econ-firms gives a recipe's residual capacity to the pool that lists it). The first
+# is the main pool (`firms.pool_company`: design fees, maintenance, chitty). Clusters are the builder's grouping;
+# banks are spread so each bank's share of pool plant is near its deposit share (one bank could not lend to all).
+POOLS = [
+    ("private_services_pool", "Private services", "other_banks", ["tourism_hospitality", "media_print_broadcast",
+     "banking_chitty_finance", "private_schools_colleges", "private_hospitals", "public_admin_civic",
+     "informal_repair_personal"]),
+    ("agri_food_pool", "Farms and food processing", "travancore_bank", ["paddy_trad_1961", "wheat_import_only", "tapioca_smallholder",
+     "horticulture_trad", "dairy_smallholder", "poultry_livestock", "toddy_tapping_trad", "copra_mill_pressing",
+     "food_canning_proc", "cold_chain_plant", "liquor_distillery"]),
+    ("plantations_spices_pool", "Plantations and spice gardens", "south_indian_bank", ["coconut_garden_trad", "rubber_estate_1961",
+     "tea_estate_proc", "coffee_plantation", "pepper_vine_cult", "cardamom_highrange", "cashew_orchard_raw"]),
+    ("fisheries_forestry_pool", "Fishing and forestry", "federal_bank", ["fishing_country_craft", "fishing_trawler_mech",
+     "prawn_trawl_export", "forestry_logging"]),
+    ("mining_quarry_pool", "Mines, quarries and import terminals", "travancore_bank", ["crude_import_terminal", "coal_import_terminal",
+     "quarry_limestone", "quarry_sand_laterite", "clay_kaolin_mining", "beach_sand_ilmenite",
+     "bauxite_alumina_supply", "scrap_iron_supply"]),
+    ("traditional_mfg_pool", "Traditional industry", "federal_bank", ["cashew_manual_kollam", "coir_retting_handloom",
+     "beedi_handloom_craft", "feroke_tiles_glass", "wood_plywood_paper"]),
+    ("modern_mfg_pool", "Modern factories", "travancore_bank", ["textile_mill_1961", "rubber_tyre_plant", "cochin_oil_refinery",
+     "fact_fertiliser_chem", "travancore_tio2_plant", "walayar_cement_kiln", "electric_arc_steel",
+     "metal_fab_workshop", "heavy_cap_goods", "telk_transformers"]),
+    ("construction_pool", "Builders and contractors", "south_indian_bank", ["const_rural_housing", "const_urban_pucca",
+     "const_ind_factory", "const_comm_civic", "const_civil_heavy"]),
+    ("trade_logistics_pool", "Trade, transport and utilities", "south_indian_bank", ["retail_wholesale_ops", "warehousing_ops",
+     "maritime_shipping_ops", "ksrtc_passenger_bus", "freight_road_rail", "water_supply_grid", "telecom_pstn_1961"]),
+    ("housing_landlords_pool", "Landlords", "other_banks", ["housing_rental_stock"]),
 ]
 
 
@@ -221,15 +258,28 @@ def write_companies(recipes_1961):
     blocks = [table("[firms]", firms), table("[fdi]", fdi)]
     old = {c["id"]: c for c in base["company"]}
     named = {r for c in COMPANIES for r in c[5]}
+    pooled = [r for p in POOLS for r in p[3]]
+    unowned = [r for r in recipes_1961 if r not in named]
+    if sorted(pooled) != sorted(unowned):
+        raise SystemExit(f"pools must cover the unowned 1961 recipes exactly: missing "
+                         f"{sorted(set(unowned) - set(pooled))}, extra {sorted(set(pooled) - set(unowned))}")
+    firms["pool_company"] = POOLS[0][0]
+    blocks[0] = table("[firms]", firms)
     for cid, kind, bank, own, leverage, recipes in COMPANIES:
         src = old[cid]
-        # F-12: the pool holds every unowned 1961 plant (econ-firms gives it the residual capacity) and expands it.
-        expand = [r for r in recipes_1961 if r not in named] if kind == "sme_pool" else recipes
         blocks.append(table("[[company]]", dict(
             id=cid, name=src["name"], kind=kind, bank=bank, ownership=own,
             deposit_weight=src["deposit_weight"], dividend_payout=src["dividend_payout"],
-            max_leverage=leverage, can_expand_recipes=expand,
+            max_leverage=leverage, can_expand_recipes=recipes,
             facilities=[{"recipe": r, "capacity_share": 1.0} for r in recipes], source_tag="[PLACEHOLDER]")))
+    # F-12: the pools hold every unowned 1961 plant and can expand it. The old pool's deposit weight is split evenly
+    # (opening deposits follow operating costs when `[calibration] deposit_months` is set).
+    src = old["sme_pool"]
+    for cid, name, bank, recipes in POOLS:
+        blocks.append(table("[[company]]", dict(
+            id=cid, name=name, kind="sme_pool", bank=bank, ownership={"dom_priv": 1.0},
+            deposit_weight=round(src["deposit_weight"] / len(POOLS), 6), dividend_payout=src["dividend_payout"],
+            max_leverage=1.0, can_expand_recipes=recipes, facilities=[], source_tag="[PLACEHOLDER]")))
     write("companies.toml", "All figures are PLACEHOLDERS (the research has no company data).", blocks)
 
 

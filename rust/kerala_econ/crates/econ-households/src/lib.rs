@@ -43,10 +43,20 @@ pub fn income(
     let last = st.cpi_ring[(m + RING - 1) % RING];
     let pi_e = (last / st.cpi_ring[m]).ln() / (RING - 1) as f64;
     let [lo, hi] = cfg.engine.season_index_clip;
+    // Taluk wage premia rolled up to divisions move wage income between cells; the state bill is unchanged.
+    let prem = &st.spatial.div_wage;
+    let wage_w: Vec<f64> = (0..N_CELLS)
+        .map(|i| if prem.len() == econ_types::N_DIV { prem[cell_dims(i).0] } else { 1.0 })
+        .collect();
+    let norm: f64 = {
+        let s: f64 = (0..N_CELLS).map(|i| cfg.cells.income_shares[i][0]).sum();
+        let w: f64 = (0..N_CELLS).map(|i| cfg.cells.income_shares[i][0] * wage_w[i]).sum();
+        if w > TINY { s / w } else { 1.0 }
+    };
     for i in 0..N_CELLS {
         let k = cell_dims(i).3;
         let share = &cfg.cells.income_shares[i];
-        let parts = [share[0] * wages, share[1] * dividends, share[2] * public];
+        let parts = [share[0] * wages * wage_w[i] * norm, share[1] * dividends, share[2] * public];
         let remit = remittances.get(i).copied().unwrap_or(0.0);
         for src in 0..3 {
             inc.by_source[src] += parts[src];
@@ -301,7 +311,11 @@ pub fn realise(
             spent += gross;
             weighted += gross * cons[g] / cfg.goods[g].base_price;
         }
-        let p_eff = if spent > TINY { weighted / spent } else { 1.0 };
+        let mut p_eff = if spent > TINY { weighted / spent } else { 1.0 };
+        // The division's price level over the state's (taluk CPIs; `spatial.cell_feedback_on`).
+        if st.spatial.div_price.len() == econ_types::N_DIV {
+            p_eff *= st.spatial.div_price[cell_dims(i).0];
+        }
         let saving = inc.disposable[i] + inc.remittance[i] - spent;
         st.hh_wealth[i] += saving;
         let sol = (spent / d.season_factor[i]) * LAKH

@@ -69,6 +69,16 @@ pub struct Out {
     pub wage_dispersion: f64,
 }
 
+/// Division roll-ups of a taluk series (population weights), for the household cells.
+pub fn by_division(cfg: &CompiledConfig, taluk: &[f64]) -> Vec<f64> {
+    let (mut num, mut den) = (vec![0.0; N_DIV], vec![0.0; N_DIV]);
+    for (t, v) in cfg.spatial.taluks.iter().zip(taluk) {
+        num[t.division] += t.pop_share * v;
+        den[t.division] += t.pop_share;
+    }
+    num.iter().zip(&den).map(|(n, d)| if *d > TINY { n / d } else { 1.0 }).collect()
+}
+
 pub fn step(cfg: &CompiledConfig, ss: &SpatialState, x: &Inputs) -> Out {
     let sp = &cfg.spatial;
     let p = &sp.p;

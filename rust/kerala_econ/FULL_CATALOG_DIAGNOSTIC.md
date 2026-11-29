@@ -1,5 +1,60 @@
 # Full catalogue: 180-month smoke diagnostic
 
+## 0. Milestone 5.5 (2026-11-29): gate NOT met
+
+Gate: positive 15-year real GDP growth, unemployment in [5%, 16%], ledger and HH-3 <= 1e-9, no NaN. **Result: ledger
+2.1e-10, HH-3 2.0e-10, no NaN, 1.55 ms a tick; real GDP 3115 -> 1339 (-57%), unemployment 10% -> 48%.** The
+Milestone 5.5 rules are on (`overlay.toml`; `DEVIATIONS.md` D-76 to D-87). Outside flows as before: public payroll 400
+and remittances 100 Rs lakh a month, fixed in rupees; exchange rate pegged (`fx.regime` 0, no auto-devaluation).
+
+| Month | Nom GDP | Real GDP | CPI | FX res | Debt/GDP | Invest | Unemp | Unemp ed | Projects (stalled) | Housing rel | Wage disp | Min CAR |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 3115 | 3115 | 1.001 | 7006 | 0.41 | 454 | 0.099 | 0.125 | 1081 (0) | 0.999 | 0.075 | 1.000 |
+| 12 | 3159 | 3112 | 1.013 | 5988 | 0.42 | 691 | 0.085 | 0.137 | 1148 (0) | 0.983 | 0.075 | 0.202 |
+| 24 | 3297 | 3135 | 1.052 | 5089 | 0.48 | 514 | 0.089 | 0.166 | 1160 (0) | 0.966 | 0.075 | 0.227 |
+| 36 | 3418 | 3165 | 1.083 | 5133 | 0.53 | 502 | 0.111 | 0.197 | 1151 (0) | 0.950 | 0.075 | 0.281 |
+| 48 | 3508 | 3195 | 1.106 | 4900 | 0.59 | 608 | 0.129 | 0.222 | 1198 (0) | 0.935 | 0.075 | 0.309 |
+| 60 | 3630 | 3264 | 1.129 | 4006 | 0.64 | 679 | 0.143 | 0.241 | 1228 (0) | 0.920 | 0.075 | 0.324 |
+| 72 | 3694 | 3279 | 1.154 | 2984 | 0.69 | 723 | 0.156 | 0.258 | 1240 (0) | 0.906 | 0.075 | 0.345 |
+| 84 | 3723 | 3262 | 1.193 | 2212 | 0.74 | 774 | 0.173 | 0.277 | 1242 (0) | 0.891 | 0.075 | 0.356 |
+| 96 | 3917 | 3307 | 1.307 | 1791 | 0.76 | 729 | 0.201 | 0.319 | 1311 (0) | 0.877 | 0.075 | 0.382 |
+| 108 | 4217 | 3303 | 1.511 | 1495 | 0.75 | 640 | 0.228 | 0.362 | 1438 (0) | 0.862 | 0.075 | 0.400 |
+| 120 | 4616 | 3218 | 1.850 | 853 | 0.72 | 432 | 0.249 | 0.406 | 2055 (0) | 0.847 | 0.075 | 0.410 |
+| 132 | 4328 | 2588 | 2.394 | 493 | 0.81 | 179 | 0.279 | 0.457 | 2806 (0) | 0.831 | 0.075 | 0.407 |
+| 144 | 4848 | 2356 | 3.255 | 423 | 0.78 | 99 | 0.316 | 0.513 | 3540 (0) | 0.812 | 0.075 | 0.359 |
+| 156 | 6396 | 2411 | 4.601 | 376 | 0.65 | 180 | 0.348 | 0.570 | 4163 (0) | 0.793 | 0.075 | 0.324 |
+| 168 | 6602 | 1896 | 6.695 | 59 | 0.71 | 39 | 0.376 | 0.616 | 4745 (0) | 0.775 | 0.075 | 0.361 |
+| 180 | 6323 | 1339 | 9.993 | 0 | 0.82 | 30 | 0.475 | 0.659 | 4665 (0) | 0.756 | 0.075 | 0.281 |
+
+What changed against section 2 (the Milestone 5 run):
+- Opening scale is lower (nominal GDP 3115, was 5476): value-added ICORs halve the plant, so the replacement and
+  machinery demand the calibrator sizes the economy to is smaller. K/VA 3.49, replacement 13.7% of value added.
+- Years 1-8 hold: no shortage cascade, no stalled-project pile-up, reserves fall slowly (7006 -> 1791 by month 96).
+- Two engine faults found by the run and fixed: the zero opening sales EMA of imported goods (D-78) and hard
+  upkeep inputs in services and freight (D-77). One design fault found and switched off: bank bonds as dead
+  liquidity (D-85). One data fault fixed: every pool on one bank (D-79).
+
+Why it still fails (cause chain, not tuned):
+1. **No growth source.** Real GDP is flat in years 1-8 (+6%) while the labour force grows 2.2% a year, so
+   unemployment rises from the first year. Output is demand-led; the outside flows are fixed in rupees, so real
+   outside demand shrinks with inflation. Books grow about 1% a year, shifting toward capital-heavy recipes.
+2. **The balance of payments under the peg.** Imported machinery for projects (industrial fx share 0.28) takes
+   ~160-180 a month against a goods surplus of ~40 plus remittances of 100. Cover falls below 6 months by year 7.
+3. **Licences, then prices.** Under 6 months the licence ramp cuts consumer, then capital, imports; shortages and
+   cost-push pricing (weight 0.75) with wages tracking prices accelerate inflation; exports fall under the peg;
+   reserves reach 0 at month 180.
+
+Settings tried (all fail the gate): crawling peg (`fx.regime` 1: reserves recover, but real GDP still falls to 2861 and
+unemployment reaches 42%); float (`fx.regime` 2: the 21-month opening cover appreciates the rupee and kills exports);
+auto-devaluation; a reserve hard floor; bond liquidity 0.25-1.0 (credit boom and inflation); growing outside flows
+(payroll indexed with 2.5% a year more posts, remittances +4% a year: demand outruns supply, inflation). These are
+calibration and policy choices for the user (`DEVIATIONS.md` D-87).
+
+Reproduce: `KE_YEARLY=1 cargo test --release -p econ-engine --test full_catalog -- --ignored --nocapture
+full_catalog_180`; variants: `KE_OVERLAY='<toml>' ... full_catalog_overlay_years` (add `KE_GROW=1` for growing flows).
+
+## Milestone 5 run (history)
+
 The research catalogue `config/kerala_full/` (82 goods, 91 recipes, 70 of them open in 1961, 16 construction archetypes,
 12 labour divisions, 7 world regions, 76 taluks) booted and run for 180 months from the 1962 cutover, with labour,
 construction and the taluk layer on (`overlay.toml`). Every figure is a **diagnostic of placeholder data, not an estimate

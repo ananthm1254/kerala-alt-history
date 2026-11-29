@@ -290,8 +290,9 @@ pub fn import_plan(
     let m = d * q.landed_composite[good].max(TINY).powf(1.0 - g.armington_sigma);
     let h = (1.0 - d) * (price / g.base_price * g.base_price).max(TINY).powf(1.0 - g.armington_sigma);
     let share = m / (m + h).max(TINY);
-    // A home glut above the buffer displaces substitution imports.
-    let substitution = (share * demand - (home - demand - buffer).max(0.0)).max(0.0);
+    // A home glut displaces substitution imports: home supply beyond the part of demand it serves plus the buffer
+    // (E-1: the test was against the whole of demand, so a wholly imported good kept a second month of stock).
+    let substitution = (share * demand - (home - (1.0 - share) * demand - buffer).max(0.0)).max(0.0);
     let deficit = (demand - home).max(0.0).min(g.max_deficit_import_share * demand);
     let wanted = substitution.max(deficit) * ws.licence[g.fx_class];
     if wanted <= TINY {

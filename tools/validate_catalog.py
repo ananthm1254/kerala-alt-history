@@ -18,11 +18,17 @@ FX_CLASSES = {"food_essential", "intermediate", "capital_machinery", "consumer",
 TOL = 1e-6
 
 errors = []
+warnings = []
 
 
 def check(ok, message):
     if not ok:
         errors.append(message)
+
+
+def warn(ok, message):
+    if not ok:
+        warnings.append(message)
 
 
 def unit_sum(values, what):
@@ -245,6 +251,11 @@ def main(directory):
             check(all(v >= 0 for v in t[key].values()), f"{what}: negative weight")
         positive(t, ["eps_d", "eps_s", "rival_lag_months"], what)
         share(t, ["kerala_share0", "synthetic_subst_annual"], what)
+        # AUDIT_LOG F-7: rival supply of a fuel or mineral is never where its buyers are.
+        g = goods.get(gid, {})
+        mineral = g.get("fx_class") == "energy_fuel" or str(g.get("sector_id", "")).startswith("B")
+        warn(not (mineral and t["rival_supply_regions"] == t["demand_regions"]),
+             f"{what}: energy/mineral good whose supply weights copy its demand weights")
     for gid, g in goods.items():
         if g["exportable"] or g["importable"]:
             check(gid in tradables, f"traded good {gid}: no world row")
@@ -304,6 +315,8 @@ def main(directory):
 
 if __name__ == "__main__":
     main(Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT)
+    for message in warnings:
+        print("WARNING", message)
     for message in errors:
         print("ERROR", message)
     sys.exit(1 if errors else 0)

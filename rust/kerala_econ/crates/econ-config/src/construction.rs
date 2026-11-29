@@ -57,6 +57,15 @@ fn d_true() -> bool {
 fn d_mothball() -> u32 {
     3
 }
+fn d_restart() -> f64 {
+    0.45
+}
+fn d_overhead() -> f64 {
+    0.03
+}
+fn d_scrap() -> u32 {
+    12
+}
 fn d_tiers() -> Vec<String> {
     vec!["basic_kutcha".into(), "standard_pucca".into(), "modern_urban".into()]
 }
@@ -82,6 +91,21 @@ pub struct ConstructionParams {
     /// Months without money after which a project is mothballed.
     #[serde(default = "d_mothball")]
     pub mothball_months: u32,
+    /// The project lifecycle (Milestone 5.5): Active -> Stalled (speed under `stall_threshold`) -> Mothballed after
+    /// `mothball_after_stall` stalled months (crew cut to `mothball_overhead` of its bill, no materials ordered) ->
+    /// Scrapped after `scrap_after_mothball` mothballed months (the sunk work is written off). A stalled or
+    /// mothballed project restarts when the market fill of its materials reaches `restart_fill`. Off = the
+    /// Milestone 5 rule (stalled crews at `overhead_burn_rate`, restart only above the stall threshold).
+    #[serde(default)]
+    pub lifecycle_on: bool,
+    #[serde(default = "d_restart")]
+    pub restart_fill: f64,
+    #[serde(default = "d_mothball")]
+    pub mothball_after_stall: u32,
+    #[serde(default = "d_overhead")]
+    pub mothball_overhead: f64,
+    #[serde(default = "d_scrap")]
+    pub scrap_after_mothball: u32,
     /// Opens the cutover with the steady-state pipeline of replacement and housing projects under way (one
     /// vintage a month over each build time), so that plant retired from month 1 is matched by plant finished.
     #[serde(default = "d_true")]

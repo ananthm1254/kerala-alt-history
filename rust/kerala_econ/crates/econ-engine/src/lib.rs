@@ -19,7 +19,7 @@ mod policy;
 mod works;
 
 /// Snapshot format tag; blobs of another layout are refused.
-const SNAPSHOT_TAG: &[u8; 4] = b"KE07";
+const SNAPSHOT_TAG: &[u8; 4] = b"KE08";
 
 const TINY: f64 = 1e-12;
 
@@ -386,6 +386,15 @@ impl Engine {
             &quote.export_share,
             &controls,
         );
+
+        // Soft inputs that were short wear the plant that went without them.
+        let floor = cfg.engine.condition_min;
+        for f in st.finance.companies.iter_mut().flat_map(|c| &mut c.facilities).filter(|f| !f.mothballed) {
+            let s = p.soft_shortfall.get(f.recipe).copied().unwrap_or(0.0);
+            if s > 0.0 {
+                f.condition = (f.condition - cfg.firms.soft_wear * s).clamp(floor, 1.0);
+            }
+        }
 
         // Money before income: debt service and payouts, then investment, whose building wages are paid now.
         let nb = st.finance.banks.len();
@@ -806,7 +815,19 @@ impl Engine {
             ..Default::default()
         };
         out.fiscal_balance = out.fiscal_revenue - out.fiscal_expenditure;
+        out.gov_goods = gov_goods;
+        out.gov_procurement = procurement;
+        out.gov_grants = m.gov_grants;
+        out.gov_works = w.gov_spend;
+        out.gov_subsidies = subsidy_paid;
         if let Some(l) = local {
+            if cfg.spatial.p.cell_feedback_on {
+                st.spatial.div_wage = spatial::by_division(cfg, &l.wage);
+                let rel: Vec<f64> = l.cpi.iter().map(|c| c / st.cpi.max(TINY)).collect();
+                st.spatial.div_price = spatial::by_division(cfg, &rel);
+                out.division_wage_premium = st.spatial.div_wage.clone();
+                out.division_price_rel = st.spatial.div_price.clone();
+            }
             out.taluk_output = l.output;
             out.taluk_cpi = l.cpi;
             out.taluk_wage = l.wage;
@@ -839,6 +860,8 @@ impl Engine {
             out.projects_active = cs.projects.iter().filter(|p| cons::active(p)).count();
             out.projects_stalled = w.stalled;
             out.projects_mothballed = w.mothballed;
+            out.projects_scrapped = w.scrapped;
+            out.scrapped_value = w.scrapped_value;
             out.construction_spend = w.spend;
             out.construction_real_work = w.real_work;
             out.construction_crew_demand = works::crew_demand(cfg, st);

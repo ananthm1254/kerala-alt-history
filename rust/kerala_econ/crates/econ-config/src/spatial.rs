@@ -82,6 +82,11 @@ pub struct SpatialParams {
     pub wage_premium_elast: f64,
     #[serde(default = "d_band")]
     pub wage_band: f64,
+    /// Taluk wage premia and consumer prices, rolled up to the five divisions, reach the household cells: wage
+    /// income is redistributed between divisions (the state bill unchanged) and each cell's effective price is
+    /// scaled by its division's price level (Milestone 5.5).
+    #[serde(default)]
+    pub cell_feedback_on: bool,
 }
 
 impl Default for SpatialParams {

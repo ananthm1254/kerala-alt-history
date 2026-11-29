@@ -68,7 +68,8 @@ pub fn credit_room(cfg: &CompiledConfig, ledger: &LedgerMatrix, fin: &FinanceSta
             let npl = npl_ratio(fin, b);
             let car_cap = bank.equity.max(0.0) / f.car * (1.0 - f.phi_npl * npl).max(0.0);
             let dep = bank.deposit_share * total_dep;
-            let excess_bonds = (bank.deposit_share * bonds - slr * dep).max(0.0);
+            let excess_bonds = (bank.deposit_share * bonds - slr * dep).max(0.0)
+                * (1.0 - f.bond_liquidity_share.clamp(0.0, 1.0));
             let refinance = bank.deposit_share * f.dfi_lakh_pa / 12.0;
             let liq_cap = (1.0 - crr - slr).max(0.0) * dep + refinance + bank.equity - excess_bonds;
             (car_cap.min(liq_cap) - loans).max(0.0)

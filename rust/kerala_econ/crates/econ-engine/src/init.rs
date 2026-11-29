@@ -25,6 +25,9 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
     for (r, q) in cfg.recipes.iter().zip(&rec_output) {
         sales[r.output] += q;
     }
+    for (s, g) in sales.iter_mut().zip(&cfg.goods) {
+        *s = s.max(g.init_sales);
+    }
 
     // Households start at their target buffer, spending out of the opening income.
     let mut ye = vec![0.0; N_CELLS];

@@ -9,10 +9,32 @@ const TINY: f64 = 1e-12;
 /// A loan limit meaning "no limit from this test".
 pub const NO_LIMIT: f64 = f64::MAX;
 
-/// Book value of one unit a month of capacity, Rs lakh at cutover prices.
+/// Book value of one unit a month of capacity, Rs lakh at cutover prices. On the value-added basis the ICOR applies
+/// to the recipe's value added at normal running: `va_share` of its output, with demand-led plant at the opening
+/// utilisation (an ICOR is capital over output produced, not over capacity).
 pub fn capital_per_unit(cfg: &CompiledConfig, recipe: usize) -> f64 {
     let r = &cfg.recipes[recipe];
-    r.icor * 12.0 * cfg.goods[r.output].base_price
+    r.icor * 12.0 * cfg.goods[r.output].base_price * icor_scale(cfg, recipe)
+}
+
+/// Value-added share of a recipe at base prices, `max(0.15, labour share + margin share)`.
+pub fn va_share(cfg: &CompiledConfig, recipe: usize) -> f64 {
+    let r = &cfg.recipes[recipe];
+    let price = cfg.goods[r.output].base_price.max(TINY);
+    (r.wage_per_unit / price + r.markup / (1.0 + r.markup)).clamp(0.15, 1.0)
+}
+
+fn icor_scale(cfg: &CompiledConfig, recipe: usize) -> f64 {
+    match cfg.firms.icor_basis {
+        econ_config::IcorBasis::GrossOutput => 1.0,
+        econ_config::IcorBasis::ValueAdded => {
+            let util = match cfg.recipes[recipe].mode {
+                econ_config::Mode::SupplyLed => 1.0,
+                econ_config::Mode::DemandLed => cfg.engine.init_utilisation,
+            };
+            va_share(cfg, recipe) * util
+        }
+    }
 }
 
 /// A new plant in good condition, with an empty pipeline.
@@ -98,6 +120,8 @@ pub fn cutover(cfg: &CompiledConfig, rec_capacity: &[f64], firm_deposits: f64, o
             let k = cap / named;
             v.iter_mut().flat_map(|c| &mut c.facilities).filter(|f| f.recipe == i).for_each(|f| f.capacity *= k);
         } else if cap - named > TINY {
+            // The pool company that lists the recipe holds its unowned plant (sector-cluster pools), else the main.
+            let pool = v.iter().position(|c| c.kind == 3 && c.can_expand.contains(&i)).unwrap_or(pool);
             match v[pool].facilities.iter_mut().find(|f| f.recipe == i) {
                 Some(f) => f.capacity += cap - named,
                 None => v[pool].facilities.push(facility(cfg, i, cap - named)),
@@ -106,8 +130,14 @@ pub fn cutover(cfg: &CompiledConfig, rec_capacity: &[f64], firm_deposits: f64, o
     }
     let weight: f64 = cfg.companies.iter().map(|c| c.deposit_weight).sum();
     let total_capital: f64 = v.iter().map(|c| capital_value(cfg, c)).sum();
-    for (c, raw) in v.iter_mut().zip(&cfg.companies) {
-        c.deposits = firm_deposits * raw.deposit_weight / weight.max(TINY);
+    // Calibrated catalogues: deposits in proportion to each company's operating costs.
+    let op_cost: Vec<f64> = v.iter().map(|c| operating_cost(cfg, c)).collect();
+    let op_total: f64 = op_cost.iter().sum();
+    for ((c, raw), cost) in v.iter_mut().zip(&cfg.companies).zip(&op_cost) {
+        c.deposits = match cfg.opening.deposit_months {
+            Some(_) if op_total > TINY => firm_deposits * cost / op_total,
+            _ => firm_deposits * raw.deposit_weight / weight.max(TINY),
+        };
         c.term_loan = raw.init_term_loan;
         c.wc_loan = raw.init_wc_loan;
         c.op_cash = opening_surplus * capital_value(cfg, c) / total_capital.max(TINY);
@@ -116,6 +146,21 @@ pub fn cutover(cfg: &CompiledConfig, rec_capacity: &[f64], firm_deposits: f64, o
         c.facilities.iter_mut().for_each(|f| preload_pipeline(cfg, f));
     }
     v
+}
+
+/// Gross operating cost a month of a company's plant at the cutover (output at opening utilisation, at base cost).
+pub fn operating_cost(cfg: &CompiledConfig, c: &CompanyState) -> f64 {
+    c.facilities
+        .iter()
+        .map(|f| {
+            let r = &cfg.recipes[f.recipe];
+            let out = match r.mode {
+                econ_config::Mode::SupplyLed => f.capacity,
+                econ_config::Mode::DemandLed => f.capacity * cfg.engine.init_utilisation,
+            };
+            out * cfg.goods[r.output].base_price / (1.0 + r.markup)
+        })
+        .sum()
 }
 
 pub fn pool_index(cfg: &CompiledConfig, companies: &[CompanyState]) -> usize {
@@ -368,7 +413,9 @@ pub fn desired(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64], m
     let f = &cfg.firms;
     let mut out = Vec::new();
     for (k, c) in companies.iter().enumerate() {
-        let mut best: Option<(f64, usize)> = None;
+        // Pools stand for many firms: with `multi_recipe_capex` they expand their `pool_top_k` best recipes.
+        let top_k = if f.multi_recipe_capex && c.kind == 3 { f.pool_top_k.max(1) } else { 1 };
+        let mut pulls: Vec<(f64, usize)> = Vec::new();
         for &i in &c.can_expand {
             let cap = c.capacity_of(i);
             if cap <= 0.0 {
@@ -378,22 +425,27 @@ pub fn desired(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64], m
             let profit = margin[i] * 12.0 * cap * util[i] / (cap * capital_per_unit(cfg, i)).max(TINY);
             let pull = f.alpha_util * (util[i] - f.target_utilisation)
                 + f.alpha_profit * (profit - real_rate - f.risk_premium);
-            if pull > best.map_or(0.0, |b| b.0) {
-                best = Some((pull, i));
+            if pull > 0.0 {
+                pulls.push((pull, i));
             }
         }
+        // Highest pull first; a stable sort keeps ties in list order (the single-recipe rule kept the first best).
+        pulls.sort_by(|a, b| b.0.total_cmp(&a.0));
+        pulls.truncate(top_k);
         for i in 0..cfg.recipes.len() {
             let cap = c.capacity_of(i);
             if cap <= 0.0 {
                 continue;
             }
             let book = cap * capital_per_unit(cfg, i);
-            let replacement = book * cfg.recipes[i].dep_annual / 12.0;
-            let expansion = match best {
-                Some((pull, j)) if j == i => {
+            // Idle plant is not all replaced: under `replace_util_min` utilisation, replacement falls in proportion.
+            let keep = if f.multi_recipe_capex { (util[i] / f.replace_util_min.max(TINY)).clamp(0.0, 1.0) } else { 1.0 };
+            let replacement = book * cfg.recipes[i].dep_annual / 12.0 * keep;
+            let expansion = match pulls.iter().find(|p| p.1 == i) {
+                Some(&(pull, _)) => {
                     book * (f.invest_kappa * pull * levers[cfg.core.invest_scale]).clamp(0.0, f.max_monthly_invest)
                 }
-                _ => 0.0,
+                None => 0.0,
             };
             out.push(Wish { company: k, recipe: i, replacement, expansion });
         }

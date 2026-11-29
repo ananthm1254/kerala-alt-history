@@ -180,6 +180,8 @@ pub(crate) fn calibrate(cfg: &mut CompiledConfig, levers: &[f64]) {
         if good.storable {
             good.init_inventory = good.inv_target_months * used[g];
         }
+        // Sales open at home use, so a wholly imported good's target stock is not zero (E-1).
+        good.init_sales = used[g];
         let (mut num, mut den) = (0.0, 0.0);
         for r in cfg.recipes.iter().filter(|r| r.output == g) {
             num += r.markup * r.init_capacity;
@@ -187,6 +189,7 @@ pub(crate) fn calibrate(cfg: &mut CompiledConfig, levers: &[f64]) {
         }
         good.markup = if den > 0.0 { num / den } else { 0.0 };
     }
+    scale_opening_finance(cfg);
     // Facilities given as shares of their recipe's capacity.
     let recipe_cap: Vec<(String, f64)> = cfg.recipes.iter().map(|r| (r.id.clone(), r.init_capacity)).collect();
     for c in &mut cfg.companies {
@@ -194,6 +197,43 @@ pub(crate) fn calibrate(cfg: &mut CompiledConfig, levers: &[f64]) {
             if let Some(s) = f.capacity_share {
                 f.capacity = s * recipe_cap.iter().find(|x| x.0 == f.recipe).map_or(0.0, |x| x.1);
             }
+        }
+    }
+}
+
+/// Opening financial positions sized to the calibrated economy (Milestone 5.5): firm deposits as months of gross
+/// operating cost, bank equity as a share of opening deposits (households', informal lenders', firms', the
+/// Treasury's), split by deposit share.
+fn scale_opening_finance(cfg: &mut CompiledConfig) {
+    if let Some(months) = cfg.opening.deposit_months {
+        let util = cfg.engine.init_utilisation;
+        let cost: f64 = cfg
+            .recipes
+            .iter()
+            .map(|r| {
+                let out = match r.mode {
+                    Mode::SupplyLed => r.init_capacity,
+                    Mode::DemandLed => r.init_capacity * util,
+                };
+                out * cfg.goods[r.output].base_price / (1.0 + r.markup)
+            })
+            .sum();
+        cfg.opening.firm_deposits = months * cost;
+    }
+    if let Some(share) = cfg.opening.bank_equity_share {
+        let b = &cfg.buffer;
+        let wealth: f64 = (0..N_CELLS)
+            .map(|i| {
+                let k = cell_dims(i).3;
+                cfg.cells.wealth0.get(i).copied().unwrap_or(12.0 * b.by_class.lambda[k] * cfg.cells.income0[i])
+            })
+            .sum();
+        let p = &cfg.portfolio;
+        let hh = wealth * (p.share0[1] + p.share0[3]) / (1.0 - p.share0[4]);
+        let deposits = hh + cfg.opening.firm_deposits + cfg.opening.gov_deposits;
+        let weights: f64 = cfg.banks.iter().map(|b| b.deposit_share).sum();
+        for bank in &mut cfg.banks {
+            bank.opening_equity = share * deposits * bank.deposit_share / weights.max(TINY);
         }
     }
 }

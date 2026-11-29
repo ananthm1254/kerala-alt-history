@@ -13,7 +13,7 @@ mod spatial;
 mod raw;
 mod world;
 pub use finance::{
-    CompanyKind, Distress, FdiParams, FinanceParams, FirmParams, Fiscal, Ownership, PortfolioParams, RawBank, RawCompany,
+    CompanyKind, Distress, FdiParams, FinanceParams, FirmParams, IcorBasis, Fiscal, Ownership, PortfolioParams, RawBank, RawCompany,
     RawFacility, Resolution, Underwriting,
 };
 pub use compile::*;

@@ -105,6 +105,9 @@ pub struct Project {
     pub stall_months: u32,
     pub no_money_months: u32,
     pub mothballed: bool,
+    /// Months mothballed (lifecycle), and last month's market fill of its materials.
+    pub mothball_age: u32,
+    pub last_fill: f64,
     /// This month: speed the crew and money allow, and the speed achieved.
     pub v_lab: f64,
     pub v: f64,
@@ -129,6 +132,10 @@ pub struct SpatialState {
     /// Shortest travel hours, `[from * n + to]`, and from each taluk to the nearest port.
     pub tau: Vec<f64>,
     pub tau_port: Vec<f64>,
+    /// Last month's division roll-ups for the cells (`spatial.cell_feedback_on`): wage premium and price level
+    /// over the state's, population-weighted over each division's taluks. Empty = no feedback.
+    pub div_wage: Vec<f64>,
+    pub div_price: Vec<f64>,
 }
 
 /// External demography and labour feeds (Core v3). Empty vectors fall back to the standalone drift.
@@ -355,6 +362,10 @@ pub struct CompanyOut {
     /// Capacity bought at auction this month.
     pub acquired_capacity: f64,
     pub state_share: f64,
+    /// Dividends held back by the coverage lock-up this month (`firms.dividend_lockup_on`).
+    pub dividend_locked: bool,
+    /// This month's term request was set by the replacement floor (`underwriting.dscr_replace_min`).
+    pub replacement_credit: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -609,6 +620,19 @@ pub struct MonthlyOutput {
     pub projects_active: usize,
     pub projects_stalled: usize,
     pub projects_mothballed: usize,
+    /// Projects scrapped this month and their sunk work written off, Rs lakh at cutover prices (lifecycle).
+    pub projects_scrapped: usize,
+    /// Spending lines of `fiscal_expenditure`: goods bought (plan and given), ration procurement, grants to
+    /// companies, public construction, export subsidies.
+    pub gov_goods: f64,
+    pub gov_procurement: f64,
+    pub gov_grants: f64,
+    pub gov_works: f64,
+    pub gov_subsidies: f64,
+    /// Division wage premia and price levels the cells were given next month (`spatial.cell_feedback_on`).
+    pub division_wage_premium: Vec<f64>,
+    pub division_price_rel: Vec<f64>,
+    pub scrapped_value: f64,
     pub construction_spend: f64,
     pub construction_real_work: f64,
     /// Persons the projects' crews asked for, by division.

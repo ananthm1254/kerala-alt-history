@@ -81,10 +81,10 @@ eps_d = 0.5
 eps_s = 0.6
 rival_lag_months = 12
 synthetic_subst_annual = 0.0
-rival_supply_basis = "proxy_of_demand"
+rival_supply_basis = "research"
 trend_note = "[SOURCED: WB Pink Sheet] 1973\u201374 & 2008 spikes; Green Rev real decline 1975\u20132000."
 demand_regions = { india = 0.55, uk_europe = 0.02, usa_americas = 0.08, ussr_comecon = 0.0, gulf_mena = 0.02, east_se_asia = 0.3, row_other = 0.03 }
-rival_supply_regions = { india = 0.55, uk_europe = 0.02, usa_americas = 0.08, ussr_comecon = 0.0, gulf_mena = 0.02, east_se_asia = 0.3, row_other = 0.03 }
+rival_supply_regions = { india = 0.65, uk_europe = 0.0, usa_americas = 0.15, ussr_comecon = 0.0, gulf_mena = 0.0, east_se_asia = 0.2, row_other = 0.0 }
 
 [[tradable]]
 good_id = "wheat_grains"
@@ -165,10 +165,10 @@ eps_d = 0.35
 eps_s = 0.4
 rival_lag_months = 72
 synthetic_subst_annual = 0.012
-rival_supply_basis = "proxy_of_demand"
+rival_supply_basis = "research"
 trend_note = "[SOURCED: WB Pink Sheet] Synthetic SBR pressure 1960s; 1973 oil shock & 2004\u201311 China auto boom."
 demand_regions = { india = 0.28, uk_europe = 0.24, usa_americas = 0.22, ussr_comecon = 0.08, gulf_mena = 0.01, east_se_asia = 0.14, row_other = 0.03 }
-rival_supply_regions = { india = 0.28, uk_europe = 0.24, usa_americas = 0.22, ussr_comecon = 0.08, gulf_mena = 0.01, east_se_asia = 0.14, row_other = 0.03 }
+rival_supply_regions = { india = 0.0, uk_europe = 0.0, usa_americas = 0.0, ussr_comecon = 0.0, gulf_mena = 0.0, east_se_asia = 0.9, row_other = 0.1 }
 
 [[tradable]]
 good_id = "tea_made"
@@ -225,10 +225,10 @@ eps_d = 0.65
 eps_s = 0.5
 rival_lag_months = 48
 synthetic_subst_annual = 0.0
-rival_supply_basis = "proxy_of_demand"
+rival_supply_basis = "research"
 trend_note = "[SOURCED: CEPC] East Africa (Tanzania/Mozambique) raw nut supply tightens as they build processors."
 demand_regions = { india = 0.1, uk_europe = 0.05, usa_americas = 0.05, ussr_comecon = 0.0, gulf_mena = 0.0, east_se_asia = 0.15, row_other = 0.65 }
-rival_supply_regions = { india = 0.1, uk_europe = 0.05, usa_americas = 0.05, ussr_comecon = 0.0, gulf_mena = 0.0, east_se_asia = 0.15, row_other = 0.65 }
+rival_supply_regions = { india = 0.0, uk_europe = 0.0, usa_americas = 0.0, ussr_comecon = 0.0, gulf_mena = 0.0, east_se_asia = 0.1, row_other = 0.9 }
 
 [[tradable]]
 good_id = "timber_bamboo"
@@ -249,10 +249,10 @@ eps_d = 0.25
 eps_s = 0.35
 rival_lag_months = 36
 synthetic_subst_annual = 0.0
-rival_supply_basis = "proxy_of_demand"
+rival_supply_basis = "research"
 trend_note = "[SOURCED: WB Pink Sheet] 1973 (4x) & 1979 (2.5x) OPEC shocks; 1986\u201399 glut; 2008/2022 spikes."
 demand_regions = { india = 0.05, uk_europe = 0.22, usa_americas = 0.2, ussr_comecon = 0.08, gulf_mena = 0.32, east_se_asia = 0.08, row_other = 0.05 }
-rival_supply_regions = { india = 0.05, uk_europe = 0.22, usa_americas = 0.2, ussr_comecon = 0.08, gulf_mena = 0.32, east_se_asia = 0.08, row_other = 0.05 }
+rival_supply_regions = { india = 0.0, uk_europe = 0.0, usa_americas = 0.0, ussr_comecon = 0.15, gulf_mena = 0.75, east_se_asia = 0.1, row_other = 0.0 }
 
 [[tradable]]
 good_id = "coal_coke"
@@ -525,10 +525,10 @@ eps_d = 1.1
 eps_s = 0.9
 rival_lag_months = 24
 synthetic_subst_annual = 0.0
-rival_supply_basis = "proxy_of_demand"
+rival_supply_basis = "research"
 trend_note = "[SOURCED: CSO / UNIDO] Steady capital-goods inflation in 1970s; East-Asian export competition 1985+."
 demand_regions = { india = 0.24, uk_europe = 0.3, usa_americas = 0.26, ussr_comecon = 0.07, gulf_mena = 0.03, east_se_asia = 0.07, row_other = 0.03 }
-rival_supply_regions = { india = 0.24, uk_europe = 0.3, usa_americas = 0.26, ussr_comecon = 0.07, gulf_mena = 0.03, east_se_asia = 0.07, row_other = 0.03 }
+rival_supply_regions = { india = 0.0, uk_europe = 0.4, usa_americas = 0.3, ussr_comecon = 0.15, gulf_mena = 0.0, east_se_asia = 0.15, row_other = 0.0 }
 
 [[tradable]]
 good_id = "electricals_cables"

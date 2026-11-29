@@ -56,6 +56,8 @@ pub(crate) struct Works {
     pub real_work: f64,
     pub stalled: usize,
     pub mothballed: usize,
+    pub scrapped: usize,
+    pub scrapped_value: f64,
     pub material_fill: f64,
 }
 
@@ -83,6 +85,8 @@ pub(crate) fn start_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mont
     w.material_fill = 1.0;
     let pool = firms::pool_index(cfg, &st.finance.companies);
     let burn = cfg.construction.p.overhead_burn_rate;
+    let cp = &cfg.construction.p;
+    let lifecycle = cp.lifecycle_on;
     let mut headroom = (world::fx_headroom(cfg, st.ledger.get(Rbk, Fx)) - st.food_import_bill).max(0.0);
     // Money each company has left for its projects this month.
     let mut cash: Vec<f64> = st.finance.companies.iter().map(|c| c.deposits.max(0.0)).collect();
@@ -95,17 +99,59 @@ pub(crate) fn start_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mont
         p.v = 0.0;
         if !cons::active(&p) {
             if p.mothballed {
-                // A mothballed project restarts once its owner can pay a month of it.
-                let need = cons::parts(cfg, &p, &st.good_price, &st.labour.wage).total();
+                if lifecycle {
+                    p.mothball_age += 1;
+                    if p.mothball_age > cp.scrap_after_mothball {
+                        // Scrapped: the work done is written off (it was paid for as it went; nothing is owed).
+                        w.scrapped += 1;
+                        w.scrapped_value += p.real_spent;
+                        continue;
+                    }
+                }
+                // A mothballed project restarts once its owner can pay a month of it (and, under the
+                // lifecycle, once its materials are to be had).
+                let parts = cons::parts(cfg, &p, &st.good_price, &st.labour.wage);
+                let need = parts.total();
                 let can = match p.owner {
                     0 => cash[p.company] >= need,
                     2 => hh_cash >= need,
                     _ => true,
                 };
-                if can {
+                if can && (!lifecycle || p.last_fill >= cp.restart_fill) {
                     p.mothballed = false;
                     p.no_money_months = 0;
+                    p.mothball_age = 0;
+                    p.stall_months = 0;
                 } else {
+                    if lifecycle {
+                        // A watchman's share of the crew stays on the books; materials orders are released.
+                        let want = parts.crew * cp.mothball_overhead;
+                        let pay = match p.owner {
+                            0 => want.min(cash[p.company].max(0.0)),
+                            2 => want.min(hh_cash.max(0.0)),
+                            _ => want,
+                        };
+                        match p.owner {
+                            0 => {
+                                st.finance.companies[p.company].deposits -= pay;
+                                cash[p.company] -= pay;
+                                post.firm_hh += pay;
+                                m.companies[p.company].capex += pay;
+                            }
+                            1 => {
+                                post.gov_hh += pay;
+                                w.gov_spend += pay;
+                            }
+                            _ => {
+                                post.hh_paid += pay;
+                                hh_cash -= pay;
+                            }
+                        }
+                        m.construction_wages += pay;
+                        p.spent += pay;
+                        w.spend += pay;
+                        m.investment += pay;
+                    }
                     w.mothballed += 1;
                     kept.push(p);
                     continue;
@@ -192,19 +238,41 @@ pub(crate) fn start_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mont
 /// paid by owners outside the Firm sector plus what companies paid suppliers (it joins the sector's takings).
 pub(crate) fn finish_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month, w: &mut Works, ratio: &[f64]) -> f64 {
     let thr = cfg.construction.p.stall_threshold;
+    let cp = &cfg.construction.p;
     let mut home = 0.0;
     let projects = std::mem::take(&mut st.construction.projects);
     let mut kept = Vec::with_capacity(projects.len());
     let mut post = Postings::default();
     for mut p in projects {
+        // The market fill of a project's materials, watched even while it is idle (restart test).
+        let fill = cons::material_speed(cfg, &p, ratio);
+        p.last_fill = fill;
         if p.v_lab <= 0.0 {
             kept.push(p);
             continue;
         }
-        let fill = cons::material_speed(cfg, &p, ratio);
         w.material_fill = w.material_fill.min(fill);
         let mut v = p.v_lab * fill;
-        if v < thr {
+        if cp.lifecycle_on {
+            if p.stall_months > 0 {
+                // Stalled: resumes once its materials fill to `restart_fill`, else mothballs after a while.
+                if fill >= cp.restart_fill {
+                    p.stall_months = 0;
+                } else {
+                    v = 0.0;
+                    p.stall_months += 1;
+                    w.stalled += 1;
+                    if p.stall_months >= cp.mothball_after_stall {
+                        p.mothballed = true;
+                        p.mothball_age = 0;
+                    }
+                }
+            } else if v < thr {
+                v = 0.0;
+                p.stall_months = 1;
+                w.stalled += 1;
+            }
+        } else if v < thr {
             v = 0.0;
             p.stall_months += 1;
             w.stalled += 1;

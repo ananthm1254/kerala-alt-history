@@ -214,6 +214,10 @@ pub struct RawRecipe {
     pub rain_elasticity: f64,
     pub tdl_base: f64,
     pub essential_inputs: Vec<RawInput>,
+    /// Deferrable inputs (maintenance, overheads): bought like essential ones, but a shortage wears the plant's
+    /// condition instead of capping output.
+    #[serde(default)]
+    pub soft_inputs: Vec<RawInput>,
     pub substitutable_inputs: Vec<RawCesGroup>,
     #[serde(default)]
     pub byproducts: Vec<RawInput>,
@@ -333,6 +337,13 @@ pub struct Opening {
     pub firm_deposits: f64,
     pub gov_deposits: f64,
     pub fx_reserves: f64,
+    /// Calibrated catalogues: opening firm deposits as months of gross operating cost (each company its own), in
+    /// place of `firm_deposits` and the companies' deposit weights.
+    #[serde(default)]
+    pub deposit_months: Option<f64>,
+    /// Calibrated catalogues: opening bank equity as a share of opening deposits, split by deposit share.
+    #[serde(default)]
+    pub bank_equity_share: Option<f64>,
 }
 
 #[derive(Clone, Debug, Deserialize)]

@@ -25,6 +25,8 @@ pub struct Good {
     pub tradable_weight: f64,
     pub base_price: f64,
     pub init_inventory: f64,
+    /// Opening monthly sales (home use, imported part included) set by the boot calibrator; 0 = home output.
+    pub init_sales: f64,
     pub inv_target_months: f64,
     pub price_eta: f64,
     pub price_clamp: f64,
@@ -73,7 +75,10 @@ pub struct Recipe {
     pub wage_per_unit: f64,
     pub rain_elasticity: f64,
     pub tdl_base: f64,
+    /// Leontief inputs, the soft ones included.
     pub essential: Vec<Input>,
+    /// Goods of `essential` that are soft: a shortage wears condition instead of capping output.
+    pub soft: Vec<usize>,
     pub ces: Vec<CesGroup>,
     pub byproducts: Vec<Input>,
     pub mat_eff_lever: usize,
@@ -568,7 +573,15 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     let mut recipes = Vec::new();
     for r in &raw_recipes {
         let output = good(&r.output_good)?;
-        let essential = inputs(&r.essential_inputs)?;
+        let mut essential = inputs(&r.essential_inputs)?;
+        let soft_in = inputs(&r.soft_inputs)?;
+        let soft: Vec<usize> =
+            if raw.firms.soft_inputs_on { soft_in.iter().map(|i| i.good).collect() } else { Vec::new() };
+        require(
+            soft_in.iter().all(|i| !essential.iter().any(|e| e.good == i.good)),
+            format!("recipe {}: a good is both an essential and a soft input", r.id),
+        )?;
+        essential.extend(soft_in);
         let mut ces = Vec::new();
         for g in &r.substitutable_inputs {
             require(g.sigma > 0.0 && !g.items.is_empty(), format!("recipe {}: CES group {}", r.id, g.name))?;
@@ -597,6 +610,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             lagged_inputs: Vec::new(),
             calibrate: r.calibrate_capacity,
             essential,
+            soft,
             ces,
             byproducts: inputs(&r.byproducts)?,
             mat_eff_lever: mat,
@@ -700,6 +714,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
                 tradable_weight: g.tradable_weight,
                 base_price: g.base_price,
                 init_inventory: g.init_inventory,
+                init_sales: 0.0,
                 inv_target_months: g.inv_target_months,
                 price_eta: g.price_eta,
                 price_clamp: g.price_clamp,

@@ -13,7 +13,32 @@ wage_bridge_on = false
 [fiscal]
 plan_good = "svc_public_admin"
 
+# Milestone 5.5 (phase6_gemini_inputs section 1). The starter fixtures keep the old rules (all off there).
+[firms]
+# The research ICORs are on value added (they put plant at 5.4 times GDP on gross output).
+icor_basis = "value_added"
+multi_recipe_capex = true
+pool_top_k = 3
+dividend_lockup_on = true
+
+[underwriting]
+dscr_replace_min = 1.05
+
+[finance]
+# The cutover ledger puts most bank assets in government bonds; banks run them down to lend.
+bond_liquidity_share = 0.0
+
+[opening]
+# Opening firm deposits: months of gross operating cost; bank equity: share of opening deposits (PLACEHOLDERS
+# until the 1961-12 cutover export writes the real ledger, Milestone 6).
+deposit_months = 2.5
+bank_equity_share = 0.10
+
+[spatial]
+cell_feedback_on = true
+
 [construction]
+lifecycle_on = true
 default_industrial = "ind_light_ftz_shed"
 rent_good = "svc_housing_rent"
 tiers = ["basic_kutcha", "standard_pucca", "modern_urban"]

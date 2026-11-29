@@ -91,7 +91,7 @@ fn resolve_distress(cfg: &CompiledConfig, st: &mut EconState, k: usize, out: &mu
     }
     let d = &cfg.distress;
     let c = &st.finance.companies[k];
-    let viable = c.ebitda_ema > 0.0 || k == firms::pool_index(cfg, &st.finance.companies);
+    let viable = c.ebitda_ema > 0.0 || c.kind == 3 || k == firms::pool_index(cfg, &st.finance.companies);
     if viable {
         out.default_amount = write_off(st, k, d.restruct_haircut.clamp(0.0, 1.0));
         let c = &mut st.finance.companies[k];
@@ -280,6 +280,15 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
         }
 
         let mut p = firms::profit_payout(cfg, &st.finance.companies[k], levers, paid_interest, 0.0);
+        // DSCR lock-up: while forward coverage is under the floor, profit after tax stays in the company.
+        if cfg.firms.dividend_lockup_on
+            && firms::coverage(st.finance.companies[k].ebitda_ema, interest + amort) < cfg.underwriting.dscr_min
+        {
+            out.dividend_locked = true;
+            p.gov = 0.0;
+            p.hh = 0.0;
+            p.abroad = 0.0;
+        }
         // Profit that cannot be converted stays in the company.
         let headroom = world::fx_headroom(cfg, st.ledger.get(Rbk, Fx));
         if p.abroad > headroom {
@@ -421,6 +430,7 @@ fn underwrite(
     plan: &[(usize, f64)],
     margin: &[f64],
     term_rate: f64,
+    dscr: f64,
 ) -> (f64, f64, f64) {
     let c = &st.finance.companies[k];
     let price = st.cpi.max(TINY);
@@ -440,8 +450,7 @@ fn underwrite(
     if c.arrears_months > 0 {
         return (0.0, gain, due);
     }
-    let limit =
-        firms::covered_loan(c.ebitda_ema, m.companies[k].debt_service, gain, due, cfg.underwriting.dscr_min);
+    let limit = firms::covered_loan(c.ebitda_ema, m.companies[k].debt_service, gain, due, dscr);
     (limit, gain, due)
 }
 
@@ -493,7 +502,8 @@ pub(crate) fn invest(
     for p in std::mem::take(&mut st.finance.pending) {
         let k = p.company;
         let own = firms::own_funds(cfg, &st.finance.companies[k], term_rate);
-        let (limit, gain, due) = underwrite(cfg, st, m, k, &[(p.recipe, p.capex)], &margin, term_rate);
+        let (limit, gain, due) =
+            underwrite(cfg, st, m, k, &[(p.recipe, p.capex)], &margin, term_rate, cfg.underwriting.dscr_min);
         let loan = (p.capex - own).max(0.0).min(firms::leverage_room(cfg, &st.finance.companies[k])).min(limit);
         draw_term(cfg, st, m, k, loan, gain, due, bank_new_term);
         let spend =
@@ -540,12 +550,23 @@ pub(crate) fn invest(
             .filter(|w| w.company == k)
             .map(|w| (w.recipe, w.replacement + w.expansion))
             .collect();
-        let (limit, gain, due) = underwrite(cfg, st, m, k, &plan, &margin, bank_rate);
+        let dscr = cfg.underwriting.dscr_min;
+        let (limit, gain, due) = underwrite(cfg, st, m, k, &plan, &margin, bank_rate, dscr);
         gains[k] = (gain, due);
-        request[k] = (wanted[k] - own[k])
-            .max(0.0)
-            .min(firms::leverage_room(cfg, &st.finance.companies[k]))
-            .min(limit);
+        let room_k = firms::leverage_room(cfg, &st.finance.companies[k]);
+        request[k] = (wanted[k] - own[k]).max(0.0).min(room_k).min(limit);
+        // Pure replacement is refinanced at the lower floor, if one is set.
+        if let Some(rep_min) = cfg.underwriting.dscr_replace_min.filter(|x| *x < dscr) {
+            let rep_plan: Vec<(usize, f64)> =
+                wishes.iter().filter(|w| w.company == k).map(|w| (w.recipe, w.replacement)).collect();
+            let replace: f64 = rep_plan.iter().map(|x| x.1).sum::<f64>() * price;
+            let (rep_limit, _, _) = underwrite(cfg, st, m, k, &rep_plan, &margin, bank_rate, rep_min);
+            let rep_request = (replace - own[k]).max(0.0).min(room_k).min(rep_limit);
+            if rep_request > request[k] {
+                request[k] = rep_request;
+                m.companies[k].replacement_credit = true;
+            }
+        }
     }
     let mut grant = vec![0.0; nc];
     for b in 0..st.finance.banks.len() {

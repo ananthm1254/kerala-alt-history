@@ -10,11 +10,14 @@ pub struct Underwriting {
     pub on: bool,
     pub dscr_min: f64,
     pub ebitda_ema_weight: f64,
+    /// Coverage floor for the replacement part of a company's plan (none = `dscr_min`): lenders refinance the
+    /// upkeep of plant that already earns at a lower floor than they fund expansion.
+    pub dscr_replace_min: Option<f64>,
 }
 
 impl Default for Underwriting {
     fn default() -> Self {
-        Underwriting { on: true, dscr_min: 1.25, ebitda_ema_weight: 0.25 }
+        Underwriting { on: true, dscr_min: 1.25, ebitda_ema_weight: 0.25, dscr_replace_min: None }
     }
 }
 
@@ -151,6 +154,46 @@ pub struct FirmParams {
     pub max_monthly_invest: f64,
     pub capex_wage_share: f64,
     pub util_ema_alpha: f64,
+    /// Basis of the recipes' ICOR: capital over a year of gross output (the starter fixtures) or of value added
+    /// (`value_added`: the research catalogue's ICORs are value-added ratios).
+    #[serde(default)]
+    pub icor_basis: IcorBasis,
+    /// Expansion on up to `pool_top_k` recipes a month (pool companies) instead of the single best; replacement of
+    /// a recipe's plant falls off below `replace_util_min` smoothed utilisation (scaled by utilisation over it).
+    #[serde(default)]
+    pub multi_recipe_capex: bool,
+    #[serde(default = "default_top_k")]
+    pub pool_top_k: usize,
+    #[serde(default = "default_replace_util")]
+    pub replace_util_min: f64,
+    /// No dividend while forward debt-service coverage is under `underwriting.dscr_min`.
+    #[serde(default)]
+    pub dividend_lockup_on: bool,
+    /// Condition a plant loses a month per unit of soft-input shortfall.
+    #[serde(default = "default_soft_wear")]
+    pub soft_wear: f64,
+    /// Off: soft inputs are ordinary Leontief inputs again.
+    #[serde(default = "yes")]
+    pub soft_inputs_on: bool,
+}
+
+fn default_soft_wear() -> f64 {
+    0.015
+}
+
+#[derive(Copy, Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+pub enum IcorBasis {
+    #[default]
+    GrossOutput,
+    ValueAdded,
+}
+
+fn default_top_k() -> usize {
+    3
+}
+fn default_replace_util() -> f64 {
+    0.70
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -276,6 +319,10 @@ pub struct FinanceParams {
     pub chitty_return_on: bool,
     #[serde(default = "default_inf_default")]
     pub inf_default_rate: f64,
+    /// Share of a bank's bonds above the statutory ratio it will run down to fund loans (0 = held to maturity:
+    /// they count against lending liquidity in full).
+    #[serde(default)]
+    pub bond_liquidity_share: f64,
 }
 
 #[derive(Clone, Debug, Deserialize)]

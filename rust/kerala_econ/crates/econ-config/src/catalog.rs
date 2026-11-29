@@ -40,6 +40,17 @@ pub(crate) fn is_catalogue(all: &Table) -> bool {
     all.get("catalog").and_then(|c| c.get("schema")).and_then(|s| s.as_str()) == Some("kerala_full/1")
 }
 
+/// Soft-input routing (Milestone 5.5): goods that stay hard Leontief inputs whatever their share, building goods
+/// whose use by services and quarries is upkeep, quarry outputs, and the share under which an input is soft.
+const HARD_GOODS: &[&str] = &["electricity_ind", "electricity_dom", "hydro_power_raw", "thermal_renew_power",
+    "industrial_water", "port_handling", "refined_fuels", "crude_oil", "coal_coke", "natural_gas_lng"];
+const BUILDING_GOODS: &[&str] = &["cement", "sand_agg_laterite", "bricks_tiles_glass", "housing_rural_trad",
+    "housing_urban_pucca", "bldg_industrial", "bldg_commercial_civic", "civil_infra_works"];
+const QUARRY_GOODS: &[&str] = &["limestone", "sand_agg_laterite", "clay_kaolin"];
+const SERVICE_NETWORK_GOODS: &[&str] = &["freight_logistics", "telecom_bandwidth", "cold_chain_storage"];
+const SOFT_SHARE: f64 = 0.03;
+const MAIN_FEEDSTOCK: f64 = 0.10;
+
 /// (table, key) pairs of the catalogue with no engine counterpart: dropped at load.
 const UNUSED_KEYS: &[(&str, &str)] =
     &[("underwriting", "max_leverage_private"), ("underwriting", "max_leverage_soe")];
@@ -149,15 +160,28 @@ pub(crate) fn adapt(all: &mut Table) -> Result<(), ConfigError> {
         let out = r.get("output_good").and_then(|x| x.as_str()).unwrap_or_default().to_string();
         let p_out = price(&out)?;
         let qty = |share: f64, g: &str| -> Result<f64, ConfigError> { Ok(share * p_out / price(g)?) };
-        let mut essential = Vec::new();
-        for i in r.remove("leontief_inputs").and_then(|v| v.as_array().cloned()).unwrap_or_default() {
+        let (mut essential, mut soft) = (Vec::new(), Vec::new());
+        let inputs = r.remove("leontief_inputs").and_then(|v| v.as_array().cloned()).unwrap_or_default();
+        let main = inputs.iter().filter_map(|i| i.get("share").and_then(f)).fold(0.0_f64, f64::max);
+        let service_like = out.starts_with("svc_") || QUARRY_GOODS.contains(&out.as_str());
+        // Services, quarries and the fleets and networks: every input but power, water, port, fuel and a main
+        // feedstock of 10% of cost or more is upkeep (vehicles, tyres, repairs, buildings, craft goods).
+        let upkeep_only = service_like || SERVICE_NETWORK_GOODS.contains(&out.as_str());
+        for i in inputs {
             let g = i.get("good").and_then(|x| x.as_str()).unwrap_or_default();
             let s = i.get("share").and_then(f).unwrap_or(0.0);
             if s > 0.0 {
                 let mut t = Table::new();
                 t.insert("good".into(), Value::String(g.into()));
                 t.insert("qty".into(), Value::Float(qty(s, g)?));
-                essential.push(Value::Table(t));
+                // Milestone 5.5: building upkeep of services and quarries, and small inputs, are soft (deferred
+                // with wear) unless flagged `hard_essential`, the recipe's main input, or power, water, port or fuel.
+                let flagged = i.get("hard_essential").and_then(|x| x.as_bool()).unwrap_or(false);
+                // In those, even the largest input is upkeep unless it is a real feedstock (`MAIN_FEEDSTOCK`).
+                let main_hard = s >= main && (!upkeep_only || s >= MAIN_FEEDSTOCK);
+                let hard = flagged || HARD_GOODS.contains(&g) || main_hard;
+                let deferrable = upkeep_only || (BUILDING_GOODS.contains(&g) && service_like) || s < SOFT_SHARE;
+                if !hard && deferrable { soft.push(Value::Table(t)) } else { essential.push(Value::Table(t)) }
             }
         }
         let mut ces = Vec::new();
@@ -208,6 +232,7 @@ pub(crate) fn adapt(all: &mut Table) -> Result<(), ConfigError> {
             r.remove(k);
         }
         r.insert("essential_inputs".into(), Value::Array(essential));
+        r.insert("soft_inputs".into(), Value::Array(soft));
         r.insert("substitutable_inputs".into(), Value::Array(ces));
         r.insert("wage_per_unit".into(), Value::Float(labour * p_out));
         r.insert("markup".into(), Value::Float(markup / (1.0 - markup).max(1e-6)));

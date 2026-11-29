@@ -20,6 +20,8 @@ pub struct Production {
     pub labour_wage_bill: Vec<f64>,
     /// Units diverted to export before later stages could draw them.
     pub export_plan: Vec<f64>,
+    /// Cost-weighted share of each recipe's soft inputs it went without (0 = all delivered).
+    pub soft_shortfall: Vec<f64>,
 }
 
 /// Maximum output this month, after condition, efficiency, weather, lost days and (for grids) line losses.
@@ -166,13 +168,16 @@ pub fn produce(
         })
         .collect();
     let mut export_plan = vec![0.0; ng];
+    let mut soft_shortfall = vec![0.0; nr];
 
     for (s, stage) in cfg.stages.iter().enumerate() {
         // The ration of every input is fixed from the pool as it stood when the stage began.
-        let ratios: Vec<(f64, Option<usize>)> = stage
+        let ratios: Vec<(f64, Option<usize>, Vec<(usize, f64)>)> = stage
             .iter()
             .map(|&i| {
                 let mut worst = (1.0_f64, None);
+                // Soft inputs are drawn as far as the pool allows; they never hold output down.
+                let mut soft = Vec::new();
                 for &(g, _) in &req[i] {
                     let back = cfg.recipes[i].lagged_inputs.contains(&g);
                     let pool = if back { lagged[g] } else { available[g] };
@@ -209,20 +214,30 @@ pub fn produce(
                             f * served_first + (1.0 - f) * rest
                         }
                     };
-                    if plan[i] > 0.0 && rho < worst.0 {
+                    if cfg.recipes[i].soft.contains(&g) {
+                        soft.push((g, rho));
+                    } else if plan[i] > 0.0 && rho < worst.0 {
                         worst = (rho, Some(g));
                     }
                 }
-                worst
+                (worst.0, worst.1, soft)
             })
             .collect();
-        for (&i, &(rho, short)) in stage.iter().zip(&ratios) {
+        for (&i, (rho, short, soft)) in stage.iter().zip(&ratios) {
             output[i] = plan[i] * rho;
             if output[i] < e.bottleneck_threshold * plan[i] {
                 bottleneck[i] = short.map(|g| g as u16);
             }
+            let (mut missed, mut bill) = (0.0, 0.0);
+            for &(g, rs) in soft {
+                let cost = need_of(&req[i], g) * st.good_price[g];
+                missed += cost * (1.0 - rs.clamp(0.0, 1.0));
+                bill += cost;
+            }
+            soft_shortfall[i] = if bill > TINY && output[i] > TINY { missed / bill } else { 0.0 };
             for &(g, a) in &req[i] {
-                let used = output[i] * a;
+                let delivered = soft.iter().find(|x| x.0 == g).map_or(1.0, |x| x.1.clamp(0.0, 1.0));
+                let used = output[i] * a * delivered;
                 let pool = if cfg.recipes[i].lagged_inputs.contains(&g) { &mut lagged } else { &mut available };
                 pool[g] = (pool[g] - used).max(0.0);
                 input_used[g] += used;
@@ -282,6 +297,7 @@ pub fn produce(
         wage_bill,
         labour_wage_bill,
         export_plan,
+        soft_shortfall,
     }
 }
 
