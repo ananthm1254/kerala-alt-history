@@ -82,7 +82,45 @@ fn construction_demand(cfg: &CompiledConfig, levers: &[f64], cap: &[f64], income
     d
 }
 
+/// Core v3's five import groups (Milestone 7): food_essential, energy_fuel, intermediate, capital_machinery,
+/// consumer (luxury folded in). Energy goods carry the engine's `intermediate` licence class.
+pub(crate) const N_IMPORT_GROUPS: usize = 5;
+/// Core v3's export groups (plantations, coconut and coir, cashew, other), after the import groups in a correction.
+pub(crate) const N_EXPORT_GROUPS: usize = 4;
+pub(crate) const N_CORR: usize = N_IMPORT_GROUPS + N_EXPORT_GROUPS;
+
+pub(crate) fn import_group(good: &econ_config::Good) -> usize {
+    match good.fx_class {
+        0 => 0,
+        1 => {
+            if good.energy {
+                1
+            } else {
+                2
+            }
+        }
+        2 => 3,
+        _ => 4,
+    }
+}
+
+/// Import targets by group for the calibrator, Rs lakh a month: Core v3's by group, scaled to its total when one
+/// is given, times the runtime correction `corr` (D-106). Empty when the cutover has no groups.
+pub(crate) fn group_targets(cfg: &CompiledConfig, corr: &[f64]) -> Vec<f64> {
+    let g = &cfg.cutover.imports_by_group;
+    if g.len() != N_IMPORT_GROUPS {
+        return Vec::new();
+    }
+    let sum: f64 = g.iter().sum();
+    let scale = if cfg.cutover.imports_total > TINY && sum > TINY { cfg.cutover.imports_total / sum } else { 1.0 };
+    g.iter().zip(corr).map(|(x, c)| x * scale * c).collect()
+}
+
 pub(crate) fn calibrate(cfg: &mut CompiledConfig, levers: &[f64]) {
+    calibrate_with(cfg, levers, &[1.0; N_CORR]);
+}
+
+pub(crate) fn calibrate_with(cfg: &mut CompiledConfig, levers: &[f64], corr: &[f64; N_CORR]) {
     if !cfg.recipes.iter().any(|r| r.calibrate) {
         return;
     }
@@ -113,7 +151,7 @@ pub(crate) fn calibrate(cfg: &mut CompiledConfig, levers: &[f64]) {
     // shares to Core v3's exports by sector and sizes supply again, until exports match.
     let passes = if cfg.cutover.export_by_sector.len() == N_LEGACY_SECTORS { 30 } else { 1 };
     for pass in 0..passes {
-    if pass > 0 && !(solve_cet(cfg, &x) | solve_imports(cfg, &used)) {
+    if pass > 0 && !(solve_cet(cfg, &x, &corr[N_IMPORT_GROUPS..]) | solve_imports(cfg, &used, &corr[..N_IMPORT_GROUPS])) {
         break;
     }
     for _round in 0..60 {
@@ -313,7 +351,7 @@ pub(crate) fn exports_by_sector(cfg: &CompiledConfig, x: &[f64]) -> Vec<f64> {
 
 /// Core v3's export groups over the legacy sectors: plantations, coconut and coir, cashew each on its own; every
 /// other sector is v3's one "other" group (v3 books no service exports).
-fn export_group(sector: usize) -> usize {
+pub(crate) fn export_group(sector: usize) -> usize {
     match sector {
         1..=3 => sector,
         _ => 0,
@@ -322,12 +360,16 @@ fn export_group(sector: usize) -> usize {
 
 /// Pass 2: scales the exportables' opening CET shares of each of v3's export groups toward its exports (damped,
 /// capped at 0.9). Returns false once every group is within 1% (or cannot move).
-fn solve_cet(cfg: &mut CompiledConfig, x: &[f64]) -> bool {
+fn solve_cet(cfg: &mut CompiledConfig, x: &[f64], corr: &[f64]) -> bool {
     let by_sector = exports_by_sector(cfg, x);
     let (mut now, mut target) = ([0.0; 4], [0.0; 4]);
     for s in 0..N_LEGACY_SECTORS {
         now[export_group(s)] += by_sector[s];
         target[export_group(s)] += cfg.cutover.export_by_sector[s];
+    }
+    // Milestone 7 (D-106): the runtime correction of each group.
+    for (t, c) in target.iter_mut().zip(corr) {
+        *t *= c;
     }
     if std::env::var("KE_CAL_DEBUG").is_ok() {
         eprintln!("CET pass: exports {now:.0?} target {target:.0?}");
@@ -357,7 +399,11 @@ fn solve_cet(cfg: &mut CompiledConfig, x: &[f64]) -> bool {
 
 /// Pass 2: scales every importable's opening Armington odds by one factor toward Core v3's total imports (damped,
 /// capped at 0.95). Returns false once within 1%.
-fn solve_imports(cfg: &mut CompiledConfig, used: &[f64]) -> bool {
+fn solve_imports(cfg: &mut CompiledConfig, used: &[f64], corr: &[f64]) -> bool {
+    let groups = group_targets(cfg, corr);
+    if !groups.is_empty() {
+        return solve_group_imports(cfg, used, &groups);
+    }
     let target = cfg.cutover.imports;
     if target <= TINY {
         return false;
@@ -381,6 +427,39 @@ fn solve_imports(cfg: &mut CompiledConfig, used: &[f64]) -> bool {
         g.armington_share0 = (odds / (1.0 + odds)).clamp(0.0, 0.95);
     }
     true
+}
+
+/// Milestone 7 (D-106): one Armington factor per import group, toward the group targets (damped, capped at 0.95).
+/// Returns false once every group is within 1% (or cannot move).
+fn solve_group_imports(cfg: &mut CompiledConfig, used: &[f64], target: &[f64]) -> bool {
+    let mut now = [0.0; N_IMPORT_GROUPS];
+    for (g, u) in cfg.goods.iter().zip(used) {
+        if g.importable {
+            now[import_group(g)] += u * g.armington_share0 * g.base_price;
+        }
+    }
+    if std::env::var("KE_CAL_DEBUG").is_ok() {
+        eprintln!("ARM groups: imports {now:.0?} target {target:.0?}");
+    }
+    let mut moved = false;
+    for grp in 0..N_IMPORT_GROUPS {
+        if now[grp] <= TINY || (now[grp] - target[grp]).abs() <= 0.01 * target[grp].max(1.0) {
+            continue;
+        }
+        let k = (target[grp] / now[grp]).clamp(0.5, 2.0).powf(0.5);
+        for g in cfg.goods.iter_mut().filter(|g| g.importable) {
+            if import_group(g) != grp {
+                continue;
+            }
+            let odds = k * g.armington_share0 / (1.0 - g.armington_share0).max(TINY);
+            let new = (odds / (1.0 + odds)).clamp(0.0, 0.95);
+            if (new - g.armington_share0).abs() > 1e-9 {
+                moved = true;
+            }
+            g.armington_share0 = new;
+        }
+    }
+    moved
 }
 
 /// D-90: the private residential share of income whose opening starts replace worn dwellings and add the stock's
@@ -457,4 +536,57 @@ fn set_opening_income(cfg: &mut CompiledConfig, wages: f64, surplus: f64) {
         c.income0[i] = (s[0] * wages + s[1] * surplus + s[2] * public) * (1.0 - pit[k]);
     }
     c.opening_surplus = surplus;
+}
+
+/// Milestone 7 (D-111): solves `pov_zeta` so that the mean poverty headcount over the engine's first twelve months
+/// at the opening inputs is the cutover's target (Core v3's). Each cell's deprived share is a lognormal tail,
+/// Phi((ln line - mu) / sigma), so scaling the line by k moves its z by ln k / sigma: one run gives every cell's z
+/// and the factor is found by bisection without running again. Headcounts are weighted by persons.
+pub(crate) fn solve_poverty_line(cfg: &mut CompiledConfig, levers: &[f64], seed: u64) {
+    let Some(target) = cfg.cutover.poverty_target.filter(|t| *t > 0.0 && *t < 1.0) else { return };
+    let mut e = crate::Engine::assemble(cfg.clone(), seed, levers.to_vec());
+    let input = e.opening_input();
+    let mut rows: Vec<(Vec<f64>, Vec<f64>)> = Vec::new();
+    for _ in 0..12 {
+        let Ok(o) = e.tick_month(&input) else { return };
+        rows.push((o.cell_deprived.clone(), e.state().hh_persons.clone()));
+    }
+    let sigma: Vec<f64> = (0..N_CELLS).map(|i| cfg.buffer.by_class.within_cell_sigma[cell_dims(i).3].max(1e-6)).collect();
+    let inv = |p: f64| -> f64 {
+        let p = p.clamp(1e-12, 1.0 - 1e-12);
+        let (mut lo, mut hi) = (-10.0_f64, 10.0_f64);
+        for _ in 0..80 {
+            let mid = 0.5 * (lo + hi);
+            if hh::normal_cdf(mid) < p {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        0.5 * (lo + hi)
+    };
+    let z: Vec<Vec<f64>> = rows.iter().map(|(d, _)| d.iter().map(|&x| inv(x)).collect()).collect();
+    let headcount = |lnk: f64| -> f64 {
+        let mut sum = 0.0;
+        for ((_, persons), zm) in rows.iter().zip(&z) {
+            let total: f64 = persons.iter().sum();
+            let poor: f64 = (0..N_CELLS).map(|i| persons[i] * hh::normal_cdf(zm[i] + lnk / sigma[i])).sum();
+            sum += poor / total.max(TINY);
+        }
+        sum / rows.len() as f64
+    };
+    let (mut lo, mut hi) = (-3.0_f64, 3.0_f64);
+    for _ in 0..80 {
+        let mid = 0.5 * (lo + hi);
+        if headcount(mid) < target {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    let k = (0.5 * (lo + hi)).exp();
+    if std::env::var("KE_CAL_DEBUG").is_ok() {
+        eprintln!("POVERTY zeta {:.4} -> {:.4} (headcount {:.4} -> {:.4})", cfg.buffer.pov_zeta, cfg.buffer.pov_zeta * k, headcount(0.0), target);
+    }
+    cfg.buffer.pov_zeta *= k;
 }

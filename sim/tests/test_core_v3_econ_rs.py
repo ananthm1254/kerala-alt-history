@@ -1,5 +1,7 @@
 """V3-285: the switch for the Rust engine kerala_econ (econ_rs.on). Off is the default and the legacy engine alone; on adds a shadow tick."""
 import pickle
+
+import numpy as np
 import sys
 
 import pytest
@@ -161,3 +163,32 @@ def test_run_ensemble_30_seeds_60_months():
     assert a["months"] == 60 and len(g["p50"]) == 60
     assert all(lo <= mid <= hi for lo, mid, hi in zip(g["p10"], g["p50"], g["p90"])) and g["p90"][-1] > g["p10"][-1]
     assert set(a) >= {"cpi_yoy", "cover_months", "unemp_total", "unemp_ed", "poverty_headcount", "mean_sol", "fiscal_balance", "public_debt_gdp"}
+
+
+# ---- Milestone 7: mode 2 feeds the Rust cells' living standard to politics_core and the Rust Treasury to government_core
+def _ration_run(hike: bool, months: int = 18):
+    lv = Levers.load()
+    lv.set("econ_rs.mode", 2, "1962-01")
+    if hike:
+        lv.set("ration.price", 1.5 * float(lv.at("ration.price", "1962-06")), "1962-06")
+    sim = build(seed=1962, levers=lv, politics=True, legislature=True, government=True)
+    return sim, [sim.step() for _ in range(months)]
+
+
+def test_mode2_ration_hike_moves_labourers_more_than_business():
+    """A 50% rise in the ration issue price reaches the Rust households (lever mirror), lowers the poor cells' living standard
+    (cell_dsol) and with it the approval of labourers and workers more than that of business."""
+    pytest.importorskip("kerala_econ")
+    from kerala_sim.core_v3.state import CLASSES
+    sa, a = _ration_run(False)
+    sb, b = _ration_run(True)
+    assert sb.m.get("econ_rs_cells") is not None and sb.m.get("econ_rs_fiscal") is not None
+    assert len(sb.state.hist["fy_rs"]) == 12
+    # The hike reaches the Rust month: its CPI moves.
+    assert b[-1]["econ_rs"]["cpi"] != a[-1]["econ_rs"]["cpi"]
+    k = {c: CLASSES.index(c) for c in ("labourer", "worker", "business")}
+    d = {c: float(np.mean([y["approval_class"][i] - x["approval_class"][i] for x, y in zip(a[6:], b[6:])])) for c, i in k.items()}
+    poor = 0.5 * (d["labourer"] + d["worker"])
+    print("approval change", d)
+    assert poor < 0.0, d
+    assert poor < d["business"] - 1e-4, d

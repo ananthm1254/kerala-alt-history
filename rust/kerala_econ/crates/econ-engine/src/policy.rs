@@ -192,6 +192,13 @@ pub(crate) fn resolve_banks(cfg: &CompiledConfig, st: &mut EconState, levers: &[
             if c.bank == b {
                 c.bank = a;
             }
+            // Syndicated shares the failed bank held pass to the acquirer (D-108).
+            if let Some(s) = c.synd.get(b).copied().filter(|s| *s > 0.0) {
+                c.synd[b] = 0.0;
+                if c.bank != a {
+                    c.synd[a] += s;
+                }
+            }
             c.facilities.iter_mut().filter(|f| f.creditor_bank == b).for_each(|f| f.creditor_bank = a);
         }
     }

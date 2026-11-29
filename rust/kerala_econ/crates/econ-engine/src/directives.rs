@@ -109,6 +109,11 @@ pub(crate) fn open_recipe(cfg: &mut CompiledConfig, st: &mut EconState, r: usize
     if !cfg.fdi_recipes.contains(&r) {
         cfg.fdi_recipes.push(r);
     }
+    // Milestone 7 (D-109): an opened export line sells mostly abroad from the start (`fdi.unlocked_cet_share`).
+    let x = cfg.fdi.unlocked_cet_share;
+    if x > 0.0 && cfg.goods[out].exportable {
+        cfg.goods[out].cet_share0 = cfg.goods[out].cet_share0.max(x.min(0.95));
+    }
     let legacy = |cfg: &CompiledConfig, i: usize| cfg.sectors[cfg.goods[cfg.recipes[i].output].sector.0 as usize].legacy;
     let sector = legacy(cfg, r);
     let companies = &mut st.finance.companies;

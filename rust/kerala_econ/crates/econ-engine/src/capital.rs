@@ -30,6 +30,8 @@ pub(crate) struct Month {
     /// Interest, domestic-owner and bank dividends paid to households this month.
     pub property_income: f64,
     pub construction_wages: f64,
+    /// Design fees construction projects paid this month (value added of professional services; D-110).
+    pub construction_fees: f64,
     pub gov_interest: f64,
     pub corp_tax: f64,
     pub soe_dividends: f64,
@@ -72,9 +74,21 @@ fn write_off(st: &mut EconState, k: usize, share: f64) -> f64 {
     let c = &mut st.finance.companies[k];
     c.wc_loan -= wc;
     c.term_loan -= term;
-    let bank = &mut st.finance.banks[c.bank];
-    bank.equity -= wc + term;
-    bank.bad_loans += wc + term;
+    // Syndicated holders bear their shares of the term loss (D-108).
+    let synd = c.synd.clone();
+    let own = c.bank;
+    let mut lead = wc + term;
+    for (b, s) in synd.iter().enumerate() {
+        let x = s * term;
+        if x > 0.0 && b != own {
+            st.finance.banks[b].equity -= x;
+            st.finance.banks[b].bad_loans += x;
+            lead -= x;
+        }
+    }
+    let bank = &mut st.finance.banks[own];
+    bank.equity -= lead;
+    bank.bad_loans += lead;
     wc + term
 }
 
@@ -245,7 +259,19 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
         let paid_interest = interest.min(have);
         st.ledger.transfer(Firm, Bank, Dep, paid_interest);
         st.finance.companies[k].deposits -= paid_interest;
-        earn(st, b, paid_interest);
+        // Syndicated holders earn their shares of the term interest (D-108).
+        let mut lead = paid_interest;
+        if !st.finance.companies[k].synd.is_empty() && interest > TINY {
+            let c = &st.finance.companies[k];
+            let term_part = paid_interest * c.term_loan * term_rate / 12.0 / interest;
+            let parts: Vec<(usize, f64)> =
+                c.synd.iter().enumerate().filter(|(j, s)| **s > 0.0 && *j != b).map(|(j, s)| (j, s * term_part)).collect();
+            for (j, x) in parts {
+                earn(st, j, x);
+                lead -= x;
+            }
+        }
+        earn(st, b, lead);
         let repaid = amort.min(st.finance.companies[k].deposits.max(0.0));
         lend(st, k, -repaid, true);
         m.repaid[b] += repaid;
@@ -513,8 +539,21 @@ pub(crate) fn invest(
         }
     }
 
-    let wishes =
+    let mut wishes =
         firms::desired(cfg, &st.finance.companies, &st.finance.util_ema, &margin, levers, term_rate - pi_e);
+    // Milestone 7 (D-107): a good whose home plant has reached its policy ceiling (`prod.cap_limit.<good>`, output
+    // units a month; below 0 none) gets no expansion; replacement goes on.
+    let mut good_cap = vec![0.0; cfg.goods.len()];
+    for (r, rec) in cfg.recipes.iter().enumerate() {
+        good_cap[rec.output] += st.rec_capacity[r];
+    }
+    for w in &mut wishes {
+        let g = cfg.recipes[w.recipe].output;
+        let limit = levers[cfg.good_levers[g].cap_limit];
+        if limit >= 0.0 && good_cap[g] >= limit {
+            w.expansion = 0.0;
+        }
+    }
     let (mut wanted, mut weight, mut inject) = (vec![0.0; nc], vec![1.0; nc], vec![0.0; nc]);
     let mut target = vec![None; nc];
     for w in &wishes {
@@ -537,8 +576,17 @@ pub(crate) fn invest(
             m.gov_grants += inject[k];
         }
     }
-    // Term-loan requests share what room working capital left, by directed weight.
-    let room = fin::credit_room(cfg, &st.ledger, &st.finance, levers);
+    // Term-loan requests share what room working capital left, by directed weight. Milestone 7 (D-108): the growth
+    // ceiling counts net expansion only (repayments roll over), and replacement credit may use the room up to the
+    // capital and liquidity ceilings.
+    let fp = &cfg.finance;
+    let room = fin::credit_room_with(cfg, &st.ledger, &st.finance, levers, Some(&m.repaid), false);
+    let hard_room = if fp.credit_cap_net_of_amort {
+        fin::credit_room_with(cfg, &st.ledger, &st.finance, levers, Some(&m.repaid), true)
+    } else {
+        room.clone()
+    };
+    let mut rep_part = vec![0.0; nc];
     let own: Vec<f64> =
         (0..nc).map(|k| firms::own_funds(cfg, &st.finance.companies[k], term_rate).max(inject[k])).collect();
     let mut gains = vec![(0.0, 0.0); nc];
@@ -566,23 +614,70 @@ pub(crate) fn invest(
                 request[k] = rep_request;
                 m.companies[k].replacement_credit = true;
             }
+            rep_part[k] = rep_request.min(request[k]);
         }
     }
     let mut grant = vec![0.0; nc];
-    for b in 0..st.finance.banks.len() {
+    let nb = st.finance.banks.len();
+    let mut left = vec![0.0; nb];
+    let mut weak = vec![false; nb];
+    let share = |grant: &mut [f64], mine: &[usize], ask: &[f64], room: f64| -> f64 {
+        let asked: f64 = mine.iter().map(|&k| ask[k]).sum();
+        if asked <= room {
+            mine.iter().for_each(|&k| grant[k] += ask[k]);
+            room - asked
+        } else {
+            let scaled: f64 = mine.iter().map(|&k| ask[k] * weight[k]).sum();
+            mine.iter().for_each(|&k| grant[k] += (room * ask[k] * weight[k] / scaled.max(TINY)).min(ask[k]));
+            0.0
+        }
+    };
+    for b in 0..nb {
         let mine: Vec<usize> = (0..nc).filter(|&k| st.finance.companies[k].bank == b).collect();
         let loans = fin::bank_loans(&st.finance, b);
         let mut room = room[b];
+        let mut hard = hard_room[b];
         // Corrective action: new term credit is held below what is being repaid.
         if cfg.resolution.on && st.finance.banks[b].equity < cfg.resolution.car_warn * loans {
             room = room.min(cfg.resolution.pca_term_growth * m.repaid[b]);
+            hard = room;
+            weak[b] = true;
         }
-        let asked: f64 = mine.iter().map(|&k| request[k]).sum();
-        if asked <= room {
-            mine.iter().for_each(|&k| grant[k] = request[k]);
+        if fp.credit_cap_net_of_amort {
+            // Replacement first, within the capital and liquidity room; expansion within the growth room left.
+            let hard_left = share(&mut grant, &mine, &rep_part, hard);
+            let used = hard - hard_left;
+            let exp: Vec<f64> = (0..nc).map(|k| (request[k] - rep_part[k]).max(0.0)).collect();
+            let room_left = share(&mut grant, &mine, &exp, (room - used).max(0.0).min(hard_left));
+            left[b] = room_left.min(hard_left);
         } else {
-            let scaled: f64 = mine.iter().map(|&k| request[k] * weight[k]).sum();
-            mine.iter().for_each(|&k| grant[k] = (room * request[k] * weight[k] / scaled.max(TINY)).min(request[k]));
+            left[b] = share(&mut grant, &mine, &request, room);
+        }
+    }
+    // Syndication (D-108): what a company's own bank could not lend is offered to the other solvent banks with room
+    // left, pro rata to that room. Their parts are held as shares of the company's term loan.
+    let mut synd_draw: Vec<Vec<f64>> = vec![Vec::new(); nc];
+    if fp.syndicate_on {
+        let able: Vec<bool> =
+            (0..nb).map(|b| !weak[b] && !st.finance.banks[b].merged && st.finance.banks[b].equity > 0.0).collect();
+        for k in 0..nc {
+            let short = request[k] - grant[k];
+            let own = st.finance.companies[k].bank;
+            if short <= 1e-9 {
+                continue;
+            }
+            let pool: f64 = (0..nb).filter(|&b| b != own && able[b]).map(|b| left[b]).sum();
+            if pool <= 1e-9 {
+                continue;
+            }
+            let take = short.min(pool);
+            let mut parts = vec![0.0; nb];
+            for b in (0..nb).filter(|&b| b != own && able[b]) {
+                parts[b] = take * left[b] / pool;
+                left[b] -= parts[b];
+            }
+            grant[k] += take;
+            synd_draw[k] = parts;
         }
     }
     for k in 0..nc {
@@ -610,7 +705,24 @@ pub(crate) fn invest(
             .collect();
         let bill: f64 = spend.iter().map(|x| x.1).sum();
         let draw = grant[k].min((bill - own[k].max(inject[k])).max(0.0));
+        // The syndicated parts are drawn in proportion to the whole grant.
+        let synd: f64 = synd_draw[k].iter().sum();
+        let before = st.finance.companies[k].term_loan;
         draw_term(cfg, st, m, k, draw, gains[k].0, gains[k].1, bank_new_term);
+        if synd > 1e-12 && draw > 1e-12 {
+            let scale = draw / grant[k].max(TINY);
+            let after = st.finance.companies[k].term_loan;
+            let c = &mut st.finance.companies[k];
+            if c.synd.len() < nb {
+                c.synd.resize(nb, 0.0);
+            }
+            for b in 0..nb {
+                let x = synd_draw[k][b] * scale;
+                c.synd[b] = (c.synd[b] * before + x) / after.max(TINY);
+                bank_new_term[b] += x;
+                bank_new_term[c.bank] -= x;
+            }
+        }
         for (i, x) in spend {
             if x > 0.0 {
                 build(cfg, st, m, k, i, x, cfg.recipes[i].build_months);
@@ -633,7 +745,9 @@ pub(crate) fn foreign_investment(
     let world_level = (1.0 + cfg.world.fx.world_inflation_annual).powf(st.month_idx as f64 / 12.0);
     let unit_cost = st.wage_index / (st.world.fx_rate * world_level).max(TINY);
     let share = firms::fdi_share(cfg, levers, unit_cost, st.world.fx_rate, st.cpi, infra);
-    m.fdi_commit = share * cfg.fdi.global_pool;
+    // Milestone 7 (D-109): the regional pool grows (`fdi.pool_growth_annual`).
+    let pool = cfg.fdi.global_pool * (1.0 + cfg.fdi.pool_growth_annual).powf(st.month_idx as f64 / 12.0);
+    m.fdi_commit = share * pool;
     st.finance.fdi_backlog += m.fdi_commit;
     let paid = st.finance.fdi_backlog * cfg.fdi.disburse_rate;
     st.finance.fdi_backlog -= paid;
@@ -642,9 +756,22 @@ pub(crate) fn foreign_investment(
     external_flow(st, Firm, paid);
     st.finance.companies[k].deposits += paid;
     let licence = st.world.licence[2].min(levers[cfg.core.capital_cap]);
-    let each = paid / cfg.fdi_recipes.len().max(1) as f64;
-    for &i in &cfg.fdi_recipes {
-        let x = each * firms::licence_scale(cfg.recipes[i].fx_capex_share, licence);
+    // Milestone 7 (D-109): with a development path opened, `fdi.unlocked_route_share` of the money goes to its
+    // unlocked recipes (export lines), the rest to the other FDI recipes as before; each part split evenly.
+    let unlocked: Vec<usize> = cfg.fdi_recipes.iter().copied().filter(|r| st.unlocked.contains(r)).collect();
+    let others: Vec<usize> = cfg.fdi_recipes.iter().copied().filter(|r| !st.unlocked.contains(r)).collect();
+    let route = if unlocked.is_empty() { 0.0 } else { cfg.fdi.unlocked_route_share.clamp(0.0, 1.0) };
+    let route = if others.is_empty() && !unlocked.is_empty() { 1.0 } else { route };
+    let mut plan: Vec<(usize, f64)> = Vec::new();
+    if route > 0.0 {
+        plan.extend(unlocked.iter().map(|&i| (i, paid * route / unlocked.len() as f64)));
+        plan.extend(others.iter().map(|&i| (i, paid * (1.0 - route) / others.len().max(1) as f64)));
+    } else {
+        let each = paid / cfg.fdi_recipes.len().max(1) as f64;
+        plan.extend(cfg.fdi_recipes.iter().map(|&i| (i, each)));
+    }
+    for (i, money) in plan {
+        let x = money * firms::licence_scale(cfg.recipes[i].fx_capex_share, licence);
         if x > 0.0 {
             build(cfg, st, m, k, i, x, cfg.recipes[i].build_months);
         }

@@ -197,6 +197,9 @@ pub struct CoreLevers {
     pub pub_housing: usize,
     pub res_scale: usize,
     pub plan_capital: usize,
+    pub sterilise: usize,
+    pub res_target: usize,
+    pub crawl_cover_k: usize,
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -216,20 +219,23 @@ pub struct GoodLevers {
     pub export_duty: usize,
     pub price_shock: usize,
     pub rival_entry: usize,
+    pub cap_limit: usize,
 }
 
 /// (prefix, default) of the lever families declared for every good.
-const GOOD_FAMILIES: [(&str, f64); 5] = [
+const GOOD_FAMILIES: [(&str, f64); 6] = [
     ("trade.export_quota.", 1.0),
     ("trade.dom_reserve_min.", 0.0),
     ("trade.export_duty.", 0.0),
     ("world.price_shock.", 1.0),
     ("world.rival_entry.", 1.0),
+    // Milestone 7 (D-107): a policy ceiling on a good's home plant, in output units a month (below 0: none).
+    ("prod.cap_limit.", -1.0),
 ];
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 24] = [
+const ENGINE_LEVERS: [(&str, f64); 27] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -255,6 +261,10 @@ const ENGINE_LEVERS: [(&str, f64); 24] = [
     ("plan.envelope_on", 1.0),
     ("own.comp_share", 1.0),
     ("firm.maint_scale", 1.0),
+    // Milestone 7 (D-106): RBK sterilisation of excess bank reserves and the cover term of the managed crawl.
+    ("rbk.sterilise_share", 0.0),
+    ("rbk.res_target_mult", 1.25),
+    ("fx.crawl_cover_k", 0.0),
 ];
 
 /// (prefix, default) of the lever families declared for every company.
@@ -549,6 +559,9 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         pub_housing: lever("construction.pub_housing_budget")?,
         res_scale: lever("construction.res_scale")?,
         plan_capital: lever("construction.plan_capital_share")?,
+        sterilise: lever("rbk.sterilise_share")?,
+        res_target: lever("rbk.res_target_mult")?,
+        crawl_cover_k: lever("fx.crawl_cover_k")?,
     };
 
     // Goods.
@@ -865,6 +878,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             export_duty: id(2)?,
             price_shock: id(3)?,
             rival_entry: id(4)?,
+            cap_limit: id(5)?,
         });
     }
     let world = compile_world(raw.fx, raw.trade, raw.shocks, raw.region, raw.commodity_world, &raw_goods)?;

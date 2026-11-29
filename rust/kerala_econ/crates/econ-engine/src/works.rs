@@ -224,6 +224,7 @@ pub(crate) fn start_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mont
         // Within the Firm sector the fee moves no ledger money; from outside it was transferred above.
         st.finance.companies[pool].deposits += design;
         m.construction_wages += crew;
+        m.construction_fees += design;
         p.spent += crew + design + fx;
         w.spend += crew + design + fx;
         m.investment += crew + design + fx;

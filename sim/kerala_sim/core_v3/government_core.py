@@ -85,8 +85,13 @@ class GovernmentCore:
             v["politics.unrest"] = float(m["unrest"])
         v["labour.month"] = {"active": True, "unemployment_rate": float(m.get("unemp_rate", 0.0)), "striking": bool((m.get("labour") or {}).get("striking", False))}
         v["rbk.sheet"] = {"cover_months": float(m.get("cover", 0.0))}
-        if len(fy) >= 6:
+        fy_rs = h.get("fy_rs") if m.get("econ_rs_fiscal") is not None else None   # Milestone 7, econ_rs.mode 2: the Rust Treasury
+        if fy_rs is not None and len(fy_rs) >= 6:
+            v["econ.budget"] = {"revenue": float(sum(x[0] for x in fy_rs)), "expenditure": float(sum(x[1] for x in fy_rs))}
+        elif len(fy) >= 6:
             v["econ.budget"] = {"revenue": float(sum(x[0] for x in fy)), "expenditure": float(sum(x[1] for x in fy))}
+        if m.get("econ_rs_fiscal") is not None:
+            v["econ_rs.fiscal"] = dict(m["econ_rs_fiscal"])
         v.update(h.get("facade_ch") or {})                                        # V3-200: community.pressure, identity.pressure ... (lagged a month, like the legacy `~` reads)
         f.vals = v
         return f

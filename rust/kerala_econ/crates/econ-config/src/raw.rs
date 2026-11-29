@@ -66,6 +66,10 @@ pub struct EngineParams {
     /// for the whole of it, so imports the calibration assumed are not displaced by a home glut. Off: the old rule.
     #[serde(default)]
     pub plan_net_of_imports: bool,
+    /// Milestone 7 (D-110): GDP adds the value added outside the recipes: the public payroll (government
+    /// compensation of employees) and construction crews' wages and design fees. Off: output less inputs only.
+    #[serde(default)]
+    pub gdp_full_accounts: bool,
     /// Share of unmet demand counted in the sales average: 0 = sales only (the first spec), 1 = full demand.
     pub unmet_demand_weight: f64,
     pub auto_calibrate_cutover: bool,
@@ -408,6 +412,26 @@ pub struct CutoverTargets {
     /// Pass 2 rounds that rescale the opening to the engine's own first-month demand (0 = off).
     #[serde(default)]
     pub refine_passes: usize,
+    /// Milestone 7 (D-106): Core v3's imports by FX group (food_essential, energy_fuel, intermediate,
+    /// capital_machinery, consumer), Rs lakh a month. With `import_passes` > 0 the calibrator solves one Armington
+    /// factor per group so that the engine's own imports `import_months` months in hold these (scaled to
+    /// `imports_total`, when given, so services and other imports are carried in proportion).
+    #[serde(default)]
+    pub imports_by_group: Vec<f64>,
+    #[serde(default)]
+    pub imports_total: f64,
+    #[serde(default)]
+    pub import_passes: usize,
+    #[serde(default = "d_import_months")]
+    pub import_months: usize,
+    /// Milestone 7 (D-111): the poverty headcount the opening year should show (Core v3's); the boot solves
+    /// `pov_zeta` so the engine's mean headcount over its first twelve months matches. None = keep the file's zeta.
+    #[serde(default)]
+    pub poverty_target: Option<f64>,
+}
+
+fn d_import_months() -> usize {
+    6
 }
 
 #[derive(Clone, Debug, Deserialize)]

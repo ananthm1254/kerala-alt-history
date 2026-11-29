@@ -251,5 +251,13 @@ va_by_sector = [2061.37, 1185.82, 1029.76, 182.124, 50.038, 115.592, 373.197, 16
 gdp = 6323.1
 income = 6481.36
 imports = 1181.38
+# Milestone 7: v3's imports by group (food_essential, energy_fuel, intermediate, capital_machinery, consumer) and in all
+# (the nine goods and firms' other imports); the calibrator holds them at the engine's own month 4-6 (import_months).
+imports_by_group = [372.105, 101.427, 197.677, 165.211, 344.958]
+imports_total = 1256.8
+import_passes = 8
+import_months = 6
+# v3's mean poverty headcount over 1962 (its first year from the cutover); the boot solves pov_zeta to it.
+poverty_target = 0.484363
 public_wage_bill = 247.762
 remittances = 119.393

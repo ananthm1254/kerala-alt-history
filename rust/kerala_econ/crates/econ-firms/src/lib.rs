@@ -99,6 +99,7 @@ pub fn from_raw(cfg: &CompiledConfig, raw: &RawCompany) -> Result<CompanyState, 
         dividend_freeze: 0,
         dynamic_levers: None,
         committed: 0.0,
+        synd: Vec::new(),
     })
 }
 
@@ -573,8 +574,11 @@ pub fn fdi_share(cfg: &CompiledConfig, levers: &[f64], rel_unit_cost: f64, fx_ra
     let l = &cfg.core;
     let tax = levers[l.corp_rate] * (1.0 - levers[l.fdi_holiday].clamp(0.0, 1.0));
     let rer = (fx_rate / price_level.max(TINY)).max(TINY).ln();
-    let v = -f.w_unit_cost * rel_unit_cost.max(TINY).ln() - f.w_tax * tax + f.w_ftz * levers[l.fdi_ftz]
-        + f.w_rer * rer + f.w_infra * infra - f.w_unrest * levers[l.fdi_unrest];
+    let v = f.kerala_intercept - f.w_unit_cost * rel_unit_cost.max(TINY).ln() - f.w_tax * tax
+        + f.w_ftz * levers[l.fdi_ftz]
+        + f.w_rer * rer
+        + f.w_infra * infra
+        - f.w_unrest * levers[l.fdi_unrest];
     let rivals: f64 = f.rival_attractiveness.iter().map(|x| x.exp()).sum();
     v.exp() / (v.exp() + rivals)
 }

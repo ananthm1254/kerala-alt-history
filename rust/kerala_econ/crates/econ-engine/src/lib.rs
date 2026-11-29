@@ -21,7 +21,7 @@ mod policy;
 mod works;
 
 /// Snapshot format tag; blobs of another layout are refused.
-const SNAPSHOT_TAG: &[u8; 4] = b"KE10";
+const SNAPSHOT_TAG: &[u8; 4] = b"KE11";
 
 const TINY: f64 = 1e-12;
 
@@ -46,18 +46,164 @@ impl Engine {
     pub fn new(mut cfg: CompiledConfig, seed: u64) -> Result<Self, ConfigError> {
         let mut levers = Vec::new();
         cfg.resolve_levers(0, &[], &mut levers)?;
-        calibrate::calibrate(&mut cfg, &levers);
-        // Milestone 6, pass 2 of the cutover: the engine's own first month at base prices measures demand by good;
-        // capacities, stocks and incomes are rescaled to it and the opening rebuilt (`cutover.refine_passes`).
-        for _ in 0..cfg.cutover.refine_passes {
-            let mut e = Self::assemble(cfg.clone(), seed, levers.clone());
-            let input = e.opening_input();
-            let Ok(o) = e.tick_month(&input) else { break };
-            if !calibrate::refine(&mut cfg, &o) {
+        // Milestone 7 (D-106): the import and export groups are solved against the engine's own trade around month
+        // `import_months`, not the first month's: each outer pass calibrates from the uncalibrated catalogue with a
+        // correction per group, runs, and moves the correction by the gap left.
+        // Milestone 7: the calibration runs on the deterministic baseline (world-price shocks off, so the seed plays no
+        // part) and its result is kept for the process: ensembles and repeated boots of one configuration reuse it.
+        let shocks = cfg.engine.shocks_on;
+        cfg.engine.shocks_on = false;
+        let key = {
+            use std::hash::{Hash, Hasher};
+            let mut h = std::collections::hash_map::DefaultHasher::new();
+            format!("{cfg:?}").hash(&mut h);
+            format!("{levers:?}").hash(&mut h);
+            h.finish()
+        };
+        static CACHE: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<u64, CompiledConfig>>> =
+            std::sync::OnceLock::new();
+        let cache = CACHE.get_or_init(Default::default);
+        if let Some(done) = cache.lock().ok().and_then(|c| c.get(&key).cloned()) {
+            let mut done = done;
+            done.engine.shocks_on = shocks;
+            return Ok(Self::assemble(done, seed, levers));
+        }
+        let base = cfg.clone();
+        let ones = [1.0; calibrate::N_CORR];
+        let groups = !calibrate::group_targets(&base, &ones).is_empty();
+        let outer = if groups { base.cutover.import_passes } else { 0 };
+        let mut corr = ones;
+        let mut x_target = [0.0; calibrate::N_EXPORT_GROUPS];
+        for (s, x) in base.cutover.export_by_sector.iter().enumerate() {
+            x_target[calibrate::export_group(s)] += x;
+        }
+        // The pass kept is the one whose measured trade was closest (worst group gap, plus the gaps of the import and
+        // export totals); the corrections move by the square root of the gap, within a factor of three.
+        // A group whose gap widened after its correction moved (income effects can run against the share) goes back
+        // to its last correction and is frozen.
+        let mut best: Option<(f64, CompiledConfig)> = None;
+        let mut frozen = [false; calibrate::N_CORR];
+        let mut last_gap = [f64::INFINITY; calibrate::N_CORR];
+        let mut last_corr = corr;
+        for pass in 0..=outer {
+            if pass == outer && best.is_some() {
+                break;
+            }
+            cfg = base.clone();
+            Self::calibrate_once(&mut cfg, &levers, seed, &corr);
+            if pass == outer {
+                break;
+            }
+            let now = Self::runtime_trade(&cfg, &levers, seed);
+            let mut target = calibrate::group_targets(&cfg, &ones);
+            target.extend_from_slice(&x_target);
+            let ni = calibrate::N_IMPORT_GROUPS;
+            // The groups still free carry what the frozen ones miss, so the import and export totals hold.
+            for (lo, hi) in [(0, ni), (ni, calibrate::N_CORR)] {
+                let total: f64 = target[lo..hi].iter().sum();
+                let fixed: f64 = (lo..hi).filter(|&g| frozen[g]).map(|g| now[g]).sum();
+                let free: f64 = (lo..hi).filter(|&g| !frozen[g]).map(|g| target[g]).sum();
+                if fixed > 0.0 && free > TINY {
+                    let k = ((total - fixed) / free).clamp(0.5, 2.0);
+                    (lo..hi).filter(|&g| !frozen[g]).for_each(|g| target[g] *= k);
+                }
+            }
+            let gap = |a: f64, b: f64| if b > TINY { (a / b - 1.0).abs() } else { 0.0 };
+            let worst = (0..calibrate::N_CORR).map(|g| gap(now[g], target[g])).fold(0.0, f64::max);
+            let mean = (0..calibrate::N_CORR).map(|g| gap(now[g], target[g])).sum::<f64>() / calibrate::N_CORR as f64;
+            let score = mean
+                + 2.0 * gap(now[..ni].iter().sum(), target[..ni].iter().sum())
+                + 2.0 * gap(now[ni..].iter().sum(), target[ni..].iter().sum());
+            if std::env::var("KE_CAL_DEBUG").is_ok() {
+                eprintln!("TRADE pass {pass}: runtime {now:.0?} target {target:.0?} corr {corr:.3?} score {score:.3}");
+            }
+            if best.as_ref().is_none_or(|b| score < b.0) {
+                best = Some((score, cfg.clone()));
+            }
+            if worst < 0.03 {
+                break;
+            }
+            let prev = corr;
+            let _ = mean;
+            for g in 0..calibrate::N_CORR {
+                let gap_g = gap(now[g], target[g]);
+                if !frozen[g] && gap_g > last_gap[g] + 1e-3 && corr[g] != last_corr[g] {
+                    frozen[g] = true;
+                    corr[g] = last_corr[g];
+                    continue;
+                }
+                last_gap[g] = gap_g;
+                if !frozen[g] && now[g] > TINY && target[g] > TINY && gap_g > 0.02 {
+                    corr[g] = (corr[g] * (target[g] / now[g]).clamp(0.5, 2.0).sqrt()).clamp(1.0 / 3.0, 3.0);
+                }
+            }
+            last_corr = prev;
+            // Nothing left to move: the next pass would repeat this one.
+            if corr == prev {
                 break;
             }
         }
+        if let Some((_, c)) = best {
+            cfg = c;
+        }
+        calibrate::solve_poverty_line(&mut cfg, &levers, seed);
+        if let Ok(mut c) = cache.lock() {
+            if c.len() >= 16 {
+                c.clear();
+            }
+            c.insert(key, cfg.clone());
+        }
+        cfg.engine.shocks_on = shocks;
         Ok(Self::assemble(cfg, seed, levers))
+    }
+
+    /// Pass 1 and pass 2 of the cutover calibration (Milestone 6) with the import-group correction `corr`.
+    fn calibrate_once(cfg: &mut CompiledConfig, levers: &[f64], seed: u64, corr: &[f64; calibrate::N_CORR]) {
+        calibrate::calibrate_with(cfg, levers, corr);
+        // Milestone 6, pass 2 of the cutover: the engine's own first month at base prices measures demand by good;
+        // capacities, stocks and incomes are rescaled to it and the opening rebuilt (`cutover.refine_passes`).
+        for _ in 0..cfg.cutover.refine_passes {
+            let mut e = Self::assemble(cfg.clone(), seed, levers.to_vec());
+            let input = e.opening_input();
+            let Ok(o) = e.tick_month(&input) else { break };
+            if !calibrate::refine(cfg, &o) {
+                break;
+            }
+        }
+    }
+
+    /// Mean trade by group over the six months centred on month `import_months` (months 3 to 8 by default; an even
+    /// window, since restocking of mostly imported goods alternates month to month) at the opening inputs: imports
+    /// (the month's import value split by each group's imports at base prices, and the turnkey machinery paid abroad by
+    /// construction projects, D-88, in capital machinery), then exports by v3's groups (the export value split the
+    /// same way).
+    fn runtime_trade(cfg: &CompiledConfig, levers: &[f64], seed: u64) -> [f64; calibrate::N_CORR] {
+        let mut e = Self::assemble(cfg.clone(), seed, levers.to_vec());
+        let input = e.opening_input();
+        let last = cfg.cutover.import_months.max(3) + 2;
+        let ni = calibrate::N_IMPORT_GROUPS;
+        let mut sum = [0.0; calibrate::N_CORR];
+        for m in 1..=last {
+            let Ok(o) = e.tick_month(&input) else { break };
+            if m + 6 <= last {
+                continue;
+            }
+            let mut by = [0.0; calibrate::N_CORR];
+            for (g, good) in cfg.goods.iter().enumerate() {
+                by[calibrate::import_group(good)] += o.good_imports[g] * good.base_price;
+                if good.exportable {
+                    by[ni + calibrate::export_group(cfg.sectors[good.sector.ix()].legacy)] += o.good_exports[g] * good.base_price;
+                }
+            }
+            let im: f64 = by[..ni].iter().sum();
+            let ex: f64 = by[ni..].iter().sum();
+            for g in 0..calibrate::N_CORR {
+                let (total, value) = if g < ni { (im, o.import_value) } else { (ex, o.export_value) };
+                sum[g] += value * by[g] / total.max(TINY) / 6.0;
+            }
+            sum[3] += o.construction_fx / 6.0;
+        }
+        sum
     }
 
     fn assemble(cfg: CompiledConfig, seed: u64, levers: Vec<f64>) -> Self {
@@ -718,6 +864,7 @@ impl Engine {
             *w -= folio.gold_import * x / total.max(TINY);
         }
         let monetised = fin::fund_deficit(cfg, &mut st.ledger, &mut st.finance, levers);
+        let sterilised = fin::sterilise(cfg, &mut st.ledger, levers);
         let resolved = policy::resolve_banks(cfg, st, levers);
         m.banks = (0..nb)
             .map(|b| BankOut { recapitalised: resolved.recap[b], merged: resolved.merged[b], ..Default::default() })
@@ -813,6 +960,7 @@ impl Engine {
             small_savings: st.ledger.get(Hh, SmallSav),
             gov_interest: m.gov_interest,
             monetised_this_month: monetised,
+            sterilised,
             portfolio: folio.shares,
             gold_qty: st.finance.gold_qty,
             investment: m.investment,
@@ -948,13 +1096,17 @@ impl Engine {
         let used_nom: f64 = (0..ng).map(|g| p.input_used[g] * st.good_price[g]).sum();
         let used_real: f64 = (0..ng).map(|g| p.input_used[g] * cfg.goods[g].base_price).sum();
         out.nominal_gdp = out.sector_output_nom.iter().sum::<f64>() - used_nom;
+        // Milestone 7 (D-110): value added outside the recipes: government compensation of employees and the
+        // construction crews' wages and design fees (deflated by the CPI in the real series).
+        let extra_va = if cfg.engine.gdp_full_accounts { public_bill + m.construction_wages + m.construction_fees } else { 0.0 };
+        out.nominal_gdp += extra_va;
         st.fiscal.nominal_gdp = out.nominal_gdp;
         st.fiscal.revenue = out.fiscal_revenue;
         if st.fiscal.gdp0 <= 0.0 {
             st.fiscal.gdp0 = out.nominal_gdp;
             st.fiscal.revenue0 = out.fiscal_revenue;
         }
-        out.real_gdp = out.sector_output_real.iter().sum::<f64>() - used_real;
+        out.real_gdp = out.sector_output_real.iter().sum::<f64>() - used_real + extra_va / st.cpi.max(TINY);
 
         let people: f64 = st.hh_persons.iter().sum();
         let weighted = |v: &[f64]| v.iter().zip(&st.hh_persons).map(|(x, n)| x * n).sum::<f64>() / people.max(TINY);

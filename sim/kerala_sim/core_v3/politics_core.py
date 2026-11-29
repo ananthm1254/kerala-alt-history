@@ -81,6 +81,10 @@ class PoliticsCore:
         mean12 = np.mean(ring, axis=0)
         dsol = np.where(mean12 > 0, np.log(np.maximum(sol, 1e-12) / np.maximum(mean12, 1e-12)), 0.0)
         ring.pop(0); ring.append(sol.copy())
+        rs = m.get("econ_rs_cells")                                               # Milestone 7, econ_rs.mode 2: the Rust cells' signal
+        if rs is not None:
+            dsol = np.where(P > 0, rs["dsol"], 0.0)
+            peff = np.where(P > 0, rs["p_eff"] / np.maximum(h.setdefault("peff_rs0", rs["p_eff"].copy()), 1e-12), 1.0)
         loss, gain = np.maximum(0.0, -dsol), np.maximum(0.0, dsol)
         dlnp = np.log(peff / h["peff_prev"])
         dlnc = np.log(np.maximum(csa, 1e-12) / np.maximum(h["csa_prev"], 1e-12))

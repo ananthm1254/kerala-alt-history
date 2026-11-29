@@ -6,12 +6,19 @@ spatial_mode = "taluk"
 # Milestone 6: Core v3's 1961-12 state at its own levels (tools/export_econ_rs_cutover.py), merged after this file.
 cutover = "cutover_1961.toml"
 plan_net_of_imports = true
+# Milestone 7 (D-110): GDP counts the public payroll and construction crews and fees as value added.
+gdp_full_accounts = true
 # The labour market sets wages; the bridge is off while `labour.on` is 1.
 wage_bridge_on = false
 
 [levers]
 "labour.on" = { default = 1.0, changes = [] }
 "construction.on" = { default = 1.0, changes = [] }
+# Milestone 7 (D-106): RBK absorbs three quarters of bank reserves beyond 1.25 times the cash reserve requirement;
+# the managed crawl (fx.regime 1) leans against reserve cover away from the safe level.
+"rbk.sterilise_share" = { default = 0.75, changes = [] }
+"rbk.res_target_mult" = { default = 1.25, changes = [] }
+"fx.crawl_cover_k" = { default = 0.02, changes = [] }
 
 [fiscal]
 plan_good = "svc_public_admin"
@@ -36,17 +43,45 @@ dscr_replace_min = 1.05
 # with loan growth capped at 18% a year so the stock is not released in one year (D-85, D-89).
 bond_liquidity_share = 0.25
 max_credit_growth_annual = 0.18
+# Milestone 7 (D-108): the 18% ceiling holds net expansion only (term repayments roll over; replacement credit is held
+# to the capital and liquidity ceilings), and an approved loan the company's bank cannot fund is syndicated across the
+# other solvent banks. Banks pay out 30% of profit so their capital grows with the economy (ASSUMPTION).
+credit_cap_net_of_amort = true
+syndicate_on = true
+bank_payout = 0.30
 
 [opening]
 # Opening firm deposits: months of gross operating cost; bank equity: share of opening deposits (PLACEHOLDERS
 # until the 1961-12 cutover export writes the real ledger, Milestone 6).
 deposit_months = 2.5
 bank_equity_share = 0.10
-# D-94: v3's bank capital (225, 6% of loans) is below the engine's capital rule; banks open at 11% of loans.
-bank_equity_min_car = 0.11
+# D-94: v3's bank capital (225, 6% of loans) is below the engine's capital rule; banks open at 13% of loans
+# (Milestone 7, D-108; was 11%).
+bank_equity_min_car = 0.13
 
 [spatial]
 cell_feedback_on = true
+
+[fdi]
+# Milestone 7 (D-109, ESTIMATE): the regional pool of export FDI at the scale of a Rs 5,000-6,000 lakh a month economy,
+# growing 8% a year; Kerala's own intercept sets the closed 1961 share (about 0.25% of GDP), and the free-trade zone,
+# tax holiday and calm labour lift it to the 2.5-4% of GDP of Penang or Taiwan's export zones. With a path opened,
+# 70% of the money goes to its export lines, which sell 80% abroad and whose world demand grows 9% a year.
+global_pool = 1200.0
+pool_growth_annual = 0.08
+kerala_intercept = -1.6
+w_ftz = 1.6
+unlocked_route_share = 0.7
+unlocked_cet_share = 0.8
+unlocked_world_growth = 0.09
+
+[labour]
+# Milestone 7 (D-107, ASSUMPTION): the labour force sized from wage bills counts full-time equivalents (3.9 million
+# against the 1961 Census's ~7.5 million workers), so the general pool opens with 35% surplus before informal work
+# (was 16%) and informal work absorbs 70% of it (was 45%): open unemployment about 11%, the rest underemployed. With the
+# smaller reserve the pool reached its Lewis turning point in year 2 and wages ran 18% a year.
+u0_raw = [0.35, 0.16]
+informal_absorb_base = 0.7
 
 [construction]
 lifecycle_on = true
@@ -63,8 +98,9 @@ default_industrial = "ind_light_ftz_shed"
 default_by_sector = { rice_food = "ind_domestic_works", plantations = "ind_domestic_works", coconut_coir = "ind_domestic_works", cashew = "ind_domestic_works", fisheries = "ind_domestic_works", forestry_mining = "ind_domestic_works", other_traditional = "ind_domestic_works", construction_utilities = "ind_domestic_works", trade_transport_tourism = "ind_domestic_works", finance_realestate = "ind_domestic_works", public_admin_edu_health = "ind_domestic_works", it_business = "ind_domestic_works" }
 rent_good = "svc_housing_rent"
 tiers = ["basic_kutcha", "standard_pucca", "modern_urban"]
-# Rs lakh a dwelling at 1961 prices (ESTIMATE: Rs 1,500 / 8,000 / 25,000).
-dwelling_cost = [0.015, 0.08, 0.25]
+# Rs lakh a dwelling at 1961 prices (ESTIMATE: Rs 600 / 4,000 / 15,000; Milestone 7, D-107, was Rs 1,500 / 8,000 /
+# 25,000, which put house-building at a tenth of GDP and investment at a fifth at the cutover).
+dwelling_cost = [0.006, 0.04, 0.15]
 housing_dep_annual = [0.04, 0.02, 0.025]
 rent_per_dwelling = [0.015, 0.08, 0.25]
 # Dwellings (ESTIMATE: about 3.3 million occupied houses for 19.6 million people, ~6 a house).
@@ -87,7 +123,7 @@ hydro_dam_gen = "civ_hydro_dam"
 grid_dist_industrial = "civ_thermal_grid"
 grid_dist_domestic = "civ_thermal_grid"
 port_cochin_ops = "civ_port_canal_water"
-freight_road_rail = "civ_highway_bridge"
+freight_road_rail = "ind_transport_fleet"
 water_supply_grid = "civ_port_canal_water"
 tourism_hospitality = "com_hotel_retail"
 retail_wholesale_ops = "com_hotel_retail"
@@ -112,6 +148,22 @@ depreciation_annual = 0.05
 output_stock_unit = "1,000 m²"
 materials_bom = { cement = 0.2, basic_steel = 0.16, bricks_tiles_glass = 0.18, timber_bamboo = 0.14, sand_agg_laterite = 0.14, electricals_cables = 0.06, capital_machinery = 0.05, freight_logistics = 0.05, electricity_ind = 0.02 }
 labour_crew = { industrial_craft_mech = 0.1, construction_trades = 0.5, plant_operators_drivers = 0.08, elementary_headload = 0.32 }
+
+# Milestone 7 (D-107, ESTIMATE): road and rail freight capacity is a fleet (lorries, wagons, bodies built locally on
+# chassis bought in), not a highway: it was built with the highway archetype (18 months, 28% sand), so freight needed
+# sand to be rebuilt while sand needed freight to be quarried, a loop that stalled both from year 9.
+[[archetype]]
+id = "ind_transport_fleet"
+stream = "Ind"
+build_months = 4
+cost_share_materials = 0.8
+cost_share_labour = 0.15
+cost_share_design_prof_services = 0.05
+fx_share = 0.3
+depreciation_annual = 0.1
+output_stock_unit = "vehicles"
+materials_bom = { vehicles_auto_parts = 0.55, fabricated_metals = 0.15, timber_bamboo = 0.12, capital_machinery = 0.08, electricals_cables = 0.05, freight_logistics = 0.05 }
+labour_crew = { industrial_craft_mech = 0.5, plant_operators_drivers = 0.2, elementary_headload = 0.3 }
 
 [cutover]
 # Milestone 6: pass 2 rounds that rescale the opening to the engine's own first-month demand at base prices.

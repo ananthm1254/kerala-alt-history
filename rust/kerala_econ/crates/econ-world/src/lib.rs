@@ -126,7 +126,17 @@ pub fn step(
     ws.fx_rate = match levers[l.fx_regime].round() as i64 {
         1 => {
             let gap = (cpi_yoy.ln_1p() - w.fx.world_inflation_annual.ln_1p()) / 12.0;
-            ws.fx_rate * (w.fx.crawl_speed * gap).clamp(-w.fx.max_monthly_move, w.fx.max_monthly_move).exp()
+            // Milestone 7 (D-106): reserve cover above the safe level slows the crawl or appreciates; below, it
+            // depreciates: `fx.crawl_cover_k` a year times the gap relative to the safe level (0 = the inflation rule).
+            let k = levers[l.crawl_cover_k];
+            let cover_gap = if k != 0.0 && ws.cif_ema > TINY {
+                let reserves = st.ledger.get(econ_types::Institution::Rbk, econ_types::Instrument::Fx);
+                let safe = w.fx.cover_safe_months.max(TINY);
+                k * ((safe - reserves / ws.cif_ema) / safe).clamp(-2.0, 1.0) / 12.0
+            } else {
+                0.0
+            };
+            ws.fx_rate * (w.fx.crawl_speed * gap + cover_gap).clamp(-w.fx.max_monthly_move, w.fx.max_monthly_move).exp()
         }
         2 => {
             let reserves = st.ledger.get(econ_types::Institution::Rbk, econ_types::Instrument::Fx);
@@ -161,7 +171,12 @@ pub fn step(
             .zip(&c.demand_w)
             .map(|(r, b)| b * (1.0 + r.gdp_growth_annual).powf(t / 12.0))
             .sum();
-        let demand = if growth > 0.0 { growth } else { 1.0 } * (1.0 - c.p.synth_drag_annual).powf(t / 12.0);
+        let mut demand = if growth > 0.0 { growth } else { 1.0 } * (1.0 - c.p.synth_drag_annual).powf(t / 12.0);
+        // Milestone 7 (D-109): world demand for the output of an opened development-path recipe grows faster.
+        let g_open = cfg.fdi.unlocked_world_growth;
+        if g_open > 0.0 && st.unlocked.iter().any(|&r| cfg.recipes[r].output == g) {
+            demand *= (1.0 + g_open).powf(t / 12.0);
+        }
 
         let price_maker = c.p.kerala_share0 >= w.trade.price_maker_min_share;
         if price_maker {

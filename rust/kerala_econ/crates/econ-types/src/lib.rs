@@ -245,9 +245,27 @@ pub struct CompanyState {
     /// Unpaid value of the company's construction projects: kept out of the funds it can commit again.
     #[serde(default)]
     pub committed: f64,
+    /// Milestone 7 (D-108): shares of the term loan held by each bank other than the company's own (syndicated
+    /// credit), by bank index; empty = none. Repayments and write-offs fall on the holders in these shares.
+    #[serde(default)]
+    pub synd: Vec<f64>,
 }
 
 impl CompanyState {
+    /// Share of the term loan the company's own bank holds.
+    pub fn own_term_share(&self) -> f64 {
+        (1.0 - self.synd.iter().sum::<f64>()).clamp(0.0, 1.0)
+    }
+    /// Loans bank `b` holds of this company: all working capital and its share of the term loan when it is the
+    /// company's own bank, its syndicated share otherwise.
+    pub fn loans_held_by(&self, b: usize) -> f64 {
+        let part = self.synd.get(b).copied().unwrap_or(0.0) * self.term_loan;
+        if self.bank == b {
+            self.wc_loan + self.term_loan * self.own_term_share() + part
+        } else {
+            part
+        }
+    }
     /// Working capacity of a recipe, units a month (mothballed plant excluded).
     pub fn capacity_of(&self, recipe: usize) -> f64 {
         self.facilities.iter().filter(|f| f.recipe == recipe && !f.mothballed).map(|f| f.capacity).sum()
@@ -606,6 +624,9 @@ pub struct MonthlyOutput {
     pub small_savings: f64,
     pub gov_interest: f64,
     pub monetised_this_month: f64,
+    /// Milestone 7: bank reserves the central bank absorbed this month by bond sales (`rbk.sterilise_share`).
+    #[serde(default)]
+    pub sterilised: f64,
     /// Shares of currency, deposits, small savings, chitty and gold.
     pub portfolio: [f64; N_ASSETS],
     pub gold_qty: f64,

@@ -25,6 +25,36 @@ HEADLINES = ("year", "month", "nominal_gdp", "real_gdp", "cpi", "cpi_yoy", "pove
 # Divisions: v3 (travancore, cochin, malabar, canara, islands) -> the engine's (Travancore, Cochin, South Malabar, North Malabar, South
 # Canara); malabar splits by the engine's 1961 census shares (cells.toml div_share), islands joins South Canara (empty in 1961).
 MALABAR_SOUTH = 0.2011 / (0.2011 + 0.1019)
+# Milestone 7: v3 policy levers mirrored into the Rust engine's, as the ratio of v3's value to its 1961-12 value applied to the
+# Rust lever's file default (the two engines carry different units). v3 lever -> Rust lever.
+LEVER_MIRROR = {"ration.price": "ration.issue_price", "tax.sales_rate": "tax.sales_rate"}
+
+
+def _rust_defaults() -> dict:
+    import tomllib
+    try:
+        t = tomllib.loads((CONFIG / "policy_levers.toml").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    levers = t.get("levers", t)
+    return {k: float(v["default"]) for k, v in levers.items() if isinstance(v, dict) and "default" in v}
+
+
+def lever_patches(sim) -> list[dict]:
+    """The month's mirrored levers (LEVER_MIRROR) as Rust lever patches; a lever v3 does not carry is skipped."""
+    t = sim.levers.t
+    rd = getattr(sim, "_econ_rs_defaults", None)
+    if rd is None:
+        rd = sim._econ_rs_defaults = _rust_defaults()
+    out = []
+    for v3_key, rs_key in LEVER_MIRROR.items():
+        if v3_key not in t or rs_key not in rd:
+            continue
+        base = float(sim.levers.at(v3_key, "1961-12"))
+        now = float(sim.L(v3_key))
+        if base > 0.0 and now != base:
+            out.append({"key": rs_key, "value": rd[rs_key] * now / base})
+    return out
 
 
 def mode(sim) -> int:
@@ -111,6 +141,7 @@ def _inputs(sim, eng) -> dict:
         "sector_lost_days": [0.0] * 13 if lost is None else [float(x) for x in lost],
         "cell_persons": [float(x) for x in persons],
         "directives": queued,
+        "lever_patches": lever_patches(sim),
     }
 
 
@@ -127,7 +158,9 @@ def _parity(sim, out) -> dict:
     v3 = {"gdp": float(m["gdp"]), "cpi_rel": float(m["cpi"]) / float(st.sc["cpi0"]), "unemp": float(m["unemp_rate"]), "cover": float(m["cover"]),
           "poverty": float(m["poverty"]), "exports": float(np.sum(m["X_s"])), "imports": float(m["imports_total"])}
     rs = {"gdp": out["nominal_gdp"], "cpi_rel": out["cpi"], "unemp": out["unemp_total"], "cover": out["reserve_cover_months"],
-          "poverty": out["poverty_headcount"], "exports": out["export_value"], "imports": out["import_value"]}
+          "poverty": out["poverty_headcount"], "exports": out["export_value"],
+          # Milestone 7: the turnkey machinery construction projects pay abroad (D-88) is an import too, as in v3's machinery bill
+          "imports": out["import_value"] + out.get("construction_fx", 0.0)}
     return {"v3": v3, "rs": rs}
 
 
@@ -175,5 +208,23 @@ def live(sim) -> None:
     sec.price[...] = np.asarray(out["sector_price"], float)
     st.cells.cons[...] = to_v3_cells(out["cell_consumption"])
     st.sc["econ_rs_ledger"] = [list(map(float, row)) for row in _engine(sim).ledger()]
+    # Milestone 7: the Rust cells' living standard, its month-on-trailing-year change and price level, and the deprived share,
+    # for politics_core; the Treasury's month for government_core (v3 shapes; poverty and SoL as levels, not sums).
+    rs_cells = {}
+    for k_out, k in (("dsol", "cell_dsol"), ("sol", "cell_sol"), ("p_eff", "cell_p_eff"), ("deprived", "cell_deprived")):
+        v = np.asarray(out[k], float).reshape(5, 3, 5, 6)
+        x = np.zeros_like(v)
+        w = np.asarray(to_engine_cells(st.cells.persons), float).reshape(5, 3, 5, 6)
+        x[0], x[1], x[3] = v[0], v[1], v[4]
+        ww = np.maximum(w[2] + w[3], 1e-12)
+        x[2] = (v[2] * w[2] + v[3] * w[3]) / ww                       # South and North Malabar, person-weighted
+        x[4] = v[4]
+        rs_cells[k_out] = x
+    m["econ_rs_cells"] = rs_cells
+    m["econ_rs_fiscal"] = {"revenue": float(out["fiscal_revenue"]), "expenditure": float(out["fiscal_expenditure"]),
+                           "balance": float(out["fiscal_balance"]), "public_debt": float(out["public_debt"])}
+    fy = st.hist.setdefault("fy_rs", [])
+    fy.append((float(out["fiscal_revenue"]), float(out["fiscal_expenditure"])))
+    del fy[:-12]
     rec["parity"] = {"v3": v3, "rs": {"gdp": m["gdp"], "cpi_rel": float(out["cpi"]), "unemp": m["unemp_rate"], "cover": m["cover"], "poverty": m["poverty"]}}
     m["econ_rs_rec"] = rec

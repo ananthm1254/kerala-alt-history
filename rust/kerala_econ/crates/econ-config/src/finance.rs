@@ -220,6 +220,22 @@ fn default_replace_util() -> f64 {
 #[serde(deny_unknown_fields)]
 pub struct FdiParams {
     pub global_pool: f64,
+    /// Milestone 7 (D-109): the regional pool grows at this rate a year.
+    #[serde(default)]
+    pub pool_growth_annual: f64,
+    /// Milestone 7 (D-109): share of disbursed FDI that goes to unlocked export recipes of an opened development
+    /// path (the rest to `recipes` as before).
+    #[serde(default)]
+    pub unlocked_route_share: f64,
+    /// Milestone 7 (D-109): an unlocked path recipe's output opens with this export share (0 = the catalogue's), and
+    /// its world demand grows at `unlocked_world_growth` a year from the unlock.
+    #[serde(default)]
+    pub unlocked_cet_share: f64,
+    #[serde(default)]
+    pub unlocked_world_growth: f64,
+    /// Milestone 7 (D-109): an offset added to Kerala's site-choice score (the logit intercept; 0 = none).
+    #[serde(default)]
+    pub kerala_intercept: f64,
     pub disburse_rate: f64,
     pub company: String,
     pub recipes: Vec<String>,
@@ -349,6 +365,15 @@ pub struct FinanceParams {
     pub max_credit_growth_annual: Option<f64>,
     #[serde(default = "d_credit_floor")]
     pub credit_growth_floor: f64,
+    /// Milestone 7 (D-108): the growth ceiling applies to net expansion only: a bank's monthly room adds back the
+    /// term repayments it received, and replacement credit (underwritten at `dscr_replace_min`) is held only to the
+    /// capital and liquidity ceilings.
+    #[serde(default)]
+    pub credit_cap_net_of_amort: bool,
+    /// Milestone 7 (D-108): an approved term loan the company's own bank has no room for is syndicated across the
+    /// other solvent banks with room, pro rata to their room.
+    #[serde(default)]
+    pub syndicate_on: bool,
 }
 
 fn default_sweep_rate() -> f64 {

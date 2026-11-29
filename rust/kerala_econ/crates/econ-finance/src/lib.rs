@@ -42,7 +42,20 @@ pub fn lending_rates(cfg: &CompiledConfig, levers: &[f64], npl: f64) -> (f64, f6
 }
 
 pub fn bank_loans(fin: &FinanceState, bank: usize) -> f64 {
-    fin.companies.iter().filter(|c| c.bank == bank).map(|c| c.wc_loan + c.term_loan).sum()
+    fin.companies
+        .iter()
+        .map(|c| {
+            if c.synd.is_empty() {
+                if c.bank == bank {
+                    c.wc_loan + c.term_loan
+                } else {
+                    0.0
+                }
+            } else {
+                c.loans_held_by(bank)
+            }
+        })
+        .sum()
 }
 
 pub fn npl_ratio(fin: &FinanceState, bank: usize) -> f64 {
@@ -57,6 +70,20 @@ pub fn deposits(ledger: &LedgerMatrix) -> f64 {
 
 /// New lending room of each bank: the lower of the capital-adequacy and the liquidity ceiling, less loans out.
 pub fn credit_room(cfg: &CompiledConfig, ledger: &LedgerMatrix, fin: &FinanceState, levers: &[f64]) -> Vec<f64> {
+    credit_room_with(cfg, ledger, fin, levers, None, false)
+}
+
+/// `credit_room` with the Milestone 7 options (D-108): `repaid` adds each bank's term repayments of the month back to
+/// the growth ceiling (`finance.credit_cap_net_of_amort`), and `uncapped` drops the growth ceiling altogether (the
+/// room replacement credit may use).
+pub fn credit_room_with(
+    cfg: &CompiledConfig,
+    ledger: &LedgerMatrix,
+    fin: &FinanceState,
+    levers: &[f64],
+    repaid: Option<&[f64]>,
+    uncapped: bool,
+) -> Vec<f64> {
     let f = &cfg.finance;
     let (crr, slr) = (levers[cfg.core.crr].clamp(0.0, 1.0), levers[cfg.core.slr].clamp(0.0, 1.0));
     let total_dep = deposits(ledger);
@@ -74,9 +101,15 @@ pub fn credit_room(cfg: &CompiledConfig, ledger: &LedgerMatrix, fin: &FinanceSta
             let liq_cap = (1.0 - crr - slr).max(0.0) * dep + refinance + bank.equity - excess_bonds;
             let room = (car_cap.min(liq_cap) - loans).max(0.0);
             match f.max_credit_growth_annual {
+                Some(_) if uncapped => room,
                 Some(g) => {
                     let monthly = (1.0 + g.max(0.0)).powf(1.0 / 12.0) - 1.0;
-                    room.min((monthly * loans).max(f.credit_growth_floor * dep))
+                    let rollover = if f.credit_cap_net_of_amort {
+                        repaid.and_then(|r| r.get(b)).copied().unwrap_or(0.0)
+                    } else {
+                        0.0
+                    };
+                    room.min((monthly * loans).max(f.credit_growth_floor * dep) + rollover)
                 }
                 None => room,
             }
@@ -108,6 +141,27 @@ pub fn fund_deficit(cfg: &CompiledConfig, ledger: &mut LedgerMatrix, fin: &mut F
     fin.borrowed += need;
     fin.monetised += residual;
     residual
+}
+
+/// Milestone 7 (D-106): RBK sterilisation. When the banks' reserves exceed `rbk.res_target_mult` times what the
+/// cash reserve ratio asks of their deposits, the central bank sells `rbk.sterilise_share` of the excess to them as
+/// bonds (its own holdings first; beyond them its position goes negative, i.e. stabilisation bills). An asset swap:
+/// bank reserves down, bank bonds up, no net worth moves. Returns the amount absorbed.
+pub fn sterilise(cfg: &CompiledConfig, ledger: &mut LedgerMatrix, levers: &[f64]) -> f64 {
+    let share = levers[cfg.core.sterilise].clamp(0.0, 1.0);
+    if share <= 0.0 {
+        return 0.0;
+    }
+    let crr = levers[cfg.core.crr].clamp(0.0, 1.0);
+    let target = levers[cfg.core.res_target].max(0.0) * crr * deposits(ledger);
+    let excess = ledger.get(Bank, Res) - target;
+    if !(excess > 0.0) {
+        return 0.0;
+    }
+    let x = share * excess;
+    ledger.transfer(Rbk, Bank, GovBond, x);
+    ledger.issue(Bank, Rbk, Res, -x);
+    x
 }
 
 /// Household holdings by asset, the first four from the ledger and gold at its current value.
