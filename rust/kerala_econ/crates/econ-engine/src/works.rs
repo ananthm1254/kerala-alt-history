@@ -53,6 +53,8 @@ pub(crate) struct Works {
     /// Paid this month, Rs lakh, and of it by the government.
     pub spend: f64,
     pub gov_spend: f64,
+    /// Direct turnkey payments abroad.
+    pub fx: f64,
     pub real_work: f64,
     pub stalled: usize,
     pub mothballed: usize,
@@ -195,6 +197,7 @@ pub(crate) fn start_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mont
         p.v_lab = v;
         let (crew, design, fx) = (parts.crew * v, parts.design * v, parts.fx * v);
         headroom -= fx;
+        w.fx += fx;
         // Design fees go to the pool company (professional services); machinery is paid abroad.
         match p.owner {
             0 => {
@@ -370,6 +373,18 @@ pub(crate) fn open(
     p.cpi0 = st.cpi;
     if owner == 0 {
         st.finance.companies[company].committed += value;
+    }
+    // D-91: a start of the same owner, recipe and archetype not yet begun this month takes the new value, so small
+    // monthly starts do not fill the queue with one project each.
+    if cfg.construction.p.merge_starts {
+        if let Some(q) = st.construction.projects.iter_mut().rev().take(64).find(|q| {
+            q.archetype == archetype && q.owner == owner && q.company == company && q.recipe == recipe
+                && q.months == p.months && q.spent <= TINY && q.progress <= TINY && !q.mothballed
+        }) {
+            q.value += p.value;
+            q.mat_units.iter_mut().zip(&p.mat_units).for_each(|(a, b)| *a += b);
+            return;
+        }
     }
     st.construction.projects.push(p);
 }

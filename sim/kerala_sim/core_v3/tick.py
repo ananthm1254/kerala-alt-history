@@ -159,9 +159,15 @@ class Sim:
         self.m = {"posts": []}
         if _rl is not None:
             self.m["r_L"] = _rl
+        econ_mode = econ_rs_core.mode(self)                                          # V3-287: 0 off, 1 shadow, 2 live_econ (econ_rs.mode)
+        if "v3_scaffold" in s.sc:                                                    # after a live month: v3's economic cores get their own copy back
+            econ_rs_core.restore_v3_scaffold(self)
+            del s.sc["v3_scaffold"]
         self.ledger.begin_month()
         for fn in self.order:
             fn(self)
+            if econ_mode == 2 and fn == self.informal.step:                          # live_econ: Rust of record for what the later cores read
+                econ_rs_core.live(self)
         m = self.m
         chk = self.ledger.check(s.label)
         # HH-3: the cells' money equals the ledger's household money (a constant memo gap from the cutover)
@@ -180,8 +186,10 @@ class Sim:
             self._year = {"out": 0.0, "sales": 0.0, "dinv": 0.0, "months": 0}
         s.ledger_pos = self.ledger.pos.copy()
         rec = self.record(chk)
-        if econ_rs_core.is_on(self):                                                   # V3-285: the Rust engine in shadow (econ_rs.on, default 0); reads only
+        if econ_mode == 1:                                                             # V3-285: the Rust engine in shadow; reads only
             rec["econ_rs"] = econ_rs_core.shadow(self)
+        elif econ_mode == 2:
+            rec["econ_rs"] = m["econ_rs_rec"]
         self.history.append(rec)
         return rec
 

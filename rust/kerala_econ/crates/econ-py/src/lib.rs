@@ -59,11 +59,62 @@ impl Engine {
         d.set_item("regions", c.world.regions.iter().map(|r| r.id.as_str()).collect::<Vec<_>>())?;
         d.set_item("levers", c.levers.iter().map(|l| l.name.as_str()).collect::<Vec<_>>())?;
         d.set_item("remittance_shares", c.cells.income_shares.iter().map(|s| s[3]).collect::<Vec<_>>())?;
+        d.set_item("paths", c.paths.iter().map(|p| p.0.as_str()).collect::<Vec<_>>())?;
+        d.set_item("opening_public_wage_bill", c.cells.opening_public)?;
+        d.set_item("opening_remittances", c.cells.opening_remit)?;
+        d.set_item("cutover_source", c.cutover.source.as_str())?;
         Ok(d)
     }
+
+    /// The 7x9 ledger (rows Hh, Firm, Gov, Bank, Rbk, Inf, Row; columns Cur, Dep, Res, GovBond, Fx, WcLoan,
+    /// TermLoan, SmallSav, InfClaim): assets positive, liabilities negative, Rs lakh.
+    fn ledger(&self) -> Vec<Vec<f64>> {
+        let l = &self.inner.state().ledger;
+        econ_types::INSTITUTIONS.iter().map(|&i| econ_types::INSTRUMENTS.iter().map(|&j| l.get(i, j)).collect()).collect()
+    }
+
+    /// The cutover month's outside flows as an input dict (public payroll and remittances by cell).
+    fn opening_input<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        pythonize::pythonize(py, &self.inner.opening_input()).map_err(value_err)
+    }
+}
+
+/// Runs one booted engine under every seed in parallel (rayon, without the GIL) over the list of monthly input
+/// dicts, and returns `{metric: {"p10": [...], "p50": [...], "p90": [...]}}` by month, plus `seeds` and `months`.
+#[pyfunction]
+#[pyo3(signature = (config_dir, overlay_toml, monthly_inputs, seeds))]
+fn run_ensemble<'py>(
+    py: Python<'py>,
+    config_dir: &str,
+    overlay_toml: Option<&str>,
+    monthly_inputs: &Bound<'py, PyAny>,
+    seeds: Vec<u64>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let inputs: Vec<MonthlyInput> = pythonize::depythonize(monthly_inputs).map_err(value_err)?;
+    let dir = config_dir.to_string();
+    let overlay = overlay_toml.map(str::to_string);
+    let first = seeds.first().copied().unwrap_or(1962);
+    let result = py.allow_threads(move || {
+        let base = econ_engine::Engine::from_config_dir(Path::new(&dir), overlay.as_deref(), first)
+            .map_err(|e| e.to_string())?;
+        econ_engine::ensemble::run(&base, &inputs, &seeds).map_err(|e| e.to_string())
+    });
+    let ens = result.map_err(PyRuntimeError::new_err)?;
+    let d = PyDict::new_bound(py);
+    for (name, b) in econ_engine::ensemble::METRICS.iter().zip(&ens.bands) {
+        let band = PyDict::new_bound(py);
+        band.set_item("p10", b.p10.clone())?;
+        band.set_item("p50", b.p50.clone())?;
+        band.set_item("p90", b.p90.clone())?;
+        d.set_item(*name, band)?;
+    }
+    d.set_item("seeds", ens.seeds)?;
+    d.set_item("months", ens.months)?;
+    Ok(d)
 }
 
 #[pymodule]
 fn kerala_econ(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    m.add_class::<Engine>()
+    m.add_class::<Engine>()?;
+    m.add_function(wrap_pyfunction!(run_ensemble, m)?)
 }

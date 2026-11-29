@@ -55,7 +55,18 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
     weights.iter_mut().for_each(|w| *w /= total);
 
     let rec_capacity: Vec<f64> = cfg.recipes.iter().map(|r| r.init_capacity).collect();
-    let companies = econ_firms::cutover(cfg, &rec_capacity, cfg.opening.firm_deposits, cfg.cells.opening_surplus);
+    let mut companies = econ_firms::cutover(cfg, &rec_capacity, cfg.opening.firm_deposits, cfg.cells.opening_surplus);
+    // Milestone 6: the cutover's bank loans to firms, spread like the companies' own leverage.
+    if let Some(total) = cfg.opening.firm_loans {
+        let now: f64 = companies.iter().map(|c| c.wc_loan + c.term_loan).sum();
+        if now > 1e-12 {
+            let k = total / now;
+            for c in &mut companies {
+                c.wc_loan *= k;
+                c.term_loan *= k;
+            }
+        }
+    }
     let p = &cfg.portfolio;
     let household: f64 = wealth.iter().sum();
     // Financial holdings are the cells' wealth; gold sits beside them as a quantity.
@@ -123,7 +134,13 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         month: cfg.engine.base_month,
         good_price: price,
         good_inventory: cfg.goods.iter().map(|g| g.init_inventory).collect(),
+        good_import_ema: cfg
+            .goods
+            .iter()
+            .map(|g| if cfg.engine.plan_net_of_imports && g.importable { g.init_sales * g.armington_share0 } else { 0.0 })
+            .collect(),
         good_sales_ema: sales,
+        unlocked: Vec::new(),
         good_ration_stock: vec![0.0; ng],
         rec_capacity: cfg.recipes.iter().map(|r| r.init_capacity).collect(),
         rec_output,

@@ -195,6 +195,11 @@ pub fn capital_value(cfg: &CompiledConfig, c: &CompanyState) -> f64 {
     c.facilities.iter().map(|f| f.capacity * capital_per_unit(cfg, f.recipe)).sum()
 }
 
+/// The month's depreciation of a company's plant at book value (Rs lakh).
+pub fn depreciation_charge(cfg: &CompiledConfig, c: &CompanyState) -> f64 {
+    c.facilities.iter().map(|f| f.capacity * capital_per_unit(cfg, f.recipe) * cfg.recipes[f.recipe].dep_annual / 12.0).sum()
+}
+
 /// A company's levers: [price cap, minimum utilisation, capital injection, state share (-1 = as it stands)].
 /// A company from the boot files reads the lever table; one spawned later carries its own.
 pub fn company_levers(cfg: &CompiledConfig, c: &CompanyState, levers: &[f64]) -> [f64; N_COMPANY_LEVERS] {
@@ -385,11 +390,22 @@ pub struct Payout {
 /// Corporate tax on last month's profit after interest, then dividends by ownership. Foreign owners reinvest a
 /// share, which simply stays in the company's deposits. Amounts only: the caller posts them.
 pub fn profit_payout(cfg: &CompiledConfig, c: &CompanyState, levers: &[f64], interest: f64, amortisation: f64) -> Payout {
-    let pretax = (c.op_cash - interest).max(0.0);
+    // D-96: profit is struck after depreciation (`firms.profit_after_depreciation`), so replacement is funded from
+    // the cash it leaves in the company instead of being paid out.
+    let dep = if cfg.firms.profit_after_depreciation { depreciation_charge(cfg, c) } else { 0.0 };
+    let pretax = (c.op_cash - interest - dep).max(0.0);
     let tax = pretax * (levers[cfg.core.corp_rate] * cfg.firms.corp_tax_by_kind[c.kind as usize]).clamp(0.0, 1.0);
     // Nothing is paid out of money the company does not hold.
     let free = (c.deposits - interest - amortisation - tax).max(0.0);
-    let dividend = if c.dividend_freeze > 0 { 0.0 } else { (c.payout * (pretax - tax)).clamp(0.0, free) };
+    let mut dividend = if c.dividend_freeze > 0 { 0.0 } else { (c.payout * (pretax - tax)).clamp(0.0, free) };
+    // D-98: cash beyond `cash_sweep_months` of running costs and what is committed to projects is paid out (a firm
+    // does not hoard what it will not invest).
+    if let Some(months) = cfg.firms.cash_sweep_months.filter(|_| c.dividend_freeze == 0) {
+        let excess = c.deposits - interest - amortisation - tax - c.committed - months * c.running_cost - dividend;
+        if excess > 0.0 {
+            dividend += cfg.firms.cash_sweep_rate * excess;
+        }
+    }
     let o = c.ownership;
     Payout {
         tax: tax.min(c.deposits.max(0.0)),
@@ -415,7 +431,7 @@ pub fn desired(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64], m
     for (k, c) in companies.iter().enumerate() {
         // Pools stand for many firms: with `multi_recipe_capex` they expand their `pool_top_k` best recipes.
         let top_k = if f.multi_recipe_capex && c.kind == 3 { f.pool_top_k.max(1) } else { 1 };
-        let mut pulls: Vec<(f64, usize)> = Vec::new();
+        let mut pulls: Vec<(f64, usize, f64)> = Vec::new();
         for &i in &c.can_expand {
             let cap = c.capacity_of(i);
             if cap <= 0.0 {
@@ -423,13 +439,25 @@ pub fn desired(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64], m
             }
             // Annual operating margin over the book value of the capacity.
             let profit = margin[i] * 12.0 * cap * util[i] / (cap * capital_per_unit(cfg, i)).max(TINY);
-            let pull = f.alpha_util * (util[i] - f.target_utilisation)
-                + f.alpha_profit * (profit - real_rate - f.risk_premium);
+            let pool = c.kind == 3 && f.multi_recipe_capex;
+            // D-92: a pool's utilisation term counts only pressure above target (idle plant is not a reason to
+            // shrink the pull of its profit).
+            let gap = util[i] - f.target_utilisation;
+            let gap = if pool && f.pool_util_pressure { gap.max(0.0) } else { gap };
+            let pull = f.alpha_util * gap + f.alpha_profit * (profit - real_rate - f.risk_premium);
             if pull > 0.0 {
-                pulls.push((pull, i));
+                // ... and ranks recipes by pull times the labour share of value added to the power `pool_labour_tilt`.
+                let rank = if pool && f.pool_labour_tilt != 0.0 {
+                    let r = &cfg.recipes[i];
+                    let lab = (r.wage_per_unit / cfg.goods[r.output].base_price.max(TINY)) / va_share(cfg, i);
+                    pull * lab.clamp(0.05, 1.0).powf(f.pool_labour_tilt)
+                } else {
+                    pull
+                };
+                pulls.push((rank, i, pull));
             }
         }
-        // Highest pull first; a stable sort keeps ties in list order (the single-recipe rule kept the first best).
+        // Highest rank first; a stable sort keeps ties in list order (the single-recipe rule kept the first best).
         pulls.sort_by(|a, b| b.0.total_cmp(&a.0));
         pulls.truncate(top_k);
         for i in 0..cfg.recipes.len() {
@@ -441,12 +469,18 @@ pub fn desired(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64], m
             // Idle plant is not all replaced: under `replace_util_min` utilisation, replacement falls in proportion.
             let keep = if f.multi_recipe_capex { (util[i] / f.replace_util_min.max(TINY)).clamp(0.0, 1.0) } else { 1.0 };
             let replacement = book * cfg.recipes[i].dep_annual / 12.0 * keep;
-            let expansion = match pulls.iter().find(|p| p.1 == i) {
-                Some(&(pull, _)) => {
+            let mut expansion = match pulls.iter().find(|p| p.1 == i) {
+                Some(&(_, _, pull)) => {
                     book * (f.invest_kappa * pull * levers[cfg.core.invest_scale]).clamp(0.0, f.max_monthly_invest)
                 }
                 None => 0.0,
             };
+            // D-95: firms expect the market to grow with the economy's trend and widen plant that is in use at that
+            // rate (scaled by utilisation against target, capped at 1.5 times), on top of the pull.
+            if f.trend_growth_annual > 0.0 && c.can_expand.contains(&i) {
+                let used = (util[i] / f.target_utilisation.max(TINY)).clamp(0.0, 1.5);
+                expansion += book * f.trend_growth_annual / 12.0 * used * levers[cfg.core.invest_scale];
+            }
             out.push(Wish { company: k, recipe: i, replacement, expansion });
         }
     }

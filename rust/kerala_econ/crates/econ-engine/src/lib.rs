@@ -13,13 +13,15 @@ use econ_types::*;
 use econ_world as world;
 
 mod calibrate;
+mod directives;
+pub mod ensemble;
 mod capital;
 mod init;
 mod policy;
 mod works;
 
 /// Snapshot format tag; blobs of another layout are refused.
-const SNAPSHOT_TAG: &[u8; 4] = b"KE08";
+const SNAPSHOT_TAG: &[u8; 4] = b"KE10";
 
 const TINY: f64 = 1e-12;
 
@@ -45,13 +47,37 @@ impl Engine {
         let mut levers = Vec::new();
         cfg.resolve_levers(0, &[], &mut levers)?;
         calibrate::calibrate(&mut cfg, &levers);
+        // Milestone 6, pass 2 of the cutover: the engine's own first month at base prices measures demand by good;
+        // capacities, stocks and incomes are rescaled to it and the opening rebuilt (`cutover.refine_passes`).
+        for _ in 0..cfg.cutover.refine_passes {
+            let mut e = Self::assemble(cfg.clone(), seed, levers.clone());
+            let input = e.opening_input();
+            let Ok(o) = e.tick_month(&input) else { break };
+            if !calibrate::refine(&mut cfg, &o) {
+                break;
+            }
+        }
+        Ok(Self::assemble(cfg, seed, levers))
+    }
+
+    fn assemble(cfg: CompiledConfig, seed: u64, levers: Vec<f64>) -> Self {
         let (mut st, cpi_weights) = init::cutover(&cfg, &levers);
         if levers[cfg.core.construction_on] > 0.5 && cfg.construction.p.seed_pipeline {
             works::seed_pipeline(&cfg, &mut st, &levers);
         }
         let cons = hh::consumer_prices(&cfg, &st.good_price, &levers);
         let cpi_base = raw_cpi(&cfg, &cons, &levers, &cpi_weights);
-        Ok(Engine { cfg, st, seed, levers, cpi_weights, cpi_base })
+        Engine { cfg, st, seed, levers, cpi_weights, cpi_base }
+    }
+
+    /// The cutover month's outside flows: the opening public payroll and remittances (spread by the cells' shares).
+    pub fn opening_input(&self) -> MonthlyInput {
+        let c = &self.cfg.cells;
+        MonthlyInput {
+            public_wage_bill: c.opening_public,
+            cell_remittances: c.income_shares.iter().map(|s| s[3] * c.opening_remit).collect(),
+            ..Default::default()
+        }
     }
 
     pub fn config(&self) -> &CompiledConfig {
@@ -60,6 +86,13 @@ impl Engine {
     pub fn state(&self) -> &EconState {
         &self.st
     }
+    /// A copy of this engine (its booted state) that draws its shocks from another seed: ensembles boot once.
+    pub fn reseeded(&self, seed: u64) -> Self {
+        let mut e = self.clone();
+        e.seed = seed;
+        e
+    }
+
     pub fn seed(&self) -> u64 {
         self.seed
     }
@@ -179,6 +212,7 @@ impl Engine {
         }
         self.seed = seed;
         self.st = st;
+        self.reapply_unlocks();
         Ok(())
     }
 
@@ -228,9 +262,24 @@ impl Engine {
     /// Runs one month. On an error the state is left as it was.
     pub fn tick_month(&mut self, input: &MonthlyInput) -> Result<MonthlyOutput, EconError> {
         let before = self.st.clone();
-        let out = self.tick_inner(input);
+        if input.directives.is_empty() {
+            let out = self.tick_inner(input);
+            if out.is_err() {
+                self.st = before;
+            }
+            return out;
+        }
+        // Directives change the config too (unlocks): both are restored if the tick fails.
+        let cfg_before = self.cfg.clone();
+        let out = self.apply_directives(&input.directives).and_then(|extra| {
+            let mut input = input.clone();
+            input.directives.clear();
+            input.lever_patches.extend(extra);
+            self.tick_inner(&input)
+        });
         if out.is_err() {
             self.st = before;
+            self.cfg = cfg_before;
         }
         out
     }
@@ -656,9 +705,14 @@ impl Engine {
             fin::rebalance(cfg, &mut st.ledger, &mut st.finance, target, gold_price, gold_licence, gold_limit);
         st.fiscal.small_savings_inflow = st.ledger.get(Hh, SmallSav) - small_before;
         // Gold bought leaves the cells' financial wealth, most from the classes that favour it.
-        let weights: Vec<f64> = (0..N_CELLS)
+        let mut weights: Vec<f64> = (0..N_CELLS)
             .map(|i| st.hh_wealth[i].max(0.0) * class_portfolio[cell_dims(i).3][4])
             .collect();
+        // With no cell holding positive wealth (deep in a crisis) the gold traded is spread by persons, so the
+        // ledger's household money and the cells' wealth still move together (HH-3; Milestone 6 fix).
+        if weights.iter().sum::<f64>() <= TINY {
+            weights = st.hh_persons.clone();
+        }
         let total: f64 = weights.iter().sum();
         for (w, x) in st.hh_wealth.iter_mut().zip(&weights) {
             *w -= folio.gold_import * x / total.max(TINY);
@@ -863,6 +917,7 @@ impl Engine {
             out.projects_scrapped = w.scrapped;
             out.scrapped_value = w.scrapped_value;
             out.construction_spend = w.spend;
+            out.construction_fx = w.fx;
             out.construction_real_work = w.real_work;
             out.construction_crew_demand = works::crew_demand(cfg, st);
             out.construction_material_fill = w.material_fill;

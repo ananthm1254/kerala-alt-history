@@ -108,8 +108,17 @@ pub(crate) fn calibrate(cfg: &mut CompiledConfig, levers: &[f64]) {
         })
         .collect();
     let port = w.port_good;
+    keep_table_distribution(cfg);
+    // Pass 1 sizes supply to demand at base prices; pass 2 (a cutover with export targets) re-solves the opening CET
+    // shares to Core v3's exports by sector and sizes supply again, until exports match.
+    let passes = if cfg.cutover.export_by_sector.len() == N_LEGACY_SECTORS { 30 } else { 1 };
+    for pass in 0..passes {
+    if pass > 0 && !(solve_cet(cfg, &x) | solve_imports(cfg, &used)) {
+        break;
+    }
     for _round in 0..60 {
         let income: f64 = cfg.cells.income0.iter().sum();
+        solve_res_share(cfg, income);
         let mut fin = household_spend(cfg, levers);
         fin[cfg.plan_good] += cfg.fiscal.min_share_gdp * income / cfg.goods[cfg.plan_good].base_price;
         for (f, c) in fin.iter_mut().zip(construction_demand(cfg, levers, &cap, income)) {
@@ -170,6 +179,7 @@ pub(crate) fn calibrate(cfg: &mut CompiledConfig, levers: &[f64]) {
             break;
         }
     }
+    }
     for (r, rec) in cfg.recipes.iter_mut().enumerate() {
         if rec.calibrate {
             rec.init_capacity = cap[r];
@@ -177,8 +187,10 @@ pub(crate) fn calibrate(cfg: &mut CompiledConfig, levers: &[f64]) {
     }
     for g in 0..ng {
         let good = &mut cfg.goods[g];
+        // The opening stock is the target the market keeps: months of its sales, which for an exportable include
+        // what goes abroad (the same basis as the opening sales EMA, `init.rs`).
         if good.storable {
-            good.init_inventory = good.inv_target_months * used[g];
+            good.init_inventory = good.inv_target_months * if cfg.engine.plan_net_of_imports { used[g].max(x[g]) } else { used[g] };
         }
         // Sales open at home use, so a wholly imported good's target stock is not zero (E-1).
         good.init_sales = used[g];
@@ -201,10 +213,205 @@ pub(crate) fn calibrate(cfg: &mut CompiledConfig, levers: &[f64]) {
     }
 }
 
+/// Pass 2 of the cutover (Milestone 6): rescales each calibrated good's makers, opening stock and sales to the home
+/// demand the engine's own first month showed (`o`), then resets the opening wage and surplus income to the new
+/// output. Returns false once every good is within 0.2%.
+pub(crate) fn refine(cfg: &mut CompiledConfig, o: &MonthlyOutput) -> bool {
+    let ng = cfg.goods.len();
+    let util = cfg.engine.init_utilisation;
+    let mut worst = 0.0_f64;
+    let mut k = vec![1.0; ng];
+    for g in 0..ng {
+        let used = cfg.goods[g].init_sales;
+        let home = (o.good_demand[g] - o.good_exports[g]).max(0.0);
+        if used > TINY && home > TINY && cfg.recipes.iter().any(|r| r.output == g && r.calibrate) {
+            // Damped: half the gap a round.
+            k[g] = (home / used).clamp(0.5, 2.0).sqrt();
+            worst = worst.max((home / used - 1.0).abs());
+            let good = &mut cfg.goods[g];
+            good.init_sales *= k[g];
+            good.init_inventory *= k[g];
+        }
+    }
+    if std::env::var("KE_CAL_DEBUG").is_ok() {
+        eprintln!("REFINE worst gap {worst:.4}");
+    }
+    if worst < 0.002 {
+        return false;
+    }
+    let (mut wages, mut margin) = (0.0, 0.0);
+    for r in cfg.recipes.iter_mut() {
+        if r.calibrate {
+            r.init_capacity *= k[r.output];
+        }
+        let out = match r.mode {
+            Mode::SupplyLed => r.init_capacity * r.umax,
+            Mode::DemandLed => r.init_capacity * util,
+        };
+        wages += out * r.wage_per_unit;
+        margin += out * cfg.goods[r.output].base_price * r.markup / (1.0 + r.markup);
+    }
+    let surplus = margin * cfg.buffer.surplus_payout_share;
+    set_opening_income(cfg, wages, surplus);
+    scale_opening_finance(cfg);
+    let recipe_cap: Vec<(String, f64)> = cfg.recipes.iter().map(|r| (r.id.clone(), r.init_capacity)).collect();
+    for c in &mut cfg.companies {
+        for f in &mut c.facilities {
+            if let Some(s) = f.capacity_share {
+                f.capacity = s * recipe_cap.iter().find(|x| x.0 == f.recipe).map_or(0.0, |x| x.1);
+            }
+        }
+    }
+    true
+}
+
+/// Milestone 6: spread wage, surplus and public income over the cells so that their disposable income keeps the
+/// table's distribution (net of each class's income tax); `set_opening_income` then rescales its level.
+fn keep_table_distribution(cfg: &mut CompiledConfig) {
+    if !cfg.cells.keep_table {
+        return;
+    }
+    let pit = cfg.buffer.by_class.pit_rate;
+    let c = &mut cfg.cells;
+    let w: Vec<f64> = (0..N_CELLS).map(|i| c.income0[i] / (1.0 - pit[cell_dims(i).3]).max(TINY)).collect();
+    let total: f64 = w.iter().sum();
+    if total <= TINY {
+        return;
+    }
+    for i in 0..N_CELLS {
+        for src in 0..3 {
+            c.income_shares[i][src] = w[i] / total;
+        }
+    }
+    // D-97: each class's buffer-stock target is the wealth it holds at the cutover, so households neither save
+    // nor run down toward a placeholder target from month 1.
+    if !c.wealth0.is_empty() {
+        let (mut wk, mut yk) = ([0.0; 6], [0.0; 6]);
+        for i in 0..N_CELLS {
+            let k = cell_dims(i).3;
+            wk[k] += c.wealth0[i];
+            yk[k] += c.income0[i];
+        }
+        for k in 0..6 {
+            if yk[k] > TINY && wk[k] > TINY {
+                cfg.buffer.by_class.lambda[k] = wk[k] / (12.0 * yk[k]);
+            }
+        }
+    }
+}
+
+/// Exports by legacy sector at base prices of the calibrated output `x`.
+pub(crate) fn exports_by_sector(cfg: &CompiledConfig, x: &[f64]) -> Vec<f64> {
+    let mut e = vec![0.0; N_LEGACY_SECTORS];
+    for (g, good) in cfg.goods.iter().enumerate() {
+        if good.exportable {
+            e[cfg.sectors[good.sector.0 as usize].legacy] += x[g] * good.cet_share0 * good.base_price;
+        }
+    }
+    e
+}
+
+/// Core v3's export groups over the legacy sectors: plantations, coconut and coir, cashew each on its own; every
+/// other sector is v3's one "other" group (v3 books no service exports).
+fn export_group(sector: usize) -> usize {
+    match sector {
+        1..=3 => sector,
+        _ => 0,
+    }
+}
+
+/// Pass 2: scales the exportables' opening CET shares of each of v3's export groups toward its exports (damped,
+/// capped at 0.9). Returns false once every group is within 1% (or cannot move).
+fn solve_cet(cfg: &mut CompiledConfig, x: &[f64]) -> bool {
+    let by_sector = exports_by_sector(cfg, x);
+    let (mut now, mut target) = ([0.0; 4], [0.0; 4]);
+    for s in 0..N_LEGACY_SECTORS {
+        now[export_group(s)] += by_sector[s];
+        target[export_group(s)] += cfg.cutover.export_by_sector[s];
+    }
+    if std::env::var("KE_CAL_DEBUG").is_ok() {
+        eprintln!("CET pass: exports {now:.0?} target {target:.0?}");
+    }
+    let mut moved = false;
+    for grp in 0..4 {
+        if now[grp] <= TINY || (now[grp] - target[grp]).abs() <= 0.01 * target[grp].max(1.0) {
+            continue;
+        }
+        // Exports e = x c with x = h / (1 - c): to move e by k at fixed home use h, c' / (1 - c') = k c / (1 - c);
+        // damped, since home use moves with the income exports earn.
+        let k = (target[grp] / now[grp]).clamp(0.5, 2.0).powf(0.45);
+        for g in 0..cfg.goods.len() {
+            let good = &mut cfg.goods[g];
+            if good.exportable && export_group(cfg.sectors[good.sector.0 as usize].legacy) == grp {
+                let odds = k * good.cet_share0 / (1.0 - good.cet_share0).max(TINY);
+                let new = (odds / (1.0 + odds)).clamp(0.0, 0.9);
+                if (new - good.cet_share0).abs() > 1e-9 {
+                    moved = true;
+                }
+                good.cet_share0 = new;
+            }
+        }
+    }
+    moved
+}
+
+/// Pass 2: scales every importable's opening Armington odds by one factor toward Core v3's total imports (damped,
+/// capped at 0.95). Returns false once within 1%.
+fn solve_imports(cfg: &mut CompiledConfig, used: &[f64]) -> bool {
+    let target = cfg.cutover.imports;
+    if target <= TINY {
+        return false;
+    }
+    let now: f64 = cfg
+        .goods
+        .iter()
+        .zip(used)
+        .filter(|(g, _)| g.importable)
+        .map(|(g, u)| u * g.armington_share0 * g.base_price)
+        .sum();
+    if std::env::var("KE_CAL_DEBUG").is_ok() {
+        eprintln!("ARM pass: imports {now:.0} target {target:.0}");
+    }
+    if now <= TINY || (now - target).abs() <= 0.01 * target {
+        return false;
+    }
+    let k = (target / now).clamp(0.5, 2.0).powf(0.5);
+    for g in cfg.goods.iter_mut().filter(|g| g.importable) {
+        let odds = k * g.armington_share0 / (1.0 - g.armington_share0).max(TINY);
+        g.armington_share0 = (odds / (1.0 + odds)).clamp(0.0, 0.95);
+    }
+    true
+}
+
+/// D-90: the private residential share of income whose opening starts replace worn dwellings and add the stock's
+/// growth (Rs lakh a month at cutover prices: stock x cost x (depreciation + growth) / 12).
+fn solve_res_share(cfg: &mut CompiledConfig, income: f64) {
+    let c = &mut cfg.construction;
+    if !c.p.res_share_solve || c.res_mix.is_empty() || income <= TINY {
+        return;
+    }
+    let g = c.p.housing_growth_annual;
+    let need: f64 =
+        (0..c.n_tiers).map(|t| c.housing_stock0[t] * c.dwelling_cost[t] * (c.housing_dep[t] + g) / 12.0).sum();
+    c.p.res_income_share = need / income;
+}
+
 /// Opening financial positions sized to the calibrated economy (Milestone 5.5): firm deposits as months of gross
 /// operating cost, bank equity as a share of opening deposits (households', informal lenders', firms', the
 /// Treasury's), split by deposit share.
 fn scale_opening_finance(cfg: &mut CompiledConfig) {
+    if cfg.opening.totals_fixed {
+        // The cutover's totals: deposits stay as exported (`deposit_months` only spreads them), equity is the total,
+        // raised where needed to `bank_equity_min_car` of the opening loans (D-94).
+        if let Some(total) = cfg.opening.bank_equity {
+            let total = total.max(cfg.opening.bank_equity_min_car * cfg.opening.firm_loans.unwrap_or(0.0));
+            let weights: f64 = cfg.banks.iter().map(|b| b.deposit_share).sum();
+            for bank in &mut cfg.banks {
+                bank.opening_equity = total * bank.deposit_share / weights.max(TINY);
+            }
+        }
+        return;
+    }
     if let Some(months) = cfg.opening.deposit_months {
         let util = cfg.engine.init_utilisation;
         let cost: f64 = cfg

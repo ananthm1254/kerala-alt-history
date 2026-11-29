@@ -118,8 +118,17 @@ pub fn produce(
                     qmax * r.season[month] * st.rec_supply_factor[i]
                 }
                 Mode::DemandLed => {
-                    let demand = st.good_sales_ema[r.output];
-                    let gap = g.inv_target_months * demand - st.good_inventory[r.output];
+                    let total = st.good_sales_ema[r.output];
+                    let mut demand = total;
+                    let mut gap = g.inv_target_months * total - st.good_inventory[r.output];
+                    if e.plan_net_of_imports {
+                        // Netted at most down to the home share the Armington split leaves, so makers of a good
+                        // that is mostly imported (or newly opened) keep a market to grow into; the market's stock
+                        // gap is theirs in the same share (imports restock the rest).
+                        let imports = st.good_import_ema.get(r.output).copied().unwrap_or(0.0);
+                        demand = (total - imports.min(g.armington_share0 * total)).max(0.0);
+                        gap *= demand / total.max(TINY);
+                    }
                     let share = st.rec_capacity[i] / cap_by_good[r.output].max(TINY);
                     let target = share * (demand + e.inv_gap_speed * gap).max(0.0);
                     ((1.0 - e.prod_adjust) * st.rec_output[i] + e.prod_adjust * target).clamp(0.0, qmax)
@@ -432,6 +441,9 @@ pub fn clear_markets(
         c.sold[g] = sold;
         let observed = sold + e.unmet_demand_weight * (demand - sold).max(0.0);
         st.good_sales_ema[g] += e.sales_ema_alpha * (observed - st.good_sales_ema[g]);
+        if e.plan_net_of_imports {
+            st.good_import_ema[g] += e.sales_ema_alpha * (c.imports[g] - st.good_import_ema[g]);
+        }
         st.good_inventory[g] = closing;
         st.good_price[g] = price;
     }

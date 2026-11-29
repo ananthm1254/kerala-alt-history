@@ -412,6 +412,12 @@ pub struct EconState {
     pub good_inventory: Vec<f64>,
     /// EMA of real sales, or of real demand (`engine.ema_tracks_demand`), units/month.
     pub good_sales_ema: Vec<f64>,
+    /// EMA of imports, units/month: home producers plan for sales net of it (`engine.plan_net_of_imports`).
+    #[serde(default)]
+    pub good_import_ema: Vec<f64>,
+    /// Recipes opened at run time by a directive, in order.
+    #[serde(default)]
+    pub unlocked: Vec<usize>,
     pub good_ration_stock: Vec<f64>,
 
     pub rec_capacity: Vec<f64>,
@@ -476,6 +482,33 @@ pub struct MonthlyInput {
     pub labour: Option<LabourInput>,
     /// Capacity multipliers by taluk this month (a local power failure, a flood), taluk mode only.
     pub taluk_capacity_mult: Vec<(String, f64)>,
+    /// Structural changes applied at the start of the tick (Milestone 6).
+    #[serde(default)]
+    pub directives: Vec<Directive>,
+}
+
+/// A runtime directive (Milestone 6). From Python: a dict with `kind` and the fields, e.g.
+/// `{"kind": "UnlockPath", "path_name": "malaysia"}`.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(tag = "kind")]
+pub enum Directive {
+    /// `[[company]]` blueprints, as `Engine::spawn_company_toml`.
+    SpawnCompany { toml: String },
+    /// A plant ordered outside the market's plans, as `Engine::add_facility_project` (the taluk is not yet used).
+    AddFacilityProject {
+        company_id: String,
+        recipe_id: String,
+        capex_lakh: f64,
+        build_months: u16,
+        #[serde(default)]
+        taluk_id: Option<String>,
+    },
+    /// The state takes `target_state_share` of the company, paying `comp_share` of the book equity taken.
+    Nationalise { company_id: String, target_state_share: f64, comp_share: f64 },
+    /// Opens an era-gated recipe for investment, FDI and substitution.
+    UnlockRecipe { recipe_id: String },
+    /// Opens every recipe of a development path (`[[path]]` in the config).
+    UnlockPath { path_name: String },
 }
 
 impl Default for MonthlyInput {
@@ -494,6 +527,7 @@ impl Default for MonthlyInput {
             lever_patches: Vec::new(),
             labour: None,
             taluk_capacity_mult: Vec::new(),
+            directives: Vec::new(),
         }
     }
 }
@@ -634,6 +668,8 @@ pub struct MonthlyOutput {
     pub division_price_rel: Vec<f64>,
     pub scrapped_value: f64,
     pub construction_spend: f64,
+    /// Direct payments abroad for turnkey equipment of projects (Rs lakh).
+    pub construction_fx: f64,
     pub construction_real_work: f64,
     /// Persons the projects' crews asked for, by division.
     pub construction_crew_demand: Vec<f64>,

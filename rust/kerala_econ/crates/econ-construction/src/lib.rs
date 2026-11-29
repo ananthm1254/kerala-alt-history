@@ -97,11 +97,14 @@ pub fn crew_speed(cfg: &CompiledConfig, p: &Project, rho: &[f64]) -> f64 {
 /// Speed the delivered materials allow: the scarcest good of the BoM (market fill ratios).
 pub fn material_speed(cfg: &CompiledConfig, p: &Project, ratio: &[f64]) -> f64 {
     let min = cfg.construction.p.speed_min_share;
+    let soft = cfg.construction.p.services_soft;
     cfg.construction.archetypes[p.archetype]
         .bom
         .iter()
         .filter(|x| x.1 >= min)
-        .map(|x| ratio[x.0])
+        // D-99: a short month of freight or power (goods that cannot be stocked) slows a site in proportion to its
+        // share of the bill instead of stopping it.
+        .map(|x| if soft && !cfg.goods[x.0].storable { 1.0 - x.1 * (1.0 - ratio[x.0]).clamp(0.0, 1.0) } else { ratio[x.0] })
         .fold(1.0, f64::min)
         .clamp(0.0, 1.0)
 }

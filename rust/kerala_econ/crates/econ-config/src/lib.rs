@@ -22,7 +22,7 @@ pub use construction::{Archetype, ConstructionCfg, ConstructionParams, Stream};
 pub use labour::{Division, Edge, LabourCfg, LabourParams};
 pub use spatial::{travel_times, SpatialCfg, SpatialParams, Taluk};
 pub(crate) const N_LEGACY: usize = econ_types::N_LEGACY_SECTORS;
-pub use raw::{BufferStock, ByClass, EngineParams, Opening, PriceRule, Rationing};
+pub use raw::{BufferStock, ByClass, CutoverTargets, EngineParams, Opening, PriceRule, Rationing};
 
 pub const CONFIG_FILES: [&str; 9] = [
     "engine.toml",
@@ -83,6 +83,9 @@ impl CompiledConfig {
     pub fn resolve_levers(&self, idx: i32, patches: &[LeverPatch], out: &mut Vec<f64>) -> Result<(), ConfigError> {
         out.clear();
         out.extend(self.levers.iter().map(|l| l.at(idx)));
+        for &(id, g) in &self.lever_drift {
+            out[id] *= (1.0 + g).powf(idx.max(0) as f64 / 12.0);
+        }
         for p in patches {
             let id = self.lever_id(&p.key).ok_or_else(|| ConfigError::UnknownLever(p.key.clone()))?;
             if !p.value.is_finite() {
@@ -115,7 +118,7 @@ pub const DIR_OVERLAY: &str = "overlay.toml";
 
 /// The TOML text of each config file, in `CONFIG_FILES` order, then the optional files found (name, text).
 #[derive(Clone, Debug)]
-pub struct ConfigSources(pub Vec<String>, pub Vec<(String, String)>, pub Option<String>);
+pub struct ConfigSources(pub Vec<String>, pub Vec<(String, String)>, pub Vec<(String, String)>);
 
 impl ConfigSources {
     pub fn read(dir: &Path) -> Result<Self, ConfigError> {
@@ -135,12 +138,22 @@ impl ConfigSources {
             }
         }
         let p = dir.join(DIR_OVERLAY);
-        let overlay = if p.exists() {
-            Some(std::fs::read_to_string(&p).map_err(|e| ConfigError::Io(p.display().to_string(), e))?)
-        } else {
-            None
-        };
-        Ok(ConfigSources(main, extra, overlay))
+        let mut overlays = Vec::new();
+        if p.exists() {
+            let text = std::fs::read_to_string(&p).map_err(|e| ConfigError::Io(p.display().to_string(), e))?;
+            // The overlay may name a cutover file (`[engine] cutover`), merged after it (Milestone 6).
+            let cutover = text
+                .parse::<toml::Table>()
+                .ok()
+                .and_then(|t| t.get("engine")?.get("cutover")?.as_str().map(str::to_string));
+            overlays.push((DIR_OVERLAY.to_string(), text));
+            if let Some(f) = cutover.filter(|f| !f.is_empty()) {
+                let p = dir.join(&f);
+                let text = std::fs::read_to_string(&p).map_err(|e| ConfigError::Io(p.display().to_string(), e))?;
+                overlays.push((f, text));
+            }
+        }
+        Ok(ConfigSources(main, extra, overlays))
     }
 
     pub fn file_mut(&mut self, name: &str) -> &mut String {
@@ -182,8 +195,8 @@ impl ConfigCompiler {
         if catalog::is_catalogue(&all) {
             catalog::adapt(&mut all)?;
         }
-        if let Some(o) = &src.2 {
-            merge_table(&mut all, parse(o, DIR_OVERLAY)?);
+        for (name, o) in &src.2 {
+            merge_table(&mut all, parse(o, name)?);
         }
         if let Some(o) = overlay_toml {
             merge_table(&mut all, parse(o, "overlay")?);

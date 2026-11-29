@@ -50,6 +50,9 @@ pub struct EngineParams {
     /// "single" (one statewide node) or "taluk" (the `[[taluk]]` registry).
     #[serde(default = "default_spatial_mode")]
     pub spatial_mode: String,
+    /// A cutover file in the config directory merged after `overlay.toml` (read by the loader; Milestone 6).
+    #[serde(default)]
+    pub cutover: Option<String>,
     pub base_year: i32,
     pub base_month: u8,
     pub ledger_tol: f64,
@@ -59,6 +62,10 @@ pub struct EngineParams {
     pub prod_adjust: f64,
     pub onam_month: u8,
     pub sales_ema_alpha: f64,
+    /// Milestone 6: demand-led makers plan for the market's sales net of the imports that serve it (an EMA), not
+    /// for the whole of it, so imports the calibration assumed are not displaced by a home glut. Off: the old rule.
+    #[serde(default)]
+    pub plan_net_of_imports: bool,
     /// Share of unmet demand counted in the sales average: 0 = sales only (the first spec), 1 = full demand.
     pub unmet_demand_weight: f64,
     pub auto_calibrate_cutover: bool,
@@ -329,6 +336,10 @@ pub struct RawCells {
     pub table_income: Vec<f64>,
     #[serde(default)]
     pub table_wealth: Vec<f64>,
+    /// Milestone 6 cutover: the boot calibrator keeps the table's distribution of income over the cells and only
+    /// rescales it to the calibrated total (wage, surplus and public income are spread like the table's income).
+    #[serde(default)]
+    pub keep_table_distribution: bool,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -344,6 +355,59 @@ pub struct Opening {
     /// Calibrated catalogues: opening bank equity as a share of opening deposits, split by deposit share.
     #[serde(default)]
     pub bank_equity_share: Option<f64>,
+    /// Milestone 6 cutover: `firm_deposits` is the exported total and `deposit_months` only spreads it over the
+    /// companies; `bank_equity` (total) replaces `bank_equity_share`; `firm_loans` rescales the companies' loans.
+    #[serde(default)]
+    pub totals_fixed: bool,
+    #[serde(default)]
+    pub bank_equity: Option<f64>,
+    #[serde(default)]
+    pub firm_loans: Option<f64>,
+    /// Floor on the cutover's bank equity as a share of the opening loans (0 = none; D-94).
+    #[serde(default)]
+    pub bank_equity_min_car: f64,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawPath {
+    pub id: String,
+    pub recipes: Vec<String>,
+    /// What the path stands for (documentation only).
+    #[serde(default)]
+    #[allow(dead_code)]
+    pub note: String,
+}
+
+/// Targets of the Milestone 6 cutover calibrator, from Core v3 at 1961-12 (`tools/export_econ_rs_cutover.py`).
+/// Empty vectors switch a target off.
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CutoverTargets {
+    /// Source label, e.g. "core_v3 1961-12".
+    #[serde(default)]
+    pub source: String,
+    /// Exports by legacy 13-sector, Rs lakh a month: pass 2 solves the exportables' opening CET shares to them.
+    #[serde(default)]
+    pub export_by_sector: Vec<f64>,
+    /// Value added by legacy sector, Rs lakh a month (reported against, not forced).
+    #[serde(default)]
+    pub va_by_sector: Vec<f64>,
+    /// Core v3's opening monthly GDP, disposable income and imports (reported against).
+    #[serde(default)]
+    pub gdp: f64,
+    #[serde(default)]
+    pub income: f64,
+    #[serde(default)]
+    pub imports: f64,
+    /// Outside flows at the cutover, Rs lakh a month: the public payroll and remittances.
+    #[serde(default)]
+    pub public_wage_bill: f64,
+    #[serde(default)]
+    pub remittances: f64,
+    /// Pass 2 rounds that rescale the opening to the engine's own first-month demand (0 = off).
+    #[serde(default)]
+    pub refine_passes: usize,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -397,8 +461,17 @@ pub struct RawConfig {
     pub sol_tiers: Vec<RawSolTier>,
     pub need: Vec<RawNeed>,
     pub levers: BTreeMap<String, RawLever>,
+    /// Milestone 6: steady annual drift of a lever's scheduled value, compounding monthly from the cutover (a
+    /// baseline productivity trend on `prod.tfp.*`). Patches still set the lever outright.
+    #[serde(default)]
+    pub lever_drift: BTreeMap<String, f64>,
+    /// Development paths: named sets of era-gated recipes a directive opens together (Milestone 6).
+    #[serde(default)]
+    pub path: Vec<RawPath>,
     pub cells: RawCells,
     pub opening: Opening,
+    #[serde(default)]
+    pub cutover: CutoverTargets,
     pub fx: FxParams,
     pub trade: TradeParams,
     pub shocks: RawShocks,

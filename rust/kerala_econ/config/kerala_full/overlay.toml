@@ -3,6 +3,9 @@
 
 [engine]
 spatial_mode = "taluk"
+# Milestone 6: Core v3's 1961-12 state at its own levels (tools/export_econ_rs_cutover.py), merged after this file.
+cutover = "cutover_1961.toml"
+plan_net_of_imports = true
 # The labour market sets wages; the bridge is off while `labour.on` is 1.
 wage_bridge_on = false
 
@@ -20,26 +23,44 @@ icor_basis = "value_added"
 multi_recipe_capex = true
 pool_top_k = 3
 dividend_lockup_on = true
+# D-96: dividends and tax come out of profit after depreciation, so replacement is funded from retained cash.
+profit_after_depreciation = true
+# D-98: cash beyond six months of running costs and committed project money is paid out (10% of it a month).
+cash_sweep_months = 6.0
 
 [underwriting]
 dscr_replace_min = 1.05
 
 [finance]
-# The cutover ledger puts most bank assets in government bonds; banks run them down to lend.
-bond_liquidity_share = 0.0
+# The cutover ledger puts most bank assets in government bonds; banks run a quarter of the excess down to lend,
+# with loan growth capped at 18% a year so the stock is not released in one year (D-85, D-89).
+bond_liquidity_share = 0.25
+max_credit_growth_annual = 0.18
 
 [opening]
 # Opening firm deposits: months of gross operating cost; bank equity: share of opening deposits (PLACEHOLDERS
 # until the 1961-12 cutover export writes the real ledger, Milestone 6).
 deposit_months = 2.5
 bank_equity_share = 0.10
+# D-94: v3's bank capital (225, 6% of loans) is below the engine's capital rule; banks open at 11% of loans.
+bank_equity_min_car = 0.11
 
 [spatial]
 cell_feedback_on = true
 
 [construction]
 lifecycle_on = true
+# D-90: opening house-building replaces worn dwellings and adds 2.2% a year to the stock.
+res_share_solve = true
+# D-99: freight and power shortages slow sites instead of stopping them; D-91: same-month starts merge.
+services_soft = true
+merge_starts = true
+# D-88: an archetype's fx_share is its whole import content; the BoM's market imports are netted from the direct charge.
+fx_net_of_bom = true
+# Modern manufacturing, power and ports keep the industrial shed (or their named archetype); the rest build mostly
+# with home materials (ESTIMATE).
 default_industrial = "ind_light_ftz_shed"
+default_by_sector = { rice_food = "ind_domestic_works", plantations = "ind_domestic_works", coconut_coir = "ind_domestic_works", cashew = "ind_domestic_works", fisheries = "ind_domestic_works", forestry_mining = "ind_domestic_works", other_traditional = "ind_domestic_works", construction_utilities = "ind_domestic_works", trade_transport_tourism = "ind_domestic_works", finance_realestate = "ind_domestic_works", public_admin_edu_health = "ind_domestic_works", it_business = "ind_domestic_works" }
 rent_good = "svc_housing_rent"
 tiers = ["basic_kutcha", "standard_pucca", "modern_urban"]
 # Rs lakh a dwelling at 1961 prices (ESTIMATE: Rs 1,500 / 8,000 / 25,000).
@@ -76,3 +97,40 @@ private_hospitals = "com_district_hospital"
 [[archetype]]
 id = "civ_hydro_dam"
 capacity_recipe = "hydro_dam_gen"
+
+# D-88 (ESTIMATE): plant of agriculture, traditional industry, trade and services: sheds, godowns, mills and tools,
+# built with home materials; 4% imported content.
+[[archetype]]
+id = "ind_domestic_works"
+stream = "Ind"
+build_months = 9
+cost_share_materials = 0.6
+cost_share_labour = 0.34
+cost_share_design_prof_services = 0.06
+fx_share = 0.04
+depreciation_annual = 0.05
+output_stock_unit = "1,000 m²"
+materials_bom = { cement = 0.2, basic_steel = 0.16, bricks_tiles_glass = 0.18, timber_bamboo = 0.14, sand_agg_laterite = 0.14, electricals_cables = 0.06, capital_machinery = 0.05, freight_logistics = 0.05, electricity_ind = 0.02 }
+labour_crew = { industrial_craft_mech = 0.1, construction_trades = 0.5, plant_operators_drivers = 0.08, elementary_headload = 0.32 }
+
+[cutover]
+# Milestone 6: pass 2 rounds that rescale the opening to the engine's own first-month demand at base prices.
+refine_passes = 6
+
+# Milestone 6: development paths a directive (`UnlockPath`) opens together (ESTIMATE groupings after the
+# comparators: Malaysia's FTZ assembly and rubber chain, Korea's heavy and chemical industry drive, Taiwan's
+# electronics, engineering services and software).
+[[path]]
+id = "malaysia"
+recipes = ["garment_ftz_export", "latex_glove_line", "penang_osat_pkg", "keltron_consumer_elec", "rubber_high_yield"]
+note = "1970s FTZ export assembly, gloves and the high-yield rubber chain"
+
+[[path]]
+id = "korea_hci"
+recipes = ["petrochem_cracker", "cochin_shipyard_hull", "auto_components_plant", "hmt_precision_tools", "thermal_gas_solar_gen"]
+note = "1970s heavy and chemical industry"
+
+[[path]]
+id = "taiwan_tech"
+recipes = ["tsmc_wafer_fab", "pharma_formulation", "eng_consult_rd", "technopark_it_bpo", "keltron_consumer_elec"]
+note = "electronics, engineering R&D, pharmaceuticals and software"

@@ -164,6 +164,26 @@ pub struct FirmParams {
     pub multi_recipe_capex: bool,
     #[serde(default = "default_top_k")]
     pub pool_top_k: usize,
+    /// D-92: pools count only utilisation above target in the pull, and rank recipes by pull x labour share^tilt.
+    #[serde(default)]
+    pub pool_util_pressure: bool,
+    /// D-95: the market growth firms expect, a year: plant in use is widened at this rate (0 = off).
+    #[serde(default)]
+    pub trend_growth_annual: f64,
+    /// D-96: dividends and corporate tax come out of profit after depreciation at book value.
+    #[serde(default)]
+    pub profit_after_depreciation: bool,
+    /// D-98: cash above this many months of running costs (and committed project money) is paid out at
+    /// `cash_sweep_rate` a month. None = no sweep.
+    #[serde(default)]
+    pub cash_sweep_months: Option<f64>,
+    #[serde(default = "default_sweep_rate")]
+    pub cash_sweep_rate: f64,
+    /// First plant ordered when a directive unlocks a recipe, Rs lakh (0 = none).
+    #[serde(default = "default_unlock_seed")]
+    pub unlock_seed_capex: f64,
+    #[serde(default)]
+    pub pool_labour_tilt: f64,
     #[serde(default = "default_replace_util")]
     pub replace_util_min: f64,
     /// No dividend while forward debt-service coverage is under `underwriting.dscr_min`.
@@ -323,6 +343,24 @@ pub struct FinanceParams {
     /// they count against lending liquidity in full).
     #[serde(default)]
     pub bond_liquidity_share: f64,
+    /// Ceiling on a bank's loan growth, a year (D-89): the month's new room is at most loans times the monthly rate,
+    /// with a floor of `credit_growth_floor` of its deposits so a bank with few loans can start. None = no ceiling.
+    #[serde(default)]
+    pub max_credit_growth_annual: Option<f64>,
+    #[serde(default = "d_credit_floor")]
+    pub credit_growth_floor: f64,
+}
+
+fn default_sweep_rate() -> f64 {
+    0.1
+}
+
+fn default_unlock_seed() -> f64 {
+    25.0
+}
+
+fn d_credit_floor() -> f64 {
+    0.005
 }
 
 #[derive(Clone, Debug, Deserialize)]

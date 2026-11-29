@@ -261,10 +261,10 @@ eps_d = 0.4
 eps_s = 0.5
 rival_lag_months = 30
 synthetic_subst_annual = 0.0
-rival_supply_basis = "proxy_of_demand"
+rival_supply_basis = "research"
 trend_note = "[SOURCED: WB Pink Sheet] Tracks oil shocks with lag; 2004\u201311 & 2021\u201322 energy spikes."
 demand_regions = { india = 0.35, uk_europe = 0.2, usa_americas = 0.18, ussr_comecon = 0.07, gulf_mena = 0.0, east_se_asia = 0.14, row_other = 0.06 }
-rival_supply_regions = { india = 0.35, uk_europe = 0.2, usa_americas = 0.18, ussr_comecon = 0.07, gulf_mena = 0.0, east_se_asia = 0.14, row_other = 0.06 }
+rival_supply_regions = { india = 0.55, uk_europe = 0.05, usa_americas = 0.1, ussr_comecon = 0.1, gulf_mena = 0.0, east_se_asia = 0.05, row_other = 0.15 }
 
 [[tradable]]
 good_id = "natural_gas_lng"
@@ -273,10 +273,10 @@ eps_d = 0.35
 eps_s = 0.45
 rival_lag_months = 42
 synthetic_subst_annual = 0.0
-rival_supply_basis = "proxy_of_demand"
+rival_supply_basis = "research"
 trend_note = "[SOURCED: WB Pink Sheet] Oil-indexed Asian LNG 1980s\u20132015; 2021\u201322 European LNG spike."
 demand_regions = { india = 0.05, uk_europe = 0.22, usa_americas = 0.18, ussr_comecon = 0.12, gulf_mena = 0.24, east_se_asia = 0.14, row_other = 0.05 }
-rival_supply_regions = { india = 0.05, uk_europe = 0.22, usa_americas = 0.18, ussr_comecon = 0.12, gulf_mena = 0.24, east_se_asia = 0.14, row_other = 0.05 }
+rival_supply_regions = { india = 0.0, uk_europe = 0.0, usa_americas = 0.05, ussr_comecon = 0.0, gulf_mena = 0.55, east_se_asia = 0.25, row_other = 0.15 }
 
 [[tradable]]
 good_id = "ilmenite_rare_earths"
@@ -285,10 +285,10 @@ eps_d = 0.55
 eps_s = 0.6
 rival_lag_months = 30
 synthetic_subst_annual = 0.0
-rival_supply_basis = "proxy_of_demand"
+rival_supply_basis = "research"
 trend_note = "[SOURCED: USGS Minerals] Aerospace/pigment demand; 2010\u201311 China rare-earth quota spike."
 demand_regions = { india = 0.15, uk_europe = 0.32, usa_americas = 0.34, ussr_comecon = 0.04, gulf_mena = 0.0, east_se_asia = 0.1, row_other = 0.05 }
-rival_supply_regions = { india = 0.15, uk_europe = 0.32, usa_americas = 0.34, ussr_comecon = 0.04, gulf_mena = 0.0, east_se_asia = 0.1, row_other = 0.05 }
+rival_supply_regions = { india = 0.1, uk_europe = 0.0, usa_americas = 0.15, ussr_comecon = 0.1, gulf_mena = 0.0, east_se_asia = 0.1, row_other = 0.55 }
 
 [[tradable]]
 good_id = "bauxite_alumina"
@@ -297,10 +297,10 @@ eps_d = 0.5
 eps_s = 0.55
 rival_lag_months = 36
 synthetic_subst_annual = 0.0
-rival_supply_basis = "proxy_of_demand"
+rival_supply_basis = "research"
 trend_note = "[SOURCED: WB Pink Sheet] IBA cartel bump 1974; steady real decline 1980\u20132003."
 demand_regions = { india = 0.2, uk_europe = 0.24, usa_americas = 0.26, ussr_comecon = 0.06, gulf_mena = 0.02, east_se_asia = 0.1, row_other = 0.12 }
-rival_supply_regions = { india = 0.2, uk_europe = 0.24, usa_americas = 0.26, ussr_comecon = 0.06, gulf_mena = 0.02, east_se_asia = 0.1, row_other = 0.12 }
+rival_supply_regions = { india = 0.1, uk_europe = 0.0, usa_americas = 0.2, ussr_comecon = 0.1, gulf_mena = 0.0, east_se_asia = 0.05, row_other = 0.55 }
 
 [[tradable]]
 good_id = "iron_ore_scrap"
@@ -309,10 +309,10 @@ eps_d = 0.45
 eps_s = 0.55
 rival_lag_months = 36
 synthetic_subst_annual = 0.0
-rival_supply_basis = "proxy_of_demand"
+rival_supply_basis = "research"
 trend_note = "[SOURCED: WB Pink Sheet] Flat 1961\u20132003; 5x China infrastructure supercycle 2004\u201311."
 demand_regions = { india = 0.25, uk_europe = 0.22, usa_americas = 0.2, ussr_comecon = 0.08, gulf_mena = 0.02, east_se_asia = 0.16, row_other = 0.07 }
-rival_supply_regions = { india = 0.25, uk_europe = 0.22, usa_americas = 0.2, ussr_comecon = 0.08, gulf_mena = 0.02, east_se_asia = 0.16, row_other = 0.07 }
+rival_supply_regions = { india = 0.35, uk_europe = 0.05, usa_americas = 0.15, ussr_comecon = 0.15, gulf_mena = 0.0, east_se_asia = 0.0, row_other = 0.3 }
 
 [[tradable]]
 good_id = "processed_food_spices"
@@ -417,10 +417,10 @@ eps_d = 0.6
 eps_s = 0.85
 rival_lag_months = 24
 synthetic_subst_annual = 0.0
-rival_supply_basis = "proxy_of_demand"
+rival_supply_basis = "research"
 trend_note = "[SOURCED: WB Pink Sheet] Tracks crude oil with refining crack-spread spikes (1979, 2008, 2022)."
 demand_regions = { india = 0.35, uk_europe = 0.18, usa_americas = 0.16, ussr_comecon = 0.04, gulf_mena = 0.12, east_se_asia = 0.11, row_other = 0.04 }
-rival_supply_regions = { india = 0.35, uk_europe = 0.18, usa_americas = 0.16, ussr_comecon = 0.04, gulf_mena = 0.12, east_se_asia = 0.11, row_other = 0.04 }
+rival_supply_regions = { india = 0.05, uk_europe = 0.1, usa_americas = 0.1, ussr_comecon = 0.1, gulf_mena = 0.45, east_se_asia = 0.2, row_other = 0.0 }
 
 [[tradable]]
 good_id = "petrochem_plastics"
@@ -657,10 +657,10 @@ eps_d = 0.5
 eps_s = 0.55
 rival_lag_months = 36
 synthetic_subst_annual = 0.0
-rival_supply_basis = "proxy_of_demand"
+rival_supply_basis = "research"
 trend_note = "[ESTIMATE: proxy of bauxite_alumina; no research row for limestone]"
 demand_regions = { india = 0.2, uk_europe = 0.24, usa_americas = 0.26, ussr_comecon = 0.06, gulf_mena = 0.02, east_se_asia = 0.1, row_other = 0.12 }
-rival_supply_regions = { india = 0.2, uk_europe = 0.24, usa_americas = 0.26, ussr_comecon = 0.06, gulf_mena = 0.02, east_se_asia = 0.1, row_other = 0.12 }
+rival_supply_regions = { india = 0.8, uk_europe = 0.0, usa_americas = 0.0, ussr_comecon = 0.0, gulf_mena = 0.05, east_se_asia = 0.1, row_other = 0.05 }
 
 [[tradable]]
 good_id = "clay_kaolin"
@@ -669,10 +669,10 @@ eps_d = 0.55
 eps_s = 0.6
 rival_lag_months = 30
 synthetic_subst_annual = 0.0
-rival_supply_basis = "proxy_of_demand"
+rival_supply_basis = "research"
 trend_note = "[ESTIMATE: proxy of ilmenite_rare_earths; no research row for clay_kaolin]"
 demand_regions = { india = 0.15, uk_europe = 0.32, usa_americas = 0.34, ussr_comecon = 0.04, gulf_mena = 0.0, east_se_asia = 0.1, row_other = 0.05 }
-rival_supply_regions = { india = 0.15, uk_europe = 0.32, usa_americas = 0.34, ussr_comecon = 0.04, gulf_mena = 0.0, east_se_asia = 0.1, row_other = 0.05 }
+rival_supply_regions = { india = 0.4, uk_europe = 0.3, usa_americas = 0.2, ussr_comecon = 0.0, gulf_mena = 0.0, east_se_asia = 0.1, row_other = 0.0 }
 
 [[tradable]]
 good_id = "port_handling"

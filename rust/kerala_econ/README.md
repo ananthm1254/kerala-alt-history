@@ -1,24 +1,26 @@
 # kerala_econ
 
-Rust economic engine, Phases 1 to 4.5 (`docs/new_engine/phase1_2.md`, `phase3_4.md`, `phase_4_5_5_6.md`; latest report `phase4_5_REPORT.md`). Changes from those specs: `DEVIATIONS.md`.
+Rust economic engine, Phases 1 to 6 (`docs/new_engine/phase1_2.md`, `phase3_4.md`, `phase_4_5_5_6.md`, `phase6_gemini_inputs.md`; latest report `phase6_REPORT.md`). Changes from those specs: `DEVIATIONS.md`.
 `config/kerala_full/` is the researched catalogue (`tools/gen_kerala_full.py`, `tools/validate_catalog.py`); the engine loads it through `econ-config/src/catalog.rs` and calibrates its capacities at boot (`FULL_CATALOG_DIAGNOSTIC.md`).
 It is **not calibrated** and is not the engine of record. The legacy Python core v3 is.
 
 ## Engine switch
-Lever `econ_rs.on` in `sim/policy/params/core_v3.yaml` (V3-285, V3-286), dated like any lever.
+Lever `econ_rs.mode` in `sim/policy/params/core_v3.yaml` (V3-285 to V3-287), dated like any lever. The deprecated
+`econ_rs.on` 1 acts as mode 1.
 
 | Value | What runs |
 |---|---|
 | 0 (default) | Legacy core v3 alone. `kerala_econ` is never imported, so no Rust toolchain or wheel is needed. |
-| 1 | Legacy core v3, still of record, plus one shadow tick of `kerala_econ` a month. Headlines go in the month record under `econ_rs`. Nothing flows back. |
+| 1 (shadow) | Legacy core v3, of record, plus one tick of `kerala_econ` a month on `config/kerala_full` at the real 1961-12 cutover, on v3's inputs. Headlines and a v3-against-Rust parity block go in the month record under `econ_rs`. Nothing flows back. `tools/econ_rs_parity_report.py` writes `PARITY_SHADOW.md`. |
+| 2 (live_econ) | Rust ticks right after v3's economic cores and is of record for the economy the rest of v3 reads (cpi, cover, unemployment, GDP, poverty, the devaluation halt, sector output and prices, cell consumption). v3's economic cores still run as scaffolding and v3's ledger keeps its books. Not calibrated: the growth gates are not met (`docs/new_engine/phase6_REPORT.md`). |
 
-There is no setting that makes `kerala_econ` replace v3: it covers a small part of what v3 does.
-Steer it with a `set_param` directive, or `levers.set("econ_rs.on", 1, "1962-01")`.
+Steer it with a `set_param` directive, or `levers.set("econ_rs.mode", 1, "1962-01")`. Rust directives (an Act's
+`SpawnCompany`, `UnlockPath`, ...) can be queued in `sim.econ_rs_directives`.
 
-Limits of the on setting in a year run:
-- The shadow record stays in the Sim's `history` (the pickle). `year.py` does not write it to `months.json` or `indicators.csv`.
-- A Sim pickled before V3-285 has no such lever in its table. It runs legacy as normal, but `levers.set` cannot switch it on.
-- A Sim whose shadow ran on the Phase 2 module holds an old snapshot, which the new module refuses.
+Limits:
+- The record stays in the Sim's `history` (the pickle). `year.py` does not write it to `months.json` or `indicators.csv`.
+- A Sim pickled before V3-285 or V3-287 has no such lever in its table. It runs legacy as normal, but `levers.set` cannot switch it on.
+- A Sim whose shadow ran on an older module holds an old snapshot, which the new module refuses.
 
 ## Build and test (Windows, from this folder)
 Needs Rust (stable, MSVC, `cargo` on PATH) and VS 2022 Build Tools (C++).
@@ -31,6 +33,10 @@ cargo test
 C:\Users\anant\kerala-econ-venv\Scripts\maturin.exe build --release -m crates\econ-py\Cargo.toml -i C:\Users\anant\kerala-econ-venv\Scripts\python.exe
 ```
 
+`maturin develop --release -m crates\econ-py\Cargo.toml`, with `VIRTUAL_ENV` set to `C:\Users\anant\kerala-econ-venv`,
+installs it into that venv instead. The sim's tests (`C:\Users\anant\kerala-alt-history\.venv`) find the wheel unzipped in
+`target\pymodule` on their own.
+
 Install the wheel from `target\wheels\` into the Python that will import it (`pip install <wheel>`), or unzip it to
 `target\pymodule` and add that folder to `PYTHONPATH`. It is an abi3 wheel (Python 3.10 or later). Then:
 
@@ -40,9 +46,18 @@ C:\Users\anant\kerala-econ-venv\Scripts\python.exe -m pytest tests\py -q
 
 The switch test is `sim/tests/test_core_v3_econ_rs.py`; its two on-path tests are skipped without the module.
 
-## Cutover overlay
-`tools/export_econ_rs_cutover.py` (run with the sim's Python) writes `config/cutover_1961.toml`: Core v3's 1961-12
-distribution over the 450 cells at the fixtures' money level. Pass its text as `overlay_toml`.
+## Cutover
+`tools/export_econ_rs_cutover.py` (run with the sim's Python from `sim/`) writes `config/kerala_full/cutover_1961.toml`:
+Core v3's 1961-12 state at its own levels (450 cells, the opening ledger totals, outside flows and the calibrator's
+targets). `overlay.toml` names it (`[engine] cutover`) and the loader merges it after the overlay. The boot calibrator
+solves the opening in two passes (`econ-engine/src/calibrate.rs`; `DEVIATIONS.md` D-100). `--target starter` writes the
+old v1 overlay for the starter fixtures (`config/cutover_1961.toml`, fixture levels).
+
+## Ensembles and directives
+`kerala_econ.run_ensemble(config_dir, overlay_toml, monthly_inputs, seeds)` runs one booted engine under every seed in
+parallel (rayon, GIL released) and returns p10/p50/p90 by month. Seeds differ through the world price shocks, so pass
+`"[engine]\nshocks_on = true"` as the overlay. `MonthlyInput.directives` takes `SpawnCompany`, `AddFacilityProject`,
+`Nationalise`, `UnlockRecipe` and `UnlockPath` (dicts with a `kind`).
 
 ## Layout
 `econ-ledger` (7x9 accounts) <- `econ-types` <- `econ-config` (TOML compiler, levers) <- `econ-prod`, `econ-households`,

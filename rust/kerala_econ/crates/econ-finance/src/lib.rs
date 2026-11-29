@@ -72,7 +72,14 @@ pub fn credit_room(cfg: &CompiledConfig, ledger: &LedgerMatrix, fin: &FinanceSta
                 * (1.0 - f.bond_liquidity_share.clamp(0.0, 1.0));
             let refinance = bank.deposit_share * f.dfi_lakh_pa / 12.0;
             let liq_cap = (1.0 - crr - slr).max(0.0) * dep + refinance + bank.equity - excess_bonds;
-            (car_cap.min(liq_cap) - loans).max(0.0)
+            let room = (car_cap.min(liq_cap) - loans).max(0.0);
+            match f.max_credit_growth_annual {
+                Some(g) => {
+                    let monthly = (1.0 + g.max(0.0)).powf(1.0 / 12.0) - 1.0;
+                    room.min((monthly * loans).max(f.credit_growth_floor * dep))
+                }
+                None => room,
+            }
         })
         .collect()
 }

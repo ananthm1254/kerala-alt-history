@@ -1,54 +1,179 @@
-"""The switch for the Rust engine `kerala_econ` (V3-285; rust/kerala_econ/README.md). Lever `econ_rs.on`, default 0.
+"""The switch for the Rust engine `kerala_econ` (V3-285, V3-287; rust/kerala_econ/README.md). Lever `econ_rs.mode`, default 0.
 
-Off (the default): nothing here runs and `kerala_econ` is never imported, so the legacy core v3 engine needs no Rust toolchain.
-On: the legacy engine still runs the month and stays the engine of record; after it, the Rust engine ticks once in SHADOW and its headlines are
-put in the month's record under "econ_rs". Nothing flows back into v3. The shadow is on starter fixtures with synthetic household cells and keeps
-its own calendar (its first tick is 1962-01), so its figures are not Kerala estimates. From the v3 month come the rain ratio, the sectors'
-hartal losses, and the change since 1961 in the public wage bill and remittances, which scale the lever `econ_rs.flows` (V3-286).
+Mode 0 (off, the default): nothing here runs and `kerala_econ` is never imported, so the legacy core v3 needs no Rust toolchain.
+Mode 1 (shadow): v3 stays the engine of record. After the month the Rust engine ticks once on the full catalogue at Core v3's real 1961-12
+  cutover (rust/kerala_econ/config/kerala_full, exported by tools/export_econ_rs_cutover.py), on v3's inputs: persons by cell (demography),
+  the rain ratio, hartal days lost by sector, the public wage bill and remittances. Its headlines and a parity block (v3 against Rust) go in
+  the month record under "econ_rs". Nothing flows back.
+Mode 2 (live_econ): the Rust engine ticks right after v3's economic cores and becomes of record for the economy the rest of v3 reads: the
+  month's cpi (v3's index level times Rust's), cover, unemp_rate, unemp_ed, gdp and poverty, the devaluation halt, the 13 sectors' output and
+  price and the cells' consumption in V3State, and its 7x9 ledger in sc["econ_rs_ledger"]. v3's economic cores keep running as the month's
+  scaffolding on their own copy of the sector and cell figures (restored before they run), and v3's money ledger keeps its books.
+The deprecated `econ_rs.on` 1 acts as mode 1.
 
-The shadow's state is kept as snapshot bytes on the Sim, so a pickled year run resumes with it."""
+The Rust state is kept as snapshot bytes on the Sim (`econ_rs_blob`), so a pickled year run resumes with it; the live engine object is a
+cache that is not pickled. Directives for the Rust engine (an Act's SpawnCompany, UnlockPath, ...) can be queued in sim.econ_rs_directives."""
 from __future__ import annotations
 
 from pathlib import Path
 
 import numpy as np
 
-CONFIG = Path(__file__).resolve().parents[3] / "rust" / "kerala_econ" / "config"
-HEADLINES = ("year", "month", "nominal_gdp", "real_gdp", "cpi", "poverty_headcount", "mean_sol", "fiscal_balance", "saving_rate")
+CONFIG = Path(__file__).resolve().parents[3] / "rust" / "kerala_econ" / "config" / "kerala_full"
+HEADLINES = ("year", "month", "nominal_gdp", "real_gdp", "cpi", "cpi_yoy", "poverty_headcount", "mean_sol", "fiscal_balance", "saving_rate",
+             "unemp_total", "unemp_ed", "reserve_cover_months", "fx_reserves", "export_value", "import_value", "investment")
+# Divisions: v3 (travancore, cochin, malabar, canara, islands) -> the engine's (Travancore, Cochin, South Malabar, North Malabar, South
+# Canara); malabar splits by the engine's 1961 census shares (cells.toml div_share), islands joins South Canara (empty in 1961).
+MALABAR_SOUTH = 0.2011 / (0.2011 + 0.1019)
+
+
+def mode(sim) -> int:
+    """0, 1 or 2 this month. Approved pickles from before V3-285 or V3-287 carry lever tables without one or both switches."""
+    t = sim.levers.t
+    m = int(round(float(sim.L("econ_rs.mode")))) if "econ_rs.mode" in t else 0
+    if "econ_rs.on" in t and float(sim.L("econ_rs.on")) > 0.0:
+        m = max(m, 1)
+    return m
 
 
 def is_on(sim) -> bool:
-    # approved pickles from before V3-285 carry a lever table without the switch
-    return "econ_rs.on" in sim.levers.t and float(sim.L("econ_rs.on")) > 0.0
+    return mode(sim) > 0
 
 
-def _engine(seed: int):
+def to_engine_cells(a) -> np.ndarray:
+    """(5, 3, 5, 6) in v3's divisions -> the engine's 450 cells in its order (division, settlement, community, class)."""
+    a = np.asarray(a, float)
+    out = np.zeros_like(a)
+    out[0], out[1] = a[0], a[1]
+    out[2], out[3] = a[2] * MALABAR_SOUTH, a[2] * (1.0 - MALABAR_SOUTH)
+    out[4] = a[3] + a[4]
+    return out.ravel()
+
+
+def to_v3_cells(v) -> np.ndarray:
+    """The engine's 450 cells -> v3's (5, 3, 5, 6): South and North Malabar sum to malabar, South Canara is canara, islands is empty."""
+    b = np.asarray(v, float).reshape(5, 3, 5, 6)
+    out = np.zeros_like(b)
+    out[0], out[1], out[2], out[3] = b[0], b[1], b[2] + b[3], b[4]
+    return out
+
+
+class _Cache:
+    """Holds the live engine object between months; pickles as empty (the Sim keeps the snapshot bytes)."""
+
+    def __init__(self):
+        self.eng = None
+
+    def __getstate__(self):
+        return {}
+
+    def __setstate__(self, _):
+        self.eng = None
+
+
+def _module():
     try:
         import kerala_econ
     except ImportError as e:
-        raise RuntimeError("econ_rs.on is 1 but the module kerala_econ is not installed (rust/kerala_econ/README.md); set econ_rs.on to 0 to run the legacy engine alone") from e
-    return kerala_econ.Engine.from_config_dir(str(CONFIG), seed=int(seed))
+        raise RuntimeError("econ_rs.mode is 1 or 2 (or econ_rs.on is 1) but the module kerala_econ is not installed (rust/kerala_econ/README.md); "
+                           "set econ_rs.mode to 0 (and econ_rs.on to 0) to run the legacy engine alone") from e
+    return kerala_econ
+
+
+def _engine(sim):
+    cache = getattr(sim, "_econ_rs_cache", None)
+    if cache is None:
+        cache = sim._econ_rs_cache = _Cache()
+    if cache.eng is None:
+        kerala_econ = _module()
+        eng = kerala_econ.Engine.from_config_dir(str(CONFIG), seed=int(sim.seed))
+        blob = getattr(sim, "econ_rs_blob", None)
+        if blob is not None:
+            eng.restore_bytes(blob)
+        cache.eng = eng
+    return cache.eng
+
+
+def _inputs(sim, eng) -> dict:
+    st, m = sim.state, sim.m
+    cat = eng.catalogue()
+    src0 = np.asarray(st.cal["src0"], float)
+    remit = float(m["income_sources"][3]) if "income_sources" in m else float(src0[3])
+    lost = (m.get("hartals") or {}).get("lost")
+    persons = np.maximum(to_engine_cells(st.cells.persons), 1.0)
+    rain = m.get("rain_ratio")
+    queued = list(getattr(sim, "econ_rs_directives", None) or [])
+    sim.econ_rs_directives = []
+    return {
+        "rain_ratio": None if rain is None else float(np.mean(rain)),
+        "public_wage_bill": float(m.get("W_pub", src0[1])),
+        "cell_remittances": [remit * s for s in cat["remittance_shares"]],
+        "sector_lost_days": [0.0] * 13 if lost is None else [float(x) for x in lost],
+        "cell_persons": [float(x) for x in persons],
+        "directives": queued,
+    }
+
+
+def _tick(sim) -> dict:
+    eng = _engine(sim)
+    out = eng.tick_month(_inputs(sim, eng))
+    sim.econ_rs_blob = eng.snapshot_bytes()
+    return out
+
+
+def _parity(sim, out) -> dict:
+    """v3's month against Rust's, on the same units (Rs lakh a month; shares; months of imports)."""
+    m, st = sim.m, sim.state
+    v3 = {"gdp": float(m["gdp"]), "cpi_rel": float(m["cpi"]) / float(st.sc["cpi0"]), "unemp": float(m["unemp_rate"]), "cover": float(m["cover"]),
+          "poverty": float(m["poverty"]), "exports": float(np.sum(m["X_s"])), "imports": float(m["imports_total"])}
+    rs = {"gdp": out["nominal_gdp"], "cpi_rel": out["cpi"], "unemp": out["unemp_total"], "cover": out["reserve_cover_months"],
+          "poverty": out["poverty_headcount"], "exports": out["export_value"], "imports": out["import_value"]}
+    return {"v3": v3, "rs": rs}
 
 
 def shadow(sim) -> dict:
-    """Tick the Rust engine one month and return its headlines."""
-    eng = _engine(sim.seed)
-    blob = getattr(sim, "econ_rs_blob", None)
-    if blob is not None:
-        eng.restore_bytes(blob)
-    flows = sim.L("econ_rs.flows")
-    # V3-286: v3's rupees are on another scale than the fixtures, so v3 moves each fixture flow by its own ratio to 1961.
-    st = sim.state if hasattr(sim, "state") else sim.st
-    src0 = st.cal["src0"]
-    wage = float(sim.m["W_pub"]) / float(src0[1])
-    remit = float(sim.m["income_sources"][3]) / float(src0[3])
-    lost = (sim.m.get("hartals") or {}).get("lost")
-    out = eng.tick_month({
-        "rain_ratio": float(np.mean(sim.m["rain_ratio"])),
-        "public_wage_bill": float(flows["public_wage_bill"]) * wage,
-        "gov_purchases_by_good": [("services_retail", float(flows["services_purchases"]))],
-        "cell_remittances": [float(flows["remittances"]) * remit * s for s in eng.catalogue()["remittance_shares"]],
-        "sector_lost_days": [0.0] * 13 if lost is None else [float(x) for x in lost],
-    })
-    sim.econ_rs_blob = eng.snapshot_bytes()
-    return {k: out[k] for k in HEADLINES}
+    """Mode 1: tick the Rust engine one month after v3's and return its headlines and the parity block."""
+    out = _tick(sim)
+    rec = {k: out[k] for k in HEADLINES}
+    rec["halt_flags"] = dict(out["halt_flags"])
+    rec["parity"] = _parity(sim, out)
+    return rec
+
+
+def restore_v3_scaffold(sim) -> None:
+    """Mode 2, start of the month: v3's economic cores run on their own copy of the sector and cell figures."""
+    keep = sim.state.sc.get("v3_scaffold")
+    if keep is None:
+        return
+    for name, v in keep["sec"].items():
+        getattr(sim.state.sec, name)[...] = v
+    sim.state.cells.cons[...] = keep["cons"]
+
+
+def live(sim) -> None:
+    """Mode 2, after v3's economic cores: the Rust month becomes of record for what the rest of v3 reads."""
+    st, m = sim.state, sim.m
+    sec = st.sec
+    st.sc["v3_scaffold"] = {"sec": {n: np.array(getattr(sec, n), copy=True) for n in ("output", "price")},
+                            "cons": np.array(st.cells.cons, copy=True)}
+    v3 = {"gdp": float(m["gdp"]), "cpi_rel": float(m["cpi"]) / float(st.sc["cpi0"]), "unemp": float(m["unemp_rate"]), "cover": float(m["cover"]),
+          "poverty": float(m["poverty"])}
+    m["v3_econ"] = dict(v3, halt=m.get("halt"))
+    out = _tick(sim)
+    rec = {k: out[k] for k in HEADLINES}
+    rec["halt_flags"] = dict(out["halt_flags"])
+    m["cpi"] = float(st.sc["cpi0"]) * float(out["cpi"])
+    m["cover"] = float(out["reserve_cover_months"])
+    m["unemp_rate"] = float(out["unemp_total"])
+    m["unemp_ed"] = float(out["unemp_ed"])
+    m["gdp"] = float(out["nominal_gdp"])
+    m["poverty"] = float(out["poverty_headcount"])
+    m["halt"] = "devaluation" if out["halt_flags"]["fx_cover_crisis"] else None
+    nom = np.asarray(out["sector_output_nom"], float)
+    if nom.sum() > 0.0:
+        sec.output[...] = nom * float(out["nominal_gdp"]) / nom.sum()
+    sec.price[...] = np.asarray(out["sector_price"], float)
+    st.cells.cons[...] = to_v3_cells(out["cell_consumption"])
+    st.sc["econ_rs_ledger"] = [list(map(float, row)) for row in _engine(sim).ledger()]
+    rec["parity"] = {"v3": v3, "rs": {"gdp": m["gdp"], "cpi_rel": float(out["cpi"]), "unemp": m["unemp_rate"], "cover": m["cover"], "poverty": m["poverty"]}}
+    m["econ_rs_rec"] = rec

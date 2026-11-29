@@ -41,6 +41,16 @@ RIVALS = {
     "capital_machinery": [0.00, 0.40, 0.30, 0.15, 0.00, 0.15, 0.00],
     "raw_cashew_nuts": [0.00, 0.00, 0.00, 0.00, 0.00, 0.10, 0.90],
     "raw_rubber": [0.00, 0.00, 0.00, 0.00, 0.00, 0.90, 0.10],
+    # Milestone 6 pre-fix 4 (D-82 follow-up), ESTIMATES of 1960s-70s rival supply: Indian coal and limestone,
+    # Australian, Caribbean and African ores in row_other, Gulf and Singapore refineries, Cornish and Georgian kaolin.
+    "coal_coke": [0.55, 0.05, 0.10, 0.10, 0.00, 0.05, 0.15],
+    "natural_gas_lng": [0.00, 0.00, 0.05, 0.00, 0.55, 0.25, 0.15],
+    "ilmenite_rare_earths": [0.10, 0.00, 0.15, 0.10, 0.00, 0.10, 0.55],
+    "bauxite_alumina": [0.10, 0.00, 0.20, 0.10, 0.00, 0.05, 0.55],
+    "iron_ore_scrap": [0.35, 0.05, 0.15, 0.15, 0.00, 0.00, 0.30],
+    "refined_fuels": [0.05, 0.10, 0.10, 0.10, 0.45, 0.20, 0.00],
+    "limestone": [0.80, 0.00, 0.00, 0.00, 0.05, 0.10, 0.05],
+    "clay_kaolin": [0.40, 0.30, 0.20, 0.00, 0.00, 0.10, 0.00],
 }
 
 LEGACY_NAMES = ["rice_food", "plantations", "coconut_coir", "cashew", "fisheries", "forestry_mining",

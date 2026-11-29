@@ -7384,6 +7384,11 @@ levers:
     tier: calibration
     unit: lakh a month
     value: {public_wage_bill: 250.0, services_purchases: 200.0, remittances: 60.0}
+  econ_rs.mode:
+    note: "Milestone 6 (V3-287): the Rust engine kerala_econ on the full catalogue at the real 1961-12 cutover (rust/kerala_econ/config/kerala_full). 0 (default) = off, the module is never imported; 1 = shadow: v3 stays of record, Rust ticks after the month on v3's inputs and its headlines and parity figures go in the month record under econ_rs; 2 = live_econ: Rust ticks right after v3's economic cores and becomes of record for the economy the rest of v3 reads (m cpi, cover, unemp_rate, unemp_ed, gdp, poverty, the devaluation halt, sec output and prices, cells consumption); v3's own money ledger keeps its books. econ_rs.on 1 (deprecated) acts as mode 1"
+    tier: policy
+    unit: switch
+    value: 0
   plan.pf_pass:
     note: "V3-284: share of net Provident Fund inflow added on top of the Plan (a bigger Plan); the rest lowers the state's borrowing need (bank and RBK paper). Default 0 (main session at merge): the fund finances the Plan the user set without the bank, Neon G8's purpose; 0.85 was the worker's brief and made a 5% Plan + PF a bigger Plan with more inflation"
     tier: policy

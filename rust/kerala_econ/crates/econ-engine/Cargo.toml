@@ -17,3 +17,4 @@ econ-households = { path = "../econ-households" }
 econ-labour = { path = "../econ-labour" }
 econ-construction = { path = "../econ-construction" }
 econ-spatial = { path = "../econ-spatial" }
+rayon = { workspace = true }

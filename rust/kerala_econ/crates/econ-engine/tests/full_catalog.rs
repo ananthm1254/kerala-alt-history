@@ -19,12 +19,12 @@ fn engine() -> Engine {
     Engine::from_config_dir(&dir(), overlay.as_deref(), 1962).unwrap()
 }
 
-/// Outside flows of the smoke run: the catalogue's opening public payroll and remittances (cells.toml).
+/// Outside flows of the smoke run: the catalogue's opening public payroll and remittances (the cutover's).
 fn baseline(e: &Engine) -> MonthlyInput {
     let c = &e.config().cells;
     MonthlyInput {
         public_wage_bill: c.opening_public,
-        cell_remittances: c.income_shares.iter().map(|s| s[3] * 100.0).collect(),
+        cell_remittances: c.income_shares.iter().map(|s| s[3] * c.opening_remit).collect(),
         ..Default::default()
     }
 }
@@ -327,7 +327,7 @@ fn full_catalog_overlay_years() {
             let cap: f64 = o.companies.iter().map(|c| c.capacity).sum();
             let cond: f64 = o.companies.iter().map(|c| c.condition * c.capacity).sum::<f64>() / cap.max(1e-9);
             let stalled: usize = o.projects_stalled + o.projects_mothballed;
-            line += &format!(" m{}:{:.0}/{:.2}/{:.2}/fx{:.0}/c{:.1}/x{:.0}/i{:.0}/inv{:.0}/w{:.2}/cap{:.0}/cond{:.3}/st{}/fb{:.0}/mon{:.0}/debt{:.2}/rcap{:.0}", m + 1, o.real_gdp, o.unemp_total, o.cpi, o.fx_reserves, o.reserve_cover_months, o.export_value, o.import_value, o.investment, o.wage_index, cap, cond, stalled, o.fiscal_balance, o.monetised_this_month, o.public_debt / (12.0 * o.nominal_gdp).max(1e-9), real_cap(&e));
+            line += &format!(" m{}:sav{:.2}/fe{:.0}/{:.0}/{:.2}/{:.2}/fx{:.0}/c{:.1}/x{:.0}/i{:.0}/inv{:.0}/w{:.2}/cap{:.0}/cond{:.3}/st{}/fb{:.0}/mon{:.0}/debt{:.2}/rcap{:.0}", m + 1, o.saving_rate, o.fiscal_expenditure, o.real_gdp, o.unemp_total, o.cpi, o.fx_reserves, o.reserve_cover_months, o.export_value, o.import_value, o.investment, o.wage_index, cap, cond, stalled, o.fiscal_balance, o.monetised_this_month, o.public_debt / (12.0 * o.nominal_gdp).max(1e-9), real_cap(&e));
         }
     }
     println!("YEARS{line}");
@@ -519,5 +519,202 @@ fn full_catalog_trace_books() {
     for k in 0..n {
         println!("{:<24} book {:>7.0} -> {:>7.0} (d {:>6.0}) wip {:>5.0}->{:>5.0} dep {:>5.0} real capex {:>5.0} added {:>6.0}",
             ids[k], b0[k], b1[k], b1[k] - b0[k], w0[k], w1[k], dep[k], capex[k], b1[k] - b0[k] + dep[k]);
+    }
+}
+
+/// Tracing aid (D-88): machinery FX of investment over the first `KE_MONTHS` months, as a share of nominal GDP:
+/// direct turnkey payments plus market imports of capital machinery and electricals.
+#[test]
+#[ignore]
+fn full_catalog_trace_capex_fx() {
+    let months: usize = std::env::var("KE_MONTHS").ok().and_then(|x| x.parse().ok()).unwrap_or(12);
+    let mut e = engine();
+    let input = baseline(&e);
+    let g = |n: &str| e.config().good_id(n).unwrap();
+    let (cm, el) = (g("capital_machinery"), g("electricals_cables"));
+    let (mut direct, mut market, mut gdp) = (0.0, 0.0, 0.0);
+    for _ in 0..months {
+        let o = e.tick_month(&input).unwrap();
+        direct += o.construction_fx;
+        market += o.good_imports[cm] * o.good_prices[cm] + o.good_imports[el] * o.good_prices[el];
+        gdp += o.nominal_gdp;
+    }
+    println!("CAPEXFX direct {:.2}% market {:.2}% total {:.2}% of GDP", 100.0 * direct / gdp, 100.0 * market / gdp, 100.0 * (direct + market) / gdp);
+}
+
+/// Tracing aid (Milestone 6): month-1 imports by good against the calibrated Armington share of demand.
+#[test]
+#[ignore]
+fn full_catalog_trace_imports() {
+    let mut e = engine();
+    let input = baseline(&e);
+    let o = e.tick_month(&input).unwrap();
+    let cfg = e.config();
+    let mut v: Vec<(f64, String)> = (0..cfg.goods.len())
+        .filter(|&g| cfg.goods[g].importable)
+        .map(|g| {
+            let want = o.good_demand[g] * cfg.goods[g].armington_share0 * cfg.goods[g].base_price;
+            let got = o.good_imports[g] * o.good_prices[g];
+            (want - got, format!("{} want {:.1} got {:.1} share {:.2} supply {:.1} demand {:.1} cal_use {:.1} exp {:.1} inv0 {:.1}", cfg.goods[g].id, want, got, cfg.goods[g].armington_share0, o.good_supply[g], o.good_demand[g], cfg.goods[g].init_sales, o.good_exports[g], cfg.goods[g].init_inventory))
+        })
+        .collect();
+    v.sort_by(|a, b| b.0.abs().total_cmp(&a.0.abs()));
+    for (_, s) in v.iter().take(12) {
+        println!("IMP {s}");
+    }
+    println!("IMP licence {:?} cover {:.1}", o.fx_licence, o.reserve_cover_months);
+}
+
+/// Tracing aid (Milestone 6): CPI, wage index, GDP, imports and unemployment month by month, then the goods whose
+/// prices moved most by month `KE_MONTHS` (default 12).
+#[test]
+#[ignore]
+fn full_catalog_trace_drift() {
+    let months: usize = std::env::var("KE_MONTHS").ok().and_then(|x| x.parse().ok()).unwrap_or(12);
+    let mut e = engine();
+    let input = baseline(&e);
+    let mut last = None;
+    let grow = std::env::var("KE_GROW").is_ok();
+    for m in 0..months {
+        let o = if grow { e.tick_month(&growing(&input, m)).unwrap() } else { e.tick_month(&input).unwrap() };
+        println!("DRIFT m{} cpi {:.4} w {:.4} gdp {:.0} rgdp {:.0} imp {:.0} exp {:.0} u {:.3} fx {:.0} inv {:.0} rho {:.2?} pay {:.0} hsg {:.3} rent {:.3}", m + 1, o.cpi, o.wage_index, o.nominal_gdp, o.real_gdp, o.import_value, o.export_value, o.unemp_total, o.fx_reserves, o.investment, o.labour_rho.iter().map(|x| (x * 100.0).round() / 100.0).collect::<Vec<_>>(), o.public_wage_bill, o.housing_rel, o.rent_price);
+        last = Some(o);
+    }
+    let o = last.unwrap();
+    let cfg = e.config();
+    let mut v: Vec<(f64, usize)> = (0..cfg.goods.len()).map(|g| (o.good_prices[g] / cfg.goods[g].base_price, g)).collect();
+    v.sort_by(|a, b| b.0.total_cmp(&a.0));
+    for &(p, g) in v.iter().take(8).chain(v.iter().rev().take(4)) {
+        println!("PRICE {} {:.3} supply {:.1} demand {:.1} imp {:.1}", cfg.goods[g].id, p, o.good_supply[g], o.good_demand[g], o.good_imports[g]);
+    }
+}
+
+/// Tracing aid (Milestone 6): goods whose import value fell most between month 1 and month `KE_MONTHS` (12).
+#[test]
+#[ignore]
+fn full_catalog_trace_import_drift() {
+    let months: usize = std::env::var("KE_MONTHS").ok().and_then(|x| x.parse().ok()).unwrap_or(12);
+    let mut e = engine();
+    let input = baseline(&e);
+    let first = e.tick_month(&input).unwrap();
+    let mut o = first.clone();
+    for _ in 1..months {
+        o = e.tick_month(&input).unwrap();
+    }
+    let cfg = e.config();
+    let mut v: Vec<(f64, usize)> = (0..cfg.goods.len())
+        .map(|g| (o.good_imports[g] * o.good_prices[g] - first.good_imports[g] * first.good_prices[g], g))
+        .collect();
+    v.sort_by(|a, b| a.0.total_cmp(&b.0));
+    for &(d, g) in v.iter().take(10) {
+        println!("IMPD {} d {:.1} m1 {:.1} mN {:.1} demand {:.1}/{:.1} supply {:.1} home_out? a0 {:.2}", cfg.goods[g].id, d, first.good_imports[g], o.good_imports[g], first.good_demand[g], o.good_demand[g], o.good_supply[g], cfg.goods[g].armington_share0);
+    }
+}
+
+/// Tracing aid (Milestone 6): recipes whose capacity fell most between months `KE_FROM` (100) and `KE_MONTHS`
+/// (125), and the goods worst filled at the end.
+#[test]
+#[ignore]
+fn full_catalog_trace_crunch() {
+    let to: usize = std::env::var("KE_MONTHS").ok().and_then(|x| x.parse().ok()).unwrap_or(125);
+    let from: usize = std::env::var("KE_FROM").ok().and_then(|x| x.parse().ok()).unwrap_or(100);
+    let mut e = engine();
+    let input = baseline(&e);
+    let mut cap0 = Vec::new();
+    let mut o = None;
+    for m in 0..to {
+        o = Some(e.tick_month(&input).unwrap());
+        if m + 1 == from {
+            cap0 = e.state().rec_capacity.clone();
+        }
+    }
+    let o = o.unwrap();
+    let cfg = e.config();
+    let cap1 = &e.state().rec_capacity;
+    let mut v: Vec<(f64, usize)> = (0..cfg.recipes.len()).map(|r| (cap1[r] / cap0[r].max(1e-9) - 1.0, r)).filter(|x| cap0[x.1] > 1e-6).collect();
+    v.sort_by(|a, b| a.0.total_cmp(&b.0));
+    for &(d, r) in v.iter().take(8) {
+        println!("CRUNCH {} {:+.3} cap {:.1} -> {:.1} out {:.1} bottleneck {:?}", cfg.recipes[r].id, d, cap0[r], cap1[r], o.recipe_output[r], o.recipe_bottleneck_good[r].map(|g| cfg.goods[g as usize].id.clone()));
+    }
+    let mut f: Vec<(f64, usize)> = (0..cfg.goods.len()).filter(|&g| o.good_demand[g] > 1.0).map(|g| (o.good_supply[g] / o.good_demand[g], g)).collect();
+    f.sort_by(|a, b| a.0.total_cmp(&b.0));
+    for &(x, g) in f.iter().take(6) {
+        println!("FILL {} {:.2} price {:.2}", cfg.goods[g].id, x, o.good_prices[g]);
+    }
+}
+
+/// Tracing aid (Milestone 6): the construction projects of company `KE_COMPANY` after `KE_MONTHS` months.
+#[test]
+#[ignore]
+fn full_catalog_trace_projects() {
+    let months: usize = std::env::var("KE_MONTHS").ok().and_then(|x| x.parse().ok()).unwrap_or(60);
+    let who = std::env::var("KE_COMPANY").unwrap_or("trade_logistics_pool".into());
+    let mut e = engine();
+    let input = baseline(&e);
+    for _ in 0..months {
+        e.tick_month(&input).unwrap();
+    }
+    let cfg = e.config();
+    let k = e.state().finance.companies.iter().position(|c| c.id == who).unwrap();
+    let ps: Vec<_> = e.state().construction.projects.iter().filter(|p| p.owner == 0 && p.company == k).collect();
+    let (n, value, spent): (usize, f64, f64) = (ps.len(), ps.iter().map(|p| p.value).sum(), ps.iter().map(|p| p.spent).sum());
+    let stalled = ps.iter().filter(|p| p.stall_months > 0).count();
+    let mothballed = ps.iter().filter(|p| p.mothballed).count();
+    println!("PROJ {who}: {n} projects value {value:.0} spent {spent:.0} stalled {stalled} mothballed {mothballed}");
+    let mut by: std::collections::BTreeMap<String, (usize, f64, f64)> = Default::default();
+    for p in &ps {
+        let key = p.recipe.map(|r| cfg.recipes[r].id.clone()).unwrap_or_default();
+        let x = by.entry(key).or_default();
+        x.0 += 1;
+        x.1 += p.value;
+        x.2 += p.spent;
+    }
+    println!("PROJ by recipe {by:.1?}");
+    let c = &e.state().finance.companies[k];
+    for f in &c.facilities {
+        println!("PROJ fac {} cap {:.1}", cfg.recipes[f.recipe].id, f.capacity);
+    }
+    for p in ps.iter().take(0) {
+        println!("PROJ  {} {:?} value {:.1} spent {:.1} progress {:.2} months {} v {:.2} v_lab {:.2} fill {:.2}", cfg.construction.archetypes[p.archetype].id, p.recipe.map(|r| cfg.recipes[r].id.clone()), p.value, p.spent, p.progress, p.months, p.v, p.v_lab, p.last_fill);
+    }
+}
+
+/// Tracing aid (Milestone 6): labour by division every 12 months: labour force, unemployed, informal, formal,
+/// construction employment and the fill ratio rho.
+#[test]
+#[ignore]
+fn full_catalog_trace_labour() {
+    let months: usize = std::env::var("KE_MONTHS").ok().and_then(|x| x.parse().ok()).unwrap_or(120);
+    let mut e = engine();
+    let input = baseline(&e);
+    for m in 0..months {
+        e.tick_month(&input).unwrap();
+        if (m + 1) % 24 == 0 || m + 1 == months {
+            let ls = &e.state().labour;
+            let d = |k: usize| format!("{:.0}/{:.0}/{:.0}/{:.0}/{:.0}/{:.2}", ls.lf[k] / 1e3, ls.unemployed[k] / 1e3, ls.informal[k] / 1e3, ls.emp_formal[k] / 1e3, ls.emp_construction[k] / 1e3, ls.rho[k]);
+            println!("LAB m{} trades {} headload {} agri {}", m + 1, d(3), d(1), d(0));
+        }
+    }
+}
+
+/// Tracing aid (Milestone 6): construction projects by archetype and owner at months 96 and `KE_MONTHS` (118).
+#[test]
+#[ignore]
+fn full_catalog_trace_construction() {
+    let months: usize = std::env::var("KE_MONTHS").ok().and_then(|x| x.parse().ok()).unwrap_or(118);
+    let mut e = engine();
+    let input = baseline(&e);
+    for m in 0..months {
+        let o = e.tick_month(&input).unwrap();
+        if m + 1 == 96 || m + 1 == months {
+            let cfg = e.config();
+            let mut by: std::collections::BTreeMap<(String, u8), (usize, f64)> = Default::default();
+            for p in e.state().construction.projects.iter().filter(|p| !p.mothballed) {
+                let x = by.entry((cfg.construction.archetypes[p.archetype].id.clone(), p.owner)).or_default();
+                x.0 += 1;
+                x.1 += p.value / p.months as f64;
+            }
+            println!("CONS m{} spend {:.0} real {:.0} housing {:.3} rent {:.3} {:?}", m + 1, o.construction_spend, o.construction_real_work, o.housing_rel, o.rent_price, by.iter().map(|(k, v)| format!("{}/{}:{}:{:.0}", k.0, k.1, v.0, v.1)).collect::<Vec<_>>());
+        }
     }
 }

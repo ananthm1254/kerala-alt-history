@@ -1,6 +1,47 @@
 # Full catalogue: 180-month smoke diagnostic
 
-## 0. Milestone 5.5 (2026-11-29): gate NOT met
+## 0. Milestone 6 (2026-11-29): the real 1961-12 cutover
+
+The catalogue now boots on Core v3's 1961-12 state at its own levels (`config/kerala_full/cutover_1961.toml`,
+`DEVIATIONS.md` D-93) and the two-pass calibrator (D-100). The table is the **baseline**: neutral policy, the outside
+flows fixed in rupees at v3's 1961 public payroll (248) and remittances (119), peg, no productivity drift. The gate
+scenarios (managed FX, trend growth, indexed flows; the East-Asia package) are in `docs/new_engine/phase6_REPORT.md`:
+**Gate A 1.29x (limit 1.35x), Gate B +0.0 pp over A (limit +2.0), year-1 CPI drift +0.25% (limit 1%)**.
+
+Acceptance: ledger 1.8e-10, HH-3 7.6e-11, no NaN, **1.41 ms a tick**.
+
+| Month | Nom GDP | Real GDP | CPI | FX res | Debt/GDP | Invest | Unemp | Unemp ed | Projects (stalled) | Housing rel | Wage disp | Min CAR |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 4977 | 4977 | 1.000 | 5232 | 0.28 | 995 | 0.072 | 0.116 | 1080 (0) | 1.002 | 0.075 | 1.000 |
+| 12 | 4954 | 4950 | 1.001 | 7668 | 0.28 | 824 | 0.084 | 0.154 | 1139 (0) | 1.015 | 0.075 | 0.314 |
+| 24 | 5090 | 4881 | 1.037 | 12144 | 0.27 | 1225 | 0.080 | 0.195 | 1163 (0) | 1.031 | 0.075 | 0.054 |
+| 36 | 5663 | 5007 | 1.114 | 15152 | 0.25 | 1415 | 0.096 | 0.229 | 1191 (0) | 1.049 | 0.075 | 0.045 |
+| 48 | 6126 | 5104 | 1.175 | 17805 | 0.24 | 1561 | 0.107 | 0.246 | 1207 (0) | 1.067 | 0.075 | 0.042 |
+| 60 | 6404 | 5187 | 1.207 | 19975 | 0.24 | 1678 | 0.118 | 0.261 | 1212 (0) | 1.085 | 0.075 | 0.028 |
+| 72 | 6599 | 5289 | 1.219 | 21607 | 0.24 | 1761 | 0.131 | 0.277 | 1215 (0) | 1.105 | 0.075 | 0.055 |
+| 84 | 6744 | 5389 | 1.223 | 22735 | 0.25 | 1848 | 0.142 | 0.294 | 1217 (0) | 1.125 | 0.075 | 0.048 |
+| 96 | 6882 | 5498 | 1.224 | 22928 | 0.25 | 2167 | 0.142 | 0.310 | 1288 (0) | 1.144 | 0.075 | 0.042 |
+| 108 | 7080 | 5663 | 1.224 | 23134 | 0.26 | 2242 | 0.148 | 0.326 | 1288 (0) | 1.175 | 0.075 | 0.034 |
+| 120 | 7069 | 5680 | 1.222 | 23979 | 0.26 | 2294 | 0.154 | 0.339 | 1295 (0) | 1.206 | 0.075 | 0.080 |
+| 132 | 7036 | 5687 | 1.218 | 25646 | 0.27 | 2030 | 0.180 | 0.357 | 1344 (0) | 1.236 | 0.075 | 0.080 |
+| 144 | 6670 | 5436 | 1.214 | 29322 | 0.29 | 2221 | 0.173 | 0.366 | 1806 (0) | 1.231 | 0.075 | 0.080 |
+| 156 | 6402 | 5261 | 1.206 | 31325 | 0.31 | 2649 | 0.154 | 0.376 | 2520 (2463) | 1.210 | 0.075 | 0.080 |
+| 168 | 6618 | 5074 | 1.295 | 31750 | 0.32 | 1953 | 0.140 | 0.388 | 3245 (0) | 1.194 | 0.075 | 0.080 |
+| 180 | 9415 | 4959 | 1.862 | 27607 | 0.25 | 6303 | 0.141 | 0.401 | 3768 (3695) | 1.171 | 0.075 | 0.080 |
+
+Against the Milestone 5.5 run: no reserve drain (the construction FX double count is gone, D-88; the cutover runs a
+BoP surplus instead), plant is replaced (D-96, D-98), housing grows (D-90), and real GDP rises 14% to year 11 instead
+of staying flat. It still fails: with flows fixed in rupees growth comes only from slack, unemployment rises with the
+labour force (7% -> 18%), cash-short pools under-replace freight and services, and from year 12 construction labour,
+sand and freight bind, sites slow, capacity falls and prices and wages accelerate in year 15. The reserve pile-up
+(5,200 -> 31,000) is the cutover's structural BoP surplus: runtime imports drift ~25% below the calibrated level.
+
+Reproduce: `KE_YEARLY=1 cargo test --release -p econ-engine --test full_catalog -- --ignored --nocapture
+full_catalog_180`; tracing aids added this milestone: `trace_capex_fx`, `trace_imports`, `trace_drift`,
+`trace_import_drift`, `trace_crunch`, `trace_projects`, `trace_labour`, `trace_construction` (all `--ignored`, with
+`KE_OVERLAY`, `KE_MONTHS`, `KE_GROW`).
+
+## Milestone 5.5 run (history; placeholder cutover)
 
 Gate: positive 15-year real GDP growth, unemployment in [5%, 16%], ledger and HH-3 <= 1e-9, no NaN. **Result: ledger
 2.1e-10, HH-3 2.0e-10, no NaN, 1.55 ms a tick; real GDP 3115 -> 1339 (-57%), unemployment 10% -> 48%.** The

@@ -113,6 +113,13 @@ pub struct ConstructionParams {
     /// Archetype of a company's capital spending on a recipe, unless the recipe names its own.
     #[serde(default)]
     pub default_industrial: Option<String>,
+    /// Archetype by legacy 13-sector name, over `default_industrial` and under `recipe_archetype` (D-88).
+    #[serde(default)]
+    pub default_by_sector: BTreeMap<String, String>,
+    /// The archetype's `fx_share` is its whole import content; the direct FX charge is net of what its BoM
+    /// already imports through the market (D-88). Off: both channels charge.
+    #[serde(default)]
+    pub fx_net_of_bom: bool,
     /// Archetype by recipe id.
     #[serde(default)]
     pub recipe_archetype: BTreeMap<String, String>,
@@ -140,6 +147,18 @@ pub struct ConstructionParams {
     pub res_income_share: f64,
     #[serde(default = "d_rent_elast")]
     pub res_rent_elast: f64,
+    /// Boot calibration solves `res_income_share` so the opening starts replace the dwellings that wear out and add
+    /// `housing_growth_annual` of the stock (households grow with the population) (D-90).
+    #[serde(default)]
+    pub res_share_solve: bool,
+    /// Same-month starts of one owner, recipe and archetype merge into one project (D-91).
+    #[serde(default)]
+    pub merge_starts: bool,
+    /// D-99: non-storable BoM goods (freight, power) slow a site by their share of the bill, not stop it.
+    #[serde(default)]
+    pub services_soft: bool,
+    #[serde(default = "d_housing_growth")]
+    pub housing_growth_annual: f64,
     #[serde(default)]
     pub res_mix: BTreeMap<String, f64>,
     /// Public works: the share of the plan envelope spent on projects, and its split over archetypes.
@@ -150,6 +169,10 @@ pub struct ConstructionParams {
     /// The archetype of public low-cost housing (lever `construction.pub_housing_budget`).
     #[serde(default)]
     pub public_housing: Option<String>,
+}
+
+fn d_housing_growth() -> f64 {
+    0.022
 }
 
 impl Default for ConstructionParams {
@@ -201,6 +224,8 @@ pub(crate) fn compile_construction(
     good: &dyn Fn(&str) -> Option<usize>,
     division: &dyn Fn(&str) -> Option<usize>,
     recipe_ids: &[String],
+    recipe_legacy: &[String],
+    import_share: &[f64],
 ) -> Result<ConstructionCfg, ConfigError> {
     let bad = |m: String| ConfigError::Invalid(m);
     let nt = p.tiers.len();
@@ -253,6 +278,14 @@ pub(crate) fn compile_construction(
             ),
             None => None,
         };
+        // D-88: with `fx_net_of_bom` the direct FX charge is only the turnkey part the BoM does not already import
+        // through the market: fx + (materials - fx) * m = fx_share, m the BoM's opening import share.
+        let fx_share = if p.fx_net_of_bom {
+            let m: f64 = bom.iter().map(|&(g, s)| s * import_share[g]).sum();
+            ((a.fx_share - a.cost_share_materials * m) / (1.0 - m).max(1e-6)).max(0.0)
+        } else {
+            a.fx_share
+        };
         archetypes.push(Archetype {
             id: a.id.clone(),
             stream,
@@ -260,7 +293,7 @@ pub(crate) fn compile_construction(
             materials: a.cost_share_materials,
             labour: a.cost_share_labour,
             design: a.cost_share_design_prof_services,
-            fx_share: a.fx_share,
+            fx_share,
             depreciation_annual: a.depreciation_annual,
             output_stock_unit: a.output_stock_unit.clone(),
             bom,
@@ -282,6 +315,11 @@ pub(crate) fn compile_construction(
     if let Some(dflt) = &p.default_industrial {
         let a = arch(dflt)?;
         recipe_archetype.iter_mut().for_each(|x| *x = Some(a));
+    }
+    for (r, sector) in recipe_legacy.iter().enumerate() {
+        if let Some(a) = p.default_by_sector.get(sector) {
+            recipe_archetype[r] = Some(arch(a)?);
+        }
     }
     for (r, a) in &p.recipe_archetype {
         let i = recipe_ids.iter().position(|x| x == r).ok_or_else(|| bad(format!("construction: recipe {r}")))?;

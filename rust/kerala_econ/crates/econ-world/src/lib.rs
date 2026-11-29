@@ -293,7 +293,13 @@ pub fn import_plan(
     // A home glut displaces substitution imports: home supply beyond the part of demand it serves plus the buffer
     // (E-1: the test was against the whole of demand, so a wholly imported good kept a second month of stock).
     let substitution = (share * demand - (home - (1.0 - share) * demand - buffer).max(0.0)).max(0.0);
-    let deficit = (demand - home).max(0.0).min(g.max_deficit_import_share * demand);
+    // Milestone 6 (`engine.plan_net_of_imports`): the deficit includes restocking to the target, so a good mostly
+    // imported keeps its stock instead of running it down and pricing scarcity.
+    let deficit = if cfg.engine.plan_net_of_imports {
+        (demand + buffer - home).max(0.0).min(g.max_deficit_import_share * demand + buffer)
+    } else {
+        (demand - home).max(0.0).min(g.max_deficit_import_share * demand)
+    };
     let wanted = substitution.max(deficit) * ws.licence[g.fx_class];
     if wanted <= TINY {
         return out;

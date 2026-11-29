@@ -139,6 +139,10 @@ pub struct Cells {
     pub opening_surplus: f64,
     /// Opening public payroll, Rs lakh a month: the base of the indexed pay bill.
     pub opening_public: f64,
+    /// Opening remittances, Rs lakh a month (the outside flow tests and the cutover start from).
+    pub opening_remit: f64,
+    /// Calibration keeps the table's income distribution (`cells.keep_table_distribution`).
+    pub keep_table: bool,
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -272,9 +276,14 @@ pub struct CompiledConfig {
     pub sol_tiers: Vec<SolTier>,
     pub buffer: BufferStock,
     pub levers: Vec<Lever>,
+    /// (lever, annual drift) pairs (`[lever_drift]`).
+    pub lever_drift: Vec<(usize, f64)>,
+    /// Development paths: (id, recipes).
+    pub paths: Vec<(String, Vec<usize>)>,
     pub core: CoreLevers,
     pub cells: Cells,
     pub opening: Opening,
+    pub cutover: CutoverTargets,
     /// Recipe indices by stage.
     pub stages: Vec<Vec<usize>>,
     pub floor_staple: usize,
@@ -481,6 +490,14 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             .binary_search_by(|l| l.name.as_str().cmp(n))
             .map_err(|_| ConfigError::UnknownLever(n.to_string()))
     };
+    let lever_drift = raw
+        .lever_drift
+        .iter()
+        .map(|(n, g)| {
+            require(g.is_finite() && *g > -0.5 && *g < 0.5, format!("lever_drift {n}"))?;
+            Ok((lever(n)?, *g))
+        })
+        .collect::<Result<Vec<_>, ConfigError>>()?;
     let core = CoreLevers {
         pit_scale: lever("tax.pit_scale")?,
         sales_rate: lever("tax.sales_rate")?,
@@ -835,6 +852,8 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         income0,
         opening_surplus: c.opening_income[1],
         opening_public: c.opening_income[2],
+        opening_remit: c.opening_income[3],
+        keep_table: tabled && c.keep_table_distribution,
     };
 
     let mut good_levers = Vec::new();
@@ -906,12 +925,30 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     require(raw.portfolio.share0.iter().all(|x| *x > 0.0), "portfolio.share0 must be positive")?;
 
     let recipe_ids: Vec<String> = recipes.iter().map(|r| r.id.clone()).collect();
+    let paths = raw
+        .path
+        .iter()
+        .map(|p| {
+            let rs = p
+                .recipes
+                .iter()
+                .map(|n| recipe_ids.iter().position(|x| x == n).ok_or_else(|| ConfigError::Invalid(format!("path {}: recipe {n}", p.id))))
+                .collect::<Result<Vec<_>, _>>()?;
+            Ok((p.id.clone(), rs))
+        })
+        .collect::<Result<Vec<_>, ConfigError>>()?;
+    // Legacy sector of each recipe's output, and the opening import share of each good (construction FX, D-88).
+    let recipe_legacy: Vec<String> =
+        recipes.iter().map(|r| e0.sector_names[sectors[goods[r.output].sector.0 as usize].legacy].clone()).collect();
+    let import_share: Vec<f64> = goods.iter().map(|g| if g.importable { g.armington_share0 } else { 0.0 }).collect();
     let construction = compile_construction(
         &raw.archetype,
         raw.construction.clone(),
         &|n: &str| good(n).ok(),
         &|n: &str| labour_groups.iter().position(|x| x == n),
         &recipe_ids,
+        &recipe_legacy,
+        &import_share,
     )?;
 
     let spatial = compile_spatial(&raw.engine.spatial_mode, &raw.taluk, &raw.location, raw.spatial.clone(), &recipe_ids)?;
@@ -953,9 +990,12 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         sol_tiers,
         buffer: raw.buffer_stock,
         levers,
+        lever_drift,
+        paths,
         core,
         cells,
         opening: raw.opening,
+        cutover: raw.cutover,
         stages,
         ration_good,
         dom_priority,
