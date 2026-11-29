@@ -249,3 +249,61 @@ fn trace_gate_a_quarry() {
         }
     }
 }
+
+#[test]
+#[ignore]
+fn trace_demand_composition() {
+    let ov = std::env::var("KE_OVERLAY").ok();
+    let mut e = Engine::from_config_dir(&dir(), ov.as_deref(), 1962).unwrap();
+    let input = e.opening_input();
+    let cfg = e.config().clone();
+    let inc: f64 = cfg.cells.income0.iter().sum();
+    println!("DC boot income {:.0} surplus_payout {:.2} needs {:?}", inc, cfg.buffer.surplus_payout_share, cfg.needs.iter().map(|n| n.id.clone()).collect::<Vec<_>>());
+    let months: usize = std::env::var("KE_MONTHS").ok().and_then(|x| x.parse().ok()).unwrap_or(12);
+    for m in 0..months {
+        let o = e.tick_month(&input).unwrap();
+        let c: f64 = o.cell_consumption.iter().sum();
+        let s: f64 = o.cell_saving.iter().sum();
+        if std::env::var("KE_ALL").is_ok() || m == 0 || m == 11 {
+            println!("DC m{} gdp {:.0} C {:.0} S {:.0} I {:.0} Gpur {:.0} pubw {:.0} X {:.0} M {:.0} cons {:.0} works {:.0} lab {:?} sol {:.2} cpi {:.3} wage {:.3} ued {:.3} ugen {:.3} real {:.0} Y {:.0} wb {:.0} sav {:.3} cover {:.2} fbal {:.0} rev {:.0} fdep {:.0} lic {:?} needs {:?}",
+                m + 1, o.nominal_gdp, c, s, o.investment, o.plan_purchases + o.gov_goods, o.public_wage_bill, o.export_value, o.import_value,
+                o.construction_spend, o.gov_works, (o.labour_force.iter().sum::<f64>(), o.unemp_total), o.mean_sol, o.cpi, o.wage_index, o.unemp_ed, o.unemp_gen, o.real_gdp, c + s, o.labour_wage_bill.iter().sum::<f64>(), o.saving_rate, o.reserve_cover_months, o.fiscal_balance, o.fiscal_revenue, e.state().finance.companies.iter().map(|c| c.deposits).sum::<f64>(), o.fx_licence.map(|x| (x * 100.0).round() / 100.0), o.need_spend_share.iter().map(|x| (x * 1000.0).round() / 1000.0).collect::<Vec<_>>());
+        }
+    }
+    for c in &e.state().finance.companies {
+        println!("CO {:<28} dep {:>8.0} wc {:>7.0} term {:>7.0} payout {:.2} op_cash {:>7.1} depr {:>6.1} freeze {} running {:.0} committed {:.0}", c.id, c.deposits, c.wc_loan, c.term_loan, c.payout, c.op_cash, econ_firms::depreciation_charge(&cfg, c), c.dividend_freeze, c.running_cost, c.committed);
+    }
+}
+
+#[test]
+#[ignore]
+fn trace_export_oriented() {
+    let e = Engine::from_config_dir(&dir(), None, 1962).unwrap();
+    let cfg = e.config();
+    let on_path: Vec<usize> = cfg.paths.iter().flat_map(|p| p.1.clone()).collect();
+    for (i, r) in cfg.recipes.iter().enumerate() {
+        let g = &cfg.goods[r.output];
+        if g.exportable && (g.cet_share0 >= 0.5 || on_path.contains(&i)) {
+            println!("EO {:<26} mode {:?} good {:<24} cet {:.2} cap {:.1} path {} uc/p {:.2}", r.id, r.mode, g.id, g.cet_share0, e.state().rec_capacity[i], on_path.contains(&i), e.state().rec_unit_cost[i] / g.base_price);
+        }
+    }
+}
+
+#[test]
+#[ignore]
+fn trace_export_orders() {
+    let ov = std::env::var("KE_OVERLAY").ok();
+    let mut e = Engine::from_config_dir(&dir(), ov.as_deref(), 1962).unwrap();
+    let input = e.opening_input();
+    let cfg = e.config().clone();
+    let ids = ["cashew_manual_kollam", "coir_retting_handloom", "copra_mill_pressing"];
+    for m in 0..12 {
+        let o = e.tick_month(&input).unwrap();
+        if m % 3 != 2 { continue; }
+        for id in ids {
+            let i = cfg.recipe_id(id).unwrap();
+            let g = cfg.recipes[i].output;
+            println!("XO m{} {:<24} out {:>7.1} cap {:>7.1} exp {:>7.1} imp {:>6.1} dem {:>7.1} inv {:>7.1} price {:.3} uc {:.3} gdp {:.0}", m + 1, id, o.recipe_output[i], e.state().rec_capacity[i], o.good_exports[g], o.good_imports[g], o.good_demand[g], e.state().good_inventory[g], o.good_prices[g] / cfg.goods[g].base_price, o.recipe_unit_cost[i] / cfg.goods[g].base_price, o.nominal_gdp);
+        }
+    }
+}

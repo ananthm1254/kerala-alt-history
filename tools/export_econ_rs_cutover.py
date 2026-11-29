@@ -79,6 +79,8 @@ def main_full() -> None:
     # An empty cell (none in 1961 after the split) keeps one person and no income.
     persons = np.maximum(persons, 1.0)
     pos = lambda i, j: float(st.ledger_pos[state.INSTITUTIONS.index(i), state.INSTRUMENTS.index(j)])
+    # Milestone 7.5 (D-117): v3's cover is the economy's FX (-row reserves = RBK plus the banks), so the opening keeps that
+    # basis. The RBK's own (rbk_fx_reserves) would open the engine at 2.4 months of cover, inside its halt band.
     reserves = pos("rbk", "reserves") + pos("bank", "reserves")
     firm_loans = -pos("firm", "loans")
     src0 = np.asarray(cal["src0"], float)
@@ -104,6 +106,7 @@ def main_full() -> None:
         f"firm_deposits = {pos('firm', 'deposits') + pos('firm', 'currency'):.10g}",
         f"gov_deposits = {pos('gov', 'deposits'):.10g}",
         f"fx_reserves = {reserves:.10g}",
+        f"# RBK only: {pos('rbk', 'reserves'):.10g}; the banks: {pos('bank', 'reserves'):.10g}",
         f"bank_equity = {float(st.sc['bank_capital']):.10g}",
         f"firm_loans = {firm_loans:.10g}",
         "",
@@ -117,19 +120,27 @@ def main_full() -> None:
         "# Milestone 7: v3's imports by group (food_essential, energy_fuel, intermediate, capital_machinery, consumer) and in all",
         "# (the nine goods and firms' other imports); the calibrator holds them at the engine's own month 4-6 (import_months).",
         f"imports_by_group = [{', '.join(f'{x:.6g}' for x in groups)}]",
-        f"imports_total = {imports_total:.6g}",
+        "# Milestone 7.5 (D-117): the total is v3's mean import bill over 1962, the basis the shadow parity compares (its",
+        "# cutover month's bill is imports_cutover).",
+        "imports_total = @MTOT@",
+        f"imports_cutover = {imports_total:.6g}",
+        "import_months = 12",
+        "import_window = 12",
         "import_passes = 8",
-        "import_months = 6",
-        "# v3's mean poverty headcount over 1962 (its first year from the cutover); the boot solves pov_zeta to it.",
+        "# v3's mean poverty headcount over 1962-63 (Milestone 7.5: two years, the shadow parity's window; its months swing",
+        "# 0.38-0.63); the boot solves pov_zeta to it over the same months.",
         "poverty_target = @POV@",
+        "poverty_months = 24",
         f"public_wage_bill = {src0[1]:.6g}",
         f"remittances = {src0[3]:.6g}",
         "",
     ]
     # Milestone 7 (D-111): the poverty headcount of v3's first year from the cutover (mode 0), the target of pov_zeta. Run last:
     # stepping moves v3's state, which every figure above is read from.
-    pov = float(np.mean([float(sim.step()["poverty"]) for _ in range(12)]))
-    out = [line.replace("@POV@", f"{pov:.6g}") for line in out]
+    rows = [sim.step() for _ in range(24)]
+    pov = float(np.mean([float(r["poverty"]) for r in rows]))
+    mtot = float(np.mean([float(np.sum(r["M"])) for r in rows[:12]]))
+    out = [line.replace("@POV@", f"{pov:.6g}").replace("@MTOT@", f"{mtot:.6g}") for line in out]
     path = FULL / "cutover_1961.toml"
     path.write_text("\n".join(out), encoding="utf-8", newline="\n")
     tomllib.loads(path.read_text(encoding="utf-8"))

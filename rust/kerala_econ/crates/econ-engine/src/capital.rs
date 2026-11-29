@@ -94,7 +94,7 @@ fn write_off(st: &mut EconState, k: usize, share: f64) -> f64 {
 
 /// A company that has missed payments for too long. A viable one keeps its plant and has part of its debt forgiven;
 /// an unviable one has most of it written off and its plant shut until a buyer comes. The pool company stands for
-/// thousands of farms and shops and is only ever restructured.
+/// thousands of farms and shops and is only ever restructured, and so is a state company (D-120).
 fn resolve_distress(cfg: &CompiledConfig, st: &mut EconState, k: usize, out: &mut CompanyOut) {
     if !cfg.distress.on {
         // The Phase 4 rule: write off and scrap the same share of loans and plant.
@@ -105,7 +105,9 @@ fn resolve_distress(cfg: &CompiledConfig, st: &mut EconState, k: usize, out: &mu
     }
     let d = &cfg.distress;
     let c = &st.finance.companies[k];
-    let viable = c.ebitda_ema > 0.0 || c.kind == 3 || k == firms::pool_index(cfg, &st.finance.companies);
+    // Milestone 7.5 (D-120, engine fault): a state company is restructured too, never shut. Shutting it mothballed
+    // every plant of a sole public supplier (KSEB's grid in Gate B, month 157) and stopped the port and the economy.
+    let viable = c.ebitda_ema > 0.0 || c.kind == 3 || c.kind == 0 || k == firms::pool_index(cfg, &st.finance.companies);
     if viable {
         out.default_amount = write_off(st, k, d.restruct_haircut.clamp(0.0, 1.0));
         let c = &mut st.finance.companies[k];

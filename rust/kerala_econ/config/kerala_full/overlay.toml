@@ -34,6 +34,11 @@ dividend_lockup_on = true
 profit_after_depreciation = true
 # D-98: cash beyond six months of running costs and committed project money is paid out (10% of it a month).
 cash_sweep_months = 6.0
+cash_sweep_rate = 0.1
+# Milestone 7.5 (D-114, ASSUMPTION): the small-firm pools stand for own-account farms, artisans and traders, whose
+# surplus is the household's mixed income: paid out whole (was 0.75), with the boot's payout share to match.
+sme_pool_payout = 1.0
+sme_pool_gross_profit = true
 
 [underwriting]
 dscr_replace_min = 1.05
@@ -76,12 +81,13 @@ unlocked_cet_share = 0.8
 unlocked_world_growth = 0.09
 
 [labour]
-# Milestone 7 (D-107, ASSUMPTION): the labour force sized from wage bills counts full-time equivalents (3.9 million
-# against the 1961 Census's ~7.5 million workers), so the general pool opens with 35% surplus before informal work
-# (was 16%) and informal work absorbs 70% of it (was 45%): open unemployment about 11%, the rest underemployed. With the
-# smaller reserve the pool reached its Lewis turning point in year 2 and wages ran 18% a year.
-u0_raw = [0.35, 0.16]
-informal_absorb_base = 0.7
+# Milestone 7.5 (D-115, replaces D-107's enlarged reserve): the general divisions' labour force comes from the data
+# (persons x working_age_share x share_1961 x lfpr0; the educated stay sized from demand, lf_mode 2), and the rural and
+# traditional divisions' cutover earnings are set to 1961 monthly rural earnings [ESTIMATE - 1961 Rs] (they were
+# base_wage_rs 60 x wage_rel 0.95-1.05, the earnings of full-time work), so their wage bills map to the persons who
+# share that work: opening general unemployment about 10%.
+lf_mode = 2
+base_wage_rs_by_division = { agri_fishery_workers = 33, elementary_headload = 36, traditional_artisans = 38 }
 
 [construction]
 lifecycle_on = true
@@ -186,3 +192,70 @@ note = "1970s heavy and chemical industry"
 id = "taiwan_tech"
 recipes = ["tsmc_wafer_fab", "pharma_formulation", "eng_consult_rd", "technopark_it_bpo", "keltron_consumer_elec"]
 note = "electronics, engineering R&D, pharmaceuticals and software"
+
+# Milestone 7.5 (D-116, ESTIMATE): food and fuel take 71% of spending at SoL 1.2 and 66% at 2.0 (were 66.5% and 57%), the
+# 1961 NSS Kerala range (68-72% at the mean); the rest of each tier scaled down from housing, durables, transport,
+# media, schooling and leisure. The other tiers are the research tiers unchanged (an overlay replaces the whole list).
+[buffer_stock]
+surplus_payout_share = 1.0
+
+[[sol_tiers]]
+sol = 0.7
+shares = { staple_food = 0.44, protein_fresh_food = 0.16, processed_food_bev = 0.045, fuel_cooking_power = 0.085, clothing_footwear = 0.065, housing_rent_maint = 0.07, household_durables = 0.015, transport_mobility = 0.025, telecom_media = 0.005, healthcare = 0.035, education = 0.02, hospitality_rec_pers = 0.035 }
+
+[[sol_tiers]]
+sol = 1.2
+shares = { staple_food = 0.36, protein_fresh_food = 0.195, processed_food_bev = 0.07, fuel_cooking_power = 0.085, clothing_footwear = 0.075, housing_rent_maint = 0.07, household_durables = 0.02, transport_mobility = 0.025, telecom_media = 0.01, healthcare = 0.04, education = 0.025, hospitality_rec_pers = 0.025 }
+
+[[sol_tiers]]
+sol = 2.0
+shares = { staple_food = 0.27, protein_fresh_food = 0.21, processed_food_bev = 0.095, fuel_cooking_power = 0.085, clothing_footwear = 0.08, housing_rent_maint = 0.08, household_durables = 0.03, transport_mobility = 0.035, telecom_media = 0.01, healthcare = 0.045, education = 0.035, hospitality_rec_pers = 0.025 }
+
+[[sol_tiers]]
+sol = 3.5
+shares = { staple_food = 0.13, protein_fresh_food = 0.175, processed_food_bev = 0.085, fuel_cooking_power = 0.055, clothing_footwear = 0.08, housing_rent_maint = 0.135, household_durables = 0.065, transport_mobility = 0.075, telecom_media = 0.035, healthcare = 0.06, education = 0.055, hospitality_rec_pers = 0.05 }
+
+[[sol_tiers]]
+sol = 6.0
+shares = { staple_food = 0.065, protein_fresh_food = 0.135, processed_food_bev = 0.08, fuel_cooking_power = 0.045, clothing_footwear = 0.075, housing_rent_maint = 0.165, household_durables = 0.085, transport_mobility = 0.105, telecom_media = 0.05, healthcare = 0.065, education = 0.065, hospitality_rec_pers = 0.065 }
+
+[[sol_tiers]]
+sol = 12.0
+shares = { staple_food = 0.03, protein_fresh_food = 0.085, processed_food_bev = 0.07, fuel_cooking_power = 0.035, clothing_footwear = 0.065, housing_rent_maint = 0.19, household_durables = 0.1, transport_mobility = 0.13, telecom_media = 0.06, healthcare = 0.07, education = 0.075, hospitality_rec_pers = 0.09 }
+
+# Milestone 7.5 (D-117): reserve cover is now the RBK's own FX over the import bill (v3's cover basis, about 3.2 months
+# in 1962), so the licence band is re-centred on it: full licences from 3.5 months (was 6), the halt still at 2.5.
+[fx]
+cover_safe_months = 3.0
+# D-118: licences close a quarter of the gap to the rule a month, and the import bill is a six-month average.
+licence_adjust = 0.25
+cif_ema_alpha = 0.15
+# The crawl leans against cover above 4.5 months (the licence band's 3.0 would appreciate whenever licences are free).
+crawl_cover_target = 4.5
+
+# Milestone 7.5 (D-119): export-oriented demand-led lines (opened path lines, and goods selling half or more abroad)
+# plan to export orders priced at world parity against their unit cost; a free-trade zone clears their imported
+# inputs under a bonded licence, duty free.
+[trade]
+export_orders_on = true
+# The brief's 0.50 would put cashew, coir and coconut oil on orders too: their home markets then ran out of stock
+# (inventories to zero within the year) and the cutover moved 11%; kerala_full keeps orders to the opened path lines.
+export_order_cet_min = 0.95
+
+# Milestone 7.5 (D-119, ESTIMATE): light, high-value manufactures use little port capacity per rupee (was 0.25, the
+# bulk-goods figure, which put sea freight at a quarter of their value and the export parity 40% under the home price).
+[[good]]
+id = "apparel_garments"
+port_intensity = 0.05
+
+[[good]]
+id = "medical_latex_gloves"
+port_intensity = 0.05
+
+[[good]]
+id = "consumer_electronics"
+port_intensity = 0.03
+
+[[good]]
+id = "semi_osat_wafers"
+port_intensity = 0.02

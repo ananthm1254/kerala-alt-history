@@ -200,6 +200,9 @@ def detect_halts(sim: Sim, steer: dict) -> list:
     seen["bank_cap"] = cap
     if m.get("halt"):
         out.append(("cover", f"the cover rule's halt: {m['halt']} (cover {m['cover']:.2f} months)"))
+    if m.get("licence_squeeze"):                                                   # Milestone 7.5, econ_rs.mode 2
+        lic = ", ".join(f"{x:.2f}" for x in m.get("licence", []))
+        out.append(("licence", f"import licences squeezed (licences by class {lic}; cover {m['cover']:.2f} months)"))
     house = sim.legislature.leg.house
     gov = tuple(sorted(house.gov))
     if gov != seen["gov"] or house.pm != seen["pm"]:

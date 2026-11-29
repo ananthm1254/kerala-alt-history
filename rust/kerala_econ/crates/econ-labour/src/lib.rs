@@ -61,7 +61,9 @@ pub fn init(cfg: &CompiledConfig, rec_output: &[f64], persons: &[f64]) -> Labour
     for (k, d) in l.divisions.iter().enumerate() {
         let data = people * l.p.working_age_share * d.share_1961;
         let demand: f64 = (0..nr).map(|r| hoard[r * nk + k]).sum::<f64>() + public[k];
-        if l.p.lf_mode == 0 && demand > 0.0 {
+        // lf_mode 2 (Milestone 7.5, D-115): the general divisions from the data, the educated from demand.
+        let from_demand = l.p.lf_mode == 0 || (l.p.lf_mode == 2 && d.educated);
+        if from_demand && demand > 0.0 {
             lf[k] = demand / (1.0 - l.p.u0_raw[d.educated as usize]);
             pop[k] = lf[k] / d.lfpr0;
         } else {

@@ -81,6 +81,17 @@ pub fn init(cfg: &CompiledConfig, tariff: f64) -> WorldState {
         cif_ema: -1.0,
         licence: [1.0; FX_CLASSES],
         peg_step: 1.0,
+        licence_low_months: 0,
+        port_other_last: 1.0,
+        licence_weights: {
+            let mut w = vec![0.0; FX_CLASSES];
+            for g in &cfg.goods {
+                if g.importable {
+                    w[g.fx_class.min(FX_CLASSES - 1)] += g.armington_share0 * g.init_sales * g.base_price;
+                }
+            }
+            w
+        },
     }
 }
 
@@ -103,6 +114,8 @@ pub struct Quote {
     pub landed: Vec<Vec<f64>>,
     /// Composite landed price at normal sourcing.
     pub landed_composite: Vec<f64>,
+    /// Milestone 7.5 (D-119): demand-weighted export parity net of duty and freight, rupees a unit (0 if not exported).
+    pub export_net: Vec<f64>,
 }
 
 /// Stage 1: moves the exchange rate, shocks, rival supply and world prices, and quotes this month's trade terms.
@@ -131,7 +144,7 @@ pub fn step(
             let k = levers[l.crawl_cover_k];
             let cover_gap = if k != 0.0 && ws.cif_ema > TINY {
                 let reserves = st.ledger.get(econ_types::Institution::Rbk, econ_types::Instrument::Fx);
-                let safe = w.fx.cover_safe_months.max(TINY);
+                let safe = if w.fx.crawl_cover_target > 0.0 { w.fx.crawl_cover_target } else { w.fx.cover_safe_months }.max(TINY);
                 k * ((safe - reserves / ws.cif_ema) / safe).clamp(-2.0, 1.0) / 12.0
             } else {
                 0.0
@@ -218,6 +231,7 @@ pub fn step(
         stab_subsidy: vec![0.0; ng],
         landed: vec![vec![0.0; nw]; ng],
         landed_composite: vec![0.0; ng],
+        export_net: vec![0.0; ng],
         price,
         factor,
     };
@@ -258,6 +272,7 @@ pub fn step(
             let net: Vec<f64> =
                 (0..nw).map(|r| parity(cfg, g, r, q.fx_rate, p, duty, q.stab_subsidy[g], port_price)).collect();
             let composite: f64 = (0..nw).map(|r| c.demand_w[r] * net[r]).sum();
+            q.export_net[g] = composite.max(0.0);
             // Sales go to regions by their demand size and net price.
             let weights: Vec<f64> = (0..nw)
                 .map(|r| {
@@ -280,8 +295,52 @@ pub fn step(
     q
 }
 
+/// Milestone 7.5 (D-119): whether a recipe makes for export orders: a demand-led line of an exportable good that is
+/// on a development path (once opened) or whose good sells at least `trade.export_order_cet_min` abroad.
+pub fn export_oriented(cfg: &CompiledConfig, st: &EconState, r: usize) -> bool {
+    let rec = &cfg.recipes[r];
+    let g = &cfg.goods[rec.output];
+    rec.mode == econ_config::Mode::DemandLed
+        && g.exportable
+        && cfg.world.of_good[rec.output].is_some()
+        && (g.cet_share0 >= cfg.world.trade.export_order_cet_min
+            || (st.unlocked.contains(&r) && cfg.paths.iter().any(|p| p.1.contains(&r))))
+}
+
+/// Whether inputs imported for export orders clear under the bonded licence: `trade.bonded_export`, or a free-trade
+/// zone (`fdi.ftz` above 0).
+pub fn bonded_on(cfg: &CompiledConfig, levers: &[f64]) -> bool {
+    cfg.world.trade.bonded_export || levers[cfg.core.fdi_ftz] > 0.0
+}
+
+/// Milestone 7.5 (D-119): this month's export orders by recipe, units. An export-oriented line is offered
+/// `K u0 clip((P_net / (UC (1 + margin)))^elast, 0, umax) min(port, licence)`: plant times the opening utilisation,
+/// scaled by the margin abroad over unit cost (last month's), and by last month's port ratio and the licence of the
+/// intermediates it imports (1 under the bonded licence). Zeros with `trade.export_orders_on` off.
+pub fn export_orders(cfg: &CompiledConfig, st: &EconState, levers: &[f64], q: &Quote, unit_cost: &[f64]) -> Vec<f64> {
+    let t = &cfg.world.trade;
+    let mut out = vec![0.0; cfg.recipes.len()];
+    if !t.export_orders_on {
+        return out;
+    }
+    let licence = if bonded_on(cfg, levers) { 1.0 } else { st.world.licence[1] };
+    let gate = st.world.port_other_last.clamp(0.0, 1.0).min(licence);
+    for (i, r) in cfg.recipes.iter().enumerate() {
+        if st.rec_capacity[i] <= TINY || !export_oriented(cfg, st, i) {
+            continue;
+        }
+        let g = r.output;
+        let unit = if unit_cost[i] > TINY { unit_cost[i] } else { cfg.goods[g].base_price / (1.0 + r.markup) };
+        let ratio = q.export_net[g] / (unit * (1.0 + t.export_min_margin)).max(TINY);
+        let pull = ratio.max(0.0).powf(t.export_order_elast).clamp(0.0, r.umax.max(0.0));
+        out[i] = st.rec_capacity[i] * t.export_order_u0 * pull * gate;
+    }
+    out
+}
+
 /// Wanted imports by region (units) for one good. `demand` is domestic demand, `home` the domestic supply left for it
-/// and `buffer` the stock the good aims to keep.
+/// and `buffer` the stock the good aims to keep. `bonded` (Milestone 7.5) is the part of the need that inputs to
+/// export orders make: it clears whatever the class's licence.
 pub fn import_plan(
     cfg: &CompiledConfig,
     ws: &WorldState,
@@ -292,6 +351,7 @@ pub fn import_plan(
     demand: f64,
     home: f64,
     buffer: f64,
+    bonded: f64,
 ) -> Vec<f64> {
     let w = &cfg.world;
     let nw = w.regions.len();
@@ -315,7 +375,9 @@ pub fn import_plan(
     } else {
         (demand - home).max(0.0).min(g.max_deficit_import_share * demand)
     };
-    let wanted = substitution.max(deficit) * ws.licence[g.fx_class];
+    let need = substitution.max(deficit);
+    let free = bonded.clamp(0.0, need);
+    let wanted = free + (need - free) * ws.licence[g.fx_class];
     if wanted <= TINY {
         return out;
     }
@@ -451,6 +513,9 @@ pub fn food_bill(cfg: &CompiledConfig, q: &Quote, imports: &[Vec<f64>]) -> f64 {
 pub struct Cover {
     pub months: f64,
     pub crisis: bool,
+    /// Milestone 7.5: the licence squeeze flag, and the import-weighted mean non-food licence.
+    pub squeeze: bool,
+    pub mean_licence: f64,
 }
 
 /// End of month: the import bill average, reserve cover, next month's licences and any automatic devaluation.
@@ -475,13 +540,24 @@ pub fn close(cfg: &CompiledConfig, ws: &mut WorldState, levers: &[f64], exports:
             _ => 0.0, // intermediate
         };
         let ramp = (4.0 * x - position).clamp(0.0, 1.0);
-        ws.licence[class] = f.licence_floor[class] + (1.0 - f.licence_floor[class]) * ramp;
+        let target = f.licence_floor[class] + (1.0 - f.licence_floor[class]) * ramp;
+        ws.licence[class] += f.licence_adjust.clamp(0.0, 1.0) * (target - ws.licence[class]);
     }
+    // The squeeze: the non-food classes' licence weighted by their opening import bill (equal weights without one).
+    let (mut num, mut den) = (0.0, 0.0);
+    for class in 1..FX_CLASSES {
+        let w = ws.licence_weights.get(class).copied().filter(|w| *w > TINY).unwrap_or(1.0);
+        num += w * ws.licence[class];
+        den += w;
+    }
+    let mean_licence = if den > TINY { num / den } else { 1.0 };
+    ws.licence_low_months = if mean_licence < f.licence_halt_thresh { ws.licence_low_months + 1 } else { 0 };
+    let squeeze = mean_licence < f.licence_halt_hard || ws.licence_low_months >= f.licence_halt_months.max(1);
     // With the hard floor on, food is rationed by the floor itself, which reads this month's export earnings.
     ws.licence[0] = if f.hard_floor_on || reserves > 0.0 { 1.0 } else { 0.0 };
     let crisis = months < f.cover_halt_months;
     if crisis && levers[cfg.core.fx_auto_on] > 0.5 {
         ws.peg_step *= 1.0 + levers[cfg.core.fx_auto_step].max(0.0);
     }
-    Cover { months, crisis }
+    Cover { months, crisis, squeeze, mean_licence }
 }

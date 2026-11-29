@@ -20,6 +20,8 @@ pub struct Production {
     pub labour_wage_bill: Vec<f64>,
     /// Units diverted to export before later stages could draw them.
     pub export_plan: Vec<f64>,
+    /// Milestone 7.5 (D-119): inputs, by good, that this month's filled export orders drew.
+    pub bonded_input: Vec<f64>,
     /// Cost-weighted share of each recipe's soft inputs it went without (0 = all delivered).
     pub soft_shortfall: Vec<f64>,
 }
@@ -44,7 +46,7 @@ fn max_output(cfg: &CompiledConfig, r: &Recipe, st_cap: f64, cond: f64, levers: 
 }
 
 /// Effective (good, units per unit of output) requirements, CES groups resolved at last month's prices.
-fn requirements(cfg: &CompiledConfig, r: &Recipe, price: &[f64], levers: &[f64]) -> Vec<(usize, f64)> {
+pub fn requirements(cfg: &CompiledConfig, r: &Recipe, price: &[f64], levers: &[f64]) -> Vec<(usize, f64)> {
     let mat = levers[r.mat_eff_lever].max(TINY);
     let en = levers[r.en_eff_lever].max(TINY);
     let eff = |g: usize, a: f64| a / (mat * if cfg.goods[g].energy { en } else { 1.0 });
@@ -78,6 +80,8 @@ pub fn produce(
     lost_days: &[f64],
     export_share: &[f64],
     controls: &Controls,
+    // Milestone 7.5 (D-119): export orders by recipe (units; empty = none).
+    orders: &[f64],
 ) -> Production {
     let (nr, ng) = (cfg.recipes.len(), cfg.goods.len());
     let e = &cfg.engine;
@@ -118,7 +122,13 @@ pub fn produce(
                     qmax * r.season[month] * st.rec_supply_factor[i]
                 }
                 Mode::DemandLed => {
-                    let total = st.good_sales_ema[r.output];
+                    let order = orders.get(i).copied().unwrap_or(0.0);
+                    // A line with export orders plans its home sales on home demand only (its orders are the rest).
+                    let total = if order > 0.0 {
+                        (st.good_sales_ema[r.output] - st.world.export_last[r.output]).max(0.0)
+                    } else {
+                        st.good_sales_ema[r.output]
+                    };
                     let mut demand = total;
                     let mut gap = g.inv_target_months * total - st.good_inventory[r.output];
                     if e.plan_net_of_imports {
@@ -130,7 +140,7 @@ pub fn produce(
                         gap *= demand / total.max(TINY);
                     }
                     let share = st.rec_capacity[i] / cap_by_good[r.output].max(TINY);
-                    let target = share * (demand + e.inv_gap_speed * gap).max(0.0);
+                    let target = share * (demand + e.inv_gap_speed * gap).max(0.0) + order;
                     ((1.0 - e.prod_adjust) * st.rec_output[i] + e.prod_adjust * target).clamp(0.0, qmax)
                 }
             }
@@ -178,6 +188,8 @@ pub fn produce(
         .collect();
     let mut export_plan = vec![0.0; ng];
     let mut soft_shortfall = vec![0.0; nr];
+    let mut filled = vec![0.0; ng];
+    let mut bonded_input = vec![0.0; ng];
 
     for (s, stage) in cfg.stages.iter().enumerate() {
         // The ration of every input is fixed from the pool as it stood when the stage began.
@@ -254,6 +266,14 @@ pub fn produce(
         }
         for &i in stage {
             let r = &cfg.recipes[i];
+            let order = orders.get(i).copied().unwrap_or(0.0);
+            if order > 0.0 && output[i] > 0.0 {
+                let done = order.min(output[i]);
+                filled[r.output] += done;
+                for &(g, a) in &req[i] {
+                    bonded_input[g] += done * a;
+                }
+            }
             available[r.output] += output[i];
             produced[r.output] += output[i];
             for b in &r.byproducts {
@@ -262,12 +282,14 @@ pub fn produce(
             }
         }
         // Export diversion: ahead of every later stage's draw. Tradable supply is this month's output plus any
-        // stock above the target buffer.
+        // stock above the target buffer. Filled export orders (D-119) ship first; the CET share takes its part of
+        // the rest.
         for g in 0..ng {
-            if export_share[g] > 0.0 && last_stage[g] == Some(s) {
+            if (export_share[g] > 0.0 || filled[g] > 0.0) && last_stage[g] == Some(s) {
                 let buffer = cfg.goods[g].inv_target_months * st.good_sales_ema[g];
                 let tradable = (produced[g] + (st.good_inventory[g] - buffer).max(0.0)).min(available[g].max(0.0));
-                export_plan[g] = export_share[g] * tradable;
+                let firm = filled[g].min(tradable);
+                export_plan[g] = firm + export_share[g] * (tradable - firm);
                 available[g] -= export_plan[g];
             }
         }
@@ -306,6 +328,7 @@ pub fn produce(
         wage_bill,
         labour_wage_bill,
         export_plan,
+        bonded_input,
         soft_shortfall,
     }
 }

@@ -21,7 +21,7 @@ mod policy;
 mod works;
 
 /// Snapshot format tag; blobs of another layout are refused.
-const SNAPSHOT_TAG: &[u8; 4] = b"KE11";
+const SNAPSHOT_TAG: &[u8; 4] = b"KE12";
 
 const TINY: f64 = 1e-12;
 
@@ -185,7 +185,8 @@ impl Engine {
         let mut sum = [0.0; calibrate::N_CORR];
         for m in 1..=last {
             let Ok(o) = e.tick_month(&input) else { break };
-            if m + 6 <= last {
+            let window = cfg.cutover.import_window.clamp(1, last);
+            if m + window <= last {
                 continue;
             }
             let mut by = [0.0; calibrate::N_CORR];
@@ -199,9 +200,9 @@ impl Engine {
             let ex: f64 = by[ni..].iter().sum();
             for g in 0..calibrate::N_CORR {
                 let (total, value) = if g < ni { (im, o.import_value) } else { (ex, o.export_value) };
-                sum[g] += value * by[g] / total.max(TINY) / 6.0;
+                sum[g] += value * by[g] / total.max(TINY) / window as f64;
             }
-            sum[3] += o.construction_fx / 6.0;
+            sum[3] += o.construction_fx / window as f64;
         }
         sum
     }
@@ -570,6 +571,25 @@ impl Engine {
             }
         }
         let controls = prod::Controls { floor, limit, price_cap, mgmt, unit_wage, wage_split };
+        // Milestone 7.5 (D-119): export orders for export-oriented lines.
+        let bonded = world::bonded_on(cfg, levers);
+        // Under the bonded licence an export line's imported inputs cost their landed price without the tariff.
+        let order_cost: Vec<f64> = (0..cfg.recipes.len())
+            .map(|i| {
+                let uc = st.rec_unit_cost[i];
+                if !bonded || uc <= TINY || !world::export_oriented(cfg, st, i) {
+                    return uc;
+                }
+                let tariff = levers[cfg.core.tariff].max(0.0);
+                let saving: f64 = prod::requirements(cfg, &cfg.recipes[i], &st.good_price, levers)
+                    .iter()
+                    .filter(|x| cfg.goods[x.0].importable)
+                    .map(|&(g, a)| a * (st.good_price[g] - quote.landed_composite[g] / (1.0 + tariff)).max(0.0))
+                    .sum();
+                (uc - saving).max(0.0)
+            })
+            .collect();
+        let orders = world::export_orders(cfg, st, levers, &quote, &order_cost);
 
         // 2. Production, with export diversion between its stages.
         let p = prod::produce(
@@ -580,6 +600,7 @@ impl Engine {
             &lost_days,
             &quote.export_share,
             &controls,
+            &orders,
         );
 
         // Soft inputs that were short wear the plant that went without them.
@@ -689,10 +710,12 @@ impl Engine {
                 let buffer = cfg.goods[g].inv_target_months * st.good_sales_ema[g];
                 // Home supply before this month's input draws, the same basis as `demand`.
                 let home = p.available[g] + p.input_used[g];
-                world::import_plan(cfg, &st.world, &quote, levers, g, st.good_price[g], demand, home, buffer)
+                let free = if bonded { p.bonded_input[g] } else { 0.0 };
+                world::import_plan(cfg, &st.world, &quote, levers, g, st.good_price[g], demand, home, buffer, free)
             })
             .collect();
         let shipping = world::clear_port(cfg, &mut ex, &mut im, p.available[port]);
+        st.world.port_other_last = shipping.other_ratio;
         // Reserves cannot be spent below the floor within the month.
         m.fx_bound |= world::apply_fx_floor(cfg, &quote, &ex, &mut im, st.ledger.get(Rbk, Fx));
         st.food_import_bill = world::food_bill(cfg, &quote, &im);
@@ -722,6 +745,13 @@ impl Engine {
         st.ledger.transfer(Gov, Firm, Dep, gov_goods + procurement);
         // Balance of payments. Prices at the border are in rupees; the regions' freight is part of the bill.
         let tariff = levers[cfg.core.tariff];
+        // Bonded inputs to export orders enter duty free (D-119): the share of each good's imports they make.
+        let duty_free: Vec<f64> = (0..ng)
+            .map(|g| {
+                let total: f64 = im[g].iter().sum();
+                if bonded && total > TINY { (p.bonded_input[g] / total).clamp(0.0, 1.0) } else { 0.0 }
+            })
+            .collect();
         let (mut import_cost, mut tariff_paid, mut export_value) = (0.0, 0.0, 0.0);
         let (mut export_duty, mut slide_duty, mut subsidy_paid) = (0.0, 0.0, 0.0);
         let mut region_exports = vec![0.0; nw];
@@ -736,7 +766,7 @@ impl Engine {
                 let fob = ex[g][r] * (border - reg.base_freight).max(0.0);
                 fob_g += fob;
                 import_cost += im[g][r] * (border + reg.base_freight);
-                tariff_paid += im[g][r] * border * tariff;
+                tariff_paid += im[g][r] * border * tariff * (1.0 - duty_free[g]);
                 region_exports[r] += ex[g][r];
                 region_imports[r] += im[g][r];
             }
@@ -984,6 +1014,7 @@ impl Engine {
             slide_rate: quote.slide_rate.clone(),
             halt_flags: HaltFlags {
                 fx_cover_crisis: cover.crisis || m.fx_bound,
+                fx_licence_squeeze: cover.squeeze,
                 bank_stress: resolved.total_recap > 0.0
                     || resolved.merged.iter().any(|x| *x)
                     || m.banks.iter().any(|b| !b.merged && b.car < cfg.finance.car_halt),

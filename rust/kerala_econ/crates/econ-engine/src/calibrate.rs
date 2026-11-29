@@ -538,7 +538,7 @@ fn set_opening_income(cfg: &mut CompiledConfig, wages: f64, surplus: f64) {
     c.opening_surplus = surplus;
 }
 
-/// Milestone 7 (D-111): solves `pov_zeta` so that the mean poverty headcount over the engine's first twelve months
+/// Milestone 7 (D-111): solves `pov_zeta` so that the mean poverty headcount over the engine's first `cutover.poverty_months` months
 /// at the opening inputs is the cutover's target (Core v3's). Each cell's deprived share is a lognormal tail,
 /// Phi((ln line - mu) / sigma), so scaling the line by k moves its z by ln k / sigma: one run gives every cell's z
 /// and the factor is found by bisection without running again. Headcounts are weighted by persons.
@@ -547,7 +547,8 @@ pub(crate) fn solve_poverty_line(cfg: &mut CompiledConfig, levers: &[f64], seed:
     let mut e = crate::Engine::assemble(cfg.clone(), seed, levers.to_vec());
     let input = e.opening_input();
     let mut rows: Vec<(Vec<f64>, Vec<f64>)> = Vec::new();
-    for _ in 0..12 {
+    // Milestone 7.5: over `cutover.poverty_months` (12 by default; kerala_full 24, v3's 1962-63 as the parity compares).
+    for _ in 0..cfg.cutover.poverty_months.max(1) {
         let Ok(o) = e.tick_month(&input) else { return };
         rows.push((o.cell_deprived.clone(), e.state().hh_persons.clone()));
     }

@@ -39,6 +39,19 @@ pub struct WorldState {
     pub licence: [f64; FX_CLASSES],
     /// Cumulated automatic devaluations on top of the peg lever.
     pub peg_step: f64,
+    /// Milestone 7.5: months running the mean non-food licence has been under `fx.licence_halt_thresh`.
+    #[serde(default)]
+    pub licence_low_months: u32,
+    /// Opening import bill by licence class, the weights of the mean licence.
+    #[serde(default)]
+    pub licence_weights: Vec<f64>,
+    /// Milestone 7.5 (D-119): last month's share of non-food sea trade the port shipped.
+    #[serde(default = "one")]
+    pub port_other_last: f64,
+}
+
+fn one() -> f64 {
+    1.0
 }
 
 /// Labour market and productivity (Milestone 5). Vectors by `LabourId` unless named otherwise; persons.
@@ -168,6 +181,9 @@ impl Default for LabourInput {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct HaltFlags {
     pub fx_cover_crisis: bool,
+    /// Milestone 7.5 (D-118): import licences squeezed (see `fx.licence_halt_thresh`).
+    #[serde(default)]
+    pub fx_licence_squeeze: bool,
     pub bank_stress: bool,
     pub fiscal_monetisation: bool,
 }

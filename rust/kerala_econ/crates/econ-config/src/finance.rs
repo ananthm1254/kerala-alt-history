@@ -179,6 +179,14 @@ pub struct FirmParams {
     pub cash_sweep_months: Option<f64>,
     #[serde(default = "default_sweep_rate")]
     pub cash_sweep_rate: f64,
+    /// Milestone 7.5 (D-114): the payout of the small-firm pools (`sme_pool`), which stand for own-account farms,
+    /// artisans and traders whose surplus is the household's mixed income. None = each pool's `dividend_payout`.
+    #[serde(default)]
+    pub sme_pool_payout: Option<f64>,
+    /// Milestone 7.5 (D-114): the pools' profit is struck before depreciation (mixed income; their replacement is
+    /// paid from deposits and credit like any outlay), whatever `profit_after_depreciation` says for the others.
+    #[serde(default)]
+    pub sme_pool_gross_profit: bool,
     /// First plant ordered when a directive unlocks a recipe, Rs lakh (0 = none).
     #[serde(default = "default_unlock_seed")]
     pub unlock_seed_capex: f64,

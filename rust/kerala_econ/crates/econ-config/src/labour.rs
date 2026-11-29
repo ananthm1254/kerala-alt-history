@@ -105,7 +105,8 @@ pub struct LabourParams {
     #[serde(default = "d_base_wage")]
     pub base_wage_rs: f64,
     /// 0 = each division's labour force is set so its cutover unemployment (before informal work) is `u0_raw`
-    /// of its pool; 1 = from the data: persons x `working_age_share` x `share_1961` x `lfpr0`.
+    /// of its pool; 1 = from the data: persons x `working_age_share` x `share_1961` x `lfpr0`; 2 = the general
+    /// divisions from the data and the educated from demand.
     #[serde(default)]
     pub lf_mode: u8,
     #[serde(default = "d_wa_share")]
@@ -164,6 +165,10 @@ pub struct LabourParams {
     /// Public pay per person over the market wage of the same division.
     #[serde(default = "d_pub_prem")]
     pub public_wage_premium: f64,
+    /// Milestone 7.5 (D-115): Rs a month earned by a person of a named division at the cutover, overriding
+    /// `base_wage_rs x wage_rel` for it (its `wage_rel` becomes this over `base_wage_rs`).
+    #[serde(default)]
+    pub base_wage_rs_by_division: std::collections::BTreeMap<String, f64>,
     #[serde(default = "d_lfpr_beta")]
     pub lfpr_edu_beta: f64,
     #[serde(default = "d_lfpr_gamma")]
@@ -258,7 +263,10 @@ pub(crate) fn compile_labour(
                     id: r.id.clone(),
                     share_1961: r.share_1961.unwrap_or(1.0 / n as f64),
                     lfpr0: r.lfpr0.unwrap_or(0.6),
-                    wage_rel: r.wage_rel.unwrap_or(1.0),
+                    wage_rel: match p.base_wage_rs_by_division.get(&r.id) {
+                        Some(&rs) => rs / p.base_wage_rs.max(1e-9),
+                        None => r.wage_rel.unwrap_or(1.0),
+                    },
                     educated,
                     attrition_annual: r.attrition_annual.unwrap_or(0.025),
                     gulf_propensity: r.gulf_propensity.unwrap_or(0.0),
@@ -321,7 +329,7 @@ pub(crate) fn compile_labour(
     }
     let checks = [
         (p.base_wage_rs > 0.0, "base_wage_rs"),
-        (p.lf_mode <= 1, "lf_mode"),
+        (p.lf_mode <= 2, "lf_mode"),
         ((0.0..1.0).contains(&p.working_age_share), "working_age_share"),
         (p.u0_raw.iter().all(|u| (0.0..0.9).contains(u)), "u0_raw"),
         ((0.0..=1.0).contains(&p.hoard_lambda), "hoard_lambda"),

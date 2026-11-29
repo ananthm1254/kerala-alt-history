@@ -241,6 +241,7 @@ totals_fixed = true
 firm_deposits = 6227.964219
 gov_deposits = 881.8011692
 fx_reserves = 5182.248828
+# RBK only: 3642.17205; the banks: 1540.076778
 bank_equity = 224.8730553
 firm_loans = 3675.411444
 
@@ -254,10 +255,16 @@ imports = 1181.38
 # Milestone 7: v3's imports by group (food_essential, energy_fuel, intermediate, capital_machinery, consumer) and in all
 # (the nine goods and firms' other imports); the calibrator holds them at the engine's own month 4-6 (import_months).
 imports_by_group = [372.105, 101.427, 197.677, 165.211, 344.958]
-imports_total = 1256.8
+# Milestone 7.5 (D-117): the total is v3's mean import bill over 1962, the basis the shadow parity compares (its
+# cutover month's bill is imports_cutover).
+imports_total = 1389.48
+imports_cutover = 1256.8
+import_months = 12
+import_window = 12
 import_passes = 8
-import_months = 6
-# v3's mean poverty headcount over 1962 (its first year from the cutover); the boot solves pov_zeta to it.
-poverty_target = 0.484363
+# v3's mean poverty headcount over 1962-63 (Milestone 7.5: two years, the shadow parity's window; its months swing
+# 0.38-0.63); the boot solves pov_zeta to it over the same months.
+poverty_target = 0.484593
+poverty_months = 24
 public_wage_bill = 247.762
 remittances = 119.393

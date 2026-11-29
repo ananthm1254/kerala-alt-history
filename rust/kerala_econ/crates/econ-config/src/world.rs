@@ -24,6 +24,35 @@ pub struct FxParams {
     pub hard_floor_on: bool,
     #[serde(default)]
     pub fx_hard_floor: f64,
+    /// Milestone 7.5 (D-118): share of the gap to the cover rule's licence that a class closes each month (1 = at
+    /// once; below 1 damps the month-to-month swing of a narrow band).
+    #[serde(default = "one")]
+    pub licence_adjust: f64,
+    /// Milestone 7.5 (D-118): the cover the crawl's cover term (`fx.crawl_cover_k`) aims at, months (0 = the licence
+    /// band's `cover_safe_months`).
+    #[serde(default)]
+    pub crawl_cover_target: f64,
+    /// `halt_flags.fx_licence_squeeze`: the import-weighted mean non-food licence under `licence_halt_thresh` for
+    /// `licence_halt_months` months running, or under `licence_halt_hard` in any month.
+    #[serde(default = "d_lic_thresh")]
+    pub licence_halt_thresh: f64,
+    #[serde(default = "d_lic_hard")]
+    pub licence_halt_hard: f64,
+    #[serde(default = "d_lic_months")]
+    pub licence_halt_months: u32,
+}
+
+fn one() -> f64 {
+    1.0
+}
+fn d_lic_thresh() -> f64 {
+    0.60
+}
+fn d_lic_hard() -> f64 {
+    0.45
+}
+fn d_lic_months() -> u32 {
+    3
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -37,6 +66,35 @@ pub struct TradeParams {
     pub quota_region: String,
     pub quota_good: String,
     pub port_good: String,
+    /// Milestone 7.5 (D-119): export orders for export-oriented demand-led lines (off by default).
+    #[serde(default)]
+    pub export_orders_on: bool,
+    #[serde(default = "d_eo_elast")]
+    pub export_order_elast: f64,
+    #[serde(default = "d_eo_u0")]
+    pub export_order_u0: f64,
+    #[serde(default = "d_eo_margin")]
+    pub export_min_margin: f64,
+    /// A demand-led recipe is export-oriented when it is on a development path or its good's `cet_share0` is at
+    /// least this.
+    #[serde(default = "d_eo_cet")]
+    pub export_order_cet_min: f64,
+    /// Inputs imported for export orders clear under a bonded licence (1.0, duty free) whatever `fdi.ftz` is.
+    #[serde(default)]
+    pub bonded_export: bool,
+}
+
+fn d_eo_elast() -> f64 {
+    2.0
+}
+fn d_eo_u0() -> f64 {
+    0.80
+}
+fn d_eo_margin() -> f64 {
+    0.05
+}
+fn d_eo_cet() -> f64 {
+    0.50
 }
 
 #[derive(Clone, Debug, Deserialize)]

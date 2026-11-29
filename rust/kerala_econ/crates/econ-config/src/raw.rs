@@ -424,13 +424,30 @@ pub struct CutoverTargets {
     pub import_passes: usize,
     #[serde(default = "d_import_months")]
     pub import_months: usize,
+    /// Milestone 7.5: months averaged, ending two after `import_months` (6 = months 3 to 8 by default).
+    #[serde(default = "d_import_window")]
+    pub import_window: usize,
+    /// v3's import bill in the cutover month (information; `imports_total` is the target).
+    #[serde(default)]
+    pub imports_cutover: f64,
     /// Milestone 7 (D-111): the poverty headcount the opening year should show (Core v3's); the boot solves
     /// `pov_zeta` so the engine's mean headcount over its first twelve months matches. None = keep the file's zeta.
     #[serde(default)]
     pub poverty_target: Option<f64>,
+    /// Milestone 7.5: months the poverty target is a mean over (from the cutover).
+    #[serde(default = "d_pov_months")]
+    pub poverty_months: usize,
 }
 
 fn d_import_months() -> usize {
+    6
+}
+
+fn d_pov_months() -> usize {
+    12
+}
+
+fn d_import_window() -> usize {
     6
 }
 

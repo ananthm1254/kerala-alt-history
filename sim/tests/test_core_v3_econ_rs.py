@@ -192,3 +192,18 @@ def test_mode2_ration_hike_moves_labourers_more_than_business():
     print("approval change", d)
     assert poor < 0.0, d
     assert poor < d["business"] - 1e-4, d
+
+
+def test_mode2_licence_squeeze_maps_to_a_halt():
+    """Milestone 7.5: the Rust fx_licence_squeeze flag reaches the month record and year.detect_halts as a "licence" halt."""
+    pytest.importorskip("kerala_econ")
+    from kerala_sim.core_v3 import year
+    lv = Levers.load()
+    lv.set("econ_rs.mode", 2, "1962-01")
+    sim = build(seed=1962, levers=lv, politics=True, legislature=True, government=True)
+    r = sim.step()
+    assert sim.m["licence_squeeze"] == r["econ_rs"]["halt_flags"]["fx_licence_squeeze"]
+    sim.m["licence_squeeze"], sim.m["licence"] = True, [1.0, 0.4, 0.3, 0.2, 0.0]
+    assert "licence" in [k for k, _ in year.detect_halts(sim, {})]
+    sim.m["licence_squeeze"] = False
+    assert "licence" not in [k for k, _ in year.detect_halts(sim, {})]

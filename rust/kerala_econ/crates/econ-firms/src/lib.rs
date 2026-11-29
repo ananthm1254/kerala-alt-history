@@ -80,7 +80,10 @@ pub fn from_raw(cfg: &CompiledConfig, raw: &RawCompany) -> Result<CompanyState, 
         },
         bank,
         ownership: [o.state, o.dom_priv, o.indian_ext, o.foreign_fdi],
-        payout: raw.dividend_payout,
+        payout: match (raw.kind, cfg.firms.sme_pool_payout) {
+            (CompanyKind::SmePool, Some(x)) => x.clamp(0.0, 1.0),
+            _ => raw.dividend_payout,
+        },
         reinvest_share: raw.reinvest_share,
         max_leverage: raw.max_leverage,
         mgmt_efficiency: raw.mgmt_efficiency,
@@ -393,7 +396,8 @@ pub struct Payout {
 pub fn profit_payout(cfg: &CompiledConfig, c: &CompanyState, levers: &[f64], interest: f64, amortisation: f64) -> Payout {
     // D-96: profit is struck after depreciation (`firms.profit_after_depreciation`), so replacement is funded from
     // the cash it leaves in the company instead of being paid out.
-    let dep = if cfg.firms.profit_after_depreciation { depreciation_charge(cfg, c) } else { 0.0 };
+    let gross = cfg.firms.sme_pool_gross_profit && c.kind == 3;
+    let dep = if cfg.firms.profit_after_depreciation && !gross { depreciation_charge(cfg, c) } else { 0.0 };
     let pretax = (c.op_cash - interest - dep).max(0.0);
     let tax = pretax * (levers[cfg.core.corp_rate] * cfg.firms.corp_tax_by_kind[c.kind as usize]).clamp(0.0, 1.0);
     // Nothing is paid out of money the company does not hold.

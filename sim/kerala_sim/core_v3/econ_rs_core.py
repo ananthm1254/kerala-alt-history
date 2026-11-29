@@ -202,6 +202,9 @@ def live(sim) -> None:
     m["gdp"] = float(out["nominal_gdp"])
     m["poverty"] = float(out["poverty_headcount"])
     m["halt"] = "devaluation" if out["halt_flags"]["fx_cover_crisis"] else None
+    # Milestone 7.5 (D-118): the Rust licence squeeze, a halt of its own in year.detect_halts.
+    m["licence_squeeze"] = bool(out["halt_flags"].get("fx_licence_squeeze", False))
+    m["licence"] = [float(x) for x in out["fx_licence"]]
     nom = np.asarray(out["sector_output_nom"], float)
     if nom.sum() > 0.0:
         sec.output[...] = nom * float(out["nominal_gdp"]) / nom.sum()
