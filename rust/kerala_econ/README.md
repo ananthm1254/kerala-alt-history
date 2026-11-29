@@ -57,7 +57,23 @@ old v1 overlay for the starter fixtures (`config/cutover_1961.toml`, fixture lev
 `kerala_econ.run_ensemble(config_dir, overlay_toml, monthly_inputs, seeds)` runs one booted engine under every seed in
 parallel (rayon, GIL released) and returns p10/p50/p90 by month. Seeds differ through the world price shocks, so pass
 `"[engine]\nshocks_on = true"` as the overlay. `MonthlyInput.directives` takes `SpawnCompany`, `AddFacilityProject`,
-`Nationalise`, `UnlockRecipe` and `UnlockPath` (dicts with a `kind`).
+`Nationalise`, `UnlockRecipe`, `UnlockPath` and `UnlockGood` (dicts with a `kind`; in Python build them with
+`kerala_sim.core_v3.econ_rs_core.directive` or `queue_directive`, which check the fields).
+
+## Milestone 8 (`DEVIATIONS.md` D-122 to D-131)
+- **Taluks.** `SpatialState.recipe_base_share` / `recipe_taluk_share` replace the static locations: a facility placed in a
+  taluk (`AddFacilityProject.taluk_id`, a spawned facility's `taluk`) stands there, and the recipe's share is
+  capacity-weighted. `[spatial] service_clustering_on` (kerala_full) moves `cluster_goods` toward taluk purchasing power
+  (`MonthlyOutput.taluk_income_share`, `taluk_service_share`). Recipe `hq_corporate_office` (kerala_full, era 1970s) is a
+  head office to place in a city.
+- **Goods.** `UnlockGood { good_id, target_availability, ramp_months }` and lever `good.avail.<good>`; `[households]
+  sol_adoption_on` gates each cell's availability by a need item's `min_sol` / `sol_steepness`
+  (`MonthlyOutput.good_adoption_mean`); `unlock_ramp_months` ramps unlocked recipes' goods.
+- **Policy levers** (all 0 / off by default): `fx.min_rate`, `credit.dfi_lakh_pa` (`dfi_credit_disbursed`),
+  `soe.auto_infra_on` with `_util_thresh`, `_fill_thresh`, `_cap_gdp` and `[firms] auto_infra_recipes`
+  (`auto_infra_starts`, `auto_infra_capex`); `[finance] car_retain_thresh` (kerala_full 0.15). The three levers are held
+  at 0 while the cutover is calibrated. Snapshot tag `KE13`.
+- `tools/run_mode2_trial_1962.py` writes `MODE2_TRIAL_1962.md` (1962 under mode 0 and mode 2).
 
 ## Layout
 `econ-ledger` (7x9 accounts) <- `econ-types` <- `econ-config` (TOML compiler, levers) <- `econ-prod`, `econ-households`,

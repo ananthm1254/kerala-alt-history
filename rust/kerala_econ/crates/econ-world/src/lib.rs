@@ -149,7 +149,10 @@ pub fn step(
             } else {
                 0.0
             };
-            ws.fx_rate * (w.fx.crawl_speed * gap + cover_gap).clamp(-w.fx.max_monthly_move, w.fx.max_monthly_move).exp()
+            let rate = ws.fx_rate * (w.fx.crawl_speed * gap + cover_gap).clamp(-w.fx.max_monthly_move, w.fx.max_monthly_move).exp();
+            // Milestone 8: a competitive floor (`fx.min_rate`, rupees per unit; 0 = none): reserves that would push the
+            // rupee above it are bought and held (and sterilised by `rbk.sterilise_share`).
+            rate.max(levers[l.fx_min_rate].max(0.0))
         }
         2 => {
             let reserves = st.ledger.get(econ_types::Institution::Rbk, econ_types::Instrument::Fx);

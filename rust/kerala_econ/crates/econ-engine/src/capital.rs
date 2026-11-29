@@ -16,6 +16,7 @@ use Instrument::*;
 pub(crate) struct Order {
     company: usize,
     recipe: usize,
+    taluk: Option<u16>,
     domestic: f64,
     imported: f64,
     build_months: usize,
@@ -47,6 +48,10 @@ pub(crate) struct Month {
     pub fx_bound: bool,
     /// Capital spending becomes construction projects (`construction.on`).
     pub works_on: bool,
+    /// Milestone 8: term credit lent under development-bank refinance, and infrastructure projects queued.
+    pub dfi_disbursed: f64,
+    pub auto_infra_starts: f64,
+    pub auto_infra_capex: f64,
 }
 
 /// A bank lends to a company (negative: is repaid). `term` picks the loan book.
@@ -210,7 +215,9 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
     for b in 0..nb {
         let loans = fin::bank_loans(&st.finance, b);
         let weak = cfg.resolution.on && st.finance.banks[b].equity < cfg.resolution.car_warn * loans;
-        let pay = if weak { 0.0 } else { cfg.finance.bank_payout * st.finance.banks[b].profit.max(0.0) };
+        // Milestone 8: under `finance.car_retain_thresh` of capital over loans the bank keeps its whole profit.
+        let retain = st.finance.banks[b].equity < cfg.finance.car_retain_thresh * loans;
+        let pay = if weak || retain { 0.0 } else { cfg.finance.bank_payout * st.finance.banks[b].profit.max(0.0) };
         let pay = pay.min(st.finance.banks[b].equity.max(0.0));
         st.ledger.transfer(Bank, Hh, Dep, pay);
         st.finance.banks[b].equity -= pay;
@@ -221,6 +228,23 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
         st.finance.banks[b].equity += x;
         st.finance.banks[b].profit += x;
     };
+    // Milestone 8: the banks repay their development-bank refinance and pay the bank rate on it, out of reserves.
+    if st.finance.dfi_outstanding.len() == nb {
+        let rate = levers[cfg.core.bank_rate].max(0.0) / 12.0;
+        for b in 0..nb {
+            let owed = st.finance.dfi_outstanding[b];
+            if owed <= 0.0 {
+                continue;
+            }
+            let repay = owed * cfg.finance.dfi_amort_monthly.clamp(0.0, 1.0);
+            st.ledger.issue(Rbk, Bank, TermLoan, -repay);
+            st.ledger.issue(Bank, Rbk, Res, -repay);
+            st.finance.dfi_outstanding[b] -= repay;
+            let interest = owed * rate;
+            st.ledger.issue(Bank, Rbk, Res, -interest);
+            earn(st, b, -interest);
+        }
+    }
 
     let bond_interest = r.bond / 12.0 * st.ledger.get(Bank, GovBond).max(0.0);
     let small_interest = r.small_savings / 12.0 * st.ledger.get(Hh, SmallSav).max(0.0);
@@ -344,13 +368,28 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
 /// machinery that the month's goods market fills. Without them it is paid at once: imported machinery abroad, a
 /// construction wage to households, the rest to the pool company's suppliers.
 fn build(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month, k: usize, recipe: usize, spend: f64, months: usize) {
+    build_at(cfg, st, m, k, recipe, spend, months, None)
+}
+
+/// `build` for a plant in a taluk (Milestone 8; None = with the recipe's other plant).
+#[allow(clippy::too_many_arguments)]
+fn build_at(
+    cfg: &CompiledConfig,
+    st: &mut EconState,
+    m: &mut Month,
+    k: usize,
+    recipe: usize,
+    spend: f64,
+    months: usize,
+    taluk: Option<u16>,
+) {
     if m.works_on {
         // Housing services are built by the housing loop, not by their landlords' plant.
         if cfg.construction.rent_good == Some(cfg.recipes[recipe].output) {
             return;
         }
         if let Some(a) = cfg.construction.recipe_archetype[recipe] {
-            crate::works::open(cfg, st, a, 0, k, Some(recipe), spend, months);
+            crate::works::open_at(cfg, st, a, 0, k, Some(recipe), spend, months, taluk);
             return;
         }
     }
@@ -360,7 +399,7 @@ fn build(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month, k: usize, reci
         let const_share = cfg.firms.capex_const_share;
         let units = [domestic * const_share / st.good_price[c], domestic * (1.0 - const_share) / st.good_price[mach]];
         m.capex_orders += domestic;
-        m.orders.push(Order { company: k, recipe, domestic, imported: spend * share, build_months: months, units });
+        m.orders.push(Order { company: k, recipe, taluk, domestic, imported: spend * share, build_months: months, units });
         return;
     }
     // Machinery imports leave this month's food bill in reserve.
@@ -382,7 +421,7 @@ fn build(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month, k: usize, reci
     st.finance.companies[k].deposits -= spend;
     st.finance.companies[pool].deposits += supplies;
     let real = spend / st.cpi.max(TINY);
-    firms::push_project(cfg, &mut st.finance.companies[k], recipe, real, months);
+    firms::push_project_at(cfg, &mut st.finance.companies[k], recipe, real, months, taluk);
     m.investment += spend;
     m.companies[k].capex += spend;
 }
@@ -441,7 +480,7 @@ pub(crate) fn settle_orders(
         // The plant that comes of it: the planned project, scaled by what was delivered.
         let done = if o.imported > 0.0 { fill * convertible } else { fill };
         let real = (o.domestic + o.imported) * done / st.cpi.max(TINY);
-        firms::push_project(cfg, &mut st.finance.companies[o.company], o.recipe, real, o.build_months);
+        firms::push_project_at(cfg, &mut st.finance.companies[o.company], o.recipe, real, o.build_months, o.taluk);
         m.investment += paid_home + imported;
         m.companies[o.company].capex += paid_home + imported;
     }
@@ -526,6 +565,9 @@ pub(crate) fn invest(
     let licence = st.world.licence[2].min(levers[cfg.core.capital_cap]);
     let nc = st.finance.companies.len();
     let price = st.cpi.max(TINY);
+    // Milestone 8: this month's development-bank refinance; what is not lent lapses after `dfi_carry_months`.
+    let dfi = levers[cfg.core.dfi].max(0.0) / 12.0;
+    st.finance.dfi_avail = (st.finance.dfi_avail + dfi).min(dfi * cfg.finance.dfi_carry_months.max(1.0));
 
     for p in std::mem::take(&mut st.finance.pending) {
         let k = p.company;
@@ -537,7 +579,7 @@ pub(crate) fn invest(
         let spend =
             p.capex.min(own + loan) * firms::licence_scale(cfg.recipes[p.recipe].fx_capex_share, licence);
         if spend > TINY {
-            build(cfg, st, m, k, p.recipe, spend, p.build_months);
+            build_at(cfg, st, m, k, p.recipe, spend, p.build_months, p.taluk);
         }
     }
 
@@ -682,6 +724,29 @@ pub(crate) fn invest(
             synd_draw[k] = parts;
         }
     }
+    // Milestone 8 (`credit.dfi_lakh_pa`): development-bank refinance lends what the banks could not, to the small-firm
+    // pools and state companies the lenders' tests approved, pro rata to their shortfall; the lending bank is
+    // refinanced by the RBK for the part drawn.
+    let mut dfi_part = vec![0.0; nc];
+    if st.finance.dfi_avail > 1e-9 {
+        let short: Vec<f64> = (0..nc)
+            .map(|k| {
+                let c = &st.finance.companies[k];
+                if (c.kind == 3 || c.kind == 0) && !weak[c.bank] { (request[k] - grant[k]).max(0.0) } else { 0.0 }
+            })
+            .collect();
+        let total: f64 = short.iter().sum();
+        if total > 1e-9 {
+            let scale = (st.finance.dfi_avail / total).min(1.0);
+            for k in 0..nc {
+                dfi_part[k] = short[k] * scale;
+                grant[k] += dfi_part[k];
+            }
+        }
+    }
+    if st.finance.dfi_outstanding.len() < nb {
+        st.finance.dfi_outstanding.resize(nb, 0.0);
+    }
     for k in 0..nc {
         // A Treasury grant is spent on the company's main project on top of what it wanted.
         let total = wanted[k] + inject[k];
@@ -711,6 +776,15 @@ pub(crate) fn invest(
         let synd: f64 = synd_draw[k].iter().sum();
         let before = st.finance.companies[k].term_loan;
         draw_term(cfg, st, m, k, draw, gains[k].0, gains[k].1, bank_new_term);
+        let refi = if grant[k] > TINY { dfi_part[k] * draw / grant[k] } else { 0.0 };
+        if refi > 1e-12 {
+            let b = st.finance.companies[k].bank;
+            st.ledger.issue(Rbk, Bank, TermLoan, refi);
+            st.ledger.issue(Bank, Rbk, Res, refi);
+            st.finance.dfi_avail -= refi;
+            st.finance.dfi_outstanding[b] += refi;
+            m.dfi_disbursed += refi;
+        }
         if synd > 1e-12 && draw > 1e-12 {
             let scale = draw / grant[k].max(TINY);
             let after = st.finance.companies[k].term_loan;
@@ -730,6 +804,103 @@ pub(crate) fn invest(
                 build(cfg, st, m, k, i, x, cfg.recipes[i].build_months);
             }
         }
+    }
+}
+
+/// Milestone 8 (`soe.auto_infra_on`): six-month means of utilisation and market fill of every recipe (the port's
+/// fill is the lower of its good's and the share of maritime trade shipped).
+pub(crate) fn track_infra(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]) {
+    if levers[cfg.core.infra_on] <= 0.5 || cfg.auto_infra.is_empty() {
+        return;
+    }
+    let nr = cfg.recipes.len();
+    let fill = |st: &EconState, r: usize| {
+        let g = cfg.recipes[r].output;
+        let f = 1.0 - st.good_unmet.get(g).copied().unwrap_or(0.0);
+        if g == cfg.world.port_good { f.min(st.world.port_other_last) } else { f }
+    };
+    if st.finance.infra_util_ema.len() != nr {
+        st.finance.infra_util_ema = st.rec_util.clone();
+        st.finance.infra_fill_ema = (0..nr).map(|r| fill(st, r)).collect();
+        return;
+    }
+    // A six-month mean: the EMA weight of a six-month window.
+    let a = 2.0 / 7.0;
+    for r in 0..nr {
+        let f = fill(st, r);
+        st.finance.infra_util_ema[r] += a * (st.rec_util[r] - st.finance.infra_util_ema[r]);
+        st.finance.infra_fill_ema[r] += a * (f - st.finance.infra_fill_ema[r]);
+    }
+}
+
+/// Milestone 8 (`soe.auto_infra_on`): each review (`firms.auto_infra_review_months`) the state operator of a tagged
+/// infrastructure recipe running hot (mean utilisation over `soe.auto_infra_util_thresh`) or short (mean fill under
+/// `soe.auto_infra_fill_thresh`) orders the plant that brings utilisation back to the threshold at full fill, with
+/// `firms.trend_growth_annual` over its build time, net of the plant already in its pipeline and under construction.
+/// Its own free funds pay first; the Treasury grants the rest, all within `soe.auto_infra_cap_gdp` of a year's GDP
+/// (pro rata over the review). Returns the projects queued.
+pub(crate) fn auto_infra(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m: &mut Month) {
+    let l = &cfg.core;
+    let every = cfg.firms.auto_infra_review_months.max(1);
+    if levers[l.infra_on] <= 0.5 || st.month_idx % every != 0 || st.finance.infra_util_ema.len() != cfg.recipes.len() {
+        return;
+    }
+    let (u_thr, f_thr) = (levers[l.infra_util].clamp(0.05, 1.0), levers[l.infra_fill].clamp(0.0, 1.0));
+    let mut budget = levers[l.infra_cap].max(0.0) * st.fiscal.nominal_gdp.max(0.0) * every as f64;
+    let (_, term_rate) = fin::lending_rates(cfg, levers, 0.0);
+    for &r in &cfg.auto_infra {
+        let (u, f) = (st.finance.infra_util_ema[r], st.finance.infra_fill_ema[r].max(0.05));
+        if !(u > u_thr || f < f_thr) || budget <= TINY {
+            continue;
+        }
+        // The state's operator: the company with the largest state share that runs or may expand the recipe.
+        let Some(k) = st
+            .finance
+            .companies
+            .iter()
+            .enumerate()
+            .filter(|(_, c)| c.facilities.iter().any(|x| x.recipe == r) || c.can_expand.contains(&r))
+            .max_by(|a, b| a.1.ownership[0].total_cmp(&b.1.ownership[0]))
+            .map(|x| x.0)
+        else {
+            continue;
+        };
+        let rec = &cfg.recipes[r];
+        let k_now = st.rec_capacity[r];
+        let growth = (1.0 + cfg.firms.trend_growth_annual.max(0.0)).powf(rec.build_months as f64 / 12.0);
+        let needed = k_now * (u * growth / (f * u_thr) - 1.0);
+        let per_unit = firms::capital_per_unit(cfg, r);
+        let piped: f64 = st.finance.companies.iter().flat_map(|c| &c.facilities).filter(|x| x.recipe == r).map(|x| x.wip.iter().sum::<f64>()).sum();
+        let building: f64 = st
+            .construction
+            .projects
+            .iter()
+            .filter(|p| p.recipe == Some(r) && !p.mothballed)
+            .map(|p| (p.value / p.cpi0.max(TINY) - p.real_spent).max(0.0) / per_unit.max(TINY))
+            .sum();
+        let queued: f64 = st.finance.pending.iter().filter(|p| p.recipe == r).map(|p| p.capex / st.cpi.max(TINY) / per_unit.max(TINY)).sum();
+        let gap = needed - piped - building - queued;
+        if std::env::var("KE_INFRA_DEBUG").is_ok() {
+            eprintln!(
+                "INFRA m{} {} u {u:.3} f {f:.3} K {k_now:.1} needed {needed:.1} piped {piped:.1} building {building:.1} queued {queued:.1} gap {gap:.1} budget {budget:.0}",
+                st.month_idx, rec.id
+            );
+        }
+        if gap <= 0.0 {
+            continue;
+        }
+        let capex = (gap * per_unit * st.cpi.max(TINY)).min(budget);
+        budget -= capex;
+        let own = firms::own_funds(cfg, &st.finance.companies[k], term_rate);
+        let grant = (capex - own).max(0.0);
+        if grant > 0.0 {
+            st.ledger.transfer(Institution::Gov, Institution::Firm, Instrument::Dep, grant);
+            st.finance.companies[k].deposits += grant;
+            m.gov_grants += grant;
+        }
+        st.finance.pending.push(PendingProject { company: k, recipe: r, capex, build_months: rec.build_months.max(1), taluk: None });
+        m.auto_infra_starts += 1.0;
+        m.auto_infra_capex += capex;
     }
 }
 

@@ -17,8 +17,18 @@ impl Engine {
         for d in directives {
             match d {
                 Directive::SpawnCompany { toml } => self.spawn_company_toml(toml)?,
-                Directive::AddFacilityProject { company_id, recipe_id, capex_lakh, build_months, taluk_id: _ } => {
-                    self.add_facility_project(company_id, recipe_id, *capex_lakh, *build_months)?
+                Directive::AddFacilityProject { company_id, recipe_id, capex_lakh, build_months, taluk_id } => {
+                    self.add_facility_project_at(company_id, recipe_id, *capex_lakh, *build_months, taluk_id.as_deref())?
+                }
+                Directive::UnlockGood { good_id, target_availability, ramp_months } => {
+                    let g = self.cfg.good_id(good_id).ok_or_else(|| bad(format!("unknown good {good_id}")))?;
+                    if !(0.0..=1.0).contains(target_availability) {
+                        return Err(bad(format!("unlock_good {good_id}: target_availability must be in [0, 1]")));
+                    }
+                    if !self.cfg.needs.iter().any(|n| n.goods.iter().any(|x| x.0 == g)) {
+                        return Err(bad(format!("unlock_good {good_id}: no household need buys it")));
+                    }
+                    set_availability(&self.cfg, &mut self.st, g, *target_availability, *ramp_months as f64);
                 }
                 Directive::Nationalise { company_id, target_state_share, comp_share } => {
                     if !(0.0..=1.0).contains(target_state_share) || !(0.0..=1.0).contains(comp_share) {
@@ -67,7 +77,19 @@ impl Engine {
             return;
         }
         self.st.unlocked.push(r);
+        // Milestone 8: households take the good up over `households.unlock_ramp_months` (0 = at once).
+        let g = self.cfg.recipes[r].output;
+        let ramp = self.cfg.households.unlock_ramp_months as f64;
+        let ramped = ramp > 0.0 && self.cfg.needs.iter().any(|n| n.goods.iter().any(|x| x.0 == g && x.2 <= 0.0));
+        if ramped {
+            init_availability(&self.cfg, &mut self.st);
+        }
         let k = open_recipe(&mut self.cfg, &mut self.st, r);
+        if ramped {
+            set_availability(&self.cfg, &mut self.st, g, 1.0, ramp);
+        } else if !self.st.good_avail_curr.is_empty() {
+            set_availability(&self.cfg, &mut self.st, g, 1.0, 0.0);
+        }
         let seed = self.cfg.firms.unlock_seed_capex;
         if seed > 0.0 {
             self.st.finance.pending.push(PendingProject {
@@ -75,6 +97,7 @@ impl Engine {
                 recipe: r,
                 capex: seed,
                 build_months: self.cfg.recipes[r].build_months.max(1),
+                taluk: None,
             });
         }
     }
@@ -84,6 +107,54 @@ impl Engine {
         for r in self.st.unlocked.clone() {
             open_recipe(&mut self.cfg, &mut self.st, r);
         }
+    }
+}
+
+/// Milestone 8: the availability ramps start from the config's availabilities (the highest over the needs that buy
+/// a good), all complete.
+pub(crate) fn init_availability(cfg: &CompiledConfig, st: &mut EconState) {
+    if !st.good_avail_curr.is_empty() {
+        return;
+    }
+    let ng = cfg.goods.len();
+    let mut a = vec![0.0_f64; ng];
+    for n in &cfg.needs {
+        for x in &n.goods {
+            a[x.0] = a[x.0].max(x.2);
+        }
+    }
+    st.good_avail_curr = a.clone();
+    st.good_avail_target = a.clone();
+    st.good_avail_start = a;
+    st.good_avail_progress = vec![1.0; ng];
+    st.good_avail_ramp_months = vec![0.0; ng];
+}
+
+/// Milestone 8: starts good `g`'s ramp from its current availability to `target` over `months` (0 = at once).
+pub(crate) fn set_availability(cfg: &CompiledConfig, st: &mut EconState, g: usize, target: f64, months: f64) {
+    init_availability(cfg, st);
+    st.good_avail_start[g] = st.good_avail_curr[g];
+    st.good_avail_target[g] = target;
+    st.good_avail_ramp_months[g] = months.max(0.0);
+    if months <= 0.0 {
+        st.good_avail_curr[g] = target;
+        st.good_avail_progress[g] = 1.0;
+    } else {
+        st.good_avail_progress[g] = 0.0;
+    }
+}
+
+/// Milestone 8: one month of every running ramp, along the smoothstep `3x^2 - 2x^3` of its progress.
+pub(crate) fn step_availability(st: &mut EconState) {
+    for g in 0..st.good_avail_curr.len() {
+        let n = st.good_avail_ramp_months[g];
+        if st.good_avail_progress[g] >= 1.0 || n <= 0.0 {
+            continue;
+        }
+        let x = (st.good_avail_progress[g] + 1.0 / n).min(1.0);
+        st.good_avail_progress[g] = x;
+        let s = x * x * (3.0 - 2.0 * x);
+        st.good_avail_curr[g] = st.good_avail_start[g] + (st.good_avail_target[g] - st.good_avail_start[g]) * s;
     }
 }
 

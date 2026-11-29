@@ -320,10 +320,10 @@ pub(crate) fn finish_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mon
         p.progress += v / p.months as f64;
         if p.progress >= 1.0 - 1e-12 {
             match cons::finish(cfg, &mut st.construction, &p) {
-                cons::Finished::Plant { company, recipe, real } => {
-                    firms::push_project(cfg, &mut st.finance.companies[company], recipe, real, 1);
+                cons::Finished::Plant { company, recipe, real, taluk } => {
+                    firms::push_project_at(cfg, &mut st.finance.companies[company], recipe, real, 1, taluk);
                 }
-                cons::Finished::PublicPlant { recipe, real } => {
+                cons::Finished::PublicPlant { recipe, real, taluk } => {
                     // The state's operator of the recipe: the company with the largest state share that runs it.
                     let owner = st
                         .finance
@@ -334,7 +334,7 @@ pub(crate) fn finish_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mon
                         .max_by(|a, b| a.1.ownership[0].total_cmp(&b.1.ownership[0]))
                         .map(|x| x.0);
                     if let Some(k) = owner {
-                        firms::push_project(cfg, &mut st.finance.companies[k], recipe, real, 1);
+                        firms::push_project_at(cfg, &mut st.finance.companies[k], recipe, real, 1, taluk);
                     }
                 }
                 cons::Finished::Dwellings | cons::Finished::Works => {}
@@ -366,12 +366,29 @@ pub(crate) fn open(
     value: f64,
     months: usize,
 ) {
+    open_at(cfg, st, archetype, owner, company, recipe, value, months, None)
+}
+
+/// `open` for a plant in a taluk (Milestone 8; None = with the recipe's other plant).
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn open_at(
+    cfg: &CompiledConfig,
+    st: &mut EconState,
+    archetype: usize,
+    owner: u8,
+    company: usize,
+    recipe: Option<usize>,
+    value: f64,
+    months: usize,
+    taluk: Option<u16>,
+) {
     if value <= TINY {
         return;
     }
     let mut p =
         cons::new_project(cfg, archetype, owner, company, recipe, value, months, &st.good_price, &st.labour.wage);
     p.cpi0 = st.cpi;
+    p.taluk = taluk;
     if owner == 0 {
         st.finance.companies[company].committed += value;
     }
@@ -380,7 +397,7 @@ pub(crate) fn open(
     if cfg.construction.p.merge_starts {
         if let Some(q) = st.construction.projects.iter_mut().rev().take(64).find(|q| {
             q.archetype == archetype && q.owner == owner && q.company == company && q.recipe == recipe
-                && q.months == p.months && q.spent <= TINY && q.progress <= TINY && !q.mothballed
+                && q.taluk == taluk && q.months == p.months && q.spent <= TINY && q.progress <= TINY && !q.mothballed
         }) {
             q.value += p.value;
             q.mat_units.iter_mut().zip(&p.mat_units).for_each(|(a, b)| *a += b);

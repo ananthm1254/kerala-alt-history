@@ -153,6 +153,40 @@ pub struct Demand {
     /// Market units demanded by good.
     pub by_good: Vec<f64>,
     pub ration_total: f64,
+    /// Milestone 8: population-weighted availability of each good to the cells, after the `min_sol` gate.
+    pub adoption: Vec<f64>,
+}
+
+/// Milestone 8: the availability of each need's goods: the config's, the ramps of `UnlockGood` and unlocks
+/// (`st.good_avail_curr`), or a `good.avail.<good>` lever at 0 or above.
+pub fn availability(cfg: &CompiledConfig, st: &EconState, levers: &[f64]) -> Vec<Vec<f64>> {
+    cfg.needs
+        .iter()
+        .map(|n| {
+            n.goods
+                .iter()
+                .map(|&(g, _, a)| {
+                    let lever = cfg.good_levers.get(g).map_or(-1.0, |l| levers[l.avail]);
+                    if lever >= 0.0 {
+                        lever.min(1.0)
+                    } else if st.good_avail_curr.len() == cfg.goods.len() {
+                        st.good_avail_curr[g]
+                    } else {
+                        a
+                    }
+                })
+                .collect()
+        })
+        .collect()
+}
+
+/// Milestone 8: a cell's adoption gate of a good, `1 / (1 + exp(-k (SoL - min_sol)))` (1 with no `min_sol`).
+pub fn adoption_gate(min_sol: f64, k: f64, sol: f64) -> f64 {
+    if min_sol <= 0.0 {
+        1.0
+    } else {
+        1.0 / (1.0 + (-k * (sol - min_sol)).exp())
+    }
 }
 
 /// Steps 2-4: spending level, need budgets, ration purchases and market demand.
@@ -174,6 +208,38 @@ pub fn demand(cfg: &CompiledConfig, st: &EconState, levers: &[f64], inc: &Income
             s
         })
         .collect();
+    // Milestone 8: availabilities set at run time, and each cell's adoption gate, give every cell its own shares.
+    let lever_set = cfg.good_levers.iter().any(|l| levers[l.avail] >= 0.0);
+    let gated = cfg.households.sol_adoption_on && cfg.needs.iter().any(|n| n.gate.iter().any(|x| x.0 > 0.0));
+    let per_cell = gated || lever_set || !st.good_avail_curr.is_empty();
+    let avail = availability(cfg, st, levers);
+    // CES terms before availability: weight times relative price to the 1 - sigma.
+    let terms: Vec<Vec<f64>> = cfg
+        .needs
+        .iter()
+        .map(|n| n.goods.iter().map(|&(g, w, _)| w * (cons[g] / cfg.goods[g].base_price).powf(1.0 - n.sigma)).collect())
+        .collect();
+    let ng = cfg.goods.len();
+    let people: f64 = st.hh_persons.iter().sum();
+    let mut adoption = vec![0.0; ng];
+    let mut seen = vec![false; ng];
+    for (n, need) in cfg.needs.iter().enumerate() {
+        for (j, &(g, _, _)) in need.goods.iter().enumerate() {
+            if seen[g] {
+                continue;
+            }
+            seen[g] = true;
+            let (min_sol, k) = need.gate[j];
+            let gate_on = cfg.households.sol_adoption_on;
+            adoption[g] = (0..N_CELLS)
+                .map(|i| {
+                    let gate = if gate_on { adoption_gate(min_sol, k, st.hh_sol_ema[i]) } else { 1.0 };
+                    avail[n][j] * gate * st.hh_persons[i]
+                })
+                .sum::<f64>()
+                / people.max(TINY);
+        }
+    }
     let mut d = Demand {
         season_factor: vec![1.0; N_CELLS],
         planned: vec![0.0; N_CELLS],
@@ -183,6 +249,7 @@ pub fn demand(cfg: &CompiledConfig, st: &EconState, levers: &[f64], inc: &Income
         item_key,
         by_good: vec![0.0; cfg.goods.len()],
         ration_total: 0.0,
+        adoption,
     };
     let mut budgets = vec![0.0; N_CELLS * cfg.needs.len()];
     let mut shares = vec![0.0; cfg.needs.len()];
@@ -235,11 +302,29 @@ pub fn demand(cfg: &CompiledConfig, st: &EconState, levers: &[f64], inc: &Income
     }
 
     let n_items = d.item_key.len();
+    let mut cell_shares: Vec<f64> = Vec::new();
     for i in 0..N_CELLS {
         let mut item = 0;
         for (n, need) in cfg.needs.iter().enumerate() {
+            if per_cell {
+                cell_shares.clear();
+                cell_shares.extend(need.goods.iter().enumerate().map(|(j, _)| {
+                    let (min_sol, k) = need.gate[j];
+                    let gate = if gated { adoption_gate(min_sol, k, st.hh_sol_ema[i]) } else { 1.0 };
+                    terms[n][j] * avail[n][j] * gate
+                }));
+                let total: f64 = cell_shares.iter().sum();
+                if total > TINY {
+                    cell_shares.iter_mut().for_each(|s| *s /= total);
+                } else {
+                    // Nothing in the need is open to the cell: it buys at the need's open shares.
+                    cell_shares.clear();
+                    cell_shares.extend_from_slice(&ces[n]);
+                }
+            }
             for (j, &(g, _, _)) in need.goods.iter().enumerate() {
-                let units = budgets[i * cfg.needs.len() + n] * ces[n][j] / cons[g];
+                let share = if per_cell { cell_shares[j] } else { ces[n][j] };
+                let units = budgets[i * cfg.needs.len() + n] * share / cons[g];
                 d.items[i * n_items + item] = units;
                 d.by_good[g] += units;
                 item += 1;

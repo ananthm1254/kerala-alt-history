@@ -190,6 +190,12 @@ pub struct FirmParams {
     /// First plant ordered when a directive unlocks a recipe, Rs lakh (0 = none).
     #[serde(default = "default_unlock_seed")]
     pub unlock_seed_capex: f64,
+    /// Milestone 8 (`soe.auto_infra_on`): infrastructure recipes whose state operator builds more plant when they run
+    /// short, and the months of a quarter between reviews.
+    #[serde(default)]
+    pub auto_infra_recipes: Vec<String>,
+    #[serde(default = "d_infra_review")]
+    pub auto_infra_review_months: u32,
     #[serde(default)]
     pub pool_labour_tilt: f64,
     #[serde(default = "default_replace_util")]
@@ -283,6 +289,9 @@ pub struct RawFacility {
     /// A share of the recipe's opening capacity instead of a quantity (set when capacities are calibrated).
     #[serde(default)]
     pub capacity_share: Option<f64>,
+    /// Milestone 8: the taluk the plant stands in (taluk mode; a spawned company's facility).
+    #[serde(default)]
+    pub taluk: Option<String>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -382,10 +391,32 @@ pub struct FinanceParams {
     /// other solvent banks with room, pro rata to their room.
     #[serde(default)]
     pub syndicate_on: bool,
+    /// Milestone 8: a bank whose capital over loans is under this ratio pays no dividend, so its profit compounds
+    /// into capital (0 = off).
+    #[serde(default)]
+    pub car_retain_thresh: f64,
+    /// Milestone 8 (`credit.dfi_lakh_pa`): refinance not lent within this many months' accrual lapses, and the
+    /// banks repay the RBK this share of their refinance a month (ASSUMPTION: a ten-year facility).
+    #[serde(default = "d_dfi_carry")]
+    pub dfi_carry_months: f64,
+    #[serde(default = "d_dfi_amort")]
+    pub dfi_amort_monthly: f64,
+}
+
+fn d_dfi_carry() -> f64 {
+    12.0
+}
+
+fn d_dfi_amort() -> f64 {
+    1.0 / 120.0
 }
 
 fn default_sweep_rate() -> f64 {
     0.1
+}
+
+fn d_infra_review() -> u32 {
+    3
 }
 
 fn default_unlock_seed() -> f64 {

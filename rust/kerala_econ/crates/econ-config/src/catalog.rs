@@ -288,6 +288,12 @@ pub(crate) fn adapt(all: &mut Table) -> Result<(), ConfigError> {
                 let mut t = Table::new();
                 t.insert("weight".into(), it.get("weight").cloned().unwrap_or(Value::Float(1.0)));
                 t.insert("availability".into(), Value::Float(if late_goods.contains(&gid) { 0.0 } else { 1.0 }));
+                // Milestone 8: the item's adoption gate, if the catalogue gives one.
+                for k in ["min_sol", "sol_steepness"] {
+                    if let Some(v) = it.get(k) {
+                        t.insert(k.into(), v.clone());
+                    }
+                }
                 t.insert("id".into(), Value::String(gid));
                 Value::Table(t)
             })

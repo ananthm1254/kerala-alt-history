@@ -32,8 +32,25 @@ pub const GATE_A: &str = "[firms]\ntrend_growth_annual = 0.02\n\
 const GATE_B_EXTRA: &str = "\"fdi.endo_on\" = { default = 1.0, changes = [] }\n\"fdi.ftz\" = { default = 1.0, changes = [] }\n\
 \"fdi.tax_holiday\" = { default = 1.0, changes = [] }\n\"invest.scale\" = { default = 1.2, changes = [] }\n";
 
+/// Milestone 8 policy for the gates (phase8.md section 8.3): the crawl held at or above 0.98 rupees a unit (reserves
+/// beyond it are bought and sterilised), banks under 15% capital retain their profit (`kerala_full`), and development-
+/// bank refinance for small firms and state companies of Rs 2,000 lakh a year (about 2.5% of the opening GDP; ASSUMPTION,
+/// calibrated over 1,500-3,000 and rising schedules: less leaves the pools rationed, more or rising overheats late).
+pub const M8_POLICY: &str = "\"fx.min_rate\" = { default = 0.98, changes = [] }\n\
+\"credit.dfi_lakh_pa\" = { default = 2000.0, changes = [] }\n";
+
+/// Gate A with the Milestone 8 policy.
+pub fn gate_a_overlay() -> String {
+    GATE_A.replace("[levers]\n", &format!("[levers]\n{M8_POLICY}"))
+}
+
+/// Gate B: Gate A's policy, the East-Asia package and the state utilities' automatic infrastructure investment, held to
+/// 1.5% of GDP a year (Milestone 8, ASSUMPTION: at the brief's 2.5%, Treasury-funded and import-heavy hydro on top of
+/// the refinance boom ran a fiscal deficit near 7% of GDP, shut the import licences from month 108 and ended in a
+/// reserve crisis in month 160).
 fn gate_b_overlay() -> String {
-    GATE_A.replace("[levers]\n", &format!("[levers]\n{GATE_B_EXTRA}"))
+    let auto = "\"soe.auto_infra_on\" = { default = 1.0, changes = [] }\n\"soe.auto_infra_cap_gdp\" = { default = 0.015, changes = [] }\n";
+    GATE_A.replace("[levers]\n", &format!("[levers]\n{GATE_B_EXTRA}{M8_POLICY}{auto}"))
 }
 
 /// The rigid peg: no crawl, no automatic devaluation, and a 1960s-style slump of the traditional exports' world prices
@@ -103,6 +120,9 @@ pub struct GateStats {
     pub squeeze_month: Option<usize>,
     /// Gate B: the highest yearly utilisation of the garment and glove lines.
     pub line_util: Vec<f64>,
+    /// Milestone 8: their utilisation in year 8 and in year 15 (month 96 and month 180).
+    pub line_util_y8: Vec<f64>,
+    pub line_util_y15: Vec<f64>,
     pub min_real: f64,
     pub finite: bool,
     pub rows: Vec<String>,
@@ -174,11 +194,18 @@ pub fn gate_run_with(overlay: &str, east_asia: bool, flat_remit: bool, label: &s
             for (j, r) in ["garment_ftz_export", "latex_glove_line"].iter().enumerate() {
                 let i = cfg.recipe_id(r).unwrap();
                 let cap = e.state().rec_capacity[i];
-                let u = if cap > 1e-9 { o.recipe_output[i] / cap } else { 0.0 };
+                // Milestone 8: a line with under a unit of plant (being built or run down) has no utilisation to speak of.
+                let u = if cap > 1.0 { o.recipe_output[i] / cap } else { 0.0 };
                 if s.line_util.len() < 2 {
                     s.line_util.resize(2, 0.0);
                 }
                 s.line_util[j] = s.line_util[j].max(u);
+                if m + 1 == 96 {
+                    s.line_util_y8.push(u);
+                }
+                if m + 1 == 180 {
+                    s.line_util_y15.push(u);
+                }
             }
         }
         if east_asia && std::env::var("KE_TRACE_EO").is_ok() && (m + 1) % 12 == 0 {
@@ -188,6 +215,15 @@ pub fn gate_run_with(overlay: &str, east_asia: bool, flat_remit: bool, label: &s
                 let g = cfg.recipes[i].output;
                 println!("EOT m{} {r} out {:.1} cap {:.1} bott {:?} skill {:.2} exp {:.1} fx {:.3} wp {:.3} uc {:.3} lic {:?} port {:.2}", m + 1, o.recipe_output[i], e.state().rec_capacity[i], o.recipe_bottleneck_good[i].map(|b| cfg.goods[b as usize].id.clone()), o.recipe_skill_cap[i], o.good_exports[g], o.fx_rate, o.world_price[g], o.recipe_unit_cost[i], o.fx_licence, o.port_ratio);
             }
+        }
+        if std::env::var("KE_TRACE_BOP").is_ok() && (m + 1) % 12 == 0 {
+            let rep: f64 = o.companies.iter().map(|c| c.repatriated).sum();
+            let fx_classes: Vec<String> = o.fx_licence.iter().map(|x| format!("{x:.2}")).collect();
+            println!(
+                "BOP m{} X {:.0} M {:.0} cons_fx {:.0} fdi {:.0} repat {:.0} remit~ gold {:.1} lic {:?} cpi {:.3} fx {:.3} res {:.0} grants {:.0} fiscal {:.0} monet {:.0} infra {:.0} dfi {:.0} unemp {:.3}",
+                m + 1, o.export_value, o.import_value, o.construction_fx, o.fdi_disbursed, rep, o.gold_qty, fx_classes, o.cpi, o.fx_rate,
+                o.fx_reserves, o.gov_grants, o.fiscal_balance, o.monetised_this_month, o.auto_infra_capex, o.dfi_credit_disbursed, o.unemp_total
+            );
         }
         if m == 0 || (m + 1) % 12 == 0 {
             s.rows.push(format!(
@@ -369,16 +405,17 @@ fn test_gdp_full_accounts_adds_public_and_construction_va() {
 #[test]
 #[ignore]
 fn gate_a_managed_fx() {
-    let s = gate_run(GATE_A, false, "GATE_A");
+    let s = gate_run(&gate_a_overlay(), false, "GATE_A");
     println!("GATE_A ratio {:.3} unemp [{:.3}, {:.3}] max cpi yoy {:.3}", s.last / s.first, s.umin, s.umax, s.pimax);
-    // Milestone 7.5: the brief's band on the 1960s TFP drift (0.5-0.7% a year). NOT met (phase7_5_REPORT.md): ignored.
-    assert!((1.45..=1.75).contains(&(s.last / s.first)) && s.umin >= 0.05 && s.umax <= 0.16 && s.pimax <= 0.12);
+    // Milestone 8: the brief's band (1.45-1.85x) with the Milestone 8 policy. NOT met (phase8_REPORT.md: 1.43x, every
+    // other limit met), so the gate stays an ignored diagnostic.
+    assert!((1.45..=1.85).contains(&(s.last / s.first)) && s.umin >= 0.05 && s.umax <= 0.16 && s.pimax <= 0.12);
 }
 
 #[test]
 #[ignore]
 fn gate_b_east_asia() {
-    let a = gate_run(GATE_A, false, "GATE_A");
+    let a = gate_run(&gate_a_overlay(), false, "GATE_A");
     let b = gate_run(&gate_b_overlay(), true, "GATE_B");
     let ga = (a.last / a.first).powf(1.0 / 15.0) - 1.0;
     let gb = (b.last / b.first).powf(1.0 / 15.0) - 1.0;
@@ -387,8 +424,11 @@ fn gate_b_east_asia() {
         gb, ga, 100.0 * (gb - ga), b.last / b.first, b.umin, b.umax, b.pimax, 100.0 * b.fdi_share_gdp
     );
     // Milestone 7.5: the garment and glove lines run at 60% or more of plant in their best year.
-    println!("GATE_B best utilisation of the export lines: {:?}", b.line_util);
+    println!("GATE_B best utilisation of the export lines: {:?}; year 8 {:?}, year 15 {:?}", b.line_util, b.line_util_y8, b.line_util_y15);
+    // Milestone 8: the lines also run at 60% or more of plant in year 8 and year 15, and the gap holds over all 180
+    // months. NOT met (phase8_REPORT.md: +0.52 pp over the stronger Gate A; gloves 58% in year 15): ignored.
     assert!(b.line_util.iter().all(|u| *u >= 0.60), "export lines idle: {:?}", b.line_util);
+    assert!(b.line_util_y8.iter().chain(&b.line_util_y15).all(|u| *u >= 0.60), "lines idle in year 8 or 15");
     assert!(gb - ga >= 0.02 && b.umin >= 0.03 && b.pimax <= 0.15);
 }
 

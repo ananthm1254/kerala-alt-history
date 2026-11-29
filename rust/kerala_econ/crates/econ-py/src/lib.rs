@@ -39,8 +39,17 @@ impl Engine {
         self.inner.spawn_company_toml(blueprint).map_err(value_err)
     }
 
-    fn add_facility_project(&mut self, company_id: &str, recipe_id: &str, capex_lakh: f64, build_months: u16) -> PyResult<()> {
-        self.inner.add_facility_project(company_id, recipe_id, capex_lakh, build_months).map_err(value_err)
+    /// Milestone 8: `taluk_id` places the plant in a taluk (taluk mode).
+    #[pyo3(signature = (company_id, recipe_id, capex_lakh, build_months, taluk_id=None))]
+    fn add_facility_project(
+        &mut self,
+        company_id: &str,
+        recipe_id: &str,
+        capex_lakh: f64,
+        build_months: u16,
+        taluk_id: Option<&str>,
+    ) -> PyResult<()> {
+        self.inner.add_facility_project_at(company_id, recipe_id, capex_lakh, build_months, taluk_id).map_err(value_err)
     }
 
     fn restore_bytes(&mut self, blob: &[u8]) -> PyResult<()> {

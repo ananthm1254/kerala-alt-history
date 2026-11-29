@@ -22,7 +22,7 @@ pub use construction::{Archetype, ConstructionCfg, ConstructionParams, Stream};
 pub use labour::{Division, Edge, LabourCfg, LabourParams};
 pub use spatial::{travel_times, SpatialCfg, SpatialParams, Taluk};
 pub(crate) const N_LEGACY: usize = econ_types::N_LEGACY_SECTORS;
-pub use raw::{BufferStock, ByClass, CutoverTargets, EngineParams, Opening, PriceRule, Rationing};
+pub use raw::{BufferStock, ByClass, CutoverTargets, EngineParams, HouseholdParams, Opening, PriceRule, Rationing};
 
 pub const CONFIG_FILES: [&str; 9] = [
     "engine.toml",

@@ -64,9 +64,18 @@ pub fn from_raw(cfg: &CompiledConfig, raw: &RawCompany) -> Result<CompanyState, 
     let mut facilities: Vec<Facility> = Vec::new();
     for f in &raw.facilities {
         let i = recipe(&f.recipe)?;
-        match facilities.iter_mut().find(|x| x.recipe == i) {
+        // Milestone 8: a facility placed in a taluk (taluk mode) is a plant of its own there.
+        let taluk = match &f.taluk {
+            Some(t) if cfg.spatial.on => Some(
+                cfg.spatial.taluks.iter().position(|z| z.id == *t).ok_or_else(|| bad(format!("company {}: unknown taluk {t}", raw.id)))?
+                    as u16,
+            ),
+            Some(t) => return Err(bad(format!("company {}: taluk {t} needs spatial_mode taluk", raw.id))),
+            None => None,
+        };
+        match facilities.iter_mut().find(|x| x.recipe == i && x.taluk == taluk) {
             Some(x) => x.capacity += f.capacity,
-            None => facilities.push(facility(cfg, i, f.capacity)),
+            None => facilities.push(Facility { taluk, ..facility(cfg, i, f.capacity) }),
         }
     }
     let o = raw.ownership;
@@ -541,11 +550,23 @@ pub fn licence_scale(fx_share: f64, licence: f64) -> f64 {
 /// Puts a funded project (real value at cutover prices) into the pipeline of the company's first working plant of
 /// the recipe, `build_months` from completion. A company without one gets a new, empty plant.
 pub fn push_project(cfg: &CompiledConfig, c: &mut CompanyState, recipe: usize, real_value: f64, build_months: usize) {
+    push_project_at(cfg, c, recipe, real_value, build_months, None)
+}
+
+/// `push_project` into the company's plant of the recipe in a taluk (Milestone 8; None = its untargeted plant).
+pub fn push_project_at(
+    cfg: &CompiledConfig,
+    c: &mut CompanyState,
+    recipe: usize,
+    real_value: f64,
+    build_months: usize,
+    taluk: Option<u16>,
+) {
     let units = real_value / capital_per_unit(cfg, recipe);
-    let k = match c.facilities.iter().position(|f| f.recipe == recipe && !f.mothballed) {
+    let k = match c.facilities.iter().position(|f| f.recipe == recipe && !f.mothballed && f.taluk == taluk) {
         Some(k) => k,
         None => {
-            c.facilities.push(facility(cfg, recipe, 0.0));
+            c.facilities.push(Facility { taluk, ..facility(cfg, recipe, 0.0) });
             c.facilities.len() - 1
         }
     };

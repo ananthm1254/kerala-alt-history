@@ -116,6 +116,8 @@ pub struct Need {
     pub ration_good: Option<usize>,
     /// (good, weight, availability)
     pub goods: Vec<(usize, f64, f64)>,
+    /// Milestone 8: (min_sol, steepness) of each good's adoption gate, in `goods` order.
+    pub gate: Vec<(f64, f64)>,
 }
 
 #[derive(Clone, Debug)]
@@ -200,6 +202,12 @@ pub struct CoreLevers {
     pub sterilise: usize,
     pub res_target: usize,
     pub crawl_cover_k: usize,
+    pub fx_min_rate: usize,
+    pub dfi: usize,
+    pub infra_on: usize,
+    pub infra_util: usize,
+    pub infra_fill: usize,
+    pub infra_cap: usize,
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -220,10 +228,12 @@ pub struct GoodLevers {
     pub price_shock: usize,
     pub rival_entry: usize,
     pub cap_limit: usize,
+    /// Milestone 8: `good.avail.<good>` sets the good's household availability outright (below 0: none).
+    pub avail: usize,
 }
 
 /// (prefix, default) of the lever families declared for every good.
-const GOOD_FAMILIES: [(&str, f64); 6] = [
+const GOOD_FAMILIES: [(&str, f64); 7] = [
     ("trade.export_quota.", 1.0),
     ("trade.dom_reserve_min.", 0.0),
     ("trade.export_duty.", 0.0),
@@ -231,11 +241,12 @@ const GOOD_FAMILIES: [(&str, f64); 6] = [
     ("world.rival_entry.", 1.0),
     // Milestone 7 (D-107): a policy ceiling on a good's home plant, in output units a month (below 0: none).
     ("prod.cap_limit.", -1.0),
+    ("good.avail.", -1.0),
 ];
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 27] = [
+const ENGINE_LEVERS: [(&str, f64); 33] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -265,6 +276,14 @@ const ENGINE_LEVERS: [(&str, f64); 27] = [
     ("rbk.sterilise_share", 0.0),
     ("rbk.res_target_mult", 1.25),
     ("fx.crawl_cover_k", 0.0),
+    // Milestone 8: the crawl's floor on the rate (rupees per unit; 0 = none), development-bank refinance (Rs lakh a
+    // year), and state utilities' automatic investment in short infrastructure.
+    ("fx.min_rate", 0.0),
+    ("credit.dfi_lakh_pa", 0.0),
+    ("soe.auto_infra_on", 0.0),
+    ("soe.auto_infra_util_thresh", 0.88),
+    ("soe.auto_infra_fill_thresh", 0.95),
+    ("soe.auto_infra_cap_gdp", 0.025),
 ];
 
 /// (prefix, default) of the lever families declared for every company.
@@ -330,6 +349,9 @@ pub struct CompiledConfig {
     pub portfolio: PortfolioParams,
     pub banks: Vec<RawBank>,
     pub world: World,
+    /// Milestone 8: household adoption rules, and the recipes `soe.auto_infra_on` reviews.
+    pub households: crate::raw::HouseholdParams,
+    pub auto_infra: Vec<usize>,
 }
 
 fn invalid<T>(msg: impl Into<String>) -> Result<T, ConfigError> {
@@ -562,6 +584,12 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         sterilise: lever("rbk.sterilise_share")?,
         res_target: lever("rbk.res_target_mult")?,
         crawl_cover_k: lever("fx.crawl_cover_k")?,
+        fx_min_rate: lever("fx.min_rate")?,
+        dfi: lever("credit.dfi_lakh_pa")?,
+        infra_on: lever("soe.auto_infra_on")?,
+        infra_util: lever("soe.auto_infra_util_thresh")?,
+        infra_fill: lever("soe.auto_infra_fill_thresh")?,
+        infra_cap: lever("soe.auto_infra_cap_gdp")?,
     };
 
     // Goods.
@@ -795,7 +823,11 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             (true, None) => return invalid(format!("need {}: ration_priority needs a ration_good", n.id)),
             (false, _) => None,
         };
-        needs.push(Need { id: n.id.clone(), sigma: n.sigma, ration_good: rg, goods: items });
+        for x in &n.goods {
+            require(x.min_sol >= 0.0 && x.sol_steepness > 0.0, format!("need {}: {} min_sol or sol_steepness", n.id, x.id))?;
+        }
+        let gate = n.goods.iter().map(|x| (x.min_sol, x.sol_steepness)).collect();
+        needs.push(Need { id: n.id.clone(), sigma: n.sigma, ration_good: rg, goods: items, gate });
     }
 
     require(!raw.sol_tiers.is_empty(), "sol_tiers is empty")?;
@@ -879,6 +911,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             price_shock: id(3)?,
             rival_entry: id(4)?,
             cap_limit: id(5)?,
+            avail: id(6)?,
         });
     }
     let world = compile_world(raw.fx, raw.trade, raw.shocks, raw.region, raw.commodity_world, &raw_goods)?;
@@ -965,7 +998,21 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         &import_share,
     )?;
 
-    let spatial = compile_spatial(&raw.engine.spatial_mode, &raw.taluk, &raw.location, raw.spatial.clone(), &recipe_ids)?;
+    let recipe_outputs: Vec<String> = recipes.iter().map(|r| goods[r.output].id.clone()).collect();
+    let spatial = compile_spatial(
+        &raw.engine.spatial_mode,
+        &raw.taluk,
+        &raw.location,
+        raw.spatial.clone(),
+        &recipe_ids,
+        &recipe_outputs,
+    )?;
+    let auto_infra = raw
+        .firms
+        .auto_infra_recipes
+        .iter()
+        .map(|n| recipe_ids.iter().position(|x| x == n).ok_or_else(|| ConfigError::Invalid(format!("firms.auto_infra_recipes: {n}"))))
+        .collect::<Result<Vec<_>, _>>()?;
     for g in &raw_goods {
         if let Some(c) = &g.spatial_clear {
             require(c == "local" || c == "state", format!("good {}: spatial_clear {c}", g.id))?;
@@ -973,6 +1020,8 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     }
 
     Ok(CompiledConfig {
+        households: raw.households.clone(),
+        auto_infra,
         labour,
         construction,
         spatial,

@@ -21,9 +21,12 @@ mod policy;
 mod works;
 
 /// Snapshot format tag; blobs of another layout are refused.
-const SNAPSHOT_TAG: &[u8; 4] = b"KE12";
+const SNAPSHOT_TAG: &[u8; 4] = b"KE13";
 
 const TINY: f64 = 1e-12;
+
+/// Milestone 8: levers held at 0 while the cutover is calibrated (see `Engine::new`).
+const POST_CUTOVER_LEVERS: [&str; 3] = ["fx.min_rate", "credit.dfi_lakh_pa", "soe.auto_infra_on"];
 
 #[derive(Clone, Debug)]
 pub struct Engine {
@@ -45,6 +48,24 @@ impl Engine {
     /// Phase 2 draws no random numbers; the seed is carried for the later keyed streams.
     pub fn new(mut cfg: CompiledConfig, seed: u64) -> Result<Self, ConfigError> {
         let mut levers = Vec::new();
+        // Milestone 8: instruments that did not exist at the cutover (the crawl's floor, development-bank refinance,
+        // automatic infrastructure) are off while the 1961-12 opening is calibrated, and restored after it, so a
+        // scenario that uses them opens on the same economy as one that does not.
+        let post_cutover: Vec<(usize, econ_config::Lever)> = POST_CUTOVER_LEVERS
+            .iter()
+            .filter_map(|n| cfg.lever_id(n))
+            .map(|i| (i, cfg.levers[i].clone()))
+            .collect();
+        for (i, _) in &post_cutover {
+            cfg.levers[*i].default = 0.0;
+            cfg.levers[*i].changes.clear();
+        }
+        let restore = |c: &mut CompiledConfig, levers: &mut Vec<f64>| -> Result<(), ConfigError> {
+            for (i, l) in &post_cutover {
+                c.levers[*i] = l.clone();
+            }
+            c.resolve_levers(0, &[], levers)
+        };
         cfg.resolve_levers(0, &[], &mut levers)?;
         // Milestone 7 (D-106): the import and export groups are solved against the engine's own trade around month
         // `import_months`, not the first month's: each outer pass calibrates from the uncalibrated catalogue with a
@@ -66,6 +87,7 @@ impl Engine {
         if let Some(done) = cache.lock().ok().and_then(|c| c.get(&key).cloned()) {
             let mut done = done;
             done.engine.shocks_on = shocks;
+            restore(&mut done, &mut levers)?;
             return Ok(Self::assemble(done, seed, levers));
         }
         let base = cfg.clone();
@@ -154,6 +176,7 @@ impl Engine {
             c.insert(key, cfg.clone());
         }
         cfg.engine.shocks_on = shocks;
+        restore(&mut cfg, &mut levers)?;
         Ok(Self::assemble(cfg, seed, levers))
     }
 
@@ -296,6 +319,7 @@ impl Engine {
         }
         fin::fund_deficit(&self.cfg, &mut next.ledger, &mut next.finance, &self.levers);
         next.rec_capacity = firms::recipe_capacity(&next.finance.companies, self.cfg.recipes.len());
+        spatial::relocate(&self.cfg, &mut next.spatial, &next.finance.companies);
         self.st = next;
         Ok(())
     }
@@ -310,7 +334,26 @@ impl Engine {
         capex_lakh: f64,
         build_months: u16,
     ) -> Result<(), EconError> {
+        self.add_facility_project_at(company_id, recipe_id, capex_lakh, build_months, None)
+    }
+
+    /// `add_facility_project` for a plant in a taluk (Milestone 8, taluk mode): it stands there when finished.
+    pub fn add_facility_project_at(
+        &mut self,
+        company_id: &str,
+        recipe_id: &str,
+        capex_lakh: f64,
+        build_months: u16,
+        taluk_id: Option<&str>,
+    ) -> Result<(), EconError> {
         let bad = |m: String| EconError::BadInput(m);
+        let taluk = match taluk_id {
+            Some(t) if self.cfg.spatial.on => Some(
+                self.cfg.spatial.taluks.iter().position(|z| z.id == t).ok_or_else(|| bad(format!("unknown taluk {t}")))? as u16,
+            ),
+            Some(t) => return Err(bad(format!("taluk {t} needs spatial_mode taluk"))),
+            None => None,
+        };
         let company = self
             .st
             .finance
@@ -327,6 +370,7 @@ impl Engine {
             recipe,
             capex: capex_lakh,
             build_months: build_months as usize,
+            taluk,
         });
         Ok(())
     }
@@ -453,6 +497,7 @@ impl Engine {
         cfg.resolve_levers(st.month_idx as i32, &patches, &mut self.levers)
             .map_err(|e| EconError::BadInput(e.to_string()))?;
         policy::debt_rule(cfg, st, &mut self.levers);
+        directives::step_availability(st);
         let levers = &self.levers;
         let lost_days: Vec<f64> = {
             let given = &input.sector_lost_days;
@@ -556,7 +601,7 @@ impl Engine {
             .map(|t| input.taluk_capacity_mult.iter().filter(|x| x.0 == t.id).map(|x| x.1).product())
             .collect();
         if cfg.spatial.on {
-            for (m, f) in mgmt.iter_mut().zip(spatial::capacity_factor(cfg, &taluk_mult)) {
+            for (m, f) in mgmt.iter_mut().zip(spatial::capacity_factor(cfg, &st.spatial, &taluk_mult)) {
                 *m *= f;
             }
         }
@@ -620,6 +665,7 @@ impl Engine {
         firms::maintain(cfg, &mut st.finance.companies, st.cpi, levers[cfg.core.maint_scale]);
         capital::settle(cfg, st, levers, &mut m, &mut new_wc);
         capital::auctions(cfg, st, &mut m);
+        capital::auto_infra(cfg, st, levers, &mut m);
         capital::invest(cfg, st, levers, &mut m, pi_year, &mut new_term);
         let power = cfg.good_id(&cfg.engine.dom_priority_good).map_or(1.0, |g| {
             let wanted = p.input_planned[g];
@@ -859,6 +905,7 @@ impl Engine {
             let u = st.finance.util_ema[i];
             st.finance.util_ema[i] = u + cfg.firms.util_ema_alpha * (st.rec_util[i] - u);
         }
+        capital::track_infra(cfg, st, levers);
 
         // Household portfolio, then the Treasury's shortfall.
         let all_loans: f64 = (0..nb).map(|b| fin::bank_loans(&st.finance, b)).sum();
@@ -900,6 +947,7 @@ impl Engine {
             .map(|b| BankOut { recapitalised: resolved.recap[b], merged: resolved.merged[b], ..Default::default() })
             .collect();
         firms::mature(cfg, &mut st.finance.companies);
+        spatial::relocate(cfg, &mut st.spatial, &st.finance.companies);
         if works_on {
             cons::depreciate(cfg, &mut st.construction);
             // Households start houses out of this month's income, more when rents are high; they build next month.
@@ -958,6 +1006,21 @@ impl Engine {
         }
 
         let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost, st.ledger.get(Rbk, Fx));
+        // Milestone 8: where purchasing power stands (wage bills where plant stands, the public payroll, remittances
+        // by division) and, under `spatial.service_clustering_on`, where the consumer services' demand goes.
+        let clustering = cfg.spatial.on && cfg.spatial.p.service_clustering_on;
+        let (income_share, cluster_demand) = if cfg.spatial.on {
+            let wages: Vec<f64> = (0..cfg.recipes.len()).map(|i| p.output[i] * controls.unit_wage[i]).collect();
+            let mut remit_div = vec![0.0; N_DIV];
+            for (i, r) in inc.remittance.iter().enumerate() {
+                remit_div[cell_dims(i).0] += r;
+            }
+            let y = spatial::income_shares(cfg, &st.spatial, &wages, public, &remit_div);
+            let t = clustering.then(|| spatial::cluster_target(cfg, &y));
+            (y, t)
+        } else {
+            (Vec::new(), None)
+        };
         let local = cfg.spatial.on.then(|| {
             let x = spatial::Inputs {
                 mult: &taluk_mult,
@@ -969,9 +1032,18 @@ impl Engine {
                 cpi_weights: &self.cpi_weights,
                 cpi: st.cpi,
                 labour: labour_on.then_some(&st.labour),
+                cluster_demand: cluster_demand.as_deref(),
+                rent_good: cfg.construction.rent_good,
             };
             spatial::step(cfg, &st.spatial, &x)
         });
+        if let Some(t) = &cluster_demand {
+            spatial::drift_clusters(cfg, &mut st.spatial, t);
+            spatial::relocate(cfg, &mut st.spatial, &st.finance.companies);
+        }
+        if cfg.spatial.on {
+            st.spatial.income_share = income_share.clone();
+        }
 
         let mut out = MonthlyOutput {
             month_idx: st.month_idx,
@@ -1066,7 +1138,13 @@ impl Engine {
             out.taluk_wage = l.wage;
             out.taluk_local_fill = l.local_fill;
             out.wage_dispersion = l.wage_dispersion;
+            out.taluk_service_share = l.service_share;
+            out.taluk_income_share = income_share;
         }
+        out.dfi_credit_disbursed = m.dfi_disbursed;
+        out.auto_infra_starts = m.auto_infra_starts;
+        out.auto_infra_capex = m.auto_infra_capex;
+        out.good_adoption_mean = d.adoption.clone();
         if labour_on {
             let ls = &st.labour;
             out.labour_force = ls.lf.clone();

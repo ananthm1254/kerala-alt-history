@@ -91,7 +91,9 @@ pub fn credit_room_with(
     (0..fin.banks.len())
         .map(|b| {
             let bank = &fin.banks[b];
-            let loans = bank_loans(fin, b);
+            // Milestone 8: loans refinanced by the development bank sit outside the capital and liquidity ceilings.
+            let refinanced = fin.dfi_outstanding.get(b).copied().unwrap_or(0.0).max(0.0);
+            let loans = (bank_loans(fin, b) - refinanced).max(0.0);
             let npl = npl_ratio(fin, b);
             let car_cap = bank.equity.max(0.0) / f.car * (1.0 - f.phi_npl * npl).max(0.0);
             let dep = bank.deposit_share * total_dep;

@@ -39,6 +39,8 @@ cash_sweep_rate = 0.1
 # surplus is the household's mixed income: paid out whole (was 0.75), with the boot's payout share to match.
 sme_pool_payout = 1.0
 sme_pool_gross_profit = true
+# Milestone 8: the power, grid and port plant the state operators build when it runs hot or short (`soe.auto_infra_on`).
+auto_infra_recipes = ["hydro_dam_gen", "grid_dist_industrial", "grid_dist_domestic", "port_cochin_ops", "thermal_gas_solar_gen"]
 
 [underwriting]
 dscr_replace_min = 1.05
@@ -54,6 +56,8 @@ max_credit_growth_annual = 0.18
 credit_cap_net_of_amort = true
 syndicate_on = true
 bank_payout = 0.30
+# Milestone 8 (ASSUMPTION): a bank under 15% capital over loans pays no dividend, so its capital compounds.
+car_retain_thresh = 0.15
 
 [opening]
 # Opening firm deposits: months of gross operating cost; bank equity: share of opening deposits (PLACEHOLDERS
@@ -66,6 +70,19 @@ bank_equity_min_car = 0.13
 
 [spatial]
 cell_feedback_on = true
+# Milestone 8: consumer services follow purchasing power (wage bills where plant stands, the public payroll weighted to
+# the capital and the urban poles, remittances), moving 2.5% of the way a month to Y^0.70 pop^0.30; their demand
+# stands there at once, so a new salaried hub is short of shops and rooms until they follow (ESTIMATE).
+service_clustering_on = true
+cluster_income_weight = 0.70
+cluster_adj_monthly = 0.025
+cluster_goods = ["svc_trade_retail", "svc_hospitality_tour", "svc_health_private", "svc_edu_private", "svc_banking_insur", "svc_personal_repair", "svc_housing_rent"]
+
+# Milestone 8: households take up a good when their smoothed SoL passes its `min_sol` (logistic, steepness 2.5), and a
+# good opened by a directive ramps in over two years (ESTIMATE thresholds on the SoL scale of the tiers).
+[households]
+sol_adoption_on = true
+unlock_ramp_months = 24
 
 [fdi]
 # Milestone 7 (D-109, ESTIMATE): the regional pool of export FDI at the scale of a Rs 5,000-6,000 lakh a month economy,
@@ -259,3 +276,20 @@ port_intensity = 0.03
 [[good]]
 id = "semi_osat_wafers"
 port_intensity = 0.02
+
+# Milestone 8 (ESTIMATE): the SoL at which half of a cell's households buy the good. Only goods that open after the
+# cutover are gated: the brief's electricity_dom 1.1 and vehicles_auto_parts 4.5 moved the calibrated 1961-12 opening
+# (GDP +6%, reserve cover +13%; shadow parity cover +49%, out of its band), so they are left to a year run (D-125).
+[[need]]
+id = "household_durables"
+goods = [{ id = "consumer_electronics", min_sol = 2.5 }]
+
+[[need]]
+id = "telecom_media"
+goods = [{ id = "svc_it_software_bpo", min_sol = 3.5 }]
+
+# Milestone 8 (ESTIMATE): the head office's management and engineering services (`hq_corporate_office`; the good has
+# no plant at the cutover) sell mostly to the group's companies abroad and in India.
+[[good]]
+id = "svc_prof_eng_rd"
+cet_share0 = 0.98

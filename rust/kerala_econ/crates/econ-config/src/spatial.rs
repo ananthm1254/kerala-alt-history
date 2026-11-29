@@ -29,6 +29,10 @@ pub struct RawTaluk {
     pub road_quality: f64,
     #[serde(default)]
     pub neighbours: Vec<RawLink>,
+    /// Milestone 8: share of the public payroll paid in the taluk (default: population, weighted up at the urban
+    /// poles and the capital by `spatial.payroll_pole_weight` and `payroll_capital_weight`).
+    #[serde(default)]
+    pub public_payroll_share: Option<f64>,
 }
 
 fn one() -> f64 {
@@ -55,6 +59,15 @@ dflt! {
     d_short: 0.8;
     d_prem: 0.5;
     d_band: 0.15;
+    d_cl_w: 0.70;
+    d_cl_adj: 0.025;
+    d_house_tilt: 0.60;
+    d_pole_w: 2.0;
+    d_cap_w: 4.0;
+}
+
+fn d_capital() -> String {
+    "thiruvananthapuram".into()
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -87,6 +100,28 @@ pub struct SpatialParams {
     /// scaled by its division's price level (Milestone 5.5).
     #[serde(default)]
     pub cell_feedback_on: bool,
+    /// Milestone 8: consumer services (`cluster_goods`) drift toward the taluks' purchasing power: each month their
+    /// untargeted plant moves `cluster_adj_monthly` of the way to `Y^w pop^(1-w)` (normalised; w =
+    /// `cluster_income_weight`), and their local demand is placed there at once, so a new salaried hub is short of
+    /// shops, clinics and rooms (local prices and rents rise) until the plant catches up.
+    #[serde(default)]
+    pub service_clustering_on: bool,
+    #[serde(default = "d_cl_w")]
+    pub cluster_income_weight: f64,
+    #[serde(default = "d_cl_adj")]
+    pub cluster_adj_monthly: f64,
+    /// Weight of purchasing power (against population) in where housing demand stands; the rest as other services.
+    #[serde(default = "d_house_tilt")]
+    pub housing_income_tilt: f64,
+    #[serde(default)]
+    pub cluster_goods: Vec<String>,
+    /// Default payroll weights: urban poles and the capital over their population.
+    #[serde(default = "d_pole_w")]
+    pub payroll_pole_weight: f64,
+    #[serde(default = "d_capital")]
+    pub payroll_capital: String,
+    #[serde(default = "d_cap_w")]
+    pub payroll_capital_weight: f64,
 }
 
 impl Default for SpatialParams {
@@ -104,6 +139,8 @@ pub struct Taluk {
     pub pop_share: f64,
     pub electrification: f64,
     pub road_quality: f64,
+    /// Milestone 8: share of the public payroll (sums to 1 over the taluks).
+    pub payroll_share: f64,
 }
 
 #[derive(Clone, Debug)]
@@ -115,6 +152,8 @@ pub struct SpatialCfg {
     pub links: Vec<(usize, usize, f64)>,
     /// Plant location of each recipe, `[recipe][taluk]`, rows summing to 1.
     pub location: Vec<Vec<f64>>,
+    /// Milestone 8: recipes whose output is a `cluster_goods` consumer service.
+    pub cluster: Vec<bool>,
     pub p: SpatialParams,
 }
 
@@ -124,6 +163,7 @@ pub(crate) fn compile_spatial(
     locations: &[RawLocation],
     p: SpatialParams,
     recipe_ids: &[String],
+    recipe_outputs: &[String],
 ) -> Result<SpatialCfg, ConfigError> {
     let bad = |m: String| ConfigError::Invalid(m);
     let on = match mode {
@@ -152,9 +192,36 @@ pub(crate) fn compile_spatial(
                 pop_share: t.init_pop_share / total,
                 electrification: t.electrification,
                 road_quality: t.road_quality,
+                payroll_share: 0.0,
             })
         })
-        .collect::<Result<_, _>>()?;
+        .collect::<Result<Vec<Taluk>, _>>()?;
+    let mut taluks = taluks;
+    // Public payroll by taluk: the file's shares where given, else population weighted at the poles and the capital.
+    let weights: Vec<f64> = raw
+        .iter()
+        .zip(&taluks)
+        .map(|(r, t)| {
+            r.public_payroll_share.unwrap_or_else(|| {
+                let pole = if t.is_urban_pole { p.payroll_pole_weight } else { 1.0 };
+                let capital = if t.id == p.payroll_capital { p.payroll_capital_weight } else { 1.0 };
+                t.pop_share * pole * capital
+            })
+        })
+        .collect();
+    let wsum: f64 = weights.iter().sum();
+    if weights.iter().any(|w| !(*w >= 0.0)) || (!taluks.is_empty() && !(wsum > 0.0)) {
+        return Err(bad("taluk public_payroll_share must be non-negative and not all zero".into()));
+    }
+    for (t, w) in taluks.iter_mut().zip(&weights) {
+        t.payroll_share = w / wsum;
+    }
+    for g in &p.cluster_goods {
+        if !recipe_outputs.iter().any(|o| o == g) {
+            return Err(bad(format!("spatial.cluster_goods: no recipe makes {g}")));
+        }
+    }
+    let cluster: Vec<bool> = recipe_outputs.iter().map(|o| p.cluster_goods.contains(o)).collect();
     let pos = |id: &str| taluks.iter().position(|t| t.id == id).ok_or_else(|| bad(format!("unknown taluk {id}")));
     let mut links = Vec::new();
     for (a, t) in raw.iter().enumerate() {
@@ -183,7 +250,7 @@ pub(crate) fn compile_spatial(
         }
         location[r] = row.iter().map(|x| x / s).collect();
     }
-    Ok(SpatialCfg { on, taluks, links, location, p })
+    Ok(SpatialCfg { on, taluks, links, location, cluster, p })
 }
 
 /// All-pairs shortest travel times over the links (Dijkstra from every taluk); unreachable pairs are infinite.

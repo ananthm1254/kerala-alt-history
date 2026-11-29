@@ -124,6 +124,36 @@ def _engine(sim):
     return cache.eng
 
 
+# Milestone 8: the directive kinds the Rust engine takes, with their required and optional fields.
+DIRECTIVE_FIELDS = {
+    "SpawnCompany": ({"toml"}, set()),
+    "AddFacilityProject": ({"company_id", "recipe_id", "capex_lakh", "build_months"}, {"taluk_id"}),
+    "Nationalise": ({"company_id", "target_state_share", "comp_share"}, set()),
+    "UnlockRecipe": ({"recipe_id"}, set()),
+    "UnlockPath": ({"path_name"}, set()),
+    "UnlockGood": ({"good_id", "target_availability"}, {"ramp_months"}),
+}
+
+
+def directive(kind: str, **fields) -> dict:
+    """A checked directive dict for sim.econ_rs_directives, e.g. directive("UnlockGood", good_id="consumer_electronics",
+    target_availability=1.0, ramp_months=24)."""
+    if kind not in DIRECTIVE_FIELDS:
+        raise ValueError(f"unknown econ_rs directive {kind}")
+    need, opt = DIRECTIVE_FIELDS[kind]
+    missing, extra = need - set(fields), set(fields) - need - opt
+    if missing or extra:
+        raise ValueError(f"directive {kind}: missing {sorted(missing)}, unknown {sorted(extra)}")
+    return {"kind": kind, **fields}
+
+
+def queue_directive(sim, kind: str, **fields) -> None:
+    """Queues a directive for the next Rust tick."""
+    q = list(getattr(sim, "econ_rs_directives", None) or [])
+    q.append(directive(kind, **fields))
+    sim.econ_rs_directives = q
+
+
 def _inputs(sim, eng) -> dict:
     st, m = sim.state, sim.m
     cat = eng.catalogue()

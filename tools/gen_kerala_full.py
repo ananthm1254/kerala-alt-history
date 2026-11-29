@@ -148,6 +148,19 @@ def main():
         if r["id"] == "fact_fertiliser_chem":
             f["readiness_prerequisites"] = ["port_cochin_ops", "grid_dist_industrial"]
         blocks.append(table("[[recipe]]", f))
+    # Milestone 8 (hand-written, ESTIMATE): a corporate or regional head office, placed in a city taluk by a directive
+    # (SpawnCompany / AddFacilityProject); it works at its staffing (supply-led) and sells management and engineering
+    # services, at home or abroad. Era 1970s: no plant at the cutover.
+    blocks.append(table("[[recipe]]", dict(
+        id="hq_corporate_office", output_good="svc_prof_eng_rd", by_products=[], mode="supply_led",
+        leontief_inputs=[{"good": "svc_housing_rent", "share": 0.06}, {"good": "telecom_bandwidth", "share": 0.04},
+                         {"good": "electricity_dom", "share": 0.03}],
+        ces_groups=[], labour_cost_share=0.62,
+        labour_mix={"managers_finance_prof": 0.35, "clerical_admin_support": 0.35, "engineers_scientists_it": 0.2,
+                    "general_graduates_assoc": 0.1},
+        icor=1.5, build_months=12, depreciation_annual=0.04, fx_capex_share=0.15, markup_base=0.25,
+        rain_elasticity=0.0, shed_rank=2, era_unlock="1970s", tfp_lever="prod.tfp.services",
+        mat_eff_lever="prod.eff.default", en_eff_lever="prod.eff.default")))
     write("recipes.toml", "Research section 2. Shares of output value at base prices; "
           "inputs + CES + labour + markup = 1.", blocks)
 

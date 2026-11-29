@@ -124,6 +124,9 @@ pub struct Project {
     /// This month: speed the crew and money allow, and the speed achieved.
     pub v_lab: f64,
     pub v: f64,
+    /// Milestone 8: taluk of the plant it builds (None = with the recipe's other plant).
+    #[serde(default)]
+    pub taluk: Option<u16>,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -149,6 +152,16 @@ pub struct SpatialState {
     /// over the state's, population-weighted over each division's taluks. Empty = no feedback.
     pub div_wage: Vec<f64>,
     pub div_price: Vec<f64>,
+    /// Milestone 8: where the untargeted plant of each recipe stands, `[recipe][taluk]` (rows sum to 1; the
+    /// config's locations at the cutover, drifting for consumer services under `spatial.service_clustering_on`),
+    /// and the location of all its plant, targeted facilities included (capacity-weighted).
+    #[serde(default)]
+    pub recipe_base_share: Vec<Vec<f64>>,
+    #[serde(default)]
+    pub recipe_taluk_share: Vec<Vec<f64>>,
+    /// Last month's taluk shares of purchasing power (wage bills where plant stands, public payroll, remittances).
+    #[serde(default)]
+    pub income_share: Vec<f64>,
 }
 
 /// External demography and labour feeds (Core v3). Empty vectors fall back to the standalone drift.
@@ -217,6 +230,10 @@ pub struct Facility {
     pub wages: f64,
     pub maintenance: f64,
     pub indirect_tax: f64,
+    /// Milestone 8: the taluk a targeted plant stands in (`AddFacilityProject.taluk_id`, a spawned facility's
+    /// `taluk`); None = spread with the recipe's untargeted plant.
+    #[serde(default)]
+    pub taluk: Option<u16>,
 }
 
 impl Facility {
@@ -295,6 +312,9 @@ pub struct PendingProject {
     pub recipe: usize,
     pub capex: f64,
     pub build_months: usize,
+    /// Milestone 8: the taluk the plant is built in (None = with the recipe's other plant).
+    #[serde(default)]
+    pub taluk: Option<u16>,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -326,6 +346,17 @@ pub struct FinanceState {
     /// Utility constants of each household class's portfolio.
     pub class_const: Vec<[f64; N_ASSETS]>,
     pub pending: Vec<PendingProject>,
+    /// Milestone 8 (`credit.dfi_lakh_pa`): development-bank refinance accrued and not yet lent, and the banks'
+    /// refinance owed to the RBK, by bank.
+    #[serde(default)]
+    pub dfi_avail: f64,
+    #[serde(default)]
+    pub dfi_outstanding: Vec<f64>,
+    /// Milestone 8 (`soe.auto_infra_on`): six-month means of utilisation and market fill by recipe (empty = off).
+    #[serde(default)]
+    pub infra_util_ema: Vec<f64>,
+    #[serde(default)]
+    pub infra_fill_ema: Vec<f64>,
 }
 
 /// State of the fiscal rule, the pay index and the plan envelope.
@@ -492,6 +523,19 @@ pub struct EconState {
     pub construction: ConstructionState,
     #[serde(default)]
     pub spatial: SpatialState,
+    /// Milestone 8 (`UnlockGood`, `households.unlock_ramp_months`): availability of each good in the household
+    /// needs, its target, the level the ramp started from, progress (0 to 1) and ramp length in months. Empty = the
+    /// config's availabilities.
+    #[serde(default)]
+    pub good_avail_curr: Vec<f64>,
+    #[serde(default)]
+    pub good_avail_target: Vec<f64>,
+    #[serde(default)]
+    pub good_avail_start: Vec<f64>,
+    #[serde(default)]
+    pub good_avail_progress: Vec<f64>,
+    #[serde(default)]
+    pub good_avail_ramp_months: Vec<f64>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -528,7 +572,8 @@ pub struct MonthlyInput {
 pub enum Directive {
     /// `[[company]]` blueprints, as `Engine::spawn_company_toml`.
     SpawnCompany { toml: String },
-    /// A plant ordered outside the market's plans, as `Engine::add_facility_project` (the taluk is not yet used).
+    /// A plant ordered outside the market's plans, as `Engine::add_facility_project`; with a taluk (taluk mode) the
+    /// plant stands there (Milestone 8).
     AddFacilityProject {
         company_id: String,
         recipe_id: String,
@@ -543,6 +588,18 @@ pub enum Directive {
     UnlockRecipe { recipe_id: String },
     /// Opens every recipe of a development path (`[[path]]` in the config).
     UnlockPath { path_name: String },
+    /// Milestone 8: a consumer good becomes available to households (imported until a home recipe opens), its
+    /// availability ramping along a smoothstep to `target_availability` over `ramp_months`.
+    UnlockGood {
+        good_id: String,
+        target_availability: f64,
+        #[serde(default = "default_ramp")]
+        ramp_months: u16,
+    },
+}
+
+fn default_ramp() -> u16 {
+    24
 }
 
 impl Default for MonthlyInput {
@@ -725,4 +782,21 @@ pub struct MonthlyOutput {
     pub taluk_wage: Vec<f64>,
     pub taluk_local_fill: Vec<f64>,
     pub wage_dispersion: f64,
+    /// Milestone 8, taluk mode: each taluk's share of purchasing power and of the output of the income-clustered
+    /// consumer services.
+    #[serde(default)]
+    pub taluk_income_share: Vec<f64>,
+    #[serde(default)]
+    pub taluk_service_share: Vec<f64>,
+    /// Population-weighted effective availability of each good to the cells (after the `min_sol` gate).
+    #[serde(default)]
+    pub good_adoption_mean: Vec<f64>,
+    /// Term credit lent under development-bank refinance this month, and the infrastructure projects queued.
+    #[serde(default)]
+    pub dfi_credit_disbursed: f64,
+    #[serde(default)]
+    pub auto_infra_starts: f64,
+    /// Capital spending those projects were queued for, Rs lakh.
+    #[serde(default)]
+    pub auto_infra_capex: f64,
 }

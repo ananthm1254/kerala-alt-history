@@ -308,6 +308,28 @@ pub struct RawNeedGood {
     pub id: String,
     pub weight: f64,
     pub availability: f64,
+    /// Milestone 8 (`households.sol_adoption_on`): a cell's availability of the good is scaled by
+    /// `1 / (1 + exp(-sol_steepness (SoL - min_sol)))` of its smoothed SoL (min_sol 0 = no gate).
+    #[serde(default)]
+    pub min_sol: f64,
+    #[serde(default = "d_sol_steep")]
+    pub sol_steepness: f64,
+}
+
+fn d_sol_steep() -> f64 {
+    2.5
+}
+
+/// Milestone 8: household adoption of goods.
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct HouseholdParams {
+    /// The per-good `min_sol` gate of each cell's availability.
+    #[serde(default)]
+    pub sol_adoption_on: bool,
+    /// A recipe or path opened by a directive ramps its good's availability over this many months (0 = at once).
+    #[serde(default)]
+    pub unlock_ramp_months: u16,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -496,6 +518,8 @@ pub struct RawConfig {
     pub resolution: Resolution,
     #[serde(default)]
     pub fiscal: Fiscal,
+    #[serde(default)]
+    pub households: HouseholdParams,
     pub good: Vec<RawGood>,
     pub recipe: Vec<RawRecipe>,
     pub buffer_stock: BufferStock,

@@ -143,9 +143,9 @@ pub fn depreciate(cfg: &CompiledConfig, cs: &mut ConstructionState) {
 /// What a finished project becomes, for the engine to carry out.
 pub enum Finished {
     /// Plant of a company's recipe, real value at cutover prices.
-    Plant { company: usize, recipe: usize, real: f64 },
+    Plant { company: usize, recipe: usize, real: f64, taluk: Option<u16> },
     /// Plant of a recipe for its state operator.
-    PublicPlant { recipe: usize, real: f64 },
+    PublicPlant { recipe: usize, real: f64, taluk: Option<u16> },
     Dwellings,
     Works,
 }
@@ -155,13 +155,15 @@ pub fn finish(cfg: &CompiledConfig, cs: &mut ConstructionState, p: &Project) -> 
     let a = &cfg.construction.archetypes[p.archetype];
     cs.completed[p.archetype] += p.real_spent;
     match (a.stream, p.recipe, a.capacity_recipe) {
-        (Stream::Industrial, Some(r), _) if p.owner == 0 => Finished::Plant { company: p.company, recipe: r, real: p.real_spent },
+        (Stream::Industrial, Some(r), _) if p.owner == 0 => {
+            Finished::Plant { company: p.company, recipe: r, real: p.real_spent, taluk: p.taluk }
+        }
         (Stream::Residential, _, _) => {
             let t = a.housing_tier.unwrap_or(0);
             cs.housing[t] += p.real_spent / cfg.construction.dwelling_cost[t];
             Finished::Dwellings
         }
-        (_, _, Some(r)) => Finished::PublicPlant { recipe: r, real: p.real_spent },
+        (_, _, Some(r)) => Finished::PublicPlant { recipe: r, real: p.real_spent, taluk: p.taluk },
         _ => Finished::Works,
     }
 }
