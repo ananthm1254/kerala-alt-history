@@ -1,0 +1,122 @@
+# Milestone 9A.5 report: 1961 catalogue audit, smooth_flow, cover band, external finance
+
+**Status: NOT merged into `exp/core-v3`.** Committed on the side branch `wip/9a5-catalogue-audit`, because three existing
+tests fail and Gate A collapses (section 3). `exp/core-v3` stays at Milestone 9A (`3482d916`), green. Deviations D-154 to D-158
+in `rust/kerala_econ/DEVIATIONS.md` (branch), catalogue fixes F-16 to F-19 in `config/kerala_full/AUDIT_LOG.md`.
+
+**In one line: the honest 1961 catalogue removes about 1,100 lakh a month of phantom home output, which takes GDP 18%
+below v3 and opens a balance-of-payments hole the engine cannot adjust to. The root cause is that the engine has no
+counterpart to v3's India settlement inflow (293.5 lakh a month in 1962).**
+
+## 1. Results
+
+| # | Check | Limit | Result | Met |
+|---|---|---|---|---|
+| 1 | `validate_catalog.py` | exit 0, no warnings | OK (82 goods, 89 recipes) | yes |
+| 2 | `cargo test --release --workspace` | 0 failed | 3 failed in `milestone7.rs`: cutover imports 1,165 vs 1,389; `gate_rigid_peg_stress` collapses (lowest GDP 189); `test_cap_limit_lever_stops_expansion` (91 vs 98) | **no** |
+| 3 | `milestone9a.rs` | all pass | 6 passed (bounds updated, section 4) | yes |
+| 4 | Year-1 CPI drift | ±1.0% | +0.14% (food share on, smooth_flow on) | yes |
+| 5 | Month-1 GDP vs v3 1961-12 | ±5% | **-18.7%** raw; -3.3% against v3 net of its autonomous traded demand | raw **no** |
+| 6 | 9-group sector VA | ±15% each | 1 of 9 (finance); table in section 2.3 | **no** |
+| 7 | Shadow parity 1962-63 | 5 bands | GDP **-18.2%**, CPI 0.0%, imports -13.8%, cover **+64%**, poverty -2.1 pts | **no** (GDP, cover) |
+| 8 | `pytest -q sim/tests/test_core_v3_econ_rs.py` | 13 pass | 13 passed | yes |
+| 9 | Gate A | 1.45-1.85x | **collapse** (reserves to 0 by year 9-10); **1.59x, CPI ≤ 4.8%, unemployment ≤ 12.7% without external debt service** | **no** |
+| 10 | Gate B | +2 pp, lines ≥ 60% | 1.62x; lines 62%/54% in year 8, 62%/52% in year 15 | no (lines) |
+
+## 2. What was built
+
+### 2.1 1961 recipe availability (F-16, F-17, F-18)
+- **Dropped three import terminals.** `crude_import_terminal`, `coal_import_terminal` and `bauxite_alumina_supply` made
+  crude oil, coal and alumina at home out of port handling and freight alone. Their goods are now wholly imported.
+- **Refinery era-locked to 1966.** New era `1966`; `cochin_oil_refinery` is locked until a directive opens it.
+- **Flagged, not changed:** the Walayar cement kiln, TELK, heavy capital goods, the tyre plant and arc steel. Their dates
+  against 1961 are unverified, so they need a sourced check before any change.
+
+### 2.2 Accounting reconciliations
+- **Plantations, coconut, cashew: v3's autonomous demand Z.** v3's 13-sector "output" is value added, but for sectors whose
+  1961 output exceeds the demand v3 models, it books the excess as a constant autonomous demand (`market_trade`, V3-13).
+  Plantations have 670 of 1,186; coconut 424 of 1,030; cashew 27 of 182; public administration 654 of 654.
+  - The engine has no counterpart for the traded sectors' Z. The exporter now writes it (`va_autonomous_by_sector`), and the
+    parity diagnostic compares those sectors net of it.
+  - India-bound sales are already inside v3's exports (`india.export_share` 0.55 of plantation exports), so no export split
+    was needed.
+- **Construction: own-account upkeep (D-154, ESTIMATE).** A share of upkeep is done by owners' own labour: paddy 0.7,
+  smallholdings, dairy and poultry 0.8, coconut and cashew gardens 0.7, country craft 0.6, toddy 0.8, retting 0.6,
+  beedi/handloom 0.7, laterite pits 0.5, rental housing 0.5. It comes out of market depreciation. Construction falls
+  743 → 564 lakh a month (11% of the engine's GDP, 8.9% of v3's).
+  - v3's sector 8 (79) is a definitional gap: v3 books investment demand into other sectors' sales and has almost no
+    construction value added.
+- **Food share and farm labour (D-145 on, D-155).** The tier scale is solved to a 0.70 food+fuel share (scale 2.5).
+  The farm, headload and artisan divisions' opening earnings per person are solved so the opening plant employs their 1961
+  workforce at 10% unemployment; wage bills are unchanged. Year-1 CPI drift falls from +39% (9A, food share on) to +0.14%.
+- **Energy intensity (D-156, ASSUMPTION).** With refined fuels imported, the 1961 recipes' fuel coefficients are scaled to
+  meet v3's energy imports, with the freed share moved to the margin.
+  - Households' and builders' own fuel use already exceeds v3's energy imports (119), so the scale hits its floor of 0.4.
+
+### 2.3 Value added by group (month 1-12 mean; targets net of Z for plantations, coconut, cashew)
+
+| Group | Rust | v3 | Gap |
+|---|---|---|---|
+| Agriculture and food | 1,507 | 2,061 | -27% |
+| Plantations, coconut, cashew | 898 | 1,276 | -30% |
+| Fisheries, forestry, mining | 514 | 166 | +210% |
+| Traditional manufacturing | 106 | 373 | -72% |
+| Modern manufacturing | 231 | 167 | +38% |
+| Utilities and construction | 328 | 79 | +317% (definitional, above) |
+| Trade and transport | 658 | 943 | -30% |
+| Finance and real estate | 184 | 197 | -7% |
+| Public and services | 516 | 654 | -21% |
+
+What is left:
+- **Trade:** the engine has no distribution margin on goods households buy (retail demand is 43 lakh a month).
+- **Traditional manufacturing:** beedi, handloom and toddy are small.
+- **Forestry:** firewood is the households' fallback fuel and is bought, not gathered.
+
+All three are catalogue structure, not calibration knobs.
+
+### 2.4 Settings
+- **Pricing and FX:** `smooth_flow` on; cover band 3.5 → 2.0 months; crawl deadband 2.5-5.0.
+- **v3's baseline external finance** (D-158) is exported as `kerala_full` lever defaults: an aid loan of 680 lakh a year,
+  6.9% interest and 18.5-year amortisation (`finance.py`).
+- **Signed India clearing account (D-157):** built and off.
+
+## 3. Why it does not hold together
+
+**The balance of payments.**
+- v3's 1962 balance of payments carries an **India settlement inflow of 293.5 lakh a month** (V3-50: the India rice trade
+  settled by sales to India and central flows), about a fifth of its import bill. The engine pays all India trade from
+  convertible reserves.
+- While the phantom crude and refinery output was at home, the engine's import bill was small enough not to notice. With
+  refined fuels imported, reserves drain.
+- Add v3's external debt terms, whose service overtakes the constant aid after about eight years, and Gate A's reserves
+  reach zero.
+- At zero reserves the engine does not adjust: import compression shuts production and auto-devaluation does not restore
+  exports. Unemployment reaches 72%. This is an **engine fault** in the crisis dynamics, and it also fails
+  `gate_rigid_peg_stress`.
+- The signed India clearing account (D-157) was the obvious bridge. Switched on, it collapsed every variant, including the
+  one without debt service. The likely cause is that it removes all discipline on the India balance. It is left off, and
+  how it should work needs designing.
+
+**The RBK interest question (from 9A).** It is not a threshold bug.
+- The RBK holds government bonds only in month 1 (6.2 lakh of interest); after that it remits its refinance earnings.
+- In 9A's configuration the economy ran at cover 2.3-2.5, where any perturbation of a few lakh changes late-run inflation.
+  With 9A.5's settings, switching RBK interest off changes nothing.
+- So it was path sensitivity on the reserve knife edge.
+
+## 4. Test changes on the branch
+- `licence_ramp_has_no_cliff`: bound 0.08 per 0.04 months. The narrower 3.5-month band puts luxury's smoothstep peak at
+  0.071; the old band jumped 0.29.
+- `test_ext_debt_aid_service_and_arrears`: accounts for the baseline aid loan.
+- `test_cutover_food_share_gdp_and_cpi_drift`: checks GDP against v3 net of its autonomous traded demand, and prints the
+  raw gap.
+
+## 5. Choices for you
+1. **v3's India settlement.** How should Kerala's India trade be financed in the engine? Options: an explicit
+   central/settlement inflow sized like v3's (a dated lever, `ext.india_settle_lakh_pm`); a bounded clearing account (a
+   credit limit and settlement rule); or treat v3's figure as part of the pre-independence arrangements and let the
+   balance of payments bind.
+2. **The crisis dynamics.** Fix the zero-reserve collapse (import compression, devaluation pass-through to exports) as its
+   own build before re-running 9A.5?
+3. **GDP parity.** Accept comparing against v3 net of its autonomous demand Z (-3.3%), or give the engine counterparts:
+   retail margins, own-account firewood, and an imputed plantation and coconut demand?
+4. **The flagged 1961 plants** (cement, TELK, HMT-type capital goods, tyres, steel): research their dates.
