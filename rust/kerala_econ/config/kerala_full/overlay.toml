@@ -18,7 +18,7 @@ wage_bridge_on = false
 # the managed crawl (fx.regime 1) leans against reserve cover away from the safe level.
 "rbk.sterilise_share" = { default = 0.75, changes = [] }
 "rbk.res_target_mult" = { default = 1.25, changes = [] }
-"fx.crawl_cover_k" = { default = 0.02, changes = [] }
+"fx.crawl_cover_k" = { default = 0.008, changes = [] }
 
 [fiscal]
 plan_good = "svc_public_admin"
@@ -111,6 +111,9 @@ unlocked_world_growth = 0.09
 # month), on unrest above 1.25 times the normal level only; weight ESTIMATE 0.5 per unit of excess intensity.
 strike_rep_on = true
 w_strike = 0.5
+# Pre-9A (D-143, user 2026-11-30): an opened export line under 70% six-month mean utilisation takes FDI in proportion to
+# (u / 0.70)^2; the rest goes to the other FDI recipes (FDI over-built the glove lines: 24% in Gate B's year 15).
+util_route_thresh = 0.70
 
 [labour]
 # Milestone 7.5 (D-115, replaces D-107's enlarged reserve): the general divisions' labour force comes from the data
@@ -260,12 +263,25 @@ shares = { staple_food = 0.03, protein_fresh_food = 0.085, processed_food_bev = 
 # Milestone 7.5 (D-117): reserve cover is now the RBK's own FX over the import bill (v3's cover basis, about 3.2 months
 # in 1962), so the licence band is re-centred on it: full licences from 3.5 months (was 6), the halt still at 2.5.
 [fx]
-cover_safe_months = 3.0
+# Pre-9A (D-142, user 2026-11-30): the razor-thin 3.0 -> 2.5 band is replaced by wide smoothstep ramps from 4.0 months
+# (full licences) to 2.0 (the halt). Consumer licences keep a 0.40 floor above 2.5 months; under 2.5 the floors ease
+# smoothly to the hard rationing floors at 2.0.
+cover_safe_months = 4.0
+cover_halt_months = 2.0
+licence_ramp = "smoothstep"
+licence_ration_months = 2.5
+licence_soft_floor = [1.0, 0.5, 0.25, 0.40, 0.0]
 # D-118: licences close a quarter of the gap to the rule a month, and the import bill is a six-month average.
 licence_adjust = 0.25
 cif_ema_alpha = 0.15
-# The crawl leans against cover above 4.5 months (the licence band's 3.0 would appreciate whenever licences are free).
+# Pre-9A (D-141, user 2026-11-30): a nominal anchor for the crawl. The cover term is zero between 2.5 and 5.5 months and
+# leans only on the excess outside (`fx.crawl_cover_k` 0.008); the inflation gap passes through at 40% (partial PPP,
+# was the full crawl_speed 0.5), and the crawl moves at most 8% a year unless cover is under the 2.0-month halt.
 crawl_cover_target = 4.5
+cover_band_lo = 2.5
+cover_band_hi = 5.5
+crawl_ppp_weight = 0.40
+max_crawl_annual = 0.08
 
 # Milestone 7.5 (D-119): export-oriented demand-led lines (opened path lines, and goods selling half or more abroad)
 # plan to export orders priced at world parity against their unit cost; a free-trade zone clears their imported

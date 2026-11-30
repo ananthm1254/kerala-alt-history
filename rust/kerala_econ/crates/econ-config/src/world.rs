@@ -40,6 +40,70 @@ pub struct FxParams {
     pub licence_halt_hard: f64,
     #[serde(default = "d_lic_months")]
     pub licence_halt_months: u32,
+    /// Pre-9A (D-141): the crawl's cover deadband, months. Inside `[cover_band_lo, cover_band_hi]` the cover term is
+    /// zero; outside it leans on the excess over the nearer edge, relative to that edge. Off while `hi <= lo`
+    /// (default 0/0: the old term against `crawl_cover_target`).
+    #[serde(default)]
+    pub cover_band_lo: f64,
+    #[serde(default)]
+    pub cover_band_hi: f64,
+    /// Pre-9A (D-141): weight of the inflation gap in the crawl (partial PPP pass-through). None = `crawl_speed`.
+    #[serde(default)]
+    pub crawl_ppp_weight: Option<f64>,
+    /// Pre-9A (D-141): the most the crawl moves in a year (log), relaxed to `max_monthly_move` only while cover is
+    /// under `cover_halt_months`. 0 = no cap.
+    #[serde(default)]
+    pub max_crawl_annual: f64,
+    /// Pre-9A (D-142): `"staggered"` (default: each class ramps linearly over a quarter of the band) or
+    /// `"smoothstep"` (wide overlapping smoothstep ramps over the whole band, with a soft floor above
+    /// `licence_ration_months` that eases smoothly to `licence_floor` at `cover_halt_months`).
+    #[serde(default = "d_ramp")]
+    pub licence_ramp: String,
+    #[serde(default)]
+    pub licence_ration_months: f64,
+    /// Soft floor by class above `licence_ration_months` (None = `licence_floor`).
+    #[serde(default)]
+    pub licence_soft_floor: Option<[f64; 5]>,
+}
+
+fn d_ramp() -> String {
+    "staggered".into()
+}
+
+impl FxParams {
+    /// Pre-9A (D-142): the licence a class's rule aims at for `months` of reserve cover.
+    pub fn licence_target(&self, class: usize, months: f64) -> f64 {
+        if class == 0 {
+            return 1.0;
+        }
+        let span = (self.cover_safe_months - self.cover_halt_months).max(1e-12);
+        let x = ((months - self.cover_halt_months) / span).clamp(0.0, 1.0);
+        let position = match class {
+            4 => 3.0, // luxury goes first
+            3 => 2.0, // consumer
+            2 => 1.0, // capital machinery
+            _ => 0.0, // intermediate
+        };
+        let hard = self.licence_floor[class];
+        if self.licence_ramp != "smoothstep" {
+            let ramp = (4.0 * x - position).clamp(0.0, 1.0);
+            return hard + (1.0 - hard) * ramp;
+        }
+        let smooth = |z: f64| {
+            let z = z.clamp(0.0, 1.0);
+            z * z * (3.0 - 2.0 * z)
+        };
+        let a = position / 6.0;
+        let s = smooth((x - a) / (1.0 - a));
+        let soft = self.licence_soft_floor.map(|f| f[class]).unwrap_or(hard).max(hard);
+        let ration = self.licence_ration_months.max(self.cover_halt_months);
+        let floor = if ration > self.cover_halt_months {
+            hard + (soft - hard) * smooth((months - self.cover_halt_months) / (ration - self.cover_halt_months))
+        } else {
+            soft
+        };
+        floor + (1.0 - floor) * s
+    }
 }
 
 fn one() -> f64 {

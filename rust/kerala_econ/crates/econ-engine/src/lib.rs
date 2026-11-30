@@ -21,7 +21,7 @@ mod policy;
 mod works;
 
 /// Snapshot format tag; blobs of another layout are refused.
-const SNAPSHOT_TAG: &[u8; 4] = b"KE14";
+const SNAPSHOT_TAG: &[u8; 4] = b"KE15";
 
 const TINY: f64 = 1e-12;
 
@@ -927,6 +927,7 @@ impl Engine {
             st.finance.util_ema[i] = u + cfg.firms.util_ema_alpha * (st.rec_util[i] - u);
         }
         capital::track_infra(cfg, st, levers);
+        capital::track_fdi_util(cfg, st);
 
         // Household portfolio, then the Treasury's shortfall.
         let all_loans: f64 = (0..nb).map(|b| fin::bank_loans(&st.finance, b)).sum();

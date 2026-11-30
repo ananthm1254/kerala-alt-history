@@ -306,6 +306,10 @@ pub struct FdiParams {
     pub strike_rep_band: f64,
     #[serde(default)]
     pub w_strike: f64,
+    /// Pre-9A (D-143): an opened export line whose six-month mean utilisation is under this gets FDI in proportion to
+    /// `(u / thresh)^2`; the money it does not take goes to the other FDI recipes (0 = off).
+    #[serde(default)]
+    pub util_route_thresh: f64,
 }
 
 fn d_rep_up() -> f64 {

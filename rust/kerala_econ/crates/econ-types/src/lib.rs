@@ -363,6 +363,9 @@ pub struct FinanceState {
     pub infra_util_ema: Vec<f64>,
     #[serde(default)]
     pub infra_fill_ema: Vec<f64>,
+    /// Pre-9A (D-143, `fdi.util_route_thresh`): six-month mean utilisation by recipe that FDI routing reads (empty = off).
+    #[serde(default)]
+    pub fdi_util_ema: Vec<f64>,
 }
 
 /// State of the fiscal rule, the pay index and the plan envelope.

@@ -142,14 +142,40 @@ pub fn step(
             // Milestone 7 (D-106): reserve cover above the safe level slows the crawl or appreciates; below, it
             // depreciates: `fx.crawl_cover_k` a year times the gap relative to the safe level (0 = the inflation rule).
             let k = levers[l.crawl_cover_k];
-            let cover_gap = if k != 0.0 && ws.cif_ema > TINY {
-                let reserves = st.ledger.get(econ_types::Institution::Rbk, econ_types::Instrument::Fx);
-                let safe = if w.fx.crawl_cover_target > 0.0 { w.fx.crawl_cover_target } else { w.fx.cover_safe_months }.max(TINY);
-                k * ((safe - reserves / ws.cif_ema) / safe).clamp(-2.0, 1.0) / 12.0
+            let f = &w.fx;
+            let cover = if ws.cif_ema > TINY {
+                Some(st.ledger.get(econ_types::Institution::Rbk, econ_types::Instrument::Fx) / ws.cif_ema)
             } else {
-                0.0
+                None
             };
-            let rate = ws.fx_rate * (w.fx.crawl_speed * gap + cover_gap).clamp(-w.fx.max_monthly_move, w.fx.max_monthly_move).exp();
+            let cover_gap = match cover {
+                Some(c) if k != 0.0 => {
+                    // Pre-9A (D-141): a deadband; outside it only the excess over the nearer edge counts.
+                    let rel = if f.cover_band_hi > f.cover_band_lo {
+                        let (lo, hi) = (f.cover_band_lo.max(TINY), f.cover_band_hi.max(TINY));
+                        if c < lo {
+                            (lo - c) / lo
+                        } else if c > hi {
+                            (hi - c) / hi
+                        } else {
+                            0.0
+                        }
+                    } else {
+                        let safe = if f.crawl_cover_target > 0.0 { f.crawl_cover_target } else { f.cover_safe_months }.max(TINY);
+                        (safe - c) / safe
+                    };
+                    k * rel.clamp(-2.0, 1.0) / 12.0
+                }
+                _ => 0.0,
+            };
+            let ppp = f.crawl_ppp_weight.unwrap_or(f.crawl_speed);
+            let mut step = (ppp * gap + cover_gap).clamp(-f.max_monthly_move, f.max_monthly_move);
+            // Pre-9A (D-141): a yearly ceiling on the crawl, lifted only in a cover crisis.
+            if f.max_crawl_annual > 0.0 && cover.map_or(true, |c| c >= f.cover_halt_months) {
+                let cap = f.max_crawl_annual.ln_1p() / 12.0;
+                step = step.clamp(-cap, cap);
+            }
+            let rate = ws.fx_rate * step.exp();
             // Milestone 8: a competitive floor (`fx.min_rate`, rupees per unit; 0 = none): reserves that would push the
             // rupee above it are bought and held (and sterilised by `rbk.sterilise_share`).
             rate.max(levers[l.fx_min_rate].max(0.0))
@@ -537,18 +563,9 @@ pub fn close(cfg: &CompiledConfig, ws: &mut WorldState, levers: &[f64], exports:
     }
     ws.cif_ema = if ws.cif_ema < 0.0 { cif } else { ws.cif_ema + f.cif_ema_alpha * (cif - ws.cif_ema) };
     let months = if ws.cif_ema > TINY { (reserves / ws.cif_ema).min(999.0) } else { 999.0 };
-    let span = (f.cover_safe_months - f.cover_halt_months).max(TINY);
-    let x = ((months - f.cover_halt_months) / span).clamp(0.0, 1.0);
-    // Classes lose licences from luxury down: each ramps over one quarter of the band. Food holds while reserves last.
+    // Classes lose licences from luxury down (`FxParams::licence_target`). Food holds while reserves last.
     for class in 1..FX_CLASSES {
-        let position = match class {
-            4 => 3.0, // luxury goes first
-            3 => 2.0, // consumer
-            2 => 1.0, // capital machinery
-            _ => 0.0, // intermediate
-        };
-        let ramp = (4.0 * x - position).clamp(0.0, 1.0);
-        let target = f.licence_floor[class] + (1.0 - f.licence_floor[class]) * ramp;
+        let target = f.licence_target(class, months);
         ws.licence[class] += f.licence_adjust.clamp(0.0, 1.0) * (target - ws.licence[class]);
     }
     // The squeeze: the non-food classes' licence weighted by their opening import bill (equal weights without one).

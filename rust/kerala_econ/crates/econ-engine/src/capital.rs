@@ -867,6 +867,25 @@ pub(crate) fn track_infra(cfg: &CompiledConfig, st: &mut EconState, levers: &[f6
     }
 }
 
+/// Pre-9A (D-143, `fdi.util_route_thresh`): six-month mean utilisation of each FDI recipe. A recipe with no working
+/// plant reads 1 (nothing to saturate yet), so a new line's mean starts full and settles to its real use.
+pub(crate) fn track_fdi_util(cfg: &CompiledConfig, st: &mut EconState) {
+    if cfg.fdi.util_route_thresh <= 0.0 {
+        return;
+    }
+    let nr = cfg.recipes.len();
+    let u = |st: &EconState, r: usize| if st.rec_capacity[r] > TINY { st.rec_util[r] } else { 1.0 };
+    if st.finance.fdi_util_ema.len() != nr {
+        st.finance.fdi_util_ema = (0..nr).map(|r| u(st, r)).collect();
+        return;
+    }
+    let a = 2.0 / 7.0;
+    for r in 0..nr {
+        let x = u(st, r);
+        st.finance.fdi_util_ema[r] += a * (x - st.finance.fdi_util_ema[r]);
+    }
+}
+
 /// Milestone 8 (`soe.auto_infra_on`): each review (`firms.auto_infra_review_months`) the state operator of a tagged
 /// infrastructure recipe running hot (mean utilisation over `soe.auto_infra_util_thresh`) or short (mean fill under
 /// `soe.auto_infra_fill_thresh`) orders the plant that brings utilisation back to the threshold at full fill, with
@@ -982,7 +1001,25 @@ pub(crate) fn foreign_investment(
     let route = if unlocked.is_empty() { 0.0 } else { cfg.fdi.unlocked_route_share.clamp(0.0, 1.0) };
     let route = if others.is_empty() && !unlocked.is_empty() { 1.0 } else { route };
     let mut plan: Vec<(usize, f64)> = Vec::new();
-    if route > 0.0 {
+    // Pre-9A (D-143): an opened line running under `fdi.util_route_thresh` over six months takes FDI in proportion to
+    // `(u / thresh)^2`; what it leaves goes to the other FDI recipes.
+    let thr = cfg.fdi.util_route_thresh;
+    let weight = |i: usize| {
+        if thr > 0.0 && st.finance.fdi_util_ema.len() == cfg.recipes.len() {
+            (st.finance.fdi_util_ema[i] / thr).clamp(0.0, 1.0).powi(2)
+        } else {
+            1.0
+        }
+    };
+    if route > 0.0 && thr > 0.0 {
+        let w: Vec<f64> = unlocked.iter().map(|&i| weight(i)).collect();
+        let n = unlocked.len() as f64;
+        let to_lines = paid * route * w.iter().sum::<f64>() / n;
+        plan.extend(unlocked.iter().zip(&w).map(|(&i, wi)| (i, paid * route * wi / n)));
+        if !others.is_empty() {
+            plan.extend(others.iter().map(|&i| (i, (paid - to_lines) / others.len() as f64)));
+        }
+    } else if route > 0.0 {
         plan.extend(unlocked.iter().map(|&i| (i, paid * route / unlocked.len() as f64)));
         plan.extend(others.iter().map(|&i| (i, paid * (1.0 - route) / others.len().max(1) as f64)));
     } else {
