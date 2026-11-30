@@ -14,6 +14,7 @@ use econ_world as world;
 
 mod calibrate;
 mod directives;
+mod external;
 pub mod ensemble;
 mod capital;
 mod init;
@@ -672,6 +673,7 @@ impl Engine {
         // Maintenance is spent on the plant that has just worked; it is paid when the month's books close.
         firms::maintain(cfg, &mut st.finance.companies, st.cpi, levers[cfg.core.maint_scale]);
         capital::settle(cfg, st, levers, &mut m, &mut new_wc);
+        external::sovereign(cfg, st, levers, &mut m);
         capital::auctions(cfg, st, levers, &mut m);
         capital::auto_infra(cfg, st, levers, &mut m);
         capital::invest(cfg, st, levers, &mut m, pi_year, &mut new_term);
@@ -816,14 +818,24 @@ impl Engine {
         let (mut export_duty, mut slide_duty, mut subsidy_paid) = (0.0, 0.0, 0.0);
         let mut region_exports = vec![0.0; nw];
         let mut region_imports = vec![0.0; nw];
+        // Milestone 9A: trade with the clearing region, Rs lakh (exports less imports), when it settles in clearing rupees.
+        let clearing = if cfg.world.trade.bilateral_clearing_on {
+            cfg.world.regions.iter().position(|r| r.id == cfg.world.trade.clearing_region)
+        } else {
+            None
+        };
+        let mut clearing_net = 0.0;
         // By good: export earnings with the grower subsidy, and the duties on exports.
         let (mut abroad_value, mut abroad_tax) = (vec![0.0; ng], vec![0.0; ng]);
         for g in 0..ng {
             let mut fob_g = 0.0;
             for r in 0..nw {
                 let reg = &cfg.world.regions[r];
-                let border = quote.fx_rate * reg.fx_rel_base * quote.price[g];
+                let border = quote.fx_rate * reg.fx_rel_base * quote.region_fx[r] * quote.price[g];
                 let fob = ex[g][r] * (border - reg.base_freight).max(0.0);
+                if clearing == Some(r) {
+                    clearing_net += fob - im[g][r] * (border + reg.base_freight);
+                }
                 fob_g += fob;
                 import_cost += im[g][r] * (border + reg.base_freight);
                 tariff_paid += im[g][r] * border * tariff * (1.0 - duty_free[g]);
@@ -848,6 +860,7 @@ impl Engine {
             abroad_tax[g] = duty + slide;
         }
         external_flow(st, Firm, export_value - import_cost);
+        st.world.clearing_bal += clearing_net;
         st.ledger.transfer(Firm, Gov, Dep, tariff_paid + export_duty + slide_duty);
         st.ledger.transfer(Gov, Firm, Dep, subsidy_paid);
         st.firm_surplus = hr.market_net + gov_goods + procurement + export_value + subsidy_paid
@@ -946,8 +959,10 @@ impl Engine {
         let gold_licence = st.world.licence[4].min(levers[cfg.core.gold_cap]);
         let gold_limit = world::fx_headroom(cfg, st.ledger.get(Rbk, Fx));
         let small_before = st.ledger.get(Hh, SmallSav);
+        let held_before = fin::holdings(&st.ledger, 0.0);
         let folio =
             fin::rebalance(cfg, &mut st.ledger, &mut st.finance, target, gold_price, gold_licence, gold_limit);
+        let held_after = fin::holdings(&st.ledger, 0.0);
         st.fiscal.small_savings_inflow = st.ledger.get(Hh, SmallSav) - small_before;
         // Gold bought leaves the cells' financial wealth, most from the classes that favour it.
         let mut weights: Vec<f64> = (0..N_CELLS)
@@ -962,6 +977,15 @@ impl Engine {
         for (w, x) in st.hh_wealth.iter_mut().zip(&weights) {
             *w -= folio.gold_import * x / total.max(TINY);
         }
+        // Milestone 9A: the class book follows the portfolio's moves; then any chitty crash (`inf.claim_writeoff`).
+        let mut gold_w = [0.0; fin::N_CLASSES];
+        for (i, x) in weights.iter().enumerate() {
+            gold_w[cell_dims(i).3] += x;
+        }
+        let mut delta = [0.0; N_ASSETS];
+        (0..4).for_each(|a| delta[a] = held_after[a] - held_before[a]);
+        external::class_rebalance(st, &class_portfolio, delta, folio.gold_import / gold_price.max(TINY), &gold_w);
+        let chitty_lost = external::chitty_writeoff(cfg, st, levers[cfg.core.inf_writeoff]);
         let monetised = fin::fund_deficit(cfg, &mut st.ledger, &mut st.finance, levers);
         let sterilised = fin::sterilise(cfg, &mut st.ledger, levers);
         let resolved = policy::resolve_banks(cfg, st, levers);
@@ -1028,8 +1052,11 @@ impl Engine {
         }
         // Milestone 8.5 (D-52 audit): what was put back, summed over the run.
         st.cum_hh_rounding_adj += drift;
+        external::class_settle(st);
+        let class_recon = external::class_recon(st);
 
-        let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost, st.ledger.get(Rbk, Fx));
+        let usable = world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx));
+        let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost, usable);
         // Milestone 8: where purchasing power stands (wage bills where plant stands, the public payroll, remittances
         // by division) and, under `spatial.service_clustering_on`, where the consumer services' demand goes.
         let clustering = cfg.spatial.on && cfg.spatial.p.service_clustering_on;
@@ -1076,7 +1103,7 @@ impl Engine {
             cpi: st.cpi,
             cpi_yoy,
             fiscal_revenue: inc.tax + hr.sales_tax + hr.ration_paid + tariff_paid + export_duty + slide_duty
-                + m.corp_tax + m.soe_dividends,
+                + m.corp_tax + m.soe_dividends + m.ext_grant + m.rbk_remit,
             fiscal_expenditure: public + gov_goods + procurement + subsidy_paid + m.gov_interest + m.gov_grants
                 + nationalisation_comp
                 + w.gov_spend,
@@ -1118,6 +1145,7 @@ impl Engine {
                     || m.banks.iter().any(|b| !b.merged && b.car < cfg.finance.car_halt),
                 fiscal_monetisation: st.finance.monetised
                     > cfg.finance.monetise_warn * st.finance.borrowed.max(TINY),
+                ext_debt_arrears: m.ext_arrears,
             },
             companies: std::mem::take(&mut m.companies),
             banks: std::mem::take(&mut m.banks),
@@ -1143,6 +1171,17 @@ impl Engine {
             capex_fill: m.capex_fill,
             fx_floor_binding: m.fx_bound,
             class_portfolio,
+            ext_debt: st.ledger.get(Row, ExtDebt),
+            ext_aid_grant: m.ext_grant,
+            ext_aid_loan: m.ext_loan,
+            ext_debt_service: m.ext_service_paid,
+            ext_interest: m.ext_interest,
+            rbk_bond_interest: m.rbk_interest,
+            rbk_remit: m.rbk_remit,
+            clearing_bal: st.world.clearing_bal,
+            chitty_writeoff: chitty_lost,
+            hh_class_assets: st.hh_class_assets.to_vec(),
+            hh_class_recon_err: class_recon,
             ..Default::default()
         };
         out.fiscal_balance = out.fiscal_revenue - out.fiscal_expenditure;

@@ -66,6 +66,10 @@ pub struct FxParams {
     pub licence_soft_floor: Option<[f64; 5]>,
 }
 
+fn d_clear_region() -> String {
+    "ussr_comecon".into()
+}
+
 fn d_ramp() -> String {
     "staggered".into()
 }
@@ -135,6 +139,12 @@ pub struct TradeParams {
     pub export_orders_on: bool,
     #[serde(default = "d_eo_elast")]
     pub export_order_elast: f64,
+    /// Milestone 9A: trade with `clearing_region` settles in non-convertible clearing rupees (`WorldState::clearing_bal`);
+    /// a positive balance does not count as usable reserves (cover, the crawl, debt service). Off by default.
+    #[serde(default)]
+    pub bilateral_clearing_on: bool,
+    #[serde(default = "d_clear_region")]
+    pub clearing_region: String,
     #[serde(default = "d_eo_u0")]
     pub export_order_u0: f64,
     #[serde(default = "d_eo_margin")]

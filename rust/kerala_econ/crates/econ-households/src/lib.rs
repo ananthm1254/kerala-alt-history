@@ -105,6 +105,9 @@ pub fn subsistence_rs(cfg: &CompiledConfig, cell: usize) -> f64 {
 /// Need shares of spending at a standard of living, interpolated between the two bracketing tiers.
 pub fn need_shares(cfg: &CompiledConfig, sol: f64, out: &mut [f64]) {
     let t = &cfg.sol_tiers;
+    // Milestone 9A (D-145): the tiers' axis on the engine's SoL scale.
+    let k = cfg.households.need_sol_scale;
+    let sol = if k > 0.0 { sol / k } else { sol };
     let hi = t.partition_point(|x| x.sol <= sol);
     let (a, b, u) = if hi == 0 {
         (0, 0, 0.0)

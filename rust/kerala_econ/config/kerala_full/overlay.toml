@@ -19,6 +19,10 @@ wage_bridge_on = false
 "rbk.sterilise_share" = { default = 0.75, changes = [] }
 "rbk.res_target_mult" = { default = 1.25, changes = [] }
 "fx.crawl_cover_k" = { default = 0.008, changes = [] }
+# Milestone 9A: the RBK earns the bond rate on its government bonds and remits 85% of its profit each January (D-35).
+# Recorded world prices (`world_history_1960_1980.csv`) stay off here; historical and live runs set the lever to 1.
+"rbk.bond_interest_on" = { default = 1.0, changes = [] }
+"world.recorded_prices_on" = { default = 0.0, changes = [] }
 
 [fiscal]
 plan_good = "svc_public_admin"
@@ -94,6 +98,11 @@ cluster_goods = ["svc_trade_retail", "svc_hospitality_tour", "svc_health_private
 [households]
 sol_adoption_on = true
 unlock_ramp_months = 24
+# Milestone 9A (D-145): 63% of persons open at SoL 2.5-6 on the engine's scale, where the tiers put food and fuel at
+# 20-39% of spending. `need_food_share_target` rescales the tiers' axis at boot to the NSS 16th round's 68-72%; at 0.70 it
+# matches v3's agricultural value added (2,101 against 2,061) but farm wages then push year-1 CPI up 39% (the farm
+# recipes' labour against the 1961 workforce), so it stays OFF here until the catalogue's labour audit (phase9A_REPORT.md).
+food_needs = ["staple_food", "protein_fresh_food", "processed_food_bev", "fuel_cooking_power"]
 
 [fdi]
 # Milestone 7 (D-109, ESTIMATE): the regional pool of export FDI at the scale of a Rs 5,000-6,000 lakh a month economy,
@@ -282,6 +291,13 @@ cover_band_lo = 2.5
 cover_band_hi = 5.5
 crawl_ppp_weight = 0.40
 max_crawl_annual = 0.08
+# Milestone 9A: World Bank Pink Sheet indices for rubber, tea, coffee, coconut oil and rice, 1960-80 (cutover = 1;
+# tools/gen_econ_rs_world_history.py), read only under `world.recorded_prices_on`.
+price_history_csv = "world_history_1960_1980.csv"
+
+# Milestone 9A: bank haircuts and chitty crashes fall on the classes by their deposits and chitty claims.
+[portfolio]
+class_incidence_on = true
 
 # Milestone 7.5 (D-119): export-oriented demand-led lines (opened path lines, and goods selling half or more abroad)
 # plan to export orders priced at world parity against their unit cost; a free-trade zone clears their imported

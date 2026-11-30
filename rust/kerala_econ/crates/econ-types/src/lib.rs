@@ -22,6 +22,10 @@ pub const FX_CLASSES: usize = 5;
 pub struct WorldState {
     /// Rupees per foreign unit; 1 at the cutover.
     pub fx_rate: f64,
+    /// Milestone 9A (`world.bilateral_clearing_on`): the rupee-trade clearing balance with the clearing region, Rs
+    /// lakh (exports less imports since the cutover; positive = owed to Kerala, not convertible).
+    #[serde(default)]
+    pub clearing_bal: f64,
     pub shock: Vec<f64>,
     /// `[commodity * regions + region]`.
     pub rival_supply: Vec<f64>,
@@ -199,6 +203,9 @@ pub struct HaltFlags {
     pub fx_licence_squeeze: bool,
     pub bank_stress: bool,
     pub fiscal_monetisation: bool,
+    /// Milestone 9A: external debt service the usable reserves could not cover this month.
+    #[serde(default)]
+    pub ext_debt_arrears: bool,
 }
 
 /// Household assets: currency, deposits, small savings, chitty and informal claims, gold.
@@ -363,6 +370,9 @@ pub struct FinanceState {
     pub infra_util_ema: Vec<f64>,
     #[serde(default)]
     pub infra_fill_ema: Vec<f64>,
+    /// Milestone 9A (`rbk.bond_interest_on`): the RBK's net worth after its last profit remittance.
+    #[serde(default)]
+    pub rbk_nw_mark: Option<f64>,
     /// Pre-9A (D-143, `fdi.util_route_thresh`): six-month mean utilisation by recipe that FDI routing reads (empty = off).
     #[serde(default)]
     pub fdi_util_ema: Vec<f64>,
@@ -521,6 +531,13 @@ pub struct EconState {
     /// Milestone 8.5 (D-52 audit): the signed sum of the monthly HH-3 rounding put back into cell wealth.
     #[serde(default)]
     pub cum_hh_rounding_adj: f64,
+    /// Milestone 9A: households' financial assets by class `[class][Cur, Dep, SmallSav, InfClaim, gold quantity]`; each
+    /// column sums to the ledger's household holding (gold: `finance.gold_qty`). Deposits are the residual of the
+    /// class's cell wealth plus its constant share of the opening gap (`hh_class_gap`).
+    #[serde(default)]
+    pub hh_class_assets: [[f64; N_ASSETS]; 6],
+    #[serde(default)]
+    pub hh_class_gap: [f64; 6],
 
     pub cpi: f64,
     /// CPI of the last 12 months, indexed by calendar month - 1.
@@ -752,6 +769,20 @@ pub struct MonthlyOutput {
     pub fx_floor_binding: bool,
     /// Target portfolio shares of each household class.
     pub class_portfolio: Vec<[f64; N_ASSETS]>,
+    /// Milestone 9A: external public debt (Rs lakh), this month's aid (grant, loan), service paid and interest
+    /// accrued; the RBK's bond interest and profit remitted; the rupee-trade clearing balance; households' chitty
+    /// claims written off; the class asset book and its largest column gap to the ledger.
+    pub ext_debt: f64,
+    pub ext_aid_grant: f64,
+    pub ext_aid_loan: f64,
+    pub ext_debt_service: f64,
+    pub ext_interest: f64,
+    pub rbk_bond_interest: f64,
+    pub rbk_remit: f64,
+    pub clearing_bal: f64,
+    pub chitty_writeoff: f64,
+    pub hh_class_assets: Vec<[f64; N_ASSETS]>,
+    pub hh_class_recon_err: f64,
     /// Labour by division (`LabourId` order): labour force, plant and construction jobs, public posts, informal
     /// work, open unemployment rate, wage index and the share of demand staffed.
     pub labour_force: Vec<f64>,

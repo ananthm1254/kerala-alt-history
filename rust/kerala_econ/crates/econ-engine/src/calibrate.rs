@@ -56,6 +56,57 @@ fn household_spend(cfg: &CompiledConfig, levers: &[f64]) -> Vec<f64> {
     spend_by_good
 }
 
+/// The opening cells' SoL and spending under the cutover spend rule (`household_spend`'s rule).
+fn opening_sol(cfg: &CompiledConfig, levers: &[f64]) -> Vec<(f64, f64)> {
+    let b = &cfg.buffer;
+    let price: Vec<f64> = cfg.goods.iter().map(|g| g.base_price).collect();
+    let cons = hh::consumer_prices(cfg, &price, levers);
+    let p_floor = hh::floor_price(cfg, &cons, levers);
+    (0..N_CELLS)
+        .map(|i| {
+            let k = cell_dims(i).3;
+            let ye = cfg.cells.income0[i];
+            let wealth = cfg.cells.wealth0.get(i).copied().unwrap_or(12.0 * b.by_class.lambda[k] * ye);
+            let floor = cfg.cells.adult_equiv[i] * hh::subsistence_rs(cfg, i) * p_floor / LAKH;
+            let spend = (floor + b.by_class.alpha1[k] * (ye - floor).max(0.0)).min(ye + b.draw_psi * wealth);
+            (spend * LAKH / (cfg.cells.adult_equiv[i] * hh::subsistence_rs(cfg, i)), spend)
+        })
+        .collect()
+}
+
+/// Milestone 9A (D-145, `households.need_food_share_target`): the tier-axis scale at which the opening households
+/// spend the target share of their budgets on the food and fuel needs (bisection on the log scale; the share falls
+/// as the scale shrinks). Returns the share reached.
+pub(crate) fn solve_need_scale(cfg: &mut CompiledConfig, levers: &[f64]) -> f64 {
+    let target = cfg.households.need_food_share_target;
+    let food: Vec<usize> = cfg.households.food_needs.iter().filter_map(|n| cfg.need_id(n)).collect();
+    if target <= 0.0 || food.is_empty() {
+        return 0.0;
+    }
+    let cells = opening_sol(cfg, levers);
+    let mut shares = vec![0.0; cfg.needs.len()];
+    let mut share_at = |cfg: &mut CompiledConfig, k: f64| {
+        cfg.households.need_sol_scale = k;
+        let (mut num, mut den) = (0.0, 0.0);
+        for &(sol, spend) in &cells {
+            hh::need_shares(cfg, sol, &mut shares);
+            num += spend * food.iter().map(|&n| shares[n]).sum::<f64>();
+            den += spend;
+        }
+        num / den.max(TINY)
+    };
+    let (mut lo, mut hi) = (0.25_f64.ln(), 8.0_f64.ln());
+    for _ in 0..60 {
+        let mid = 0.5 * (lo + hi);
+        if share_at(cfg, mid.exp()) < target {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    share_at(cfg, (0.5 * (lo + hi)).exp())
+}
+
 /// Materials, in units, that construction asks for at the cutover: replacement of the plant and private houses.
 fn construction_demand(cfg: &CompiledConfig, levers: &[f64], cap: &[f64], income: f64) -> Vec<f64> {
     let mut d = vec![0.0; cfg.goods.len()];
@@ -158,6 +209,7 @@ pub(crate) fn calibrate_with(cfg: &mut CompiledConfig, levers: &[f64], corr: &[f
     for _round in 0..60 {
         let income: f64 = cfg.cells.income0.iter().sum();
         solve_res_share(cfg, income);
+        solve_need_scale(cfg, levers);
         let mut fin = household_spend(cfg, levers);
         fin[cfg.plan_good] += cfg.fiscal.min_share_gdp * income / cfg.goods[cfg.plan_good].base_price;
         for (f, c) in fin.iter_mut().zip(construction_demand(cfg, levers, &cap, income)) {

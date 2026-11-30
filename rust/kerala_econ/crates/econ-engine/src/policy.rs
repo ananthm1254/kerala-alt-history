@@ -12,9 +12,9 @@ const TINY: f64 = 1e-12;
 use Institution::*;
 use Instrument::*;
 
-/// Gross public debt the Treasury has issued: bonds and small savings.
+/// Gross public debt the Treasury has issued: bonds, small savings and (Milestone 9A) external debt.
 pub(crate) fn public_debt(st: &EconState) -> f64 {
-    -(st.ledger.get(Gov, GovBond) + st.ledger.get(Gov, SmallSav))
+    -(st.ledger.get(Gov, GovBond) + st.ledger.get(Gov, SmallSav) + st.ledger.get(Gov, ExtDebt))
 }
 
 /// The debt rule. Each January and July the tax multiplier steps up while debt is above its target share of
@@ -166,8 +166,12 @@ pub(crate) fn resolve_banks(cfg: &CompiledConfig, st: &mut EconState, levers: &[
         let uninsured = (1.0 - r.insured_share) * st.finance.banks[b].deposit_share * depositors;
         let lost = shortfall.min(uninsured).max(0.0);
         let hh_loss = lost * households / depositors.max(TINY);
-        // Households: out of deposits and out of cell wealth, pro rata.
-        let cuts = pro_rata(st.hh_wealth.iter().copied(), hh_loss);
+        // Households: out of deposits and out of cell wealth, pro rata (Milestone 9A: by the classes' deposits first).
+        let cuts = if cfg.portfolio.class_incidence_on {
+            crate::external::class_incidence(st, 1, hh_loss)
+        } else {
+            pro_rata(st.hh_wealth.iter().copied(), hh_loss)
+        };
         let hh_loss: f64 = cuts.iter().sum();
         st.ledger.issue(Hh, Bank, Dep, -hh_loss);
         st.hh_wealth.iter_mut().zip(&cuts).for_each(|(w, x)| *w -= x);

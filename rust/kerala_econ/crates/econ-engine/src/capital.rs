@@ -54,6 +54,14 @@ pub(crate) struct Month {
     pub strike_intensity: f64,
     pub auto_infra_starts: f64,
     pub auto_infra_capex: f64,
+    /// Milestone 9A (`external::sovereign`).
+    pub ext_grant: f64,
+    pub ext_loan: f64,
+    pub ext_interest: f64,
+    pub ext_service_paid: f64,
+    pub ext_arrears: bool,
+    pub rbk_interest: f64,
+    pub rbk_remit: f64,
 }
 
 /// A bank lends to a company (negative: is repaid). `term` picks the loan book.

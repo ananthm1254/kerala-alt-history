@@ -91,6 +91,8 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         ledger.issue(Gov, Bank, Dep, o.gov_deposits);
         ledger.issue(Rbk, Row, Fx, o.fx_reserves);
         ledger.issue(Bank, Rbk, Res, o.fx_reserves);
+        // Milestone 9A: the external public debt, Row's claim on the Treasury.
+        ledger.issue(Row, Gov, ExtDebt, o.gov_ext_debt);
         let wc: f64 = companies.iter().map(|c| c.wc_loan).sum();
         let term: f64 = companies.iter().map(|c| c.term_loan).sum();
         ledger.issue(Bank, Firm, WcLoan, wc);
@@ -177,7 +179,10 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         good_avail_start: Vec::new(),
         good_avail_progress: Vec::new(),
         good_avail_ramp_months: Vec::new(),
+        hh_class_assets: [[0.0; N_ASSETS]; econ_finance::N_CLASSES],
+        hh_class_gap: [0.0; econ_finance::N_CLASSES],
     };
+    crate::external::class_open(cfg, &mut st);
     if let Some(rg) = cfg.ration_good {
         st.good_ration_stock[rg] =
             cfg.engine.ration_stock_months * hh::ration_entitlement(cfg, &st, levers).iter().sum::<f64>();

@@ -427,7 +427,7 @@ pub fn clear_markets(
         let usable = (supply - if good.storable { target } else { 0.0 }).max(0.0);
         let pressure = match e.price_rule {
             PriceRule::LogRatio => ((demand + e.price_eps) / (usable + e.price_eps)).ln(),
-            PriceRule::FlowInventory => {
+            PriceRule::FlowInventory | PriceRule::SmoothFlow => {
                 let flow = prod.produced[g] + c.imports[g];
                 let flow_gap = (demand - flow) / demand.max(flow).max(1e-6);
                 let inv_gap = if good.storable {
@@ -439,7 +439,12 @@ pub fn clear_markets(
             }
         };
         let old = st.good_price[g];
-        let raw = old * (good.price_eta * pressure).clamp(-good.price_clamp, good.price_clamp).exp();
+        let step = if e.price_rule == PriceRule::SmoothFlow && good.price_clamp > 0.0 {
+            good.price_clamp * (good.price_eta * pressure / good.price_clamp).tanh()
+        } else {
+            (good.price_eta * pressure).clamp(-good.price_clamp, good.price_clamp)
+        };
+        let raw = old * step.exp();
         let (mut cost, mut cost_cap, mut q, mut k) = (0.0, 0.0, 0.0, 0.0);
         for (i, r) in cfg.recipes.iter().enumerate().filter(|(_, r)| r.output == g) {
             let full = (1.0 + r.markup) * prod.unit_cost[i];

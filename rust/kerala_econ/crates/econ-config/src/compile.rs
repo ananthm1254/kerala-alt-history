@@ -219,6 +219,15 @@ pub struct CoreLevers {
     pub infra_util: usize,
     pub infra_fill: usize,
     pub infra_cap: usize,
+    pub ext_grant: usize,
+    pub ext_loan: usize,
+    pub ext_rate: usize,
+    pub ext_amort: usize,
+    pub rbk_bond_interest: usize,
+    pub rbk_remit: usize,
+    pub india_rupee: usize,
+    pub recorded_prices: usize,
+    pub inf_writeoff: usize,
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -257,7 +266,7 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 33] = [
+const ENGINE_LEVERS: [(&str, f64); 42] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -295,6 +304,19 @@ const ENGINE_LEVERS: [(&str, f64); 33] = [
     ("soe.auto_infra_util_thresh", 0.88),
     ("soe.auto_infra_fill_thresh", 0.95),
     ("soe.auto_infra_cap_gdp", 0.025),
+    // Milestone 9A: concessional aid (Rs lakh a year: grants, and loans that add to ExtDebt), the terms of external
+    // public debt, interest on the RBK's government bonds with its profit remitted, the Indian rupee's value against
+    // the world unit (cutover 1; June 1966 0.6347), recorded world prices (below 0: whenever a history file is
+    // attached), and the share of households' chitty claims written off in a month (a chitty crash).
+    ("ext_aid.grant_lakh_pa", 0.0),
+    ("ext_aid.loan_lakh_pa", 0.0),
+    ("ext_debt.interest_rate", 0.035),
+    ("ext_debt.amort_years", 25.0),
+    ("rbk.bond_interest_on", 0.0),
+    ("rbk.profit_remit_share", 0.85),
+    ("india.rupee", 1.0),
+    ("world.recorded_prices_on", -1.0),
+    ("inf.claim_writeoff", 0.0),
 ];
 
 /// (prefix, default) of the lever families declared for every company.
@@ -603,6 +625,15 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         infra_util: lever("soe.auto_infra_util_thresh")?,
         infra_fill: lever("soe.auto_infra_fill_thresh")?,
         infra_cap: lever("soe.auto_infra_cap_gdp")?,
+        ext_grant: lever("ext_aid.grant_lakh_pa")?,
+        ext_loan: lever("ext_aid.loan_lakh_pa")?,
+        ext_rate: lever("ext_debt.interest_rate")?,
+        ext_amort: lever("ext_debt.amort_years")?,
+        rbk_bond_interest: lever("rbk.bond_interest_on")?,
+        rbk_remit: lever("rbk.profit_remit_share")?,
+        india_rupee: lever("india.rupee")?,
+        recorded_prices: lever("world.recorded_prices_on")?,
+        inf_writeoff: lever("inf.claim_writeoff")?,
     };
 
     // Goods.

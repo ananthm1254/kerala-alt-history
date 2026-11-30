@@ -37,8 +37,10 @@ pub enum Instrument {
     TermLoan = 6,
     SmallSav = 7,
     InfClaim = 8,
+    /// Milestone 9A: external sovereign debt, a liability of `Gov` held by `Row`.
+    ExtDebt = 9,
 }
-pub const N_INSTR: usize = 9;
+pub const N_INSTR: usize = 10;
 pub const INSTRUMENTS: [Instrument; N_INSTR] = [
     Instrument::Cur,
     Instrument::Dep,
@@ -49,6 +51,7 @@ pub const INSTRUMENTS: [Instrument; N_INSTR] = [
     Instrument::TermLoan,
     Instrument::SmallSav,
     Instrument::InfClaim,
+    Instrument::ExtDebt,
 ];
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]

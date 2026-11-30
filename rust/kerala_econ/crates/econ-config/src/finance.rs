@@ -503,6 +503,10 @@ pub struct PortfolioParams {
     /// `[class][asset]` shares before they are fitted to `share0`.
     #[serde(default = "default_class_share")]
     pub class_share0: [[f64; 5]; 6],
+    /// Milestone 9A: an insured-merger haircut falls on the classes by their deposits and a chitty crash by their
+    /// chitty claims (`hh_class_assets`), then on each class's cells by wealth. Off: pro rata to cell wealth.
+    #[serde(default)]
+    pub class_incidence_on: bool,
 }
 
 /// PLACEHOLDER mixes of [currency, deposits, small savings, chitty, gold] for

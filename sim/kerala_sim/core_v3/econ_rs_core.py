@@ -7,7 +7,7 @@ Mode 1 (shadow): v3 stays the engine of record. After the month the Rust engine 
   the month record under "econ_rs". Nothing flows back.
 Mode 2 (live_econ): the Rust engine ticks right after v3's economic cores and becomes of record for the economy the rest of v3 reads: the
   month's cpi (v3's index level times Rust's), cover, unemp_rate, unemp_ed, gdp and poverty, the devaluation halt, the 13 sectors' output and
-  price and the cells' consumption in V3State, and its 7x9 ledger in sc["econ_rs_ledger"]. v3's economic cores keep running as the month's
+  price and the cells' consumption in V3State, and its 7x10 ledger in sc["econ_rs_ledger"]. v3's economic cores keep running as the month's
   scaffolding on their own copy of the sector and cell figures (restored before they run), and v3's money ledger keeps its books.
 The deprecated `econ_rs.on` 1 acts as mode 1.
 

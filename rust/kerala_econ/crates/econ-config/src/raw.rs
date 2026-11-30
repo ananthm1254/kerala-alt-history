@@ -26,6 +26,10 @@ pub enum PriceRule {
     FlowInventory,
     /// The Phase 1-4 rule: log of demand over stock-adjusted supply.
     LogRatio,
+    /// Milestone 9A (D-44): the flow-inventory pressure with a smooth hyperbolic clamp,
+    /// `clamp * tanh(eta * pressure / clamp)`: equal to the old rule near balance, and a deeper shortage always moves
+    /// the price more (never pinned at `price_clamp`).
+    SmoothFlow,
 }
 
 fn default_flow_weight() -> f64 {
@@ -338,6 +342,15 @@ pub struct HouseholdParams {
     /// A recipe or path opened by a directive ramps its good's availability over this many months (0 = at once).
     #[serde(default)]
     pub unlock_ramp_months: u16,
+    /// Milestone 9A (D-145): the SoL tiers' axis is read at `SoL / need_sol_scale` (0 or 1 = as written). With
+    /// `need_food_share_target` above 0 the boot solves the scale so that the opening households spend that share
+    /// of their budgets on `food_needs` (NSS 1961 Kerala: food and basic fuel about 0.70 of spending).
+    #[serde(default)]
+    pub need_sol_scale: f64,
+    #[serde(default)]
+    pub need_food_share_target: f64,
+    #[serde(default)]
+    pub food_needs: Vec<String>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -400,6 +413,9 @@ pub struct Opening {
     /// Floor on the cutover's bank equity as a share of the opening loans (0 = none; D-94).
     #[serde(default)]
     pub bank_equity_min_car: f64,
+    /// Milestone 9A: external public debt at the cutover, Rs lakh (`ExtDebt`, Row's claim on Gov).
+    #[serde(default)]
+    pub gov_ext_debt: f64,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -424,9 +440,12 @@ pub struct CutoverTargets {
     /// Exports by legacy 13-sector, Rs lakh a month: pass 2 solves the exportables' opening CET shares to them.
     #[serde(default)]
     pub export_by_sector: Vec<f64>,
-    /// Value added by legacy sector, Rs lakh a month (reported against, not forced).
+    /// Value added by legacy sector, Rs lakh a month (Milestone 9A: the sector calibration's targets).
     #[serde(default)]
     pub va_by_sector: Vec<f64>,
+    /// Milestone 9A: Core v3's employment by legacy sector at the cutover, persons (reported against).
+    #[serde(default)]
+    pub emp_by_sector: Vec<f64>,
     /// Core v3's opening monthly GDP, disposable income and imports (reported against).
     #[serde(default)]
     pub gdp: f64,

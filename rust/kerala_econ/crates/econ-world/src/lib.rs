@@ -68,6 +68,7 @@ pub fn init(cfg: &CompiledConfig, tariff: f64) -> WorldState {
     let months = cfg.world.trade.slide_base_months.max(1);
     WorldState {
         fx_rate: 1.0,
+        clearing_bal: 0.0,
         shock: vec![0.0; nc],
         rival_supply: vec![1.0; nc * nw],
         factor_history: cfg.world.commodities.iter().map(|c| vec![1.0; c.p.rival_lag_months + 12]).collect(),
@@ -116,6 +117,8 @@ pub struct Quote {
     pub landed_composite: Vec<f64>,
     /// Milestone 7.5 (D-119): demand-weighted export parity net of duty and freight, rupees a unit (0 if not exported).
     pub export_net: Vec<f64>,
+    /// Milestone 9A: each region's cross rate over its `fx_rel_base` (1 but India's, `india.rupee`).
+    pub region_fx: Vec<f64>,
 }
 
 /// Stage 1: moves the exchange rate, shocks, rival supply and world prices, and quotes this month's trade terms.
@@ -144,7 +147,7 @@ pub fn step(
             let k = levers[l.crawl_cover_k];
             let f = &w.fx;
             let cover = if ws.cif_ema > TINY {
-                Some(st.ledger.get(econ_types::Institution::Rbk, econ_types::Instrument::Fx) / ws.cif_ema)
+                Some(usable_reserves(cfg, ws, st.ledger.get(econ_types::Institution::Rbk, econ_types::Instrument::Fx)) / ws.cif_ema)
             } else {
                 None
             };
@@ -181,7 +184,7 @@ pub fn step(
             rate.max(levers[l.fx_min_rate].max(0.0))
         }
         2 => {
-            let reserves = st.ledger.get(econ_types::Institution::Rbk, econ_types::Instrument::Fx);
+            let reserves = usable_reserves(cfg, ws, st.ledger.get(econ_types::Institution::Rbk, econ_types::Instrument::Fx));
             let cover = if ws.cif_ema > TINY { reserves / ws.cif_ema } else { w.fx.cover_safe_months };
             let gap = (w.fx.cover_safe_months - cover) / w.fx.cover_safe_months.max(TINY);
             ws.fx_rate * (w.fx.float_speed * gap).clamp(-w.fx.max_monthly_move, w.fx.max_monthly_move).exp()
@@ -205,7 +208,12 @@ pub fn step(
         ws.shock[ci] =
             if shocks_on { c.p.shock_rho * ws.shock[ci] + c.p.shock_sigma * correlated[c.shock_group] } else { 0.0 };
         let inflation = c.p.base_inflation_annual.unwrap_or(w.fx.world_inflation_annual);
-        let trend = w.history_at(name, st.year, st.month).unwrap_or_else(|| (1.0 + inflation).powf(t / 12.0));
+        // Milestone 9A (`world.recorded_prices_on`): 1 uses the history file, 0 the trend, below 0 the file if attached.
+        let recorded = levers[l.recorded_prices] != 0.0;
+        let trend = recorded
+            .then(|| w.history_at(name, st.year, st.month))
+            .flatten()
+            .unwrap_or_else(|| (1.0 + inflation).powf(t / 12.0));
         // World demand from regional growth, less synthetic substitution.
         let growth: f64 = w
             .regions
@@ -261,6 +269,7 @@ pub fn step(
         landed: vec![vec![0.0; nw]; ng],
         landed_composite: vec![0.0; ng],
         export_net: vec![0.0; ng],
+        region_fx: region_fx(cfg, levers),
         price,
         factor,
     };
@@ -290,7 +299,7 @@ pub fn step(
             history.push(p / deflator);
         }
         for r in 0..nw {
-            let rel = w.regions[r].fx_rel_base;
+            let rel = w.regions[r].fx_rel_base * q.region_fx[r];
             q.landed[g][r] = q.fx_rate * rel * p * (1.0 + tariff) + freight(cfg, g, r, port_price);
         }
         q.landed_composite[g] = (0..nw).map(|r| c.supply_w[r] * q.landed[g][r]).sum();
@@ -299,7 +308,7 @@ pub fn step(
             q.export_duty[g] = levers[cfg.good_levers[g].export_duty].clamp(0.0, 1.0);
             let duty = (q.export_duty[g] + q.slide_rate[g]).min(1.0);
             let net: Vec<f64> =
-                (0..nw).map(|r| parity(cfg, g, r, q.fx_rate, p, duty, q.stab_subsidy[g], port_price)).collect();
+                (0..nw).map(|r| parity(cfg, g, r, q.fx_rate * q.region_fx[r], p, duty, q.stab_subsidy[g], port_price)).collect();
             let composite: f64 = (0..nw).map(|r| c.demand_w[r] * net[r]).sum();
             q.export_net[g] = composite.max(0.0);
             // Sales go to regions by their demand size and net price.
@@ -486,8 +495,22 @@ pub fn clear_port(
 /// Rupee cost of imports (price, tariff excluded, region freight in) and export earnings of one month's flows.
 fn flow_values(cfg: &CompiledConfig, q: &Quote, good: usize, region: usize, imported: f64, exported: f64) -> (f64, f64) {
     let reg = &cfg.world.regions[region];
-    let border = q.fx_rate * reg.fx_rel_base * q.price[good];
+    let border = q.fx_rate * reg.fx_rel_base * q.region_fx[region] * q.price[good];
     (imported * (border + reg.base_freight), exported * (border - reg.base_freight).max(0.0))
+}
+
+/// Milestone 9A (`india.rupee`): the value of the Indian rupee against the world unit, relative to the cutover
+/// (June 1966: 0.6347). Indian costs are sticky in Indian rupees, so Indian goods' world-unit prices and the
+/// earnings of exports sold in India move with it whenever Kerala's own rate does not follow.
+pub fn region_fx(cfg: &CompiledConfig, levers: &[f64]) -> Vec<f64> {
+    let india = levers[cfg.core.india_rupee].max(TINY);
+    cfg.world.regions.iter().map(|r| if r.id == "india" { india } else { 1.0 }).collect()
+}
+
+/// Milestone 9A (`world.bilateral_clearing_on`): reserves the RBK can spend in convertible currency; a positive
+/// rupee-trade clearing balance with the clearing region is not convertible.
+pub fn usable_reserves(cfg: &CompiledConfig, ws: &WorldState, reserves: f64) -> f64 {
+    if cfg.world.trade.bilateral_clearing_on { reserves - ws.clearing_bal.max(0.0) } else { reserves }
 }
 
 /// Payments abroad that reserves can still cover without crossing the floor (infinite with the floor off).

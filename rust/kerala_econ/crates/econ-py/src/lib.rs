@@ -75,8 +75,8 @@ impl Engine {
         Ok(d)
     }
 
-    /// The 7x9 ledger (rows Hh, Firm, Gov, Bank, Rbk, Inf, Row; columns Cur, Dep, Res, GovBond, Fx, WcLoan,
-    /// TermLoan, SmallSav, InfClaim): assets positive, liabilities negative, Rs lakh.
+    /// The 7x10 ledger (rows Hh, Firm, Gov, Bank, Rbk, Inf, Row; columns Cur, Dep, Res, GovBond, Fx, WcLoan,
+    /// TermLoan, SmallSav, InfClaim, ExtDebt): assets positive, liabilities negative, Rs lakh.
     fn ledger(&self) -> Vec<Vec<f64>> {
         let l = &self.inner.state().ledger;
         econ_types::INSTITUTIONS.iter().map(|&i| econ_types::INSTRUMENTS.iter().map(|&j| l.get(i, j)).collect()).collect()
