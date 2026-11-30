@@ -446,6 +446,9 @@ pub struct CutoverTargets {
     /// Milestone 9A: Core v3's employment by legacy sector at the cutover, persons (reported against).
     #[serde(default)]
     pub emp_by_sector: Vec<f64>,
+    /// Milestone 9A.5: Core v3's autonomous demand by legacy sector (output above its modelled demand), Rs lakh a month.
+    #[serde(default)]
+    pub va_autonomous_by_sector: Vec<f64>,
     /// Core v3's opening monthly GDP, disposable income and imports (reported against).
     #[serde(default)]
     pub gdp: f64,
@@ -466,6 +469,14 @@ pub struct CutoverTargets {
     /// interest, where the calibration assumes the whole margin), and the SoL ring at the realised SoL. Off by default.
     #[serde(default)]
     pub hh_anchor: bool,
+    /// Milestone 9A.5 (D-156): the boot scales the base-era recipes' input coefficients on energy goods with no home
+    /// maker (refined fuels, coal) so that intermediate energy use plus final use meets Core v3's energy import group;
+    /// the freed cost share goes to the recipe's margin, so base prices hold. Off by default.
+    #[serde(default)]
+    pub energy_intensity_solve: bool,
+    /// The lowest share of the research energy coefficients the solve may keep.
+    #[serde(default = "d_energy_floor")]
+    pub energy_intensity_floor: f64,
     /// Milestone 7 (D-106): Core v3's imports by FX group (food_essential, energy_fuel, intermediate,
     /// capital_machinery, consumer), Rs lakh a month. With `import_passes` > 0 the calibrator solves one Armington
     /// factor per group so that the engine's own imports `import_months` months in hold these (scaled to
@@ -580,4 +591,8 @@ pub struct RawConfig {
     pub finance: FinanceParams,
     pub portfolio: PortfolioParams,
     pub bank: Vec<RawBank>,
+}
+
+fn d_energy_floor() -> f64 {
+    0.4
 }

@@ -184,6 +184,11 @@ impl Engine {
     /// Pass 1 and pass 2 of the cutover calibration (Milestone 6) with the import-group correction `corr`.
     fn calibrate_once(cfg: &mut CompiledConfig, levers: &[f64], seed: u64, corr: &[f64; calibrate::N_CORR]) {
         calibrate::calibrate_with(cfg, levers, corr);
+        // Milestone 9A.5 (D-156): energy intensity to v3's energy imports, then the opening rebuilt on it.
+        if calibrate::solve_energy_intensity(cfg, corr) {
+            calibrate::calibrate_with(cfg, levers, corr);
+        }
+        calibrate::solve_division_wages(cfg);
         // Milestone 6, pass 2 of the cutover: the engine's own first month at base prices measures demand by good;
         // capacities, stocks and incomes are rescaled to it and the opening rebuilt (`cutover.refine_passes`).
         for _ in 0..cfg.cutover.refine_passes {
@@ -198,7 +203,10 @@ impl Engine {
                 (o.nominal_gdp / old.max(TINY) - 1.0).abs() > 1e-3
             };
             let anchored = anchored && !gdp_moved;
-            if !calibrate::refine(cfg, &o) && anchored {
+            let refined = calibrate::refine(cfg, &o);
+            // Milestone 9A.5 (D-155): the solved earnings follow the rescaled plant.
+            let wages_moved = calibrate::solve_division_wages(cfg) > 1e-3;
+            if !refined && anchored && !wages_moved {
                 break;
             }
         }
@@ -779,7 +787,7 @@ impl Engine {
         let shipping = world::clear_port(cfg, &mut ex, &mut im, p.available[port]);
         st.world.port_other_last = shipping.other_ratio;
         // Reserves cannot be spent below the floor within the month.
-        m.fx_bound |= world::apply_fx_floor(cfg, &quote, &ex, &mut im, st.ledger.get(Rbk, Fx));
+        m.fx_bound |= world::apply_fx_floor(cfg, &quote, &ex, &mut im, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)));
         st.food_import_bill = world::food_bill(cfg, &quote, &im);
         let total = |v: &[Vec<f64>]| -> Vec<f64> { v.iter().map(|x| x.iter().sum()).collect() };
         let (exports, imports) = (total(&ex), total(&im));
@@ -957,7 +965,7 @@ impl Engine {
             * cfg.portfolio.gold_price
             * (1.0 + cfg.portfolio.gold_inflation_annual).powf(st.month_idx as f64 / 12.0);
         let gold_licence = st.world.licence[4].min(levers[cfg.core.gold_cap]);
-        let gold_limit = world::fx_headroom(cfg, st.ledger.get(Rbk, Fx));
+        let gold_limit = world::fx_headroom(cfg, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)));
         let small_before = st.ledger.get(Hh, SmallSav);
         let held_before = fin::holdings(&st.ledger, 0.0);
         let folio =

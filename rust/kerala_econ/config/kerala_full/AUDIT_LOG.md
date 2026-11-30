@@ -61,3 +61,12 @@ unknown id.
 | F-13 | 1961 CES groups list later-era options (`thermal_renew_power` for grid power, `natural_gas_lng` for fertiliser). | Kept in the files; the loader gives them weight 0 until they unlock. |
 | F-14 | No opening trade shares. Every importable good got the 10% default import share, including the seven with no 1961 maker. | The loader opens goods with no 1961 maker wholly imported; the others keep the default. Opening export shares are still the 0.2 default (see the prawns price in the diagnostic). |
 | F-15 | Calibration questions, not fixed: ICOR on gross output makes plant about 5.4 times annual GDP and replacement about 25% of GDP; building goods and small craft items are Leontief inputs of service and quarry recipes, so one shortage stops schools, hospitals and administration. | For the catalogue's next research round. |
+
+## Milestone 9A.5: the 1961 recipe audit (docs/new_engine/phase9A_5_REPORT.md)
+
+| Id | Finding | Fix |
+|---|---|---|
+| F-16 | `crude_import_terminal`, `coal_import_terminal` and `bauxite_alumina_supply` produced crude oil, coal and alumina at home from port handling and freight alone, so imported goods counted as Kerala's output and value added (crude: 462 lakh a month of supply). Kerala mined none of them in 1961. | Dropped from the catalogue (`DROP_RECIPES`); the goods open wholly imported. `mining_quarry_pool` keeps the real quarries and scrap. |
+| F-17 | `cochin_oil_refinery` was active in 1961; the Cochin refinery was commissioned in 1966. | New era `1966` (between 1961 and 1970s); the refinery is locked until a directive (`UnlockRecipe` or the refinery project) opens it. Refined fuels are wholly imported before. |
+| F-18 | Other 1961-active plant whose dates are uncertain against the 1961 cutover: `walayar_cement_kiln` (the Walayar plant is later; a smaller white-cement works may have existed), `telk_transformers` (TELK's founding date to verify), `heavy_cap_goods` (HMT Kalamassery is 1960s), `rubber_tyre_plant` and `electric_arc_steel`. | **Not changed**: flagged for a sourced check (dates not verified in this session). |
+| F-19 | `scrap_iron_supply` (scrap collection) and `beach_sand_ilmenite` (the Chavara mineral sands, worked well before 1961) are real 1961 activities. | Kept. |

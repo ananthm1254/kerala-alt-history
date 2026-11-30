@@ -145,6 +145,10 @@ pub struct TradeParams {
     pub bilateral_clearing_on: bool,
     #[serde(default = "d_clear_region")]
     pub clearing_region: String,
+    /// Milestone 9A.5 (D-157): the account is signed: a balance Kerala owes is financed by the partner (usable reserves
+    /// are FX less the balance), and the region's trade is left out of the import floor's reserve test.
+    #[serde(default)]
+    pub clearing_signed: bool,
     #[serde(default = "d_eo_u0")]
     pub export_order_u0: f64,
     #[serde(default = "d_eo_margin")]

@@ -247,10 +247,22 @@ firm_loans = 3675.411444
 # Milestone 9A: v3's external public debt (Gov's gov_debt_ext), carried as the engine's ExtDebt (Row's claim on Gov).
 gov_ext_debt = 1618.550767
 
+# Milestone 9A.5: v3's baseline external finance at the cutover (finance.py cal['fin']): the aid loan (loan|row|gov,
+# Rs lakh a month, x12), the interest rate on external debt and its redemption rate (a month; amortisation years =
+# 1 / (12 x rate)). Lever defaults, so every kerala_full run carries them; a year run moves them by date.
+[levers]
+"ext_aid.loan_lakh_pa" = { default = 679.959, changes = [] }
+"ext_debt.interest_rate" = { default = 0.0689053, changes = [] }
+"ext_debt.amort_years" = { default = 18.5185, changes = [] }
+
 [cutover]
 source = "core_v3 1961-12"
 export_by_sector = [0, 445.165, 373.767, 154.805, 7.506, 34.966, 56.98, 20.767, 0, 0, 0, 0, 0]
 va_by_sector = [2061.37, 1185.82, 1029.76, 182.124, 50.038, 115.592, 373.197, 167.141, 78.569, 943.07, 196.828, 654.077, 0]
+# Milestone 9A.5: v3's autonomous demand by sector (market_trade cal['Z']: output above its modelled demand, held as a
+# constant: plantations, coconut, cashew and public administration). The Rust engine has no counterpart for it in the
+# traded sectors, so the sector parity compares those net of it (phase9A_5_REPORT.md).
+va_autonomous_by_sector = [0, 669.992, 424.032, 27.319, 0, 0, 0, 0, 0, 0, 0, 654.077, 0]
 # Milestone 9A: v3's employment by sector at the cutover (persons), for the sector calibration's report.
 emp_by_sector = [1.36632e+06, 1.13923e+06, 1.04979e+06, 305162, 63802.4, 162841, 565597, 123295, 87978.7, 612225, 0, 1.89496e+06, 0]
 gdp = 6323.1

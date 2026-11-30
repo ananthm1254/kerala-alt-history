@@ -8,6 +8,8 @@ cutover = "cutover_1961.toml"
 plan_net_of_imports = true
 # Milestone 7 (D-110): GDP counts the public payroll and construction crews and fees as value added.
 gdp_full_accounts = true
+# Milestone 9A.5 (D-151): shortage prices through the smooth hyperbolic clamp (deeper shortages always move prices more).
+price_rule = "smooth_flow"
 # The labour market sets wages; the bridge is off while `labour.on` is 1.
 wage_bridge_on = false
 
@@ -52,6 +54,10 @@ auto_infra_recipes = ["hydro_dam_gen", "grid_dist_industrial", "grid_dist_domest
 hq_good = "svc_prof_eng_rd"
 hq_overhead_share = 0.02
 hq_client_sectors = [7, 9, 10, 12]
+# Milestone 9A.5 (D-154, ESTIMATE): share of plant upkeep done by the owners' own labour in 1961 (field bunds and channels,
+# garden terraces, cattle sheds, country craft, retting pits, kutcha houses), taken out of the market depreciation that
+# buys construction. Commercial plantations, mills, mechanised boats and the modern sectors keep market upkeep.
+own_account_upkeep = { paddy_trad_1961 = 0.7, tapioca_smallholder = 0.8, horticulture_trad = 0.8, dairy_smallholder = 0.8, poultry_livestock = 0.8, coconut_garden_trad = 0.7, cashew_orchard_raw = 0.7, pepper_vine_cult = 0.6, fishing_country_craft = 0.6, toddy_tapping_trad = 0.8, coir_retting_handloom = 0.6, beedi_handloom_craft = 0.7, quarry_sand_laterite = 0.5, housing_rental_stock = 0.5 }
 
 [underwriting]
 dscr_replace_min = 1.05
@@ -101,7 +107,9 @@ unlock_ramp_months = 24
 # Milestone 9A (D-145): 63% of persons open at SoL 2.5-6 on the engine's scale, where the tiers put food and fuel at
 # 20-39% of spending. `need_food_share_target` rescales the tiers' axis at boot to the NSS 16th round's 68-72%; at 0.70 it
 # matches v3's agricultural value added (2,101 against 2,061) but farm wages then push year-1 CPI up 39% (the farm
-# recipes' labour against the 1961 workforce), so it stays OFF here until the catalogue's labour audit (phase9A_REPORT.md).
+# recipes' labour against the 1961 workforce). Milestone 9A.5: ON at 0.70 (NSS 68-72%), with the farm, headload and artisan
+# earnings solved to the census workforce (D-155), which removes the farm-wage push.
+need_food_share_target = 0.70
 food_needs = ["staple_food", "protein_fresh_food", "processed_food_bev", "fuel_cooking_power"]
 
 [fdi]
@@ -132,6 +140,11 @@ util_route_thresh = 0.70
 # share that work: opening general unemployment about 10%.
 lf_mode = 2
 base_wage_rs_by_division = { agri_fishery_workers = 33, elementary_headload = 36, traditional_artisans = 38 }
+# Milestone 9A.5 (D-155): those three divisions' opening earnings per person are then solved so the opening plant employs
+# their 1961 workforce (agriculture and fishing 36%, headload 21%, artisans 14.5% of working-age persons x participation)
+# at 10% unemployment; the wage bills are unchanged. The figures above are the solve's starting point.
+wage_solve_divisions = ["agri_fishery_workers", "elementary_headload", "traditional_artisans"]
+wage_solve_unemp = 0.10
 
 [construction]
 lifecycle_on = true
@@ -220,6 +233,9 @@ labour_crew = { industrial_craft_mech = 0.5, plant_operators_drivers = 0.2, elem
 refine_passes = 6
 # Milestone 8.5 (D-132): the households open at the boot month's realised disposable income and SoL.
 hh_anchor = true
+# Milestone 9A.5 (D-156, ASSUMPTION): with no refinery before 1966, refined fuels and coal are wholly imported; the 1961
+# recipes' fuel coefficients (research figures for later technology) are scaled so energy imports meet v3's energy group.
+energy_intensity_solve = true
 
 # Milestone 6: development paths a directive (`UnlockPath`) opens together (ESTIMATE groupings after the
 # comparators: Malaysia's FTZ assembly and rubber chain, Korea's heavy and chemical industry drive, Taiwan's
@@ -272,10 +288,11 @@ shares = { staple_food = 0.03, protein_fresh_food = 0.085, processed_food_bev = 
 # Milestone 7.5 (D-117): reserve cover is now the RBK's own FX over the import bill (v3's cover basis, about 3.2 months
 # in 1962), so the licence band is re-centred on it: full licences from 3.5 months (was 6), the halt still at 2.5.
 [fx]
+# Milestone 9A.5 (user 2026-11-30): full licences from 3.5 months (was 4.0), band and floors otherwise as below.
 # Pre-9A (D-142, user 2026-11-30): the razor-thin 3.0 -> 2.5 band is replaced by wide smoothstep ramps from 4.0 months
 # (full licences) to 2.0 (the halt). Consumer licences keep a 0.40 floor above 2.5 months; under 2.5 the floors ease
 # smoothly to the hard rationing floors at 2.0.
-cover_safe_months = 4.0
+cover_safe_months = 3.5
 cover_halt_months = 2.0
 licence_ramp = "smoothstep"
 licence_ration_months = 2.5
@@ -288,7 +305,8 @@ cif_ema_alpha = 0.15
 # was the full crawl_speed 0.5), and the crawl moves at most 8% a year unless cover is under the 2.0-month halt.
 crawl_cover_target = 4.5
 cover_band_lo = 2.5
-cover_band_hi = 5.5
+# Milestone 9A.5 (user): the band's top edge 5.0 (was 5.5).
+cover_band_hi = 5.0
 crawl_ppp_weight = 0.40
 max_crawl_annual = 0.08
 # Milestone 9A: World Bank Pink Sheet indices for rubber, tea, coffee, coconut oil and rice, 1960-80 (cutover = 1;
@@ -307,6 +325,8 @@ export_orders_on = true
 # The brief's 0.50 would put cashew, coir and coconut oil on orders too: their home markets then ran out of stock
 # (inventories to zero within the year) and the cutover moved 11%; kerala_full keeps orders to the opened path lines.
 export_order_cet_min = 0.95
+# Milestone 9A.5 (D-157): a signed India clearing account (the counterpart of Core v3's India settlement, V3-50, about 290
+# lakh a month in 1962) is built but OFF: switched on, every Gate A variant collapsed (phase9A_5_REPORT.md section 3).
 
 # Milestone 8.5 (D-119 follow-up): the lines that take export orders are named, whatever their good's opening export
 # share or how they were opened (a path or `UnlockRecipe`); the 1961 cashew, coir and copra lines never do.

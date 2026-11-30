@@ -384,7 +384,7 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
             p.abroad = 0.0;
         }
         // Profit that cannot be converted stays in the company.
-        let headroom = world::fx_headroom(cfg, st.ledger.get(Rbk, Fx));
+        let headroom = world::fx_headroom(cfg, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)));
         if p.abroad > headroom {
             p.abroad = headroom;
             m.fx_bound = true;
@@ -445,7 +445,7 @@ fn build_at(
         return;
     }
     // Machinery imports leave this month's food bill in reserve.
-    let headroom = (world::fx_headroom(cfg, st.ledger.get(Rbk, Fx)) - st.food_import_bill).max(0.0);
+    let headroom = (world::fx_headroom(cfg, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx))) - st.food_import_bill).max(0.0);
     let kept = if spend * share > headroom {
         m.fx_bound = true;
         headroom / (spend * share)
@@ -505,7 +505,7 @@ pub(crate) fn settle_orders(
         }
     }
     let abroad: f64 = m.orders.iter().map(|o| o.imported * fill).sum();
-    let headroom = world::fx_headroom(cfg, st.ledger.get(Rbk, Fx));
+    let headroom = world::fx_headroom(cfg, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)));
     let convertible = if abroad > headroom {
         m.fx_bound = true;
         headroom / abroad

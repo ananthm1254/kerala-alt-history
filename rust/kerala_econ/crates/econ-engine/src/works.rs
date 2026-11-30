@@ -89,7 +89,7 @@ pub(crate) fn start_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mont
     let burn = cfg.construction.p.overhead_burn_rate;
     let cp = &cfg.construction.p;
     let lifecycle = cp.lifecycle_on;
-    let mut headroom = (world::fx_headroom(cfg, st.ledger.get(Rbk, Fx)) - st.food_import_bill).max(0.0);
+    let mut headroom = (world::fx_headroom(cfg, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx))) - st.food_import_bill).max(0.0);
     // Money each company has left for its projects this month.
     let mut cash: Vec<f64> = st.finance.companies.iter().map(|c| c.deposits.max(0.0)).collect();
     let mut hh_cash = st.ledger.get(Hh, Dep).max(0.0);

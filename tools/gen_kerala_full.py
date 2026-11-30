@@ -14,7 +14,15 @@ import kerala_catalog_md as md
 OUT = md.ROOT / "rust" / "kerala_econ" / "config" / "kerala_full"
 STARTER = md.ROOT / "rust" / "kerala_econ" / "config"
 
-ERAS = ["1961", "1970s", "1980s", "1990s", "2000s+"]
+ERAS = ["1961", "1966", "1970s", "1980s", "1990s", "2000s+"]
+
+# F-16 (Milestone 9A.5): "import terminal" recipes made crude oil, coal and alumina at home out of port handling and
+# freight alone, booking imported goods as Kerala's output and value added (462 lakh a month of crude). Kerala mined none
+# of them in 1961; the goods stay wholly imported (the loader opens a good with no base-era maker as an import).
+DROP_RECIPES = {"crude_import_terminal", "coal_import_terminal", "bauxite_alumina_supply"}
+# F-17 (Milestone 9A.5): the Cochin refinery was commissioned in 1966; refined fuels are wholly imported before it.
+# A directive (`UnlockRecipe` or the refinery project) opens it.
+ERA_OVERRIDE = {"cochin_oil_refinery": "1966"}
 
 # F-3: goods that 1961 recipes already use (by import, or as a refinery by-product) unlock in 1961.
 # Domestic recipes keep their own later era.
@@ -133,7 +141,7 @@ def main():
 
     # recipes.toml
     blocks, tfp_levers = [], set()
-    for r in md.recipes():
+    for r in recipes_used():
         markup = r["markup"]
         inputs = []
         for good, share in r["inputs"]:
@@ -234,7 +242,7 @@ def main():
             demand_regions=demand, rival_supply_regions=rivals)))
     write("world.toml", "Research section 6; [fx], [trade], [shocks] and [[region]] are starter PLACEHOLDERS.", blocks)
 
-    write_companies([r["id"] for r in md.recipes() if r["era"] == "1961"])
+    write_companies([r["id"] for r in recipes_used() if r["era"] == "1961"])
     write_banks()
     write_engine()
     write_levers(sorted(tfp_levers))
@@ -265,12 +273,11 @@ POOLS = [
      "tea_estate_proc", "coffee_plantation", "pepper_vine_cult", "cardamom_highrange", "cashew_orchard_raw"]),
     ("fisheries_forestry_pool", "Fishing and forestry", "federal_bank", ["fishing_country_craft", "fishing_trawler_mech",
      "prawn_trawl_export", "forestry_logging"]),
-    ("mining_quarry_pool", "Mines, quarries and import terminals", "travancore_bank", ["crude_import_terminal", "coal_import_terminal",
-     "quarry_limestone", "quarry_sand_laterite", "clay_kaolin_mining", "beach_sand_ilmenite",
-     "bauxite_alumina_supply", "scrap_iron_supply"]),
+    ("mining_quarry_pool", "Mines and quarries", "travancore_bank", [
+     "quarry_limestone", "quarry_sand_laterite", "clay_kaolin_mining", "beach_sand_ilmenite", "scrap_iron_supply"]),
     ("traditional_mfg_pool", "Traditional industry", "federal_bank", ["cashew_manual_kollam", "coir_retting_handloom",
      "beedi_handloom_craft", "feroke_tiles_glass", "wood_plywood_paper"]),
-    ("modern_mfg_pool", "Modern factories", "travancore_bank", ["textile_mill_1961", "rubber_tyre_plant", "cochin_oil_refinery",
+    ("modern_mfg_pool", "Modern factories", "travancore_bank", ["textile_mill_1961", "rubber_tyre_plant",
      "fact_fertiliser_chem", "travancore_tio2_plant", "walayar_cement_kiln", "electric_arc_steel",
      "metal_fab_workshop", "heavy_cap_goods", "telk_transformers"]),
     ("construction_pool", "Builders and contractors", "south_indian_bank", ["const_rural_housing", "const_urban_pucca",
@@ -279,6 +286,16 @@ POOLS = [
      "maritime_shipping_ops", "ksrtc_passenger_bus", "freight_road_rail", "water_supply_grid", "telecom_pstn_1961"]),
     ("housing_landlords_pool", "Landlords", "other_banks", ["housing_rental_stock"]),
 ]
+
+
+def recipes_used():
+    """The research recipes less F-16's, with F-17's eras."""
+    out = []
+    for r in md.recipes():
+        if r["id"] in DROP_RECIPES:
+            continue
+        out.append(dict(r, era=ERA_OVERRIDE.get(r["id"], r["era"])))
+    return out
 
 
 def write_companies(recipes_1961):

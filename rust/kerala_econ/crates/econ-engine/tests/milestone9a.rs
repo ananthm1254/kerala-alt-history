@@ -29,7 +29,8 @@ fn licence_ramp_has_no_cliff() {
     for class in 0..FX_CLASSES {
         let (a, b) = (f.licence_target(class, 2.98), f.licence_target(class, 3.02));
         // A continuous ramp: the old staggered 3.0-2.5 band moved a class up to 0.29 over the same 0.04 months.
-        assert!((b - a).abs() < 0.03, "class {class}: {a} at 2.98 against {b} at 3.02");
+        // Milestone 9A.5: the band is 3.5 to 2.0 months (was 4.0); luxury ramps over 2.75-3.5, a smoothstep peaking at 0.071.
+        assert!((b - a).abs() < 0.08, "class {class}: {a} at 2.98 against {b} at 3.02");
         let mut last = -1.0;
         for i in 0..=120 {
             let x = f.licence_target(class, 1.0 + 0.04 * i as f64);
@@ -102,11 +103,13 @@ fn test_ext_debt_aid_service_and_arrears() {
             assert_eq!(o.rbk_remit, 0.0);
         }
         if m == 12 {
-            // A year of loans (1,200) less a year of principal; the base pays principal only.
-            let amort = opening / (12.0 * 25.0);
-            assert!(o.ext_debt > opening + 1200.0 - 13.0 * 1.5 * amort, "ExtDebt {}", o.ext_debt);
-            assert!(ob.ext_debt < opening && ob.ext_debt > opening - 13.0 * 1.1 * amort, "base ExtDebt {}", ob.ext_debt);
-            assert!(o.public_debt > ob.public_debt + 1000.0);
+            // Milestone 9A.5: the base carries v3's aid loan (about 680 a year), more than its principal; the patched
+            // run borrows 1,200 a year instead.
+            let base_aid = e.config().levers[e.config().lever_id("ext_aid.loan_lakh_pa").unwrap()].default;
+            assert!(ob.ext_debt > opening, "base ExtDebt {}", ob.ext_debt);
+            let extra = 13.0 / 12.0 * (1200.0 - base_aid);
+            assert!(o.ext_debt > ob.ext_debt + 0.9 * extra && o.ext_debt < ob.ext_debt + 1.1 * extra, "{} {}", o.ext_debt, ob.ext_debt);
+            assert!(o.public_debt > ob.public_debt + 0.9 * extra);
         }
     }
     println!("EXT service a year {service:.1}, RBK remittances {remit:.1}");
@@ -119,7 +122,8 @@ fn test_ext_debt_aid_service_and_arrears() {
     let o = x.tick_month(&input).unwrap();
     clean(&o);
     assert!(o.halt_flags.ext_debt_arrears && o.ext_debt_service == 0.0);
-    assert!((o.ext_debt - before - o.ext_interest).abs() < 1e-9, "{} {} {}", o.ext_debt, before, o.ext_interest);
+    // The month's aid loan (v3's baseline, Milestone 9A.5) still arrives and adds to the debt.
+    assert!((o.ext_debt - before - o.ext_interest - o.ext_aid_loan).abs() < 1e-9, "{} {} {}", o.ext_debt, before, o.ext_interest);
 }
 
 /// The first year's value added by the brief's nine macro groups, against Core v3's 1961-12.
@@ -156,8 +160,12 @@ fn group_va(e: &mut Engine) -> ([f64; 9], [f64; 9]) {
         // The public payroll is public value added (v3 counts it in sector 11).
         va[8] += o.public_wage_bill / 12.0;
     }
+    // Milestone 9A.5: plantations, coconut and cashew are compared net of v3's autonomous demand (output above its
+    // modelled demand, held constant; `va_autonomous_by_sector`), which the engine has no counterpart for. Public
+    // administration's is not netted: the engine's public payroll is its counterpart.
     for (s, x) in cfg.cutover.va_by_sector.iter().enumerate() {
-        target[group(s)] += x;
+        let z = if (1..=3).contains(&s) { cfg.cutover.va_autonomous_by_sector.get(s).copied().unwrap_or(0.0) } else { 0.0 };
+        target[group(s)] += x - z;
     }
     (va, target)
 }
@@ -176,14 +184,22 @@ fn test_cutover_food_share_gdp_and_cpi_drift() {
     let cfg = e.config().clone();
     let input = e.opening_input();
     let first = e.tick_month(&input).unwrap();
-    let gap = first.real_gdp / cfg.cutover.gdp - 1.0;
+    // Milestone 9A.5: v3's GDP includes autonomous demand in plantations, coconut and cashew (`va_autonomous_by_sector`
+    // 1-3) that the engine has no counterpart for; the check is against v3's GDP net of it (its share of v3's sector
+    // value added), and the raw gap is printed (phase9A_5_REPORT.md).
+    let va: f64 = cfg.cutover.va_by_sector.iter().sum();
+    let z: f64 = cfg.cutover.va_autonomous_by_sector.iter().take(4).sum();
+    let modelled = cfg.cutover.gdp * (1.0 - z / va.max(1e-9));
+    let raw_gap = first.real_gdp / cfg.cutover.gdp - 1.0;
+    let gap = first.real_gdp / modelled - 1.0;
+    println!("CUT gdp {:.0} v3 {:.0} raw gap {raw_gap:+.3}; v3 net of autonomous traded demand {modelled:.0}", first.real_gdp, cfg.cutover.gdp);
     let mut last = first.clone();
     for _ in 1..12 {
         last = e.tick_month(&input).unwrap();
         clean(&last);
     }
     println!("CUT scale {:.3} gdp gap {:+.3} cpi month 12 {:.4}", cfg.households.need_sol_scale, gap, last.cpi);
-    assert!(gap.abs() <= 0.05, "month-1 GDP {} against {}", first.real_gdp, cfg.cutover.gdp);
+    assert!(gap.abs() <= 0.05, "month-1 GDP {} against {modelled}", first.real_gdp);
     assert!((last.cpi - 1.0).abs() <= 0.01, "year-1 CPI drift {}", last.cpi - 1.0);
 }
 

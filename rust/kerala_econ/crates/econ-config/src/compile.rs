@@ -1081,6 +1081,12 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         _ => None,
     };
     require((0.0..=1.0).contains(&raw.firms.hq_overhead_share), "firms.hq_overhead_share".to_string())?;
+    // Milestone 9A.5 (D-154): own-account upkeep takes its share out of the market depreciation.
+    for (id, share) in &raw.firms.own_account_upkeep {
+        let r = recipe_ids.iter().position(|x| x == id).ok_or_else(|| ConfigError::Invalid(format!("firms.own_account_upkeep: {id}")))?;
+        require((0.0..1.0).contains(share), format!("firms.own_account_upkeep.{id}"))?;
+        recipes[r].dep_annual *= 1.0 - share;
+    }
     Ok(CompiledConfig {
         households: raw.households.clone(),
         auto_infra,

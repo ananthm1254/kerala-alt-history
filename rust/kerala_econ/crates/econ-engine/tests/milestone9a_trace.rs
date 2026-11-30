@@ -89,6 +89,7 @@ fn trace_gate_a_variants() {
         let mut e = Engine::from_config_dir(&dir(), Some(&ov), 1962).unwrap();
         let base = e.opening_input();
         let (mut first, mut last, mut pimax, mut umax, mut cover_min) = (0.0, 0.0, 0.0_f64, 0.0_f64, 99.0_f64);
+        let (mut remit, mut rbk_int, mut path) = (0.0, 0.0, String::new());
         for m in 0..180usize {
             let k = 1.04_f64.powf(m as f64 / 12.0);
             let i = econ_types::MonthlyInput { public_wage_bill: 0.0, cell_remittances: base.cell_remittances.iter().map(|x| x * k).collect(), ..base.clone() };
@@ -97,8 +98,12 @@ fn trace_gate_a_variants() {
             last = o.real_gdp;
             if m >= 12 { pimax = pimax.max(o.cpi_yoy); cover_min = cover_min.min(o.reserve_cover_months); }
             umax = umax.max(o.unemp_gen);
+            remit += o.rbk_remit;
+            rbk_int += o.rbk_bond_interest;
+            if (m + 1) % 24 == 0 { path += &format!(" y{}:{:.2}/{:.3}", (m + 1) / 12, o.reserve_cover_months, o.cpi_yoy); }
         }
         println!("VAR {name:<16} ratio {:.3} cpi_yoy_max {:.3} unemp_max {:.3} cover_min {:.2} debt_mult {:.3}", last / first, pimax, umax, cover_min, e.state().fiscal.tax_rule_mult);
+        println!("VAR {name:<16} remitted {remit:.0} rbk interest {rbk_int:.1}; cover/cpi_yoy{path}");
     }
 }
 
@@ -113,4 +118,22 @@ fn trace_licences_first_two_years() {
             println!("LIC m{:>2} cover {:.2} lic {:?} imports {:.0} gdp {:.0}", m + 1, o.reserve_cover_months, o.fx_licence.map(|x| (x * 100.0).round() / 100.0), o.import_value, o.real_gdp);
         }
     }
+}
+
+#[test]
+#[ignore]
+fn trace_replacement_by_sector() {
+    let e = Engine::from_config_dir(&dir(), std::env::var("KE_OVERLAY").ok().as_deref(), 1962).unwrap();
+    let cfg = e.config();
+    let mut by = [0.0; 13];
+    let mut rows = Vec::new();
+    for (r, rec) in cfg.recipes.iter().enumerate() {
+        let v = rec.init_capacity * econ_firms::capital_per_unit(cfg, r) * rec.dep_annual / 12.0;
+        let s = cfg.sectors[cfg.goods[rec.output].sector.ix()].legacy;
+        by[s] += v;
+        if v > 5.0 { rows.push((v, rec.id.clone(), rec.dep_annual, econ_firms::capital_per_unit(cfg, r) * cfg.goods[rec.output].base_price)); }
+    }
+    rows.sort_by(|a, b| b.0.total_cmp(&a.0));
+    for r in rows.iter().take(15) { println!("REPL {:<26} {:>6.1}/mo dep {:.3} K/unit-value {:.2}", r.1, r.0, r.2, r.3); }
+    println!("REPL by sector {:?} total {:.0}", by.map(|x| x.round()), by.iter().sum::<f64>());
 }

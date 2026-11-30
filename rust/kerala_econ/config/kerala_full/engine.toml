@@ -40,7 +40,7 @@ price_inv_weight = 0.3
 
 [catalog]
 schema = "kerala_full/1"
-eras = ["1961", "1970s", "1980s", "1990s", "2000s+"]
+eras = ["1961", "1966", "1970s", "1980s", "1990s", "2000s+"]
 base_era = "1961"
 
 [good_defaults]

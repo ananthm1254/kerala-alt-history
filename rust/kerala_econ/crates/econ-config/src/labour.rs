@@ -169,6 +169,13 @@ pub struct LabourParams {
     /// `base_wage_rs x wage_rel` for it (its `wage_rel` becomes this over `base_wage_rs`).
     #[serde(default)]
     pub base_wage_rs_by_division: std::collections::BTreeMap<String, f64>,
+    /// Milestone 9A.5 (D-155): divisions whose cutover earnings per person the boot solves so that the opening plant
+    /// employs their data labour force (persons x `working_age_share` x `share_1961` x `lfpr0`) less
+    /// `wage_solve_unemp`. The wage bill is unchanged; only the persons it pays move.
+    #[serde(default)]
+    pub wage_solve_divisions: Vec<String>,
+    #[serde(default)]
+    pub wage_solve_unemp: f64,
     #[serde(default = "d_lfpr_beta")]
     pub lfpr_edu_beta: f64,
     #[serde(default = "d_lfpr_gamma")]

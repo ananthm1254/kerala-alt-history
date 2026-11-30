@@ -510,7 +510,14 @@ pub fn region_fx(cfg: &CompiledConfig, levers: &[f64]) -> Vec<f64> {
 /// Milestone 9A (`world.bilateral_clearing_on`): reserves the RBK can spend in convertible currency; a positive
 /// rupee-trade clearing balance with the clearing region is not convertible.
 pub fn usable_reserves(cfg: &CompiledConfig, ws: &WorldState, reserves: f64) -> f64 {
-    if cfg.world.trade.bilateral_clearing_on { reserves - ws.clearing_bal.max(0.0) } else { reserves }
+    let t = &cfg.world.trade;
+    match (t.bilateral_clearing_on, t.clearing_signed) {
+        // Milestone 9A.5 (D-157): a signed account: what Kerala owes on it is financed by the partner, not paid
+        // from convertible reserves (v3's India settlement, V3-50).
+        (true, true) => reserves - ws.clearing_bal,
+        (true, false) => reserves - ws.clearing_bal.max(0.0),
+        _ => reserves,
+    }
 }
 
 /// Payments abroad that reserves can still cover without crossing the floor (infinite with the floor off).
@@ -532,8 +539,14 @@ pub fn apply_fx_floor(
     reserves: f64,
 ) -> bool {
     let (mut earned, mut food, mut other) = (0.0, 0.0, 0.0);
+    // Milestone 9A.5 (D-157): trade on a signed clearing account does not draw on convertible reserves.
+    let t = &cfg.world.trade;
+    let cleared = |r: usize| t.bilateral_clearing_on && t.clearing_signed && cfg.world.regions[r].id == t.clearing_region;
     for g in 0..cfg.goods.len() {
         for r in 0..cfg.world.regions.len() {
+            if cleared(r) {
+                continue;
+            }
             let (cost, fob) = flow_values(cfg, q, g, r, imports[g][r], exports[g][r]);
             earned += fob;
             if cfg.goods[g].fx_class == 0 {

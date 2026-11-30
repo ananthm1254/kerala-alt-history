@@ -70,6 +70,7 @@ def _to_engine_divisions(a: np.ndarray, malabar_south: float) -> np.ndarray:
 def main_full() -> None:
     sim = tick.build()
     st, cal = sim.state, sim.state.cal
+    fin = cal["fin"]
     div = _toml("kerala_full/cells.toml")["cells"]["div_share"]
     south = div[2] / (div[2] + div[3])
     c = st.cells
@@ -112,10 +113,22 @@ def main_full() -> None:
         "# Milestone 9A: v3's external public debt (Gov's gov_debt_ext), carried as the engine's ExtDebt (Row's claim on Gov).",
         f"gov_ext_debt = {-pos('gov', 'gov_debt_ext'):.10g}",
         "",
+        "# Milestone 9A.5: v3's baseline external finance at the cutover (finance.py cal['fin']): the aid loan (loan|row|gov,",
+        "# Rs lakh a month, x12), the interest rate on external debt and its redemption rate (a month; amortisation years =",
+        "# 1 / (12 x rate)). Lever defaults, so every kerala_full run carries them; a year run moves them by date.",
+        "[levers]",
+        f'"ext_aid.loan_lakh_pa" = {{ default = {12.0 * fin["aid0"]:.6g}, changes = [] }}',
+        f'"ext_debt.interest_rate" = {{ default = {fin["r_ext"]:.6g}, changes = [] }}',
+        f'"ext_debt.amort_years" = {{ default = {1.0 / (12.0 * fin["red_ext"]):.6g}, changes = [] }}',
+        "",
         "[cutover]",
         'source = "core_v3 1961-12"',
         f"export_by_sector = [{', '.join(f'{x:.6g}' for x in np.asarray(st.sec.export, float))}]",
         f"va_by_sector = [{', '.join(f'{x:.6g}' for x in va)}]",
+        "# Milestone 9A.5: v3's autonomous demand by sector (market_trade cal['Z']: output above its modelled demand, held as a",
+        "# constant: plantations, coconut, cashew and public administration). The Rust engine has no counterpart for it in the",
+        "# traded sectors, so the sector parity compares those net of it (phase9A_5_REPORT.md).",
+        f"va_autonomous_by_sector = [{', '.join(f'{x:.6g}' for x in np.asarray(cal['Z'], float))}]",
         "# Milestone 9A: v3's employment by sector at the cutover (persons), for the sector calibration's report.",
         f"emp_by_sector = [{', '.join(f'{x:.6g}' for x in np.asarray(st.sec.employment, float))}]",
         f"gdp = {float(np.asarray(cal['gdp0']).ravel()[0]):.6g}",
