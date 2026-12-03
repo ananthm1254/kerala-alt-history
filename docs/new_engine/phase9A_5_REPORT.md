@@ -1,6 +1,6 @@
 # Milestone 9A.5 report: 1961 catalogue audit, smooth_flow, cover band, external finance
 
-**Status: NOT merged into `exp/core-v3`** (9A.5B, section 6: five tests still fail). Committed on the side branch `wip/9a5-catalogue-audit`, because three existing
+**Status: merged into `exp/core-v3`** (user 2026-12-03; section 7.5). Shadow cover is carried into 9B. Committed on the side branch `wip/9a5-catalogue-audit`, because three existing
 tests fail and Gate A collapses (section 3). `exp/core-v3` stays at Milestone 9A (`3482d916`), green. Deviations D-154 to D-158
 in `rust/kerala_econ/DEVIATIONS.md` (branch), catalogue fixes F-16 to F-19 in `config/kerala_full/AUDIT_LOG.md`.
 
@@ -188,7 +188,7 @@ was un-ignored). `exp/core-v3` stays at Milestone 9A, green. Deviations D-159 to
 4. **Reserve cover +132% in shadow parity:** the settlement inflow plus aid accumulate reserves (Gate A ends at 12 months'
    cover); v3 holds 3.2 months. Possibly v3's one-month lag or its central-flow netting; needs a look before 9B.
 
-## 7. Subphase 9A.5B follow-up (user decisions 2026-12-03): tests green, cover band not met, NOT merged
+## 7. Subphase 9A.5B follow-up (user decisions 2026-12-03): tests green, merged, cover carried into 9B
 
 **`cargo test --release --workspace --no-fail-fast`: 85 passed, 0 failed** (Gate A and the rigid-peg stress active).
 `validate_catalog.py` OK; `pytest -q sim/tests/test_core_v3_econ_rs.py` 13 passed (wheel rebuilt, `target/pymodule`
@@ -238,4 +238,12 @@ synced). **Shadow cover is +79%, outside +-40%, so by the brief's rule the branc
 ### 7.4 Choice for you
 Cover: (a) merge with the cover band open as a 9B calibration item (the import groups); (b) measure cover on v3's own
 definition and widen the band; or (c) hold until the import calibration closes the gap.
+
+### 7.5 Merged
+- **User decision (2026-12-03): option (a).** `wip/9a5-catalogue-audit` is merged into `exp/core-v3` with no conflicts;
+  the merged tree is the one verified above (85 passed, 0 failed; pytest 13 passed; four of five parity bands green).
+- **Carried into Subphase 9B:** shadow cover +79% (5.69 against 3.22 months). The 9B item is the import calibration:
+  the machinery and consumer groups that sit at the 3.0 correction cap, non-India goods imports -21% like for like, and
+  rice imports about 70 a month under v3's. Gate B (export lines 65%/53%) also stays open.
+- `exp/core-v3` is green and ready for Subphase 9B.
 
