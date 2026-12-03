@@ -734,7 +734,17 @@ impl Engine {
 
         // 4. Demand.
         let ration_open = cfg.ration_good.map_or(0.0, |g| st.good_ration_stock[g]);
-        let d = hh::demand(cfg, st, levers, &inc, ration_open);
+        // Milestone 9A.5B (D-163): households' direct purchases abroad and foreign services (v3's `import|hh`,
+        // `services:foreign`), at the month's rate, out of what the waterfall leaves for tier 4; paid now.
+        let hh_abroad = (levers[cfg.core.ext_other].max(0.0) / 12.0 * st.world.fx_rate).min(world::tier_headroom(
+            cfg,
+            &st.world,
+            world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)),
+            4,
+        ));
+        let d = hh::demand(cfg, st, levers, &inc, ration_open, hh_abroad);
+        let hh_abroad: f64 = d.abroad.iter().sum();
+        external_flow(st, Hh, -hh_abroad);
         let mut priority = vec![0.0; ng];
         if let Some(rg) = cfg.ration_good {
             let entitled: f64 = hh::ration_entitlement(cfg, st, levers).iter().sum();
@@ -865,6 +875,8 @@ impl Engine {
         let (mut export_duty, mut slide_duty, mut subsidy_paid) = (0.0, 0.0, 0.0);
         let mut region_exports = vec![0.0; nw];
         let mut region_imports = vec![0.0; nw];
+        let mut region_imports_real = vec![0.0; nw];
+        let mut region_imports_real_nonrice = vec![0.0; nw];
         // Milestone 9A: trade with the clearing region, Rs lakh (exports less imports), when it settles in clearing rupees.
         let clearing = if cfg.world.trade.bilateral_clearing_on {
             cfg.world.regions.iter().position(|r| r.id == cfg.world.trade.clearing_region)
@@ -888,6 +900,10 @@ impl Engine {
                 tariff_paid += im[g][r] * border * tariff * (1.0 - duty_free[g]);
                 region_exports[r] += ex[g][r];
                 region_imports[r] += im[g][r];
+                region_imports_real[r] += im[g][r] * cfg.goods[g].base_price;
+                if g != cfg.world.quota_good {
+                    region_imports_real_nonrice[r] += im[g][r] * cfg.goods[g].base_price;
+                }
             }
             if fob_g <= 0.0 {
                 continue;
@@ -911,6 +927,7 @@ impl Engine {
         // firm): an equal inflow, so the settled rice draws on no convertible reserves.
         let india_settle = world::india_settled(cfg, &quote, levers, &im);
         external_flow(st, Firm, india_settle);
+
         st.world.clearing_bal += clearing_net;
         st.ledger.transfer(Firm, Gov, Dep, tariff_paid + export_duty + slide_duty);
         st.ledger.transfer(Gov, Firm, Dep, subsidy_paid);
@@ -1107,7 +1124,7 @@ impl Engine {
         let class_recon = external::class_recon(st);
 
         let usable = world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx));
-        let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost - india_settle, usable);
+        let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost + hh_abroad, usable);
         // Milestone 8: where purchasing power stands (wage bills where plant stands, the public payroll, remittances
         // by division) and, under `spatial.service_clustering_on`, where the consumer services' demand goes.
         let clustering = cfg.spatial.on && cfg.spatial.p.service_clustering_on;
@@ -1178,9 +1195,12 @@ impl Engine {
             reserve_cover_months: cover.months,
             fx_licence: st.world.licence,
             export_value,
-            import_value: import_cost,
+            import_value: import_cost + hh_abroad,
+            india_settle,
             region_exports,
             region_imports,
+            region_imports_real,
+            region_imports_real_nonrice,
             port_trade_demand: shipping.demand,
             port_ratio: shipping.other_ratio,
             export_duty_revenue: export_duty,

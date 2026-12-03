@@ -254,6 +254,9 @@ gov_ext_debt = 1618.550767
 "ext_aid.loan_lakh_pa" = { default = 679.959, changes = [] }
 "ext_debt.interest_rate" = { default = 0.0689053, changes = [] }
 "ext_debt.amort_years" = { default = 18.5185, changes = [] }
+# Milestone 9A.5B (D-163): v3's households' direct imports and foreign services at the cutover (import|hh|row and
+# services:foreign|gov|row, Rs lakh a month, x12): payments abroad the engine's goods market has no counterpart for.
+"ext.other_imports_lakh_pa" = { default = 1537.77, changes = [] }
 
 [cutover]
 source = "core_v3 1961-12"

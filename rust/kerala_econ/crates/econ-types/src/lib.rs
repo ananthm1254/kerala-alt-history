@@ -724,9 +724,17 @@ pub struct MonthlyOutput {
     pub fx_licence: [f64; FX_CLASSES],
     pub export_value: f64,
     pub import_value: f64,
+    /// Milestone 9A.5B (D-160): India's rupee settlement of the rice leg this month, Rs lakh.
+    #[serde(default)]
+    pub india_settle: f64,
     /// Units shipped to and from each region, all goods.
     pub region_exports: Vec<f64>,
     pub region_imports: Vec<f64>,
+    /// Milestone 9A.5B: imports by region at base prices (real volume), and the same without rice (`quota_good`).
+    #[serde(default)]
+    pub region_imports_real: Vec<f64>,
+    #[serde(default)]
+    pub region_imports_real_nonrice: Vec<f64>,
     /// Port units asked for by trade, and the share of non-food maritime volume shipped.
     pub port_trade_demand: f64,
     pub port_ratio: f64,

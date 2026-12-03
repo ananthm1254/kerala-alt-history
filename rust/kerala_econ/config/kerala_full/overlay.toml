@@ -57,8 +57,10 @@ sme_pool_gross_profit = true
 auto_infra_recipes = ["hydro_dam_gen", "grid_dist_industrial", "grid_dist_domestic", "port_cochin_ops", "thermal_gas_solar_gen"]
 # Milestone 8.5 (D-135, ESTIMATE): the named companies in modern manufacturing, trade and transport, finance and IT buy
 # head-office services (management, engineering, accounts) worth 2% of their plant's sales, from offices at home.
+# Milestone 9A.5B (user 2026-12-03): 2.5% (was 2%); on the slimmer 1961 sales base of the named companies a city office's
+# cash dipped under zero at 2%.
 hq_good = "svc_prof_eng_rd"
-hq_overhead_share = 0.02
+hq_overhead_share = 0.025
 hq_client_sectors = [7, 9, 10, 12]
 # Milestone 9A.5 (D-154, ESTIMATE): share of plant upkeep done by the owners' own labour in 1961 (field bunds and channels,
 # garden terraces, cattle sheds, country craft, retting pits, kutcha houses), taken out of the market depreciation that

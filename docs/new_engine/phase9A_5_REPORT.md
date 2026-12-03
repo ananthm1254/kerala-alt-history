@@ -188,3 +188,54 @@ was un-ignored). `exp/core-v3` stays at Milestone 9A, green. Deviations D-159 to
 4. **Reserve cover +132% in shadow parity:** the settlement inflow plus aid accumulate reserves (Gate A ends at 12 months'
    cover); v3 holds 3.2 months. Possibly v3's one-month lag or its central-flow netting; needs a look before 9B.
 
+## 7. Subphase 9A.5B follow-up (user decisions 2026-12-03): tests green, cover band not met, NOT merged
+
+**`cargo test --release --workspace --no-fail-fast`: 85 passed, 0 failed** (Gate A and the rigid-peg stress active).
+`validate_catalog.py` OK; `pytest -q sim/tests/test_core_v3_econ_rs.py` 13 passed (wheel rebuilt, `target/pymodule`
+synced). **Shadow cover is +79%, outside +-40%, so by the brief's rule the branch is not merged.** D-163, D-164.
+
+### 7.1 Shadow parity 1962-63
+
+| Band | Limit | Result | Met |
+|---|---|---|---|
+| GDP (raw) | +-8% | -2.1% | yes |
+| CPI | +-3% | +0.1% | yes |
+| Imports | +-15% | -6.6% | yes |
+| Poverty | +-5 pts | -0.9 pts | yes |
+| Cover | +-40% | **+79%** (5.69 vs 3.22 months) | **no** |
+
+### 7.2 The BoP audit (24-month means, Rs lakh a month)
+
+| Flow | v3 | Rust |
+|---|---|---|
+| Exports | 1,194 | 1,044 |
+| Goods imports drawn on the BoP | 1,674 (firm 1,463 incl. India rice 299; government ration 96; households' direct 115) | 1,133 goods + 128 households' direct and services (D-163) |
+| India settlement | 297 (= its India rice leg) | 178 (= its India rice leg; not over-credited) |
+| Remittances / aid | 119 / 57 | 119 / 57 |
+| External debt service | 22 | 23 |
+| Foreign services (`svc0`) | 3.7 | in D-163 |
+| Change in reserves | -48 | about +120 |
+
+- **Finding: v3's cover denominator (`imports_total`, 1,375) leaves the settled India leg out** but counts households'
+  direct and government imports. Following the brief, Rust's denominator now includes the settled rice; v3's definition
+  would raise Rust's cover further.
+- **The settlement is not over-credited.** `svc0` is 3.6 a month. The missing v3 outflow was households' direct
+  imports (124.5 a month), now D-163, which took cover from +132% to +79%.
+- **What remains is the engine's import shortfall:** non-India goods imports of about 1,083 against v3's 1,375 (-21% like
+  for like), partly offset by exports -13%; Rust's home paddy also leaves it importing ~70 a month less rice. These
+  are the calibrator's saturated machinery and consumer groups (section 6.3). Reaching +-40% needs about 80 a month less
+  accumulation; no further cutover or overlay item stands for it without inventing a flow.
+
+### 7.3 Other changes
+- **Tests (user decisions):** month-1 GDP against raw v3 (-3.1%); cutover imports +-15% (1,271, -8.5%); rigid-peg stress:
+  squeeze (month 107) and crisis (month 117) fire, all months finite and clean, and real GDP holds >= 75% of its opening for
+  31 months past the squeeze against 21 under the flat cut.
+- **India cross rate (D-164):** the old test measured unit counts, but the real failure was in the engine: imports did
+  not move between regions at all. Fixed; the test now asserts on real-volume and non-rice shares.
+- **Head office:** `hq_overhead_share` 0.025; lowest net cash +33.8 (was -24.6).
+- **Gate A:** 1.57x, unemployment 9.7-14.2%, CPI <= 7.6%.
+
+### 7.4 Choice for you
+Cover: (a) merge with the cover band open as a 9B calibration item (the import groups); (b) measure cover on v3's own
+definition and widen the band; or (c) hold until the import calibration closes the gap.
+

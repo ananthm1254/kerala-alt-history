@@ -230,6 +230,7 @@ pub struct CoreLevers {
     pub inf_writeoff: usize,
     pub rice_settle: usize,
     pub retail_margin: usize,
+    pub ext_other: usize,
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -268,7 +269,7 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 44] = [
+const ENGINE_LEVERS: [(&str, f64); 45] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -323,6 +324,9 @@ const ENGINE_LEVERS: [(&str, f64); 44] = [
     // `india.settle_share`, V3-50), and the retail distribution margin on households' physical goods (D-161).
     ("india.rice_settle_share", 0.0),
     ("households.retail_margin_share", 0.0),
+    // Milestone 9A.5B (D-163): payments abroad with no goods-market counterpart, Rs lakh a year at cutover prices (v3's
+    // households' direct imports and foreign services).
+    ("ext.other_imports_lakh_pa", 0.0),
 ];
 
 /// (prefix, default) of the lever families declared for every company.
@@ -642,6 +646,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         inf_writeoff: lever("inf.claim_writeoff")?,
         rice_settle: lever("india.rice_settle_share")?,
         retail_margin: lever("households.retail_margin_share")?,
+        ext_other: lever("ext.other_imports_lakh_pa")?,
     };
 
     // Goods.

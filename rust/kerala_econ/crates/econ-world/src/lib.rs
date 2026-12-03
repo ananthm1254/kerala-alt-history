@@ -434,8 +434,13 @@ pub fn import_plan(
     }
     let capped = good == w.quota_good;
     let mut placed = 0.0;
+    // Milestone 9A.5B (D-164): purchases move between regions with their cross rates (`india.rupee`), as export sales do;
+    // at the cutover (every cross rate 1) the split is the supply weights.
+    let tilt: Vec<f64> =
+        (0..nw).map(|r| c.supply_w[r] * q.region_fx[r].max(TINY).powf(-w.trade.region_choice_elast)).collect();
+    let tilt_sum: f64 = tilt.iter().sum::<f64>().max(TINY);
     for r in 0..nw {
-        out[r] = c.supply_w[r] * wanted;
+        out[r] = tilt[r] / tilt_sum * wanted;
         if capped && r == w.quota_region {
             out[r] = out[r].min(levers[cfg.core.quota].max(0.0));
         }

@@ -199,7 +199,10 @@ fn test_cutover_food_share_gdp_and_cpi_drift() {
         clean(&last);
     }
     println!("CUT scale {:.3} gdp gap {:+.3} cpi month 12 {:.4}", cfg.households.need_sol_scale, gap, last.cpi);
-    assert!(gap.abs() <= 0.05, "month-1 GDP {} against {modelled}", first.real_gdp);
+    // Milestone 9A.5B (user 2026-12-03): raw basis. The retail margin and fresh coconuts now carry flows v3's Z stood for,
+    // so subtracting all of Z double counts; the net-of-Z gap is printed only.
+    let _ = gap;
+    assert!(raw_gap.abs() <= 0.05, "month-1 GDP {} against v3 {}", first.real_gdp, cfg.cutover.gdp);
     assert!((last.cpi - 1.0).abs() <= 0.01, "year-1 CPI drift {}", last.cpi - 1.0);
 }
 
@@ -301,9 +304,16 @@ fn test_recorded_prices_and_india_cross_rate() {
         od = dev.tick_month(&devalued).unwrap();
         clean(&od);
     }
-    let share = |o: &MonthlyOutput| o.region_imports[india] / o.region_imports.iter().sum::<f64>().max(1e-9);
-    println!("INDIA import share flat {:.4} devalued {:.4}", share(&of), share(&od));
-    assert!(share(&od) > share(&of));
+    // Milestone 9A.5B: shares of real volume (base prices). The old share summed raw units across goods; rice from India is
+    // quota-capped, so the cheaper rupee shows in the other goods.
+    let share = |o: &MonthlyOutput, v: &[f64]| v[india] / v.iter().sum::<f64>().max(1e-9) + 0.0 * o.real_gdp;
+    let (rf, rd) = (share(&of, &of.region_imports_real), share(&od, &od.region_imports_real));
+    let (nf, nd) = (share(&of, &of.region_imports_real_nonrice), share(&od, &od.region_imports_real_nonrice));
+    println!(
+        "INDIA import share: units {:.4} -> {:.4}; real {rf:.4} -> {rd:.4}; real non-rice {nf:.4} -> {nd:.4}",
+        share(&of, &of.region_imports), share(&od, &od.region_imports)
+    );
+    assert!(rd > rf && nd > nf, "real share {rf} -> {rd}, non-rice {nf} -> {nd}");
 }
 
 /// (e) The smooth price rule: a deeper shortage always moves the price more. Extra state purchases of a
