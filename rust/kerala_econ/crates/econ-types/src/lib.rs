@@ -52,6 +52,13 @@ pub struct WorldState {
     /// Milestone 7.5 (D-119): last month's share of non-food sea trade the port shipped.
     #[serde(default = "one")]
     pub port_other_last: f64,
+    /// Milestone 9A.5B (D-159): last month's wanted import bill by waterfall tier (1-4), Rs lakh, and its convertible
+    /// export earnings: what the payments made before trade (debt service, repatriation, capital imports) leave in
+    /// reserve for the tiers ahead of them.
+    #[serde(default)]
+    pub fx_tier_bill: [f64; 4],
+    #[serde(default)]
+    pub fx_earned_last: f64,
 }
 
 fn one() -> f64 {
@@ -717,9 +724,17 @@ pub struct MonthlyOutput {
     pub fx_licence: [f64; FX_CLASSES],
     pub export_value: f64,
     pub import_value: f64,
+    /// Milestone 9A.5B (D-160): India's rupee settlement of the rice leg this month, Rs lakh.
+    #[serde(default)]
+    pub india_settle: f64,
     /// Units shipped to and from each region, all goods.
     pub region_exports: Vec<f64>,
     pub region_imports: Vec<f64>,
+    /// Milestone 9A.5B: imports by region at base prices (real volume), and the same without rice (`quota_good`).
+    #[serde(default)]
+    pub region_imports_real: Vec<f64>,
+    #[serde(default)]
+    pub region_imports_real_nonrice: Vec<f64>,
     /// Port units asked for by trade, and the share of non-food maritime volume shipped.
     pub port_trade_demand: f64,
     pub port_ratio: f64,

@@ -158,6 +158,8 @@ pub struct Demand {
     pub ration_total: f64,
     /// Milestone 8: population-weighted availability of each good to the cells, after the `min_sol` gate.
     pub adoption: Vec<f64>,
+    /// Milestone 9A.5B (D-163): each cell's direct purchases abroad this month (v3's `import|hh`), Rs lakh.
+    pub abroad: Vec<f64>,
 }
 
 /// Milestone 8: the availability of each need's goods: the config's, the ramps of `UnlockGood` and unlocks
@@ -194,16 +196,34 @@ pub fn adoption_gate(min_sol: f64, k: f64, sol: f64) -> f64 {
 
 /// Steps 2-4: spending level, need budgets, ration purchases and market demand.
 /// `ration_stock` is the physical stock of the ration good, shared pro rata when short.
-pub fn demand(cfg: &CompiledConfig, st: &EconState, levers: &[f64], inc: &Income, ration_stock: f64) -> Demand {
+pub fn demand(
+    cfg: &CompiledConfig,
+    st: &EconState,
+    levers: &[f64],
+    inc: &Income,
+    ration_stock: f64,
+    abroad_total: f64,
+) -> Demand {
     let b = &cfg.buffer;
     let cons = consumer_prices(cfg, &st.good_price, levers);
     let p_floor = floor_price(cfg, &cons, levers);
-    let item_key: Vec<(usize, usize)> = cfg
+    let mut item_key: Vec<(usize, usize)> = cfg
         .needs
         .iter()
         .enumerate()
         .flat_map(|(n, need)| need.goods.iter().map(move |x| (n, x.0)))
         .collect();
+    // Milestone 9A.5B (D-161): the retail margin, one extra item (need, retail service) per need it applies to.
+    let n_need_items = item_key.len();
+    let margin = levers[cfg.core.retail_margin].clamp(0.0, 0.9);
+    let retail: Vec<usize> = match cfg.good_id(&cfg.households.retail_good) {
+        Some(rg) if margin > 0.0 => {
+            let ns: Vec<usize> = cfg.households.retail_margin_needs.iter().filter_map(|n| cfg.need_id(n)).collect();
+            item_key.extend(ns.iter().map(|&n| (n, rg)));
+            ns
+        }
+        _ => Vec::new(),
+    };
     let ces: Vec<Vec<f64>> = (0..cfg.needs.len())
         .map(|n| {
             let mut s = Vec::new();
@@ -253,6 +273,7 @@ pub fn demand(cfg: &CompiledConfig, st: &EconState, levers: &[f64], inc: &Income
         by_good: vec![0.0; cfg.goods.len()],
         ration_total: 0.0,
         adoption,
+        abroad: vec![0.0; N_CELLS],
     };
     let mut budgets = vec![0.0; N_CELLS * cfg.needs.len()];
     let mut shares = vec![0.0; cfg.needs.len()];
@@ -285,6 +306,17 @@ pub fn demand(cfg: &CompiledConfig, st: &EconState, levers: &[f64], inc: &Income
         }
     }
 
+    // Milestone 9A.5B (D-163): direct purchases abroad come out of the cells' budgets in proportion to their spending.
+    let planned_total: f64 = d.planned.iter().sum();
+    if abroad_total > 0.0 && planned_total > TINY {
+        let k = (abroad_total / planned_total).min(0.5);
+        for i in 0..N_CELLS {
+            d.abroad[i] = k * d.planned[i];
+            for n in 0..cfg.needs.len() {
+                budgets[i * cfg.needs.len() + n] *= 1.0 - k;
+            }
+        }
+    }
     // Ration purchases, bounded by entitlement, budget and the physical stock.
     if let Some(rg) = cfg.ration_good {
         let need = cfg.needs.iter().position(|n| n.ration_good.is_some()).unwrap_or(0);
@@ -307,6 +339,14 @@ pub fn demand(cfg: &CompiledConfig, st: &EconState, levers: &[f64], inc: &Income
     let n_items = d.item_key.len();
     let mut cell_shares: Vec<f64> = Vec::new();
     for i in 0..N_CELLS {
+        for (k, &n) in retail.iter().enumerate() {
+            let b = &mut budgets[i * cfg.needs.len() + n];
+            let rg = d.item_key[n_need_items + k].1;
+            let units = margin * *b / cons[rg];
+            *b *= 1.0 - margin;
+            d.items[i * n_items + n_need_items + k] = units;
+            d.by_good[rg] += units;
+        }
         let mut item = 0;
         for (n, need) in cfg.needs.iter().enumerate() {
             if per_cell {
@@ -383,8 +423,8 @@ pub fn realise(
     };
     for i in 0..N_CELLS {
         let k = cell_dims(i).3;
-        let mut spent = d.ration_spend[i];
-        let mut weighted = d.ration_spend[i] * issue_rel;
+        let mut spent = d.ration_spend[i] + d.abroad[i];
+        let mut weighted = d.ration_spend[i] * issue_rel + d.abroad[i];
         r.ration_paid += d.ration_spend[i];
         if let Some(n) = ration_need {
             r.need_spend[n] += d.ration_spend[i];

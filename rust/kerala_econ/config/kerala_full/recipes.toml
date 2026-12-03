@@ -463,48 +463,6 @@ mat_eff_lever = "prod.eff.default"
 en_eff_lever = "prod.eff.default"
 
 [[recipe]]
-id = "crude_import_terminal"
-output_good = "crude_oil"
-by_products = []
-mode = "demand_led"
-leontief_inputs = [{ good = "port_handling", share = 0.08 }, { good = "freight_logistics", share = 0.04 }]
-ces_groups = []
-labour_cost_share = 0.06
-labour_mix = { plant_operators_drivers = 0.5, engineers_scientists_it = 0.25, managers_finance_prof = 0.25 }
-icor = 2.5
-build_months = 12
-depreciation_annual = 0.04
-fx_capex_share = 0.3
-markup_base = 0.82
-rain_elasticity = 0.0
-shed_rank = 1
-era_unlock = "1961"
-tfp_lever = "prod.tfp.agri"
-mat_eff_lever = "prod.eff.default"
-en_eff_lever = "prod.eff.default"
-
-[[recipe]]
-id = "coal_import_terminal"
-output_good = "coal_coke"
-by_products = []
-mode = "demand_led"
-leontief_inputs = [{ good = "port_handling", share = 0.12 }, { good = "freight_logistics", share = 0.1 }]
-ces_groups = []
-labour_cost_share = 0.12
-labour_mix = { elementary_headload = 0.65, plant_operators_drivers = 0.25, managers_finance_prof = 0.1 }
-icor = 2.2
-build_months = 12
-depreciation_annual = 0.04
-fx_capex_share = 0.2
-markup_base = 0.66
-rain_elasticity = 0.0
-shed_rank = 1
-era_unlock = "1961"
-tfp_lever = "prod.tfp.agri"
-mat_eff_lever = "prod.eff.default"
-en_eff_lever = "prod.eff.default"
-
-[[recipe]]
 id = "lng_regas_terminal"
 output_good = "natural_gas_lng"
 by_products = []
@@ -603,27 +561,6 @@ depreciation_annual = 0.06
 fx_capex_share = 0.35
 markup_base = 0.45
 rain_elasticity = 0.1
-shed_rank = 2
-era_unlock = "1961"
-tfp_lever = "prod.tfp.agri"
-mat_eff_lever = "prod.eff.default"
-en_eff_lever = "prod.eff.default"
-
-[[recipe]]
-id = "bauxite_alumina_supply"
-output_good = "bauxite_alumina"
-by_products = []
-mode = "demand_led"
-leontief_inputs = [{ good = "port_handling", share = 0.08 }, { good = "freight_logistics", share = 0.08 }, { good = "electricity_ind", share = 0.04 }]
-ces_groups = []
-labour_cost_share = 0.16
-labour_mix = { elementary_headload = 0.5, plant_operators_drivers = 0.35, managers_finance_prof = 0.15 }
-icor = 2.5
-build_months = 12
-depreciation_annual = 0.05
-fx_capex_share = 0.25
-markup_base = 0.64
-rain_elasticity = 0.0
 shed_rank = 2
 era_unlock = "1961"
 tfp_lever = "prod.tfp.agri"
@@ -1129,7 +1066,7 @@ fx_capex_share = 0.65
 markup_base = 0.19
 rain_elasticity = 0.0
 shed_rank = 1
-era_unlock = "1961"
+era_unlock = "1966"
 tfp_lever = "prod.tfp.mfg"
 mat_eff_lever = "prod.eff.default"
 en_eff_lever = "prod.eff.default"
@@ -1277,7 +1214,7 @@ fx_capex_share = 0.55
 markup_base = 0.18
 rain_elasticity = 0.0
 shed_rank = 2
-era_unlock = "1961"
+era_unlock = "1965"
 tfp_lever = "prod.tfp.mfg"
 mat_eff_lever = "prod.eff.default"
 en_eff_lever = "prod.eff.default"
@@ -1361,7 +1298,7 @@ fx_capex_share = 0.5
 markup_base = 0.2
 rain_elasticity = 0.0
 shed_rank = 2
-era_unlock = "1961"
+era_unlock = "1965"
 tfp_lever = "prod.tfp.mfg"
 mat_eff_lever = "prod.eff.default"
 en_eff_lever = "prod.eff.default"

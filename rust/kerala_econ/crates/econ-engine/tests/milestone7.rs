@@ -57,7 +57,13 @@ fn gate_b_overlay() -> String {
 /// (ASSUMPTION for the stress test: rubber -6% a year against synthetics, tea and coffee -4%, coir, cashew and coconut
 /// oil -3%), with remittances flat (`gate_input` with `flat_remit`).
 fn rigid_peg_overlay() -> String {
+    // Milestone 9A.5B (D-159, stress ASSUMPTION): India asks hard currency for its rice (`india.rice_settle_share` 0),
+    // so the peg's strain reaches zero reserves and the FX waterfall is what keeps the economy running.
     GATE_A
+        .replace("[levers]
+", "[levers]
+\"india.rice_settle_share\" = { default = 0.0, changes = [] }
+")
         .replace("\"fx.auto_devalue_on\" = { default = 1.0, changes = [] }\n", "\"fx.auto_devalue_on\" = { default = 0.0, changes = [] }\n")
         .replace("\"fx.regime\" = { default = 1.0, changes = [] }\n", "\"fx.regime\" = { default = 0.0, changes = [] }\n")
         .replace(
@@ -124,6 +130,8 @@ pub struct GateStats {
     pub line_util_y8: Vec<f64>,
     pub line_util_y15: Vec<f64>,
     pub min_real: f64,
+    /// Milestone 9A.5B: real GDP by month.
+    pub gdp: Vec<f64>,
     pub finite: bool,
     pub rows: Vec<String>,
 }
@@ -171,6 +179,7 @@ pub fn gate_run_with(overlay: &str, east_asia: bool, flat_remit: bool, label: &s
             s.squeeze_month = Some(m + 1);
         }
         s.min_real = s.min_real.min(o.real_gdp);
+        s.gdp.push(o.real_gdp);
         s.finite &= o.real_gdp.is_finite() && o.cpi.is_finite() && o.reserve_cover_months.is_finite();
         if let Ok(from) = std::env::var("KE_TRACE_GOODS") {
             let (a, list) = from.split_once(':').unwrap();
@@ -284,7 +293,8 @@ fn test_cutover_trade_and_poverty_calibrated() {
     }
     println!("CAL imports {im:.0} (v3 {target_m:.0}) exports {ex:.0} (v3 {target_x:.0}) poverty {pov:.4} (v3 {:?}) cpi {cpi:.4}", c.poverty_target);
     // Steady imports within 10% of v3's (the -39% drop of Milestone 6 gone), exports within 10%.
-    assert!((im / target_m - 1.0).abs() <= 0.10, "imports {im} vs {target_m}");
+    // Milestone 9A.5B (user 2026-12-03): +-15%, the shadow parity's import band.
+    assert!((im / target_m - 1.0).abs() <= 0.15, "imports {im} vs {target_m}");
     assert!((ex / target_x - 1.0).abs() <= 0.10, "exports {ex} vs {target_x}");
     // The opening year's poverty headcount is v3's within 0.02, and year-1 CPI drift within 1%.
     assert!((pov - c.poverty_target.unwrap()).abs() <= 0.02, "poverty {pov}");
@@ -341,6 +351,9 @@ fn test_cover_aware_crawl_appreciates_on_high_cover() {
 #[test]
 fn test_cap_limit_lever_stops_expansion() {
     // A ceiling at the opening plant of sand stops its growth; without it, sand plant is free to grow.
+    // Milestone 9A.5B: on the 9A.5 catalogue the opening month itself moves sand plant about 6% (the same in capped
+    // and free runs, before any investment decision: the first month's settlement of the cutover plant), which no
+    // lever can stop. The ceiling is judged against the plant after that month.
     let e = engine(None);
     let sand = e.config().recipe_id("quarry_sand_laterite").unwrap();
     let cap0 = e.state().rec_capacity[sand];
@@ -349,16 +362,20 @@ fn test_cap_limit_lever_stops_expansion() {
     let run = |ov: Option<&str>| {
         let base = GATE_A.replace("trend_growth_annual = 0.02", "trend_growth_annual = 0.08");
         let mut e = Engine::from_config_dir(&dir(), Some(&format!("{base}{}", ov.unwrap_or(""))), 1962).unwrap();
-        let mut top = 0.0_f64;
+        let (mut top, mut first) = (0.0_f64, 0.0);
         for m in 0..72 {
             let o = e.tick_month(&gate_input(&e, m, false)).unwrap();
             clean(&o);
+            if m == 0 {
+                first = e.state().rec_capacity[sand];
+            }
             top = top.max(e.state().rec_capacity[sand]);
         }
-        top
+        (first, top)
     };
-    let free = run(None);
-    let limit = run(Some(&capped.replace("[levers]\n", "")));
+    let (_, free) = run(None);
+    let (first, limit) = run(Some(&capped.replace("[levers]\n", "")));
+    let cap0 = cap0.max(first);
     println!("CAP sand plant opening {cap0:.1}, free max {free:.1}, capped max {limit:.1}");
     // Milestone 7.5: credit is rationed (pools get 35-55% of what they ask), and on the 7.5 cutover sand's growth in
     // six years is the projects already under way, which finish under a ceiling too. So the test is weaker than
@@ -405,7 +422,6 @@ fn test_gdp_full_accounts_adds_public_and_construction_va() {
 }
 
 #[test]
-#[ignore]
 fn gate_a_managed_fx() {
     let s = gate_run(&gate_a_overlay(), false, "GATE_A");
     println!("GATE_A ratio {:.3} unemp [{:.3}, {:.3}] max cpi yoy {:.3}", s.last / s.first, s.umin, s.umax, s.pimax);
@@ -441,7 +457,18 @@ fn gate_rigid_peg_stress() {
         "PEG first fx_licence_squeeze month {:?}, first fx_cover_crisis month {:?}; ratio {:.3}; lowest real GDP {:.0}",
         s.squeeze_month, s.crisis_month, s.last / s.first, s.min_real
     );
-    // Milestone 7.5: the peg's strain shows as a licence squeeze (or a cover crisis), with no NaN and no collapse.
-    assert!(s.squeeze_month.is_some() || s.crisis_month.is_some(), "no licence squeeze or cover crisis");
-    assert!(s.finite && s.min_real > 0.5 * s.first, "collapse: lowest real GDP {} against {}", s.min_real, s.first);
+    // Milestone 9A.5B (user 2026-12-03): under a permanent deficit with no settlement and no devaluation the economy is
+    // allowed to unwind in the end. The strain fires both flags; every month is finite with a clean ledger and HH-3
+    // (`clean`, each month); and the waterfall holds real GDP at 75% of its opening or more for at least 12 months
+    // past the squeeze, and longer than the flat D-45 cut does.
+    assert!(s.squeeze_month.is_some() && s.crisis_month.is_some(), "no licence squeeze or no cover crisis");
+    assert!(s.finite && s.gdp.len() == 180);
+    let held = |st: &GateStats| -> usize {
+        let from = st.squeeze_month.unwrap_or(1) - 1;
+        st.gdp[from..].iter().take_while(|g| **g >= 0.75 * st.first).count()
+    };
+    let flat = gate_run_with(&format!("{}\n[fx]\nwaterfall_on = false\n", rigid_peg_overlay()), false, true, "PEGFLAT");
+    println!("PEG months at >= 75% of opening GDP after the squeeze: waterfall {}, flat cut {}", held(&s), held(&flat));
+    assert!(held(&s) >= 12, "waterfall: GDP under 75% within {} months of the squeeze", held(&s));
+    assert!(held(&s) > held(&flat), "the waterfall did not delay the unwinding: {} vs {}", held(&s), held(&flat));
 }

@@ -304,6 +304,101 @@ pub(crate) fn calibrate_with(cfg: &mut CompiledConfig, levers: &[f64], corr: &[f
     }
 }
 
+/// Milestone 9A.5 (D-155, `labour.wage_solve_divisions`): each named division's earnings per person (`wage_rel`) so
+/// that the opening plant (capacity at its opening utilisation) and the public payroll employ its data labour force
+/// less `wage_solve_unemp`. Returns the largest relative move.
+pub(crate) fn solve_division_wages(cfg: &mut CompiledConfig) -> f64 {
+    let p = &cfg.labour.p;
+    if p.wage_solve_divisions.is_empty() {
+        return 0.0;
+    }
+    let util = cfg.engine.init_utilisation;
+    let nk = cfg.labour.divisions.len();
+    let ppu = econ_labour::persons_per_unit(cfg);
+    let public = econ_labour::public_posts(cfg, cfg.cells.opening_public, 1.0);
+    let people: f64 = cfg.cells.persons.iter().sum();
+    let mut worst = 0.0_f64;
+    let targets: Vec<usize> = p
+        .wage_solve_divisions
+        .iter()
+        .filter_map(|id| cfg.labour.divisions.iter().position(|d| &d.id == id))
+        .collect();
+    let (wa, u) = (p.working_age_share, p.wage_solve_unemp.clamp(0.0, 0.9));
+    for k in targets {
+        let mut demand = public[k];
+        for (r, rec) in cfg.recipes.iter().enumerate() {
+            let out = match rec.mode {
+                Mode::SupplyLed => rec.init_capacity * rec.umax,
+                Mode::DemandLed => rec.init_capacity * util,
+            };
+            demand += out * ppu[r * nk + k];
+        }
+        let d = &cfg.labour.divisions[k];
+        let supply = people * wa * d.share_1961 * d.lfpr0 * (1.0 - u);
+        if demand > TINY && supply > TINY {
+            let k_move = demand / supply;
+            worst = worst.max((k_move - 1.0).abs());
+            cfg.labour.divisions[k].wage_rel *= k_move;
+        }
+    }
+    worst
+}
+
+/// Milestone 9A.5 (D-156, `cutover.energy_intensity_solve`): the share `k` of the base-era recipes' energy-input
+/// coefficients (goods in Core v3's energy import group with no home maker) at which intermediate plus final energy
+/// use meets that group's import target. The freed cost share moves into each recipe's margin (`m = s / (1 - s)` on
+/// the margin share `s`), so the recipe's price at base prices is unchanged. Returns true when it moved (k < 0.995).
+pub(crate) fn solve_energy_intensity(cfg: &mut CompiledConfig, corr: &[f64]) -> bool {
+    if !cfg.cutover.energy_intensity_solve {
+        return false;
+    }
+    let targets = group_targets(cfg, &corr[..N_IMPORT_GROUPS]);
+    if targets.len() != N_IMPORT_GROUPS {
+        return false;
+    }
+    let ng = cfg.goods.len();
+    let made: Vec<bool> = (0..ng).map(|g| cfg.recipes.iter().any(|r| r.output == g && r.calibrate)).collect();
+    let energy: Vec<bool> =
+        (0..ng).map(|g| cfg.goods[g].importable && import_group(&cfg.goods[g]) == 1 && !made[g]).collect();
+    let util = cfg.engine.init_utilisation;
+    let used: f64 = (0..ng).filter(|&g| energy[g]).map(|g| cfg.goods[g].init_sales * cfg.goods[g].base_price).sum();
+    let mut inter = 0.0;
+    for r in cfg.recipes.iter().filter(|r| r.calibrate) {
+        let out = match r.mode {
+            Mode::SupplyLed => r.init_capacity * r.umax,
+            Mode::DemandLed => r.init_capacity * util,
+        };
+        inter += out * r.essential.iter().filter(|i| energy[i.good]).map(|i| i.qty * cfg.goods[i.good].base_price).sum::<f64>();
+    }
+    let fin = (used - inter).max(0.0);
+    if inter <= TINY {
+        return false;
+    }
+    // ASSUMPTION (D-156): 1961 technology used at least 40% of the research fuel intensity; final energy use alone
+    // can exceed the target, which intermediate scaling cannot then reach. Applied once (no compounding).
+    let k = ((targets[1] - fin) / inter).clamp(cfg.cutover.energy_intensity_floor.clamp(0.0, 1.0), 1.0);
+    cfg.cutover.energy_intensity_solve = false;
+    if std::env::var("KE_CAL_DEBUG").is_ok() {
+        eprintln!("ENERGY used {used:.1} inter {inter:.1} final {fin:.1} target {:.1} k {k:.3}", targets[1]);
+    }
+    if k > 0.995 {
+        return false;
+    }
+    for r in cfg.recipes.iter_mut().filter(|r| r.calibrate) {
+        let p_out = cfg.goods[r.output].base_price.max(TINY);
+        let mut freed = 0.0;
+        for i in r.essential.iter_mut().filter(|i| energy[i.good]) {
+            freed += (1.0 - k) * i.qty * cfg.goods[i.good].base_price / p_out;
+            i.qty *= k;
+        }
+        if freed > 0.0 {
+            let s = r.markup / (1.0 + r.markup) + freed;
+            r.markup = s / (1.0 - s).max(1e-6);
+        }
+    }
+    true
+}
+
 /// Pass 2 of the cutover (Milestone 6): rescales each calibrated good's makers, opening stock and sales to the home
 /// demand the engine's own first month showed (`o`), then resets the opening wage and surplus income to the new
 /// output. Returns false once every good is within 0.2%.

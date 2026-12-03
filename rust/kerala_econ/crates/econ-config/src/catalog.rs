@@ -47,7 +47,9 @@ const HARD_GOODS: &[&str] = &["electricity_ind", "electricity_dom", "hydro_power
 const BUILDING_GOODS: &[&str] = &["cement", "sand_agg_laterite", "bricks_tiles_glass", "housing_rural_trad",
     "housing_urban_pucca", "bldg_industrial", "bldg_commercial_civic", "civil_infra_works"];
 const QUARRY_GOODS: &[&str] = &["limestone", "sand_agg_laterite", "clay_kaolin"];
-const SERVICE_NETWORK_GOODS: &[&str] = &["freight_logistics", "telecom_bandwidth", "cold_chain_storage"];
+// Milestone 9A.5B (D-162): the port is a network too; its metal parts are upkeep, deferred with wear (the
+// zero-reserve stress shut it, and every export with it, on a fabricated-metals shortage).
+const SERVICE_NETWORK_GOODS: &[&str] = &["freight_logistics", "telecom_bandwidth", "cold_chain_storage", "port_handling"];
 const SOFT_SHARE: f64 = 0.03;
 const MAIN_FEEDSTOCK: f64 = 0.10;
 

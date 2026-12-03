@@ -84,6 +84,8 @@ pub fn init(cfg: &CompiledConfig, tariff: f64) -> WorldState {
         peg_step: 1.0,
         licence_low_months: 0,
         port_other_last: 1.0,
+        fx_tier_bill: [0.0; 4],
+        fx_earned_last: 0.0,
         licence_weights: {
             let mut w = vec![0.0; FX_CLASSES];
             for g in &cfg.goods {
@@ -395,6 +397,8 @@ pub fn import_plan(
     home: f64,
     buffer: f64,
     bonded: f64,
+    input_share: f64,
+    export_frac: f64,
 ) -> Vec<f64> {
     let w = &cfg.world;
     let nw = w.regions.len();
@@ -419,15 +423,24 @@ pub fn import_plan(
         (demand - home).max(0.0).min(g.max_deficit_import_share * demand)
     };
     let need = substitution.max(deficit);
-    let free = bonded.clamp(0.0, need);
-    let wanted = free + (need - free) * ws.licence[g.fx_class];
+    // Milestone 9A.5B (D-159): the waterfall's tier 1 clears whatever the class's licence: export feedstocks in full,
+    // energy up to the fuel survival floor.
+    let protected =
+        if w.fx.waterfall_on { tier1_units(cfg, good, need).max(export_frac.clamp(0.0, 1.0) * need) } else { 0.0 };
+    let free = bonded.max(protected).clamp(0.0, need);
+    let wanted = free + (need - free) * licence_of(cfg, ws, good, input_share);
     if wanted <= TINY {
         return out;
     }
     let capped = good == w.quota_good;
     let mut placed = 0.0;
+    // Milestone 9A.5B (D-164): purchases move between regions with their cross rates (`india.rupee`), as export sales do;
+    // at the cutover (every cross rate 1) the split is the supply weights.
+    let tilt: Vec<f64> =
+        (0..nw).map(|r| c.supply_w[r] * q.region_fx[r].max(TINY).powf(-w.trade.region_choice_elast)).collect();
+    let tilt_sum: f64 = tilt.iter().sum::<f64>().max(TINY);
     for r in 0..nw {
-        out[r] = c.supply_w[r] * wanted;
+        out[r] = tilt[r] / tilt_sum * wanted;
         if capped && r == w.quota_region {
             out[r] = out[r].min(levers[cfg.core.quota].max(0.0));
         }
@@ -456,7 +469,8 @@ pub struct PortClearing {
     pub other_ratio: f64,
 }
 
-/// Maritime flows need port units; essential food is handled first. Scales the flows in place.
+/// Maritime flows need port units; essential food is handled first (with the waterfall, D-159, every tier-1 import:
+/// the fuel survival floor and export feedstocks too). Scales the flows in place.
 pub fn clear_port(
     cfg: &CompiledConfig,
     exports: &mut [Vec<f64>],
@@ -464,25 +478,36 @@ pub fn clear_port(
     port_available: f64,
 ) -> PortClearing {
     let w = &cfg.world;
-    let units = |flows: &[Vec<f64>], food: bool| -> f64 {
-        flows
-            .iter()
-            .enumerate()
-            .filter(|(g, _)| (cfg.goods[*g].fx_class == 0) == food)
-            .map(|(g, by_region)| {
-                let sea: f64 = by_region.iter().zip(&w.regions).map(|(x, r)| x * r.port_share).sum();
-                sea * cfg.goods[g].port_intensity
-            })
-            .sum()
+    let ng = cfg.goods.len();
+    // Share of each good's flow that goes first, for (exports, imports).
+    let first = |g: usize, flows: &[f64], import: bool| -> f64 {
+        if cfg.goods[g].fx_class == 0 {
+            return 1.0;
+        }
+        let units: f64 = flows.iter().sum();
+        if import && w.fx.waterfall_on && units > TINY { tier1_units(cfg, g, units) / units } else { 0.0 }
     };
-    let food = units(exports, true) + units(imports, true);
-    let other = units(exports, false) + units(imports, false);
+    let pri: Vec<[f64; 2]> =
+        (0..ng).map(|g| [first(g, &exports[g], false), first(g, &imports[g], true)]).collect();
+    let units = |flows: &[Vec<f64>], k: usize| -> (f64, f64) {
+        let (mut food, mut other) = (0.0, 0.0);
+        for (g, by_region) in flows.iter().enumerate() {
+            let sea: f64 = by_region.iter().zip(&w.regions).map(|(x, r)| x * r.port_share).sum();
+            let u = sea * cfg.goods[g].port_intensity;
+            food += u * pri[g][k];
+            other += u * (1.0 - pri[g][k]);
+        }
+        (food, other)
+    };
+    let (fx_, ox) = units(exports, 0);
+    let (fm, om) = units(imports, 1);
+    let (food, other) = (fx_ + fm, ox + om);
     let food_ratio = if food > TINY { (port_available / food).min(1.0).max(0.0) } else { 1.0 };
     let left = (port_available - food).max(0.0);
     let other_ratio = if other > TINY { (left / other).min(1.0) } else { 1.0 };
-    for flows in [exports, imports] {
+    for (k, flows) in [exports, imports].into_iter().enumerate() {
         for (g, by_region) in flows.iter_mut().enumerate() {
-            let rho = if cfg.goods[g].fx_class == 0 { food_ratio } else { other_ratio };
+            let rho = pri[g][k] * food_ratio + (1.0 - pri[g][k]) * other_ratio;
             for (x, r) in by_region.iter_mut().zip(&w.regions) {
                 // The land part of a region's trade does not pass the port.
                 *x *= 1.0 - r.port_share * (1.0 - rho);
@@ -510,7 +535,14 @@ pub fn region_fx(cfg: &CompiledConfig, levers: &[f64]) -> Vec<f64> {
 /// Milestone 9A (`world.bilateral_clearing_on`): reserves the RBK can spend in convertible currency; a positive
 /// rupee-trade clearing balance with the clearing region is not convertible.
 pub fn usable_reserves(cfg: &CompiledConfig, ws: &WorldState, reserves: f64) -> f64 {
-    if cfg.world.trade.bilateral_clearing_on { reserves - ws.clearing_bal.max(0.0) } else { reserves }
+    let t = &cfg.world.trade;
+    match (t.bilateral_clearing_on, t.clearing_signed) {
+        // Milestone 9A.5 (D-157): a signed account: what Kerala owes on it is financed by the partner, not paid
+        // from convertible reserves (v3's India settlement, V3-50).
+        (true, true) => reserves - ws.clearing_bal,
+        (true, false) => reserves - ws.clearing_bal.max(0.0),
+        _ => reserves,
+    }
 }
 
 /// Payments abroad that reserves can still cover without crossing the floor (infinite with the floor off).
@@ -522,40 +554,166 @@ pub fn fx_headroom(cfg: &CompiledConfig, reserves: f64) -> f64 {
     }
 }
 
+/// Milestone 9A.5B (D-159): units of a good's import of `total` that sit in the waterfall's tier 1: all of it for
+/// essential food and the named export feedstocks, the fuel survival floor (a share of opening use) for energy.
+pub fn tier1_units(cfg: &CompiledConfig, good: usize, total: f64) -> f64 {
+    let g = &cfg.goods[good];
+    if g.fx_class == 0 || cfg.world.tier1_good[good] {
+        total
+    } else if g.energy {
+        (cfg.world.fx.fuel_survival_floor * g.armington_share0 * g.init_sales).clamp(0.0, total)
+    } else {
+        0.0
+    }
+}
+
+/// The licence on a good's imports. With the waterfall (D-159) the part that feeds production (`input_share` of its
+/// home demand) is licensed as an intermediate whatever the good's class (farm tools are inputs, not consumer goods).
+pub fn licence_of(cfg: &CompiledConfig, ws: &WorldState, good: usize, input_share: f64) -> f64 {
+    let class = cfg.goods[good].fx_class;
+    if cfg.world.fx.waterfall_on && class > 1 {
+        let s = input_share.clamp(0.0, 1.0);
+        s * ws.licence[1] + (1.0 - s) * ws.licence[class]
+    } else {
+        ws.licence[class]
+    }
+}
+
+/// The waterfall tier (1-4) of a good's imports above its tier-1 part, by licence class.
+fn class_tier(fx_class: usize) -> usize {
+    match fx_class {
+        0 => 1,
+        1 => 2,
+        2 => 3,
+        _ => 4,
+    }
+}
+
+/// Milestone 9A.5B (D-160, `india.rice_settle_share`): the part of this month's rice imports from India settled in
+/// rupees (sales to India and central flows; v3's `transfer:india_settlement`, V3-50), Rs lakh at the border. It
+/// draws on no convertible reserves: the floor leaves it out and the BoP posts an equal inflow from India.
+pub fn india_settled(cfg: &CompiledConfig, q: &Quote, levers: &[f64], imports: &[Vec<f64>]) -> f64 {
+    let share = levers[cfg.core.rice_settle].clamp(0.0, 1.0);
+    match cfg.world.india_region {
+        Some(r) if share > 0.0 => share * flow_values(cfg, q, cfg.world.quota_good, r, imports[cfg.world.quota_good][r], 0.0).0,
+        _ => 0.0,
+    }
+}
+
+/// Milestone 9A.5B (D-159): headroom for a payment made before this month's trade that ranks in waterfall `tier`
+/// (2-4): reserves above the floor, less what last month's wanted bills of the tiers ahead of it need beyond last
+/// month's export earnings. Plain `fx_headroom` with the waterfall off.
+pub fn tier_headroom(cfg: &CompiledConfig, ws: &WorldState, reserves: f64, tier: usize) -> f64 {
+    let room = fx_headroom(cfg, reserves);
+    if !cfg.world.fx.waterfall_on || !room.is_finite() {
+        return room;
+    }
+    let ahead: f64 = ws.fx_tier_bill[..tier.clamp(1, 4) - 1].iter().sum();
+    room.min((room + ws.fx_earned_last - ahead).max(0.0))
+}
+
 /// Cuts this month's imports so that reserves plus export earnings less the import bill stay at or above the floor.
-/// Essential food is cleared first; the other imports share what is left. Returns whether anything was cut.
+/// Without the waterfall essential food is cleared first and the other imports share what is left; with it
+/// (`fx.waterfall_on`, D-159) the tiers are funded in order. India rice settled in rupees (D-160) and trade on a signed
+/// clearing account are left out. Returns whether anything was cut.
+#[allow(clippy::too_many_arguments)]
 pub fn apply_fx_floor(
     cfg: &CompiledConfig,
+    ws: &mut WorldState,
     q: &Quote,
+    levers: &[f64],
     exports: &[Vec<f64>],
     imports: &mut [Vec<f64>],
+    input_share: &[f64],
+    export_frac: &[f64],
+    restock_frac: &[f64],
     reserves: f64,
 ) -> bool {
-    let (mut earned, mut food, mut other) = (0.0, 0.0, 0.0);
-    for g in 0..cfg.goods.len() {
+    let ng = cfg.goods.len();
+    let mut earned = 0.0;
+    // Milestone 9A.5 (D-157): trade on a signed clearing account does not draw on convertible reserves.
+    let t = &cfg.world.trade;
+    let cleared = |r: usize| t.bilateral_clearing_on && t.clearing_signed && cfg.world.regions[r].id == t.clearing_region;
+    let settle = levers[cfg.core.rice_settle].clamp(0.0, 1.0);
+    // Convertible cost of each good's imports.
+    let mut cost = vec![0.0; ng];
+    for g in 0..ng {
         for r in 0..cfg.world.regions.len() {
-            let (cost, fob) = flow_values(cfg, q, g, r, imports[g][r], exports[g][r]);
-            earned += fob;
-            if cfg.goods[g].fx_class == 0 {
-                food += cost;
-            } else {
-                other += cost;
+            if cleared(r) {
+                continue;
             }
+            let (c, fob) = flow_values(cfg, q, g, r, imports[g][r], exports[g][r]);
+            earned += fob;
+            let settled = if g == cfg.world.quota_good && Some(r) == cfg.world.india_region { settle } else { 0.0 };
+            cost[g] += c * (1.0 - settled);
         }
     }
+    let waterfall = cfg.world.fx.waterfall_on;
+    // Shares of each good's import by slot: 0 tier 1a (the FX earners: fuel survival floor, export inputs and
+    // feedstocks), 1 tier 1b (essential food), 2 tier 2 (intermediates and any good's input use, D-159), 3 tier 3,
+    // 4 tier 4. Without the waterfall: food first, then the rest (slots 1 and 2).
+    let mut shares = vec![[0.0; 5]; ng];
+    let mut bill = [0.0; 5];
+    for g in 0..ng {
+        let units: f64 = imports[g].iter().sum();
+        if units <= TINY || cost[g] <= 0.0 {
+            continue;
+        }
+        let class = cfg.goods[g].fx_class;
+        let sh = &mut shares[g];
+        if !waterfall {
+            if class == 0 { sh[1] = 1.0 } else { sh[2] = 1.0 }
+        } else {
+            let earner = if class == 0 && !cfg.world.tier1_good[g] { 0.0 } else { tier1_units(cfg, g, units) / units };
+            sh[0] = earner.max(export_frac.get(g).copied().unwrap_or(0.0).clamp(0.0, 1.0));
+            // Restocking final-use goods to the target buffer is stock-building: it ranks with machinery (tier 3).
+            // Inputs are not: imports land after production, so their stock is next month's plant supply.
+            let final_use = 1.0 - input_share.get(g).copied().unwrap_or(0.0).clamp(0.0, 1.0);
+            sh[3] = (restock_frac.get(g).copied().unwrap_or(0.0) * final_use).clamp(0.0, 1.0 - sh[0]);
+            let rest = 1.0 - sh[0] - sh[3];
+            if class == 0 {
+                sh[1] = rest;
+            } else if class == 1 {
+                sh[2] = rest;
+            } else {
+                sh[2] = rest * input_share.get(g).copied().unwrap_or(0.0).clamp(0.0, 1.0);
+                sh[class_tier(class)] += rest - sh[2];
+            }
+        }
+        for k in 0..5 {
+            bill[k] += cost[g] * sh[k];
+        }
+    }
+    ws.fx_tier_bill = [bill[0] + bill[1], bill[2], bill[3], bill[4]];
+    ws.fx_earned_last = earned;
     if !cfg.world.fx.hard_floor_on {
         return false;
     }
-    let headroom = (reserves + earned - cfg.world.fx.fx_hard_floor).max(0.0);
+    let mut room = (reserves + earned - cfg.world.fx.fx_hard_floor).max(0.0);
     // A hair inside the headroom, so that rounding cannot take reserves through the floor.
     let share = |bill: f64, room: f64| if bill > room { (room / bill) * (1.0 - 1e-12) } else { 1.0 };
-    let food_kept = share(food, headroom);
-    let other_kept = share(other, (headroom - food * food_kept).max(0.0));
-    for (g, by_region) in imports.iter_mut().enumerate() {
-        let kept = if cfg.goods[g].fx_class == 0 { food_kept } else { other_kept };
-        by_region.iter_mut().for_each(|x| *x *= kept);
+    let mut kept = [1.0; 5];
+    for (k, b) in kept.iter_mut().zip(bill) {
+        *k = share(b, room);
+        room = (room - b * *k).max(0.0);
     }
-    food_kept < 1.0 || other_kept < 1.0
+    for (g, by_region) in imports.iter_mut().enumerate() {
+        let scale: f64 = (0..5).map(|k| shares[g][k] * kept[k]).sum();
+        if shares[g].iter().sum::<f64>() > 0.0 {
+            for (r, x) in by_region.iter_mut().enumerate() {
+                // Trade that draws on no convertible reserves is not cut: a signed clearing account, settled rice.
+                let free = if cleared(r) {
+                    1.0
+                } else if g == cfg.world.quota_good && Some(r) == cfg.world.india_region {
+                    settle
+                } else {
+                    0.0
+                };
+                *x *= free + (1.0 - free) * scale;
+            }
+        }
+    }
+    kept.iter().any(|k| *k < 1.0)
 }
 
 /// The rupee bill of this month's essential food imports.

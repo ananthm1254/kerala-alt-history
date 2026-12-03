@@ -61,3 +61,20 @@ unknown id.
 | F-13 | 1961 CES groups list later-era options (`thermal_renew_power` for grid power, `natural_gas_lng` for fertiliser). | Kept in the files; the loader gives them weight 0 until they unlock. |
 | F-14 | No opening trade shares. Every importable good got the 10% default import share, including the seven with no 1961 maker. | The loader opens goods with no 1961 maker wholly imported; the others keep the default. Opening export shares are still the 0.2 default (see the prawns price in the diagnostic). |
 | F-15 | Calibration questions, not fixed: ICOR on gross output makes plant about 5.4 times annual GDP and replacement about 25% of GDP; building goods and small craft items are Leontief inputs of service and quarry recipes, so one shortage stops schools, hospitals and administration. | For the catalogue's next research round. |
+
+## Milestone 9A.5: the 1961 recipe audit (docs/new_engine/phase9A_5_REPORT.md)
+
+| Id | Finding | Fix |
+|---|---|---|
+| F-16 | `crude_import_terminal`, `coal_import_terminal` and `bauxite_alumina_supply` produced crude oil, coal and alumina at home from port handling and freight alone, so imported goods counted as Kerala's output and value added (crude: 462 lakh a month of supply). Kerala mined none of them in 1961. | Dropped from the catalogue (`DROP_RECIPES`); the goods open wholly imported. `mining_quarry_pool` keeps the real quarries and scrap. |
+| F-17 | `cochin_oil_refinery` was active in 1961; the Cochin refinery was commissioned in 1966. | New era `1966` (between 1961 and 1970s); the refinery is locked until a directive (`UnlockRecipe` or the refinery project) opens it. Refined fuels are wholly imported before. |
+| F-18 | Other 1961-active plant whose dates are uncertain against the 1961 cutover: `walayar_cement_kiln` (the Walayar plant is later; a smaller white-cement works may have existed), `telk_transformers` (TELK's founding date to verify), `heavy_cap_goods` (HMT Kalamassery is 1960s), `rubber_tyre_plant` and `electric_arc_steel`. | **Not changed**: flagged for a sourced check (dates not verified in this session). |
+| F-19 | `scrap_iron_supply` (scrap collection) and `beach_sand_ilmenite` (the Chavara mineral sands, worked well before 1961) are real 1961 activities. | Kept. |
+
+## Milestone 9A.5B: plant dates and household catalogue fixes (user 2026-12-03)
+
+| Id | Finding | Fix |
+|---|---|---|
+| F-20 | Most cooking firewood in 1961 was gathered, not bought; the catalogue's commercial `timber_bamboo` weight (0.45) in `fuel_cooking_power` made gathered fuel market output. | Weights 0.15 firewood, 0.38 household electricity, 0.47 kerosene (`refined_fuels`) (`NEED_FIX`; ESTIMATE weights, user's design). |
+| F-21 | Fresh coconut, a staple of Kerala cooking, was not in any household need. | `coconuts_raw` 0.14 in `protein_fresh_food` (fish 0.30, milk 0.24, vegetables and fruit 0.20, meat 0.12; ESTIMATE). |
+| F-22 | F-18's flagged plant, dates as given by the user (2026-12-03; not re-verified in the build session). | **Era 1965** (new era): `heavy_cap_goods` (HMT Kalamassery started 1963, production 1964-66; ALIND machinery 1969) and `electric_arc_steel` (Steel Complex Feroke 1969/1973-74; under construction at 1961-12); 1961 machinery and basic steel are wholly imported, and the two leave `modern_mfg_pool` (like the refinery, a directive opens them). **Kept at 1961** with their real 1961 plants: cement (Travancore Cements, Nattakom, 1946/1949; Malabar Cements, Walayar, 1978/1984 is a later expansion), electricals and cables (ALIND Kundara 1946/1948; TELK Angamaly 1963 later) and rubber goods and tyres (Travancore Rubber Works 1935/1938; Premier Tyres September 1962 later). |

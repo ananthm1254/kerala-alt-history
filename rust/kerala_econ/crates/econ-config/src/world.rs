@@ -64,6 +64,22 @@ pub struct FxParams {
     /// Soft floor by class above `licence_ration_months` (None = `licence_floor`).
     #[serde(default)]
     pub licence_soft_floor: Option<[f64; 5]>,
+    /// Milestone 9A.5B (D-159): the FX priority waterfall. When the hard floor binds, the month's FX (export earnings,
+    /// remittances, aid and reserves above the floor) funds imports tier by tier instead of cutting every non-food
+    /// import in proportion: 1 essential food, the fuel survival floor and export feedstocks; 2 intermediates;
+    /// 3 capital machinery; 4 consumer and luxury goods (gold and profit repatriation get only what tier 4 leaves).
+    #[serde(default)]
+    pub waterfall_on: bool,
+    /// Tier 1's fuel: this share of each imported energy good's opening use (licence free and protected by the floor).
+    #[serde(default = "d_fuel_floor")]
+    pub fuel_survival_floor: f64,
+    /// Tier 1's export-earning feedstocks (e.g. raw cashew nuts for the Kollam factories): licence free, protected.
+    #[serde(default)]
+    pub tier1_goods: Vec<String>,
+}
+
+fn d_fuel_floor() -> f64 {
+    0.55
 }
 
 fn d_clear_region() -> String {
@@ -145,6 +161,10 @@ pub struct TradeParams {
     pub bilateral_clearing_on: bool,
     #[serde(default = "d_clear_region")]
     pub clearing_region: String,
+    /// Milestone 9A.5 (D-157): the account is signed: a balance Kerala owes is financed by the partner (usable reserves
+    /// are FX less the balance), and the region's trade is left out of the import floor's reserve test.
+    #[serde(default)]
+    pub clearing_signed: bool,
     #[serde(default = "d_eo_u0")]
     pub export_order_u0: f64,
     #[serde(default = "d_eo_margin")]
@@ -262,6 +282,10 @@ pub struct World {
     pub port_good: usize,
     /// Annual rows (year, value) of the history file, by column name.
     pub history: BTreeMap<String, Vec<(f64, f64)>>,
+    /// Milestone 9A.5B (D-159): goods in the waterfall's tier 1 by name (`fx.tier1_goods`).
+    pub tier1_good: Vec<bool>,
+    /// Milestone 9A.5B (D-160): the region whose rice (`quota_good`) can be settled in rupees (`india`).
+    pub india_region: Option<usize>,
 }
 
 impl World {
@@ -407,6 +431,14 @@ pub(crate) fn compile_world(
             return Err(bad(format!("traded good {} has no commodity_world entry", raw.id)));
         }
     }
+    let mut tier1_good = vec![false; goods.len()];
+    for name in &fx.tier1_goods {
+        tier1_good[good(name)?] = true;
+    }
+    if !(0.0..=1.0).contains(&fx.fuel_survival_floor) {
+        return Err(bad("fx.fuel_survival_floor must be in [0, 1]".into()));
+    }
+    let india_region = regions.iter().position(|r| r.id == "india");
     let quota_region = regions
         .iter()
         .position(|r| r.id == trade.quota_region)
@@ -429,6 +461,8 @@ pub(crate) fn compile_world(
         of_good,
         cholesky,
         history: BTreeMap::new(),
+        tier1_good,
+        india_region,
         fx,
         trade,
     })

@@ -241,6 +241,11 @@ pub struct FirmParams {
     pub hq_overhead_share: f64,
     #[serde(default)]
     pub hq_client_sectors: Vec<usize>,
+    /// Milestone 9A.5 (D-154): share of a recipe's plant upkeep done by its owners' own labour (bunds, channels, sheds,
+    /// boats, kutcha houses), not bought as construction. The recipe's market depreciation is scaled by one minus it,
+    /// which moves wear, replacement wishes, the cutover pipeline and the depreciation charge together.
+    #[serde(default)]
+    pub own_account_upkeep: std::collections::BTreeMap<String, f64>,
 }
 
 fn default_soft_wear() -> f64 {

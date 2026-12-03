@@ -33,7 +33,8 @@ pub(crate) fn sovereign(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]
         let years = levers[l.ext_amort];
         let amort = if years > 0.0 { debt / (12.0 * years) } else { 0.0 };
         let usable = world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx));
-        let room = world::fx_headroom(cfg, usable);
+        // Milestone 9A.5B (D-159): with the waterfall, debt service waits behind tiers 1 and 2 (arrears, not hunger).
+        let room = world::tier_headroom(cfg, &st.world, usable, 3);
         let paid_interest = interest.min(room);
         let paid_amort = amort.min((room - paid_interest).max(0.0));
         let paid = paid_interest + paid_amort;

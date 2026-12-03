@@ -184,6 +184,11 @@ impl Engine {
     /// Pass 1 and pass 2 of the cutover calibration (Milestone 6) with the import-group correction `corr`.
     fn calibrate_once(cfg: &mut CompiledConfig, levers: &[f64], seed: u64, corr: &[f64; calibrate::N_CORR]) {
         calibrate::calibrate_with(cfg, levers, corr);
+        // Milestone 9A.5 (D-156): energy intensity to v3's energy imports, then the opening rebuilt on it.
+        if calibrate::solve_energy_intensity(cfg, corr) {
+            calibrate::calibrate_with(cfg, levers, corr);
+        }
+        calibrate::solve_division_wages(cfg);
         // Milestone 6, pass 2 of the cutover: the engine's own first month at base prices measures demand by good;
         // capacities, stocks and incomes are rescaled to it and the opening rebuilt (`cutover.refine_passes`).
         for _ in 0..cfg.cutover.refine_passes {
@@ -198,7 +203,10 @@ impl Engine {
                 (o.nominal_gdp / old.max(TINY) - 1.0).abs() > 1e-3
             };
             let anchored = anchored && !gdp_moved;
-            if !calibrate::refine(cfg, &o) && anchored {
+            let refined = calibrate::refine(cfg, &o);
+            // Milestone 9A.5 (D-155): the solved earnings follow the rescaled plant.
+            let wages_moved = calibrate::solve_division_wages(cfg) > 1e-3;
+            if !refined && anchored && !wages_moved {
                 break;
             }
         }
@@ -726,7 +734,17 @@ impl Engine {
 
         // 4. Demand.
         let ration_open = cfg.ration_good.map_or(0.0, |g| st.good_ration_stock[g]);
-        let d = hh::demand(cfg, st, levers, &inc, ration_open);
+        // Milestone 9A.5B (D-163): households' direct purchases abroad and foreign services (v3's `import|hh`,
+        // `services:foreign`), at the month's rate, out of what the waterfall leaves for tier 4; paid now.
+        let hh_abroad = (levers[cfg.core.ext_other].max(0.0) / 12.0 * st.world.fx_rate).min(world::tier_headroom(
+            cfg,
+            &st.world,
+            world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)),
+            4,
+        ));
+        let d = hh::demand(cfg, st, levers, &inc, ration_open, hh_abroad);
+        let hh_abroad: f64 = d.abroad.iter().sum();
+        external_flow(st, Hh, -hh_abroad);
         let mut priority = vec![0.0; ng];
         if let Some(rg) = cfg.ration_good {
             let entitled: f64 = hh::ration_entitlement(cfg, st, levers).iter().sum();
@@ -765,6 +783,20 @@ impl Engine {
         let port = cfg.world.port_good;
         let mut ex: Vec<Vec<f64>> =
             (0..ng).map(|g| (0..nw).map(|r| p.export_plan[g] * quote.export_split[g][r]).collect()).collect();
+        // Milestone 9A.5B (D-159): the share of each good's home demand that feeds production.
+        let input_share: Vec<f64> = (0..ng)
+            .map(|g| {
+                let demand = p.input_planned[g] + priority[g] + final_demand[g];
+                if demand > TINY { (p.input_planned[g] / demand).clamp(0.0, 1.0) } else { 0.0 }
+            })
+            .collect();
+        // Milestone 9A.5B (D-159): the share of each good's home demand that export production needs (tier 1).
+        let export_frac: Vec<f64> = (0..ng)
+            .map(|g| {
+                let demand = p.input_planned[g] + priority[g] + final_demand[g];
+                if demand > TINY { (p.export_input[g] / demand).clamp(0.0, 1.0) } else { 0.0 }
+            })
+            .collect();
         let mut im: Vec<Vec<f64>> = (0..ng)
             .map(|g| {
                 let demand = p.input_planned[g] + priority[g] + final_demand[g]
@@ -773,13 +805,38 @@ impl Engine {
                 // Home supply before this month's input draws, the same basis as `demand`.
                 let home = p.available[g] + p.input_used[g];
                 let free = if bonded { p.bonded_input[g] } else { 0.0 };
-                world::import_plan(cfg, &st.world, &quote, levers, g, st.good_price[g], demand, home, buffer, free)
+                world::import_plan(cfg, &st.world, &quote, levers, g, st.good_price[g], demand, home, buffer, free, input_share[g], export_frac[g])
             })
             .collect();
+        // Milestone 9A.5B (D-159): the part of each good's wanted import that only restocks to the target buffer.
+        let restock_frac: Vec<f64> = if cfg.world.fx.waterfall_on {
+            (0..ng)
+                .map(|g| {
+                    let wanted: f64 = im[g].iter().sum();
+                    if wanted <= TINY {
+                        return 0.0;
+                    }
+                    let demand = p.input_planned[g] + priority[g] + final_demand[g]
+                        - hq.as_ref().filter(|h| h.0 == g).map_or(0.0, |h| h.1);
+                    let home = p.available[g] + p.input_used[g];
+                    let free = if bonded { p.bonded_input[g] } else { 0.0 };
+                    let bare: f64 = world::import_plan(
+                        cfg, &st.world, &quote, levers, g, st.good_price[g], demand, home, 0.0, free, input_share[g],
+                        export_frac[g],
+                    )
+                    .iter()
+                    .sum();
+                    (1.0 - bare / wanted).clamp(0.0, 1.0)
+                })
+                .collect()
+        } else {
+            vec![0.0; ng]
+        };
         let shipping = world::clear_port(cfg, &mut ex, &mut im, p.available[port]);
         st.world.port_other_last = shipping.other_ratio;
         // Reserves cannot be spent below the floor within the month.
-        m.fx_bound |= world::apply_fx_floor(cfg, &quote, &ex, &mut im, st.ledger.get(Rbk, Fx));
+        let usable = world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx));
+        m.fx_bound |= world::apply_fx_floor(cfg, &mut st.world, &quote, levers, &ex, &mut im, &input_share, &export_frac, &restock_frac, usable);
         st.food_import_bill = world::food_bill(cfg, &quote, &im);
         let total = |v: &[Vec<f64>]| -> Vec<f64> { v.iter().map(|x| x.iter().sum()).collect() };
         let (exports, imports) = (total(&ex), total(&im));
@@ -818,6 +875,8 @@ impl Engine {
         let (mut export_duty, mut slide_duty, mut subsidy_paid) = (0.0, 0.0, 0.0);
         let mut region_exports = vec![0.0; nw];
         let mut region_imports = vec![0.0; nw];
+        let mut region_imports_real = vec![0.0; nw];
+        let mut region_imports_real_nonrice = vec![0.0; nw];
         // Milestone 9A: trade with the clearing region, Rs lakh (exports less imports), when it settles in clearing rupees.
         let clearing = if cfg.world.trade.bilateral_clearing_on {
             cfg.world.regions.iter().position(|r| r.id == cfg.world.trade.clearing_region)
@@ -841,6 +900,10 @@ impl Engine {
                 tariff_paid += im[g][r] * border * tariff * (1.0 - duty_free[g]);
                 region_exports[r] += ex[g][r];
                 region_imports[r] += im[g][r];
+                region_imports_real[r] += im[g][r] * cfg.goods[g].base_price;
+                if g != cfg.world.quota_good {
+                    region_imports_real_nonrice[r] += im[g][r] * cfg.goods[g].base_price;
+                }
             }
             if fob_g <= 0.0 {
                 continue;
@@ -860,11 +923,16 @@ impl Engine {
             abroad_tax[g] = duty + slide;
         }
         external_flow(st, Firm, export_value - import_cost);
+        // Milestone 9A.5B (D-160): India's rupee settlement of the rice leg (v3's `transfer:india_settlement`, row to
+        // firm): an equal inflow, so the settled rice draws on no convertible reserves.
+        let india_settle = world::india_settled(cfg, &quote, levers, &im);
+        external_flow(st, Firm, india_settle);
+
         st.world.clearing_bal += clearing_net;
         st.ledger.transfer(Firm, Gov, Dep, tariff_paid + export_duty + slide_duty);
         st.ledger.transfer(Gov, Firm, Dep, subsidy_paid);
         st.firm_surplus = hr.market_net + gov_goods + procurement + export_value + subsidy_paid
-            - import_cost - tariff_paid - export_duty - slide_duty - p.wage_bill;
+            - import_cost - tariff_paid - export_duty - slide_duty - p.wage_bill + india_settle;
 
         // Capital orders are paid for at what the market delivered; home suppliers' takings join the sector's.
         st.firm_surplus += capital::settle_orders(cfg, st, &mut m, &c.ratio);
@@ -957,7 +1025,7 @@ impl Engine {
             * cfg.portfolio.gold_price
             * (1.0 + cfg.portfolio.gold_inflation_annual).powf(st.month_idx as f64 / 12.0);
         let gold_licence = st.world.licence[4].min(levers[cfg.core.gold_cap]);
-        let gold_limit = world::fx_headroom(cfg, st.ledger.get(Rbk, Fx));
+        let gold_limit = world::fx_headroom(cfg, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)));
         let small_before = st.ledger.get(Hh, SmallSav);
         let held_before = fin::holdings(&st.ledger, 0.0);
         let folio =
@@ -1056,7 +1124,7 @@ impl Engine {
         let class_recon = external::class_recon(st);
 
         let usable = world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx));
-        let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost, usable);
+        let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost + hh_abroad, usable);
         // Milestone 8: where purchasing power stands (wage bills where plant stands, the public payroll, remittances
         // by division) and, under `spatial.service_clustering_on`, where the consumer services' demand goes.
         let clustering = cfg.spatial.on && cfg.spatial.p.service_clustering_on;
@@ -1127,9 +1195,12 @@ impl Engine {
             reserve_cover_months: cover.months,
             fx_licence: st.world.licence,
             export_value,
-            import_value: import_cost,
+            import_value: import_cost + hh_abroad,
+            india_settle,
             region_exports,
             region_imports,
+            region_imports_real,
+            region_imports_real_nonrice,
             port_trade_demand: shipping.demand,
             port_ratio: shipping.other_ratio,
             export_duty_revenue: export_duty,
