@@ -1,0 +1,315 @@
+"""Milestone 9B: the declarative bridge from Core v3 to the Rust engine `kerala_econ` in `econ_rs.mode = 2` (econ_rs_core.py).
+
+Two parts, both read every month:
+1. The lever mirror (LEVER_MAP): Core v3's dated levers, whatever moved them (core_v3.yaml, steer_v3 `set_param`, an enacted Act's
+   effect in legislature_core), become Rust lever patches; flips of `mfg.path.*` / `mfg.avail.*` become UnlockPath / UnlockRecipe
+   directives. Rust-only levers (`tax.corp_rate`, `trade.export_quota.<good>`, `soe.*`, `own.state.*`, ...) are registered in v3 the
+   first time a steer or Act names them (ensure_lever), so an Act can set them; they pass straight through.
+   Every economic lever that moved from its cutover value and has no row is reported by `audit` (check.md "econ-lever-unmapped");
+   with econ_rs.strict 1 it raises.
+2. The domain feeds (domain_inputs): the non-economic cores' month as `MonthlyInput` fields: persons by cell, the January class
+   mobility (wealth follows persons), working-age persons by skill group (demography and education), work capacity (health), public
+   posts by skill group (payroll's six cadres), outside productivity (diffusion), capacity multipliers by recipe (salinity, sand,
+   fish stocks and the trawl ban, tree-crop volume, hazard damage), abkari excise, Acts' and domain purchases and transfers.
+   Each feed has a switch `econ_rs.feed.<name>` (default 1)."""
+from __future__ import annotations
+
+import numpy as np
+
+# ---------------------------------------------------------------- 1. the lever mirror
+# (v3 lever, Rust lever, rule). Rules, applied only while the v3 lever differs from its 1961-12 value:
+#   ratio : Rust default x v3 now / v3 at the cutover (the two engines carry different units)
+#   delta : Rust default + (v3 now - v3 at the cutover) (rates in the same units)
+#   set   : the v3 value itself (switches, and Rust-only levers registered in v3)
+#   sector: a 13-vector by v3 sector -> the Rust family `<rust>.<good>` for every good of that sector, value itself
+# A "*" in both names maps a family member for member.
+LEVER_MAP: list[tuple[str, str, str]] = [
+    # fiscal and trade
+    ("tax.pit_scale", "tax.pit_scale", "ratio"),
+    ("tax.sales.rate", "tax.sales_rate", "ratio"),
+    ("tax.corp_rate", "tax.corp_rate", "set"),
+    ("ration.price", "ration.issue_price", "ratio"),
+    ("ration.quantity", "ration.qty_per_ae", "ratio"),
+    ("ration.offtake", "ration.offtake", "set"),
+    ("export.duty", "trade.export_duty", "sector"),
+    ("trade.export_duty.*", "trade.export_duty.*", "set"),
+    ("trade.export_quota.*", "trade.export_quota.*", "set"),
+    ("trade.dom_reserve_min.*", "trade.dom_reserve_min.*", "set"),
+    ("trade.india_rice_quota", "trade.india_rice_quota", "set"),
+    ("import.tariff_default", "import.tariff_default", "set"),
+    ("india.settle_share", "india.rice_settle_share", "ratio"),
+    ("india.rupee", "india.rupee", "set"),
+    ("world.recorded_prices", "world.recorded_prices_on", "set"),
+    # monetary, credit and FX
+    ("rbk.bank_rate", "rbk.bank_rate", "delta"),
+    ("bank.crr", "rbk.crr", "delta"),
+    ("bank.slr", "rbk.slr", "delta"),
+    ("fx.border_mult", "fx.peg_rate", "ratio"),
+    ("fx.min_rate", "fx.min_rate", "set"),
+    ("dev.auto", "fx.auto_devalue_on", "set"),
+    ("credit.dfi.lakh_pa", "credit.dfi_lakh_pa", "delta"),
+    ("bank.directed_weight.*", "bank.directed_weight.*", "set"),
+    ("aid.scale", "ext_aid.loan_lakh_pa", "ratio"),
+    ("ext_aid.*", "ext_aid.*", "set"),
+    ("ext_debt.*", "ext_debt.*", "set"),
+    # industry, FDI and state companies
+    ("fdi.endo.on", "fdi.endo_on", "set"),
+    ("fdi.ftz", "fdi.ftz", "set"),
+    ("fdi.tax_holiday", "fdi.tax_holiday", "set"),
+    ("soe.*", "soe.*", "set"),
+    ("own.state.*", "own.state.*", "set"),
+    # labour and construction
+    ("pub.emp_growth", "pub.employment_growth_annual", "delta"),
+    ("labour.min_wage_rel", "labour.min_wage_rel", "set"),
+    ("construction.pub_housing_budget", "construction.pub_housing_budget", "set"),
+    # goods: capacity limits, consumer availability, world price shocks and rivals' entry
+    ("prod.cap_limit.*", "prod.cap_limit.*", "set"),
+    ("good.avail.*", "good.avail.*", "set"),
+    ("world.price_shock.*", "world.price_shock.*", "set"),
+    ("world.rival_entry.*", "world.rival_entry.*", "set"),
+]
+# Directives: a v3 lever flipping from 0 to 1 opens a path or a recipe in the Rust engine (once).
+DIRECTIVE_MAP: list[tuple[str, str, str]] = [("mfg.path.*", "UnlockPath", "path_name"), ("mfg.avail.*", "UnlockRecipe", "recipe_id")]
+# Names an Act or a steer may set that only the Rust engine reads: registered in v3 on first use (ensure_lever).
+RUST_ONLY = ("tax.corp_rate", "ration.offtake", "trade.export_duty.", "trade.export_quota.", "trade.dom_reserve_min.", "trade.india_rice_quota",
+             "import.tariff_default", "fx.min_rate", "bank.directed_weight.", "ext_aid.", "ext_debt.", "fdi.tax_holiday",
+             "soe.", "own.state.", "labour.min_wage_rel", "construction.pub_housing_budget", "mfg.path.", "mfg.avail.", "prod.cap_limit.",
+             "good.avail.", "world.price_shock.", "world.rival_entry.")
+# v3 lever families with an economic effect the Rust engine owns in mode 2: a moved lever here with no LEVER_MAP row is reported.
+ECON_FAMILIES = ("tax.", "ration.", "trade.", "import.", "export.", "india.settle", "india.rupee", "world.recorded", "rbk.", "bank.", "fx.", "dev.",
+                 "credit.", "aid.", "ext.", "ext_aid.", "ext_debt.", "fdi.", "prod.cap_limit.", "good.avail.", "mfg.", "soe.", "own.", "pub.emp", "labour.min_wage", "construction.", "plan.", "budget.")
+# Economic levers of v3 that the Rust engine replaces by its own rule, or that steer only v3's retired cores: not reported.
+NOT_MIRRORED = ("tax.excise.schedule", "plan.v2.on", "plan.quality", "budget.halt", "fx.cover.smooth.on", "credit.terms", "aid.extra.on", "export.slide.on",
+                "export.promo.on", "export.credit.on", "own.on", "ration.cost_recovery", "ration.on")
+
+
+def ensure_lever(levers, name: str) -> bool:
+    """Registers a Rust-only lever in v3's table (value None: the mirror leaves the Rust default until it is set). True if `name` is
+    now a lever."""
+    if name in levers.t:
+        return True
+    if not any(name == p or (p.endswith(".") and name.startswith(p)) for p in RUST_ONLY):
+        return False
+    levers.t[name] = {"value": 0.0 if name.startswith("mfg.") else None, "changes": [],
+                      "note": "Milestone 9B: a Rust engine lever (econ_rs.mode 2), registered when a steer or an Act first named it"}
+    return True
+
+
+def _match(pattern: str, name: str) -> str | None:
+    """The member a family pattern ("a.b.*") matches in `name`, "" for an exact match, None for none."""
+    if pattern.endswith(".*"):
+        p = pattern[:-1]
+        return name[len(p):] if name.startswith(p) and len(name) > len(p) else None
+    return "" if pattern == name else None
+
+
+def _num(x):
+    if x is None or isinstance(x, (list, tuple, np.ndarray, dict, str)):
+        return None
+    return float(x)
+
+
+def lever_mirror(sim, cat: dict) -> tuple[list, list, list]:
+    """The month's (lever patches, directives, unmapped moved levers)."""
+    L, lab = sim.levers, sim.state.label
+    rd = cat.get("lever_defaults", {})
+    patches: dict = {}
+    unmapped: list = []
+    done = sim.state.sc.setdefault("rs_unlocked", [])
+    directives = []
+    for name, spec in L.t.items():
+        if not spec.get("changes") and spec.get("value") is None:
+            continue
+        now = L.at(name, lab)
+        if now is None:
+            continue
+        base = L.at(name, sim.cut)
+        hit = False
+        for v3p, rsp, rule in LEVER_MAP:
+            member = _match(v3p, name)
+            if member is None:
+                continue
+            hit = True
+            rs = rsp[:-1] + member if rsp.endswith(".*") else rsp
+            if rule == "sector":
+                a, b = np.asarray(now, float).ravel(), np.asarray(base, float).ravel()
+                if a.shape == b.shape and np.array_equal(a, b):
+                    break
+                for g, (gid, s) in enumerate(zip(cat["goods"], cat["good_legacy_sector"])):
+                    key = f"{rs}.{gid}"
+                    if key in rd and s < len(a) and a[s] != (b[s] if s < len(b) else 0.0):
+                        patches[key] = float(a[s])
+                break
+            x, x0 = _num(now), _num(base)
+            if x is None or (rule != "set" and x == x0) or (rule == "set" and spec.get("value") is not None and x == x0):
+                break
+            if rs not in rd:
+                unmapped.append((name, f"the Rust engine has no lever {rs}"))
+                break
+            if rule == "ratio":
+                if not x0:
+                    unmapped.append((name, "ratio rule on a zero cutover value"))
+                    break
+                patches[rs] = rd[rs] * x / x0
+            elif rule == "delta":
+                patches[rs] = rd[rs] + (x - (x0 or 0.0))
+            else:
+                patches[rs] = x
+            break
+        if hit:
+            continue
+        for v3p, kind, field in DIRECTIVE_MAP:
+            member = _match(v3p, name)
+            if member is None:
+                continue
+            hit = True
+            if _num(now) and _num(now) > 0.0 and name not in done:
+                known = cat.get("paths", []) if kind == "UnlockPath" else cat.get("recipes", [])
+                if member in known:
+                    directives.append({"kind": kind, field: member})
+                    done.append(name)
+                else:
+                    unmapped.append((name, f"the Rust engine has no {'path' if kind == 'UnlockPath' else 'recipe'} {member}"))
+            break
+        if hit or name in NOT_MIRRORED or not name.startswith(ECON_FAMILIES):
+            continue
+        if spec.get("changes") and any(c["from"] > sim.cut and c["from"] <= lab for c in spec["changes"]):
+            if not np.array_equal(np.asarray(now, dtype=object), np.asarray(base, dtype=object)):
+                unmapped.append((name, "moved after the cutover, no Rust counterpart in econ_rs_bridge.LEVER_MAP"))
+    return [{"key": k, "value": float(v)} for k, v in sorted(patches.items())], directives, unmapped
+
+
+def audit(sim, unmapped: list) -> None:
+    """Keeps the run's unmapped economic levers in hist (year.cmd_check reports them); raises under econ_rs.strict 1."""
+    if not unmapped:
+        return
+    seen = sim.state.hist.setdefault("econ_rs_unmapped", {})
+    for name, why in unmapped:
+        seen.setdefault(name, [sim.state.label, why])
+    if "econ_rs.strict" in sim.levers.t and float(sim.L("econ_rs.strict")) > 0.0:
+        raise RuntimeError(f"econ_rs.mode 2: economic levers with no Rust counterpart: {unmapped}")
+
+
+# ---------------------------------------------------------------- 2. the domain feeds
+# Public payroll cadres (payroll_core order: teachers, health, police, revenue, pwd, clerical) -> Rust labour groups (ISCO-08 based;
+# ASSUMPTION: police are protective-service workers, ISCO 5; PWD cadres are mostly works staff with some engineers).
+CADRE_SKILL = [{"edu_health_nursing": 1.0}, {"edu_health_nursing": 1.0}, {"retail_hospitality_service": 1.0}, {"clerical_admin_support": 1.0},
+               {"construction_trades": 0.8, "engineers_scientists_it": 0.2}, {"clerical_admin_support": 1.0}]
+# Recipe capacity multipliers from v3's domain cores (each 1.0 on the record / at the cutover).
+PADDY = ("paddy_trad_1961", "paddy_hyv_modern")
+FISHING = ("fishing_country_craft", "fishing_trawler_mech", "prawn_trawl_export")
+PLANTATION = ("rubber_estate_1961", "rubber_high_yield", "tea_estate_proc", "coffee_plantation", "pepper_vine_cult", "cardamom_highrange")
+COCONUT = ("coconut_garden_trad",)
+SAND = ("quarry_sand_laterite",)
+
+
+def feed_on(sim, name: str) -> bool:
+    key = f"econ_rs.feed.{name}"
+    return key not in sim.levers.t or float(sim.L(key)) > 0.0
+
+
+def _ref(sim, key: str, value):
+    """The value a feed had in the first mode-2 month (its own reference)."""
+    ref = sim.state.sc.setdefault("rs_feed_ref", {})
+    if key not in ref:
+        ref[key] = value
+    return ref[key]
+
+
+def labour_input(sim, eng, cat: dict) -> dict | None:
+    """Working-age persons by skill group, work capacity and public posts by skill group."""
+    m, st = sim.m, sim.state
+    out: dict = {}
+    groups = list(cat["labour_groups"])
+    if feed_on(sim, "labour") and len(groups) == 12:
+        pop0 = np.asarray(_ref(sim, "labour_pop0", [float(x) for x in eng.labour_pop()]), float)
+        # Working age: the population times demography's working-age adjustment, against the first mode-2 month.
+        wa = float(st.cells.persons.sum()) * float(m.get("lf_age_adj", 1.0))
+        wa0 = float(_ref(sim, "wa0", wa))
+        # Education tilts entrants towards the educated groups: their share moves with the literacy ratio (education_core).
+        edu = np.asarray(cat["labour_educated"], bool)
+        lit = float(m.get("edu_lit_ratio", 1.0)) / float(_ref(sim, "lit0", float(m.get("edu_lit_ratio", 1.0))))
+        w = pop0 * np.where(edu, lit, 1.0)
+        out["working_age_by_skill"] = [float(x) for x in w * (pop0.sum() / max(w.sum(), 1e-12)) * wa / max(wa0, 1e-12)]
+    if feed_on(sim, "health"):
+        h = m.get("health") or {}
+        cdr = h.get("cdr")
+        if cdr is not None:
+            cdr0 = float(_ref(sim, "cdr0", float(cdr)))
+            # ASSUMPTION: work capacity moves with morbidity, proxied by the crude death rate against its first mode-2 month
+            # (elasticity 0.1), inside the engine's [0.7, 1.1].
+            out["health_work_cap"] = float(np.clip(1.0 - 0.1 * (float(cdr) / max(cdr0, 1e-9) - 1.0), 0.7, 1.1))
+    pay = m.get("payroll")
+    if feed_on(sim, "payroll") and pay is not None and len(groups) == 12:
+        # The engine's own opening posts by group (sized to its calibrated public wage bill), moved by each group's cadres in v3's
+        # payroll against the first mode-2 month: v3's six cadres carry the hiring, freezes and vacancies; the engine keeps its opening
+        # mix (v3's cadre headcounts mapped onto the groups would put about 150,000 posts in edu_health_nursing alone, more than the
+        # engine's calibration holds there, and set off a wage spiral).
+        posts = np.zeros(12)
+        for e, mix in zip(np.asarray(pay["E"], float), CADRE_SKILL):
+            for g, s in mix.items():
+                posts[groups.index(g)] += e * s
+        p0 = np.asarray(_ref(sim, "cadre_posts0", [float(x) for x in posts]), float)
+        r0 = np.asarray(_ref(sim, "rs_posts0", [float(x) for x in eng.labour_public_posts()]), float)
+        idx = np.where(p0 > 0.0, posts / np.maximum(p0, 1e-12), 1.0)
+        out["public_posts_by_skill"] = [float(x) for x in r0 * idx]
+    return out or None
+
+
+def recipe_caps(sim) -> list:
+    m = sim.m
+    out = []
+    if not feed_on(sim, "domain_caps"):
+        return out
+    pun = float(m.get("env_puncha", 1.0))
+    if pun != 1.0:
+        out += [(r, pun) for r in PADDY]
+    fv = m.get("fish_vol")
+    if fv is not None:
+        out += [(r, float(fv)) for r in FISHING]
+    vol = m.get("crop_volume")
+    if vol is not None:                                                            # against its first mode-2 month: the engine owns the trend
+        for key, recipes in (("plantations", PLANTATION), ("coconut_coir", COCONUT)):
+            x = float(vol[key]) / float(_ref(sim, f"crop_{key}", float(vol[key])))
+            out += [(r, x) for r in recipes]
+    env = m.get("environment")
+    if isinstance(env, dict) and "sand_extraction_t" in env:                     # the sand regulation's allowed extraction, against its first mode-2 month
+        x = float(env["sand_extraction_t"])
+        x0 = float(_ref(sim, "sand0", x))
+        if x0 > 0.0:
+            out += [(r, x / x0) for r in SAND]
+    return [(r, float(max(x, 0.0))) for r, x in out]
+
+
+def ext_tfp(sim) -> list:
+    """diffusion_core's spread of new methods against its reference path (1.0 on it), by v3 sector, times the month's hazard damage
+    (hazard_core's capacity loss share; ASSUMPTION: in the Rust engine the damage idles plant for the month, it does not destroy it)."""
+    t = np.ones(13)
+    if feed_on(sim, "tfp") and sim.m.get("diff_tfp") is not None:
+        t = t * np.asarray(sim.m["diff_tfp"], float).ravel()[:13]
+    hz = sim.m.get("hazard")
+    if feed_on(sim, "domain_caps") and hz is not None:
+        t = t * float(np.clip(1.0 - float(hz.get("cap_loss_frac", 0.0)), 0.5, 1.0))
+    return [] if np.all(t == 1.0) else [float(x) for x in t]
+
+
+def abkari_excise(sim) -> float | None:
+    """v3's excise head (fiscal.settle's `a_exc`) on the Rust households: the cutover excise base times the schedule, abkari's
+    multiplier (prohibition, illicit share) and the price level. ESTIMATE: v3's tax multiplier and buoyancy are left out."""
+    if not feed_on(sim, "abkari"):
+        return None
+    st = sim.state
+    cg0 = np.asarray(st.cal.get("cons_goods0_sa", st.cal.get("cons_goods0")), float)
+    k = float(st.cal["kappa"]["excise"])
+    sched = float(sim.L("tax.excise.schedule")) / 1.3
+    cpi_rel = float(st.hist.get("rs_cpi_rel", 1.0))
+    return max(0.0, k * sched * float(cg0[5]) * float(sim.m.get("abkari_exc", 1.0)) * cpi_rel)
+
+
+def spending(sim) -> tuple[list, float]:
+    """Acts' bodies and programmes (hist acts_spend) and the domain cores' purchases go to the Rust Treasury as purchases of the plan
+    good; the domain cores' transfers (crop grants, hazard relief) as transfers to households."""
+    m, h = sim.m, sim.state.hist
+    cat_good = sim.state.sc.get("rs_plan_good", "svc_public_admin")
+    buy = float(h.get("acts_spend", 0.0)) + float(m.get("G_purch", 0.0))
+    return ([(cat_good, buy)] if buy > 0.0 else []), max(0.0, float(m.get("transfers", 0.0)))

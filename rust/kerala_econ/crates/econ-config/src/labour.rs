@@ -9,7 +9,7 @@ use crate::{ConfigError, N_LEGACY};
 const EDUCATED: [&str; 4] = ["sslc", "iti_diploma", "gen_grad", "stem_med"];
 
 /// An entry of the labour-division registry. `isco08` and `source_tag` are catalogue metadata.
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 pub struct RawLabour {
     pub id: String,
     /// Share of the 1961 workforce.
@@ -40,7 +40,7 @@ pub struct RawLabour {
     pub u_target: Option<f64>,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawMobilityEdge {
     pub from_id: String,
@@ -98,7 +98,7 @@ fn d_beta_lbd() -> [f64; N_LEGACY] {
 }
 
 /// The `[labour]` block. Units: persons, Rs a month per person, annual rates unless named `_mo`.
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct LabourParams {
     /// Rs a month earned by a person of `wage_rel` 1 at the cutover: converts wage bills into persons.
@@ -202,7 +202,7 @@ impl Default for LabourParams {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Division {
     pub id: String,
     pub share_1961: f64,
@@ -217,7 +217,7 @@ pub struct Division {
     pub u_threshold: f64,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Edge {
     pub from: usize,
     pub to: usize,
@@ -228,7 +228,7 @@ pub struct Edge {
     pub upgrading: bool,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct LabourCfg {
     pub divisions: Vec<Division>,
     pub edges: Vec<Edge>,

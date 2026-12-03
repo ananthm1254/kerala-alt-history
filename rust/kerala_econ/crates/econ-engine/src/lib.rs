@@ -85,6 +85,18 @@ impl Engine {
         static CACHE: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<u64, CompiledConfig>>> =
             std::sync::OnceLock::new();
         let cache = CACHE.get_or_init(Default::default);
+        // Milestone 9B: a disk layer under the process cache, opt-in by `KERALA_ECON_CAL_DIR` (Core v3 points it at a
+        // folder named for the built module, so a rebuilt engine never reads an older calibration).
+        let disk = std::env::var_os("KERALA_ECON_CAL_DIR").map(|d| {
+            std::path::PathBuf::from(d).join(format!("cal-{}-{key:016x}.bin", String::from_utf8_lossy(SNAPSHOT_TAG)))
+        });
+        if let Some(path) = &disk {
+            let loaded = std::fs::read(path).ok().and_then(|b| bincode::deserialize::<(CompiledConfig, f64)>(&b).ok());
+            if let (Some((mut done, anchor)), Ok(mut c)) = (loaded, cache.lock()) {
+                done.fiscal.gdp_anchor = anchor;
+                c.entry(key).or_insert(done);
+            }
+        }
         if let Some(done) = cache.lock().ok().and_then(|c| c.get(&key).cloned()) {
             let mut done = done;
             done.engine.shocks_on = shocks;
@@ -175,6 +187,14 @@ impl Engine {
                 c.clear();
             }
             c.insert(key, cfg.clone());
+        }
+        if let Some(path) = &disk {
+            if let Ok(b) = bincode::serialize(&(&cfg, cfg.fiscal.gdp_anchor)) {
+                let tmp = path.with_extension(format!("tmp{}", std::process::id()));
+                let _ = std::fs::create_dir_all(path.parent().unwrap_or(path))
+                    .and_then(|_| std::fs::write(&tmp, b))
+                    .and_then(|_| std::fs::rename(&tmp, path));
+            }
         }
         cfg.engine.shocks_on = shocks;
         restore(&mut cfg, &mut levers)?;
@@ -458,7 +478,26 @@ impl Engine {
                 return bad(format!("unknown taluk {t}"));
             }
         }
-        let numbers = numbers.chain(input.taluk_capacity_mult.iter().map(|x| x.1));
+        // Milestone 9B: the domain feeds.
+        let n = input.ext_tfp_mult.len();
+        if n != 0 && n != N_LEGACY_SECTORS && n != self.cfg.sectors.len() {
+            return bad(format!(
+                "ext_tfp_mult needs {} values (by sector), {N_LEGACY_SECTORS} (by legacy sector) or none",
+                self.cfg.sectors.len()
+            ));
+        }
+        for (r, _) in &input.recipe_cap_mult {
+            if !self.cfg.recipes.iter().any(|z| z.id == *r) {
+                return bad(format!("unknown recipe {r}"));
+            }
+        }
+        let numbers = numbers
+            .chain(input.taluk_capacity_mult.iter().map(|x| x.1))
+            .chain(input.gov_extra_spend.iter().map(|x| x.1))
+            .chain([input.gov_transfers])
+            .chain(input.ext_tfp_mult.iter().copied())
+            .chain(input.recipe_cap_mult.iter().map(|x| x.1))
+            .chain(input.abkari_excise_lakh);
         for x in numbers {
             if !x.is_finite() || x < 0.0 {
                 return bad(format!("negative or non-finite input value {x}"));
@@ -529,6 +568,9 @@ impl Engine {
         };
         let nationalisation_comp = policy::nationalise(cfg, st, levers);
         if !input.cell_persons.is_empty() {
+            if input.cell_wealth_follows_persons {
+                carry_wealth_with_persons(&mut st.hh_wealth, &st.hh_persons, &input.cell_persons);
+            }
             st.hh_persons.copy_from_slice(&input.cell_persons);
         }
         if !input.cell_adult_equiv.is_empty() {
@@ -540,6 +582,10 @@ impl Engine {
         }
         let mut gov_value = vec![0.0; ng];
         for (name, v) in &input.gov_purchases_by_good {
+            gov_value[good(name)?] += *v;
+        }
+        // Milestone 9B: purchases on top of the month's own (the Plan envelope still runs).
+        for (name, v) in &input.gov_extra_spend {
             gov_value[good(name)?] += *v;
         }
 
@@ -620,6 +666,21 @@ impl Engine {
         if cfg.spatial.on {
             for (m, f) in mgmt.iter_mut().zip(spatial::capacity_factor(cfg, &st.spatial, &taluk_mult)) {
                 *m *= f;
+            }
+        }
+        // Milestone 9B: outside supply feeds for the month: a productivity multiplier by sector and capacity
+        // multipliers by recipe (salinity, fish stocks, tree-crop vintages, disaster damage). Neither is stored.
+        if !input.ext_tfp_mult.is_empty() {
+            let by_sector = input.ext_tfp_mult.len() == cfg.sectors.len();
+            for (i, r) in cfg.recipes.iter().enumerate() {
+                let s = cfg.goods[r.output].sector.ix();
+                let column = if by_sector { s } else { cfg.sectors[s].legacy };
+                mgmt[i] *= input.ext_tfp_mult.get(column).copied().unwrap_or(1.0);
+            }
+        }
+        for (name, f) in &input.recipe_cap_mult {
+            if let Some(i) = cfg.recipes.iter().position(|r| r.id == *name) {
+                mgmt[i] *= *f;
             }
         }
         // Housing services follow the dwelling stock.
@@ -720,6 +781,21 @@ impl Engine {
                 let pool = firms::pool_index(cfg, &st.finance.companies);
                 st.finance.companies[pool].deposits -= chitty_paid;
             }
+        }
+        // Milestone 9B: the Treasury's transfers to households and the abkari excise they pay, by cell pro rata to
+        // persons, alongside the untaxed chitty returns.
+        let transfers = input.gov_transfers;
+        let excise = input.abkari_excise_lakh.unwrap_or(0.0);
+        if transfers != 0.0 || excise != 0.0 {
+            let persons: f64 = st.hh_persons.iter().sum();
+            if chitty.is_empty() {
+                chitty = vec![0.0; N_CELLS];
+            }
+            for (i, x) in chitty.iter_mut().enumerate() {
+                *x += (transfers - excise) * st.hh_persons[i] / persons.max(TINY);
+            }
+            st.ledger.transfer(Gov, Hh, Dep, transfers);
+            st.ledger.transfer(Hh, Gov, Dep, excise);
         }
         let inc = hh::income(
             cfg, st, levers, p.wage_bill + m.construction_wages, m.property_income, public_bill,
@@ -1171,10 +1247,12 @@ impl Engine {
             cpi: st.cpi,
             cpi_yoy,
             fiscal_revenue: inc.tax + hr.sales_tax + hr.ration_paid + tariff_paid + export_duty + slide_duty
-                + m.corp_tax + m.soe_dividends + m.ext_grant + m.rbk_remit,
+                + m.corp_tax + m.soe_dividends + m.ext_grant + m.rbk_remit
+                + excise,
             fiscal_expenditure: public + gov_goods + procurement + subsidy_paid + m.gov_interest + m.gov_grants
                 + nationalisation_comp
-                + w.gov_spend,
+                + w.gov_spend
+                + transfers,
             bank_rate: rates.bank,
             deposit_rate: rates.deposit,
             bond_stock: -st.ledger.get(Gov, GovBond),
@@ -1450,4 +1528,36 @@ fn raw_cpi(cfg: &CompiledConfig, cons: &[f64], levers: &[f64], weights: &[f64]) 
             w * rel
         })
         .sum()
+}
+
+/// Milestone 9B: persons who moved between classes inside one (division, settlement, community) take their old
+/// class's wealth per person with them. Inside each group the moved persons are the smaller of the gains and the
+/// losses, so births and deaths alone move nothing; the group's wealth total is unchanged.
+fn carry_wealth_with_persons(wealth: &mut [f64], old: &[f64], new: &[f64]) {
+    let ncls = econ_types::N_CLS;
+    for g in 0..wealth.len() / ncls {
+        let ix = |k: usize| g * ncls + k;
+        let gains: f64 = (0..ncls).map(|k| (new[ix(k)] - old[ix(k)]).max(0.0)).sum();
+        let losses: f64 = (0..ncls).map(|k| (old[ix(k)] - new[ix(k)]).max(0.0)).sum();
+        let moved = gains.min(losses);
+        if moved <= TINY {
+            continue;
+        }
+        let mut pool = 0.0;
+        for k in 0..ncls {
+            let loss = (old[ix(k)] - new[ix(k)]).max(0.0);
+            if loss > 0.0 && old[ix(k)] > TINY {
+                let w = wealth[ix(k)] * (loss * moved / losses) / old[ix(k)];
+                wealth[ix(k)] -= w;
+                pool += w;
+            }
+        }
+        let gainers: Vec<usize> = (0..ncls).filter(|&k| new[ix(k)] > old[ix(k)]).collect();
+        let mut left = pool;
+        for (n, &k) in gainers.iter().enumerate() {
+            let w = if n + 1 == gainers.len() { left } else { pool * (new[ix(k)] - old[ix(k)]) / gains };
+            wealth[ix(k)] += w;
+            left -= w;
+        }
+    }
 }

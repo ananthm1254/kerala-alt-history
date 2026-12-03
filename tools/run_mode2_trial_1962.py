@@ -74,7 +74,7 @@ def run(mode: int, seed: int, months: int) -> dict:
             "unemployment": float(r["unemployment"]), "poverty": float(r["poverty"]), "gov_nl": float(r["gov_nl"]),
             "approval": _approval(r.get("approval")), "halt": r.get("halt"), "halts": halts,
             "flags": [k for k, v in flags.items() if v],
-            "ledger": [abs(v) for k, v in (r.get("checks") or {}).items() if k in ("HH-3", "BoP")],
+            "ledger": [abs(v) for k, v in (r.get("checks") or {}).items() if k in ("HH-3", "BoP", "RS-ledger", "RS-HH-3")],
         })
     runtime = time.perf_counter() - t0
     integrity = None
@@ -119,7 +119,7 @@ def report(a: dict, b: dict) -> str:
             f"- Months run: mode 0 {len(a['rows'])}, mode 2 {len(b['rows'])}.",
             f"- Errors: mode 0 {a['errors'] or 'none'}; mode 2 {b['errors'] or 'none'}.",
             f"- Runtime: mode 0 {a['runtime']:.1f} s, mode 2 {b['runtime']:.1f} s for the year.",
-            f"- Mode 2 HH-3 and BoP checks: largest {worst:.2e}.",
+            f"- Mode 2 invariants (the Rust 7x10 ledger and HH-3, Milestone 9B): largest {worst:.2e}.",
             f"- Mode 2 snapshot (pickle) resumes bit for bit: {b['integrity']}.",
             f"- Halts raised: mode 0 {sum(len(r['halts']) for r in a['rows'])}, mode 2 {sum(len(r['halts']) for r in b['rows'])}."]
     return "\n".join(out) + "\n"

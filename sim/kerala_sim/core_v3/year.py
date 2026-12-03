@@ -135,9 +135,11 @@ def indicators(sim: Sim, r: dict) -> dict:
     pw = getattr(getattr(sim, "politics", None), "pw", None)
     ind = {"period": r["label"], "econ_m_output_value_lakh": r["gdp"], "cpi_1939_100": r["cpi"], "rbk_cover_months": r["cover"], "labour_unemployment_pct": 100.0 * r["unemployment"],
            "hh_poverty_pct": 100.0 * r["poverty"], "population_m": r["pop"] / 1e6, "ledger_rbk_reserves_lakh": r["reserves"], "ration_sales_lakh": r["ration_sales"],
-           "ration_subsidy_lakh": r["ration_subsidy"], "ration_procurement_lakh": float(m["proc"] + m["M_gov"]), "export_total_lakh": r["X"], "imports_total_lakh": r["M"],
-           "revenue_total_lakh": r["revenue"], "rice_price_p0": float(m["p"][0]), "ration_price": float(m["P_r"]), "gov_deficit_lakh": float(m.get("gov_deficit", 0.0)),
+           "ration_subsidy_lakh": r["ration_subsidy"], "ration_procurement_lakh": float(m.get("proc", 0.0) + m.get("M_gov", 0.0)), "export_total_lakh": r["X"], "imports_total_lakh": r["M"],
+           "revenue_total_lakh": r["revenue"], "gov_deficit_lakh": float(m.get("gov_deficit", 0.0)),
            "bank_capital_lakh": float(m["bank_capital"]), "bank_loans_lakh": r["loans"], "bank_deposits_lakh": r["deposits"]}
+    if "p" in m:                                                                   # v3's own economy (econ_rs.mode 0 or 1)
+        ind["rice_price_p0"], ind["ration_price"] = float(m["p"][0]), float(m["P_r"])
     if r.get("approval") is not None:
         ind["govt_approval_pct"] = 100.0 * float(r["approval"])
     if pw is not None:
@@ -203,6 +205,7 @@ def detect_halts(sim: Sim, steer: dict) -> list:
     if m.get("licence_squeeze"):                                                   # Milestone 7.5, econ_rs.mode 2
         lic = ", ".join(f"{x:.2f}" for x in m.get("licence", []))
         out.append(("licence", f"import licences squeezed (licences by class {lic}; cover {m['cover']:.2f} months)"))
+    out += rust_halts(m)
     house = sim.legislature.leg.house
     gov = tuple(sorted(house.gov))
     if gov != seen["gov"] or house.pm != seen["pm"]:
@@ -251,6 +254,17 @@ def halt_card(sim: Sim, rec: dict, halts: list, run: Path) -> Path:
 
 
 # ---------------------------------------------------------------- the run
+# Milestone 9B: the Rust engine's halt flags (econ_rs.mode 2) beyond the cover crisis (m["halt"]) and the licence squeeze above.
+RUST_HALTS = {"bank_stress": ("bank", "bank stress in the Rust engine: a bank was recapitalised or merged, or its capital ratio fell below the halt line"),
+              "fiscal_monetisation": ("monetisation", "the Treasury's borrowing is being monetised beyond the warning share (Rust engine)"),
+              "ext_debt_arrears": ("arrears", "external debt service is in arrears: the reserves could not pay it (Rust engine)")}
+
+
+def rust_halts(m: dict) -> list:
+    flags = m.get("rs_halt_flags") or {}
+    return [(kind, f"{text} (cover {m['cover']:.2f} months)") for k, (kind, text) in RUST_HALTS.items() if flags.get(k)]
+
+
 def save_snapshot(sim: Sim, run: Path) -> None:
     d = run / "snapshots" / sim.state.label
     d.mkdir(parents=True, exist_ok=True)
@@ -372,8 +386,11 @@ def cmd_check(run: Path) -> tuple[list, Path]:
             if k in ("negative",):
                 continue
             worst[k] = max(worst.get(k, 0.0), abs(float(x)))
+    # Milestone 9B (econ_rs.mode 2): the Rust engine's invariants: its 7x10 ledger rows and HH-3 (absolute, Rs lakh), the HH-3 rounding put
+    # back over the run, and the class asset book.
+    rs_tol = {"RS-ledger": 1e-9, "RS-HH-3": 1e-9, "RS-rounding": 1e-6, "RS-class": 1e-6}
     for k, x in sorted(worst.items()):
-        tol = 1e-3 if k == "HH-3" else 1e-6                                   # HH-3 is an absolute gap in Rs lakh, the rest are relative
+        tol = rs_tol.get(k, 1e-3 if k == "HH-3" else 1e-6)                   # HH-3 is an absolute gap in Rs lakh, the rest are relative
         rows.append(("error" if x > tol else "ok", f"ledger-{k}", "", f"worst absolute value {x:.3g} over the run (tolerance {tol:g})"))
     neg = [lab for lab, v in months.items() if v["checks"].get("negative")]
     rows.append(("error" if neg else "ok", "no-negative-stocks", ",".join(neg[:3]), "a stock went negative" if neg else "no negative stocks"))
@@ -381,6 +398,8 @@ def cmd_check(run: Path) -> tuple[list, Path]:
     bad = [n for n in ("cs",) if float(np.nanmin(getattr(c, n))) < -1e-9 or float(np.nanmax(getattr(c, n))) > 1 + 1e-9]
     rows.append(("error" if bad else "ok", "shares-in-0-1", "", "class shares leave [0, 1]" if bad else "class shares inside [0, 1]"))
     rows.append(("warn", "office-dead", "", "registry has no death dates; rule skipped"))
+    for name, (lab, why) in sorted((sim.state.hist.get("econ_rs_unmapped") or {}).items()):
+        rows.append(("warn", "econ-lever-unmapped", lab, f"{name}: {why} (econ_rs.mode 2; econ_rs_bridge.LEVER_MAP)"))
     rep = sim.state.hist.get("steer_rows", [])
     for r in rep:
         if r["status"] == "not supported":

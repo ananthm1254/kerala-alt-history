@@ -48,6 +48,9 @@ def apply(sim, steer: dict, path: str = "recommended", budget: bool = True) -> l
             row(did, "directive", "dropped", drop[did]); continue
         if "set_param" in d:
             p = d["set_param"]
+            if p not in L.t:                                                     # Milestone 9B: a Rust-engine lever (econ_rs.mode 2) is registered on first use
+                from .econ_rs_bridge import ensure_lever
+                ensure_lever(L, p)
             if p in L.t:
                 L.set(p, d["value"], str(d["from"])); row(did, "directive", "applied", f"{p} = {d['value']} from {d['from']}")
             elif p in RATION_KEYS:

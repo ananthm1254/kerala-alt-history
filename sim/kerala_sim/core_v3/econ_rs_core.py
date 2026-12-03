@@ -5,10 +5,12 @@ Mode 1 (shadow): v3 stays the engine of record. After the month the Rust engine 
   cutover (rust/kerala_econ/config/kerala_full, exported by tools/export_econ_rs_cutover.py), on v3's inputs: persons by cell (demography),
   the rain ratio, hartal days lost by sector, the public wage bill and remittances. Its headlines and a parity block (v3 against Rust) go in
   the month record under "econ_rs". Nothing flows back.
-Mode 2 (live_econ): the Rust engine ticks right after v3's economic cores and becomes of record for the economy the rest of v3 reads: the
-  month's cpi (v3's index level times Rust's), cover, unemp_rate, unemp_ed, gdp and poverty, the devaluation halt, the 13 sectors' output and
-  price and the cells' consumption in V3State, and its 7x10 ledger in sc["econ_rs_ledger"]. v3's economic cores keep running as the month's
-  scaffolding on their own copy of the sector and cell figures (restored before they run), and v3's money ledger keeps its books.
+Mode 2 (live_econ; Milestone 9B, single owner): v3's economic cores do not run (tick.ECON_STEPS); the Rust engine ticks once, in the
+  place of the first of them, as the sole owner of every economic flow, on the month's levers and the non-economic cores' feeds
+  (econ_rs_bridge.py). Its month is written into V3State and sim.m for the cores that run after it (politics, elections, legislature,
+  government, urban, ...): the cpi (v3's index level times Rust's), cover, unemployment, gdp, poverty, the fiscal month, the halt flags, the
+  13 sectors' output, price, utilisation and employment, the cells' consumption, income, saving and wealth, and the 7x10 ledger in
+  sc["econ_rs_ledger"]. v3's money ledger is frozen while mode 2 is on; the month's checks are the Rust engine's invariants.
 The deprecated `econ_rs.on` 1 acts as mode 1.
 
 The Rust state is kept as snapshot bytes on the Sim (`econ_rs_blob`), so a pickled year run resumes with it; the live engine object is a
@@ -110,12 +112,34 @@ def _module():
     return kerala_econ
 
 
+CAL_CACHE = Path(__file__).resolve().parents[2] / "core_v3_out" / "econ_rs_cal"
+
+
+def _cal_cache_dir(kerala_econ) -> None:
+    """Milestone 9B: the calibrated kerala_full opening is cached on disk (the engine's own process cache sits above it), in a folder
+    named for the built module (its size and time), so a rebuilt engine never reads an older calibration. KERALA_ECON_CAL_DIR set by
+    the caller wins; "off" disables the disk layer."""
+    import hashlib
+    import os
+    if "KERALA_ECON_CAL_DIR" in os.environ:
+        if os.environ["KERALA_ECON_CAL_DIR"] == "off":
+            del os.environ["KERALA_ECON_CAL_DIR"]
+            os.environ["KERALA_ECON_CAL_DIR_OFF"] = "1"
+        return
+    if os.environ.get("KERALA_ECON_CAL_DIR_OFF"):
+        return
+    files = sorted(Path(kerala_econ.__file__).parent.glob("kerala_econ*.pyd")) + sorted(Path(kerala_econ.__file__).parent.glob("kerala_econ*.so"))
+    stamp = "|".join(f"{f.name}:{f.stat().st_size}:{f.stat().st_mtime_ns}" for f in files) or "unknown"
+    os.environ["KERALA_ECON_CAL_DIR"] = str(CAL_CACHE / hashlib.sha1(stamp.encode()).hexdigest()[:16])
+
+
 def _engine(sim):
     cache = getattr(sim, "_econ_rs_cache", None)
     if cache is None:
         cache = sim._econ_rs_cache = _Cache()
     if cache.eng is None:
         kerala_econ = _module()
+        _cal_cache_dir(kerala_econ)
         eng = kerala_econ.Engine.from_config_dir(str(CONFIG), seed=int(sim.seed))
         blob = getattr(sim, "econ_rs_blob", None)
         if blob is not None:
@@ -203,61 +227,196 @@ def shadow(sim) -> dict:
     return rec
 
 
-def restore_v3_scaffold(sim) -> None:
-    """Mode 2, start of the month: v3's economic cores run on their own copy of the sector and cell figures."""
-    keep = sim.state.sc.get("v3_scaffold")
-    if keep is None:
-        return
-    for name, v in keep["sec"].items():
-        getattr(sim.state.sec, name)[...] = v
-    sim.state.cells.cons[...] = keep["cons"]
 
 
-def live(sim) -> None:
-    """Mode 2, after v3's economic cores: the Rust month becomes of record for what the rest of v3 reads."""
-    st, m = sim.state, sim.m
+# ---------------------------------------------------------------- Milestone 9B: mode 2, the Rust engine as the single owner
+def _catalogue(sim, eng) -> dict:
+    cache = sim._econ_rs_cache
+    if getattr(cache, "cat", None) is None:
+        cache.cat = dict(eng.catalogue())
+    return cache.cat
+
+
+def plan2(sim) -> None:
+    """In the place of fiscal.plan: the public pay index on the Rust CPI, the payroll's six cadres (payroll.on) and, in January, the
+    households' class mobility (hh.mobility.on). The base budget is the Rust engine's own: G_purch and transfers open at 0, so what the
+    domain cores add to them (crop grants, hazard relief, forest guards, courts) is the deviation they pay, passed on as extra spending."""
+    s, cal, h, m = sim.state, sim.state.cal, sim.state.hist, sim.m
+    n = sim.n_month()
+    ch = h["cpi_hist"]
+    pi = float(np.log(ch[-1] / ch[-4]) / 3.0) if len(ch) >= 4 else 0.0
+    h["pay_idx"] *= np.exp(float(sim.L("pub.pay_index")) * pi + float(sim.L("pub.pay_real")) / 12.0)
+    h["wi_pae_idx"] = h["pay_idx"]
+    m["W_pub"] = cal["W_pub0"] * h["pay_idx"] * (1.0 + float(sim.L("pub.emp_growth"))) ** (n / 12.0)
+    if float(sim.L("payroll.on")) > 0.0:
+        sim.payroll.plan(sim)
+    m["transfers"] = 0.0
+    m["G_purch"] = 0.0
+    m["pf"] = None
+    m["plan_quality"] = float(sim.L("plan.quality"))
+    if s.label[5:7] == "01" and float(sim.L("hh.mobility.on")) > 0.0:
+        sim.households.january(sim)
+
+
+def own(sim) -> None:
+    """Mode 2: the Rust month, on the levers and the domain feeds; written into V3State and sim.m."""
+    from . import econ_rs_bridge as bridge
+    st, m, h = sim.state, sim.m, sim.state.hist
+    eng = _engine(sim)
+    cat = _catalogue(sim, eng)
+    st.sc.setdefault("rs_plan_good", cat.get("plan_good", "svc_public_admin"))
+    # Remittances on v3's rule (households.step): the cutover total at the month's exchange rate (the Rust rate of last month), growing
+    # at remit.growth.
+    remit = float(st.cal["Rtot0"]) * float(h.get("rs_fx", 1.0)) * (1.0 + float(sim.L("remit.growth"))) ** (sim.n_month() / 12.0)
+    m["income_sources"] = np.array([0.0, 0.0, 0.0, remit, 0.0, 0.0])
+    inp = _inputs(sim, eng)
+    patches, dirs, unmapped = bridge.lever_mirror(sim, cat)
+    bridge.audit(sim, unmapped)
+    inp["lever_patches"] = patches
+    inp["directives"] = list(inp["directives"]) + dirs
+    lab = bridge.labour_input(sim, eng, cat)
+    if lab is not None:
+        inp["labour"] = lab
+    inp["recipe_cap_mult"] = bridge.recipe_caps(sim)
+    inp["ext_tfp_mult"] = bridge.ext_tfp(sim)
+    inp["abkari_excise_lakh"] = bridge.abkari_excise(sim)
+    inp["gov_extra_spend"], inp["gov_transfers"] = bridge.spending(sim)
+    mob = m.get("mobility")
+    inp["cell_wealth_follows_persons"] = bool(mob) and any(float(v) != 0.0 for k, v in mob.items() if not k.startswith("g_"))
+    m["econ_rs_input"] = {k: v for k, v in inp.items() if k not in ("cell_persons", "cell_remittances")}
+    m["econ_rs_input_remit"] = inp["cell_remittances"]
+    out = eng.tick_month(inp)
+    sim.econ_rs_blob = eng.snapshot_bytes()
+    _write(sim, eng, out)
+
+
+def _write(sim, eng, out) -> None:
+    st, m, h, cal = sim.state, sim.m, sim.state.hist, sim.state.cal
     sec = st.sec
-    st.sc["v3_scaffold"] = {"sec": {n: np.array(getattr(sec, n), copy=True) for n in ("output", "price")},
-                            "cons": np.array(st.cells.cons, copy=True)}
-    v3 = {"gdp": float(m["gdp"]), "cpi_rel": float(m["cpi"]) / float(st.sc["cpi0"]), "unemp": float(m["unemp_rate"]), "cover": float(m["cover"]),
-          "poverty": float(m["poverty"])}
-    m["v3_econ"] = dict(v3, halt=m.get("halt"))
-    out = _tick(sim)
     rec = {k: out[k] for k in HEADLINES}
     rec["halt_flags"] = dict(out["halt_flags"])
-    m["cpi"] = float(st.sc["cpi0"]) * float(out["cpi"])
+    cpi_rel = float(out["cpi"])
+    m["cpi"] = float(st.sc["cpi0"]) * cpi_rel
+    m["pi_lag"] = float(np.log(h["cpi_hist"][-1] / h["cpi_hist"][-4]) / 3.0) if len(h["cpi_hist"]) >= 4 else 0.0
+    h["cpi_hist"].append(m["cpi"])
+    del h["cpi_hist"][:-60]
+    st.sc["cpi"] = m["cpi"]
+    h["rs_cpi_rel"] = cpi_rel
+    h["rs_fx"] = float(out["fx_rate"])
+    m["E"] = float(out["fx_rate"])
     m["cover"] = float(out["reserve_cover_months"])
+    ring = h.setdefault("rs_cover_ring", [])
+    ring.append(m["cover"]); del ring[:-12]
+    m["cover12"] = float(np.mean(ring))
     m["unemp_rate"] = float(out["unemp_total"])
     m["unemp_ed"] = float(out["unemp_ed"])
     m["gdp"] = float(out["nominal_gdp"])
+    h["rs_gdp_last"] = m["gdp"]
     m["poverty"] = float(out["poverty_headcount"])
-    m["halt"] = "devaluation" if out["halt_flags"]["fx_cover_crisis"] else None
-    # Milestone 7.5 (D-118): the Rust licence squeeze, a halt of its own in year.detect_halts.
-    m["licence_squeeze"] = bool(out["halt_flags"].get("fx_licence_squeeze", False))
+    flags = out["halt_flags"]
+    m["halt"] = "devaluation" if flags["fx_cover_crisis"] else None
+    m["licence_squeeze"] = bool(flags.get("fx_licence_squeeze", False))
     m["licence"] = [float(x) for x in out["fx_licence"]]
+    m["lic"] = float(np.mean(m["licence"]))
+    m["rs_halt_flags"] = dict(flags)
+    # The 13 sectors.
     nom = np.asarray(out["sector_output_nom"], float)
+    real = np.asarray(out["sector_output_real"], float)
     if nom.sum() > 0.0:
         sec.output[...] = nom * float(out["nominal_gdp"]) / nom.sum()
     sec.price[...] = np.asarray(out["sector_price"], float)
-    st.cells.cons[...] = to_v3_cells(out["cell_consumption"])
-    st.sc["econ_rs_ledger"] = [list(map(float, row)) for row in _engine(sim).ledger()]
-    # Milestone 7: the Rust cells' living standard, its month-on-trailing-year change and price level, and the deprived share,
-    # for politics_core; the Treasury's month for government_core (v3 shapes; poverty and SoL as levels, not sums).
-    rs_cells = {}
-    for k_out, k in (("dsol", "cell_dsol"), ("sol", "cell_sol"), ("p_eff", "cell_p_eff"), ("deprived", "cell_deprived")):
+    sec.util[...] = np.asarray(out["sector_util"], float)
+    q0 = np.asarray(st.sc.setdefault("rs_real0", [float(x) for x in real]), float)
+    emp0 = np.asarray(st.sc.setdefault("rs_emp0", [float(x) for x in sec.employment]), float)
+    # ASSUMPTION: employment by sector moves with the sector's real output against the first mode-2 month (the engine reports
+    # employment by skill group, not by sector).
+    sec.employment[...] = emp0 * np.where(q0 > 0.0, real / np.maximum(q0, 1e-12), 1.0)
+    # Real output in v3's units: v3's cutover output times the Rust index on the first mode-2 month (politics' growth, the plan's index).
+    m["q"] = np.asarray(cal["q0"], float) * np.where(q0 > 0.0, real / np.maximum(q0, 1e-12), 1.0)
+    h["q"] = m["q"]
+    # politics_core's v3 signal is overridden by the Rust cells' (econ_rs_cells); its v3 inputs are neutral.
+    m["seasf"] = 1.0
+    m["Pc"] = np.ones(np.asarray(cal["w0"]).shape[-1]) if "w0" in cal else 1.0
+    # The cells.
+    w = np.asarray(to_engine_cells(st.cells.persons), float).reshape(5, 3, 5, 6)
+    ww = np.maximum(w[2] + w[3], 1e-12)
+
+    def level(k):                                                                  # per-person levels: Malabar person-weighted
         v = np.asarray(out[k], float).reshape(5, 3, 5, 6)
         x = np.zeros_like(v)
-        w = np.asarray(to_engine_cells(st.cells.persons), float).reshape(5, 3, 5, 6)
         x[0], x[1], x[3] = v[0], v[1], v[4]
-        ww = np.maximum(w[2] + w[3], 1e-12)
-        x[2] = (v[2] * w[2] + v[3] * w[3]) / ww                       # South and North Malabar, person-weighted
-        x[4] = v[4]
-        rs_cells[k_out] = x
+        x[2] = (v[2] * w[2] + v[3] * w[3]) / ww
+        return x
+    rs_cells = {"dsol": level("cell_dsol"), "sol": level("cell_sol"), "p_eff": level("cell_p_eff"), "deprived": level("cell_deprived")}
     m["econ_rs_cells"] = rs_cells
+    st.cells.cons[...] = to_v3_cells(out["cell_consumption"])
+    sav = to_v3_cells(out["cell_saving"])
+    st.cells.income[...] = st.cells.cons + sav
+    st.cells.deposits[...] = to_v3_cells(eng.cell_wealth())
+    m["pov_cell"] = rs_cells["deprived"]
+    m["P_floor"] = np.zeros_like(rs_cells["deprived"])
+    m["C_total"] = float(np.sum(out["cell_consumption"]))
+    # The Treasury, the BoP and money.
+    led = [list(map(float, row)) for row in eng.ledger()]
+    st.sc["econ_rs_ledger"] = led
     m["econ_rs_fiscal"] = {"revenue": float(out["fiscal_revenue"]), "expenditure": float(out["fiscal_expenditure"]),
                            "balance": float(out["fiscal_balance"]), "public_debt": float(out["public_debt"])}
-    fy = st.hist.setdefault("fy_rs", [])
+    fy = h.setdefault("fy_rs", [])
     fy.append((float(out["fiscal_revenue"]), float(out["fiscal_expenditure"])))
     del fy[:-12]
-    rec["parity"] = {"v3": v3, "rs": {"gdp": m["gdp"], "cpi_rel": float(out["cpi"]), "unemp": m["unemp_rate"], "cover": m["cover"], "poverty": m["poverty"]}}
+    m["revenue"] = float(out["fiscal_revenue"])
+    m["gov_need"] = max(0.0, -float(out["fiscal_balance"]))
+    m["gov_deficit"] = -float(out["fiscal_balance"])
+    m["bank_rate"] = float(out["bank_rate"])
+    m["bank_capital"] = float(sum(b.get("equity", 0.0) for b in out.get("banks", [])))
+    m["X_s"] = np.asarray(out["sector_output_nom"], float) * 0.0 + float(out["export_value"]) / 13.0
+    m["imports_total"] = float(out["import_value"])
+    m["I_hh"] = float(out["investment"])
+    m["I_real"] = m["I_hh"] / max(cpi_rel, 1e-9)
+    # The Plan in v3's units (education reads it against Plan0): v3's cutover Plan times the Rust Plan against its first mode-2 month.
+    plan0 = float(st.sc.setdefault("rs_plan0", max(float(out["plan_purchases"]), 1e-9)))
+    m["Plan"] = float(cal["Plan0"]) * float(out["plan_purchases"]) / plan0
+    m["L_s"] = np.array(sec.employment, copy=True)
+    m["out"] = np.array(sec.output, copy=True)
+    # ASSUMPTION: real demand by sector (health's rice and food per head) moves with real output.
+    m["D_real"] = np.array(m["q"], copy=True)
+    m["bop_dR"] = 0.0
+    m["Pg"] = np.asarray(out["sector_price"], float)
+    m["assess"] = {"total": float(out["fiscal_revenue"])}
+    m["tax_ind_cash"] = 0.0
+    m["ration_sales"] = m["ration_subsidy"] = 0.0
+    m["credit"] = None
+    m["income_sources"] = np.array([float(out["hh_wage_income"]), float(out["public_wage_bill"]), float(out["hh_property_income"]),
+                                    float(np.sum(m["econ_rs_input_remit"])), 0.0, 0.0])
+    m["econ_rs_out"] = {k: out[k] for k in ("ledger_max_row_err", "hh_reconciliation_err", "cum_hh_rounding_adj", "hh_class_recon_err")}
+    m["econ_rs_inv_min"] = float(min(out.get("good_supply") or [0.0]))
+    m["econ_rs_recipe_output"] = [float(x) for x in out["recipe_output"]]
+    rec["parity"] = {"rs": {"gdp": m["gdp"], "cpi_rel": cpi_rel, "unemp": m["unemp_rate"], "cover": m["cover"], "poverty": m["poverty"]}}
     m["econ_rs_rec"] = rec
+
+
+def checks(sim) -> dict:
+    """Mode 2: the month's invariants are the Rust engine's (its 7x10 ledger, HH-3 and the HH-3 rounding put back)."""
+    o = sim.m["econ_rs_out"]
+    m = sim.m
+    neg = any(not np.isfinite(v) for v in (m["gdp"], m["cpi"], m["cover"], m["unemp_rate"], m["poverty"]))
+    return {"RS-ledger": float(o["ledger_max_row_err"]), "RS-HH-3": float(o["hh_reconciliation_err"]),
+            "RS-rounding": float(o["cum_hh_rounding_adj"]), "RS-class": float(o["hh_class_recon_err"]),
+            "negative": bool(neg or m["econ_rs_inv_min"] < 0.0)}
+
+
+def record_mobility2(sim) -> None:
+    """Mode 2, end of month: the January mobility's bookkeeping (households.record_mobility) on the Rust month: sector employment, the
+    degree-level outturn and the cells in deprivation (Rust cell_deprived above one half counts as a month below the floor)."""
+    if float(sim.L("hh.mobility.on")) <= 0.0:
+        return
+    h, m, s = sim.state.hist, sim.m, sim.state
+    w = np.asarray(sim.L("hh.mobility.worker_sectors"), float)
+    wc = np.asarray(sim.L("hh.mobility.white_sectors"), float)
+    e = np.asarray(s.sec.employment, float)
+    h.setdefault("mob_emp", []).append((float(e @ w), float(e @ wc)))
+    gr = (m.get("education") or {}).get("grads") or {}
+    h.setdefault("mob_grad", []).append(float(gr.get("q2", 0.0) + gr.get("q3", 0.0) + gr.get("q4", 0.0)))
+    short = (m["econ_rs_cells"]["deprived"] > 0.5) & (s.cells.persons > 0)
+    um = h.get("mob_unmet")
+    h["mob_unmet"] = short.astype(float) if um is None else um + short

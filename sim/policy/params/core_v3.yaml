@@ -7385,10 +7385,45 @@ levers:
     unit: lakh a month
     value: {public_wage_bill: 250.0, services_purchases: 200.0, remittances: 60.0}
   econ_rs.mode:
-    note: "Milestone 6 (V3-287): the Rust engine kerala_econ on the full catalogue at the real 1961-12 cutover (rust/kerala_econ/config/kerala_full). 0 (default) = off, the module is never imported; 1 = shadow: v3 stays of record, Rust ticks after the month on v3's inputs and its headlines and parity figures go in the month record under econ_rs; 2 = live_econ: Rust ticks right after v3's economic cores and becomes of record for the economy the rest of v3 reads (m cpi, cover, unemp_rate, unemp_ed, gdp, poverty, the devaluation halt, sec output and prices, cells consumption); v3's own money ledger keeps its books. econ_rs.on 1 (deprecated) acts as mode 1"
+    note: "Milestone 6 (V3-287): the Rust engine kerala_econ on the full catalogue at the real 1961-12 cutover (rust/kerala_econ/config/kerala_full). 0 (default) = off, the module is never imported; 1 = shadow: v3 stays of record, Rust ticks after the month on v3's inputs and its headlines and parity figures go in the month record under econ_rs; 2 = live_econ (Milestone 9B, single owner): v3's economic cores do not run (tick.ECON_STEPS) and the Rust engine owns every economic flow, on v3's levers (econ_rs_bridge.LEVER_MAP) and the non-economic cores' feeds; its month is written into V3State and sim.m for politics, elections, the legislature, government and the reporters; v3's money ledger is frozen and the month's checks are the Rust invariants (RS-ledger, RS-HH-3, RS-rounding, RS-class). econ_rs.on 1 (deprecated) acts as mode 1"
     tier: policy
     unit: switch
     value: 0
+  econ_rs.strict:
+    note: "Milestone 9B: 1 = an economic lever moved by a steer or an Act that has no Rust counterpart in econ_rs_bridge.LEVER_MAP stops the run (econ_rs.mode 2); 0 (default) = it is reported in check.md (econ-lever-unmapped)"
+    tier: policy
+    unit: switch
+    value: 0
+  econ_rs.feed.labour:
+    note: "Milestone 9B (econ_rs.mode 2): 1 = working-age persons by skill group from demography (working-age adjustment) and education (literacy tilts the educated groups), on the engine's opening groups"
+    tier: policy
+    unit: switch
+    value: 1
+  econ_rs.feed.health:
+    note: "Milestone 9B (econ_rs.mode 2): 1 = work capacity from health_core (ASSUMPTION: elasticity 0.1 to the crude death rate against the first mode-2 month)"
+    tier: policy
+    unit: switch
+    value: 1
+  econ_rs.feed.payroll:
+    note: "Milestone 9B (econ_rs.mode 2): 1 = public posts by skill group: the engine's opening posts moved by payroll_core's six cadres (teachers and health to edu_health_nursing, police to retail_hospitality_service, revenue and clerical to clerical_admin_support, PWD 0.8 construction_trades and 0.2 engineers_scientists_it)"
+    tier: policy
+    unit: switch
+    value: 1
+  econ_rs.feed.domain_caps:
+    note: "Milestone 9B (econ_rs.mode 2): 1 = recipe capacity multipliers from the environment (Kuttanad salinity on paddy, the sand regulation on laterite and sand), fisheries (catch over its reference path), crop_core (tree-crop volume against the first mode-2 month) and the month's hazard damage"
+    tier: policy
+    unit: switch
+    value: 1
+  econ_rs.feed.tfp:
+    note: "Milestone 9B (econ_rs.mode 2): 1 = diffusion_core's spread of new methods against its reference path as the engine's outside productivity multiplier by sector (ext_tfp_mult; 1.0 on the reference path, so it does not double the engine's own TFP)"
+    tier: policy
+    unit: switch
+    value: 1
+  econ_rs.feed.abkari:
+    note: "Milestone 9B (econ_rs.mode 2): 1 = v3's excise head (the cutover excise base x tax.excise.schedule x abkari's prohibition multiplier x the price level; ESTIMATE) collected from the Rust households into the Rust Treasury"
+    tier: policy
+    unit: switch
+    value: 1
   plan.pf_pass:
     note: "V3-284: share of net Provident Fund inflow added on top of the Plan (a bigger Plan); the rest lowers the state's borrowing need (bank and RBK paper). Default 0 (main session at merge): the fund finances the Plan the user set without the bank, Neon G8's purpose; 0.85 was the worker's brief and made a 5% Plan + PF a bigger Plan with more inflation"
     tier: policy

@@ -133,6 +133,9 @@ class LegislatureCore:
         t = f.get("type")
         if t == "set_param":
             name = f["param"]
+            if name not in sim.levers.t:                                              # Milestone 9B: a Rust-engine lever (econ_rs.mode 2) is registered on first use
+                from .econ_rs_bridge import ensure_lever
+                ensure_lever(sim.levers, name)
             if name not in sim.levers.t:
                 if name.startswith("land.") and sim.land is not None:                  # the land core reads its own parameter file overlaid by Acts
                     cur = sim.ext_params.get(name)

@@ -72,7 +72,36 @@ impl Engine {
         d.set_item("opening_public_wage_bill", c.cells.opening_public)?;
         d.set_item("opening_remittances", c.cells.opening_remit)?;
         d.set_item("cutover_source", c.cutover.source.as_str())?;
+        // Milestone 9B: what Core v3's lever mirror and domain feeds need.
+        let defaults = PyDict::new_bound(py);
+        for l in &c.levers {
+            defaults.set_item(l.name.as_str(), l.default)?;
+        }
+        d.set_item("lever_defaults", defaults)?;
+        d.set_item("labour_groups", c.labour.divisions.iter().map(|x| x.id.as_str()).collect::<Vec<_>>())?;
+        d.set_item("labour_educated", c.labour.divisions.iter().map(|x| x.educated).collect::<Vec<_>>())?;
+        d.set_item(
+            "good_legacy_sector",
+            c.goods.iter().map(|g| c.sectors[g.sector.ix()].legacy).collect::<Vec<_>>(),
+        )?;
+        d.set_item("recipe_output_good", c.recipes.iter().map(|r| r.output).collect::<Vec<_>>())?;
+        d.set_item("plan_good", c.goods[c.plan_good].id.as_str())?;
         Ok(d)
+    }
+
+    /// Milestone 9B: working-age persons by labour group as the engine holds them now.
+    fn labour_pop(&self) -> Vec<f64> {
+        self.inner.state().labour.pop.clone()
+    }
+
+    /// Milestone 9B: public posts filled by labour group as the engine holds them now (persons).
+    fn labour_public_posts(&self) -> Vec<f64> {
+        self.inner.state().labour.emp_public.clone()
+    }
+
+    /// Milestone 9B: the cells' wealth (450, engine order), Rs lakh.
+    fn cell_wealth(&self) -> Vec<f64> {
+        self.inner.state().hh_wealth.clone()
     }
 
     /// The 7x10 ledger (rows Hh, Firm, Gov, Bank, Rbk, Inf, Row; columns Cur, Dep, Res, GovBond, Fx, WcLoan,

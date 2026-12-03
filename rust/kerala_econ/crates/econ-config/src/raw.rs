@@ -11,14 +11,14 @@ use crate::labour::{LabourParams, RawLabour, RawMobilityEdge};
 use crate::spatial::{RawLocation, RawTaluk, SpatialParams};
 use crate::world::{FxParams, RawCommodity, RawRegion, RawShocks, TradeParams};
 
-#[derive(Copy, Clone, Debug, Deserialize, PartialEq)]
+#[derive(Copy, Clone, Debug, Deserialize, PartialEq, serde::Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Rationing {
     Proportional,
     Priority,
 }
 
-#[derive(Copy, Clone, Debug, Default, Deserialize, PartialEq)]
+#[derive(Copy, Clone, Debug, Default, Deserialize, PartialEq, serde::Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum PriceRule {
     /// Bounded flow-gap and inventory-gap pressure: bigger shortages move prices more.
@@ -42,7 +42,7 @@ fn default_spatial_mode() -> String {
     "single".into()
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct EngineParams {
     #[serde(default)]
@@ -109,7 +109,7 @@ pub struct EngineParams {
 }
 
 /// A good's sector: a registry id, or (with no `[[sector]]` registry) a legacy sector number.
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(untagged)]
 pub enum SectorRef {
     Legacy(u16),
@@ -117,13 +117,13 @@ pub enum SectorRef {
 }
 
 /// An entry of the optional sector registry. Other keys are catalogue metadata.
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 pub struct RawSector {
     pub id: String,
     pub legacy_13_sector: u16,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawGood {
     pub id: String,
@@ -177,21 +177,21 @@ pub struct RawGood {
     pub spatial_clear: Option<String>,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawInput {
     pub good: String,
     pub qty: f64,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawCesItem {
     pub good: String,
     pub alpha: f64,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawCesGroup {
     pub name: String,
@@ -201,7 +201,7 @@ pub struct RawCesGroup {
     pub items: Vec<RawCesItem>,
 }
 
-#[derive(Copy, Clone, Debug, Deserialize, PartialEq)]
+#[derive(Copy, Clone, Debug, Deserialize, PartialEq, serde::Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Mode {
     SupplyLed,
@@ -218,7 +218,7 @@ fn default_dep() -> f64 {
     0.06
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawRecipe {
     pub id: String,
@@ -280,7 +280,7 @@ pub struct RawRecipe {
     pub calibrate_capacity: bool,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct ByClass {
     pub alpha1: [f64; 6],
@@ -291,7 +291,7 @@ pub struct ByClass {
     pub within_cell_sigma: [f64; 6],
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct BufferStock {
     pub theta_y: f64,
@@ -307,14 +307,14 @@ pub struct BufferStock {
     pub by_class: ByClass,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawSolTier {
     pub sol: f64,
     pub shares: BTreeMap<String, f64>,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawNeedGood {
     pub id: String,
@@ -333,7 +333,7 @@ fn d_sol_steep() -> f64 {
 }
 
 /// Milestone 8: household adoption of goods.
-#[derive(Clone, Debug, Default, Deserialize)]
+#[derive(Clone, Debug, Default, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct HouseholdParams {
     /// The per-good `min_sol` gate of each cell's availability.
@@ -359,7 +359,7 @@ pub struct HouseholdParams {
     pub retail_margin_needs: Vec<String>,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawNeed {
     pub id: String,
@@ -370,7 +370,7 @@ pub struct RawNeed {
     pub goods: Vec<RawNeedGood>,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawCells {
     pub persons: f64,
@@ -395,7 +395,7 @@ pub struct RawCells {
     pub keep_table_distribution: bool,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Opening {
     pub firm_deposits: f64,
@@ -424,7 +424,7 @@ pub struct Opening {
     pub gov_ext_debt: f64,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawPath {
     pub id: String,
@@ -437,7 +437,7 @@ pub struct RawPath {
 
 /// Targets of the Milestone 6 cutover calibrator, from Core v3 at 1961-12 (`tools/export_econ_rs_cutover.py`).
 /// Empty vectors switch a target off.
-#[derive(Clone, Debug, Default, Deserialize)]
+#[derive(Clone, Debug, Default, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct CutoverTargets {
     /// Source label, e.g. "core_v3 1961-12".
@@ -522,14 +522,14 @@ fn d_import_window() -> usize {
     6
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawLeverChange {
     pub from: String,
     pub value: f64,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawLever {
     pub default: f64,
@@ -537,7 +537,7 @@ pub struct RawLever {
     pub changes: Vec<RawLeverChange>,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawConfig {
     pub engine: EngineParams,

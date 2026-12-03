@@ -63,6 +63,14 @@ from .justice_core import JusticeCore; from .fisheries_core import FisheriesCore
 CACHE = Path(__file__).resolve().parents[2] / "core_v3_out" / "state_1961-12.pkl"
 
 
+# Milestone 9B: v3's economic cores, retired while econ_rs.mode is 2 (the Rust engine owns every economic flow). fiscal.plan gives way to
+# econ_rs_core.plan2 (the pay index, the payroll's cadres, January mobility); the Rust month runs in the place of project_gate.
+ECON_STEPS = ("wprices.step", "rer.pre", "finance.pre", "portfolio.pre", "slide.step", "support.step", "wprices.quota", "gate.step", "labour.step",
+              "pricing.step", "fiscal.ration_costs", "works.step", "infra.step", "production.step", "rer.post", "households.step", "demand.step",
+              "fiscal.settle", "finance.post", "capital.step", "informal.step", "growth.step", "fdi.after", "slide.after", "support.after",
+              "wprices.after", "infra.after")
+
+
 def next_label(label: str) -> str:
     y, m = int(label[:4]), int(label[5:7])
     y, m = (y + 1, 1) if m == 12 else (y, m + 1)
@@ -133,6 +141,25 @@ class Sim:
         self._year = {"out": 0.0, "sales": 0.0, "dinv": 0.0, "months": 0}
         self._rice_acct = float(state.sec.inventory[0])
 
+    def mode2_order(self) -> list:
+        """The month's cores under econ_rs.mode 2: the order without ECON_STEPS, econ_rs_core.plan2 for fiscal.plan and the Rust month
+        (econ_rs_core.own) where project_gate stood."""
+        def bound(name):
+            obj, meth = name.split(".")
+            o = getattr(self, obj, None)
+            return None if o is None else getattr(o, meth)
+        skip = [b for b in (bound(n) for n in ECON_STEPS) if b is not None]
+        plan, gate = self.fiscal.plan, self.gate.step
+        out = []
+        for fn in self.order:
+            if fn == plan:
+                out.append(econ_rs_core.plan2)
+            elif fn == gate:
+                out.append(econ_rs_core.own)
+            elif fn not in skip:
+                out.append(fn)
+        return out
+
     # ---- levers and clocks
     def L(self, name: str, label: str | None = None):
         return self.levers.at(name, label or self.state.label)
@@ -160,14 +187,19 @@ class Sim:
         if _rl is not None:
             self.m["r_L"] = _rl
         econ_mode = econ_rs_core.mode(self)                                          # V3-287: 0 off, 1 shadow, 2 live_econ (econ_rs.mode)
-        if "v3_scaffold" in s.sc:                                                    # after a live month: v3's economic cores get their own copy back
-            econ_rs_core.restore_v3_scaffold(self)
-            del s.sc["v3_scaffold"]
+        s.sc.pop("v3_scaffold", None)                                                # pre-9B pickles: the retired mode-2 scaffold copy
+        if econ_mode == 2:                                                           # Milestone 9B: the Rust engine is the single economic owner
+            for fn in self.mode2_order():
+                fn(self)
+            econ_rs_core.record_mobility2(self)
+            chk = econ_rs_core.checks(self)
+            rec = self.record_rs(chk)
+            rec["econ_rs"] = self.m["econ_rs_rec"]
+            self.history.append(rec)
+            return rec
         self.ledger.begin_month()
         for fn in self.order:
             fn(self)
-            if econ_mode == 2 and fn == self.informal.step:                          # live_econ: Rust of record for what the later cores read
-                econ_rs_core.live(self)
         m = self.m
         chk = self.ledger.check(s.label)
         # HH-3: the cells' money equals the ledger's household money (a constant memo gap from the cutover)
@@ -188,8 +220,6 @@ class Sim:
         rec = self.record(chk)
         if econ_mode == 1:                                                             # V3-285: the Rust engine in shadow; reads only
             rec["econ_rs"] = econ_rs_core.shadow(self)
-        elif econ_mode == 2:
-            rec["econ_rs"] = m["econ_rs_rec"]
         self.history.append(rec)
         return rec
 
@@ -206,6 +236,23 @@ class Sim:
                 "negative": chk["negative"], "bop_dR": m["bop_dR"], "rain_ratio": m["rain_ratio"], "bank_capital": m["bank_capital"],
                 "approval": m.get("approval"), "approval_class": m.get("approval_class"), "unrest": m.get("unrest"), "unemp_cell": m["unemp_rate"],
                 "pov_cell": m["pov_cell"].copy() if self.keep_cells else None, "P_floor": m["P_floor"].copy() if self.keep_cells else None}
+
+    def record_rs(self, chk: dict) -> dict:
+        """Milestone 9B: the month's record under econ_rs.mode 2, `record`'s keys from the Rust month (the 7x10 ledger: rows Hh, Firm, Gov,
+        Bank, Rbk, Inf, Row; columns Cur, Dep, Res, GovBond, Fx, WcLoan, TermLoan, SmallSav, InfClaim, ExtDebt; assets positive)."""
+        s, m = self.state, self.m
+        led = s.sc["econ_rs_ledger"]
+        e = m["econ_rs_rec"]
+        return {"label": s.label, "gdp": m["gdp"], "cpi": m["cpi"], "poverty": m["poverty"], "unemployment": m["unemp_rate"], "cover": m["cover"], "cover12": m["cover12"],
+                "ration_sales": m["ration_sales"], "ration_subsidy": m["ration_subsidy"], "assess_sum": float(sum(m["assess"].values())), "gov_nl": float(e["fiscal_balance"]),
+                "reserves": float(led[4][4]), "loans": float(led[3][5] + led[3][6]), "deposits": float(-led[3][1]), "revenue": m["revenue"], "C": m["C_total"],
+                "I": m["I_hh"] + m["Plan"], "X": float(e["export_value"]), "M": float(e["import_value"]), "hh_money": float(led[0][0] + led[0][1]),
+                "halt": m["halt"], "lic": m["lic"], "credit": None, "checks": chk, "notes": float(-led[4][0]), "bank_rate": m["bank_rate"], "inf": None, "gate": None, "rer": None,
+                "gov_need": m["gov_need"], "Pg": m["Pg"].copy(), "births": m.get("births"), "pop": float(s.cells.persons.sum()), "cap": float(s.sec.cap.sum()),
+                "inv_min": m["econ_rs_inv_min"], "firm_dep": float(led[1][1]), "firm_cur": float(led[1][0]), "hh_cur": float(led[0][0]), "gov_dep": float(led[2][1]),
+                "assess": dict(m["assess"]), "tax_ind_cash": 0.0, "sales_goods": None, "negative": chk["negative"], "bop_dR": 0.0, "rain_ratio": m.get("rain_ratio"),
+                "bank_capital": m["bank_capital"], "approval": m.get("approval"), "approval_class": m.get("approval_class"), "unrest": m.get("unrest"),
+                "unemp_cell": m["unemp_rate"], "pov_cell": m["pov_cell"].copy() if self.keep_cells else None, "P_floor": None}
 
     keep_cells = False
 

@@ -15,7 +15,7 @@ use crate::world::{compile_world, World};
 use crate::raw::*;
 use crate::{month_index, ConfigError, Lever};
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Good {
     pub id: String,
     pub sector: SectorId,
@@ -49,13 +49,13 @@ pub struct Good {
     pub markup: f64,
 }
 
-#[derive(Copy, Clone, Debug)]
+#[derive(Copy, Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Input {
     pub good: usize,
     pub qty: f64,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct CesGroup {
     pub sigma: f64,
     pub qty: f64,
@@ -63,7 +63,7 @@ pub struct CesGroup {
     pub items: Vec<(usize, f64)>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Recipe {
     pub id: String,
     pub output: usize,
@@ -106,14 +106,14 @@ pub struct Recipe {
     pub calibrate: bool,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Sector {
     pub id: String,
     /// Column of the legacy 13-sector rollup, used only in `MonthlyOutput` and legacy-width inputs.
     pub legacy: usize,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Need {
     pub id: String,
     pub sigma: f64,
@@ -124,14 +124,14 @@ pub struct Need {
     pub gate: Vec<(f64, f64)>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct SolTier {
     pub sol: f64,
     /// Share by need index.
     pub shares: Vec<f64>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Cells {
     pub persons: Vec<f64>,
     pub adult_equiv: Vec<f64>,
@@ -158,7 +158,7 @@ pub struct Cells {
     pub sol0: Vec<f64>,
 }
 
-#[derive(Copy, Clone, Debug)]
+#[derive(Copy, Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct CoreLevers {
     pub pit_scale: usize,
     pub sales_rate: usize,
@@ -233,7 +233,7 @@ pub struct CoreLevers {
     pub ext_other: usize,
 }
 
-#[derive(Copy, Clone, Debug)]
+#[derive(Copy, Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct CompanyLevers {
     pub price_cap_rel: usize,
     pub min_util: usize,
@@ -243,7 +243,7 @@ pub struct CompanyLevers {
 }
 
 /// Lever ids of the per-good families.
-#[derive(Copy, Clone, Debug)]
+#[derive(Copy, Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct GoodLevers {
     pub export_quota: usize,
     pub dom_reserve_min: usize,
@@ -339,7 +339,7 @@ pub const COMPANY_FAMILIES: [(&str, f64); N_COMPANY_LEVERS] = [
 
 const FX_CLASS_NAMES: [&str; 5] = ["food_essential", "intermediate", "capital_machinery", "consumer", "luxury"];
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct CompiledConfig {
     pub engine: EngineParams,
     pub goods: Vec<Good>,

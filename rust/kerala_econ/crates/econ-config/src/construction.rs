@@ -7,7 +7,7 @@ use serde::Deserialize;
 
 use crate::ConfigError;
 
-#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+#[derive(Copy, Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum Stream {
     Residential,
     Industrial,
@@ -15,7 +15,7 @@ pub enum Stream {
     CommercialCivic,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 pub struct RawArchetype {
     pub id: String,
     /// Res, Ind, Civil or Civic (the long names are accepted too).
@@ -76,7 +76,7 @@ fn d_rent_elast() -> f64 {
     1.0
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct ConstructionParams {
     /// Progress speed under which a project stalls: no progress, its crew paid `overhead_burn_rate` of their bill.
@@ -181,7 +181,7 @@ impl Default for ConstructionParams {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Archetype {
     pub id: String,
     pub stream: Stream,
@@ -200,7 +200,7 @@ pub struct Archetype {
     pub capacity_recipe: Option<usize>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct ConstructionCfg {
     pub archetypes: Vec<Archetype>,
     /// Archetype of each recipe's capital spending (None: the Phase 4.5 path).

@@ -207,3 +207,185 @@ def test_mode2_licence_squeeze_maps_to_a_halt():
     assert "licence" in [k for k, _ in year.detect_halts(sim, {})]
     sim.m["licence_squeeze"] = False
     assert "licence" not in [k for k, _ in year.detect_halts(sim, {})]
+
+
+# ---- Milestone 9B: econ_rs.mode 2 as the single economic owner (tick.ECON_STEPS retired; econ_rs_bridge lever mirror and domain feeds)
+REF9B = Path(__file__).resolve().parent / "data" / "econ_rs_mode0_ref_9b.json"
+REF9B_KEYS = REF_KEYS + ("approval", "unrest")
+RS_TOL = {"RS-ledger": 1e-9, "RS-HH-3": 1e-9, "RS-rounding": 1e-6, "RS-class": 1e-6}
+
+
+def _mode2(months=0, at="1962-01", **kw):
+    lv = Levers.load()
+    lv.set("econ_rs.mode", 2, at)
+    sim = build(seed=kw.pop("seed", 1962), levers=lv, politics=True, legislature=True, government=True, **kw)
+    return sim, [sim.step() for _ in range(months)]
+
+
+def _clean(r):
+    c = r["checks"]
+    assert all(abs(c[k]) <= tol for k, tol in RS_TOL.items()), (r["label"], c)
+    assert not c["negative"], r["label"]
+    for k in ("gdp", "cpi", "poverty", "unemployment", "cover", "approval", "reserves", "revenue"):
+        assert np.isfinite(float(r[k])), (r["label"], k)
+
+
+@pytest.mark.parametrize("name,kw", [("plain", dict(seed=1962)), ("shocks7", dict(seed=7, shocks=True))])
+def test_mode0_bit_identical_60m(monkeypatch, name, kw):
+    """Mode 0 with politics, the legislature and government on: 60 months == the pre-9B commit (tests/data/econ_rs_mode0_ref_9b.json,
+    written by that commit in a throwaway worktree); the module is never imported."""
+    monkeypatch.setitem(sys.modules, "kerala_econ", None)
+    ref = json.loads(REF9B.read_text())[name]
+    sim = build(levers=Levers.load(), politics=True, legislature=True, government=True, **kw)
+    for i in range(60):
+        r = sim.step()
+        assert "econ_rs" not in r
+        for k in REF9B_KEYS:
+            assert (None if r.get(k) is None else float(r[k])) == ref[i][k], (name, r["label"], k)
+        assert [float(x) for x in r["approval_class"]] == ref[i]["approval_class"]
+
+
+def test_mode2_retires_the_legacy_economic_cores(monkeypatch):
+    """Not one of tick.ECON_STEPS runs in mode 2: each raises if called; the month still runs and its checks are the Rust invariants."""
+    pytest.importorskip("kerala_econ")
+    from kerala_sim.core_v3 import tick
+    probe, _ = _mode2()
+    for name in tick.ECON_STEPS + ("fiscal.plan",):                          # patched on the class, before the Sim binds its order
+        obj, meth = name.split(".")
+        o = getattr(probe, obj, None)
+        if o is not None:
+            def boom(self, sim, _n=name):
+                raise AssertionError(f"{_n} ran in mode 2")
+            monkeypatch.setattr(type(o), meth, boom)
+    sim, _ = _mode2()
+    rows = [sim.step() for _ in range(3)]
+    for r in rows:
+        _clean(r)
+        assert "HH-3" not in r["checks"] and "BoP" not in r["checks"]
+
+
+def test_mode2_120_month_live_stability(tmp_path):
+    """Ten years in mode 2 with demography, education, health, payroll, politics, elections, the legislature and government on:
+    no invariant error, the Rust ledger and HH-3 inside 1e-9 every month, no NaN or Inf, and year.cmd_check clean on the run."""
+    pytest.importorskip("kerala_econ")
+    from kerala_sim.core_v3 import year
+    sim, rows = _mode2(120)
+    for r in rows:
+        _clean(r)
+    assert rows[-1]["label"] == "1971-12"
+    assert float(sim.state.cells.persons.sum()) > rows[0]["pop"]                   # demography ran on
+    assert sim.m.get("payroll") is not None and sim.m.get("education") is not None and sim.m.get("health") is not None
+    assert len(sim.state.hist["mob_emp"]) >= 120                                   # the January mobility's ring, on the Rust month
+    months = {r["label"]: {"checks": {k: (float(v) if not isinstance(v, bool) else v) for k, v in r["checks"].items()}, "indicators": {"period": r["label"]}} for r in rows}
+    run = tmp_path / "run"
+    year.write_run(run, sim, months, {"year": 1971, "last_month": "1971-12"})
+    year.save_snapshot(sim, run)
+    out, _ = year.cmd_check(run)
+    errs = [x for x in out if x[0] == "error"]
+    assert not errs, errs
+    assert {"ledger-RS-ledger", "ledger-RS-HH-3", "ledger-RS-rounding"} <= {x[1] for x in out}
+
+
+def test_mode2_parliament_act_and_steer_mirror():
+    """An Act raising the sales tax (legislature_core set_param) and a steer opening mfg.path.malaysia (a Rust-only lever, registered on
+    first use) reach the Rust engine within a month: its revenue, prices and approval move, and the path's UnlockPath directive is sent."""
+    pytest.importorskip("kerala_econ")
+    from kerala_sim.core_v3 import steer_v3
+    bill = {"id": "sales_1962", "title": "Kerala General Sales Tax (Amendment) Act", "introduce": "1962-01", "controversy": 0.2,
+            "effects": [{"type": "set_param", "param": "tax.sales.rate", "value": 0.12}]}
+    base, a = _mode2(18)
+    sim, _ = _mode2()
+    sim.legislature.introduce(bill)
+    rows = steer_v3.apply(sim, {"year": 1962, "directives": [{"id": "malaysia", "set_param": "mfg.path.malaysia", "value": 1, "from": "1962-04"}]},
+                          path="approved", budget=False)
+    assert rows[0]["status"] == "applied", rows
+    b = []
+    sent = None
+    for i in range(18):
+        b.append(sim.step())
+        if sent is None and any(d.get("kind") == "UnlockPath" for d in sim.m["econ_rs_input"]["directives"]):
+            sent = sim.state.label
+    assert sent == "1962-04"
+    assert "mfg.path.malaysia" in sim.state.sc["rs_unlocked"]
+    eff = next(f for r in sim.legislature.register if r["id"] == "sales_1962" for f in r["effects"])
+    assert eff["state"] == "applied", eff
+    first = next(i for i, r in enumerate(b) if sim.levers.at("tax.sales.rate", r["label"]) == 0.12)
+    # Within the first month of the Act: the Rust Treasury collects more, prices rise and approval moves.
+    ra, rb = a[first], b[first]
+    assert rb["econ_rs"]["fiscal_balance"] > ra["econ_rs"]["fiscal_balance"] + 5.0, (ra["econ_rs"]["fiscal_balance"], rb["econ_rs"]["fiscal_balance"])
+    assert rb["econ_rs"]["cpi"] > ra["econ_rs"]["cpi"]
+    later = min(first + 2, len(b) - 1)
+    assert b[later]["approval"] != a[later]["approval"]
+    for r in b:
+        _clean(r)
+
+
+def test_mode2_abkari_prohibition_cuts_rust_revenue():
+    """Prohibition everywhere (abkari.dry 1) lowers abkari's excise and with it the Rust Treasury's revenue."""
+    pytest.importorskip("kerala_econ")
+    _, wet = _mode2(8)
+    lv = Levers.load()
+    lv.set("econ_rs.mode", 2, "1962-01")
+    lv.set("abkari.dry", {k: 1.0 for k in ("travancore", "cochin", "malabar", "canara", "islands")}, "1962-03")
+    sim = build(seed=1962, levers=lv, politics=True, legislature=True, government=True)
+    dry = [sim.step() for _ in range(8)]
+    assert sim.m["econ_rs_input"]["abkari_excise_lakh"] < 0.8 * 46.0
+    assert dry[-1]["revenue"] < wet[-1]["revenue"] - 5.0, (dry[-1]["revenue"], wet[-1]["revenue"])
+
+
+def test_mode2_salinity_cuts_rust_paddy(monkeypatch):
+    """Kuttanad salinity (environment's puncha multiplier) cuts the Rust paddy recipes' output in the month."""
+    pytest.importorskip("kerala_econ")
+    from kerala_sim.core_v3.environment_core import EnvironmentCore
+    sim_a, _ = _mode2(3)
+    orig = EnvironmentCore.step
+
+    def salty(self, sim):
+        orig(self, sim)
+        sim.m["env_puncha"] = 0.5
+    monkeypatch.setattr(EnvironmentCore, "step", salty)
+    sim_b, _ = _mode2(3)
+    cat = sim_b._econ_rs_cache.cat
+    i = cat["recipes"].index("paddy_trad_1961")
+    assert ("paddy_trad_1961", 0.5) in [tuple(x) for x in sim_b.m["econ_rs_input"]["recipe_cap_mult"]]
+    assert sim_b.m["econ_rs_recipe_output"][i] < 0.6 * sim_a.m["econ_rs_recipe_output"][i]
+
+
+def test_mode2_multiyear_resume_bit_identical():
+    """Pickled at months 24 and 60 (as year.save_snapshot does), each copy continues bit for bit to month 84, across January mobility."""
+    pytest.importorskip("kerala_econ")
+    sim, rows = _mode2(24)
+    snap24 = pickle.dumps(sim, protocol=4)
+    rows += [sim.step() for _ in range(36)]
+    snap60 = pickle.dumps(sim, protocol=4)
+    rows += [sim.step() for _ in range(24)]
+    assert rows[-1]["label"] == "1968-12"
+    for snap, start in ((snap24, 24), (snap60, 60)):
+        copy = pickle.loads(snap)
+        assert copy._econ_rs_cache.eng is None                                     # the engine object is not pickled; its bytes are
+        for i in range(start, 84):
+            r = copy.step()
+            assert r["econ_rs"] == rows[i]["econ_rs"], rows[i]["label"]
+            assert r["approval"] == rows[i]["approval"] and r["gdp"] == rows[i]["gdp"] and r["checks"] == rows[i]["checks"]
+
+
+def test_lever_map_names_exist_in_the_engine():
+    """Every Rust lever named in econ_rs_bridge.LEVER_MAP exists in kerala_full (families: at least one member), and a moved economic
+    lever with no row is reported, not dropped."""
+    pytest.importorskip("kerala_econ")
+    from kerala_sim.core_v3 import econ_rs_bridge as b
+    sim, _ = _mode2(1)
+    cat = sim._econ_rs_cache.cat
+    rd = cat["lever_defaults"]
+    for v3, rs, rule in b.LEVER_MAP:
+        if rs.endswith(".*") or rule == "sector":
+            pre = rs[:-1] if rs.endswith(".*") else rs + "."
+            assert any(k.startswith(pre) for k in rd), rs
+        else:
+            assert rs in rd, (v3, rs)
+    sim.levers.set("budget.real_growth", 0.5, "1962-02")                 # an economic lever with no Rust counterpart
+    sim.levers.set("aid.scale", 2.0, "1962-02")
+    sim.step()
+    assert "budget.real_growth" in sim.state.hist["econ_rs_unmapped"]
+    patches = {p["key"]: p["value"] for p in sim.m["econ_rs_input"]["lever_patches"]}
+    assert patches["ext_aid.loan_lakh_pa"] == pytest.approx(2.0 * rd["ext_aid.loan_lakh_pa"] / float(sim.levers.at("aid.scale", "1961-12")))

@@ -6,14 +6,14 @@ use serde::Deserialize;
 
 use crate::ConfigError;
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawLink {
     pub id: String,
     pub hours: f64,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 pub struct RawTaluk {
     pub id: String,
     /// Cell division 0..4 (Travancore, Cochin, South Malabar, North Malabar, South Canara).
@@ -40,7 +40,7 @@ fn one() -> f64 {
 }
 
 /// Where a recipe's plant stands, as shares by taluk (default: by population).
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawLocation {
     pub recipe: String,
@@ -70,7 +70,7 @@ fn d_capital() -> String {
     "thiruvananthapuram".into()
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct SpatialParams {
     /// Commuting decay per hour of travel, and the longest commute or haul counted.
@@ -130,7 +130,7 @@ impl Default for SpatialParams {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Taluk {
     pub id: String,
     pub division: usize,
@@ -143,7 +143,7 @@ pub struct Taluk {
     pub payroll_share: f64,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct SpatialCfg {
     /// "taluk" mode: false = one statewide node.
     pub on: bool,

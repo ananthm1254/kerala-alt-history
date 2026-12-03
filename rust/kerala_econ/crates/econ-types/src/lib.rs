@@ -179,12 +179,17 @@ pub struct SpatialState {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct LabourInput {
+    /// Working-age persons by labour group (the 12 `[[labour_division]]` skill groups, `LabourId` order).
+    /// Milestone 9B: also accepted as `working_age_by_skill`.
+    #[serde(alias = "working_age_by_skill")]
     pub working_age_by_div: Vec<f64>,
     /// Work capacity after morbidity, in [0.7, 1.1].
     pub health_work_cap: f64,
     /// Net monthly emigration by division, persons (positive = outflow).
     pub net_emigration_by_div: Vec<f64>,
-    /// Public posts filled by division, persons (empty = from the payroll bill).
+    /// Public posts filled by labour group, persons (empty = from the payroll bill). Milestone 9B: also accepted
+    /// as `public_posts_by_skill`.
+    #[serde(alias = "public_posts_by_skill")]
     pub public_posts_by_div: Vec<f64>,
     /// Union militancy index, 0 = calm (added to the `labour.militancy` lever).
     pub union_militancy: f64,
@@ -603,6 +608,26 @@ pub struct MonthlyInput {
     /// Structural changes applied at the start of the tick (Milestone 6).
     #[serde(default)]
     pub directives: Vec<Directive>,
+    /// Milestone 9B: government purchases added to the month's own spending (the Plan envelope still runs), Rs
+    /// lakh by good: Acts' bodies and programmes, and the domain cores' purchases (Core v3 `mode = 2`).
+    pub gov_extra_spend: Vec<(String, f64)>,
+    /// Milestone 9B: transfers from the Treasury to households this month (relief, grants), Rs lakh, paid to the
+    /// cells pro rata to persons, untaxed.
+    pub gov_transfers: f64,
+    /// Milestone 9B: a supply multiplier on each sector's plant this month (an outside productivity feed such as
+    /// diffusion): one value per registry sector, or 13 by legacy sector, or none. It scales the month's usable
+    /// plant alongside the engine's own TFP and is not stored, so it does not compound with it.
+    pub ext_tfp_mult: Vec<f64>,
+    /// Milestone 9B: capacity multipliers by recipe id this month (salinity, fish stocks and the trawl ban,
+    /// tree-crop vintages, disaster damage); several entries for one recipe multiply.
+    pub recipe_cap_mult: Vec<(String, f64)>,
+    /// Milestone 9B: liquor excise and shop rentals (abkari) collected from households this month, Rs lakh; None =
+    /// none. Paid out of the cells' disposable income pro rata to persons and posted Hh -> Gov.
+    pub abkari_excise_lakh: Option<f64>,
+    /// Milestone 9B: with `cell_persons`, persons who moved between classes inside one (division, settlement,
+    /// community) carry their old class's wealth per person to their new class (January class mobility). The
+    /// total is unchanged, so HH-3 holds.
+    pub cell_wealth_follows_persons: bool,
 }
 
 /// A runtime directive (Milestone 6). From Python: a dict with `kind` and the fields, e.g.
@@ -659,6 +684,12 @@ impl Default for MonthlyInput {
             labour: None,
             taluk_capacity_mult: Vec::new(),
             directives: Vec::new(),
+            gov_extra_spend: Vec::new(),
+            gov_transfers: 0.0,
+            ext_tfp_mult: Vec::new(),
+            recipe_cap_mult: Vec::new(),
+            abkari_excise_lakh: None,
+            cell_wealth_follows_persons: false,
         }
     }
 }

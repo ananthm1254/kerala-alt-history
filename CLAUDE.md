@@ -61,7 +61,8 @@ works, update the relevant file so future sessions know, and mention it to the u
 
 ## Rust engine (kerala_econ)
 - `rust/kerala_econ/` (Phases 1-4, uncalibrated). The legacy Python core v3 stays the engine of record. Lever `econ_rs.on` (default 0, V3-285)
-  adds a shadow tick only. See `rust/kerala_econ/README.md` and `DEVIATIONS.md`; V3-286 widened the shadow bridge.
+  adds a shadow tick only. See `rust/kerala_econ/README.md` and `DEVIATIONS.md`; V3-286 widened the shadow bridge. `econ_rs.mode` 2
+  (Milestone 9B) makes Rust the single economic owner: lever table and domain feeds in `sim/kerala_sim/core_v3/econ_rs_bridge.py`.
 
 ## Subagents (usage budget)
 The user hits session limits on multi-agent runs, so spawns are capped and tiered.

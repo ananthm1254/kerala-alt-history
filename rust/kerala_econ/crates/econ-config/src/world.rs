@@ -6,7 +6,7 @@ use serde::Deserialize;
 use crate::raw::RawGood;
 use crate::ConfigError;
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct FxParams {
     pub cover_safe_months: f64,
@@ -139,7 +139,7 @@ fn d_lic_months() -> u32 {
     3
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct TradeParams {
     pub price_maker_min_share: f64,
@@ -191,14 +191,14 @@ fn d_eo_cet() -> f64 {
     0.50
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawShocks {
     pub groups: Vec<String>,
     pub correlation: Vec<Vec<f64>>,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawRegion {
     pub id: String,
@@ -220,7 +220,7 @@ fn default_clamp() -> [f64; 2] {
     [0.3, 3.0]
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawCommodity {
     pub id: String,
@@ -248,7 +248,7 @@ pub struct RawCommodity {
     pub slide_release_months: u32,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Region {
     pub id: String,
     pub port_share: f64,
@@ -257,7 +257,7 @@ pub struct Region {
     pub fx_rel_base: f64,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Commodity {
     pub good: usize,
     pub p: RawCommodity,
@@ -267,7 +267,7 @@ pub struct Commodity {
     pub supply_w: Vec<f64>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct World {
     pub fx: FxParams,
     pub trade: TradeParams,

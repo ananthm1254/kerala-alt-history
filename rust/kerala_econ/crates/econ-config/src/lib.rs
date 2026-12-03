@@ -59,7 +59,7 @@ pub fn month_index(year: i32, month: u8) -> i32 {
     (year - 1961) * 12 + (month as i32 - 12)
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Lever {
     pub name: String,
     pub default: f64,
@@ -117,7 +117,7 @@ pub const OPTIONAL_FILES: [&str; 4] = ["sectors.toml", "labour_groups.toml", "co
 pub const DIR_OVERLAY: &str = "overlay.toml";
 
 /// The TOML text of each config file, in `CONFIG_FILES` order, then the optional files found (name, text).
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct ConfigSources(pub Vec<String>, pub Vec<(String, String)>, pub Vec<(String, String)>);
 
 impl ConfigSources {

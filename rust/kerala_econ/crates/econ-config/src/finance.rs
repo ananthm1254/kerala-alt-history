@@ -4,7 +4,7 @@ use serde::Deserialize;
 use crate::ConfigError;
 
 /// Lenders' gates on new term credit.
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Underwriting {
     pub on: bool,
@@ -36,7 +36,7 @@ impl Default for Underwriting {
 }
 
 /// Corporate distress: restructuring of viable firms, auction of unviable ones. Off = the Phase 4 default rule.
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Distress {
     pub on: bool,
@@ -63,7 +63,7 @@ impl Default for Distress {
 }
 
 /// Bank corrective action and resolution.
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Resolution {
     pub on: bool,
@@ -82,7 +82,7 @@ impl Default for Resolution {
 }
 
 /// The debt rule and the plan envelope. Switched by the levers `fiscal.rule_on` and `plan.envelope_on`.
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Fiscal {
     pub debt_gdp_target: f64,
@@ -145,7 +145,7 @@ fn default_inf_default() -> f64 {
     0.02
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct FirmParams {
     /// Annual maintenance bill over the book value of plant, bought from the pool company.
@@ -252,7 +252,7 @@ fn default_soft_wear() -> f64 {
     0.015
 }
 
-#[derive(Copy, Clone, Debug, Default, Deserialize, PartialEq)]
+#[derive(Copy, Clone, Debug, Default, Deserialize, PartialEq, serde::Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum IcorBasis {
     #[default]
@@ -267,7 +267,7 @@ fn default_replace_util() -> f64 {
     0.70
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct FdiParams {
     pub global_pool: f64,
@@ -336,7 +336,7 @@ pub enum CompanyKind {
     SmePool,
 }
 
-#[derive(Copy, Clone, Debug, Default, Deserialize)]
+#[derive(Copy, Clone, Debug, Default, Deserialize, serde::Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Ownership {
     pub state: f64,
@@ -345,7 +345,7 @@ pub struct Ownership {
     pub foreign_fdi: f64,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawFacility {
     pub recipe: String,
@@ -359,7 +359,7 @@ pub struct RawFacility {
     pub taluk: Option<String>,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawCompany {
     pub id: String,
@@ -410,7 +410,7 @@ impl RawCompany {
     }
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct FinanceParams {
     pub spread_dep: f64,
@@ -492,7 +492,7 @@ fn d_credit_floor() -> f64 {
     0.005
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct PortfolioParams {
     pub share0: [f64; 5],
@@ -527,7 +527,7 @@ fn default_class_share() -> [[f64; 5]; 6] {
     ]
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RawBank {
     pub id: String,
