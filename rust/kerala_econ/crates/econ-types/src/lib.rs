@@ -52,6 +52,13 @@ pub struct WorldState {
     /// Milestone 7.5 (D-119): last month's share of non-food sea trade the port shipped.
     #[serde(default = "one")]
     pub port_other_last: f64,
+    /// Milestone 9A.5B (D-159): last month's wanted import bill by waterfall tier (1-4), Rs lakh, and its convertible
+    /// export earnings: what the payments made before trade (debt service, repatriation, capital imports) leave in
+    /// reserve for the tiers ahead of them.
+    #[serde(default)]
+    pub fx_tier_bill: [f64; 4],
+    #[serde(default)]
+    pub fx_earned_last: f64,
 }
 
 fn one() -> f64 {

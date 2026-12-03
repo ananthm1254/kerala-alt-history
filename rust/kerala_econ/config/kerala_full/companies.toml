@@ -168,7 +168,7 @@ ownership = { dom_priv = 1.0 }
 deposit_weight = 0.087
 dividend_payout = 0.75
 max_leverage = 1.0
-can_expand_recipes = ["textile_mill_1961", "rubber_tyre_plant", "fact_fertiliser_chem", "travancore_tio2_plant", "walayar_cement_kiln", "electric_arc_steel", "metal_fab_workshop", "heavy_cap_goods", "telk_transformers"]
+can_expand_recipes = ["textile_mill_1961", "rubber_tyre_plant", "fact_fertiliser_chem", "travancore_tio2_plant", "walayar_cement_kiln", "metal_fab_workshop", "telk_transformers"]
 facilities = []
 source_tag = "[PLACEHOLDER]"
 

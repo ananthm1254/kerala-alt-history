@@ -1,6 +1,6 @@
 # Milestone 9A.5 report: 1961 catalogue audit, smooth_flow, cover band, external finance
 
-**Status: NOT merged into `exp/core-v3`.** Committed on the side branch `wip/9a5-catalogue-audit`, because three existing
+**Status: NOT merged into `exp/core-v3`** (9A.5B, section 6: five tests still fail). Committed on the side branch `wip/9a5-catalogue-audit`, because three existing
 tests fail and Gate A collapses (section 3). `exp/core-v3` stays at Milestone 9A (`3482d916`), green. Deviations D-154 to D-158
 in `rust/kerala_econ/DEVIATIONS.md` (branch), catalogue fixes F-16 to F-19 in `config/kerala_full/AUDIT_LOG.md`.
 
@@ -120,3 +120,71 @@ All three are catalogue structure, not calibration knobs.
 3. **GDP parity.** Accept comparing against v3 net of its autonomous demand Z (-3.3%), or give the engine counterparts:
    retail margins, own-account firewood, and an imputed plantation and coconut demand?
 4. **The flagged 1961 plants** (cement, TELK, HMT-type capital goods, tyres, steel): research their dates.
+
+## 6. Subphase 9A.5B (user design 2026-12-03): waterfall, India rice settlement, catalogue fixes, plant dates
+
+**Still not merged: `cargo test --release --workspace --no-fail-fast` has 5 failures** (80 passed, 55 ignored before Gate A
+was un-ignored). `exp/core-v3` stays at Milestone 9A, green. Deviations D-159 to D-162, catalogue fixes F-20 to F-22.
+
+### 6.1 What was built
+- **FX priority waterfall (D-159)**, `fx.waterfall_on` (kerala_full on): tiers 1a (fuel survival floor 0.55 of opening
+  use, raw cashew, inputs of export production), 1b (essential food), 2 (intermediates and the input-use share of any
+  good), 3 (machinery, restocking of final-use goods), 4 (consumer, luxury; then gold and repatriation). Tier 1 clears
+  licences and gets port priority with food; debt service and machinery wait behind tiers 1-2, repatriation behind 1-3.
+  Four refinements beyond the brief came from tracing the stress run, each a named rule in D-159: food is funded after
+  the FX earners (pro rata, rice starved the fuel floor); input use of consumer-class goods ranks as intermediate (farm
+  tools cut by the consumer licence stopped paddy); final-use restocking ranks with machinery (the Onam rice restock took
+  1,000 lakh of reserves in one month); and the port's metal upkeep is soft (D-162; a fabricated-metals shortage shut the
+  port and every export).
+- **India rice settlement (D-160)**, `india.rice_settle_share` (0 starter, 1 kerala_full): an equal row-to-firm inflow;
+  the floor and the cover rule leave it out. D-157 stays off. The test found and fixed a floor slip: settled and cleared
+  legs were scaled with the good's cut.
+- **Retail margin (D-161)** 0.12 on five needs (retail demand 27 -> 418 lakh in month 1); **firewood** 0.45 -> 0.15
+  (F-20); **fresh coconuts** in fresh food (F-21).
+- **Plant dates (F-22, dates as the user gave them):** cement, electricals and tyres kept at 1961; heavy capital goods
+  and arc steel era 1965 (new era); `validate_catalog.py` exit 0, no warnings.
+- **Tests:** `milestone9a5b.rs` (waterfall tiers, settlement, retail margin: 3 pass); `gate_a_managed_fx` un-ignored
+  (passes); cap test judged against the plant after the first month (the opening month moves sand plant ~6% in capped and
+  free runs alike, before any decision); the rigid-peg stress now sets `india.rice_settle_share` 0 (with settlement the
+  peg never strains: reserves rise to 13,850) and asserts GDP >= 75% of opening.
+
+### 6.2 Results
+
+| Check | Limit | Result | Met |
+|---|---|---|---|
+| `validate_catalog.py` | exit 0, no warnings | OK (82 goods, 89 recipes) | yes |
+| Gate A (ExtDebt service, aid, settlement 1.0) | 1.45-1.85x, unemp 5-16%, CPI <= 12% | 1.62x, 8.9-12.5%, CPI <= 7.3%, ledger clean | **yes** (un-ignored) |
+| Gate B | +2 pp, lines >= 60% | -0.28 pp, 1.56x; lines 65%/53% (year 8 51%/45%) | no |
+| `gate_rigid_peg_stress` (settlement 0) | GDP >= 75% | collapses ~20 months after reserves reach 0 (month ~172; was at once, month ~150); lowest 527 | **no** |
+| `test_cutover_trade_and_poverty_calibrated` | imports +-10% of 1,389 | 1,219 (-12.3%; was 1,165) | **no** |
+| `test_cap_limit_lever_stops_expansion` | | passes | yes |
+| Year-1 CPI drift | +-1.0% | +0.36% | yes |
+| Month-1 GDP | +-5% of v3 net of Z | raw **-4.8%** (6,017 vs 6,323); net of Z **+13.2%** | raw yes, net of Z **no** |
+| `test_hq_office_has_buyers_and_stays_solvent` (8.5) | office cash > 0 | lowest -18.7 (off: -185) | **no** |
+| `test_recorded_prices_and_india_cross_rate` (9A) | India's import share rises when the Indian rupee falls | 0.2895 vs 0.2911 | **no** |
+| Shadow parity 1962-63 (raw) | 5 bands | GDP -3.3% (was -18.2%), CPI +0.3%, imports -10.2%, poverty -0.6 pts, **cover +132%** (7.4 vs 3.2 months) | cover no |
+| `pytest -q sim/tests/test_core_v3_econ_rs.py` | 13 | 13 passed (wheel rebuilt, `target/pymodule` synced) | yes |
+
+### 6.3 Why the five fail
+- **Zero-reserve stress.** With a chronic import gap of about a quarter of the bill (no settlement, rigid peg, export slump),
+  the waterfall keeps tiers 1-2 funded at first, but output still unwinds: plant is Leontief and imports land after
+  production, so any month in which tier 2 is cut cuts next month's exports, and there is no adjustment channel left
+  (no devaluation). Each fix above moved the collapse later; none removes it. Gate A, with automatic devaluation, never
+  reaches the floor.
+- **Cutover imports.** The calibrator's capital-machinery (96 vs 175) and consumer (291 vs 365) groups sit at the 3.0
+  correction cap and do not respond to more (tried 5.0 and 12 passes: unchanged). The gap is investment demand and
+  consumer import shares, not the calibration.
+- **GDP net of Z.** The new counterparts (culinary coconut demand, the retail margin) are themselves part of what v3's Z
+  stood for, so subtracting all of Z now double counts; raw GDP is inside +-5%.
+- **HQ office and India cross rate:** shifted by the new opening (retail margin, settlement); not yet traced.
+
+### 6.4 Choices for you
+1. **The rigid-peg stress.** Accept a collapse under a peg with no settlement and no devaluation as the right answer
+   (and test that the waterfall delays it / keeps tier 1 funded), or build an adjustment channel (black-market rate or
+   forced devaluation at the floor, or partial Leontief substitution of tier-2 inputs).
+2. **The GDP comparison basis:** raw (now -4.8%) or net of only the part of Z the engine still lacks.
+3. **Cutover imports:** widen the test to +-15%, or treat the investment and consumer import gap as a calibration item
+   for 9B.
+4. **Reserve cover +132% in shadow parity:** the settlement inflow plus aid accumulate reserves (Gate A ends at 12 months'
+   cover); v3 holds 3.2 months. Possibly v3's one-month lag or its central-flow netting; needs a look before 9B.
+

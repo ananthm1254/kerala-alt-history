@@ -773,6 +773,20 @@ impl Engine {
         let port = cfg.world.port_good;
         let mut ex: Vec<Vec<f64>> =
             (0..ng).map(|g| (0..nw).map(|r| p.export_plan[g] * quote.export_split[g][r]).collect()).collect();
+        // Milestone 9A.5B (D-159): the share of each good's home demand that feeds production.
+        let input_share: Vec<f64> = (0..ng)
+            .map(|g| {
+                let demand = p.input_planned[g] + priority[g] + final_demand[g];
+                if demand > TINY { (p.input_planned[g] / demand).clamp(0.0, 1.0) } else { 0.0 }
+            })
+            .collect();
+        // Milestone 9A.5B (D-159): the share of each good's home demand that export production needs (tier 1).
+        let export_frac: Vec<f64> = (0..ng)
+            .map(|g| {
+                let demand = p.input_planned[g] + priority[g] + final_demand[g];
+                if demand > TINY { (p.export_input[g] / demand).clamp(0.0, 1.0) } else { 0.0 }
+            })
+            .collect();
         let mut im: Vec<Vec<f64>> = (0..ng)
             .map(|g| {
                 let demand = p.input_planned[g] + priority[g] + final_demand[g]
@@ -781,13 +795,38 @@ impl Engine {
                 // Home supply before this month's input draws, the same basis as `demand`.
                 let home = p.available[g] + p.input_used[g];
                 let free = if bonded { p.bonded_input[g] } else { 0.0 };
-                world::import_plan(cfg, &st.world, &quote, levers, g, st.good_price[g], demand, home, buffer, free)
+                world::import_plan(cfg, &st.world, &quote, levers, g, st.good_price[g], demand, home, buffer, free, input_share[g], export_frac[g])
             })
             .collect();
+        // Milestone 9A.5B (D-159): the part of each good's wanted import that only restocks to the target buffer.
+        let restock_frac: Vec<f64> = if cfg.world.fx.waterfall_on {
+            (0..ng)
+                .map(|g| {
+                    let wanted: f64 = im[g].iter().sum();
+                    if wanted <= TINY {
+                        return 0.0;
+                    }
+                    let demand = p.input_planned[g] + priority[g] + final_demand[g]
+                        - hq.as_ref().filter(|h| h.0 == g).map_or(0.0, |h| h.1);
+                    let home = p.available[g] + p.input_used[g];
+                    let free = if bonded { p.bonded_input[g] } else { 0.0 };
+                    let bare: f64 = world::import_plan(
+                        cfg, &st.world, &quote, levers, g, st.good_price[g], demand, home, 0.0, free, input_share[g],
+                        export_frac[g],
+                    )
+                    .iter()
+                    .sum();
+                    (1.0 - bare / wanted).clamp(0.0, 1.0)
+                })
+                .collect()
+        } else {
+            vec![0.0; ng]
+        };
         let shipping = world::clear_port(cfg, &mut ex, &mut im, p.available[port]);
         st.world.port_other_last = shipping.other_ratio;
         // Reserves cannot be spent below the floor within the month.
-        m.fx_bound |= world::apply_fx_floor(cfg, &quote, &ex, &mut im, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)));
+        let usable = world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx));
+        m.fx_bound |= world::apply_fx_floor(cfg, &mut st.world, &quote, levers, &ex, &mut im, &input_share, &export_frac, &restock_frac, usable);
         st.food_import_bill = world::food_bill(cfg, &quote, &im);
         let total = |v: &[Vec<f64>]| -> Vec<f64> { v.iter().map(|x| x.iter().sum()).collect() };
         let (exports, imports) = (total(&ex), total(&im));
@@ -868,11 +907,15 @@ impl Engine {
             abroad_tax[g] = duty + slide;
         }
         external_flow(st, Firm, export_value - import_cost);
+        // Milestone 9A.5B (D-160): India's rupee settlement of the rice leg (v3's `transfer:india_settlement`, row to
+        // firm): an equal inflow, so the settled rice draws on no convertible reserves.
+        let india_settle = world::india_settled(cfg, &quote, levers, &im);
+        external_flow(st, Firm, india_settle);
         st.world.clearing_bal += clearing_net;
         st.ledger.transfer(Firm, Gov, Dep, tariff_paid + export_duty + slide_duty);
         st.ledger.transfer(Gov, Firm, Dep, subsidy_paid);
         st.firm_surplus = hr.market_net + gov_goods + procurement + export_value + subsidy_paid
-            - import_cost - tariff_paid - export_duty - slide_duty - p.wage_bill;
+            - import_cost - tariff_paid - export_duty - slide_duty - p.wage_bill + india_settle;
 
         // Capital orders are paid for at what the market delivered; home suppliers' takings join the sector's.
         st.firm_surplus += capital::settle_orders(cfg, st, &mut m, &c.ratio);
@@ -1064,7 +1107,7 @@ impl Engine {
         let class_recon = external::class_recon(st);
 
         let usable = world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx));
-        let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost, usable);
+        let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost - india_settle, usable);
         // Milestone 8: where purchasing power stands (wage bills where plant stands, the public payroll, remittances
         // by division) and, under `spatial.service_clustering_on`, where the consumer services' demand goes.
         let clustering = cfg.spatial.on && cfg.spatial.p.service_clustering_on;

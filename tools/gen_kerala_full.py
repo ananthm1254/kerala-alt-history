@@ -14,7 +14,7 @@ import kerala_catalog_md as md
 OUT = md.ROOT / "rust" / "kerala_econ" / "config" / "kerala_full"
 STARTER = md.ROOT / "rust" / "kerala_econ" / "config"
 
-ERAS = ["1961", "1966", "1970s", "1980s", "1990s", "2000s+"]
+ERAS = ["1961", "1965", "1966", "1970s", "1980s", "1990s", "2000s+"]
 
 # F-16 (Milestone 9A.5): "import terminal" recipes made crude oil, coal and alumina at home out of port handling and
 # freight alone, booking imported goods as Kerala's output and value added (462 lakh a month of crude). Kerala mined none
@@ -22,7 +22,21 @@ ERAS = ["1961", "1966", "1970s", "1980s", "1990s", "2000s+"]
 DROP_RECIPES = {"crude_import_terminal", "coal_import_terminal", "bauxite_alumina_supply"}
 # F-17 (Milestone 9A.5): the Cochin refinery was commissioned in 1966; refined fuels are wholly imported before it.
 # A directive (`UnlockRecipe` or the refinery project) opens it.
-ERA_OVERRIDE = {"cochin_oil_refinery": "1966"}
+# F-22 (Milestone 9A.5B, sourced; AUDIT_LOG.md): heavy capital goods (HMT Kalamassery: started 1963, production
+# 1964-66; ALIND machinery 1969) and arc-furnace steel (Steel Complex Feroke 1969/1973-74; under construction at
+# 1961-12) had no Kerala plant at the cutover: era 1965, so 1961 machinery and basic steel are wholly imported.
+# Kept at 1961 with their real 1961 plants: the cement kiln (Travancore Cements, Nattakom, 1946/49; Malabar Cements,
+# Walayar, 1978/84 is a later expansion), electricals and cables (ALIND Kundara 1946/48; TELK Angamaly 1963 later) and
+# rubber goods and tyres (Travancore Rubber Works 1935/38; Premier Tyres, Kalamassery, September 1962 later).
+ERA_OVERRIDE = {"cochin_oil_refinery": "1966", "heavy_cap_goods": "1965", "electric_arc_steel": "1965"}
+# F-20 / F-21 (Milestone 9A.5B, user 2026-12-03; ESTIMATE weights): most cooking firewood was gathered, not bought, so
+# the commercial firewood weight in cooking fuel falls 0.45 -> 0.15 and the purchased share moves to kerosene and
+# household electricity; and fresh coconuts, a staple of Kerala cooking, join fresh food.
+NEED_FIX = {
+    "fuel_cooking_power": [("timber_bamboo", 0.15), ("electricity_dom", 0.38), ("refined_fuels", 0.47)],
+    "protein_fresh_food": [("marine_fish_fresh", 0.30), ("milk_dairy", 0.24), ("veg_fruits", 0.20),
+                           ("meat_poultry", 0.12), ("coconuts_raw", 0.14)],
+}
 
 # F-3: goods that 1961 recipes already use (by import, or as a refinery by-product) unlock in 1961.
 # Domestic recipes keep their own later era.
@@ -209,8 +223,9 @@ def main():
     for i, sol in enumerate(tiers):
         blocks.append(table("[[sol_tier]]", dict(sol=sol, **{n: v[i] for n, v in matrix.items()})))
     for n in md.need_map():
+        items = NEED_FIX.get(n["need"], n["items"])
         blocks.append(table("[[need_mapping]]", dict(
-            need=n["need"], sigma=n["sigma"], items=[{"id": g, "weight": w} for g, w in n["items"]])))
+            need=n["need"], sigma=n["sigma"], items=[{"id": g, "weight": w} for g, w in items])))
     bs = starter("sol_consumption.toml")["buffer_stock"]
     by_class = bs.pop("by_class")
     blocks.append(table("[buffer_stock]", bs))
@@ -278,8 +293,8 @@ POOLS = [
     ("traditional_mfg_pool", "Traditional industry", "federal_bank", ["cashew_manual_kollam", "coir_retting_handloom",
      "beedi_handloom_craft", "feroke_tiles_glass", "wood_plywood_paper"]),
     ("modern_mfg_pool", "Modern factories", "travancore_bank", ["textile_mill_1961", "rubber_tyre_plant",
-     "fact_fertiliser_chem", "travancore_tio2_plant", "walayar_cement_kiln", "electric_arc_steel",
-     "metal_fab_workshop", "heavy_cap_goods", "telk_transformers"]),
+     "fact_fertiliser_chem", "travancore_tio2_plant", "walayar_cement_kiln",
+     "metal_fab_workshop", "telk_transformers"]),
     ("construction_pool", "Builders and contractors", "south_indian_bank", ["const_rural_housing", "const_urban_pucca",
      "const_ind_factory", "const_comm_civic", "const_civil_heavy"]),
     ("trade_logistics_pool", "Trade, transport and utilities", "south_indian_bank", ["retail_wholesale_ops", "warehousing_ops",

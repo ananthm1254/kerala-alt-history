@@ -384,7 +384,8 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
             p.abroad = 0.0;
         }
         // Profit that cannot be converted stays in the company.
-        let headroom = world::fx_headroom(cfg, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)));
+        // Milestone 9A.5B (D-159): repatriation ranks in the waterfall's tier 4.
+        let headroom = world::tier_headroom(cfg, &st.world, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)), 4);
         if p.abroad > headroom {
             p.abroad = headroom;
             m.fx_bound = true;
@@ -444,8 +445,12 @@ fn build_at(
         m.orders.push(Order { company: k, recipe, taluk, domestic, imported: spend * share, build_months: months, units });
         return;
     }
-    // Machinery imports leave this month's food bill in reserve.
-    let headroom = (world::fx_headroom(cfg, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx))) - st.food_import_bill).max(0.0);
+    // Machinery imports leave this month's food bill in reserve (with the waterfall, D-159: tiers 1 and 2).
+    let headroom = if cfg.world.fx.waterfall_on {
+        world::tier_headroom(cfg, &st.world, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)), 3)
+    } else {
+        (world::fx_headroom(cfg, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx))) - st.food_import_bill).max(0.0)
+    };
     let kept = if spend * share > headroom {
         m.fx_bound = true;
         headroom / (spend * share)

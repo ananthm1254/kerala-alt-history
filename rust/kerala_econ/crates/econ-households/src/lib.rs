@@ -198,12 +198,23 @@ pub fn demand(cfg: &CompiledConfig, st: &EconState, levers: &[f64], inc: &Income
     let b = &cfg.buffer;
     let cons = consumer_prices(cfg, &st.good_price, levers);
     let p_floor = floor_price(cfg, &cons, levers);
-    let item_key: Vec<(usize, usize)> = cfg
+    let mut item_key: Vec<(usize, usize)> = cfg
         .needs
         .iter()
         .enumerate()
         .flat_map(|(n, need)| need.goods.iter().map(move |x| (n, x.0)))
         .collect();
+    // Milestone 9A.5B (D-161): the retail margin, one extra item (need, retail service) per need it applies to.
+    let n_need_items = item_key.len();
+    let margin = levers[cfg.core.retail_margin].clamp(0.0, 0.9);
+    let retail: Vec<usize> = match cfg.good_id(&cfg.households.retail_good) {
+        Some(rg) if margin > 0.0 => {
+            let ns: Vec<usize> = cfg.households.retail_margin_needs.iter().filter_map(|n| cfg.need_id(n)).collect();
+            item_key.extend(ns.iter().map(|&n| (n, rg)));
+            ns
+        }
+        _ => Vec::new(),
+    };
     let ces: Vec<Vec<f64>> = (0..cfg.needs.len())
         .map(|n| {
             let mut s = Vec::new();
@@ -307,6 +318,14 @@ pub fn demand(cfg: &CompiledConfig, st: &EconState, levers: &[f64], inc: &Income
     let n_items = d.item_key.len();
     let mut cell_shares: Vec<f64> = Vec::new();
     for i in 0..N_CELLS {
+        for (k, &n) in retail.iter().enumerate() {
+            let b = &mut budgets[i * cfg.needs.len() + n];
+            let rg = d.item_key[n_need_items + k].1;
+            let units = margin * *b / cons[rg];
+            *b *= 1.0 - margin;
+            d.items[i * n_items + n_need_items + k] = units;
+            d.by_good[rg] += units;
+        }
         let mut item = 0;
         for (n, need) in cfg.needs.iter().enumerate() {
             if per_cell {

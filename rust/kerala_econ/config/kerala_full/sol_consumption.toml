@@ -98,7 +98,7 @@ items = [{ id = "paddy_rice", weight = 0.62 }, { id = "tapioca_tubers", weight =
 [[need_mapping]]
 need = "protein_fresh_food"
 sigma = 1.6
-items = [{ id = "marine_fish_fresh", weight = 0.34 }, { id = "milk_dairy", weight = 0.28 }, { id = "veg_fruits", weight = 0.24 }, { id = "meat_poultry", weight = 0.14 }]
+items = [{ id = "marine_fish_fresh", weight = 0.3 }, { id = "milk_dairy", weight = 0.24 }, { id = "veg_fruits", weight = 0.2 }, { id = "meat_poultry", weight = 0.12 }, { id = "coconuts_raw", weight = 0.14 }]
 
 [[need_mapping]]
 need = "processed_food_bev"
@@ -108,7 +108,7 @@ items = [{ id = "copra_coconut_oil", weight = 0.3 }, { id = "processed_food_spic
 [[need_mapping]]
 need = "fuel_cooking_power"
 sigma = 1.4
-items = [{ id = "timber_bamboo", weight = 0.45 }, { id = "electricity_dom", weight = 0.3 }, { id = "refined_fuels", weight = 0.25 }]
+items = [{ id = "timber_bamboo", weight = 0.15 }, { id = "electricity_dom", weight = 0.38 }, { id = "refined_fuels", weight = 0.47 }]
 
 [[need_mapping]]
 need = "clothing_footwear"

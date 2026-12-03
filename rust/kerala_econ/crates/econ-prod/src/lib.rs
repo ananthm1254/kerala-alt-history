@@ -22,6 +22,9 @@ pub struct Production {
     pub export_plan: Vec<f64>,
     /// Milestone 7.5 (D-119): inputs, by good, that this month's filled export orders drew.
     pub bonded_input: Vec<f64>,
+    /// Milestone 9A.5B (D-159): planned inputs, by good, of the part of each recipe's output that goes abroad (its
+    /// good's export share): the export-earning inputs of the FX waterfall's tier 1.
+    pub export_input: Vec<f64>,
     /// Cost-weighted share of each recipe's soft inputs it went without (0 = all delivered).
     pub soft_shortfall: Vec<f64>,
 }
@@ -190,6 +193,7 @@ pub fn produce(
     let mut soft_shortfall = vec![0.0; nr];
     let mut filled = vec![0.0; ng];
     let mut bonded_input = vec![0.0; ng];
+    let mut export_input = vec![0.0; ng];
 
     for (s, stage) in cfg.stages.iter().enumerate() {
         // The ration of every input is fixed from the pool as it stood when the stage began.
@@ -266,6 +270,12 @@ pub fn produce(
         }
         for &i in stage {
             let r = &cfg.recipes[i];
+            let sx = export_share[r.output].clamp(0.0, 1.0);
+            if sx > 0.0 && plan[i] > 0.0 {
+                for &(g, a) in &req[i] {
+                    export_input[g] += plan[i] * a * sx;
+                }
+            }
             let order = orders.get(i).copied().unwrap_or(0.0);
             if order > 0.0 && output[i] > 0.0 {
                 let done = order.min(output[i]);
@@ -329,6 +339,7 @@ pub fn produce(
         labour_wage_bill,
         export_plan,
         bonded_input,
+        export_input,
         soft_shortfall,
     }
 }

@@ -351,6 +351,12 @@ pub struct HouseholdParams {
     pub need_food_share_target: f64,
     #[serde(default)]
     pub food_needs: Vec<String>,
+    /// Milestone 9A.5B (D-161): `households.retail_margin_share` of the market budget of each of these needs goes to
+    /// the retail distribution service `retail_good` (shops' margin on physical goods); total spending is unchanged.
+    #[serde(default)]
+    pub retail_good: String,
+    #[serde(default)]
+    pub retail_margin_needs: Vec<String>,
 }
 
 #[derive(Clone, Debug, Deserialize)]

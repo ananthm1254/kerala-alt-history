@@ -103,7 +103,7 @@ pub(crate) fn nationalise(cfg: &CompiledConfig, st: &mut EconState, levers: &[f6
         let private: f64 = old[1..].iter().sum();
         let home = due * old[1] / private.max(TINY);
         let outside = (due * (old[2] + old[3]) / private.max(TINY))
-            .min(world::fx_headroom(cfg, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx))));
+            .min(world::tier_headroom(cfg, &st.world, world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)), 4));
         st.ledger.transfer(Gov, Hh, Dep, home);
         for (wealth, share) in st.hh_wealth.iter_mut().zip(&cfg.cells.income_shares) {
             *wealth += home * share[1];

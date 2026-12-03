@@ -57,7 +57,13 @@ fn gate_b_overlay() -> String {
 /// (ASSUMPTION for the stress test: rubber -6% a year against synthetics, tea and coffee -4%, coir, cashew and coconut
 /// oil -3%), with remittances flat (`gate_input` with `flat_remit`).
 fn rigid_peg_overlay() -> String {
+    // Milestone 9A.5B (D-159, stress ASSUMPTION): India asks hard currency for its rice (`india.rice_settle_share` 0),
+    // so the peg's strain reaches zero reserves and the FX waterfall is what keeps the economy running.
     GATE_A
+        .replace("[levers]
+", "[levers]
+\"india.rice_settle_share\" = { default = 0.0, changes = [] }
+")
         .replace("\"fx.auto_devalue_on\" = { default = 1.0, changes = [] }\n", "\"fx.auto_devalue_on\" = { default = 0.0, changes = [] }\n")
         .replace("\"fx.regime\" = { default = 1.0, changes = [] }\n", "\"fx.regime\" = { default = 0.0, changes = [] }\n")
         .replace(
@@ -341,6 +347,9 @@ fn test_cover_aware_crawl_appreciates_on_high_cover() {
 #[test]
 fn test_cap_limit_lever_stops_expansion() {
     // A ceiling at the opening plant of sand stops its growth; without it, sand plant is free to grow.
+    // Milestone 9A.5B: on the 9A.5 catalogue the opening month itself moves sand plant about 6% (the same in capped
+    // and free runs, before any investment decision: the first month's settlement of the cutover plant), which no
+    // lever can stop. The ceiling is judged against the plant after that month.
     let e = engine(None);
     let sand = e.config().recipe_id("quarry_sand_laterite").unwrap();
     let cap0 = e.state().rec_capacity[sand];
@@ -349,16 +358,20 @@ fn test_cap_limit_lever_stops_expansion() {
     let run = |ov: Option<&str>| {
         let base = GATE_A.replace("trend_growth_annual = 0.02", "trend_growth_annual = 0.08");
         let mut e = Engine::from_config_dir(&dir(), Some(&format!("{base}{}", ov.unwrap_or(""))), 1962).unwrap();
-        let mut top = 0.0_f64;
+        let (mut top, mut first) = (0.0_f64, 0.0);
         for m in 0..72 {
             let o = e.tick_month(&gate_input(&e, m, false)).unwrap();
             clean(&o);
+            if m == 0 {
+                first = e.state().rec_capacity[sand];
+            }
             top = top.max(e.state().rec_capacity[sand]);
         }
-        top
+        (first, top)
     };
-    let free = run(None);
-    let limit = run(Some(&capped.replace("[levers]\n", "")));
+    let (_, free) = run(None);
+    let (first, limit) = run(Some(&capped.replace("[levers]\n", "")));
+    let cap0 = cap0.max(first);
     println!("CAP sand plant opening {cap0:.1}, free max {free:.1}, capped max {limit:.1}");
     // Milestone 7.5: credit is rationed (pools get 35-55% of what they ask), and on the 7.5 cutover sand's growth in
     // six years is the projects already under way, which finish under a ceiling too. So the test is weaker than
@@ -405,7 +418,6 @@ fn test_gdp_full_accounts_adds_public_and_construction_va() {
 }
 
 #[test]
-#[ignore]
 fn gate_a_managed_fx() {
     let s = gate_run(&gate_a_overlay(), false, "GATE_A");
     println!("GATE_A ratio {:.3} unemp [{:.3}, {:.3}] max cpi yoy {:.3}", s.last / s.first, s.umin, s.umax, s.pimax);
@@ -444,4 +456,7 @@ fn gate_rigid_peg_stress() {
     // Milestone 7.5: the peg's strain shows as a licence squeeze (or a cover crisis), with no NaN and no collapse.
     assert!(s.squeeze_month.is_some() || s.crisis_month.is_some(), "no licence squeeze or cover crisis");
     assert!(s.finite && s.min_real > 0.5 * s.first, "collapse: lowest real GDP {} against {}", s.min_real, s.first);
+    // Milestone 9A.5B (D-159): with the waterfall, exports and remittances keep tier 1 alive at the floor: real GDP
+    // never falls under 75% of its opening.
+    assert!(s.min_real >= 0.75 * s.first, "waterfall: lowest real GDP {} against {}", s.min_real, s.first);
 }

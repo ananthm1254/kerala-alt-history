@@ -25,6 +25,12 @@ wage_bridge_on = false
 # Recorded world prices (`world_history_1960_1980.csv`) stay off here; historical and live runs set the lever to 1.
 "rbk.bond_interest_on" = { default = 1.0, changes = [] }
 "world.recorded_prices_on" = { default = 0.0, changes = [] }
+# Milestone 9A.5B (D-160, user 2026-12-03): India's rice is settled in rupees (sales to India and central flows), as in
+# Core v3 (`india.settle_share` 1.0, V3-50): it draws on no convertible reserves.
+"india.rice_settle_share" = { default = 1.0, changes = [] }
+# Milestone 9A.5B (D-161, user 2026-12-03; ESTIMATE): shops' distribution margin, 12% of households' spending on
+# physical consumer goods, bought from the retail trade.
+"households.retail_margin_share" = { default = 0.12, changes = [] }
 
 [fiscal]
 plan_good = "svc_public_admin"
@@ -111,6 +117,9 @@ unlock_ramp_months = 24
 # earnings solved to the census workforce (D-155), which removes the farm-wage push.
 need_food_share_target = 0.70
 food_needs = ["staple_food", "protein_fresh_food", "processed_food_bev", "fuel_cooking_power"]
+# Milestone 9A.5B (D-161): the needs whose market spending carries the retail margin.
+retail_good = "svc_trade_retail"
+retail_margin_needs = ["staple_food", "protein_fresh_food", "processed_food_bev", "clothing_footwear", "household_durables"]
 
 [fdi]
 # Milestone 7 (D-109, ESTIMATE): the regional pool of export FDI at the scale of a Rs 5,000-6,000 lakh a month economy,
@@ -312,6 +321,12 @@ max_crawl_annual = 0.08
 # Milestone 9A: World Bank Pink Sheet indices for rubber, tea, coffee, coconut oil and rice, 1960-80 (cutover = 1;
 # tools/gen_econ_rs_world_history.py), read only under `world.recorded_prices_on`.
 price_history_csv = "world_history_1960_1980.csv"
+# Milestone 9A.5B (D-159, user 2026-12-03): the FX priority waterfall. When the hard floor binds, the month's FX funds
+# tier 1 (essential food, 55% of opening fuel use, raw cashew for the export factories), then intermediates, then
+# machinery; consumer goods, luxuries, gold and repatriation get what is left. Debt service waits behind tiers 1-2.
+waterfall_on = true
+fuel_survival_floor = 0.55
+tier1_goods = ["raw_cashew_nuts"]
 
 # Milestone 9A: bank haircuts and chitty crashes fall on the classes by their deposits and chitty claims.
 [portfolio]

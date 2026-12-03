@@ -228,6 +228,8 @@ pub struct CoreLevers {
     pub india_rupee: usize,
     pub recorded_prices: usize,
     pub inf_writeoff: usize,
+    pub rice_settle: usize,
+    pub retail_margin: usize,
 }
 
 #[derive(Copy, Clone, Debug)]
@@ -266,7 +268,7 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 42] = [
+const ENGINE_LEVERS: [(&str, f64); 44] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -317,6 +319,10 @@ const ENGINE_LEVERS: [(&str, f64); 42] = [
     ("india.rupee", 1.0),
     ("world.recorded_prices_on", -1.0),
     ("inf.claim_writeoff", 0.0),
+    // Milestone 9A.5B: the share of India rice imports settled in rupees, not convertible reserves (D-160; v3's
+    // `india.settle_share`, V3-50), and the retail distribution margin on households' physical goods (D-161).
+    ("india.rice_settle_share", 0.0),
+    ("households.retail_margin_share", 0.0),
 ];
 
 /// (prefix, default) of the lever families declared for every company.
@@ -634,6 +640,8 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         india_rupee: lever("india.rupee")?,
         recorded_prices: lever("world.recorded_prices_on")?,
         inf_writeoff: lever("inf.claim_writeoff")?,
+        rice_settle: lever("india.rice_settle_share")?,
+        retail_margin: lever("households.retail_margin_share")?,
     };
 
     // Goods.
@@ -1086,6 +1094,13 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         let r = recipe_ids.iter().position(|x| x == id).ok_or_else(|| ConfigError::Invalid(format!("firms.own_account_upkeep: {id}")))?;
         require((0.0..1.0).contains(share), format!("firms.own_account_upkeep.{id}"))?;
         recipes[r].dep_annual *= 1.0 - share;
+    }
+    // Milestone 9A.5B (D-161): the retail margin's service and needs must exist.
+    if !raw.households.retail_good.is_empty() {
+        good(&raw.households.retail_good)?;
+        for n in &raw.households.retail_margin_needs {
+            require(raw.need.iter().any(|x| &x.id == n), format!("households.retail_margin_needs: {n}"))?;
+        }
     }
     Ok(CompiledConfig {
         households: raw.households.clone(),
