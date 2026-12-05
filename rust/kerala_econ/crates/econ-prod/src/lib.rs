@@ -223,9 +223,11 @@ pub fn produce(
                             // priority shares what is left pro rata.
                             let rank = cfg.recipes[i].ranks[g];
                             let (mut protected, mut higher, mut equal) = (0.0, 0.0, 0.0);
+                            let mut f_cap = 0.0_f64;
                             for (j, other) in waiting {
                                 let d = plan[j] * need_of(&req[j], g);
                                 let f = first(j, g);
+                                f_cap = f_cap.max(f);
                                 protected += d * f;
                                 if other.ranks[g] < rank {
                                     higher += d * (1.0 - f);
@@ -233,8 +235,17 @@ pub fn produce(
                                     equal += d * (1.0 - f);
                                 }
                             }
-                            let served_first = (pool.max(0.0) / protected.max(TINY)).min(1.0);
-                            let rest = ((pool - protected - higher).max(0.0) / equal.max(TINY)).min(1.0);
+                            // Milestone 9D (D-180): the protected claims take at most their own share of the pool
+                            // (`util.dom_priority_share`), so in a dry month the unprotected users (the industrial
+                            // grid) keep a base-load floor of the rest instead of a Leontief zero that stops every
+                            // user of power. Not binding while the pool covers the protected users' whole demand.
+                            let cap = f_cap * pool.max(0.0);
+                            let (served_first, reserved) = if f_cap > 0.0 && protected > cap {
+                                (cap / protected, cap)
+                            } else {
+                                ((pool.max(0.0) / protected.max(TINY)).min(1.0), protected)
+                            };
+                            let rest = ((pool - reserved - higher).max(0.0) / equal.max(TINY)).min(1.0);
                             let f = first(i, g);
                             f * served_first + (1.0 - f) * rest
                         }

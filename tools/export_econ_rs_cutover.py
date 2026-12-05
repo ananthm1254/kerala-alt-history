@@ -114,6 +114,11 @@ def main_full() -> None:
         f"firm_loans = {firm_loans:.10g}",
         "# Milestone 9A: v3's external public debt (Gov's gov_debt_ext), carried as the engine's ExtDebt (Row's claim on Gov).",
         f"gov_ext_debt = {-pos('gov', 'gov_debt_ext'):.10g}",
+        "# Milestone 9D (D-177): the firm loans would open on the companies by deposits (kerala_full's companies carry none, so",
+        "# the banks' residual goes into public debt); OFF: the boot calibration does not absorb them (phase9D_REPORT.md 2.1).",
+        "loans_by_deposits = false",
+        f"# v3's holdings of public debt at the cutover (gov_debt_dom), for reference: banks {pos('bank', 'gov_debt_dom'):.6g}, "
+        f"RBK {pos('rbk', 'gov_debt_dom'):.6g}.",
         "",
         "# Milestone 9A.5: v3's baseline external finance at the cutover (finance.py cal['fin']): the aid loan (loan|row|gov,",
         "# Rs lakh a month, x12), the interest rate on external debt and its redemption rate (a month; amortisation years =",
@@ -163,11 +168,92 @@ def main_full() -> None:
     pov = float(np.mean([float(r["poverty"]) for r in rows]))
     mtot = float(np.mean([float(np.sum(r["M"])) for r in rows[:12]]))
     out = [line.replace("@POV@", f"{pov:.6g}").replace("@MTOT@", f"{mtot:.6g}") for line in out]
+    own_lines, own_note = _ownership(sim, va)
+    if "--ownership" not in sys.argv:
+        # Milestone 9D (D-179): off by default. Switched on, the pools' foreign shares send about 140 lakh a month of profit abroad that
+        # the boot does not take out of the households' calibrated surplus income: month-0 GDP falls 9.6% (phase9D_REPORT.md). The
+        # shares are written as comments until the calibrator re-solves the opening income on them.
+        own_lines = own_lines[:3] + ["# OFF: run the exporter with --ownership to switch them on."] + ["# " + ln for ln in own_lines[3:]]
     path = FULL / "cutover_1961.toml"
-    path.write_text("\n".join(out), encoding="utf-8", newline="\n")
+    path.write_text("\n".join(out + own_lines), encoding="utf-8", newline="\n")
     tomllib.loads(path.read_text(encoding="utf-8"))
+    sa = _standalone()
+    if sa is not None:
+        rep, rice = sa
+        # Milestone 9D (D-178): the engine's opening India rice leg (units a month), the base Core v3's Food Zone quota multiplies
+        # (econ_rs_bridge.composites: base x pop_idx x v3's india qmult); the opening year's peak month.
+        lev = [f'"trade.india_rice_units0" = {{ default = {rice:.6g}, changes = [] }}  # the opening India rice leg in its peak month, units (D-178)']
+        if "--ownership" in sys.argv:
+            # The 1961 BoP already holds the profit the foreign owners took out (v3's ownership core is neutral at the cutover), so
+            # the Rust engine's opening repatriation comes out of the other payments abroad.
+            new_other = max(0.0, 12.0 * (other_imports - rep))
+            out = [ln if not ln.startswith('"ext.other_imports_lakh_pa"') else
+                   f'"ext.other_imports_lakh_pa" = {{ default = {new_other:.6g}, changes = [] }}  # v3 {12.0 * other_imports:.6g} less the '
+                   f'opening repatriation {12.0 * rep:.6g} (D-179)' for ln in out]
+            own_note += f"; opening repatriation {rep:.2f} lakh/mo netted from other imports {other_imports:.2f}"
+        k = next(i for i, ln in enumerate(out) if ln.startswith('"ext.other_imports_lakh_pa"'))
+        out = out[:k + 1] + lev + out[k + 1:]
+        path.write_text("\n".join(out + own_lines), encoding="utf-8", newline="\n")
+        tomllib.loads(path.read_text(encoding="utf-8"))
+        own_note += f"; India rice leg {rice:.2f} units a month"
+    print(own_note)
     print(f"wrote {path}: persons {persons.sum():.0f}, income {income.sum():.1f}, money {money.sum():.1f}, reserves {reserves:.1f}, "
           f"VA {va.sum():.1f}, exports {float(np.asarray(st.sec.export).sum()):.1f}")
+
+
+def _ownership(sim, va) -> tuple[list[str], str]:
+    """Milestone 9D (D-179): v3's sourced 1961 ownership (own.foreign_share.<sector>: the European owners; own.india_share.<sector>: Indian
+    owners from outside Kerala; V3-239, the 1947 register carried to 1961) on the engine's sector pools. A pool's share is the mean of its
+    recipes' v3 sectors weighted by v3's value added (ASSUMPTION: a sector's share holds in every pool that runs its recipes)."""
+    goods = {g["id"]: g.get("legacy_13_sector", 0) for g in _toml("kerala_full/goods.toml")["good"]}
+    out_good = {r["id"]: r["output_good"] for r in _toml("kerala_full/recipes.toml")["recipe"]}
+    sh = {o: np.array([float(sim.L(f"own.{o}_share.{s}", sim.cut)) if f"own.{o}_share.{s}" in sim.levers.t else 0.0
+                       for s in state.SECTORS]) for o in ("foreign", "india")}
+    lines = ["", "# Milestone 9D (D-179): v3's 1961 foreign (European: foreign_fdi) and Indian (indian_ext) ownership on the sector pools,",
+             "# value-added weighted over each pool's recipes' sectors (tools/export_econ_rs_cutover.py _ownership)."]
+    note = []
+    for c in _toml("kerala_full/companies.toml")["company"]:
+        if c.get("kind") != "sme_pool":
+            continue
+        secs = sorted({goods[out_good[r]] for r in c.get("can_expand_recipes", []) if r in out_good and out_good[r] in goods})
+        w = np.array([max(float(va[s]), 0.0) for s in secs])
+        if not secs or w.sum() <= 0.0:
+            continue
+        fo, ind = (float(np.dot(w, sh[o][secs]) / w.sum()) for o in ("foreign", "india"))
+        if fo + ind <= 0.0:
+            continue
+        lines += ["[[company]]", f'id = "{c["id"]}"',
+                  f"ownership = {{ state = 0.0, dom_priv = {1.0 - fo - ind:.6g}, indian_ext = {ind:.6g}, foreign_fdi = {fo:.6g} }}"]
+        note.append(f"{c['id']} foreign {fo:.4f} india {ind:.4f}")
+    return lines, "ownership: " + ", ".join(note)
+
+
+def _standalone() -> tuple[float, float] | None:
+    """The engine's first standalone year on the cutover just written (normal rain, the opening inputs): profit sent abroad (Rs lakh a
+    month, mean of the first three months) and India's rice leg in its peak month (paddy_rice import units x India's share of the rice
+    import volume). None without the
+    module (KERALA_ECON_PYMODULE overrides the module's folder)."""
+    import os
+    pm = Path(os.environ.get("KERALA_ECON_PYMODULE", ROOT / "rust" / "kerala_econ" / "target" / "pymodule"))
+    if pm.is_dir():
+        sys.path.insert(0, str(pm))
+    try:
+        import kerala_econ
+    except ImportError:
+        print("kerala_econ not importable: no repatriation netting, no India rice base")
+        return None
+    eng = kerala_econ.Engine.from_config_dir(str(FULL), None, 1962)
+    cat, inp = eng.catalogue(), eng.opening_input()
+    gi, ri = cat["goods"].index("paddy_rice"), cat["regions"].index("india")
+    reps, rice = [], []
+    for _ in range(12):
+        o = eng.tick_month(inp)
+        reps.append(sum(float(c["repatriated"]) for c in o["companies"]))
+        leg = [a - b for a, b in zip(o["region_imports_real"], o["region_imports_real_nonrice"])]
+        rice.append(float(o["good_imports"][gi]) * max(leg[ri], 0.0) / max(sum(leg), 1e-12))
+    # The leg is seasonal (the lean months' imports are well above the mean): v3's quota ceiling (1.35 x the normal inflow) is read
+    # against the opening year's peak month, so it does not bind in a normal year (ASSUMPTION, D-178).
+    return float(np.mean(reps[:3])), float(np.max(rice))
 
 
 def main() -> None:

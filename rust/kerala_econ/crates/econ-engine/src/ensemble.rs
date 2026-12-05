@@ -58,6 +58,24 @@ fn percentile(sorted: &[f64], q: f64) -> f64 {
     sorted[lo] + (sorted[hi] - sorted[lo]) * (x - lo as f64)
 }
 
+/// Milestone 9D: the overlay TOML that switches ensemble shocks on for the named channels: "world" (correlated world
+/// commodity prices), "monsoon", "project" and "finance". Unknown names are an error.
+pub fn channels_overlay(channels: &[String]) -> Result<String, EconError> {
+    let mut out = String::from("[engine]
+shocks_on = true
+[engine.ensemble]
+");
+    for c in channels {
+        match c.as_str() {
+            "world" => {}
+            "monsoon" | "project" | "finance" => out.push_str(&format!("{c}_on = true
+")),
+            other => return Err(EconError::BadInput(format!("unknown ensemble channel {other} (world, monsoon, project, finance)"))),
+        }
+    }
+    Ok(out)
+}
+
 /// Runs `base` under each seed for `inputs.len()` months. Deterministic: a seed's run depends only on the seed.
 pub fn run(base: &Engine, inputs: &[MonthlyInput], seeds: &[u64]) -> Result<Ensemble, EconError> {
     let runs: Vec<Vec<[f64; 9]>> = seeds

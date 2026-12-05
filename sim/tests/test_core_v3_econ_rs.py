@@ -471,3 +471,28 @@ def test_mode2_hartal_losses_reach_the_engine():
     z["lost"] = np.full(13, 0.05)
     sim.step()
     assert sim.m["econ_rs_input"]["sector_lost_days"] == [0.05] * 13
+
+
+def test_run_ensemble_multichannel_30_seeds_60_months():
+    """Milestone 9D: world prices, monsoon bootstrap, project execution and financial stress together stay inside the time budget and spread."""
+    kerala_econ = pytest.importorskip("kerala_econ")
+    if not hasattr(kerala_econ, "run_ensemble"):
+        pytest.skip("module predates run_ensemble")
+    eng = kerala_econ.Engine.from_config_dir(str(FULL))
+    inputs = [eng.opening_input()] * 60
+    chans = ["world", "monsoon", "project", "finance"]
+    kerala_econ.run_ensemble(str(FULL), None, inputs[:2], [1], chans)          # warm the calibration cache
+    t0 = time.perf_counter()
+    a = kerala_econ.run_ensemble(str(FULL), None, inputs, list(range(30)), chans)
+    secs = time.perf_counter() - t0
+    assert secs < 3.0, secs
+    assert a == kerala_econ.run_ensemble(str(FULL), None, inputs, list(range(30)), chans)
+    for k in ("real_gdp", "cpi_yoy", "cover_months", "poverty_headcount"):
+        b = a[k]
+        assert b["p90"][-1] > b["p10"][-1], k
+        assert all(lo <= mid <= hi for lo, mid, hi in zip(b["p10"], b["p50"], b["p90"])), k
+    only_world = kerala_econ.run_ensemble(str(FULL), None, inputs, list(range(30)), ["world"])
+    spread = lambda r: r["real_gdp"]["p90"][-1] - r["real_gdp"]["p10"][-1]
+    assert spread(a) > spread(only_world)                                          # the extra channels add spread
+    with pytest.raises(ValueError):
+        kerala_econ.run_ensemble(str(FULL), None, inputs[:2], [1], ["tides"])

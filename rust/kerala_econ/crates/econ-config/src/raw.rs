@@ -42,6 +42,70 @@ fn default_spatial_mode() -> String {
     "single".into()
 }
 
+/// Milestone 9D: multi-channel ensemble shocks. Every channel is off by default and needs `engine.shocks_on = true`;
+/// each draws from its own keyed stream, so switching one never moves another's numbers.
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields, default)]
+pub struct EnsembleCfg {
+    /// Monsoon block bootstrap: a whole historical weather year's twelve rain ratios (IMD table) multiplies the input
+    /// rain ratio. Mean-preserving (the table is rescaled to a mean ratio of 1 in every month).
+    pub monsoon_on: bool,
+    /// Rows `year, m1..m12` in the config directory (read by the loader).
+    pub rain_csv: String,
+    /// The loaded table, one row of 12 ratios per weather year.
+    pub rain_years: Vec<[f64; 12]>,
+    /// Amplitude of the bootstrap's deviations from the normal: ratio = 1 + amp * (drawn - 1); 1 = the history as it was. Default 0.5 (ASSUMPTION, D-190): at 1 the one-year real GDP spread is about 8% and Jensen convexity costs 3% of mean GDP.
+    pub monsoon_amp: f64,
+    /// Construction delay and cost overrun, by archetype class, per project.
+    pub project_on: bool,
+    /// Spread factors (the ratio of a project's 90th percentile outcome to its median; 1 = none) for delay and cost.
+    pub hydro_delay: f64,
+    pub hydro_cost: f64,
+    pub thermal_delay: f64,
+    pub thermal_cost: f64,
+    pub factory_delay: f64,
+    pub factory_cost: f64,
+    pub civil_delay: f64,
+    pub civil_cost: f64,
+    /// Share of a project's sigma that is redrawn every month (the rest is fixed for the project's life).
+    pub project_monthly_share: f64,
+    /// Financial stress hazard: a share of company bank loans written off each month through the default-wave path.
+    pub finance_on: bool,
+    pub hazard_base: f64,
+    pub hazard_sigma: f64,
+    /// Added hazard per unit of rain shortfall (1 - ratio, floored at 0) and of world-price slump.
+    pub hazard_rain_sens: f64,
+    pub hazard_world_sens: f64,
+    pub hazard_cap: f64,
+}
+
+impl Default for EnsembleCfg {
+    fn default() -> Self {
+        EnsembleCfg {
+            monsoon_on: false,
+            rain_csv: String::new(),
+            rain_years: Vec::new(),
+            monsoon_amp: 0.5,
+            project_on: false,
+            hydro_delay: 1.4,
+            hydro_cost: 1.3,
+            thermal_delay: 1.05,
+            thermal_cost: 1.15,
+            factory_delay: 1.1,
+            factory_cost: 1.1,
+            civil_delay: 1.25,
+            civil_cost: 1.2,
+            project_monthly_share: 0.5,
+            finance_on: false,
+            hazard_base: 0.001,
+            hazard_sigma: 0.5,
+            hazard_rain_sens: 0.004,
+            hazard_world_sens: 0.01,
+            hazard_cap: 0.03,
+        }
+    }
+}
+
 #[derive(Clone, Debug, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct EngineParams {
@@ -79,6 +143,10 @@ pub struct EngineParams {
     pub auto_calibrate_cutover: bool,
     /// Correlated world-price shocks (ensemble runs).
     pub shocks_on: bool,
+    /// Milestone 9D: the other ensemble channels (monsoon block bootstrap, project execution, financial stress), each
+    /// switched on by its own flag and live only when `shocks_on` is true.
+    #[serde(default)]
+    pub ensemble: EnsembleCfg,
     /// Markup kept when a recipe's wage has to be back-solved instead of its markup.
     pub calibrate_min_markup: f64,
     /// Monthly speed of the planted-area response of supply-led crops.
@@ -422,6 +490,9 @@ pub struct Opening {
     /// Milestone 9A: external public debt at the cutover, Rs lakh (`ExtDebt`, Row's claim on Gov).
     #[serde(default)]
     pub gov_ext_debt: f64,
+    /// Milestone 9D (D-177): spread `firm_loans` over the companies by deposits when none carries an opening loan.
+    #[serde(default)]
+    pub loans_by_deposits: bool,
 }
 
 #[derive(Clone, Debug, Deserialize, serde::Serialize)]

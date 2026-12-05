@@ -19,7 +19,7 @@ pub fn keyed_rng(seed: u64, name: &str, month: u32) -> ChaCha8Rng {
     ChaCha8Rng::from_seed(key)
 }
 
-fn normal(rng: &mut ChaCha8Rng) -> f64 {
+pub fn normal(rng: &mut ChaCha8Rng) -> f64 {
     let unit = |r: &mut ChaCha8Rng| ((r.next_u64() >> 11) as f64 + 0.5) / (1u64 << 53) as f64;
     let (a, b) = (unit(rng), unit(rng));
     (-2.0 * a.ln()).sqrt() * (std::f64::consts::TAU * b).cos()
@@ -209,6 +209,9 @@ pub fn step(
         let name = &cfg.goods[g].id;
         ws.shock[ci] =
             if shocks_on { c.p.shock_rho * ws.shock[ci] + c.p.shock_sigma * correlated[c.shock_group] } else { 0.0 };
+        // Milestone 9D: the price carries exp(shock - var/2), the stationary AR(1) variance sigma^2 / (1 - rho^2), so the
+        // ensemble's mean price is the deterministic path (Jensen). Exactly 0 with shocks off.
+        let jensen = if shocks_on { 0.5 * c.p.shock_sigma * c.p.shock_sigma / (1.0 - c.p.shock_rho * c.p.shock_rho).max(TINY) } else { 0.0 };
         let inflation = c.p.base_inflation_annual.unwrap_or(w.fx.world_inflation_annual);
         // Milestone 9A (`world.recorded_prices_on`): 1 uses the history file, 0 the trend, below 0 the file if attached.
         let recorded = levers[l.recorded_prices] != 0.0;
@@ -254,7 +257,7 @@ pub fn step(
         let history = &mut ws.factor_history[ci];
         history.remove(0);
         history.push(factor[g]);
-        price[g] = ws.price0[g] * trend * ws.shock[ci].exp() * factor[g]
+        price[g] = ws.price0[g] * trend * (ws.shock[ci] - jensen).exp() * factor[g]
             * levers[cfg.good_levers[g].price_shock]
             * border_index[g];
     }
@@ -301,7 +304,7 @@ pub fn step(
             history.push(p / deflator);
         }
         for r in 0..nw {
-            let rel = w.regions[r].fx_rel_base * q.region_fx[r];
+            let rel = w.regions[r].fx_rel_base * q.region_fx[r] * border_friction(cfg, levers, r);
             q.landed[g][r] = q.fx_rate * rel * p * (1.0 + tariff) + freight(cfg, g, r, port_price);
         }
         q.landed_composite[g] = (0..nw).map(|r| c.supply_w[r] * q.landed[g][r]).sum();
@@ -437,7 +440,12 @@ pub fn import_plan(
     // Milestone 9A.5B (D-164): purchases move between regions with their cross rates (`india.rupee`), as export sales do;
     // at the cutover (every cross rate 1) the split is the supply weights.
     let tilt: Vec<f64> =
-        (0..nw).map(|r| c.supply_w[r] * q.region_fx[r].max(TINY).powf(-w.trade.region_choice_elast)).collect();
+        (0..nw)
+            .map(|r| {
+                c.supply_w[r]
+                    * (q.region_fx[r] * border_friction(cfg, levers, r)).max(TINY).powf(-w.trade.region_choice_elast)
+            })
+            .collect();
     let tilt_sum: f64 = tilt.iter().sum::<f64>().max(TINY);
     for r in 0..nw {
         out[r] = tilt[r] / tilt_sum * wanted;
@@ -527,6 +535,16 @@ fn flow_values(cfg: &CompiledConfig, q: &Quote, good: usize, region: usize, impo
 /// Milestone 9A (`india.rupee`): the value of the Indian rupee against the world unit, relative to the cutover
 /// (June 1966: 0.6347). Indian costs are sticky in Indian rupees, so Indian goods' world-unit prices and the
 /// earnings of exports sold in India move with it whenever Kerala's own rate does not follow.
+/// Milestone 9D (D-178, `india.border_friction`): the markup India's goods carry over their cutover landed price for
+/// border controls (the 1964-66 food zones); 1 for every other region and at the default 0.
+pub fn border_friction(cfg: &CompiledConfig, levers: &[f64], region: usize) -> f64 {
+    if cfg.world.regions[region].id == "india" {
+        1.0 + levers[cfg.core.india_friction].max(0.0)
+    } else {
+        1.0
+    }
+}
+
 pub fn region_fx(cfg: &CompiledConfig, levers: &[f64]) -> Vec<f64> {
     let india = levers[cfg.core.india_rupee].max(TINY);
     cfg.world.regions.iter().map(|r| if r.id == "india" { india } else { 1.0 }).collect()

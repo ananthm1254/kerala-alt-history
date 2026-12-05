@@ -81,6 +81,7 @@ dependencies = [
  "econ-spatial",
  "econ-types",
  "econ-world",
+ "rand",
  "rayon",
  "serde",
  "toml",

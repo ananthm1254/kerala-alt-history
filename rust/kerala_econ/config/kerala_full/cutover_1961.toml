@@ -246,6 +246,10 @@ bank_equity = 224.8730553
 firm_loans = 3675.411444
 # Milestone 9A: v3's external public debt (Gov's gov_debt_ext), carried as the engine's ExtDebt (Row's claim on Gov).
 gov_ext_debt = 1618.550767
+# Milestone 9D (D-177): the firm loans would open on the companies by deposits (kerala_full's companies carry none, so
+# the banks' residual goes into public debt); OFF: the boot calibration does not absorb them (phase9D_REPORT.md 2.1).
+loans_by_deposits = false
+# v3's holdings of public debt at the cutover (gov_debt_dom), for reference: banks 4870.12, RBK 5570.06.
 
 # Milestone 9A.5: v3's baseline external finance at the cutover (finance.py cal['fin']): the aid loan (loan|row|gov,
 # Rs lakh a month, x12), the interest rate on external debt and its redemption rate (a month; amortisation years =
@@ -257,6 +261,7 @@ gov_ext_debt = 1618.550767
 # Milestone 9A.5B (D-163): v3's households' direct imports and foreign services at the cutover (import|hh|row and
 # services:foreign|gov|row, Rs lakh a month, x12): payments abroad the engine's goods market has no counterpart for.
 "ext.other_imports_lakh_pa" = { default = 1537.77, changes = [] }
+"trade.india_rice_units0" = { default = 357.958, changes = [] }  # the opening India rice leg in its peak month, units (D-178)
 
 [cutover]
 source = "core_v3 1961-12"
@@ -287,3 +292,32 @@ poverty_target = 0.484593
 poverty_months = 24
 public_wage_bill = 247.762
 remittances = 119.393
+
+
+# Milestone 9D (D-179): v3's 1961 foreign (European: foreign_fdi) and Indian (indian_ext) ownership on the sector pools,
+# value-added weighted over each pool's recipes' sectors (tools/export_econ_rs_cutover.py _ownership).
+# OFF: run the exporter with --ownership to switch them on.
+# [[company]]
+# id = "private_services_pool"
+# ownership = { state = 0.0, dom_priv = 0.958874, indian_ext = 0.0107111, foreign_fdi = 0.0304153 }
+# [[company]]
+# id = "agri_food_pool"
+# ownership = { state = 0.0, dom_priv = 0.943283, indian_ext = 0.0111578, foreign_fdi = 0.045559 }
+# [[company]]
+# id = "plantations_spices_pool"
+# ownership = { state = 0.0, dom_priv = 0.719941, indian_ext = 0.00598545, foreign_fdi = 0.274073 }
+# [[company]]
+# id = "fisheries_forestry_pool"
+# ownership = { state = 0.0, dom_priv = 0.893292, indian_ext = 0.00244263, foreign_fdi = 0.104265 }
+# [[company]]
+# id = "mining_quarry_pool"
+# ownership = { state = 0.0, dom_priv = 0.8471, indian_ext = 0.0035, foreign_fdi = 0.1494 }
+# [[company]]
+# id = "traditional_mfg_pool"
+# ownership = { state = 0.0, dom_priv = 0.874094, indian_ext = 0.0373202, foreign_fdi = 0.0885857 }
+# [[company]]
+# id = "modern_mfg_pool"
+# ownership = { state = 0.0, dom_priv = 0.8016, indian_ext = 0.1665, foreign_fdi = 0.0319 }
+# [[company]]
+# id = "trade_logistics_pool"
+# ownership = { state = 0.0, dom_priv = 0.947937, indian_ext = 0, foreign_fdi = 0.0520626 }

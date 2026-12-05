@@ -65,6 +65,14 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
                 c.wc_loan *= k;
                 c.term_loan *= k;
             }
+        } else if cfg.opening.loans_by_deposits && total > 0.0 {
+            // Milestone 9D (D-177): kerala_full's companies carry no opening loans, so the cutover's firm loans are lost
+            // and the banks' residual goes into public debt. This switch opens them as working-capital loans spread like
+            // the companies' deposits. OFF in kerala_full: the boot calibration does not absorb them (month-0 GDP -11%).
+            let dep: f64 = companies.iter().map(|c| c.deposits.max(0.0)).sum();
+            for c in &mut companies {
+                c.wc_loan = total * c.deposits.max(0.0) / dep.max(1e-12);
+            }
         }
     }
     let p = &cfg.portfolio;

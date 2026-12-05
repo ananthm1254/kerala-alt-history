@@ -22,7 +22,7 @@ pub use construction::{Archetype, ConstructionCfg, ConstructionParams, Stream};
 pub use labour::{Division, Edge, LabourCfg, LabourParams};
 pub use spatial::{travel_times, SpatialCfg, SpatialParams, Taluk};
 pub(crate) const N_LEGACY: usize = econ_types::N_LEGACY_SECTORS;
-pub use raw::{BufferStock, ByClass, CutoverTargets, EngineParams, HouseholdParams, Opening, PriceRule, Rationing};
+pub use raw::{BufferStock, ByClass, CutoverTargets, EngineParams, EnsembleCfg, HouseholdParams, Opening, PriceRule, Rationing};
 
 pub const CONFIG_FILES: [&str; 9] = [
     "engine.toml",
@@ -173,6 +173,12 @@ impl ConfigCompiler {
             let text = std::fs::read_to_string(&p).map_err(|e| ConfigError::Io(p.display().to_string(), e))?;
             cfg.world.attach_history(&text)?;
         }
+        let rain = cfg.engine.ensemble.rain_csv.clone();
+        if !rain.is_empty() {
+            let p = dir.join(&rain);
+            let text = std::fs::read_to_string(&p).map_err(|e| ConfigError::Io(p.display().to_string(), e))?;
+            cfg.engine.ensemble.rain_years = parse_rain_years(&text)?;
+        }
         Ok(cfg)
     }
 
@@ -206,6 +212,27 @@ impl ConfigCompiler {
             .map_err(|e: toml::de::Error| ConfigError::Parse(e.to_string()))?;
         compile::compile(raw)
     }
+}
+
+/// The monsoon bootstrap table: `year, m1..m12` rows of rain ratios to the normal.
+fn parse_rain_years(text: &str) -> Result<Vec<[f64; 12]>, ConfigError> {
+    let bad = |m: String| ConfigError::Invalid(format!("rain years: {m}"));
+    let mut out = Vec::new();
+    for (n, line) in text.lines().enumerate().skip(1).filter(|(_, l)| !l.trim().is_empty()) {
+        let cells: Vec<&str> = line.split(',').map(str::trim).collect();
+        if cells.len() != 13 {
+            return Err(bad(format!("line {} needs year and 12 ratios", n + 1)));
+        }
+        let mut row = [0.0; 12];
+        for (m, c) in cells[1..].iter().enumerate() {
+            row[m] = c.parse::<f64>().ok().filter(|x| x.is_finite() && *x >= 0.0).ok_or_else(|| bad(format!("line {}: {c}", n + 1)))?;
+        }
+        out.push(row);
+    }
+    if out.is_empty() {
+        return Err(bad("no rows".into()));
+    }
+    Ok(out)
 }
 
 fn merge_table(base: &mut toml::Table, over: toml::Table) {

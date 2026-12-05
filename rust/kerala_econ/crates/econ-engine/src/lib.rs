@@ -19,6 +19,7 @@ pub mod ensemble;
 mod capital;
 mod init;
 mod policy;
+mod shocks;
 mod works;
 
 /// Snapshot format tag; blobs of another layout are refused.
@@ -75,6 +76,9 @@ impl Engine {
         // part) and its result is kept for the process: ensembles and repeated boots of one configuration reuse it.
         let shocks = cfg.engine.shocks_on;
         cfg.engine.shocks_on = false;
+        // Milestone 9D: the ensemble channels play no part in the calibration (shocks are off there), so they are kept
+        // out of its cache key and put back afterwards.
+        let ensemble = std::mem::take(&mut cfg.engine.ensemble);
         let key = {
             use std::hash::{Hash, Hasher};
             let mut h = std::collections::hash_map::DefaultHasher::new();
@@ -100,6 +104,7 @@ impl Engine {
         if let Some(done) = cache.lock().ok().and_then(|c| c.get(&key).cloned()) {
             let mut done = done;
             done.engine.shocks_on = shocks;
+            done.engine.ensemble = ensemble;
             restore(&mut done, &mut levers)?;
             return Ok(Self::assemble(done, seed, levers));
         }
@@ -197,6 +202,7 @@ impl Engine {
             }
         }
         cfg.engine.shocks_on = shocks;
+        cfg.engine.ensemble = ensemble;
         restore(&mut cfg, &mut levers)?;
         Ok(Self::assemble(cfg, seed, levers))
     }
@@ -589,6 +595,14 @@ impl Engine {
             gov_value[good(name)?] += *v;
         }
 
+        // Milestone 9D: the monsoon block bootstrap multiplies the input rain ratio by a drawn historical weather year's
+        // ratio for the month (mean 1); with the channel off the input is used as given.
+        let rain = match input.rain_ratio {
+            Some(r) if shocks::monsoon_on(cfg) => r * shocks::rain_ratio(cfg, self.seed, year, month),
+            None if shocks::monsoon_on(cfg) => shocks::rain_ratio(cfg, self.seed, year, month),
+            r => r.unwrap_or(1.0),
+        };
+
         // World step: exchange rate, world prices and this month's trade terms.
         let last_slot = ((month + 10) % 12) as usize;
         let year_ago = st.cpi_ring[(month - 1) as usize];
@@ -719,7 +733,7 @@ impl Engine {
             cfg,
             st,
             levers,
-            input.rain_ratio.unwrap_or(1.0),
+            rain,
             &lost_days,
             &quote.export_share,
             &controls,
@@ -738,7 +752,7 @@ impl Engine {
         // Money before income: debt service and payouts, then investment, whose building wages are paid now.
         let nb = st.finance.banks.len();
         let (mut new_wc, mut new_term) = (vec![0.0; nb], vec![0.0; nb]);
-        let mut m = capital::Month { works_on, ..Default::default() };
+        let mut m = capital::Month { works_on, hazard_wave: shocks::hazard_wave(cfg, st, self.seed, rain), ..Default::default() };
         // Maintenance is spent on the plant that has just worked; it is paid when the month's books close.
         firms::maintain(cfg, &mut st.finance.companies, st.cpi, levers[cfg.core.maint_scale]);
         capital::settle(cfg, st, levers, &mut m, &mut new_wc);
@@ -752,7 +766,7 @@ impl Engine {
         });
         capital::foreign_investment(cfg, st, levers, &mut m, power, lost_days.iter().sum());
         // Construction projects: crew, machinery and design at the speed crew and money allow.
-        let mut w = works::Works::default();
+        let mut w = works::Works { seed: self.seed, ..Default::default() };
         if works_on {
             works::start_month(cfg, st, &mut m, &mut w);
         }

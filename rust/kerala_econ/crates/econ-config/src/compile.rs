@@ -231,6 +231,8 @@ pub struct CoreLevers {
     pub rbk_bond_interest: usize,
     pub rbk_remit: usize,
     pub india_rupee: usize,
+    /// Milestone 9D (D-178): border friction on India's goods, a markup on their landed price (v3's india.f_bar path).
+    pub india_friction: usize,
     pub recorded_prices: usize,
     pub inf_writeoff: usize,
     pub rice_settle: usize,
@@ -274,7 +276,7 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 50] = [
+const ENGINE_LEVERS: [(&str, f64); 51] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -323,6 +325,7 @@ const ENGINE_LEVERS: [(&str, f64); 50] = [
     ("rbk.bond_interest_on", 0.0),
     ("rbk.profit_remit_share", 0.85),
     ("india.rupee", 1.0),
+    ("india.border_friction", 0.0),
     ("world.recorded_prices_on", -1.0),
     ("inf.claim_writeoff", 0.0),
     // Milestone 9A.5B: the share of India rice imports settled in rupees, not convertible reserves (D-160; v3's
@@ -664,6 +667,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         rbk_bond_interest: lever("rbk.bond_interest_on")?,
         rbk_remit: lever("rbk.profit_remit_share")?,
         india_rupee: lever("india.rupee")?,
+        india_friction: lever("india.border_friction")?,
         recorded_prices: lever("world.recorded_prices_on")?,
         inf_writeoff: lever("inf.claim_writeoff")?,
         rice_settle: lever("india.rice_settle_share")?,

@@ -26,6 +26,8 @@ pub(crate) struct Order {
 
 #[derive(Default)]
 pub(crate) struct Month {
+    /// Milestone 9D: the ensemble's financial stress hazard this month, a share of company bank loans written off (0 off).
+    pub hazard_wave: f64,
     pub companies: Vec<CompanyOut>,
     pub banks: Vec<BankOut>,
     /// Interest, domestic-owner and bank dividends paid to households this month.
@@ -256,7 +258,7 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
         b.bad_loans *= cfg.finance.npl_decay;
     }
     // Milestone 9C: a corporate default wave (`bank.default_wave`), written off before the banks' books are read.
-    let wave = levers[cfg.core.default_wave].clamp(0.0, 1.0);
+    let wave = (levers[cfg.core.default_wave].clamp(0.0, 1.0) + m.hazard_wave).min(1.0);
     if wave > 0.0 {
         let pool = firms::pool_index(cfg, &st.finance.companies);
         for k in 0..st.finance.companies.len() {

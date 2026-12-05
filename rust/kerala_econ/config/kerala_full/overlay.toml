@@ -13,6 +13,11 @@ price_rule = "smooth_flow"
 # The labour market sets wages; the bridge is off while `labour.on` is 1.
 wage_bridge_on = false
 
+# Milestone 9D: the monsoon block bootstrap's table (tools/export_imd_rain_years.py). Every ensemble channel stays off
+# until its own flag is set under [engine.ensemble] (and engine.shocks_on = true).
+[engine.ensemble]
+rain_csv = "imd_rain_years.csv"
+
 [levers]
 "labour.on" = { default = 1.0, changes = [] }
 "construction.on" = { default = 1.0, changes = [] }

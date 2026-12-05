@@ -12,6 +12,7 @@ use econ_firms as firms;
 use econ_types::*;
 use econ_world as world;
 
+use crate::shocks;
 use crate::capital::Month;
 use crate::external_flow;
 
@@ -48,6 +49,8 @@ impl Postings {
 
 #[derive(Default)]
 pub(crate) struct Works {
+    /// The engine's seed (Milestone 9D project execution shocks).
+    pub seed: u64,
     /// Material units the projects asked for at their crew speed, by good.
     pub units: Vec<f64>,
     /// Paid this month, Rs lakh, and of it by the government.
@@ -167,7 +170,14 @@ pub(crate) fn start_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mont
                 continue;
             }
         }
-        let parts = cons::parts(cfg, &p, &st.good_price, &st.labour.wage);
+        let mut parts = cons::parts(cfg, &p, &st.good_price, &st.labour.wage);
+        // Milestone 9D: a cost overrun scales the month's crew, design and machinery (and the materials, when paid).
+        if shocks::project_on(cfg) {
+            let ex = shocks::exec(cfg, w.seed, st.month_idx, &p);
+            parts.crew *= ex.cost;
+            parts.design *= ex.cost;
+            parts.fx *= ex.cost;
+        }
         let full = parts.total();
         let mut v = cons::crew_speed(cfg, &p, &st.labour.rho).min(1.0);
         // After a stall only part of the crew is kept on site.
@@ -286,6 +296,11 @@ pub(crate) fn finish_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mon
             w.stalled += 1;
         } else {
             p.stall_months = 0;
+        }
+        // Milestone 9D: a delay slows the work achieved (the crew was paid for the full month).
+        let exec = shocks::project_on(cfg).then(|| shocks::exec(cfg, w.seed, st.month_idx, &p));
+        if let Some(ex) = &exec {
+            v *= ex.speed;
         }
         p.v = v;
         let a = &cfg.construction.archetypes[p.archetype];

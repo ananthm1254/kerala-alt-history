@@ -128,6 +128,21 @@ def composites(sim, cat: dict, rd: dict) -> dict:
         q_w = min(max(req - q_d - q_m, 0.0), wa * cal["Q_m0"] * pop_idx)
         out["ration.inkind_share"] = q_w / max(req, 1e-12)
         out["ration.inkind_aid_share"] = float(np.clip(_v(sim, "ration.wheat_aid_share", 1.0), 0.0, 1.0))
+    # Milestone 9D (D-178): India's Food Zone. v3's private India rice leg is capped at I0_in x pop_idx x qmult (india.py: the quota
+    # ceiling india.q_bar, the harvest anomaly india.h and its export ban); the Rust India leg gets the same multiple of its own opening
+    # units (trade.india_rice_units0, exported with the cutover), and v3's border friction (india.f_bar and relations) marks up India's landed price
+    # as v3's landed rule does.
+    ind = sim.m.get("india")
+    r0 = rd.get("trade.india_rice_units0")
+    if ind is not None and (_v(sim, "india.on", 0.0) or 0.0) > 0.0 and (_v(sim, "econ_rs.india_quota.on", 0.0) or 0.0) > 0.0:
+        if r0 and "trade.india_rice_quota" in rd:
+            pop_idx = float(st.cells.persons.sum()) / float(st.marks["pop_total"])
+            out["trade.india_rice_quota"] = float(r0) * pop_idx * float(ind["qmult"])
+        if "india.border_friction" in rd:
+            cf, f0 = float(sim.L("india.c_f")), float(sim.L("india.f_bar", cut))
+            fr = (1.0 + cf * float(ind["f"])) / (1.0 + cf * f0) - 1.0
+            if fr != 0.0:
+                out["india.border_friction"] = fr
     s = float(_v(sim, "plan.scale", 1.0))
     if (_v(sim, "plan.next.on", 0.0) or 0.0) > 0.0 and "plan.next.start" in sim.levers.t and lab >= str(sim.L("plan.next.start")):
         # ASSUMPTION: the Rust envelope already follows nominal output, so plan.next.elast is not applied again.

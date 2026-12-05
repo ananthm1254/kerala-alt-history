@@ -7419,6 +7419,11 @@ levers:
     tier: calibration
     unit: "x"
     value: 1.1
+  econ_rs.india_quota.on:
+    note: "Milestone 9D (D-178, econ_rs.mode 2): 1 = v3's India Food Zone reaches the Rust engine: trade.india_rice_quota = the opening India rice leg in its peak month (trade.india_rice_units0, exported with the cutover) x pop_idx x v3's india qmult (india.q_bar, india.h and its ban), and india.border_friction = v3's landed-price markup (1 + c_f f)/(1 + c_f f0) - 1. OFF by default: switched on, the 1964-66 cut drains the reserves to zero by 1966 and output collapses (the refused rice moves to convertible imports instead of raising the home price), an engine fault for the builds file (phase9D_REPORT.md)"
+    tier: policy
+    unit: switch
+    value: 0
   econ_rs.feed.labour:
     note: "Milestone 9B (econ_rs.mode 2): 1 = working-age persons by skill group from demography (working-age adjustment) and education (literacy tilts the educated groups), on the engine's opening groups"
     tier: policy

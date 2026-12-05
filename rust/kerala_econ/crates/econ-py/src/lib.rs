@@ -119,15 +119,33 @@ impl Engine {
 
 /// Runs one booted engine under every seed in parallel (rayon, without the GIL) over the list of monthly input
 /// dicts, and returns `{metric: {"p10": [...], "p50": [...], "p90": [...]}}` by month, plus `seeds` and `months`.
+/// Milestone 9D: `channels` (a subset of "world", "monsoon", "project", "finance") switches those shock channels on
+/// (and `engine.shocks_on`); `overlay_toml` must then have no `[engine]` table of its own (set the channels there instead).
 #[pyfunction]
-#[pyo3(signature = (config_dir, overlay_toml, monthly_inputs, seeds))]
+#[pyo3(signature = (config_dir, overlay_toml, monthly_inputs, seeds, channels=None))]
 fn run_ensemble<'py>(
     py: Python<'py>,
     config_dir: &str,
     overlay_toml: Option<&str>,
     monthly_inputs: &Bound<'py, PyAny>,
     seeds: Vec<u64>,
+    channels: Option<Vec<String>>,
 ) -> PyResult<Bound<'py, PyDict>> {
+    let overlay_toml = match channels {
+        None => overlay_toml.map(str::to_string),
+        Some(ch) => {
+            let extra = econ_engine::ensemble::channels_overlay(&ch).map_err(value_err)?;
+            match overlay_toml {
+                Some(o) if o.contains("[engine") => {
+                    return Err(value_err("overlay_toml has an [engine] table: set the channels there, or drop `channels`"))
+                }
+                Some(o) => Some(format!("{o}
+{extra}")),
+                None => Some(extra),
+            }
+        }
+    };
+    let overlay_toml = overlay_toml.as_deref();
     let inputs: Vec<MonthlyInput> = pythonize::depythonize(monthly_inputs).map_err(value_err)?;
     let dir = config_dir.to_string();
     let overlay = overlay_toml.map(str::to_string);
