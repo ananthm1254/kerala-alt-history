@@ -280,6 +280,7 @@ pub struct CoreLevers {
     pub crawl_follow: usize,
     pub crawl_k_low: usize,
     pub crawl_margin: usize,
+    pub india_export_tariff: usize,
     /// W2 (D-219): the Plan ledger.
     pub plan_ledger: usize,
     pub plan_mode: usize,
@@ -352,7 +353,7 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 133] = [
+const ENGINE_LEVERS: [(&str, f64); 134] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -489,6 +490,8 @@ const ENGINE_LEVERS: [(&str, f64); 133] = [
     ("fx.crawl_follow_trigger", 0.0),
     ("fx.crawl_k_low", 0.0),
     ("fx.crawl_margin_months", 0.5),
+    // D-223: India's tariff and border friction on Kerala's exports (v3's `m["india"]["tau_x"]`): the rupee price India pays is divided by (1 + this).
+    ("india.export_tariff", 0.0),
     // 1963 builds W2 (D-219): the Plan ledger. `plan.ledger_on` 1 states the Plan as `plan.target_gdp_share` of the month's GDP
     // (`plan.mode` 0) or as `plan.envelope_crore_5yr` Rs crore of 1962 over five years from month index `plan.start_idx`, phased by
     // `plan.phase_1..5` (1), times `plan.scale`; allocated over nine classes (`plan.alloc.<class>`); `plan.quality` / the class's
@@ -916,6 +919,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         crawl_follow: lever("fx.crawl_follow_trigger")?,
         crawl_k_low: lever("fx.crawl_k_low")?,
         crawl_margin: lever("fx.crawl_margin_months")?,
+        india_export_tariff: lever("india.export_tariff")?,
         plan_ledger: lever("plan.ledger_on")?,
         plan_mode: lever("plan.mode")?,
         plan_share: lever("plan.target_gdp_share")?,

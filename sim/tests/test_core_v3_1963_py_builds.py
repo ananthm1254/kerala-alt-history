@@ -133,7 +133,7 @@ def test_a11_spend_reaches_the_rust_treasury_in_its_months():
         sim.step(); ref.step()
         trans.append(sim.state.hist["acts_transfers"])
         works.append(sim.state.hist["acts_spend"] - ref.state.hist["acts_spend"])
-        sent = dict(sim.m["econ_rs_input"]["gov_extra_spend"] or [("", 0.0)]).get(sim.state.hist.get("rs_plan_good") or "svc_public_admin", 0.0)
+        sent = sum(v for _, v in (sim.m["econ_rs_input"]["gov_extra_spend"] or []))      # V3-331: split over the works, civic and admin goods
         plan.append(sent)
     assert [round(x) for x in trans] == [0, 200, 200, 200, 0]
     assert [round(x) for x in works] == [0, 400, 400, 400, 0]

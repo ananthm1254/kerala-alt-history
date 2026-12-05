@@ -329,7 +329,13 @@ pub fn step(
             q.export_duty[g] = levers[cfg.good_levers[g].export_duty].clamp(0.0, 1.0);
             let duty = (q.export_duty[g] + q.slide_rate[g]).min(1.0);
             let net: Vec<f64> =
-                (0..nw).map(|r| parity(cfg, g, r, q.fx_rate * q.region_fx[r], p, duty, q.stab_subsidy[g], port_price)).collect();
+                (0..nw)
+                .map(|r| {
+                    // D-223: India's tariff and friction on Kerala's goods cut what the rupee earns there.
+                    let wedge = if cfg.world.regions[r].id == "india" { 1.0 + levers[l.india_export_tariff].max(-0.9) } else { 1.0 };
+                    parity(cfg, g, r, q.fx_rate * q.region_fx[r] / wedge, p, duty, q.stab_subsidy[g], port_price)
+                })
+                .collect();
             let composite: f64 = (0..nw).map(|r| c.demand_w[r] * net[r]).sum();
             q.export_net[g] = composite.max(0.0);
             // Sales go to regions by their demand size and net price.

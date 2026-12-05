@@ -73,3 +73,14 @@ fn the_crawl_ppp_weight_scales_the_pass_through() {
     assert!((b[23].fx_rate - b[0].fx_rate).abs() < 1e-9);
     assert!(a[23].fx_rate != b[23].fx_rate);
 }
+
+#[test]
+fn d223_india_export_tariff_cuts_exports_to_india_and_the_infra_multipliers_start_at_one() {
+    let a = run(6, &[]);
+    let b = run(6, &[("india.export_tariff", 0.0)]);
+    assert_eq!(a, b, "off is the old path");
+    let t = run(6, &[("india.export_tariff", 0.4)]);
+    assert!(t[5].export_value < a[5].export_value, "{} {}", t[5].export_value, a[5].export_value);
+    assert!(t.iter().all(|o| o.ledger_max_row_err <= 1e-9));
+    assert!(a.iter().all(|o| o.infra_mult_agri == 1.0 && o.infra_mult_mfg == 1.0 && o.infra_mult_serv == 1.0));
+}

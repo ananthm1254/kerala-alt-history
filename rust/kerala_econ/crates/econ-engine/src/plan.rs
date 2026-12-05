@@ -187,6 +187,17 @@ pub(crate) fn provident_fund(cfg: &CompiledConfig, st: &mut EconState, levers: &
 /// 1963 builds W4 (D-221): the level gain in productivity from the Plan's commissioned infrastructure (design 2.2 channel 5): power,
 /// surfaced roads and port capacity (and irrigated land in agriculture) against the 1961 stocks (190 MW, 30,000 km, 1,600 kt a year,
 /// 377,000 ha), `exp(tfp.infra_scale x sum eps x min(ln(1 + added / stock), 1.2))`, by sector class. Only with `tfp.bounded_on`.
+pub(crate) fn infra_mults(cfg: &CompiledConfig, st: &EconState, levers: &[f64]) -> [f64; 3] {
+    let l = &cfg.core;
+    if levers[l.tfp_bounded] < 0.5 {
+        return [1.0; 3];
+    }
+    let z = |added: f64, stock: f64| (1.0 + added / stock).ln().min(1.2);
+    let (zp, zr, zt, zi) = (z(st.plan.stock[0] + st.plan.stock[1], 190.0), z(st.plan.stock[3], 30000.0), z(st.plan.stock[4], 1600.0), z(st.plan.stock[2], 377000.0));
+    let s = levers[l.tfp_infra].max(0.0);
+    [(0.05 * zr + 0.08 * zi).max(0.0), 0.06 * zp + 0.04 * zr + 0.03 * zt, 0.03 * zp + 0.03 * zr].map(|x| (s * x).exp())
+}
+
 pub(crate) fn infra_level(cfg: &CompiledConfig, st: &EconState, levers: &[f64], tfp: &mut [f64]) {
     let l = &cfg.core;
     if levers[l.tfp_bounded] < 0.5 {

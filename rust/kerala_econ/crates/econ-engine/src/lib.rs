@@ -1488,6 +1488,10 @@ impl Engine {
         out.bop_consortium_drawn = st.bop.consortium_drawn;
         out.fx_retention_used = st.world.retention_used;
         out.ext_prepaid = m.ext_prepaid;
+        let im = plan::infra_mults(cfg, st, levers);
+        out.infra_mult_agri = im[0];
+        out.infra_mult_mfg = im[1];
+        out.infra_mult_serv = im[2];
         if let Some(l) = local {
             if cfg.spatial.p.cell_feedback_on {
                 st.spatial.div_wage = spatial::by_division(cfg, &l.wage);

@@ -7500,6 +7500,30 @@ levers:
     tier: policy
     unit: switch
     value: 1
+  econ_rs.india_export.on:
+    note: "V3-361 (1963 builds A3 notes, D-223, econ_rs.mode 2): 1 = India's tariff on Kerala's exports (india.tau_bar, relations, retaliation to Kerala's own tariff rise) and, with india.f_export_pass above 0, its border friction reach the Rust trade as india.export_tariff, dividing the rupee price of exports sold in India. OFF before 1963-01 (the approved 1962 year did not carry it; tau_x is 0 while relations are good)"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  mode2.infra.on:
+    note: "V3-361 (1963 builds A3 notes, D-223, econ_rs.mode 2): 1 = the Rust Plan's commissioned road km, MW, irrigation and port capacity are fed to v3's infra core stocks (sim.infra.roads, mw, nia, port) that the payroll's PWD cadre reads, from the month's Rust output (plan_road_km_added and so on, on top of the cutover stocks). OFF before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  health.rust_beds.on:
+    note: "V3-361 (1963 builds A3 notes, D-223, econ_rs.mode 2): 1 = the hospital beds the Rust Plan commissions (plan_hospital_beds_added) are added to the health core's bed stock, spread by need, and the health core's own Plan-index bed term (gross x (index - 1)) is dropped, so the beds are counted once. Schools: no feed (the education core's capacity is teachers, not seats: V3-361). OFF before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
   econ_rs.row_rice_cap_scale:
     note: "Milestone 9.5 (D-178 fix): multiple on v3's row.cap_share for the Rust ceiling on rest-of-world rice. The Rust opening rest-of-world rice leg is about 8.5% of home rice demand (growing to about 10-12% by 1965 on the free path) against v3's 8% ceiling; 1.5 (12%) keeps the normal-price path under the ceiling. ESTIMATE"
     tier: calibration

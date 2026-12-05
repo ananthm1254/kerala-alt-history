@@ -145,3 +145,36 @@ def test_t7_the_crawl_no_longer_costs_growth_and_package_a_reserves_are_repaid_i
     assert g7 > g0 - 0.01 and r7[-1]["unemp"] < r0[-1]["unemp"] + 0.03
     ra, ga = _look("pkg_a", tmp_path, 8)
     assert ra[-1]["ext_debt"] < 0.2 * max(x["ext_debt"] for x in ra) and ra[-1]["cover"] < 16.0 and ga > 0.03
+
+
+# ---- A3 bridge notes (V3-361, D-223): India's export tariff, the infra stocks and the hospital beds
+def test_a3_notes_levers_off_in_1962_on_from_1963():
+    L = Levers.load()
+    for k in ("econ_rs.india_export.on", "mode2.infra.on", "health.rust_beds.on"):
+        assert float(L.at(k, "1962-12")) == 0 and float(L.at(k, "1963-01")) == 1, k
+
+
+@pytest.mark.skipif(not APPROVED.exists(), reason="needs the approved 1962-12 state")
+def test_a3_notes_the_rust_plan_feeds_v3_roads_beds_and_the_india_tariff_reaches_rust():
+    import pickle
+    import kerala_sim.core_v3.year as Y
+    from kerala_sim.core_v3 import econ_rs_bridge as B
+    sim = pickle.loads(APPROVED.read_bytes())
+    Y.sync_levers(sim)
+    sim.levers.set("plan.gestation_scale", 0.15, "1963-01")
+    roads0, beds0 = float(sim.infra.roads), float(sim.health.B.sum())
+    for _ in range(26):
+        sim.step()
+    assert sim.infra.roads > roads0 + 100 and sim.infra.mw > 190.0
+    assert float(sim.health.B.sum()) > beds0
+    assert sim.state.hist["rs_beds_total"] > 0 and len(sim.state.hist["rs_infra_mult"]) == 3
+    # India's export tariff (india.tau_bar 0.3) reaches the Rust trade: the month's exports are lower than with tau_bar 0
+    ex = []
+    for tau in (0.0, 0.3):
+        s2 = pickle.loads(APPROVED.read_bytes())
+        Y.sync_levers(s2)
+        s2.levers.set("india.tau_bar", tau, "1963-01")
+        for _ in range(4):
+            s2.step()
+        ex.append(float(s2.m["rs_out"]["export_value"]))
+    assert ex[1] < ex[0]

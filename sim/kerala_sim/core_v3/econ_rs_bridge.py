@@ -262,6 +262,14 @@ def composites(sim, cat: dict, rd: dict) -> dict:
             fr = (1.0 + cf * float(ind["f"])) / (1.0 + cf * f0) - 1.0
             if fr != 0.0:
                 out["india.border_friction"] = fr
+        # 1963 builds A3 note (V3-361, D-223): the tariff India lays on Kerala's exports (m["india"]["tau_x"]: the base rate, Kerala's own tariff
+        # retaliated against and relations) and, with india.f_export_pass above 0, the border friction on them, as v3's export_factor has it
+        # (the rupee's value is the Rust region cross rate already). One wedge on the rupee price India pays.
+        if "india.export_tariff" in rd and (_v(sim, "econ_rs.india_export.on", 0.0) or 0.0) > 0.0:
+            pwr, cf = float(sim.L("india.f_export_pass")), float(sim.L("india.c_f"))
+            wedge = (1.0 + float(ind["tau_x"])) * (1.0 + pwr * cf * float(ind["f"])) / (1.0 + pwr * cf * float(sim.L("india.f_bar", cut))) - 1.0
+            if wedge != 0.0:
+                out["india.export_tariff"] = wedge
         # Milestone 9.5 (D-178 fix): v3's maritime ceiling on rest-of-world rice (row.cap_share, opened by the home price's premium over
         # the landed world price, V3-100), scaled by econ_rs.row_rice_cap_scale for the Rust engine's larger opening rest-of-world leg.
         if "world.row_rice_cap_share" in rd:

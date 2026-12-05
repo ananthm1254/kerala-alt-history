@@ -275,7 +275,14 @@ class HealthCore:
         for kk in ("beds", "phc", "nurses"):
             self.ring[kk].append(pidx)
         cb, cp, cn = (self.ring[kk].pop(0) for kk in ("beds", "phc", "nurses"))
-        self.B = (1.0 - dK) * self.B + self.gross["beds"] * cb * w
+        if "health.rust_beds.on" in sim.levers.t and float(L("health.rust_beds.on")) > 0.0 and "rs_beds_total" in h:
+            # V3-361 (mode 2): the beds the Rust Plan commissioned this month, spread by need; the Plan-index term is dropped (counted once)
+            tot = float(h["rs_beds_total"])
+            d_beds = max(tot - float(h.get("rs_beds_seen", 0.0)), 0.0)
+            h["rs_beds_seen"] = tot
+            self.B = (1.0 - dK) * self.B + self.gross["beds"] * w + d_beds * w
+        else:
+            self.B = (1.0 - dK) * self.B + self.gross["beds"] * cb * w
         self.P = (1.0 - dK) * self.P + self.gross["phc"] * cp * w
         self.N = (1.0 - float(L("health.dN"))) * self.N + self.gross["nurses"] * cn * wp
         edu = getattr(sim, "education", None)

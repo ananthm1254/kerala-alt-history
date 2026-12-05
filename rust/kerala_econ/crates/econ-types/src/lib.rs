@@ -1022,6 +1022,11 @@ pub struct MonthlyOutput {
     pub fx_retention_used: f64,
     /// D-222: external debt repaid early out of reserves above the ceiling this month (Rs lakh).
     pub ext_prepaid: f64,
+    /// D-223: the level gain the Plan's commissioned infrastructure gives productivity (`exp(tfp.infra_scale x ...)`) in agriculture and
+    /// industry, manufacturing and power, and services; 1 without `tfp.bounded_on`.
+    pub infra_mult_agri: f64,
+    pub infra_mult_mfg: f64,
+    pub infra_mult_serv: f64,
     /// W2 (D-219): the Plan's building grants (Rs lakh), the building part of the month's outlay, the financing throttle, the
     /// Provident Fund contribution and balance, and the physical stock commissioned so far: MW (hydro + thermal), hectares, km,
     /// kt a year, seats, beds; plus the cumulative real capital commissioned in the nine classes.
