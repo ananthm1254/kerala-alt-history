@@ -196,3 +196,74 @@ The Plan's purchases (Rs 3,737 lakh) fall within goods and works.
 **Bases differ.** The World budget is by department; the Rust Treasury is by economic type. The Rust corporation-tax line carries the residual
 heads (1963 builds A7). Ration money is outside the Rust Treasury from April 1962 (the Corporation), but inside the World's 1961 heads (the
 subsidy and the handling loss).
+
+### Halt 1 answered (user, 2026-12-06: "Go ahead with recommended")
+1 (a) 15% devaluation from September (`devaluation-1962-09`); 2 (a) credit talks; 3 (a) Plan at the 1961 level; 4 (a) no new tax; 5 (a) the
+Kudikidappukar Bill to a select committee; 6 (a) the Third Plan drafted by the Planning Board.
+
+**Rerun.** On resume the run ignored the steer: it was read from another checkout (V3-328, a breaking bug, fixed). It was rerun from January
+on seed 1962. January to June is identical, and the devaluation applies from September.
+
+## Halt 2: October 1962, the Sino-Indian war (planned, proposal D1)
+
+### 1. Since June
+| | Jun | Jul | Aug | Sep | Oct |
+|---|---|---|---|---|---|
+| Approval | 37.4% | 38.0 | 38.6 | 40.9 | 41.0 |
+| KSC / CPK intention | 40.9 / 31.2 | 41.1 / 31.2 | 41.3 / 31.1 | 42.0 / 30.7 | 42.2 / 30.2 |
+| Consumer prices | 413.9 | 412.9 | 412.4 | 413.4 | 413.6 |
+| Reserve cover (months) | 5.3 | 5.2 | 5.2 | 4.9 | 4.8 |
+| Exports (Rs lakh a month) | 830 | 1,073 | 1,011 | 1,138 | 1,253 |
+| Unemployment | 8.8% | 8.7 | 8.6 | 8.4 | 8.0 |
+
+- The KSC held Vamanapuram in July (N. A. Divakaran Asan, 56.4%).
+- The Appropriation (No. 2) and Finance Acts received assent on 12-13 August.
+- Six routine Acts were passed.
+- The Kudikidappukar Bill is in committee.
+
+After the devaluation, exports rose about a fifth. Prices rose 0.3%, which is understated (1963 builds A5).
+
+### 2. Proposals
+1. **The Kingdom's stance in the war** (20 October-21 November) and on India's Emergency (26 October).
+   - (a) **Sympathetic neutrality.**
+     - The Prime Minister speaks against the use of force to settle borders.
+     - A medical team and relief go to India, as with the Korea team.
+     - The Defence Force goes on alert on the northern frontier until the ceasefire.
+     - Opinion: a rally to the Government, approval +2 points for three months from November (`war-1962-11`, an opinion event).
+   - (b) Strict neutrality: a statement only, with no aid and no alert.
+   - (c) Open support for India: supplies and volunteers, a larger rally, and a strain with the Non-Aligned line of 1961.
+
+   **Recommended: (a).** It is close to the Non-Aligned line and to India as neighbour and market.
+
+   Engine limit: under the Rust engine there is no steer route for one-off spending, so the relief and the alert (about Rs 25 lakh, plus
+   Rs 10 lakh a month to the ceasefire) are carried within the existing heads, and the route goes to the 1963 builds.
+2. **The CPK's line** (canon).
+   - (a) **The CPK's leadership condemns the attack after a divided meeting**, with a minority that will not. As the CPI did on
+     1 November 1962, this seeds a split storyline for 1963-64.
+   - (b) The CPK refuses to condemn China.
+   - (c) No CPK line.
+
+   **Recommended: (a).** It is the real pattern, and it gives the 1964 split a cause. The engine cannot aim opinion at one party, so its
+   effect is text plus the rally of (1).
+3. **India's war economy:** India's prices and food in the coming months.
+   - (a) **The engine's own India path**, with no change.
+   - (b) Assume that India restricts rice to the Kingdom.
+
+   **Recommended: (a).** Nothing in the research shows a restriction (not verified either way), so the Food Zone levers stay as they are.
+4. **The Third Plan's draft outline (E1).** A look-ahead from October puts the Plan's size from August 1963 at:
+
+   | Size against the Second Plan's real level | GDP 1965 (Rs lakh) | Cover Dec 1965 | Unemployment Dec 1965 |
+   |---|---|---|---|
+   | 1.0 | 79,071 | 3.59 | 9.0% |
+   | 1.25 | 79,380 | 3.42 | 8.8% |
+   | 1.5 | 79,680 | 3.27 | 8.7% |
+
+   - (a) **The outline at 1.25 times**, with priorities power, industry and exports, and the Western credit (halt 1, 2) in its financing. It
+     is published in December, and the size and mix are settled at the June 1963 halt.
+   - (b) 1.0.
+   - (c) 1.5.
+
+   **Recommended: (a).** The engine's response to the Plan's size is weak (1963 builds A10), so the real case for a bigger Plan is stronger
+   than these figures show. Cover is the limit: at 1.5 it falls towards 3.3 months by 1965.
+
+Recommended: 1 (a), 2 (a), 3 (a), 4 (a).
