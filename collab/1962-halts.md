@@ -112,3 +112,87 @@ than the engine shows within a year, so the approval figures above are too kind 
 - The Plan scale's weak effect on output (3).
 
 Recommended: 1 (a), 2 (a), 3 (a), 4 (a), 5 (a), 6 (a).
+
+### Appendix (at the user's request, 2026-12-06): the budgets in detail
+**ME 1137, approved (World engine; `world-1961.../world/world.json` state.government.budget).** Spending Rs 7,554 lakh:
+
+| Head | Rs lakh |
+|---|---|
+| General administration and police | 2,109 |
+| Schools and the university | 908 |
+| Food department (handling loss) | 645 |
+| Ration subsidy | 467 |
+| Kerala Defence Force | 389 |
+| Public works | 300 |
+| Interest | 261 |
+| Health and research institutions | 195 |
+| Development Fund industry recapitalisation | 100 |
+| Panchayat grants (a tenth of land revenue) | 97 |
+| Development Fund projects' running costs | 76 |
+| High Range Colonisation Scheme | 48 |
+| Foreign service, dues and Reserve Bank | 43 |
+| Malaria, smallpox and cholera drives | 40 |
+| External debt service | 15 |
+| Tenancy tribunals and labour office | 11 |
+| Commodity boards and export cess | 11 |
+| Korea medical team | 3 |
+| **Non-Plan heads, subtotal** | **5,718** |
+| Annual Plan capital and recapitalisation (the balance) | 1,836 |
+
+The Annual Plan 1961-62 was Rs 2,498 lakh of resources at 0.8 of pace:
+
+| Plan head | Rs lakh |
+|---|---|
+| Industry | 523 |
+| Education | 320 |
+| Agriculture | 244 |
+| Health | 204 |
+| Irrigation | 167 |
+| Power | 167 |
+| Transport | 64 |
+| Housing and other | 58 |
+
+**Revenue** Rs 5,195 lakh: Rs 4,871 lakh before the year's measures and Rs 324 lakh of new tax steps. The World kept no revenue heads beyond
+abkari (Rs 487 lakh over 12 months) and land revenue (about Rs 974 lakh).
+
+**Financing of the deficit (Rs 2,536 lakh needed):**
+
+| Source | Rs lakh |
+|---|---|
+| Reserve Bank (monetised) | 1,856 |
+| External credit | 680 |
+| Market loans | 618 |
+| Ways and means advances | 63 |
+
+**ME 1138, draft (Rust Treasury, July 1962 to June 1963, levers as they stand).** Revenue Rs 5,726 lakh:
+
+| Head | Rs lakh |
+|---|---|
+| Customs (tariff) | 1,557 |
+| Corporation tax and residual heads (land revenue, stamps, other indirect, D-210) | 1,420 |
+| Sales tax | 895 |
+| Household direct taxes (income and agricultural income tax) | 850 |
+| Excise (abkari) | 492 |
+| State companies' dividends | 358 |
+| External grants and other | about 154 |
+
+Spending Rs 8,578 lakh, by economic type:
+
+| Type | Rs lakh |
+|---|---|
+| Public wage bill (all cadres) | 2,946 |
+| Goods and services | 2,370 |
+| Works | 1,300 |
+| Transfers to households | 1,225 |
+| Interest (of which external 153) | 738 |
+
+The Plan's purchases (Rs 3,737 lakh) fall within goods and works.
+
+- **Deficit:** Rs 2,852 lakh.
+- **External loan inflow:** Rs 680 lakh.
+- **External debt service:** Rs 274 lakh.
+- **The Corporation (off budget):** sales Rs 3,596 lakh against a cost of Rs 3,478 lakh, so a surplus of Rs 118 lakh, kept by it. No debt.
+
+**Bases differ.** The World budget is by department; the Rust Treasury is by economic type. The Rust corporation-tax line carries the residual
+heads (1963 builds A7). Ration money is outside the Rust Treasury from April 1962 (the Corporation), but inside the World's 1961 heads (the
+subsidy and the handling loss).
