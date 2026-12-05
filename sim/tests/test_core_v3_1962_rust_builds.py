@@ -115,13 +115,110 @@ def test_r1_grant_takeover_and_debt_ceiling_halt():
     assert any(k == "fsc_debt" for k, _ in sim.m["halts"])
 
 
-# ---- R5: V3-265 (the v3 rice price cycle at a December cut) does not exist in the Rust paddy price
-def test_r5_rust_paddy_price_has_no_december_cut_drift():
+# ---- R5 and R6: V3-265 and the checks A3, A5/C6, A6, C7, C12, C13, C18, C22 on the mode-2 path (V3-293, V3-294)
+@pytest.fixture(scope="module")
+def long():
     sim = build(seed=1962, levers=Levers.load())
-    p = []
-    for _ in range(36):
-        sim.step()
-        p.append(sim.state.hist["rs_ration_cost_rel"])
+    rows, cost = [], []
+    for _ in range(60):
+        rows.append(sim.step())
+        cost.append(sim.state.hist["rs_ration_cost_rel"])
+    return rows, cost
+
+
+def test_r5_rust_paddy_price_has_no_december_cut_drift(long):
+    _, p = long
     dec = [p[i] for i in (11, 23, 35)]
     assert all(abs(x - 1.0) <= 0.02 for x in dec), dec                              # v3's old path: 1.151, 1.099, 1.151
-    assert 0.97 < min(p) and max(p) < 1.03
+    assert 0.97 < min(p[:36]) and max(p[:36]) < 1.03
+
+
+def test_a3_ration_unit_cost_path_against_1960s_rice_prices(long):
+    """The ration's unit cost (the ration good's market price) moves with the rice market, not in a January-July jump (v3's old path
+    rose 22% in 1962): within 5% in 1962, and about +7% to 1966 (the real 1960s: stable to 1963, a rise of the order of 15% by 1966)."""
+    _, p = long
+    assert max(p[:12]) / min(p[:12]) < 1.05
+    assert 0.95 < p[11] / p[0] < 1.08
+    assert 0.98 < p[59] < 1.25
+
+
+def test_a6_credit_reaches_firms_1962_66(long):
+    rows, _ = long
+    assert rows[59]["loans"] > 2.0 * rows[0]["loans"] and rows[59]["credit"]["new_term"] > 0.0
+    inv = np.mean([r["I"] / r["gdp"] for r in rows[12:60]])
+    assert 0.10 < inv < 0.30, inv                                                   # private investment above 10% of output (v3's fault: under 10%)
+
+
+def _six(n, **kw):
+    L = Levers.load()
+    for k, (v, frm) in kw.items():
+        L.set(k.replace("__", "."), v, frm)
+    sim = build(seed=1962, levers=L)
+    return sim, [sim.step() for _ in range(n)]
+
+
+def test_a5_c6_tax_lines_follow_a_boom(monkeypatch):
+    """A 15% productivity boom raises nominal output 15%: the household income tax and the sales tax rise at least 0.6 as much (measured
+    0.73 and 0.76). The corporation tax, tariffs and the administered ration price stay flat (a finding, V3-294)."""
+    from kerala_sim.core_v3 import econ_rs_bridge as br
+
+    def run(boom):
+        if boom:
+            monkeypatch.setattr(br, "ext_tfp", lambda sim: [1.0] * 13 if sim.n_month() < 2 else [1.15] * 13)
+        sim = build(seed=1962, levers=Levers.load())
+        out = []
+        for _ in range(24):
+            r = sim.step()
+            out.append((r["gdp"], sim.m["revenue_lines"]["hh_tax"], sim.m["revenue_lines"]["sales_tax"]))
+        return np.mean(out[6:], axis=0)
+    base, boom = run(False), run(True)
+    g = boom[0] / base[0] - 1.0
+    assert g > 0.10
+    assert (boom[1] / base[1] - 1.0) / g > 0.6 and (boom[2] / base[2] - 1.0) / g > 0.6
+
+
+def test_c7_a_mid_year_tax_measure_is_collected_in_its_year():
+    _, base = _six(12)
+    rate = float(Levers.load().at("tax.sales.rate", "1962-07"))
+    _, up = _six(12, tax__sales__rate=(rate * 1.5, "1962-07"))
+    assert [r["tax_ind_cash"] for r in up[:6]] == [r["tax_ind_cash"] for r in base[:6]]
+    assert sum(r["tax_ind_cash"] for r in up[6:]) > 1.10 * sum(r["tax_ind_cash"] for r in base[6:])
+
+
+def test_c12_devaluation_passes_through_to_prices():
+    """A 30% devaluation in July 1962 raises consumer prices 2.5% to 16% a year later (India 1966: about 13% on 36%, with a drought;
+    Ceylon 1967: about 3% on 20%). Measured 3.3% at twelve months (pass-through 11%, the low end: logged in V3-294)."""
+    _, base = _six(24)
+    fm = float(Levers.load().at("fx.border_mult", "1962-07"))
+    _, dev = _six(24, fx__border_mult=(fm * 1.3, "1962-07"))
+    r = dev[17]["cpi"] / base[17]["cpi"] - 1.0
+    assert 0.025 < r < 0.16, r
+    assert dev[6]["cpi"] > base[6]["cpi"]
+
+
+def test_c13_foreign_aid_reaches_the_balance_of_payments():
+    _, base = _six(18)
+    _, aid = _six(18, aid__scale=(2.0, "1962-07"))
+    assert aid[11]["reserves"] > base[11]["reserves"] + 200.0 and aid[17]["cover"] > base[17]["cover"] + 0.3
+    assert abs(aid[11]["annual_rs"]["current_account_lakh"] - base[11]["annual_rs"]["current_account_lakh"]) < 50.0     # a capital-account flow
+
+
+def test_c18_a_dearer_ration_reaches_approval():
+    def run(**kw):
+        L = Levers.load()
+        for k, (v, frm) in kw.items():
+            L.set(k.replace("__", "."), v, frm)
+        sim = build(seed=1962, levers=L, politics=True, legislature=True, government=True)
+        return [sim.step() for _ in range(12)]
+    p = float(Levers.load().at("ration.price", "1962-04"))
+    base, dear = run(), run(ration__price=(p * 1.3, "1962-04"))
+    d = np.mean([y["approval"] - x["approval"] for x, y in zip(base[6:], dear[6:])])
+    assert d < -0.005, d                                                            # measured about -1.3 points
+
+
+def test_c22_ration_budget_line_follows_the_rule_in_force(year):
+    """At cost (the 1961 rule) the Treasury's ration line is 0: before April the cost less sales is within 3% of sales, and under the
+    Corporation the Treasury's line is its grant (0 by default)."""
+    _, rows = year
+    assert all(abs(r["ration_subsidy"]) < 0.03 * r["ration_sales"] for r in rows[:3])
+    assert all(r["ration_subsidy"] == 0.0 for r in rows[3:])

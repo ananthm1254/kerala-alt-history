@@ -439,6 +439,7 @@ def _report(sim, eng, out) -> None:
     export duties), bank credit to firms, and the year-annual outputs the Rust month can own (trailing-12-month real growth (from month 24), between-cell Gini,
     rice tonnes, remittances, the current account). `m["annual_rs"]` holds the second group; a column with no owner is not written."""
     m, st, h = sim.m, sim.state, sim.state.hist
+    m["revenue_lines"] = {k[4:]: float(out[k]) for k in ("rev_hh_tax", "rev_sales_tax", "rev_ration", "rev_tariff", "rev_corp_tax", "rev_soe_dividends", "rev_excise")}
     m["ration_sales"] = float(out["rev_ration"])
     m["ration_cost"] = float(out["ration_cost"])
     m["ration_subsidy"] = m["ration_cost"] - m["ration_sales"]
