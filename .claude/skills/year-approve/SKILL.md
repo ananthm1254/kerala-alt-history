@@ -22,6 +22,9 @@ checks each step. Model: the 1959 approval (commits "1959 month batch approved â
    note under each decision what was done on approval.
 4. **The World** (from 1962 on Core v3: `-m kerala_sim.core_v3.year approve RUN` writes `runs/v3-approved/YYYY-12/` and the indicators; no `world_approved/`): from `sim/`, `PYTHONPATH=. ../.venv/Scripts/python -m kerala_sim.world approve YYYY` builds `world_approved/` (never
    overwrites it). By-elections are held inside the World from 1956; `periods/seat_byelections.py YYYY` only for an older year.
+   From 1962: back up `runs/v3-approved/YYYY-12/sim.pkl`, which is not committed and is the next year's only start. Copy it outside the
+   worktree, e.g. `C:\Users\anant\kerala-video\v3-approved\`. Then confirm that `year.start_sim(YYYY+1)` loads it with `econ_rs.mode` 2.
+   By-elections are held inside v3 from 1962 (V3-321).
 5. **Load check:** `year_status.py` confirms no dead member is seated.
 6. **Indicators:** append the twelve months to `state/indicators.csv` in its columns: reserves are `ledger_rbk_reserves_lakh / 100`; the
    source string names the run and the approval date. New columns (accounts `acc_*`, finance `fin_*`) are the user's decision.
