@@ -20,7 +20,7 @@ checks each step. Model: the 1959 approval (commits "1959 month batch approved �
    "approved … (the batch approved DATE, user: …)"; remove any "waiting for the user" comments.
 3. **The year page:** "(draft, for the user)" → "(approved)"; "Decisions for you" → "Decisions for the user (all approved as …, DATE)";
    note under each decision what was done on approval.
-4. **The World:** from `sim/`, `PYTHONPATH=. ../.venv/Scripts/python -m kerala_sim.world approve YYYY` builds `world_approved/` (never
+4. **The World** (from 1962 on Core v3: `-m kerala_sim.core_v3.year approve RUN` writes `runs/v3-approved/YYYY-12/` and the indicators; no `world_approved/`): from `sim/`, `PYTHONPATH=. ../.venv/Scripts/python -m kerala_sim.world approve YYYY` builds `world_approved/` (never
    overwrites it). By-elections are held inside the World from 1956; `periods/seat_byelections.py YYYY` only for an older year.
 5. **Load check:** `year_status.py` confirms no dead member is seated.
 6. **Indicators:** append the twelve months to `state/indicators.csv` in its columns: reserves are `ledger_rbk_reserves_lakh / 100`; the

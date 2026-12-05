@@ -78,7 +78,7 @@ def main():
     ap.add_argument("run")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    year = a.run.split("-")[1] if a.run.startswith("world-") else a.run[:4]
+    year = a.run.split("-")[1] if a.run.startswith(("world-", "v3-")) else a.run[:4]      # v3-YYYY-01_... (Core v3, 1962 on) as world-YYYY-...
     out = Path(a.out) if a.out else ROOT / "collab" / "scratch" / f"{year}-months"
     for p in digest(a.run, out):
         print(p.relative_to(ROOT))

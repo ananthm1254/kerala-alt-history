@@ -11,7 +11,7 @@ World and close their year in December. Nothing copies their output to the year 
 pages missed it until the user asked.
 
 ## Steps
-1. **The table:** `python tools/year_annual.py YYYY`. Paste it under `## Annual engines` with a one-line source
+1. **The table:** `python tools/year_annual.py YYYY` (a 1962+ Core v3 run shows only the columns v3 owns; the rest are dashes, listed in the run's `summary.md`; do not fill them from memory). Paste it under `## Annual engines` with a one-line source
    (the run and the comparison run).
 2. **Read before you write.**
    - Know what each number is. Real growth is **total** real GDP growth (chained); income per head is GDP over the

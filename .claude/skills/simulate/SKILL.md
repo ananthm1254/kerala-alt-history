@@ -46,6 +46,19 @@ update this file and its constituent skills when you do. `sim/MONTHLY.md` keeps 
 | Where am I | `python ../tools/year_status.py YYYY` |
 | Levers and links in force | `python ../tools/lever_index.py --run RUN --month YYYY-MM [--grep RX \| --links \| --changed YYYY]` |
 
+**From 1962 the year runs on Core v3 (with the Rust engine, `econ_rs.mode` 2), not the World** (user, 2026-11-23, 2026-12-05). Same steps,
+other command lines (from `sim/`, `PYTHONPATH=".;../rust/kerala_econ/target/pymodule"`; `year.py` also adds that path itself):
+
+| Step | Command (v3) |
+|---|---|
+| Kickoff ensemble / proposal ensemble and plain run to June | `-m kerala_sim.core_v3.year kickoff YYYY --seeds 20` / `propose YYYY` → `runs/v3-kickoff-YYYY-sYYYY`, `runs/v3-propose-YYYY-sYYYY` |
+| The steering run | `-m kerala_sim.core_v3.year run YYYY [--stop-at YYYY-MM]` → `runs/v3-YYYY-01_YYYY-12-steer-sYYYY`; stops at each halt (budget month, campaign, major draw) and writes `halts/YYYY-MM.md` (the halt card; replaces `order_paper.py`) |
+| Resume after a halt | `-m kerala_sim.core_v3.year resume RUN` (RUN: id or path; the halt's answers go in `steer/YYYY.yaml` first) |
+| Checks | `-m kerala_sim.core_v3.year check RUN` (writes `check.md`; no `review.md`) |
+| Look-ahead | `-m kerala_sim.core_v3.year lookahead YYYY --to YYYY-MM` → `runs/v3-lookahead-YYYY-to-MM` |
+| Approve | `-m kerala_sim.core_v3.year approve RUN` → `runs/v3-approved/YYYY-12/` (the next year's start; indicators appended there) |
+| Month digests, annual table, status | `tools/month_digest.py v3-...`, `tools/year_annual.py YYYY` (columns with no v3 owner show as a dash), `tools/year_status.py YYYY` all read the v3 run dir |
+
 ## The cycle
 **Phase 0: Builds done.** `collab/BUILDS-BEFORE-YYYY.md` is worked (skill year-builds), the previous year is approved
 (`world_approved` exists), and no open `A-` item in `sim/ENGINES.md` blocks the year.

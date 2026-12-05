@@ -15,7 +15,7 @@ at a halt is decided by an engine draw. Since 1959 the year has halts (skill sim
 - The preview (`sim/runs/_pYYYY_preview`): the government agent's choices and frequencies, the senate, the next election, and, from
   `digest_seeds.json`, the **budget path, the deficits, the financing mix and the Reserve Bank** (`deficits`, `financing_mix`, `rbk`)
   until build B7 puts them into `world propose`.
-- `python -m kerala_sim.world propose YYYY` for the generated section.
+- `python -m kerala_sim.world propose YYYY` for the generated section (from 1962 on Core v3: `python -m kerala_sim.core_v3.year propose YYYY`, skill simulate).
 - `research/real/YYYY.md`: its correlation table and open questions.
 - `state/storylines.md`, the world-state "State at 1 January", `state/decisions.md` (user directions), `canon/long-range-outline.md`.
 - **The law in force:** the Acts register and the timeline for any Act the year might touch; the dated changes in

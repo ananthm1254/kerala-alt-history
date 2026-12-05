@@ -11,7 +11,7 @@ historian would. Model: `collab/pilot/1959-run-review.md` (findings R1-R12 with 
 
 ## Read
 - `summary.md`, the halts file and `proposals.json`.
-- `python -m kerala_sim.world check RUN` (from `sim/`) first: it writes `review.md` beside `check.md` with the mechanical items (the dead
+- `python -m kerala_sim.world check RUN` (from `sim/`; from 1962 on Core v3: `-m kerala_sim.core_v3.year check RUN`, which writes `check.md` only, no `review.md`) first: it writes `review.md` beside `check.md` with the mechanical items (the dead
   in later events, December-to-January jumps, flat columns, the kickoff band, menu facts). Read it, then hunt the rest.
 - `python ../tools/month_digest.py RUN`: one file a month, hidden items left out.
 - `indicators.csv`: every column, January against December, and against the previous year.

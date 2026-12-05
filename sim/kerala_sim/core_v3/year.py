@@ -35,6 +35,9 @@ from . import cuts, steer_v3
 from .tick import Sim, build, next_label
 
 SIMDIR = Path(__file__).resolve().parents[2]
+_PYMODULE = SIMDIR.parent / "rust" / "kerala_econ" / "target" / "pymodule"      # the unzipped Rust module (econ_rs.mode > 0 imports kerala_econ from here)
+if _PYMODULE.is_dir() and str(_PYMODULE) not in sys.path:
+    sys.path.append(str(_PYMODULE))
 RUNS = SIMDIR / "runs"
 FLAGS = dict(politics=True, legislature=True, government=True, land=True, society=True)
 SESSION_MONTH = {"spring": "02", "budget": "06", "winter": "11"}

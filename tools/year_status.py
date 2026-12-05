@@ -30,9 +30,16 @@ def front(p: Path) -> dict:
     return out
 
 
+V3_FROM = 1962                                  # from 1962 the year runs on Core v3 (python -m kerala_sim.core_v3.year); 1961 and earlier on the World
+
+
 def status(y: int) -> list[tuple[str, bool, str]]:
-    run = f"world-{y}-01_{y}-12-steer-s{y}"
-    prev = RUNS / f"world-{y - 1}-01_{y - 1}-12-steer-s{y - 1}" / "world_approved"
+    v3 = y >= V3_FROM
+    run = f"v3-{y}-01_{y}-12-steer-s{y}" if v3 else f"world-{y}-01_{y}-12-steer-s{y}"
+    if y - 1 >= V3_FROM:
+        prev = RUNS / "v3-approved" / f"{y - 1}-12"                     # the approved Sim pickle (core_v3.year approve)
+    else:
+        prev = RUNS / f"world-{y - 1}-01_{y - 1}-12-steer-s{y - 1}" / "world_approved"
     steer = ROOT / "sim" / "steer" / f"{y}.yaml"
     year_md = ROOT / "timeline" / str(y) / "_year.md"
     real = ROOT / "research" / "real" / f"{y}.md"
@@ -48,7 +55,11 @@ def status(y: int) -> list[tuple[str, bool, str]]:
     digests = sorted((ROOT / "collab" / "scratch" / f"{y}-months").glob(f"{y}-[01][0-9].md"))
     dead = []
     wa = RUNS / run / "world_approved" / "politics"
-    if wa.is_dir():
+    if v3:
+        ck = RUNS / run / "check.md"                                    # v3: dead office-holders are a check.md row (office-dead)
+        dead = re.findall(r"\| (?:error|warn) \| office-dead \| ([^|]*)\|", ck.read_text(encoding="utf-8")) if ck.is_file() else []
+        dead = [d.strip() for d in dead if d.strip()]
+    elif wa.is_dir():
         reg = {r["pid"]: r for r in csv.DictReader((wa / "politicians.csv").open(encoding="utf-8"))}
         mem = json.loads((wa / "state.json").read_text(encoding="utf-8"))["members"]
         dead = [s for s, m in mem.items() if str(reg.get(m["pid"], {}).get("status", "")).startswith("died")]
@@ -60,10 +71,11 @@ def status(y: int) -> list[tuple[str, bool, str]]:
         ("steering file", steer.is_file(), f"status {st.group(1) if st else '-'}"),
         ("year page", year_md.is_file(), ""),
         ("real-world research", real.is_file(), f"status {rs or '-'}"),
-        ("kickoff ensemble", (RUNS / f"kickoff-{y}-s{y}").is_dir(), f"kickoff-{y}-s{y}"),
+        ("kickoff ensemble", (RUNS / (f"v3-kickoff-{y}-s{y}" if v3 else f"kickoff-{y}-s{y}")).is_dir(), "v3-kickoff" if v3 else f"kickoff-{y}-s{y}"),
         ("proposal part 1 written", f"Year proposal {y}, part 1" in yt, ""),
         ("proposal approved", bool(re.search(r"Approved[^\n]{0,40}by the user", yt)), ""),
-        ("steering run", (RUNS / run / "world" / "world.json").is_file(), f"{run}; archives: {', '.join(archives) or 'none'}"),
+        ("steering run", ((RUNS / run / "months.json").is_file() and (RUNS / run / "state.json").is_file()) if v3
+         else (RUNS / run / "world" / "world.json").is_file(), f"{run}; archives: {', '.join(archives) or 'none'}"),
         ("by-election runs", (RUNS / f"elec-{y}-byelections-s{y}").is_dir(), "only if the run drew a death"),
         ("month digests", len(digests) == 12, f"{len(digests)} of 12"),
         # no month pages from 1960 (user, 2026-11-21): the year page's "## Chronology" instead
@@ -74,8 +86,9 @@ def status(y: int) -> list[tuple[str, bool, str]]:
         ("batch overview", f"The {y} month batch" in yt or f"The {y} batch" in yt, ""),
         ("batch approved", (f"The {y} month batch (approved)" in yt and mstat.count("approved") == 12) if y < 1960
          else f"The {y} batch (approved)" in yt, ""),
-        ("world_approved", (RUNS / run / "world_approved" / "world.json").is_file(), ""),
-        ("by-election winners seated", wa.is_dir() and not dead, f"dead members still seated: {', '.join(dead) or 'none'}"),
+        ("world_approved", (RUNS / "v3-approved" / f"{y}-12" / "approved.json").is_file() if v3
+         else (RUNS / run / "world_approved" / "world.json").is_file(), "v3: sim/runs/v3-approved" if v3 else ""),
+        ("by-election winners seated", (RUNS / run / "state.json").is_file() and not dead if v3 else wa.is_dir() and not dead, f"dead members still seated: {', '.join(dead) or 'none'}"),
         ("indicators appended", len(ind) == 12, f"{len(ind)} rows"),
         (f"State at 1 January {y + 1}", f"## State at 1 January {y + 1}" in ws, ""),
     ]
@@ -88,7 +101,7 @@ NEXT = [
     ("kickoff ensemble", "phase 1: run the kickoff ensemble and the preview"),
     ("proposal part 1 written", "phase 2: write proposal part 1 (skill year-proposal), then stop for the user"),
     ("proposal approved", "waiting for the user's decisions on the proposal"),
-    ("steering run", "phase 4: the builds, then the steering run"),
+    ("steering run", "phase 4: the builds, then the steering run (1962 on: python -m kerala_sim.core_v3.year run YYYY)"),
     ("month digests", "phase 4: review the run (skill run-review), then the digests"),
     ("month pages drafted", "phase 5: draft the month pages (years before 1960)"),
     ("chronology written", "phase 5: the year page's Chronology (skill simulate, phase 5)"),

@@ -51,11 +51,31 @@ def year_accounts(rdir: Path, S: dict, year: int) -> tuple[dict | None, str]:
 
 
 def steer_run(y: int) -> str:
-    return f"world-{y}-01_{y}-12-steer-s{y}"
+    return f"v3-{y}-01_{y}-12-steer-s{y}" if y >= 1962 else f"world-{y}-01_{y}-12-steer-s{y}"       # 1962 on: Core v3 (python -m kerala_sim.core_v3.year)
+
+
+def load_v3(run: str, year: int) -> dict | None:
+    """A Core v3 run dir (no world.json): the figures v3 puts in indicators.csv and months.json. Engines with no v3 owner show as a dash."""
+    rdir = RUNS / run
+    if not (rdir / "indicators.csv").is_file():
+        return None
+    rows = [r for r in csv.DictReader((rdir / "indicators.csv").open(encoding="utf-8")) if r["period"].startswith(str(year))]
+    num = lambda r, k: float(r[k]) if r.get(k) not in (None, "") else None
+    pops = [num(r, "population_m") for r in rows if num(r, "population_m") is not None]
+    out_lakh = sum(num(r, "econ_m_output_value_lakh") or 0.0 for r in rows)
+    last = rows[-1] if rows else {}
+    econ = {"gdp_crore": out_lakh / 100.0 if len(rows) == 12 else None, "poverty_pct": num(last, "hh_poverty_pct"),
+            "unemployment_pct": num(last, "labour_unemployment_pct")}
+    acc, acc_src = year_accounts(rdir, {}, year)
+    return {"acc": acc, "acc_src": acc_src, "pop_dec": pops[-1] if pops else None, "pop_mean": sum(pops) / len(pops) if pops else None,
+            "cbr": None, "cdr": None, "births": None, "deaths": None, "literacy": None, "lit_rows": [], "econ": econ, "rice": {},
+            "urban": last.get("urban_share_pct"), "plant": {}, "cap": {}, "pipeline": {}, "dev_projects": None, "dev_jobs": None, "sport": {}}
 
 
 def load(run: str, year: int) -> dict | None:
     rdir = RUNS / run
+    if run.startswith("v3-"):
+        return load_v3(run, year)
     wj = rdir / "world" / "world.json"
     if not wj.is_file():
         return None
