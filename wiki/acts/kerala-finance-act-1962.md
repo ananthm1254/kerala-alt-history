@@ -1,7 +1,8 @@
 ---
 title: Kerala Finance Act 1962
 type: act
-status: proposed
+status: approved
+approved: "2026-12-06"
 date: 1962-08-13
 tags: [tax, budget, law]
 related: [popular-assembly-of-kerala, chithira-thirunal, t-m-varghese, pattom-thanu-pillai, pattom-ministry-1961, second-five-year-plan-kerala, kerala-finance-act-1961, 1962-devaluation-of-the-kerala-rupee]

@@ -1,7 +1,8 @@
 ---
 title: Kerala Temple Entry (Extension) Act 1962
 type: act
-status: proposed
+status: approved
+approved: "2026-12-06"
 date: 1962-03-24
 tags: [temple-entry, caste, religion, law]
 related: [temple-entry-proclamation, constitution-of-kerala, communist-party-of-kerala, popular-assembly-of-kerala, pattom-ministry-1961, chithira-thirunal]
@@ -25,7 +26,6 @@ aliases: [Temple Entry (Extension) Act 1962, Temple Entry Extension Act]
 
 The **Kerala Temple Entry (Extension) Act 1962** (Act 9 of 1962), passed on 24 March 1962, extended temple entry to temples held under private and family trusts that are open to worshippers. Article 106 of the [[Constitution of Kerala|Constitution]] already opened every public temple to every Hindu; the Act closed the gap that Article left.[^r2]
 
-*This account follows the provisional reading of the 1962 run review (canon point C1) and awaits the user's approval.*
 
 ## Background
 Entry had been opened step by step: the Devaswom temples in 1925, and every public temple by the [[Temple Entry Proclamation]] of [[Chithira Thirunal]] on 12 November 1936. Private temples had stayed closed (see [[Temple Entry Proclamation]]). Article 106 of the Constitution opened every public temple to every Hindu. A private member's bill of the [[Communist Party of Kerala]] on the subject had lain before the House since 1953; the [[Pattom ministry (1961)|Government]] adopted it in 1962.[^r2][^y]
@@ -47,6 +47,6 @@ The Bill, in the name of O. Kunhiraman Channar, was taken into consideration on 
 ## References
 {{references}}
 
-[^r2]: `collab/1962-run-review.md`, R2 (recommended reading, canon C1; provisional); run `v3-1962-01_1962-12-steer-s1962`.
+[^r2]: `collab/1962-run-review.md`, R2, canon C1 (a), approved by the user 2026-12-06; run `v3-1962-01_1962-12-steer-s1962`.
 [^y]: Timeline, [[1962]], proposal section A and G3 (the Act of 24 March from a CPK bill of 1953).
 [^s]: Simulation run `v3-1962-01_1962-12-steer-s1962`, the Bill's record of stages and divisions.

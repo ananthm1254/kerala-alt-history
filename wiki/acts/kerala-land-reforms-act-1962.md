@@ -1,7 +1,8 @@
 ---
 title: Kerala Land Reforms Act 1962
 type: act
-status: proposed
+status: approved
+approved: "2026-12-06"
 date: 1962-03-12
 tags: [land, tenancy, ceiling, law]
 related: [kerala-land-reforms-bill-1961, land-reforms-commission, pattom-ministry-1961, s-sankaran, popular-assembly-of-kerala, communist-party-of-kerala, kerala-muslim-league, chithira-thirunal]

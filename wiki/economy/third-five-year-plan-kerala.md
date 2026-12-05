@@ -1,7 +1,8 @@
 ---
 title: Third Five-Year Plan (Kerala)
 type: economy
-status: proposed
+status: approved
+approved: "2026-12-06"
 date: 1962-12
 tags: [planning, economy, third-plan]
 related: [planning-board-of-kerala, second-five-year-plan-kerala, reserve-bank-of-kerala, pattom-thanu-pillai, 1962-devaluation-of-the-kerala-rupee]

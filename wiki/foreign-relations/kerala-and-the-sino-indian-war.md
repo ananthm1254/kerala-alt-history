@@ -1,7 +1,8 @@
 ---
 title: Kerala and the Sino-Indian War
 type: foreign-relations
-status: proposed
+status: approved
+approved: "2026-12-06"
 date: 1962-10-20
 tags: [war, india, china, neutrality, 1962]
 related: [pattom-thanu-pillai, pattom-ministry-1961, kerala-defence-force, communist-party-of-kerala, e-m-s-namboodiripad, a-k-gopalan, 1962-devaluation-of-the-kerala-rupee]

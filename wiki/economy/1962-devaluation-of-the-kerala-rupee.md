@@ -1,7 +1,8 @@
 ---
 title: 1962 devaluation of the Kerala rupee
 type: economy
-status: proposed
+status: approved
+approved: "2026-12-06"
 date: 1962-09
 tags: [devaluation, exchange-rate, reserve-bank, trade]
 related: [reserve-bank-of-kerala, pattom-thanu-pillai, pattom-ministry-1961, t-m-varghese, kerala-finance-act-1962, third-five-year-plan-kerala, second-five-year-plan-kerala]

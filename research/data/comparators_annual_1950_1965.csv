@@ -1,0 +1,81 @@
+year,country,gdppc_2011ppp,growth_pct,pop_m,source,tag
+1950,India,987.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1951,India,993.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1952,India,1003.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1953,India,1047.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1954,India,1071.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1955,India,1078.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1956,India,1117.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1957,India,1084.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1958,India,1141.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1959,India,1143.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1960,India,1200.0,,435.99,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1961,India,1208.0,3.72,446.565,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1962,India,1208.0,2.93,457.283,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1963,India,1242.0,5.99,468.139,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1964,India,1309.0,7.45,479.23,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1965,India,1229.0,-2.64,490.14,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1950,Sri Lanka,1997.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1951,Sri Lanka,2061.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1952,Sri Lanka,2093.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1953,Sri Lanka,2071.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1954,Sri Lanka,2066.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1955,Sri Lanka,2131.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1956,Sri Lanka,2091.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1957,Sri Lanka,2067.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1958,Sri Lanka,2074.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1959,Sri Lanka,2048.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1960,Sri Lanka,2064.0,,9.661,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1961,Sri Lanka,2050.0,,9.899,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1962,Sri Lanka,2067.0,3.82,10.144,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1963,Sri Lanka,2058.0,2.52,10.395,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1964,Sri Lanka,2104.0,3.91,10.653,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1965,Sri Lanka,2118.0,2.54,10.917,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1950,Malaysia,2485.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,W
+1951,Malaysia,2295.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,W
+1952,Malaysia,2345.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,W
+1953,Malaysia,2295.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,W
+1954,Malaysia,2375.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,W
+1955,Malaysia,2327.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,W
+1956,Malaysia,2399.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,W
+1957,Malaysia,2319.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,W
+1958,Malaysia,2252.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,W
+1959,Malaysia,2338.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,W
+1960,Malaysia,2439.0,,7.956,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",W
+1961,Malaysia,2538.0,7.6,8.164,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",W
+1962,Malaysia,2609.0,6.42,8.38,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",W
+1963,Malaysia,2660.0,7.34,8.602,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1964,Malaysia,2754.0,5.36,8.828,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1965,Malaysia,2876.0,7.68,9.056,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1950,South Korea,998.1,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1951,South Korea,990.8,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1952,South Korea,1038.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1953,South Korea,1316.7,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1954,South Korea,1372.7,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1955,South Korea,1411.3,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1956,South Korea,1382.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1957,South Korea,1466.8,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1958,South Korea,1517.9,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1959,South Korea,1555.7,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1960,South Korea,1547.7,,25.012,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1961,South Korea,1605.8,6.92,25.766,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1962,South Korea,1620.5,3.92,26.513,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1963,South Korea,1720.8,9.01,27.262,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1964,South Korea,1835.0,9.43,27.984,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1965,South Korea,1917.4,7.31,28.705,"MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database; growth/pop World Bank WDI NY.GDP.MKTP.KD.ZG, SP.POP.TOTL",S
+1950,Taiwan,1460.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1951,Taiwan,1513.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1952,Taiwan,1639.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1953,Taiwan,1728.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1954,Taiwan,1825.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1955,Taiwan,1895.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1956,Taiwan,1926.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1957,Taiwan,1997.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1958,Taiwan,2056.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1959,Taiwan,2118.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1960,Taiwan,2157.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1961,Taiwan,2228.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1962,Taiwan,2326.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1963,Taiwan,2463.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1964,Taiwan,2676.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S
+1965,Taiwan,2885.0,,,MPD2020 cgdppc via OWID grapher gdp-per-capita-maddison-project-database,S

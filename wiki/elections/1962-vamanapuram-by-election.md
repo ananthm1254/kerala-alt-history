@@ -1,7 +1,8 @@
 ---
 title: 1962 Vamanapuram by-election
 type: election
-status: proposed
+status: approved
+approved: "2026-12-06"
 date: 1962-07
 tags: [election, by-election, vamanapuram]
 related: [vamanapuram, kerala-state-congress, popular-assembly-of-kerala, pattom-ministry-1961, 1961-kerala-general-election, communist-party-of-kerala]
@@ -29,7 +30,7 @@ aliases: [Vamanapuram by-election 1962, 1962 Kerala by-election]
 The **1962 Vamanapuram by-election**, held in July 1962, filled the seat of [[Vamanapuram]] in the [[Popular Assembly of Kerala]], vacant since the death of R. K. Kunjan of the [[Kerala State Congress]] in November 1961. N. A. Divakaran Asan of the KSC held the seat with 56.4% of the vote on a turnout of 71.9%.[^j]
 
 ## Background
-The [[1961 Kerala general election]] had returned the KSC 79, the [[Communist Party of Kerala]] 63, the Muslim League 9 and the TTNC 9; the KSC-League coalition under [[Pattom Thanu Pillai]] held 88 of 160 seats. Kunjan's death in November 1961 left it with 87 of 159.[^ws]
+The [[1961 Kerala general election]] had returned the KSC 79, the [[Communist Party of Kerala]] 63, the Muslim League 9 and the [[Tamizh Makkal Katchi|TMK]] 9; the KSC-League coalition under [[Pattom Thanu Pillai]] held 88 of 160 seats. Kunjan's death in November 1961 left it with 87 of 159.[^ws]
 
 ## Result
 Divakaran Asan polled 56.4%, and the turnout was 71.9%. The Government's strength rose again to 88 of 160.[^j][^r11]

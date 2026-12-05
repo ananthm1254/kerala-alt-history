@@ -1,7 +1,8 @@
 ---
 title: 1962 Kerala Senate election
 type: election
-status: proposed
+status: approved
+approved: "2026-12-06"
 date: 1962-03
 tags: [election, senate]
 related: [senate-of-kerala, 1956-kerala-senate-election, kerala-state-congress, communist-party-of-kerala, tamizh-makkal-katchi, chithira-thirunal]
@@ -18,7 +19,7 @@ aliases: [1962 Senate election]
 |---|---|
 | Date | March 1962 |
 | Method | single transferable vote; 7 nominated on the Government's advice |
-| Senate after | KSC 34, CPK 9, independents 3, TTNC 2, Muslim League 2 |
+| Senate after | KSC 34, CPK 9, independents 3, TMK 2, Muslim League 2 |
 | Previous | [[1956 Kerala Senate election]] |
 
 </div>
@@ -38,7 +39,7 @@ After the renewal the [[Kerala State Congress]] held 34 seats, the [[Communist P
 
 ## Members returned
 Term to March 1968.[^s]
-- **Travancore:** A. V. Joseph Varkey and A. K. Pocker Kutty (CPK); E. Mani Mathai, T. Thomas Gnanamuthu, G. Mammu Sahib and P. Velayudhan (KSC); E. C. Sivan Nadar (TTNC); V. M. Chacko Pothen (independent).
+- **Travancore:** A. V. Joseph Varkey and A. K. Pocker Kutty (CPK); E. Mani Mathai, T. Thomas Gnanamuthu, G. Mammu Sahib and P. Velayudhan (KSC); E. C. Sivan Nadar ([[Tamizh Makkal Katchi|TMK]]); V. M. Chacko Pothen (independent).
 - **Cochin:** G. S. Kumaran and A. V. Thomas Thomas (KSC).
 - **Malabar:** [[E. M. S. Namboodiripad]], S. M. Hassan and R. M. Damodaran Warrier (CPK); A. N. Mammu Sahib and R. P. Govindan Nambisan (KSC); S. Seethi Moulavi (Muslim League).
 - **Canara:** R. K. Krishna Bhat and S. Ayisha Saheb (KSC).

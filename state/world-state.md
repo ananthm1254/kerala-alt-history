@@ -1,10 +1,10 @@
 # World State
 
-*As of: **1 January 1962** (approved 2026-11-22; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
+*As of: **1 January 1963** (approved 2026-12-06; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
-- **1962 cycle (2026-12-06), batch drafted, awaiting approval:** the first year on Core v3 with the Rust engine (econ_rs.mode 2). Run `v3-1962-01_1962-12-steer-s1962` (rerun r2 after V3-328); halts June and October answered (`collab/1962-halts.md`); run review `collab/1962-run-review.md`; batch and decisions C1-C3 in `timeline/1962/_year.md`. **Next:** the user's approval (skill year-approve: `-m kerala_sim.core_v3.year approve`, back up the approved pickle), then the 1963 builds (`collab/BUILDS-BEFORE-1963.md`, A12 the Third Plan's structural package first).
+- **1962 cycle (2026-12-06), approved (user: "approve as recommended"):** run `v3-1962-01_1962-12-steer-s1962` approved (`runs/v3-approved/1962-12`, backed up in `C:/Users/anant/kerala-video/v3-approved/1962-12`); indicators appended; "State at 1 January 1963" below; Act papers for the Land Reforms and Finance Acts. **Next:** the 1963 build session on `collab/BUILDS-BEFORE-1963.md` (A12 the Third Plan's structural package first), then the 1963 kickoff.
 - **1961 cycle (2026-11-22), approved (user: "Ok continue, approve as recommended"):** run `world-1961-01_1961-12-steer-s1961` approved (`world_approved`); indicators appended; "State at 1 January 1962" below; Act papers for Acts 20 and 23. **Next:** the build session on `collab/BUILDS-BEFORE-1962.md` (A1-A9, C1-C22, D1, M1-M6; skill year-builds), then the 1962 kickoff from `world-1961-01_1961-12-steer-s1961/world_approved`, with the Land Reforms Bill's shock copied into `sim/steer/1962.yaml`.
 - **1960 cycle (2026-11-21), approved (user: "All as recommended"):** run `world-1960-01_1960-12-steer-s1960` approved (`world_approved`); indicators appended; "State at 1 January 1961" below; Act papers for Acts 1, 3, 7 and 13. No month pages from 1960 (the year page's Chronology). **Next:** the build session on `collab/BUILDS-BEFORE-1961.md` (A1-A5, C11-C20, M1-M6; skill year-builds), then the 1961 kickoff from `world-1960-01_1960-12-steer-s1960/world_approved`.
 - **1959 cycle (2026-11-21), approved (halt pilot, `collab/pilot/1959-halt-format.md`):** the user approved the batch as recommended
@@ -153,6 +153,46 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1963 (approved 2026-12-06; batch 1962, run v3-1962-01_1962-12-steer-s1962, Core v3 with the Rust engine; the year page's Chronology)
+*From 1962 the economic figures are the Rust engine's (user, 2026-12-05). Several series change basis at the change of engine (1962 run review R5).*
+- **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC), at the head of the KSC-League coalition. The Cabinet is unchanged from 1961.
+  - **The House:** KSC 79, CPK 63, League 9, TMK 9. The Government is back at **88 of 160**: N. A. Divakaran Asan (KSC) held Vamanapuram in July (56.4%, turnout 71.9%).
+  - **Votes:** the Land Reforms Bill passed 138-9 (6 March); the Finance Act 83-71 (3 August).
+  - **Opinion:** approval **39.6%** (Dec; 33.9% in January, a peak of 41.0% in October); vote intention **KSC 41.8%, CPK 30.6%**.
+  - **Legislation:** **21 Acts** in 1962. The Acts with effects:
+    - the [[Kerala Land Reforms Act 1962]] (Act 4; in force 1 April);
+    - the [[Kerala Temple Entry (Extension) Act 1962]] (Act 9: temples of private and family trusts open to worshippers);
+    - the [[Kerala Finance Act 1962]] (Act 12; no new tax).
+  - **Before the House:** the CPK's Kudikidappukar Bill (August; select committee, with a promised hutment clause in the Land Reforms Act's first amendment); the TMK's Contractors (Blacklisting) Bill and the CPK's Homestead Rights Bill (November).
+- **Senate of Kerala:** the half renewal of March 1962 ([[1962 Kerala Senate election]]) left **KSC 34, CPK 9, IND 3, TMK 2, KML 2**. No one holds two seats. E. M. S. Namboodiripad and S. Seethi Moulavi entered. The next renewal is March 1965.
+  - The 35 elected seats keep the 1953 split (Travancore 16, Malabar 11, Cochin 4, Canara 4). Reapportionment after each census is to be built (1963 builds A16), and restructuring the divisions for minority representation is to be studied (D1).
+- **Constitution and what is due:** amendments now need two thirds of the House; the reserved seats lapse on 25 September 1971; the delimitation on the 1961 census is due for the 1966 election.
+- **Food:** the [[Kerala National Food Security Corporation]] has run the ration since 1 April 1962, at cost. In December it had **Rs 481 lakh** in cash and no debt.
+- **Planning:**
+  - The [[Second Five-Year Plan (Kerala)]]'s last Annual Plan (1962-63) is at the 1961 level. The Plan ends on 31 July 1963.
+  - The [[Third Five-Year Plan (Kerala)]] outline was published in December. It runs from 1 August 1963 and aims at one of the world's fastest-growing economies through structural change: seven pillars, about twice the Second Plan's real size, and a reserve floor of three months.
+  - The final size, financing and structural package are settled at the June 1963 halt (builds A12). Credit talks are open with the United States and the World Bank.
+- **Money and budget:**
+  - **Devaluation:** the [[1962 devaluation of the Kerala rupee|Kerala rupee was devalued 15%]] from 1 September: Rs 1.15 to the Indian rupee, about Rs 5.48 to the US dollar.
+  - **Budget:** the ME 1138 budget (July) draft is revenue about Rs 5,726 lakh and spending about Rs 8,578 lakh. The ration is off budget.
+  - **Calendar 1962 (Rust Treasury):** revenue Rs 6,558 lakh, spending Rs 9,186 lakh, balance **-3.5% of GDP**; taxes 6.8% of GDP. Public debt Rs 16,862 lakh (external Rs 2,194 lakh).
+  - **The RBK:** reserves **Rs 53.9 crore**, cover **4.3 months** (Dec). The current account was -3.9% of GDP. Bank loans rose 73% in the year (builds A14).
+- **Economy:** GDP **Rs 759 crore** at current prices, Rs 329 a head, **0.94 times India's**.
+  - **Growth:** real growth about **+2.4%** (estimate); real income per head about +0.6%.
+  - **Prices:** consumer index **415.7** (Dec; v3's basis); exports rose about a fifth after the devaluation.
+  - **Poverty and jobs:** poverty **41.8%** (year mean; 39.8% in December); unemployment **8.7%** (year mean, the engines' measure; 7.8% in December).
+  - **Rice:** harvest about **1.18 Mt**, on the approved series (C2).
+  - **Against the comparators** (2011 PPP, Kerala estimated): Kerala about $1,136 a head, against Malaya $2,609, Korea $1,621 and Taiwan $2,326.
+- **Society:**
+  - Population **23.27 M**; birth rate 33.4 and death rate 16.7 per 1,000; infant mortality 90 (v3 basis).
+  - Literacy 64.8% (adults).
+  - Sport: small teams at the Asian Games (Jakarta) and the Commonwealth Games (Perth), no medal.
+- **Foreign:**
+  - **The Sino-Indian war:** the Kingdom was sympathetically neutral. Pattom appealed to both sides to cease fighting and offered to mediate; relief and a medical team went to India, and the Defence Force was on alert on the northern frontier.
+  - **The CPK** declared its solidarity with China, undivided. Its electoral cost is left to the engines in 1963.
+  - India built its rocket range on its own soil; Thumba plays no part.
+- **Gaps:** devaluation pass-through, the Plan's weak response, the revenue basis, rice levels, bank credit, sport draws and the annual table for a Rust year are the 1963 builds (A5-A16).
 
 ## State at 1 January 1962 (approved 2026-11-22; batch 1961, run world-1961-01_1961-12-steer-s1961; no month pages, the year page's Chronology)
 - **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC), at the head of the **KSC-League coalition** formed 1 February

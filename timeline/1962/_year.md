@@ -1,8 +1,9 @@
 ---
 period: 1962
-status: proposed          # skeleton -> proposed (year proposal for the user) -> approved
+status: approved          # skeleton -> proposed (year proposal for the user) -> approved
+approved: "2026-12-06"
 summary: ""
-sim_runs: [v3-kickoff-1962-s1962, v3-propose-1962-s1962, v3-propose-1962-run, v3-lookahead-1962-to-12]
+sim_runs: [v3-1962-01_1962-12-steer-s1962, v3-kickoff-1962-s1962, v3-propose-1962-s1962, v3-propose-1962-run, v3-lookahead-1962-to-12]
 months: []   # no month pages from 1960 (user, 2026-11-21): the Chronology
 ---
 
@@ -260,7 +261,7 @@ halt gives them a voice before the outline.
 2. The steering run: `python -m kerala_sim.core_v3.year run 1962`, seed 1962. It halts at June (and earlier at any major draw). After
    June, `resume --stop-at 1962-10` for the war halt (D1).
 
-## The 1962 batch (draft, for the user)
+## The 1962 batch (approved)
 *Written by Claude (Opus 5.5), 2026-12-06. Run `v3-1962-01_1962-12-steer-s1962` (seed 1962; rerun r2 after the V3-328 fix). Run review:
 `collab/1962-run-review.md`. Halts: `collab/1962-halts.md`.*
 
@@ -301,7 +302,7 @@ halt gives them a voice before the outline.
 - Indices change basis at the change of engine (run review R5): the consumer index, teachers, hospital beds and the death rate.
 - India's war economy ran on the engine's own path.
 
-### Decisions for the user
+### Decisions for the user (all approved as recommended, 2026-12-06; user: "approve as recommended")
 1. **C1, the Temple Entry (Extension) Act 1962** (an old CPK bill passed as a government Act; Article 106 already opens public temples).
    - (a) **Keep it, as the Act that extends entry to temples under private and family trusts that are open to worshippers.**
    - (b) Treat it as void: the Acts are renumbered on the pages, and the run is left unchanged, since it is paper.
@@ -342,7 +343,7 @@ halt gives them a voice before the outline.
 - Mar (S): the half renewal of the [[Senate of Kerala]] by single transferable vote, with seven senators nominated on the Government's
   advice. KSC 34, CPK 9. No member holds two seats. See [[1962 Kerala Senate election]].
 - 12 Mar (◆): assent to the [[Kerala Land Reforms Act 1962]] (Act 4) and the Appropriation Act (Act 3).
-- 24 Mar (◆): assent to the [[Kerala Temple Entry (Extension) Act 1962]] (Act 9; C1, proposed).
+- 24 Mar (◆): assent to the [[Kerala Temple Entry (Extension) Act 1962]] (Act 9).
 - 1 Apr (◆):
   - the Land Reforms Act comes into force;
   - the [[Kerala National Food Security Corporation]] takes over the ration, at cost;
@@ -356,7 +357,7 @@ halt gives them a voice before the outline.
 - 6 Aug (S): the CPK brings in a Kudikidappukar (hutment dwellers) Bill. The Government sends it to a select committee, promising a
   hutment clause in the Land Reforms Act's first amendment.
 - 12-13 Aug (◆): assent to the Appropriation (No. 2) Act and the [[Kerala Finance Act 1962]] (Act 12).
-- 24 Aug-4 Sep (R/◆): the [[1962 Asian Games]] in Jakarta, with a small Kingdom team and no medal (C3, proposed).
+- 24 Aug-4 Sep (R/◆): the [[1962 Asian Games]] in Jakarta, with a small Kingdom team and no medal.
 - 1 Sep (◆): the [[1962 devaluation of the Kerala rupee]]: 15% against the Indian rupee, by Government order to the
   [[Reserve Bank of Kerala]].
 - 11 Oct (R): the [[Second Vatican Council]] opens, and the Kingdom's bishops attend.
@@ -369,8 +370,8 @@ halt gives them a voice before the outline.
 
   See [[Kerala and the Sino-Indian war]].
 - 26 Oct (R): India proclaims an Emergency.
-- Nov (S): the TTNC's Contractors (Blacklisting) Bill and the CPK's Homestead Rights Bill are brought in.
-- 22 Nov-1 Dec (R/◆): the Commonwealth Games in Perth, with a small Kingdom team and no medal (C3, proposed).
+- Nov (S): the TMK's Contractors (Blacklisting) Bill and the CPK's Homestead Rights Bill are brought in.
+- 22 Nov-1 Dec (R/◆): the Commonwealth Games in Perth, with a small Kingdom team and no medal.
 - 24-30 Nov (◆): assent to the Industrial Disputes (Second Amendment), District Boards (Third Amendment), Appropriation (No. 3) and
   Buildings (Lease and Rent Control) Acts.
 - 3 Dec (◆): assent to the Public Health (Amendment) Act, the year's 21st Act.
@@ -417,3 +418,20 @@ Source: run `v3-1962-01_1962-12-steer-s1962`, replayed for the year's totals (ru
   prices fell at the turn of the year (R5).
 - **Volumes:** Kerala's real income per head rose a little (about +0.6%), and India's fell (-0.6%). So Kerala gained in volume terms while
   losing at current prices.
+
+### Against the Asian comparators (from 1962)
+GDP per head in 2011 PPP dollars (Maddison Project 2020, `research/data/comparators_annual_1950_1965.csv`). Kerala is an **estimate**: the
+India figure times the Kerala/India ratio at current prices. Malaysia's figures before 1963 are taken to be Malaya's (*unchecked*).
+
+| Country | 1955 | 1960 | 1961 | 1962 | 1955-62 | Real GDP growth, 1962 |
+|---|---:|---:|---:|---:|---:|---:|
+| Kerala (est.) | 1,272 | 1,224 | 1,208 | **1,136** | per head about +4% (chained real) | about +2.4% |
+| India | 1,078 | 1,200 | 1,208 | 1,208 | +12% | 2.9% |
+| Ceylon | 2,131 | 2,064 | 2,050 | 2,067 | -3% | 3.8% |
+| Malaya / Malaysia | 2,327 | 2,439 | 2,538 | 2,609 | +12% | 6.4% |
+| South Korea | 1,411 | 1,548 | 1,606 | 1,621 | +15% | 3.9% |
+| Taiwan | 1,895 | 2,157 | 2,228 | 2,326 | +23% | not in WDI |
+
+Kerala stands at about 44% of Malaya's income per head (about 55% in 1955), 70% of Korea's and 49% of Taiwan's. Its own real income per
+head rose about 4% over 1955-62, against 12-23% for India, Malaya, Korea and Taiwan; only Ceylon did worse. This is the gap the Third Plan
+outline is aimed at.

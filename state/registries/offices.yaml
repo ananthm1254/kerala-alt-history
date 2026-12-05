@@ -206,6 +206,33 @@ senate:
     - {name: N. T. Unnikrishnan Unnithan, party: KSC, seat: Nominated, from: "1959-03-01", term_to: "1965-03", marker: ◆}
     - {name: M. O. Sivan Nadar, party: KSC, seat: Nominated, from: "1959-03-01", term_to: "1965-03", marker: ◆}
 
+    # The half elected and nominated March 1962 (timeline/1962/_year.md; v3-1962-01_1962-12-steer-s1962, approved 2026-12-06).
+    # No one holds two seats (V3-322): the four 1956-62 doubles retired with that half.
+    - {name: A. V. Joseph Varkey, party: CPK, seat: Travancore, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: A. K. Pocker Kutty, party: CPK, seat: Travancore, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: V. M. Chacko Pothen, party: IND, seat: Travancore, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: E. Mani Mathai, party: KSC, seat: Travancore, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: T. Thomas Gnanamuthu, party: KSC, seat: Travancore, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: G. Mammu Sahib, party: KSC, seat: Travancore, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: P. Velayudhan, party: KSC, seat: Travancore, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: E. C. Sivan Nadar, party: TMK, seat: Travancore, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: G. S. Kumaran, party: KSC, seat: Cochin, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: A. V. Thomas Thomas, party: KSC, seat: Cochin, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: S. M. Hassan, party: CPK, seat: Malabar, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: R. M. Damodaran Warrier, party: CPK, seat: Malabar, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: E. M. S. Namboodiripad, party: CPK, seat: Malabar, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: A. N. Mammu Sahib, party: KSC, seat: Malabar, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: R. P. Govindan Nambisan, party: KSC, seat: Malabar, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: S. Seethi Moulavi, party: KML, seat: Malabar, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: R. K. Krishna Bhat, party: KSC, seat: Canara, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: S. Ayisha Saheb, party: KSC, seat: Canara, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: P. Mani Mathew, party: KSC, seat: Nominated, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: G. M. Jacob Gnanamuthu, party: KSC, seat: Nominated, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: C. O. Sankaran, party: KSC, seat: Nominated, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: O. N. Vijayan Vaidyar, party: KSC, seat: Nominated, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: O. C. Bhaskaran Panicker, party: KSC, seat: Nominated, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: C. S. Padmanabhan Warrier, party: KSC, seat: Nominated, from: "1962-03", term_to: "1968-03", marker: ◆}
+    - {name: M. Chathan, party: KSC, seat: Nominated, from: "1962-03", term_to: "1968-03", marker: ◆}
 planning_board:
   title: Kerala Planning Board
   note: "Decided March 1952, in force May 1952 (approved J3a; timeline/1952/03.md, 1952/05.md). Advisory; the Prime Minister chairs. Team in office from January 1953 (approved B1-B3; timeline/1953/01.md, 1953/07.md). Drafted the First Five-Year Plan (Aug 1953 - Jul 1958)"
