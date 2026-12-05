@@ -27,6 +27,8 @@ aliases: [Land Reforms Bill 1961, Kerala Land Reforms Bill 1961]
 
 </div>
 
+The bill became the [[Kerala Land Reforms Act 1962]] (Act 4 of 1962; assent 12 March 1962, in force 1 April 1962).
+
 The **Kerala Land Reforms Bill, 1961** is the [[Pattom ministry (1961)|Government's]] bill on ceilings and tenancy. [[S. Sankaran]], Minister for Revenue and Land, introduced it in the [[Popular Assembly of Kerala]] on 2 November 1961, with leave granted 115-9. It goes to a select committee, which will report in the spring session of 1962. The Government intends it to pass by March 1962 and come into force on 1 April 1962.[^chron]
 
 ## Background
