@@ -7529,3 +7529,21 @@ levers:
     changes:
     - from: 1962-01
       value: 1
+  leg.const.two_thirds:
+    note: "V3-323 (1962 build P3, C21): 1 = a bill of kind constitutional or tagged constitution needs the ayes of two thirds of the Assembly's membership in its third-reading division (Constitution Art. 200: 107 of 160), always divided, and a Senate majority; a pinned bill is retaken five times then carried by the pin; 0 = such a bill passes as an ordinary bill (the 1961 reserved-seats amendment, 84-9 with 62 abstaining)"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1962-01
+      value: 1
+  leg.const.two_thirds_share:
+    note: "V3-323: the share of the Assembly's membership (members seated and vacant, not those voting) a constitutional bill needs; 2/3 per Art. 200"
+    tier: policy
+    unit: share
+    value: 0.666667
+  leg.consensus.max_controversy:
+    note: "V3-323: a constitutional bill whose controversy is at most this is a consensus bill: the parties whose line would be to abstain vote aye (the user, 2026-11-22: a reservation should have near-unanimous support). ESTIMATE"
+    tier: policy
+    unit: index
+    value: 0.3

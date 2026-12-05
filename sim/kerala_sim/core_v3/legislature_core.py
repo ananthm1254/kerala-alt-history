@@ -302,6 +302,11 @@ class LegislatureCore:
         fy = h.get("fy") or []
         if mo == 1 and len(fy) >= 12 and str(y) not in self.leg.fiscal:
             self.leg.set_fiscal(y, {"label": str(y), "unit": "lakh", "revenue": round(sum(x[0] for x in fy[-12:])), "expenditure": round(sum(x[1] for x in fy[-12:]))})
+        if float(sim.L("leg.const.two_thirds")) > 0:                             # V3-323: amendments of the Constitution need two thirds of the Assembly (from 1962-01)
+            self.leg.v3_rules = {"two_thirds": True, "two_thirds_share": float(sim.L("leg.const.two_thirds_share")),
+                                 "consensus_max": float(sim.L("leg.consensus.max_controversy"))}
+        else:
+            self.leg.__dict__.pop("v3_rules", None)
         self.leg.step((y, mo), sim.rng("legislature"), [])
         for a in self.leg.acts:
             if a.get("v3_posted"):

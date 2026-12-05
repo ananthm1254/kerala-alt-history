@@ -47,19 +47,30 @@ def lines(house, bill: Bill, sq, P: dict, government_motion: bool | None = None)
     return {k: party_line(house, k, bill, sq, P, government_motion) for k in house.parties}
 
 
+def consensus_lines(house, bill: Bill, sq, P: dict, ln: dict) -> dict:
+    """V3-323: the lines on a consensus bill. The opposition's reflex (aye above the band, no below it, plus the reflex against any government motion) is
+    taken off: each opposition party's line is its own utility's, and a party that would only abstain votes aye. A party that really loses by the bill
+    stays no; the governing parties keep their lines."""
+    own = lines(house, bill, sq, P, government_motion=False)
+    return {k: (v if (house.parties.get(k) or {}).get("gov") else ("aye" if own.get(k, v) in ("abstain", "aye") else own.get(k, v))) for k, v in ln.items()}
+
+
 def _rebel_p(d: float, P: dict) -> float:
     r = P["rebel"]
     return r["r0"] / (1.0 + math.exp(-(d - r["theta"]) / r["scale"]))
 
 
 def division(house, bill: Bill, sq, P: dict, rng, question: str, major: bool = False, walkouts=(),
-             line_override: dict | None = None, government_motion: bool | None = None) -> dict:
-    """One division of the Assembly. Returns counts, a by-party table, the named rebels and the result."""
+             line_override: dict | None = None, government_motion: bool | None = None, consensus: bool = False) -> dict:
+    """One division of the Assembly. Returns counts, a by-party table, the named rebels and the result. `consensus` (V3-323, Core v3 from 1962): a consensus
+    bill draws the ayes of the parties whose line is to abstain (the opposition's reflex is not to oppose, so their members vote with the House)."""
     w = weights(bill, P)
     s = bill.vec()
     ln = lines(house, bill, sq, P, government_motion)
     if line_override:
         ln.update(line_override)
+    if consensus:
+        ln = consensus_lines(house, bill, sq, P, ln)
     att = P["attendance"]["major" if major else "ordinary"]
     tally = {"aye": 0, "no": 0, "abstain": 0, "absent": 0, "walkout": 0}
     by = {}
@@ -119,12 +130,14 @@ def expected_support(house, bill: Bill, sq, P: dict) -> float:
     return ay / max(ay + no, 1e-9)
 
 
-def council_division(house, bill: Bill, sq, P: dict, rng, question: str, oppose_beyond: float | None = None) -> dict:
+def council_division(house, bill: Bill, sq, P: dict, rng, question: str, oppose_beyond: float | None = None, consensus: bool = False) -> dict:
     """The State Council: elected members follow their party's line; Crown nominees vote their own position. With `oppose_beyond`
     (the Senate's conventions, A-SN8), a member on a "no" line votes no only if the bill costs him more than that utility, else abstains."""
     w = weights(bill, P)
     s = bill.vec()
     ln = lines(house, bill, sq, P)
+    if consensus:                                                       # V3-323: as in division()
+        ln = consensus_lines(house, bill, sq, P, ln)
     tally = {"aye": 0, "no": 0, "abstain": 0, "absent": 0}
     by = {}
     for c in house.council:

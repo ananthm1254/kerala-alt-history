@@ -106,3 +106,32 @@ def test_p2_lever_off_keeps_the_senate():
     for _ in range(3):
         sim.step()
     assert sum(1 for m in sim.legislature.leg.senate["members"] if m["term_end"] == "1962-03") == 25
+
+
+# ---------------------------------------------------------------- P3 (V3-323): constitutional amendments by two thirds
+def _amend_sim(on=True):
+    sim, _ = year.start_sim(1962)
+    if not on:
+        sim.levers.set("leg.const.two_thirds", 0, "1962-01")
+    for c in (0.1, 0.6):
+        sim.legislature.introduce({"id": f"amend{int(c * 10)}", "title": "Constitution (Amendment)", "introduce": "1962-01", "kind": "constitutional", "controversy": c, "tags": ["constitution"]})
+    sim.step()
+    return sim
+
+
+def test_p3_two_thirds_consensus_bill_carries_and_a_contested_one_fails():
+    import numpy as np
+    sim = _amend_sim()
+    leg = sim.legislature.leg
+    assert leg.v3_rules["two_thirds"]
+    lo, hi = leg.bills["v3-amend1"], leg.bills["v3-amend6"]
+    d1 = leg._constitutional_division(lo, "1962-03-01", np.random.default_rng(1))
+    assert d1["need"] == 107 and d1["ayes"] >= 107 and d1["carried"] and d1["abstentions"] == 0     # the opposition's ayes, not abstentions
+    d2 = leg._constitutional_division(hi, "1962-03-01", np.random.default_rng(1))
+    assert d2["ayes"] < 107 and d2["ayes"] > d2["noes"] and not d2["carried"]                     # a bare majority is not enough
+
+
+def test_p3_lever_off_is_the_ordinary_path():
+    sim = _amend_sim(on=False)
+    leg = sim.legislature.leg
+    assert not hasattr(leg, "v3_rules") and not leg._const(leg.bills["v3-amend6"])

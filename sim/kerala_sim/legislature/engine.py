@@ -731,7 +731,10 @@ class Legislature:
             b.hours_left = self._stage_hours(b, "third")
         elif b.stage == "third":
             walk = self._stage_walkouts(b, iso, rng, "the third reading")
-            div = self._maybe_divide(b, iso, rng, "motion that the bill be passed", major=True, walkouts=walk)
+            if self._const(b):                                   # V3-323 (Core v3 from 1962): an amendment of the Constitution is always divided, two thirds of the Assembly
+                div = self._constitutional_division(b, iso, rng, walk)
+            else:
+                div = self._maybe_divide(b, iso, rng, "motion that the bill be passed", major=True, walkouts=walk)
             if div is not None and not div["carried"]:
                 self._defeated(b, iso, div)
                 return
@@ -893,6 +896,40 @@ class Legislature:
         self._count_div(div)
         return div
 
+    def _const(self, b) -> bool:
+        """V3-323: a bill the v3 rules treat as an amendment of the Constitution (`v3_rules` is set only by Core v3's legislature_core; the World never has it)."""
+        r = getattr(self, "v3_rules", None)
+        return bool(r and r.get("two_thirds") and (b.kind == "constitutional" or "constitution" in (b.tags or [])))
+
+    def _consensus(self, b) -> bool:
+        r = getattr(self, "v3_rules", None) or {}
+        return bool(r.get("two_thirds") and b.controversy <= float(r.get("consensus_max", 0.0)))
+
+    def _constitutional_division(self, b, iso, rng, walkouts=()) -> dict:
+        """V3-323 (C21; Constitution Art. 200): a Constitution (Amendment) Bill needs the ayes of two thirds of the Assembly's membership (107 of 160),
+        not a majority of those who vote; a consensus bill (controversy at most `leg.consensus.max_controversy`) draws the ayes of parties that would
+        only abstain. A pinned bill (the steering file's) is retaken up to five times and then carried by the pin, as in `_maybe_divide`."""
+        r = self.v3_rules
+        need = int(math.ceil(float(r["two_thirds_share"]) * len(self.house.members) - 1e-9))
+        cons = self._consensus(b)
+        q = "motion that the bill be passed (two thirds of the Assembly)"
+        div = V.division(self.house, b, self.sq, self.P, rng, q, major=True, walkouts=walkouts, consensus=cons)
+        div["need"] = need
+        div["carried"] = bool(div["ayes"] >= need and div["ayes"] > div["noes"])
+        if self._pinned(b) and not div["carried"]:
+            for _ in range(5):
+                div = V.division(self.house, b, self.sq, self.P, rng, q, major=True, walkouts=walkouts, consensus=cons)
+                div["need"] = need
+                div["carried"] = bool(div["ayes"] >= need and div["ayes"] > div["noes"])
+                if div["carried"]:
+                    break
+            if not div["carried"]:
+                div["carried"] = True
+                self._draw(iso, f"Pinned bill {b.title}: the two-thirds division lost on all retakes ({div['ayes']} ayes of {need} needed); carried by the steering pin", 1.0, "pinned")
+        b.divisions.append({"iso": iso, **{k: v for k, v in div.items() if k != "by_party"}, "by_party": div["by_party"]})
+        self._count_div(div)
+        return div
+
     def _count_div(self, div):
         self._month_stats["divisions"] += 1
         if self.session:
@@ -1012,12 +1049,12 @@ class Legislature:
         house_name = "Senate" if sen_mode else "State Council"
         hlink = f"{LINKS['senate']}|Senate" if sen_mode else f"{LINKS['council']}|State Council"
         div = V.council_division(self.house, b, self.sq, P, rng, f"{house_name}: motion that the bill be passed",
-                                 oppose_beyond=float(senate_cfg["oppose_beyond"]) if conv else None)
+                                 oppose_beyond=float(senate_cfg["oppose_beyond"]) if conv else None, consensus=self._const(b) and self._consensus(b))
         cs = f"{div['ayes']}–{div['noes']}"
         if not div["carried"] and self._pinned(b):         # T-0089 (A-LG-P1): a pinned bill is not delayed by the Senate (the steering pin)
             div["carried"] = True
             self._draw(iso, f"Pinned bill {b.title}: rejected {cs} in the {'Senate' if sen_mode else 'State Council'}; passed by the steering pin", 1.0, "pinned")
-        if not div["carried"] and sen_mode and b.kind == "constitutional":
+        if not div["carried"] and sen_mode and (b.kind == "constitutional" or self._const(b)) and not self._pinned(b):
             self._defeated(b, iso, div)          # amendments need both houses, with no override (C3)
             return
         if not div["carried"]:
