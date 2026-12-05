@@ -186,6 +186,11 @@ def _inputs(sim, eng) -> dict:
     lost = (m.get("hartals") or {}).get("lost")
     persons = np.maximum(to_engine_cells(st.cells.persons), 1.0)
     rain = m.get("rain_ratio")
+    if rain is not None and "econ_rs.rain_season_weight" in sim.levers.t and float(sim.L("econ_rs.rain_weight_on")) > 0.0:
+        # V3-363 (1963 builds A8): a month's rain matters to the crops in proportion to its share of the season's rain, so the dry months' swings are damped:
+        # ratio_eff = 1 + w_month (ratio - 1), w from the IMD normals (econ_rs.rain_season_weight).
+        w = float(np.asarray(sim.L("econ_rs.rain_season_weight"), float)[int(st.label[5:7]) - 1])
+        rain = 1.0 + w * (np.asarray(rain, float) - 1.0)
     queued = list(getattr(sim, "econ_rs_directives", None) or [])
     sim.econ_rs_directives = []
     return {

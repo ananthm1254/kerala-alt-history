@@ -201,3 +201,30 @@ def test_a5_a_30_percent_devaluation_lifts_prices_by_the_middle_of_the_real_rang
     assert 0.07 < d[17] / b[17] - 1.0 < 0.12
     b0, d0 = run(0.0, False), run(0.0, True)
     assert d0[17] / b0[17] - 1.0 < 0.05
+
+
+# ---- A8 (V3-363): the season-weighted rain ratio
+def test_a8_rain_weight_levers_and_dry_month_damping():
+    L = Levers.load()
+    w = [float(x) for x in L.at("econ_rs.rain_season_weight", "1963-01")]
+    assert len(w) == 12 and w[0] < 0.1 and w[5] == 1.0 and w[6] == 1.0 and all(0.0 <= x <= 1.0 for x in w)
+    assert float(L.at("econ_rs.rain_weight_on", "1962-12")) == 0 and float(L.at("econ_rs.rain_weight_on", "1963-01")) == 1
+
+
+@pytest.mark.skipif(not APPROVED.exists(), reason="needs the approved 1962-12 state")
+def test_a8_a_dry_january_swing_no_longer_moves_the_rust_crops():
+    import pickle
+    import kerala_sim.core_v3.year as Y
+    from kerala_sim.core_v3 import econ_rs_core as E
+    sim = pickle.loads(APPROVED.read_bytes())
+    Y.sync_levers(sim)
+    eng = E._engine(sim)
+    sim.state.label = "1963-01"
+    sim.m["rain_ratio"] = 0.04                                     # the January ratio that cut output by a third (seed 7000)
+    got = E._inputs(sim, eng)["rain_ratio"]
+    assert 0.9 < got < 1.0
+    sim.state.label = "1963-07"
+    sim.m["rain_ratio"] = 0.5
+    assert abs(E._inputs(sim, eng)["rain_ratio"] - 0.5) < 1e-9     # a monsoon month counts in full
+    sim.state.label = "1962-07"                                    # the 1962 year (lever off) is unweighted
+    assert abs(E._inputs(sim, eng)["rain_ratio"] - 0.5) < 1e-9

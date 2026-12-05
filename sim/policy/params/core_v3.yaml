@@ -7508,6 +7508,19 @@ levers:
     changes:
     - from: 1963-01
       value: 0.25
+  econ_rs.rain_weight_on:
+    note: "V3-363 (1963 builds A8, ENGINE FAULT, econ_rs.mode 2): 1 = v3's monthly rain ratio reaches the Rust engine damped by the month's weight in the crop season (econ_rs.rain_season_weight). 0 = the unweighted ratio (the 1962 year, shocks off; with shocks on, a dry-month ratio of 0.04 cut a January's output by a third). ON from 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  econ_rs.rain_season_weight:
+    note: "V3-363 (1963 builds A8): weight of each month's rain ratio for the Rust crops, January to December: min(1, the month's normal rain / the mean month's), from the IMD subdivision table's 1901-46 normals (mm: 16.7, 15.4, 38.8, 106.5, 230.6, 690.6, 743.8, 429.7, 228.5, 306.0, 183.1, 47.9; the mean month 253.1). A dry month's rain swing moves little of the crop (the weight is its share of the rain), a monsoon month's all of it. ESTIMATE of the form; the data are real"
+    tier: calibration
+    unit: weight
+    value: [0.066, 0.061, 0.153, 0.421, 0.911, 1.0, 1.0, 1.0, 0.903, 1.0, 0.723, 0.189]
   econ_rs.india_export.on:
     note: "V3-361 (1963 builds A3 notes, D-223, econ_rs.mode 2): 1 = India's tariff on Kerala's exports (india.tau_bar, relations, retaliation to Kerala's own tariff rise) and, with india.f_export_pass above 0, its border friction reach the Rust trade as india.export_tariff, dividing the rupee price of exports sold in India. OFF before 1963-01 (the approved 1962 year did not carry it; tau_x is 0 while relations are good)"
     tier: policy
