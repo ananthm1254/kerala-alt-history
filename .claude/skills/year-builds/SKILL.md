@@ -39,6 +39,25 @@ session. Model: `collab/BUILDS-BEFORE-1960.md` (sections A must-do, B halt machi
    simulate skill's "How an answer reaches the engines" table when a route changes (e.g. A2 makes ration cuts act; B1 gives a
    `declined` answer).
 
+## From 1963 (v3 with the Rust engine as the economic owner)
+- **Where a build goes:** an economic build is a Rust or bridge build (`rust/kerala_econ`, `econ_rs_core.py`, `econ_rs_bridge.py`),
+  because v3's economic cores do not run under mode 2 (`tick.ECON_STEPS`). A v3-only economic core would be dead code. Non-economic items
+  stay in v3. Map the file first, as in `collab/core-v3/V3-1962-BUILDS-MODE2.md`.
+- **Rust rules:**
+  - a D-n row in `rust/kerala_econ/DEVIATIONS.md` as well as V3-n;
+  - `cargo test`;
+  - rebuild the module and unzip the wheel to `target/pymodule` (`rust/kerala_econ/README.md`);
+  - mode 0 stays bit-identical.
+- **Tests:**
+  - from `sim/`, `PYTHONPATH=".;../rust/kerala_econ/target/pymodule"`.
+  - Tests that build a sim with `Levers.load()` get mode 0. Set `econ_rs.mode` 2 explicitly when a test is about the year cycle's
+    path (`_L2()` in `tests/test_core_v3_1962_rust_builds.py`).
+  - `test_mode0_bit_identical_60m` turns the year builds' switches off (`BUILDS_1962_SWITCHES`). Add a new year's switches there.
+- **Effects, not only neutrality:** each growth or policy lever gets a test that it moves output, prices or cover by a stated band
+  (1962: the Plan's size barely moved output, A10).
+- **Gemini:** design questions go to Neon in the notebook "Kerala Alt History Simulation Research"; prompts go in
+  `collab/core-v3/gemini/prompts-*.md`.
+
 ## At the end
 - The **full test suite** once (from `sim/`: `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup`; ask first if the user
   is running tests elsewhere). Never loosen a test to pass.

@@ -53,11 +53,15 @@ other command lines (from `sim/`, `PYTHONPATH=".;../rust/kerala_econ/target/pymo
 |---|---|
 | Kickoff ensemble / proposal ensemble and plain run to June | `-m kerala_sim.core_v3.year kickoff YYYY --seeds 20` / `propose YYYY` → `runs/v3-kickoff-YYYY-sYYYY`, `runs/v3-propose-YYYY-sYYYY` |
 | The steering run | `-m kerala_sim.core_v3.year run YYYY [--stop-at YYYY-MM]` → `runs/v3-YYYY-01_YYYY-12-steer-sYYYY`; stops at each halt (budget month, campaign, major draw) and writes `halts/YYYY-MM.md` (the halt card; replaces `order_paper.py`) |
-| Resume after a halt | `-m kerala_sim.core_v3.year resume RUN` (RUN: id or path; the halt's answers go in `steer/YYYY.yaml` first) |
+| Resume after a halt | `-m kerala_sim.core_v3.year resume RUN [--stop-at YYYY-MM]` (RUN: id or path; the halt's answers go in `steer/YYYY.yaml` first; the last `--stop-at` is kept, so pass `--stop-at YYYY-12` to finish; check each answer took) |
+| A planned stop that is not a session (e.g. a war) | `--stop-at YYYY-MM` on `run` or `resume` (v3 does not read `autonomy.stop_at`) |
 | Checks | `-m kerala_sim.core_v3.year check RUN` (writes `check.md`; no `review.md`) |
 | Look-ahead | `-m kerala_sim.core_v3.year lookahead YYYY --to YYYY-MM` → `runs/v3-lookahead-YYYY-to-MM` |
 | Approve | `-m kerala_sim.core_v3.year approve RUN` → `runs/v3-approved/YYYY-12/` (the next year's start; indicators appended there) |
 | Month digests, annual table, status | `tools/month_digest.py v3-...`, `tools/year_annual.py YYYY` (columns with no v3 owner show as a dash), `tools/year_status.py YYYY` all read the v3 run dir |
+
+**Mode 2 (the Rust engine) mechanics, routes for halt answers, card recipes and known weak spots: [v3-rust-notes.md](v3-rust-notes.md).
+Read it before the kickoff, at every halt card and before the run review.**
 
 ## The cycle
 **Phase 0: Builds done.** `collab/BUILDS-BEFORE-YYYY.md` is worked (skill year-builds), the previous year is approved
@@ -237,6 +241,9 @@ pause, so a rerun from January is the fallback.
 - 1950-58: annual engine output never reached the year page; a dead member named as a bill mover; a real party head killed by the life
   table; a data gap that made the high ranges Malayalam-speaking; an India comparison on the wrong series; an indicator whose name did
   not match its content (`econ_growth_per_head` is total growth).
+- 1962 (first year on v3 with Rust): the steer was read from another checkout and the June answers silently did not apply (V3-328, rerun);
+  the run's events listed no Acts (V3-327); the adapter's June card showed a budget of 0 (Rust owns the Treasury); the kickoff ensemble's
+  output was biased low by unweighted dry-season rain (A8); a look-ahead showed money alone cannot make the growth the user wants (A10, A12).
 - 1959: a proposal reopened a decision the user had taken; a halt proposal duplicated an Act in force; writers put void "Indian state of
   Kerala" lines and meta "open points" into page bodies; a project "stalled" one month and "finished" the next (C5); the engine seated one
   person in both Senate halves (C6).

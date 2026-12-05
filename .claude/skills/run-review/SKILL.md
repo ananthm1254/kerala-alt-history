@@ -40,6 +40,20 @@ historian would. Model: `collab/pilot/1959-run-review.md` (findings R1-R12 with 
 10. **Hidden items** never reach a digest or page unless exposed.
 11. **Continuity** with approved canon: the previous "State at 1 January", earlier pages, the Constitution, decisions already taken.
 
+### From 1962 (v3 with the Rust engine), also hunt (see `../simulate/v3-rust-notes.md`)
+- **Every halt answer took:** the lever's `changes` in the December pickle and `hist['steer_done']` (1962: the June answers had not, V3-328).
+- **Which figure wins:** quote Rust's figure. Where a v3 core is more robust (by season, division or class), say why and use it.
+- **Rust's known weak spots:**
+  - devaluation pass-through;
+  - the Plan's response;
+  - the revenue basis (the ration off budget from April 1962; the residual heads in the corporation-tax line);
+  - the cutover imports;
+  - rice (Rust paddy against v3's crop series against the approved harvest).
+- **Big moves in Rust's books:** bank loans, the current account, public and external debt, and the Corporation's cash and debt. Capture
+  the month outputs (wrap `econ_rs_core._write`, as for a halt card) when a total looks off.
+- **Bills the kernel passes that nobody asked for:** an old opposition bill resurfacing as a government Act. Settle its contents or drop
+  it.
+
 ## Triage each finding
 - **Breaking bug** (a crash, or a run that cannot go on; user 2026-11-21: only these are fixed mid-year): fix it; log an assumption in `sim/ENGINES.md`; add a test; run the full suite (ask first if the user is
   running tests elsewhere); archive the run (a move: `runs/_archive_world-YYYY-steer-sYYYY-rN`) and **rerun from January** on the same

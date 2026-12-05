@@ -145,3 +145,19 @@ Turning one on is a proposal decision: say what it changes (the D42 backtests: `
 (Constitution amendments need 107 of 160); `politics.reserved.lapse.on|until` (reserved seats' lapse, YYYYMM, 197109 after Act 7 of 1961; a renewal
 Act sets `until`); `land.feed.on|hh_class|politics|k_land|k_landlord` (land results into household classes and politics, the A9 links `land.links.hh_class`
 and `land.links.politics` on the v3 cores; the World's own `land.links.*` do not apply to v3).
+
+## Mode 2 levers most used at halts (from 1962; values in `sim/policy/params/core_v3.yaml`)
+| Lever | What | Default / in force |
+|---|---|---|
+| `year.econ_rs_mode` | the economic owner the year cycle sets from 1962-01 | 2 (Rust) |
+| `fx.border_mult` | the Kerala rupee's price of foreign currency against the peg; 1.15 = a 15% devaluation | 1.15 from 1962-09 (user, 1962 halt 1) |
+| `fx.follow_inr` | follow India's exchange-rate moves (June 1966) | 1 |
+| `fsc.on`, `fsc.borrow_source`, `fsc.opening_capital_lakh`, `fsc.debt_ceiling_lakh`, `fsc.grant_lakh`, `fsc.debt_takeover_lakh` | the Food Security Corporation | on from 1962-04; banks; 443; 1,200; 0; 0 |
+| `food.ration.subsidy_sunset_months`, `food.ration.subsidy_renewed_to` | a below-cost price lasts a quarter unless renewed | 3 |
+| `plan.scale` | the Annual Plan tranche against the 1961 level | 1.0 |
+| `plan.next.on/start/size/elast/alloc` | the Third Plan (from 1963-08; placeholders until the June 1963 halt) | 1, 1963-08, 1.0, 1.0, Second Plan mix |
+| `labour.emp_elasticity` | jobs' response to output | 0.5 from 1962-01 |
+| `econ_rs.tfp_drift_pa.agri/mfg/services` | baseline productivity trends | 0.007 / 0.012 / 0.008 |
+| `politics.byelection.months`, `leg.const.two_thirds_share`, `politics.reserved.until` | by-election lag, the amendment threshold, reserved seats' lapse | 6; two thirds of 160; 197109 |
+
+Routes, the levers' weak spots and the card recipes are in [v3-rust-notes.md](v3-rust-notes.md).

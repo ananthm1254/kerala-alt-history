@@ -57,6 +57,17 @@ pages missed it until the user asked.
 - Give each comparator's source in the table and keep India on one series across years (1959: Kerala/India 1.03 on the old-series
   per capita NNP).
 
+## From 1962 (v3 with the Rust engine)
+- **Sources:** Rust's figures by default (user, 2026-12-05); see `../simulate/v3-rust-notes.md`.
+  - The year's extras are in `months.json` under each month's record: `annual_rs` holds real GDP and growth, the between-cell Gini,
+    paddy tonnes, remittances and the current account.
+  - The Corporation's `fsc_*` and `ration_stock_months` are in `indicators.csv`.
+- **Unemployment:** the engines' measure (about 8-9%), with the prior year restated on that basis and the old narrow figure kept as a
+  note.
+- **Budget:** Rust's Treasury is by economic type and excludes the ration (the Corporation's books). Give the department view only where a
+  canon budget page needs it, with the bases named.
+- **GDP:** the plain steering run's sum of months. Never use the kickoff ensemble's level, which is biased low until the 1963 builds' A8.
+
 ## Checks
 - Population in the table matches `indicators.csv` (`population_m`). The birth and death rates come from the
   population engine for both years: don't mix the demography engine's `demog_*` with the population engine's

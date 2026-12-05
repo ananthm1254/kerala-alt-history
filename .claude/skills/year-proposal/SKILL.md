@@ -24,6 +24,9 @@ at a halt is decided by an engine draw. Since 1959 the year has halts (skill sim
 - `collab/BUILDS-BEFORE-YYYY.md`: what the build session finished, so the proposal can use it.
 
 ## Reading the ensembles
+- **From 1962 (v3 with Rust):** read the economy, the budget preview (from the Rust Treasury) and the trade path from the plain run
+  `lookahead YYYY --to YYYY-12` (shocks off, the canon basis), and politics from the kickoff bands; see `../simulate/v3-rust-notes.md`
+  for the ensemble bias, the revenue basis and the weak levers to flag in section G.
 - **Bands, never one seed.** Give probabilities.
 - **The economy barely varies between seeds** (C3): read politics and draws from the bands, the economy from one run, and say so.
 - Flag a result that looks wrong as a fault (section G), not as a finding.
