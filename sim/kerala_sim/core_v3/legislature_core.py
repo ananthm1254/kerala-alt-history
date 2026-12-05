@@ -270,6 +270,22 @@ class LegislatureCore:
             mb.minister = a["portfolio"]
             self.log.append(f"{label}: {mb.name} ({mb.party}, {mb.seat}) is sworn in as minister for {a['portfolio']}")
 
+    def _senate_renewal(self, sim) -> None:
+        """V3-322 (1962 build P2, A4/C7): in a month in which senators' terms end (the half renewals every three years: 1962-03 for the 1956 half), the
+        retiring half is elected by single transferable vote (legislature.senate.hold_election, as the World's engine did) with `bar_held`: a senator who keeps
+        his seat is never named to a second one (the 1959 renewal seated four people twice)."""
+        sen = getattr(self.leg, "senate", None)
+        label = sim.state.label
+        pw = getattr(getattr(sim, "politics", None), "pw", None)
+        if sen is None or pw is None or not any(m["term_end"] == label[:7] for m in sen["members"]):
+            return
+        from ..legislature import senate as SEN
+        evs = SEN.hold_election(self.leg, pw, int(label[:4]), int(label[5:7]), sim.rng("senate"), False, bar_held=True)
+        for e in evs:
+            self.log.append(f"{label}: {e['text']}")
+        pids = [m.get("pid") for m in self.leg.senate["members"]]
+        sim.state.hist.setdefault("senate_renewals", []).append({"label": label, "members": len(pids), "duplicates": len(pids) - len(set(pids))})
+
     def step(self, sim) -> None:
         """End of the month: the kernel sits (sessions on its own calendar); a bill that has become an Act is registered with its effects."""
         s, h, m = sim.state, sim.state.hist, sim.m
@@ -278,6 +294,8 @@ class LegislatureCore:
         if float(sim.L("leg.vacancy.on")) > 0:                                   # V3-321: dead flags, vacant portfolios, a dead Speaker (from 1962-01)
             from . import vacancy_v3
             vacancy_v3.house_vacancies(sim, self)
+        if float(sim.L("leg.senate.renew.on")) > 0:                              # V3-322: the Senate's half renewal, no person in two seats (from 1962-01)
+            self._senate_renewal(sim)
         if m.get("approval") is not None:
             self.leg.house.approval = float(m["approval"])
             self.leg.house.unrest = float(m.get("unrest", self.leg.house.unrest))

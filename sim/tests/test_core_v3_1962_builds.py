@@ -83,3 +83,26 @@ def test_p1_a_dead_minister_is_replaced_by_the_appointment_rule():
     assert len(holders) == 1 and holders[0].pid != fin.pid and not holders[0].dead
     assert holders[0].party in house.gov
     assert any("has died" in t and "Finance" in t for t in sim.legislature.log)
+
+
+# ---------------------------------------------------------------- P2 (V3-322): the 1962 Senate renewal, no person in two seats
+def test_p2_senate_renewal_1962_seats_no_one_twice():
+    sim, _ = year.start_sim(1962)
+    before = [m.get("pid") for m in sim.legislature.leg.senate["members"]]
+    assert len(before) - len(set(before)) == 4                                   # the 1959 duplicates, at the cut
+    for _ in range(3):
+        sim.step()                                                           # to 1962-03
+    sen = sim.legislature.leg.senate["members"]
+    pids = [m["pid"] for m in sen]
+    assert len(sen) == 50 and len(pids) == len(set(pids))
+    assert sum(1 for m in sen if m["term_end"] == "1968-03") == 25 and not any(m["term_end"] == "1962-03" for m in sen)
+    assert sim.state.hist["senate_renewals"][0]["duplicates"] == 0
+    assert len(sim.legislature.leg.house.council) == 50
+
+
+def test_p2_lever_off_keeps_the_senate():
+    sim, _ = year.start_sim(1962)
+    sim.levers.set("leg.senate.renew.on", 0, "1962-01")
+    for _ in range(3):
+        sim.step()
+    assert sum(1 for m in sim.legislature.leg.senate["members"] if m["term_end"] == "1962-03") == 25

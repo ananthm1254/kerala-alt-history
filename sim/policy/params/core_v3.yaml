@@ -7521,3 +7521,11 @@ levers:
     changes:
     - from: 1962-01
       value: 1
+  leg.senate.renew.on:
+    note: "V3-322 (1962 build P2, A4/C7): 1 = the Senate's half renewal is held in a month when senators' terms end (1962-03: the 1956 half, by STV in the four divisions, nominees by the governing party's advice), and a senator who keeps his seat is never named to a second one; 0 = no Senate election in v3 (the Senate stays as at the cut)"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1962-01
+      value: 1

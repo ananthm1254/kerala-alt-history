@@ -108,17 +108,18 @@ def class_sizes(C: dict) -> dict:
     return out
 
 
-def _name_members(members: list, pw, year: int, rng) -> None:
+def _name_members(members: list, pw, year: int, rng, held: frozenset = frozenset()) -> None:
     """A-SN10 (2026-11-03): give each new senator a person from the politicians registry. An elected senator is a member of his party
     who sat or stood for a seat in his division and holds no Assembly seat; if none is left, a new person (◆). A nominee is a new
-    public figure (◆) of the appointing party's communities. Each is noted in the registry."""
+    public figure (◆) of the appointing party's communities. Each is noted in the registry. `held` (V3-322): pids of senators who keep their seats;
+    none of them is named again (no person holds two Senate seats)."""
     import pandas as pd
     from ..politics import candidates as cand
     reg = getattr(pw, "reg", None)
     if reg is None or members is None:
         return
     sitting = {v.get("pid") for v in (getattr(pw, "members", {}) or {}).values()}
-    taken = set(sitting) | {m.get("pid") for m in members if m.get("pid")}
+    taken = set(sitting) | {m.get("pid") for m in members if m.get("pid")} | set(held)
     seat_div = dict(zip(pw.E.seats["name"], pw.E.seats["division"])) if getattr(pw, "E", None) is not None else {}
     for m in members:
         if m.get("pid"):
@@ -145,9 +146,10 @@ def _name_members(members: list, pw, year: int, rng) -> None:
     pw.reg = reg
 
 
-def hold_election(leg, pw, year: int, month: int, rng, first: bool) -> list[dict]:
+def hold_election(leg, pw, year: int, month: int, rng, first: bool, bar_held: bool = False) -> list[dict]:
     """Elect the senate (every seat at the first election) or the retiring half; update ``leg.senate`` and the
-    House's council. Returns event dicts in the legislature's wording style."""
+    House's council. Returns event dicts in the legislature's wording style. ``bar_held`` (V3-322, Core v3 from 1962): a sitting senator
+    who keeps his seat is not drawn again for a new one."""
     C = load()
     house = leg.house
     iso = f"{year}-{month:02d}-01"
@@ -200,7 +202,7 @@ def hold_election(leg, pw, year: int, month: int, rng, first: bool) -> list[dict
                     m["term_end"] = f"{year + 6}-{month:02d}"
             new += noms
             lots["nominated"] = {adv: seats_nom}
-    _name_members(new, pw, year, np.random.default_rng([year, month, 10]))      # its own stream: naming moves no other draw
+    _name_members(new, pw, year, np.random.default_rng([year, month, 10]), frozenset(m.get("pid") for m in keep if m.get("pid")) if bar_held else frozenset())      # its own stream: naming moves no other draw
     sen["members"] = keep + new
     sen["history"].append({"iso": iso, "first": first, "by_division": {d: dict(r) for d, r in lots.items()}})
     leg.senate = sen
