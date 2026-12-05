@@ -69,3 +69,17 @@ Evidence: `sim/backtests/miracle-1960-66/REPORT.md`. Deferred from the 1961 buil
 ## Status
 | Item | Status |
 |---|---|
+| (all) | **Re-scoped 2026-12-05 for Core v3 with the Rust engine live** (user: "take those into consideration and do the build"): work list and mapping in `collab/core-v3/V3-1962-BUILDS-MODE2.md` (R1-R7, P1-P6). Economic items are built in the Rust engine or the bridge, since v3's economic cores do not run under econ_rs.mode 2 |
+| A7 | Done in Rust (R1): `fsc.rs`, levers `fsc.*`, sunset `food.ration.subsidy_sunset_months`; 32868bcb (V3-292, D-215) |
+| A3, A5/C6, A6, C7, C12, C13, C18, C22 | Checked on the mode-2 path (R6), all pass; 3569af72 (V3-294) |
+| A9 | Land feed built (P5, 1ec5b45a, V3-325); the other A9 links not rechecked under mode 2 (carried to 1963) |
+| A4 | Done (P2, 2bad8cee, V3-322) |
+| C15, C20, C21 | Done (P4 7244103e V3-324; P1 7cdac97e V3-321; P3 b3715887 V3-323) |
+| D1 | Done earlier (V3-264: year.py carries open pinned bills) |
+| V3-111 / V3-265 rice cycle | n/a under mode 2: the Rust paddy price has no December-cut drift (R5, e85e12b7, V3-293) |
+| G6 jobs | Lever `labour.emp_elasticity` 0.5 (R4, dd0ec181, V3-295, D-216); the remaining rise is the growth question |
+| Reporting | Mode-2 write-back gaps filled, cutover unemployment matched (R2, R3, 32868bcb, V3-290/291); tools and skills on v3 (P6, 53b51dcc, V3-320); the year cycle sets the mode (V3-326, 1916b7b4) |
+| A1, A2 | Deferred to 1963 (no 1962 canon event; A2 needs a Rust sub-treasury design) |
+| C1-C14, C16, C17, C19, M1-M6 | n/a under v3 (World-engine faults) or later, as mapped in `collab/core-v3/V3-1962-PLAN.md` section 2 |
+
+Worked 2026-12-05; full suite 4 failures, all pre-existing at 26dc2a51. Next: the 1962 kickoff (skill simulate, `python -m kerala_sim.core_v3.year`).
