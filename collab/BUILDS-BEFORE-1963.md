@@ -20,12 +20,21 @@ The fixes and builds found while running 1962 go in this list, for the build ses
 | A13 | `tools/year_annual.py` reads a mode-2 year: it takes v3 posts (empty under Rust) and shows blanks; read the Rust month outputs (`annual_rs`, Treasury, trade, debt, banks) and the v3 cores' reporters (education, health) into the table, and export `annual_rs` into `months.json` | the year page | 1962 run review |
 | A14 | Bank credit +73% in 1962 (loans Rs 3,919 to 6,788 lakh): check Rust's opening loan book and the term-credit rule against 1960s bank credit growth | credit and money | 1962 run review R3 |
 | A15 | The sport core gives expected medals, not drawn placings: draw them (keyed by seed and Games) | sport pages | 1962 run review R9 |
+| A16 | **Senate reapportionment after each census** (user, 2026-12-06):
+  - measure the gap between the 1953 split (Travancore 16, Malabar 11, Cochin 4, Canara 4) and the 1961 census shares;
+  - add the division populations to the run outputs;
+  - build the reapportionment (largest remainder over the 35 elected seats) as a dated lever set by the Delimitation Commission's report;
+  - the canon questions go to the user: who does it (the Commission, or an amendment, since Article 200 now needs two thirds) and from when (the 1965 half renewal or later) | the Senate | user, 2026-12-06 |
 
 ## B. Halt machinery
 
 ## C. Smaller
 
 ## D. Method
+- **D1. Division restructuring study** (user, 2026-12-06; for a future year, not 1963). Split or redraw the four divisions to give minority groups more weight (for example a Malabar split, a Muslim-majority or Tamil-majority unit, and Canara's Kannada and Tulu areas).
+  - First, review the code: the four divisions are hard-wired in about 67 engine files (Python and Rust) and 57 parameter files, covering seats, Senate seats, the cells, land law by division, the atlas and the registries.
+  - Then a design note (`sim/design/`) with options, the cost of each and a migration path. Approved years stay on the four divisions.
+  - The canon decisions are the user's.
 
 ## Status
 | Item | Status |
