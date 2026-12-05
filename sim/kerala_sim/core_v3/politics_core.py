@@ -52,6 +52,7 @@ class PoliticsCore:
         h["peff_prev"] = Peff0
         h["csa_prev"] = (s.cells.cons / seasf) / np.maximum(P, 1e-9)
         h["gdp_hist"] = []
+        h["roll_base"] = P.sum(axis=(1, 3)).copy()                                 # V3-321: persons by division and community at the cut (the January roll's base)
         if sim.cut == DEFAULT:
             self.g_cut = 0.0145                                                   # the World's 1961 real growth (1.45 percent)
         else:                                                                     # V3-73: the World's real growth in the cut year
@@ -131,6 +132,12 @@ class PoliticsCore:
         if self.elections is not None:                                            # V3-74: the campaign window and the general election (steer only)
             self.elections.after_step(sim, pw)
             self.elections.maybe_run(sim, self)
+        if float(sim.L("politics.rolls.on")) > 0:                                 # V3-321: the January roll revision (from 1962-01)
+            from . import vacancy_v3
+            vacancy_v3.january_roll(sim, self)
+        if float(sim.L("politics.byelection.on")) > 0:                            # V3-321: deaths vacate seats; by-elections follow (from 1962-01)
+            from . import vacancy_v3
+            vacancy_v3.byelections(sim, self)
         W = pw.E.W
         byk = (pw.G * W).sum(axis=(0, 1, 3)) / np.maximum(W.sum(axis=(0, 1, 3)), 1e-12)
         m["approval"] = float(pw.approval())

@@ -242,7 +242,8 @@ def halt_card(sim: Sim, rec: dict, halts: list, run: Path) -> Path:
     lines = [f"# Halt card {s.label}", "", "## What fired"] + [f"- **{k}**: {t}" for k, t in halts]
     lines += ["", "## The month's figures", f"- GDP Rs {rec['gdp']:,.0f} lakh; CPI {rec['cpi']:.1f}; cover {rec['cover']:.2f} months; reserves Rs {rec['reserves']:,.0f} lakh",
               f"- unemployment {100 * rec['unemployment']:.1f}%; poverty {100 * rec['poverty']:.1f}%; approval {100 * float(rec.get('approval') or 0):.1f}%",
-              f"- ration price Rs {float(m['P_r']):.2f}; rice price index {float(m['p'][0]):.3f}; ration sales Rs {rec['ration_sales']:,.0f} lakh; subsidy Rs {rec['ration_subsidy']:,.0f} lakh",
+              (f"- ration price Rs {float(m['P_r']):.2f}; rice price index {float(m['p'][0]):.3f}; " if "P_r" in m and "p" in m else "- ration and rice prices: the Rust engine's (not in v3's month); ")      # econ_rs.mode 2 has no v3 price vector
+              + f"ration sales Rs {rec['ration_sales']:,.0f} lakh; subsidy Rs {rec['ration_subsidy']:,.0f} lakh",
               f"- government: {', '.join(house.gov)} under {house.pm}; deficit this month Rs {float(m.get('gov_deficit', 0.0)):,.0f} lakh"]
     if any(k in ("session",) for k, _ in halts):
         rev, spd = sum(x[0] for x in fy), sum(x[1] for x in fy)

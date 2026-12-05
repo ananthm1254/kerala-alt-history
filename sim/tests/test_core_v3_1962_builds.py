@@ -28,3 +28,58 @@ def test_p6_year_annual_steer_run_names_switch_at_1962():
     import year_annual
     assert year_annual.steer_run(1962).startswith("v3-1962")
     assert year_annual.steer_run(1961).startswith("world-1961")
+
+
+# ---------------------------------------------------------------- P1 (V3-321): vacancies, by-elections, vacant portfolios, the January roll
+import pytest  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def p1():
+    on, _ = year.start_sim(1962)
+    pre = (on.legislature.leg.house.size(), float(on.politics.pw.E.W.sum()))
+    on.step()
+    jan = (float(on.politics.pw.E.W.sum()), [t for t in on.legislature.log if t.startswith("1962-01")])
+    for _ in range(6):
+        on.step()                                                          # to 1962-07
+    off, _ = year.start_sim(1962)
+    for lv in ("politics.byelection.on", "politics.rolls.on", "leg.vacancy.on"):
+        off.levers.set(lv, 0, "1962-01")
+    off.step()
+    return {"on": on, "off": off, "pre": pre, "jan": jan}
+
+
+def test_p1_dead_member_vacates_and_the_by_election_is_held_six_months_on(p1):
+    on = p1["on"]
+    assert any("Vamanapuram falls vacant" in t for t in p1["jan"][1])
+    done = on.state.hist["vacancies"]["done"]
+    assert len(done) == 1 and done[0]["seat"] == "Vamanapuram" and done[0]["held"] == "1962-07"
+    assert on.state.label == "1962-07"
+    pw = on.politics.pw
+    assert pw.members["Vamanapuram"]["pid"] != done[0]["pid"]
+    house = on.legislature.leg.house
+    assert house.size() == 160 and not any(m.dead for m in house.members)           # the seat is filled again
+    assert p1["pre"][0] == 159
+
+
+def test_p1_lever_off_leaves_the_dead_member_seated(p1):
+    off = p1["off"]
+    assert "vacancies" not in off.state.hist
+    assert off.politics.pw.members["Vamanapuram"]["pid"] == "P01375"
+
+
+def test_p1_january_roll_moves_the_electorate(p1):
+    assert p1["jan"][0] != p1["pre"][1]
+    assert abs(float(p1["off"].politics.pw.E.W.sum()) - p1["pre"][1]) < 1e-6        # off: frozen
+
+
+def test_p1_a_dead_minister_is_replaced_by_the_appointment_rule():
+    sim, _ = year.start_sim(1962)
+    house = sim.legislature.leg.house
+    fin = next(m for m in house.members if m.minister == "Finance")
+    sim.politics.pw.reg.loc[sim.politics.pw.reg.pid == fin.pid, "status"] = "died 1962"
+    sim.step()
+    holders = [m for m in house.members if m.minister == "Finance"]
+    assert len(holders) == 1 and holders[0].pid != fin.pid and not holders[0].dead
+    assert holders[0].party in house.gov
+    assert any("has died" in t and "Finance" in t for t in sim.legislature.log)

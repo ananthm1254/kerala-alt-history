@@ -275,6 +275,9 @@ class LegislatureCore:
         s, h, m = sim.state, sim.state.hist, sim.m
         y, mo = int(s.label[:4]), int(s.label[5:7])
         self._sync_house(sim)
+        if float(sim.L("leg.vacancy.on")) > 0:                                   # V3-321: dead flags, vacant portfolios, a dead Speaker (from 1962-01)
+            from . import vacancy_v3
+            vacancy_v3.house_vacancies(sim, self)
         if m.get("approval") is not None:
             self.leg.house.approval = float(m["approval"])
             self.leg.house.unrest = float(m.get("unrest", self.leg.house.unrest))

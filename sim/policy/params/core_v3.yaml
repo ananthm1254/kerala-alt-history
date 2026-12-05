@@ -7402,6 +7402,11 @@ levers:
     tier: calibration
     unit: switch
     value: 1
+  econ_rs.report.on:
+    note: "V3-290/V3-291 (1962 builds R2, R3; econ_rs.mode 2): 1 = the mode-2 write-back fills what 9B left at 0 or None: the ration (sales, cost, subsidy, procurement, stock months), indirect tax cash, bank credit to firms, the year-annual outputs (chained real growth, between-cell Gini, rice tonnes, remittances, current account) and v3's import definition (turnkey machinery abroad included); 0 = the 9B write-back, bit-identical"
+    tier: calibration
+    unit: switch
+    value: 1
   econ_rs.align.sales:
     note: "Milestone 9C (D-171): factor on the Rust sales tax rate (tax.sales_rate) so its 1962 yield matches v3's (fiscal.py: kappa on the taxed goods, 72 lakh a month); the Rust tax falls on every consumer good, about 230 lakh a month at the same 5% rate. CALIBRATION from tools/recon_treasury_1962.py"
     tier: calibration
@@ -7482,3 +7487,37 @@ levers:
     tier: policy
     unit: share
     value: 0.0
+  politics.byelection.on:
+    note: "V3-321 (1962 build P1, C20): 1 = a seat whose member the registry shows as dead is vacant, and the by-election is held politics.byelection.months after the death is seen, by the seat's own vote model (PoliticalWorld.byelection); 0 = the dead member stays seated for good (the 1961 and earlier replay)"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1962-01
+      value: 1
+  politics.byelection.months:
+    note: "V3-321: months from the vacancy to the by-election (the World's actors lag_months; ESTIMATE, Representation of the People Act 1951 s.151A gives six months to fill a vacancy)"
+    tier: policy
+    unit: months
+    value: 6
+  politics.byelection.art50_months:
+    note: "V3-321: no by-election when the Assembly's term ends within this many months of the vacancy (Constitution Art. 50, as the World's actors engine applied it); the seat stays vacant"
+    tier: policy
+    unit: months
+    value: 6
+  politics.rolls.on:
+    note: "V3-321: 1 = every January each seat's voters by community move with v3's persons of that community in the seat's division since the last January (the legacy A-PO-R1..R4 roll revision on division population); 0 = the electorate is frozen at the cut"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1962-01
+      value: 1
+  leg.vacancy.on:
+    note: "V3-321: 1 = the House's dead flags follow the registry each month, a dead minister's portfolio is filled by the appointment rule (a governing member, most terms), a dead Speaker is replaced by a draw among governing back-benchers (A-LG-D4); 0 = the House keeps its flags as at the cut"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1962-01
+      value: 1
