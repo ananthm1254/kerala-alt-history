@@ -49,7 +49,8 @@ def test_run_dir_shape(runs):
     for f in ("inputs.yaml", "months.json", "indicators.csv", "summary.md", "state.json"):
         assert (r / f).is_file(), f
     m = json.loads((r / "months.json").read_text(encoding="utf-8"))["1962-03"]
-    assert set(m) >= {"events", "indicators", "posts", "checks"} and m["posts"]
+    assert set(m) >= {"events", "indicators", "posts", "checks"}
+    assert m["posts"] or "RS-ledger" in m["checks"]                   # mode 2 (V3-326): the money flows are the Rust ledger's, not v3 posts
     assert "cpi_1939_100" in m["indicators"]
 
 

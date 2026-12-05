@@ -100,6 +100,7 @@ def start_sim(year: int, seed: int | None = None, shocks: bool = False) -> tuple
     if year != FIRST_WORLD_YEAR:
         raise SystemExit(f"no approved v3 state for {year - 1}-12 ({p}); approve {year - 1} first")
     sim = build(seed=seed, shocks=shocks, **FLAGS)
+    sim.levers.set("econ_rs.mode", int(sim.L("year.econ_rs_mode")), f"{FIRST_WORLD_YEAR}-01")   # V3-326: the year cycle runs the Rust engine
     carried = carry_open_bills(sim, load_steer(year - 1))
     return sim, [f"approved World 1961-12 (cut), open pinned bills carried: {', '.join(carried) or 'none'}"]
 
@@ -150,6 +151,7 @@ def indicators(sim: Sim, r: dict) -> dict:
             ind[f"intention_{k}"] = round(100.0 * float(v), 3)
     if m.get("literacy") is not None:
         ind["adult_literacy"] = float(m["literacy"])
+    ind.update(m.get("ind_extra") or {})                                       # mode 2 (V3-290, V3-292): fsc_* and the ration's stock months
     return ind
 
 

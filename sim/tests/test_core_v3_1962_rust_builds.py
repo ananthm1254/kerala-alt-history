@@ -5,12 +5,19 @@ import pytest
 from kerala_sim.core_v3.levers import Levers
 from kerala_sim.core_v3.tick import build
 
+
+def _L2():
+    """The year cycle's lever table: econ_rs.mode 2 from 1962-01 (year.econ_rs_mode, V3-326)."""
+    L = Levers.load()
+    L.set("econ_rs.mode", 2, "1962-01")
+    return L
+
 pytestmark = pytest.mark.xdist_group("econ_rs")
 pytest.importorskip("kerala_econ")
 
 
 def _run(months, **lv):
-    L = Levers.load()
+    L = _L2()
     for k, (v, frm) in lv.items():
         L.set(k.replace("__", "."), v, frm)
     sim = build(seed=1962, levers=L)
@@ -50,7 +57,7 @@ def test_r3_cutover_month_matches_v3(year):
 
 # ---- R1: the Food Security Corporation (V3-292, D-215)
 def _fsc_run(n=12, **kw):
-    L = Levers.load()
+    L = _L2()
     for k, (v, frm) in kw.items():
         L.set(k.replace("__", "."), v, frm)
     sim = build(seed=1962, levers=L)
@@ -62,7 +69,7 @@ def _fsc_run(n=12, **kw):
 
 
 def _off():
-    L = Levers.load()
+    L = _L2()
     L.t["fsc.on"]["changes"] = []
     sim = build(seed=1962, levers=L)
     return sim, [sim.step() for _ in range(12)]
@@ -118,7 +125,7 @@ def test_r1_grant_takeover_and_debt_ceiling_halt():
 # ---- R5 and R6: V3-265 and the checks A3, A5/C6, A6, C7, C12, C13, C18, C22 on the mode-2 path (V3-293, V3-294)
 @pytest.fixture(scope="module")
 def long():
-    sim = build(seed=1962, levers=Levers.load())
+    sim = build(seed=1962, levers=_L2())
     rows, cost = [], []
     for _ in range(60):
         rows.append(sim.step())
@@ -150,7 +157,7 @@ def test_a6_credit_reaches_firms_1962_66(long):
 
 
 def _six(n, **kw):
-    L = Levers.load()
+    L = _L2()
     for k, (v, frm) in kw.items():
         L.set(k.replace("__", "."), v, frm)
     sim = build(seed=1962, levers=L)
@@ -165,7 +172,7 @@ def test_a5_c6_tax_lines_follow_a_boom(monkeypatch):
     def run(boom):
         if boom:
             monkeypatch.setattr(br, "ext_tfp", lambda sim: [1.0] * 13 if sim.n_month() < 2 else [1.15] * 13)
-        sim = build(seed=1962, levers=Levers.load())
+        sim = build(seed=1962, levers=_L2())
         out = []
         for _ in range(24):
             r = sim.step()
@@ -179,7 +186,7 @@ def test_a5_c6_tax_lines_follow_a_boom(monkeypatch):
 
 def test_c7_a_mid_year_tax_measure_is_collected_in_its_year():
     _, base = _six(12)
-    rate = float(Levers.load().at("tax.sales.rate", "1962-07"))
+    rate = float(_L2().at("tax.sales.rate", "1962-07"))
     _, up = _six(12, tax__sales__rate=(rate * 1.5, "1962-07"))
     assert [r["tax_ind_cash"] for r in up[:6]] == [r["tax_ind_cash"] for r in base[:6]]
     assert sum(r["tax_ind_cash"] for r in up[6:]) > 1.10 * sum(r["tax_ind_cash"] for r in base[6:])
@@ -189,7 +196,7 @@ def test_c12_devaluation_passes_through_to_prices():
     """A 30% devaluation in July 1962 raises consumer prices 2.5% to 16% a year later (India 1966: about 13% on 36%, with a drought;
     Ceylon 1967: about 3% on 20%). Measured 3.3% at twelve months (pass-through 11%, the low end: logged in V3-294)."""
     _, base = _six(24)
-    fm = float(Levers.load().at("fx.border_mult", "1962-07"))
+    fm = float(_L2().at("fx.border_mult", "1962-07"))
     _, dev = _six(24, fx__border_mult=(fm * 1.3, "1962-07"))
     r = dev[17]["cpi"] / base[17]["cpi"] - 1.0
     assert 0.025 < r < 0.16, r
@@ -205,12 +212,12 @@ def test_c13_foreign_aid_reaches_the_balance_of_payments():
 
 def test_c18_a_dearer_ration_reaches_approval():
     def run(**kw):
-        L = Levers.load()
+        L = _L2()
         for k, (v, frm) in kw.items():
             L.set(k.replace("__", "."), v, frm)
         sim = build(seed=1962, levers=L, politics=True, legislature=True, government=True)
         return [sim.step() for _ in range(12)]
-    p = float(Levers.load().at("ration.price", "1962-04"))
+    p = float(_L2().at("ration.price", "1962-04"))
     base, dear = run(), run(ration__price=(p * 1.3, "1962-04"))
     d = np.mean([y["approval"] - x["approval"] for x, y in zip(base[6:], dear[6:])])
     assert d < -0.005, d                                                            # measured about -1.3 points
@@ -226,7 +233,7 @@ def test_c22_ration_budget_line_follows_the_rule_in_force(year):
 
 # ---- R4: labour absorption (V3-295, D-216)
 def _unemployment_path(**kw):
-    L = Levers.load()
+    L = _L2()
     for k, (v, frm) in kw.items():
         L.set(k.replace("__", "."), v, frm)
     sim = build(seed=1962, levers=L)

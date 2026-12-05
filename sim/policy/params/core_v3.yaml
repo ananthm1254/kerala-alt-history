@@ -7314,6 +7314,11 @@ levers:
     tier: policy
     unit: "months"
     value: 2
+  year.econ_rs_mode:
+    note: "V3-326 (user, 2026-12-05: the 1962 year runs on Core v3 with the Rust engine): the econ_rs.mode the year cycle (core_v3/year.py start_sim) sets from the first v3 year's January (1962-01) on the World cut; later years carry it in the approved pickle's lever table. The engine default (econ_rs.mode 0) is unchanged, so the v3 economic cores and their tests keep their own path"
+    tier: policy
+    unit: switch
+    value: 2
   year.halt.hazard_deaths:
     note: "V3-264: a hazard month with deaths above this halts the run (GUESS 300: the 1961 Periyar flood order of magnitude was lower, a 1924-type flood far higher)"
     tier: policy
@@ -7389,9 +7394,6 @@ levers:
     tier: policy
     unit: switch
     value: 0
-    changes:
-    - from: 1962-01
-      value: 2
   econ_rs.strict:
     note: "Milestone 9B: 1 = an economic lever moved by a steer or an Act that has no Rust counterpart in econ_rs_bridge.LEVER_MAP stops the run (econ_rs.mode 2); 0 (default) = it is reported in check.md (econ-lever-unmapped)"
     tier: policy

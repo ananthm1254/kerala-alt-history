@@ -215,6 +215,10 @@ REF9B_KEYS = REF_KEYS + ("approval", "unrest")
 RS_TOL = {"RS-ledger": 1e-9, "RS-HH-3": 1e-9, "RS-rounding": 1e-6, "RS-class": 1e-6}
 
 
+BUILDS_1962_SWITCHES = ("politics.byelection.on", "politics.rolls.on", "leg.vacancy.on", "leg.senate.renew.on", "leg.const.two_thirds",
+                        "politics.reserved.lapse.on", "land.feed.on")
+
+
 def _mode2(months=0, at="1962-01", **kw):
     lv = Levers.load()
     lv.set("econ_rs.mode", 2, at)
@@ -236,7 +240,10 @@ def test_mode0_bit_identical_60m(monkeypatch, name, kw):
     written by that commit in a throwaway worktree); the module is never imported."""
     monkeypatch.setitem(sys.modules, "kerala_econ", None)
     ref = json.loads(REF9B.read_text())[name]
-    sim = build(levers=Levers.load(), politics=True, legislature=True, government=True, **kw)
+    lv = Levers.load()
+    for k in BUILDS_1962_SWITCHES:                                    # the 1962 builds (V3-320 to V3-325) change mode 0 by design; each has its own off test
+        lv.set(k, 0, "1962-01")
+    sim = build(levers=lv, politics=True, legislature=True, government=True, **kw)
     for i in range(60):
         r = sim.step()
         assert "econ_rs" not in r
