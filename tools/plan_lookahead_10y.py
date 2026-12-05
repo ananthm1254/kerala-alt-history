@@ -15,6 +15,19 @@ import kerala_sim.core_v3.year as Y                     # puts the Rust module o
 import kerala_sim.core_v3.econ_rs_core as E
 from kerala_sim.core_v3 import econ_rs_bridge as B
 
+CAP_SHARE = {"rs:construction.plan_capital_share": [("1963-08", 0.7)], "rs:soe.auto_infra_on": [("1963-08", 1.0)]}
+FACTORIES = {"soe.capex_inject.kseb_power": [("1963-08", 40.0), ("1968-08", 0.0)],
+             "soe.capex_inject.alupuram_smelter": [("1963-08", 15.0), ("1968-08", 0.0)],
+             "soe.capex_inject.modern_mfg_pool": [("1963-08", 40.0), ("1968-08", 0.0)],
+             "soe.capex_inject.cochin_port_trust": [("1963-08", 10.0), ("1968-08", 0.0)],
+             **{f"mfg.avail.{r}": [("1964-01", 1.0)] for r in ("fact_fertiliser_chem", "rubber_tyre_plant", "travancore_tio2_plant",
+                "walayar_cement_kiln", "coir_defibering_power", "cashew_steam_drum", "telk_transformers", "metal_fab_workshop")}}
+TFP = {"rs:prod.tfp.mfg": [("1965-01", 1.05), ("1967-01", 1.10), ("1969-01", 1.15), ("1971-01", 1.20)],
+       "rs:prod.tfp.utilities": [("1965-01", 1.05), ("1967-01", 1.10), ("1969-01", 1.15), ("1971-01", 1.20)],
+       "rs:prod.tfp.agri": [("1965-01", 1.025), ("1967-01", 1.05), ("1969-01", 1.075), ("1971-01", 1.10)],
+       "rs:prod.tfp.services": [("1965-01", 1.025), ("1967-01", 1.05), ("1969-01", 1.075), ("1971-01", 1.10)]}
+RS_BASE = {"construction.plan_capital_share": -1.0, "soe.auto_infra_on": 0.0}
+
 VARIANTS = {
     "size1": {"plan.next.size": 1.0},
     "size1.5": {"plan.next.size": 1.5},
@@ -24,6 +37,13 @@ VARIANTS = {
     "size2_aid2": {"plan.next.size": 2.0, "aid_mult": 2.0},
     "size2_aid3": {"plan.next.size": 2.0, "aid_mult": 3.0},
     "size3_aid4": {"plan.next.size": 3.0, "aid_mult": 4.0},
+    # Capacity probes (2026-12-06, placeholders, not designs): "rs:<Rust lever>" is a dated schedule [(from, value), ...] sent straight to
+    # the Rust engine through a temporary LEVER_MAP row; "soe.capex_inject.<company>" puts Rs lakh a month of public capital into a company.
+    "cap_share": {"plan.next.size": 1.0, **CAP_SHARE},
+    "factories": {"plan.next.size": 1.0, **FACTORIES},
+    "tfp": {"plan.next.size": 1.0, **TFP},
+    "all_1.0": {"plan.next.size": 1.0, **CAP_SHARE, **FACTORIES, **TFP},
+    "all_1.5_aid2": {"plan.next.size": 1.5, "aid_mult": 2.0, **CAP_SHARE, **FACTORIES, **TFP},
     "struct2": {"plan.next.size": 2.0, "fdi.ftz": 1.0, "fdi.tax_holiday": 1.0, "credit.dfi.lakh_pa": "+300", "mfg.path.malaysia": 1.0},
 }
 
@@ -39,8 +59,18 @@ def main(variant, out, years=10):
             a = sim.levers.t["aid.scale"]
             a["changes"] = [{"from": "1963-08", "value": float(sim.L("aid.scale", "1963-07")) * v}] +                 [{**c, "value": float(c["value"]) * v} for c in a["changes"] if c["from"] > "1963-08"]
             continue
+        if name.startswith("rs:"):
+            rs = name[3:]
+            B.LEVER_MAP.append((f"rs.{rs}", rs, "set"))
+            sim.levers.t[f"rs.{rs}"] = {"value": RS_BASE.get(rs, 1.0), "changes": [{"from": f, "value": x} for f, x in v],
+                                        "note": "probe only"}
+            continue
         if name not in sim.levers.t:
             B.ensure_lever(sim.levers, name)
+        if isinstance(v, list):
+            for f, x in v:
+                sim.levers.set(name, x, f)
+            continue
         frm = "1964-01" if name.startswith("mfg.") else ("1963-08" if name.startswith("plan.next") else "1963-01")
         if isinstance(v, str):
             v = float(sim.L(name, "1962-12") or 0.0) + float(v)

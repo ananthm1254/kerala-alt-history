@@ -99,3 +99,52 @@ India over 1963-72 grew about 3-4% a year. Malaya grew about 6%, Korea about 9% 
    route (devaluation, IMF stand-by, consortium credit), and no collapse of exporters for lack of inputs.
 5. A Plan stated in money terms (rupees or a share of GDP) with its financing visible: taxes, borrowing, credit, aid, deficit finance.
 6. Institutions as levers: land reform's productivity effect, cooperative credit, power tariffs, port and transport capacity.
+
+## 5. Capacity probes (placeholders, 2026-12-06)
+The user asked for a dummy run with projects, infrastructure and factories added. These are placeholders, not designs. `rs:` levers reach
+the Rust engine through a temporary LEVER_MAP row added inside the script only. All variants use the Second Plan's size (1.0) unless
+stated.
+- **cap_share:** Plan works become capital at 70% instead of 35% (`construction.plan_capital_share`), and the automatic power, grid and
+  port builder is on (`soe.auto_infra_on`).
+- **factories:** public capital injected from August 1963 to July 1968 (`soe.capex_inject.*`, Rs lakh a month), about Rs 1,260 lakh a
+  year or 1.6% of GDP:
+  - KSEB power 40;
+  - Alupuram 15;
+  - modern manufacturing 40;
+  - Cochin port 10.
+
+  Eight 1960s factories unlocked from 1964 (`mfg.avail.*`): FACT fertiliser, rubber tyres, Travancore titanium, Walayar cement, powered
+  coir, steam-drum cashew, TELK transformers and metal fabrication.
+- **tfp:** a stand-in for projects raising productivity: manufacturing and utilities +5% every two years to +20% by 1971; agriculture
+  and services half that.
+- **all:** the three together, at size 1.0, and at size 1.5 with credit ×2.
+
+| Variant | Growth a year, 1963-72 | Income per head, 1972 (1963 = 100) | Manufacturing share (1963 / 1972) | Cover (1968 / 1972) | Consumer index 1972 | Unemployment 1972 | Public debt, % of GDP | Approval 1972 |
+|---|---:|---:|---|---|---:|---:|---:|---:|
+| Base (size 1.0) | 2.3% | 108 | 6.8 / 7.6 | 2.9 / 2.6 | 566 | 11.8% | 42 | 26% |
+| factories | **2.8%** | 113 | 6.8 / **9.8** | 3.5 / **5.8** | 642 | 10.2% | 34 | 29% |
+| tfp | **3.0%** | 115 | 6.8 / 7.1 | 3.1 / 2.5 | 593 | 9.6% | 37 | 23% |
+| all, size 1.0 | **3.1%** | 116 | 6.9 / 9.0 | 2.8 / 2.5 | **964** | 9.7% | 36 | 22% |
+| all, size 1.5 + credit ×2 | 2.3% | 108 | 6.8 / 8.3 | 2.7 / 2.2 | 1,051 | 10.3% | 44 | 12% |
+| cap_share alone | **collapse 1968** | 8 | | 0 / 0 | 1,519 | 47% | | 16% |
+
+**Findings:**
+1. **Capacity matters; money alone does not.**
+   - The factory placeholder is the best single lever. Growth rises by half a point, manufacturing reaches 9.8% of output, cover doubles
+     on export earnings, and debt falls.
+   - Productivity placeholders add 0.7 points.
+   - Together they reach 3.1% a year: still a third of Korea's or Taiwan's pace.
+2. **Capital alone breaks the reserves.** Turning more Plan works into capital without the export lines collapses the economy in 1968
+   (the A17 spiral, through capital-goods imports).
+3. **Inflation:** the full package at size 1.0 raises the consumer index 70% more than the base. The injections are financed by the
+   Treasury, monetised, with no tax or credit behind them.
+4. **A bigger Plan still subtracts.** Size 1.5 with credit lowers growth back to 2.3%.
+5. **Exports shrink** from 22% of GDP to 11-18% by 1972 in every variant. The export lines do not keep pace: world demand and
+   competitiveness are flat.
+6. **The ceiling is in the mechanisms:**
+   - factories built by injection, not by a project ledger with commissioning;
+   - productivity by decree;
+   - no learning, no skills, no export discipline;
+   - labour absorption.
+
+   These are what the Neon prompt asks for.
