@@ -54,6 +54,7 @@ class LegislatureCore:
         self.cabinet_skipped: list[dict] = []
         self.ministry_rules = False                  # V3-74: the legacy ministry rules after an election (set by the steer adapter)
         sim.state.hist["acts_spend"] = 0.0
+        sim.state.hist["acts_transfers"] = 0.0
 
     # ------------------------------------------------------------------ the user's and the government's inputs
     def steer(self, sim, steer: dict) -> None:
@@ -127,7 +128,21 @@ class LegislatureCore:
                 continue
             share = min(1.0, (yrs + 1.0 / 12.0) / b["build_up_years"]) if b["type"] == "programme" else 1.0
             spend += b["annual_lakh"] * share / 12.0 + (b["setup_lakh"] / 12.0 if yrs < 1.0 else 0.0)
-        sim.state.hist["acts_spend"] = spend
+        sim.state.hist["acts_spend"] = spend + self._oneoff(sim, label, False)
+        sim.state.hist["acts_transfers"] = self._oneoff(sim, label, True)
+
+    @staticmethod
+    def _oneoff(sim, label: str, households: bool) -> float:
+        """V3-342 (A11): this month's share of the steer's one-off spending items (hist["oneoff_spend"]; lever `spend.steer.on`, off before 1963-01).
+        `households` picks the heads paid to households (relief, transfers); the others are purchases and join `acts_spend`."""
+        if "spend.steer.on" not in sim.levers.t or float(sim.levers.at("spend.steer.on", label)) <= 0.0:
+            return 0.0
+        idx = lambda s: int(s[:4]) * 12 + int(s[5:7])
+        tot = 0.0
+        for it in sim.state.hist.get("oneoff_spend") or []:
+            if (it["head"] in ("relief", "transfers")) == households and 0 <= idx(label) - idx(it["from"]) < int(it["months"]):
+                tot += float(it["lakh"]) / int(it["months"])
+        return tot
 
     def _apply(self, sim, rec: dict, f: dict, label: str) -> str:
         t = f.get("type")
@@ -280,7 +295,18 @@ class LegislatureCore:
         if sen is None or pw is None or not any(m["term_end"] == label[:7] for m in sen["members"]):
             return
         from ..legislature import senate as SEN
-        evs = SEN.hold_election(self.leg, pw, int(label[:4]), int(label[5:7]), sim.rng("senate"), False, bar_held=True)
+        over = None
+        if "leg.senate.reapportion" in sim.levers.t and float(sim.L("leg.senate.reapportion")) > 0.0:         # V3-344 (A16): the census split, at this renewal
+            from . import senate_apportion as SA
+            iso = label[:7]
+            kept = {d: sum(1 for x in sen["members"] if x["division"] == d and x["term_end"] > iso) for d in SA.DIVS}
+            retiring = sum(1 for x in sen["members"] if x["division"] in SA.DIVS and x["term_end"] <= iso)
+            pops = SA.division_pops(sim)
+            target = SA.largest_remainder(pops, int(sum(kept.values()) + retiring))
+            over = SA.transition(target, kept, retiring)
+            sim.state.hist.setdefault("senate_apportion", []).append({"label": label, "pops": pops, "target": target, "kept": kept, "elected": over})
+            self.log.append(f"{label}: the Senate's elected seats are reapportioned on the census: {', '.join(f'{d.capitalize()} {target[d]}' for d in SA.DIVS)}")
+        evs = SEN.hold_election(self.leg, pw, int(label[:4]), int(label[5:7]), sim.rng("senate"), False, bar_held=True, seats_override=over)
         for e in evs:
             self.log.append(f"{label}: {e['text']}")
         pids = [m.get("pid") for m in self.leg.senate["members"]]

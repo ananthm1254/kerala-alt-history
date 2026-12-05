@@ -1,0 +1,22 @@
+levers_py:
+  spend.steer.on:
+    note: "V3-342 (1963 builds A11): 1 = the steer's `spend` items {id, head, lakh, from, months} (one-off Government spending: relief, a defence alert, a programme) are paid from their month; heads relief and transfers go to households (hist acts_transfers), the others are purchases (hist acts_spend, which the Rust bridge sends to the Treasury as purchases of the plan good). 0 = held. Off before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  sport.draw.on:
+    note: "V3-343 (1963 builds A15): 1 = the Games' placings and medals are drawn (a generator keyed by seed, Games name and sport: the same seed gives the same result), also in a plain run; 0 = the expected placing and expected medals (a plain run) or the core's own stream (a shocks run). Off before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  leg.senate.reapportion:
+    note: "V3-344 (1963 builds A16): 1 = the Senate's half renewals elect the largest-remainder split of the 35 elected seats on v3's division populations (core_v3/senate_apportion.py: the 1961 census gives Travancore 16, Cochin 4, Malabar 12, Canara 3, against the 1953 16, 4, 11, 4), a division keeping the senators it has (an overhang waits for the next renewal); 0 = the 1953 split. A dated lever for the canon decision (who reapportions, and from which renewal: the Delimitation Commission's report or an amendment, Article 200 two thirds); set it to 1 from the renewal's month and back to 0 after. Off before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0

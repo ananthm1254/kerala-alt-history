@@ -101,3 +101,113 @@ def test_a13_year_annual_1962_has_no_blanks_and_matches_the_run_review():
     txt = ya.table(1962, cur, prev) + "\n" + ya.accounts_table(1962, cur, prev)
     assert "0 |" not in txt.replace("0.0", "x").split("Exports")[1].split("\n")[0]             # the exports row is not 0
     assert "**0**" not in txt
+
+
+# ---------------------------------------------------------------- A11: steer `spend` items (V3-342)
+def _apply_spend(sim, items):
+    from kerala_sim.core_v3 import steer_v3
+    Y.sync_levers(sim)
+    return steer_v3.apply(sim, {"year": 1963, "spend": items}, path="approved", budget=False)
+
+
+def test_a11_validation_rejects_bad_items():
+    from kerala_sim.core_v3 import steer_v3
+    ok = {"id": "x", "head": "relief", "lakh": 100, "from": "1963-03", "months": 4}
+    assert steer_v3.validate_spend(ok) is None
+    for bad in ({**ok, "head": "bribes"}, {**ok, "lakh": 0}, {**ok, "months": 0}, {**ok, "from": "1963-13"}, {**ok, "id": ""}, {**ok, "lakh": "a"}):
+        assert steer_v3.validate_spend(bad)
+
+
+@needs
+def test_a11_spend_reaches_the_rust_treasury_in_its_months():
+    base = load()
+    Y.sync_levers(base)
+    sim = pickle.loads(pickle.dumps(base, protocol=4))
+    ref = pickle.loads(pickle.dumps(base, protocol=4))
+    rows = _apply_spend(sim, [{"id": "flood-relief", "head": "works", "lakh": 1200, "from": "1963-02", "months": 3},
+                              {"id": "dole", "head": "relief", "lakh": 600, "from": "1963-02", "months": 3},
+                              {"id": "bad", "head": "nope", "lakh": 1, "from": "1963-02", "months": 1}])
+    assert [r["status"] for r in rows] == ["applied", "applied", "not supported"]
+    trans, works, plan = [], [], []
+    for _ in range(5):                                                                 # 1963-01 .. 1963-05; the items run in 02, 03, 04
+        sim.step(); ref.step()
+        trans.append(sim.state.hist["acts_transfers"])
+        works.append(sim.state.hist["acts_spend"] - ref.state.hist["acts_spend"])
+        sent = dict(sim.m["econ_rs_input"]["gov_extra_spend"] or [("", 0.0)]).get(sim.state.hist.get("rs_plan_good") or "svc_public_admin", 0.0)
+        plan.append(sent)
+    assert [round(x) for x in trans] == [0, 200, 200, 200, 0]
+    assert [round(x) for x in works] == [0, 400, 400, 400, 0]
+    assert [round(x) for x in plan] == [0, 400, 400, 400, 0]                            # the bridge's `gov_extra_spend` carries the Government purchases to the Rust Treasury
+    # NOTE (bridge patch, report): the Rust engine fills extra purchases of the one plan good at the market's ratio (about 3 of 400 lakh in February), and the
+    # household heads (acts_transfers) are not read by `econ_rs_bridge.spending` yet; both are the Rust worker's file.
+
+
+@needs
+def test_a11_lever_off_means_nothing_paid():
+    sim = load()
+    _apply_spend(sim, [{"id": "relief1", "head": "other", "lakh": 300, "from": "1963-01", "months": 1}])
+    sim.levers.set("spend.steer.on", 0, "1963-01")
+    sim.step()
+    ref = load()
+    Y.sync_levers(ref); ref.step()
+    assert sim.state.hist["acts_spend"] == pytest.approx(ref.state.hist["acts_spend"])
+
+
+# ---------------------------------------------------------------- A15: drawn Games results (V3-343)
+def _games_month(sim, label, on):
+    s = pickle.loads(pickle.dumps(sim, protocol=4))
+    Y.sync_levers(s)
+    s.levers.set("sport.draw.on", on, "1963-01")
+    s.step()                                                                                # fills m (cpi, gdp, literacy) for the core
+    s.state.label = label
+    s.sport.step(s)
+    return s.m["sport"]["results"]
+
+
+@needs
+def test_a15_drawn_results_are_keyed_by_seed_and_games():
+    sim = load()
+    sim.seed = 1962
+    a = _games_month(sim, "1964-10", 1)                                                    # the Tokyo Olympics' month
+    b = _games_month(sim, "1964-10", 1)
+    assert a and [(r["sport"], r["placing"], r["medals"]) for r in a] == [(r["sport"], r["placing"], r["medals"]) for r in b]   # same seed, same result
+    assert all(float(r["medals"]).is_integer() and float(r["placing"]).is_integer() for r in a)                              # drawn, not expectations
+    sim.seed = 7
+    c = _games_month(sim, "1964-10", 1)
+    assert [(r["placing"], r["medals"]) for r in a] != [(r["placing"], r["medals"]) for r in c]
+    e = _games_month(sim, "1964-10", 0)                                                    # lever off: the expectations, as before
+    assert any(not float(r["placing"]).is_integer() for r in e)
+
+
+# ---------------------------------------------------------------- A16: Senate reapportionment (V3-344)
+def test_a16_largest_remainder_and_transition():
+    from kerala_sim.core_v3 import senate_apportion as SA
+    # the 1953 shares reproduce the 1953 split: Travancore 16, Malabar 11, Cochin 4, Canara 4
+    assert SA.largest_remainder({"travancore": 16, "cochin": 4, "malabar": 11, "canara": 4}) == SA.SPLIT_1953
+    sp = SA.largest_remainder({"travancore": 10.75, "cochin": 2.73, "malabar": 7.76, "canara": 2.03})
+    assert sum(sp.values()) == 35 and sp == {"travancore": 16, "cochin": 4, "malabar": 12, "canara": 3}
+    new = SA.transition(sp, {"travancore": 8, "cochin": 2, "malabar": 6, "canara": 2}, 17)
+    assert new == {"travancore": 8, "cochin": 2, "malabar": 6, "canara": 1} and sum(new.values()) == 17
+    over = SA.transition({"travancore": 16, "cochin": 4, "malabar": 12, "canara": 3}, {"travancore": 8, "cochin": 2, "malabar": 4, "canara": 3}, 18)   # canara overhang
+    assert sum(over.values()) == 18 and over["canara"] == 0 and all(v >= 0 for v in over.values())
+
+
+@needs
+def test_a16_the_1961_census_split_and_the_lever_at_a_renewal():
+    from kerala_sim.core_v3 import senate_apportion as SA
+    sim = load()
+    Y.sync_levers(sim)
+    pops = SA.division_pops(sim)
+    assert SA.largest_remainder(pops) == {"travancore": 16, "cochin": 4, "malabar": 12, "canara": 3}
+    assert abs(sum(Y._division_pop(sim).values()) - sum(pops.values())) < 1e-6
+    leg = sim.legislature
+    sim.state.label = "1965-03"
+    # off: the 1953 split stands
+    ref = pickle.loads(pickle.dumps(sim, protocol=4))
+    ref.legislature._senate_renewal(ref)
+    cnt = lambda s: {d: sum(1 for m in s.legislature.leg.senate["members"] if m["division"] == d) for d in SA.DIVS}
+    assert cnt(ref) == SA.SPLIT_1953 and "senate_apportion" not in ref.state.hist
+    sim.levers.set("leg.senate.reapportion", 1, "1965-03")
+    leg._senate_renewal(sim)
+    assert cnt(sim) == {"travancore": 16, "cochin": 4, "malabar": 12, "canara": 3}
+    assert sim.state.hist["senate_apportion"][0]["elected"] == {"travancore": 8, "cochin": 2, "malabar": 6, "canara": 1}

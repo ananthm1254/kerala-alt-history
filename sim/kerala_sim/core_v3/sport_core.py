@@ -8,12 +8,14 @@ Results (Games from the calendar: Olympics, Asian Games, Commonwealth Games, and
 z = logit(p_open) + (beta ln T/T0 - w_drift (year - 1959)) / 100 (the kernel's own rule) is set against a field of n nations (levers sport.field_*): the field's z_j sit
 at the quantiles of a normal(z_mean, z_sd); a performance is z + N(0, 1). Plain run: the expected placing (1 + sum_j Phi((z_j - z) / sqrt 2)) and expected medals
 (entrants x P(medal)); a shocks run draws the performances on the core's own stream sim.rng("sport"). The kernel's own medal draw (hashed by label) is not used.
-No athlete names are generated: results are counts and placings by sport. Held: the football league (world/engines/sport.py), the championship Elo link, cricket,
+From `sport.draw.on` (V3-343, 1963 builds A15) the placing and the medals are drawn even in a plain run, on a generator keyed by (seed, Games name, sport), so a given seed always gives the same result and the
+year's order of draws does not matter (expected values were all a plain run gave: 0.6 medals over the 1962 Games). No athlete names are generated: results are counts and placings by sport. Held: the football league (world/engines/sport.py), the championship Elo link, cricket,
 the programme budget (sport_talent `links` are all dated 9999 in legacy as well)."""
 from __future__ import annotations
 
 import math
 import pickle
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -96,6 +98,7 @@ class SportCore:
         if sa.is_file():
             gl += [("south_asian_games", str(r.name)) for r in pd.read_csv(sa).itertuples() if str(r.start)[:4] == str(tick.year) and int(str(r.start)[5:7]) == tick.month]
         rng = sim.rng("sport") if sim.shocks else None
+        keyed = "sport.draw.on" in sim.levers.t and float(sim.L("sport.draw.on")) > 0.0       # V3-343 (A15): drawn placings and medals, keyed by seed and Games
         for g, name in gl:
             gi = GAMES.index(g)
             n = int(sim.L("sport.field_n")[gi])
@@ -108,7 +111,12 @@ class SportCore:
                     continue
                 z = math.log(p0 / (1.0 - p0)) + (beta * lnT[sp] - float(p["games"]["w_drift"]) * (tick.year - 1959)) / 100.0
                 pm = 1.0 / (1.0 + math.exp(-z))
-                if rng is None:
+                if keyed:
+                    rk = np.random.default_rng([int(sim.seed), zlib.crc32(f"{g}|{name}".encode()), zlib.crc32(sp.encode())])      # the same seed and Games draw the same result
+                    y = z + rk.normal(0, 1)
+                    place = 1.0 + int((field + rk.normal(0, 1, n) > y).sum())
+                    medals = float((rk.random(ent) < pm).sum())
+                elif rng is None:
                     place = 1.0 + float(sum(_phi((fj - z) / math.sqrt(2.0)) for fj in field))
                     medals = ent * pm
                 else:

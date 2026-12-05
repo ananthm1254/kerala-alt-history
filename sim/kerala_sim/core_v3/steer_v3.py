@@ -31,6 +31,28 @@ def load(year: int, steer_dir: Path = STEER_DIR) -> dict:
     return yaml.safe_load((Path(steer_dir) / f"{year}.yaml").read_text(encoding="utf-8"))
 
 
+SPEND_HEADS = ("relief", "transfers", "defence", "programme", "works", "other")      # `transfers` and `relief` reach households; the rest are Government purchases
+
+
+def validate_spend(it: dict) -> str | None:
+    """V3-342 (A11): a steer `spend` item is {id, head, lakh (the total, Rs lakh), from (YYYY-MM), months (spread evenly)}. None if valid, else why not."""
+    import re
+    if not it.get("id"):
+        return "no id"
+    if it.get("head") not in SPEND_HEADS:
+        return f"head {it.get('head')!r} not one of {SPEND_HEADS}"
+    try:
+        if not float(it.get("lakh")) > 0.0:
+            return "lakh must be positive"
+        if int(it.get("months")) < 1 or int(it.get("months")) != float(it.get("months")):
+            return "months must be a whole number of at least 1"
+    except (TypeError, ValueError):
+        return "lakh and months must be numbers"
+    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", str(it.get("from", ""))):
+        return "from must be YYYY-MM"
+    return None
+
+
 def apply(sim, steer: dict, path: str = "recommended", budget: bool = True) -> list[dict]:
     rows: list[dict] = []
     drop = DROP.get(path, {})
@@ -104,6 +126,18 @@ def apply(sim, steer: dict, path: str = "recommended", budget: bool = True) -> l
             row(sid, "shock", "applied", f"opinion event {ev} for {v['months']} months from {v['label']} (the legacy _bridge event)")
         else:
             row(sid, "shock", "not supported", f"shock type {t}")
+
+    # ---- one-off Government spending (V3-342, A11): into hist["oneoff_spend"], paid by the legislature core's month (lever spend.steer.on)
+    for it in steer.get("spend") or []:
+        why = validate_spend(it)
+        if why:
+            row(it.get("id", "?"), "spend", "not supported", why); continue
+        if leg is None:
+            row(it["id"], "spend", "not supported", "the legislature core is off"); continue
+        lst = sim.state.hist.setdefault("oneoff_spend", [])
+        lst[:] = [x for x in lst if x["id"] != it["id"]] + [{"id": str(it["id"]), "head": it["head"], "lakh": float(it["lakh"]), "from": str(it["from"]), "months": int(it["months"])}]
+        row(it["id"], "spend", "applied", f"Rs {float(it['lakh']):,.0f} lakh on {it['head']} over {int(it['months'])} months from {it['from']}"
+            + ("" if "spend.steer.on" in L.t and float(L.at("spend.steer.on", str(it["from"]))) > 0.0 else "; HELD: lever spend.steer.on is 0 at that month"))
 
     # ---- cabinet, elections, parliament, autonomy
     cab = steer.get("cabinet") or []

@@ -8,6 +8,7 @@ import numpy as np
 import yaml
 
 PATH = Path(__file__).resolve().parents[2] / "policy" / "params" / "core_v3.yaml"
+PATH_PY = PATH.with_name("core_v3_py.yaml")                                      # V3-345: the Python-track builds' levers (1963), a second file so two workers' edits to core_v3.yaml cannot overwrite each other
 TIERS = ("policy", "calibration")
 
 
@@ -23,7 +24,10 @@ class Levers:
     @classmethod
     def load(cls, path: Path | None = None) -> "Levers":
         d = yaml.safe_load(Path(path or PATH).read_text(encoding="utf-8"))
-        return cls(d["levers"])
+        table = dict(d["levers"])
+        if path is None and PATH_PY.is_file():                                        # V3-345: its levers add to, and on a name clash replace, core_v3.yaml's
+            table.update((yaml.safe_load(PATH_PY.read_text(encoding="utf-8")) or {}).get("levers_py") or {})
+        return cls(table)
 
     def at(self, name: str, label: str):
         v = self.t[name]

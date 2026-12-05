@@ -146,10 +146,11 @@ def _name_members(members: list, pw, year: int, rng, held: frozenset = frozenset
     pw.reg = reg
 
 
-def hold_election(leg, pw, year: int, month: int, rng, first: bool, bar_held: bool = False) -> list[dict]:
+def hold_election(leg, pw, year: int, month: int, rng, first: bool, bar_held: bool = False, seats_override: dict | None = None) -> list[dict]:
     """Elect the senate (every seat at the first election) or the retiring half; update ``leg.senate`` and the
     House's council. Returns event dicts in the legislature's wording style. ``bar_held`` (V3-322, Core v3 from 1962): a sitting senator
-    who keeps his seat is not drawn again for a new one."""
+    who keeps his seat is not drawn again for a new one. ``seats_override`` (V3-344, reapportionment): {division: seats this election fills}, in place of the
+    seats whose terms end."""
     C = load()
     house = leg.house
     iso = f"{year}-{month:02d}-01"
@@ -167,6 +168,8 @@ def hold_election(leg, pw, year: int, month: int, rng, first: bool, bar_held: bo
         else:
             seats = sum(1 for m in keep if m["division"] == d and m["term_end"] <= iso[:7])
             keep = [m for m in keep if not (m["division"] == d and m["term_end"] <= iso[:7])]
+            if seats_override is not None and d in seats_override:
+                seats = int(seats_override[d])
         votes = {k: v for k, v in dv[d].items() if k in pos}
         res = stv_count(votes, pos, seats, C)
         lots[d] = res

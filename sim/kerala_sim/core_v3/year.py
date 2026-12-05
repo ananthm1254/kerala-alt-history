@@ -133,6 +133,9 @@ def apply_steer(sim: Sim, steer: dict, path: str = "approved", year: int | None 
         items = [x for x in steer.get(k) or [] if x.get("id", "?") not in done]
         if items:
             sub[k] = items; ids += [x.get("id", "?") for x in items]
+    sp = [x for x in steer.get("spend") or [] if f"spend:{x.get('id')}" not in done]                  # V3-342 (A11)
+    if sp:
+        sub["spend"] = sp; ids += [f"spend:{x.get('id')}" for x in sp]
     cab = [c for c in steer.get("cabinet") or [] if f"cab:{c.get('name')}:{c.get('from')}" not in done]
     if cab:
         sub["cabinet"] = cab; ids += [f"cab:{c.get('name')}:{c.get('from')}" for c in cab]
@@ -192,6 +195,13 @@ def rs_capture():
         econ_rs_core._write = orig
 
 
+def _division_pop(sim: Sim) -> dict:
+    """V3-344 (A16): persons by division (v3's cells) for the Senate's reapportionment and the pages."""
+    p = np.asarray(sim.state.cells.persons, float)
+    d = p.reshape(p.shape[0], -1).sum(1)
+    return {k: float(d[i]) for i, k in enumerate(("travancore", "cochin", "malabar", "canara", "islands"))}
+
+
 def vitals_json(sim: Sim) -> dict:
     """V3-341 (A13): what v3's own cores report that the year page needs (births, deaths, education, health, literacy, urban share, plantations, sport)."""
     m = sim.m
@@ -202,7 +212,7 @@ def vitals_json(sim: Sim) -> dict:
     return {"births": float(m.get("births", 0.0)), "deaths": float(m.get("deaths", 0.0)), "literacy": m.get("literacy"),
             "education": keep(ed, ("ger", "enrol", "teachers", "ptr", "lit5", "lit5_f", "lit5_m", "lit7", "lit7_f", "lit7_m")),
             "health": keep(he, ("imr", "cbr", "cdr", "e0_m", "e0_f", "mmr", "tfr", "beds", "phc", "doctors", "nurses", "beds_per_100k")),
-            "urban_share": ur.get("share"), "plantations_t": cr.get("pl_tonnes"), "sport_year": (m.get("sport") or {}).get("year_medals")}
+            "urban_share": ur.get("share"), "plantations_t": cr.get("pl_tonnes"), "division_pop": _division_pop(sim), "sport_year": (m.get("sport") or {}).get("year_medals"), "sport_results": (m.get("sport") or {}).get("results")}
 
 
 def month_json(sim: Sim, r: dict) -> dict:
