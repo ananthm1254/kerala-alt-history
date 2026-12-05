@@ -228,3 +228,15 @@ def test_a8_a_dry_january_swing_no_longer_moves_the_rust_crops():
     assert abs(E._inputs(sim, eng)["rain_ratio"] - 0.5) < 1e-9     # a monsoon month counts in full
     sim.state.label = "1962-07"                                    # the 1962 year (lever off) is unweighted
     assert abs(E._inputs(sim, eng)["rain_ratio"] - 0.5) < 1e-9
+
+
+# ---- A6 (V3-364): one rice series
+@pytest.mark.skipif(not APPROVED.exists(), reason="needs the approved 1962-12 state")
+def test_a6_the_pages_rice_is_rust_paddy_times_the_milling_ratio():
+    import pickle
+    import kerala_sim.core_v3.year as Y
+    sim = pickle.loads(APPROVED.read_bytes())
+    Y.sync_levers(sim)
+    sim.step()
+    a = sim.m["annual_rs"]
+    assert a["rice_tonnes"] > 0 and a["rice_milled_t"] == pytest.approx(0.67 * a["rice_tonnes"])

@@ -85,6 +85,7 @@ def rs_year(data: dict, year: int) -> dict | None:
             "deposits": last["out"]["banks"].get("deposits"), "loans": last["out"]["banks"].get("loans"), "bank_equity": last["out"]["banks"].get("equity"),
             "real_gdp": o("real_gdp"), "cpi_rel_dec": last["out"]["cpi"], "gini": (last.get("annual_rs") or {}).get("gini_between_cells"),
             "rice_t": sum((m["rs"].get("annual_rs") or {}).get("rice_tonnes") or 0.0 for m in ms),
+            "rice_milled_t": sum((m["rs"].get("annual_rs") or {}).get("rice_milled_t") or 0.0 for m in ms),
             "unemp_mean": 100.0 * sum(m["rs"]["out"]["unemp_total"] for m in ms) / 12.0, "poverty_mean": 100.0 * sum(m["rs"]["out"]["poverty_headcount"] for m in ms) / 12.0,
             "poverty_dec": 100.0 * ms[-1]["rs"]["out"]["poverty_headcount"]}
 
@@ -139,7 +140,7 @@ def load_v3(run: str, year: int) -> dict | None:
     if acc is None:
         acc, acc_src = year_accounts(rdir, {}, year)
     return {"acc": acc, "acc_src": acc_src, "rs": R, "pop_dec": pops[-1] if pops else None, "pop_mean": pm, "cbr": cbr, "cdr": cdr, "births": births, "deaths": deaths,
-            "literacy": lit, "lit_rows": lit_rows, "econ": econ, "rice": {"paddy (Rust; rice about two thirds, A6)": R["rice_t"]} if R and R["rice_t"] else {}, "urban": urban if urban is not None else last.get("urban_share_pct"),
+            "literacy": lit, "lit_rows": lit_rows, "econ": econ, "rice": ({"rice (Rust paddy x milling ratio, A6)": R["rice_milled_t"]} if R.get("rice_milled_t") else {"paddy (Rust; rice about two thirds, A6)": R["rice_t"]}) if R and R["rice_t"] else {}, "urban": urban if urban is not None else last.get("urban_share_pct"),
             "plant": plant, "cap": cap, "pipeline": {}, "dev_projects": None, "dev_jobs": None, "sport": {}, "vitals": vit}
 
 

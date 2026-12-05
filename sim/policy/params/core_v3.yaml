@@ -7508,6 +7508,11 @@ levers:
     changes:
     - from: 1963-01
       value: 0.25
+  econ_rs.milling_ratio:
+    note: "V3-364 (1963 builds A6, econ_rs.mode 2): rice (milled) per tonne of paddy, for the rice series on the pages (the Rust engine's good is paddy_rice, in paddy tonnes): the standard Indian outturn of about 67%. One series: the pages read Rust's paddy x this; v3's crop-core harvest (988 kt of rice in 1961, V3-9) stays the cores' own weather index and is not a second page series. The two differ at the cutover by 12% (see V3-364)"
+    tier: calibration
+    unit: ratio
+    value: 0.67
   econ_rs.rain_weight_on:
     note: "V3-363 (1963 builds A8, ENGINE FAULT, econ_rs.mode 2): 1 = v3's monthly rain ratio reaches the Rust engine damped by the month's weight in the crop season (econ_rs.rain_season_weight). 0 = the unweighted ratio (the 1962 year, shocks off; with shocks on, a dry-month ratio of 0.04 cut a January's output by a third). ON from 1963-01"
     tier: policy

@@ -478,6 +478,7 @@ def _report(sim, eng, out) -> None:
     m["annual_rs"] = {"real_gdp": float(out["real_gdp"]), "real_gdp_index": float(out["real_gdp"]) / max(base, 1e-12),
                       "real_growth_12m": float(sum(ring[-12:]) / sum(ring[:12]) - 1.0) if len(ring) == 24 else None,
                       "gini_between_cells": gini, "rice_tonnes": rice, "remittances_lakh": remit,
+                      "rice_milled_t": None if rice is None else rice * float(sim.L("econ_rs.milling_ratio")) if "econ_rs.milling_ratio" in sim.levers.t else None,
                       "current_account_lakh": float(out["export_value"]) - m["imports_total"] + remit + float(out["ext_aid_grant"]) - float(out["ext_interest"])}
 
 
