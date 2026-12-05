@@ -135,3 +135,21 @@ def test_p3_lever_off_is_the_ordinary_path():
     sim = _amend_sim(on=False)
     leg = sim.legislature.leg
     assert not hasattr(leg, "v3_rules") and not leg._const(leg.bills["v3-amend6"])
+
+
+# ---------------------------------------------------------------- P4 (V3-324): the reserved seats' lapse
+def test_p4_reserved_seats_follow_the_lever():
+    from kerala_sim.core_v3 import elections_v3 as ev
+    sim, _ = year.start_sim(1962)
+    pw = sim.politics.pw
+    n0 = int((pw.E.seats.reserved == "SC").sum())
+    assert n0 == 14                                                              # the 1955 Act's fourteen
+    assert float(sim.L("politics.reserved.until")) == 197109                    # Act 7 of 1961: to 25 September 1971
+    assert ev.reserved_lapse(sim, pw) and int((pw.E.seats.reserved == "SC").sum()) == n0
+    sim.levers.set("politics.reserved.until", 196109, "1961-12")                # the lapse with no renewal
+    assert not ev.reserved_lapse(sim, pw) and int((pw.E.seats.reserved == "SC").sum()) == 0
+    sim.levers.set("politics.reserved.until", 197109, "1961-12")                # a later renewal puts them back
+    assert ev.reserved_lapse(sim, pw) and int((pw.E.seats.reserved == "SC").sum()) == n0
+    sim.state.label = "1971-10"                                                  # past the renewed term
+    assert not ev.reserved_lapse(sim, pw) and int((pw.E.seats.reserved == "SC").sum()) == 0
+    assert float(sim.levers.at("politics.reserved.until", "1960-06")) == 196109   # before the Act: the Constitution's own date

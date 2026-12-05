@@ -7547,3 +7547,19 @@ levers:
     tier: policy
     unit: index
     value: 0.3
+  politics.reserved.lapse.on:
+    note: "V3-324 (1962 build P4, C15): 1 = the election reads politics.reserved.until and opens the reserved seats after it; 0 = the reservation never lapses"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1962-01
+      value: 1
+  politics.reserved.until:
+    note: "V3-324: the last month (YYYYMM) in which the seats reserved for the former slave castes are in force at an election. Constitution: they lapse on 25 September 1961 unless renewed, each renewal ten years at most (timeline/1961/_year.md F); Act 7 of 1961 (assent 13 March 1961) renewed them to 25 September 1971. A renewal Act sets it again (set_param)"
+    tier: policy
+    unit: YYYYMM
+    value: 196109
+    changes:
+    - from: 1961-03
+      value: 197109

@@ -85,6 +85,26 @@ def redelimit_weights(old_seats, new_seats) -> np.ndarray:
     return w / w.sum(1, keepdims=True)
 
 
+def reserved_lapse(sim, pw) -> bool:
+    """V3-324 (1962 build P4, C15): the seats reserved for the former slave castes are in force at an election only up to the month `politics.reserved.until`
+    (YYYYMM; the Constitution's lapse, 25 September 1961, moved by a renewal Act: Act 7 of 1961 took it to 25 September 1971, ten years at most each time).
+    After it every seat is open; a later renewal (the lever raised) puts the reservation back on the seats it was taken from. Returns whether they are in force."""
+    h = sim.state.hist
+    orig = h.setdefault("reserved_orig", {})
+    label = sim.state.label
+    in_force = int(label[:4]) * 100 + int(label[5:7]) <= int(sim.L("politics.reserved.until"))
+    res = pw.E.seats["reserved"]
+    for name, v in zip(pw.E.seats["name"], res):
+        if v:
+            orig[name] = v
+    if in_force:
+        pw.E.seats["reserved"] = [(v or orig.get(n, "")) for n, v in zip(pw.E.seats["name"], res)]
+    else:
+        pw.E.seats["reserved"] = [""] * len(res)
+    h.setdefault("reserved_log", []).append({"label": label, "in_force": bool(in_force), "seats": int(sum(1 for v in pw.E.seats["reserved"] if v))})
+    return in_force
+
+
 class ElectionDriver:
     def __init__(self, entries: dict):
         self.entries = {str(k): dict(v) for k, v in (entries or {}).items() if isinstance(v, dict) and v.get("month")}
@@ -156,6 +176,8 @@ class ElectionDriver:
         eng._lb_refresh(shim, tick)
         pw.G = np.clip(pw.G + gs[..., None], 0.02, 0.98)
         core.shape = pw.G.shape
+        if float(sim.L("politics.reserved.lapse.on")) > 0:                  # V3-324: the reserved seats lapse on the Constitution's date unless renewed
+            reserved_lapse(sim, pw)
         # ---- formation levers, the vote
         pw.formation = formation_at(label)
         seats_before = next((dict(h_.get("seats", {})) for h_ in reversed(pw.history) if h_.get("kind") == "election"), {})
