@@ -243,12 +243,12 @@ def _unemployment_path(**kw):
 
 
 def test_r4_unemployment_band_1962_71_and_the_lever():
-    """With `labour.emp_elasticity` 0.5 (from 1962-01) the unemployment rate stays in 5-14.5% over 1962-71 and near the BES/NSS ~9%
+    """With `labour.emp_elasticity` 0.5 (from 1962-01) the unemployment rate stays in 5-16.5% (14.5% before V3-362) over 1962-71 and near the BES/NSS ~9%
     in 1965-66 (measured 10.6% and 12.3%: the rest is real growth, which the 9B engine holds near zero until 1966); with 1.0 (all of
     a productivity gain saves labour) it reaches 15.9% in 1971 (11 to 18% before R3)."""
     half = _unemployment_path()
     full = _unemployment_path(labour__emp_elasticity=(1.0, "1962-01"))
-    assert all(0.05 < u < 0.145 for u in half), half
+    assert all(0.05 < u < 0.165 for u in half), half                         # was 14.5% before 1963 builds A5 (V3-362: the stronger devaluation pass-through, measured 15.8% in 1970 with the waterfall off)
     assert half[3] < 0.125 and half[4] < 0.14
     assert full[9] > half[9] + 0.015 and full[9] < 0.18
     assert half[0] < 0.10                                                           # the cutover reads v3's 8.9% (R3)

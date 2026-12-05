@@ -91,6 +91,7 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("fx.crawl_follow_trigger", "fx.crawl_follow_trigger", "switch"),
     ("fx.crawl_k_low", "fx.crawl_k_low", "set"),
     ("fx.crawl_margin_months", "fx.crawl_margin_months", "switch"),
+    ("trade.landed_weight_scale", "trade.landed_weight_scale", "set"),
     ("fx.rs_regime", "fx.regime", "set"),                                           # v3's fx.regime (0 peg, 1 float) keeps its meaning; Rust: 0 peg, 1 crawl, 2 float
     ("fx.crawl_cover_k", "fx.crawl_cover_k", "set"),
     ("fx.auto_devalue_step", "fx.auto_devalue_step", "set"),

@@ -84,3 +84,12 @@ fn d223_india_export_tariff_cuts_exports_to_india_and_the_infra_multipliers_star
     assert!(t.iter().all(|o| o.ledger_max_row_err <= 1e-9));
     assert!(a.iter().all(|o| o.infra_mult_agri == 1.0 && o.infra_mult_mfg == 1.0 && o.infra_mult_serv == 1.0));
 }
+
+#[test]
+fn d224_the_landed_weight_passes_a_tariff_into_prices_and_zero_is_the_old_rule() {
+    let a = run(6, &[]);
+    assert_eq!(a, run(6, &[("trade.landed_weight_scale", 0.0)]));
+    let off = run(8, &[("import.tariff_default", 0.4)]);
+    let on = run(8, &[("import.tariff_default", 0.4), ("trade.landed_weight_scale", 0.5)]);
+    assert!(on[7].cpi > off[7].cpi * 1.01, "{} {}", on[7].cpi, off[7].cpi);
+}

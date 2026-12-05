@@ -7500,6 +7500,14 @@ levers:
     tier: policy
     unit: switch
     value: 1
+  trade.landed_weight_scale:
+    note: "V3-362 (1963 builds A5, D-224, econ_rs.mode 2): the landed import price's direct weight in an importable good's Rust price = this x the good's opening import share (the law of one price for the imported part; 0 = the old rule: a 30% devaluation lifted the consumer index 3.3% in a year, pass-through 11%, the low end of the real range 2.5-16%). The 1963 value is set so the same devaluation lifts it by the middle of that range (about 9%, pass-through 0.30: India 1966 about 13% on 36% with a drought, Ceylon 1967 about 3% on 20%). OFF (0) before 1963-01"
+    tier: policy
+    unit: "x"
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: 0.25
   econ_rs.india_export.on:
     note: "V3-361 (1963 builds A3 notes, D-223, econ_rs.mode 2): 1 = India's tariff on Kerala's exports (india.tau_bar, relations, retaliation to Kerala's own tariff rise) and, with india.f_export_pass above 0, its border friction reach the Rust trade as india.export_tariff, dividing the rupee price of exports sold in India. OFF before 1963-01 (the approved 1962 year did not carry it; tau_x is 0 while relations are good)"
     tier: policy

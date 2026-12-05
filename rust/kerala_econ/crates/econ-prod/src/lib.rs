@@ -500,6 +500,7 @@ pub fn clear_markets(
     trade: &TradeFlows,
     landed: &[f64],
     price_cap: &[f64],
+    pass_mult: f64,
 ) -> Clearing {
     let ng = cfg.goods.len();
     let e = &cfg.engine;
@@ -570,7 +571,7 @@ pub fn clear_markets(
         } else {
             raw
         };
-        let w = good.tradable_weight;
+        let w = if good.importable { good.tradable_weight.max((pass_mult * good.armington_share0).min(1.0)) } else { good.tradable_weight };
         let price = ((1.0 - w) * domestic + w * landed[g]).max(e.price_floor).min(price_cap[g]);
 
         closing *= 1.0 - good.spoilage_rate;

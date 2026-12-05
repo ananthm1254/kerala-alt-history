@@ -1019,7 +1019,7 @@ impl Engine {
             .map(|g| if cfg.goods[g].importable { quote.landed_composite[g] } else { st.good_price[g] })
             .collect();
         let c = prod::clear_markets(
-            cfg, st, &p, &priority, &final_demand, &flows, &landed, &controls.price_cap,
+            cfg, st, &p, &priority, &final_demand, &flows, &landed, &controls.price_cap, levers[cfg.core.pass_mult],
         );
         if let Some(rg) = cfg.ration_good {
             st.good_ration_stock[rg] = (ration_open - d.ration_total).max(0.0) + c.priority_filled[rg];

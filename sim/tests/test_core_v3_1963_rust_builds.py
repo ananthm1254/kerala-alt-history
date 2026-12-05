@@ -178,3 +178,26 @@ def test_a3_notes_the_rust_plan_feeds_v3_roads_beds_and_the_india_tariff_reaches
             s2.step()
         ex.append(float(s2.m["rs_out"]["export_value"]))
     assert ex[1] < ex[0]
+
+
+# ---- A5 (V3-362, D-224): devaluation pass-through at the middle of the real range
+@pytest.mark.skipif(not APPROVED.exists(), reason="needs the approved 1962-12 state")
+def test_a5_a_30_percent_devaluation_lifts_prices_by_the_middle_of_the_real_range():
+    """A 30% devaluation in July 1963 lifts the consumer index 7-12% eleven months later (the real range is 2.5-16%, the middle 9%; was 3.7% on the
+    old rule, which the lever's 0 still gives), and the 1962 months are unchanged (the lever is 0 until 1963-01)."""
+    import pickle
+    import kerala_sim.core_v3.year as Y
+
+    def run(scale, dev):
+        sim = pickle.loads(APPROVED.read_bytes())
+        Y.sync_levers(sim)
+        sim.levers.set("trade.landed_weight_scale", scale, "1963-01")
+        if dev:
+            sim.levers.set("fx.border_mult", float(sim.L("fx.border_mult", "1963-06")) * 1.3, "1963-07")
+        return [sim.step()["cpi"] for _ in range(18)]
+    L = Levers.load()
+    assert float(L.at("trade.landed_weight_scale", "1962-12")) == 0 and float(L.at("trade.landed_weight_scale", "1963-01")) == pytest.approx(0.25)
+    b, d = run(0.25, False), run(0.25, True)
+    assert 0.07 < d[17] / b[17] - 1.0 < 0.12
+    b0, d0 = run(0.0, False), run(0.0, True)
+    assert d0[17] / b0[17] - 1.0 < 0.05
