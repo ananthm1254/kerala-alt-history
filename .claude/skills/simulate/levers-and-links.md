@@ -138,3 +138,10 @@ distribution, abroad, society_v2, justice, fisheries, environment, sport_talent,
 
 Turning one on is a proposal decision: say what it changes (the D42 backtests: `sim/backtests/links-1959-78/REPORT.md`,
 `pilot-1959-shadow/REPORT.md`), and date it by editing the lever's dated change between years.
+
+**Core v3 from 1962 (V3-320 to V3-325, the 1962 build).** Levers in `sim/policy/params/core_v3.yaml`, each on from 1962-01 (off before, so 1961 replays unchanged):
+`politics.byelection.on|months|art50_months`, `politics.rolls.on`, `leg.vacancy.on` (deaths, by-elections, vacant portfolios, January rolls);
+`leg.senate.renew.on` (the Senate half renewal, no senator in two seats); `leg.const.two_thirds|two_thirds_share`, `leg.consensus.max_controversy`
+(Constitution amendments need 107 of 160); `politics.reserved.lapse.on|until` (reserved seats' lapse, YYYYMM, 197109 after Act 7 of 1961; a renewal
+Act sets `until`); `land.feed.on|hh_class|politics|k_land|k_landlord` (land results into household classes and politics, the A9 links `land.links.hh_class`
+and `land.links.politics` on the v3 cores; the World's own `land.links.*` do not apply to v3).

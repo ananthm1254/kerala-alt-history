@@ -119,6 +119,46 @@ class LandCore:
                      "at_will_share": float(ten[..., 1].sum() / max(ten.sum(), 1e-12)), "evicted_hh": float(f["evicted_hh"].sum()),
                      "purchased_hh": float(f["purchased_hh"].sum()), "price_index": float(np.mean(st["price_index"])),
                      "rent_share": [float(x) for x in np.asarray(f["rent_share"]).ravel()[:5]], "cases_pending": float(st["cases"]["pending"])}
+        if float(sim.L("land.feed.on")) > 0:                          # V3-325: the land results feed the household classes and politics (from 1962-01)
+            self._feed(sim, f, p, pending)
+
+    def _feed(self, sim, f: dict, p: dict, pending: bool) -> None:
+        """V3-325 (1962 build P5, A9: land.links.hh_class and land.links.politics, both held until now). From the month's land flows:
+        (hh_class) the tenure moves go into the household classes of the cells the other cores read, as the legacy `_land_moves`: purchase moves tenant households to
+        owner, eviction tenant to labourer, surplus land assigned labourer to owner (households x persons_per_household of the cell's persons, capped at the source
+        class's share; deposits and expected income travel with the movers, `households._mv`); (politics) the land grievance by division, community and class
+        (the legacy `Land._grievance`, A-LD-31) is kept for the next month, when PoliticsCore passes it to the sentiment kernel as `land_hurt` at k_land for tenants
+        and labourers and k_landlord for owners (the legacy links.politics values, lever land.feed.k_land / k_landlord). One month's lag, as the legacy lag."""
+        from .households import Households
+        from .state import CLASSES
+        s, h = sim.state, sim.state.hist
+        c = s.cells
+        pph = float(p["persons_per_household"])
+        if float(sim.L("land.feed.hh_class")) > 0:
+            N3 = c.persons.sum(axis=-1)
+            cs = np.array(c.cs, float)
+            ye = h.get("Ye")
+            ye = ye if ye is not None else np.zeros_like(cs)
+            K = {k: i for i, k in enumerate(CLASSES)}
+            moved = {}
+            for name, key, src, dst in (("tenant_to_owner", "purchased_hh", "tenant", "owner"), ("tenant_to_labourer", "evicted_hh", "tenant", "labourer"),
+                                        ("labourer_to_owner", "assigned_hh", "labourer", "owner")):
+                hh = np.asarray(f[key], float)
+                if not np.any(hh):
+                    continue
+                share = np.where(N3 > 0, hh * pph / np.maximum(N3, 1e-9), 0.0)
+                took = Households._mv(cs, c.deposits, ye, K[src], K[dst], share)
+                moved[name] = float((took * N3).sum())
+            if moved:
+                cs = np.maximum(cs, 0.0)
+                cs = cs / np.maximum(cs.sum(axis=-1, keepdims=True), 1e-300)
+                c.cs = cs
+                c.persons = N3[..., None] * cs
+            sim.m["land"]["class_moves_persons"] = moved
+            h["land_moved"] = {k: h.get("land_moved", {}).get(k, 0.0) + v for k, v in moved.items()}
+        if float(sim.L("land.feed.politics")) > 0:
+            hh = c.persons / pph
+            h["land_grievance"] = np.asarray(self.L.Land._grievance(None, self.st, f, p, hh, pending), float)
 
 
 class SocietyCore:

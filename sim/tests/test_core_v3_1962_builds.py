@@ -1,5 +1,6 @@
 """1962 politics-and-tools builds (V3-320 on): P6 the tools and skills' v3 branches; P1-P5 added below as each is built."""
 import subprocess
+import numpy as np
 import sys
 from pathlib import Path
 
@@ -153,3 +154,33 @@ def test_p4_reserved_seats_follow_the_lever():
     sim.state.label = "1971-10"                                                  # past the renewed term
     assert not ev.reserved_lapse(sim, pw) and int((pw.E.seats.reserved == "SC").sum()) == 0
     assert float(sim.levers.at("politics.reserved.until", "1960-06")) == 196109   # before the Act: the Constitution's own date
+
+
+# ---------------------------------------------------------------- P5 (V3-325): the land feed
+def _land_sim(feed: bool, months=3):
+    sim, _ = year.start_sim(1962)
+    if not feed:
+        sim.levers.set("land.feed.on", 0, "1962-01")
+    for _ in range(months):
+        sim.step()
+    return sim
+
+
+def test_p5_land_moves_households_between_classes_and_conserves_persons():
+    on, off = _land_sim(True), _land_sim(False)
+    mv = on.state.hist.get("land_moved")
+    assert mv and sum(mv.values()) > 0                                          # the land flows moved households
+    assert "land_moved" not in off.state.hist and "land_grievance" not in off.state.hist
+    po, pf = on.state.cells.persons, off.state.cells.persons
+    assert abs(float(po.sum()) - float(pf.sum())) < 1e-6 * float(pf.sum())      # nobody created: only the class mix differs
+    assert not np.allclose(on.state.cells.cs, off.state.cells.cs)
+    cs = np.asarray(on.state.cells.cs)
+    assert cs.min() >= -1e-12 and np.allclose(cs.sum(axis=-1), 1.0)
+
+
+def test_p5_land_grievance_reaches_politics():
+    on = _land_sim(True)
+    g = on.state.hist["land_grievance"]
+    assert g.shape == (5, 5, 6) and g.max() > 0
+    off = _land_sim(False)
+    assert abs(on.politics.pw.griev["land"] - off.politics.pw.griev["land"]).max() > 0

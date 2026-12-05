@@ -7407,6 +7407,49 @@ levers:
     tier: calibration
     unit: switch
     value: 1
+  fsc.on:
+    note: "V3-292 (1962 builds R1; econ_rs.mode 2): 1 = the Food Security Corporation (Act 20 of 1961) takes the ration over from 1 April 1962: it owns the ration stock, buys at cost and sells at the issue price; the issue payments and the procurement are its flows, not the Treasury's; its loss is carried by its own borrowing, its surplus stays with it. 0 = the Treasury runs the ration (Rust engine of 9B). Rust lever fsc.on"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1962-04
+      value: 1
+  fsc.borrow_source:
+    note: "V3-292: where the Corporation borrows to cover a loss: 0 = the commercial banks (to their bond room, the rest from the Reserve Bank as for the Treasury), 1 = the Reserve Bank. CANON OPEN (user to say); default 0. Interest at the bond rate"
+    tier: policy
+    unit: switch
+    value: 0
+  fsc.opening_capital_lakh:
+    note: "V3-292: the Corporation's opening capital, Rs lakh, the equalisation account carried over (Rs 443 lakh). FLAGGED for the user; reserved from the Treasury's deposits on its first month"
+    tier: policy
+    unit: Rs lakh
+    value: 443
+  fsc.grant_lakh:
+    note: "V3-292: a Government grant to the Corporation, Rs lakh a month (the Treasury's ration subsidy line under the Corporation; expenditure of the Treasury). 0 = none"
+    tier: policy
+    unit: Rs lakh/month
+    value: 0
+  fsc.debt_takeover_lakh:
+    note: "V3-292: the Treasury takes over this much of the Corporation's debt in each month the lever is non-zero (set it for one month, e.g. a dated change and a change back to 0); capped at the debt. The liability stays in public debt, the interest passes to the Treasury"
+    tier: policy
+    unit: Rs lakh
+    value: 0
+  fsc.debt_ceiling_lakh:
+    note: "V3-292: a halt (sim.m halts, kind fsc_debt) when the Corporation's debt passes this, Rs lakh. ASSUMPTION: about four months of ration sales (a month's sales is about 295). 0 = no ceiling"
+    tier: policy
+    unit: Rs lakh
+    value: 1200
+  food.ration.subsidy_sunset_months:
+    note: "V3-292: under the Corporation a ration price the Government ordered below cost (ration.price moved) lasts this many months and then resets to cost (last month's market price of the ration good) unless renewed; a new order restarts the clock. 0 = no sunset (quarterly, 3, Act 20 of 1961 canon practice)"
+    tier: policy
+    unit: months
+    value: 3
+  food.ration.subsidy_renewed_to:
+    note: "V3-292: a below-cost ration price is renewed up to and including this month (label YYYY-MM); the sunset clock holds until it passes. A label before the order = not renewed"
+    tier: policy
+    unit: YYYY-MM
+    value: "1961-12"
   econ_rs.align.sales:
     note: "Milestone 9C (D-171): factor on the Rust sales tax rate (tax.sales_rate) so its 1962 yield matches v3's (fiscal.py: kappa on the taxed goods, 72 lakh a month); the Rust tax falls on every consumer good, about 230 lakh a month at the same 5% rate. CALIBRATION from tools/recon_treasury_1962.py"
     tier: calibration
@@ -7563,3 +7606,31 @@ levers:
     changes:
     - from: 1961-03
       value: 197109
+  land.feed.on:
+    note: "V3-325 (1962 build P5, A9): 1 = the land core's results feed back: tenure moves into the household classes (land.feed.hh_class) and the land grievance into politics (land.feed.politics), as the World's links land.links.hh_class and land.links.politics were live; 0 = land results are published only"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1962-01
+      value: 1
+  land.feed.hh_class:
+    note: "V3-325: 1 = purchase (tenant to owner), eviction (tenant to labourer) and surplus land assigned (labourer to owner) move households between the cells' classes (needs land.feed.on)"
+    tier: policy
+    unit: switch
+    value: 1
+  land.feed.politics:
+    note: "V3-325: 1 = the land grievance (tenants by the at-will share, evictions and rent burden; labourers by landlessness; owners letting land out under a reform) enters the sentiment kernel as land_hurt, one month late (needs land.feed.on)"
+    tier: policy
+    unit: switch
+    value: 1
+  land.feed.k_land:
+    note: "V3-325: weight of the land grievance on tenants and labourers in politics (the legacy links.politics.k_land 0.3, params/land.yaml)"
+    tier: policy
+    unit: share
+    value: 0.3
+  land.feed.k_landlord:
+    note: "V3-325: weight of the land grievance on owners (landlords) in politics (the legacy links.politics.k_landlord 0.2, params/land.yaml)"
+    tier: policy
+    unit: share
+    value: 0.2

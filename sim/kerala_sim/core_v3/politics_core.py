@@ -119,6 +119,9 @@ class PoliticsCore:
         u_in = float(sim.L("politics.unemployment_default")) * m["unemp_rate"] / cal.get("u_ref", s.marks["unemployment_rate"])
         inp = {"growth": growth, "growth_neutral": 0.0, "inflation": 0.0, "union": float(sim.L("politics.union")), "food": 0.0,
                "events": self._events_now(s.label) + self._news(sim), "policy_effects": list(pw.policies_in_force), "unemployment": u_in}
+        lg = h.get("land_grievance")                                              # V3-325: last month's land hurt (land.feed.on, politics link)
+        if lg is not None and float(sim.L("land.feed.on")) > 0 and float(sim.L("land.feed.politics")) > 0:
+            inp["land_hurt"] = {"grievance": lg, "k_land": float(sim.L("land.feed.k_land")), "k_landlord": float(sim.L("land.feed.k_landlord"))}
         # ---- one month: take the old living-standard tilt out, step the kernel, add the grievances, put the new tilt back
         gold = cal["Gsol"][..., None] * np.ones(self.shape)
         pw.G = np.clip(pw.G - gold, 0.0, 1.0)
