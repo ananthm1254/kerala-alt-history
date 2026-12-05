@@ -9,6 +9,9 @@ The fixes and builds found while running 1962 go in this list, for the build ses
 | A2 | Local-body finance as a Rust sub-treasury (design first) | carried from 1962 A2 | 1962 builds |
 | A3 | Recheck the A9 links under mode 2 (hh income, foreign dependence, health from poverty, ration quantity, education to child mortality, infra, border trade) | carried | 1962 P5 report |
 | A4 | Four tests failing before the 1962 builds (econ OMO reserves, growth_levers east-asia package, hartal wave, politics C2 one writer under mode 2) | suite health | V3-326 |
+| A5 | Devaluation pass-through in the Rust engine: a 30% devaluation moves the CPI only 3.3% in a year (low end of the real range); a lever at the middle of the range, with a test (user, 2026-12-05: defer to 1963; a 1962 halt card that offers a devaluation warns that its price effect is understated) | the 1962/63 devaluation direction (decision 2026-11-22) | 1962 builds R6 |
+| A6 | Rice: reconcile the Rust paddy tonnes (1.30 Mt in 1962, about 0.87 Mt of rice) with v3's crop series (988 kt rice in 1961) | one rice series on the pages | 1962 builds R6; decision 2026-12-05 |
+| A7 | Corporation tax buoyancy and the tax mix (a 15% boom leaves it flat; it carries v3's residual heads) | revenue with growth | 1962 builds R6; Milestone 9.5 open item 3 |
 
 ## B. Halt machinery
 
