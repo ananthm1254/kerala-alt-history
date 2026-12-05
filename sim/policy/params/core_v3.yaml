@@ -7389,6 +7389,9 @@ levers:
     tier: policy
     unit: switch
     value: 0
+    changes:
+    - from: 1962-01
+      value: 2
   econ_rs.strict:
     note: "Milestone 9B: 1 = an economic lever moved by a steer or an Act that has no Rust counterpart in econ_rs_bridge.LEVER_MAP stops the run (econ_rs.mode 2); 0 (default) = it is reported in check.md (econ-lever-unmapped)"
     tier: policy
