@@ -31,7 +31,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import cuts, steer_v3
+from . import budget_rs, cuts, econ_rs_core, steer_v3
 from .tick import Sim, build, next_label
 
 SIMDIR = Path(__file__).resolve().parents[2]
@@ -92,13 +92,28 @@ def carry_open_bills(sim: Sim, prev_steer: dict) -> list:
     return out
 
 
+def sync_levers(sim: Sim) -> list:
+    """V3-340: an approved pickle carries the lever table of its day, so a lever added to core_v3.yaml later (a new build's switch) is missing from it and
+    `sim.L(name)` fails. Add every lever the yaml has that the table lacks, with the yaml's value and dated changes; existing levers keep the pickle's values
+    (the steer's `set_param` history is theirs). Returns the names added."""
+    from .levers import Levers
+    fresh = Levers.load()
+    added = [k for k in fresh.t if k not in sim.levers.t]
+    for k in added:
+        sim.levers.t[k] = {**fresh.t[k], "changes": [dict(c) for c in fresh.t[k]["changes"]]}
+    if added:
+        sim.levers._cache.clear()
+    return added
+
+
 def start_sim(year: int, seed: int | None = None, shocks: bool = False) -> tuple[Sim, list]:
     """The sim at 1 January `year`: the approved pickle of year-1, or the approved World cut for the first year."""
     seed = int(seed if seed is not None else year)
     p = approved_path(year - 1)
     if p.is_file():
         sim = build(seed=seed, shocks=shocks, cut=f"v3:{year - 1}-12")          # the cut kind v3:YYYY-12 (cuts.py): the approved Sim
-        return sim, [f"approved v3 state {year - 1}-12 ({p})"]
+        added = sync_levers(sim)                                                # V3-340: levers added to core_v3.yaml since the approval
+        return sim, [f"approved v3 state {year - 1}-12 ({p})"] + ([f"{len(added)} levers added to the pickled table since the approval"] if added else [])
     if year != FIRST_WORLD_YEAR:
         raise SystemExit(f"no approved v3 state for {year - 1}-12 ({p}); approve {year - 1} first")
     sim = build(seed=seed, shocks=shocks, **FLAGS)
@@ -255,9 +270,17 @@ def halt_card(sim: Sim, rec: dict, halts: list, run: Path) -> Path:
               + f"ration sales Rs {rec['ration_sales']:,.0f} lakh; subsidy Rs {rec['ration_subsidy']:,.0f} lakh",
               f"- government: {', '.join(house.gov)} under {house.pm}; deficit this month Rs {float(m.get('gov_deficit', 0.0)):,.0f} lakh"]
     if any(k in ("session",) for k, _ in halts):
-        rev, spd = sum(x[0] for x in fy), sum(x[1] for x in fy)
-        lines += ["", "## Budget preview (the last six months, Rs lakh)", f"- revenue {rev:,.0f}; spending {spd:,.0f}; gap {spd - rev:,.0f}",
-                  f"- Plan scale {float(L('plan.scale')):.3f}; sales tax rate {float(L('tax.sales.rate')):.3f}; budget.step_max {float(L('budget.step_max')):.3f}; cover {rec['cover']:.2f} months"]
+        rs = "year.halt.rs_budget" in sim.levers.t and float(L("year.halt.rs_budget")) > 0.0 and econ_rs_core.mode(sim) == 2     # V3-340 (A9)
+        if rs:
+            b = budget_rs.preview(sim, 12)
+            (run / "halts").mkdir(parents=True, exist_ok=True)
+            (run / "halts" / f"{s.label}-budget.json").write_text(json.dumps(b, default=_jsonable, indent=1), encoding="utf-8")
+            lines += [""] + budget_rs.card_lines(b)
+            lines += [f"- Plan scale {float(L('plan.scale')):.3f}; sales tax rate {float(L('tax.sales.rate')):.3f}"]
+        else:
+            rev, spd = sum(x[0] for x in fy), sum(x[1] for x in fy)
+            lines += ["", "## Budget preview (the last six months, Rs lakh)", f"- revenue {rev:,.0f}; spending {spd:,.0f}; gap {spd - rev:,.0f}",
+                      f"- Plan scale {float(L('plan.scale')):.3f}; sales tax rate {float(L('tax.sales.rate')):.3f}; budget.step_max {float(L('budget.step_max')):.3f}; cover {rec['cover']:.2f} months"]
     lines += ["", "## Open bills"] + ([f"- {t} ({kind}, stage {stage}{', canon session ' + cs if cs else ''}) [{k}]" for k, t, kind, stage, cs in ob] or ["- none"])
     lines += ["", "## For Claude's card", "Answers go into the steer file (`sim/steer/YYYY.yaml`: directives, shocks, cabinet, bills); then `python -m kerala_sim.core_v3.year resume <run>`."]
     p = run / "halts" / f"{s.label}.md"

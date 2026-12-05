@@ -7644,3 +7644,11 @@ levers:
     tier: policy
     unit: share
     value: 0.2
+  year.halt.rs_budget:
+    note: "V3-340 (1963 builds A9): 1 = the June halt card's budget block is the Rust Treasury's draft for the next 12 months (a pickled copy of the halt state stepped 12 months, `core_v3/budget_rs.py`), under econ_rs.mode 2; 0 = v3's own preview (shows 0 under mode 2). Off before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
