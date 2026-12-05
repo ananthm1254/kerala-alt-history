@@ -207,3 +207,24 @@ Lever tests: T2 (financed Plan) 3.5%, consumer index 468, cover 6.4 / 6.3; T3 (m
 1. **Reserves.** Package (a) cover fell from 17.9 / 18.9 to 11.7 / 14.7 months, (b) from 22.9 / 21.6 to 12.0 / 17.1 and (c) from 12.2 / 11.9 to 7.4 / 9.2; the external debt is repaid by 1968-69 (so debt shows 0%), the Treasury shows a surplus in (a) and (b) because the interest bill is gone and the taxes stay. Cover is still above the design's 3-4.5. Diagnosis (V3-360): not the licences (1.0 throughout); the loans nothing repaid (fixed), and a payments surplus that has nothing to do with aid: Kerala's trade deficit of 4,000-5,000 Rs lakh a year, financed by remittances, becomes a surplus because imports fall from 29% to 14-17% of GDP (the import plan is a residual of home supply, and the 20-45% tariffs and import substitution close it). With no debt left to repay the surplus piles up again (reserves +2-4,000 Rs lakh a year). A lower tariff gives cover 9 (tariff 0, package (a)); the closed economy is the package's own lever table, a halt choice, not an engine fault.
 2. **Exports fall as a share (22% to 15-17%)** though less than before (12-15%). The fall is mostly structural: export capacity is the traditional crops and a few plants, and it does not grow with a 4.4% GDP (foreign-currency exports are flat at 1,300-1,600 a month); the real rate also appreciated (the crawl passes 40% of the inflation gap in the file's setting: about 30% real appreciation in ten years under (a) before the fix, 17% with the PPP weight at 1.0). Capacity-driven export supply (D-220) is the build that would turn this around; not done.
 3. **T7 fault found:** the crawl's cover rule (lower edge 2.5 months, D-141) sat under the waterfall's trigger (3.0), so the cover drifted to 2.2-2.8 months with licences cut to 0.4-0.8 and only a 0.8%-a-year restoring term. Fixed by `fx.crawl_follow_trigger`, `fx.crawl_margin_months` and `fx.crawl_k_low`.
+
+## 6B. After the devaluation pass-through (A5, V3-362) and the season-weighted rain (A8, V3-363): the final table of the 1963 Rust builds
+Same method. The new price rule passes a devaluation, a tariff or a world-price move into importable goods' prices at 0.25 x their opening import share (a 30% devaluation
+now lifts the consumer index about 9% in a year, the middle of the real range, against 3.7%); the rain ratio is damped in the dry months (shocks off here: no effect on these
+runs). Baselines slow because imports cost more at the margin (the same reserve and crawl fixes as 6A).
+
+| Variant | Real growth a year, 1963-72 | Real GDP per head 1972 (1963 = 100) | Plan, % of GDP (1964 / 1966) | Manufacturing share, % (1963 / 1972) | Exports, % of GDP (1963 / 1972) | Cover, months (1968 / 1972) | Consumer index 1972 (1962-12: 416) | Unemployment 1972 | Treasury balance 1972, % of GDP | Public debt, % of GDP | External debt, % of GDP | Investment, % of GDP |
+|---|---:|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| size1 | 2.4% | 116 | 6.0 / 5.9 | 7.0 / 6.7 | 22 / 19 | 2.7 / 2.6 | 569 | 10.3% | -3.8 | 45 | 5 | 15.6 |
+| size2 (no aid) | 1.3% | 100 | 8.0 / 7.4 | 7.0 / 7.1 | 22 / 22 | 2.4 / 2.4 | 571 | 17.8% | -6.2 | 67 | 6 | 18.7 |
+| size4 (no aid) | 0.3% | 86 | 11.4 / 10.3 | 7.0 / 6.3 | 22 / 26 | 2.5 / 2.5 | 662 | 19.4% | -8.4 | 91 | 6 | 17.7 |
+| **pkg_a** (Malaysia-like) | **4.2%** | 129 | 9.3 / 9.3 | 6.9 / 8.8 | 23 / 18 | 12.2 / 19.1 | 741 | 7.3% | +2.1 | 9 | 0 | 20.3 |
+| pkg_b (Korea-like) | 4.0% | 127 | 12.2 / 12.2 | 6.9 / 11.4 | 23 / 15 | 14.1 / 24.5 | 883 | 10.3% | +1.4 | 7 | 0 | 21.7 |
+| pkg_c (Indian-style heavy) | 3.8% | 123 | 11.6 / 11.7 | 7.0 / 9.5 | 22 / 15 | 8.5 / 8.6 | 552 | 10.2% | -0.9 | 14 | 0 | 19.9 |
+
+Lever tests: T2 3.5% (consumer index 494, cover 6.3 / 5.7); T3 0.3% (index 667, cover 2.5 / 2.7); T7 2.8% (unemployment 9.8%, index 610, cover 2.5 / 3.4); the per-head figures
+rise against 6A because the simulated population is lower in the runs that grow less (the table's base year is 1963).
+
+Reading: the headline of 6A holds (collapse gone, packages 3.8-4.2%, below the design's bands for (a) and (b)), and the reserve pile is not cured: cover 19-25 months in (a) and (b)
+by 1972 (the external debt is retired by 1968-69, then remittances and the import-substitution surplus keep adding). That is the next decision for the Third Plan halt:
+a lower tariff, a capital-goods import programme, or a lower crawl. T7 is no longer a loss.
