@@ -38,7 +38,7 @@ at a halt is decided by an engine draw. Since 1959 the year has halts (skill sim
    `.claude/skills/simulate/levers-and-links.md`: which links are live, which go live this year and from which month (a change of date is
    a decision: offer it, with what the D42 backtests say it does), which stay off and why; and the main levers' values in force (Plan,
    taxes, ration, wages) that the year's decisions start from.
-6. **The halts of the year:** the sessions, June, any campaign; the user's role in the House (offer minister, Leader of the House or
+6. **The halts of the year:** June with the budget session (no spring or winter session halts, user 2026-11-22), any campaign; the user's role in the House (offer minister, Leader of the House or
    Speaker); whether the run is autonomous (recommend not: major draws halt).
 7. **B, C, D, …: decisions.** For each: the question; options (a), (b), (c) with evidence (an ensemble figure, a real precedent, a
    source); **Recommended**, with a one-line reason; what the engine does with each option (pin, set_param, force, menu, shock,

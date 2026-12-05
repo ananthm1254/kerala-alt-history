@@ -55,6 +55,14 @@ works, update the relevant file so future sessions know, and mention it to the u
 - 4 GB VRAM: run one GPU model at a time (ComfyUI, Kokoro, Whisper in sequence). Videos narrate approved canon only
   and always carry the ALTERNATE HISTORY tag.
 
+## Core v3 (experimental engine rebuild)
+- A compact monthly stock-flow engine on branch `exp/core-v3`, worktree `C:\Users\anant\kerala-oc\core-v3`. **From 1962 the year cycle
+  runs on v3** (user, 2026-11-23), through `kerala_sim.core_v3.year` (plan: `collab/core-v3/V3-1962-PLAN.md`); 1952-61 ran on the World engine.
+- Start with `collab/core-v3/BRIEF.md`: section 12 is the build order and section 14 is how a new core is built and handled. The record
+  is in `REPORT.md`, `ASSUMPTIONS.md` (V3-n) and `QUIRKS.md`. Levers live in `sim/policy/params/core_v3.yaml`.
+- New v3 cores are switched on by default and tested, with the off path (`<core>.on` 0) kept and tested (user, 2026-11-22). The round-3 cores
+  (labour, statecap, diffusion, culture) and political news are on.
+
 ## Atlas (interactive map)
 - `atlas/` is a MapLibre web atlas: terrain, divisions and taluks, towns, constituencies (with what-if delimitations), demography,
   by approved year. Rebuild after each approved year with `atlas/build/years.py --scenarios` (KV_HOME venv); see `atlas/README.md`.
@@ -96,8 +104,9 @@ After the phase 5 notes (D39-D41, already with the design agent) Claude writes d
   `year-research`, `year-proposal`, `run-review`, `year-annual`, `year-approve`, `bill-paper`.
 - **No month pages from 1960** (user, 2026-11-21): the year's events go in a dated "Chronology" in `timeline/YYYY/_year.md`; skill
   `month-pages` is archived in `collab/archive/skills-retired/`.
-- **The halt method (from 1960; user, 2026-11-21, after the 1959 pilot):** the run halts at each parliamentary session, the June
-  budget and Plan, any campaign and every major draw; the user acts for or above the body, from Claude's halt card (data-led bills and
+- **The halt method (from 1960; user, 2026-11-21, after the 1959 pilot):** the run halts at the June budget and Plan (with the
+  July budget session's order paper), any campaign and every major draw; from 1962 no halt at the spring and winter sessions (user,
+  2026-11-22; steer `parliament.halt_sessions: [budget]`); the user acts for or above the body, from Claude's halt card (data-led bills and
   proposals, bill contents settled at the halt). No builds during the year, and only breaking engine faults are fixed mid-year (user, 2026-11-21);
   every other fault and new need goes to `collab/BUILDS-BEFORE-<next year>.md`,
   worked by skill `year-builds` between years. Levers and links reference: `.claude/skills/simulate/levers-and-links.md` and

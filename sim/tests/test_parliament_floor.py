@@ -63,6 +63,16 @@ def test_accepted_session_replays_base(base):
     assert _events(out) == _events(base[1])
 
 
+def test_halt_sessions_budget_only(base):
+    """User 2026-11-22: halt only at the budget session; the spring session runs on exactly as if accepted."""
+    leg, out = _run({"role": LEADER, "halt_sessions": ["budget"]})
+    assert leg._floor_halt is None
+    assert _events(out) == _events(base[1])
+    fl = Floor({"role": LEADER, "halt_sessions": ["budget"]})
+    assert fl.halts_at("1962-budget") and not fl.halts_at("1962-winter") and fl.halts_at("1962-special-4")
+    assert validate({"role": LEADER, "halt_sessions": ["budget"]}) == [] and validate({"halt_sessions": ["june"]})
+
+
 def test_autonomous_never_halts(base):
     leg, out = _run({"role": LEADER, "sessions": {"1959-spring": {"marks": [{"bill": "x", "stage": "third"}]}}}, autonomous=True)
     assert leg._floor_halt is None

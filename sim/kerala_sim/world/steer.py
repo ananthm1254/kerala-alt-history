@@ -9,7 +9,8 @@ A steering object is the plain dict that `load(year)` returns. Keys (all optiona
 - autonomy {autonomous: bool, stop_at, list_from} and elections {"YYYY": {month, system, cutoff, mmp_rule}}, which
   replace world_adapters.yaml's politics settings when the steering object is given to the World;
 - directives (list), shocks (list), proposals (list), decisions (list of {target, run, proposal, approved, value});
-- parliament {role, sessions}: the user's role in the House (D29, legislature/floor.py).
+- parliament {role, sessions, halt_sessions}: the user's role in the House (D29, legislature/floor.py); halt_sessions lists the session
+  kinds the run halts at (from 1962: [budget], user 2026-11-22; absent: every session).
 """
 from __future__ import annotations
 
