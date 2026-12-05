@@ -26,6 +26,7 @@ pub(crate) fn sovereign(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]
     }
     m.ext_grant = grant;
     m.ext_loan = loan;
+    bop_route(cfg, st, levers, m);
 
     let debt = st.ledger.get(Row, ExtDebt).max(0.0);
     if debt > TINY {
@@ -63,6 +64,60 @@ pub(crate) fn sovereign(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]
             st.finance.rbk_nw_mark = Some(st.ledger.net_worth(Rbk));
             m.rbk_remit = remit;
         }
+    }
+}
+
+/// 1963 builds W1 (D-218): the crisis route. The IMF stand-by is agreed when the cover (last month's close) is under
+/// `fx.crisis_trigger_months` and none ran in the last `bop.imf_reuse_gap_months`: a step devaluation (`bop.imf_devalue`, on the
+/// peg or the crawl) and `bop.imf_months` of the import bill in `bop.imf_tranches` quarterly tranches, each foreign exchange to the
+/// RBK, deposits to the Treasury and external debt (the common external rate and amortisation, `ext_debt.*`); the conditions are
+/// `policy::bop_conditions`. The aid consortium lends `bop.consortium_gdp_share` of a year's GDP, monthly, for `bop.consortium_months`
+/// from the month it is switched on.
+fn bop_route(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m: &mut Month) {
+    let l = &cfg.core;
+    let now = st.month_idx as i32;
+    let cover = st.world.cover_last;
+    let mut loan = 0.0;
+    if levers[l.imf_on] > 0.5 {
+        let b = &st.bop;
+        let gap = levers[l.imf_gap].max(0.0) as i32;
+        let free = b.imf_start < 0 || now - b.imf_end >= gap;
+        if free && st.world.cif_ema > TINY && cover > 0.0 && cover < levers[l.crisis_months] {
+            st.bop.imf_start = now;
+            st.bop.imf_end = now + levers[l.imf_cond_months].max(1.0) as i32;
+            st.bop.imf_tranches = 0;
+            if levers[l.imf_devalue] > 0.0 {
+                let up = 1.0 + levers[l.imf_devalue];
+                if levers[l.fx_regime].round() as i64 == 1 {
+                    st.world.fx_rate *= up;
+                } else {
+                    st.world.peg_step *= up;
+                }
+            }
+        }
+        let n = levers[l.imf_tranches].max(1.0);
+        let b = &mut st.bop;
+        if b.imf_start >= 0 && (b.imf_tranches as f64) < n && (now - b.imf_start) % 3 == 0 {
+            let tranche = levers[l.imf_months].max(0.0) * st.world.cif_ema.max(0.0) / n;
+            b.imf_tranches += 1;
+            b.imf_drawn += tranche;
+            loan += tranche;
+        }
+    }
+    if levers[l.cons_on] > 0.5 {
+        if st.bop.consortium_start < 0 {
+            st.bop.consortium_start = now;
+        }
+        if (now - st.bop.consortium_start) < levers[l.cons_months].max(0.0) as i32 {
+            let c = levers[l.cons_share].max(0.0) * st.fiscal.nominal_gdp.max(0.0);
+            st.bop.consortium_drawn += c;
+            loan += c;
+        }
+    }
+    if loan > 0.0 {
+        external_flow(st, Gov, loan);
+        st.ledger.issue(Row, Gov, ExtDebt, loan);
+        m.ext_loan += loan;
     }
 }
 

@@ -364,7 +364,12 @@ pub fn produce(
         }
         for &i in stage {
             let r = &cfg.recipes[i];
-            let sx = export_share[r.output].clamp(0.0, 1.0);
+            let mut sx = export_share[r.output].clamp(0.0, 1.0);
+            // 1963 builds W1 (D-217): under the priority waterfall the port's own inputs are export-linked (every export and the
+            // food imports leave through it), so its fuel and spares clear free of the licence.
+            if levers[cfg.core.prio_on] > 0.5 && r.output == cfg.world.port_good {
+                sx = 1.0;
+            }
             if sx > 0.0 && plan[i] > 0.0 {
                 for &(g, a) in &req[i] {
                     export_input[g] += plan[i] * a * sx;

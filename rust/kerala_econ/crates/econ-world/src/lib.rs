@@ -86,6 +86,10 @@ pub fn init(cfg: &CompiledConfig, tariff: f64) -> WorldState {
         port_other_last: 1.0,
         fx_tier_bill: [0.0; 4],
         fx_earned_last: 0.0,
+        retention_scale: 1.0,
+        retention_used: 0.0,
+        cover_last: 0.0,
+        devalue_wait: 0,
         licence_weights: {
             let mut w = vec![0.0; FX_CLASSES];
             for g in &cfg.goods {
@@ -428,8 +432,12 @@ pub fn import_plan(
     let need = substitution.max(deficit);
     // Milestone 9A.5B (D-159): the waterfall's tier 1 clears whatever the class's licence: export feedstocks in full,
     // energy up to the fuel survival floor.
-    let protected =
-        if w.fx.waterfall_on { tier1_units(cfg, good, need).max(export_frac.clamp(0.0, 1.0) * need) } else { 0.0 };
+    let (fuel_prio, ring) = priority_terms(cfg, ws, levers);
+    let protected = if w.fx.waterfall_on {
+        tier1_units(cfg, good, need, fuel_prio).max(export_frac.clamp(0.0, 1.0) * ring * need)
+    } else {
+        0.0
+    };
     let free = bonded.max(protected).clamp(0.0, need);
     let wanted = free + (need - free) * licence_of(cfg, ws, good, input_share);
     if wanted <= TINY {
@@ -505,6 +513,7 @@ pub fn clear_port(
     exports: &mut [Vec<f64>],
     imports: &mut [Vec<f64>],
     port_available: f64,
+    fuel_prio: f64,
 ) -> PortClearing {
     let w = &cfg.world;
     let ng = cfg.goods.len();
@@ -514,7 +523,7 @@ pub fn clear_port(
             return 1.0;
         }
         let units: f64 = flows.iter().sum();
-        if import && w.fx.waterfall_on && units > TINY { tier1_units(cfg, g, units) / units } else { 0.0 }
+        if import && w.fx.waterfall_on && units > TINY { tier1_units(cfg, g, units, fuel_prio) / units } else { 0.0 }
     };
     let pri: Vec<[f64; 2]> =
         (0..ng).map(|g| [first(g, &exports[g], false), first(g, &imports[g], true)]).collect();
@@ -595,14 +604,55 @@ pub fn fx_headroom(cfg: &CompiledConfig, reserves: f64) -> f64 {
 
 /// Milestone 9A.5B (D-159): units of a good's import of `total` that sit in the waterfall's tier 1: all of it for
 /// essential food and the named export feedstocks, the fuel survival floor (a share of opening use) for energy.
-pub fn tier1_units(cfg: &CompiledConfig, good: usize, total: f64) -> f64 {
+pub fn tier1_units(cfg: &CompiledConfig, good: usize, total: f64, fuel_prio: f64) -> f64 {
     let g = &cfg.goods[good];
     if g.fx_class == 0 || cfg.world.tier1_good[good] {
         total
+    } else if g.energy && fuel_prio > 0.0 {
+        // 1963 builds W1 (D-217): with the priority waterfall emergency fuel is a share of the month's need, not of the opening use.
+        (fuel_prio * total).clamp(0.0, total)
     } else if g.energy {
         (cfg.world.fx.fuel_survival_floor * g.armington_share0 * g.init_sales).clamp(0.0, total)
     } else {
         0.0
+    }
+}
+
+/// 1963 builds W1 (D-217): (the share of each fuel import that clears free, the scale on the export-input share that clears
+/// free) this month: (0, 1) unless `fx.priority_waterfall_on`.
+pub fn priority_terms(cfg: &CompiledConfig, ws: &WorldState, levers: &[f64]) -> (f64, f64) {
+    if levers[cfg.core.prio_on] > 0.5 {
+        (levers[cfg.core.prio_fuel].clamp(0.0, 1.0), ws.retention_scale.clamp(0.0, 1.0))
+    } else {
+        (0.0, 1.0)
+    }
+}
+
+/// 1963 builds W1 (D-217): the licence a class aims at for `months` of cover under the four-tier waterfall. Classes 1 and 2
+/// (domestic intermediates and Plan capital goods, tier 3) are throttled linearly between `fx.tier3_zero_months` and
+/// `fx.licence_trigger_months` (floor `fx.tier3_floor`); classes 3 and 4 (consumer goods, luxuries and gold, tier 4) fall by a
+/// smoothstep from 1 at the trigger to `fx.tier4_floor` at `fx.tier4_floor_months`. The aid consortium's condition
+/// (`fx.liberalise_step`) closes that share of the gap to 1.
+pub fn priority_target(cfg: &CompiledConfig, levers: &[f64], class: usize, months: f64) -> f64 {
+    if class == 0 {
+        return 1.0;
+    }
+    let l = &cfg.core;
+    let trigger = levers[l.prio_trigger].max(TINY);
+    let base = if class <= 2 {
+        let zero = levers[l.prio_t3_zero].min(trigger - 1e-6);
+        let floor = levers[l.prio_t3_floor].clamp(0.0, 1.0);
+        ((months - zero) / (trigger - zero)).clamp(floor, 1.0)
+    } else {
+        let m4 = levers[l.prio_t4_months].min(trigger - 1e-6);
+        let floor = levers[l.prio_t4_floor].clamp(0.0, 1.0);
+        let z = ((months - m4) / (trigger - m4)).clamp(0.0, 1.0);
+        floor + (1.0 - floor) * z * z * (3.0 - 2.0 * z)
+    };
+    if levers[l.cons_on] > 0.5 {
+        base + levers[l.liberalise].clamp(0.0, 1.0) * (1.0 - base)
+    } else {
+        base
     }
 }
 
@@ -688,6 +738,8 @@ pub fn apply_fx_floor(
         }
     }
     let waterfall = cfg.world.fx.waterfall_on;
+    let (fuel_prio, ring) = priority_terms(cfg, ws, levers);
+    let mut linked = 0.0;
     // Shares of each good's import by slot: 0 tier 1a (the FX earners: fuel survival floor, export inputs and
     // feedstocks), 1 tier 1b (essential food), 2 tier 2 (intermediates and any good's input use, D-159), 3 tier 3,
     // 4 tier 4. Without the waterfall: food first, then the rest (slots 1 and 2).
@@ -703,8 +755,10 @@ pub fn apply_fx_floor(
         if !waterfall {
             if class == 0 { sh[1] = 1.0 } else { sh[2] = 1.0 }
         } else {
-            let earner = if class == 0 && !cfg.world.tier1_good[g] { 0.0 } else { tier1_units(cfg, g, units) / units };
-            sh[0] = earner.max(export_frac.get(g).copied().unwrap_or(0.0).clamp(0.0, 1.0));
+            let earner = if class == 0 && !cfg.world.tier1_good[g] { 0.0 } else { tier1_units(cfg, g, units, fuel_prio) / units };
+            let ef = export_frac.get(g).copied().unwrap_or(0.0).clamp(0.0, 1.0);
+            linked += cost[g] * ef;
+            sh[0] = earner.max(ef * ring);
             // Restocking final-use goods to the target buffer is stock-building: it ranks with machinery (tier 3).
             // Inputs are not: imports land after production, so their stock is next month's plant supply.
             let final_use = 1.0 - input_share.get(g).copied().unwrap_or(0.0).clamp(0.0, 1.0);
@@ -725,6 +779,14 @@ pub fn apply_fx_floor(
     }
     ws.fx_tier_bill = [bill[0] + bill[1], bill[2], bill[3], bill[4]];
     ws.fx_earned_last = earned;
+    // The ring-fence (D-217): next month the export-linked inputs clear free only up to `fx.export_input_retention` of what the
+    // exporters earned this month.
+    ws.retention_used = if earned > TINY { linked / earned } else { 0.0 };
+    ws.retention_scale = if levers[cfg.core.prio_on] > 0.5 && linked > TINY {
+        (levers[cfg.core.prio_retention].max(0.0) * earned / linked).min(1.0)
+    } else {
+        1.0
+    };
     if !cfg.world.fx.hard_floor_on {
         return false;
     }
@@ -787,8 +849,10 @@ pub fn close(cfg: &CompiledConfig, ws: &mut WorldState, levers: &[f64], exports:
     ws.cif_ema = if ws.cif_ema < 0.0 { cif } else { ws.cif_ema + f.cif_ema_alpha * (cif - ws.cif_ema) };
     let months = if ws.cif_ema > TINY { (reserves / ws.cif_ema).min(999.0) } else { 999.0 };
     // Classes lose licences from luxury down (`FxParams::licence_target`). Food holds while reserves last.
+    ws.cover_last = months;
+    let prio = levers[cfg.core.prio_on] > 0.5;
     for class in 1..FX_CLASSES {
-        let target = f.licence_target(class, months);
+        let target = if prio { priority_target(cfg, levers, class, months) } else { f.licence_target(class, months) };
         ws.licence[class] += f.licence_adjust.clamp(0.0, 1.0) * (target - ws.licence[class]);
     }
     // The squeeze: the non-food classes' licence weighted by their opening import bill (equal weights without one).
@@ -804,8 +868,16 @@ pub fn close(cfg: &CompiledConfig, ws: &mut WorldState, levers: &[f64], exports:
     // With the hard floor on, food is rationed by the floor itself, which reads this month's export earnings.
     ws.licence[0] = if f.hard_floor_on || reserves > 0.0 { 1.0 } else { 0.0 };
     let crisis = months < f.cover_halt_months;
-    if crisis && levers[cfg.core.fx_auto_on] > 0.5 {
+    // An automatic devaluation fires at the halt cover (`fx.cover_halt_months`; with the priority waterfall, the crisis trigger).
+    let crisis = if prio { months < levers[cfg.core.crisis_months] } else { crisis };
+    // With the priority waterfall one automatic step is followed by a year's pause (`fx.auto_devalue_gap_months`), as a 1960s
+    // parity change was; without it the step repeats every month the cover stays low (the 9A rule).
+    ws.devalue_wait = ws.devalue_wait.saturating_sub(1);
+    if crisis && levers[cfg.core.fx_auto_on] > 0.5 && (!prio || ws.devalue_wait == 0) {
         ws.peg_step *= 1.0 + levers[cfg.core.fx_auto_step].max(0.0);
+        if prio {
+            ws.devalue_wait = levers[cfg.core.devalue_gap].max(0.0).round() as u32;
+        }
     }
     Cover { months, crisis, squeeze, mean_licence }
 }

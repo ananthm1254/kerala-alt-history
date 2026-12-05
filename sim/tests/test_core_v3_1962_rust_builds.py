@@ -234,6 +234,7 @@ def test_c22_ration_budget_line_follows_the_rule_in_force(year):
 # ---- R4: labour absorption (V3-295, D-216)
 def _unemployment_path(**kw):
     L = _L2()
+    L.set("fx.priority_waterfall_on", 0, "1963-01")                                 # this band was measured on the 9A licence rule (1963 builds W1 changes 1969-71, V3-329)
     for k, (v, frm) in kw.items():
         L.set(k.replace("__", "."), v, frm)
     sim = build(seed=1962, levers=L)

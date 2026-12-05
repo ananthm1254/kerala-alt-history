@@ -344,7 +344,8 @@ impl Engine {
 
     pub fn snapshot_bytes(&self) -> Result<Vec<u8>, EconError> {
         let body = bincode::serialize(&(self.seed, &self.st)).map_err(|e| EconError::Snapshot(e.to_string()))?;
-        Ok([SNAPSHOT_TAG.as_slice(), &body].concat())
+        let ext = bincode::serialize(&self.st.ext()).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext].concat())
     }
 
     /// Adds companies from `[[company]]` blueprints (an Act or a new project). Their opening money is paid in by
@@ -471,8 +472,15 @@ impl Engine {
         let body = blob.strip_prefix(SNAPSHOT_TAG.as_slice()).ok_or_else(|| {
             EconError::Snapshot("snapshot was taken by another version of kerala_econ".into())
         })?;
-        let (seed, st): (u64, EconState) =
-            bincode::deserialize(body).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        let mut cur = std::io::Cursor::new(body);
+        let (seed, mut st): (u64, EconState) =
+            bincode::deserialize_from(&mut cur).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        // The 1963 builds' state follows the body; an older snapshot has none and keeps the defaults.
+        if let Ok(e) = bincode::deserialize_from::<_, econ_types::ExtState>(&mut cur) {
+            st.set_ext(e);
+        } else {
+            st.world.retention_scale = 1.0;
+        }
         if st.good_price.len() != self.cfg.goods.len() || st.rec_capacity.len() != self.cfg.recipes.len() {
             return Err(EconError::Snapshot("snapshot was taken under another goods or recipe set".into()));
         }
@@ -591,6 +599,7 @@ impl Engine {
         cfg.resolve_levers(st.month_idx as i32, &patches, &mut self.levers)
             .map_err(|e| EconError::BadInput(e.to_string()))?;
         policy::debt_rule(cfg, st, &mut self.levers);
+        policy::bop_conditions(cfg, st, &mut self.levers);
         directives::step_availability(st);
         let levers = &self.levers;
         let lost_days: Vec<f64> = {
@@ -979,7 +988,7 @@ impl Engine {
         } else {
             vec![0.0; ng]
         };
-        let shipping = world::clear_port(cfg, &mut ex, &mut im, p.available[port]);
+        let shipping = world::clear_port(cfg, &mut ex, &mut im, p.available[port], world::priority_terms(cfg, &st.world, levers).0);
         st.world.port_other_last = shipping.other_ratio;
         // Reserves cannot be spent below the floor within the month.
         let usable = world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx));
@@ -1443,6 +1452,10 @@ impl Engine {
             out.fsc_takeover = fsc_m.takeover;
             out.fsc_net_worth = st.fsc.cash - st.fsc.debt + stock_value;
         }
+        out.bop_imf_active = if st.bop.imf_active { 1.0 } else { 0.0 };
+        out.bop_imf_drawn = st.bop.imf_drawn;
+        out.bop_consortium_drawn = st.bop.consortium_drawn;
+        out.fx_retention_used = st.world.retention_used;
         if let Some(l) = local {
             if cfg.spatial.p.cell_feedback_on {
                 st.spatial.div_wage = spatial::by_division(cfg, &l.wage);

@@ -7652,3 +7652,124 @@ levers:
     changes:
     - from: 1963-01
       value: 1
+  spend.steer.on:
+    note: "V3-342 (1963 builds A11): 1 = the steer's `spend` items {id, head, lakh, from, months} (one-off Government spending: relief, a defence alert, a programme) are paid from their month; heads relief and transfers go to households (hist acts_transfers), the others are purchases (hist acts_spend, which the Rust bridge sends to the Treasury as purchases of the plan good). 0 = held. Off before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  fx.priority_waterfall_on:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): 1 = the Rust import licences follow the four-tier priority waterfall (food and emergency fuel free; export-linked inputs and the port's own inputs ring-fenced; Plan capital goods and domestic intermediates throttled; consumer goods and gold cut first) in place of the 9A class ramps; 0 = the 9A rule. ON from 1963-01 (the A17 fix)"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  fx.export_input_retention:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): the share of the month's export earnings that export-linked inputs may clear free of licence (the exporters' retained FX voucher). Korea/Taiwan bonded-input model; never binds while inputs are under 85% of export value"
+    tier: policy
+    unit: share
+    value: 0.65
+  fx.licence_trigger_months:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): reserve cover under which the waterfall begins to throttle (Planning Board 3-month floor)"
+    tier: policy
+    unit: months
+    value: 3.0
+  fx.fuel_priority_share:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): tier 1: the share of the month's fuel import need that clears free (emergency kerosene and diesel; the design's 80%)"
+    tier: policy
+    unit: share
+    value: 0.8
+  fx.tier3_floor:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): tier 3 (Plan capital goods, domestic intermediates): the lowest licence"
+    tier: policy
+    unit: share
+    value: 0.35
+  fx.tier3_zero_months:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): tier 3: the cover at which the linear throttle starts from zero (licence = (cover - this)/(trigger - this), floored)"
+    tier: policy
+    unit: months
+    value: 1.5
+  fx.tier4_floor:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): tier 4 (consumer goods, luxuries, gold): the lowest licence"
+    tier: policy
+    unit: share
+    value: 0.1
+  fx.tier4_floor_months:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): tier 4: the cover at which the licence reaches its floor (smoothstep from the trigger)"
+    tier: policy
+    unit: months
+    value: 1.8
+  fx.crisis_trigger_months:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): cover under which the crisis route opens: the IMF stand-by is agreed, and the automatic devaluation fires"
+    tier: policy
+    unit: months
+    value: 2.0
+  fx.liberalise_step:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): while the aid consortium lends, each licence class closes this share of its gap to 1 (the consortium's import-liberalisation condition)"
+    tier: policy
+    unit: share
+    value: 0.3
+  fx.auto_devalue_gap_months:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): with the priority waterfall, months of pause after an automatic devaluation (the 9A rule repeats it every low-cover month; a 1960s parity change was a rare discrete step)"
+    tier: policy
+    unit: months
+    value: 12
+  bop.imf_standby.on:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): 1 = an IMF stand-by is agreed when cover falls under fx.crisis_trigger_months (CANON CHOICE: neutral 0, set at a halt)"
+    tier: policy
+    unit: switch
+    value: 0
+  bop.imf_months:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): stand-by size in months of the import bill (about Rs 32 crore at 1963 trade), paid in bop.imf_tranches quarterly tranches as external debt at the common external rate"
+    tier: policy
+    unit: months
+    value: 2.0
+  bop.imf_tranches:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): number of quarterly tranches"
+    tier: policy
+    unit: count
+    value: 4
+  bop.imf_condition_months:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): months the stand-by's conditions stay in force"
+    tier: policy
+    unit: months
+    value: 24
+  bop.imf_bank_rate_add:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): condition: Bank Rate raised by this much while the stand-by's conditions hold (+200 bp)"
+    tier: policy
+    unit: rate
+    value: 0.02
+  bop.imf_sales_add:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): condition: sales tax raised by this much while the conditions hold (the deficit cut, +1.5 pp)"
+    tier: policy
+    unit: rate
+    value: 0.015
+  bop.imf_devalue:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): condition: a step devaluation when the stand-by is agreed (the design's minimum 15%; its REER-overvaluation test is not applied, V3-329)"
+    tier: policy
+    unit: share
+    value: 0.15
+  bop.imf_reuse_gap_months:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): months after the conditions lapse before another stand-by may be agreed"
+    tier: policy
+    unit: months
+    value: 36
+  bop.consortium.on:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): 1 = an aid consortium (US, World Bank, UK, Japan) lends bop.consortium_gdp_share of GDP a year for bop.consortium_months; its condition lifts the import licences by fx.liberalise_step (CANON CHOICE: neutral 0)"
+    tier: policy
+    unit: switch
+    value: 0
+  bop.consortium_gdp_share:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): consortium programme credit as a share of a year's GDP (1.5-3.0%)"
+    tier: policy
+    unit: share
+    value: 0.02
+  bop.consortium_months:
+    note: "V3-329 (1963 builds W1, D-217/D-218, econ_rs.mode 2): months the consortium lends from the month it is switched on"
+    tier: policy
+    unit: months
+    value: 60

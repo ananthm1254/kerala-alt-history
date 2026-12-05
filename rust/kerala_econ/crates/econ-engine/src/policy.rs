@@ -42,6 +42,20 @@ pub(crate) fn debt_rule(cfg: &CompiledConfig, st: &mut EconState, levers: &mut [
     }
 }
 
+/// 1963 builds W1 (D-218): the IMF stand-by's conditions, applied to this month's levers for `bop.imf_condition_months`: the
+/// Bank Rate up `bop.imf_bank_rate_add` and the sales tax up `bop.imf_sales_add` (the deficit cut; the monetisation ceiling is
+/// W2's `plan.monetise_cap_gdp`).
+pub(crate) fn bop_conditions(cfg: &CompiledConfig, st: &mut EconState, levers: &mut [f64]) {
+    let l = &cfg.core;
+    let now = st.month_idx as i32;
+    let b = &mut st.bop;
+    b.imf_active = b.imf_start >= 0 && now < b.imf_end;
+    if b.imf_active {
+        levers[l.bank_rate] += levers[l.imf_rate_add];
+        levers[l.sales_rate] += levers[l.imf_sales_add];
+    }
+}
+
 /// This month's public pay bill: the caller's figure if it gives one, else the cutover payroll indexed to prices
 /// and to public employment.
 pub(crate) fn pay_bill(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], given: f64, pi_year: f64) -> f64 {

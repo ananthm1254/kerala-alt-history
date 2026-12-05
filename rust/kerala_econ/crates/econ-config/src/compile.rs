@@ -249,6 +249,29 @@ pub struct CoreLevers {
     pub rice_settle: usize,
     pub retail_margin: usize,
     pub ext_other: usize,
+    /// 1963 builds W1 (D-217, D-218): the priority waterfall and the crisis route.
+    pub prio_on: usize,
+    pub prio_retention: usize,
+    pub prio_trigger: usize,
+    pub prio_fuel: usize,
+    pub prio_t3_floor: usize,
+    pub prio_t3_zero: usize,
+    pub prio_t4_floor: usize,
+    pub prio_t4_months: usize,
+    pub crisis_months: usize,
+    pub liberalise: usize,
+    pub devalue_gap: usize,
+    pub imf_on: usize,
+    pub imf_months: usize,
+    pub imf_tranches: usize,
+    pub imf_cond_months: usize,
+    pub imf_rate_add: usize,
+    pub imf_sales_add: usize,
+    pub imf_devalue: usize,
+    pub imf_gap: usize,
+    pub cons_on: usize,
+    pub cons_share: usize,
+    pub cons_months: usize,
 }
 
 #[derive(Copy, Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -287,7 +310,7 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 61] = [
+const ENGINE_LEVERS: [(&str, f64); 83] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -378,6 +401,40 @@ const ENGINE_LEVERS: [(&str, f64); 61] = [
     // Milestone 9C: a corporate default wave (stress tests, scenarios): the month's share of every company's bank loans
     // written off against its bank's equity (the small-firm pool and state companies left out).
     ("bank.default_wave", 0.0),
+    // 1963 builds W1 (D-217, A17): the FX priority waterfall. 1 = the import licences follow the Planning Board's four tiers:
+    // essential food and emergency fuel (`fx.fuel_priority_share` of the month's fuel need) clear free; export-linked inputs
+    // (and the port's own inputs) are ring-fenced up to `fx.export_input_retention` of the month's export earnings; Plan capital
+    // goods and domestic intermediates (classes 1-2) are throttled linearly from 1 at `fx.licence_trigger_months` of reserve
+    // cover to `fx.tier3_floor` at `fx.tier3_zero_months` + (trigger - zero) x floor; consumer goods and gold (classes 3-4) fall
+    // smoothly to `fx.tier4_floor` at `fx.tier4_floor_months`. 0 = the 9A rule (D-142).
+    ("fx.priority_waterfall_on", 0.0),
+    ("fx.export_input_retention", 0.65),
+    ("fx.licence_trigger_months", 3.0),
+    ("fx.fuel_priority_share", 0.80),
+    ("fx.tier3_floor", 0.35),
+    ("fx.tier3_zero_months", 1.5),
+    ("fx.tier4_floor", 0.10),
+    ("fx.tier4_floor_months", 1.8),
+    // The crisis route (D-218): cover under `fx.crisis_trigger_months` agrees an IMF stand-by (`bop.imf_standby_on`): `bop.imf_months`
+    // of the import bill in `bop.imf_tranches` quarterly tranches (external debt at the common external rate), a step devaluation
+    // `bop.imf_devalue`, and for `bop.imf_condition_months` the Bank Rate +`bop.imf_bank_rate_add` and the sales tax
+    // +`bop.imf_sales_add`; no second stand-by within `bop.imf_reuse_gap_months`. The aid consortium (`bop.consortium_on`) lends
+    // `bop.consortium_gdp_share` of GDP a year for `bop.consortium_months`, and while it does the licence targets of classes 1-4
+    // close `fx.liberalise_step` of their gap to 1.
+    ("fx.crisis_trigger_months", 2.0),
+    ("fx.liberalise_step", 0.30),
+    ("fx.auto_devalue_gap_months", 12.0),
+    ("bop.imf_standby_on", 0.0),
+    ("bop.imf_months", 2.0),
+    ("bop.imf_tranches", 4.0),
+    ("bop.imf_condition_months", 24.0),
+    ("bop.imf_bank_rate_add", 0.02),
+    ("bop.imf_sales_add", 0.015),
+    ("bop.imf_devalue", 0.15),
+    ("bop.imf_reuse_gap_months", 36.0),
+    ("bop.consortium_on", 0.0),
+    ("bop.consortium_gdp_share", 0.02),
+    ("bop.consortium_months", 60.0),
 ];
 
 /// (prefix, default) of the lever families declared for every company.
@@ -719,6 +776,28 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         rice_settle: lever("india.rice_settle_share")?,
         retail_margin: lever("households.retail_margin_share")?,
         ext_other: lever("ext.other_imports_lakh_pa")?,
+        prio_on: lever("fx.priority_waterfall_on")?,
+        prio_retention: lever("fx.export_input_retention")?,
+        prio_trigger: lever("fx.licence_trigger_months")?,
+        prio_fuel: lever("fx.fuel_priority_share")?,
+        prio_t3_floor: lever("fx.tier3_floor")?,
+        prio_t3_zero: lever("fx.tier3_zero_months")?,
+        prio_t4_floor: lever("fx.tier4_floor")?,
+        prio_t4_months: lever("fx.tier4_floor_months")?,
+        crisis_months: lever("fx.crisis_trigger_months")?,
+        liberalise: lever("fx.liberalise_step")?,
+        devalue_gap: lever("fx.auto_devalue_gap_months")?,
+        imf_on: lever("bop.imf_standby_on")?,
+        imf_months: lever("bop.imf_months")?,
+        imf_tranches: lever("bop.imf_tranches")?,
+        imf_cond_months: lever("bop.imf_condition_months")?,
+        imf_rate_add: lever("bop.imf_bank_rate_add")?,
+        imf_sales_add: lever("bop.imf_sales_add")?,
+        imf_devalue: lever("bop.imf_devalue")?,
+        imf_gap: lever("bop.imf_reuse_gap_months")?,
+        cons_on: lever("bop.consortium_on")?,
+        cons_share: lever("bop.consortium_gdp_share")?,
+        cons_months: lever("bop.consortium_months")?,
     };
 
     // Goods.

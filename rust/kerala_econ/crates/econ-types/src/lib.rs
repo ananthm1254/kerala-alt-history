@@ -59,10 +59,76 @@ pub struct WorldState {
     pub fx_tier_bill: [f64; 4],
     #[serde(default)]
     pub fx_earned_last: f64,
+    /// 1963 builds W1 (D-217): the ring-fence on export-linked inputs. Scale on the export-input share that clears free of
+    /// licence (1 = all of it; below 1 once the protected bill would exceed `fx.export_input_retention` of the month's export
+    /// earnings), and last month's export-linked bill as a share of earnings (for the report).
+    /// These four are not in the snapshot's main body (`serde(skip)`): they travel in `ExtState`, so snapshots taken before the
+    /// 1963 builds still restore (bincode has no field defaults).
+    #[serde(skip, default = "one")]
+    pub retention_scale: f64,
+    #[serde(skip)]
+    pub retention_used: f64,
+    /// Last month's reserve cover, months (0 before the first close).
+    #[serde(skip)]
+    pub cover_last: f64,
+    /// Months to wait before the next automatic devaluation (priority waterfall only).
+    #[serde(skip)]
+    pub devalue_wait: u32,
 }
 
 fn one() -> f64 {
     1.0
+}
+
+/// 1963 builds W1 (D-218): the crisis route's books. `imf_start` is the month index the stand-by was agreed (-1 = none yet),
+/// `imf_end` the month its conditions lapse, `imf_drawn` the Rs lakh disbursed, `consortium_start` the first month of
+/// consortium credit (-1 = not begun) and `consortium_drawn` its Rs lakh disbursed.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct BopState {
+    pub imf_start: i32,
+    pub imf_end: i32,
+    pub imf_tranches: u32,
+    pub imf_drawn: f64,
+    pub consortium_start: i32,
+    pub consortium_drawn: f64,
+    /// Months the conditions have been in force (report).
+    pub imf_active: bool,
+}
+
+/// State added by the 1963 builds, stored after the main snapshot body (see `Engine::snapshot_bytes`). A snapshot without it
+/// restores with these at their defaults.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct ExtState {
+    pub bop: BopState,
+    pub retention_scale: f64,
+    pub retention_used: f64,
+    pub cover_last: f64,
+    pub devalue_wait: u32,
+}
+
+impl EconState {
+    pub fn ext(&self) -> ExtState {
+        ExtState {
+            bop: self.bop.clone(),
+            retention_scale: self.world.retention_scale,
+            retention_used: self.world.retention_used,
+            cover_last: self.world.cover_last,
+            devalue_wait: self.world.devalue_wait,
+        }
+    }
+    pub fn set_ext(&mut self, e: ExtState) {
+        self.bop = e.bop;
+        self.world.retention_scale = e.retention_scale;
+        self.world.retention_used = e.retention_used;
+        self.world.cover_last = e.cover_last;
+        self.world.devalue_wait = e.devalue_wait;
+    }
+}
+
+impl Default for BopState {
+    fn default() -> Self {
+        Self { imf_start: -1, imf_end: -1, imf_tranches: 0, imf_drawn: 0.0, consortium_start: -1, consortium_drawn: 0.0, imf_active: false }
+    }
 }
 
 /// Labour market and productivity (Milestone 5). Vectors by `LabourId` unless named otherwise; persons.
@@ -574,6 +640,9 @@ pub struct EconState {
     pub fiscal: FiscalState,
     #[serde(default)]
     pub fsc: FscState,
+    /// 1963 builds W1 (D-218): the IMF stand-by and the aid consortium's credit.
+    #[serde(skip)]
+    pub bop: BopState,
     /// Share of last month's demand for each good that was not met.
     pub good_unmet: Vec<f64>,
     /// Food import bill of last month, held back from capital-goods imports.
@@ -909,6 +978,12 @@ pub struct MonthlyOutput {
     pub fsc_grant: f64,
     pub fsc_takeover: f64,
     pub fsc_net_worth: f64,
+    /// 1963 builds W1 (D-217, D-218): the IMF stand-by's conditions in force (0/1), Rs lakh drawn from the stand-by and the
+    /// consortium so far, and the export-linked inputs' share of the month's export earnings that cleared free of licence.
+    pub bop_imf_active: f64,
+    pub bop_imf_drawn: f64,
+    pub bop_consortium_drawn: f64,
+    pub fx_retention_used: f64,
     /// Division wage premia and price levels the cells were given next month (`spatial.cell_feedback_on`).
     pub division_wage_premium: Vec<f64>,
     pub division_price_rel: Vec<f64>,

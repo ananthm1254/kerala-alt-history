@@ -60,6 +60,45 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("aid.scale", "ext_aid.loan_lakh_pa", "ratio"),
     ("ext_aid.*", "ext_aid.*", "set"),
     ("ext_debt.*", "ext_debt.*", "set"),
+    # 1963 builds W1 (V3-329, D-217/D-218): the FX priority waterfall and the crisis route; A18: the Rust growth and FX levers v3 never reached
+    ("fx.priority_waterfall_on", "fx.priority_waterfall_on", "switch"),
+    ("fx.export_input_retention", "fx.export_input_retention", "switch"),
+    ("fx.licence_trigger_months", "fx.licence_trigger_months", "switch"),
+    ("fx.fuel_priority_share", "fx.fuel_priority_share", "switch"),
+    ("fx.tier3_floor", "fx.tier3_floor", "switch"),
+    ("fx.tier3_zero_months", "fx.tier3_zero_months", "switch"),
+    ("fx.tier4_floor", "fx.tier4_floor", "switch"),
+    ("fx.tier4_floor_months", "fx.tier4_floor_months", "switch"),
+    ("fx.crisis_trigger_months", "fx.crisis_trigger_months", "switch"),
+    ("fx.liberalise_step", "fx.liberalise_step", "switch"),
+    ("fx.auto_devalue_gap_months", "fx.auto_devalue_gap_months", "switch"),
+    ("bop.imf_standby.on", "bop.imf_standby_on", "switch"),
+    ("bop.imf_months", "bop.imf_months", "switch"),
+    ("bop.imf_tranches", "bop.imf_tranches", "switch"),
+    ("bop.imf_condition_months", "bop.imf_condition_months", "switch"),
+    ("bop.imf_bank_rate_add", "bop.imf_bank_rate_add", "switch"),
+    ("bop.imf_sales_add", "bop.imf_sales_add", "switch"),
+    ("bop.imf_devalue", "bop.imf_devalue", "switch"),
+    ("bop.imf_reuse_gap_months", "bop.imf_reuse_gap_months", "switch"),
+    ("bop.consortium.on", "bop.consortium_on", "switch"),
+    ("bop.consortium_gdp_share", "bop.consortium_gdp_share", "switch"),
+    ("bop.consortium_months", "bop.consortium_months", "switch"),
+    ("fx.rs_regime", "fx.regime", "set"),                                           # v3's fx.regime (0 peg, 1 float) keeps its meaning; Rust: 0 peg, 1 crawl, 2 float
+    ("fx.crawl_cover_k", "fx.crawl_cover_k", "set"),
+    ("fx.auto_devalue_step", "fx.auto_devalue_step", "set"),
+    ("fx.capital_licence_cap", "fx.capital_licence_cap", "set"),
+    ("fx.gold_licence_cap", "fx.gold_licence_cap", "set"),
+    ("tfp.on", "tfp.on", "set"),
+    ("tfp.base_scale", "tfp.base_scale", "set"),
+    ("tfp.edu_scale", "tfp.edu_scale", "set"),
+    ("tfp.fdi_scale", "tfp.fdi_scale", "set"),
+    ("tfp.lbd_scale", "tfp.lbd_scale", "set"),
+    ("prod.tfp.*", "prod.tfp.*", "set"),
+    ("invest.scale", "invest.scale", "set"),
+    ("labour.train_scale", "labour.train_scale", "set"),
+    ("fiscal.rule_on", "fiscal.rule_on", "set"),
+    ("fiscal.debt_gdp_target", "fiscal.debt_gdp_target", "set"),
+    ("construction.plan_capital_share", "construction.plan_capital_share", "set"),
     # industry, FDI and state companies
     ("fdi.endo.on", "fdi.endo_on", "set"),
     ("fdi.ftz", "fdi.ftz", "set"),
@@ -79,12 +118,13 @@ LEVER_MAP: list[tuple[str, str, str]] = [
 # Directives: a v3 lever flipping from 0 to 1 opens a path or a recipe in the Rust engine (once).
 DIRECTIVE_MAP: list[tuple[str, str, str]] = [("mfg.path.*", "UnlockPath", "path_name"), ("mfg.avail.*", "UnlockRecipe", "recipe_id")]
 # Names an Act or a steer may set that only the Rust engine reads: registered in v3 on first use (ensure_lever).
-RUST_ONLY = ("tax.corp_rate", "ration.offtake", "trade.export_duty.", "trade.export_quota.", "trade.dom_reserve_min.", "trade.india_rice_quota",
+RUST_ONLY = ("fx.rs_regime", "fx.crawl_cover_k", "fx.auto_devalue_step", "fx.capital_licence_cap", "fx.gold_licence_cap", "tfp.", "prod.tfp.",
+             "invest.scale", "labour.train_scale", "fiscal.rule_on", "fiscal.debt_gdp_target", "construction.plan_capital_share","tax.corp_rate", "ration.offtake", "trade.export_duty.", "trade.export_quota.", "trade.dom_reserve_min.", "trade.india_rice_quota",
              "import.tariff_default", "fx.min_rate", "bank.directed_weight.", "ext_aid.", "ext_debt.", "fdi.tax_holiday",
              "soe.", "own.state.", "labour.min_wage_rel", "construction.pub_housing_budget", "mfg.path.", "mfg.avail.", "prod.cap_limit.",
              "good.avail.", "world.price_shock.", "world.rival_entry.")
 # v3 lever families with an economic effect the Rust engine owns in mode 2: a moved lever here with no LEVER_MAP row is reported.
-ECON_FAMILIES = ("tax.", "ration.", "trade.", "import.", "export.", "india.settle", "india.rupee", "world.recorded", "rbk.", "bank.", "fx.", "dev.",
+ECON_FAMILIES = ("bop.", "tfp.", "invest.scale", "labour.train", "fiscal.rule", "fiscal.debt_gdp", "tax.", "ration.", "trade.", "import.", "export.", "india.settle", "india.rupee", "world.recorded", "rbk.", "bank.", "fx.", "dev.",
                  "credit.", "aid.", "ext.", "ext_aid.", "ext_debt.", "fdi.", "prod.cap_limit.", "good.avail.", "mfg.", "soe.", "own.", "pub.emp", "labour.min_wage", "construction.", "plan.", "budget.")
 # Economic levers of v3 that the Rust engine replaces by its own rule, or that steer only v3's retired cores: not reported.
 # Milestone 9C: also v3's project-credit share (the Rust banks lend by their own directed weights), the bank branch growth (the Rust

@@ -44,6 +44,8 @@ VARIANTS = {
     "tfp": {"plan.next.size": 1.0, **TFP},
     "all_1.0": {"plan.next.size": 1.0, **CAP_SHARE, **FACTORIES, **TFP},
     "all_1.5_aid2": {"plan.next.size": 1.5, "aid_mult": 2.0, **CAP_SHARE, **FACTORIES, **TFP},
+    "size4_imf": {"plan.next.size": 4.0, "bop.imf_standby.on": 1.0},
+    "size4_cons": {"plan.next.size": 4.0, "bop.consortium.on": 1.0},
     "struct2": {"plan.next.size": 2.0, "fdi.ftz": 1.0, "fdi.tax_holiday": 1.0, "credit.dfi.lakh_pa": "+300", "mfg.path.malaysia": 1.0},
 }
 
@@ -54,6 +56,7 @@ KEYS = ("nominal_gdp", "real_gdp", "export_value", "import_value", "fiscal_reven
 def main(variant, out, years=10):
     pkl = Path("runs/v3-approved/1962-12/sim.pkl")
     sim = pickle.loads(pkl.read_bytes())
+    Y.sync_levers(sim)                                    # levers added to the yaml after the approved state was pickled (1963 builds)
     for name, v in VARIANTS[variant].items():
         if name == "aid_mult":                    # Western project credit: aid.scale times v from 1963-08, its later dated steps kept
             a = sim.levers.t["aid.scale"]
