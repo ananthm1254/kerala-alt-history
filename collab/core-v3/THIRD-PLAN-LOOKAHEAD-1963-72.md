@@ -222,8 +222,8 @@ runs). Baselines slow because imports cost more at the margin (the same reserve 
 | pkg_b (Korea-like) | 4.0% | 127 | 12.2 / 12.2 | 6.9 / 11.4 | 23 / 15 | 14.1 / 24.5 | 883 | 10.3% | +1.4 | 7 | 0 | 21.7 |
 | pkg_c (Indian-style heavy) | 3.8% | 123 | 11.6 / 11.7 | 7.0 / 9.5 | 22 / 15 | 8.5 / 8.6 | 552 | 10.2% | -0.9 | 14 | 0 | 19.9 |
 
-Lever tests: T2 3.5% (consumer index 494, cover 6.3 / 5.7); T3 0.3% (index 667, cover 2.5 / 2.7); T7 2.8% (unemployment 9.8%, index 610, cover 2.5 / 3.4); the per-head figures
-rise against 6A because the simulated population is lower in the runs that grow less (the table's base year is 1963).
+Lever tests: T2 3.5% (consumer index 494, cover 6.3 / 5.7); T3 0.3% (index 667, cover 2.5 / 2.7); T7 2.8% (unemployment 9.8%, index 610, cover 2.5 / 3.4); real GDP per head
+is higher than in 6A for the slow runs although growth is lower (the population path moved with the new prices; not investigated).
 
 Reading: the headline of 6A holds (collapse gone, packages 3.8-4.2%, below the design's bands for (a) and (b)), and the reserve pile is not cured: cover 19-25 months in (a) and (b)
 by 1972 (the external debt is retired by 1968-69, then remittances and the import-substitution surplus keep adding). That is the next decision for the Third Plan halt:
