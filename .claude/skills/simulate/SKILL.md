@@ -186,8 +186,10 @@ pause, so a rerun from January is the fallback.
 - **Event shocks** take `grievance` or `approval`, never `salience` on an issue (the resume crashes).
 - **Routine bills are paper** unless their catalogue entry has effects; say so on the card. From 1960 the order paper labels them
   "paper" with the levers each Act could move (B4); give one effects by pinning it (`existing` + `effects`).
-- **Two owners** for unemployment (labour engine against econ) and poverty (the cells' 12-month mean against econ) until C2; pages use the
-  labour engine and the 12-month mean.
+- **Which figure wins (from 1962; user, 2026-12-05):** when engines report the same thing differently, the **Rust engine's figure takes
+  priority**, unless another engine handles that thing more robustly than Rust does (name the reason in the run review, e.g. a v3 core that
+  models it by season or division where Rust has no such detail). Say which source a page figure comes from when two disagree.
+  (1952-61, World engine: pages used the labour engine for unemployment and the cells' 12-month mean for poverty.)
 - **Seed variation does not reach the economy** (C3): read politics from the bands and the economy from one run.
 - **The Acts count is `leg_acts`** (sum the months); `gov_acts_passed` is always 0.
 - **Annual-rate indicators** (e.g. `works_output_lakh`) publish the yearly rate each month: take the last value, never the sum.
