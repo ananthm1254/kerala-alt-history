@@ -1,13 +1,16 @@
 # 1962 steering file (skill simulate, the halt method; the first year on Core v3 with the Rust engine as the single economic owner,
-# econ_rs.mode 2 from 1962-01 via year.econ_rs_mode, user 2026-12-05). DRAFT for the kickoff and the proposal: autonomous, no halts.
-# Starts from the approved World 1961-12 cut (year.py start_sim; open pinned bills carried: land-reforms-1961).
-# After the proposal: autonomous false, the June budget halt (parliament.halt_sessions: [budget], user 2026-11-22), and the answers.
+# econ_rs.mode 2 from 1962-01 via year.econ_rs_mode, user 2026-12-05). Proposal part 1 approved by the user 2026-12-05 ("everything else
+# approve as recommeded"; D4 changed: no Indian operation at Thumba): B1 (a), B2 (a), B3 (a), C1 (a), C2 (a), D1 (a), D2 (a), D3 (b),
+# D5 as news; E1 pending (added after approval). Starts from the approved World 1961-12 cut (open pinned bills carried: land-reforms-1961).
+# Halts: June (budget session; parliament.halt_sessions) and every major draw; the October halt for the Sino-Indian war (D1) by
+# `resume --stop-at 1962-10` after June (the v3 adapter has no autonomy.stop_at).
 year: 1962
-status: draft
+status: approved
 seeds: {canon: 1962, ensemble: 20}
 autonomy:
-  autonomous: true
+  autonomous: false   # B1 (a)
 parliament:
+  role: {as: leader_of_house, from: "1962-01"}   # B1 (a)
   halt_sessions: [budget]
 elections: {}
 cabinet: []

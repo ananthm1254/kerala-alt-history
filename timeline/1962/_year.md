@@ -11,7 +11,8 @@ months: []   # no month pages from 1960 (user, 2026-11-21): the Chronology
 ## Year proposal 1962, part 1 (for the user)
 *Written by Claude (Opus 5.5), 2026-12-05, on the halt method (skill simulate). The first year on Core v3, with the Rust engine as the
 single economic owner (user, 2026-12-05). Nothing here is canon until approved.
-Approval: pending.*
+Approval: **approved by the user, 2026-12-05**: D4 changed ("we don't want Indian operation here, India would prefer to operate in its own
+land"); "everything else approve as recommended". E1 (the Third Plan) was added after the user asked when the next Plan falls.*
 
 Answer by letter and option ("D1 (a)"), or **"approve as recommended"** for the whole page.
 
@@ -182,6 +183,9 @@ Thiruvananthapuram, was chosen in 1962 for India's rocket range (first launch No
 **Recommended: (a).** A real event with a clear cause (the equator site), and Indo-Kerala science ties. It needs a canon decision on the
 lease in 1963, not a build.
 
+**Decided (user, 2026-12-05): no Indian operation in the Kingdom.** India prefers to build its range on its own soil, and does not ask for
+Thumba. Where India sites it is news for a later year (not decided here; no site is named until researched).
+
 **D5. Smaller items abroad (news only):**
 - the Ceylon coup plot (January);
 - Burma's coup (March), relevant to rice imports;
@@ -189,6 +193,26 @@ lease in 1963, not a build.
 - Vatican II (11 October): the Kingdom's bishops attend.
 
 **Recommended: as news.**
+
+### E. The Plan
+**E1. The Third Five-Year Plan (added after approval, at the user's question).** The [[Second Five-Year Plan (Kerala)]] runs from
+1 August 1958 to 31 July 1963. Its fourth and last full Annual Plan (1962-63) is set at the June 1962 halt. The Third Plan would start
+on **1 August 1963**. In the engine it is the placeholder levers `plan.next.*`:
+- start 1963-08;
+- size 1.0 times the Second Plan's real level;
+- growing with output;
+- the Second Plan's sector mix.
+
+So the year must set when the Planning Board drafts it and who settles its size and priorities.
+- (a) **The Planning Board drafts it in 1962:**
+  - its terms of reference (size range, priorities, financing, including any Western or IMF credit, B3) are set at the June halt;
+  - a draft outline is published in the winter (decided at the October halt, with the war's effects in view);
+  - the Plan is adopted at the 1963 June halt, with the levers dated from 1963-08.
+- (b) Draft and adopt it all in 1963.
+- (c) Delay the Third Plan a year (a "plan holiday", 1963-64), as India did in 1966-69.
+
+**Recommended: (a).** A five-year Plan needs a year of drafting. The war and India's reserve squeeze bear on its size, and the October
+halt gives them a voice before the outline.
 
 ### P. Premises and open points carried forward
 - The ration stays at cost from 1 April under the Corporation (1961 D2, Act 20). Any price below cost lasts a quarter unless the House
