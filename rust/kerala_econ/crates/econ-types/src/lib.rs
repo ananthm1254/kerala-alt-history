@@ -1020,6 +1020,8 @@ pub struct MonthlyOutput {
     pub bop_imf_drawn: f64,
     pub bop_consortium_drawn: f64,
     pub fx_retention_used: f64,
+    /// D-222: external debt repaid early out of reserves above the ceiling this month (Rs lakh).
+    pub ext_prepaid: f64,
     /// W2 (D-219): the Plan's building grants (Rs lakh), the building part of the month's outlay, the financing throttle, the
     /// Provident Fund contribution and balance, and the physical stock commissioned so far: MW (hydro + thermal), hectares, km,
     /// kt a year, seats, beds; plus the cumulative real capital commissioned in the nine classes.

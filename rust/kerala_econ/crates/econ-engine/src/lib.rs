@@ -1487,6 +1487,7 @@ impl Engine {
         out.bop_imf_drawn = st.bop.imf_drawn;
         out.bop_consortium_drawn = st.bop.consortium_drawn;
         out.fx_retention_used = st.world.retention_used;
+        out.ext_prepaid = m.ext_prepaid;
         if let Some(l) = local {
             if cfg.spatial.p.cell_feedback_on {
                 st.spatial.div_wage = spatial::by_division(cfg, &l.wage);

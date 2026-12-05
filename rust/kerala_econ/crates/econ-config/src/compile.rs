@@ -272,6 +272,14 @@ pub struct CoreLevers {
     pub cons_on: usize,
     pub cons_share: usize,
     pub cons_months: usize,
+    /// D-222: the reserve and crawl rules.
+    pub cons_cap: usize,
+    pub prepay_share: usize,
+    pub cover_ceiling: usize,
+    pub crawl_ppp: usize,
+    pub crawl_follow: usize,
+    pub crawl_k_low: usize,
+    pub crawl_margin: usize,
     /// W2 (D-219): the Plan ledger.
     pub plan_ledger: usize,
     pub plan_mode: usize,
@@ -344,7 +352,7 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 126] = [
+const ENGINE_LEVERS: [(&str, f64); 133] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -469,6 +477,18 @@ const ENGINE_LEVERS: [(&str, f64); 126] = [
     ("bop.consortium_on", 0.0),
     ("bop.consortium_gdp_share", 0.02),
     ("bop.consortium_months", 60.0),
+    // 1963 builds A12-D fixes (D-222): the reserve and crawl rules. `bop.consortium_cover_cap` months (0 = none): the consortium lends
+    // only to fill a gap, in full under the cap less one month and not at all at the cap; `rbk.prepay_share` of the usable reserves above
+    // `rbk.cover_ceiling_months` of the import bill a month repays external debt early (0 = never); `fx.crawl_ppp_weight` (below 0 = the
+    // config's) the share of the inflation gap the crawl passes; `fx.crawl_follow_trigger` 1 lifts the crawl's lower cover edge to the
+    // waterfall's trigger plus `fx.crawl_margin_months`, `fx.crawl_k_low` the depreciation strength below that edge (a year per unit shortfall).
+    ("bop.consortium_cover_cap", 0.0),
+    ("rbk.prepay_share", 0.0),
+    ("rbk.cover_ceiling_months", 6.0),
+    ("fx.crawl_ppp_weight", -1.0),
+    ("fx.crawl_follow_trigger", 0.0),
+    ("fx.crawl_k_low", 0.0),
+    ("fx.crawl_margin_months", 0.5),
     // 1963 builds W2 (D-219): the Plan ledger. `plan.ledger_on` 1 states the Plan as `plan.target_gdp_share` of the month's GDP
     // (`plan.mode` 0) or as `plan.envelope_crore_5yr` Rs crore of 1962 over five years from month index `plan.start_idx`, phased by
     // `plan.phase_1..5` (1), times `plan.scale`; allocated over nine classes (`plan.alloc.<class>`); `plan.quality` / the class's
@@ -889,6 +909,13 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         cons_on: lever("bop.consortium_on")?,
         cons_share: lever("bop.consortium_gdp_share")?,
         cons_months: lever("bop.consortium_months")?,
+        cons_cap: lever("bop.consortium_cover_cap")?,
+        prepay_share: lever("rbk.prepay_share")?,
+        cover_ceiling: lever("rbk.cover_ceiling_months")?,
+        crawl_ppp: lever("fx.crawl_ppp_weight")?,
+        crawl_follow: lever("fx.crawl_follow_trigger")?,
+        crawl_k_low: lever("fx.crawl_k_low")?,
+        crawl_margin: lever("fx.crawl_margin_months")?,
         plan_ledger: lever("plan.ledger_on")?,
         plan_mode: lever("plan.mode")?,
         plan_share: lever("plan.target_gdp_share")?,

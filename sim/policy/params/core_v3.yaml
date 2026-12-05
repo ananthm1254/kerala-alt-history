@@ -7773,6 +7773,53 @@ levers:
     tier: policy
     unit: months
     value: 60
+  bop.consortium_cover_cap:
+    note: "V3-360 (1963 builds A12-D fixes, D-222, econ_rs.mode 2): the consortium lends only to fill a gap: in full while reserve cover is under this many months less one, nothing at it (0 = no cap). ON from 1963-01 at 6 months (it is itself switched on only by canon)"
+    tier: policy
+    unit: months
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 6.0
+  rbk.prepay_share:
+    note: "V3-360 (D-222, econ_rs.mode 2): the share of usable reserves above rbk.cover_ceiling_months of the import bill that repays external debt early each month (Malaysia and Korea retired consortium credit when cover was ample). ON from 1963-01"
+    tier: policy
+    unit: share
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 0.1
+  rbk.cover_ceiling_months:
+    note: "V3-360 (D-222, econ_rs.mode 2): reserve cover above which reserves repay external debt early (Malaya held 5-8 months)"
+    tier: policy
+    unit: months
+    value: 6.0
+  fx.crawl_ppp_weight:
+    note: "V3-360 (D-222, econ_rs.mode 2): the share of the inflation gap the crawling peg passes to the rate each month (below 0 = the config file value, 0.40); 1 holds the real exchange rate"
+    tier: policy
+    unit: share
+    value: -1.0
+  fx.crawl_follow_trigger:
+    note: "V3-360 (D-222, econ_rs.mode 2): 1 lifts the crawl's lower cover edge to the waterfall trigger plus fx.crawl_margin_months, so the rate depreciates before the licences are throttled (the T7 fault). ON from 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  fx.crawl_k_low:
+    note: "V3-360 (D-222, econ_rs.mode 2): the crawl's depreciation strength per unit of relative cover shortfall below its lower edge, a year (at least fx.crawl_cover_k)"
+    tier: policy
+    unit: ratio
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: 0.3
+  fx.crawl_margin_months:
+    note: "V3-360 (D-222, econ_rs.mode 2): months above the waterfall trigger at which the crawl's lower edge sits"
+    tier: policy
+    unit: months
+    value: 0.5
   plan.ledger_on:
     note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): 1 = the Rust Plan is stated as plan.target_gdp_share (or rupees) and allocated over nine project classes that build plant, MW, irrigation, roads, port, seats and beds with gestation and overruns; 0 = the old envelope. ON from 1963-01 at the Second Plan's 5.1% share (neutral); plan.next.size still scales it through plan.scale"
     tier: policy

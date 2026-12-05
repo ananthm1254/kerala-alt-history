@@ -158,10 +158,22 @@ pub fn step(
                 None
             };
             let cover_gap = match cover {
-                Some(c) if k != 0.0 => {
+                Some(c) if k != 0.0 || levers[l.crawl_k_low] != 0.0 => {
+                    // D-222: below the band the strength is at least `fx.crawl_k_low`.
+                    let low_edge = if levers[l.crawl_follow] > 0.5 && levers[l.prio_on] > 0.5 {
+                        f.cover_band_lo.max(levers[l.prio_trigger] + levers[l.crawl_margin])
+                    } else {
+                        f.cover_band_lo
+                    };
+                    let k = if c < low_edge { k.max(levers[l.crawl_k_low]) } else { k };
                     // Pre-9A (D-141): a deadband; outside it only the excess over the nearer edge counts.
                     let rel = if f.cover_band_hi > f.cover_band_lo {
-                        let (lo, hi) = (f.cover_band_lo.max(TINY), f.cover_band_hi.max(TINY));
+                        let (mut lo, mut hi) = (f.cover_band_lo.max(TINY), f.cover_band_hi.max(TINY));
+                        // D-222: with the priority waterfall the crawl starts to depreciate before the licences bite.
+                        if levers[l.crawl_follow] > 0.5 && levers[l.prio_on] > 0.5 {
+                            lo = lo.max(levers[l.prio_trigger] + levers[l.crawl_margin]);
+                            hi = hi.max(lo + 1.0);
+                        }
                         if c < lo {
                             (lo - c) / lo
                         } else if c > hi {
@@ -177,7 +189,7 @@ pub fn step(
                 }
                 _ => 0.0,
             };
-            let ppp = f.crawl_ppp_weight.unwrap_or(f.crawl_speed);
+            let ppp = if levers[l.crawl_ppp] >= 0.0 { levers[l.crawl_ppp] } else { f.crawl_ppp_weight.unwrap_or(f.crawl_speed) };
             let mut step = (ppp * gap + cover_gap).clamp(-f.max_monthly_move, f.max_monthly_move);
             // Pre-9A (D-141): a yearly ceiling on the crawl, lifted only in a cover crisis.
             if f.max_crawl_annual > 0.0 && cover.map_or(true, |c| c >= f.cover_halt_months) {

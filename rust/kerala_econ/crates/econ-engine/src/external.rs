@@ -46,6 +46,19 @@ pub(crate) fn sovereign(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]
         m.ext_service_paid = paid;
         m.ext_arrears = paid + 1e-9 < interest + amort;
     }
+    // D-222: reserves above the ceiling repay external debt early (Malaysia and Korea retired consortium credit when cover was ample).
+    let share = levers[l.prepay_share].clamp(0.0, 1.0);
+    if share > 0.0 && st.world.cif_ema > TINY {
+        let usable = world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx));
+        let excess = usable - levers[l.cover_ceiling].max(0.0) * st.world.cif_ema;
+        let debt = st.ledger.get(Row, ExtDebt).max(0.0);
+        let pay = (share * excess).min(debt);
+        if pay > TINY {
+            external_flow(st, Gov, -pay);
+            st.ledger.issue(Row, Gov, ExtDebt, -pay);
+            m.ext_prepaid = pay;
+        }
+    }
 
     if levers[l.rbk_bond_interest] > 0.5 {
         let r = econ_finance::rates(cfg, levers);
@@ -109,7 +122,10 @@ fn bop_route(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m: &mut M
             st.bop.consortium_start = now;
         }
         if (now - st.bop.consortium_start) < levers[l.cons_months].max(0.0) as i32 {
-            let c = levers[l.cons_share].max(0.0) * st.fiscal.nominal_gdp.max(0.0);
+            let cap = levers[l.cons_cap];
+            // D-222: with a cover cap the consortium lends to fill a gap: in full under the cap less a month, nothing at the cap.
+            let need = if cap > 0.0 && st.world.cif_ema > TINY { (cap - cover).clamp(0.0, 1.0) } else { 1.0 };
+            let c = need * levers[l.cons_share].max(0.0) * st.fiscal.nominal_gdp.max(0.0);
             st.bop.consortium_drawn += c;
             loan += c;
         }

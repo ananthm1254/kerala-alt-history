@@ -66,6 +66,7 @@ pub(crate) struct Month {
     pub ext_loan: f64,
     pub ext_interest: f64,
     pub ext_service_paid: f64,
+    pub ext_prepaid: f64,
     pub ext_arrears: bool,
     pub rbk_interest: f64,
     pub rbk_remit: f64,

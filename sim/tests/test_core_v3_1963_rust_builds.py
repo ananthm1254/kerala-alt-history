@@ -125,3 +125,23 @@ def test_t10_package_b_stays_inside_the_plausibility_cap(tmp_path):
     r, g = _look("pkg_b", tmp_path, 10)
     assert 0.0 < g < 0.10 and r[-1]["unemp"] > 0.035
     assert r[-1]["plan_mw_added"] > 0 and r[-1]["pf_fund"] > 0 and r[-1]["bop_consortium_drawn"] > 0
+
+
+# ---- A12-D fixes (V3-360, D-222): the reserve rules and the crawl
+def test_fixes_levers_off_in_1962_and_on_from_1963():
+    L = Levers.load()
+    for k, v in (("bop.consortium_cover_cap", 6.0), ("rbk.prepay_share", 0.10), ("fx.crawl_follow_trigger", 1.0), ("fx.crawl_k_low", 0.3)):
+        assert float(L.at(k, "1962-12")) == 0 and float(L.at(k, "1963-01")) == pytest.approx(v), k
+    assert float(L.at("fx.crawl_ppp_weight", "1963-01")) == -1.0
+
+
+@pytest.mark.skipif(not APPROVED.exists(), reason="needs the approved 1962-12 state")
+def test_t7_the_crawl_no_longer_costs_growth_and_package_a_reserves_are_repaid_into_debt(tmp_path):
+    """T7 (crawling peg on the Second Plan's size): growth within a point of the peg's (was 1.5% against 2.9%, unemployment 17%: the crawl's
+    cover rule sat below the licence trigger); package (a): the early repayment retires the external debt and the cover stays under the old
+    path's (18-19 months)."""
+    r0, g0 = _look("size1", tmp_path, 8)
+    r7, g7 = _look("t7", tmp_path, 8)
+    assert g7 > g0 - 0.01 and r7[-1]["unemp"] < r0[-1]["unemp"] + 0.03
+    ra, ga = _look("pkg_a", tmp_path, 8)
+    assert ra[-1]["ext_debt"] < 0.2 * max(x["ext_debt"] for x in ra) and ra[-1]["cover"] < 16.0 and ga > 0.03

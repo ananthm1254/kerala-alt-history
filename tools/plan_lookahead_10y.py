@@ -28,14 +28,14 @@ TFP = {"rs:prod.tfp.mfg": [("1965-01", 1.05), ("1967-01", 1.10), ("1969-01", 1.1
        "rs:prod.tfp.services": [("1965-01", 1.025), ("1967-01", 1.05), ("1969-01", 1.075), ("1971-01", 1.10)]}
 RS_BASE = {"construction.plan_capital_share": -1.0, "soe.auto_infra_on": 0.0}
 
-def _pkg(share, alloc, mon, sales, pit, pf, bank_rate, slr, dfi, test, directed, aid, cons, crawl_k, regime, tariff, tech, train, ftz, paths, avail):
+def _pkg(share, alloc, mon, sales, pit, pf, bank_rate, slr, dfi, test, directed, aid, cons, crawl_k, regime, tariff, tech, train, ftz, paths, avail, ppp=-1.0):
     """The design's section 5 lever table for one Third Plan package (effective 1963-08 unless a list gives dates). alloc: power hydro,
     thermal, irrigation, roads, ports, fertiliser, factories, schools, hospitals. Not set: trade.export_subsidy.mfg (no lever in the engine)."""
     d = {"plan.target_gdp_share": share, "plan.monetise_cap_gdp": mon, "tax.sales.rate": f"+{sales}", "tax.pit_scale": pit,
          "finance.pf_rate": pf, "rbk.bank_rate": bank_rate, "bank.slr": slr, "credit.dfi.lakh_pa": dfi, "dfi.export_test_on": test,
          "bank.directed_weight.modern_mfg": directed, "aid_mult": aid, "bop.consortium.on": 1.0, "bop.consortium_gdp_share": cons,
          "fx.rs_regime": regime, "fx.crawl_cover_k": crawl_k, "import.tariff_default": tariff, "tech.licence_open": tech,
-         "labour.train_scale": train, "fdi.ftz": ftz, "era.gate_on": 1.0}
+         "labour.train_scale": train, "fdi.ftz": ftz, "era.gate_on": 1.0, "fx.crawl_ppp_weight": ppp}
     for k, a in zip(("power_hydro", "power_thermal", "irrigation", "roads_transport", "ports", "fertiliser_chem", "public_factories",
                      "schools", "hospitals"), alloc):
         d[f"plan.alloc.{k}"] = a
@@ -51,10 +51,10 @@ HEAVY = ("fact_fertiliser_chem", "alupuram_smelter", "walayar_cement_kiln", "tra
 PKGS = {
     "pkg_a": _pkg(0.080, (0.14, 0.12, 0.14, 0.18, 0.06, 0.06, 0.08, 0.13, 0.09), 0.012, 0.015, 1.20, [("1963-08", 0.12), ("1964-01", 0.15)],
                   0.055, 0.25, 600.0, 1.0, 0.25, 1.8, 0.015, 0.015, 1.0, 0.20, 0.85, 1.8, [("1966-01", 1.0)],
-                  {"malaysia_1960s": 1.0, "malaysia": [("1972-01", 1.0)]}, LIGHT),
+                  {"malaysia_1960s": 1.0, "malaysia": [("1972-01", 1.0)]}, LIGHT, ppp=1.0),
     "pkg_b": _pkg(0.105, (0.12, 0.16, 0.10, 0.16, 0.06, 0.10, 0.14, 0.09, 0.07), 0.020, 0.030, 1.40, [("1963-08", 0.16), ("1966-01", 0.20)],
                   0.075, 0.22, 1500.0, 1.0, 0.45, 2.8, 0.030, 0.025, 1.0, 0.25, 1.0, 2.5, [("1966-01", 1.0)],
-                  {"malaysia_1960s": 1.0, "malaysia": [("1972-01", 1.0)], "korea_hci": [("1973-01", 1.0)]}, LIGHT + HEAVY),
+                  {"malaysia_1960s": 1.0, "malaysia": [("1972-01", 1.0)], "korea_hci": [("1973-01", 1.0)]}, LIGHT + HEAVY, ppp=1.0),
     "pkg_c": _pkg(0.100, (0.22, 0.04, 0.14, 0.10, 0.04, 0.12, 0.22, 0.07, 0.05), 0.035, 0.010, 1.15, 0.08,
                   0.045, 0.35, 400.0, 0.0, 0.15, 1.5, 0.010, 0.0, 0.0, 0.45, 0.20, 1.0, 0.0, {}, HEAVY),
 }
@@ -92,14 +92,20 @@ VARIANTS = {
 KEYS = ("nominal_gdp", "real_gdp", "export_value", "import_value", "fiscal_revenue", "fiscal_expenditure", "fiscal_balance",
         "plan_purchases", "public_debt", "ext_debt", "fdi_disbursed", "investment", "plan_project_grants", "plan_effective", "plan_rho_fin",
         "plan_mw_added", "plan_irrigated_ha_added", "plan_road_km_added", "plan_port_kt_added", "plan_school_seats_added",
-        "plan_hospital_beds_added", "plan_commissioned_real", "pf_fund", "monetised_this_month", "bop_imf_drawn", "bop_consortium_drawn")
+        "plan_hospital_beds_added", "plan_commissioned_real", "pf_fund", "monetised_this_month", "bop_imf_drawn", "bop_consortium_drawn",
+        "fx_rate", "fx_reserves", "ext_aid_grant", "ext_aid_loan", "ext_debt_service", "sterilised", "bank_rate", "port_ratio")
 
 
 def main(variant, out, years=10):
     pkl = Path("runs/v3-approved/1962-12/sim.pkl")
     sim = pickle.loads(pkl.read_bytes())
     Y.sync_levers(sim)                                    # levers added to the yaml after the approved state was pickled (1963 builds)
-    for name, v in VARIANTS[variant].items():
+    base, _, extra = variant.partition("+")      # "pkg_a+fx.crawl_cover_k=0.5,bop.consortium.on=0" adds levers to a variant (from 1963-08)
+    spec = dict(VARIANTS[base])
+    for kv in filter(None, extra.split(",")):
+        k, _, x = kv.partition("=")
+        spec[k] = float(x)
+    for name, v in spec.items():
         if name == "aid_mult":                    # Western project credit: aid.scale times v from 1963-08, its later dated steps kept
             a = sim.levers.t["aid.scale"]
             a["changes"] = [{"from": "1963-08", "value": float(sim.L("aid.scale", "1963-07")) * v}] +                 [{**c, "value": float(c["value"]) * v} for c in a["changes"] if c["from"] > "1963-08"]
@@ -116,7 +122,7 @@ def main(variant, out, years=10):
             for f, x in v:
                 sim.levers.set(name, x, f)
             continue
-        frm = "1963-08" if variant.startswith("pkg_") else "1964-01" if name.startswith("mfg.") else ("1963-08" if name.startswith(("plan.", "finance.pf", "tax.")) else "1963-01")
+        frm = "1963-08" if base.startswith("pkg_") or bool(extra) else "1964-01" if name.startswith("mfg.") else ("1963-08" if name.startswith(("plan.", "finance.pf", "tax.")) else "1963-01")
         if isinstance(v, str):
             v = float(sim.L(name, "1962-12") or 0.0) + float(v)
         sim.levers.set(name, v, frm)
@@ -125,7 +131,7 @@ def main(variant, out, years=10):
 
     def w(s, eng, o):
         cap.append({k: (float(o[k]) if k in o and o[k] is not None and not hasattr(o[k], "__len__") else None) for k in KEYS}
-                   | {"sector_real": [float(x) for x in o.get("sector_output_real", [])]})
+                   | {"sector_real": [float(x) for x in o.get("sector_output_real", [])], "licence": [float(x) for x in o.get("fx_licence", [])]})
         return orig(s, eng, o)
     E._write = w
     rows, t0 = [], time.time()

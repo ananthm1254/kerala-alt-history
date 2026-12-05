@@ -83,6 +83,14 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("bop.consortium.on", "bop.consortium_on", "switch"),
     ("bop.consortium_gdp_share", "bop.consortium_gdp_share", "switch"),
     ("bop.consortium_months", "bop.consortium_months", "switch"),
+    # A12-D fixes (V3-360, D-222): the reserve and crawl rules
+    ("bop.consortium_cover_cap", "bop.consortium_cover_cap", "switch"),
+    ("rbk.prepay_share", "rbk.prepay_share", "switch"),
+    ("rbk.cover_ceiling_months", "rbk.cover_ceiling_months", "switch"),
+    ("fx.crawl_ppp_weight", "fx.crawl_ppp_weight", "set"),
+    ("fx.crawl_follow_trigger", "fx.crawl_follow_trigger", "switch"),
+    ("fx.crawl_k_low", "fx.crawl_k_low", "set"),
+    ("fx.crawl_margin_months", "fx.crawl_margin_months", "switch"),
     ("fx.rs_regime", "fx.regime", "set"),                                           # v3's fx.regime (0 peg, 1 float) keeps its meaning; Rust: 0 peg, 1 crawl, 2 float
     ("fx.crawl_cover_k", "fx.crawl_cover_k", "set"),
     ("fx.auto_devalue_step", "fx.auto_devalue_step", "set"),
