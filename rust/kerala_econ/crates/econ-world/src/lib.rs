@@ -465,6 +465,27 @@ pub fn import_plan(
             short -= extra;
         }
     }
+    // Milestone 9.5 (D-178 fix): the maritime ceiling on rest-of-world rice, opened by the home price's premium.
+    let share = levers[cfg.core.row_cap_share];
+    if capped && share > 0.0 {
+        let row: f64 = (0..nw).filter(|&r| r != w.quota_region).map(|r| out[r]).sum();
+        let landed = (0..nw)
+            .filter(|&r| r != w.quota_region && c.supply_w[r] > 0.0)
+            .map(|r| q.landed[good][r])
+            .fold(f64::INFINITY, f64::min);
+        let prem = if landed.is_finite() && landed > TINY { (price.max(TINY) / landed).ln() } else { 0.0 };
+        let open = (1.0 + levers[cfg.core.row_cap_gain] * (prem - levers[cfg.core.row_prem_free]).max(0.0))
+            .clamp(1.0, levers[cfg.core.row_cap_mult_max].max(1.0));
+        let cap = share * demand * open;
+        if row > cap {
+            let k = cap / row;
+            for (r, x) in out.iter_mut().enumerate() {
+                if r != w.quota_region {
+                    *x *= k;
+                }
+            }
+        }
+    }
     out
 }
 
@@ -711,8 +732,11 @@ pub fn apply_fx_floor(
     // A hair inside the headroom, so that rounding cannot take reserves through the floor.
     let share = |bill: f64, room: f64| if bill > room { (room / bill) * (1.0 - 1e-12) } else { 1.0 };
     let mut kept = [1.0; 5];
-    for (k, b) in kept.iter_mut().zip(bill) {
-        *k = share(b, room);
+    // Milestone 9.5 (D-178 fix): food may not take reserves below `food_reserve_floor_months` of the import bill.
+    let food_floor = (cfg.world.fx.food_reserve_floor_months.max(0.0) * ws.cif_ema.max(0.0)).min(room);
+    for (slot, (k, b)) in kept.iter_mut().zip(bill).enumerate() {
+        let avail = if slot == 1 { (room - food_floor).max(0.0) } else { room };
+        *k = share(b, avail);
         room = (room - b * *k).max(0.0);
     }
     for (g, by_region) in imports.iter_mut().enumerate() {

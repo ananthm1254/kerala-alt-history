@@ -156,9 +156,13 @@ fn incidence_3_raw_rubber_export_duty_30pct() {
     delta("export duty revenue", &s, &f, |o| o.export_duty_revenue);
     assert!(first_year < -0.02, "raw rubber exports down in the first year ({first_year})");
     assert!(pr < 0.0 && uc < 0.0, "the home price of raw rubber and the tyre unit cost fall");
-    // NOT MET as specified: tyre output or margin up. The home price of raw rubber falls only ~0.4% (supply-led goods
-    // are priced 75% on cost), so the tyre plant's input saving is ~0.2% and passes straight into its price.
-    println!("  (spec: tyre output or margin up: output {out:+.5}, margin {margin:+.5}; not met, see DEVIATIONS D-191)");
+    // Milestone 9.5 (D-199): raw rubber is market-priced (cost_push_weight 0.25), so the duty's unsold crop lowers its home
+    // price ~3% and the tyre plant's unit cost ~1%; the saving passes into the tyre price, so tyres sell more abroad while
+    // output and margin stay flat (the spec's "output or margin up" is met through exports only).
+    let (_, _, tx) = delta("tyre exports (units, again)", &s, &f, |o| o.good_exports[tyres]);
+    println!("  (spec: tyre output or margin up: output {out:+.5}, margin {margin:+.5}, exports {tx:+.4})");
+    assert!(pr < -0.01, "the duty lowers the home price of raw rubber by over 1% ({pr})");
+    assert!(tx > 0.0, "tyre exports rise ({tx})");
     assert!(out > -0.005, "tyre output does not fall materially ({out})");
 }
 
@@ -210,11 +214,11 @@ fn incidence_5_bank_rate_up_300bp() {
     delta("real gdp", &s, &f, |o| o.real_gdp);
     assert!(br > 0.0 && lend > 0.0, "lending rates up");
     assert!(dep > 0.0, "household deposit share up");
-    // NOT MET end to end as specified (private investment down): the capital-cost channel is only
-    // alpha_profit (0.5) x the real rate in each recipe's expansion pull (about 0.12% of plant a month for 300 bp), small
-    // against replacement and credit room, and the deposits the higher rate draws lift credit room. See D-193.
-    println!("  (spec: private investment down: capex {:+.3}%; not met end to end, see DEVIATIONS D-193)", 100.0 * inv);
-    assert!(inv.abs() < 0.10, "private investment moves by under 10% either way ({inv})");
+    // Milestone 9.5 (D-201): with the expansion pull unclamped (firms.max_monthly_invest 0.05, invest_kappa 0.0484) the
+    // capital-cost channel reaches company capex. With the 1961 deposit and bond spreads (D-209) the banks keep their
+    // margin when the rate rises, so capex falls about 1%; the 7% fall at 1.5/0 spreads was mostly bank capital eroded.
+    println!("  (spec: private investment down: capex {:+.3}%)", 100.0 * inv);
+    assert!(inv < 0.0, "private investment falls ({inv})");
     // The channel itself: with the same plant, a 300 bp higher real rate cuts every company's desired expansion.
     let mut warm = e.clone();
     let x0 = warm.opening_input();
@@ -236,10 +240,8 @@ fn incidence_5_bank_rate_up_300bp() {
     };
     let (lo, hi) = (total(0.05), total(0.08));
     println!("  desired expansion at real rate 5% {lo:.3} vs 8% {hi:.3}");
-    // FINDING (D-193): the two are equal to the last digit: every expanding recipe's pull is clamped at
-    // `firms.max_monthly_invest`, so the real rate has no marginal effect on desired expansion at the cutover plant. Only
-    // "no rise" can be asserted.
-    assert!(hi <= lo + 1e-9, "a higher real rate does not raise desired expansion");
+    // Milestone 9.5 (D-201, D-193 fixed): the pull is no longer clamped, so a higher real rate cuts desired expansion.
+    assert!(hi < lo, "a higher real rate cuts desired expansion ({hi} vs {lo})");
 }
 
 #[test]

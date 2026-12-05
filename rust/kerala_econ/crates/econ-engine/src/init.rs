@@ -65,6 +65,13 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
                 c.wc_loan *= k;
                 c.term_loan *= k;
             }
+        } else if cfg.opening.loans_by_cost && total > 0.0 {
+            // Milestone 9.5 (D-177 fix): working-capital loans in proportion to each company's operating cost.
+            let cost: Vec<f64> = companies.iter().map(|c| econ_firms::operating_cost(cfg, c).max(0.0)).collect();
+            let sum: f64 = cost.iter().sum();
+            for (c, x) in companies.iter_mut().zip(&cost) {
+                c.wc_loan = total * x / sum.max(1e-12);
+            }
         } else if cfg.opening.loans_by_deposits && total > 0.0 {
             // Milestone 9D (D-177): kerala_full's companies carry no opening loans, so the cutover's firm loans are lost
             // and the banks' residual goes into public debt. This switch opens them as working-capital loans spread like

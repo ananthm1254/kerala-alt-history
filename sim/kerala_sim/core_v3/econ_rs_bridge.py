@@ -105,6 +105,21 @@ def v3_only(sim, name: str) -> bool:
     return name == "fdi.lakh_pa" and (_v(sim, "fdi.endo.on", 0.0) or 0.0) > 0.0
 
 
+def _central_rice(sim, r: float, pop_idx: float):
+    """Milestone 9.5 (D-178 fix): v3's central rice allotment that reaches the ration this month (fiscal.ration_costs: the ration requirement
+    Q_r0 x pop_idx x r less home procurement, up to rice.allotment x Q_m0 x pop_idx), as a multiple of the cutover's (Q_m0). None without
+    the ration calibration."""
+    st, cal = sim.state, sim.state.cal
+    if not all(k in cal for k in ("Q_r0", "Q_d0", "Q_m0", "q0")) or cal["Q_m0"] <= 0.0:
+        return None
+    req = cal["Q_r0"] * pop_idx * r
+    q0 = np.asarray(cal["q0"], float)
+    crop = float(np.asarray(st.hist.get("q", q0), float)[0] / q0[0]) if q0[0] > 0 else 1.0
+    q_d = min(cal["Q_d0"] * pop_idx * crop ** float(_v(sim, "ration.proc_elast", 1.0)), req)
+    q_m = min(max(req - q_d, 0.0), float(_v(sim, "rice.allotment", 1.0)) * cal["Q_m0"] * pop_idx)
+    return q_m / cal["Q_m0"]
+
+
 def composites(sim, cat: dict, rd: dict) -> dict:
     """Milestone 9C: the ration entitlement (ration.quantity x ration.coverage x ration.oz_day / 6, against the cutover, onto
     ration.qty_per_ae), the central wheat allotment (v3's fiscal.ration_costs rule: the share of the requirement issued as wheat, onto
@@ -137,12 +152,32 @@ def composites(sim, cat: dict, rd: dict) -> dict:
     if ind is not None and (_v(sim, "india.on", 0.0) or 0.0) > 0.0 and (_v(sim, "econ_rs.india_quota.on", 0.0) or 0.0) > 0.0:
         if r0 and "trade.india_rice_quota" in rd:
             pop_idx = float(st.cells.persons.sum()) / float(st.marks["pop_total"])
-            out["trade.india_rice_quota"] = float(r0) * pop_idx * float(ind["qmult"])
+            # Milestone 9.5 (D-178 fix): the Rust India leg is India's private trade and the central allotment together, so its quota
+            # carries both by their cutover tonnages (india.leg_lakh_t, india.central_lakh_t): the private leg's multiple pop_idx x qmult
+            # and the central allotment that reaches the ration (v3's fiscal.ration_costs rule: q_m / Q_m0). The 9D quota cut only the
+            # private leg, so from 1964-11 the engine lost India's whole leg while v3 swapped private rice for central (V3-46, V3-50).
+            leg, cen = float(sim.L("india.leg_lakh_t", cut)), float(sim.L("india.central_lakh_t", cut))
+            cm = _central_rice(sim, r, pop_idx)
+            if cm is None or leg + cen <= 0.0:
+                out["trade.india_rice_quota"] = float(r0) * pop_idx * float(ind["qmult"])
+            else:
+                out["trade.india_rice_quota"] = float(r0) * (leg * pop_idx * float(ind["qmult"]) + cen * cm) / (leg + cen)
         if "india.border_friction" in rd:
             cf, f0 = float(sim.L("india.c_f")), float(sim.L("india.f_bar", cut))
             fr = (1.0 + cf * float(ind["f"])) / (1.0 + cf * f0) - 1.0
             if fr != 0.0:
                 out["india.border_friction"] = fr
+        # Milestone 9.5 (D-178 fix): v3's maritime ceiling on rest-of-world rice (row.cap_share, opened by the home price's premium over
+        # the landed world price, V3-100), scaled by econ_rs.row_rice_cap_scale for the Rust engine's larger opening rest-of-world leg.
+        if "world.row_rice_cap_share" in rd:
+            out["world.row_rice_cap_share"] = float(_v(sim, "row.cap_share", 0.0)) * float(_v(sim, "econ_rs.row_rice_cap_scale", 1.0))
+            if (_v(sim, "row.parity_on", 0.0) or 0.0) > 0.0:
+                for v3k, rsk in (("row.cap_gain", "world.row_rice_cap_gain"), ("row.prem_free", "world.row_rice_prem_free"),
+                                 ("row.cap_mult_max", "world.row_rice_cap_mult_max")):
+                    if rsk in rd:
+                        out[rsk] = float(sim.L(v3k))
+            elif "world.row_rice_cap_mult_max" in rd:
+                out["world.row_rice_cap_mult_max"] = 1.0
     s = float(_v(sim, "plan.scale", 1.0))
     if (_v(sim, "plan.next.on", 0.0) or 0.0) > 0.0 and "plan.next.start" in sim.levers.t and lab >= str(sim.L("plan.next.start")):
         # ASSUMPTION: the Rust envelope already follows nominal output, so plan.next.elast is not applied again.
@@ -403,7 +438,33 @@ def ext_tfp(sim) -> list:
     hz = sim.m.get("hazard")
     if feed_on(sim, "domain_caps") and hz is not None:
         t = t * float(np.clip(1.0 - float(hz.get("cap_loss_frac", 0.0)), 0.5, 1.0))
+    t = t * tfp_drift(sim)
     return [] if np.all(t == 1.0) else [float(x) for x in t]
+
+
+# Milestone 9.5 (D-211): v3 sectors by drift group: agriculture and allied (0-5), manufacturing, construction and utilities (6-8),
+# services (9-12).
+DRIFT_GROUPS = (("agri", range(0, 6)), ("mfg", range(6, 9)), ("services", range(9, 13)))
+
+
+def tfp_drift(sim) -> np.ndarray:
+    """Milestone 9.5 (D-211, econ_rs.mode 2 only): the baseline productivity trend (econ_rs.tfp_drift_pa.agri/mfg/services, a year)
+    compounded month by month from the first mode-2 month, by v3 sector. diffusion_core sends only its deviation from its reference
+    path, so without it the Rust economy has no baseline trend (D-204). 1.0 in modes 0 and 1."""
+    out = np.ones(13)
+    if (_v(sim, "econ_rs.mode", 0.0) or 0.0) < 2.0:
+        return out
+    sc = sim.state.sc.setdefault("rs_tfp_drift", {"n": None, "level": [1.0, 1.0, 1.0]})
+    n = sim.n_month()
+    if sc["n"] is None:
+        sc["n"] = n
+    elif n > sc["n"]:
+        for k, (g, _) in enumerate(DRIFT_GROUPS):
+            sc["level"][k] *= (1.0 + float(_v(sim, f"econ_rs.tfp_drift_pa.{g}", 0.0) or 0.0)) ** ((n - sc["n"]) / 12.0)
+        sc["n"] = n
+    for k, (_, ix) in enumerate(DRIFT_GROUPS):
+        out[list(ix)] = sc["level"][k]
+    return out
 
 
 def abkari_excise(sim) -> float | None:

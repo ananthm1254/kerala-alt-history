@@ -100,7 +100,10 @@ fn test_wc_cap_forces_insolvency_of_a_loss_maker() {
     // D-136: a head office with no buyers loses about Rs 12 lakh a month. Uncapped, the overdraft carries it without
     // end; capped at four months of running cost, its arrears run up and it is resolved.
     let run = |cap: f64| {
-        let ov = format!("[firms]\nhq_overhead_share = 0.0\n[underwriting]\nmax_wc_months = {cap}\n");
+        // Milestone 9.5 (D-209): the office's bank (federal_bank) opens at its capital ceiling and lends only what its
+        // profit adds to capital; the 1961 bond coupon (spread_bond -0.0075) cuts that by about a fifth and the uncapped
+        // overdraft stops in month 4. The test isolates the cap from bank capital, so it keeps the bond at the Bank Rate.
+        let ov = format!("[firms]\nhq_overhead_share = 0.0\n[underwriting]\nmax_wc_months = {cap}\n[finance]\nspread_bond = 0.0\n");
         let mut e = engine(Some(&ov));
         let (mut max_wc, mut max_rc, mut resolved) = (0.0_f64, 0.0_f64, None);
         for m in 0..60 {

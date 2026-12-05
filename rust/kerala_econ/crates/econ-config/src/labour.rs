@@ -83,6 +83,8 @@ dflt! {
     d_urban_set: usize = 2;
     d_agg: f64 = 0.06;
     d_demand_elast: f64 = 0.4;
+    d_damp_slope: f64 = 3.0;
+    d_damp_floor: f64 = 0.25;
 }
 fn d_g_base() -> [f64; N_LEGACY] {
     [0.006, 0.006, 0.008, 0.008, 0.006, 0.006, 0.008, 0.015, 0.010, 0.010, 0.010, 0.010, 0.025]
@@ -139,6 +141,14 @@ pub struct LabourParams {
     pub kappa: f64,
     #[serde(default = "d_phi_pi")]
     pub phi_pi: f64,
+    /// Milestone 9.5 (D-212): above this general-pool unemployment rate the CPI pass-through into wages (`phi_pi`)
+    /// tapers as 1 / (1 + `u_index_damp_slope` x (u - start)), down to `u_index_damp_floor` of itself (0 = off).
+    #[serde(default)]
+    pub u_index_damp_start: f64,
+    #[serde(default = "d_damp_slope")]
+    pub u_index_damp_slope: f64,
+    #[serde(default = "d_damp_floor")]
+    pub u_index_damp_floor: f64,
     #[serde(default = "d_g0")]
     pub g_surp0: f64,
     #[serde(default = "d_phi_u")]

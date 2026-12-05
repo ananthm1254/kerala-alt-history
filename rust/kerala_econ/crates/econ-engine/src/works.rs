@@ -450,21 +450,45 @@ pub(crate) fn seed_pipeline(cfg: &CompiledConfig, st: &mut EconState, levers: &[
         flows.push((a, 2, 0, None, starts * s, 0));
     }
     for (a, owner, k, recipe, value, months) in flows {
-        if value <= TINY {
-            continue;
+        seed_vintages(cfg, st, a, owner, k, recipe, value, months);
+    }
+}
+
+/// One flow's steady-state vintages: the projects started in each of the last build-time months, part done and
+/// part paid (their past spending happened before the cutover and posts nothing).
+#[allow(clippy::too_many_arguments)]
+fn seed_vintages(
+    cfg: &CompiledConfig,
+    st: &mut EconState,
+    a: usize,
+    owner: u8,
+    k: usize,
+    recipe: Option<usize>,
+    value: f64,
+    months: usize,
+) {
+    if value <= TINY {
+        return;
+    }
+    let p0 = cons::new_project(cfg, a, owner, k, recipe, value, months, &st.good_price, &st.labour.wage);
+    for j in 1..p0.months {
+        let mut p = p0.clone();
+        p.progress = j as f64 / p.months as f64;
+        p.spent = value * p.progress;
+        p.real_spent = p.spent;
+        p.cpi0 = st.cpi;
+        if owner == 0 {
+            st.finance.companies[k].committed += value - p.spent;
         }
-        let p0 = cons::new_project(cfg, a, owner, k, recipe, value, months, &st.good_price, &st.labour.wage);
-        for j in 1..p0.months {
-            let mut p = p0.clone();
-            p.progress = j as f64 / p.months as f64;
-            p.spent = value * p.progress;
-            p.real_spent = p.spent;
-            p.cpi0 = st.cpi;
-            if owner == 0 {
-                st.finance.companies[k].committed += value - p.spent;
-            }
-            st.construction.projects.push(p);
-        }
+        st.construction.projects.push(p);
+    }
+}
+
+/// Milestone 9.5 (D-207, `construction.seed_plan_pipeline`): the Plan works' steady-state pipeline at the first
+/// month's Plan works (`value` a month, split by the mix), owned by the government.
+pub(crate) fn seed_plan_pipeline(cfg: &CompiledConfig, st: &mut EconState, mix: &[(usize, f64)], value: f64) {
+    for &(a, share) in mix {
+        seed_vintages(cfg, st, a, 1, 0, None, value * share, 0);
     }
 }
 

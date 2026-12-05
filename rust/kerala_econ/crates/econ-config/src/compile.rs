@@ -233,6 +233,11 @@ pub struct CoreLevers {
     pub india_rupee: usize,
     /// Milestone 9D (D-178): border friction on India's goods, a markup on their landed price (v3's india.f_bar path).
     pub india_friction: usize,
+    /// Milestone 9.5 (D-178 fix): the rest-of-world rice ceiling (see the lever defaults).
+    pub row_cap_share: usize,
+    pub row_cap_gain: usize,
+    pub row_prem_free: usize,
+    pub row_cap_mult_max: usize,
     pub recorded_prices: usize,
     pub inf_writeoff: usize,
     pub rice_settle: usize,
@@ -276,7 +281,7 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 51] = [
+const ENGINE_LEVERS: [(&str, f64); 55] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -326,6 +331,14 @@ const ENGINE_LEVERS: [(&str, f64); 51] = [
     ("rbk.profit_remit_share", 0.85),
     ("india.rupee", 1.0),
     ("india.border_friction", 0.0),
+    // Milestone 9.5 (D-178 fix): the ceiling on rest-of-world rice (`quota_good` from every region but the quota region), a
+    // share of the month's home demand (0 = none), opened by the home price's log premium over the cheapest landed world
+    // price: x clip(1 + gain x (premium - free), 1, mult_max). Core v3's `row.cap_share`, `row.cap_gain`, `row.prem_free`,
+    // `row.cap_mult_max` (V3-50, V3-100): shipping, port and FX limits on maritime rice.
+    ("world.row_rice_cap_share", 0.0),
+    ("world.row_rice_cap_gain", 2.0),
+    ("world.row_rice_prem_free", 0.25),
+    ("world.row_rice_cap_mult_max", 4.0),
     ("world.recorded_prices_on", -1.0),
     ("inf.claim_writeoff", 0.0),
     // Milestone 9A.5B: the share of India rice imports settled in rupees, not convertible reserves (D-160; v3's
@@ -409,6 +422,11 @@ pub struct CompiledConfig {
     pub firms: FirmParams,
     pub fdi: FdiParams,
     pub fdi_recipes: Vec<usize>,
+    /// Milestone 9.5 (D-195 fix): non-importable goods `open_recipe` put into a CES input group at run time. Their
+    /// weight in every group is phased in with their domestic supply (`econ_prod::ces_phase`), so an option with no
+    /// plant takes no share of the group.
+    #[serde(default)]
+    pub ces_phased: Vec<usize>,
     pub companies: Vec<RawCompany>,
     pub finance: FinanceParams,
     pub portfolio: PortfolioParams,
@@ -668,6 +686,10 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         rbk_remit: lever("rbk.profit_remit_share")?,
         india_rupee: lever("india.rupee")?,
         india_friction: lever("india.border_friction")?,
+        row_cap_share: lever("world.row_rice_cap_share")?,
+        row_cap_gain: lever("world.row_rice_cap_gain")?,
+        row_prem_free: lever("world.row_rice_prem_free")?,
+        row_cap_mult_max: lever("world.row_rice_cap_mult_max")?,
         recorded_prices: lever("world.recorded_prices_on")?,
         inf_writeoff: lever("inf.claim_writeoff")?,
         rice_settle: lever("india.rice_settle_share")?,
@@ -1153,6 +1175,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         firms: raw.firms,
         fdi: raw.fdi,
         fdi_recipes,
+        ces_phased: Vec::new(),
         companies: raw.company,
         finance: raw.finance,
         portfolio: raw.portfolio,

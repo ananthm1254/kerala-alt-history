@@ -493,6 +493,22 @@ pub struct Opening {
     /// Milestone 9D (D-177): spread `firm_loans` over the companies by deposits when none carries an opening loan.
     #[serde(default)]
     pub loans_by_deposits: bool,
+    /// Milestone 9.5 (D-177 fix): spread `firm_loans` over the companies as working-capital loans by their opening
+    /// operating cost (wins over `loans_by_deposits`).
+    #[serde(default)]
+    pub loans_by_cost: bool,
+    /// Milestone 9.5 (D-177 fix): `rbk.res_target_mult` opens at the banks' opening reserves over what the cash reserve
+    /// ratio asks of their opening deposits, so sterilisation absorbs only new excess reserves, not the opening stock.
+    #[serde(default)]
+    pub res_target_at_open: bool,
+    /// Milestone 9.5 (D-179 fix): the companies the cutover gives v3's 1961 outside owners, and the part of v3's other payments
+    /// abroad (`ext.other_imports_lakh_pa`, Rs lakh a year) netted against their opening repatriation. The boot's import
+    /// corrections are searched with those companies domestically owned and the payments gross, then the opening is rebuilt
+    /// with the owners (the import search is a heuristic whose kept pass moves with any change in the opening flows).
+    #[serde(default)]
+    pub owned_companies: Vec<String>,
+    #[serde(default)]
+    pub other_imports_netted_lakh_pa: f64,
 }
 
 #[derive(Clone, Debug, Deserialize, serde::Serialize)]

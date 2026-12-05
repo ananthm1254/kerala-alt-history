@@ -69,6 +69,9 @@ impl Engine {
             c.resolve_levers(0, &[], levers)
         };
         cfg.resolve_levers(0, &[], &mut levers)?;
+        if calibrate::open_res_target(&mut cfg, &levers) {
+            cfg.resolve_levers(0, &[], &mut levers)?;
+        }
         // Milestone 7 (D-106): the import and export groups are solved against the engine's own trade around month
         // `import_months`, not the first month's: each outer pass calibrates from the uncalibrated catalogue with a
         // correction per group, runs, and moves the correction by the gap left.
@@ -121,7 +124,29 @@ impl Engine {
         // export totals); the corrections move by the square root of the gap, within a factor of three.
         // A group whose gap widened after its correction moved (income effects can run against the share) goes back
         // to its last correction and is frozen.
+        // Milestone 9.5 (D-177 fix): the import corrections are searched on the opening without the cutover's firm loans (their
+        // interest moves the trade pass the heuristic search keeps, by up to 5% of GDP), and the opening is then rebuilt with the
+        // loans on the corrections found, so its income and refine passes absorb the loans' interest.
+        // The same for the outside owners of D-179: searched with the companies domestically owned and v3's other payments abroad
+        // gross (what the cutover netted against the owners' repatriation put back).
+        let search_base = {
+            let mut b = base.clone();
+            b.opening.loans_by_cost = false;
+            for c in b.companies.iter_mut().filter(|c| base.opening.owned_companies.contains(&c.id)) {
+                let o = &mut c.ownership;
+                o.dom_priv += o.indian_ext + o.foreign_fdi;
+                o.indian_ext = 0.0;
+                o.foreign_fdi = 0.0;
+            }
+            if let Some(id) = b.lever_id("ext.other_imports_lakh_pa") {
+                b.levers[id].default += base.opening.other_imports_netted_lakh_pa.max(0.0);
+            }
+            b
+        };
+        let rebuild = (base.opening.loans_by_cost && base.opening.firm_loans.unwrap_or(0.0) > 0.0)
+            || !base.opening.owned_companies.is_empty();
         let mut best: Option<(f64, CompiledConfig)> = None;
+        let mut best_corr = corr;
         let mut frozen = [false; calibrate::N_CORR];
         let mut last_gap = [f64::INFINITY; calibrate::N_CORR];
         let mut last_corr = corr;
@@ -129,9 +154,10 @@ impl Engine {
             if pass == outer && best.is_some() {
                 break;
             }
-            cfg = base.clone();
+            cfg = search_base.clone();
             Self::calibrate_once(&mut cfg, &levers, seed, &corr);
             if pass == outer {
+                best_corr = corr;
                 break;
             }
             let now = Self::runtime_trade(&cfg, &levers, seed);
@@ -159,6 +185,7 @@ impl Engine {
             }
             if best.as_ref().is_none_or(|b| score < b.0) {
                 best = Some((score, cfg.clone()));
+                best_corr = corr;
             }
             if worst < 0.03 {
                 break;
@@ -185,6 +212,10 @@ impl Engine {
         }
         if let Some((_, c)) = best {
             cfg = c;
+        }
+        if rebuild {
+            cfg = base.clone();
+            Self::calibrate_once(&mut cfg, &levers, seed, &best_corr);
         }
         calibrate::solve_poverty_line(&mut cfg, &levers, seed);
         if let Ok(mut c) = cache.lock() {
@@ -711,6 +742,7 @@ impl Engine {
         // Milestone 7.5 (D-119): export orders for export-oriented lines.
         let bonded = world::bonded_on(cfg, levers);
         // Under the bonded licence an export line's imported inputs cost their landed price without the tariff.
+        let phase = if bonded { prod::ces_phase(cfg, st, levers) } else { Vec::new() };
         let order_cost: Vec<f64> = (0..cfg.recipes.len())
             .map(|i| {
                 let uc = st.rec_unit_cost[i];
@@ -718,7 +750,7 @@ impl Engine {
                     return uc;
                 }
                 let tariff = levers[cfg.core.tariff].max(0.0);
-                let saving: f64 = prod::requirements(cfg, &cfg.recipes[i], &st.good_price, levers)
+                let saving: f64 = prod::requirements_phased(cfg, &cfg.recipes[i], &st.good_price, levers, &phase)
                     .iter()
                     .filter(|x| cfg.goods[x.0].importable)
                     .map(|&(g, a)| a * (st.good_price[g] - quote.landed_composite[g] / (1.0 + tariff)).max(0.0))
@@ -870,6 +902,9 @@ impl Engine {
             let share = if share >= 0.0 { share } else { cfg.construction.p.plan_capital_share };
             if !cfg.construction.plan_mix.is_empty() {
                 plan_works = plan_purchases * share.clamp(0.0, 1.0);
+                if st.month_idx == 1 && cfg.construction.p.seed_plan_pipeline {
+                    works::seed_plan_pipeline(cfg, st, &cfg.construction.plan_mix, plan_works);
+                }
                 works::open_mix(cfg, st, &cfg.construction.plan_mix, 1, plan_works);
             }
             if let Some(a) = cfg.construction.public_housing {

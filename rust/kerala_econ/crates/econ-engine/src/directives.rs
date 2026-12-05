@@ -168,14 +168,20 @@ pub(crate) fn open_recipe(cfg: &mut CompiledConfig, st: &mut EconState, r: usize
             x.2 = 1.0;
         }
     }
+    let mut opened_in_ces = false;
     for rec in &mut cfg.recipes {
         for grp in &mut rec.ces {
             let open: Vec<f64> = grp.items.iter().filter(|x| x.1 > 0.0).map(|x| x.1).collect();
             let mean = if open.is_empty() { 1.0 } else { open.iter().sum::<f64>() / open.len() as f64 };
             for x in grp.items.iter_mut().filter(|x| x.0 == out && x.1 <= 0.0) {
                 x.1 = mean;
+                opened_in_ces = true;
             }
         }
+    }
+    // Milestone 9.5 (D-195 fix): a good nobody can import takes its CES weight only as its plants supply it.
+    if opened_in_ces && !cfg.goods[out].importable && !cfg.ces_phased.contains(&out) {
+        cfg.ces_phased.push(out);
     }
     if !cfg.fdi_recipes.contains(&r) {
         cfg.fdi_recipes.push(r);

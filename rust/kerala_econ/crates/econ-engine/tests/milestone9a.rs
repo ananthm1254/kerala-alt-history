@@ -99,6 +99,9 @@ fn test_ext_debt_aid_service_and_arrears() {
         if m == 0 {
             // The RBK holds the note issue's bonds at the cutover (sterilisation then sells them to the banks).
             assert!(o.rbk_bond_interest > 0.0 && o.rbk_remit > 0.0, "no RBK interest or January remittance");
+        } else if e.config().finance.rbk_remit_monthly {
+            // Milestone 9.5 (D-209): kerala_full remits the RBK's profit every month.
+            assert!(o.rbk_remit > 0.0, "no monthly RBK remittance in month {}", m + 1);
         } else if m != 12 {
             assert_eq!(o.rbk_remit, 0.0);
         }

@@ -36,6 +36,10 @@ rain_csv = "imd_rain_years.csv"
 # Milestone 9A.5B (D-161, user 2026-12-03; ESTIMATE): shops' distribution margin, 12% of households' spending on
 # physical consumer goods, bought from the retail trade.
 "households.retail_margin_share" = { default = 0.12, changes = [] }
+# Milestone 9.5 (D-208): the 1961 Fair Price Shops sold at cost (no profit, no loss): the issue price is the ration
+# good's cutover price (v3's 1962 issue-price sales 531 against procurement and imports 521). The generated 0.8 (a
+# standing 20% subsidy from the starter fixture) made the Rust ration lose 55 lakh a month in 1962.
+"ration.issue_price" = { default = 1.0, changes = [] }
 
 [fiscal]
 plan_good = "svc_public_admin"
@@ -44,6 +48,11 @@ cutover_anchor = true
 
 # Milestone 5.5 (phase6_gemini_inputs section 1). The starter fixtures keep the old rules (all off there).
 [firms]
+# Milestone 9.5 (D-193 fix, CALIBRATION): the expansion pull's monthly ceiling 0.05 of book (was 0.015, which every pull at the
+# cutover plant hit, so the real rate had no marginal effect) and its slope 0.0484 (was 0.08), solved so desired expansion at
+# the 1962-12 plant and a 5% real rate is unchanged (571 lakh); at 8% it is 5.4% lower (tests/milestone9_5.rs).
+max_monthly_invest = 0.05
+invest_kappa = 0.0484
 # The research ICORs are on value added (they put plant at 5.4 times GDP on gross output).
 icor_basis = "value_added"
 multi_recipe_capex = true
@@ -92,6 +101,23 @@ syndicate_on = true
 bank_payout = 0.30
 # Milestone 8 (ASSUMPTION): a bank under 15% capital over loans pays no dividend, so its capital compounds.
 car_retain_thresh = 0.15
+# Milestone 9.5 (D-209; user 2026-12-05): the 1961 rates on public debt. State Development Loans paid the Bank Rate plus
+# 0.25 (4.25% at the real 4%), and the RBK's holdings are priced as ways-and-means advances at the Bank Rate less 1.0
+# (3.0%). The spreads are taken against the engine's own Bank Rate (rbk.bank_rate 0.05, one point above the real 4%,
+# with the deposit and lending spreads calibrated on it), so the cutover coupons are the real ones: -0.0075 and -0.02.
+# The RBK remits its profit every month (its realised interest surplus), not each January.
+spread_bond = -0.0075
+# Milestone 9.5 (D-209, ESTIMATE): deposits pay the Bank Rate less 2.0 (was 1.5; 3.0% at the cutover), so the banks keep
+# 1.25 points of margin on their bonds. At 1.5 the bond-heavy banks lost money once the Bank Rate rose in 1965 (their
+# reserves earn nothing) and federal_bank needed recapitalising every year from 1966 (bank_stress).
+spread_dep = 0.02
+wma_spread = -0.02
+rbk_remit_monthly = true
+# Milestone 9.5 (D-209): banks take up a little more of the new debt (4% of deposits above their opening bond share,
+# was 1%), and the monetisation flag reads above 65% of cumulative borrowing from the RBK (v3's own 1961 financing
+# lends the Treasury 160 a month through ways and means, so 25% fired every month in normal years).
+bond_appetite = 0.04
+monetise_warn = 0.65
 
 [opening]
 # Opening firm deposits: months of gross operating cost; bank equity: share of opening deposits (PLACEHOLDERS
@@ -161,6 +187,10 @@ base_wage_rs_by_division = { agri_fishery_workers = 33, elementary_headload = 36
 # at 10% unemployment; the wage bills are unchanged. The figures above are the solve's starting point.
 wage_solve_divisions = ["agri_fishery_workers", "elementary_headload", "traditional_artisans"]
 wage_solve_unemp = 0.10
+# Milestone 9.5 (D-212; ASSUMPTION): above 18% general unemployment the CPI pass-through into wages tapers,
+# 1 / (1 + 3 (u - 0.18)), to no less than a quarter of itself (bounds the cost-plus wage-price loop of D-192/D-206).
+u_index_damp_start = 0.18
+u_index_damp_slope = 3.0
 
 [construction]
 lifecycle_on = true
@@ -188,6 +218,8 @@ res_income_share = 0.03
 res_rent_elast = 1.0
 res_mix = { res_rural_kutcha = 0.45, res_pucca_house = 0.50, res_urban_highrise = 0.05 }
 plan_capital_share = 0.35
+# Milestone 9.5 (D-207): the earlier Plans' works in progress at the cutover (steady state at the first month's Plan works).
+seed_plan_pipeline = true
 plan_mix = { civ_hydro_dam = 0.30, civ_highway_bridge = 0.30, com_edu_campus = 0.20, com_district_hospital = 0.20 }
 public_housing = "res_public_lowcost"
 
@@ -334,6 +366,9 @@ price_history_csv = "world_history_1960_1980.csv"
 waterfall_on = true
 fuel_survival_floor = 0.55
 tier1_goods = ["raw_cashew_nuts"]
+# Milestone 9.5 (D-178 fix, ESTIMATE): essential food may not draw reserves below one month of the import bill; below it
+# food imports are rationed and the home price rises (intermediates in tier 2 may still use the last month).
+food_reserve_floor_months = 1.0
 
 # Milestone 9A: bank haircuts and chitty crashes fall on the classes by their deposits and chitty claims.
 [portfolio]
@@ -395,6 +430,40 @@ export_oriented = true
 [[recipe]]
 id = "technopark_it_bpo"
 export_oriented = true
+
+# Milestone 9.5 (CALIBRATION): traditional paddy's response to the month's rain ratio 0.50 (was 0.65). On the IMD months a
+# 1964-type year (annual ratio 0.88) then cuts the crop 4.9% against the 1901-60 mean (0.65: 6.4%, and 13% against wet 1963),
+# within the 5-8% the record's Kerala rice output shows for 1964-65. The HYV recipe keeps 0.45.
+[[recipe]]
+id = "paddy_trad_1961"
+rain_elasticity = 0.5
+
+# Milestone 9.5 (D-191, ESTIMATE): supply-led traded crops price on their market, not their cost: cost-push weight 0.25 (was
+# the default 0.75, which held the price within about 1.4% of unit cost whatever the market, so an export duty or a Food
+# Zone could not move the home price). Paddy is included for the Food Zone (D-178): its home price must clear a short market.
+[[good]]
+id = "raw_rubber"
+cost_push_weight = 0.25
+
+[[good]]
+id = "black_pepper"
+cost_push_weight = 0.25
+
+[[good]]
+id = "tea_made"
+cost_push_weight = 0.25
+
+[[good]]
+id = "coffee_beans"
+cost_push_weight = 0.25
+
+[[good]]
+id = "copra_coconut_oil"
+cost_push_weight = 0.25
+
+[[good]]
+id = "paddy_rice"
+cost_push_weight = 0.25
 
 # Milestone 7.5 (D-119, ESTIMATE): light, high-value manufactures use little port capacity per rupee (was 0.25, the
 # bulk-goods figure, which put sea freight at a quarter of their value and the export parity 40% under the home price).

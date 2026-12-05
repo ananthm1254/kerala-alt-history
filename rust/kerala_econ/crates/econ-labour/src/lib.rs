@@ -254,12 +254,18 @@ pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &Mon
     let p = &l.p;
     let militancy = levers[c.militancy] + ext.map_or(0.0, |x| x.union_militancy);
     let u_gen = rates(cfg, ls).1;
+    // Milestone 9.5 (D-212): indexation tapers in deep slack (off when `u_index_damp_start` is 0).
+    let damp = if p.u_index_damp_start > 0.0 {
+        (1.0 / (1.0 + p.u_index_damp_slope * (u_gen - p.u_index_damp_start).max(0.0))).max(p.u_index_damp_floor)
+    } else {
+        1.0
+    };
     for (k, d) in l.divisions.iter().enumerate() {
         let u = if d.educated { rate(k) } else { u_gen };
         let thr = d.u_threshold;
         let psi = 1.0 / (1.0 + (p.kappa * (u - thr)).exp());
         let tight = psi * p.phi_u * (thr / u.max(0.015) - 1.0).max(0.0);
-        let g = (p.phi_pi * m.pi_year + p.g_surp0 + tight + p.phi_tfp * ls.tfp_growth
+        let g = (p.phi_pi * damp * m.pi_year + p.g_surp0 + tight + p.phi_tfp * ls.tfp_growth
             + p.phi_union * militancy * d.union_baseline)
             / 12.0;
         ls.wage[k] = (ls.wage[k] * (1.0 + g)).max(levers[c.min_wage_rel] * m.cpi);

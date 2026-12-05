@@ -47,7 +47,8 @@ pub(crate) fn sovereign(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]
     }
 
     if levers[l.rbk_bond_interest] > 0.5 {
-        let rate = econ_finance::rates(cfg, levers).bond;
+        let r = econ_finance::rates(cfg, levers);
+        let rate = cfg.finance.wma_spread.map_or(r.bond, |s| (r.bank + s).max(0.0));
         let interest = rate / 12.0 * st.ledger.get(Rbk, GovBond).max(0.0);
         st.ledger.issue(Gov, Bank, Dep, -interest);
         st.ledger.issue(Bank, Rbk, Res, -interest);
@@ -55,7 +56,7 @@ pub(crate) fn sovereign(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]
         m.rbk_interest = interest;
         let nw = st.ledger.net_worth(Rbk);
         let mark = *st.finance.rbk_nw_mark.get_or_insert(nw - interest);
-        if st.month == 1 {
+        if st.month == 1 || cfg.finance.rbk_remit_monthly {
             let remit = levers[l.rbk_remit].clamp(0.0, 1.0) * (nw - mark).max(0.0);
             st.ledger.issue(Gov, Bank, Dep, remit);
             st.ledger.issue(Bank, Rbk, Res, remit);

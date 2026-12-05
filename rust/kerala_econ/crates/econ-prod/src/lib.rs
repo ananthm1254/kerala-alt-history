@@ -3,6 +3,8 @@ use econ_config::{CompiledConfig, Mode, PriceRule, Rationing, Recipe};
 use econ_types::EconState;
 
 const TINY: f64 = 1e-12;
+/// Milestone 9.5: the share of a phased CES option's plant supply the groups may count on (the rest is spare for outages).
+const CES_PHASE_MARGIN: f64 = 0.9;
 
 #[derive(Clone, Debug)]
 pub struct Production {
@@ -48,8 +50,66 @@ fn max_output(cfg: &CompiledConfig, r: &Recipe, st_cap: f64, cond: f64, levers: 
     st_cap * cond * levers[r.tfp_lever] * r.umax * env * (1.0 - lost.clamp(0.0, 0.8)) * grid
 }
 
+/// Milestone 9.5 (D-195 fix): the factor on each good's CES weight (empty = 1 everywhere). For the non-importable goods
+/// `open_recipe` put into CES groups (`cfg.ces_phased`), `min(1, supply / demand)`: the supply is the month's capacity
+/// of its recipes (capacity x condition x TFP x `umax`), the demand what last month's output of the recipes whose
+/// groups list it would draw at its full weight. With no plant the option has no weight, so the group keeps drawing
+/// its other options; as plants are built the weight phases in.
+pub fn ces_phase(cfg: &CompiledConfig, st: &EconState, levers: &[f64]) -> Vec<f64> {
+    if cfg.ces_phased.is_empty() {
+        return Vec::new();
+    }
+    let mut phase = vec![1.0; cfg.goods.len()];
+    for &g in &cfg.ces_phased {
+        let supply: f64 = cfg
+            .recipes
+            .iter()
+            .enumerate()
+            .filter(|(_, r)| r.output == g)
+            .map(|(i, r)| {
+                st.rec_capacity[i].max(0.0) * st.rec_condition[i].max(0.0) * levers[r.tfp_lever].max(0.0) * r.umax
+            })
+            .sum();
+        // The groups' whole draw (`mass`) and the part the option would take at its full weight (`full`).
+        let (mut mass, mut full) = (0.0, 0.0);
+        for (i, r) in cfg.recipes.iter().enumerate() {
+            for group in r.ces.iter().filter(|grp| grp.items.iter().any(|x| x.0 == g && x.1 > 0.0)) {
+                let w = |&(h, alpha): &(usize, f64)| alpha * (st.good_price[h] / cfg.goods[h].base_price).powf(1.0 - group.sigma);
+                let total: f64 = group.items.iter().map(w).sum();
+                let own: f64 = group.items.iter().filter(|x| x.0 == g).map(w).sum();
+                let q = st.rec_output[i].max(0.0) * group.qty;
+                mass += q;
+                full += q * own / total.max(TINY);
+            }
+        }
+        // The share the supply can carry (with `CES_PHASE_MARGIN` spare), and the weight factor that gives it: with the option's
+        // full share s_f, a factor f gives f s_f / (1 - s_f + f s_f), so f = s (1 - s_f) / (s_f (1 - s)).
+        let s_full = full / mass.max(TINY);
+        let s = (CES_PHASE_MARGIN * supply / mass.max(TINY)).min(s_full);
+        phase[g] = if mass <= TINY {
+            if supply > TINY { 1.0 } else { 0.0 }
+        } else if s >= s_full || s_full >= 1.0 {
+            if s >= s_full { 1.0 } else { s / s_full }
+        } else {
+            (s * (1.0 - s_full) / (s_full * (1.0 - s)).max(TINY)).min(1.0)
+        };
+    }
+    phase
+}
+
 /// Effective (good, units per unit of output) requirements, CES groups resolved at last month's prices.
 pub fn requirements(cfg: &CompiledConfig, r: &Recipe, price: &[f64], levers: &[f64]) -> Vec<(usize, f64)> {
+    requirements_phased(cfg, r, price, levers, &[])
+}
+
+/// `requirements` with each CES option's weight scaled by `phase` (see `ces_phase`; empty = no scaling).
+pub fn requirements_phased(
+    cfg: &CompiledConfig,
+    r: &Recipe,
+    price: &[f64],
+    levers: &[f64],
+    phase: &[f64],
+) -> Vec<(usize, f64)> {
     let mat = levers[r.mat_eff_lever].max(TINY);
     let en = levers[r.en_eff_lever].max(TINY);
     let eff = |g: usize, a: f64| a / (mat * if cfg.goods[g].energy { en } else { 1.0 });
@@ -58,7 +118,10 @@ pub fn requirements(cfg: &CompiledConfig, r: &Recipe, price: &[f64], levers: &[f
         let w: Vec<f64> = group
             .items
             .iter()
-            .map(|&(g, alpha)| alpha * (price[g] / cfg.goods[g].base_price).powf(1.0 - group.sigma))
+            .map(|&(g, alpha)| {
+                let f = phase.get(g).copied().unwrap_or(1.0);
+                alpha * f * (price[g] / cfg.goods[g].base_price).powf(1.0 - group.sigma)
+            })
             .collect();
         let total: f64 = w.iter().sum();
         for (&(g, _), wj) in group.items.iter().zip(&w) {
@@ -89,7 +152,9 @@ pub fn produce(
     let (nr, ng) = (cfg.recipes.len(), cfg.goods.len());
     let e = &cfg.engine;
     let month = (st.month - 1) as usize;
-    let req: Vec<Vec<(usize, f64)>> = cfg.recipes.iter().map(|r| requirements(cfg, r, &st.good_price, levers)).collect();
+    let phase = ces_phase(cfg, st, levers);
+    let req: Vec<Vec<(usize, f64)>> =
+        cfg.recipes.iter().map(|r| requirements_phased(cfg, r, &st.good_price, levers, &phase)).collect();
 
     // Demand-led recipes of a good share its target by capacity.
     let mut cap_by_good = vec![0.0; ng];
@@ -149,6 +214,24 @@ pub fn produce(
             }
         })
         .collect();
+
+    // Milestone 9.5 (D-195 fix): a phased CES good (`ces_phase`) has no sales history when its first plant stands, so its
+    // demand-led makers plan to this month's draw by the recipes that use it (their share by capacity), within capacity.
+    let mut plan = plan;
+    for &g in &cfg.ces_phased {
+        let draw: f64 = (0..nr).filter(|&j| cfg.recipes[j].output != g).map(|j| plan[j] * need_of(&req[j], g)).sum();
+        for (i, r) in cfg.recipes.iter().enumerate() {
+            if r.output != g || r.mode != Mode::DemandLed {
+                continue;
+            }
+            let sector = cfg.goods[g].sector;
+            let qmax = max_output(cfg, r, st.rec_capacity[i], st.rec_condition[i], levers, rain, lost_days[sector.ix()])
+                .max(0.0)
+                * controls.mgmt[i];
+            let share = st.rec_capacity[i] / cap_by_good[g].max(TINY);
+            plan[i] = plan[i].max(share * draw).min(qmax);
+        }
+    }
 
     // Arrears hold a company's plan down; a state mandate holds it up, within what the plant can do.
     let plan: Vec<f64> = plan

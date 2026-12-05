@@ -110,6 +110,11 @@ pub struct ConstructionParams {
     /// vintage a month over each build time), so that plant retired from month 1 is matched by plant finished.
     #[serde(default = "d_true")]
     pub seed_pipeline: bool,
+    /// Milestone 9.5 (D-207): in the first month, the Plan's capital works open with the steady-state pipeline of
+    /// projects under way (one vintage a month over each archetype's build time, at that month's Plan works), so
+    /// the Treasury pays for the earlier Plans' works in progress from month 1. Off = the pipeline fills from zero.
+    #[serde(default)]
+    pub seed_plan_pipeline: bool,
     /// Archetype of a company's capital spending on a recipe, unless the recipe names its own.
     #[serde(default)]
     pub default_industrial: Option<String>,

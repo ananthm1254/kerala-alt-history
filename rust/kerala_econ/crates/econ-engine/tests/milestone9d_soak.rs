@@ -118,12 +118,9 @@ fn test_soak_480_months_1962_2001() {
             d.push(Directive::UnlockGood { good_id: "consumer_electronics".into(), target_availability: 1.0, ramp_months: 36 });
         }
         if m == jan(1976) {
-            // The korea_hci path less `thermal_gas_solar_gen`: opening that recipe puts its output into the grids' CES
-            // `gen` group at the mean weight at once, with no plant (the first takes 24 months), and the economy loses
-            // its power and 90% of its output (D-195, ENGINE FAULT, reported not fixed). The other four open as the path does.
-            for r in ["petrochem_cracker", "cochin_shipyard_hull", "auto_components_plant", "hmt_precision_tools"] {
-                d.push(Directive::UnlockRecipe { recipe_id: r.into() });
-            }
+            // The whole korea_hci path. Milestone 9.5 (D-195 fixed): `thermal_renew_power` enters the grids' `gen` group
+            // with its weight phased in by its plants' supply, so the grids keep drawing hydro until thermal plants stand.
+            d.push(Directive::UnlockPath { path_name: "korea_hci".into() });
             d.push(Directive::UnlockGood { good_id: "vehicles_auto_parts".into(), target_availability: 1.0, ramp_months: 36 });
         }
         if m == jan(1990) {

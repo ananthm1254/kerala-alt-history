@@ -246,9 +246,13 @@ bank_equity = 224.8730553
 firm_loans = 3675.411444
 # Milestone 9A: v3's external public debt (Gov's gov_debt_ext), carried as the engine's ExtDebt (Row's claim on Gov).
 gov_ext_debt = 1618.550767
-# Milestone 9D (D-177): the firm loans would open on the companies by deposits (kerala_full's companies carry none, so
-# the banks' residual goes into public debt); OFF: the boot calibration does not absorb them (phase9D_REPORT.md 2.1).
+# Milestone 9.5 (D-177 fix): the firm loans open on the companies as working-capital loans by operating cost; the boot searches
+# its import corrections without them and rebuilds the opening with them, and the companies' lenders' history opens at their
+# operating cash (no month-1 DSCR lock-up). The RBK's reserve target opens at the banks' opening reserves (sterilisation takes
+# only new excess reserves).
 loans_by_deposits = false
+loans_by_cost = true
+res_target_at_open = true
 # v3's holdings of public debt at the cutover (gov_debt_dom), for reference: banks 4870.12, RBK 5570.06.
 
 # Milestone 9A.5: v3's baseline external finance at the cutover (finance.py cal['fin']): the aid loan (loan|row|gov,
@@ -261,7 +265,7 @@ loans_by_deposits = false
 # Milestone 9A.5B (D-163): v3's households' direct imports and foreign services at the cutover (import|hh|row and
 # services:foreign|gov|row, Rs lakh a month, x12): payments abroad the engine's goods market has no counterpart for.
 "ext.other_imports_lakh_pa" = { default = 1537.77, changes = [] }
-"trade.india_rice_units0" = { default = 357.958, changes = [] }  # the opening India rice leg in its peak month, units (D-178)
+"trade.india_rice_units0" = { default = 349.566, changes = [] }  # the opening India rice leg in its peak month, units (D-178)
 
 [cutover]
 source = "core_v3 1961-12"
@@ -293,10 +297,14 @@ poverty_months = 24
 public_wage_bill = 247.762
 remittances = 119.393
 
+# Milestone 9.5 (D-177 fix): the households' opening note share is v3's (currency over currency and deposits, 0.4275); small savings, chitty funds and gold keep the catalogue's shares and bank deposits take the rest.
+[portfolio]
+share0 = [0.414717, 0.345283, 0.08, 0.13, 0.03]
+
 
 # Milestone 9D (D-179): v3's 1961 foreign (European: foreign_fdi) and Indian (indian_ext) ownership on the sector pools,
 # value-added weighted over each pool's recipes' sectors (tools/export_econ_rs_cutover.py _ownership).
-# OFF: run the exporter with --ownership to switch them on.
+# OFF: the exporter was run without --ownership.
 # [[company]]
 # id = "private_services_pool"
 # ownership = { state = 0.0, dom_priv = 0.958874, indian_ext = 0.0107111, foreign_fdi = 0.0304153 }

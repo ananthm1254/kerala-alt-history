@@ -694,6 +694,33 @@ fn scale_opening_finance(cfg: &mut CompiledConfig) {
     }
 }
 
+/// Milestone 9.5 (D-177 fix, `opening.res_target_at_open`): sets `rbk.res_target_mult`'s default to the banks' opening
+/// reserves (the cutover's FX reserves, `init::cutover`) over the cash reserve ratio times their opening deposits
+/// (households' and chitty funds' by the portfolio shares, firms', the Treasury's), so the RBK sterilises only reserves
+/// above the opening stock. Dated changes of the lever still apply. Returns whether it moved.
+pub(crate) fn open_res_target(cfg: &mut CompiledConfig, levers: &[f64]) -> bool {
+    let o = &cfg.opening;
+    if !o.res_target_at_open || o.fx_reserves <= 0.0 {
+        return false;
+    }
+    let crr = levers[cfg.core.crr].clamp(0.0, 1.0);
+    let b = &cfg.buffer;
+    let wealth: f64 = (0..N_CELLS)
+        .map(|i| {
+            let k = cell_dims(i).3;
+            cfg.cells.wealth0.get(i).copied().unwrap_or(12.0 * b.by_class.lambda[k] * cfg.cells.income0[i])
+        })
+        .sum();
+    let p = &cfg.portfolio;
+    let deposits = wealth * (p.share0[1] + p.share0[3]) / (1.0 - p.share0[4]) + o.firm_deposits + o.gov_deposits;
+    let Some(id) = cfg.lever_id("rbk.res_target_mult") else { return false };
+    if crr <= 0.0 || deposits <= TINY {
+        return false;
+    }
+    cfg.levers[id].default = o.fx_reserves / (crr * deposits);
+    true
+}
+
 /// Opening disposable income of every cell from the wage bill and distributed surplus (public payroll and
 /// remittances as configured).
 fn set_opening_income(cfg: &mut CompiledConfig, wages: f64, surplus: f64) {

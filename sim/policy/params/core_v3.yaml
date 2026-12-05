@@ -7410,20 +7410,40 @@ levers:
     unit: "x"
     value: 0.556
   econ_rs.align.corp:
-    note: "Milestone 9C (D-171): factor on the Rust corporation tax rate (tax.corp_rate 0.20) so that corporation tax plus state companies' dividends match v3's other indirect taxes, land revenue and state enterprises (178 lakh a month; Rust 241 unaligned). v3 has no corporation tax head: the Rust tax carries v3's residual heads. CALIBRATION from tools/recon_treasury_1962.py"
+    note: "Milestone 9C (D-171): factor on the Rust corporation tax rate (tax.corp_rate 0.20) so that corporation tax plus state companies' dividends match v3's other indirect taxes, land revenue and state enterprises (178 lakh a month; Rust 241 unaligned). v3 has no corporation tax head: the Rust tax carries v3's residual heads. CALIBRATION from tools/recon_treasury_1962.py. Milestone 9.5 (D-210): 0.518 (was 0.706), so the Rust 1962 taxes and state companies' receipts total v3's 450 lakh a month (487 at 0.706)"
     tier: calibration
     unit: "x"
-    value: 0.706
+    value: 0.518
   econ_rs.align.plan:
-    note: "Milestone 9C (D-171): factor on the Rust Plan envelope (plan.scale), which stands for v3's purchases and Plan capital together (v3 312 lakh a month in 1962; the Rust Treasury delivers about 200 of its 268 envelope, the rest goes unbought or as works). 1.1 brings 1962 net lending to within about 25 lakh a month of v3's; the rest of the difference is the Rust interest bill (91 against v3's 33: the banks' opening bond stock) and the ration's net cost. CALIBRATION from tools/recon_treasury_1962.py"
+    note: "Milestone 9C (D-171): factor on the Rust Plan envelope (plan.scale), which stands for v3's purchases and Plan capital together (v3 312 lakh a month in 1962; the Rust Treasury delivers about 200 of its 268 envelope, the rest goes unbought or as works). 1.1 brings 1962 net lending to within about 25 lakh a month of v3's; the rest of the difference is the Rust interest bill (91 against v3's 33: the banks' opening bond stock) and the ration's net cost. CALIBRATION from tools/recon_treasury_1962.py. Milestone 9.5 (D-210): 1.172 (was 1.1), so the 1962 envelope is v3's gov_purchase plus investment:treasury (312 lakh a month; 294 at 1.1); with the opening Plan works pipeline (D-207) the Treasury now pays it from month 1"
     tier: calibration
     unit: "x"
-    value: 1.1
+    value: 1.172
+  econ_rs.tfp_drift_pa.agri:
+    note: "Milestone 9.5 (D-211, econ_rs.mode 2 only): the baseline productivity trend of agriculture and allied sectors (v3 rice_food to forestry_mining), a year, compounded from the first mode-2 month onto the engine's outside productivity multiplier (ext_tfp_mult) on top of diffusion_core's deviation from its reference path, which alone carries no trend (D-204). ASSUMPTION: v3's baseline trend, about 0.7% a year"
+    tier: calibration
+    unit: "per year"
+    value: 0.007
+  econ_rs.tfp_drift_pa.mfg:
+    note: "Milestone 9.5 (D-211, econ_rs.mode 2 only): as econ_rs.tfp_drift_pa.agri, for traditional and modern manufacturing, construction and utilities. ASSUMPTION: about 1.2% a year"
+    tier: calibration
+    unit: "per year"
+    value: 0.012
+  econ_rs.tfp_drift_pa.services:
+    note: "Milestone 9.5 (D-211, econ_rs.mode 2 only): as econ_rs.tfp_drift_pa.agri, for trade, transport, finance, public services and IT. ASSUMPTION: about 0.8% a year"
+    tier: calibration
+    unit: "per year"
+    value: 0.008
   econ_rs.india_quota.on:
-    note: "Milestone 9D (D-178, econ_rs.mode 2): 1 = v3's India Food Zone reaches the Rust engine: trade.india_rice_quota = the opening India rice leg in its peak month (trade.india_rice_units0, exported with the cutover) x pop_idx x v3's india qmult (india.q_bar, india.h and its ban), and india.border_friction = v3's landed-price markup (1 + c_f f)/(1 + c_f f0) - 1. OFF by default: switched on, the 1964-66 cut drains the reserves to zero by 1966 and output collapses (the refused rice moves to convertible imports instead of raising the home price), an engine fault for the builds file (phase9D_REPORT.md)"
+    note: "Milestone 9D (D-178, econ_rs.mode 2): 1 = v3's India Food Zone reaches the Rust engine: trade.india_rice_quota = the opening India rice leg in its peak month (trade.india_rice_units0, exported with the cutover) x pop_idx x v3's india qmult (india.q_bar, india.h and its ban), and india.border_friction = v3's landed-price markup (1 + c_f f)/(1 + c_f f0) - 1. Milestone 9.5: ON. With it the rest-of-world rice ceiling (world.row_rice_cap_share = row.cap_share x econ_rs.row_rice_cap_scale, opened by the price premium as row.parity_on), the food reserve floor (fx.food_reserve_floor_months 1) and market-priced paddy (cost_push_weight 0.25) make the 1964-66 cut raise the home rice price instead of draining the reserves (in 9D, switched on, reserves reached zero by 1966 and output collapsed)"
     tier: policy
     unit: switch
-    value: 0
+    value: 1
+  econ_rs.row_rice_cap_scale:
+    note: "Milestone 9.5 (D-178 fix): multiple on v3's row.cap_share for the Rust ceiling on rest-of-world rice. The Rust opening rest-of-world rice leg is about 8.5% of home rice demand (growing to about 10-12% by 1965 on the free path) against v3's 8% ceiling; 1.5 (12%) keeps the normal-price path under the ceiling. ESTIMATE"
+    tier: calibration
+    unit: "x"
+    value: 1.5
   econ_rs.feed.labour:
     note: "Milestone 9B (econ_rs.mode 2): 1 = working-age persons by skill group from demography (working-age adjustment) and education (literacy tilts the educated groups), on the engine's opening groups"
     tier: policy

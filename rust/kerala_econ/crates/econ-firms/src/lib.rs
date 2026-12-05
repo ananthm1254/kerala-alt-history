@@ -155,6 +155,9 @@ pub fn cutover(cfg: &CompiledConfig, rec_capacity: &[f64], firm_deposits: f64, o
         c.wc_loan = raw.init_wc_loan;
         c.op_cash = opening_surplus * capital_value(cfg, c) / total_capital.max(TINY);
         c.ebitda = c.op_cash;
+        // Milestone 9.5 (D-177 fix): lenders' earnings history opens at the cutover's operating cash, so a company that
+        // opens with debt is not held to a zero history (DSCR lock-up of its month-1 dividend).
+        c.ebitda_ema = c.op_cash;
         c.facilities.sort_by_key(|f| f.recipe);
         c.facilities.iter_mut().for_each(|f| preload_pipeline(cfg, f));
     }

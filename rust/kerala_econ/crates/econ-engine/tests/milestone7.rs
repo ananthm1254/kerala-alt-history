@@ -60,9 +60,12 @@ fn rigid_peg_overlay() -> String {
     // Milestone 9A.5B (D-159, stress ASSUMPTION): India asks hard currency for its rice (`india.rice_settle_share` 0),
     // so the peg's strain reaches zero reserves and the FX waterfall is what keeps the economy running.
     GATE_A
+        // Milestone 9.5 (D-208): the stress keeps the pre-9.5 ration subsidy (issue price 0.8 of cost); kerala_full now
+        // sells the ration at cost, which alone holds the peg's reserves for the 180 months.
         .replace("[levers]
 ", "[levers]
 \"india.rice_settle_share\" = { default = 0.0, changes = [] }
+\"ration.issue_price\" = { default = 0.8, changes = [] }
 ")
         .replace("\"fx.auto_devalue_on\" = { default = 1.0, changes = [] }\n", "\"fx.auto_devalue_on\" = { default = 0.0, changes = [] }\n")
         .replace("\"fx.regime\" = { default = 1.0, changes = [] }\n", "\"fx.regime\" = { default = 0.0, changes = [] }\n")

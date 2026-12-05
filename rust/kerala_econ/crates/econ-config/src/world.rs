@@ -76,6 +76,10 @@ pub struct FxParams {
     /// Tier 1's export-earning feedstocks (e.g. raw cashew nuts for the Kollam factories): licence free, protected.
     #[serde(default)]
     pub tier1_goods: Vec<String>,
+    /// Milestone 9.5 (D-178 fix): essential food (waterfall tier 1b, or the food slot without the waterfall) may not draw
+    /// reserves below this many months of the average import bill (`cif_ema`); the tiers after it still can (0 = off).
+    #[serde(default)]
+    pub food_reserve_floor_months: f64,
 }
 
 fn d_fuel_floor() -> f64 {

@@ -466,6 +466,14 @@ pub struct FinanceParams {
     pub dfi_carry_months: f64,
     #[serde(default = "d_dfi_amort")]
     pub dfi_amort_monthly: f64,
+    /// Milestone 9.5 (D-209): the rate on the RBK's holdings of government debt is the Bank Rate plus this spread
+    /// (the debt priced as ways-and-means advances). None = the bond rate (Milestone 9A).
+    #[serde(default)]
+    pub wma_spread: Option<f64>,
+    /// Milestone 9.5 (D-209): the RBK remits `rbk.profit_remit_share` of its profit every month instead of each
+    /// January (D-35).
+    #[serde(default)]
+    pub rbk_remit_monthly: bool,
 }
 
 fn d_dfi_carry() -> f64 {
