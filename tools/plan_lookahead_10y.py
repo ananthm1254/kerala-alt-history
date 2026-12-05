@@ -44,13 +44,18 @@ VARIANTS = {
     "tfp": {"plan.next.size": 1.0, **TFP},
     "all_1.0": {"plan.next.size": 1.0, **CAP_SHARE, **FACTORIES, **TFP},
     "all_1.5_aid2": {"plan.next.size": 1.5, "aid_mult": 2.0, **CAP_SHARE, **FACTORIES, **TFP},
+    # 1963 builds W2 tests (design 6.2): T2 a financed Plan, T3 a monetised one. Dated from 1963-08.
+    "t2": {"plan.target_gdp_share": 0.09, "tax.sales.rate": "+0.02", "aid_mult": 2.0, "finance.pf_rate": 0.14},
+    "t3": {"plan.target_gdp_share": 0.09, "plan.monetise_cap_gdp": 0.04},
     "size4_imf": {"plan.next.size": 4.0, "bop.imf_standby.on": 1.0},
     "size4_cons": {"plan.next.size": 4.0, "bop.consortium.on": 1.0},
     "struct2": {"plan.next.size": 2.0, "fdi.ftz": 1.0, "fdi.tax_holiday": 1.0, "credit.dfi.lakh_pa": "+300", "mfg.path.malaysia": 1.0},
 }
 
 KEYS = ("nominal_gdp", "real_gdp", "export_value", "import_value", "fiscal_revenue", "fiscal_expenditure", "fiscal_balance",
-        "plan_purchases", "public_debt", "ext_debt", "fdi_disbursed", "investment")
+        "plan_purchases", "public_debt", "ext_debt", "fdi_disbursed", "investment", "plan_project_grants", "plan_effective", "plan_rho_fin",
+        "plan_mw_added", "plan_irrigated_ha_added", "plan_road_km_added", "plan_port_kt_added", "plan_school_seats_added",
+        "plan_hospital_beds_added", "plan_commissioned_real", "pf_fund", "monetised_this_month", "bop_imf_drawn")
 
 
 def main(variant, out, years=10):
@@ -74,7 +79,7 @@ def main(variant, out, years=10):
             for f, x in v:
                 sim.levers.set(name, x, f)
             continue
-        frm = "1964-01" if name.startswith("mfg.") else ("1963-08" if name.startswith("plan.next") else "1963-01")
+        frm = "1964-01" if name.startswith("mfg.") else ("1963-08" if name.startswith(("plan.", "finance.pf", "tax.")) else "1963-01")
         if isinstance(v, str):
             v = float(sim.L(name, "1962-12") or 0.0) + float(v)
         sim.levers.set(name, v, frm)

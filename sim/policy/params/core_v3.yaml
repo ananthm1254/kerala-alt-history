@@ -7773,3 +7773,180 @@ levers:
     tier: policy
     unit: months
     value: 60
+  plan.ledger_on:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): 1 = the Rust Plan is stated as plan.target_gdp_share (or rupees) and allocated over nine project classes that build plant, MW, irrigation, roads, port, seats and beds with gestation and overruns; 0 = the old envelope. ON from 1963-01 at the Second Plan's 5.1% share (neutral); plan.next.size still scales it through plan.scale"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  plan.mode:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): 0 = share of GDP (plan.target_gdp_share), 1 = rupees (plan.envelope_crore_5yr phased over five Plan years)"
+    tier: policy
+    unit: switch
+    value: 0
+  plan.target_gdp_share:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): the Plan's outlay as a share of the month's GDP (Second Plan 5.1%; package (a) 8.0%, (b) 10.5%, (c) 10.0%)"
+    tier: policy
+    unit: share
+    value: 0.051
+  plan.envelope_crore_5yr:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): the Plan in Rs crore of 1962 over five years (5.1% x Rs 759 crore x 5 = 195)"
+    tier: policy
+    unit: Rs crore
+    value: 195.0
+  plan.start_idx:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): the Rust month index of the Plan's first month for the phasing (1963-08 = 20; the engine's month 1 is 1962-01)"
+    tier: policy
+    unit: month
+    value: 20
+  plan.phase_1:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): share of the five-year envelope in Plan year 1 (15%)"
+    tier: policy
+    unit: share
+    value: 0.15
+  plan.phase_2:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): Plan year 2 (18%)"
+    tier: policy
+    unit: share
+    value: 0.18
+  plan.phase_3:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): Plan year 3 (21%)"
+    tier: policy
+    unit: share
+    value: 0.21
+  plan.phase_4:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): Plan year 4 (23%)"
+    tier: policy
+    unit: share
+    value: 0.23
+  plan.phase_5:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): Plan year 5 (23%)"
+    tier: policy
+    unit: share
+    value: 0.23
+  plan.rs_quality:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): share of a project's money that becomes capital before the overrun (execution and leakage; GUESS 0.85; Rust lever plan.quality, v3's own plan.quality is another thing)"
+    tier: policy
+    unit: share
+    value: 0.85
+  plan.overrun_scale:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): multiplier on every class's base overrun (India 3rd Plan 1.0-1.6)"
+    tier: policy
+    unit: mult
+    value: 1.0
+  plan.delay_gamma:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): overrun added per unit of capital-goods licence shortfall (projects stalled for imported machinery cost more)"
+    tier: policy
+    unit: mult
+    value: 0.5
+  plan.gestation_scale:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): multiplier on every class's gestation months"
+    tier: policy
+    unit: mult
+    value: 1.0
+  plan.rho_min:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): the floor of the FX and financing throttles on new project starts"
+    tier: policy
+    unit: share
+    value: 0.15
+  plan.monetise_cap_gdp:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): the Reserve Bank's monthly Treasury-bill purchases as a share of the month's GDP above which new project starts slow (design 2%; a prudent ceiling). IMF stand-by condition 1% is not applied (V3-329)"
+    tier: policy
+    unit: share
+    value: 0.02
+  finance.pf_rate:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): Provident Fund contribution as a share of payroll (Malaysia EPF / Singapore CPF 10-25%; CANON CHOICE, neutral 0); held by the Treasury, revenue-like, with a memo balance paying finance.pf_interest"
+    tier: policy
+    unit: share
+    value: 0.0
+  finance.pf_interest:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): interest a year on the Provident Fund balance, paid into households' deposits"
+    tier: policy
+    unit: rate
+    value: 0.04
+  plan.alloc.power_hydro:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): share of the Plan's outlay for power_hydro (Second Plan mix, ESTIMATE; Kerala 2nd/3rd Plan power, irrigation, roads, industry, education and health)"
+    tier: policy
+    unit: share
+    value: 0.15
+  plan.alloc.power_thermal:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): share of the Plan's outlay for power_thermal (Second Plan mix, ESTIMATE; Kerala 2nd/3rd Plan power, irrigation, roads, industry, education and health)"
+    tier: policy
+    unit: share
+    value: 0.05
+  plan.alloc.irrigation:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): share of the Plan's outlay for irrigation (Second Plan mix, ESTIMATE; Kerala 2nd/3rd Plan power, irrigation, roads, industry, education and health)"
+    tier: policy
+    unit: share
+    value: 0.15
+  plan.alloc.roads_transport:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): share of the Plan's outlay for roads_transport (Second Plan mix, ESTIMATE; Kerala 2nd/3rd Plan power, irrigation, roads, industry, education and health)"
+    tier: policy
+    unit: share
+    value: 0.17
+  plan.alloc.ports:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): share of the Plan's outlay for ports (Second Plan mix, ESTIMATE; Kerala 2nd/3rd Plan power, irrigation, roads, industry, education and health)"
+    tier: policy
+    unit: share
+    value: 0.05
+  plan.alloc.fertiliser_chem:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): share of the Plan's outlay for fertiliser_chem (Second Plan mix, ESTIMATE; Kerala 2nd/3rd Plan power, irrigation, roads, industry, education and health)"
+    tier: policy
+    unit: share
+    value: 0.08
+  plan.alloc.public_factories:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): share of the Plan's outlay for public_factories (Second Plan mix, ESTIMATE; Kerala 2nd/3rd Plan power, irrigation, roads, industry, education and health)"
+    tier: policy
+    unit: share
+    value: 0.15
+  plan.alloc.schools:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): share of the Plan's outlay for schools (Second Plan mix, ESTIMATE; Kerala 2nd/3rd Plan power, irrigation, roads, industry, education and health)"
+    tier: policy
+    unit: share
+    value: 0.12
+  plan.alloc.hospitals:
+    note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): share of the Plan's outlay for hospitals (Second Plan mix, ESTIMATE; Kerala 2nd/3rd Plan power, irrigation, roads, industry, education and health)"
+    tier: policy
+    unit: share
+    value: 0.08
+  econ_rs.spend_split.on:
+    note: "V3-331 (1963 builds A10, econ_rs.mode 2): 1 = Acts' and one-off purchases are split over civil works 60%, civic buildings 25% and public administration 15% in the Rust engine (they all went to public administration, whose capacity filled 3 of 400 lakh a month), and the Acts' one-off household heads (hist acts_transfers) are paid; 0 = the 1962 rule. ON from 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  era.gate_on:
+    note: "V3-332 (1963 builds W3, D-220, econ_rs.mode 2): 1 = the 1970s-2000s development paths wait for their era: mfg.path.malaysia (garment FTZ, gloves, OSAT, consumer electronics) 1972, mfg.path.korea_hci 1973, mfg.path.taiwan_tech 1978; a path set earlier opens in its year. The 1960s path mfg.path.malaysia_1960s (cashew steam drums, powered coir, canning, prawns, tyres) is ungated. ON from 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  fdi.pool_ramp_on:
+    note: "V3-332 (1963 builds W3, D-220): 1 = the regional FDI pool follows the historical ramp (Rs 150 lakh a month 1963-66, 450 in 1967-71, 1,200 in 1972-76, then 8% a year) in place of the flat Rs 1,200 growing 8%; ON from 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  fdi.pool_1963_66:
+    note: "V3-332: Rs lakh a month of the regional export-FDI pool before 1967 (design 3.4, ESTIMATE; an open Kerala wins 0.3-0.6% of GDP)"
+    tier: policy
+    unit: Rs lakh/month
+    value: 150.0
+  fdi.pool_1967_71:
+    note: "V3-332: the pool 1967-71 (Kaohsiung and Masan phase)"
+    tier: policy
+    unit: Rs lakh/month
+    value: 450.0
+  fdi.pool_1972_76:
+    note: "V3-332: the pool 1972-76 (Penang and Singapore wave), then 8% a year"
+    tier: policy
+    unit: Rs lakh/month
+    value: 1200.0

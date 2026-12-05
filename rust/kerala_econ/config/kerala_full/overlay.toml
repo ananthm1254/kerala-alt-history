@@ -294,6 +294,13 @@ id = "malaysia"
 recipes = ["garment_ftz_export", "latex_glove_line", "penang_osat_pkg", "keltron_consumer_elec", "rubber_high_yield"]
 note = "1970s FTZ export assembly, gloves and the high-yield rubber chain"
 
+# 1963 builds W3 (D-220): the 1960s resource-processing lines (design 3.1), open from 1963 by `mfg.path.malaysia_1960s`; the 1970s `malaysia`
+# path is held to 1972 by the bridge's era gate.
+[[path]]
+id = "malaysia_1960s"
+recipes = ["cashew_steam_drum", "coir_defibering_power", "food_canning_proc", "prawn_trawl_export", "rubber_tyre_plant"]
+note = "1960s resource processing for export: steam-drum cashew and CNSL, powered coir, canning, prawns, rubber goods"
+
 [[path]]
 id = "korea_hci"
 recipes = ["petrochem_cracker", "cochin_shipyard_hull", "auto_components_plant", "hmt_precision_tools", "thermal_gas_solar_gen"]

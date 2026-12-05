@@ -41,6 +41,9 @@ pub(crate) struct Month {
     pub corp_tax: f64,
     pub soe_dividends: f64,
     pub gov_grants: f64,
+    pub plan_project_grants: f64,
+    pub plan_effective: f64,
+    pub pf_contrib: f64,
     pub investment: f64,
     pub fdi_commit: f64,
     pub fdi_disbursed: f64,
@@ -1011,7 +1014,14 @@ pub(crate) fn foreign_investment(
     let unit_cost = st.wage_index / (st.world.fx_rate * world_level).max(TINY);
     let share = firms::fdi_share(cfg, levers, unit_cost, st.world.fx_rate, st.cpi, infra, st.finance.strike_rep);
     // Milestone 7 (D-109): the regional pool grows (`fdi.pool_growth_annual`).
-    let pool = cfg.fdi.global_pool * (1.0 + cfg.fdi.pool_growth_annual).powf(st.month_idx as f64 / 12.0);
+    let l = &cfg.core;
+    let pool = if levers[l.pool_ramp] > 0.5 {
+        // D-220: the historical Asian offshoring ramp, in steps, growing after 1976.
+        let (y, base) = if st.year < 1967 { (0.0, levers[l.pool_p1]) } else if st.year < 1972 { (0.0, levers[l.pool_p2]) } else { ((st.year as f64 - 1976.0 + (st.month as f64 - 1.0) / 12.0).max(0.0), levers[l.pool_p3]) };
+        base * (1.0 + cfg.fdi.pool_growth_annual).powf(y)
+    } else {
+        cfg.fdi.global_pool * (1.0 + cfg.fdi.pool_growth_annual).powf(st.month_idx as f64 / 12.0)
+    };
     m.fdi_commit = share * pool;
     st.finance.fdi_backlog += m.fdi_commit;
     let paid = st.finance.fdi_backlog * cfg.fdi.disburse_rate;

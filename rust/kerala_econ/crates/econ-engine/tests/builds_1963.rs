@@ -59,3 +59,47 @@ fn w1_the_consortium_lends_its_share_of_gdp_for_its_term() {
     let share = o[13].bop_consortium_drawn / (12.0 * o[13].nominal_gdp) * 12.0 / 6.0;
     assert!(share > 0.005 && share < 0.06, "{share}");
 }
+
+// ---- W2 (V3-330, D-219): the Plan ledger
+#[test]
+fn w2_off_by_default_changes_nothing() {
+    let a = run(4, &[]);
+    let b = run(4, &[("plan.ledger_on", 0.0), ("finance.pf_rate", 0.0)]);
+    assert_eq!(a, b);
+    assert!(a.iter().all(|o| o.plan_project_grants == 0.0 && o.plan_mw_added == 0.0 && o.pf_fund == 0.0));
+}
+
+#[test]
+fn w2_the_plan_is_stated_as_a_gdp_share_and_builds_plant_that_commissions_after_its_gestation() {
+    let o = run(80, &[("plan.ledger_on", 1.0), ("plan.target_gdp_share", 0.08), ("plan.gestation_scale", 0.2)]);
+    // The outlay follows the share of the month's GDP (the first month reads the opening GDP).
+    let r = o[20].plan_purchases / o[19].nominal_gdp;
+    assert!((r - 0.08).abs() < 0.02, "{r}");
+    assert!(o[20].plan_project_grants > 0.0 && o[20].plan_effective > 0.0 && o[20].plan_effective < o[20].plan_purchases);
+    // Short gestation: hydro 12 months, so MW and roads commission within the run, and only after their start.
+    assert_eq!(o[3].plan_mw_added, 0.0);
+    assert!(o[79].plan_mw_added > 0.0 && o[79].plan_road_km_added > 0.0 && o[79].plan_school_seats_added > 0.0);
+    assert!(o[79].plan_commissioned_real > o[40].plan_commissioned_real);
+}
+
+#[test]
+fn w2_a_bigger_share_buys_more_stock_and_the_monetisation_cap_slows_admissions() {
+    let a = run(60, &[("plan.ledger_on", 1.0), ("plan.target_gdp_share", 0.05), ("plan.gestation_scale", 0.3)]);
+    let b = run(60, &[("plan.ledger_on", 1.0), ("plan.target_gdp_share", 0.10), ("plan.gestation_scale", 0.3)]);
+    assert!(b[59].plan_commissioned_real > 1.4 * a[59].plan_commissioned_real);
+    // A Plan of 30% of GDP outruns the banks' room for bonds: the Reserve Bank monetises, and a zero ceiling slows admissions.
+    let big = run(48, &[("plan.ledger_on", 1.0), ("plan.target_gdp_share", 0.30), ("plan.gestation_scale", 0.3)]);
+    let c = run(48, &[("plan.ledger_on", 1.0), ("plan.target_gdp_share", 0.30), ("plan.gestation_scale", 0.3), ("plan.monetise_cap_gdp", 0.0)]);
+    let mon = big.iter().map(|o| o.monetised_this_month).fold(0.0, f64::max);
+    assert!(mon > 0.0, "the big Plan is monetised");
+    assert!(c.iter().any(|o| o.plan_rho_fin < 1.0), "a zero ceiling must slow admissions (largest monetisation {mon})");
+    assert!(c[47].plan_purchases < big[47].plan_purchases);
+}
+
+#[test]
+fn w2_the_provident_fund_takes_payroll_into_the_treasury_and_pays_interest() {
+    let a = run(12, &[("plan.ledger_on", 1.0)]);
+    let b = run(12, &[("plan.ledger_on", 1.0), ("finance.pf_rate", 0.12)]);
+    assert!(b[11].pf_fund > 0.0 && b[11].pf_contrib > 0.0 && a[11].pf_fund == 0.0);
+    assert!(b[11].gov_interest > a[11].gov_interest, "interest on the balance");
+}

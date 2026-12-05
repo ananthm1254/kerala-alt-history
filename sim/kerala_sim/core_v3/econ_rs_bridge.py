@@ -99,7 +99,31 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("fiscal.rule_on", "fiscal.rule_on", "set"),
     ("fiscal.debt_gdp_target", "fiscal.debt_gdp_target", "set"),
     ("construction.plan_capital_share", "construction.plan_capital_share", "set"),
+    # 1963 builds W2 (V3-330, D-219): the Plan ledger and the Provident Fund
+    ("plan.ledger_on", "plan.ledger_on", "switch"),
+    ("plan.mode", "plan.mode", "switch"),
+    ("plan.target_gdp_share", "plan.target_gdp_share", "switch"),
+    ("plan.envelope_crore_5yr", "plan.envelope_crore_5yr", "switch"),
+    ("plan.start_idx", "plan.start_idx", "switch"),
+    ("plan.phase_1", "plan.phase_1", "switch"),
+    ("plan.phase_2", "plan.phase_2", "switch"),
+    ("plan.phase_3", "plan.phase_3", "switch"),
+    ("plan.phase_4", "plan.phase_4", "switch"),
+    ("plan.phase_5", "plan.phase_5", "switch"),
+    ("plan.rs_quality", "plan.quality", "switch"),
+    ("plan.overrun_scale", "plan.overrun_scale", "switch"),
+    ("plan.delay_gamma", "plan.delay_gamma", "switch"),
+    ("plan.gestation_scale", "plan.gestation_scale", "switch"),
+    ("plan.rho_min", "plan.rho_min", "switch"),
+    ("plan.monetise_cap_gdp", "plan.monetise_cap_gdp", "switch"),
+    ("finance.pf_rate", "finance.pf_rate", "switch"),
+    ("finance.pf_interest", "finance.pf_interest", "switch"),
+    ("plan.alloc.*", "plan.alloc.*", "switch"),
     # industry, FDI and state companies
+    ("fdi.pool_ramp_on", "fdi.pool_ramp_on", "switch"),
+    ("fdi.pool_1963_66", "fdi.pool_1963_66", "switch"),
+    ("fdi.pool_1967_71", "fdi.pool_1967_71", "switch"),
+    ("fdi.pool_1972_76", "fdi.pool_1972_76", "switch"),
     ("fdi.endo.on", "fdi.endo_on", "set"),
     ("fdi.ftz", "fdi.ftz", "set"),
     ("fdi.tax_holiday", "fdi.tax_holiday", "set"),
@@ -124,12 +148,12 @@ RUST_ONLY = ("fx.rs_regime", "fx.crawl_cover_k", "fx.auto_devalue_step", "fx.cap
              "soe.", "own.state.", "labour.min_wage_rel", "construction.pub_housing_budget", "mfg.path.", "mfg.avail.", "prod.cap_limit.",
              "good.avail.", "world.price_shock.", "world.rival_entry.")
 # v3 lever families with an economic effect the Rust engine owns in mode 2: a moved lever here with no LEVER_MAP row is reported.
-ECON_FAMILIES = ("bop.", "tfp.", "invest.scale", "labour.train", "fiscal.rule", "fiscal.debt_gdp", "tax.", "ration.", "trade.", "import.", "export.", "india.settle", "india.rupee", "world.recorded", "rbk.", "bank.", "fx.", "dev.",
+ECON_FAMILIES = ("era.", "finance.pf", "bop.", "tfp.", "invest.scale", "labour.train", "fiscal.rule", "fiscal.debt_gdp", "tax.", "ration.", "trade.", "import.", "export.", "india.settle", "india.rupee", "world.recorded", "rbk.", "bank.", "fx.", "dev.",
                  "credit.", "aid.", "ext.", "ext_aid.", "ext_debt.", "fdi.", "prod.cap_limit.", "good.avail.", "mfg.", "soe.", "own.", "pub.emp", "labour.min_wage", "construction.", "plan.", "budget.")
 # Economic levers of v3 that the Rust engine replaces by its own rule, or that steer only v3's retired cores: not reported.
 # Milestone 9C: also v3's project-credit share (the Rust banks lend by their own directed weights), the bank branch growth (the Rust
 # banks have no branch network) and, while fdi.endo.on is 1, the exogenous FDI path (the Rust engine's FDI is endogenous: fdi.endo_on).
-V3_ONLY_LEVERS = ("tax.excise.schedule", "plan.v2.on", "plan.quality", "budget.halt", "fx.cover.smooth.on", "credit.terms", "aid.extra.on", "export.slide.on",
+V3_ONLY_LEVERS = ("era.gate_on", "econ_rs.spend_split.on", "tax.excise.schedule", "plan.v2.on", "plan.quality", "budget.halt", "fx.cover.smooth.on", "credit.terms", "aid.extra.on", "export.slide.on",
                   "export.promo.on", "export.credit.on", "own.on", "ration.cost_recovery", "ration.on", "credit.proj.share", "bank.branch_growth")
 NOT_MIRRORED = V3_ONLY_LEVERS                                                    # the 9B name
 # Milestone 9C: v3 levers mirrored by a composite rule (composites below), not by a LEVER_MAP row.
@@ -139,6 +163,10 @@ COMPOSITE = ("ration.quantity", "ration.coverage", "ration.oz_day", "ration.whea
 # levers in core_v3.yaml): (v3 lever, Rust lever) - the Rust lever's value (default or mirrored) times the v3 lever.
 ALIGN = (("econ_rs.align.sales", "tax.sales_rate"), ("econ_rs.align.pit", "tax.pit_scale"), ("econ_rs.align.corp", "tax.corp_rate"),
          ("econ_rs.align.plan", "plan.scale"))
+
+
+# V3-331 (A10): where Acts' and one-off purchases go in the Rust engine (civil works, civic buildings, public administration), ESTIMATE.
+SPEND_SPLIT = (("civil_infra_works", 0.60), ("bldg_commercial_civic", 0.25), ("svc_public_admin", 0.15))
 
 
 def _v(sim, name, default=None, lab=None):
@@ -332,6 +360,8 @@ def lever_mirror(sim, cat: dict) -> tuple[list, list, list]:
             hit = True
             if _num(now) and _num(now) > 0.0 and name not in done:
                 known = cat.get("paths", []) if kind == "UnlockPath" else cat.get("recipes", [])
+                if era_held(sim, name, lab):
+                    break                                                           # V3-332: the era gate holds the unlock until its year
                 if member in known:
                     directives.append({"kind": kind, field: member})
                     done.append(name)
@@ -556,10 +586,27 @@ def abkari_excise(sim) -> float | None:
     return max(0.0, k * sched * float(cg0[5]) * float(sim.m.get("abkari_exc", 1.0)) * cpi_rel)
 
 
+# V3-332 (1963 builds W3, D-220): the earliest year each 1970s-2000s development path may open (design 3.4: the Bayan Lepas wave 1972, Korea's
+# heavy and chemical drive 1973, Taiwan's technology wave 1978); the 1960s resource path `malaysia_1960s` is not gated. With `era.gate_on` 1 a
+# `mfg.path.*` lever set earlier waits (the lever stays 1) and opens in its year. The design's capacity tests (power MW, port kt, S4 share) are
+# not applied: the paths' own FDI and labour conditions govern, an open question.
+ERA_GATES = {"mfg.path.malaysia": 1972, "mfg.path.korea_hci": 1973, "mfg.path.taiwan_tech": 1978}
+
+
+def era_held(sim, name: str, lab: str) -> bool:
+    return (name in ERA_GATES and (_v(sim, "era.gate_on", 0.0, lab) or 0.0) > 0.0 and int(lab[:4]) < ERA_GATES[name])
+
+
 def spending(sim) -> tuple[list, float]:
     """Acts' bodies and programmes (hist acts_spend) and the domain cores' purchases go to the Rust Treasury as purchases of the plan
     good; the domain cores' transfers (crop grants, hazard relief) as transfers to households."""
     m, h = sim.m, sim.state.hist
     cat_good = sim.state.sc.get("rs_plan_good", "svc_public_admin")
     buy = float(h.get("acts_spend", 0.0)) + float(m.get("G_purch", 0.0))
-    return ([(cat_good, buy)] if buy > 0.0 else []), max(0.0, float(m.get("transfers", 0.0)))
+    tr = float(m.get("transfers", 0.0))
+    if (_v(sim, "econ_rs.spend_split.on", 0.0) or 0.0) > 0.0:
+        # V3-331 (A10): the one-off and Act purchases went to the plan good (public administration), whose capacity filled 3 of 400 lakh a
+        # month; they are works and buildings, so they are split over the construction goods, and the one-off household heads are paid.
+        tr += float(h.get("acts_transfers", 0.0))
+        return ([(g, buy * s) for g, s in SPEND_SPLIT] if buy > 0.0 else []), max(0.0, tr)
+    return ([(cat_good, buy)] if buy > 0.0 else []), max(0.0, tr)

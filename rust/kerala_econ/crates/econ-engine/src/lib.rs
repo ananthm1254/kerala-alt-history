@@ -19,6 +19,7 @@ mod fsc;
 pub mod ensemble;
 mod capital;
 mod init;
+mod plan;
 mod policy;
 mod shocks;
 mod works;
@@ -904,8 +905,16 @@ impl Engine {
             let target = cfg.engine.ration_stock_months * entitled;
             priority[rg] = (target - (ration_open - d.ration_total)).max(0.0);
         }
-        let plan_purchases =
-            if input.gov_purchases_by_good.is_empty() { policy::plan_envelope(cfg, st, levers) } else { 0.0 };
+        let ledger = levers[cfg.core.plan_ledger] > 0.5 && input.gov_purchases_by_good.is_empty();
+        let (plan_total, plan_purchases) = if ledger {
+            plan::provident_fund(cfg, st, levers, inc.by_source[0], &mut m);
+            plan::step(cfg, st, levers, &mut m)
+        } else if input.gov_purchases_by_good.is_empty() {
+            let p = policy::plan_envelope(cfg, st, levers);
+            (p, p)
+        } else {
+            (0.0, 0.0)
+        };
         let mut plan_works = 0.0;
         if works_on {
             let share = levers[cfg.core.plan_capital];
@@ -1213,6 +1222,7 @@ impl Engine {
         // 1962 builds R1 (D-215): the Food Security Corporation's month; its balance is kept out of the Treasury's financing.
         let fsc_m = fsc::step(cfg, st, levers, hr.ration_paid, procurement, rates.bond);
         let monetised = fin::fund_deficit_reserving(cfg, &mut st.ledger, &mut st.finance, levers, st.fsc.cash);
+        st.plan.mon_ema += 0.33 * (monetised - st.plan.mon_ema);
         let sterilised = fin::sterilise(cfg, &mut st.ledger, levers);
         let resolved = policy::resolve_banks(cfg, st, levers);
         m.banks = (0..nb)
@@ -1399,7 +1409,7 @@ impl Engine {
             public_wage_bill: public,
             public_debt: policy::public_debt(st),
             tax_rule_mult: if levers[cfg.core.fiscal_on] > 0.5 { st.fiscal.tax_rule_mult } else { 1.0 },
-            plan_purchases,
+            plan_purchases: plan_total,
             chitty_paid,
             bank_recap: resolved.total_recap,
             uninsured_loss: resolved.uninsured_loss,
@@ -1452,6 +1462,18 @@ impl Engine {
             out.fsc_takeover = fsc_m.takeover;
             out.fsc_net_worth = st.fsc.cash - st.fsc.debt + stock_value;
         }
+        out.plan_project_grants = m.plan_project_grants;
+        out.plan_effective = m.plan_effective;
+        out.plan_rho_fin = st.plan.rho_fin;
+        out.pf_contrib = m.pf_contrib;
+        out.pf_fund = st.plan.pf_fund;
+        out.plan_mw_added = st.plan.stock[0] + st.plan.stock[1];
+        out.plan_irrigated_ha_added = st.plan.stock[2];
+        out.plan_road_km_added = st.plan.stock[3];
+        out.plan_port_kt_added = st.plan.stock[4];
+        out.plan_school_seats_added = st.plan.stock[7];
+        out.plan_hospital_beds_added = st.plan.stock[8];
+        out.plan_commissioned_real = st.plan.commissioned_real.iter().sum();
         out.bop_imf_active = if st.bop.imf_active { 1.0 } else { 0.0 };
         out.bop_imf_drawn = st.bop.imf_drawn;
         out.bop_consortium_drawn = st.bop.consortium_drawn;

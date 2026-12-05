@@ -50,3 +50,54 @@ def test_t1_a_size2_plan_without_aid_does_not_collapse_through_the_port(tmp_path
     assert min(x["cover"] for x in r) > 0.8
     gdp = [x["real_gdp"] for x in r]
     assert min(gdp[24:]) > 0.5 * sum(gdp[:12]) / 12
+
+
+def _look(variant, tmp_path, years):
+    sys.path.insert(0, str(TOOLS))
+    import plan_lookahead_10y as P
+    out = tmp_path / f"{variant}.json"
+    P.main(variant, str(out), years)
+    r = json.loads(out.read_text())
+    ann = [sum(x["real_gdp"] for x in r[12 * y:12 * y + 12]) for y in range(years)]
+    return r, (ann[-1] / ann[0]) ** (1 / (years - 1)) - 1
+
+
+@pytest.mark.skipif(not APPROVED.exists(), reason="needs the approved 1962-12 state")
+def test_t2_t3_a_financed_plan_beats_a_monetised_one_on_prices_growth_and_reserves(tmp_path):
+    """T2 (financed Plan: 9% of GDP, tax +2 pp, aid x2, Provident Fund 14%) against T3 (the same Plan monetised, ceiling 4%): the
+    capacity channel is alive (growth above 0 and stock commissioned), the monetised Plan inflates more (CPI above T2's by 20% or more,
+    design: 20-45% against 2-10%) and ends with less cover. Where the engine lands is reported in THIRD-PLAN-LOOKAHEAD section 6."""
+    r2, g2 = _look("t2", tmp_path, 7)
+    r3, g3 = _look("t3", tmp_path, 7)
+    assert g2 > 0.0 and r2[-1]["plan_mw_added"] > 0 and r2[-1]["plan_road_km_added"] > 0 and r2[-1]["pf_fund"] > 0
+    assert r3[-1]["cpi"] > 1.2 * r2[-1]["cpi"]
+    assert g2 > g3 + 0.01
+    assert r2[-1]["cover"] > r3[-1]["cover"]
+
+
+# ---- W3 (V3-332, D-220): era gates and the FDI pool ramp
+class _Stub:
+    def __init__(self):
+        self.levers = Levers.load()
+
+    def L(self, name, lab=None):
+        return self.levers.at(name, lab or "1963-01")
+
+
+def test_t9_era_gates_hold_the_1970s_paths_to_their_year():
+    """T9: mfg.path.malaysia (1972), korea_hci (1973) and taiwan_tech (1978) set in 1963 do not open before their year; the 1960s path and
+    a gate switched off are not held."""
+    from kerala_sim.core_v3 import econ_rs_bridge as B
+    s = _Stub()
+    for name, year in B.ERA_GATES.items():
+        assert B.era_held(s, name, f"{year - 1}-12") and not B.era_held(s, name, f"{year}-01"), name
+    assert not B.era_held(s, "mfg.path.malaysia_1960s", "1963-01")
+    s.levers.set("era.gate_on", 0, "1963-01")
+    assert not B.era_held(s, "mfg.path.korea_hci", "1963-01")
+    assert float(Levers.load().at("era.gate_on", "1962-12")) == 0                       # the 1962 replay is untouched
+
+
+def test_w3_fdi_pool_levers_follow_the_design_ramp():
+    L = Levers.load()
+    assert float(L.at("fdi.pool_ramp_on", "1962-12")) == 0 and float(L.at("fdi.pool_ramp_on", "1963-01")) == 1
+    assert [float(L.at(k, "1963-01")) for k in ("fdi.pool_1963_66", "fdi.pool_1967_71", "fdi.pool_1972_76")] == [150.0, 450.0, 1200.0]

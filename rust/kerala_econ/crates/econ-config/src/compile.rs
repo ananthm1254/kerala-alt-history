@@ -272,6 +272,27 @@ pub struct CoreLevers {
     pub cons_on: usize,
     pub cons_share: usize,
     pub cons_months: usize,
+    /// W2 (D-219): the Plan ledger.
+    pub plan_ledger: usize,
+    pub plan_mode: usize,
+    pub plan_share: usize,
+    pub plan_envelope: usize,
+    pub plan_start: usize,
+    pub plan_phase: [usize; 5],
+    pub plan_quality: usize,
+    pub plan_overrun: usize,
+    pub plan_delay_gamma: usize,
+    pub plan_gest: usize,
+    pub plan_rho_min: usize,
+    pub plan_mon_cap: usize,
+    pub pf_rate: usize,
+    pub pf_interest: usize,
+    pub plan_alloc: [usize; 9],
+    /// W3 (D-220): the FDI pool ramp.
+    pub pool_ramp: usize,
+    pub pool_p1: usize,
+    pub pool_p2: usize,
+    pub pool_p3: usize,
 }
 
 #[derive(Copy, Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -310,7 +331,7 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 83] = [
+const ENGINE_LEVERS: [(&str, f64); 114] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -435,6 +456,46 @@ const ENGINE_LEVERS: [(&str, f64); 83] = [
     ("bop.consortium_on", 0.0),
     ("bop.consortium_gdp_share", 0.02),
     ("bop.consortium_months", 60.0),
+    // 1963 builds W2 (D-219): the Plan ledger. `plan.ledger_on` 1 states the Plan as `plan.target_gdp_share` of the month's GDP
+    // (`plan.mode` 0) or as `plan.envelope_crore_5yr` Rs crore of 1962 over five years from month index `plan.start_idx`, phased by
+    // `plan.phase_1..5` (1), times `plan.scale`; allocated over nine classes (`plan.alloc.<class>`); `plan.quality` / the class's
+    // overrun (x `plan.overrun_scale`, x (1 + `plan.delay_gamma` x the capital-goods licence shortfall)) of it builds; gestation
+    // x `plan.gestation_scale`; `plan.rho_min` the floor of the FX and financing throttles; `plan.monetise_cap_gdp` the Reserve Bank's
+    // monthly purchase of Treasury bills as a share of the month's GDP above which admissions slow. `finance.pf_rate` a Provident
+    // Fund on payroll, paying `finance.pf_interest`.
+    ("plan.ledger_on", 0.0),
+    ("plan.mode", 0.0),
+    ("plan.target_gdp_share", 0.051),
+    ("plan.envelope_crore_5yr", 195.0),
+    ("plan.start_idx", 20.0),
+    ("plan.phase_1", 0.15),
+    ("plan.phase_2", 0.18),
+    ("plan.phase_3", 0.21),
+    ("plan.phase_4", 0.23),
+    ("plan.phase_5", 0.23),
+    ("plan.quality", 0.85),
+    ("plan.overrun_scale", 1.0),
+    ("plan.delay_gamma", 0.5),
+    ("plan.gestation_scale", 1.0),
+    ("plan.rho_min", 0.15),
+    ("plan.monetise_cap_gdp", 0.02),
+    ("finance.pf_rate", 0.0),
+    ("finance.pf_interest", 0.04),
+    // 1963 builds W3 (D-220): the regional FDI pool as a historical ramp, Rs lakh a month: `fdi.pool_1963_66` until 1966, `fdi.pool_1967_71`
+    // to 1971 (Kaohsiung and Masan), `fdi.pool_1972_76` from 1972 (Penang and Singapore), growing at `pool_growth_annual` after 1976.
+    ("fdi.pool_ramp_on", 0.0),
+    ("fdi.pool_1963_66", 150.0),
+    ("fdi.pool_1967_71", 450.0),
+    ("fdi.pool_1972_76", 1200.0),
+    ("plan.alloc.power_hydro", 0.15),
+    ("plan.alloc.power_thermal", 0.05),
+    ("plan.alloc.irrigation", 0.15),
+    ("plan.alloc.roads_transport", 0.17),
+    ("plan.alloc.ports", 0.05),
+    ("plan.alloc.fertiliser_chem", 0.08),
+    ("plan.alloc.public_factories", 0.15),
+    ("plan.alloc.schools", 0.12),
+    ("plan.alloc.hospitals", 0.08),
 ];
 
 /// (prefix, default) of the lever families declared for every company.
@@ -798,6 +859,25 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         cons_on: lever("bop.consortium_on")?,
         cons_share: lever("bop.consortium_gdp_share")?,
         cons_months: lever("bop.consortium_months")?,
+        plan_ledger: lever("plan.ledger_on")?,
+        plan_mode: lever("plan.mode")?,
+        plan_share: lever("plan.target_gdp_share")?,
+        plan_envelope: lever("plan.envelope_crore_5yr")?,
+        plan_start: lever("plan.start_idx")?,
+        plan_phase: [lever("plan.phase_1")?, lever("plan.phase_2")?, lever("plan.phase_3")?, lever("plan.phase_4")?, lever("plan.phase_5")?],
+        plan_quality: lever("plan.quality")?,
+        plan_overrun: lever("plan.overrun_scale")?,
+        plan_delay_gamma: lever("plan.delay_gamma")?,
+        plan_gest: lever("plan.gestation_scale")?,
+        plan_rho_min: lever("plan.rho_min")?,
+        plan_mon_cap: lever("plan.monetise_cap_gdp")?,
+        pf_rate: lever("finance.pf_rate")?,
+        pf_interest: lever("finance.pf_interest")?,
+        pool_ramp: lever("fdi.pool_ramp_on")?,
+        pool_p1: lever("fdi.pool_1963_66")?,
+        pool_p2: lever("fdi.pool_1967_71")?,
+        pool_p3: lever("fdi.pool_1972_76")?,
+        plan_alloc: [lever("plan.alloc.power_hydro")?,lever("plan.alloc.power_thermal")?,lever("plan.alloc.irrigation")?,lever("plan.alloc.roads_transport")?,lever("plan.alloc.ports")?,lever("plan.alloc.fertiliser_chem")?,lever("plan.alloc.public_factories")?,lever("plan.alloc.schools")?,lever("plan.alloc.hospitals")?],
     };
 
     // Goods.

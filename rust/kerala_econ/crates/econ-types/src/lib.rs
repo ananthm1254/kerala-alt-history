@@ -95,6 +95,34 @@ pub struct BopState {
     pub imf_active: bool,
 }
 
+/// A Plan cohort: real capital that commissions into the physical stock of its class when its gestation ends (D-219).
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct PlanCohort {
+    pub due: i32,
+    pub class: u8,
+    pub k_real: f64,
+}
+
+/// The Plan ledger (D-219): cohorts in gestation, cumulative outlay and start by class, physical stock commissioned by class (MW,
+/// hectares, km, kt a year, seats, beds; 0 for classes that add plant), the Provident Fund balance and the monetisation average.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct PlanState {
+    pub cohorts: Vec<PlanCohort>,
+    pub spent_cum: [f64; 9],
+    pub started_cum: [f64; 9],
+    pub stock: [f64; 9],
+    pub commissioned_real: [f64; 9],
+    pub pf_fund: f64,
+    pub mon_ema: f64,
+    pub rho_fin: f64,
+}
+
+impl Default for PlanState {
+    fn default() -> Self {
+        Self { cohorts: Vec::new(), spent_cum: [0.0; 9], started_cum: [0.0; 9], stock: [0.0; 9], commissioned_real: [0.0; 9], pf_fund: 0.0, mon_ema: 0.0, rho_fin: 1.0 }
+    }
+}
+
 /// State added by the 1963 builds, stored after the main snapshot body (see `Engine::snapshot_bytes`). A snapshot without it
 /// restores with these at their defaults.
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -104,6 +132,7 @@ pub struct ExtState {
     pub retention_used: f64,
     pub cover_last: f64,
     pub devalue_wait: u32,
+    pub plan: PlanState,
 }
 
 impl EconState {
@@ -114,6 +143,7 @@ impl EconState {
             retention_used: self.world.retention_used,
             cover_last: self.world.cover_last,
             devalue_wait: self.world.devalue_wait,
+            plan: self.plan.clone(),
         }
     }
     pub fn set_ext(&mut self, e: ExtState) {
@@ -122,6 +152,7 @@ impl EconState {
         self.world.retention_used = e.retention_used;
         self.world.cover_last = e.cover_last;
         self.world.devalue_wait = e.devalue_wait;
+        self.plan = e.plan;
     }
 }
 
@@ -643,6 +674,9 @@ pub struct EconState {
     /// 1963 builds W1 (D-218): the IMF stand-by and the aid consortium's credit.
     #[serde(skip)]
     pub bop: BopState,
+    /// 1963 builds W2 (D-219): the Plan project ledger.
+    #[serde(skip)]
+    pub plan: PlanState,
     /// Share of last month's demand for each good that was not met.
     pub good_unmet: Vec<f64>,
     /// Food import bill of last month, held back from capital-goods imports.
@@ -984,6 +1018,21 @@ pub struct MonthlyOutput {
     pub bop_imf_drawn: f64,
     pub bop_consortium_drawn: f64,
     pub fx_retention_used: f64,
+    /// W2 (D-219): the Plan's building grants (Rs lakh), the building part of the month's outlay, the financing throttle, the
+    /// Provident Fund contribution and balance, and the physical stock commissioned so far: MW (hydro + thermal), hectares, km,
+    /// kt a year, seats, beds; plus the cumulative real capital commissioned in the nine classes.
+    pub plan_project_grants: f64,
+    pub plan_effective: f64,
+    pub plan_rho_fin: f64,
+    pub pf_contrib: f64,
+    pub pf_fund: f64,
+    pub plan_mw_added: f64,
+    pub plan_irrigated_ha_added: f64,
+    pub plan_road_km_added: f64,
+    pub plan_port_kt_added: f64,
+    pub plan_school_seats_added: f64,
+    pub plan_hospital_beds_added: f64,
+    pub plan_commissioned_real: f64,
     /// Division wage premia and price levels the cells were given next month (`spatial.cell_feedback_on`).
     pub division_wage_premium: Vec<f64>,
     pub division_price_rel: Vec<f64>,
