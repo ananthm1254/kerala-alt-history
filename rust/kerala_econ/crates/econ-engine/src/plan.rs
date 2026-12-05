@@ -154,37 +154,55 @@ pub(crate) fn step(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m: 
     (b, (b - grants).max(0.0))
 }
 
-/// The Provident Fund (`finance.pf_rate`): a payroll contribution held by the Treasury (a revenue-like transfer from the households'
-/// deposits, with a memo balance that earns `finance.pf_interest`, paid back into their deposits). Returns the month's contribution.
-pub(crate) fn provident_fund(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], wages: f64, m: &mut Month) -> f64 {
+/// The Provident Fund (`finance.pf_rate`): a payroll contribution taken from households' disposable income as a direct tax is (so it
+/// cuts their spending, not their deposits), held by the Treasury, with a memo balance that earns `finance.pf_interest`, paid into
+/// the households' deposits. Called on the month's income before the direct tax moves.
+pub(crate) fn provident_fund(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], inc: &mut econ_households::Income, m: &mut Month) {
     let l = &cfg.core;
     let rate = levers[l.pf_rate].clamp(0.0, 0.5);
-    if rate <= 0.0 && st.plan.pf_fund <= TINY {
-        return 0.0;
-    }
-    let spread = |st: &mut EconState, x: f64| {
-        // Cell wealth moves with the deposits: out of positive wealth, or into it by the same weights.
-        let w: Vec<f64> = st.hh_wealth.iter().map(|w| w.max(0.0)).collect();
-        let t: f64 = w.iter().sum();
-        if t > TINY {
-            for (c, wi) in st.hh_wealth.iter_mut().zip(&w) {
-                *c -= x * wi / t;
-            }
+    let total: f64 = inc.disposable.iter().sum();
+    let x = (rate * inc.by_source[0].max(0.0)).min(0.5 * total.max(0.0));
+    if x > 0.0 && total > TINY {
+        for d in inc.disposable.iter_mut() {
+            *d -= x * *d / total;
         }
-    };
-    let dep = st.ledger.get(Institution::Hh, Instrument::Dep).max(0.0);
-    let x = (rate * wages.max(0.0)).min(0.5 * dep);
-    if x > 0.0 {
-        st.ledger.transfer(Institution::Hh, Institution::Gov, Instrument::Dep, x);
-        spread(st, x);
+        inc.tax += x;
         st.plan.pf_fund += x;
     }
     let interest = levers[l.pf_interest].max(0.0) / 12.0 * st.plan.pf_fund;
     if interest > 0.0 {
         st.ledger.transfer(Institution::Gov, Institution::Hh, Instrument::Dep, interest);
-        spread(st, -interest);
+        let w: Vec<f64> = st.hh_wealth.iter().map(|w| w.max(0.0)).collect();
+        let t: f64 = w.iter().sum();
+        if t > TINY {
+            for (c, wi) in st.hh_wealth.iter_mut().zip(&w) {
+                *c += interest * wi / t;
+            }
+        }
         m.gov_interest += interest;
     }
     m.pf_contrib = x;
-    x
+}
+
+/// 1963 builds W4 (D-221): the level gain in productivity from the Plan's commissioned infrastructure (design 2.2 channel 5): power,
+/// surfaced roads and port capacity (and irrigated land in agriculture) against the 1961 stocks (190 MW, 30,000 km, 1,600 kt a year,
+/// 377,000 ha), `exp(tfp.infra_scale x sum eps x min(ln(1 + added / stock), 1.2))`, by sector class. Only with `tfp.bounded_on`.
+pub(crate) fn infra_level(cfg: &CompiledConfig, st: &EconState, levers: &[f64], tfp: &mut [f64]) {
+    let l = &cfg.core;
+    if levers[l.tfp_bounded] < 0.5 {
+        return;
+    }
+    let z = |added: f64, stock: f64| (1.0 + added / stock).ln().min(1.2);
+    let (zp, zr, zt, zi) = (z(st.plan.stock[0] + st.plan.stock[1], 190.0), z(st.plan.stock[3], 30000.0), z(st.plan.stock[4], 1600.0), z(st.plan.stock[2], 377000.0));
+    let m = [
+        (0.05 * zr + 0.08 * zi).max(0.0),
+        0.06 * zp + 0.04 * zr + 0.03 * zt,
+        0.03 * zp + 0.03 * zr,
+    ];
+    let s = levers[l.tfp_infra].max(0.0);
+    for (r, rec) in cfg.recipes.iter().enumerate() {
+        let sector = cfg.sectors[cfg.goods[rec.output].sector.ix()].legacy;
+        let class = if sector < 6 { 0 } else if sector < 9 { 1 } else { 2 };
+        tfp[r] *= (s * m[class]).exp();
+    }
 }

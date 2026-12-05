@@ -148,3 +148,40 @@ stated.
    - labour absorption.
 
    These are what the Neon prompt asks for.
+
+## 6. After the 1963 builds (Rust track, 2026-12-06): the packages and the lever tests, run on the rebuilt engine
+Method as in section 1 (approved 1962-12 state, 120 months, shocks off, normal rain; `tools/plan_lookahead_10y.py`). The engine now has the FX
+priority waterfall and crisis route (V3-329), the Plan project ledger and Provident Fund (V3-330), the 1960s path, era gates and FDI ramp
+(V3-332) and bounded productivity (V3-333), all ON from 1963-01 at neutral settings (the Second Plan's 5.1% share). Growth is the log-linear
+fit of the annual real GDP series (the 1972 year is volatile). Bands are the design's guides, not targets; nothing was tuned to reach them.
+
+| Variant | Real growth a year, 1963-72 | Real GDP per head 1972 (1963 = 100) | Plan, % of GDP (1964 / 1966) | Manufacturing share, % (1963 / 1972) | Exports, % of GDP (1963 / 1972) | Cover, months (1968 / 1972) | Consumer index 1972 (1962-12: 416) | Unemployment 1972 | Treasury balance 1972, % of GDP | Public debt, % of GDP | External debt, % of GDP | Investment, % of GDP |
+|---|---:|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| size1 (Second Plan's level, neutral) | 2.9% | 110 | 6.0 / 6.0 | 6.9 / 6.5 | 22 / 21 | 3.3 / 3.4 | 607 | 11.3% | -3.1 | 44 | 5 | 17.6 |
+| size2 (no aid) | 1.4% | 91 | 8.1 / 7.3 | 6.9 / 5.9 | 22 / 22 | 2.7 / 2.4 | 833 | 16.7% | -5.6 | 58 | 5 | 19.6 |
+| size4 (no aid) | 0.1% | 81 | 11.6 / 10.0 | 6.9 / 6.5 | 22 / 23 | 2.6 / 2.1 | 1,115 | 21.9% | -8.4 | 70 | 5 | 20.9 |
+| **pkg_a** (Malaysia-like, 8.0% of GDP) | **4.4%** | 123 | 9.5 / 9.4 | 6.8 / 9.3 | 23 / 14 | 17.9 / 18.9 | 694 | 9.6% | +0.4 | 19 | 9 | 17.9 |
+| pkg_b (Korea-like, 10.5%) | 4.1% | 122 | 12.4 / 12.4 | 6.8 / 11.5 | 23 / 12 | 22.9 / 21.6 | 648 | 10.9% | -0.6 | 26 | 16 | 23.6 |
+| pkg_c (Indian-style heavy, 10.0%) | 4.7% | 124 | 11.8 / 11.8 | 6.9 / 8.5 | 22 / 15 | 12.2 / 11.9 | 578 | 9.5% | -1.2 | 20 | 9 | 21.2 |
+
+Lever tests (design 6.2), each against size1: T2 financed Plan (9% of GDP, tax +2 pp, aid x2, Provident Fund 14%) 3.6%, consumer index 471, cover 7.3 / 8.2, public debt 31%; T3 monetised Plan (9%, ceiling 4%) 0.5%, index 1,062, cover 2.7 / 2.4, public debt 68%; T4 directed credit with the export test (+Rs 1,000 lakh, 1960s path) 2.9%; T5 the same without the test 3.1%; T6 licensing, training and schooling 3.0%; T7 crawling peg 1.5% (unemployment 17%). T1 (size 2, no aid): no collapse, cover 2.4-2.7 (1968: 1.5-2.4 in the design). T8: size 4 with the stand-by +1.8% a year against -1.8% without. T9: era gates hold. T10: pkg_b real growth 4.1%, under the 10% cap, unemployment 10.9%.
+
+**Reading:**
+1. **The collapse is gone, and the Plan's size now matters in the right direction when it is financed.** Size 2 and 4 without aid or taxes no longer
+   die in 1968 (they end 1.4% and 0.1% growth, with 17-22% unemployment, 58-70% public debt and a consumer index of 833-1,115), and a Plan
+   financed by taxes, the Provident Fund and aid (T2) grows 3.6% with prices 22% above the base, while the same Plan monetised (T3) grows 0.5% with
+   prices 75% above. The monetisation ceiling slows admissions only mildly (3-month average against 2% of GDP).
+2. **The three packages land at 4.1-4.7% growth, below the design's bands for (a) and (b), above its band for (c).** They differ little
+   because the capacity channel (power, roads, port, plant) is the same engine for all and manufacturing is 7% of output: the design's 5-8% needs a
+   larger industrial base than the engine's 1962 cutover has. Manufacturing reaches 9.3% (a), 11.5% (b) and 8.5% (c) of output (bands 12-15, 16-20,
+   10-12). Inflation is below the design's band for (b) and (c)'s deficits are small, because the Provident Fund and taxes the packages carry
+   are real; (c)'s heavy plan is not as bad as its band because the same Plan money builds the same capacity.
+3. **Reserves pile up (cover 12-23 months), and exports fall as a share of GDP (22% to 12-15%).** The packages stack aid x1.5-2.8 on a consortium
+   at 1-3% of GDP for 60 months and a crawling peg; nothing in the engine spends the reserves (licences are already 1 above 3 months), and the
+   rupee appreciates against the world as the money supply grows. This is a finding to settle at the Third Plan halt (lower the aid or the consortium's
+   term, a lower peg), not an error to tune away here.
+4. **Directed credit and technology levers move growth by a few hundredths of a point** (T4-T6). The real elasticities are applied to a sector that
+   is 7% of output; the design's bands (+0.4 to +1.3 points) assume more. T5 (patronage) does not lose to T4 in this run: the 1972 year's
+   volatility (about +-1 point) hides the +0.4% a year manufacturing productivity difference, which the Rust test shows directly.
+5. **T7, the crawling peg, lowers growth** (1.5%, unemployment 17%). With `fx.rs_regime` 1 the crawl's deadband and the new licence rule interact
+   badly in 1969-72; package (a) and (b) use it and still reach 4%+ because of their aid. Open item for the halt.

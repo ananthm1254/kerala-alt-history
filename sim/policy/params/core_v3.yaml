@@ -7950,3 +7950,11 @@ levers:
     tier: policy
     unit: Rs lakh/month
     value: 1200.0
+  tfp.bounded_on:
+    note: "V3-333 (1963 builds W4, D-221, econ_rs.mode 2): 1 = a recipe's productivity growth in the Rust engine is bounded: the base drift, schooling, FDI and export learning terms plus technology imports (tech.licence_open, imported machinery) and the development bank (dfi.export_test_on), times (1 - A/frontier) x gmax x tanh(raw/gmax) with the frontier growing 1.75% a year from 0.30 (manufacturing) or 0.40 (others) of it, and a level gain from the Plan's commissioned power, roads, port and irrigation; 0 = the unbounded 9B rule. ON from 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1

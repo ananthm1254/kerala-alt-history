@@ -89,6 +89,19 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("fx.capital_licence_cap", "fx.capital_licence_cap", "set"),
     ("fx.gold_licence_cap", "fx.gold_licence_cap", "set"),
     ("tfp.on", "tfp.on", "set"),
+    # 1963 builds W4 (V3-333, D-221): bounded policy-linked productivity
+    ("tfp.bounded_on", "tfp.bounded_on", "switch"),
+    ("tfp.front_growth", "tfp.front_growth", "set"),
+    ("tfp.a0_mfg", "tfp.a0_mfg", "set"),
+    ("tfp.a0_other", "tfp.a0_other", "set"),
+    ("tfp.gmax_mfg", "tfp.gmax_mfg", "set"),
+    ("tfp.gmax_agri", "tfp.gmax_agri", "set"),
+    ("tfp.gmax_serv", "tfp.gmax_serv", "set"),
+    ("tfp.tech_imp_scale", "tfp.tech_imp_scale", "set"),
+    ("tech.licence_open", "tech.licence_open", "set"),
+    ("tfp.dfi_scale", "tfp.dfi_scale", "set"),
+    ("dfi.export_test_on", "dfi.export_test_on", "set"),
+    ("tfp.infra_scale", "tfp.infra_scale", "set"),
     ("tfp.base_scale", "tfp.base_scale", "set"),
     ("tfp.edu_scale", "tfp.edu_scale", "set"),
     ("tfp.fdi_scale", "tfp.fdi_scale", "set"),
@@ -142,13 +155,13 @@ LEVER_MAP: list[tuple[str, str, str]] = [
 # Directives: a v3 lever flipping from 0 to 1 opens a path or a recipe in the Rust engine (once).
 DIRECTIVE_MAP: list[tuple[str, str, str]] = [("mfg.path.*", "UnlockPath", "path_name"), ("mfg.avail.*", "UnlockRecipe", "recipe_id")]
 # Names an Act or a steer may set that only the Rust engine reads: registered in v3 on first use (ensure_lever).
-RUST_ONLY = ("fx.rs_regime", "fx.crawl_cover_k", "fx.auto_devalue_step", "fx.capital_licence_cap", "fx.gold_licence_cap", "tfp.", "prod.tfp.",
+RUST_ONLY = ("tech.licence_open", "dfi.export_test_on", "fx.rs_regime", "fx.crawl_cover_k", "fx.auto_devalue_step", "fx.capital_licence_cap", "fx.gold_licence_cap", "tfp.", "prod.tfp.",
              "invest.scale", "labour.train_scale", "fiscal.rule_on", "fiscal.debt_gdp_target", "construction.plan_capital_share","tax.corp_rate", "ration.offtake", "trade.export_duty.", "trade.export_quota.", "trade.dom_reserve_min.", "trade.india_rice_quota",
              "import.tariff_default", "fx.min_rate", "bank.directed_weight.", "ext_aid.", "ext_debt.", "fdi.tax_holiday",
              "soe.", "own.state.", "labour.min_wage_rel", "construction.pub_housing_budget", "mfg.path.", "mfg.avail.", "prod.cap_limit.",
              "good.avail.", "world.price_shock.", "world.rival_entry.")
 # v3 lever families with an economic effect the Rust engine owns in mode 2: a moved lever here with no LEVER_MAP row is reported.
-ECON_FAMILIES = ("era.", "finance.pf", "bop.", "tfp.", "invest.scale", "labour.train", "fiscal.rule", "fiscal.debt_gdp", "tax.", "ration.", "trade.", "import.", "export.", "india.settle", "india.rupee", "world.recorded", "rbk.", "bank.", "fx.", "dev.",
+ECON_FAMILIES = ("tech.", "dfi.", "era.", "finance.pf", "bop.", "tfp.", "invest.scale", "labour.train", "fiscal.rule", "fiscal.debt_gdp", "tax.", "ration.", "trade.", "import.", "export.", "india.settle", "india.rupee", "world.recorded", "rbk.", "bank.", "fx.", "dev.",
                  "credit.", "aid.", "ext.", "ext_aid.", "ext_debt.", "fdi.", "prod.cap_limit.", "good.avail.", "mfg.", "soe.", "own.", "pub.emp", "labour.min_wage", "construction.", "plan.", "budget.")
 # Economic levers of v3 that the Rust engine replaces by its own rule, or that steer only v3's retired cores: not reported.
 # Milestone 9C: also v3's project-credit share (the Rust banks lend by their own directed weights), the bank branch growth (the Rust

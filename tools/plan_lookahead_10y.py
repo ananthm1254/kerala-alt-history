@@ -28,7 +28,39 @@ TFP = {"rs:prod.tfp.mfg": [("1965-01", 1.05), ("1967-01", 1.10), ("1969-01", 1.1
        "rs:prod.tfp.services": [("1965-01", 1.025), ("1967-01", 1.05), ("1969-01", 1.075), ("1971-01", 1.10)]}
 RS_BASE = {"construction.plan_capital_share": -1.0, "soe.auto_infra_on": 0.0}
 
+def _pkg(share, alloc, mon, sales, pit, pf, bank_rate, slr, dfi, test, directed, aid, cons, crawl_k, regime, tariff, tech, train, ftz, paths, avail):
+    """The design's section 5 lever table for one Third Plan package (effective 1963-08 unless a list gives dates). alloc: power hydro,
+    thermal, irrigation, roads, ports, fertiliser, factories, schools, hospitals. Not set: trade.export_subsidy.mfg (no lever in the engine)."""
+    d = {"plan.target_gdp_share": share, "plan.monetise_cap_gdp": mon, "tax.sales.rate": f"+{sales}", "tax.pit_scale": pit,
+         "finance.pf_rate": pf, "rbk.bank_rate": bank_rate, "bank.slr": slr, "credit.dfi.lakh_pa": dfi, "dfi.export_test_on": test,
+         "bank.directed_weight.modern_mfg": directed, "aid_mult": aid, "bop.consortium.on": 1.0, "bop.consortium_gdp_share": cons,
+         "fx.rs_regime": regime, "fx.crawl_cover_k": crawl_k, "import.tariff_default": tariff, "tech.licence_open": tech,
+         "labour.train_scale": train, "fdi.ftz": ftz, "era.gate_on": 1.0}
+    for k, a in zip(("power_hydro", "power_thermal", "irrigation", "roads_transport", "ports", "fertiliser_chem", "public_factories",
+                     "schools", "hospitals"), alloc):
+        d[f"plan.alloc.{k}"] = a
+    for k in paths:
+        d[f"mfg.path.{k}"] = paths[k]
+    for k in avail:
+        d[f"mfg.avail.{k}"] = 1.0
+    return d
+
+
+LIGHT = ("telk_transformers", "metal_fab_workshop", "rubber_tyre_plant")
+HEAVY = ("fact_fertiliser_chem", "alupuram_smelter", "walayar_cement_kiln", "travancore_tio2_plant", "electric_arc_steel")
+PKGS = {
+    "pkg_a": _pkg(0.080, (0.14, 0.12, 0.14, 0.18, 0.06, 0.06, 0.08, 0.13, 0.09), 0.012, 0.015, 1.20, [("1963-08", 0.12), ("1964-01", 0.15)],
+                  0.055, 0.25, 600.0, 1.0, 0.25, 1.8, 0.015, 0.015, 1.0, 0.20, 0.85, 1.8, [("1966-01", 1.0)],
+                  {"malaysia_1960s": 1.0, "malaysia": [("1972-01", 1.0)]}, LIGHT),
+    "pkg_b": _pkg(0.105, (0.12, 0.16, 0.10, 0.16, 0.06, 0.10, 0.14, 0.09, 0.07), 0.020, 0.030, 1.40, [("1963-08", 0.16), ("1966-01", 0.20)],
+                  0.075, 0.22, 1500.0, 1.0, 0.45, 2.8, 0.030, 0.025, 1.0, 0.25, 1.0, 2.5, [("1966-01", 1.0)],
+                  {"malaysia_1960s": 1.0, "malaysia": [("1972-01", 1.0)], "korea_hci": [("1973-01", 1.0)]}, LIGHT + HEAVY),
+    "pkg_c": _pkg(0.100, (0.22, 0.04, 0.14, 0.10, 0.04, 0.12, 0.22, 0.07, 0.05), 0.035, 0.010, 1.15, 0.08,
+                  0.045, 0.35, 400.0, 0.0, 0.15, 1.5, 0.010, 0.0, 0.0, 0.45, 0.20, 1.0, 0.0, {}, HEAVY),
+}
+
 VARIANTS = {
+    **PKGS,
     "size1": {"plan.next.size": 1.0},
     "size1.5": {"plan.next.size": 1.5},
     "size2": {"plan.next.size": 2.0},
@@ -47,6 +79,11 @@ VARIANTS = {
     # 1963 builds W2 tests (design 6.2): T2 a financed Plan, T3 a monetised one. Dated from 1963-08.
     "t2": {"plan.target_gdp_share": 0.09, "tax.sales.rate": "+0.02", "aid_mult": 2.0, "finance.pf_rate": 0.14},
     "t3": {"plan.target_gdp_share": 0.09, "plan.monetise_cap_gdp": 0.04},
+    # W4 tests (design 6.2), one lever group each on the Second Plan's size (size 1.0), from 1963-01.
+    "t4": {"plan.next.size": 1.0, "credit.dfi.lakh_pa": "+1000", "dfi.export_test_on": 1.0, "mfg.path.malaysia_1960s": 1.0},
+    "t5": {"plan.next.size": 1.0, "credit.dfi.lakh_pa": "+1000", "dfi.export_test_on": 0.0, "mfg.path.malaysia_1960s": 1.0},
+    "t6": {"plan.next.size": 1.0, "tech.licence_open": 1.0, "labour.train_scale": 2.5, "tfp.edu_scale": 1.2},
+    "t7": {"plan.next.size": 1.0, "fx.rs_regime": 1.0},
     "size4_imf": {"plan.next.size": 4.0, "bop.imf_standby.on": 1.0},
     "size4_cons": {"plan.next.size": 4.0, "bop.consortium.on": 1.0},
     "struct2": {"plan.next.size": 2.0, "fdi.ftz": 1.0, "fdi.tax_holiday": 1.0, "credit.dfi.lakh_pa": "+300", "mfg.path.malaysia": 1.0},
@@ -55,7 +92,7 @@ VARIANTS = {
 KEYS = ("nominal_gdp", "real_gdp", "export_value", "import_value", "fiscal_revenue", "fiscal_expenditure", "fiscal_balance",
         "plan_purchases", "public_debt", "ext_debt", "fdi_disbursed", "investment", "plan_project_grants", "plan_effective", "plan_rho_fin",
         "plan_mw_added", "plan_irrigated_ha_added", "plan_road_km_added", "plan_port_kt_added", "plan_school_seats_added",
-        "plan_hospital_beds_added", "plan_commissioned_real", "pf_fund", "monetised_this_month", "bop_imf_drawn")
+        "plan_hospital_beds_added", "plan_commissioned_real", "pf_fund", "monetised_this_month", "bop_imf_drawn", "bop_consortium_drawn")
 
 
 def main(variant, out, years=10):
@@ -79,7 +116,7 @@ def main(variant, out, years=10):
             for f, x in v:
                 sim.levers.set(name, x, f)
             continue
-        frm = "1964-01" if name.startswith("mfg.") else ("1963-08" if name.startswith(("plan.", "finance.pf", "tax.")) else "1963-01")
+        frm = "1963-08" if variant.startswith("pkg_") else "1964-01" if name.startswith("mfg.") else ("1963-08" if name.startswith(("plan.", "finance.pf", "tax.")) else "1963-01")
         if isinstance(v, str):
             v = float(sim.L(name, "1962-12") or 0.0) + float(v)
         sim.levers.set(name, v, frm)

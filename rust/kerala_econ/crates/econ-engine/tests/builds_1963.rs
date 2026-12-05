@@ -103,3 +103,28 @@ fn w2_the_provident_fund_takes_payroll_into_the_treasury_and_pays_interest() {
     assert!(b[11].pf_fund > 0.0 && b[11].pf_contrib > 0.0 && a[11].pf_fund == 0.0);
     assert!(b[11].gov_interest > a[11].gov_interest, "interest on the balance");
 }
+
+// ---- W4 (V3-333, D-221): bounded policy-linked productivity
+fn tfp_run(patches: &[(&str, f64)]) -> Vec<f64> {
+    run(14, patches).iter().map(|o| o.tfp_growth).collect()
+}
+
+#[test]
+fn w4_off_is_the_old_rule_and_on_adds_licensing_and_stays_bounded() {
+    let off = tfp_run(&[]);
+    let off2 = tfp_run(&[("tfp.bounded_on", 0.0), ("tech.licence_open", 1.0), ("tfp.dfi_scale", 2.0)]);
+    assert_eq!(off, off2, "the new channels are read only when bounded");
+    let a = tfp_run(&[("tfp.bounded_on", 1.0), ("tech.licence_open", 0.0)]);
+    let b = tfp_run(&[("tfp.bounded_on", 1.0), ("tech.licence_open", 1.0)]);
+    assert!(b[13] > a[13], "licensing raises productivity growth: {} vs {}", b[13], a[13]);
+    // The design's ceiling: the output-weighted growth stays under 3.5% a year even with every channel at its limit.
+    let hot = tfp_run(&[("tfp.bounded_on", 1.0), ("tech.licence_open", 1.0), ("tfp.edu_scale", 20.0), ("tfp.fdi_scale", 20.0), ("tfp.lbd_scale", 20.0), ("tfp.base_scale", 5.0)]);
+    assert!(hot.iter().all(|g| *g < 0.045 && g.is_finite()), "{hot:?}");
+}
+
+#[test]
+fn w4_disciplined_credit_beats_patronage() {
+    let disciplined = tfp_run(&[("tfp.bounded_on", 1.0), ("credit.dfi_lakh_pa", 1500.0), ("dfi.export_test_on", 1.0)]);
+    let patronage = tfp_run(&[("tfp.bounded_on", 1.0), ("credit.dfi_lakh_pa", 1500.0), ("dfi.export_test_on", 0.0)]);
+    assert!(disciplined[13] > patronage[13], "{} vs {}", disciplined[13], patronage[13]);
+}

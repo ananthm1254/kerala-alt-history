@@ -115,11 +115,13 @@ pub struct PlanState {
     pub pf_fund: f64,
     pub mon_ema: f64,
     pub rho_fin: f64,
+    /// Last month's imported machinery, Rs lakh (the technology-import channel of bounded productivity, D-221).
+    pub mach_imp_last: f64,
 }
 
 impl Default for PlanState {
     fn default() -> Self {
-        Self { cohorts: Vec::new(), spent_cum: [0.0; 9], started_cum: [0.0; 9], stock: [0.0; 9], commissioned_real: [0.0; 9], pf_fund: 0.0, mon_ema: 0.0, rho_fin: 1.0 }
+        Self { cohorts: Vec::new(), spent_cum: [0.0; 9], started_cum: [0.0; 9], stock: [0.0; 9], commissioned_real: [0.0; 9], pf_fund: 0.0, mon_ema: 0.0, rho_fin: 1.0, mach_imp_last: 0.0 }
     }
 }
 

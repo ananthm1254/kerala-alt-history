@@ -686,7 +686,10 @@ impl Engine {
                     }
                 }
                 let fdi: Vec<f64> = (0..nr).map(|r| foreign[r] / st.rec_capacity[r].max(TINY)).collect();
-                lab::step_tfp(cfg, &mut st.labour, levers, &fdi, &st.rec_output);
+                let gdp_m = st.fiscal.nominal_gdp.max(TINY);
+                let mach = cfg.capex_goods.map_or(0.0, |(_, mg)| st.plan.mach_imp_last);
+                let x = lab::TfpIn { month: st.month_idx as f64, mach_rate: mach / (3.0 * gdp_m), dfi_gdp: levers[cfg.core.dfi].max(0.0) / (12.0 * gdp_m) };
+                lab::step_tfp(cfg, &mut st.labour, levers, &fdi, &st.rec_output, &x);
             }
             let out_price: Vec<f64> =
                 cfg.recipes.iter().map(|r| st.good_price[r.output] / cfg.goods[r.output].base_price).collect();
@@ -703,7 +706,8 @@ impl Engine {
                 persons: &st.hh_persons,
             };
             lab::clear(cfg, &mut st.labour, levers, &inputs);
-            let tfp = lab::effective_tfp(cfg, &st.labour, &st.hh_persons);
+            let mut tfp = lab::effective_tfp(cfg, &st.labour, &st.hh_persons);
+            plan::infra_level(cfg, st, levers, &mut tfp);
             for i in 0..nr {
                 mgmt[i] *= tfp[i] * st.labour.skill_cap[i];
             }
@@ -854,10 +858,13 @@ impl Engine {
             st.ledger.transfer(Gov, Hh, Dep, transfers);
             st.ledger.transfer(Hh, Gov, Dep, excise);
         }
-        let inc = hh::income(
+        let mut inc = hh::income(
             cfg, st, levers, p.wage_bill + m.construction_wages, m.property_income, public_bill,
             &input.cell_remittances, &chitty,
         );
+        if levers[cfg.core.plan_ledger] > 0.5 {
+            plan::provident_fund(cfg, st, levers, &mut inc, &mut m);
+        }
         let [_, _, public, remit] = inc.by_source;
         // Building wages and property income have been paid already.
         st.ledger.transfer(Firm, Hh, Dep, p.wage_bill);
@@ -907,7 +914,6 @@ impl Engine {
         }
         let ledger = levers[cfg.core.plan_ledger] > 0.5 && input.gov_purchases_by_good.is_empty();
         let (plan_total, plan_purchases) = if ledger {
-            plan::provident_fund(cfg, st, levers, inc.by_source[0], &mut m);
             plan::step(cfg, st, levers, &mut m)
         } else if input.gov_purchases_by_good.is_empty() {
             let p = policy::plan_envelope(cfg, st, levers);
@@ -1474,6 +1480,9 @@ impl Engine {
         out.plan_school_seats_added = st.plan.stock[7];
         out.plan_hospital_beds_added = st.plan.stock[8];
         out.plan_commissioned_real = st.plan.commissioned_real.iter().sum();
+        if let Some((_, mg)) = cfg.capex_goods {
+            st.plan.mach_imp_last = out.good_imports.get(mg).copied().unwrap_or(0.0) * st.good_price[mg];
+        }
         out.bop_imf_active = if st.bop.imf_active { 1.0 } else { 0.0 };
         out.bop_imf_drawn = st.bop.imf_drawn;
         out.bop_consortium_drawn = st.bop.consortium_drawn;
@@ -1508,7 +1517,8 @@ impl Engine {
             out.labour_wage = ls.wage.clone();
             out.labour_rho = ls.rho.clone();
             (out.unemp_total, out.unemp_gen, out.unemp_ed) = lab::rates(cfg, ls);
-            let tfp = lab::effective_tfp(cfg, ls, &st.hh_persons);
+            let mut tfp = lab::effective_tfp(cfg, ls, &st.hh_persons);
+            plan::infra_level(cfg, &*st, levers, &mut tfp);
             let (mut num, mut den) = (0.0, 0.0);
             for (i, r) in cfg.recipes.iter().enumerate() {
                 num += tfp[i] * p.output[i] * cfg.goods[r.output].base_price;

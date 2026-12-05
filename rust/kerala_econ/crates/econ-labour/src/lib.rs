@@ -342,17 +342,48 @@ pub fn agglomeration(cfg: &CompiledConfig, ls: &LabourState, persons: &[f64]) ->
 
 /// Steps productivity by recipe from base drift, education, foreign ownership and exporting. `fdi_share` is the
 /// foreign-owned share of each recipe's capacity.
-pub fn step_tfp(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], fdi_share: &[f64], output: &[f64]) {
+/// D-221: the month index (for the frontier), imported machinery as a share of capital a year and the development bank's lending as a
+/// share of a year's GDP.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct TfpIn {
+    pub month: f64,
+    pub mach_rate: f64,
+    pub dfi_gdp: f64,
+}
+
+pub fn step_tfp(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], fdi_share: &[f64], output: &[f64], x: &TfpIn) {
     let c = &cfg.core;
     let p = &cfg.labour.p;
-    let edu = educated_share(cfg, &ls.lf) - ls.edu_idx0;
+    let h_tech = educated_share(cfg, &ls.lf);
+    let edu = h_tech - ls.edu_idx0;
+    let bounded = levers[c.tfp_bounded] > 0.5;
     let (mut num, mut den) = (0.0, 0.0);
     for (r, rec) in cfg.recipes.iter().enumerate() {
         let s = cfg.sectors[cfg.goods[rec.output].sector.ix()].legacy;
-        let g = p.tfp_g_base[s] * levers[c.tfp_base]
-            + p.tfp_beta_edu[s] * edu * levers[c.tfp_edu]
-            + p.tfp_beta_fdi[s] * fdi_share[r] * levers[c.tfp_fdi]
-            + p.tfp_beta_lbd[s] * ls.export_share[rec.output].clamp(0.0, 1.0) * levers[c.tfp_lbd];
+        let base = p.tfp_g_base[s] * levers[c.tfp_base];
+        let (e_t, f_t, l_t) = (
+            p.tfp_beta_edu[s] * edu * levers[c.tfp_edu],
+            p.tfp_beta_fdi[s] * fdi_share[r] * levers[c.tfp_fdi],
+            p.tfp_beta_lbd[s] * ls.export_share[rec.output].clamp(0.0, 1.0) * levers[c.tfp_lbd],
+        );
+        let mut g = e_t + f_t + l_t;
+        if bounded {
+            // class: 0 agriculture (legacy sectors 0-5), 1 manufacturing (6-8), 2 services and utilities (9-12).
+            let class = if s < 6 { 0 } else if s < 9 { 1 } else { 2 };
+            let (b_mach, b_lic) = [(0.02, 0.004), (0.06, 0.012), (0.03, 0.006)][class];
+            g += levers[c.tfp_tech] * h_tech * (b_mach * x.mach_rate + b_lic * levers[c.tech_licence].clamp(0.0, 1.0));
+            if class == 1 {
+                // Disciplined directed credit (export test) adds, patronage subtracts: at 2% of GDP, +0.4% and -0.13% a year.
+                g += levers[c.tfp_dfi] * 0.004 / 1.5 * (x.dfi_gdp / 0.02) * (2.0 * levers[c.dfi_test].clamp(0.0, 1.0) - 0.5);
+            }
+            let (a0, gmax) = [(levers[c.tfp_a0_other], levers[c.tfp_gmax_agri]), (levers[c.tfp_a0_mfg], levers[c.tfp_gmax_mfg]), (levers[c.tfp_a0_other], levers[c.tfp_gmax_serv])][class];
+            let ratio = a0 * ls.tfp[r] / (1.0 + levers[c.tfp_front]).powf(x.month / 12.0);
+            // The base drift stays as the 9B engine had it (so the neutral baseline is unchanged); the policy-linked terms are
+            // bounded, and the total never passes gmax.
+            g = (base + (1.0 - ratio).clamp(0.0, 1.0) * gmax * (g / gmax.max(TINY)).tanh()).min(gmax);
+        } else {
+            g = base + e_t + f_t + l_t;
+        }
         ls.tfp[r] *= 1.0 + g / 12.0;
         num += g * output[r] * cfg.goods[rec.output].base_price;
         den += output[r] * cfg.goods[rec.output].base_price;

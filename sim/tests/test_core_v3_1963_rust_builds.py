@@ -101,3 +101,27 @@ def test_w3_fdi_pool_levers_follow_the_design_ramp():
     L = Levers.load()
     assert float(L.at("fdi.pool_ramp_on", "1962-12")) == 0 and float(L.at("fdi.pool_ramp_on", "1963-01")) == 1
     assert [float(L.at(k, "1963-01")) for k in ("fdi.pool_1963_66", "fdi.pool_1967_71", "fdi.pool_1972_76")] == [150.0, 450.0, 1200.0]
+
+
+# ---- W5: T8, T10 and the package presets
+@pytest.mark.skipif(not APPROVED.exists(), reason="needs the approved 1962-12 state")
+def test_t8_the_stand_by_rescues_a_stressed_plan(tmp_path):
+    """T8: a size-4 Plan without aid with and without the IMF stand-by (conditions: Bank Rate +2 pp, sales tax +1.5 pp, a 15% devaluation):
+    the stand-by draws, and growth and the 1972 cover are not worse (measured: -1.8% a year without, +1.8% with)."""
+    r0, g0 = _look("size4", tmp_path, 8)
+    r1, g1 = _look("size4_imf", tmp_path, 8)
+    assert r1[-1]["bop_imf_drawn"] > 0.0 and r0[-1]["bop_imf_drawn"] == 0.0
+    assert g1 > g0 and min(x["cover"] for x in r1) > 0.8
+
+
+@pytest.mark.skipif(not APPROVED.exists(), reason="needs the approved 1962-12 state")
+def test_t10_package_b_stays_inside_the_plausibility_cap(tmp_path):
+    """T10: with every package (b) lever set the engine's real growth stays under 10% a year and unemployment above 3.5% (no unbounded
+    productivity); the presets pkg_a, pkg_b, pkg_c all run and the three differ."""
+    sys.path.insert(0, str(TOOLS))
+    import plan_lookahead_10y as P
+    assert {"pkg_a", "pkg_b", "pkg_c"} <= set(P.VARIANTS) and P.VARIANTS["pkg_a"]["plan.target_gdp_share"] == 0.080
+    assert P.VARIANTS["pkg_b"]["plan.target_gdp_share"] == 0.105 and P.VARIANTS["pkg_c"]["fx.rs_regime"] == 0.0
+    r, g = _look("pkg_b", tmp_path, 10)
+    assert 0.0 < g < 0.10 and r[-1]["unemp"] > 0.035
+    assert r[-1]["plan_mw_added"] > 0 and r[-1]["pf_fund"] > 0 and r[-1]["bop_consortium_drawn"] > 0

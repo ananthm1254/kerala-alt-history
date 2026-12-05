@@ -290,6 +290,19 @@ pub struct CoreLevers {
     pub plan_alloc: [usize; 9],
     /// W3 (D-220): the FDI pool ramp.
     pub pool_ramp: usize,
+    /// W4 (D-221): bounded policy-linked productivity.
+    pub tfp_bounded: usize,
+    pub tfp_front: usize,
+    pub tfp_a0_mfg: usize,
+    pub tfp_a0_other: usize,
+    pub tfp_gmax_mfg: usize,
+    pub tfp_gmax_agri: usize,
+    pub tfp_gmax_serv: usize,
+    pub tfp_tech: usize,
+    pub tech_licence: usize,
+    pub tfp_dfi: usize,
+    pub dfi_test: usize,
+    pub tfp_infra: usize,
     pub pool_p1: usize,
     pub pool_p2: usize,
     pub pool_p3: usize,
@@ -331,7 +344,7 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 114] = [
+const ENGINE_LEVERS: [(&str, f64); 126] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -483,6 +496,23 @@ const ENGINE_LEVERS: [(&str, f64); 114] = [
     ("finance.pf_interest", 0.04),
     // 1963 builds W3 (D-220): the regional FDI pool as a historical ramp, Rs lakh a month: `fdi.pool_1963_66` until 1966, `fdi.pool_1967_71`
     // to 1971 (Kaohsiung and Masan), `fdi.pool_1972_76` from 1972 (Penang and Singapore), growing at `pool_growth_annual` after 1976.
+    // 1963 builds W4 (D-221): bounded policy-linked productivity. 1 = a recipe's productivity growth is the base drift, schooling, FDI and
+    // export learning terms plus technology imports (machinery and `tech.licence_open` licensing, scaled by `tfp.tech_imp_scale`) and the
+    // development bank (`tfp.dfi_scale`, +/- by `dfi.export_test_on`), then bounded: (1 - A/frontier) x gmax x tanh(raw / gmax), the
+    // frontier growing `tfp.front_growth` a year from a start ratio `tfp.a0_mfg` / `tfp.a0_other`; `tfp.infra_scale` scales the level gain
+    // from the Plan's commissioned power, roads, port and irrigation.
+    ("tfp.bounded_on", 0.0),
+    ("tfp.front_growth", 0.0175),
+    ("tfp.a0_mfg", 0.30),
+    ("tfp.a0_other", 0.40),
+    ("tfp.gmax_mfg", 0.045),
+    ("tfp.gmax_agri", 0.025),
+    ("tfp.gmax_serv", 0.020),
+    ("tfp.tech_imp_scale", 1.0),
+    ("tech.licence_open", 0.25),
+    ("tfp.dfi_scale", 1.0),
+    ("dfi.export_test_on", 0.0),
+    ("tfp.infra_scale", 1.0),
     ("fdi.pool_ramp_on", 0.0),
     ("fdi.pool_1963_66", 150.0),
     ("fdi.pool_1967_71", 450.0),
@@ -874,6 +904,18 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         pf_rate: lever("finance.pf_rate")?,
         pf_interest: lever("finance.pf_interest")?,
         pool_ramp: lever("fdi.pool_ramp_on")?,
+        tfp_bounded: lever("tfp.bounded_on")?,
+        tfp_front: lever("tfp.front_growth")?,
+        tfp_a0_mfg: lever("tfp.a0_mfg")?,
+        tfp_a0_other: lever("tfp.a0_other")?,
+        tfp_gmax_mfg: lever("tfp.gmax_mfg")?,
+        tfp_gmax_agri: lever("tfp.gmax_agri")?,
+        tfp_gmax_serv: lever("tfp.gmax_serv")?,
+        tfp_tech: lever("tfp.tech_imp_scale")?,
+        tech_licence: lever("tech.licence_open")?,
+        tfp_dfi: lever("tfp.dfi_scale")?,
+        dfi_test: lever("dfi.export_test_on")?,
+        tfp_infra: lever("tfp.infra_scale")?,
         pool_p1: lever("fdi.pool_1963_66")?,
         pool_p2: lever("fdi.pool_1967_71")?,
         pool_p3: lever("fdi.pool_1972_76")?,
