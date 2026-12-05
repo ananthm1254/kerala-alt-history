@@ -12,10 +12,19 @@ autonomy:
 parliament:
   role: {as: leader_of_house, from: "1962-01"}   # B1 (a)
   halt_sessions: [budget]
+  sessions:
+    "1962-budget":     # halt 1 answered 2026-12-06 (user: "Go ahead with recommended"; collab/1962-halts.md): the July paper as listed, all routine; the Finance Bill at the rates in force (4 a); the CPK's Kudikidappukar Bill to a select committee (5 a)
+      accepted: true
 elections: {}
 cabinet: []
 plans: []
 budget: []
 credits: []
-directives: []
+directives:
+  # Halt 1 (June), 1 (a) (user 2026-12-06: "Go ahead with recommended"): a 15% devaluation of the Kerala rupee against the Indian rupee from
+  # September 1962, by Government order to the RBK under the peg (executive, no bill). The engine's price pass-through is understated
+  # (1963 builds A5). Halt 1, 2 (a): talks with the US and the World Bank on Third Plan project credit (text only, nothing drawn in 1962);
+  # 3 (a) Plan tranche 1962-63 at the 1961 level (plan.scale 1.0, unchanged); 4 (a) no new tax; 6 (a) the Planning Board drafts the Third
+  # Plan (terms: size 1.0-1.5 x the Second Plan's real level; power, industry, exports; outline at the October halt; adoption June 1963).
+  - {id: devaluation-1962-09, set_param: fx.border_mult, value: 1.15, from: "1962-09", reason: "user 2026-12-06, 1962 halt 1, 1 (a): 15% devaluation from September 1962"}
 shocks: []

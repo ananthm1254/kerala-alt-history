@@ -66,10 +66,12 @@ def run_dir_name(year: int, seed: int) -> str:
 
 
 def load_steer(year: int) -> dict:
-    try:
-        return steer_v3.load(year) or {}
-    except FileNotFoundError:
+    p = steer_v3.STEER_DIR / f"{year}.yaml"
+    if not p.is_file():                                                        # V3-328: a missing steer was silently empty
+        if year >= FIRST_WORLD_YEAR:
+            raise SystemExit(f"no steering file {p}")
         return {}
+    return steer_v3.load(year) or {}
 
 
 def carry_open_bills(sim: Sim, prev_steer: dict) -> list:
