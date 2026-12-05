@@ -21,6 +21,8 @@ The fixes and builds found while running 1962 go in this list, for the build ses
 | A14 | Bank credit +73% in 1962 (loans Rs 3,919 to 6,788 lakh): check Rust's opening loan book and the term-credit rule against 1960s bank credit growth | credit and money | 1962 run review R3 |
 | A15 | The sport core gives expected medals, not drawn placings: draw them (keyed by seed and Games) | sport pages | 1962 run review R9 |
 | A16 | **Senate reapportionment after each census** (user, 2026-12-06):
+| A17 | **The balance-of-payments death spiral (engine fault):** at a reserve cover under about 1.6 months the Rust import licensing starves the export industries of inputs, and exports fall 90% in a month; a Plan of twice the size collapses output 70% in 1968. Add an import-priority order (food, export inputs, Plan capital goods, then consumer goods) and a crisis route (devaluation steps, an IMF stand-by, consortium credit). Look too at the January output dips (15% in some years) | every year | `collab/core-v3/THIRD-PLAN-LOOKAHEAD-1963-72.md` |
+| A18 | **Route the Rust growth levers to v3** (`tfp.*`, `invest.scale`, `construction.plan_capital_share`, `labour.train_scale`, `fx.*` licence caps, `fiscal.rule_on`): LEVER_MAP rows and tests. Set `plan.next.size` in money terms (the size now dilutes: 4.0 gives Plan purchases of 10.5% of GDP against 5%) | the Third Plan halt | same |
   - measure the gap between the 1953 split (Travancore 16, Malabar 11, Cochin 4, Canara 4) and the 1961 census shares;
   - add the division populations to the run outputs;
   - build the reapportionment (largest remainder over the 35 elected seats) as a dated lever set by the Delimitation Commission's report;

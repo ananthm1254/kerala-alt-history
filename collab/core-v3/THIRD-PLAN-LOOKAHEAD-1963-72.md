@@ -1,0 +1,101 @@
+# The Third Plan: ten-year look-ahead and the Rust engine's growth levers (2026-12-06)
+
+Written for the user before the 1963 build session (request: "what all levers or changes can be done in the rust engine to accommodate
+the plan's structural changes and address current growth rate ... figures for the next 10 years with few different plan sizes").
+These are look-aheads, not canon.
+
+**Method:**
+- Each variant starts from the approved state `runs/v3-approved/1962-12/sim.pkl` (Core v3 with the Rust engine, mode 2) and runs 120 months,
+  1963-01 to 1972-12, with shocks off and normal rain.
+- The script is `tools/plan_lookahead_10y.py` (about 25 seconds a variant).
+- `plan.next.size` multiplies the Plan from 1963-08 and stays in force to 1972; there is no Fourth Plan yet.
+- The "+aid" variants multiply `aid.scale` (Western project credit) by the factor from 1963-08.
+- "struct2" adds every structural lever the bridge can reach today: the free-trade zone and the tax holiday from 1963, a development bank
+  (+Rs 300 lakh a year) and the Malaysia-type export path from 1964.
+
+## 1. Results
+
+| Variant | Plan, % of GDP (1964 / 1966) | Real growth a year, 1963-72 | Real GDP per head, 1972 (1963 = 100) | Cover, months (1968 / 1972) | Consumer index 1972 (1962-12: 415.7) | Unemployment 1972 | Poverty 1972 | Treasury balance 1972, % of GDP | Public debt 1972, % of GDP | External debt 1972, % of GDP | Manufacturing share (1963 / 1972) | Approval 1972 |
+|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---|---:|
+| Size 1.0 (the Second Plan's level) | 5.1 / 5.2 | 2.3% | 108 | 2.9 / 2.6 | 566 | 11.8% | 40.2% | -3.1 | 42 | 6 | 6.8 / 7.6 | 26% |
+| Size 1.5 | 6.0 / 6.1 | 1.6% | 102 | 2.7 / 2.2 | 716 | 12.9% | 40.3% | -4.0 | 45 | 5 | 6.8 / 6.6 | 18% |
+| Size 2.0 + aid ×2 | 6.9 / 7.0 | 0.9% | 96 | 2.6 / 2.4 | 763 | 13.1% | 45.1% | -5.5 | 55 | 10 | 6.8 / 6.2 | 9% |
+| Size 2.0 + aid ×3 | 6.9 / 7.0 | 1.8% | 104 | 2.9 / 2.3 | 617 | 11.5% | 41.8% | -5.6 | 57 | 14 | 6.8 / 6.7 | 16% |
+| Size 3.0 + aid ×4 | 8.7 / 8.8 | 0.9% | 96 | 2.6 / 2.4 | 729 | 13.3% | 47.7% | -8.0 | 70 | 18 | 6.8 / 6.6 | 9% |
+| Size 2.0 (no aid) | 6.9 / 7.0 | **collapse 1968** | 8 | 0.0 / 0.0 | 1,716 | 46% | 99.8% | | | | 6.8 / 0 | 14% |
+| Size 3.0 (no aid) | 8.7 / 8.8 | **collapse 1968** | 7 | 0.0 / 0.0 | 2,010 | 46% | 99.8% | | | | | 19% |
+| Size 4.0 (no aid) | 10.5 / 10.6 | **collapse 1968** | 7 | 0.0 / 0.0 | 2,178 | 46% | 99.8% | | | | | 21% |
+| struct2 (size 2 + every reachable structural lever) | 6.9 / 7.0 | **collapse 1968** | 10 | 0.0 / 0.0 | 1,535 | 42% | 99.7% | | | | | 15% |
+
+India over 1963-72 grew about 3-4% a year. Malaya grew about 6%, Korea about 9% and Taiwan about 10% (Maddison; the 1960s, approximate).
+
+## 2. What the runs say
+1. **The engine has no growth channel for a Plan.**
+   - At the Second Plan's level the Kingdom grows about 2.3% a year, and real income per head rises 8% in ten years.
+   - A larger Plan does not raise growth. It lowers it, through prices (the consumer index rises 30-80% more), the deficit and the
+     reserves.
+   - The Plan's money is demand in the Rust engine (purchases of goods and works). It does not become capacity:
+     - no project adds a plant, a power station or a road to the production side;
+     - productivity drift (`econ_rs.tfp_drift_pa` 0.7-1.2% a year) is fixed;
+     - the manufacturing share stays at 6-8% in every variant.
+2. **"Size" is diluted.**
+   - `plan.next.size` 4.0 raises Plan purchases only from 5% to 10.5% of GDP. The bridge scales the Plan's share of public purchases, not
+     the whole envelope.
+   - The design should state the Plan in rupees, or as a share of GDP.
+3. **A balance-of-payments death spiral (engine fault, new build A17).**
+   - Without extra credit, every Plan of twice the size or more runs reserve cover below about 1.6 months by late 1967.
+   - The Rust engine's import licensing then rations the export industries' inputs as harshly as consumer imports:
+     - in January 1968 raw cashew imports stop, cashew output goes to zero, forestry falls 94% and exports fall from Rs 1,533 to 154 lakh
+       in one month;
+     - reserves lose 40% in that month, and output falls about 70% within the year.
+   - Nothing in 1960s Asia looked like that. A crisis meant devaluation, IMF and aid-consortium money, and import priority for exporters.
+   - The automatic devaluation (`dev.auto` 1) does not stop it.
+4. **External credit keeps a bigger Plan alive but does not make it grow.**
+   - With aid ×3, a Plan twice the size survives, but growth is still 1.8% a year.
+   - External debt reaches 14-18% of GDP, and public debt 57-70% of GDP.
+5. **Unemployment rises** from 7.3% to 11-13% in every surviving variant, and approval falls to 9-26%. This is the labour-absorption
+   problem already sent to Neon (prompt of 2026-12-05).
+6. **The structural levers the bridge reaches do nothing before 1968.**
+   - The free-trade zone and tax holiday bring almost no FDI by 1972 (Rs 15 lakh in the year). The FDI pool is calibrated to 1970s
+     regional flows.
+   - The "malaysia" path unlocks 1970s recipes (garments for export, latex gloves, semiconductor packaging). Most of them are anachronistic
+     in 1964 and depend on that FDI.
+7. **Year-to-year swings.** Real growth jumps between -2% and +9% from one year to the next even with normal rain. January output dips
+   about 15% in some years (1966, 1968). This is volatility the calendar does not explain, and it belongs in A17.
+
+## 3. The Rust engine's growth and structure levers today
+
+**Reachable from a steer, a Bill or a halt** (v3 lever → Rust lever, `econ_rs_bridge.LEVER_MAP`, `RUST_ONLY`, `DIRECTIVE_MAP`, the composites):
+| Area | Levers |
+|---|---|
+| The Plan | `plan.scale`, `plan.next.on/start/size/elast/alloc` (alloc not used by Rust: "the Rust envelope already follows nominal output") |
+| Tax and trade | `tax.pit_scale`, `tax.sales.rate`, `tax.corp_rate`, `export.duty` by sector, `trade.export_duty.*`, `trade.export_quota.*`, `trade.dom_reserve_min.*`, `import.tariff_default`, `trade.india_rice_quota`, `india.rupee`, `india.settle_share` |
+| Money, credit, FX | `rbk.bank_rate`, `bank.crr`, `bank.slr`, `credit.rate_ceiling`, `credit.dfi.lakh_pa` (development bank), `bank.directed_weight.*` (priority lending), `fx.border_mult` (the peg), `fx.min_rate`, `dev.auto` |
+| External money | `aid.scale` (project credit), `ext_aid.*`, `ext_debt.*` |
+| Industry | `fdi.endo.on`, `fdi.ftz`, `fdi.tax_holiday`, `soe.*` (state companies: capex injections, prices, utilisation), `own.state.*`, `mfg.path.*` (malaysia, korea_hci, taiwan_tech), `mfg.avail.*` (single recipes), `prod.cap_limit.*`, `good.avail.*` |
+| Labour and building | `labour.emp_elasticity`, `labour.min_wage_rel`, `pub.emp_growth`, `construction.pub_housing_budget` |
+| Food | `ration.*`, `fsc.*` |
+
+**In the Rust engine with no route from v3 yet** (the Rust config's lever names; candidates for the bridge):
+- `tfp.on`, `tfp.base_scale`, `tfp.edu_scale` (schooling to productivity), `tfp.fdi_scale` (technology spillover from FDI),
+  `tfp.lbd_scale` (learning by doing);
+- `invest.scale` (the private investment rule), `firm.maint_scale`, `construction.plan_capital_share` (the share of Plan works that becomes
+  capital);
+- `labour.train_scale` (training), `labour.gulf_rate` (emigration), `labour.militancy`;
+- `fiscal.rule_on`, `fiscal.debt_gdp_target`, `rbk.res_target_mult`, `rbk.sterilise_share`;
+- `fx.regime`, `fx.crawl_cover_k`, `fx.capital_licence_cap`, `fx.gold_licence_cap` (the licensing that caused the 1968 spiral),
+  `fx.auto_devalue_step`;
+- `soe.auto_infra_on` and its thresholds (the automatic infrastructure builder), `india.border_friction`.
+
+## 4. What is missing (for the design)
+1. Plan projects that build capacity: a project ledger in which Plan money buys capital by sector with a gestation lag, raising output
+   and productivity when the project is commissioned, as v3's own projects core did for the World engine.
+2. Productivity linked to policy: education, the development bank, technology import, export discipline and learning by doing, routed
+   through the `tfp.*` levers with real 1960s-1990s elasticities.
+3. Structural transformation: labour moving from farming and traditional industry to manufacturing and services, with the 1960s
+   industries (fertiliser, rubber goods, coir and cashew processing, aluminium, chemicals, light engineering, textiles) available as
+   recipes from 1963, not only the 1970s FTZ lines.
+4. Balance-of-payments realism: an import-priority order (food, export inputs, Plan capital goods, then consumer goods), a crisis
+   route (devaluation, IMF stand-by, consortium credit), and no collapse of exporters for lack of inputs.
+5. A Plan stated in money terms (rupees or a share of GDP) with its financing visible: taxes, borrowing, credit, aid, deficit finance.
+6. Institutions as levers: land reform's productivity effect, cooperative credit, power tariffs, port and transport capacity.
