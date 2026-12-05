@@ -158,6 +158,11 @@ def indicators(sim: Sim, r: dict) -> dict:
 def month_json(sim: Sim, r: dict) -> dict:
     h = sim.state.hist
     ev = [{"date": f"{r['label']}", "section": "politics", "marker": "(S: v3)", "text": t} for t in (getattr(sim.legislature, "log", []) or []) if str(t).startswith(r["label"])]
+    leg = getattr(getattr(sim, "legislature", None), "leg", None)                 # V3-327: the month's Acts from the kernel's register (they were missing)
+    for a in (getattr(leg, "acts", None) or []):
+        if isinstance(a, dict) and str(a.get("iso", "")).startswith(r["label"]):
+            ev.append({"date": a["iso"], "section": "legislature", "marker": "(S: v3)", "importance": "low" if a.get("routine") else "high",
+                       "text": f"{a['iso']}: assent to the {a['title']} (Act {a['no']} of {a['year']}; {a.get('kind', '')})"})
     return {"events": ev, "indicators": indicators(sim, r), "posts": post_rows(sim.m), "checks": {k: float(v) for k, v in r["checks"].items() if isinstance(v, (int, float, np.floating))},
             "halts": [list(x) for x in sim.m.get("halts", [])]}
 
