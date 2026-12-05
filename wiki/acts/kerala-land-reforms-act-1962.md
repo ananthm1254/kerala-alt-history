@@ -46,6 +46,8 @@ The constitution of the Kingdom protects land-reform laws and fixes compensation
 ## Aftermath
 The [[Communist Party of Kerala]] brought a Kudikidappukar (hutment dwellers) Bill in August 1962. The Government referred it to a select committee, promising a hutment clause in a first amendment of this Act; it was still in committee at the October halt.[^h1] On the same 1 April the [[Kerala National Food Security Corporation]] took over the ration.
 
+**Text:** [[The Kerala Land Reforms Act, 1962 (text)|the authorised English text of the Act]]
+
 ## See also
 - [[Kerala Land Reforms Bill, 1961]]
 - [[Land Reforms Commission]]

@@ -342,7 +342,7 @@ halt gives them a voice before the outline.
 - 2 Mar (R): Ne Win's coup in [[Burma]], a rice exporter to the Kingdom.
 - Mar (S): the half renewal of the [[Senate of Kerala]] by single transferable vote, with seven senators nominated on the Government's
   advice. KSC 34, CPK 9. No member holds two seats. See [[1962 Kerala Senate election]].
-- 12 Mar (◆): assent to the [[Kerala Land Reforms Act 1962]] (Act 4) and the Appropriation Act (Act 3).
+- 12 Mar (◆): assent to the [[Kerala Land Reforms Act 1962]] (Act 4; [[The Kerala Land Reforms Act, 1962 (text)|text]]) and the Appropriation Act (Act 3).
 - 24 Mar (◆): assent to the [[Kerala Temple Entry (Extension) Act 1962]] (Act 9).
 - 1 Apr (◆):
   - the Land Reforms Act comes into force;
@@ -356,7 +356,7 @@ halt gives them a voice before the outline.
 - 9 Jul (R): India takes a $100 million IMF stand-by as its reserves fall. India's wholesale prices rise 6.1% between March and August.
 - 6 Aug (S): the CPK brings in a Kudikidappukar (hutment dwellers) Bill. The Government sends it to a select committee, promising a
   hutment clause in the Land Reforms Act's first amendment.
-- 12-13 Aug (◆): assent to the Appropriation (No. 2) Act and the [[Kerala Finance Act 1962]] (Act 12).
+- 12-13 Aug (◆): assent to the Appropriation (No. 2) Act and the [[Kerala Finance Act 1962]] (Act 12; [[The Kerala Finance Act, 1962 (text)|text]]).
 - 24 Aug-4 Sep (R/◆): the [[1962 Asian Games]] in Jakarta, with a small Kingdom team and no medal.
 - 1 Sep (◆): the [[1962 devaluation of the Kerala rupee]]: 15% against the Indian rupee, by Government order to the
   [[Reserve Bank of Kerala]].

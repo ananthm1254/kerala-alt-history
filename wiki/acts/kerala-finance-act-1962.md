@@ -56,10 +56,12 @@ The draft budget put revenue at Rs 5,726 lakh and spending at Rs 8,578 lakh, a d
 The purchases of the [[Second Five-Year Plan (Kerala)]]'s fourth and last full Annual Plan (Rs 3,737 lakh) fall within goods and works; the tranche was kept at the 1961 level. External loans were expected to bring in Rs 680 lakh and the external debt service to cost Rs 274 lakh.[^h1] The ration, sold at cost by the [[Kerala National Food Security Corporation]] from 1 April 1962, stood outside the Treasury: its sales were put at Rs 3,596 lakh against a cost of Rs 3,478 lakh, a surplus of Rs 118 lakh that the Corporation kept.[^h1]
 
 ## Taxes
-The Finance Act raised no tax. The [[Kerala Agricultural Income Tax (Amendment) Act 1961]] had restored the agricultural income tax to its full 1957-58 schedule from 1 April 1962, and the [[1962 devaluation of the Kerala rupee|devaluation]] decided at the same halt was expected to add about Rs 270 lakh of customs revenue in ME 1138.[^h1] A proposed rise of one point in the sales tax was not taken.
+The Finance Act raised no tax. The [[Kerala Agricultural Income Tax (Amendment) Act 1961]] had restored the agricultural income tax to its full 1957-58 schedule from 1 April 1962, and the [[1962 devaluation of the Kerala rupee|devaluation]], decided in the same month, was expected to add about Rs 270 lakh of customs revenue in ME 1138.[^h1] A proposed rise of one point in the sales tax was not taken.
 
 ## Passage
 The budget and the July order paper were settled by [[Pattom Thanu Pillai]]'s [[Pattom ministry (1961)|Government]]; the Appropriation (No. 2) and Finance Bills were routine items of the July session.[^h1] The Treasury's outturn for the calendar year 1962 was revenue Rs 6,558 lakh (taxes Rs 5,124 lakh, 6.8% of GDP) and spending Rs 9,186 lakh, a balance of Rs -2,627 lakh (-3.5% of GDP); public debt stood at Rs 16,862 lakh, of which external Rs 2,194 lakh.[^r7]
+
+**Text:** [[The Kerala Finance Act, 1962 (text)|the authorised English text of the Act]]
 
 ## See also
 - [[Kerala Finance Act 1961]]
