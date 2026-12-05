@@ -149,7 +149,7 @@ stated.
 
    These are what the Neon prompt asks for.
 
-## 6. After the 1963 builds (Rust track, 2026-12-06): the packages and the lever tests, run on the rebuilt engine
+## 6. After the 1963 builds (Rust track, 2026-12-06): the packages and the lever tests, run on the rebuilt engine (BEFORE the reserve and crawl fixes; kept for the record, the table after the fixes is section 6A)
 Method as in section 1 (approved 1962-12 state, 120 months, shocks off, normal rain; `tools/plan_lookahead_10y.py`). The engine now has the FX
 priority waterfall and crisis route (V3-329), the Plan project ledger and Provident Fund (V3-330), the 1960s path, era gates and FDI ramp
 (V3-332) and bounded productivity (V3-333), all ON from 1963-01 at neutral settings (the Second Plan's 5.1% share). Growth is the log-linear
@@ -185,3 +185,25 @@ Lever tests (design 6.2), each against size1: T2 financed Plan (9% of GDP, tax +
    volatility (about +-1 point) hides the +0.4% a year manufacturing productivity difference, which the Rust test shows directly.
 5. **T7, the crawling peg, lowers growth** (1.5%, unemployment 17%). With `fx.rs_regime` 1 the crawl's deadband and the new licence rule interact
    badly in 1969-72; package (a) and (b) use it and still reach 4%+ because of their aid. Open item for the halt.
+
+## 6A. After the reserve and crawl fixes (Rust track, 2026-12-06, V3-360, D-222)
+Same method and state as section 6. New in the engine (levers ON from 1963-01 unless noted): the aid consortium lends only to fill a gap (`bop.consortium_cover_cap` 6 months),
+reserves above 6 months of imports repay external debt early (`rbk.prepay_share` 0.10 a month), the crawl's lower cover edge follows the licence trigger with a
+depreciation strength of 0.3 below it, and packages (a) and (b) set the crawl's PPP weight to 1.0 (`fx.crawl_ppp_weight`; the file's 0.40 otherwise). Section 6's
+table is the same engine without them.
+
+| Variant | Real growth a year, 1963-72 | Real GDP per head 1972 (1963 = 100) | Plan, % of GDP (1964 / 1966) | Manufacturing share, % (1963 / 1972) | Exports, % of GDP (1963 / 1972) | Cover, months (1968 / 1972) | Consumer index 1972 (1962-12: 416) | Unemployment 1972 | Treasury balance 1972, % of GDP | Public debt, % of GDP | External debt, % of GDP | Investment, % of GDP |
+|---|---:|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| size1 | 2.9% | 110 | 6.0 / 6.0 | 6.9 / 6.4 | 22 / 21 | 3.3 / 3.4 | 607 | 11.4% | -3.1 | 44 | 5 | 17.6 |
+| size2 (no aid) | 1.4% | 90 | 8.1 / 7.3 | 6.9 / 5.9 | 22 / 22 | 2.7 / 2.4 | 832 | 16.7% | -5.6 | 58 | 5 | 19.6 |
+| size4 (no aid) | 0.2% | 82 | 11.6 / 10.0 | 6.9 / 6.6 | 22 / 23 | 2.6 / 2.2 | 1,110 | 21.7% | -8.4 | 70 | 5 | 20.9 |
+| **pkg_a** (Malaysia-like) | **4.4%** | 123 | 9.4 / 9.4 | 6.8 / 8.1 | 23 / 17 | 11.7 / 14.7 | 708 | 8.2% | +2.4 | 10 | 0 | 19.7 |
+| pkg_b (Korea-like) | 4.7% | 128 | 12.4 / 12.4 | 6.8 / 10.8 | 23 / 16 | 12.0 / 17.1 | 754 | 6.6% | +2.7 | 9 | 0 | 23.2 |
+| pkg_c (Indian-style heavy) | 4.4% | 123 | 11.8 / 11.8 | 6.9 / 8.4 | 22 / 15 | 7.4 / 9.2 | 545 | 9.0% | -0.5 | 13 | 0 | 22.1 |
+
+Lever tests: T2 (financed Plan) 3.5%, consumer index 468, cover 6.4 / 6.3; T3 (monetised Plan) 0.5%, index 1,061, cover 2.7 / 2.5; **T7 (crawling peg) 2.8%** (was 1.5%; the peg's 2.9%; unemployment 11.2% against 11.4%; the rupee at 1.70 against 1.15 and the index at 766, the price of the depreciation); T1, T8-T10 unchanged in kind (the size 2 and 4 runs carry no consortium and no crawl: their rows are as before).
+
+**What the fixes did, and did not:**
+1. **Reserves.** Package (a) cover fell from 17.9 / 18.9 to 11.7 / 14.7 months, (b) from 22.9 / 21.6 to 12.0 / 17.1 and (c) from 12.2 / 11.9 to 7.4 / 9.2; the external debt is repaid by 1968-69 (so debt shows 0%), the Treasury shows a surplus in (a) and (b) because the interest bill is gone and the taxes stay. Cover is still above the design's 3-4.5. Diagnosis (V3-360): not the licences (1.0 throughout); the loans nothing repaid (fixed), and a payments surplus that has nothing to do with aid: Kerala's trade deficit of 4,000-5,000 Rs lakh a year, financed by remittances, becomes a surplus because imports fall from 29% to 14-17% of GDP (the import plan is a residual of home supply, and the 20-45% tariffs and import substitution close it). With no debt left to repay the surplus piles up again (reserves +2-4,000 Rs lakh a year). A lower tariff gives cover 9 (tariff 0, package (a)); the closed economy is the package's own lever table, a halt choice, not an engine fault.
+2. **Exports fall as a share (22% to 15-17%)** though less than before (12-15%). The fall is mostly structural: export capacity is the traditional crops and a few plants, and it does not grow with a 4.4% GDP (foreign-currency exports are flat at 1,300-1,600 a month); the real rate also appreciated (the crawl passes 40% of the inflation gap in the file's setting: about 30% real appreciation in ten years under (a) before the fix, 17% with the PPP weight at 1.0). Capacity-driven export supply (D-220) is the build that would turn this around; not done.
+3. **T7 fault found:** the crawl's cover rule (lower edge 2.5 months, D-141) sat under the waterfall's trigger (3.0), so the cover drifted to 2.2-2.8 months with licences cut to 0.4-0.8 and only a 0.8%-a-year restoring term. Fixed by `fx.crawl_follow_trigger`, `fx.crawl_margin_months` and `fx.crawl_k_low`.
