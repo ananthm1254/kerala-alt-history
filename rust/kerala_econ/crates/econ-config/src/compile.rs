@@ -193,6 +193,11 @@ pub struct CoreLevers {
     pub pub_employment: usize,
     pub pub_index_on: usize,
     pub plan_on: usize,
+    pub plan_scale: usize,
+    pub ration_inkind: usize,
+    pub ration_inkind_aid: usize,
+    pub cover_excl_settled: usize,
+    pub default_wave: usize,
     pub comp_share: usize,
     pub maint_scale: usize,
     pub labour_on: usize,
@@ -269,7 +274,7 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 45] = [
+const ENGINE_LEVERS: [(&str, f64); 50] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -327,6 +332,18 @@ const ENGINE_LEVERS: [(&str, f64); 45] = [
     // Milestone 9A.5B (D-163): payments abroad with no goods-market counterpart, Rs lakh a year at cutover prices (v3's
     // households' direct imports and foreign services).
     ("ext.other_imports_lakh_pa", 0.0),
+    // Milestone 9C: a multiplier on the Plan envelope (Core v3's `plan.scale` and the plan after the Second, mirrored
+    // with its purchases), and foodgrain arriving in kind for the ration (Core v3's central wheat allotment, V3-50), as a
+    // share of the month's ration entitlement, with the share of it that is aid (PL 480: free); the rest is paid abroad.
+    ("plan.scale", 1.0),
+    ("ration.inkind_share", 0.0),
+    ("ration.inkind_aid_share", 1.0),
+    // Milestone 9C: 1 = the reserve cover's import bill leaves out the India rice leg settled in rupees (Core v3's
+    // convertible-import denominator, finance._cover_rule); 0 = every import.
+    ("fx.cover_excl_settled", 0.0),
+    // Milestone 9C: a corporate default wave (stress tests, scenarios): the month's share of every company's bank loans
+    // written off against its bank's equity (the small-firm pool and state companies left out).
+    ("bank.default_wave", 0.0),
 ];
 
 /// (prefix, default) of the lever families declared for every company.
@@ -609,6 +626,11 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         pub_employment: lever("pub.employment_growth_annual")?,
         pub_index_on: lever("pub.index_on")?,
         plan_on: lever("plan.envelope_on")?,
+        plan_scale: lever("plan.scale")?,
+        ration_inkind: lever("ration.inkind_share")?,
+        ration_inkind_aid: lever("ration.inkind_aid_share")?,
+        cover_excl_settled: lever("fx.cover_excl_settled")?,
+        default_wave: lever("bank.default_wave")?,
         comp_share: lever("own.comp_share")?,
         maint_scale: lever("firm.maint_scale")?,
         labour_on: lever("labour.on")?,

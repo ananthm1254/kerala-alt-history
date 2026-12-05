@@ -34,6 +34,8 @@ pub(crate) struct Month {
     /// Design fees construction projects paid this month (value added of professional services; D-110).
     pub construction_fees: f64,
     pub gov_interest: f64,
+    /// Milestone 9C: loans written off by `bank.default_wave` this month.
+    pub default_wave: f64,
     pub corp_tax: f64,
     pub soe_dividends: f64,
     pub gov_grants: f64,
@@ -252,6 +254,16 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
     m.repaid = vec![0.0; nb];
     for b in &mut st.finance.banks {
         b.bad_loans *= cfg.finance.npl_decay;
+    }
+    // Milestone 9C: a corporate default wave (`bank.default_wave`), written off before the banks' books are read.
+    let wave = levers[cfg.core.default_wave].clamp(0.0, 1.0);
+    if wave > 0.0 {
+        let pool = firms::pool_index(cfg, &st.finance.companies);
+        for k in 0..st.finance.companies.len() {
+            if k != pool && st.finance.companies[k].kind != 3 {
+                m.default_wave += write_off(st, k, wave);
+            }
+        }
     }
     // Bank dividends out of last month's profit; none under corrective action.
     for b in 0..nb {

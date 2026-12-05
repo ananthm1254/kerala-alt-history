@@ -250,7 +250,19 @@ def plan2(sim) -> None:
     m["W_pub"] = cal["W_pub0"] * h["pay_idx"] * (1.0 + float(sim.L("pub.emp_growth"))) ** (n / 12.0)
     if float(sim.L("payroll.on")) > 0.0:
         sim.payroll.plan(sim)
-    m["transfers"] = 0.0
+    # Milestone 9C (D-171, econ_rs.align.on): v3's baseline transfers (pensions and fund releases, fiscal.plan's T0 rule: the price
+    # level, the July budget's real growth and the population) go to the Rust Treasury, which has no head of its own for them; the
+    # purchases stay the Rust Plan envelope's (plan.scale). The domain cores add to both.
+    if s.label[5:7] == "07":
+        h["budget_factor"] *= 1.0 + float(sim.L("budget.real_growth"))
+    align = "econ_rs.align.on" in sim.levers.t and float(sim.L("econ_rs.align.on")) > 0.0
+    if align:
+        px = (ch[-1] / cal["cpi_ref"]) ** float(sim.L("budget.indexation"))
+        pop_idx = float(s.cells.persons.sum()) / float(s.marks["pop_total"])
+        m["transfers"] = float(cal["T0"]) * px * float(h["budget_factor"]) * pop_idx
+    else:
+        m["transfers"] = 0.0
+    m["transfers_base"] = m["transfers"]
     m["G_purch"] = 0.0
     m["pf"] = None
     m["plan_quality"] = float(sim.L("plan.quality"))
@@ -270,6 +282,9 @@ def own(sim) -> None:
     remit = float(st.cal["Rtot0"]) * float(h.get("rs_fx", 1.0)) * (1.0 + float(sim.L("remit.growth"))) ** (sim.n_month() / 12.0)
     m["income_sources"] = np.array([0.0, 0.0, 0.0, remit, 0.0, 0.0])
     inp = _inputs(sim, eng)
+    lost = bridge.lost_days(sim)                                                # Milestone 9C: last month's hartal losses (hartals runs after this)
+    if lost is not None and len(lost) == 13:
+        inp["sector_lost_days"] = lost
     patches, dirs, unmapped = bridge.lever_mirror(sim, cat)
     bridge.audit(sim, unmapped)
     inp["lever_patches"] = patches

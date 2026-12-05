@@ -75,7 +75,8 @@ pub(crate) fn plan_envelope(cfg: &CompiledConfig, st: &EconState, levers: &[f64]
     };
     let buoyancy = if f.revenue0 > TINY { revenue / f.revenue0 - 1.0 } else { 0.0 };
     let plan = r.min_share_gdp * f.gdp0 * (1.0 + r.rev_buoy * buoyancy) + r.ss_share * f.small_savings_inflow.max(0.0);
-    plan.max(r.min_share_gdp * f.nominal_gdp)
+    // Milestone 9C: `plan.scale` (default 1) sizes the whole envelope.
+    plan.max(r.min_share_gdp * f.nominal_gdp) * levers[cfg.core.plan_scale].max(0.0)
 }
 
 /// Carries out rises of the `own.state` lever: the state's share goes up for good, and the previous owners are

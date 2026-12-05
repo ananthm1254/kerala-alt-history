@@ -7394,6 +7394,31 @@ levers:
     tier: policy
     unit: switch
     value: 0
+  econ_rs.align.on:
+    note: "Milestone 9C (D-171, econ_rs.mode 2): 1 = the Rust Treasury is aligned with v3's calibrated 1961 budget: v3's baseline transfers (fiscal.plan's T0 rule) are paid through the Rust Treasury, the tax heads below scale the Rust tax levers, and the reserve cover reads convertible imports only (fx.cover_excl_settled; v3's finance._cover_rule leaves out the India rice leg settled in rupees); 0 = the 9B Treasury (1962 net lending +134 lakh a month against v3's -246)"
+    tier: calibration
+    unit: switch
+    value: 1
+  econ_rs.align.sales:
+    note: "Milestone 9C (D-171): factor on the Rust sales tax rate (tax.sales_rate) so its 1962 yield matches v3's (fiscal.py: kappa on the taxed goods, 72 lakh a month); the Rust tax falls on every consumer good, about 230 lakh a month at the same 5% rate. CALIBRATION from tools/recon_treasury_1962.py"
+    tier: calibration
+    unit: "x"
+    value: 0.315
+  econ_rs.align.pit:
+    note: "Milestone 9C (D-171): factor on the Rust household direct tax (tax.pit_scale) so its 1962 yield matches v3's tax:direct (69 lakh a month; Rust 124 unaligned). CALIBRATION from tools/recon_treasury_1962.py"
+    tier: calibration
+    unit: "x"
+    value: 0.556
+  econ_rs.align.corp:
+    note: "Milestone 9C (D-171): factor on the Rust corporation tax rate (tax.corp_rate 0.20) so that corporation tax plus state companies' dividends match v3's other indirect taxes, land revenue and state enterprises (178 lakh a month; Rust 241 unaligned). v3 has no corporation tax head: the Rust tax carries v3's residual heads. CALIBRATION from tools/recon_treasury_1962.py"
+    tier: calibration
+    unit: "x"
+    value: 0.706
+  econ_rs.align.plan:
+    note: "Milestone 9C (D-171): factor on the Rust Plan envelope (plan.scale), which stands for v3's purchases and Plan capital together (v3 312 lakh a month in 1962; the Rust Treasury delivers about 200 of its 268 envelope, the rest goes unbought or as works). 1.1 brings 1962 net lending to within about 25 lakh a month of v3's; the rest of the difference is the Rust interest bill (91 against v3's 33: the banks' opening bond stock) and the ration's net cost. CALIBRATION from tools/recon_treasury_1962.py"
+    tier: calibration
+    unit: "x"
+    value: 1.1
   econ_rs.feed.labour:
     note: "Milestone 9B (econ_rs.mode 2): 1 = working-age persons by skill group from demography (working-age adjustment) and education (literacy tilts the educated groups), on the engine's opening groups"
     tier: policy

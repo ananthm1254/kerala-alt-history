@@ -860,6 +860,18 @@ pub struct MonthlyOutput {
     pub gov_grants: f64,
     pub gov_works: f64,
     pub gov_subsidies: f64,
+    /// Milestone 9C: the revenue lines of `fiscal_revenue` (household direct tax, sales tax, ration sales, tariffs,
+    /// corporation tax, state companies' dividends, abkari excise) and the transfers to households in `fiscal_expenditure`.
+    pub rev_hh_tax: f64,
+    pub rev_sales_tax: f64,
+    pub rev_ration: f64,
+    pub rev_tariff: f64,
+    pub rev_corp_tax: f64,
+    pub rev_soe_dividends: f64,
+    pub rev_excise: f64,
+    pub gov_transfers: f64,
+    /// Milestone 9C: the paid part of the ration's in-kind foodgrain (`ration.inkind_share`), Rs lakh.
+    pub gov_inkind_paid: f64,
     /// Division wage premia and price levels the cells were given next month (`spatial.cell_feedback_on`).
     pub division_wage_premium: Vec<f64>,
     pub division_price_rel: Vec<f64>,

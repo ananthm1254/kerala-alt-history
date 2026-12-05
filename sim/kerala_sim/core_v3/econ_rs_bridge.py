@@ -20,7 +20,9 @@ import numpy as np
 # (v3 lever, Rust lever, rule). Rules, applied only while the v3 lever differs from its 1961-12 value:
 #   ratio : Rust default x v3 now / v3 at the cutover (the two engines carry different units)
 #   delta : Rust default + (v3 now - v3 at the cutover) (rates in the same units)
-#   set   : the v3 value itself (switches, and Rust-only levers registered in v3)
+#   set   : the v3 value itself (Rust-only levers registered in v3, and v3 levers once they move)
+#   switch: the v3 value itself whenever it differs from the Rust default, moved or not (Milestone 9C, D-172: v3's recorded world
+#           prices and automatic devaluation are on from the cutover, the Rust kerala_full defaults off, so the `set` rule never sent them)
 #   sector: a 13-vector by v3 sector -> the Rust family `<rust>.<good>` for every good of that sector, value itself
 # A "*" in both names maps a family member for member.
 LEVER_MAP: list[tuple[str, str, str]] = [
@@ -29,7 +31,6 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("tax.sales.rate", "tax.sales_rate", "ratio"),
     ("tax.corp_rate", "tax.corp_rate", "set"),
     ("ration.price", "ration.issue_price", "ratio"),
-    ("ration.quantity", "ration.qty_per_ae", "ratio"),
     ("ration.offtake", "ration.offtake", "set"),
     ("export.duty", "trade.export_duty", "sector"),
     ("trade.export_duty.*", "trade.export_duty.*", "set"),
@@ -39,14 +40,15 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("import.tariff_default", "import.tariff_default", "set"),
     ("india.settle_share", "india.rice_settle_share", "ratio"),
     ("india.rupee", "india.rupee", "set"),
-    ("world.recorded_prices", "world.recorded_prices_on", "set"),
+    ("world.recorded_prices", "world.recorded_prices_on", "switch"),
     # monetary, credit and FX
     ("rbk.bank_rate", "rbk.bank_rate", "delta"),
+    ("credit.rate_ceiling", "bank.rate_cap", "set"),                               # Milestone 9C: a ceiling on lending rates (0 = none in both)
     ("bank.crr", "rbk.crr", "delta"),
     ("bank.slr", "rbk.slr", "delta"),
     ("fx.border_mult", "fx.peg_rate", "ratio"),
     ("fx.min_rate", "fx.min_rate", "set"),
-    ("dev.auto", "fx.auto_devalue_on", "set"),
+    ("dev.auto", "fx.auto_devalue_on", "switch"),
     ("credit.dfi.lakh_pa", "credit.dfi_lakh_pa", "delta"),
     ("bank.directed_weight.*", "bank.directed_weight.*", "set"),
     ("aid.scale", "ext_aid.loan_lakh_pa", "ratio"),
@@ -79,8 +81,73 @@ RUST_ONLY = ("tax.corp_rate", "ration.offtake", "trade.export_duty.", "trade.exp
 ECON_FAMILIES = ("tax.", "ration.", "trade.", "import.", "export.", "india.settle", "india.rupee", "world.recorded", "rbk.", "bank.", "fx.", "dev.",
                  "credit.", "aid.", "ext.", "ext_aid.", "ext_debt.", "fdi.", "prod.cap_limit.", "good.avail.", "mfg.", "soe.", "own.", "pub.emp", "labour.min_wage", "construction.", "plan.", "budget.")
 # Economic levers of v3 that the Rust engine replaces by its own rule, or that steer only v3's retired cores: not reported.
-NOT_MIRRORED = ("tax.excise.schedule", "plan.v2.on", "plan.quality", "budget.halt", "fx.cover.smooth.on", "credit.terms", "aid.extra.on", "export.slide.on",
-                "export.promo.on", "export.credit.on", "own.on", "ration.cost_recovery", "ration.on")
+# Milestone 9C: also v3's project-credit share (the Rust banks lend by their own directed weights), the bank branch growth (the Rust
+# banks have no branch network) and, while fdi.endo.on is 1, the exogenous FDI path (the Rust engine's FDI is endogenous: fdi.endo_on).
+V3_ONLY_LEVERS = ("tax.excise.schedule", "plan.v2.on", "plan.quality", "budget.halt", "fx.cover.smooth.on", "credit.terms", "aid.extra.on", "export.slide.on",
+                  "export.promo.on", "export.credit.on", "own.on", "ration.cost_recovery", "ration.on", "credit.proj.share", "bank.branch_growth")
+NOT_MIRRORED = V3_ONLY_LEVERS                                                    # the 9B name
+# Milestone 9C: v3 levers mirrored by a composite rule (composites below), not by a LEVER_MAP row.
+COMPOSITE = ("ration.quantity", "ration.coverage", "ration.oz_day", "ration.wheat_allot", "ration.wheat_aid_share", "plan.scale", "plan.next.on",
+             "plan.next.start", "plan.next.size", "plan.next.elast", "plan.next.alloc")
+# Milestone 9C (D-171): the mode-2 alignment of the Rust Treasury's 1962 heads with v3's calibrated 1961 yields (econ_rs.align.*, dated
+# levers in core_v3.yaml): (v3 lever, Rust lever) - the Rust lever's value (default or mirrored) times the v3 lever.
+ALIGN = (("econ_rs.align.sales", "tax.sales_rate"), ("econ_rs.align.pit", "tax.pit_scale"), ("econ_rs.align.corp", "tax.corp_rate"),
+         ("econ_rs.align.plan", "plan.scale"))
+
+
+def _v(sim, name, default=None, lab=None):
+    return float(sim.L(name, lab)) if name in sim.levers.t else default
+
+
+def v3_only(sim, name: str) -> bool:
+    if name in V3_ONLY_LEVERS:
+        return True
+    return name == "fdi.lakh_pa" and (_v(sim, "fdi.endo.on", 0.0) or 0.0) > 0.0
+
+
+def composites(sim, cat: dict, rd: dict) -> dict:
+    """Milestone 9C: the ration entitlement (ration.quantity x ration.coverage x ration.oz_day / 6, against the cutover, onto
+    ration.qty_per_ae), the central wheat allotment (v3's fiscal.ration_costs rule: the share of the requirement issued as wheat, onto
+    ration.inkind_share, with ration.wheat_aid_share onto ration.inkind_aid_share) and the Plan's size (v3's plan.scale and the plan
+    after the Second, weighted by the Plan's share of v3's purchases and Plan at the cutover, onto plan.scale)."""
+    st, cal, lab, cut = sim.state, sim.state.cal, sim.state.label, sim.cut
+    out: dict = {}
+    r = 1.0
+    for k, d in (("ration.quantity", 1.0), ("ration.coverage", 1.0), ("ration.oz_day", 6.0)):
+        r *= (_v(sim, k, d) or 0.0) / max(_v(sim, k, d, cut) or d, 1e-12)
+    if r != 1.0 and "ration.qty_per_ae" in rd:
+        out["ration.qty_per_ae"] = rd["ration.qty_per_ae"] * r
+    wa = _v(sim, "ration.wheat_allot", 0.0) or 0.0
+    if wa > 0.0 and "ration.inkind_share" in rd and "Q_r0" in cal:
+        pop_idx = float(st.cells.persons.sum()) / float(st.marks["pop_total"])
+        req = cal["Q_r0"] * pop_idx * r
+        q0 = np.asarray(cal["q0"], float)
+        crop = float(np.asarray(st.hist.get("q", q0), float)[0] / q0[0]) if q0[0] > 0 else 1.0
+        q_d = min(cal["Q_d0"] * pop_idx * crop ** float(_v(sim, "ration.proc_elast", 1.0)), req)
+        q_m = min(max(req - q_d, 0.0), float(_v(sim, "rice.allotment", 1.0)) * cal["Q_m0"] * pop_idx)
+        q_w = min(max(req - q_d - q_m, 0.0), wa * cal["Q_m0"] * pop_idx)
+        out["ration.inkind_share"] = q_w / max(req, 1e-12)
+        out["ration.inkind_aid_share"] = float(np.clip(_v(sim, "ration.wheat_aid_share", 1.0), 0.0, 1.0))
+    s = float(_v(sim, "plan.scale", 1.0))
+    if (_v(sim, "plan.next.on", 0.0) or 0.0) > 0.0 and "plan.next.start" in sim.levers.t and lab >= str(sim.L("plan.next.start")):
+        # ASSUMPTION: the Rust envelope already follows nominal output, so plan.next.elast is not applied again.
+        s *= float(_v(sim, "plan.next.size", 1.0))
+    if s != 1.0 and "plan.scale" in rd:
+        g0, p0 = float(cal.get("G_purch0", 0.0)), float(cal.get("Plan0", 0.0))
+        out["plan.scale"] = rd["plan.scale"] * (g0 + p0 * s) / max(g0 + p0, 1e-12)
+    return out
+
+
+def align(sim, patches: dict, rd: dict) -> None:
+    """D-171: the alignment factors on top of the mirrored values; with econ_rs.align.on 1, the cover reads convertible imports."""
+    if (_v(sim, "econ_rs.align.on", 0.0) or 0.0) <= 0.0:
+        return
+    for v3k, rsk in ALIGN:
+        f = _v(sim, v3k)
+        if f is not None and f != 1.0 and rsk in rd:
+            patches[rsk] = patches.get(rsk, rd[rsk]) * f
+    if "fx.cover_excl_settled" in rd:
+        patches["fx.cover_excl_settled"] = 1.0
 
 
 def ensure_lever(levers, name: str) -> bool:
@@ -141,6 +208,10 @@ def lever_mirror(sim, cat: dict) -> tuple[list, list, list]:
                         patches[key] = float(a[s])
                 break
             x, x0 = _num(now), _num(base)
+            if rule == "switch":
+                if x is not None and rs in rd and x != rd[rs]:
+                    patches[rs] = x
+                break
             if x is None or (rule != "set" and x == x0) or (rule == "set" and spec.get("value") is not None and x == x0):
                 break
             if rs not in rd:
@@ -171,11 +242,13 @@ def lever_mirror(sim, cat: dict) -> tuple[list, list, list]:
                 else:
                     unmapped.append((name, f"the Rust engine has no {'path' if kind == 'UnlockPath' else 'recipe'} {member}"))
             break
-        if hit or name in NOT_MIRRORED or not name.startswith(ECON_FAMILIES):
+        if hit or name in COMPOSITE or v3_only(sim, name) or not name.startswith(ECON_FAMILIES):
             continue
         if spec.get("changes") and any(c["from"] > sim.cut and c["from"] <= lab for c in spec["changes"]):
             if not np.array_equal(np.asarray(now, dtype=object), np.asarray(base, dtype=object)):
                 unmapped.append((name, "moved after the cutover, no Rust counterpart in econ_rs_bridge.LEVER_MAP"))
+    patches.update(composites(sim, cat, rd))
+    align(sim, patches, rd)
     return [{"key": k, "value": float(v)} for k, v in sorted(patches.items())], directives, unmapped
 
 
@@ -253,7 +326,32 @@ def labour_input(sim, eng, cat: dict) -> dict | None:
         r0 = np.asarray(_ref(sim, "rs_posts0", [float(x) for x in eng.labour_public_posts()]), float)
         idx = np.where(p0 > 0.0, posts / np.maximum(p0, 1e-12), 1.0)
         out["public_posts_by_skill"] = [float(x) for x in r0 * idx]
+    mil = union_militancy(sim)
+    if mil is not None:
+        out["union_militancy"] = mil
     return out or None
+
+
+def union_militancy(sim) -> float | None:
+    """Milestone 9C: hartals_core's union militancy (last month: it runs after the Rust month) as the engine's index (0 = calm):
+    hartal days above their normal, as a share of it, plus the strike reputation above Kerala's normal strike intensity, as a share of
+    it (ASSUMPTION: one for one; the engine's phi_union scales it into wage push)."""
+    z = sim.state.hist.get("hartals")
+    if not feed_on(sim, "militancy") or not isinstance(z, dict) or "days" not in z:
+        return None
+    d0 = float(sim.L("hartals.days0")) / 12.0
+    normal = float(sim.L("fdi.mil.normal"))
+    x = max(0.0, float(z["days"]) / max(d0, 1e-9) - 1.0) + max(0.0, float(z.get("mil", normal)) / max(normal, 1e-9) - 1.0)
+    return float(x)
+
+
+def lost_days(sim) -> list | None:
+    """Milestone 9C: hartals_core's lost days by sector from last month (in mode 2 it runs after the Rust month, so this month's are not
+    yet there; 9B read sim.m["hartals"] and fed zeros)."""
+    z = sim.state.hist.get("hartals")
+    if not isinstance(z, dict) or z.get("lost") is None:
+        return None
+    return [float(x) for x in np.asarray(z["lost"], float).ravel()[:13]]
 
 
 def recipe_caps(sim) -> list:

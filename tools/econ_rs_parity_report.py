@@ -1,7 +1,10 @@
 """Shadow parity report (V3-287, econ_rs.mode 1): run Core v3 with the Rust engine in shadow on the full catalogue at the real 1961-12
 cutover and compare the two month by month and by year. Read-only on v3: v3 stays of record in mode 1.
 
-    python tools/econ_rs_parity_report.py [--months 24] [--seed 1962] [--out rust/kerala_econ/PARITY_SHADOW.md]
+    python tools/econ_rs_parity_report.py [--months 24] [--seed 1962] [--out rust/kerala_econ/PARITY_SHADOW.md] [--patch KEY=VALUE ...]
+
+--patch (Milestone 9C) adds a Rust lever patch to every shadow month, e.g. fx.cover_excl_settled=1 (the cover on convertible
+imports, as v3 and mode 2 measure it) or world.recorded_prices_on=1.
 
 Needs the module (rust/kerala_econ/README.md); the unzipped wheel in rust/kerala_econ/target/pymodule is found on its own.
 Figures: GDP and trade in Rs lakh a month; CPI relative to 1961-12; unemployment and poverty as shares; cover in months of imports.
@@ -26,7 +29,15 @@ from kerala_sim.core_v3.tick import build  # noqa: E402
 KEYS = ("gdp", "cpi_rel", "unemp", "cover", "poverty", "exports", "imports")
 
 
-def run(months: int, seed: int) -> list[dict]:
+def run(months: int, seed: int, extra: dict | None = None) -> list[dict]:
+    if extra:
+        from kerala_sim.core_v3 import econ_rs_core
+        base = econ_rs_core.lever_patches
+
+        def patched(sim, _base=base):
+            out = [p for p in _base(sim) if p["key"] not in extra]
+            return out + [{"key": k, "value": v} for k, v in extra.items()]
+        econ_rs_core.lever_patches = patched
     lv = Levers.load()
     lv.set("econ_rs.mode", 1, "1962-01")
     sim = build(seed=seed, levers=lv)
@@ -69,8 +80,10 @@ def main() -> None:
     ap.add_argument("--months", type=int, default=24)
     ap.add_argument("--seed", type=int, default=1962)
     ap.add_argument("--out", default=str(ROOT / "rust" / "kerala_econ" / "PARITY_SHADOW.md"))
+    ap.add_argument("--patch", action="append", default=[])
     a = ap.parse_args()
-    text = report(run(a.months, a.seed))
+    extra = {k: float(v) for k, v in (x.split("=", 1) for x in a.patch)}
+    text = report(run(a.months, a.seed, extra))
     Path(a.out).write_text(text, encoding="utf-8", newline="\n")
     print(text.split("## Months")[0])
 

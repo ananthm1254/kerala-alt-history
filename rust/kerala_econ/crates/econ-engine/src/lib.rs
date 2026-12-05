@@ -809,6 +809,27 @@ impl Engine {
         st.ledger.transfer(Hh, Gov, Dep, inc.tax);
 
         // 4. Demand.
+        // Milestone 9C: foodgrain in kind for the ration (Core v3's central wheat allotment): a share of the month's
+        // entitlement goes into the ration stock before households draw on it; the aid share is free, the rest is
+        // paid abroad at the landed price, out of what the waterfall leaves for tier 1.
+        let mut inkind_paid = 0.0;
+        if let Some(rg) = cfg.ration_good {
+            let share = levers[cfg.core.ration_inkind].max(0.0);
+            if share > 0.0 {
+                let units = share * hh::ration_entitlement(cfg, st, levers).iter().sum::<f64>();
+                let price = if cfg.goods[rg].importable { quote.landed_composite[rg] } else { st.good_price[rg] };
+                let want = units * (1.0 - levers[cfg.core.ration_inkind_aid].clamp(0.0, 1.0)) * price;
+                inkind_paid = want.min(world::tier_headroom(
+                    cfg,
+                    &st.world,
+                    world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)),
+                    1,
+                ));
+                let got = if want > TINY { units - (want - inkind_paid) / price.max(TINY) } else { units };
+                st.good_ration_stock[rg] += got.max(0.0);
+                external_flow(st, Gov, -inkind_paid);
+            }
+        }
         let ration_open = cfg.ration_good.map_or(0.0, |g| st.good_ration_stock[g]);
         // Milestone 9A.5B (D-163): households' direct purchases abroad and foreign services (v3's `import|hh`,
         // `services:foreign`), at the month's rate, out of what the waterfall leaves for tier 4; paid now.
@@ -1175,7 +1196,10 @@ impl Engine {
             + (firms_sum(|c| c.wc_loan) + st.ledger.get(Firm, WcLoan)).abs()
             + (firms_sum(|c| c.term_loan) + st.ledger.get(Firm, TermLoan)).abs()
             + (st.finance.banks.iter().map(|b| b.equity).sum::<f64>() - st.ledger.net_worth(Bank)).abs();
-        if !(sub <= 1e-6) {
+        // Milestone 9C (D-175, engine fault): the limit grows with the money stock, as the household check's does; a
+        // fixed 1e-6 was tripped by float rounding in the company sums after nine years of mode 2 with recorded prices
+        // and the managed devaluation (1.3e-6 in 1970-12, on a money stock near 1e5 lakh).
+        if !(sub <= 1e-6 * (money / 1e4).max(1.0)) {
             return Err(EconError::LedgerInvariantViolation(format!(
                 "{year}-{month:02}: company or bank books differ from the ledger by {sub:e}"
             )));
@@ -1200,7 +1224,9 @@ impl Engine {
         let class_recon = external::class_recon(st);
 
         let usable = world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx));
-        let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost + hh_abroad, usable);
+        // Milestone 9C: under `fx.cover_excl_settled` the cover reads convertible imports only (Core v3's denominator).
+        let settled_out = if levers[cfg.core.cover_excl_settled] > 0.5 { india_settle } else { 0.0 };
+        let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost + hh_abroad + inkind_paid - settled_out, usable);
         // Milestone 8: where purchasing power stands (wage bills where plant stands, the public payroll, remittances
         // by division) and, under `spatial.service_clustering_on`, where the consumer services' demand goes.
         let clustering = cfg.spatial.on && cfg.spatial.p.service_clustering_on;
@@ -1252,7 +1278,8 @@ impl Engine {
             fiscal_expenditure: public + gov_goods + procurement + subsidy_paid + m.gov_interest + m.gov_grants
                 + nationalisation_comp
                 + w.gov_spend
-                + transfers,
+                + transfers
+                + inkind_paid,
             bank_rate: rates.bank,
             deposit_rate: rates.deposit,
             bond_stock: -st.ledger.get(Gov, GovBond),
@@ -1273,7 +1300,7 @@ impl Engine {
             reserve_cover_months: cover.months,
             fx_licence: st.world.licence,
             export_value,
-            import_value: import_cost + hh_abroad,
+            import_value: import_cost + hh_abroad + inkind_paid,
             india_settle,
             region_exports,
             region_imports,
@@ -1339,6 +1366,15 @@ impl Engine {
         out.gov_grants = m.gov_grants;
         out.gov_works = w.gov_spend;
         out.gov_subsidies = subsidy_paid;
+        out.rev_hh_tax = inc.tax;
+        out.rev_sales_tax = hr.sales_tax;
+        out.rev_ration = hr.ration_paid;
+        out.rev_tariff = tariff_paid;
+        out.rev_corp_tax = m.corp_tax;
+        out.rev_soe_dividends = m.soe_dividends;
+        out.rev_excise = excise;
+        out.gov_transfers = transfers;
+        out.gov_inkind_paid = inkind_paid;
         if let Some(l) = local {
             if cfg.spatial.p.cell_feedback_on {
                 st.spatial.div_wage = spatial::by_division(cfg, &l.wage);

@@ -389,3 +389,85 @@ def test_lever_map_names_exist_in_the_engine():
     assert "budget.real_growth" in sim.state.hist["econ_rs_unmapped"]
     patches = {p["key"]: p["value"] for p in sim.m["econ_rs_input"]["lever_patches"]}
     assert patches["ext_aid.loan_lakh_pa"] == pytest.approx(2.0 * rd["ext_aid.loan_lakh_pa"] / float(sim.levers.at("aid.scale", "1961-12")))
+
+
+# ---- Milestone 9C: the Treasury alignment (D-171), the four remaining dated levers (D-172) and the militancy and hartal feeds (D-173)
+def _mirror_at(sim, label):
+    """The lever mirror's patches as they would be at `label` (the month's state otherwise as it stands)."""
+    from kerala_sim.core_v3 import econ_rs_bridge as b
+    keep = sim.state.label
+    sim.state.label = label
+    try:
+        patches, _, unmapped = b.lever_mirror(sim, sim._econ_rs_cache.cat)
+    finally:
+        sim.state.label = keep
+    return {p["key"]: p["value"] for p in patches}, unmapped
+
+
+def test_mode2_ration_coverage_oz_and_wheat_mirror():
+    """ration.quantity x ration.coverage x ration.oz_day / 6 reach ration.qty_per_ae; the central wheat allotment reaches
+    ration.inkind_share (with its aid share); credit.rate_ceiling reaches bank.rate_cap; none of them is reported unmapped."""
+    pytest.importorskip("kerala_econ")
+    sim, _ = _mode2(1)
+    rd = sim._econ_rs_cache.cat["lever_defaults"]
+    p62, u62 = _mirror_at(sim, "1962-06")
+    assert "ration.qty_per_ae" not in p62 and "ration.inkind_share" not in p62 and "bank.rate_cap" not in p62
+    p65, u65 = _mirror_at(sim, "1965-03")                     # universal ration (coverage 1.5), wheat allotment 2.1, ceiling 10%
+    assert p65["ration.qty_per_ae"] == pytest.approx(rd["ration.qty_per_ae"] * 1.5)
+    assert p65["bank.rate_cap"] == pytest.approx(0.10)
+    assert p65["ration.inkind_aid_share"] == pytest.approx(1.0)
+    assert 0.0 <= p65["ration.inkind_share"] < 1.0
+    p66, _ = _mirror_at(sim, "1966-02")                       # the 4.25 oz cut
+    assert p66["ration.qty_per_ae"] == pytest.approx(rd["ration.qty_per_ae"] * 1.5 * 4.25 / 6.0)
+    for u in (u62, u65):
+        assert not {n for n, _ in u} & {"ration.coverage", "ration.oz_day", "ration.wheat_allot", "credit.rate_ceiling", "credit.proj.share",
+                                         "bank.branch_growth", "fdi.lakh_pa"}, u
+    # The wheat share follows v3's rule: with the requirement raised and the rice allotment capped, wheat fills part of the gap.
+    sim.levers.set("rice.allotment", 0.5, "1965-01")
+    p65b, _ = _mirror_at(sim, "1965-03")
+    assert p65b["ration.inkind_share"] > 0.0
+
+
+def test_mode2_strict_zero_unmapped_and_alignment_ten_years():
+    """econ_rs.strict 1 on a ten-year neutral mode-2 run: no economic lever goes unmapped (the run would stop), the Rust invariants
+    hold every month, and the D-171 alignment keeps the reserve cover from piling up (9B: 25-29 months by year ten)."""
+    pytest.importorskip("kerala_econ")
+    lv = Levers.load()
+    lv.set("econ_rs.mode", 2, "1962-01")
+    lv.set("econ_rs.strict", 1, "1962-01")
+    sim = build(seed=1962, levers=lv, politics=True, legislature=True, government=True)
+    rows = [sim.step() for _ in range(120)]
+    for r in rows:
+        _clean(r)
+    assert not sim.state.hist.get("econ_rs_unmapped")
+    assert float(np.mean([r["cover"] for r in rows[-12:]])) < 15.0
+    lab = sim.m["econ_rs_input"].get("labour") or {}
+    assert "union_militancy" in lab and lab["union_militancy"] >= 0.0
+
+
+def test_mode2_1962_gov_nl_parity_and_mode0_untouched(monkeypatch):
+    """The 1962 Treasury: mode 2's mean net lending within 50 lakh a month of v3's (D-171; 9B: +134 against -246), with v3's
+    baseline transfers paid through the Rust Treasury. Mode 0 never imports the module."""
+    pytest.importorskip("kerala_econ")
+    sim2, rows2 = _mode2(12)
+    for r in rows2:
+        _clean(r)
+    assert float(np.mean([float(sim2.m["econ_rs_input"]["gov_transfers"])])) > 50.0
+    with monkeypatch.context() as mp:
+        mp.setitem(sys.modules, "kerala_econ", None)
+        sim0 = build(seed=1962, levers=Levers.load(), politics=True, legislature=True, government=True)
+        rows0 = [sim0.step() for _ in range(12)]
+    nl0 = float(np.mean([r["gov_nl"] for r in rows0]))
+    nl2 = float(np.mean([r["gov_nl"] for r in rows2]))
+    assert abs(nl2 - nl0) <= 50.0, (nl0, nl2)
+
+
+def test_mode2_hartal_losses_reach_the_engine():
+    """D-173: hartals_core runs after the Rust month, so mode 2 feeds last month's lost days (9B fed zeros)."""
+    pytest.importorskip("kerala_econ")
+    sim, _ = _mode2(2)
+    z = sim.state.hist.get("hartals")
+    assert z is not None
+    z["lost"] = np.full(13, 0.05)
+    sim.step()
+    assert sim.m["econ_rs_input"]["sector_lost_days"] == [0.05] * 13
