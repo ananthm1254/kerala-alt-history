@@ -1,0 +1,18 @@
+# 1962 steering file (skill simulate, the halt method; the first year on Core v3 with the Rust engine as the single economic owner,
+# econ_rs.mode 2 from 1962-01 via year.econ_rs_mode, user 2026-12-05). DRAFT for the kickoff and the proposal: autonomous, no halts.
+# Starts from the approved World 1961-12 cut (year.py start_sim; open pinned bills carried: land-reforms-1961).
+# After the proposal: autonomous false, the June budget halt (parliament.halt_sessions: [budget], user 2026-11-22), and the answers.
+year: 1962
+status: draft
+seeds: {canon: 1962, ensemble: 20}
+autonomy:
+  autonomous: true
+parliament:
+  halt_sessions: [budget]
+elections: {}
+cabinet: []
+plans: []
+budget: []
+credits: []
+directives: []
+shocks: []
