@@ -11,7 +11,7 @@ import numpy as np
 
 from kerala_sim.world.rng import stream
 
-from . import econ_rs_core
+from . import econ_rs_core, mode2_links
 from .crop_core import CropCore
 from .demography import Demography
 from .cuts import DEFAULT, apply_overlay, cache, cut_of, is_v3_cut, load_v3_cut, months_since
@@ -155,7 +155,7 @@ class Sim:
             if fn == plan:
                 out.append(econ_rs_core.plan2)
             elif fn == gate:
-                out.append(econ_rs_core.own)
+                out.append(mode2_links.own_fed)
             elif fn not in skip:
                 out.append(fn)
         return out

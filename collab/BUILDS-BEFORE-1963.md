@@ -6,8 +6,8 @@ The fixes and builds found while running 1962 go in this list, for the build ses
 | Item | What | Why it matters in 1963 | Source |
 |---|---|---|---|
 | A1 | Distribution of every good (wheat, sugar, kerosene) in the Rust ration | carried from 1962 A1 | 1962 builds |
-| A2 | Local-body finance as a Rust sub-treasury (design first) | carried from 1962 A2 | 1962 builds |
-| A3 | Recheck the A9 links under mode 2 (hh income, foreign dependence, health from poverty, ration quantity, education to child mortality, infra, border trade) | carried | 1962 P5 report |
+| A2 | Local-body finance as a Rust sub-treasury (design first) **Done (DEFERRED: the local-body sub-treasury design is still with Gemini; not built)** | carried from 1962 A2 | 1962 builds |
+| A3 | Recheck the A9 links under mode 2 (hh income, foreign dependence, health from poverty, ration quantity, education to child mortality, infra, border trade) **Done (V3-347, test_core_v3_1963_py_builds.py; two stale feeds fixed (wage index, ration quantity), two bridge notes (infra stocks, India export tariff) in V3-347)** | carried | 1962 P5 report |
 | A4 | Four tests failing before the 1962 builds (econ OMO reserves, growth_levers east-asia package, hartal wave, politics C2 one writer under mode 2) **Done (V3-346; tests test_core_v3_econ, test_core_v3_growth_levers, test_core_v3_hartals, test_core_v3_politics; all four pass, assertions kept, explicit paths where the test read the old world)** | suite health | V3-326 |
 | A5 | Devaluation pass-through in the Rust engine: a 30% devaluation moves the CPI only 3.3% in a year (low end of the real range); a lever at the middle of the range, with a test (user, 2026-12-05: defer to 1963; a 1962 halt card that offers a devaluation warns that its price effect is understated) | the 1962/63 devaluation direction (decision 2026-11-22) | 1962 builds R6 |
 | A6 | Rice: reconcile the Rust paddy tonnes (1.30 Mt in 1962, about 0.87 Mt of rice) with v3's crop series (988 kt rice in 1961) | one rice series on the pages | 1962 builds R6; decision 2026-12-05 |

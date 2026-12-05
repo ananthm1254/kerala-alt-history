@@ -211,3 +211,19 @@ def test_a16_the_1961_census_split_and_the_lever_at_a_renewal():
     leg._senate_renewal(sim)
     assert cnt(sim) == {"travancore": 16, "cochin": 4, "malabar": 12, "canara": 3}
     assert sim.state.hist["senate_apportion"][0]["elected"] == {"travancore": 8, "cochin": 2, "malabar": 6, "canara": 1}
+
+
+# ---------------------------------------------------------------- A3: links under mode 2 (V3-347)
+@needs
+def test_a3_wage_index_and_ration_frac_follow_the_rust_month_when_the_lever_is_on():
+    on, off = load(), load()
+    Y.sync_levers(on); Y.sync_levers(off)
+    off.levers.set("mode2.links.on", 0, "1963-01")
+    for _ in range(3):
+        on.step(); off.step()
+    out = on.m["rs_out"]
+    assert on.state.hist["wi"] == pytest.approx(out["wage_index"]) and abs(out["wage_index"] - 1.0) > 1e-4   # a live number, not the cutover 1.0
+    assert on.m["ration_frac"] == pytest.approx(min(1.5, out["ration_issued"] / out["ration_entitled"]))
+    assert off.state.hist["wi"] == 1.0 and "ration_frac" not in off.m                                          # off: the stale v3 values of the skipped cores
+    # the feeds touch nothing else in the Rust month
+    assert off.m["rs_out"]["nominal_gdp"] == pytest.approx(on.m["rs_out"]["nominal_gdp"])

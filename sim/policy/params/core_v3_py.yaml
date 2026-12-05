@@ -20,3 +20,11 @@ levers_py:
     tier: policy
     unit: switch
     value: 0
+  mode2.links.on:
+    note: "V3-347 (1963 builds A3): 1 = under econ_rs.mode 2 two quantities that skipped v3 cores used to set are fed from the Rust month: hist wi (the wage index the education core's wage signal reads) = the Rust wage index, and m ration_frac (the health core's ration driver) = ration issued over entitled (capped 1.5). 0 = both stay at their cutover values. Off before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
