@@ -21,6 +21,7 @@ writes `halts/YYYY-MM.md` and saves the pickle; `resume` steps on from the next 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import csv
 import datetime
 import json
@@ -172,6 +173,38 @@ def indicators(sim: Sim, r: dict) -> dict:
     return ind
 
 
+@contextlib.contextmanager
+def rs_capture():
+    """V3-341 (A13): while a month steps, keep the Rust month's numeric outputs (and the banks' totals) in `sim.m["rs_out"]` for `month_json`. A read-only
+    wrapper on `econ_rs_core._write`; the engine's own code is untouched."""
+    orig = econ_rs_core._write
+
+    def wrapped(s, eng, out):
+        orig(s, eng, out)
+        d = {k: float(v) for k, v in dict(out).items() if isinstance(v, (int, float, np.floating, np.integer)) and not isinstance(v, bool)}
+        banks = out.get("banks") or []
+        d["banks"] = {k: float(sum(b.get(k, 0.0) for b in banks)) for k in sorted({k for b in banks for k, v in b.items() if isinstance(v, (int, float, np.floating))})}
+        s.m["rs_out"] = d
+    econ_rs_core._write = wrapped
+    try:
+        yield
+    finally:
+        econ_rs_core._write = orig
+
+
+def vitals_json(sim: Sim) -> dict:
+    """V3-341 (A13): what v3's own cores report that the year page needs (births, deaths, education, health, literacy, urban share, plantations, sport)."""
+    m = sim.m
+    ed, he = m.get("education") or {}, m.get("health") or {}
+    keep = lambda d, ks: {k: d[k] for k in ks if k in d}
+    cr = m.get("crop") or {}
+    ur = m.get("urban") or {}
+    return {"births": float(m.get("births", 0.0)), "deaths": float(m.get("deaths", 0.0)), "literacy": m.get("literacy"),
+            "education": keep(ed, ("ger", "enrol", "teachers", "ptr", "lit5", "lit5_f", "lit5_m", "lit7", "lit7_f", "lit7_m")),
+            "health": keep(he, ("imr", "cbr", "cdr", "e0_m", "e0_f", "mmr", "tfr", "beds", "phc", "doctors", "nurses", "beds_per_100k")),
+            "urban_share": ur.get("share"), "plantations_t": cr.get("pl_tonnes"), "sport_year": (m.get("sport") or {}).get("year_medals")}
+
+
 def month_json(sim: Sim, r: dict) -> dict:
     h = sim.state.hist
     ev = [{"date": f"{r['label']}", "section": "politics", "marker": "(S: v3)", "text": t} for t in (getattr(sim.legislature, "log", []) or []) if str(t).startswith(r["label"])]
@@ -180,8 +213,12 @@ def month_json(sim: Sim, r: dict) -> dict:
         if isinstance(a, dict) and str(a.get("iso", "")).startswith(r["label"]):
             ev.append({"date": a["iso"], "section": "legislature", "marker": "(S: v3)", "importance": "low" if a.get("routine") else "high",
                        "text": f"{a['iso']}: assent to the {a['title']} (Act {a['no']} of {a['year']}; {a.get('kind', '')})"})
-    return {"events": ev, "indicators": indicators(sim, r), "posts": post_rows(sim.m), "checks": {k: float(v) for k, v in r["checks"].items() if isinstance(v, (int, float, np.floating))},
-            "halts": [list(x) for x in sim.m.get("halts", [])]}
+    out = {"events": ev, "indicators": indicators(sim, r), "posts": post_rows(sim.m), "checks": {k: float(v) for k, v in r["checks"].items() if isinstance(v, (int, float, np.floating))},
+           "halts": [list(x) for x in sim.m.get("halts", [])], "vitals": vitals_json(sim)}
+    if sim.m.get("rs_out") is not None:                                           # V3-341 (A13): the Rust month, for tools/year_annual.py
+        out["rs"] = {"out": sim.m["rs_out"], "annual_rs": sim.m.get("annual_rs"), "credit": sim.m.get("credit"), "fiscal": sim.m.get("econ_rs_fiscal"),
+                     "revenue_lines": sim.m.get("revenue_lines"), "fsc": sim.m.get("fsc"), "imports_total": sim.m.get("imports_total")}
+    return out
 
 
 # ---------------------------------------------------------------- halts
@@ -323,7 +360,7 @@ def write_run(run: Path, sim: Sim, months: dict, meta: dict) -> None:
     (run / "state.json").write_text(json.dumps(meta, default=_jsonable, indent=1), encoding="utf-8")
 
 
-def advance(run: Path, sim: Sim, months: dict, meta: dict, steer: dict, stop_at: str | None, halts_on: bool = True) -> dict:
+def advance(run: Path, sim: Sim, months: dict, meta: dict, steer: dict, stop_at: str | None, halts_on: bool = True, snapshots: bool = True) -> dict:
     """Step month by month to `stop_at` (inclusive) or the first halt; writes the run dir and the month's pickle."""
     prime_seen(sim)
     sim.state.hist.setdefault("year_first_month", next_label(sim.state.label))
@@ -333,11 +370,13 @@ def advance(run: Path, sim: Sim, months: dict, meta: dict, steer: dict, stop_at:
     meta["halted"] = None
     while sim.state.label < min(stop_at, last):
         sim.m.pop("halts", None)
-        rec = sim.step()
+        with rs_capture():
+            rec = sim.step()
         months[rec["label"]] = month_json(sim, rec)
         meta["last_month"] = rec["label"]
         halts = detect_halts(sim, steer) if halts_on else []
-        save_snapshot(sim, run)
+        if snapshots:
+            save_snapshot(sim, run)
         if halts:
             card = halt_card(sim, rec, halts, run)
             meta["halted"] = {"label": rec["label"], "halts": halts, "card": str(card)}
@@ -347,6 +386,38 @@ def advance(run: Path, sim: Sim, months: dict, meta: dict, steer: dict, stop_at:
     write_inputs(run, sim, meta)
     write_summary(run, sim, months, meta)
     return meta
+
+
+def backfill_months(run: Path) -> dict:
+    """V3-341 (A13): the `rs` and `vitals` blocks of a run made before `month_json` carried them (the 1962 run), without writing into the run dir. Each month is
+    stepped again from the previous month's snapshot (the start state for the first), with the steer re-applied as `resume` does, so the figures are the run's own
+    (a fresh replay of the whole year is not: the halt answers went in at different points). Returns months.json's content with the blocks added; each month's
+    GDP is checked against the run's (`backfill_check` holds the largest relative gap)."""
+    meta = json.loads((run / "state.json").read_text(encoding="utf-8"))
+    months = json.loads((run / "months.json").read_text(encoding="utf-8"))
+    year, seed, path = int(meta["year"]), int(meta.get("seed", meta["year"])), meta.get("path", "approved")
+    steer = load_steer(year)
+    gap = 0.0
+    prev = None
+    for label in sorted(months):
+        if prev is None:
+            sim, _ = start_sim(year, seed, False)
+        else:
+            sim = pickle.loads((run / "snapshots" / prev / "sim.pkl").read_bytes())
+        apply_steer(sim, steer, path, year)
+        sim.m.pop("halts", None)
+        with rs_capture():
+            rec = sim.step()
+        new = month_json(sim, rec)
+        old_g = months[label]["indicators"].get("econ_m_output_value_lakh")
+        if old_g:
+            gap = max(gap, abs(new["indicators"]["econ_m_output_value_lakh"] / old_g - 1.0))
+        for k in ("rs", "vitals"):
+            if k in new:
+                months[label][k] = new[k]
+        prev = label
+    months["_backfill_check"] = {"max_gdp_rel_gap": gap}
+    return months
 
 
 def write_inputs(run: Path, sim: Sim, meta: dict) -> None:
