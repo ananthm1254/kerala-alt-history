@@ -68,8 +68,9 @@ works, update the relevant file so future sessions know, and mention it to the u
   by approved year. Rebuild after each approved year with `atlas/build/years.py --scenarios` (KV_HOME venv); see `atlas/README.md`.
 
 ## Rust engine (kerala_econ)
-- `rust/kerala_econ/` (Phases 1-4, uncalibrated). The legacy Python core v3 stays the engine of record. Lever `econ_rs.on` (default 0, V3-285)
-  adds a shadow tick only. See `rust/kerala_econ/README.md` and `DEVIATIONS.md`; V3-286 widened the shadow bridge. `econ_rs.mode` 2
+- **From 1962 the year cycle runs the Rust engine as the single economic owner** (user, 2026-12-05): `core_v3/year.py` sets `econ_rs.mode`
+  to `year.econ_rs_mode` (2) from 1962-01; the engine default stays 0, so v3's economic cores and their tests keep their own path (V3-326).
+  1962 builds re-scoped for it: `collab/core-v3/V3-1962-BUILDS-MODE2.md`. Lever `econ_rs.on` (default 0, V3-285) adds a shadow tick only. See `rust/kerala_econ/README.md` and `DEVIATIONS.md`; V3-286 widened the shadow bridge. `econ_rs.mode` 2
   (Milestone 9B) makes Rust the single economic owner: lever table and domain feeds in `sim/kerala_sim/core_v3/econ_rs_bridge.py`.
 
 ## Subagents (usage budget)
