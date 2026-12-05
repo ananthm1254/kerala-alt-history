@@ -259,3 +259,161 @@ halt gives them a voice before the outline.
    Entries also go in `state/decisions.md`.
 2. The steering run: `python -m kerala_sim.core_v3.year run 1962`, seed 1962. It halts at June (and earlier at any major draw). After
    June, `resume --stop-at 1962-10` for the war halt (D1).
+
+## The 1962 batch (draft, for the user)
+*Written by Claude (Opus 5.5), 2026-12-06. Run `v3-1962-01_1962-12-steer-s1962` (seed 1962; rerun r2 after the V3-328 fix). Run review:
+`collab/1962-run-review.md`. Halts: `collab/1962-halts.md`.*
+
+### What changed after the proposal
+- **D4:** no Indian rocket range at Thumba; India builds on its own soil (user).
+- **E1:** the Third Plan was added, with the user's direction of a much larger Plan with structural change.
+- **Halt 1 (June):** a 15% devaluation from September; credit talks with the US and the World Bank; the Plan tranche at the 1961 level;
+  no new tax; the Kudikidappukar Bill to a select committee; the Planning Board to draft the Third Plan.
+- **Halt 2 (October):** sympathetic neutrality, with Pattom's appeal and mediation offer; the CPK united in solidarity with China;
+  approval left to the engine; the Third Plan outline (seven pillars, about 2.0 times).
+- **Method:** the steer was read from another checkout until the June halt (V3-328, fixed), and the year was rerun from January. January
+  to June was identical.
+
+### The year in brief
+- **Politics:**
+  - The coalition strengthened. Approval rose from 33.9% to a peak of 41.0% (October) and ended at 39.6%; KSC 41.8%, CPK 30.6%.
+  - The KSC held Vamanapuram (July), so the Government was back to 88 of 160.
+  - The Senate's half renewal in March left the KSC at 34.
+  - 21 Acts were passed: the Land Reforms Act (12 March), the Temple Entry (Extension) Act (24 March), the Finance Act (13 August) and
+    18 routine Acts.
+- **Food:** the Food Security Corporation took over the ration on 1 April and sold it at cost. It ended the year with no debt and Rs 481
+  lakh in cash.
+- **Money:**
+  - The Kerala rupee was devalued 15% against the Indian rupee from September. Exports rose about a fifth, and reserve cover was
+    4.3 months in December (5.3 in January).
+  - The Treasury's balance was -3.5% of GDP, on a basis that leaves the ration off budget.
+  - Bank credit grew fast.
+- **Economy:**
+  - GDP Rs 758.9 crore at current prices, with real growth about +2.4% (estimate).
+  - Unemployment 8.7% (year mean, the engines' measure), poverty 41.8% (year mean).
+  - Prices were flat within the year.
+- **Abroad:**
+  - The Kingdom stood sympathetically neutral in the Sino-Indian war, and Pattom offered to mediate.
+  - The Planning Board's Third Plan outline aims at one of the world's fastest-growing economies.
+
+### Open points (not decisions)
+- The real monsoon of 1962 was weak (June 245 mm). The run had normal rain (D3).
+- Indices change basis at the change of engine (run review R5): the consumer index, teachers, hospital beds and the death rate.
+- India's war economy ran on the engine's own path.
+
+### Decisions for the user
+1. **C1, the Temple Entry (Extension) Act 1962** (an old CPK bill passed as a government Act; Article 106 already opens public temples).
+   - (a) **Keep it, as the Act that extends entry to temples under private and family trusts that are open to worshippers.**
+   - (b) Treat it as void: the Acts are renumbered on the pages, and the run is left unchanged, since it is paper.
+
+   **Recommended: (a).**
+2. **C2, the rice harvest.**
+   - (a) **About 1.18 Mt on the approved series** (normal rain). This is the robustness exception to "Rust wins": Rust's paddy level is not
+     yet reconciled (1963 builds A6).
+   - (b) Rust's paddy, 1.30 Mt (about 0.87 Mt of rice).
+
+   **Recommended: (a).**
+3. **C3, the Asian Games (Jakarta) and the Commonwealth Games (Perth).**
+   - (a) **Small teams at both, no medal.**
+   - (b) One bronze, in athletics.
+
+   **Recommended: (a).** The engine gives 0.6 expected medals and no draw (1963 builds A15).
+4. **The wiki pages** (proposed):
+   - the Land Reforms Act 1962;
+   - the Finance Act 1962;
+   - the Temple Entry (Extension) Act 1962;
+   - the 1962 devaluation;
+   - the Third Five-Year Plan;
+   - Kerala and the Sino-Indian war;
+   - the Vamanapuram by-election;
+   - the 1962 Senate election.
+
+   **Recommended: approve.**
+5. **Act papers** (skill bill-paper): **the Land Reforms Act 1962 and the Finance Act 1962.** Recommended.
+
+**Recommended: 1 (a), 2 (a), 3 (a), 4 approve, 5 as listed.**
+
+## Chronology
+- 1 Jan (S): the electoral rolls are revised (10,896,608 electors). The Vamanapuram seat is declared vacant after R. K. Kunjan's death.
+- 27-28 Jan (R): an attempted coup in [[Ceylon]] is stopped and 31 people are arrested.
+- 10 Feb (R): India forms its space research committee (INCOSPAR). India builds its range on its own soil, and Thumba plays no part (◆).
+- 19-25 Feb (R): India's general election (Congress 361 of 494).
+- 2 Mar (R): Ne Win's coup in [[Burma]], a rice exporter to the Kingdom.
+- Mar (S): the half renewal of the [[Senate of Kerala]] by single transferable vote, with seven senators nominated on the Government's
+  advice. KSC 34, CPK 9. No member holds two seats. See [[1962 Kerala Senate election]].
+- 12 Mar (◆): assent to the [[Kerala Land Reforms Act 1962]] (Act 4) and the Appropriation Act (Act 3).
+- 24 Mar (◆): assent to the [[Kerala Temple Entry (Extension) Act 1962]] (Act 9; C1, proposed).
+- 1 Apr (◆):
+  - the Land Reforms Act comes into force;
+  - the [[Kerala National Food Security Corporation]] takes over the ration, at cost;
+  - the agricultural income tax is levied at the full 1957-58 schedule.
+- Jun (R): a weak monsoon onset in real Kerala (245 mm in June). The Kingdom's season is taken as normal.
+- Jul (S): the [[1962 Vamanapuram by-election]]. N. A. Divakaran Asan (KSC) wins 56.4% on a turnout of 71.9%, and the Government is back
+  to 88 of 160.
+- Jul (◆): the budget for ME 1138: revenue about Rs 5,726 lakh, spending about Rs 8,578 lakh, no new tax. The Government opens talks with
+  the United States and the World Bank on project credit for the Third Plan.
+- 9 Jul (R): India takes a $100 million IMF stand-by as its reserves fall. India's wholesale prices rise 6.1% between March and August.
+- 6 Aug (S): the CPK brings in a Kudikidappukar (hutment dwellers) Bill. The Government sends it to a select committee, promising a
+  hutment clause in the Land Reforms Act's first amendment.
+- 12-13 Aug (◆): assent to the Appropriation (No. 2) Act and the [[Kerala Finance Act 1962]] (Act 12).
+- 24 Aug-4 Sep (R/◆): the [[1962 Asian Games]] in Jakarta, with a small Kingdom team and no medal (C3, proposed).
+- 1 Sep (◆): the [[1962 devaluation of the Kerala rupee]]: 15% against the Indian rupee, by Government order to the
+  [[Reserve Bank of Kerala]].
+- 11 Oct (R): the [[Second Vatican Council]] opens, and the Kingdom's bishops attend.
+- 16-28 Oct (R): the Cuban missile crisis.
+- 20 Oct-21 Nov (R/◆): the Sino-Indian war. The Kingdom is sympathetically neutral:
+  - [[Pattom A. Thanu Pillai]] appeals to India and China to cease fighting and settle by diplomacy, and offers to mediate;
+  - relief and a medical team go to India;
+  - the Defence Force is on alert on the northern frontier until the ceasefire;
+  - the [[Communist Party of Kerala]] declares its solidarity with China.
+
+  See [[Kerala and the Sino-Indian war]].
+- 26 Oct (R): India proclaims an Emergency.
+- Nov (S): the TTNC's Contractors (Blacklisting) Bill and the CPK's Homestead Rights Bill are brought in.
+- 22 Nov-1 Dec (R/◆): the Commonwealth Games in Perth, with a small Kingdom team and no medal (C3, proposed).
+- 24-30 Nov (◆): assent to the Industrial Disputes (Second Amendment), District Boards (Third Amendment), Appropriation (No. 3) and
+  Buildings (Lease and Rent Control) Acts.
+- 3 Dec (◆): assent to the Public Health (Amendment) Act, the year's 21st Act.
+- Dec (◆): the Planning Board publishes the outline of the [[Third Five-Year Plan (Kerala)]], from 1 August 1963. It aims to make Kerala
+  one of the world's fastest-growing economies through structural change: exports, industry and finance, power and transport, people,
+  land, labour, and a Plan of about twice the Second's real size, within a reserve floor of three months.
+
+## Annual engines
+Source: run `v3-1962-01_1962-12-steer-s1962`, replayed for the year's totals (run review). The economic figures are the Rust engine's.
+1961 is on the World engine's basis; see the notes.
+
+| Engine | 1961 | 1962 | Note |
+|---|---:|---:|---|
+| Population, December (M) | 22.89 | **23.27** | births 771,000, deaths 386,000 |
+| Birth rate / death rate, per 1,000 | 36.4 / 15.7 | **33.4 / 16.7** | v3's health core; the death rate's basis changes (R5) |
+| Infant mortality, per 1,000 | not modelled | **90** | life expectancy 48.7 (men), 46.8 (women) |
+| Adult literacy | 64.7% | **64.8%** | ages 7 and over: 54.6% (women 44.7%, men 64.6%) |
+| Urban share | 15.3% | **15.4%** | |
+| GDP, current prices (Rs crore) | 758.8 | **758.9** | |
+| Real growth | 1.45% | **about +2.4%** | estimate, bridged at December 1961 prices |
+| Income per head, current prices (Rs) | 335 | **329** | GDP over the mean population (23.10 M) |
+| Real income per head | -0.7% | **about +0.6%** | population +1.7% |
+| Poverty (year mean) | 48.8% | **41.8%** | December 39.8% |
+| Unemployment (year mean, the engines' measure) | about 8.9% (restated; 3.7% on the narrow measure) | **8.7%** | December 7.8% |
+| Taxes / GDP | 6.3% | **6.8%** | the ration off budget from April |
+| Treasury balance / GDP | -3.9% | **-3.5%** | public debt Rs 16,862 lakh (external Rs 2,194 lakh) |
+| Exports / imports, % of GDP | 17.5 / 21.9 | **17.0 / 22.2** | current account -3.9% of GDP |
+| Reserve cover, December | 4.1 months | **4.3 months** | RBK reserves Rs 53.9 crore |
+| Bank loans, December (Rs lakh) | | **6,788** | +73% in the year (R3) |
+| Rice harvest | 1.18 Mt | **about 1.18 Mt** | approved series, normal rain (C2) |
+| Teachers / hospital beds | 30,049 / 7,277 | **138,516 / 20,671** | v3 counts all teachers and beds (R5) |
+| Food Security Corporation, December | | **Rs 481 lakh cash, no debt** | sales at cost from April |
+
+## Progress against neighbours
+| Indicator | Kerala (sim) | India | Ceylon | Source |
+|---|---|---|---|---|
+| Income per head, 1962 (current Rs) | 329 | 351.3 (1962-63 NNP per head) | not found | S; Economic Survey 1999-2000, App. Table 1.1 (base 1980-81) |
+| Kerala / India, income per head | 1961 **1.00**, 1962 **0.94** | | | |
+| Real income per head, 1962 | **about +0.6%** | **-0.6%** (1962-63) | not found | S; same table |
+| Literacy | 64.8% (adults) | 28.3% (1961 census, 5+) | 71.9% (1963 census; *unchecked*) | definitions differ |
+
+*Why the ratio falls from 1.00 to 0.94.*
+- **Prices:** India's current income per head rose 4.4% as its prices climbed in the war year. Kerala's current figure is flat, and its
+  prices fell at the turn of the year (R5).
+- **Volumes:** Kerala's real income per head rose a little (about +0.6%), and India's fell (-0.6%). So Kerala gained in volume terms while
+  losing at current prices.
