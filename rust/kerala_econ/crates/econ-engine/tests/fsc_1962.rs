@@ -52,3 +52,14 @@ fn a_loss_is_borrowed_and_bears_interest_and_a_takeover_clears_it() {
     let t = run(6, &[("fsc.on", 1.0), ("fsc.opening_capital_lakh", 0.0), ("ration.issue_price", 0.8), ("fsc.debt_takeover_lakh", 1e9)]);
     assert!(t[5].fsc_debt < b[5].fsc_debt && t[5].fsc_takeover > 0.0);
 }
+
+// 1962 builds R4 (V3-295, D-216): `labour.emp_elasticity`.
+#[test]
+fn emp_elasticity_one_is_the_old_engine_and_less_keeps_more_jobs() {
+    let a = run(36, &[]);
+    let b = run(36, &[("labour.emp_elasticity", 1.0)]);
+    assert_eq!(a, b);
+    let c = run(36, &[("labour.emp_elasticity", 0.0)]);
+    assert_eq!(a[0], c[0]);                                     // productivity starts at 1: neutral at the cutover
+    assert!(c[35].unemp_total < a[35].unemp_total, "{} {}", c[35].unemp_total, a[35].unemp_total);
+}

@@ -196,6 +196,7 @@ pub struct CoreLevers {
     pub plan_scale: usize,
     pub ration_inkind: usize,
     pub ration_inkind_aid: usize,
+    pub emp_elast: usize,
     pub fsc_on: usize,
     pub fsc_source: usize,
     pub fsc_capital: usize,
@@ -286,7 +287,7 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 60] = [
+const ENGINE_LEVERS: [(&str, f64); 61] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -363,6 +364,9 @@ const ENGINE_LEVERS: [(&str, f64); 60] = [
     // Corporation owns the ration's books: issue payments and procurement are its flows, not the Treasury's, and a loss is
     // carried by its borrowing (`fsc.borrow_source` 0 banks, 1 Reserve Bank). Opening capital (Rs lakh, the equalisation
     // account), a Government grant a month and a debt takeover (the month's amount) are the Treasury's levers on it.
+    // 1962 builds R4 (V3-295, D-216): the elasticity of a plant's labour requirement to its productivity (1 = all of a TFP gain saves
+    // labour, the engine as it was; less = part of the gain is absorbed as more staff per unit, the labour-surplus economy's work-sharing).
+    ("labour.emp_elasticity", 1.0),
     ("fsc.on", 0.0),
     ("fsc.borrow_source", 0.0),
     ("fsc.opening_capital_lakh", 443.0),
@@ -664,6 +668,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         plan_scale: lever("plan.scale")?,
         ration_inkind: lever("ration.inkind_share")?,
         ration_inkind_aid: lever("ration.inkind_aid_share")?,
+        emp_elast: lever("labour.emp_elasticity")?,
         fsc_on: lever("fsc.on")?,
         fsc_source: lever("fsc.borrow_source")?,
         fsc_capital: lever("fsc.opening_capital_lakh")?,

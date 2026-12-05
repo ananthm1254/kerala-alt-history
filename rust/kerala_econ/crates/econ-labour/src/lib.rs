@@ -84,6 +84,7 @@ pub fn init(cfg: &CompiledConfig, rec_output: &[f64], persons: &[f64]) -> Labour
         rho: vec![1.0; nk],
         pipeline: l.edges.iter().map(|e| vec![0.0; e.lag]).collect(),
         tfp: vec![1.0; nr],
+        tfp_ref: Vec::new(),
         skill_cap: vec![1.0; nr],
         tfp_growth: 0.0,
         export_share: vec![0.0; cfg.goods.len()],
@@ -177,9 +178,20 @@ pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &Mon
     let lambda = l.p.hoard_lambda;
     let agg = agglomeration(cfg, ls, m.persons);
     let eps = l.p.demand_wage_elast;
+    // 1962 builds R4 (D-216): only this share (in the exponent) of a plant's productivity gain cuts the staff it needs.
+    let emp_e = levers[c.emp_elast].max(0.0);
+    if ls.tfp_ref.len() != nr {
+        ls.tfp_ref = ls.tfp.clone();
+    }
     for r in 0..nr {
         let plan = m.capacity[r] * m.util_ema[r];
-        let tfp = (ls.tfp[r] * agg).max(TINY);
+        let own = if (emp_e - 1.0).abs() < 1e-12 {
+            ls.tfp[r]
+        } else {
+            let base = ls.tfp_ref[r].max(TINY);
+            base * (ls.tfp[r].max(TINY) / base).powf(emp_e)
+        };
+        let tfp = (own * agg).max(TINY);
         for k in 0..nk {
             let i = r * nk + k;
             let dear = (ls.wage[k] / m.out_price[r].max(TINY)).max(TINY).powf(-eps);

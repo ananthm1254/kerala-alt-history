@@ -32,6 +32,7 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("tax.corp_rate", "tax.corp_rate", "set"),
     ("ration.price", "ration.issue_price", "ratio"),
     ("ration.offtake", "ration.offtake", "set"),
+    ("labour.emp_elasticity", "labour.emp_elasticity", "switch"),                 # 1962 builds R4 (V3-295)
     ("fsc.on", "fsc.on", "switch"),                                                # 1962 builds R1 (V3-292): the Food Security Corporation
     ("fsc.borrow_source", "fsc.borrow_source", "switch"),
     ("fsc.opening_capital_lakh", "fsc.opening_capital_lakh", "switch"),

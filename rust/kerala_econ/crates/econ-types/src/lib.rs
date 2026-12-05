@@ -88,6 +88,9 @@ pub struct LabourState {
     pub pipeline: Vec<Vec<f64>>,
     /// Productivity level by recipe, 1 at the cutover, and the cap the scarcest skill puts on output.
     pub tfp: Vec<f64>,
+    /// D-216: the productivity level of the first month, the base `labour.emp_elasticity` acts on (empty until then).
+    #[serde(default)]
+    pub tfp_ref: Vec<f64>,
     pub skill_cap: Vec<f64>,
     /// Educated share of the labour force and urban share of persons at the cutover.
     pub edu_idx0: f64,

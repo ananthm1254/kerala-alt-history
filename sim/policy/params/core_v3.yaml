@@ -7450,6 +7450,14 @@ levers:
     tier: policy
     unit: YYYY-MM
     value: "1961-12"
+  labour.emp_elasticity:
+    note: "V3-295 (1962 builds R4; econ_rs.mode 2): the elasticity of a plant's labour requirement to its productivity: 1 = all of a TFP gain saves labour (the 9B engine); less = part of the gain is taken as more staff per unit of output (work-sharing and under-employment in a labour-surplus economy, which the NSS counts as employed). Rust lever labour.emp_elasticity. Grounded on the BES/NSS rate: 8.8% (1960-61) and 9.0% (1965-66), flat while real NSDP grew 2.7% a year"
+    tier: calibration
+    unit: elasticity
+    value: 1.0
+    changes:
+    - from: 1962-01
+      value: 0.5
   econ_rs.align.sales:
     note: "Milestone 9C (D-171): factor on the Rust sales tax rate (tax.sales_rate) so its 1962 yield matches v3's (fiscal.py: kappa on the taxed goods, 72 lakh a month); the Rust tax falls on every consumer good, about 230 lakh a month at the same 5% rate. CALIBRATION from tools/recon_treasury_1962.py"
     tier: calibration
