@@ -56,8 +56,12 @@ def test_c2_poverty_and_unemployment_have_one_writer_each():
             pov_w.append(f.name)
         if pat_un.search(txt):
             un_w.append(f.name)
-    assert pov_w == ["households.py"], pov_w
-    assert un_w == ["households.py"], un_w
+    # One writer per mode: households.py on v3's own economy (econ_rs.mode 0 and 1); econ_rs_core.py when the Rust engine owns the economy (mode 2, V3-287),
+    # where households is among the cores `mode2_order` skips (ECON_STEPS), so no month has two writers.
+    assert pov_w == ["econ_rs_core.py", "households.py"], pov_w
+    assert un_w == ["econ_rs_core.py", "households.py"], un_w
+    from kerala_sim.core_v3 import tick
+    assert any(n.startswith("households.") for n in tick.ECON_STEPS), tick.ECON_STEPS
     # the politics core reads them only: it writes nothing named poverty or unemployment
     txt = (PKG / "politics_core.py").read_text(encoding="utf-8")
     assert "poverty" not in txt.replace("poverty_", "") or '["poverty"] =' not in txt

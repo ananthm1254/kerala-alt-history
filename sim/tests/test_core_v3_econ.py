@@ -136,10 +136,25 @@ def test_credit_deposit_ratio_stays_near_the_start(base):
     assert ratio.min() > 0.25 and ratio.max() < 0.40
 
 
-def test_banks_reserves_follow_deposits_by_open_market_operations(base):
-    L = base.ledger
+def test_banks_reserves_follow_deposits_by_open_market_operations(state):
+    # The OMO rule itself (V3-19): reserves held at the cutover ratio of deposits. With the SLR as a holding rule (V3-282, `bank.slr_enforce.on` 1, the
+    # default) the RBK stops buying the banks' paper at the SLR, so the ratio falls short from the 1964-09 rise to 25% (A4: the test read the old world).
+    lv = Levers.load()
+    lv.set("bank.slr_enforce.on", 0, "1961-12")
+    sim = build(state=state, levers=lv)
+    sim.run(N)
+    L = sim.ledger
     assert abs(L.p("bank", "reserves") / -L.p("bank", "deposits") - 0.1614) < 0.01  # V3-234: 0.135 of the old deposits, 0.161 of those less the small savings (the ratio is re-read after the relabelling)
     assert L.p("rbk", "gov_debt_dom") > 0 and L.p("bank", "gov_debt_dom") > 0
+
+
+def test_omo_stops_at_the_slr_when_the_slr_is_a_holding_rule(base):
+    L = base.ledger
+    D = -L.p("bank", "deposits")
+    assert float(base.L("bank.slr_enforce.on")) > 0.0 and float(base.L("bank.slr")) == pytest.approx(0.25)
+    assert L.p("bank", "gov_debt_dom") >= 0.25 * D - 1e-6                       # banks hold the SLR in paper
+    assert 0.12 < L.p("bank", "reserves") / D < 0.1614 + 0.01                   # the RBK did not buy paper below the SLR: reserves are short of the target, not above it
+    assert L.p("rbk", "gov_debt_dom") > 0
 
 
 def test_fiscal_year_one_matches_the_1961_averages(state, base):

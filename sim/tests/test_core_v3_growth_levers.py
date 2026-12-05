@@ -42,8 +42,20 @@ def test_baseline_inside_the_red_flag_bands():
 
 @pytest.mark.xdist_group("growth_package")
 def test_the_east_asia_package_grows_faster_and_employs_more():
-    Y, B = _years("pkg", PACKAGE), _years("base", {})
+    # A4 (1963 builds): the +1.5 point band was set before V3-279 (b), the development bank's crowd-in (`credit.dfi.crowd.on`), which draws the promoters'
+    # equity from own funds and so lowers the package's effect (the gap is 1.4 points with it, 1.6 without; found by switching each V3-275 to V3-282
+    # lever off in turn: only this one moves it). The band is kept as it was, on the old path set explicitly; the default engine's gap is the next test.
+    Y, B = _years("pkg_nocrowd", {**PACKAGE, "credit.dfi.crowd.on": 0}), _years("base", {})
     assert _g(Y) >= _g(B) + 0.015
+    assert Y["1971"]["q"] > 1.10 * B["1971"]["q"]
+    assert 0.03 <= Y["1971"]["u"] < B["1971"]["u"]
+
+
+@pytest.mark.xdist_group("growth_package")
+def test_the_east_asia_package_with_the_development_banks_crowd_in_still_grows_faster():
+    """The default engine (crowd-in on): the package still adds more than a point of growth and 10% to 1971 output. A guide, not the old band (see above)."""
+    Y, B = _years("pkg", PACKAGE), _years("base", {})
+    assert _g(Y) >= _g(B) + 0.012
     assert Y["1971"]["q"] > 1.10 * B["1971"]["q"]
     assert 0.03 <= Y["1971"]["u"] < B["1971"]["u"]
 

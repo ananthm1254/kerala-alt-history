@@ -65,7 +65,10 @@ def test_a_hartal_wave_costs_output_by_sector_vulnerability(wave, on):
     assert lost.max() > 0.01 and lost.max() <= 0.6
     assert lost[9] > lost[0] and lost[7] > lost[4]                                        # trade and factories lose more than rice and fisheries
     assert np.allclose(lost[phi > 0] / phi[phi > 0], (lost[phi > 0] / phi[phi > 0])[0], rtol=1e-9)
-    assert wave[1][-1]["gdp"] < on[1][-1]["gdp"]                                          # the loss reaches production (lagged a month)
+    # The loss reaches production (lagged a month). Real output is the measure (A4, 1963 builds): current-price GDP is 1.4-2.5% lower in the first year and
+    # then catches up as scarcity raises prices (+0.4% in month 36 on real output 1.4% lower), so the last month's nominal GDP does not show the loss.
+    assert wave[1][11]["gdp"] < on[1][11]["gdp"]
+    assert wave[1][-1]["q"].sum() < on[1][-1]["q"].sum() * 0.99
 
 
 def test_wave_raises_risk_premium_and_lowers_fdi(wave, on):
