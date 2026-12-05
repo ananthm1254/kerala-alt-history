@@ -113,3 +113,15 @@ def test_r1_grant_takeover_and_debt_ceiling_halt():
     assert t["fsc_takeover"] == 100.0
     sim, _, _ = _fsc_run(8, fsc__debt_ceiling_lakh=(50.0, "1961-12"), **kw)
     assert any(k == "fsc_debt" for k, _ in sim.m["halts"])
+
+
+# ---- R5: V3-265 (the v3 rice price cycle at a December cut) does not exist in the Rust paddy price
+def test_r5_rust_paddy_price_has_no_december_cut_drift():
+    sim = build(seed=1962, levers=Levers.load())
+    p = []
+    for _ in range(36):
+        sim.step()
+        p.append(sim.state.hist["rs_ration_cost_rel"])
+    dec = [p[i] for i in (11, 23, 35)]
+    assert all(abs(x - 1.0) <= 0.02 for x in dec), dec                              # v3's old path: 1.151, 1.099, 1.151
+    assert 0.97 < min(p) and max(p) < 1.03
