@@ -129,7 +129,13 @@ pub fn bond_room(cfg: &CompiledConfig, ledger: &LedgerMatrix, fin: &FinanceState
 /// Funds a Treasury cash shortfall: the banks first, then the central bank. Returns what the latter bought.
 /// (Households' small savings arrive earlier, through the portfolio.)
 pub fn fund_deficit(cfg: &CompiledConfig, ledger: &mut LedgerMatrix, fin: &mut FinanceState, levers: &[f64]) -> f64 {
-    let need = -ledger.get(Gov, Dep);
+    fund_deficit_reserving(cfg, ledger, fin, levers, 0.0)
+}
+
+/// `fund_deficit` with `reserved` of the Government row's deposits held by a public body of its own (the Food Security
+/// Corporation, D-215) that the Treasury may not spend.
+pub fn fund_deficit_reserving(cfg: &CompiledConfig, ledger: &mut LedgerMatrix, fin: &mut FinanceState, levers: &[f64], reserved: f64) -> f64 {
+    let need = -(ledger.get(Gov, Dep) - reserved);
     if need <= 0.0 {
         return 0.0;
     }

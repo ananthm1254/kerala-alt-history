@@ -196,6 +196,11 @@ pub struct CoreLevers {
     pub plan_scale: usize,
     pub ration_inkind: usize,
     pub ration_inkind_aid: usize,
+    pub fsc_on: usize,
+    pub fsc_source: usize,
+    pub fsc_capital: usize,
+    pub fsc_grant: usize,
+    pub fsc_takeover: usize,
     pub cover_excl_settled: usize,
     pub default_wave: usize,
     pub comp_share: usize,
@@ -281,7 +286,7 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 55] = [
+const ENGINE_LEVERS: [(&str, f64); 60] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -354,6 +359,15 @@ const ENGINE_LEVERS: [(&str, f64); 55] = [
     ("plan.scale", 1.0),
     ("ration.inkind_share", 0.0),
     ("ration.inkind_aid_share", 1.0),
+    // 1962 builds R1 (V3-292, D-215): the Food Security Corporation (Core v3's Act 20 of 1961, from 1 April 1962). 1 = the
+    // Corporation owns the ration's books: issue payments and procurement are its flows, not the Treasury's, and a loss is
+    // carried by its borrowing (`fsc.borrow_source` 0 banks, 1 Reserve Bank). Opening capital (Rs lakh, the equalisation
+    // account), a Government grant a month and a debt takeover (the month's amount) are the Treasury's levers on it.
+    ("fsc.on", 0.0),
+    ("fsc.borrow_source", 0.0),
+    ("fsc.opening_capital_lakh", 443.0),
+    ("fsc.grant_lakh", 0.0),
+    ("fsc.debt_takeover_lakh", 0.0),
     // Milestone 9C: 1 = the reserve cover's import bill leaves out the India rice leg settled in rupees (Core v3's
     // convertible-import denominator, finance._cover_rule); 0 = every import.
     ("fx.cover_excl_settled", 0.0),
@@ -650,6 +664,11 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         plan_scale: lever("plan.scale")?,
         ration_inkind: lever("ration.inkind_share")?,
         ration_inkind_aid: lever("ration.inkind_aid_share")?,
+        fsc_on: lever("fsc.on")?,
+        fsc_source: lever("fsc.borrow_source")?,
+        fsc_capital: lever("fsc.opening_capital_lakh")?,
+        fsc_grant: lever("fsc.grant_lakh")?,
+        fsc_takeover: lever("fsc.debt_takeover_lakh")?,
         cover_excl_settled: lever("fx.cover_excl_settled")?,
         default_wave: lever("bank.default_wave")?,
         comp_share: lever("own.comp_share")?,

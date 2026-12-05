@@ -246,11 +246,12 @@ class Sim:
         return {"label": s.label, "gdp": m["gdp"], "cpi": m["cpi"], "poverty": m["poverty"], "unemployment": m["unemp_rate"], "cover": m["cover"], "cover12": m["cover12"],
                 "ration_sales": m["ration_sales"], "ration_subsidy": m["ration_subsidy"], "assess_sum": float(sum(m["assess"].values())), "gov_nl": float(e["fiscal_balance"]),
                 "reserves": float(led[4][4]), "loans": float(led[3][5] + led[3][6]), "deposits": float(-led[3][1]), "revenue": m["revenue"], "C": m["C_total"],
-                "I": m["I_hh"] + m["Plan"], "X": float(e["export_value"]), "M": float(e["import_value"]), "hh_money": float(led[0][0] + led[0][1]),
-                "halt": m["halt"], "lic": m["lic"], "credit": None, "checks": chk, "notes": float(-led[4][0]), "bank_rate": m["bank_rate"], "inf": None, "gate": None, "rer": None,
+                "I": m["I_hh"] + m["Plan"], "X": float(e["export_value"]), "M": m["imports_total"], "hh_money": float(led[0][0] + led[0][1]),
+                "halt": m["halt"], "lic": m["lic"], "credit": m["credit"], "checks": chk, "notes": float(-led[4][0]), "bank_rate": m["bank_rate"], "inf": None, "gate": None, "rer": None,
                 "gov_need": m["gov_need"], "Pg": m["Pg"].copy(), "births": m.get("births"), "pop": float(s.cells.persons.sum()), "cap": float(s.sec.cap.sum()),
                 "inv_min": m["econ_rs_inv_min"], "firm_dep": float(led[1][1]), "firm_cur": float(led[1][0]), "hh_cur": float(led[0][0]), "gov_dep": float(led[2][1]),
-                "assess": dict(m["assess"]), "tax_ind_cash": 0.0, "sales_goods": None, "negative": chk["negative"], "bop_dR": 0.0, "rain_ratio": m.get("rain_ratio"),
+                "assess": dict(m["assess"]), "tax_ind_cash": m["tax_ind_cash"], "sales_goods": None, "negative": chk["negative"], "bop_dR": 0.0, "rain_ratio": m.get("rain_ratio"),
+                "annual_rs": m.get("annual_rs"), "ration_stock_months": m.get("ration_stock_months"),
                 "bank_capital": m["bank_capital"], "approval": m.get("approval"), "approval_class": m.get("approval_class"), "unrest": m.get("unrest"),
                 "unemp_cell": m["unemp_rate"], "pov_cell": m["pov_cell"].copy() if self.keep_cells else None, "P_floor": None}
 

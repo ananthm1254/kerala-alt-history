@@ -15,6 +15,7 @@ use econ_world as world;
 mod calibrate;
 mod directives;
 mod external;
+mod fsc;
 pub mod ensemble;
 mod capital;
 mod init;
@@ -1200,7 +1201,9 @@ impl Engine {
         (0..4).for_each(|a| delta[a] = held_after[a] - held_before[a]);
         external::class_rebalance(st, &class_portfolio, delta, folio.gold_import / gold_price.max(TINY), &gold_w);
         let chitty_lost = external::chitty_writeoff(cfg, st, levers[cfg.core.inf_writeoff]);
-        let monetised = fin::fund_deficit(cfg, &mut st.ledger, &mut st.finance, levers);
+        // 1962 builds R1 (D-215): the Food Security Corporation's month; its balance is kept out of the Treasury's financing.
+        let fsc_m = fsc::step(cfg, st, levers, hr.ration_paid, procurement, rates.bond);
+        let monetised = fin::fund_deficit_reserving(cfg, &mut st.ledger, &mut st.finance, levers, st.fsc.cash);
         let sterilised = fin::sterilise(cfg, &mut st.ledger, levers);
         let resolved = policy::resolve_banks(cfg, st, levers);
         m.banks = (0..nb)
@@ -1424,6 +1427,22 @@ impl Engine {
         out.rev_excise = excise;
         out.gov_transfers = transfers;
         out.gov_inkind_paid = inkind_paid;
+        out.ration_issued = d.ration_total;
+        out.ration_cost = cfg.ration_good.map_or(0.0, |g| d.ration_total * st.good_price[g]);
+        out.ration_stock = cfg.ration_good.map_or(0.0, |g| st.good_ration_stock[g]);
+        out.ration_entitled = if cfg.ration_good.is_some() { hh::ration_entitlement(cfg, st, levers).iter().sum() } else { 0.0 };
+        if fsc_m.on {
+            let stock_value = cfg.ration_good.map_or(0.0, |g| st.good_ration_stock[g] * st.good_price[g]);
+            out.fsc_cash = st.fsc.cash;
+            out.fsc_debt = st.fsc.debt;
+            out.fsc_result = fsc_m.result;
+            out.fsc_interest = fsc_m.interest;
+            out.fsc_borrowed = fsc_m.borrowed;
+            out.fsc_repaid = fsc_m.repaid;
+            out.fsc_grant = fsc_m.grant;
+            out.fsc_takeover = fsc_m.takeover;
+            out.fsc_net_worth = st.fsc.cash - st.fsc.debt + stock_value;
+        }
         if let Some(l) = local {
             if cfg.spatial.p.cell_feedback_on {
                 st.spatial.div_wage = spatial::by_division(cfg, &l.wage);
@@ -1528,6 +1547,13 @@ impl Engine {
         } else if st.fiscal.gdp0 <= 0.0 {
             st.fiscal.gdp0 = out.nominal_gdp;
             st.fiscal.revenue0 = out.fiscal_revenue;
+        }
+        if fsc_m.on {
+            // D-215: the Treasury's own books. The revenue rule above read the consolidated figure (its first-year base includes the
+            // ration); what is reported is net of the Corporation's issue payments, procurement and interest, plus the Treasury's grant.
+            out.fiscal_revenue -= hr.ration_paid;
+            out.fiscal_expenditure += fsc_m.grant - procurement - fsc_m.interest;
+            out.fiscal_balance = out.fiscal_revenue - out.fiscal_expenditure;
         }
         out.real_gdp =
             out.sector_output_real.iter().sum::<f64>() - used_real - hq_paid.1 + extra_va / st.cpi.max(TINY);

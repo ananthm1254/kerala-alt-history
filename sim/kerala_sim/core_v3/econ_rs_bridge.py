@@ -32,6 +32,11 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("tax.corp_rate", "tax.corp_rate", "set"),
     ("ration.price", "ration.issue_price", "ratio"),
     ("ration.offtake", "ration.offtake", "set"),
+    ("fsc.on", "fsc.on", "switch"),                                                # 1962 builds R1 (V3-292): the Food Security Corporation
+    ("fsc.borrow_source", "fsc.borrow_source", "switch"),
+    ("fsc.opening_capital_lakh", "fsc.opening_capital_lakh", "switch"),
+    ("fsc.grant_lakh", "fsc.grant_lakh", "switch"),
+    ("fsc.debt_takeover_lakh", "fsc.debt_takeover_lakh", "switch"),
     ("export.duty", "trade.export_duty", "sector"),
     ("trade.export_duty.*", "trade.export_duty.*", "set"),
     ("trade.export_quota.*", "trade.export_quota.*", "set"),
@@ -299,7 +304,37 @@ def lever_mirror(sim, cat: dict) -> tuple[list, list, list]:
                 unmapped.append((name, "moved after the cutover, no Rust counterpart in econ_rs_bridge.LEVER_MAP"))
     patches.update(composites(sim, cat, rd))
     align(sim, patches, rd)
+    fsc_sunset(sim, patches, rd)
     return [{"key": k, "value": float(v)} for k, v in sorted(patches.items())], directives, unmapped
+
+
+def fsc_sunset(sim, patches: dict, rd: dict) -> None:
+    """1962 builds R1 (V3-292): under the Food Security Corporation (fsc.on 1) a ration price the Government ordered below cost (v3's
+    ration.price moved, so the patch exists) lasts `food.ration.subsidy_sunset_months` and then resets to cost, the market price of the
+    ration good last month, unless renewed (`food.ration.subsidy_renewed_to`, a label: the clock holds until it passes). A new order
+    restarts the clock. With the lever 0, or no order, the Rust issue price stands."""
+    lv = sim.levers.t
+    if "fsc.on" not in lv or float(sim.L("fsc.on")) <= 0.0 or "food.ration.subsidy_sunset_months" not in lv:
+        return
+    n = int(round(float(sim.L("food.ration.subsidy_sunset_months"))))
+    cost = sim.state.hist.get("rs_ration_cost_rel")
+    key = "ration.issue_price"
+    if n <= 0 or cost is None or key not in patches:
+        return
+    h = sim.state.hist.setdefault("fsc_sunset", {"since": None, "v3p": None})
+    p3, idx, lab = float(sim.L("ration.price")), sim.n_month(), sim.state.label
+    if patches[key] >= cost * (1.0 - 0.005):
+        h["since"] = None
+        return
+    if h["since"] is None or h["v3p"] != p3:
+        h["since"], h["v3p"] = idx, p3
+    renewed = str(sim.L("food.ration.subsidy_renewed_to") or "") if "food.ration.subsidy_renewed_to" in lv else ""
+    if renewed and lab <= renewed:
+        h["since"] = idx
+        return
+    if idx - h["since"] >= n:
+        patches[key] = float(cost)
+        sim.state.hist["fsc_sunset_resets"] = sim.state.hist.get("fsc_sunset_resets", 0) + 1
 
 
 def audit(sim, unmapped: list) -> None:

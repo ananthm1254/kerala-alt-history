@@ -385,7 +385,9 @@ def _write(sim, eng, out) -> None:
     m["bank_rate"] = float(out["bank_rate"])
     m["bank_capital"] = float(sum(b.get("equity", 0.0) for b in out.get("banks", [])))
     m["X_s"] = np.asarray(out["sector_output_nom"], float) * 0.0 + float(out["export_value"]) / 13.0
-    m["imports_total"] = float(out["import_value"])
+    rep = "econ_rs.report.on" in sim.levers.t and float(sim.L("econ_rs.report.on")) > 0.0     # V3-290: the 1962 reporting gaps filled
+    # V3-291 (R3): v3's import bill counts the turnkey machinery that construction projects pay abroad (D-88), as the parity block does.
+    m["imports_total"] = float(out["import_value"]) + (float(out.get("construction_fx", 0.0)) if rep else 0.0)
     m["I_hh"] = float(out["investment"])
     m["I_real"] = m["I_hh"] / max(cpi_rel, 1e-9)
     # The Plan in v3's units (education reads it against Plan0): v3's cutover Plan times the Rust Plan against its first mode-2 month.
@@ -401,13 +403,76 @@ def _write(sim, eng, out) -> None:
     m["tax_ind_cash"] = 0.0
     m["ration_sales"] = m["ration_subsidy"] = 0.0
     m["credit"] = None
+    if rep:
+        _report(sim, eng, out)
     m["income_sources"] = np.array([float(out["hh_wage_income"]), float(out["public_wage_bill"]), float(out["hh_property_income"]),
                                     float(np.sum(m["econ_rs_input_remit"])), 0.0, 0.0])
-    m["econ_rs_out"] = {k: out[k] for k in ("ledger_max_row_err", "hh_reconciliation_err", "cum_hh_rounding_adj", "hh_class_recon_err")}
+    m["econ_rs_out"] = {k: out[k] for k in ("ledger_max_row_err", "hh_reconciliation_err", "cum_hh_rounding_adj", "hh_class_recon_err", "monetised_this_month")}
     m["econ_rs_inv_min"] = float(min(out.get("good_supply") or [0.0]))
     m["econ_rs_recipe_output"] = [float(x) for x in out["recipe_output"]]
     rec["parity"] = {"rs": {"gdp": m["gdp"], "cpi_rel": cpi_rel, "unemp": m["unemp_rate"], "cover": m["cover"], "poverty": m["poverty"]}}
     m["econ_rs_rec"] = rec
+
+
+def _fsc(sim, out) -> None:
+    """1962 builds R1 (V3-292): the Food Security Corporation's month into `m["fsc"]` and the indicator extras `m["ind_extra"]`. The
+    Treasury's ration subsidy line is the grant it pays the Corporation (0 by default); the loss the Corporation carries is `fsc_loss`.
+    A halt when its debt passes `fsc.debt_ceiling_lakh`."""
+    m = sim.m
+    f = {k: float(out[k]) for k in ("fsc_cash", "fsc_debt", "fsc_result", "fsc_interest", "fsc_borrowed", "fsc_repaid", "fsc_grant", "fsc_takeover", "fsc_net_worth")}
+    f["fsc_loss"] = m["ration_subsidy"]                                            # cost less sales, before this function turns it into the Treasury's line
+    m["fsc"] = f
+    m["ration_subsidy"] = f["fsc_grant"]
+    ent = float(out["ration_entitled"])
+    m["ind_extra"] = {**{k: v for k, v in f.items()}, "ration_sales_lakh": m["ration_sales"], "ration_cost_lakh": m["ration_cost"],
+                      "ration_procurement_lakh": float(out["gov_procurement"]), "ration_stock_months": float(out["ration_stock"]) / ent if ent > 1e-12 else None}
+    ceil = float(sim.L("fsc.debt_ceiling_lakh")) if "fsc.debt_ceiling_lakh" in sim.levers.t else 0.0
+    if ceil > 0.0 and f["fsc_debt"] > ceil:
+        m.setdefault("halts", []).append(("fsc_debt", f"the Food Security Corporation's debt Rs {f['fsc_debt']:,.0f} lakh is over its ceiling Rs {ceil:,.0f} lakh "
+                                          f"(Treasury grant, debt takeover or a dearer ration price are the Government's answers)"))
+
+
+def _report(sim, eng, out) -> None:
+    """V3-290 (R2): the mode-2 reporting gaps. The Rust month's own figures in v3's names (m keys that stayed 0 or None in 9B):
+    the ration (sales = the issue payments; cost = the units issued at the good's market price; subsidy = cost less sales, signed as in
+    v3; procurement = the Treasury's cash purchases; stock cover in months), indirect tax cash (sales tax, abkari excise, tariff and the
+    export duties), bank credit to firms, and the year-annual outputs the Rust month can own (trailing-12-month real growth (from month 24), between-cell Gini,
+    rice tonnes, remittances, the current account). `m["annual_rs"]` holds the second group; a column with no owner is not written."""
+    m, st, h = sim.m, sim.state, sim.state.hist
+    m["ration_sales"] = float(out["rev_ration"])
+    m["ration_cost"] = float(out["ration_cost"])
+    m["ration_subsidy"] = m["ration_cost"] - m["ration_sales"]
+    m["proc"], m["M_gov"] = float(out["gov_procurement"]), float(out["gov_inkind_paid"])
+    paddy = _catalogue(sim, eng)["goods"].index("paddy_rice") if "paddy_rice" in _catalogue(sim, eng)["goods"] else None
+    if paddy is not None:
+        h["rs_ration_cost_rel"] = float(out["good_prices"][paddy]) / 1.0                # the ration good's base price is 1 (kerala_full goods.toml)
+    ent = float(out["ration_entitled"])
+    m["ration_stock_months"] = float(out["ration_stock"]) / ent if ent > 1e-12 else None
+    if "fsc.on" in sim.levers.t and float(sim.L("fsc.on")) > 0.0:
+        _fsc(sim, out)
+    m["tax_ind_cash"] = float(out["rev_sales_tax"] + out["rev_excise"] + out["rev_tariff"] + out["export_duty_revenue"] + out["slide_duty_revenue"])
+    banks = out.get("banks") or []
+    loans = float(sum(b.get("loans", 0.0) for b in banks))
+    m["credit"] = {"loans": loans, "new_wc": float(sum(b.get("new_wc", 0.0) for b in banks)), "new_term": float(sum(b.get("new_term", 0.0) for b in banks)),
+                   "room": float(sum(b.get("credit_room", 0.0) for b in banks)), "wc_rate": float(np.mean([b.get("wc_rate", 0.0) for b in banks])) if banks else None,
+                   "npl": float(np.mean([b.get("npl_ratio", 0.0) for b in banks])) if banks else None, "source": "rust"}
+    ring = h.setdefault("rs_real_ring", [])
+    ring.append(float(out["real_gdp"])); del ring[:-24]
+    base = float(st.sc.setdefault("rs_real_gdp0", float(out["real_gdp"])))
+    pers = np.asarray(st.cells.persons, float)
+    pc = np.asarray(st.cells.cons, float)[pers > 0] / pers[pers > 0]
+    wts = pers[pers > 0]
+    o = np.argsort(pc)
+    cw, cx = np.cumsum(wts[o]) / wts.sum(), np.cumsum(wts[o] * pc[o]) / max(float((wts * pc).sum()), 1e-12)
+    gini = float(1.0 - np.sum((cw - np.concatenate(([0.0], cw[:-1]))) * (cx + np.concatenate(([0.0], cx[:-1])))))
+    cat = _catalogue(sim, eng)
+    paddy = cat["goods"].index("paddy_rice") if "paddy_rice" in cat["goods"] else None
+    rice = float(sum(q for q, g in zip(out["recipe_output"], cat["recipe_output_good"]) if g == paddy)) * 100.0 if paddy is not None else None
+    remit = float(np.sum(m["econ_rs_input_remit"]))
+    m["annual_rs"] = {"real_gdp": float(out["real_gdp"]), "real_gdp_index": float(out["real_gdp"]) / max(base, 1e-12),
+                      "real_growth_12m": float(sum(ring[-12:]) / sum(ring[:12]) - 1.0) if len(ring) == 24 else None,
+                      "gini_between_cells": gini, "rice_tonnes": rice, "remittances_lakh": remit,
+                      "current_account_lakh": float(out["export_value"]) - m["imports_total"] + remit + float(out["ext_aid_grant"]) - float(out["ext_interest"])}
 
 
 def checks(sim) -> dict:

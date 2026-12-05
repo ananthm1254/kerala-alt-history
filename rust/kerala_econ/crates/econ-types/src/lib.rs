@@ -390,6 +390,19 @@ pub struct FinanceState {
     pub fdi_util_ema: Vec<f64>,
 }
 
+/// 1962 builds R1 (D-215): the Food Security Corporation's books, memo accounts inside the Government row of the ledger.
+/// `cash` is the Corporation's own balance (reserved from the Treasury's deposits), `debt` what it owes the banks or the
+/// Reserve Bank (bonds in the Government row's GovBond), `capital0` its opening capital.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct FscState {
+    pub started: bool,
+    pub cash: f64,
+    pub debt: f64,
+    pub capital0: f64,
+    pub cum_surplus: f64,
+    pub cum_interest: f64,
+}
+
 /// State of the fiscal rule, the pay index and the plan envelope.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct FiscalState {
@@ -556,6 +569,8 @@ pub struct EconState {
     pub cpi_ring: [f64; RING],
     pub wage_index: f64,
     pub fiscal: FiscalState,
+    #[serde(default)]
+    pub fsc: FscState,
     /// Share of last month's demand for each good that was not met.
     pub good_unmet: Vec<f64>,
     /// Food import bill of last month, held back from capital-goods imports.
@@ -872,6 +887,25 @@ pub struct MonthlyOutput {
     pub gov_transfers: f64,
     /// Milestone 9C: the paid part of the ration's in-kind foodgrain (`ration.inkind_share`), Rs lakh.
     pub gov_inkind_paid: f64,
+    /// V3-290 (D-213): the ration issued this month (units of the ration good) and its value at the good's market price (Rs lakh);
+    /// the economic subsidy is `ration_cost` less `rev_ration`.
+    pub ration_issued: f64,
+    pub ration_cost: f64,
+    /// Closing ration stock and the month's entitlement (units), for the stock cover in months.
+    pub ration_stock: f64,
+    pub ration_entitled: f64,
+    /// D-215: the Food Security Corporation (`fsc.on`): its balance, debt, the month's operating result (issue payments less
+    /// procurement and interest, before borrowing), interest, borrowing, repayment, grant and debt takeover, and its net worth
+    /// (opening capital plus cumulative result and grants, ration stock at the market price).
+    pub fsc_cash: f64,
+    pub fsc_debt: f64,
+    pub fsc_result: f64,
+    pub fsc_interest: f64,
+    pub fsc_borrowed: f64,
+    pub fsc_repaid: f64,
+    pub fsc_grant: f64,
+    pub fsc_takeover: f64,
+    pub fsc_net_worth: f64,
     /// Division wage premia and price levels the cells were given next month (`spatial.cell_feedback_on`).
     pub division_wage_premium: Vec<f64>,
     pub division_price_rel: Vec<f64>,

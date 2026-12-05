@@ -186,7 +186,8 @@ base_wage_rs_by_division = { agri_fishery_workers = 33, elementary_headload = 36
 # their 1961 workforce (agriculture and fishing 36%, headload 21%, artisans 14.5% of working-age persons x participation)
 # at 10% unemployment; the wage bills are unchanged. The figures above are the solve's starting point.
 wage_solve_divisions = ["agri_fishery_workers", "elementary_headload", "traditional_artisans"]
-wage_solve_unemp = 0.10
+# 1962 builds R3 (D-214, V3-291): 0.10 -> 0.05, so the first mode-2 month reads v3's cell rate at the cut (8.9%) in place of 11.2%.
+wage_solve_unemp = 0.05
 # Milestone 9.5 (D-212; ASSUMPTION): above 18% general unemployment the CPI pass-through into wages tapers,
 # 1 / (1 + 3 (u - 0.18)), to no less than a quarter of itself (bounds the cost-plus wage-price loop of D-192/D-206).
 u_index_damp_start = 0.18
