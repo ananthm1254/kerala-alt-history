@@ -22,6 +22,12 @@ def _add(label: str, n: int) -> str:
     return f"{m // 12}-{m % 12 + 1:02d}"
 
 
+def _log(sim, text: str) -> None:
+    """The month's events go to the legislature's log (politics-only sims have no legislature: dropped)."""
+    if getattr(sim, "legislature", None) is not None:
+        sim.legislature.log.append(text)
+
+
 def _months(label: str) -> int:
     return int(label[:4]) * 12 + int(label[5:7])
 
@@ -48,7 +54,7 @@ def byelections(sim, pc) -> None:
     for seat, mem in sorted(pw.members.items()):
         if mem.get("pid") in dead and seat not in have:
             book["pending"].append({"seat": seat, "pid": mem["pid"], "vacated": label})
-            sim.legislature.log.append(f"{label}: {seat} falls vacant: its member died")
+            _log(sim, f"{label}: {seat} falls vacant: its member died")
     if not book["pending"]:
         return
     lag, art50 = int(sim.L("politics.byelection.months")), int(sim.L("politics.byelection.art50_months"))
@@ -57,7 +63,7 @@ def byelections(sim, pc) -> None:
         due = _add(v["vacated"], lag)
         if _months(term_end(pw, pc.elections)) - _months(v["vacated"]) <= art50:
             book["done"].append({**v, "held": None, "rule": "Art. 50"})
-            sim.legislature.log.append(f"{label}: {v['seat']} stays vacant: the Assembly's term ends within {art50} months (Art. 50)")
+            _log(sim, f"{label}: {v['seat']} stays vacant: the Assembly's term ends within {art50} months (Art. 50)")
             continue
         if due > label:
             keep.append(v)
@@ -69,7 +75,7 @@ def byelections(sim, pc) -> None:
                "margin": float(out["margin"]), "turnout": float(out["turnout"])}
         book["done"].append(rec)
         sim.m.setdefault("byelections", []).append(rec)
-        sim.legislature.log.append(f"{label}: by-election in {v['seat']}: {out['winner']} ({out['party']}) wins with {out['share']:.1%}, turnout {out['turnout']:.1%}")
+        _log(sim, f"{label}: by-election in {v['seat']}: {out['winner']} ({out['party']}) wins with {out['share']:.1%}, turnout {out['turnout']:.1%}")
     book["pending"] = keep
 
 
@@ -96,7 +102,7 @@ def january_roll(sim, pc) -> None:
     E.class_share = ks / np.maximum(ks.sum(axis=1, keepdims=True), 1e-300)
     h["roll_base"] = now.copy()
     h.setdefault("roll_log", []).append({"label": sim.state.label, "electors": float(E.W.sum())})
-    sim.legislature.log.append(f"{sim.state.label}: the January roll revision: {float(E.W.sum()):,.0f} electors")
+    _log(sim, f"{sim.state.label}: the January roll revision: {float(E.W.sum()):,.0f} electors")
 
 
 def house_vacancies(sim, leg) -> None:
