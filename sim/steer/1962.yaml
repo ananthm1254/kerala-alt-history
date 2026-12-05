@@ -26,5 +26,9 @@ directives:
   # (1963 builds A5). Halt 1, 2 (a): talks with the US and the World Bank on Third Plan project credit (text only, nothing drawn in 1962);
   # 3 (a) Plan tranche 1962-63 at the 1961 level (plan.scale 1.0, unchanged); 4 (a) no new tax; 6 (a) the Planning Board drafts the Third
   # Plan (terms: size 1.0-1.5 x the Second Plan's real level; power, industry, exports; outline at the October halt; adoption June 1963).
+  # Halt 2 (October), user 2026-12-06: sympathetic neutrality; Pattom appeals to India and China to cease fighting and settle by diplomacy, and
+  # offers the Kingdom as mediator if both wish; the CPK is not divided and declares solidarity with China (canon text); approval left to the
+  # engine (no opinion event); India's war economy on the engine's own path; the Third Plan outline (seven structural pillars, about 2.0x,
+  # cover above 3 months binding) published in December, size and levers settled at the June 1963 halt. No engine directive.
   - {id: devaluation-1962-09, set_param: fx.border_mult, value: 1.15, from: "1962-09", reason: "user 2026-12-06, 1962 halt 1, 1 (a): 15% devaluation from September 1962"}
 shocks: []

@@ -267,3 +267,22 @@ After the devaluation, exports rose about a fifth. Prices rose 0.3%, which is un
    than these figures show. Cover is the limit: at 1.5 it falls towards 3.3 months by 1965.
 
 Recommended: 1 (a), 2 (a), 3 (a), 4 (a).
+
+### Halt 2 answered (user, 2026-12-06)
+- **Sympathetic neutrality.** Pattom appeals to India and China to cease fighting and settle by diplomacy, and offers the Kingdom as
+  mediator if both wish.
+- **The CPK is united and declares solidarity with China** (canon text). The user rejected the divided-meeting proposal.
+- **Approval:** left to the engine.
+- **India's war economy:** the engine's own path.
+- **The Third Plan outline** as proposed, after the user's direction: "much larger", "one of the fastest growing economies in the world",
+  "structural changes as well".
+  - Seven pillars, about 2.0 times the Second Plan's real level, reserve cover above 3 months binding.
+  - Published in December; settled at the June 1963 halt after the 1963 builds (A10, A12) and a Neon design.
+
+The look-ahead with money only, from October to 1967:
+
+| Plan size | GDP 1967 (Rs lakh) | Reserve cover, Dec 1967 | Prices, Dec 1967 |
+|---|---|---|---|
+| 2.0 | 88,652 | 1.59 months | 512 |
+| 2.5 | 89,047 | 1.59 months | 534 |
+| 3.0 | 88,327 | 1.70 months | 550 |
