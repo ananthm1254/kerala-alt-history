@@ -63,9 +63,13 @@ pub(crate) struct Works {
     pub mothballed: usize,
     pub scrapped: usize,
     pub scrapped_value: f64,
+    /// D-240: bridging loans drawn this month (Rs lakh).
+    pub bridged: f64,
     pub material_fill: f64,
     /// D-232: `construction.company_plant_fix` is on this month.
     pub company_plant: bool,
+    /// D-240: `construction.bridge_loan` is on this month.
+    pub bridge: bool,
 }
 
 /// Persons the running projects' crews need at full speed.
@@ -185,6 +189,19 @@ pub(crate) fn start_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mont
         // After a stall only part of the crew is kept on site.
         if p.stall_months > 0 {
             v = v.min(burn);
+        }
+        // D-240 (`construction.bridge_loan`): a company short of a month's cost for a project under way borrows the gap as a term loan,
+        // the work done standing as collateral (its plant and the project's spend, times its leverage cap, less its debts). Without it a
+        // new company (no plant yet) cannot borrow, and a project 99% done is mothballed and scrapped for want of 1%.
+        if w.bridge && p.owner == 0 && cash[p.company] < full {
+            let c = &st.finance.companies[p.company];
+            let room = c.max_leverage * (firms::capital_value(cfg, c) * st.cpi.max(TINY) + p.spent) - c.wc_loan - c.term_loan;
+            let need = (full - cash[p.company]).min(room.max(0.0));
+            if need > 1e-9 {
+                crate::capital::lend(st, p.company, need, true);
+                cash[p.company] += need;
+                w.bridged += need;
+            }
         }
         let funds = match p.owner {
             0 => cash[p.company],

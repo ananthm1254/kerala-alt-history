@@ -126,6 +126,10 @@ pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &Mon
     let ext = m.external;
     ls.months += 1;
 
+    // D49: a pipeline for each edge added after a snapshot (the factory-entry routes).
+    while ls.pipeline.len() < l.edges.len() {
+        ls.pipeline.push(vec![0.0; l.edges[ls.pipeline.len()].lag]);
+    }
     // Supply: arrivals from training, then population and participation.
     for (e, edge) in l.edges.iter().enumerate() {
         let ring = &mut ls.pipeline[e];
@@ -239,15 +243,27 @@ pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &Mon
     // Mobility: the surplus of a division (unemployed and informal) moves along its edges.
     let rate = |k: usize| ls.unemployed[k] / ls.lf[k].max(TINY);
     let expected = |k: usize| (ls.wage[k] * (1.0 - rate(k)).max(TINY)).ln();
-    if ls.edge_ratio0.len() != l.edges.len() {
+    if ls.edge_ratio0.is_empty() {
         ls.edge_ratio0 = l.edges.iter().map(|e| expected(e.to) - expected(e.from)).collect();
     }
+    // D49: edges added after a snapshot (the factory-entry routes) take their baseline and pipeline when first seen; the old ones keep theirs.
+    while ls.edge_ratio0.len() < l.edges.len() {
+        let e = &l.edges[ls.edge_ratio0.len()];
+        ls.edge_ratio0.push(expected(e.to) - expected(e.from));
+    }
+
     let mut leaving = vec![0.0; nk];
     let mut moves = vec![0.0; l.edges.len()];
     for (e, edge) in l.edges.iter().enumerate() {
         let x = expected(edge.to) - expected(edge.from) - ls.edge_ratio0[e];
         let pull = l.p.mobility_base + edge.elast * x + l.p.shortage_pull * (1.0 - ls.rho[edge.to]);
-        let scale = if edge.upgrading { levers[c.train_scale].max(0.0) } else { 1.0 };
+        let scale = if edge.factory {
+            levers[c.factory_entry].max(0.0)
+        } else if edge.upgrading {
+            levers[c.train_scale].max(0.0)
+        } else {
+            1.0
+        };
         moves[e] = edge.max_flow * pull.clamp(0.0, 1.0) * scale;
         leaving[edge.from] += moves[e];
     }
@@ -277,7 +293,7 @@ pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &Mon
         let thr = d.u_threshold;
         let psi = 1.0 / (1.0 + (p.kappa * (u - thr)).exp());
         let tight = psi * p.phi_u * (thr / u.max(0.015) - 1.0).max(0.0);
-        let g = (p.phi_pi * damp * m.pi_year + p.g_surp0 + tight + p.phi_tfp * ls.tfp_growth
+        let g = (p.phi_pi * levers[c.index_scale].max(0.0) * damp * m.pi_year + p.g_surp0 + tight + p.phi_tfp * ls.tfp_growth
             + p.phi_union * militancy * d.union_baseline)
             / 12.0;
         ls.wage[k] = (ls.wage[k] * (1.0 + g)).max(levers[c.min_wage_rel] * m.cpi);

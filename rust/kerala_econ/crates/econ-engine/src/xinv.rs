@@ -211,3 +211,42 @@ pub fn note_finished(cfg: &CompiledConfig, st: &mut EconState, recipe: usize, re
     st.xinv.xw[recipe] = (xw - real * share).max(0.0);
     note_units(st, recipe, real / firms::capital_per_unit(cfg, recipe).max(TINY) * share, 1);
 }
+
+/// D48 (D-235, `tfp.learn_on`): the experience anchor of a line, six months of one pioneer plant's output at normal utilisation
+/// (Neon, `neon-answers-1.md` 1.1), or of its baseline plant if larger.
+fn learn_q0(cfg: &CompiledConfig, st: &EconState, levers: &[f64], r: usize) -> f64 {
+    6.0 * cfg.firms.target_utilisation * st.book.cap0.get(r).copied().unwrap_or(0.0).max(pioneer_units(cfg, levers, r)).max(TINY)
+}
+
+/// D48 (D-235): adds the month's output of each export line to its experience (after production).
+pub fn learning_note(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]) {
+    if levers[cfg.core.learn_on] < 0.5 {
+        return;
+    }
+    let nr = cfg.recipes.len();
+    if st.learn_q.len() != nr {
+        st.learn_q = vec![0.0; nr];
+    }
+    for r in 0..nr {
+        if world::book_row(cfg, levers, r).is_some() {
+            st.learn_q[r] += st.rec_output[r].max(0.0);
+        }
+    }
+}
+
+/// D48 (D-235, `tfp.learn_on`): the learning curve of each export (book) line, Wright's law on cumulative output: a level factor on its
+/// labour productivity `((Q0 + Q) / Q0)^(-log2 tfp.learn_progress)`, capped at `tfp.learn_cap`; Q its output since the lever came on.
+pub fn learning_level(cfg: &CompiledConfig, st: &EconState, levers: &[f64], tfp: &mut [f64]) {
+    let l = &cfg.core;
+    if levers[l.learn_on] < 0.5 || st.learn_q.len() != cfg.recipes.len() {
+        return;
+    }
+    let b = -levers[l.learn_pr].clamp(0.5, 1.0).log2();
+    let cap = levers[l.learn_cap].max(1.0);
+    for r in 0..cfg.recipes.len() {
+        if st.learn_q[r] > 0.0 && world::book_row(cfg, levers, r).is_some() {
+            let q0 = learn_q0(cfg, st, levers, r);
+            tfp[r] *= ((q0 + st.learn_q[r]) / q0).powf(b).min(cap);
+        }
+    }
+}

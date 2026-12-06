@@ -8248,6 +8248,14 @@ levers:
     changes:
     - from: 1963-01
       value: 1
+  construction.bridge_loan:
+    note: "D-240 (engine fault fix; econ_rs.mode 2): 1 = project finance: an ordered company project is lent against the plant it will be, within the company's leverage cap (the coverage test waived), and a project under way short of a month's cost draws a bridging term loan against the work done; 0 = the 1962 rule, under which a company with no plant could borrow nothing, an order was cut to its own cash, and a project 99% done was mothballed and scrapped for want of 1% (dummy Vizhinjam port, tests/dummy_clusters_ports.rs). OFF before 1963-01 so the approved 1962 replays exactly"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
   export.fund_gap:
     note: "D48 (D-233; econ_rs.mode 2; the export-led manufacturing road, a Plan-halt policy choice): 1 = an open export line whose export pull is positive orders its whole plant gap (held to export.max_growth and the small-base floor), so a small or new line can grow; 0 = the D46 rule, investment of invest_kappa x pull of the line's existing plant, under which a line of a few units stays a few units. Off by default"
     tier: policy
@@ -8263,6 +8271,46 @@ levers:
     tier: policy
     unit: /yr
     value: -1.0
+  credit.export_lc:
+    note: "D48 (D-234; econ_rs.mode 2; Plan-halt policy choice): the share of a company's export-pulled investment that lenders finance outside the leverage and debt-coverage gates, the export order book (letter of credit) standing as collateral, as in Korea from 1961. 0 = off (default)"
+    tier: policy
+    unit: share
+    value: 0.0
+  tfp.learn_on:
+    note: "D48 (D-235; econ_rs.mode 2): 1 = each export (book) line's labour productivity rises with its plant (a proxy for cumulative output) at tfp.learn_progress per doubling, capped at tfp.learn_cap. Off by default"
+    tier: policy
+    unit: switch
+    value: 0
+  tfp.learn_progress:
+    note: "D48 (D-235): progress ratio of the export lines' learning curve (labour cost per unit after a doubling of the plant). Dutton and Thomas (1984), 108 studies: mostly 0.75-0.90, mode 0.81-0.82; 0.85 since it applies to labour cost only (ESTIMATE)"
+    tier: calibration
+    unit: ratio
+    value: 0.85
+  tfp.learn_cap:
+    note: "D48 (D-235): the most the learning curve multiplies a line's labour productivity (ESTIMATE 2.0: about the rise of Korean manufacturing labour productivity in 1963-72 net of capital deepening; check against Neon's answer)"
+    tier: calibration
+    unit: x
+    value: 2.0
+  labour.index_scale:
+    note: "D48 (D-236; econ_rs.mode 2; Plan-halt policy choice): an incomes policy or tripartite pact: multiplies the price pass-through into wages (0.70) while set. 1 = none (default); its political cost is set at the halt"
+    tier: policy
+    unit: x
+    value: 1.0
+  credit.max_growth:
+    note: "D49 (D-237; econ_rs.mode 2; Plan-halt policy choice): the banks' credit-growth ceiling a year; below 0 = the engine's 0.18 (default). Financial deepening (Korea after the 1965 interest reform: bank credit grew 30-50% a year) raises it"
+    tier: policy
+    unit: /yr
+    value: -1.0
+  export.book_kerala:
+    note: "D49 (D-238; econ_rs.mode 2; Plan-halt policy choice): 1 = Kerala's own export lines join the export book: rubberwood plywood, cotton textiles, aluminium on hydro power, ship hulls, precision tools, petrochemicals, hotels for foreign tourists. Off by default"
+    tier: policy
+    unit: switch
+    value: 0
+  labour.factory_entry:
+    note: "D49 (D-239; econ_rs.mode 2; Plan-halt policy choice): FTZ-style factory-entry courses: scales two routes, the farm surplus into factory craft (up to 1.2% a month) and the unskilled into plant operation (1.0%), three months' lag (ESTIMATES). 0 = closed (default), 1 = full"
+    tier: policy
+    unit: x
+    value: 0.0
   export.inv_on:
     note: "D46 (export-led investment, D-231, V3-372; econ_rs.mode 2): 1 = export margin pulls investment: for each open, unlocked book line the export profit (the net export price less live unit cost, on the home profit's basis) adds an expansion wish on incremental capacity up to the market-access ceiling (projected over the build time), price takers only; pioneer plants for open lines with no plant; lenders weigh the export margin; the FDI pool and the development bank (with the export test) favour export lines. Needs trade.eo_book_on. OFF before 1963-01"
     tier: policy

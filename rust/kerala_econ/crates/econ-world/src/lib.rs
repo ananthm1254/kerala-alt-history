@@ -483,10 +483,24 @@ pub const BOOK_GROUPS: [(&str, f64, f64); 4] = [
 ];
 
 /// The book row of a recipe, if it has one and its good can be sold abroad.
+/// D49 (D-238, `export.book_kerala`): Kerala's own export lines (light group; export orientation of added plant, ESTIMATES): rubberwood
+/// plywood 0.60 (Korea's plywood was 10% of its 1970 exports), cotton textiles 0.40, aluminium 0.50 (Kerala sold surplus hydro power to
+/// Madras in the 1960s; Norway's path), ship hulls 0.60, precision tools 0.30, petrochemicals 0.30, hotels for foreign tourists 0.35.
+pub const BOOK_KERALA: [(&str, f64, usize); 7] = [
+    ("wood_plywood_paper", 0.60, 3),
+    ("textile_mill_1961", 0.40, 3),
+    ("alupuram_smelter", 0.50, 3),
+    ("cochin_shipyard_hull", 0.60, 3),
+    ("hmt_precision_tools", 0.30, 3),
+    ("petrochem_cracker", 0.30, 3),
+    ("tourism_hospitality", 0.35, 3),
+];
+
 pub fn book_row(cfg: &CompiledConfig, levers: &[f64], r: usize) -> Option<(f64, usize)> {
     let rec = &cfg.recipes[r];
     let wide = levers[cfg.core.xi_wide] > 0.5;
-    let row = BOOK.iter().chain(BOOK_WIDE.iter().filter(|_| wide)).find(|x| x.0 == rec.id)?;
+    let kerala = levers[cfg.core.xi_kerala] > 0.5;
+    let row = BOOK.iter().chain(BOOK_WIDE.iter().filter(|_| wide)).chain(BOOK_KERALA.iter().filter(|_| kerala)).find(|x| x.0 == rec.id)?;
     let g = &cfg.goods[rec.output];
     (rec.mode == econ_config::Mode::DemandLed && g.exportable && cfg.world.of_good[rec.output].is_some()).then_some((row.1, row.2))
 }
@@ -496,6 +510,16 @@ pub fn book_row(cfg: &CompiledConfig, levers: &[f64], r: usize) -> Option<(f64, 
 pub fn book_update(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]) {
     if levers[cfg.core.eo_book] < 0.5 && levers[cfg.core.imp_struct] < 0.5 {
         return;
+    }
+    // D49 (D-238): Kerala's own lines are base recipes (no path unlocks them): the lever opens them to the book.
+    if levers[cfg.core.xi_kerala] > 0.5 {
+        for (id, _, _) in BOOK_KERALA {
+            if let Some(r) = cfg.recipe_id(id) {
+                if !st.unlocked.contains(&r) {
+                    st.unlocked.push(r);
+                }
+            }
+        }
     }
     let (nr, ng) = (cfg.recipes.len(), cfg.goods.len());
     if st.book.start < 0 || st.book.cap0.len() != nr {

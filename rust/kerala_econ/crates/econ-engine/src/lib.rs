@@ -349,7 +349,8 @@ impl Engine {
         let ext = bincode::serialize(&self.st.ext()).map_err(|e| EconError::Snapshot(e.to_string()))?;
         let ext2 = bincode::serialize(&self.st.book).map_err(|e| EconError::Snapshot(e.to_string()))?;
         let ext3 = bincode::serialize(&self.st.xinv).map_err(|e| EconError::Snapshot(e.to_string()))?;
-        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3].concat())
+        let ext4 = bincode::serialize(&self.st.learn_q).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4].concat())
     }
 
     /// Adds companies from `[[company]]` blueprints (an Act or a new project). Their opening money is paid in by
@@ -488,6 +489,10 @@ impl Engine {
                 // D46: the third extension block (a snapshot before D46 has none: defaults).
                 if let Ok(x) = bincode::deserialize_from::<_, econ_types::ExtState3>(&mut cur) {
                     st.xinv = x;
+                    // D48: the fourth extension block (a snapshot before D48 has none: empty).
+                    if let Ok(q) = bincode::deserialize_from::<_, Vec<f64>>(&mut cur) {
+                        st.learn_q = q;
+                    }
                 }
             }
         } else {
@@ -719,6 +724,7 @@ impl Engine {
             lab::clear(cfg, &mut st.labour, levers, &inputs);
             let mut tfp = lab::effective_tfp(cfg, &st.labour, &st.hh_persons);
             plan::infra_level(cfg, st, levers, &mut tfp);
+            xinv::learning_level(cfg, st, levers, &mut tfp);
             for i in 0..nr {
                 mgmt[i] *= tfp[i] * st.labour.skill_cap[i];
             }
@@ -785,6 +791,7 @@ impl Engine {
             })
             .collect();
         world::book_update(cfg, st, levers);
+        xinv::learning_note(cfg, st, levers);
         {
             // D46 (D-231): the export margin, its pull, the access ceiling and the pioneer candidates, before the book prices its orders.
             let (_, term_rate) = fin::lending_rates(cfg, levers, 0.0);
@@ -836,7 +843,7 @@ impl Engine {
         });
         capital::foreign_investment(cfg, st, levers, &mut m, power, lost_days.iter().sum());
         // Construction projects: crew, machinery and design at the speed crew and money allow.
-        let mut w = works::Works { seed: self.seed, company_plant: levers[cfg.core.cons_plant_fix] > 0.5, ..Default::default() };
+        let mut w = works::Works { seed: self.seed, company_plant: levers[cfg.core.cons_plant_fix] > 0.5, bridge: levers[cfg.core.cons_bridge] > 0.5, ..Default::default() };
         if works_on {
             works::start_month(cfg, st, &mut m, &mut w);
         }
@@ -1627,6 +1634,7 @@ impl Engine {
             (out.unemp_total, out.unemp_gen, out.unemp_ed) = lab::rates(cfg, ls);
             let mut tfp = lab::effective_tfp(cfg, ls, &st.hh_persons);
             plan::infra_level(cfg, &*st, levers, &mut tfp);
+            xinv::learning_level(cfg, &*st, levers, &mut tfp);
             let (mut num, mut den) = (0.0, 0.0);
             for (i, r) in cfg.recipes.iter().enumerate() {
                 num += tfp[i] * p.output[i] * cfg.goods[r.output].base_price;

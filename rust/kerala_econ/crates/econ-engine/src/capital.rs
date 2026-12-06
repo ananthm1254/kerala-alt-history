@@ -655,7 +655,14 @@ pub(crate) fn invest(
         let own = firms::own_funds(cfg, &st.finance.companies[k], term_rate);
         let (limit, gain, due) =
             underwrite(cfg, st, m, k, &[(p.recipe, p.capex)], &margin, term_rate, cfg.underwriting.dscr_min);
-        let loan = (p.capex - own).max(0.0).min(firms::leverage_room(cfg, &st.finance.companies[k])).min(limit);
+        // D-240 (`construction.bridge_loan`): an ordered project is lent against the plant it will be (project finance), within the
+        // company's leverage cap; the coverage test is waived for it, as the plant earns nothing until it stands.
+        let (room, limit) = if levers[cfg.core.cons_bridge] > 0.5 {
+            (firms::leverage_room(cfg, &st.finance.companies[k]) + st.finance.companies[k].max_leverage * p.capex / (1.0 + st.finance.companies[k].max_leverage), f64::INFINITY)
+        } else {
+            (firms::leverage_room(cfg, &st.finance.companies[k]), limit)
+        };
+        let loan = (p.capex - own).max(0.0).min(room).min(limit);
         draw_term(cfg, st, m, k, loan, gain, due, bank_new_term);
         let spend =
             p.capex.min(own + loan) * firms::licence_scale(cfg.recipes[p.recipe].fx_capex_share, licence);
@@ -781,7 +788,11 @@ pub(crate) fn invest(
             .sum::<f64>()
             * st.finance.companies[k].max_leverage;
         let room_k = firms::leverage_room(cfg, &st.finance.companies[k]) + pioneer_collateral;
-        request[k] = (wanted[k] - own[k]).max(0.0).min(room_k).min(limit);
+        // D48 (D-234, `credit.export_lc`): the export-pulled part is lent against the order book, outside the leverage and coverage gates.
+        let lc = levers[cfg.core.xi_lc].clamp(0.0, 1.0)
+            * wishes.iter().filter(|w| w.company == k).map(|w| w.export).sum::<f64>()
+            * price;
+        request[k] = (wanted[k] - own[k]).max(0.0).min(room_k + lc).min(limit + lc);
         // Pure replacement is refinanced at the lower floor, if one is set.
         if let Some(rep_min) = cfg.underwriting.dscr_replace_min.filter(|x| *x < dscr) {
             let rep_plan: Vec<(usize, f64)> =

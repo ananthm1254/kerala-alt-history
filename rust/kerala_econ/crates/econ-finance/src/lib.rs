@@ -102,7 +102,8 @@ pub fn credit_room_with(
             let refinance = bank.deposit_share * f.dfi_lakh_pa / 12.0;
             let liq_cap = (1.0 - crr - slr).max(0.0) * dep + refinance + bank.equity - excess_bonds;
             let room = (car_cap.min(liq_cap) - loans).max(0.0);
-            match f.max_credit_growth_annual {
+            let cap_g = if levers[cfg.core.credit_maxg] >= 0.0 { Some(levers[cfg.core.credit_maxg]) } else { f.max_credit_growth_annual };
+        match cap_g {
                 Some(_) if uncapped => room,
                 Some(g) => {
                     let monthly = (1.0 + g.max(0.0)).powf(1.0 / 12.0) - 1.0;

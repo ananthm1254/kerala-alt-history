@@ -211,6 +211,9 @@ pub struct CoreLevers {
     pub train_scale: usize,
     pub gulf_rate: usize,
     pub militancy: usize,
+    pub index_scale: usize,
+    pub credit_maxg: usize,
+    pub factory_entry: usize,
     pub pop_growth: usize,
     pub tfp_on: usize,
     pub tfp_base: usize,
@@ -315,10 +318,16 @@ pub struct CoreLevers {
     pub xi_on: usize,
     /// D-232: `construction.company_plant_fix`.
     pub cons_plant_fix: usize,
+    pub cons_bridge: usize,
     /// D48 (D-233).
     pub xi_fund_gap: usize,
     pub xi_wide: usize,
+    pub xi_kerala: usize,
     pub xi_credit: usize,
+    pub xi_lc: usize,
+    pub learn_on: usize,
+    pub learn_pr: usize,
+    pub learn_cap: usize,
     pub xi_alpha: usize,
     pub xi_risk: usize,
     pub xi_ag_light: usize,
@@ -411,7 +420,7 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 183] = [
+const ENGINE_LEVERS: [(&str, f64); 192] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -611,6 +620,9 @@ const ENGINE_LEVERS: [(&str, f64); 183] = [
     // D-232 (growth analysis F4): a company's project built under a civil or civic archetype (port, grid, water, hotels, shops, private
     // schools and hospitals) becomes the company's plant of its recipe when it finishes; 0 = the old rule, under which it added nothing.
     ("construction.company_plant_fix", 0.0),
+    // D-240: a company short of a month's cost for a project under way draws a bridging term loan against the work done (engine fault fix:
+    // a new company could not borrow at all and a project 99% done was scrapped). Off in the engine; the bridge turns it on from 1963-01.
+    ("construction.bridge_loan", 0.0),
     // D48 (D-233): the export-led manufacturing road, off by default. `export.fund_gap` 1 = a line whose export pull is positive orders
     // its whole plant gap (already held to the growth cap and the small-base floor) instead of `invest_kappa x pull` of its existing
     // plant, so a small line can grow; `export.book_wide` 1 = the new-industry lines with no 1962 plant (gloves, consumer electronics, chip
@@ -621,6 +633,28 @@ const ENGINE_LEVERS: [(&str, f64); 183] = [
     // instead of the term lending rate, and the Treasury pays the banks the difference on the export-pulled plant's book value
     // (`export_subsidy_paid`), as Korea's export loans at 6.5% when ordinary loans cost 26% (1965-72).
     ("credit.export_rate", -1.0),
+    // D48 (D-234): the export letter of credit as collateral. The share of a company's export-pulled investment wish that its lenders finance
+    // outside the leverage and coverage gates (the order book secures it, as Korea's export L/C did from 1961); 0 = off.
+    ("credit.export_lc", 0.0),
+    // D48 (D-235): the learning curve of an export line. With `tfp.learn_on` 1 a book line's labour productivity is multiplied by
+    // (K / K_ref)^(-log2 PR), K its plant and K_ref the larger of its baseline plant and one pioneer plant (plant stands in for cumulative
+    // output, to which it is proportional on a steady growth path), capped at `tfp.learn_cap`. PR 0.85: Dutton and Thomas (1984), 108
+    // studies, progress ratios mostly 0.75-0.90 (mode 0.81-0.82), taken at the upper side because it applies to labour cost only.
+    // D48 (D-236): an incomes policy or tripartite pact: the price pass-through into wages (`phi_pi`, 0.70) is multiplied by this while it
+    // is set (1 = none). Its political cost is the halt's to settle (unions' approval, strikes through `labour.militancy`).
+    ("labour.index_scale", 1.0),
+    // D49 (D-237): the banks' credit-growth ceiling a year (the config's `max_credit_growth_annual`, 0.18, when below 0). A policy of
+    // financial deepening (Korea's 1965 interest reform: bank credit grew 30-50% a year in 1965-70) raises it.
+    ("credit.max_growth", -1.0),
+    // D49 (D-238): Kerala's own export lines, outside the Korean and Malaysian set: rubberwood plywood, cotton textiles, aluminium on cheap
+    // hydro power, ship hulls, precision tools, petrochemicals and foreign tourism join the export book (`econ_world::BOOK_KERALA`).
+    ("export.book_kerala", 0.0),
+    // D49 (D-239): factory-entry training (FTZ-style short courses): scales the farm and unskilled surplus' routes into factory craft and
+    // plant operation (0 = closed, the default; 1 = the full estimated flow).
+    ("labour.factory_entry", 0.0),
+    ("tfp.learn_on", 0.0),
+    ("tfp.learn_progress", 0.85),
+    ("tfp.learn_cap", 2.0),
     // 1963 builds W2 (D-219): the Plan ledger. `plan.ledger_on` 1 states the Plan as `plan.target_gdp_share` of the month's GDP
     // (`plan.mode` 0) or as `plan.envelope_crore_5yr` Rs crore of 1962 over five years from month index `plan.start_idx`, phased by
     // `plan.phase_1..5` (1), times `plan.scale`; allocated over nine classes (`plan.alloc.<class>`); `plan.quality` / the class's
@@ -983,6 +1017,9 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         train_scale: lever("labour.train_scale")?,
         gulf_rate: lever("labour.gulf_rate")?,
         militancy: lever("labour.militancy")?,
+        index_scale: lever("labour.index_scale")?,
+        credit_maxg: lever("credit.max_growth")?,
+        factory_entry: lever("labour.factory_entry")?,
         pop_growth: lever("labour.pop_growth_annual")?,
         tfp_on: lever("tfp.on")?,
         tfp_base: lever("tfp.base_scale")?,
@@ -1081,9 +1118,15 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         dfi_crowd: lever("credit.dfi.crowd_in")?,
         xi_on: lever("export.inv_on")?,
         cons_plant_fix: lever("construction.company_plant_fix")?,
+        cons_bridge: lever("construction.bridge_loan")?,
         xi_fund_gap: lever("export.fund_gap")?,
         xi_wide: lever("export.book_wide")?,
+        xi_kerala: lever("export.book_kerala")?,
         xi_credit: lever("credit.export_rate")?,
+        xi_lc: lever("credit.export_lc")?,
+        learn_on: lever("tfp.learn_on")?,
+        learn_pr: lever("tfp.learn_progress")?,
+        learn_cap: lever("tfp.learn_cap")?,
         xi_alpha: lever("export.alpha_x")?,
         xi_risk: lever("export.risk_x")?,
         xi_ag_light: lever("export.access_growth_light")?,

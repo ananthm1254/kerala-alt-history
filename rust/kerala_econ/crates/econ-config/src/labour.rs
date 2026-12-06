@@ -236,6 +236,10 @@ pub struct Edge {
     pub max_flow: f64,
     /// The destination pays more at the cutover: a training pipeline, scaled by `labour.train_scale`.
     pub upgrading: bool,
+    /// D49 (D-239): a factory-entry route (rural and unskilled surplus into factory work after a short course), scaled by
+    /// `labour.factory_entry` (0 by default: no flow).
+    #[serde(default)]
+    pub factory: bool,
 }
 
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
@@ -322,9 +326,18 @@ pub(crate) fn compile_labour(
                 elast: e.wage_prem_elast,
                 max_flow: e.max_flow_mo,
                 upgrading: divisions[to].wage_rel > divisions[from].wage_rel,
+                factory: false,
             })
         })
         .collect::<Result<Vec<_>, _>>()?;
+    // D49 (D-239): the factory-entry routes, appended after the configured edges so their indices hold (ESTIMATES: three months'
+    // course; the farm surplus may send up to 1.2% a month, the unskilled 1.0%, as the rural young went to Masan, Kaohsiung and Penang).
+    let mut edges = edges;
+    for (f, t, flow) in [("agri_fishery_workers", "industrial_craft_mech", 0.012), ("elementary_headload", "plant_operators_drivers", 0.010)] {
+        if let (Ok(from), Ok(to)) = (pos(f), pos(t)) {
+            edges.push(Edge { from, to, lag: 3, elast: 0.9, max_flow: flow, upgrading: false, factory: true });
+        }
+    }
     let mut public_mix = vec![0.0; divisions.len()];
     if p.public_mix.is_empty() {
         let ed: f64 = divisions.iter().filter(|x| x.educated).map(|x| x.share_1961).sum();

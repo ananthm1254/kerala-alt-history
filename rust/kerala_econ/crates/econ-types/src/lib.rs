@@ -750,6 +750,9 @@ pub struct EconState {
     /// D46 (D-231): the export-led investment state.
     #[serde(skip)]
     pub xinv: ExportInv,
+    /// D48 (D-235): cumulative output of each export (book) line since `tfp.learn_on` (real units), its learning-curve experience.
+    #[serde(skip)]
+    pub learn_q: Vec<f64>,
     /// Share of last month's demand for each good that was not met.
     pub good_unmet: Vec<f64>,
     /// Food import bill of last month, held back from capital-goods imports.
