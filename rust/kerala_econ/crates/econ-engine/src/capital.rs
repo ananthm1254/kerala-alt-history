@@ -141,7 +141,7 @@ fn resolve_distress(cfg: &CompiledConfig, st: &mut EconState, k: usize, out: &mu
     let c = &st.finance.companies[k];
     // Milestone 7.5 (D-120, engine fault): a state company is restructured too, never shut. Shutting it mothballed
     // every plant of a sole public supplier (KSEB's grid in Gate B, month 157) and stopped the port and the economy.
-    let viable = c.ebitda_ema > 0.0 || c.kind == 3 || c.kind == 0 || k == firms::pool_index(cfg, &st.finance.companies);
+    let viable = c.ebitda_ema > 0.0 || c.kind == 3 || c.kind == 0 || c.kind == 4 || k == firms::pool_index(cfg, &st.finance.companies);
     if viable {
         out.default_amount = write_off(st, k, d.restruct_haircut.clamp(0.0, 1.0));
         let c = &mut st.finance.companies[k];
@@ -390,7 +390,9 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
             }
         }
         if st.finance.companies[k].arrears_months >= cfg.firms.insolvency_months {
-            if st.finance.companies[k].kind == 0 && levers[cfg.core.bailout] > 0.5 {
+            // A special-purpose vehicle (kind 4) is guaranteed by the Treasury whatever the bailout lever.
+            let kind = st.finance.companies[k].kind;
+            if (kind == 0 && levers[cfg.core.bailout] > 0.5) || kind == 4 {
                 let c = &st.finance.companies[k];
                 let grant = interest + amort + c.wc_loan;
                 st.ledger.transfer(Gov, Firm, Dep, grant);
@@ -901,7 +903,7 @@ pub(crate) fn invest(
         let short: Vec<f64> = (0..nc)
             .map(|k| {
                 let c = &st.finance.companies[k];
-                if (c.kind == 3 || c.kind == 0) && !weak[c.bank] { (request[k] - grant[k]).max(0.0) } else { 0.0 }
+                if (c.kind == 3 || c.kind == 0 || c.kind == 4) && !weak[c.bank] { (request[k] - grant[k]).max(0.0) } else { 0.0 }
             })
             .collect();
         // D46 (D-231): with the development bank's export test, projects pulled by export go first (`export.dfi_first`): each company's
@@ -1425,7 +1427,8 @@ pub(crate) fn report(
         })
         .collect();
     for (k, c) in st.finance.companies.iter().enumerate() {
-        let out = &mut m.companies[k];
+        // A company created this month (A1b, the Food Security Corporation) reports from next month.
+        let Some(out) = m.companies.get_mut(k) else { continue };
         let working: f64 = c.facilities.iter().filter(|f| !f.mothballed).map(|f| f.capacity).sum();
         out.deposits = c.deposits;
         out.wc_loan = c.wc_loan;

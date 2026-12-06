@@ -334,6 +334,9 @@ pub enum CompanyKind {
     PrivateDom,
     ForeignFdi,
     SmePool,
+    /// A special-purpose vehicle: a state company carrying a Government account (the Food Security Corporation from 1963): no
+    /// corporation tax, no dividends, guaranteed by the Treasury (never resolved as insolvent).
+    Spv,
 }
 
 #[derive(Copy, Clone, Debug, Default, Deserialize, serde::Serialize)]

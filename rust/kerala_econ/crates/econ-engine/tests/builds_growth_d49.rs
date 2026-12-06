@@ -229,3 +229,23 @@ fn the_card_subsidy_is_the_food_corporations_when_it_is_on() {
     assert!(sub > 0.0);
     assert!((fsc(&ea) - fsc(&eb) - sub).abs() < 0.05 * sub, "the Corporation did not bear the subsidy");
 }
+
+#[test]
+fn the_food_corporation_runs_as_a_special_purpose_company() {
+    let (a, _) = run(14, &[("fsc.on", 1.0)]);
+    let (b, e) = run(14, &[("fsc.on", 1.0), ("fsc.spv_on", 1.0), ("ration.wheat_sub", 0.25)]);
+    let st = e.state();
+    let k = st.finance.companies.iter().position(|c| c.id == "food_security_corp").expect("no company");
+    let c = &st.finance.companies[k];
+    let wh = e.config().recipe_id("warehousing_ops").unwrap();
+    println!("kind {} deposits {:.1} loans {:.1} depots capacity {:.1} output {:.1}; gdp off {:.0} on {:.0}",
+        c.kind, c.deposits, c.wc_loan + c.term_loan, c.capacity_of(wh), st.rec_output[wh], a[13].real_gdp, b[13].real_gdp);
+    assert_eq!(c.kind, 4);
+    assert!(st.rec_output[wh] > 0.0, "the depots did no work");
+    assert!(c.deposits >= -1e-6);
+    assert!((b[13].fsc_debt - (c.wc_loan + c.term_loan)).abs() < 1e-9);
+    let blob = e.snapshot_bytes().unwrap();
+    let mut f = engine();
+    f.restore_bytes(&blob).unwrap();
+    assert!(f.state().finance.companies.iter().any(|c| c.id == "food_security_corp"));
+}

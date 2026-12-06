@@ -7417,6 +7417,19 @@ levers:
     changes:
     - from: 1962-04
       value: 1
+  fsc.spv_on:
+    note: "A1b (user 2026-12-07: 'add that as a company. A special vehicle company, such companies can be added in future for handling government accounts like this'): 1 = the Food Security Corporation is a state company of the new kind spv (special-purpose vehicle: no corporation tax or dividends, guaranteed by the Treasury): its cash becomes company deposits, its shortfalls are bank term loans, and it runs the ration depots and godowns (the warehousing line: staff, capacity, investment). The memo account's bonds stay with the Treasury. 0 = the memo account of 1962. On from 1963-01 (the approved 1962 replays on the memo account)"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  fsc.handling:
+    note: "A1b: the Corporation's depot and godown work as a share of the value of the rice it issues (ESTIMATE 0.06: storage, carriage to the shops and the shops' commission)"
+    tier: calibration
+    unit: share
+    value: 0.06
   fsc.borrow_source:
     note: "V3-292: where the Corporation borrows to cover a loss: 0 = the commercial banks (to their bond room, the rest from the Reserve Bank as for the Treasury), 1 = the Reserve Bank. CANON OPEN (user to say); default 0. Interest at the bond rate"
     tier: policy

@@ -162,6 +162,8 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("svc.b2b_repair", "svc.b2b_repair", "set"),
     ("svc.b2b_hotel", "svc.b2b_hotel", "set"),
     ("hh.engel_hosp", "hh.engel_hosp", "set"),
+    ("fsc.spv_on", "fsc.spv_on", "set"),
+    ("fsc.handling", "fsc.handling", "set"),
     ("ration.wheat_sub", "ration.wheat_sub", "set"),
     ("ration.wheat_cover", "ration.wheat_cover", "set"),
     ("ration.kero_sub", "ration.kero_sub", "set"),

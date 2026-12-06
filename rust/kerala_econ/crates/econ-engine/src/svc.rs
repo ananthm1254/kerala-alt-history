@@ -138,7 +138,7 @@ pub(crate) fn charge_b2b(cfg: &CompiledConfig, st: &mut EconState, bought: &[(us
         .finance
         .companies
         .iter()
-        .map(|c| if c.kind == 3 { 0.0 } else { c.facilities.iter().map(|x| x.revenue.max(0.0)).sum() })
+        .map(|c| if c.kind == 3 || c.kind == 4 { 0.0 } else { c.facilities.iter().map(|x| x.revenue.max(0.0)).sum() })
         .collect();
     let total: f64 = weights.iter().sum();
     if total <= TINY {

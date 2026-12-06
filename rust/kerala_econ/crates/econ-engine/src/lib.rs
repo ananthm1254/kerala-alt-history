@@ -1002,7 +1002,9 @@ impl Engine {
         if let Some((g, units, _)) = &hq {
             home_only[*g] += units;
         }
-        for &(g, u) in fisim.iter().map(|x| (x.0, x.1)).collect::<Vec<_>>().iter().chain(b2b.iter()) {
+        // A1b: the Food Security Corporation's depots and godowns (its own plant) handle the ration it issues.
+        let fsc_h = fsc::handling_units(cfg, st, levers, d.ration_total);
+        for &(g, u) in fisim.iter().map(|x| (x.0, x.1)).chain(fsc_h).collect::<Vec<_>>().iter().chain(b2b.iter()) {
             final_demand[g] += u;
             home_only[g] += u;
         }
@@ -1294,6 +1296,9 @@ impl Engine {
             None => (0.0, 0.0),
         };
         let b2b_paid = svc::charge_b2b(cfg, st, &b2b, &c.ratio);
+        if let Some((g, u)) = fsc_h {
+            fsc::charge_handling(cfg, st, u * c.ratio[g] * st.good_price[g]);
+        }
         let svc_used = (fisim_paid.0 + b2b_paid.0, fisim_paid.1 + b2b_paid.1);
         let ema = cfg.underwriting.ebitda_ema_weight.clamp(0.0, 1.0);
         for co in &mut st.finance.companies {
@@ -1611,15 +1616,17 @@ impl Engine {
         out.ration_entitled = if cfg.ration_good.is_some() { hh::ration_entitlement(cfg, st, levers).iter().sum() } else { 0.0 };
         if fsc_m.on {
             let stock_value = cfg.ration_good.map_or(0.0, |g| st.good_ration_stock[g] * st.good_price[g]);
-            out.fsc_cash = st.fsc.cash;
-            out.fsc_debt = st.fsc.debt;
+            // A1b: as a company, its deposits and its bank loans.
+            let spv = fsc::spv_index(st).map(|k| &st.finance.companies[k]);
+            out.fsc_cash = spv.map_or(st.fsc.cash, |c| c.deposits);
+            out.fsc_debt = spv.map_or(st.fsc.debt, |c| c.wc_loan + c.term_loan);
             out.fsc_result = fsc_m.result;
             out.fsc_interest = fsc_m.interest;
             out.fsc_borrowed = fsc_m.borrowed;
             out.fsc_repaid = fsc_m.repaid;
             out.fsc_grant = fsc_m.grant;
             out.fsc_takeover = fsc_m.takeover;
-            out.fsc_net_worth = st.fsc.cash - st.fsc.debt + stock_value;
+            out.fsc_net_worth = out.fsc_cash - out.fsc_debt + stock_value;
         }
         out.plan_project_grants = m.plan_project_grants;
         out.plan_effective = m.plan_effective;

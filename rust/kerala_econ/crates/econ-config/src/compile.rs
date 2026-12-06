@@ -202,6 +202,9 @@ pub struct CoreLevers {
     pub fsc_capital: usize,
     pub fsc_grant: usize,
     pub fsc_takeover: usize,
+    /// A1b (user 2026-12-07): the Food Security Corporation as a special-purpose company; its depots' handling share.
+    pub fsc_spv: usize,
+    pub fsc_handling: usize,
     pub cover_excl_settled: usize,
     pub default_wave: usize,
     pub comp_share: usize,
@@ -461,7 +464,7 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 243] = [
+const ENGINE_LEVERS: [(&str, f64); 245] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -744,6 +747,13 @@ const ENGINE_LEVERS: [(&str, f64); 243] = [
     ("hh.engel_hosp", 0.0),
     // A1 (1963 builds; D45 DG-U2, a canon choice to date): wheat and kerosene on the ration card. The card sells `_cover` of a household's
     // purchases of the good at the market price less `_sub` of it; the Treasury pays the difference to the sellers. 0 = off.
+    // A1b (user 2026-12-07: "add that as a company. A special vehicle company, such companies can be added in future for handling
+    // government accounts like this"): from switch-on the Corporation is a state company of kind `spv` with its own deposits, bank loans
+    // (Treasury-guaranteed) and depots and godowns (the warehousing line: staff, capacity, investment); the Treasury keeps the memo
+    // account's bonds. Its depots handle `fsc.handling` of the value of the rice it issues (ESTIMATE 0.06: storage, transport to the
+    // shops and the shops' commission). 0 = the memo account (as in 1962).
+    ("fsc.spv_on", 0.0),
+    ("fsc.handling", 0.06),
     ("ration.wheat_sub", 0.0),
     ("ration.wheat_cover", 0.6),
     ("ration.kero_sub", 0.0),
@@ -1143,6 +1153,8 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         fsc_capital: lever("fsc.opening_capital_lakh")?,
         fsc_grant: lever("fsc.grant_lakh")?,
         fsc_takeover: lever("fsc.debt_takeover_lakh")?,
+        fsc_spv: lever("fsc.spv_on")?,
+        fsc_handling: lever("fsc.handling")?,
         cover_excl_settled: lever("fx.cover_excl_settled")?,
         default_wave: lever("bank.default_wave")?,
         comp_share: lever("own.comp_share")?,
