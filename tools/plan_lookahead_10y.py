@@ -95,7 +95,7 @@ KEYS = ("nominal_gdp", "real_gdp", "export_value", "import_value", "fiscal_reven
         "plan_hospital_beds_added", "plan_commissioned_real", "pf_fund", "monetised_this_month", "bop_imf_drawn", "bop_consortium_drawn",
         "fx_rate", "fx_reserves", "ext_aid_grant", "ext_aid_loan", "ext_debt_service", "sterilised", "bank_rate", "port_ratio",
         "export_book_orders", "import_struct_food", "import_struct_int", "import_struct_cap", "plan_fx_import", "ext_short_debt", "ext_prepaid",
-        "ext_prepaid_short", "ext_prepaid_conc", "pf_withdrawn", "cover_surplus_flag", "tfp_growth")
+        "ext_prepaid_short", "ext_prepaid_conc", "pf_withdrawn", "cover_surplus_flag", "tfp_growth", "export_subsidy_paid", "export_pioneers", "export_pull_capex")
 
 
 def main(variant, out, years=10):
@@ -105,12 +105,21 @@ def main(variant, out, years=10):
     base, _, extra = variant.partition("+")      # "pkg_a+fx.crawl_cover_k=0.5,bop.consortium.on=0" adds levers to a variant (from 1963-08)
     spec = dict(VARIANTS[base])
     froms = {}                                    # "key@1963-01=val" dates an added lever (default 1963-08)
+    sub = 0.0                                     # "sub10": a 10% export subsidy on light manufactures (modern_mfg) and marine goods (fisheries)
     for kv in filter(None, extra.split(",")):
+        if kv.startswith("sub") and "=" not in kv:
+            sub = int(kv[3:]) / 100.0
+            continue
         k, _, x = kv.partition("=")
         k, _, at = k.partition("@")
         spec[k] = float(x)
         if at:
             froms[k] = at
+    extra_keys = {kv.partition("=")[0].partition("@")[0] for kv in filter(None, extra.split(",")) if "=" in kv}
+    if sub > 0:
+        vec = [0.0] * 13
+        vec[4] = vec[7] = sub                     # fisheries, modern_mfg (the 13 v3 sectors)
+        sim.levers.set("export.subsidy", vec, "1963-08")
     for name, v in spec.items():
         if name == "aid_mult":                    # Western project credit: aid.scale times v from 1963-08, its later dated steps kept
             a = sim.levers.t["aid.scale"]
@@ -132,6 +141,8 @@ def main(variant, out, years=10):
         if isinstance(v, str):
             v = float(sim.L(name, "1962-12") or 0.0) + float(v)
         sim.levers.set(name, v, frm)
+        if name in extra_keys:                    # an override from `frm` replaces the package's later dated steps of that lever
+            sim.levers.t[name]["changes"] = [c for c in sim.levers.t[name]["changes"] if c["from"] <= frm]
     cap = []
     orig = E._write
 
