@@ -91,7 +91,7 @@ Answer by letter and option ("C1 (a)"), or **"approve as recommended"** for the 
 
   The CPK's Kudikidappukar Bill stays in select committee.
 - **What the Third Plan can do** (look-ahead, `collab/core-v3/THIRD-PLAN-LOOKAHEAD-1963-72.md` 6D, from the approved 1962, not canon):
-  - package (a) gives about 4.3-4.5% real growth a year to 1972, with real income per head up 30%, unemployment 8.2% and prices +42%;
+  - package (a) gives about 5.2% real growth a year to 1972 (engine real output index; build close-out, rechecked 2026-12-06), with real income per head up 30%, unemployment 8.2% and prices +42%;
   - the fast road (D49, women's entry) gives about 6.6-7.0%, and the Second Plan's level about 2.0%;
   - under package (a) cover rises to 12 months: reserves pile up (an open fault, 1964 builds).
 
@@ -250,7 +250,7 @@ bishops at the Council's second session); recognition of Kenya and Zanzibar (Dec
   - **V3-387 (bug):** the bridge read the reset as less sickness (3% more work capacity, unemployment 8% to 10%); it now divides the reset
     level out.
   - Effect on the year: population growth 2.1% (1.7% before), unemployment +0.05 points.
-  - Effect to 1972 (look-ahead, not canon): total real growth unchanged (size 1: 3.3% a year; package (a): 4.9%); population 1.8% a year
+  - Effect to 1972 (look-ahead, not canon): total real growth unchanged (engine real output index: size 1 3.9% a year, package (a) 5.2%); population 1.8% a year
     against 1.45%, so real income per head by 1972 is 3 points lower (package (a) 131 against 134, 1963 = 100), unemployment 0.7-1.5
     points higher and poverty 2-4 points higher.
 - **G5. One test fails before this session:** `test_r4_unemployment_band_1962_71` (the lever-direction check on the old licence rule's path
