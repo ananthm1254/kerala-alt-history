@@ -1122,6 +1122,9 @@ impl Engine {
         // 6. Goods settlement.
         st.ledger.transfer(Hh, Firm, Dep, hr.market_net);
         st.ledger.transfer(Hh, Gov, Dep, hr.sales_tax);
+        // A1: the card's subsidy on wheat and kerosene is paid to the sellers (households paid the market price less it): by the Food
+        // Security Corporation (a memo account in the Government row) when it is on, else by the Treasury.
+        st.ledger.transfer(Gov, Hh, Dep, hr.ration_x);
         st.ledger.transfer(Hh, Gov, Dep, hr.ration_paid);
         let gov_goods: f64 = (0..ng).map(|g| gov_units[g] * c.ratio[g] * st.good_price[g]).sum();
         let procurement: f64 = (0..ng).map(|g| c.priority_filled[g] * st.good_price[g]).sum();
@@ -1357,7 +1360,7 @@ impl Engine {
         external::class_rebalance(st, &class_portfolio, delta, folio.gold_import / gold_price.max(TINY), &gold_w);
         let chitty_lost = external::chitty_writeoff(cfg, st, levers[cfg.core.inf_writeoff]);
         // 1962 builds R1 (D-215): the Food Security Corporation's month; its balance is kept out of the Treasury's financing.
-        let fsc_m = fsc::step(cfg, st, levers, hr.ration_paid, procurement, rates.bond);
+        let fsc_m = fsc::step(cfg, st, levers, hr.ration_paid, procurement, hr.ration_x, rates.bond);
         let monetised = fin::fund_deficit_reserving(cfg, &mut st.ledger, &mut st.finance, levers, st.fsc.cash);
         st.plan.mon_ema += 0.33 * (monetised - st.plan.mon_ema);
         // A19 (D-228): with `rbk.sterilise_cover` the sale of bills to the banks waits until last month's cover reached it.
@@ -1495,7 +1498,7 @@ impl Engine {
             fiscal_revenue: inc.tax + hr.sales_tax + hr.ration_paid + tariff_paid + export_duty + slide_duty
                 + m.corp_tax + m.soe_dividends + m.ext_grant + m.rbk_remit
                 + excise,
-            fiscal_expenditure: public + gov_goods + procurement + subsidy_paid + export_sub_paid + m.gov_interest + m.gov_grants
+            fiscal_expenditure: public + gov_goods + procurement + subsidy_paid + hr.ration_x + export_sub_paid + m.gov_interest + m.gov_grants
                 + nationalisation_comp
                 + w.gov_spend
                 + transfers
@@ -1588,13 +1591,14 @@ impl Engine {
         out.gov_procurement = procurement;
         out.gov_grants = m.gov_grants;
         out.gov_works = w.gov_spend;
-        out.gov_subsidies = subsidy_paid + export_sub_paid;
+        out.gov_subsidies = subsidy_paid + export_sub_paid + hr.ration_x;
         out.export_subsidy_paid = export_sub_paid;
         out.export_pioneers = st.xinv.pioneers_now;
         out.export_pull_capex = st.xinv.pull_capex_now;
         out.rev_hh_tax = inc.tax;
         out.rev_sales_tax = hr.sales_tax;
         out.rev_ration = hr.ration_paid;
+        out.ration_x_subsidy = hr.ration_x;
         out.rev_tariff = tariff_paid;
         out.rev_corp_tax = m.corp_tax;
         out.rev_soe_dividends = m.soe_dividends;
@@ -1764,7 +1768,8 @@ impl Engine {
             // D-215: the Treasury's own books. The revenue rule above read the consolidated figure (its first-year base includes the
             // ration); what is reported is net of the Corporation's issue payments, procurement and interest, plus the Treasury's grant.
             out.fiscal_revenue -= hr.ration_paid;
-            out.fiscal_expenditure += fsc_m.grant - procurement - fsc_m.interest;
+            out.fiscal_expenditure += fsc_m.grant - procurement - hr.ration_x - fsc_m.interest;
+            out.gov_subsidies -= hr.ration_x;
             out.fiscal_balance = out.fiscal_revenue - out.fiscal_expenditure;
         }
         out.real_gdp =

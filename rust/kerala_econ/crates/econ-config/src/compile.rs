@@ -349,6 +349,9 @@ pub struct CoreLevers {
     pub svc_b2b_on: usize,
     pub svc_b2b_mu: [usize; 3],
     pub engel_hosp: usize,
+    /// A1 (1963 builds): wheat and kerosene on the ration card: the subsidy (share of the market price) and the share of
+    /// households' purchases the card covers.
+    pub ration_x: [(usize, usize); 2],
     pub trade_scale_cap: usize,
     pub women_rate: usize,
     pub women_cap: usize,
@@ -458,7 +461,7 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 239] = [
+const ENGINE_LEVERS: [(&str, f64); 243] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -739,6 +742,12 @@ const ENGINE_LEVERS: [(&str, f64); 239] = [
     // D-252 (Neon answer 4, 1.3 A): extra Engel slope of eating out, cinema and personal services, share points per unit of log living
     // standard since switch-on, taken from staple food (ESTIMATE 0.013: Neon's 0.023 less the 0.010 the living-standard tiers give). 0 = off.
     ("hh.engel_hosp", 0.0),
+    // A1 (1963 builds; D45 DG-U2, a canon choice to date): wheat and kerosene on the ration card. The card sells `_cover` of a household's
+    // purchases of the good at the market price less `_sub` of it; the Treasury pays the difference to the sellers. 0 = off.
+    ("ration.wheat_sub", 0.0),
+    ("ration.wheat_cover", 0.6),
+    ("ration.kero_sub", 0.0),
+    ("ration.kero_cover", 0.5),
     ("tfp.trade_scale", 0.0),
     ("tfp.trade_scale_cap", 0.02),
     ("labour.women_on", 0.0),
@@ -1282,6 +1291,10 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         svc_b2b_on: lever("svc.b2b_on")?,
         svc_b2b_mu: [lever("svc.b2b_trans")?, lever("svc.b2b_repair")?, lever("svc.b2b_hotel")?],
         engel_hosp: lever("hh.engel_hosp")?,
+        ration_x: [
+            (lever("ration.wheat_sub")?, lever("ration.wheat_cover")?),
+            (lever("ration.kero_sub")?, lever("ration.kero_cover")?),
+        ],
         trade_scale_cap: lever("tfp.trade_scale_cap")?,
         women_rate: lever("labour.women_rate")?,
         women_cap: lever("labour.women_cap")?,

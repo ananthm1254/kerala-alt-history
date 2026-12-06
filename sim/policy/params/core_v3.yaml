@@ -8434,6 +8434,26 @@ levers:
     tier: calibration
     unit: slope
     value: 0.0
+  ration.wheat_sub:
+    note: "A1 (1963 builds; D45 DG-U2, a canon choice to date): wheat on the ration card: the card's subsidy as a share of the market price, paid by the Treasury to the sellers. 0 = off (wheat reaches the card only as the central allotment in kind, ration.inkind_share)"
+    tier: policy
+    unit: share
+    value: 0.0
+  ration.wheat_cover:
+    note: "A1: share of households' wheat purchases the card covers (ESTIMATE 0.6)"
+    tier: calibration
+    unit: share
+    value: 0.6
+  ration.kero_sub:
+    note: "A1: kerosene on the ration card (the engine's refined fuels: the household lamp and stove fuel): the subsidy as a share of the market price. 0 = off"
+    tier: policy
+    unit: share
+    value: 0.0
+  ration.kero_cover:
+    note: "A1: share of households' kerosene (refined fuel) purchases the card covers (ESTIMATE 0.5: transport fuel is not on the card)"
+    tier: calibration
+    unit: share
+    value: 0.5
   tfp.trade_scale:
     note: "D-248 (Neon answer 2 section 4 item 4; econ_rs.mode 2): scale economies in trade and transport: their productivity rises with the economy's goods volume against the 1962 opening, to this elasticity (0 = off; ESTIMATE 0.20, the low end of Verdoorn coefficients), at most tfp.trade_scale_cap a year since the opening. Off by default: whether wholesale, ports and lorry fleets consolidated (as in Busan, Penang) is a policy and market-structure choice"
     tier: policy

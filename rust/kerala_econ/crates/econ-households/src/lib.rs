@@ -84,9 +84,22 @@ pub fn consumer_prices(cfg: &CompiledConfig, price: &[f64], levers: &[f64]) -> V
     let rate = levers[cfg.core.sales_rate];
     cfg.goods
         .iter()
+        .enumerate()
         .zip(price)
-        .map(|(g, &p)| p * (1.0 + if g.sales_taxable { rate } else { 0.0 }))
+        .map(|((i, g), &p)| p * (1.0 + if g.sales_taxable { rate } else { 0.0 } - ration_x_rate(cfg, levers, i)))
         .collect()
+}
+
+/// The goods on the ration card besides the ration good (A1): wheat and kerosene, in the order of `cfg.core.ration_x`.
+const RATION_X: [&str; 2] = ["wheat_grains", "refined_fuels"];
+
+/// A1: the card's subsidy on good `g` as a share of its market price, averaged over a household's purchases (subsidy x cover).
+pub fn ration_x_rate(cfg: &CompiledConfig, levers: &[f64], g: usize) -> f64 {
+    RATION_X
+        .iter()
+        .zip(cfg.core.ration_x)
+        .find(|(id, _)| cfg.goods[g].id == **id)
+        .map_or(0.0, |(_, (s, c))| levers[s].clamp(0.0, 1.0) * levers[c].clamp(0.0, 1.0))
 }
 
 /// Price index of the subsistence floor basket (1.0 at base prices and an issue price of 1.0).
@@ -398,6 +411,8 @@ pub struct Realised {
     pub market_net: f64,
     pub sales_tax: f64,
     pub ration_paid: f64,
+    /// A1: the Treasury's subsidy on wheat and kerosene sold on the card.
+    pub ration_x: f64,
     pub need_spend: Vec<f64>,
 }
 
@@ -428,6 +443,7 @@ pub fn realise(
         market_net: 0.0,
         sales_tax: 0.0,
         ration_paid: 0.0,
+        ration_x: 0.0,
         need_spend: vec![0.0; cfg.needs.len()],
     };
     for i in 0..N_CELLS {
@@ -443,7 +459,9 @@ pub fn realise(
             let net = units * st.good_price[g];
             let gross = units * cons[g];
             r.market_net += net;
-            r.sales_tax += gross - net;
+            let sub = units * st.good_price[g] * ration_x_rate(cfg, levers, g);
+            r.ration_x += sub;
+            r.sales_tax += gross - net + sub;
             r.need_spend[n] += gross;
             spent += gross;
             weighted += gross * cons[g] / cfg.goods[g].base_price;

@@ -1084,6 +1084,9 @@ pub struct MonthlyOutput {
     pub rev_hh_tax: f64,
     pub rev_sales_tax: f64,
     pub rev_ration: f64,
+    /// A1: the Treasury's subsidy on wheat and kerosene sold on the ration card (Rs lakh a month).
+    #[serde(default)]
+    pub ration_x_subsidy: f64,
     pub rev_tariff: f64,
     pub rev_corp_tax: f64,
     pub rev_soe_dividends: f64,

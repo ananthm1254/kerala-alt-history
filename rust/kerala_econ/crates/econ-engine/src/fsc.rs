@@ -32,6 +32,7 @@ pub(crate) fn step(
     levers: &[f64],
     ration_paid: f64,
     procurement: f64,
+    card_subsidy: f64,
     bond_rate: f64,
 ) -> Month {
     if levers[cfg.core.fsc_on] < 0.5 {
@@ -46,7 +47,9 @@ pub(crate) fn step(
     st.fsc.debt -= takeover;
     let interest = st.fsc.debt * bond_rate / 12.0;
     let grant = levers[cfg.core.fsc_grant].max(0.0);
-    let result = ration_paid - procurement - interest;
+    // A1 (1963 builds): the Corporation also pays the card's subsidy on wheat and kerosene (user 2026-12-07: the ration is its
+    // responsibility).
+    let result = ration_paid - procurement - card_subsidy - interest;
     st.fsc.cash += result + grant;
     st.fsc.cum_surplus += result;
     st.fsc.cum_interest += interest;

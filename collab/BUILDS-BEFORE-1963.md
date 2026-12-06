@@ -5,7 +5,7 @@ The fixes and builds found while running 1962 go in this list, for the build ses
 ## A. Must be done before the 1963 run
 | Item | What | Why it matters in 1963 | Source |
 |---|---|---|---|
-| A1 | Distribution of every good (wheat, sugar, kerosene) in the Rust ration | carried from 1962 A1 | 1962 builds |
+| A1 | Distribution of every good (wheat, sugar, kerosene) in the Rust ration **Done (D-253, V3-380; wheat and kerosene on the card, paid by the Food Security Corporation; sugar has no good; test `the_card_subsidy_is_the_food_corporations_when_it_is_on`)** | carried from 1962 A1 | 1962 builds |
 | A2 | Local-body finance as a Rust sub-treasury (design first) **Done (DEFERRED: the local-body sub-treasury design is still with Gemini; not built)** | carried from 1962 A2 | 1962 builds |
 | A3 | Recheck the A9 links under mode 2 (hh income, foreign dependence, health from poverty, ration quantity, education to child mortality, infra, border trade) **Done (commit 4f0d44d3, V3-347, test_core_v3_1963_py_builds.py; two stale feeds fixed (wage index, ration quantity), two bridge notes (infra stocks, India export tariff) in V3-347)** | carried | 1962 P5 report |
 | A4 | Four tests failing before the 1962 builds (econ OMO reserves, growth_levers east-asia package, hartal wave, politics C2 one writer under mode 2) **Done (commit d779f526, V3-346; tests test_core_v3_econ, test_core_v3_growth_levers, test_core_v3_hartals, test_core_v3_politics; all four pass, assertions kept, explicit paths where the test read the old world)** | suite health | V3-326 |

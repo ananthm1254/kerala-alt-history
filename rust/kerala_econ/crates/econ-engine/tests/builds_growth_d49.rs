@@ -204,3 +204,28 @@ fn services_builds_lift_services_and_survive_a_snapshot() {
     f.restore_bytes(&blob).unwrap();
     assert_eq!(f.state().svc, e.state().svc);
 }
+
+#[test]
+fn wheat_and_kerosene_on_the_card_cost_the_treasury_and_cheapen_the_goods() {
+    let (a, _) = run(12, &[]);
+    let (b, _) = run(12, &[("ration.wheat_cover", 0.9), ("ration.kero_cover", 0.9)]);
+    assert_eq!(gdp(&a), gdp(&b));
+    let (c, _) = run(12, &[("ration.wheat_sub", 0.25), ("ration.kero_sub", 0.25)]);
+    let sub: f64 = c.iter().map(|x| x.ration_x_subsidy).sum();
+    let spend = |o: &[MonthlyOutput]| o.iter().map(|x| x.fiscal_expenditure).sum::<f64>();
+    println!("card subsidy {sub:.1} lakh a year; spending off {:.0} on {:.0}; cpi off {:.4} on {:.4}", spend(&a), spend(&c), a[11].cpi, c[11].cpi);
+    assert!(sub > 0.0);
+    assert!(c[11].cpi < a[11].cpi);
+}
+
+#[test]
+fn the_card_subsidy_is_the_food_corporations_when_it_is_on() {
+    let (a, ea) = run(12, &[("fsc.on", 1.0)]);
+    let (b, eb) = run(12, &[("fsc.on", 1.0), ("ration.wheat_sub", 0.25), ("ration.kero_sub", 0.25)]);
+    let sub: f64 = b.iter().map(|x| x.ration_x_subsidy).sum();
+    let spend = |o: &[MonthlyOutput]| o.iter().map(|x| x.fiscal_expenditure).sum::<f64>();
+    let fsc = |e: &Engine| e.state().fsc.cum_surplus;
+    println!("subsidy {sub:.1}; corporation surplus off {:.1} on {:.1}; Treasury spending off {:.0} on {:.0}", fsc(&ea), fsc(&eb), spend(&a), spend(&b));
+    assert!(sub > 0.0);
+    assert!((fsc(&ea) - fsc(&eb) - sub).abs() < 0.05 * sub, "the Corporation did not bear the subsidy");
+}
