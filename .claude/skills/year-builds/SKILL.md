@@ -61,6 +61,8 @@ session. Model: `collab/BUILDS-BEFORE-1960.md` (sections A must-do, B halt machi
 ## At the end
 - The **full test suite** once (from `sim/`: `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup`; ask first if the user
   is running tests elsewhere). Never loosen a test to pass.
+  Legacy World-engine tests (the World no longer runs years) are skipped by default: `sim/tests/legacy_tests.txt`, read by `conftest.py`;
+  `KSIM_LEGACY_TESTS=1` runs them (user, 2026-12-06). A new test of a World-only module goes on that list.
 - A **short backtest** of the effects from the last approved World (e.g. `sim/tools/pilot_run.py`, or an in-memory loop of `runner.run`
   month by month from `steer.load_world`, as `tests/test_builds_1961.py` does), compared with the same run before the builds: say what each
   build changes in the headline figures. The "before" run: a detached worktree at the pre-build commit (in the scratchpad), run from its

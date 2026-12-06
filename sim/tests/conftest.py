@@ -114,3 +114,27 @@ def d17_on(engine: str, shadow_key: str | None = None, last: str | None = None):
         t = (r["indicators"], r["n_posts"], r["modes"][engine])
         out[lab] = t + ((r["shadow"].get(engine, {}).get(shadow_key),) if shadow_key else ())
     return out
+
+
+# Legacy World-engine tests (user, 2026-12-06): listed in legacy_tests.txt, skipped unless KSIM_LEGACY_TESTS=1.
+import os as _os
+from pathlib import Path as _Path
+
+_LEGACY = [l.strip() for l in (_Path(__file__).parent / "legacy_tests.txt").read_text(encoding="utf-8").splitlines()
+           if l.strip() and not l.startswith("#")]
+_RUN_LEGACY = _os.environ.get("KSIM_LEGACY_TESTS") == "1"
+collect_ignore = [] if _RUN_LEGACY else [x for x in _LEGACY if "::" not in x]
+_LEGACY_NODES = set() if _RUN_LEGACY else {x for x in _LEGACY if "::" in x}
+
+
+def pytest_collection_modifyitems(config, items):
+    if not _LEGACY_NODES:
+        return
+    import pytest
+    skip = pytest.mark.skip(reason="legacy World-engine test (tests/legacy_tests.txt; KSIM_LEGACY_TESTS=1 runs it)")
+    for item in items:
+        fname = _Path(str(item.fspath)).name
+        base = item.name.split("[")[0]
+        cls = item.cls.__name__ if item.cls else None
+        if f"{fname}::{base}" in _LEGACY_NODES or (cls and f"{fname}::{cls}" in _LEGACY_NODES):
+            item.add_marker(skip)
