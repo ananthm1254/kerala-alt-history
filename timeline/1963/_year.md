@@ -74,7 +74,7 @@ Answer by letter and option ("C1 (a)"), or **"approve as recommended"** for the 
   - revenue Rs 6,544 lakh, flat on 1962;
   - deficit Rs 3,230 lakh (about 4.3% of GDP; Rs 2,627 lakh in 1962).
 
-  Revenue is held down by the **sales-tax cut drawn in March (C1)**: without it, about Rs 450 lakh more.
+  Revenue is held down by the **sales-tax cut drawn in March (C1)**: without it, about Rs 370 lakh more.
 - **Banks:** loans rise 35% (Rs 6,788 to 9,158 lakh), above the ceiling's intended +27% (G3).
 - **The Food Security Corporation:** ration sales Rs 3,645 lakh at cost. Its cash falls from Rs 481 to 175 lakh, losing about
   Rs 25 lakh a month on handling (6% of rice issued, the new company's own cost). At this pace it borrows from mid-1964 (June halt, B3).
@@ -199,7 +199,7 @@ a separate customs area.
 relations draw one.
 
 **D2. Malaysia** (formed 16 September; Konfrontasi from January).
-- (a) **Recognise Malaysia on 16 September**, as Commonwealth Asia did, and stay neutral and Non-Aligned on Konfrontasi, with an appeal
+- (a) **Recognise Malaysia on 16 September** and stay neutral and Non-Aligned on Konfrontasi, with an appeal
   for talks. Malayalis in Malaya and the rubber trade are the ties.
 - (b) Delay recognition until the UN mission reports.
 
