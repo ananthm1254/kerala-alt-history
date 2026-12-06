@@ -8280,25 +8280,55 @@ levers:
     unit: rate
     value: 0.10
   labour.share_u_lo:
-    note: "D-246: the general pool's unemployment at or below which work-sharing has gone (ESTIMATE 0.05, near frictional)"
+    note: "D-246: the general pool's unemployment at or below which work-sharing has gone (ESTIMATE 0.04; Neon answer 3 section 4.2)"
     tier: calibration
     unit: rate
-    value: 0.05
+    value: 0.04
+  labour.share_inf_lo:
+    note: "D-246 (Neon answer 3 section 4.2): work-sharing also needs an abundant informal pool: it fades as the general pool's informal and unemployed share falls from share_inf_lo + share_inf_band to share_inf_lo (ESTIMATE 0.55)"
+    tier: calibration
+    unit: share
+    value: 0.55
+  labour.share_inf_band:
+    note: "D-246: the width of the informal-share band (ESTIMATE 0.20)"
+    tier: calibration
+    unit: share
+    value: 0.20
+  labour.share_w_elast:
+    note: "D-246: work-sharing fades as real wages in the general pool rise from their opening level, (real wage / opening) to minus this power (ESTIMATE 1.2: +20% real wages cut sharing by a fifth)"
+    tier: calibration
+    unit: elasticity
+    value: 1.2
+  trade.input_margin:
+    note: "D-249 (user 2026-12-06: services cut off from the economy, and Kerala's open border to Indian goods; econ_rs.mode 2): every production line pays Kerala's wholesale and transport traders this share of the base value of the goods it buys (farm, fish, forest, mineral and factory goods; made at home, imported, or brought in from other Indian states). Drawn on last month's trade output; a shortage raises the trade price and pulls in trade investment, it never stops a factory. ESTIMATE 0.08 (input-output trade margins on intermediate goods about 10-15%, less the share out-of-state traders and lorry operators keep; Hydrogen follow-up 2026-12-06 asked). 0 = off"
+    tier: calibration
+    unit: share
+    value: 0.0
+  tfp.trade_scale:
+    note: "D-248 (Neon answer 2 section 4 item 4; econ_rs.mode 2): scale economies in trade and transport: their productivity rises with the economy's goods volume against the 1962 opening, to this elasticity (0 = off; ESTIMATE 0.20, the low end of Verdoorn coefficients), at most tfp.trade_scale_cap a year since the opening. Off by default: whether wholesale, ports and lorry fleets consolidated (as in Busan, Penang) is a policy and market-structure choice"
+    tier: policy
+    unit: elasticity
+    value: 0.0
+  tfp.trade_scale_cap:
+    note: "D-248: the most trade-scale productivity adds a year since the opening (ESTIMATE 0.02)"
+    tier: calibration
+    unit: /yr
+    value: 0.02
   labour.women_on:
-    note: "D-247 (user 2026-12-06: girls' schooling in Kerala, and less stigma on women's paid work among the lower castes; econ_rs.mode 2): women join the labour force as each division's market tightens, weighted by the division's openness (econ_labour::women_open: its workers' communities times each community's openness to that kind of work. Manual and factory work: dalit 1.0, avarna 0.9, Christian 0.8, savarna 0.2, Muslim 0.15; office, school, hospital and professional work: Christian 1.0, savarna 0.8, avarna 0.6, dalit 0.4 (schooling), Muslim 0.3; retail half of each; user 2026-12-06; ESTIMATES), up to labour.women_cap. Off by default (state-driven, but its pace is a social assumption the user may set at a halt)"
+    note: "D-247 (user 2026-12-06: girls' schooling in Kerala, and less stigma on women's paid work among the lower castes; econ_rs.mode 2): women join the labour force as each division's market tightens, weighted by the division's openness (econ_labour::women_open: its workers' communities times each community's openness to that kind of work. three kinds of work (Neon answer 3): outdoor and traditional manual (dalit 1.0, avarna 0.85, Christian 0.35, savarna 0.15, Muslim 0.15), clean light factories (avarna 0.95, dalit 0.9, Christian 0.75, savarna 0.45, Muslim 0.25), office and professional (Christian 1.0, savarna 0.9, avarna 0.7, dalit 0.45, Muslim 0.25); retail half factory, half office; 1961 community shares from the census; user 2026-12-06; ESTIMATES), up to labour.women_cap. Off by default (state-driven, but its pace is a social assumption the user may set at a halt)"
     tier: policy
     unit: switch
     value: 0
   labour.women_rate:
-    note: "D-247: points of a division's participation women add a year at full tightness and openness 1 (ESTIMATE 0.006: Korea's female participation rose about 3 points 1963-72, Malaysia's about 7 points 1957-70; women are about half the working age)"
+    note: "D-247: points of a division's (men and women) participation women add a year at full tightness and openness 1 (ESTIMATE 0.0035, Neon answer 3: Korea's female participation 37.0% in 1963 to about 39% in 1972, Taiwan 33% to 37%, Peninsular Malaysia 30.8% in 1957 to 37.2% in 1970; a division's rate moves about half as much as women's)"
     tier: calibration
     unit: /yr
-    value: 0.006
+    value: 0.0035
   labour.women_cap:
-    note: "D-247: the most women add to a division's participation (ESTIMATE 0.04 for 1963-72; Kerala's girls' schooling argues for a higher ceiling in later decades)"
+    note: "D-247: the most women add to a division's (men and women) participation (ESTIMATE 0.03 for 1963-72, Neon answer 3: 2.5-3.0; Kerala's girls' schooling argues for a higher ceiling in later decades)"
     tier: calibration
     unit: share
-    value: 0.04
+    value: 0.03
   labour.women_u_hi:
     note: "D-247: the division's market unemployment at or above which women do not join (ESTIMATE 0.10)"
     tier: calibration

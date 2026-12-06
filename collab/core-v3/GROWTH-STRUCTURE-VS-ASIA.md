@@ -283,3 +283,17 @@ economies, M8, are not built) or more workers: women's entry (D-247, built on th
 
 **Still open:** M2 (import absorption by shortage; reserves stay 19-21 months), Neon's primary K_eff accounting, trade scale TFP,
 construction capacity (7.4% against 11-14%), the 1972 wage spiral.
+
+### 8.1 Revisions after Neon answers 3 and 4 and Hydrogen answer 1 (2026-12-06)
+
+| Variant | Growth 1963-72 | CPI 1972 | Trade %/yr | Finance and real estate %/yr |
+|---|---|---|---|---|
+| Fast road with women's entry at Neon's pace (0.0035, ceiling 0.03), trade-scale productivity 0.2 | **6.96** | 1.57 | 9.0 | 2.9 |
+| + traders' input margin 0.08 (cost-neutral) | 6.77 | 1.78 | 9.2 (retail 2.4 -> 4.2) | 2.2 |
+| Slow road (fixes only) | 5.23 | 1.30 | 4.9 | 3.5 |
+
+- Service overtime had a sector-index bug; fixed, it does nothing: services are demand-bound, not capacity-bound.
+- Retail's capacity is ample (about 900 a month against 620 made in 1972); its price rise is wage cost-push, not shortage.
+- The services gap is demand: households' spending does not shift to services as incomes rise, banks' output ignores the loan book, and
+  businesses buy no buses, repairs or hotels. Neon answer 4 designs all three (margins by kind of good and source with the border leak;
+  FISIM bank output; Working-Leser household shares and business service demand). Not yet built.

@@ -53,7 +53,8 @@ fn max_output(cfg: &CompiledConfig, r: &Recipe, st_cap: f64, cond: f64, levers: 
 /// D-245 (`prod.svc_overtime`): the factor on the top utilisation of trade and transport, finance and real estate, and business
 /// services (legacy sectors 9, 10 and 12).
 fn overtime(cfg: &CompiledConfig, r: &Recipe, levers: &[f64]) -> f64 {
-    match cfg.goods[r.output].sector.ix() {
+    // The legacy 13-sector index (the registry index `ix` is not it).
+    match cfg.sectors[cfg.goods[r.output].sector.ix()].legacy {
         9 | 10 | 12 => levers[cfg.core.svc_overtime].max(0.5),
         _ => 1.0,
     }
@@ -138,6 +139,28 @@ pub fn requirements_phased(
             match req.iter_mut().find(|x| x.0 == g) {
                 Some(x) => x.1 += a,
                 None => req.push((g, a)),
+            }
+        }
+    }
+    // D-249 (`trade.input_margin`): the traders' margin on the goods bought (legacy sectors 0-8), in units of the trade service.
+    let m = levers[cfg.core.input_margin];
+    if m > 0.0 {
+        if let Some(rg) = cfg.goods.iter().position(|g| g.id == cfg.households.retail_good) {
+            if r.output != rg {
+                // The recipes' input shares are at purchasers' prices: the margin is carved out of them (goods at 1/(1+m), the
+                // traders' service at m/(1+m) of their base value), so unit cost at base prices is unchanged (Neon answer 4, 2.1).
+                let mut goods_value = 0.0;
+                for x in req.iter_mut().filter(|x| cfg.sectors[cfg.goods[x.0].sector.ix()].legacy <= 8) {
+                    goods_value += x.1 * cfg.goods[x.0].base_price;
+                    x.1 /= 1.0 + m;
+                }
+                let q = m / (1.0 + m) * goods_value / cfg.goods[rg].base_price.max(TINY);
+                if q > 0.0 {
+                    match req.iter_mut().find(|x| x.0 == rg) {
+                        Some(x) => x.1 += q,
+                        None => req.push((rg, q)),
+                    }
+                }
             }
         }
     }
@@ -256,6 +279,14 @@ pub fn produce(
         }
     }
 
+    // D-249: the traders' margin (`trade.input_margin`) is drawn from last month's trade output and never rations output: a shortage
+    // shows in the trade service's price and pulls in trade investment.
+    let margin_good = if levers[cfg.core.input_margin] > 0.0 {
+        cfg.goods.iter().position(|g| g.id == cfg.households.retail_good)
+    } else {
+        None
+    };
+    let is_margin = |i: usize, g: usize| margin_good == Some(g) && cfg.recipes[i].output != g;
     let mut available = st.good_inventory.clone();
     // Last month's unstorable output, for the inputs that close a cycle.
     let mut lagged = st.good_prev_output.clone();
@@ -296,6 +327,9 @@ pub fn produce(
                 // Soft inputs are drawn as far as the pool allows; they never hold output down.
                 let mut soft = Vec::new();
                 for &(g, _) in &req[i] {
+                    if is_margin(i, g) {
+                        continue;
+                    }
                     let back = cfg.recipes[i].lagged_inputs.contains(&g);
                     let pool = if back { lagged[g] } else { available[g] };
                     // Users of the same pool not yet served.
@@ -366,7 +400,7 @@ pub fn produce(
             for &(g, a) in &req[i] {
                 let delivered = soft.iter().find(|x| x.0 == g).map_or(1.0, |x| x.1.clamp(0.0, 1.0));
                 let used = output[i] * a * delivered;
-                let pool = if cfg.recipes[i].lagged_inputs.contains(&g) { &mut lagged } else { &mut available };
+                let pool = if cfg.recipes[i].lagged_inputs.contains(&g) || is_margin(i, g) { &mut lagged } else { &mut available };
                 pool[g] = (pool[g] - used).max(0.0);
                 input_used[g] += used;
             }

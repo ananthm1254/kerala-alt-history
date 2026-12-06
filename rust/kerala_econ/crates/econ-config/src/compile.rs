@@ -326,7 +326,13 @@ pub struct CoreLevers {
     pub share_fade: usize,
     pub share_u_hi: usize,
     pub share_u_lo: usize,
+    pub share_inf_lo: usize,
+    pub share_inf_band: usize,
+    pub share_w_elast: usize,
     pub women_on: usize,
+    pub trade_scale: usize,
+    pub input_margin: usize,
+    pub trade_scale_cap: usize,
     pub women_rate: usize,
     pub women_cap: usize,
     pub women_u_hi: usize,
@@ -435,7 +441,7 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 207] = [
+const ENGINE_LEVERS: [(&str, f64); 213] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -656,15 +662,31 @@ const ENGINE_LEVERS: [(&str, f64); 207] = [
     // employment grew 3-4% a year against output 9-10% once the surplus was absorbed). 0 = off.
     ("labour.share_fade", 0.0),
     ("labour.share_u_hi", 0.10),
-    ("labour.share_u_lo", 0.05),
+    ("labour.share_u_lo", 0.04),
+    // Neon answer 3, section 4.2: the informal-share and real-wage parts of the trigger (ESTIMATES 0.55, 0.20, 1.2).
+    ("labour.share_inf_lo", 0.55),
+    ("labour.share_inf_band", 0.20),
+    ("labour.share_w_elast", 1.2),
     // D-247 (user 2026-12-06: Kerala's schooling of girls, and less stigma on women's paid work among the lower castes): women join the
     // labour force as a division's market tightens, at `labour.women_rate` points of the division's participation a year at full
     // tightness (unemployment at `labour.women_u_lo` or below; none at `labour.women_u_hi`), times the division's openness
     // (`econ_labour::WOMEN_OPEN`), up to `labour.women_cap` points. ESTIMATES: Korea's female participation rose about 3 points
     // 1963-72 and Malaysia's about 7 points 1957-70 (women are about half the working age: a division's rate moves half as much).
+    // D-248 (Neon answer 2, section 4 item 4): scale economies in trade and transport. Their productivity rises with the volume of goods
+    // the economy makes (farm, fish, forest, factory and building output at base prices against the 1962 opening), at
+    // `tfp.trade_scale` (elasticity; 0 = off; ESTIMATE 0.20, the Verdoorn coefficient's lower range), at most `tfp.trade_scale_cap` a
+    // year since the opening (ESTIMATE 0.02).
+    // D-249 (user 2026-12-06: services cut off from the economy; Kerala's open border to Indian goods): every production line pays a
+    // wholesale and transport margin, this share of the base value of the goods it buys (farm, fish, forest, mineral and factory goods,
+    // made at home, imported, or brought in from other Indian states), to the trade sector (`households.retail_good`). The share Kerala's
+    // traders keep (ESTIMATE 0.08: input-output trade margins on intermediate goods about 10-15%, less the part out-of-state traders and
+    // lorry operators take). 0 = off.
+    ("trade.input_margin", 0.0),
+    ("tfp.trade_scale", 0.0),
+    ("tfp.trade_scale_cap", 0.02),
     ("labour.women_on", 0.0),
-    ("labour.women_rate", 0.006),
-    ("labour.women_cap", 0.04),
+    ("labour.women_rate", 0.0035),
+    ("labour.women_cap", 0.03),
     ("labour.women_u_hi", 0.10),
     ("labour.women_u_lo", 0.05),
     ("credit.chitty_draw", 0.08),
@@ -1173,7 +1195,13 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         share_fade: lever("labour.share_fade")?,
         share_u_hi: lever("labour.share_u_hi")?,
         share_u_lo: lever("labour.share_u_lo")?,
+        share_inf_lo: lever("labour.share_inf_lo")?,
+        share_inf_band: lever("labour.share_inf_band")?,
+        share_w_elast: lever("labour.share_w_elast")?,
         women_on: lever("labour.women_on")?,
+        trade_scale: lever("tfp.trade_scale")?,
+        input_margin: lever("trade.input_margin")?,
+        trade_scale_cap: lever("tfp.trade_scale_cap")?,
         women_rate: lever("labour.women_rate")?,
         women_cap: lever("labour.women_cap")?,
         women_u_hi: lever("labour.women_u_hi")?,

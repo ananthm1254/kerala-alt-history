@@ -735,6 +735,7 @@ impl Engine {
             let mut tfp = lab::effective_tfp(cfg, &st.labour, &st.hh_persons);
             plan::infra_level(cfg, st, levers, &mut tfp);
             xinv::learning_level(cfg, st, levers, &mut tfp);
+            xinv::trade_scale_level(cfg, st, levers, &mut tfp);
             for i in 0..nr {
                 mgmt[i] *= tfp[i] * st.labour.skill_cap[i];
             }
@@ -1652,6 +1653,7 @@ impl Engine {
             let mut tfp = lab::effective_tfp(cfg, ls, &st.hh_persons);
             plan::infra_level(cfg, &*st, levers, &mut tfp);
             xinv::learning_level(cfg, &*st, levers, &mut tfp);
+            xinv::trade_scale_level(cfg, &*st, levers, &mut tfp);
             let (mut num, mut den) = (0.0, 0.0);
             for (i, r) in cfg.recipes.iter().enumerate() {
                 num += tfp[i] * p.output[i] * cfg.goods[r.output].base_price;

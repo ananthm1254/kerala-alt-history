@@ -116,10 +116,40 @@ fn women_join_a_tight_market_and_the_gain_survives_a_snapshot() {
 }
 
 #[test]
-fn christian_and_savarna_women_lean_to_office_work_in_the_openness() {
-    let manual = econ_labour::women_open("agri_fishery_workers", false);
+fn openness_follows_the_kind_of_work() {
+    // Neon answer 3: outdoor manual work is least open (savarna, Christian and Muslim households hold back), clean factories and office
+    // work more; retail sits between factory and office.
+    let outdoor = econ_labour::women_open("agri_fishery_workers", false);
+    let factory = econ_labour::women_open("plant_operators_drivers", false);
     let office = econ_labour::women_open("edu_health_nursing", true);
     let retail = econ_labour::women_open("retail_hospitality_service", false);
-    println!("openness manual {manual:.3} office {office:.3} retail {retail:.3}");
-    assert!(retail > manual.min(office) - 1e-12 && retail < manual.max(office) + 1e-12);
+    println!("openness outdoor {outdoor:.3} factory {factory:.3} office {office:.3} retail {retail:.3}");
+    assert!(factory > outdoor);
+    assert!((retail - 0.5 * (factory + office)).abs() < 1e-12);
+}
+
+#[test]
+fn the_trade_margin_is_cost_neutral_at_base_prices_and_buys_trade_services() {
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../config/kerala_full");
+    let e = Engine::from_config_dir(&dir, None, 1962).unwrap();
+    let cfg = e.config();
+    let base: Vec<f64> = cfg.goods.iter().map(|g| g.base_price).collect();
+    let mut levers: Vec<f64> = cfg.levers.iter().map(|l| l.default).collect();
+    let rg = cfg.goods.iter().position(|g| g.id == cfg.households.retail_good).unwrap();
+    let i = cfg.recipe_id("paddy_trad_1961").unwrap();
+    let cost = |req: &[(usize, f64)]| req.iter().map(|x| x.1 * base[x.0]).sum::<f64>();
+    let off = econ_prod::requirements(cfg, &cfg.recipes[i], &base, &levers);
+    let li = cfg.lever_id("trade.input_margin").unwrap();
+    levers[li] = 0.08;
+    let on = econ_prod::requirements(cfg, &cfg.recipes[i], &base, &levers);
+    println!("paddy inputs at base prices off {:.5} on {:.5}", cost(&off), cost(&on));
+    assert!((cost(&off) - cost(&on)).abs() < 1e-9);
+    assert!(on.iter().any(|x| x.0 == rg && x.1 > 0.0));
+}
+
+#[test]
+fn trade_scale_and_margin_off_change_nothing() {
+    let (a, _) = run(12, &[]);
+    let (b, _) = run(12, &[("tfp.trade_scale", 0.0), ("trade.input_margin", 0.0), ("tfp.trade_scale_cap", 0.5)]);
+    assert_eq!(gdp(&a), gdp(&b));
 }

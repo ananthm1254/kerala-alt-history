@@ -250,3 +250,34 @@ pub fn learning_level(cfg: &CompiledConfig, st: &EconState, levers: &[f64], tfp:
         }
     }
 }
+
+/// D-248 (`tfp.trade_scale`): trade and transport (legacy sector 9) grow more productive as the economy's goods volume grows: (V/V0) to
+/// the elasticity, at most (1 + cap) to the years since the opening. V is last month's output of the goods sectors (legacy 0-8) at base
+/// prices; V0 the same at the 1962 opening (each recipe's opening capacity at the opening utilisation; supply-led recipes at capacity).
+pub fn trade_scale_level(cfg: &CompiledConfig, st: &EconState, levers: &[f64], tfp: &mut [f64]) {
+    let e = levers[cfg.core.trade_scale];
+    if e <= 0.0 {
+        return;
+    }
+    let legacy = |r: &econ_config::Recipe| cfg.sectors[cfg.goods[r.output].sector.ix()].legacy;
+    let (mut v, mut v0) = (0.0, 0.0);
+    for (i, r) in cfg.recipes.iter().enumerate() {
+        if legacy(r) > 8 {
+            continue;
+        }
+        let p = cfg.goods[r.output].base_price;
+        v += st.rec_output[i] * p;
+        let u0 = if r.mode == econ_config::Mode::SupplyLed { 1.0 } else { cfg.engine.init_utilisation };
+        v0 += r.init_capacity * u0 * p;
+    }
+    if v0 <= TINY || v <= TINY {
+        return;
+    }
+    let years = st.month_idx as f64 / 12.0;
+    let m = (v / v0).powf(e).min((1.0 + levers[cfg.core.trade_scale_cap].max(0.0)).powf(years)).max(1.0);
+    for (i, r) in cfg.recipes.iter().enumerate() {
+        if legacy(r) == 9 {
+            tfp[i] *= m;
+        }
+    }
+}
