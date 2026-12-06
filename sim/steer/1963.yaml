@@ -7,7 +7,7 @@
 # are settled at the June card. D1 (a) India's budget and Gold Control news only; D2 (a) Malaysia recognised 16 Sep, neutral on
 # Konfrontasi; D3 (a) the Partial Test Ban Treaty signed in August; D4 messages: canon text, no engine route.
 year: 1963
-status: approved
+status: approved   # June halt answered 2026-12-06
 seeds: {canon: 1963, ensemble: 20}
 autonomy:
   autonomous: false   # B1 (a)
@@ -27,6 +27,56 @@ directives:
   - {id: sales-tax-1963-01, set_param: tax.sales.rate, value: 0.05, from: "1963-01", reason: "user 2026-12-06, 1963 proposal C1 (b): the canon rate, effective 5%"}
   - {id: sales-tax-1963-04, set_param: tax.sales.rate, value: 0.05, from: "1963-04", reason: "user 2026-12-06, 1963 proposal C1 (b): replaces the undecided 7.5% from April"}
   - {id: forbid-gst-transplant-1963, forbid: tax.general_sales_tax_act, until: "1964-01", reason: "user 2026-12-06, C1 (b): the Government's own bill instead"}
+  # ---- June halt (2026-12-06): the Third Plan, package (a), from 1 August 1963 (collab/1963-halts.md). Executive levers here; the tax,
+  # Provident Fund, tariff and development-bank levers ride on their bills below.
+  - {id: plan3-plan-target_gdp_share, set_param: plan.target_gdp_share, value: 0.08, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-plan-monetise_cap_gdp, set_param: plan.monetise_cap_gdp, value: 0.012, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-rbk-bank_rate, set_param: rbk.bank_rate, value: 0.055, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-bank-slr, set_param: bank.slr, value: 0.25, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-bank-directed_weight-modern_mfg, set_param: bank.directed_weight.modern_mfg, value: 0.25, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-bop-consortium-on, set_param: bop.consortium.on, value: 1.0, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-bop-consortium_gdp_share, set_param: bop.consortium_gdp_share, value: 0.015, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-fx-rs_regime, set_param: fx.rs_regime, value: 1.0, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-fx-crawl_cover_k, set_param: fx.crawl_cover_k, value: 0.015, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-fx-crawl_ppp_weight, set_param: fx.crawl_ppp_weight, value: 0.8, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-tech-licence_open, set_param: tech.licence_open, value: 0.85, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-labour-train_scale, set_param: labour.train_scale, value: 1.8, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-era-gate_on, set_param: era.gate_on, value: 1.0, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-plan-alloc-power_hydro, set_param: plan.alloc.power_hydro, value: 0.14, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-plan-alloc-power_thermal, set_param: plan.alloc.power_thermal, value: 0.12, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-plan-alloc-irrigation, set_param: plan.alloc.irrigation, value: 0.14, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-plan-alloc-roads_transport, set_param: plan.alloc.roads_transport, value: 0.18, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-plan-alloc-ports, set_param: plan.alloc.ports, value: 0.06, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-plan-alloc-fertiliser_chem, set_param: plan.alloc.fertiliser_chem, value: 0.06, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-plan-alloc-public_factories, set_param: plan.alloc.public_factories, value: 0.08, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-plan-alloc-schools, set_param: plan.alloc.schools, value: 0.13, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-plan-alloc-hospitals, set_param: plan.alloc.hospitals, value: 0.09, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-mfg-path-malaysia_1960s, set_param: mfg.path.malaysia_1960s, value: 1.0, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-ftz, set_param: fdi.ftz, value: 1.0, from: "1966-01", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-malaysia-path, set_param: mfg.path.malaysia, value: 1.0, from: "1972-01", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-avail-telk_transformers, set_param: mfg.avail.telk_transformers, value: 1.0, from: "1964-01", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-avail-metal_fab_workshop, set_param: mfg.avail.metal_fab_workshop, value: 1.0, from: "1964-01", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-avail-rubber_tyre_plant, set_param: mfg.avail.rubber_tyre_plant, value: 1.0, from: "1964-01", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  # Western project credit x1.8 from August 1963, its later dated steps scaled the same (1.0/0.8/1.0/1.15/1.0 x 1.8)
+  - {id: plan3-aid-1963-08, set_param: aid.scale, value: 1.8, from: "1963-08", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-aid-1965-09, set_param: aid.scale, value: 1.44, from: "1965-09", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-aid-1966-03, set_param: aid.scale, value: 1.8, from: "1966-03", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-aid-1966-06, set_param: aid.scale, value: 2.07, from: "1966-06", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  - {id: plan3-aid-1967-01, set_param: aid.scale, value: 1.8, from: "1967-01", reason: 'user 2026-12-06, June halt: "Take as you recommended, except FSC - borrow"'}
+  # ---- the user's new items at the June halt (2026-12-06; specifics Claude's, user: "decide on this"; collab/1963-halts.md section 7)
+  - {id: lit-campaign, set_param: education.campaign, value: 0.04, from: "1963-10", reason: 'user 2026-12-06 June halt, new item 1: adult literacy programme, 4% of illiterate adults a year'}
+  - {id: univ-seats, set_param: education.seat_growth, value: {arts: 0.10, med: 0.08, tech: 0.08}, from: "1963-08", reason: 'user 2026-12-06 June halt, new item 8: university and college expansion'}
+  # item 4-5: the clusters (Mangalore pharma and chemicals, Thrissur medical appliances, Kochi electronics); locations are canon text (no plant location in Rust: 1964 builds)
+  - {id: cl-pharma, set_param: mfg.avail.pharma_formulation, value: 1.0, from: "1964-01", reason: 'user 2026-12-06 June halt, new item 4: Mangalore, Kerala Drugs and Pharmaceuticals'}
+  - {id: cl-chem, set_param: mfg.avail.fact_fertiliser_chem, value: 1.0, from: "1964-01", reason: 'user 2026-12-06 June halt, new item 4: Mangalore, Canara Chemicals'}
+  - {id: cl-gloves, set_param: mfg.avail.latex_glove_line, value: 1.0, from: "1964-07", reason: 'user 2026-12-06 June halt, new item 4: Thrissur, Kerala Medical Appliances (latex goods)'}
+  - {id: cl-instr, set_param: mfg.avail.hmt_precision_tools, value: 1.0, from: "1964-07", reason: 'user 2026-12-06 June halt, new item 4: Thrissur, surgical instruments and appliances'}
+  - {id: cl-elec, set_param: mfg.avail.keltron_consumer_elec, value: 1.0, from: "1964-07", reason: 'user 2026-12-06 June halt, new item 5: Kochi (Kalamassery), Kerala Electronics Corporation'}
+  - {id: cl-capital, set_param: soe.capex_inject.modern_mfg_pool, value: 30.0, from: "1964-01", reason: 'user 2026-12-06 June halt, new item 4-6: the cluster companies capital, Rs 30 lakh a month 1964-68'}
+  - {id: cl-capital-end, set_param: soe.capex_inject.modern_mfg_pool, value: 0.0, from: "1969-01", reason: 'user 2026-12-06 June halt, new item 4-6'}
+  # item 7: the Food Security Corporation borrows from the commercial banks when its cash runs out (fsc.borrow_source 0, the default; halt at Rs 1,200 lakh of debt)
+  - {id: pf-15-1964, set_param: finance.pf_rate, value: 0.15, from: "1964-01", reason: 'June halt: the Provident Fund Bill, second stage'}
+  - {id: fsc-borrow, set_param: fsc.borrow_source, value: 0, from: "1963-07", reason: 'user 2026-12-06 June halt: "except FSC - borrow"'}
 shocks:
   - id: general-sales-tax-1963
     value:
@@ -43,3 +93,122 @@ shocks:
       # cigarettes, jewellery: canon text; the engines have no goods-level rate), in force 1 April 1963.
       effects:
         - {type: set_param, param: tax.sales.rate, value: 0.05}
+  - id: finance-bill-1963
+    value:
+      type: pinned_bill
+      title: "Kerala Finance Bill"
+      introduce: "1963-07"
+      pass_by: "1963-08"
+      commence: "1963-08"
+      portfolio: "Finance"
+      tags: [tax]
+      controversy: 0.4
+      clauses: 30
+      # Third Plan tax path: general sales tax 4% to 5.5% (effective 6.5%), income and agricultural income tax schedules x1.2
+      effects:
+        - {type: set_param, param: tax.sales.rate, value: 0.065}
+        - {type: set_param, param: tax.pit_scale, value: 1.2}
+  - id: customs-tariff-1963
+    value:
+      type: pinned_bill
+      title: "Kerala Customs Tariff (Amendment) Bill"
+      introduce: "1963-07"
+      pass_by: "1963-08"
+      commence: "1963-08"
+      portfolio: "Finance"
+      tags: [tax, trade]
+      controversy: 0.3
+      clauses: 12
+      # a general tariff of 20%
+      effects:
+        - {type: set_param, param: import.tariff_default, value: 0.2}
+  - id: provident-fund-1963
+    value:
+      type: pinned_bill
+      title: "Kerala Employees' Provident Fund Bill"
+      introduce: "1963-07"
+      pass_by: "1963-08"
+      commence: "1963-08"
+      portfolio: "Labour"
+      tags: [labour, finance]
+      controversy: 0.35
+      clauses: 40
+      # contributions 12% of wages (employer and employee halves) from August 1963, 15% from January 1964 (directive below); balances held as Government debt to members at the bond rate
+      effects:
+        - {type: set_param, param: finance.pf_rate, value: 0.12}
+  - id: dev-bank-1963
+    value:
+      type: pinned_bill
+      title: "Kerala Industrial Development Bank Bill"
+      introduce: "1963-07"
+      pass_by: "1963-08"
+      commence: "1963-08"
+      portfolio: "Industries"
+      tags: [industry, finance]
+      controversy: 0.2
+      clauses: 35
+      # a state development bank lending Rs 600 lakh a year on an export test; promoter of the joint-sector cluster companies (item 6)
+      effects:
+        - {type: set_param, param: credit.dfi.lakh_pa, value: 600.0}
+        - {type: set_param, param: dfi.export_test_on, value: 1.0}
+  - id: senate-amendment-1963
+    value:
+      type: pinned_bill
+      title: "Kerala Senate (Amendment) Bill"
+      introduce: "1963-07"
+      pass_by: "1963-08"
+      commence: "1965-03"
+      portfolio: "Law"
+      tags: [constitution]
+      controversy: 0.3
+      clauses: 6
+      # C2: Travancore 16, Cochin 4, Malabar 12, Canara 3 (1961 census), from the March 1965 half renewal; the Delimitation Commission certifies. Paper (1964 builds)
+      effects: []
+  - id: land-reforms-amendment-1963
+    value:
+      type: pinned_bill
+      title: "Kerala Land Reforms (Amendment) Bill"
+      introduce: "1963-07"
+      pass_by: "1963-08"
+      commence: "1963-09"
+      portfolio: "Revenue"
+      tags: [land]
+      controversy: 0.5
+      clauses: 20
+      # C3 (a): kudikidappukar protected from eviction from assent; homestead purchase (10 cents panchayat, 5 municipality, 3 city) at a quarter of market value, half paid by the Government, from 1 January 1965; Land Tribunals. Purchase right paper until the land core reads land.hutment.* (1964 builds)
+      effects: []
+  - id: education-amendment-1963
+    value:
+      type: pinned_bill
+      title: "Kerala Education (Amendment) Bill"
+      introduce: "1963-07"
+      pass_by: "1963-08"
+      commence: "1963-10"
+      portfolio: "Education"
+      tags: [education]
+      controversy: 0.55
+      clauses: 30
+      # items 2-3: free and compulsory schooling to age 14, high-school fees abolished from October 1963; a School Curriculum Committee to set one curriculum for all schools; no unaided schools: existing ones take aid or transfer to the Government by June 1966, no new ones
+      effects:
+        - {type: set_param, param: education.fee, value: {hs: 0.0, lp: 0.0, up: 0.0}}
+  - id: calicut-university-1963
+    value:
+      type: pinned_bill
+      title: "University of Calicut Bill"
+      introduce: "1963-07"
+      pass_by: "1963-08"
+      commence: "1965-06"
+      portfolio: "Education"
+      tags: [education]
+      controversy: 0.2
+      clauses: 40
+      # item 8: a university for Malabar and Canara at Calicut, from June 1965 (paper: colleges grow by education.seat_growth)
+      effects: []
+spend:
+  # One-off and programme spending the education core does not post to the Treasury (V3-342 route); user 2026-12-06 June halt, new items
+  - {id: lit-campaign-cost, head: programme, lakh: 150, from: "1963-10", months: 60}   # adult literacy: about Rs 15 a learner, 180,000 a year
+  - {id: hs-fee-compensation, head: programme, lakh: 600, from: "1963-10", months: 60}   # grants to schools for abolished high-school fees, about Rs 120 lakh a year
+  - {id: unaided-to-aided, head: programme, lakh: 200, from: "1964-06", months: 25}   # teachers' pay of schools converted from unaided to aided
+  - {id: curriculum-committee, head: other, lakh: 10, from: "1963-10", months: 24}
+  - {id: university-expansion, head: works, lakh: 500, from: "1964-01", months: 60}   # Calicut campus, new colleges, engineering and medical seats
+  - {id: cluster-estates, head: works, lakh: 450, from: "1964-01", months: 36}   # industrial estates, roads, water and power lines at Mangalore, Thrissur and Kalamassery

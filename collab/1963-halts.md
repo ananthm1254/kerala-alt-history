@@ -146,3 +146,23 @@ the Malaysian electronics and garments path from 1972.
    **Recommended: (a).**
 
 Recommended: 1 (a), 2 (a), 3 as stated, 4 (a), 5 (a).
+
+### 7. Answers (user 2026-12-06)
+"Take as you recommended, except FSC - borrow", with new items, and "Any builds needed can be done in 1964 or further years".
+- 1 (a) package (a) from 1 August 1963, with the Finance, Customs Tariff (Amendment), Employees' Provident Fund and Industrial Development
+  Bank Bills (July session, pinned with the package's levers); 2 (c) the Corporation borrows from the banks; 3 and 4 (a) as stated;
+  5 (a) Act 2 of 1963 accepted.
+- **New items** (specifics Claude's; levers where the engine has them, the rest canon text and 1964 builds A17-A22):
+  1. Adult literacy programme from October 1963: 4% of illiterate adults a year (`education.campaign` 0.04), Rs 150 lakh over five years.
+  2-3. Kerala Education (Amendment) Bill (from October 1963): free and compulsory schooling to 14, high-school fees abolished
+     (`education.fee`; the schools compensated Rs 120 lakh a year), a School Curriculum Committee for one curriculum (from 1966-67), no
+     unaided schools (conversion to aided or Government by June 1966; Rs 200 lakh).
+  4. Mangalore: Kerala Drugs and Pharmaceuticals (state; tablets, injections and galenicals from imported bulk drugs) and Canara
+     Chemicals (joint; caustic soda, acids, fertiliser intermediates). Thrissur: Kerala Medical Appliances (joint; latex gloves and
+     catheters, glass and steel syringes, needles, surgical instruments, sterilisers, hospital furniture).
+  5. Kalamassery (Kochi): Kerala Electronics Corporation (state; valve and transistor radios, resistors and capacitors, telephone and
+     radio equipment for the Posts and Telegraphs and the forces), and licensed private assembly units; the base for the 1972 electronics
+     road (its starter effect is a build, A19).
+  6. The development bank promotes the joint companies; capital Rs 30 lakh a month 1964-68 (Rs 1,800 lakh) plus Rs 450 lakh of estates.
+  8. University of Calicut Bill (from June 1965); college seat growth raised (arts 6% to 10% a year, medicine 5% to 8%, technology 4% to 8%);
+     Rs 500 lakh of campus works 1964-68. The Plan's schools head covers school places only.
