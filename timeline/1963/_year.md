@@ -1,6 +1,6 @@
 ---
 period: 1963
-status: proposed          # skeleton -> proposed (year proposal for the user) -> approved
+status: proposed          # proposal approved 2026-12-06; skeleton -> proposed (year proposal for the user) -> approved
 approved: ""
 summary: ""
 sim_runs: [v3-kickoff-1963-s1963, v3-propose-1963-s1963, v3-propose-1963-run, v3-lookahead-1963-to-12]
@@ -12,7 +12,7 @@ months: []   # no month pages from 1960 (user, 2026-11-21): the Chronology
 ## Year proposal 1963, part 1 (for the user)
 *Written by Claude (Opus 5.5), 2026-12-06, on the halt method (skill simulate). The second year on Core v3 with the Rust engine as the
 single economic owner, and the first on the engines rebuilt by the 1963 builds. Nothing here is canon until approved.
-Approval: pending.*
+Approval: **approved by the user, 2026-12-06** ("approve as recommended, we may need to check the poverty figure calculation data").*
 
 Answer by letter and option ("C1 (a)"), or **"approve as recommended"** for the whole page.
 

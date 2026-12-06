@@ -1,16 +1,45 @@
-# 1963 steering file (skill simulate, the halt method; Core v3 with the Rust engine, econ_rs.mode 2). Draft for the kickoff and the proposal
-# ensembles: autonomous, no parliament block, no stops. Starts from the approved 1962 (runs/v3-approved/1962-12). The builds of
-# collab/BUILDS-BEFORE-1963.md are in (credit.cap_all, tax.resid_on, fsc.spv_on on from 1963-01). The Third Plan (from 1 August 1963) is
-# settled at the June halt (A12); the plan.next.* levers stay at their placeholders until then.
+# 1963 steering file (skill simulate, the halt method; Core v3 with the Rust engine, econ_rs.mode 2). Starts from the approved 1962
+# (runs/v3-approved/1962-12). Proposal part 1 approved by the user 2026-12-06 ("approve as recommended, we may need to check the poverty
+# figure calculation data"): B1 (a), B2 (a), B3 (a), C1 (b), C2 (a), C3 (a), D1 (a), D2 (a), D3 (a), D4 as listed (timeline/1963/_year.md).
+# Halts: June (the budget session's opening; parliament.halt_sessions) and every major draw. B2 (a): the Third Plan (package (a), user
+# 2026-12-06) is adopted at the June halt from three look-aheads. B3 (a): the Food Security Corporation's handling loss at the June halt.
+# C2 (a) the Senate (Amendment) Bill and C3 (a) the Land Reforms (Amendment) Bill (hutment clause) go to the July session; their contents
+# are settled at the June card. D1 (a) India's budget and Gold Control news only; D2 (a) Malaysia recognised 16 Sep, neutral on
+# Konfrontasi; D3 (a) the Partial Test Ban Treaty signed in August; D4 messages: canon text, no engine route.
 year: 1963
-status: draft
+status: approved
 seeds: {canon: 1963, ensemble: 20}
 autonomy:
-  autonomous: true
+  autonomous: false   # B1 (a)
+parliament:
+  role: {as: leader_of_house, from: "1963-01"}   # B1 (a)
+  halt_sessions: [budget]
+  sessions: {}
 elections: {}
 cabinet: []
 plans: []
 budget: []
 credits: []
-directives: []
-shocks: []
+directives:
+  # C1 (b): the sales tax held at the canon rate (general 4%, v3's effective 5%). The lever table carried two rises nobody decided (6% from
+  # 1962-12, 7.5% from 1963-04: proposal G2); both are overridden. The agent's catalogue General Sales Tax Act (a transplant for a 2% base,
+  # which would cut the rate to 3%) is kept off the menu; the Government's own bill (shock below) replaces it.
+  - {id: sales-tax-1963-01, set_param: tax.sales.rate, value: 0.05, from: "1963-01", reason: "user 2026-12-06, 1963 proposal C1 (b): the canon rate, effective 5%"}
+  - {id: sales-tax-1963-04, set_param: tax.sales.rate, value: 0.05, from: "1963-04", reason: "user 2026-12-06, 1963 proposal C1 (b): replaces the undecided 7.5% from April"}
+  - {id: forbid-gst-transplant-1963, forbid: tax.general_sales_tax_act, until: "1964-01", reason: "user 2026-12-06, C1 (b): the Government's own bill instead"}
+shocks:
+  - id: general-sales-tax-1963
+    value:
+      type: pinned_bill
+      title: "Kerala General Sales Tax Bill"
+      introduce: "1963-02"
+      pass_by: "1963-03"
+      commence: "1963-04"
+      portfolio: "Finance"
+      tags: [tax]
+      controversy: 0.3
+      clauses: 40
+      # C1 (b): a multi-point tax at the general rate (4%, unchanged) with a single-point schedule of 5-12% on selected goods (motor cars,
+      # cigarettes, jewellery: canon text; the engines have no goods-level rate), in force 1 April 1963.
+      effects:
+        - {type: set_param, param: tax.sales.rate, value: 0.05}
