@@ -297,3 +297,22 @@ construction capacity (7.4% against 11-14%), the 1972 wage spiral.
 - The services gap is demand: households' spending does not shift to services as incomes rise, banks' output ignores the loan book, and
   businesses buy no buses, repairs or hotels. Neon answer 4 designs all three (margins by kind of good and source with the border leak;
   FISIM bank output; Working-Leser household shares and business service demand). Not yet built.
+
+### 8.2 Services builds (Neon answer 4) and the payout squeeze (2026-12-06)
+
+| Variant (1963-72) | Growth | CPI 1972 | Banking %/yr | Freight %/yr | Buses %/yr |
+|---|---|---|---|---|---|
+| Fast road (payout 0.35) | 6.96 | 1.57 | 2.5 | 7.6 | 1.4 |
+| + margins by source D-250 | 6.82 | 1.65 | | 8.9 | |
+| + bank output D-251 | 6.89 | 1.51 | 15.9 | | |
+| + business services and tilt D-252 | 6.92 | 1.62 | | | |
+| + all three | 6.72 | 1.68 | 15.9 | 8.9 | 4.2 |
+| Slow road + all three | 5.28 | 1.35 | 15.9 | 6.1 | 3.7 |
+| Fast road, payout 0.55 | 6.69 | | | | |
+| Fast road, no payout cut | 6.04 | 1.13 | | | |
+
+- The services builds lift services (finance and real estate 2.9 -> 4.3%/yr, banking 16%) but cost a little growth: trade and transport are
+  labour-intensive and labour binds on the fast road.
+- The fast road's forced saving is the payout cut: households' real property income falls by three quarters in 1964 and spending by a
+  fifth to 1965. Without it growth is 6.0%. A phased cut, or a household saving channel (bank deposits, provident fund) that funds the
+  same investment without the trough, is the better road.

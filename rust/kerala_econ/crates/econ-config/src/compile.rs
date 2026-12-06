@@ -332,6 +332,23 @@ pub struct CoreLevers {
     pub women_on: usize,
     pub trade_scale: usize,
     pub input_margin: usize,
+    /// D-250: margins by kind of good (bulk, intermediates and fuels, capital goods) and source (Kerala, India, sea): `trade.m_*`.
+    pub b2b_on: usize,
+    pub b2b_m: [usize; 9],
+    pub b2b_keep_sea: usize,
+    pub b2b_keep_ind: [usize; 3],
+    pub b2b_lorry: usize,
+    pub b2b_freight: usize,
+    /// D-251: bank output from the loan book and deposits at constant spreads.
+    pub fisim_on: usize,
+    pub fisim_s_loan: usize,
+    pub fisim_s_dep: usize,
+    pub fisim_fee: usize,
+    pub fisim_share: usize,
+    /// D-252: business purchases of transport, repairs and hotels; the hospitality tilt of household spending.
+    pub svc_b2b_on: usize,
+    pub svc_b2b_mu: [usize; 3],
+    pub engel_hosp: usize,
     pub trade_scale_cap: usize,
     pub women_rate: usize,
     pub women_cap: usize,
@@ -441,7 +458,7 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 213] = [
+const ENGINE_LEVERS: [(&str, f64); 239] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -682,6 +699,46 @@ const ENGINE_LEVERS: [(&str, f64); 213] = [
     // traders keep (ESTIMATE 0.08: input-output trade margins on intermediate goods about 10-15%, less the part out-of-state traders and
     // lorry operators take). 0 = off.
     ("trade.input_margin", 0.0),
+    // D-250 (Neon answer 4, 2.1-2.2): the wholesale and transport margin on production lines' goods inputs, by kind of good and source,
+    // as a share of the base value (ESTIMATES from input-output margins: bulk farm, mineral and building goods 10% at home, 15% from other
+    // Indian states, 10% from the sea; intermediates and fuels 7%, 10%, 8%; machinery 5%, 7%, 6%). Kerala keeps all of the home margin,
+    // 0.90 of the sea margin (ocean freight is in the import price), and of the Indian margin 0.46 (bulk, mostly by rail), 0.56
+    // (intermediates), 0.60 (machinery), with Kerala lorries carrying `trade.india_lorry_ker` (0.40) of the road leg. The rest stays
+    // in the price of the goods (paid to the out-of-state traders through the import). `trade.freight_share` of what Kerala keeps is
+    // freight, the rest wholesale. Off = 0; on replaces `trade.input_margin`.
+    ("trade.margin_b2b_on", 0.0),
+    ("trade.m_bulk_dom", 0.10),
+    ("trade.m_bulk_ind", 0.15),
+    ("trade.m_bulk_sea", 0.10),
+    ("trade.m_int_dom", 0.07),
+    ("trade.m_int_ind", 0.10),
+    ("trade.m_int_sea", 0.08),
+    ("trade.m_cap_dom", 0.05),
+    ("trade.m_cap_ind", 0.07),
+    ("trade.m_cap_sea", 0.06),
+    ("trade.keep_sea", 0.90),
+    ("trade.keep_ind_bulk", 0.46),
+    ("trade.keep_ind_int", 0.56),
+    ("trade.keep_ind_cap", 0.60),
+    ("trade.india_lorry_ker", 0.40),
+    ("trade.freight_share", 0.45),
+    // D-251 (Neon answer 4, 2.3): bank output follows the loan book and deposits at constant 1962 spreads (loans 0.028, deposits 0.017
+    // a year) plus account fees (0.0003 of deposits a month), deflated by the price level: `bank.fisim_share` of the banking output at
+    // switch-on grows with that index. The banks pay for it out of their interest margin; the part used by companies is intermediate.
+    ("bank.fisim_on", 0.0),
+    ("bank.fisim_s_loan", 0.028),
+    ("bank.fisim_s_dep", 0.017),
+    ("bank.fisim_fee", 0.0003),
+    ("bank.fisim_share", 0.9),
+    // D-252 (Neon answer 4, 1.3 B): businesses buy passenger transport, repairs and hotel services in proportion to the growth of
+    // non-farm output since switch-on (ESTIMATES 0.009, 0.005, 0.004 of its value), paid by the companies as running costs.
+    ("svc.b2b_on", 0.0),
+    ("svc.b2b_trans", 0.009),
+    ("svc.b2b_repair", 0.005),
+    ("svc.b2b_hotel", 0.004),
+    // D-252 (Neon answer 4, 1.3 A): extra Engel slope of eating out, cinema and personal services, share points per unit of log living
+    // standard since switch-on, taken from staple food (ESTIMATE 0.013: Neon's 0.023 less the 0.010 the living-standard tiers give). 0 = off.
+    ("hh.engel_hosp", 0.0),
     ("tfp.trade_scale", 0.0),
     ("tfp.trade_scale_cap", 0.02),
     ("labour.women_on", 0.0),
@@ -1201,6 +1258,30 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         women_on: lever("labour.women_on")?,
         trade_scale: lever("tfp.trade_scale")?,
         input_margin: lever("trade.input_margin")?,
+        b2b_on: lever("trade.margin_b2b_on")?,
+        b2b_m: [
+            lever("trade.m_bulk_dom")?,
+            lever("trade.m_bulk_ind")?,
+            lever("trade.m_bulk_sea")?,
+            lever("trade.m_int_dom")?,
+            lever("trade.m_int_ind")?,
+            lever("trade.m_int_sea")?,
+            lever("trade.m_cap_dom")?,
+            lever("trade.m_cap_ind")?,
+            lever("trade.m_cap_sea")?,
+        ],
+        b2b_keep_sea: lever("trade.keep_sea")?,
+        b2b_keep_ind: [lever("trade.keep_ind_bulk")?, lever("trade.keep_ind_int")?, lever("trade.keep_ind_cap")?],
+        b2b_lorry: lever("trade.india_lorry_ker")?,
+        b2b_freight: lever("trade.freight_share")?,
+        fisim_on: lever("bank.fisim_on")?,
+        fisim_s_loan: lever("bank.fisim_s_loan")?,
+        fisim_s_dep: lever("bank.fisim_s_dep")?,
+        fisim_fee: lever("bank.fisim_fee")?,
+        fisim_share: lever("bank.fisim_share")?,
+        svc_b2b_on: lever("svc.b2b_on")?,
+        svc_b2b_mu: [lever("svc.b2b_trans")?, lever("svc.b2b_repair")?, lever("svc.b2b_hotel")?],
+        engel_hosp: lever("hh.engel_hosp")?,
         trade_scale_cap: lever("tfp.trade_scale_cap")?,
         women_rate: lever("labour.women_rate")?,
         women_cap: lever("labour.women_cap")?,

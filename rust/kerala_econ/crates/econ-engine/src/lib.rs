@@ -23,6 +23,7 @@ mod plan;
 mod policy;
 mod shocks;
 mod works;
+mod svc;
 mod xinv;
 
 /// Snapshot format tag; blobs of another layout are refused.
@@ -352,7 +353,8 @@ impl Engine {
         let ext4 = bincode::serialize(&self.st.learn_q).map_err(|e| EconError::Snapshot(e.to_string()))?;
         let ext5 = bincode::serialize(&self.st.chitty).map_err(|e| EconError::Snapshot(e.to_string()))?;
         let ext6 = bincode::serialize(&self.st.labour.women_add).map_err(|e| EconError::Snapshot(e.to_string()))?;
-        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6].concat())
+        let ext7 = bincode::serialize(&self.st.svc).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6, &ext7].concat())
     }
 
     /// Adds companies from `[[company]]` blueprints (an Act or a new project). Their opening money is paid in by
@@ -500,6 +502,10 @@ impl Engine {
                             // D-247: the sixth block (women's added participation).
                             if let Ok(w) = bincode::deserialize_from::<_, Vec<f64>>(&mut cur) {
                                 st.labour.women_add = w;
+                                // D-250 to D-252: the seventh block (services state).
+                                if let Ok(s) = bincode::deserialize_from::<_, econ_types::SvcState>(&mut cur) {
+                                    st.svc = s;
+                                }
                             }
                         }
                     }
@@ -793,7 +799,7 @@ impl Engine {
                     return uc;
                 }
                 let tariff = levers[cfg.core.tariff].max(0.0);
-                let saving: f64 = prod::requirements_phased(cfg, &cfg.recipes[i], &st.good_price, levers, &phase)
+                let saving: f64 = prod::requirements_phased(cfg, &cfg.recipes[i], &st.good_price, levers, &phase, &st.svc.src)
                     .iter()
                     .filter(|x| cfg.goods[x.0].importable)
                     .map(|&(g, a)| a * (st.good_price[g] - quote.landed_composite[g] / (1.0 + tariff)).max(0.0))
@@ -944,6 +950,10 @@ impl Engine {
             world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx)),
             4,
         ));
+        // D-252: each cell's living standard when the hospitality tilt is first on.
+        if levers[cfg.core.engel_hosp] > 0.0 && st.svc.sol0.len() != st.hh_sol_ema.len() {
+            st.svc.sol0 = st.hh_sol_ema.clone();
+        }
         let d = hh::demand(cfg, st, levers, &inc, ration_open, hh_abroad);
         let hh_abroad: f64 = d.abroad.iter().sum();
         external_flow(st, Hh, -hh_abroad);
@@ -985,6 +995,17 @@ impl Engine {
         if let Some((g, units, _)) = &hq {
             final_demand[*g] += units;
         }
+        // D-251, D-252: bank services that follow the loan book and deposits, and businesses' purchases of services; home plant only.
+        let fisim = svc::fisim_units(cfg, st, levers);
+        let b2b = svc::b2b_units(cfg, st, levers);
+        let mut home_only = vec![0.0; ng];
+        if let Some((g, units, _)) = &hq {
+            home_only[*g] += units;
+        }
+        for &(g, u) in fisim.iter().map(|x| (x.0, x.1)).collect::<Vec<_>>().iter().chain(b2b.iter()) {
+            final_demand[g] += u;
+            home_only[g] += u;
+        }
         capital::order_demand(cfg, &m, &mut final_demand);
         for (d, u) in final_demand.iter_mut().zip(&w.units) {
             *d += u;
@@ -1014,7 +1035,7 @@ impl Engine {
         let structural: Vec<Option<f64>> = (0..ng)
             .map(|g| {
                 let demand = p.input_planned[g] + priority[g] + final_demand[g]
-                    - hq.as_ref().filter(|h| h.0 == g).map_or(0.0, |h| h.1);
+                    - home_only[g];
                 world::struct_import(cfg, st, levers, &quote, g, st.good_price[g], demand, &good_cap)
             })
             .collect();
@@ -1027,7 +1048,7 @@ impl Engine {
         let mut im: Vec<Vec<f64>> = (0..ng)
             .map(|g| {
                 let demand = p.input_planned[g] + priority[g] + final_demand[g]
-                    - hq.as_ref().filter(|h| h.0 == g).map_or(0.0, |h| h.1);
+                    - home_only[g];
                 let buffer = cfg.goods[g].inv_target_months * st.good_sales_ema[g];
                 // Home supply before this month's input draws, the same basis as `demand`.
                 let home = p.available[g] + p.input_used[g];
@@ -1044,7 +1065,7 @@ impl Engine {
                         return 0.0;
                     }
                     let demand = p.input_planned[g] + priority[g] + final_demand[g]
-                        - hq.as_ref().filter(|h| h.0 == g).map_or(0.0, |h| h.1);
+                        - home_only[g];
                     let home = p.available[g] + p.input_used[g];
                     let free = if bonded { p.bonded_input[g] } else { 0.0 };
                     let bare: f64 = world::import_plan(
@@ -1067,6 +1088,7 @@ impl Engine {
         st.food_import_bill = world::food_bill(cfg, &quote, &im);
         let total = |v: &[Vec<f64>]| -> Vec<f64> { v.iter().map(|x| x.iter().sum()).collect() };
         let (exports, imports) = (total(&ex), total(&im));
+        svc::update_sources(cfg, st, levers, &p.produced, &im);
         let returned: Vec<f64> = (0..ng).map(|g| (p.export_plan[g] - exports[g]).max(0.0)).collect();
         let mut extra_demand = vec![0.0; ng];
         extra_demand[port] = shipping.demand;
@@ -1260,6 +1282,16 @@ impl Engine {
             Some((g, units, weights)) => capital::charge_hq(cfg, st, units * c.ratio[*g] * st.good_price[*g], weights),
             None => (0.0, 0.0),
         };
+        // D-251: the banks pay for the service; the companies' share of it is intermediate use. D-252: businesses' purchases are.
+        let fisim_paid = match fisim {
+            Some((g, units, firm_share)) => {
+                let (v, r) = svc::charge_fisim(cfg, st, g, units * c.ratio[g] * st.good_price[g]);
+                (v * firm_share, r * firm_share)
+            }
+            None => (0.0, 0.0),
+        };
+        let b2b_paid = svc::charge_b2b(cfg, st, &b2b, &c.ratio);
+        let svc_used = (fisim_paid.0 + b2b_paid.0, fisim_paid.1 + b2b_paid.1);
         let ema = cfg.underwriting.ebitda_ema_weight.clamp(0.0, 1.0);
         for co in &mut st.finance.companies {
             // The first month has no history: lenders start from its real accounts, not the cutover allocation.
@@ -1703,7 +1735,7 @@ impl Engine {
         let used_nom: f64 = (0..ng).map(|g| p.input_used[g] * st.good_price[g]).sum();
         let used_real: f64 = (0..ng).map(|g| p.input_used[g] * cfg.goods[g].base_price).sum();
         // Milestone 8.5 (D-135): head-office services are the companies' intermediate use.
-        out.nominal_gdp = out.sector_output_nom.iter().sum::<f64>() - used_nom - hq_paid.0;
+        out.nominal_gdp = out.sector_output_nom.iter().sum::<f64>() - used_nom - hq_paid.0 - svc_used.0;
         out.hq_overhead = hq_paid.0;
         // Milestone 7 (D-110): value added outside the recipes: government compensation of employees and the
         // construction crews' wages and design fees (deflated by the CPI in the real series).
@@ -1736,7 +1768,7 @@ impl Engine {
             out.fiscal_balance = out.fiscal_revenue - out.fiscal_expenditure;
         }
         out.real_gdp =
-            out.sector_output_real.iter().sum::<f64>() - used_real - hq_paid.1 + extra_va / st.cpi.max(TINY);
+            out.sector_output_real.iter().sum::<f64>() - used_real - hq_paid.1 - svc_used.1 + extra_va / st.cpi.max(TINY);
 
         let people: f64 = st.hh_persons.iter().sum();
         let weighted = |v: &[f64]| v.iter().zip(&st.hh_persons).map(|(x, n)| x * n).sum::<f64>() / people.max(TINY);

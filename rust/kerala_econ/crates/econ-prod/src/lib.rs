@@ -109,7 +109,46 @@ pub fn ces_phase(cfg: &CompiledConfig, st: &EconState, levers: &[f64]) -> Vec<f6
 
 /// Effective (good, units per unit of output) requirements, CES groups resolved at last month's prices.
 pub fn requirements(cfg: &CompiledConfig, r: &Recipe, price: &[f64], levers: &[f64]) -> Vec<(usize, f64)> {
-    requirements_phased(cfg, r, price, levers, &[])
+    requirements_phased(cfg, r, price, levers, &[], &[])
+}
+
+/// D-250: the kind of good for the traders' margin: 0 bulk farm, mineral and building goods, 1 intermediates and fuels, 2 machinery;
+/// None for power, water, buildings and services.
+pub fn margin_class(cfg: &CompiledConfig, g: usize) -> Option<usize> {
+    let good = &cfg.goods[g];
+    let legacy = cfg.sectors[good.sector.ix()].legacy;
+    if legacy >= 8 {
+        None
+    } else if good.fx_class == 2 {
+        Some(2)
+    } else if matches!(good.id.as_str(), "cement" | "bricks_tiles_glass" | "fertilisers_chem" | "coal_coke") {
+        Some(0)
+    } else if good.energy {
+        Some(1)
+    } else if legacy <= 5 {
+        Some(0)
+    } else {
+        Some(1)
+    }
+}
+
+/// D-249/D-250: the traders' margin on good `g` as (the whole margin, the part Kerala's traders keep), shares of its base value.
+/// `src` holds by good the shares of supply from India and from the sea (empty: all from home).
+pub fn input_margin(cfg: &CompiledConfig, levers: &[f64], src: &[f64], g: usize) -> (f64, f64) {
+    let Some(c) = margin_class(cfg, g) else { return (0.0, 0.0) };
+    if levers[cfg.core.b2b_on] <= 0.0 {
+        let m = levers[cfg.core.input_margin].max(0.0);
+        return (m, m);
+    }
+    let (si, ss) = if src.len() == 2 * cfg.goods.len() { (src[2 * g], src[2 * g + 1]) } else { (0.0, 0.0) };
+    let sd = (1.0 - si - ss).max(0.0);
+    let k = &cfg.core.b2b_m;
+    let (md, mi, ms) = (levers[k[3 * c]].max(0.0), levers[k[3 * c + 1]].max(0.0), levers[k[3 * c + 2]].max(0.0));
+    // Kerala lorries' share of the road leg moves what Kerala keeps of the Indian margin (road leg's weight by kind of good).
+    const ROAD: [f64; 3] = [0.27, 0.45, 0.43];
+    let keep_i = (levers[cfg.core.b2b_keep_ind[c]] + ROAD[c] * (levers[cfg.core.b2b_lorry] - 0.40)).clamp(0.0, 1.0);
+    let keep_s = levers[cfg.core.b2b_keep_sea].clamp(0.0, 1.0);
+    (sd * md + si * mi + ss * ms, sd * md + si * mi * keep_i + ss * ms * keep_s)
 }
 
 /// `requirements` with each CES option's weight scaled by `phase` (see `ces_phase`; empty = no scaling).
@@ -119,6 +158,7 @@ pub fn requirements_phased(
     price: &[f64],
     levers: &[f64],
     phase: &[f64],
+    src: &[f64],
 ) -> Vec<(usize, f64)> {
     let mat = levers[r.mat_eff_lever].max(TINY);
     let en = levers[r.en_eff_lever].max(TINY);
@@ -142,23 +182,32 @@ pub fn requirements_phased(
             }
         }
     }
-    // D-249 (`trade.input_margin`): the traders' margin on the goods bought (legacy sectors 0-8), in units of the trade service.
-    let m = levers[cfg.core.input_margin];
-    if m > 0.0 {
+    // D-249/D-250: the traders' margin on the goods bought, in units of the trade services. The recipes' input shares are at
+    // purchasers' prices, so the margin is carved out of them: a good's units fall to (1 + m - kept)/(1 + m) (the part out-of-state
+    // traders take stays in the good's price), and Kerala's traders sell kept/(1 + m) of its base value; unit cost at base prices is
+    // unchanged (Neon answer 4, 2.1-2.2).
+    let b2b = levers[cfg.core.b2b_on] > 0.0;
+    if b2b || levers[cfg.core.input_margin] > 0.0 {
         if let Some(rg) = cfg.goods.iter().position(|g| g.id == cfg.households.retail_good) {
-            if r.output != rg {
-                // The recipes' input shares are at purchasers' prices: the margin is carved out of them (goods at 1/(1+m), the
-                // traders' service at m/(1+m) of their base value), so unit cost at base prices is unchanged (Neon answer 4, 2.1).
-                let mut goods_value = 0.0;
-                for x in req.iter_mut().filter(|x| cfg.sectors[cfg.goods[x.0].sector.ix()].legacy <= 8) {
-                    goods_value += x.1 * cfg.goods[x.0].base_price;
-                    x.1 /= 1.0 + m;
+            let fg = if b2b { cfg.goods.iter().position(|g| g.id == "freight_logistics") } else { None };
+            if r.output != rg && Some(r.output) != fg {
+                let mut kept_value = 0.0;
+                for x in req.iter_mut() {
+                    let (m, kept) = input_margin(cfg, levers, src, x.0);
+                    if m > 0.0 {
+                        kept_value += kept / (1.0 + m) * x.1 * cfg.goods[x.0].base_price;
+                        x.1 *= (1.0 + m - kept) / (1.0 + m);
+                    }
                 }
-                let q = m / (1.0 + m) * goods_value / cfg.goods[rg].base_price.max(TINY);
-                if q > 0.0 {
-                    match req.iter_mut().find(|x| x.0 == rg) {
-                        Some(x) => x.1 += q,
-                        None => req.push((rg, q)),
+                let fs = if fg.is_some() { levers[cfg.core.b2b_freight].clamp(0.0, 1.0) } else { 0.0 };
+                for (g, v) in [(Some(rg), kept_value * (1.0 - fs)), (fg, kept_value * fs)] {
+                    let Some(g) = g else { continue };
+                    let q = v / cfg.goods[g].base_price.max(TINY);
+                    if q > 0.0 {
+                        match req.iter_mut().find(|x| x.0 == g) {
+                            Some(x) => x.1 += q,
+                            None => req.push((g, q)),
+                        }
                     }
                 }
             }
@@ -186,7 +235,7 @@ pub fn produce(
     let month = (st.month - 1) as usize;
     let phase = ces_phase(cfg, st, levers);
     let req: Vec<Vec<(usize, f64)>> =
-        cfg.recipes.iter().map(|r| requirements_phased(cfg, r, &st.good_price, levers, &phase)).collect();
+        cfg.recipes.iter().map(|r| requirements_phased(cfg, r, &st.good_price, levers, &phase, &st.svc.src)).collect();
 
     // Demand-led recipes of a good share its target by capacity.
     let mut cap_by_good = vec![0.0; ng];
@@ -281,12 +330,11 @@ pub fn produce(
 
     // D-249: the traders' margin (`trade.input_margin`) is drawn from last month's trade output and never rations output: a shortage
     // shows in the trade service's price and pulls in trade investment.
-    let margin_good = if levers[cfg.core.input_margin] > 0.0 {
-        cfg.goods.iter().position(|g| g.id == cfg.households.retail_good)
-    } else {
-        None
-    };
-    let is_margin = |i: usize, g: usize| margin_good == Some(g) && cfg.recipes[i].output != g;
+    let any_margin = levers[cfg.core.input_margin] > 0.0 || levers[cfg.core.b2b_on] > 0.0;
+    let margin_good = if any_margin { cfg.goods.iter().position(|g| g.id == cfg.households.retail_good) } else { None };
+    let freight_good =
+        if levers[cfg.core.b2b_on] > 0.0 { cfg.goods.iter().position(|g| g.id == "freight_logistics") } else { None };
+    let is_margin = |i: usize, g: usize| (margin_good == Some(g) || freight_good == Some(g)) && cfg.recipes[i].output != g;
     let mut available = st.good_inventory.clone();
     // Last month's unstorable output, for the inputs that close a cycle.
     let mut lagged = st.good_prev_output.clone();

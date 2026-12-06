@@ -153,3 +153,54 @@ fn trade_scale_and_margin_off_change_nothing() {
     let (b, _) = run(12, &[("tfp.trade_scale", 0.0), ("trade.input_margin", 0.0), ("tfp.trade_scale_cap", 0.5)]);
     assert_eq!(gdp(&a), gdp(&b));
 }
+
+const SERVICES: [(&str, f64); 4] = [("trade.margin_b2b_on", 1.0), ("bank.fisim_on", 1.0), ("svc.b2b_on", 1.0), ("hh.engel_hosp", 0.013)];
+
+#[test]
+fn services_builds_off_change_nothing() {
+    let (a, _) = run(12, &[]);
+    let (b, _) = run(12, &[("trade.m_bulk_ind", 0.3), ("bank.fisim_share", 0.5), ("svc.b2b_trans", 0.05), ("trade.india_lorry_ker", 0.7)]);
+    assert_eq!(gdp(&a), gdp(&b));
+}
+
+#[test]
+fn margins_by_source_keep_cost_and_leave_out_of_state_margins_in_the_goods() {
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../config/kerala_full");
+    let e = Engine::from_config_dir(&dir, None, 1962).unwrap();
+    let cfg = e.config();
+    let base: Vec<f64> = cfg.goods.iter().map(|g| g.base_price).collect();
+    let mut levers: Vec<f64> = cfg.levers.iter().map(|l| l.default).collect();
+    levers[cfg.lever_id("trade.margin_b2b_on").unwrap()] = 1.0;
+    let ng = cfg.goods.len();
+    let paddy = cfg.good_id("paddy_rice").unwrap();
+    // Bulk goods from home: all 10% kept; from India: 15% of which 0.46 kept.
+    assert_eq!(econ_prod::input_margin(cfg, &levers, &[], paddy), (0.10, 0.10));
+    let mut src = vec![0.0; 2 * ng];
+    src[2 * paddy] = 1.0;
+    let (m, kept) = econ_prod::input_margin(cfg, &levers, &src, paddy);
+    assert!((m - 0.15).abs() < 1e-12 && (kept - 0.15 * 0.46).abs() < 1e-12);
+    assert_eq!(econ_prod::input_margin(cfg, &levers, &src, cfg.good_id("svc_trade_retail").unwrap()), (0.0, 0.0));
+    let cost = |req: &[(usize, f64)]| req.iter().map(|x| x.1 * base[x.0]).sum::<f64>();
+    for r in &cfg.recipes {
+        let off = econ_prod::requirements_phased(cfg, r, &base, &cfg.levers.iter().map(|l| l.default).collect::<Vec<_>>(), &[], &src);
+        let on = econ_prod::requirements_phased(cfg, r, &base, &levers, &[], &src);
+        assert!((cost(&off) - cost(&on)).abs() < 1e-9 * cost(&off).max(1.0), "{} cost moved", r.id);
+    }
+}
+
+#[test]
+fn services_builds_lift_services_and_survive_a_snapshot() {
+    let (a, _) = run(30, &[("labour.on", 1.0)]);
+    let mut on = vec![("labour.on", 1.0)];
+    on.extend(SERVICES);
+    let (b, e) = run(30, &on);
+    let svc = |o: &[MonthlyOutput]| o[24..].iter().map(|x| x.sector_output_real[9] + x.sector_output_real[10]).sum::<f64>();
+    println!("trade, transport, finance and real estate off {:.0} on {:.0}; src {} fisim u0 {:.2} i0 {:.1} y0 {:.0}", svc(&a), svc(&b),
+        e.state().svc.src.len(), e.state().svc.fisim_u0, e.state().svc.fisim_i0, e.state().svc.b2b_y0);
+    assert!(svc(&b) > svc(&a));
+    assert!(e.state().svc.fisim_i0 > 0.0 && e.state().svc.b2b_y0 > 0.0 && !e.state().svc.src.is_empty());
+    let blob = e.snapshot_bytes().unwrap();
+    let mut f = engine();
+    f.restore_bytes(&blob).unwrap();
+    assert_eq!(f.state().svc, e.state().svc);
+}

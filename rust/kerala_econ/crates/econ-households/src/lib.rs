@@ -301,6 +301,15 @@ pub fn demand(
         d.season_factor[i] = seasf;
         d.planned[i] = spend;
         need_shares(cfg, st.hh_sol_ema[i], &mut shares);
+        // D-252 (`hh.engel_hosp`): extra Engel slope of eating out, cinema and personal services since switch-on, from staple food.
+        let tilt = levers[cfg.core.engel_hosp];
+        if tilt > 0.0 && st.svc.sol0.len() == N_CELLS {
+            if let (Some(h), Some(f)) = (cfg.need_id("hospitality_rec_pers"), cfg.need_id("staple_food")) {
+                let x = (tilt * (st.hh_sol_ema[i].max(TINY) / st.svc.sol0[i].max(TINY)).ln()).clamp(-shares[h], shares[f]);
+                shares[h] += x;
+                shares[f] -= x;
+            }
+        }
         for (n, w) in shares.iter().enumerate() {
             budgets[i * cfg.needs.len() + n] = spend * w;
         }

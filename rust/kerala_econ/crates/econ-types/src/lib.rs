@@ -220,6 +220,19 @@ pub struct ExportInv {
 /// The third extension block of the snapshot (after `ExtState2`); a snapshot without it restores `ExportInv` at its defaults.
 pub type ExtState3 = ExportInv;
 
+/// D-250 to D-252: what the services builds remember. Empty or zero until the lever that needs it is first on.
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
+pub struct SvcState {
+    /// D-250: by good, the shares of supply brought in from India and from the sea (pairs), an average over months.
+    pub src: Vec<f64>,
+    /// D-251: banking units bought at switch-on, and the real banking index then.
+    pub fisim_u0: f64,
+    pub fisim_i0: f64,
+    /// D-252: non-farm real output at switch-on; each cell's living standard at switch-on.
+    pub b2b_y0: f64,
+    pub sol0: Vec<f64>,
+}
+
 impl Default for BopState {
     fn default() -> Self {
         Self { imf_start: -1, imf_end: -1, imf_tranches: 0, imf_drawn: 0.0, consortium_start: -1, consortium_drawn: 0.0, imf_active: false }
@@ -759,6 +772,9 @@ pub struct EconState {
     /// D-243: each company's chitty debt to the informal sector (Rs lakh); snapshot block 5.
     #[serde(skip)]
     pub chitty: Vec<f64>,
+    /// D-250 to D-252: services state; snapshot block 7.
+    #[serde(skip)]
+    pub svc: SvcState,
     /// Share of last month's demand for each good that was not met.
     pub good_unmet: Vec<f64>,
     /// Food import bill of last month, held back from capital-goods imports.

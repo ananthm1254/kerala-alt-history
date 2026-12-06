@@ -260,7 +260,7 @@ pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &Mon
         let (hi, lo) = (levers[c.share_u_hi], levers[c.share_u_lo]);
         let u_part = if hi > lo { ((rates(cfg, ls).1 - lo) / (hi - lo)).clamp(0.0, 1.0) } else { 1.0 };
         let (mut inf, mut glf, mut rw, mut n) = (0.0_f64, 0.0_f64, 0.0_f64, 0.0_f64);
-        for (k, d) in l.divisions.iter().enumerate().filter(|x| !x.1.educated) {
+        for (k, _) in l.divisions.iter().enumerate().filter(|x| !x.1.educated) {
             inf += ls.informal[k] + ls.unemployed[k];
             glf += ls.lf[k];
             rw += ls.wage[k] / m.cpi.max(TINY);
