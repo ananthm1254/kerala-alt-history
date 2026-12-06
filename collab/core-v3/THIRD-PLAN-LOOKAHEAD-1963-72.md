@@ -228,3 +228,23 @@ is higher than in 6A for the slow runs although growth is lower (the population 
 Reading: the headline of 6A holds (collapse gone, packages 3.8-4.2%, below the design's bands for (a) and (b)), and the reserve pile is not cured: cover 19-25 months in (a) and (b)
 by 1972 (the external debt is retired by 1968-69, then remittances and the import-substitution surplus keep adding). That is the next decision for the Third Plan halt:
 a lower tariff, a capital-goods import programme, or a lower crawl. T7 is no longer a loss.
+
+## 6C. After Neon's review builds (A19, V3-365 to V3-371, D-225 to D-230): the export book, structural imports, tiered reserves, PF as debt, feeds
+Same method and columns as 6B, plus imports as % of GDP (1963 / 1972). Growth is given as the log-linear trend of the 120 monthly values and as the endpoint growth between annual means
+(the two differ by up to 0.7 points when the path is not straight: the 6B audit, V3-371). The Plan column now counts purchases plus the FX share posted as imports (6B's figures were not
+reproducible from the saved output; 6B size 1 recomputed gives about 6.0 / 5.9 on this definition). PF is debt from 1963-01, so Treasury balance and public debt are net of the Fund.
+
+| Variant | Growth a year, trend / endpoint | Real GDP per head 1972 (1963 = 100) | Plan, % of GDP (1964 / 1966) | Manufacturing share, % (1963 / 1972) | Exports, % of GDP (1963 / 1972) | Imports, % of GDP (1963 / 1972) | Cover, months (1968 / 1972) | Consumer index 1972 | Unemployment 1972 | Treasury balance 1972, % of GDP | Public debt, % of GDP | External debt, % of GDP | Investment, % of GDP |
+|---|---|---:|---|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| size1 | 2.2% / 2.8% | 114 | 6.1 / 6.1 | 7.0 / 6.2 | 22 / 19 | 30 / 24 | 2.7 / 2.4 | 556 | 11.4% | -3.9 | 48 | 5.5 | 15.8 |
+| size2 (no aid) | 0.9% / 0.9% | 98 | 8.2 / 7.5 | 7.0 / 6.7 | 22 / 23 | 30 / 27 | 2.5 / 2.4 | 561 | 16.4% | -6.4 | 71 | 6.5 | 19.1 |
+| **pkg_a** | **4.1% / 4.4%** | 129 | 9.6 / 9.6 | 6.9 / 7.8 | 23 / 17 | 30 / 18 | 12.0 / 12.6 | 635 | 8.1% | -6.8 | 63 | 1.8 | 19.6 |
+| pkg_b | 4.0% / 4.3% | 128 | 12.4 / 12.5 | 6.9 / 9.7 | 23 / 15 | 30 / 16 | 13.3 / 13.7 | 710 | 9.0% | -10.0 | 80 | 2.1 | 22.3 |
+| pkg_c | 4.0% / 4.1% | 126 | 11.8 / 11.9 | 7.0 / 9.4 | 22 / 15 | 29 / 17 | 10.1 / 8.0 | 550 | 9.3% | -5.6 | 47 | 6.2 | 19.6 |
+
+Reading against Neon's expected table (guides, not targets):
+- Growth: size 1 and the packages sit where 6B did on the endpoint statistic; the packages are 0.1-0.2 points lower on trend (the export book is stingier than D-119; pkg_a is 4.3% with the book off). Neon's +1.2 to +2.2 points from exports is not reproduced: plant capacity here follows the home market, so orders fill capacity but do not call it into being.
+- Imports: the volume rule works (real imports per unit of real GDP stay 0.30-0.32 against 0.16-0.20 under the residual rule), but the nominal share still falls to 16-18% (24% in size 1) because the consumer index rises 50-70% while the rupee depreciates 7-17% (a real appreciation under the crawl). Neon's 22-28% is not met; the cause is the price level, not volume.
+- Reserves: the tiers retire the BoP debt in 1965 and start concessional prepayment in 1966, but cover is still 12-14 months in (a) and (b) (8 in (c)) against Neon's 2.5-5.5: reserves gain 2-4k Rs lakh a year with the current account near zero (aid loans, remittances). The surplus card (7.5 months) now raises this at the Third Plan halt.
+- Fiscal: PF as debt moves the 1972 balance to -5.6 to -10.0% of GDP and public debt to 47-80% (Neon 32-62%): pkg_b is above the band.
+- Per head: the 6B anomaly was a statistic mismatch (V3-371), not population.

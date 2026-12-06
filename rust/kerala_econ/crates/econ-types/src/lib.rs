@@ -158,6 +158,34 @@ impl EconState {
     }
 }
 
+/// A19 (Neon's review of the 1963 build; D-225 to D-230): state outside the snapshot body (it travels in `ExtState2`).
+/// `start` is the month the structural baselines were taken (-1 = not yet); `cap0` the capacity of each recipe then and
+/// `active_since` the month its export book first had capacity above it (-1 none); `good_cap0` / `good_sales0` the domestic capacity
+/// and the sales average of each good then (the structural import rule's import-substitution test); `short_debt` the part of
+/// `ExtDebt` that is balance-of-payments credit (IMF stand-by and consortium), which the tiered prepayment rule treats apart from
+/// concessional project debt; `landed_ema` the smoothed landed price of each good (pass-through spread over months).
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct BookState {
+    pub start: i32,
+    pub cap0: Vec<f64>,
+    pub active_since: Vec<i32>,
+    pub good_cap0: Vec<f64>,
+    pub good_sales0: Vec<f64>,
+    pub short_debt: f64,
+    pub landed_ema: Vec<f64>,
+    /// Months the cover has been at or above `rbk.cover_surplus_halt` in a row.
+    pub surplus_run: u32,
+}
+
+impl Default for BookState {
+    fn default() -> Self {
+        Self { start: -1, cap0: Vec::new(), active_since: Vec::new(), good_cap0: Vec::new(), good_sales0: Vec::new(), short_debt: 0.0, landed_ema: Vec::new(), surplus_run: 0 }
+    }
+}
+
+/// The second extension block of the snapshot (after `ExtState`); a snapshot without it restores `BookState` at its defaults.
+pub type ExtState2 = BookState;
+
 impl Default for BopState {
     fn default() -> Self {
         Self { imf_start: -1, imf_end: -1, imf_tranches: 0, imf_drawn: 0.0, consortium_start: -1, consortium_drawn: 0.0, imf_active: false }
@@ -320,6 +348,9 @@ pub struct HaltFlags {
     /// Milestone 9A: external debt service the usable reserves could not cover this month.
     #[serde(default)]
     pub ext_debt_arrears: bool,
+    /// A19 (D-228): reserve cover at or above `rbk.cover_surplus_halt` six months running (the surplus advisory halt; 0 lever = never).
+    #[serde(default)]
+    pub cover_surplus: bool,
 }
 
 /// Household assets: currency, deposits, small savings, chitty and informal claims, gold.
@@ -679,6 +710,9 @@ pub struct EconState {
     /// 1963 builds W2 (D-219): the Plan project ledger.
     #[serde(skip)]
     pub plan: PlanState,
+    /// A19 (D-225..D-230): the export order book's baseline, the structural import baseline, short external debt, smoothed landed prices.
+    #[serde(skip)]
+    pub book: BookState,
     /// Share of last month's demand for each good that was not met.
     pub good_unmet: Vec<f64>,
     /// Food import bill of last month, held back from capital-goods imports.
@@ -1035,6 +1069,23 @@ pub struct MonthlyOutput {
     pub plan_rho_fin: f64,
     pub pf_contrib: f64,
     pub pf_fund: f64,
+    /// A19 (D-227): the Provident Fund booked as Government debt to households: balance counted in `public_debt` (0 with
+    /// `finance.pf_is_debt` off), paid out this month, and the month's outlay on Plan capital-goods imports (`plan.fx_import_on`).
+    pub pf_withdrawn: f64,
+    pub plan_fx_import: f64,
+    /// A19 (D-228): BoP credit (IMF and consortium) in the external debt, and early repayment by tier this month.
+    pub ext_short_debt: f64,
+    pub ext_prepaid_short: f64,
+    pub ext_prepaid_conc: f64,
+    /// A19 (D-228): months in a row the cover has been at or above `rbk.cover_surplus_halt`, and the halt flag (1 = at least 6 months).
+    pub cover_surplus_run: f64,
+    pub cover_surplus_flag: f64,
+    /// A19 (D-225, D-226): export orders the book offered this month (Rs lakh at home prices is not kept; units are), imports the structural
+    /// rule asked for before licences, in units' base-price value, by class (food, intermediate, capital).
+    pub export_book_orders: f64,
+    pub import_struct_food: f64,
+    pub import_struct_int: f64,
+    pub import_struct_cap: f64,
     pub plan_mw_added: f64,
     pub plan_irrigated_ha_added: f64,
     pub plan_road_km_added: f64,

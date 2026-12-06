@@ -39,6 +39,10 @@ pub(crate) fn sovereign(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]
         let paid_interest = interest.min(room);
         let paid_amort = amort.min((room - paid_interest).max(0.0));
         let paid = paid_interest + paid_amort;
+        // A19 (D-228): amortisation retires BoP credit and project debt in proportion.
+        if st.book.short_debt > 0.0 {
+            st.book.short_debt = (st.book.short_debt - paid_amort * (st.book.short_debt / debt).min(1.0)).max(0.0);
+        }
         external_flow(st, Gov, -paid);
         st.ledger.issue(Row, Gov, ExtDebt, interest - paid_interest - paid_amort);
         m.gov_interest += interest;
@@ -46,8 +50,33 @@ pub(crate) fn sovereign(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]
         m.ext_service_paid = paid;
         m.ext_arrears = paid + 1e-9 < interest + amort;
     }
+    // A19 (D-228): the surplus halt's clock: months in a row the cover (last month's close) has been at or above `rbk.cover_surplus_halt`.
+    if levers[l.surplus_halt] > 0.0 {
+        st.book.surplus_run = if st.world.cover_last >= levers[l.surplus_halt] { st.book.surplus_run + 1 } else { 0 };
+    } else {
+        st.book.surplus_run = 0;
+    }
+    // A19 (D-228): tiered early repayment. BoP credit (IMF stand-by, consortium) is prepaid at `rbk.prepay_short_share` of the reserves
+    // above `rbk.prepay_short_cover` months; concessional project debt (aid loans) only above `rbk.prepay_conc_cover` and at the lower
+    // `rbk.prepay_conc_share` (a 25-year loan at 2-3% is not retired at 6 months' cover). Replaces the single rule below when on.
+    if levers[l.prepay_tiered] > 0.5 && st.world.cif_ema > TINY {
+        let usable = world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx));
+        let debt = st.ledger.get(Row, ExtDebt).max(0.0);
+        let short = st.book.short_debt.clamp(0.0, debt);
+        let pay_s = (levers[l.prepay_short_share].clamp(0.0, 1.0) * (usable - levers[l.prepay_short_cover] * st.world.cif_ema)).clamp(0.0, short);
+        let pay_c = (levers[l.prepay_conc_share].clamp(0.0, 1.0) * (usable - levers[l.prepay_conc_cover] * st.world.cif_ema)).clamp(0.0, (debt - short).max(0.0));
+        let pay = pay_s + pay_c;
+        if pay > TINY {
+            external_flow(st, Gov, -pay);
+            st.ledger.issue(Row, Gov, ExtDebt, -pay);
+            st.book.short_debt = (st.book.short_debt - pay_s).max(0.0);
+            m.ext_prepaid = pay;
+            m.ext_prepaid_short = pay_s;
+            m.ext_prepaid_conc = pay_c;
+        }
+    }
     // D-222: reserves above the ceiling repay external debt early (Malaysia and Korea retired consortium credit when cover was ample).
-    let share = levers[l.prepay_share].clamp(0.0, 1.0);
+    let share = if levers[l.prepay_tiered] > 0.5 { 0.0 } else { levers[l.prepay_share].clamp(0.0, 1.0) };
     if share > 0.0 && st.world.cif_ema > TINY {
         let usable = world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx));
         let excess = usable - levers[l.cover_ceiling].max(0.0) * st.world.cif_ema;
@@ -110,7 +139,9 @@ fn bop_route(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m: &mut M
         }
         let n = levers[l.imf_tranches].max(1.0);
         let b = &mut st.bop;
-        if b.imf_start >= 0 && (b.imf_tranches as f64) < n && (now - b.imf_start) % 3 == 0 {
+        // A19 (D-228): the stand-by stops drawing once the cover is above `bop.imf_cover_stop` months (a tranche waits for need).
+        let stop = levers[l.imf_cover_stop] > 0.0 && cover >= levers[l.imf_cover_stop];
+        if b.imf_start >= 0 && (b.imf_tranches as f64) < n && (now - b.imf_start) % 3 == 0 && !stop {
             let tranche = levers[l.imf_months].max(0.0) * st.world.cif_ema.max(0.0) / n;
             b.imf_tranches += 1;
             b.imf_drawn += tranche;
@@ -131,6 +162,7 @@ fn bop_route(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m: &mut M
         }
     }
     if loan > 0.0 {
+        st.book.short_debt += loan;
         external_flow(st, Gov, loan);
         st.ledger.issue(Row, Gov, ExtDebt, loan);
         m.ext_loan += loan;

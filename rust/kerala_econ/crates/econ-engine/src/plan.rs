@@ -55,6 +55,21 @@ pub(crate) fn budget(cfg: &CompiledConfig, st: &EconState, levers: &[f64]) -> f6
     b * scale
 }
 
+/// A19 (D-226): each recipe's capital-goods import share when the Plan builds it: the largest FX share of the classes that name it
+/// (`CLASSES`), applied as a floor on the recipe's own `fx_capex_share` (the recipes already import 25-50% of a project: this lifts
+/// only the grid recipe and the metal workshop; the classes without a recipe are posted directly in `step`).
+pub(crate) fn fx_overrides(cfg: &CompiledConfig) -> Vec<f64> {
+    let mut v: Vec<f64> = vec![0.0; cfg.recipes.len()];
+    for c in CLASSES.iter() {
+        for name in c.6 {
+            if let Some(r) = cfg.recipes.iter().position(|x| x.id == *name) {
+                v[r] = v[r].max(c.4);
+            }
+        }
+    }
+    v
+}
+
 /// Overrun factor and the building share this month: (overrun, share that builds).
 fn overrun(cfg: &CompiledConfig, st: &EconState, levers: &[f64], class: usize) -> (f64, f64) {
     let l = &cfg.core;
@@ -81,6 +96,15 @@ pub(crate) fn step(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m: 
     let (mut grants, mut effective) = (0.0, 0.0);
     let now = st.month_idx as i32;
     let (_, term_rate) = econ_finance::lending_rates(cfg, levers, 0.0);
+    // A19 (D-226): works of the classes without a recipe (irrigation, roads, schools, hospitals) buy their FX share abroad (tier 3).
+    let fx_on = levers[l.plan_fx_import] > 0.5;
+    let mut room = if fx_on {
+        let usable = econ_world::usable_reserves(cfg, &st.world, st.ledger.get(Institution::Rbk, Instrument::Fx));
+        econ_world::tier_headroom(cfg, &st.world, usable, 3)
+    } else {
+        0.0
+    };
+    let mut fx_paid = 0.0;
     for i in 0..N_CLASS {
         let spend = b * alloc[i] / total;
         if spend <= TINY {
@@ -128,7 +152,18 @@ pub(crate) fn step(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m: 
                 st.finance.pending.push(PendingProject { company: k, recipe: r, capex, build_months: tau as usize, taluk: None });
                 capex
             }
-            None => spend * build_share * rho_fx,
+            None => {
+                let mut s = spend * build_share * rho_fx;
+                if fx_on {
+                    let want = s * CLASSES[i].4;
+                    let paid = want.min(room.max(0.0));
+                    room -= paid;
+                    fx_paid += paid;
+                    // What the reserves cannot pay for is not built.
+                    s *= 1.0 - CLASSES[i].4 * (1.0 - if want > TINY { paid / want } else { 1.0 });
+                }
+                s
+            }
         };
         effective += started;
         // The cohort: real capital that will commission when the gestation ends.
@@ -151,7 +186,11 @@ pub(crate) fn step(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m: 
     st.plan.cohorts = keep;
     m.plan_project_grants = grants;
     m.plan_effective = effective;
-    (b, (b - grants).max(0.0))
+    if fx_paid > 0.0 {
+        crate::external_flow(st, Institution::Gov, -fx_paid);
+        m.plan_fx_import = fx_paid;
+    }
+    (b, (b - grants - fx_paid).max(0.0))
 }
 
 /// The Provident Fund (`finance.pf_rate`): a payroll contribution taken from households' disposable income as a direct tax is (so it
@@ -162,12 +201,32 @@ pub(crate) fn provident_fund(cfg: &CompiledConfig, st: &mut EconState, levers: &
     let rate = levers[l.pf_rate].clamp(0.0, 0.5);
     let total: f64 = inc.disposable.iter().sum();
     let x = (rate * inc.by_source[0].max(0.0)).min(0.5 * total.max(0.0));
+    let as_debt = levers[l.pf_is_debt] > 0.5;
     if x > 0.0 && total > TINY {
         for d in inc.disposable.iter_mut() {
             *d -= x * *d / total;
         }
-        inc.tax += x;
+        if as_debt {
+            // A19 (D-227): a borrowing from households, not revenue: the cash moves to the Treasury here, outside `inc.tax`.
+            st.ledger.transfer(Institution::Hh, Institution::Gov, Instrument::Dep, x);
+        } else {
+            inc.tax += x;
+        }
         st.plan.pf_fund += x;
+    }
+    // A19 (D-227): members' withdrawals (retirement, housing, medical advances) repay part of the debt, to households' deposits by wealth.
+    let w = levers[l.pf_withdraw].clamp(0.0, 1.0) / 12.0 * st.plan.pf_fund;
+    if as_debt && w > 0.0 {
+        st.ledger.transfer(Institution::Gov, Institution::Hh, Instrument::Dep, w);
+        let wt: Vec<f64> = st.hh_wealth.iter().map(|v| v.max(0.0)).collect();
+        let t: f64 = wt.iter().sum();
+        if t > TINY {
+            for (c, wi) in st.hh_wealth.iter_mut().zip(&wt) {
+                *c += w * wi / t;
+            }
+        }
+        st.plan.pf_fund -= w;
+        m.pf_withdrawn = w;
     }
     let interest = levers[l.pf_interest].max(0.0) / 12.0 * st.plan.pf_fund;
     if interest > 0.0 {

@@ -43,7 +43,13 @@ pub(crate) struct Month {
     pub gov_grants: f64,
     pub plan_project_grants: f64,
     pub plan_effective: f64,
+    /// A19 (D-226): the Plan classes' capital-goods import share by recipe (0 = the recipe's own `fx_capex_share`), set at the month's start.
+    pub fx_over: Vec<f64>,
     pub pf_contrib: f64,
+    pub pf_withdrawn: f64,
+    pub plan_fx_import: f64,
+    pub ext_prepaid_short: f64,
+    pub ext_prepaid_conc: f64,
     pub investment: f64,
     pub fdi_commit: f64,
     pub fdi_disbursed: f64,
@@ -454,7 +460,7 @@ fn build_at(
             return;
         }
     }
-    let share = cfg.recipes[recipe].fx_capex_share;
+    let share = cfg.recipes[recipe].fx_capex_share.max(m.fx_over.get(recipe).copied().unwrap_or(0.0));
     if let Some((c, mach)) = cfg.capex_goods {
         let domestic = spend * (1.0 - share);
         let const_share = cfg.firms.capex_const_share;
@@ -864,8 +870,22 @@ pub(crate) fn invest(
                 bank_new_term[c.bank] -= x;
             }
         }
+        // A19 (D-230): DFI crowding-in. A project the development bank refinances brings private co-finance of (`credit.dfi.crowd_in` - 1)
+        // times the refinance onto the company's largest project, out of its own deposits (half of them at most).
+        let crowd = if refi > 1e-12 && levers[cfg.core.dfi_crowd] > 1.0 {
+            let want = (levers[cfg.core.dfi_crowd] - 1.0) * refi;
+            let best = spend.iter().max_by(|a, b| a.1.total_cmp(&b.1)).map(|x| x.0);
+            best.map(|i| (i, want.min(0.5 * st.finance.companies[k].deposits.max(0.0))))
+        } else {
+            None
+        };
         for (i, x) in spend {
             if x > 0.0 {
+                build(cfg, st, m, k, i, x, cfg.recipes[i].build_months);
+            }
+        }
+        if let Some((i, x)) = crowd {
+            if x > 1e-9 {
                 build(cfg, st, m, k, i, x, cfg.recipes[i].build_months);
             }
         }

@@ -7830,7 +7830,189 @@ levers:
     value: 0
     changes:
     - from: 1963-01
-      value: 6.0
+      value: 4.5
+  trade.eo_book_on:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-365, D-225: 1 = the capacity-driven export order book: export-oriented lines of the 1960s path (cashew drums, powered coir, canning, prawns, tyres, apparel, light engineering and electrical, TiO2) are offered orders on capacity added since the book opened (chi 0.25-0.85 of it), times the market-entry ramp, the margin abroad over unit cost to the group's elasticity, and world demand growth for price takers. OFF before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  trade.eo_comp_scale:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-365: scale on the groups' competitive elasticities (cashew 0.85, coir 1.20, prawns 2.00, light manufactures 2.20; Neon section 3, ESTIMATE)"
+    tier: policy
+    unit: x
+    value: 1.0
+  trade.eo_mkt_tau:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-365: months of the market-entry ramp 1 - exp(-t/tau) after a book plant first stands (Neon 12)"
+    tier: policy
+    unit: months
+    value: 12.0
+  trade.eo_mkt_tau_fast:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-365: the ramp's months with the export test (dfi.export_test_on) or a free-trade zone (Neon 6)"
+    tier: policy
+    unit: months
+    value: 6.0
+  trade.eo_gw_scale:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-365: scale on world demand growth for the book's goods (price takers only; light manufactures 11%, prawns 9.5% a year: Neon's table, income elasticity x world growth already)"
+    tier: policy
+    unit: x
+    value: 1.0
+  import.struct_on:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-366, D-226: 1 = the four-class structural import rule replaces the residual (home-glut) rule for food, intermediate and capital goods: imports follow demand at the opening import share, less import substitution only where home capacity commissions (floors below), times the price ratio to the class elasticity; consumer goods keep the Armington rule. OFF before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  import.food_sigma:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-366: price elasticity of food imports (Neon 0.25-0.45)"
+    tier: policy
+    unit: elasticity
+    value: 0.35
+  import.int_sigma:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-366: price elasticity of intermediate and fuel imports (Neon 0.15-0.40)"
+    tier: policy
+    unit: elasticity
+    value: 0.3
+  import.cap_sigma:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-366: price elasticity of capital-goods imports (Neon 0.35)"
+    tier: policy
+    unit: elasticity
+    value: 0.35
+  import.food_floor:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-366: the least food import, as a share of the opening import share of demand (rice imports fall below it only by the deficit closing; ESTIMATE of Neon's mu-min)"
+    tier: policy
+    unit: share
+    value: 0.6
+  import.is_floor_int:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-366: the floor import substitution cannot take intermediates' import share under, share of the opening (Neon 0.35-0.70)"
+    tier: policy
+    unit: share
+    value: 0.5
+  import.is_floor_mach:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-366: the same for machinery and capital goods (Neon 0.55)"
+    tier: policy
+    unit: share
+    value: 0.55
+  plan.fx_import_on:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-367, D-226: 1 = the Plan classes' foreign-exchange share is paid abroad as tier-3 capital-goods imports: the works of the classes without a recipe (irrigation, roads, schools, hospitals) buy their share abroad, and a recipe's own import share is floored at its class's (power, factories). OFF before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  finance.pf_is_debt:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-368, D-227: 1 = the Provident Fund is a Government debt to households (counted in public_debt; contributions are not revenue; interest finance.pf_interest 4.5%; payout finance.pf_withdraw), not tax revenue. OFF before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  finance.pf_withdraw:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-368: members' withdrawals a year as a share of the Fund (EPF/CPF-type retirement, housing and medical advances; ESTIMATE 3%)"
+    tier: policy
+    unit: share
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: 0.03
+  rbk.prepay_tiered_on:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-367, D-228: 1 = tiered early repayment of external debt (BoP credit above rbk.prepay_short_cover months at rbk.prepay_short_share; concessional project loans only above rbk.prepay_conc_cover at rbk.prepay_conc_share) in place of rbk.prepay_share. OFF before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  rbk.prepay_short_cover:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-367: reserve cover above which IMF stand-by and consortium credit is prepaid (Neon 6.0)"
+    tier: policy
+    unit: months
+    value: 6.0
+  rbk.prepay_short_share:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-367: share of the excess reserves a month that repays BoP credit (Neon 0.05)"
+    tier: policy
+    unit: share
+    value: 0.05
+  rbk.prepay_conc_cover:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-367: cover above which concessional project debt is prepaid at all (Neon 9.5: no 1960s central bank retired IDA loans at 6 months)"
+    tier: policy
+    unit: months
+    value: 9.5
+  rbk.prepay_conc_share:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-367: share of the excess a month that repays concessional debt (Neon 0.02)"
+    tier: policy
+    unit: share
+    value: 0.02
+  bop.imf_cover_stop:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-367: the stand-by draws no tranche while cover is at or above this many months (Neon 3.5; 0 = no stop)"
+    tier: policy
+    unit: months
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: 3.5
+  rbk.sterilise_cover:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-367: the Reserve Bank sells bills to the banks (rbk.sterilise_share of their excess reserves) only while last month's cover is at or above this (Neon 5.5; 0 = always)"
+    tier: policy
+    unit: months
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: 5.5
+  rbk.sterilise_share:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-367: share of the banks' excess reserves the RBK absorbs a month by selling bills, once cover is above rbk.sterilise_cover (Neon 0.65)"
+    tier: policy
+    unit: share
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: 0.65
+  rbk.cover_surplus_halt:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-367: months of cover at which, six months running, the month output carries cover_surplus_flag and the halt card offers a tariff cut, a larger Plan or a revaluation (Neon 7.5; 0 = off). A flag, never an automatic rule"
+    tier: policy
+    unit: months
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: 7.5
+  trade.landed_pass_months:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-369, D-229: the landed import price enters domestic prices through an average over this many months (Neon 3-6: a devaluation's pass-through spread, not one month); the ration issue price is a posted lever and is exempt. 0 = immediate"
+    tier: policy
+    unit: months
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: 4.0
+  tfp.edu_feed_on:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-369, D-230: 1 = the education core's gain in mean years of schooling (ages 15-64) raises productivity in every sector (0.04 of growth per year gained)"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  tfp.land_feed_on:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-369, D-230: 1 = the land core's gain in the secure-tenure share of land raises agricultural productivity (0.25 of growth per unit gained)"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  education.plan_posts_per_seat:
+    note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-370: teacher posts of payroll headroom per classroom seat the Rust Plan commissions (schools class; 1 / 35 pupils per teacher): the posts are the Plan's, so the payroll ceiling does not bind them; hiring is still by need and the trained pool. 0 = off"
+    tier: policy
+    unit: posts
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: 0.0286
   rbk.prepay_share:
     note: "V3-360 (D-222, econ_rs.mode 2): the share of usable reserves above rbk.cover_ceiling_months of the import bill that repays external debt early each month (Malaysia and Korea retired consortium credit when cover was ample). ON from 1963-01"
     tier: policy
@@ -7963,6 +8145,9 @@ levers:
     tier: policy
     unit: rate
     value: 0.04
+    changes:
+    - from: 1963-01
+      value: 0.045
   plan.alloc.power_hydro:
     note: "V3-330 (1963 builds W2, D-219, econ_rs.mode 2): share of the Plan's outlay for power_hydro (Second Plan mix, ESTIMATE; Kerala 2nd/3rd Plan power, irrigation, roads, industry, education and health)"
     tier: policy

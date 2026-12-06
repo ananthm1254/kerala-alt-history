@@ -66,7 +66,7 @@ fn test_fx_waterfall_tiers_at_floor() {
     );
     assert_eq!(cfg.goods[cons].fx_class, 3);
     // Fuel at twice its survival floor: half is tier 1a, half tier 2.
-    let floor = world::tier1_units(&cfg, fuel, f64::INFINITY);
+    let floor = world::tier1_units(&cfg, fuel, f64::INFINITY, 0.0);
     assert!(floor > 0.0 && cfg.goods[fuel].energy);
     let mut im = vec![vec![0.0; nw]; ng];
     for (g, u) in [(rice, 50.0), (fuel, 2.0 * floor), (cashew, 20.0), (steel, 40.0), (mach, 30.0), (cons, 30.0)] {

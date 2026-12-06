@@ -366,7 +366,14 @@ pub fn step_tfp(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], fdi_
             p.tfp_beta_fdi[s] * fdi_share[r] * levers[c.tfp_fdi],
             p.tfp_beta_lbd[s] * ls.export_share[rec.output].clamp(0.0, 1.0) * levers[c.tfp_lbd],
         );
-        let mut g = e_t + f_t + l_t;
+        // A19 (D-230): v3's education and land cores. `tfp.edu_feed` is the year-on-year rise in the mean years of schooling (the education
+        // core's cohorts: the Plan's schools and teachers raise it), worth 0.04 of TFP growth per year of schooling gained (a Mincer return of
+        // 7-10% less half for what the labour force's own educated share already carries); `tfp.land_feed` the rise in the share of land
+        // under secure tenure, worth 0.25 of agricultural TFP growth per unit (Operation Barga: +28% rice yield for tenants reaching about
+        // a third of the land; ESTIMATE). Both enter before the bound, so `gmax` still caps them.
+        let feeds = (if levers[c.edu_feed_on] > 0.5 { 0.04 * levers[c.edu_feed] } else { 0.0 })
+            + (if levers[c.land_feed_on] > 0.5 && s < 6 { 0.25 * levers[c.land_feed] } else { 0.0 });
+        let mut g = e_t + f_t + l_t + feeds;
         if bounded {
             // class: 0 agriculture (legacy sectors 0-5), 1 manufacturing (6-8), 2 services and utilities (9-12).
             let class = if s < 6 { 0 } else if s < 9 { 1 } else { 2 };
@@ -382,7 +389,7 @@ pub fn step_tfp(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], fdi_
             // bounded, and the total never passes gmax.
             g = (base + (1.0 - ratio).clamp(0.0, 1.0) * gmax * (g / gmax.max(TINY)).tanh()).min(gmax);
         } else {
-            g = base + e_t + f_t + l_t;
+            g = base + e_t + f_t + l_t + feeds;
         }
         ls.tfp[r] *= 1.0 + g / 12.0;
         num += g * output[r] * cfg.goods[rec.output].base_price;

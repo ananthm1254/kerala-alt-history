@@ -17,6 +17,12 @@ pub(crate) fn public_debt(st: &EconState) -> f64 {
     -(st.ledger.get(Gov, GovBond) + st.ledger.get(Gov, SmallSav) + st.ledger.get(Gov, ExtDebt))
 }
 
+/// A19 (D-227): gross public debt with the Provident Fund counted as a Government debt to households (`finance.pf_is_debt`). The debt
+/// rule keeps to the marketable debt (`public_debt`): the Fund is a long-dated obligation, not a financing need.
+pub(crate) fn public_debt_total(cfg: &CompiledConfig, st: &EconState, levers: &[f64]) -> f64 {
+    public_debt(st) + if levers[cfg.core.pf_is_debt] > 0.5 { st.plan.pf_fund.max(0.0) } else { 0.0 }
+}
+
 /// The debt rule. Each January and July the tax multiplier steps up while debt is above its target share of
 /// annual GDP, and steps back toward 1 once it is clearly below. The multiplier then scales the income, sales and
 /// corporate tax levers of the month.

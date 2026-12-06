@@ -51,10 +51,10 @@ HEAVY = ("fact_fertiliser_chem", "alupuram_smelter", "walayar_cement_kiln", "tra
 PKGS = {
     "pkg_a": _pkg(0.080, (0.14, 0.12, 0.14, 0.18, 0.06, 0.06, 0.08, 0.13, 0.09), 0.012, 0.015, 1.20, [("1963-08", 0.12), ("1964-01", 0.15)],
                   0.055, 0.25, 600.0, 1.0, 0.25, 1.8, 0.015, 0.015, 1.0, 0.20, 0.85, 1.8, [("1966-01", 1.0)],
-                  {"malaysia_1960s": 1.0, "malaysia": [("1972-01", 1.0)]}, LIGHT, ppp=1.0),
+                  {"malaysia_1960s": 1.0, "malaysia": [("1972-01", 1.0)]}, LIGHT, ppp=0.80),
     "pkg_b": _pkg(0.105, (0.12, 0.16, 0.10, 0.16, 0.06, 0.10, 0.14, 0.09, 0.07), 0.020, 0.030, 1.40, [("1963-08", 0.16), ("1966-01", 0.20)],
                   0.075, 0.22, 1500.0, 1.0, 0.45, 2.8, 0.030, 0.025, 1.0, 0.25, 1.0, 2.5, [("1966-01", 1.0)],
-                  {"malaysia_1960s": 1.0, "malaysia": [("1972-01", 1.0)], "korea_hci": [("1973-01", 1.0)]}, LIGHT + HEAVY, ppp=1.0),
+                  {"malaysia_1960s": 1.0, "malaysia": [("1972-01", 1.0)], "korea_hci": [("1973-01", 1.0)]}, LIGHT + HEAVY, ppp=0.80),
     "pkg_c": _pkg(0.100, (0.22, 0.04, 0.14, 0.10, 0.04, 0.12, 0.22, 0.07, 0.05), 0.035, 0.010, 1.15, 0.08,
                   0.045, 0.35, 400.0, 0.0, 0.15, 1.5, 0.010, 0.0, 0.0, 0.45, 0.20, 1.0, 0.0, {}, HEAVY),
 }
@@ -93,7 +93,9 @@ KEYS = ("nominal_gdp", "real_gdp", "export_value", "import_value", "fiscal_reven
         "plan_purchases", "public_debt", "ext_debt", "fdi_disbursed", "investment", "plan_project_grants", "plan_effective", "plan_rho_fin",
         "plan_mw_added", "plan_irrigated_ha_added", "plan_road_km_added", "plan_port_kt_added", "plan_school_seats_added",
         "plan_hospital_beds_added", "plan_commissioned_real", "pf_fund", "monetised_this_month", "bop_imf_drawn", "bop_consortium_drawn",
-        "fx_rate", "fx_reserves", "ext_aid_grant", "ext_aid_loan", "ext_debt_service", "sterilised", "bank_rate", "port_ratio")
+        "fx_rate", "fx_reserves", "ext_aid_grant", "ext_aid_loan", "ext_debt_service", "sterilised", "bank_rate", "port_ratio",
+        "export_book_orders", "import_struct_food", "import_struct_int", "import_struct_cap", "plan_fx_import", "ext_short_debt", "ext_prepaid",
+        "ext_prepaid_short", "ext_prepaid_conc", "pf_withdrawn", "cover_surplus_flag", "tfp_growth")
 
 
 def main(variant, out, years=10):
@@ -102,9 +104,13 @@ def main(variant, out, years=10):
     Y.sync_levers(sim)                                    # levers added to the yaml after the approved state was pickled (1963 builds)
     base, _, extra = variant.partition("+")      # "pkg_a+fx.crawl_cover_k=0.5,bop.consortium.on=0" adds levers to a variant (from 1963-08)
     spec = dict(VARIANTS[base])
+    froms = {}                                    # "key@1963-01=val" dates an added lever (default 1963-08)
     for kv in filter(None, extra.split(",")):
         k, _, x = kv.partition("=")
+        k, _, at = k.partition("@")
         spec[k] = float(x)
+        if at:
+            froms[k] = at
     for name, v in spec.items():
         if name == "aid_mult":                    # Western project credit: aid.scale times v from 1963-08, its later dated steps kept
             a = sim.levers.t["aid.scale"]
@@ -122,7 +128,7 @@ def main(variant, out, years=10):
             for f, x in v:
                 sim.levers.set(name, x, f)
             continue
-        frm = "1963-08" if base.startswith("pkg_") or bool(extra) else "1964-01" if name.startswith("mfg.") else ("1963-08" if name.startswith(("plan.", "finance.pf", "tax.")) else "1963-01")
+        frm = froms.get(name) or "1963-08" if base.startswith("pkg_") or bool(extra) else "1964-01" if name.startswith("mfg.") else ("1963-08" if name.startswith(("plan.", "finance.pf", "tax.")) else "1963-01")
         if isinstance(v, str):
             v = float(sim.L(name, "1962-12") or 0.0) + float(v)
         sim.levers.set(name, v, frm)

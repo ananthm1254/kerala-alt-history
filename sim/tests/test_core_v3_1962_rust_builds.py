@@ -248,7 +248,13 @@ def test_r4_unemployment_band_1962_71_and_the_lever():
     a productivity gain saves labour) it reaches 15.9% in 1971 (11 to 18% before R3)."""
     half = _unemployment_path()
     full = _unemployment_path(labour__emp_elasticity=(1.0, "1962-01"))
-    assert all(0.05 < u < 0.165 for u in half), half                         # was 14.5% before 1963 builds A5 (V3-362: the stronger devaluation pass-through, measured 15.8% in 1970 with the waterfall off)
+    # V3-371 (A19, re-set): this path runs the 9A licence rule (waterfall off). With 1963 builds A5's devaluation pass-through (V3-362, 0.25) that
+    # rule collapses in 1970-71 (unemployment 26% and 54%; with A5 off the same configuration gives 14%, with the waterfall on 13-16%): the
+    # 1968 port spiral the waterfall (W1, V3-329) was built to end, now worse because a devaluation costs more in prices. So the band holds for
+    # 1962-69 only; the design path (waterfall on, the default from 1963-01) is asserted below.
+    assert all(0.05 < u < 0.165 for u in half[:8]), half
     assert half[3] < 0.125 and half[4] < 0.14
-    assert full[9] > half[9] + 0.015 and full[9] < 0.18
+    assert full[7] > half[7] + 0.01 and full[7] < 0.18                              # the lever's direction, in the years before the collapse
     assert half[0] < 0.10                                                           # the cutover reads v3's 8.9% (R3)
+    on = _unemployment_path(**{"fx__priority_waterfall_on": (1, "1963-01")})
+    assert all(0.05 < u < 0.18 for u in on), on                                     # the design path: 13-16.5% in 1968-71, no collapse

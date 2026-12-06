@@ -395,7 +395,17 @@ pub fn export_orders(cfg: &CompiledConfig, st: &EconState, levers: &[f64], q: &Q
     }
     let licence = if bonded_on(cfg, levers) { 1.0 } else { st.world.licence[1] };
     let gate = st.world.port_other_last.clamp(0.0, 1.0).min(licence);
+    let book = levers[cfg.core.eo_book] > 0.5 && st.book.start >= 0 && st.book.cap0.len() == cfg.recipes.len();
     for (i, r) in cfg.recipes.iter().enumerate() {
+        if book && st.unlocked.contains(&i) {
+            // Only lines a policy opened (a development path or `mfg.avail.*`) are the export drive; an ordinary 1961 plant expanding for the
+            // home market is not (the book hurt size 1's growth by 0.55 points when it counted all added capacity).
+            if let Some(row) = book_row(cfg, i) {
+                // A19 (D-225): the profit-gated order book on capacity added since the book opened.
+                out[i] = book_orders(cfg, st, levers, q, unit_cost, i, row, gate);
+                continue;
+            }
+        }
         if st.rec_capacity[i] <= TINY || !export_oriented(cfg, st, i) {
             continue;
         }
@@ -406,6 +416,141 @@ pub fn export_orders(cfg: &CompiledConfig, st: &EconState, levers: &[f64], q: &Q
         out[i] = st.rec_capacity[i] * t.export_order_u0 * pull * gate;
     }
     out
+}
+
+/// A19 (D-225, Neon's review section 3): the recipes of the capacity-driven export order book, by recipe id:
+/// (id, export orientation chi of added capacity [ESTIMATE within Neon's 0.25-0.85], world-demand group). The three recipes Neon names
+/// for the 1960s path exist in the catalogue under other ids (a new recipe changes the recipe set and the approved 1962 snapshot would
+/// not load): `textiles_export_apparel` is `garment_ftz_export`, `light_eng_electrical` is `telk_transformers` with `metal_fab_workshop`,
+/// `travancore_tio2` is `travancore_tio2_plant`.
+pub const BOOK: [(&str, f64, usize); 9] = [
+    ("cashew_steam_drum", 0.85, 0),
+    ("coir_defibering_power", 0.70, 1),
+    ("prawn_trawl_export", 0.85, 2),
+    ("food_canning_proc", 0.85, 3),
+    ("rubber_tyre_plant", 0.25, 3),
+    ("garment_ftz_export", 0.85, 3),
+    ("telk_transformers", 0.25, 3),
+    ("metal_fab_workshop", 0.25, 3),
+    ("travancore_tio2_plant", 0.45, 3),
+];
+/// World-demand groups: (name, world demand growth a year [Neon's table; already the income elasticity times world growth, so the
+/// elasticity is not applied again], Kerala's competitive supply elasticity of orders to the margin abroad over unit cost).
+pub const BOOK_GROUPS: [(&str, f64, f64); 4] = [
+    ("cashew", 0.045, 0.85),
+    ("coir", 0.015, 1.20),
+    ("prawns", 0.095, 2.00),
+    ("light", 0.110, 2.20),
+];
+
+/// The book row of a recipe, if it has one and its good can be sold abroad.
+pub fn book_row(cfg: &CompiledConfig, r: usize) -> Option<(f64, usize)> {
+    let rec = &cfg.recipes[r];
+    let row = BOOK.iter().find(|x| x.0 == rec.id)?;
+    let g = &cfg.goods[rec.output];
+    (rec.mode == econ_config::Mode::DemandLed && g.exportable && cfg.world.of_good[rec.output].is_some()).then_some((row.1, row.2))
+}
+
+/// Takes the baselines (capacity of each recipe and good, sales averages) the month the order book or the structural import rule is first
+/// on, and dates the first month each book recipe has capacity above its baseline (the market-entry ramp's clock).
+pub fn book_update(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]) {
+    if levers[cfg.core.eo_book] < 0.5 && levers[cfg.core.imp_struct] < 0.5 {
+        return;
+    }
+    let (nr, ng) = (cfg.recipes.len(), cfg.goods.len());
+    if st.book.start < 0 || st.book.cap0.len() != nr {
+        st.book.start = st.month_idx as i32;
+        st.book.cap0 = st.rec_capacity.clone();
+        st.book.active_since = vec![-1; nr];
+        st.book.good_cap0 = good_capacity(cfg, st);
+        st.book.good_sales0 = st.good_sales_ema.clone();
+        st.book.good_sales0.resize(ng, 0.0);
+    }
+    let now = st.month_idx as i32;
+    for r in 0..nr {
+        if st.book.active_since[r] < 0 && book_row(cfg, r).is_some() && st.unlocked.contains(&r) && st.rec_capacity[r] > st.book.cap0[r] + TINY {
+            st.book.active_since[r] = now;
+        }
+    }
+}
+
+/// Capacity of each good's home recipes, output units a month.
+pub fn good_capacity(cfg: &CompiledConfig, st: &EconState) -> Vec<f64> {
+    let mut cap = vec![0.0; cfg.goods.len()];
+    for (r, rec) in cfg.recipes.iter().enumerate() {
+        cap[rec.output] += st.rec_capacity[r];
+    }
+    cap
+}
+
+/// World demand for a book group over its opening level, from the year the book opened: (1 + g)^years x `trade.eo_gw_scale`^years. A
+/// price-making good's world price already carries its demand growth (the world block's demand over rivals' supply), so only the
+/// price takers (Kerala's world share under `trade.price_maker_min_share`) get the volume growth here.
+fn book_world_demand(cfg: &CompiledConfig, st: &EconState, levers: &[f64], good: usize, group: usize) -> f64 {
+    let years = (st.month_idx as i32 - st.book.start).max(0) as f64 / 12.0;
+    let taker = cfg.world.of_good[good].map_or(true, |c| cfg.world.commodities[c].p.kerala_share0 < cfg.world.trade.price_maker_min_share);
+    if !taker {
+        return 1.0;
+    }
+    (1.0 + BOOK_GROUPS[group].1 * levers[cfg.core.eo_gw].max(0.0)).powf(years)
+}
+
+/// A19 (D-225): this month's export orders of a book recipe, units. `K_exp = chi max(0, K - K0)` times the opening utilisation, the
+/// market-entry ramp `1 - exp(-t/tau)` (tau 12 months, `trade.eo_mkt_tau_fast` with the export test or a free-trade zone), the margin
+/// abroad over unit cost to the group's elasticity (clipped at the recipe's utilisation ceiling), world demand over its opening
+/// level, and the port and licence gate.
+fn book_orders(cfg: &CompiledConfig, st: &EconState, levers: &[f64], q: &Quote, unit_cost: &[f64], i: usize, row: (f64, usize), gate: f64) -> f64 {
+    let (chi, group) = row;
+    let r = &cfg.recipes[i];
+    let kexp = chi * (st.rec_capacity[i] - st.book.cap0[i]).max(0.0);
+    if kexp <= TINY || st.book.active_since[i] < 0 {
+        return 0.0;
+    }
+    let t = &cfg.world.trade;
+    let g = r.output;
+    let unit = if unit_cost[i] > TINY { unit_cost[i] } else { cfg.goods[g].base_price / (1.0 + r.markup) };
+    let ratio = q.export_net[g] / (unit * (1.0 + t.export_min_margin)).max(TINY);
+    let elast = BOOK_GROUPS[group].2 * levers[cfg.core.eo_comp].max(0.0);
+    let pull = ratio.max(0.0).powf(elast).clamp(0.0, r.umax.max(0.0));
+    let tau = if levers[cfg.core.dfi_test] >= 0.5 || levers[cfg.core.fdi_ftz] > 0.0 { levers[cfg.core.eo_tau_fast] } else { levers[cfg.core.eo_tau] };
+    let age = (st.month_idx as i32 - st.book.active_since[i]).max(0) as f64 + 1.0;
+    let ramp = 1.0 - (-age / tau.max(0.5)).exp();
+    // The orders cannot pass the capacity added (u0 of it): a growing world market lifts what the exportable part sells, not past the plant.
+    let orders = kexp * t.export_order_u0 * ramp * pull * book_world_demand(cfg, st, levers, g, group) * gate;
+    orders.min((st.rec_capacity[i] - st.book.cap0[i]).max(0.0) * t.export_order_u0)
+}
+
+/// A19 (D-226, Neon's review section 2): the structural import rule. For goods of the food, intermediate and capital classes
+/// (`fx_class` 0, 1, 2) it gives the wanted import in units before licences, in place of the residual rule; None for the consumer
+/// classes (the Armington rule stays) and with `import.struct_on` 0.
+///  food (class 0): the floor `import.food_floor` x the opening import share x demand, times the landed-to-home price ratio to
+///    `-import.food_sigma`; the deficit fill stays in `import_plan` (the larger of the two).
+///  intermediate (1) and capital (2): the opening import share less the extra domestic coverage (capacity over demand against the
+///    baseline: import substitution happens only when home capacity commissions), not below the floor `import.is_floor_int` /
+///    `import.is_floor_mach` of the opening share, times demand and the price ratio to `-import.int_sigma` / `-import.cap_sigma`.
+pub fn struct_import(cfg: &CompiledConfig, st: &EconState, levers: &[f64], q: &Quote, good: usize, price: f64, demand: f64, good_cap: &[f64]) -> Option<f64> {
+    let l = &cfg.core;
+    if levers[l.imp_struct] < 0.5 || st.book.start < 0 || demand <= TINY {
+        return None;
+    }
+    let g = &cfg.goods[good];
+    if !g.importable || g.fx_class > 2 {
+        return None;
+    }
+    let mu0 = g.armington_share0;
+    let ratio = (q.landed_composite[good] / price.max(TINY)).clamp(0.5, 2.0);
+    let sigma = [levers[l.imp_food_sigma], levers[l.imp_int_sigma], levers[l.imp_cap_sigma]][g.fx_class];
+    let x = ratio.powf(-sigma.max(0.0));
+    if g.fx_class == 0 {
+        return Some(levers[l.imp_food_floor].clamp(0.0, 1.0) * mu0 * demand * x);
+    }
+    let sales = st.good_sales_ema[good].max(TINY);
+    let s0 = st.book.good_sales0.get(good).copied().unwrap_or(0.0).max(TINY);
+    let cov = good_cap[good] / sales;
+    let cov0 = st.book.good_cap0.get(good).copied().unwrap_or(0.0) / s0;
+    let floor = if g.fx_class == 1 { levers[l.imp_floor_int] } else { levers[l.imp_floor_mach] }.clamp(0.0, 1.0);
+    let share = (mu0 - (cov - cov0).max(0.0)).max(floor * mu0);
+    Some(share * demand * x)
 }
 
 /// Wanted imports by region (units) for one good. `demand` is domestic demand, `home` the domestic supply left for it
@@ -424,6 +569,7 @@ pub fn import_plan(
     bonded: f64,
     input_share: f64,
     export_frac: f64,
+    structural: Option<f64>,
 ) -> Vec<f64> {
     let w = &cfg.world;
     let nw = w.regions.len();
@@ -447,7 +593,11 @@ pub fn import_plan(
     } else {
         (demand - home).max(0.0).min(g.max_deficit_import_share * demand)
     };
-    let need = substitution.max(deficit);
+    // A19 (D-226): the structural rule replaces the residual (substitution) term for the food, intermediate and capital classes.
+    let need = match structural {
+        Some(s) => s.max(deficit),
+        None => substitution.max(deficit),
+    };
     // Milestone 9A.5B (D-159): the waterfall's tier 1 clears whatever the class's licence: export feedstocks in full,
     // energy up to the fuel survival floor.
     let (fuel_prio, ring) = priority_terms(cfg, ws, levers);

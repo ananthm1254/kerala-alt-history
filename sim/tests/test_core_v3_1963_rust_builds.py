@@ -70,7 +70,9 @@ def test_t2_t3_a_financed_plan_beats_a_monetised_one_on_prices_growth_and_reserv
     r2, g2 = _look("t2", tmp_path, 7)
     r3, g3 = _look("t3", tmp_path, 7)
     assert g2 > 0.0 and r2[-1]["plan_mw_added"] > 0 and r2[-1]["plan_road_km_added"] > 0 and r2[-1]["pf_fund"] > 0
-    assert r3[-1]["cpi"] > 1.2 * r2[-1]["cpi"]
+    # V3-368 (A19, re-set): the Provident Fund is borrowing, not revenue, so the financed Plan monetises more than before (T2's CPI 498 at the
+    # test's last month): the gap to the monetised Plan is 15% (was 25%), still above 10%; T3 itself is +37% on 1962-12 (design 20-45%).
+    assert r3[-1]["cpi"] > 1.1 * r2[-1]["cpi"]
     assert g2 > g3 + 0.01
     assert r2[-1]["cover"] > r3[-1]["cover"]
 
@@ -130,7 +132,8 @@ def test_t10_package_b_stays_inside_the_plausibility_cap(tmp_path):
 # ---- A12-D fixes (V3-360, D-222): the reserve rules and the crawl
 def test_fixes_levers_off_in_1962_and_on_from_1963():
     L = Levers.load()
-    for k, v in (("bop.consortium_cover_cap", 6.0), ("rbk.prepay_share", 0.10), ("fx.crawl_follow_trigger", 1.0), ("fx.crawl_k_low", 0.3)):
+    # V3-367 (A19): the consortium's cover cap is 4.5 months (Neon: no 1960s consortium disbursed programme credit at 5-6 months of cover; was 6).
+    for k, v in (("bop.consortium_cover_cap", 4.5), ("rbk.prepay_share", 0.10), ("fx.crawl_follow_trigger", 1.0), ("fx.crawl_k_low", 0.3)):
         assert float(L.at(k, "1962-12")) == 0 and float(L.at(k, "1963-01")) == pytest.approx(v), k
     assert float(L.at("fx.crawl_ppp_weight", "1963-01")) == -1.0
 
@@ -139,12 +142,17 @@ def test_fixes_levers_off_in_1962_and_on_from_1963():
 def test_t7_the_crawl_no_longer_costs_growth_and_package_a_reserves_are_repaid_into_debt(tmp_path):
     """T7 (crawling peg on the Second Plan's size): growth within a point of the peg's (was 1.5% against 2.9%, unemployment 17%: the crawl's
     cover rule sat below the licence trigger); package (a): the early repayment retires the external debt and the cover stays under the old
-    path's (18-19 months)."""
+    path's (18-19 months).
+    V3-367 (A19, re-set): the prepayment is now tiered (D-228). BoP credit (IMF stand-by, consortium) is retired above 6 months of cover; the
+    concessional project loans are not touched below 9.5 months and then at 2% of the excess a month, so they are no longer retired by 1968
+    (they were: `ext_debt` fell under 20% of its peak). Measured under the new rule: no BoP debt left, the concessional stock peaks and then falls,
+    cover 12.6 at 1972 and the stock at 77% of its peak by 1970 (the run is 8 years; 16.4 under the single 0.10 rule at 6 months, which this test used to cap at 16)."""
     r0, g0 = _look("size1", tmp_path, 8)
     r7, g7 = _look("t7", tmp_path, 8)
     assert g7 > g0 - 0.01 and r7[-1]["unemp"] < r0[-1]["unemp"] + 0.03
     ra, ga = _look("pkg_a", tmp_path, 8)
-    assert ra[-1]["ext_debt"] < 0.2 * max(x["ext_debt"] for x in ra) and ra[-1]["cover"] < 16.0 and ga > 0.03
+    assert ra[-1]["ext_short_debt"] == 0.0 and ra[-1]["ext_debt"] < 0.85 * max(x["ext_debt"] for x in ra), (ra[-1]["ext_short_debt"], ra[-1]["ext_debt"])
+    assert ra[-1]["cover"] < 14.0 and ga > 0.03
 
 
 # ---- A3 bridge notes (V3-361, D-223): India's export tariff, the infra stocks and the hospital beds

@@ -340,7 +340,9 @@ def halt_card(sim: Sim, rec: dict, halts: list, run: Path) -> Path:
 # Milestone 9B: the Rust engine's halt flags (econ_rs.mode 2) beyond the cover crisis (m["halt"]) and the licence squeeze above.
 RUST_HALTS = {"bank_stress": ("bank", "bank stress in the Rust engine: a bank was recapitalised or merged, or its capital ratio fell below the halt line"),
               "fiscal_monetisation": ("monetisation", "the Treasury's borrowing is being monetised beyond the warning share (Rust engine)"),
-              "ext_debt_arrears": ("arrears", "external debt service is in arrears: the reserves could not pay it (Rust engine)")}
+              "ext_debt_arrears": ("arrears", "external debt service is in arrears: the reserves could not pay it (Rust engine)"),
+              # V3-367 (A19, D-228): the surplus advisory halt (rbk.cover_surplus_halt months, six months running; the lever is 0 = off before 1963-01)
+              "cover_surplus": ("surplus", "reserve cover has stood at or above rbk.cover_surplus_halt for six months: choose a tariff cut (import.tariff_default down 5-10 points, or zero on intermediates and machinery), a faster Plan or private capex (plan.target_gdp_share up 1-2 points, credit.dfi.lakh_pa up) or an upper crawl band / revaluation (fx.peg_rate down 5%, fx.crawl_hi_cover); an inflation-against-exporters trade-off (Rust engine)")}
 
 
 def rust_halts(m: dict) -> list:

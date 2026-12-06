@@ -326,6 +326,9 @@ class EducationCore:
             if self.pay_share0 is None:
                 self.pay_share0 = pay / max(rev12, 1e-9)
             room = max(0.0, float(L("education.payroll_cap_rel")) * self.pay_share0 * rev12 - pay) / max(self.w_unit * float(h.get("pay_idx", 1.0)), 1e-12)
+        # V3-370 (A19): the classroom seats the Rust Plan commissions (school class) carry teacher posts of their own, outside the payroll ceiling.
+        if "education.plan_posts_per_seat" in sim.levers.t:
+            room = room + float(L("education.plan_posts_per_seat")) * float(h.get("rs_seats_total", 0.0))
         speed = float(L("education.hire_speed"))
         hires = np.zeros(3)
         for i in range(3):

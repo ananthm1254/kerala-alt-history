@@ -144,11 +144,11 @@ fn test_export_oriented_flag() {
         assert!(!econ_world::export_oriented(e.config(), e.state(), id(&e, r)), "{r} takes export orders");
     }
     let flagged = id(&e, "keltron_consumer_elec");
-    let off_path = id(&e, "cashew_steam_drum");
+    let off_path = id(&e, "travancore_tio2_plant"); // A19: cashew_steam_drum is on the 1960s path since D-220
     let on_path = id(&e, "cochin_shipyard_hull");
     assert!(!econ_world::export_oriented(e.config(), e.state(), on_path), "a locked path line");
     let mut i = e.opening_input();
-    for r in ["keltron_consumer_elec", "cashew_steam_drum", "cochin_shipyard_hull"] {
+    for r in ["keltron_consumer_elec", "travancore_tio2_plant", "cochin_shipyard_hull"] {
         i.directives.push(Directive::UnlockRecipe { recipe_id: r.into() });
     }
     clean(&e.tick_month(&i).unwrap());

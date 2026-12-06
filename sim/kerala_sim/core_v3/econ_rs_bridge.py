@@ -92,6 +92,35 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("fx.crawl_k_low", "fx.crawl_k_low", "set"),
     ("fx.crawl_margin_months", "fx.crawl_margin_months", "switch"),
     ("trade.landed_weight_scale", "trade.landed_weight_scale", "set"),
+    # A19 (V3-365 to V3-370, D-225 to D-230): Neon's review of the 1963 build (levers off before 1963-01)
+    ("trade.eo_book_on", "trade.eo_book_on", "switch"),
+    ("trade.eo_comp_scale", "trade.eo_comp_scale", "switch"),
+    ("trade.eo_mkt_tau", "trade.eo_mkt_tau", "switch"),
+    ("trade.eo_mkt_tau_fast", "trade.eo_mkt_tau_fast", "switch"),
+    ("trade.eo_gw_scale", "trade.eo_gw_scale", "switch"),
+    ("import.struct_on", "import.struct_on", "switch"),
+    ("import.food_sigma", "import.food_sigma", "switch"),
+    ("import.int_sigma", "import.int_sigma", "switch"),
+    ("import.cap_sigma", "import.cap_sigma", "switch"),
+    ("import.food_floor", "import.food_floor", "switch"),
+    ("import.is_floor_int", "import.is_floor_int", "switch"),
+    ("import.is_floor_mach", "import.is_floor_mach", "switch"),
+    ("plan.fx_import_on", "plan.fx_import_on", "switch"),
+    ("finance.pf_is_debt", "finance.pf_is_debt", "switch"),
+    ("finance.pf_withdraw", "finance.pf_withdraw", "switch"),
+    ("rbk.prepay_tiered_on", "rbk.prepay_tiered_on", "switch"),
+    ("rbk.prepay_short_cover", "rbk.prepay_short_cover", "switch"),
+    ("rbk.prepay_short_share", "rbk.prepay_short_share", "switch"),
+    ("rbk.prepay_conc_cover", "rbk.prepay_conc_cover", "switch"),
+    ("rbk.prepay_conc_share", "rbk.prepay_conc_share", "switch"),
+    ("bop.imf_cover_stop", "bop.imf_cover_stop", "switch"),
+    ("rbk.sterilise_cover", "rbk.sterilise_cover", "switch"),
+    ("rbk.cover_surplus_halt", "rbk.cover_surplus_halt", "switch"),
+    ("trade.landed_pass_months", "trade.landed_pass_months", "switch"),
+    ("tfp.edu_feed_on", "tfp.edu_feed_on", "switch"),
+    ("tfp.land_feed_on", "tfp.land_feed_on", "switch"),
+    ("credit.dfi.crowd_in", "credit.dfi.crowd_in", "switch"),
+    ("rbk.sterilise_share", "rbk.sterilise_share", "switch"),
     ("fx.rs_regime", "fx.regime", "set"),                                           # v3's fx.regime (0 peg, 1 float) keeps its meaning; Rust: 0 peg, 1 crawl, 2 float
     ("fx.crawl_cover_k", "fx.crawl_cover_k", "set"),
     ("fx.auto_devalue_step", "fx.auto_devalue_step", "set"),
@@ -282,6 +311,7 @@ def composites(sim, cat: dict, rd: dict) -> dict:
                         out[rsk] = float(sim.L(v3k))
             elif "world.row_rice_cap_mult_max" in rd:
                 out["world.row_rice_cap_mult_max"] = 1.0
+    out.update(tfp_feeds(sim, rd))
     s = float(_v(sim, "plan.scale", 1.0))
     if (_v(sim, "plan.next.on", 0.0) or 0.0) > 0.0 and "plan.next.start" in sim.levers.t and lab >= str(sim.L("plan.next.start")):
         # ASSUMPTION: the Rust envelope already follows nominal output, so plan.next.elast is not applied again.
@@ -289,6 +319,36 @@ def composites(sim, cat: dict, rd: dict) -> dict:
     if s != 1.0 and "plan.scale" in rd:
         g0, p0 = float(cal.get("G_purch0", 0.0)), float(cal.get("Plan0", 0.0))
         out["plan.scale"] = rd["plan.scale"] * (g0 + p0 * s) / max(g0 + p0, 1e-12)
+    return out
+
+
+def _rate12(ring: list) -> float:
+    """Per-year change of a monthly series over its ring (up to 13 values), 0 until half a year is known."""
+    return float((ring[-1] - ring[0]) / (len(ring) - 1) * 12.0) if len(ring) >= 7 else 0.0
+
+
+def tfp_feeds(sim, rd: dict) -> dict:
+    """A19 (V3-369, D-230): the education and land cores' year-on-year change, sent as Rust levers `tfp.edu_feed` (mean years of schooling of
+    ages 15-64 gained a year, from the education core's stock) and `tfp.land_feed` (share of land under secure tenure gained a year, from the
+    land core's `m["land"]["secure_share"]`). Read by `econ-labour::step_tfp` only with `tfp.edu_feed_on` / `tfp.land_feed_on` (ON from 1963-01)."""
+    out: dict = {}
+    h = sim.state.hist
+    if "tfp.edu_feed" in rd and (_v(sim, "tfp.edu_feed_on", 0.0) or 0.0) > 0.0:
+        e = getattr(sim, "education", None)
+        if e is not None and hasattr(e, "YR") and hasattr(e, "n_prev"):
+            n = float(np.asarray(e.n_prev)[:, 3:13, :].sum())
+            my = float(np.asarray(e.YR)[:, 3:13, :].sum()) / max(n, 1e-9)
+            ring = h.setdefault("rs_edu_my", [])
+            ring.append(my)
+            del ring[:-13]
+            out["tfp.edu_feed"] = float(np.clip(_rate12(ring), 0.0, 0.5))
+    if "tfp.land_feed" in rd and (_v(sim, "tfp.land_feed_on", 0.0) or 0.0) > 0.0:
+        land = sim.m.get("land")
+        if land is not None and "secure_share" in land:
+            ring = h.setdefault("rs_land_secure", [])
+            ring.append(float(land["secure_share"]))
+            del ring[:-13]
+            out["tfp.land_feed"] = float(np.clip(_rate12(ring), 0.0, 0.2))
     return out
 
 

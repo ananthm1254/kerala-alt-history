@@ -346,7 +346,8 @@ impl Engine {
     pub fn snapshot_bytes(&self) -> Result<Vec<u8>, EconError> {
         let body = bincode::serialize(&(self.seed, &self.st)).map_err(|e| EconError::Snapshot(e.to_string()))?;
         let ext = bincode::serialize(&self.st.ext()).map_err(|e| EconError::Snapshot(e.to_string()))?;
-        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext].concat())
+        let ext2 = bincode::serialize(&self.st.book).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2].concat())
     }
 
     /// Adds companies from `[[company]]` blueprints (an Act or a new project). Their opening money is paid in by
@@ -479,6 +480,10 @@ impl Engine {
         // The 1963 builds' state follows the body; an older snapshot has none and keeps the defaults.
         if let Ok(e) = bincode::deserialize_from::<_, econ_types::ExtState>(&mut cur) {
             st.set_ext(e);
+            // A19: the second extension block (a snapshot of the 1963 builds before A19 has none: defaults).
+            if let Ok(b) = bincode::deserialize_from::<_, econ_types::ExtState2>(&mut cur) {
+                st.book = b;
+            }
         } else {
             st.world.retention_scale = 1.0;
         }
@@ -773,6 +778,7 @@ impl Engine {
                 (uc - saving).max(0.0)
             })
             .collect();
+        world::book_update(cfg, st, levers);
         let orders = world::export_orders(cfg, st, levers, &quote, &order_cost);
 
         // 2. Production, with export diversion between its stages.
@@ -800,6 +806,9 @@ impl Engine {
         let nb = st.finance.banks.len();
         let (mut new_wc, mut new_term) = (vec![0.0; nb], vec![0.0; nb]);
         let mut m = capital::Month { works_on, hazard_wave: shocks::hazard_wave(cfg, st, self.seed, rain), ..Default::default() };
+        if levers[cfg.core.plan_fx_import] > 0.5 && levers[cfg.core.plan_ledger] > 0.5 {
+            m.fx_over = plan::fx_overrides(cfg);
+        }
         // Maintenance is spent on the plant that has just worked; it is paid when the month's books close.
         firms::maintain(cfg, &mut st.finance.companies, st.cpi, levers[cfg.core.maint_scale]);
         capital::settle(cfg, st, levers, &mut m, &mut new_wc);
@@ -968,6 +977,21 @@ impl Engine {
                 if demand > TINY { (p.export_input[g] / demand).clamp(0.0, 1.0) } else { 0.0 }
             })
             .collect();
+        // A19 (D-226): the structural import rule's wanted imports (food, intermediate and capital goods), before licences.
+        let good_cap = world::good_capacity(cfg, st);
+        let structural: Vec<Option<f64>> = (0..ng)
+            .map(|g| {
+                let demand = p.input_planned[g] + priority[g] + final_demand[g]
+                    - hq.as_ref().filter(|h| h.0 == g).map_or(0.0, |h| h.1);
+                world::struct_import(cfg, st, levers, &quote, g, st.good_price[g], demand, &good_cap)
+            })
+            .collect();
+        let mut struct_class = [0.0f64; 3];
+        for g in 0..ng {
+            if let Some(s) = structural[g] {
+                struct_class[cfg.goods[g].fx_class.min(2)] += s * cfg.goods[g].base_price;
+            }
+        }
         let mut im: Vec<Vec<f64>> = (0..ng)
             .map(|g| {
                 let demand = p.input_planned[g] + priority[g] + final_demand[g]
@@ -976,7 +1000,7 @@ impl Engine {
                 // Home supply before this month's input draws, the same basis as `demand`.
                 let home = p.available[g] + p.input_used[g];
                 let free = if bonded { p.bonded_input[g] } else { 0.0 };
-                world::import_plan(cfg, &st.world, &quote, levers, g, st.good_price[g], demand, home, buffer, free, input_share[g], export_frac[g])
+                world::import_plan(cfg, &st.world, &quote, levers, g, st.good_price[g], demand, home, buffer, free, input_share[g], export_frac[g], structural[g])
             })
             .collect();
         // Milestone 9A.5B (D-159): the part of each good's wanted import that only restocks to the target buffer.
@@ -993,7 +1017,7 @@ impl Engine {
                     let free = if bonded { p.bonded_input[g] } else { 0.0 };
                     let bare: f64 = world::import_plan(
                         cfg, &st.world, &quote, levers, g, st.good_price[g], demand, home, 0.0, free, input_share[g],
-                        export_frac[g],
+                        export_frac[g], structural[g],
                     )
                     .iter()
                     .sum();
@@ -1018,6 +1042,21 @@ impl Engine {
         let landed: Vec<f64> = (0..ng)
             .map(|g| if cfg.goods[g].importable { quote.landed_composite[g] } else { st.good_price[g] })
             .collect();
+        // A19 (D-229): the landed price enters domestic prices through an exponential average over `trade.landed_pass_months` (a
+        // devaluation's pass-through spread over 3-6 months, not one month). The ration's issue price is a posted lever (`ration.issue_price`),
+        // not a function of the landed price, so it is exempt by construction; the fiscal food subsidy takes the difference.
+        let landed: Vec<f64> = if levers[cfg.core.landed_pass] > 1.0 {
+            if st.book.landed_ema.len() != ng {
+                st.book.landed_ema = landed.clone();
+            }
+            let a = 1.0 / levers[cfg.core.landed_pass];
+            for g in 0..ng {
+                st.book.landed_ema[g] += a * (landed[g] - st.book.landed_ema[g]);
+            }
+            st.book.landed_ema.clone()
+        } else {
+            landed
+        };
         let c = prod::clear_markets(
             cfg, st, &p, &priority, &final_demand, &flows, &landed, &controls.price_cap, levers[cfg.core.pass_mult],
         );
@@ -1229,7 +1268,12 @@ impl Engine {
         let fsc_m = fsc::step(cfg, st, levers, hr.ration_paid, procurement, rates.bond);
         let monetised = fin::fund_deficit_reserving(cfg, &mut st.ledger, &mut st.finance, levers, st.fsc.cash);
         st.plan.mon_ema += 0.33 * (monetised - st.plan.mon_ema);
-        let sterilised = fin::sterilise(cfg, &mut st.ledger, levers);
+        // A19 (D-228): with `rbk.sterilise_cover` the sale of bills to the banks waits until last month's cover reached it.
+        let sterilised = if levers[cfg.core.sterilise_cover] > 0.0 && st.world.cover_last < levers[cfg.core.sterilise_cover] {
+            0.0
+        } else {
+            fin::sterilise(cfg, &mut st.ledger, levers)
+        };
         let resolved = policy::resolve_banks(cfg, st, levers);
         m.banks = (0..nb)
             .map(|b| BankOut { recapitalised: resolved.recap[b], merged: resolved.merged[b], ..Default::default() })
@@ -1303,7 +1347,7 @@ impl Engine {
         let usable = world::usable_reserves(cfg, &st.world, st.ledger.get(Rbk, Fx));
         // Milestone 9C: under `fx.cover_excl_settled` the cover reads convertible imports only (Core v3's denominator).
         let settled_out = if levers[cfg.core.cover_excl_settled] > 0.5 { india_settle } else { 0.0 };
-        let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost + hh_abroad + inkind_paid - settled_out, usable);
+        let cover = world::close(cfg, &mut st.world, levers, &flows.exports, import_cost + hh_abroad + inkind_paid + m.plan_fx_import - settled_out, usable);
         // Milestone 8: where purchasing power stands (wage bills where plant stands, the public payroll, remittances
         // by division) and, under `spatial.service_clustering_on`, where the consumer services' demand goes.
         let clustering = cfg.spatial.on && cfg.spatial.p.service_clustering_on;
@@ -1356,7 +1400,8 @@ impl Engine {
                 + nationalisation_comp
                 + w.gov_spend
                 + transfers
-                + inkind_paid,
+                + inkind_paid
+                + m.plan_fx_import,
             bank_rate: rates.bank,
             deposit_rate: rates.deposit,
             bond_stock: -st.ledger.get(Gov, GovBond),
@@ -1377,7 +1422,7 @@ impl Engine {
             reserve_cover_months: cover.months,
             fx_licence: st.world.licence,
             export_value,
-            import_value: import_cost + hh_abroad + inkind_paid,
+            import_value: import_cost + hh_abroad + inkind_paid + m.plan_fx_import,
             india_settle,
             region_exports,
             region_imports,
@@ -1399,6 +1444,8 @@ impl Engine {
                 fiscal_monetisation: st.finance.monetised
                     > cfg.finance.monetise_warn * st.finance.borrowed.max(TINY),
                 ext_debt_arrears: m.ext_arrears,
+                // A pulse (the card is raised once when the run reaches six months, then each twelfth month it lasts), not a level.
+                cover_surplus: levers[cfg.core.surplus_halt] > 0.0 && st.book.surplus_run >= 6 && (st.book.surplus_run - 6) % 12 == 0,
             },
             companies: std::mem::take(&mut m.companies),
             banks: std::mem::take(&mut m.banks),
@@ -1413,7 +1460,7 @@ impl Engine {
             hh_reconciliation_err: recon,
             labour_wage_bill: p.labour_wage_bill.clone(),
             public_wage_bill: public,
-            public_debt: policy::public_debt(st),
+            public_debt: policy::public_debt_total(cfg, st, levers),
             tax_rule_mult: if levers[cfg.core.fiscal_on] > 0.5 { st.fiscal.tax_rule_mult } else { 1.0 },
             plan_purchases: plan_total,
             chitty_paid,
@@ -1473,6 +1520,17 @@ impl Engine {
         out.plan_rho_fin = st.plan.rho_fin;
         out.pf_contrib = m.pf_contrib;
         out.pf_fund = st.plan.pf_fund;
+        out.pf_withdrawn = m.pf_withdrawn;
+        out.plan_fx_import = m.plan_fx_import;
+        out.ext_short_debt = st.book.short_debt;
+        out.export_book_orders = (0..cfg.recipes.len()).filter(|&i| world::book_row(cfg, i).is_some()).map(|i| orders[i]).sum();
+        out.cover_surplus_run = st.book.surplus_run as f64;
+        out.cover_surplus_flag = if levers[cfg.core.surplus_halt] > 0.0 && st.book.surplus_run >= 6 { 1.0 } else { 0.0 };
+        out.ext_prepaid_short = m.ext_prepaid_short;
+        out.ext_prepaid_conc = m.ext_prepaid_conc;
+        out.import_struct_food = struct_class[0];
+        out.import_struct_int = struct_class[1];
+        out.import_struct_cap = struct_class[2];
         out.plan_mw_added = st.plan.stock[0] + st.plan.stock[1];
         out.plan_irrigated_ha_added = st.plan.stock[2];
         out.plan_road_km_added = st.plan.stock[3];
