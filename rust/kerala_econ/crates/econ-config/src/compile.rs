@@ -311,6 +311,22 @@ pub struct CoreLevers {
     pub land_feed_on: usize,
     pub land_feed: usize,
     pub dfi_crowd: usize,
+    /// D46 (D-231): export-led investment.
+    pub xi_on: usize,
+    pub xi_alpha: usize,
+    pub xi_risk: usize,
+    pub xi_ag_light: usize,
+    pub xi_ag_prawn: usize,
+    pub xi_decay: usize,
+    pub xi_maxg: usize,
+    pub xi_units: usize,
+    pub xi_capex: usize,
+    pub xi_hurdle: usize,
+    pub xi_gap_m: usize,
+    pub xi_fdi: usize,
+    pub xi_dfi_first: usize,
+    pub xi_chi: usize,
+    pub xi_floor: usize,
     /// W2 (D-219): the Plan ledger.
     pub plan_ledger: usize,
     pub plan_mode: usize,
@@ -367,10 +383,14 @@ pub struct GoodLevers {
     pub cap_limit: usize,
     /// Milestone 8: `good.avail.<good>` sets the good's household availability outright (below 0: none).
     pub avail: usize,
+    /// D46 (D-231): the Treasury's export subsidy, a share of the export price (0 = none).
+    pub export_subsidy: usize,
+    /// D46 (D-231): extra annual growth of the good's world demand from 1963-01 (0 = the regions' growth only).
+    pub demand_trend: usize,
 }
 
 /// (prefix, default) of the lever families declared for every good.
-const GOOD_FAMILIES: [(&str, f64); 7] = [
+const GOOD_FAMILIES: [(&str, f64); 9] = [
     ("trade.export_quota.", 1.0),
     ("trade.dom_reserve_min.", 0.0),
     ("trade.export_duty.", 0.0),
@@ -379,11 +399,13 @@ const GOOD_FAMILIES: [(&str, f64); 7] = [
     // Milestone 7 (D-107): a policy ceiling on a good's home plant, in output units a month (below 0: none).
     ("prod.cap_limit.", -1.0),
     ("good.avail.", -1.0),
+    ("trade.export_subsidy.", 0.0),
+    ("world.demand_trend.", 0.0),
 ];
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 164] = [
+const ENGINE_LEVERS: [(&str, f64); 179] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -559,6 +581,27 @@ const ENGINE_LEVERS: [(&str, f64); 164] = [
     ("tfp.land_feed_on", 0.0),
     ("tfp.land_feed", 0.0),
     ("credit.dfi.crowd_in", 1.0),
+    // D46 (export-led investment, D-231), all off by default: `export.inv_on` 1 = export margin pull on investment (`alpha_x` x the home
+    // profit response, `risk_x` extra premium a year), market-access ceiling A[r] growing at `access_growth_light` / `_prawns` a year (times
+    // the fill ramp) and atrophying at `access_decay`, capacity of an export-pulled line at most `max_growth` a year, pioneer plants
+    // (`pioneer_units` a month, 0 = `pioneer_capex_lakh` Rs lakh at cutover prices; hurdle `pioneer_hurdle`, at most one per
+    // `pioneer_gap_months`), `fdi_share` of the FDI pool to export lines, `dfi_first` (with the export test) development-bank priority,
+    // `chi_inc` the exported share of export-pulled capacity.
+    ("export.inv_on", 0.0),
+    ("export.alpha_x", 1.0),
+    ("export.risk_x", 0.04),
+    ("export.access_growth_light", 0.35),
+    ("export.access_growth_prawns", 0.25),
+    ("export.access_decay", 0.10),
+    ("export.max_growth", 0.40),
+    ("export.pioneer_units", 0.0),
+    ("export.pioneer_capex_lakh", 1500.0),
+    ("export.pioneer_hurdle", 0.03),
+    ("export.pioneer_gap_months", 24.0),
+    ("export.fdi_share", 0.5),
+    ("export.dfi_first", 1.0),
+    ("export.chi_inc", 0.85),
+    ("export.small_base_floor", 1.0),
     // 1963 builds W2 (D-219): the Plan ledger. `plan.ledger_on` 1 states the Plan as `plan.target_gdp_share` of the month's GDP
     // (`plan.mode` 0) or as `plan.envelope_crore_5yr` Rs crore of 1962 over five years from month index `plan.start_idx`, phased by
     // `plan.phase_1..5` (1), times `plan.scale`; allocated over nine classes (`plan.alloc.<class>`); `plan.quality` / the class's
@@ -1017,6 +1060,21 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         land_feed_on: lever("tfp.land_feed_on")?,
         land_feed: lever("tfp.land_feed")?,
         dfi_crowd: lever("credit.dfi.crowd_in")?,
+        xi_on: lever("export.inv_on")?,
+        xi_alpha: lever("export.alpha_x")?,
+        xi_risk: lever("export.risk_x")?,
+        xi_ag_light: lever("export.access_growth_light")?,
+        xi_ag_prawn: lever("export.access_growth_prawns")?,
+        xi_decay: lever("export.access_decay")?,
+        xi_maxg: lever("export.max_growth")?,
+        xi_units: lever("export.pioneer_units")?,
+        xi_capex: lever("export.pioneer_capex_lakh")?,
+        xi_hurdle: lever("export.pioneer_hurdle")?,
+        xi_gap_m: lever("export.pioneer_gap_months")?,
+        xi_fdi: lever("export.fdi_share")?,
+        xi_dfi_first: lever("export.dfi_first")?,
+        xi_chi: lever("export.chi_inc")?,
+        xi_floor: lever("export.small_base_floor")?,
         plan_ledger: lever("plan.ledger_on")?,
         plan_mode: lever("plan.mode")?,
         plan_share: lever("plan.target_gdp_share")?,
@@ -1383,6 +1441,8 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             rival_entry: id(4)?,
             cap_limit: id(5)?,
             avail: id(6)?,
+            export_subsidy: id(7)?,
+            demand_trend: id(8)?,
         });
     }
     let world = compile_world(raw.fx, raw.trade, raw.shocks, raw.region, raw.commodity_world, &raw_goods)?;

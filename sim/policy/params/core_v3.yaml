@@ -8240,3 +8240,142 @@ levers:
     changes:
     - from: 1963-01
       value: 1
+  export.inv_on:
+    note: "D46 (export-led investment, D-231, V3-372; econ_rs.mode 2): 1 = export margin pulls investment: for each open, unlocked book line the export profit (the net export price less live unit cost, on the home profit's basis) adds an expansion wish on incremental capacity up to the market-access ceiling (projected over the build time), price takers only; pioneer plants for open lines with no plant; lenders weigh the export margin; the FDI pool and the development bank (with the export test) favour export lines. Needs trade.eo_book_on. OFF before 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  export.alpha_x:
+    note: "D46: response of investment to the export profit, a multiple of the home alpha_profit (GUESS 1.0: the same response as at home)"
+    tier: policy
+    unit: x
+    value: 1.0
+  export.risk_x:
+    note: "D46: export risk premium over the home premium, a year (GUESS 0.04)"
+    tier: policy
+    unit: /yr
+    value: 0.04
+  export.access_growth_light:
+    note: "D46: growth of the light-manufactures access ceiling a year at full track record (ESTIMATE, approximate, from memory: Korea's exports grew about 40% a year in 1962-71 and Taiwan's about 25% in the 1960s, both from tiny bases; check before relying)"
+    tier: policy
+    unit: /yr
+    value: 0.35
+  export.access_growth_prawns:
+    note: "D46: growth of the prawn access ceiling a year at full track record (ESTIMATE: the 1960s US and Japanese frozen-shrimp boom, Neon's 9.5% world demand plus share gain)"
+    tier: policy
+    unit: /yr
+    value: 0.25
+  export.access_decay:
+    note: "D46: atrophy of the access ceiling a year after six months with orders under a quarter of it, floored at the pioneer's size (GUESS 0.10; Neon's review)"
+    tier: policy
+    unit: /yr
+    value: 0.1
+  export.max_growth:
+    note: "D46: most an export-pulled line's capacity can grow a year (GUESS 0.40: about double in two years); the monthly cap is the larger of K x this / 12 and pioneer_units / 12 while K is under 2.5 pioneer plants"
+    tier: policy
+    unit: /yr
+    value: 0.4
+  export.pioneer_units:
+    note: "D46: a pioneer plant's size, units a month; 0 = pioneer_capex_lakh over the book value of a unit (the recipes carry no minimum plant size)"
+    tier: policy
+    unit: units/month
+    value: 0.0
+  export.pioneer_capex_lakh:
+    note: "D46: a pioneer plant's capital when pioneer_units is 0, Rs lakh at cutover prices (GUESS 1500, Rs 15 crore, a mid-size 1960s factory)"
+    tier: policy
+    unit: Rs lakh
+    value: 1500.0
+  export.pioneer_hurdle:
+    note: "D46: the export profit a line must show over the real rate and the premiums before a pioneer is built, a year (GUESS 0.03)"
+    tier: policy
+    unit: /yr
+    value: 0.03
+  export.pioneer_gap_months:
+    note: "D46: at least this many months between a line's pioneer plants (GUESS 24)"
+    tier: policy
+    unit: months
+    value: 24.0
+  export.fdi_share:
+    note: "D46: share of the FDI pool's monthly disbursement that goes first to open book lines whose access ceiling is above their capacity (GUESS 0.5)"
+    tier: policy
+    unit: share
+    value: 0.5
+  export.dfi_first:
+    note: "D46: 1 = with dfi.export_test_on the development bank refinances export-pulled projects before the rest (Neon W4)"
+    tier: policy
+    unit: switch
+    value: 1
+  export.chi_inc:
+    note: "D46: share of export-pulled capacity that exports (Neon's review; ESTIMATE 0.85); other added capacity of a line exports the recipe's own chi (0.25-0.85)"
+    tier: policy
+    unit: share
+    value: 0.85
+  export.small_base_floor:
+    note: "D46: 1 = a line under 2.5 pioneer plants may add up to pioneer_units / 12 a month whatever its max_growth cap (Neon's review)"
+    tier: policy
+    unit: switch
+    value: 1
+  export.subsidy:
+    note: "D46 (D-231, V3-372): export subsidy or duty drawback by selling sector, a share of the export price, paid by the Treasury on the units exported (the Rust lever trade.export_subsidy.<good>, set for every good of the sector); 0 by default; the year cycle sets it. Range 0-0.20"
+    tier: policy
+    unit: "share of export price"
+    value: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  world.demand_trend.cashew_kernels:
+    note: "D46 (D-231, V3-372): extra annual growth of the good's world demand from 1963-01 on top of the regions' growth, calibrating the world block to the FAOSTAT world trade volume growth 1963-72 (research/data/world_trade_kerala_goods_1961_1980.md): cashew kernels (shelled) world import volume +6.4% a year 1963-72 [SOURCED: FAOSTAT]; the world block implied 3.96%. Compounds from 1963-01; 0 before it"
+    tier: policy
+    unit: /yr
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: 0.02349
+  world.demand_trend.copra_coconut_oil:
+    note: "D46 (D-231, V3-372): extra annual growth of the good's world demand from 1963-01 on top of the regions' growth, calibrating the world block to the FAOSTAT world trade volume growth 1963-72 (research/data/world_trade_kerala_goods_1961_1980.md): coconut oil world volume +7.4-7.7% a year [SOURCED: FAOSTAT; the engine good is copra and oil together, so ESTIMATE of fit]; implied 3.31%. Compounds from 1963-01; 0 before it"
+    tier: policy
+    unit: /yr
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: 0.04107
+  world.demand_trend.tea_made:
+    note: "D46 (D-231, V3-372): extra annual growth of the good's world demand from 1963-01 on top of the regions' growth, calibrating the world block to the FAOSTAT world trade volume growth 1963-72 (research/data/world_trade_kerala_goods_1961_1980.md): tea +2.1-2.4% a year [SOURCED: FAOSTAT]; implied 3.87%. Compounds from 1963-01; 0 before it"
+    tier: policy
+    unit: /yr
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: -0.01557
+  world.demand_trend.black_pepper:
+    note: "D46 (D-231, V3-372): extra annual growth of the good's world demand from 1963-01 on top of the regions' growth, calibrating the world block to the FAOSTAT world trade volume growth 1963-72 (research/data/world_trade_kerala_goods_1961_1980.md): pepper +2.5-3.5% a year [SOURCED: FAOSTAT, midpoint 3.0]; implied 4.05%. Compounds from 1963-01; 0 before it"
+    tier: policy
+    unit: /yr
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: -0.01012
+  world.demand_trend.cardamom:
+    note: "D46 (D-231, V3-372): extra annual growth of the good's world demand from 1963-01 on top of the regions' growth, calibrating the world block to the FAOSTAT world trade volume growth 1963-72 (research/data/world_trade_kerala_goods_1961_1980.md): nutmeg, mace and cardamom +1.1-2.3% a year [SOURCED: FAOSTAT, midpoint 1.7]; implied 4.85%. Compounds from 1963-01; 0 before it"
+    tier: policy
+    unit: /yr
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: -0.03001
+  world.demand_trend.coffee_beans:
+    note: "D46 (D-231, V3-372): extra annual growth of the good's world demand from 1963-01 on top of the regions' growth, calibrating the world block to the FAOSTAT world trade volume growth 1963-72 (research/data/world_trade_kerala_goods_1961_1980.md): green coffee +1.5% a year [SOURCED: FAOSTAT]; implied 3.76%. A price taker: no effect on its price. Compounds from 1963-01; 0 before it"
+    tier: policy
+    unit: /yr
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: -0.02127
+  world.demand_trend.raw_rubber:
+    note: "D46 (D-231, V3-372): extra annual growth of the good's world demand from 1963-01 on top of the regions' growth, calibrating the world block to the FAOSTAT world trade volume growth 1963-72 (research/data/world_trade_kerala_goods_1961_1980.md): natural rubber primary forms +3.7-5.2% a year [SOURCED: FAOSTAT item 836, a subset of rubber trade, midpoint 4.45 ESTIMATE]; implied 2.83%. A price taker: no effect on its price. Compounds from 1963-01; 0 before it"
+    tier: policy
+    unit: /yr
+    value: 0.0
+    changes:
+    - from: 1963-01
+      value: 0.01576

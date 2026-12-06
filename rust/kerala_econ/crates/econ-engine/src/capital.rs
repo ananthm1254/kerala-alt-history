@@ -22,6 +22,8 @@ pub(crate) struct Order {
     build_months: usize,
     /// Units of the construction and machinery goods asked for.
     units: [f64; 2],
+    /// D46 (D-231): the share of the project that is export-pulled plant (it exports at `export.chi_inc`).
+    xfrac: f64,
 }
 
 #[derive(Default)]
@@ -435,7 +437,7 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
 /// machinery that the month's goods market fills. Without them it is paid at once: imported machinery abroad, a
 /// construction wage to households, the rest to the pool company's suppliers.
 fn build(cfg: &CompiledConfig, st: &mut EconState, m: &mut Month, k: usize, recipe: usize, spend: f64, months: usize) {
-    build_at(cfg, st, m, k, recipe, spend, months, None)
+    build_at(cfg, st, m, k, recipe, spend, months, None, 0.0)
 }
 
 /// `build` for a plant in a taluk (Milestone 8; None = with the recipe's other plant).
@@ -449,6 +451,7 @@ fn build_at(
     spend: f64,
     months: usize,
     taluk: Option<u16>,
+    xfrac: f64,
 ) {
     if m.works_on {
         // Housing services are built by the housing loop, not by their landlords' plant.
@@ -456,6 +459,7 @@ fn build_at(
             return;
         }
         if let Some(a) = cfg.construction.recipe_archetype[recipe] {
+            crate::xinv::note_start(st, recipe, spend / st.cpi.max(TINY), xfrac);
             crate::works::open_at(cfg, st, a, 0, k, Some(recipe), spend, months, taluk);
             return;
         }
@@ -466,7 +470,7 @@ fn build_at(
         let const_share = cfg.firms.capex_const_share;
         let units = [domestic * const_share / st.good_price[c], domestic * (1.0 - const_share) / st.good_price[mach]];
         m.capex_orders += domestic;
-        m.orders.push(Order { company: k, recipe, taluk, domestic, imported: spend * share, build_months: months, units });
+        m.orders.push(Order { company: k, recipe, taluk, domestic, imported: spend * share, build_months: months, units, xfrac });
         return;
     }
     // Machinery imports leave this month's food bill in reserve (with the waterfall, D-159: tiers 1 and 2).
@@ -493,6 +497,9 @@ fn build_at(
     st.finance.companies[pool].deposits += supplies;
     let real = spend / st.cpi.max(TINY);
     firms::push_project_at(cfg, &mut st.finance.companies[k], recipe, real, months, taluk);
+    if xfrac > 0.0 {
+        crate::xinv::note_units(st, recipe, real / firms::capital_per_unit(cfg, recipe).max(TINY) * xfrac, months);
+    }
     m.investment += spend;
     m.companies[k].capex += spend;
 }
@@ -552,6 +559,9 @@ pub(crate) fn settle_orders(
         let done = if o.imported > 0.0 { fill * convertible } else { fill };
         let real = (o.domestic + o.imported) * done / st.cpi.max(TINY);
         firms::push_project_at(cfg, &mut st.finance.companies[o.company], o.recipe, real, o.build_months, o.taluk);
+        if o.xfrac > 0.0 {
+            crate::xinv::note_units(st, o.recipe, real / firms::capital_per_unit(cfg, o.recipe).max(TINY) * o.xfrac, o.build_months);
+        }
         m.investment += paid_home + imported;
         m.companies[o.company].capex += paid_home + imported;
     }
@@ -650,12 +660,42 @@ pub(crate) fn invest(
         let spend =
             p.capex.min(own + loan) * firms::licence_scale(cfg.recipes[p.recipe].fx_capex_share, licence);
         if spend > TINY {
-            build_at(cfg, st, m, k, p.recipe, spend, p.build_months, p.taluk);
+            build_at(cfg, st, m, k, p.recipe, spend, p.build_months, p.taluk, 0.0);
         }
     }
 
+    // D46 (D-231): the export pull (by recipe: pull_x and the plant gap) and the pioneer plants of lines with no plant yet.
+    let xon = world::xinv_on(cfg, st, levers);
+    let xd: Vec<(f64, f64)> = if xon {
+        (0..nr).map(|i| if st.xinv.cand.get(i) == Some(&true) { (st.xinv.pull[i], st.xinv.gap[i]) } else { (0.0, 0.0) }).collect()
+    } else {
+        Vec::new()
+    };
     let mut wishes =
-        firms::desired(cfg, &st.finance.companies, &st.finance.util_ema, &margin, levers, term_rate - pi_e);
+        firms::desired_x(cfg, &st.finance.companies, &st.finance.util_ema, &margin, levers, term_rate - pi_e, &xd);
+    let mut pioneers: Vec<(usize, usize)> = Vec::new();
+    if xon {
+        // Foreign investment first when a free-trade zone is open and the pool has funds (`foreign_investment` builds those pioneers; the
+        // pool's route opens after six months of the foreign route failing to fund one); otherwise the investor pool, through the same wish.
+        let fdi_route = levers[cfg.core.fdi_ftz] > 0.0
+            && levers[cfg.core.fdi_on] >= 0.5
+            && st.finance.companies.iter().any(|c| c.id == cfg.fdi.company);
+        for r in 0..nr {
+            if !(st.xinv.cand.get(r) == Some(&true) && st.xinv.pioneer[r]) || (fdi_route && st.xinv.fdi_fail[r] < 6) {
+                continue;
+            }
+            let k = st
+                .finance
+                .companies
+                .iter()
+                .position(|c| c.kind == 3 && c.can_expand.contains(&r))
+                .or_else(|| st.finance.companies.iter().position(|c| c.id == "modern_mfg_pool"))
+                .unwrap_or_else(|| firms::pool_index(cfg, &st.finance.companies));
+            let value = crate::xinv::pioneer_units(cfg, levers, r) * firms::capital_per_unit(cfg, r);
+            wishes.push(firms::Wish { company: k, recipe: r, replacement: 0.0, expansion: value, export: value });
+            pioneers.push((k, r));
+        }
+    }
     // Milestone 7 (D-107): a good whose home plant has reached its policy ceiling (`prod.cap_limit.<good>`, output
     // units a month; below 0 none) gets no expansion; replacement goes on.
     let mut good_cap = vec![0.0; cfg.goods.len()];
@@ -667,8 +707,24 @@ pub(crate) fn invest(
         let limit = levers[cfg.good_levers[g].cap_limit];
         if limit >= 0.0 && good_cap[g] >= limit {
             w.expansion = 0.0;
+            w.export = 0.0;
         }
     }
+    // D46: lenders weigh the export margin by the export-pulled share of each wish (`export.chi_inc` of it exports).
+    let chi_i = levers[cfg.core.xi_chi].clamp(0.0, 1.0);
+    let margin_k: Vec<Option<Vec<f64>>> = (0..nc)
+        .map(|k| {
+            if !xon || !wishes.iter().any(|w| w.company == k && w.export > 0.0) {
+                return None;
+            }
+            let mut mk = margin.clone();
+            for w in wishes.iter().filter(|w| w.company == k && w.export > 0.0) {
+                let c = chi_i * (w.export / (w.replacement + w.expansion).max(TINY)).clamp(0.0, 1.0);
+                mk[w.recipe] = (1.0 - c) * margin[w.recipe] + c * st.xinv.xmargin[w.recipe];
+            }
+            Some(mk)
+        })
+        .collect();
     let (mut wanted, mut weight, mut inject) = (vec![0.0; nc], vec![1.0; nc], vec![0.0; nc]);
     let mut target = vec![None; nc];
     for w in &wishes {
@@ -714,16 +770,24 @@ pub(crate) fn invest(
             .map(|w| (w.recipe, w.replacement + w.expansion))
             .collect();
         let dscr = cfg.underwriting.dscr_min;
-        let (limit, gain, due) = underwrite(cfg, st, m, k, &plan, &margin, bank_rate, dscr);
+        let mg: &[f64] = margin_k[k].as_deref().unwrap_or(&margin);
+        let (limit, gain, due) = underwrite(cfg, st, m, k, &plan, mg, bank_rate, dscr);
         gains[k] = (gain, due);
-        let room_k = firms::leverage_room(cfg, &st.finance.companies[k]);
+        // D46: a pioneer plant is lent against its own value up to the company's `max_leverage` (a pool with no plant yet has no collateral).
+        let pioneer_collateral: f64 = pioneers
+            .iter()
+            .filter(|p| p.0 == k)
+            .map(|&(_, r)| crate::xinv::pioneer_units(cfg, levers, r) * firms::capital_per_unit(cfg, r) * price)
+            .sum::<f64>()
+            * st.finance.companies[k].max_leverage;
+        let room_k = firms::leverage_room(cfg, &st.finance.companies[k]) + pioneer_collateral;
         request[k] = (wanted[k] - own[k]).max(0.0).min(room_k).min(limit);
         // Pure replacement is refinanced at the lower floor, if one is set.
         if let Some(rep_min) = cfg.underwriting.dscr_replace_min.filter(|x| *x < dscr) {
             let rep_plan: Vec<(usize, f64)> =
                 wishes.iter().filter(|w| w.company == k).map(|w| (w.recipe, w.replacement)).collect();
             let replace: f64 = rep_plan.iter().map(|x| x.1).sum::<f64>() * price;
-            let (rep_limit, _, _) = underwrite(cfg, st, m, k, &rep_plan, &margin, bank_rate, rep_min);
+            let (rep_limit, _, _) = underwrite(cfg, st, m, k, &rep_plan, mg, bank_rate, rep_min);
             let rep_request = (replace - own[k]).max(0.0).min(room_k).min(rep_limit);
             if rep_request > request[k] {
                 request[k] = rep_request;
@@ -806,12 +870,34 @@ pub(crate) fn invest(
                 if (c.kind == 3 || c.kind == 0) && !weak[c.bank] { (request[k] - grant[k]).max(0.0) } else { 0.0 }
             })
             .collect();
+        // D46 (D-231): with the development bank's export test, projects pulled by export go first (`export.dfi_first`): each company's
+        // export part of its request is refinanced before the rest of the shortfall.
+        let mut avail = st.finance.dfi_avail;
+        let mut short = short;
+        if xon && levers[cfg.core.xi_dfi_first] > 0.5 && levers[cfg.core.dfi_test] >= 0.5 {
+            let first: Vec<f64> = (0..nc)
+                .map(|k| {
+                    let xv: f64 = wishes.iter().filter(|w| w.company == k).map(|w| w.export * price).sum();
+                    short[k].min(xv)
+                })
+                .collect();
+            let tf: f64 = first.iter().sum();
+            if tf > 1e-9 {
+                let scale = (avail / tf).min(1.0);
+                for k in 0..nc {
+                    dfi_part[k] = first[k] * scale;
+                    grant[k] += dfi_part[k];
+                    short[k] -= first[k];
+                }
+                avail -= tf * scale;
+            }
+        }
         let total: f64 = short.iter().sum();
         if total > 1e-9 {
-            let scale = (st.finance.dfi_avail / total).min(1.0);
+            let scale = (avail / total).min(1.0);
             for k in 0..nc {
-                dfi_part[k] = short[k] * scale;
-                grant[k] += dfi_part[k];
+                dfi_part[k] += short[k] * scale;
+                grant[k] += short[k] * scale;
             }
         }
     }
@@ -826,20 +912,29 @@ pub(crate) fn invest(
         }
         let funds = own[k] + grant[k] + inject[k];
         let funded = (funds / total).min(1.0);
-        let mut plan: Vec<(usize, f64)> = wishes
+        let mut plan: Vec<(usize, f64, f64)> = wishes
             .iter()
             .filter(|w| w.company == k)
-            .map(|w| (w.recipe, (w.replacement + w.expansion) * price))
+            .map(|w| (w.recipe, (w.replacement + w.expansion) * price, w.export * price))
             .collect();
         if inject[k] > 0.0 {
             // A grant goes to the first recipe the company lists as expandable.
             if let Some(i) = st.finance.companies[k].can_expand.first().copied() {
-                plan.push((i, inject[k]));
+                plan.push((i, inject[k], 0.0));
             }
         }
-        let spend: Vec<(usize, f64)> = plan
+        if funded > 0.05 {
+            for &(_, r) in pioneers.iter().filter(|p| p.0 == k) {
+                st.xinv.last_pioneer[r] = st.month_idx as i32;
+                st.xinv.pioneers_now += 1.0;
+            }
+        }
+        let spend: Vec<(usize, f64, f64)> = plan
             .into_iter()
-            .map(|(i, x)| (i, x * funded * firms::licence_scale(cfg.recipes[i].fx_capex_share, licence)))
+            .map(|(i, x, xe)| {
+                let ls = firms::licence_scale(cfg.recipes[i].fx_capex_share, licence);
+                (i, x * funded * ls, xe * funded * ls)
+            })
             .collect();
         let bill: f64 = spend.iter().map(|x| x.1).sum();
         let draw = grant[k].min((bill - own[k].max(inject[k])).max(0.0));
@@ -879,9 +974,10 @@ pub(crate) fn invest(
         } else {
             None
         };
-        for (i, x) in spend {
+        for (i, x, xe) in spend {
             if x > 0.0 {
-                build(cfg, st, m, k, i, x, cfg.recipes[i].build_months);
+                build_at(cfg, st, m, k, i, x, cfg.recipes[i].build_months, None, if xe > 0.0 { (xe / x).min(1.0) } else { 0.0 });
+                st.xinv.pull_capex_now += xe;
             }
         }
         if let Some((i, x)) = crowd {
@@ -1052,6 +1148,57 @@ pub(crate) fn foreign_investment(
     external_flow(st, Firm, paid);
     st.finance.companies[k].deposits += paid;
     let licence = st.world.licence[2].min(levers[cfg.core.capital_cap]);
+    // D46 (D-231): foreign investment builds the export lines first. With a free-trade zone open (`fdi.ftz` above 0) a line with no plant that
+    // pays abroad gets its pioneer plant from this month's money; then `export.fdi_share` of the money goes to the open lines whose access
+    // ceiling is above their plant, by the size of the gap; the rest follows the pool's usual recipe choice.
+    let mut paid_left = paid;
+    if world::xinv_on(cfg, st, levers) && st.xinv.cand.len() == cfg.recipes.len() {
+        let nr = cfg.recipes.len();
+        let price = st.cpi.max(TINY);
+        if levers[cfg.core.fdi_ftz] > 0.0 {
+            for r in 0..nr {
+                if !(st.xinv.cand[r] && st.xinv.pioneer[r]) || st.xinv.last_pioneer[r] == st.month_idx as i32 {
+                    continue;
+                }
+                let capex = crate::xinv::pioneer_units(cfg, levers, r) * firms::capital_per_unit(cfg, r) * price;
+                // The month's money is a flow: the pioneer plant takes what the foreign pool can pay, up to its size, and the line's gap rule
+                // (and the small-base floor) grow it from there.
+                if paid_left > 1e-9 {
+                    let spend = capex.min(paid_left);
+                    let x = spend * firms::licence_scale(cfg.recipes[r].fx_capex_share, licence);
+                    build_at(cfg, st, m, k, r, x, cfg.recipes[r].build_months, None, 1.0);
+                    paid_left -= spend;
+                    st.xinv.last_pioneer[r] = st.month_idx as i32;
+                    st.xinv.pioneers_now += 1.0;
+                    st.xinv.pull_capex_now += x;
+                    st.xinv.fdi_fail[r] = 0;
+                } else {
+                    st.xinv.fdi_fail[r] += 1;
+                }
+            }
+        }
+        let share = levers[cfg.core.xi_fdi].clamp(0.0, 1.0);
+        if share > 0.0 {
+            let lines: Vec<(usize, f64)> = (0..nr)
+                .filter(|&r| st.xinv.cand[r] && st.xinv.pull[r] > 0.0 && st.xinv.gap[r] > 0.0)
+                .map(|r| (r, st.xinv.gap[r] * firms::capital_per_unit(cfg, r) * price))
+                .collect();
+            let wsum: f64 = lines.iter().map(|x| x.1).sum();
+            if wsum > TINY {
+                let budget = (paid * share).min(paid_left);
+                for (r, w) in lines {
+                    let x = (budget * w / wsum).min(w).min(paid_left);
+                    if x > 1e-9 {
+                        let y = x * firms::licence_scale(cfg.recipes[r].fx_capex_share, licence);
+                        build_at(cfg, st, m, k, r, y, cfg.recipes[r].build_months, None, 1.0);
+                        paid_left -= x;
+                        st.xinv.pull_capex_now += y;
+                    }
+                }
+            }
+        }
+    }
+    let paid = paid_left;
     // Milestone 7 (D-109): with a development path opened, `fdi.unlocked_route_share` of the money goes to its
     // unlocked recipes (export lines), the rest to the other FDI recipes as before; each part split evenly.
     let unlocked: Vec<usize> = cfg.fdi_recipes.iter().copied().filter(|r| st.unlocked.contains(r)).collect();

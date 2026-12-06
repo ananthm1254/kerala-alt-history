@@ -243,6 +243,12 @@ pub fn step(
             .map(|(r, b)| b * (1.0 + r.gdp_growth_annual).powf(t / 12.0))
             .sum();
         let mut demand = if growth > 0.0 { growth } else { 1.0 } * (1.0 - c.p.synth_drag_annual).powf(t / 12.0);
+        // D46 (D-231): a dated trend calibrating the good's world demand to the FAOSTAT volume growth of 1963-72 (`world.demand_trend.<good>`,
+        // a rate a year compounding from 1963-01; 0 = none, which leaves the 1962 replay untouched).
+        let trend_x = levers[cfg.good_levers[g].demand_trend];
+        if trend_x != 0.0 {
+            demand *= (1.0 + trend_x).powf((((st.year - 1963) * 12 + st.month as i32 - 1).max(0) as f64) / 12.0);
+        }
         // Milestone 7 (D-109): world demand for the output of an opened development-path recipe grows faster.
         let g_open = cfg.fdi.unlocked_world_growth;
         if g_open > 0.0 && st.unlocked.iter().any(|&r| cfg.recipes[r].output == g) {
@@ -327,7 +333,10 @@ pub fn step(
 
         if good.exportable {
             q.export_duty[g] = levers[cfg.good_levers[g].export_duty].clamp(0.0, 1.0);
-            let duty = (q.export_duty[g] + q.slide_rate[g]).min(1.0);
+            // D46 (D-231): the export subsidy (a share of the export price, `trade.export_subsidy.<good>`) is a negative duty here and is
+            // paid by the Treasury on the units exported (`Engine::tick_inner`).
+            let esub = levers[cfg.good_levers[g].export_subsidy].clamp(0.0, 0.5);
+            let duty = (q.export_duty[g] + q.slide_rate[g]).min(1.0) - esub;
             let net: Vec<f64> =
                 (0..nw)
                 .map(|r| {
@@ -383,6 +392,22 @@ pub fn bonded_on(cfg: &CompiledConfig, levers: &[f64]) -> bool {
     cfg.world.trade.bonded_export || levers[cfg.core.fdi_ftz] > 0.0
 }
 
+/// The port and licence gate on this month's export orders.
+pub fn book_gate(cfg: &CompiledConfig, st: &EconState, levers: &[f64]) -> f64 {
+    let licence = if bonded_on(cfg, levers) { 1.0 } else { st.world.licence[1] };
+    st.world.port_other_last.clamp(0.0, 1.0).min(licence)
+}
+
+/// D46 (D-231): export-led investment is live: the lever, the order book and the book's baselines.
+pub fn xinv_on(cfg: &CompiledConfig, st: &EconState, levers: &[f64]) -> bool {
+    levers[cfg.core.xi_on] > 0.5 && levers[cfg.core.eo_book] > 0.5 && st.book.start >= 0 && st.book.cap0.len() == cfg.recipes.len()
+}
+
+/// Whether a good's world price is taken as given (Kerala's world share under `trade.price_maker_min_share`); a price maker has no access ceiling.
+pub fn is_taker(cfg: &CompiledConfig, good: usize) -> bool {
+    cfg.world.of_good[good].map_or(true, |c| cfg.world.commodities[c].p.kerala_share0 < cfg.world.trade.price_maker_min_share)
+}
+
 /// Milestone 7.5 (D-119): this month's export orders by recipe, units. An export-oriented line is offered
 /// `K u0 clip((P_net / (UC (1 + margin)))^elast, 0, umax) min(port, licence)`: plant times the opening utilisation,
 /// scaled by the margin abroad over unit cost (last month's), and by last month's port ratio and the licence of the
@@ -393,8 +418,7 @@ pub fn export_orders(cfg: &CompiledConfig, st: &EconState, levers: &[f64], q: &Q
     if !t.export_orders_on {
         return out;
     }
-    let licence = if bonded_on(cfg, levers) { 1.0 } else { st.world.licence[1] };
-    let gate = st.world.port_other_last.clamp(0.0, 1.0).min(licence);
+    let gate = book_gate(cfg, st, levers);
     let book = levers[cfg.core.eo_book] > 0.5 && st.book.start >= 0 && st.book.cap0.len() == cfg.recipes.len();
     for (i, r) in cfg.recipes.iter().enumerate() {
         if book && st.unlocked.contains(&i) {
@@ -437,9 +461,14 @@ pub const BOOK: [(&str, f64, usize); 9] = [
 /// World-demand groups: (name, world demand growth a year [Neon's table; already the income elasticity times world growth, so the
 /// elasticity is not applied again], Kerala's competitive supply elasticity of orders to the margin abroad over unit cost).
 pub const BOOK_GROUPS: [(&str, f64, f64); 4] = [
-    ("cashew", 0.045, 0.85),
-    ("coir", 0.015, 1.20),
-    ("prawns", 0.095, 2.00),
+    // D46 calibration to world volume growth 1963-72 (research/data/world_trade_kerala_goods_1961_1980.md): cashew kernels 0.064 [SOURCED:
+    // FAOSTAT import volume; was Neon's 0.045], coir 0.02 [SOURCED: FAOSTAT raw coir 1.7-2.3%; was 0.015], prawns 0.09 [ESTIMATE: US and
+    // Japanese frozen-shrimp imports, no FAOSTAT series; was 0.095], light manufactures 0.11 [ESTIMATE: world clothing and textile trade 8-12%,
+    // developing-country clothing exports above 20% (Keesing and Wolf; CRS RL31723); unchanged]. Cashew and coir are price makers: their
+    // world price carries the growth through `world.demand_trend.*`, this column applies to price takers only.
+    ("cashew", 0.064, 0.85),
+    ("coir", 0.020, 1.20),
+    ("prawns", 0.090, 2.00),
     ("light", 0.110, 2.20),
 ];
 
@@ -488,8 +517,7 @@ pub fn good_capacity(cfg: &CompiledConfig, st: &EconState) -> Vec<f64> {
 /// price takers (Kerala's world share under `trade.price_maker_min_share`) get the volume growth here.
 fn book_world_demand(cfg: &CompiledConfig, st: &EconState, levers: &[f64], good: usize, group: usize) -> f64 {
     let years = (st.month_idx as i32 - st.book.start).max(0) as f64 / 12.0;
-    let taker = cfg.world.of_good[good].map_or(true, |c| cfg.world.commodities[c].p.kerala_share0 < cfg.world.trade.price_maker_min_share);
-    if !taker {
+    if !is_taker(cfg, good) {
         return 1.0;
     }
     (1.0 + BOOK_GROUPS[group].1 * levers[cfg.core.eo_gw].max(0.0)).powf(years)
@@ -500,11 +528,25 @@ fn book_world_demand(cfg: &CompiledConfig, st: &EconState, levers: &[f64], good:
 /// abroad over unit cost to the group's elasticity (clipped at the recipe's utilisation ceiling), world demand over its opening
 /// level, and the port and licence gate.
 fn book_orders(cfg: &CompiledConfig, st: &EconState, levers: &[f64], q: &Quote, unit_cost: &[f64], i: usize, row: (f64, usize), gate: f64) -> f64 {
+    book_orders_split(cfg, st, levers, q, unit_cost, i, row, gate).0
+}
+
+/// `book_orders` as (offered, offered before the market-access ceiling). D46 (D-231): with export-led investment on, the plant added under the
+/// export pull (`ExportInv.kx`) exports `export.chi_inc` of itself and other added plant the recipe's chi, and a price taker's orders cannot
+/// pass its access ceiling A[r].
+pub fn book_orders_split(cfg: &CompiledConfig, st: &EconState, levers: &[f64], q: &Quote, unit_cost: &[f64], i: usize, row: (f64, usize), gate: f64) -> (f64, f64) {
     let (chi, group) = row;
     let r = &cfg.recipes[i];
-    let kexp = chi * (st.rec_capacity[i] - st.book.cap0[i]).max(0.0);
+    let dk = (st.rec_capacity[i] - st.book.cap0[i]).max(0.0);
+    let xi = xinv_on(cfg, st, levers);
+    let kexp = if xi {
+        let kx = st.xinv.kx.get(i).copied().unwrap_or(0.0).clamp(0.0, dk);
+        chi * (dk - kx) + levers[cfg.core.xi_chi].clamp(0.0, 1.0) * kx
+    } else {
+        chi * dk
+    };
     if kexp <= TINY || st.book.active_since[i] < 0 {
-        return 0.0;
+        return (0.0, 0.0);
     }
     let t = &cfg.world.trade;
     let g = r.output;
@@ -517,7 +559,9 @@ fn book_orders(cfg: &CompiledConfig, st: &EconState, levers: &[f64], q: &Quote, 
     let ramp = 1.0 - (-age / tau.max(0.5)).exp();
     // The orders cannot pass the capacity added (u0 of it): a growing world market lifts what the exportable part sells, not past the plant.
     let orders = kexp * t.export_order_u0 * ramp * pull * book_world_demand(cfg, st, levers, g, group) * gate;
-    orders.min((st.rec_capacity[i] - st.book.cap0[i]).max(0.0) * t.export_order_u0)
+    let orders = orders.min(dk * t.export_order_u0);
+    let ceiling = if xi && is_taker(cfg, g) { st.xinv.access.get(i).copied().filter(|a| *a > 0.0) } else { None };
+    (ceiling.map_or(orders, |a| orders.min(a)), orders)
 }
 
 /// A19 (D-226, Neon's review section 2): the structural import rule. For goods of the food, intermediate and capital classes

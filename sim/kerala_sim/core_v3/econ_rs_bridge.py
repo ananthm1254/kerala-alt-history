@@ -120,6 +120,25 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("tfp.edu_feed_on", "tfp.edu_feed_on", "switch"),
     ("tfp.land_feed_on", "tfp.land_feed_on", "switch"),
     ("credit.dfi.crowd_in", "credit.dfi.crowd_in", "switch"),
+    # D46 (V3-372, D-231): export-led investment
+    ("export.inv_on", "export.inv_on", "switch"),
+    ("export.alpha_x", "export.alpha_x", "switch"),
+    ("export.risk_x", "export.risk_x", "switch"),
+    ("export.access_growth_light", "export.access_growth_light", "switch"),
+    ("export.access_growth_prawns", "export.access_growth_prawns", "switch"),
+    ("export.access_decay", "export.access_decay", "switch"),
+    ("export.max_growth", "export.max_growth", "switch"),
+    ("export.pioneer_units", "export.pioneer_units", "switch"),
+    ("export.pioneer_capex_lakh", "export.pioneer_capex_lakh", "switch"),
+    ("export.pioneer_hurdle", "export.pioneer_hurdle", "switch"),
+    ("export.pioneer_gap_months", "export.pioneer_gap_months", "switch"),
+    ("export.fdi_share", "export.fdi_share", "switch"),
+    ("export.dfi_first", "export.dfi_first", "switch"),
+    ("export.chi_inc", "export.chi_inc", "switch"),
+    ("export.small_base_floor", "export.small_base_floor", "switch"),
+    ("export.subsidy", "trade.export_subsidy", "sector"),
+    ("trade.export_subsidy.*", "trade.export_subsidy.*", "set"),
+    ("world.demand_trend.*", "world.demand_trend.*", "set"),
     ("rbk.sterilise_share", "rbk.sterilise_share", "switch"),
     ("fx.rs_regime", "fx.regime", "set"),                                           # v3's fx.regime (0 peg, 1 float) keeps its meaning; Rust: 0 peg, 1 crawl, 2 float
     ("fx.crawl_cover_k", "fx.crawl_cover_k", "set"),
@@ -194,10 +213,10 @@ LEVER_MAP: list[tuple[str, str, str]] = [
 DIRECTIVE_MAP: list[tuple[str, str, str]] = [("mfg.path.*", "UnlockPath", "path_name"), ("mfg.avail.*", "UnlockRecipe", "recipe_id")]
 # Names an Act or a steer may set that only the Rust engine reads: registered in v3 on first use (ensure_lever).
 RUST_ONLY = ("tech.licence_open", "dfi.export_test_on", "fx.rs_regime", "fx.crawl_cover_k", "fx.auto_devalue_step", "fx.capital_licence_cap", "fx.gold_licence_cap", "tfp.", "prod.tfp.",
-             "invest.scale", "labour.train_scale", "fiscal.rule_on", "fiscal.debt_gdp_target", "construction.plan_capital_share","tax.corp_rate", "ration.offtake", "trade.export_duty.", "trade.export_quota.", "trade.dom_reserve_min.", "trade.india_rice_quota",
+             "invest.scale", "labour.train_scale", "fiscal.rule_on", "fiscal.debt_gdp_target", "construction.plan_capital_share","tax.corp_rate", "ration.offtake", "trade.export_duty.", "trade.export_subsidy.", "trade.export_quota.", "trade.dom_reserve_min.", "trade.india_rice_quota",
              "import.tariff_default", "fx.min_rate", "bank.directed_weight.", "ext_aid.", "ext_debt.", "fdi.tax_holiday",
              "soe.", "own.state.", "labour.min_wage_rel", "construction.pub_housing_budget", "mfg.path.", "mfg.avail.", "prod.cap_limit.",
-             "good.avail.", "world.price_shock.", "world.rival_entry.")
+             "good.avail.", "world.price_shock.", "world.rival_entry.", "world.demand_trend.")
 # v3 lever families with an economic effect the Rust engine owns in mode 2: a moved lever here with no LEVER_MAP row is reported.
 ECON_FAMILIES = ("tech.", "dfi.", "era.", "finance.pf", "bop.", "tfp.", "invest.scale", "labour.train", "fiscal.rule", "fiscal.debt_gdp", "tax.", "ration.", "trade.", "import.", "export.", "india.settle", "india.rupee", "world.recorded", "rbk.", "bank.", "fx.", "dev.",
                  "credit.", "aid.", "ext.", "ext_aid.", "ext_debt.", "fdi.", "prod.cap_limit.", "good.avail.", "mfg.", "soe.", "own.", "pub.emp", "labour.min_wage", "construction.", "plan.", "budget.")

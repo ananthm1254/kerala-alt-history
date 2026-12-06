@@ -439,12 +439,27 @@ pub struct Wish {
     /// Real investment wanted, Rs lakh at cutover prices: replacement and expansion.
     pub replacement: f64,
     pub expansion: f64,
+    /// D46 (D-231): the part of `expansion` wanted for export (the export pull; a pioneer plant), same units.
+    pub export: f64,
 }
 
 /// Desired investment: replacement everywhere a company has working plant, and expansion in its most rewarding recipe.
 pub fn desired(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64], margin: &[f64], levers: &[f64], real_rate: f64) -> Vec<Wish> {
+    desired_x(cfg, companies, util, margin, levers, real_rate, &[])
+}
+
+/// D46 (D-231): `desired` with the export pull. `xd` is, by recipe, (the export pull `pull_x`, the plant gap in units a month already held to
+/// the growth cap); empty = none. A line with `pull_x` and a gap above 0 adds to its expansion on top of the home wish
+/// `min(gap, book x clamp(kappa x pull_x x invest.scale, 0, max_monthly_invest))`, each company with plant of the recipe taking its share of
+/// the gap by its share of the recipe's capacity. The home wish already prices the home part, so there is no double count.
+pub fn desired_x(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64], margin: &[f64], levers: &[f64], real_rate: f64, xd: &[(f64, f64)]) -> Vec<Wish> {
     let f = &cfg.firms;
     let mut out = Vec::new();
+    let total_cap: Vec<f64> = if xd.is_empty() {
+        Vec::new()
+    } else {
+        (0..cfg.recipes.len()).map(|i| companies.iter().map(|c| c.capacity_of(i)).sum()).collect()
+    };
     for (k, c) in companies.iter().enumerate() {
         // Pools stand for many firms: with `multi_recipe_capex` they expand their `pool_top_k` best recipes.
         let top_k = if f.multi_recipe_capex && c.kind == 3 { f.pool_top_k.max(1) } else { 1 };
@@ -498,7 +513,17 @@ pub fn desired(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64], m
                 let used = (util[i] / f.target_utilisation.max(TINY)).clamp(0.0, 1.5);
                 expansion += book * f.trend_growth_annual / 12.0 * used * levers[cfg.core.invest_scale];
             }
-            out.push(Wish { company: k, recipe: i, replacement, expansion });
+            let mut export = 0.0;
+            if let Some(&(pull_x, gap)) = xd.get(i) {
+                if pull_x > 0.0 && gap > 0.0 && total_cap[i] > 0.0 {
+                    let cpu = capital_per_unit(cfg, i);
+                    let wanted = gap * cap / total_cap[i] * cpu;
+                    let by_pull = book * (f.invest_kappa * pull_x * levers[cfg.core.invest_scale]).clamp(0.0, f.max_monthly_invest);
+                    export = wanted.min(by_pull);
+                    expansion += export;
+                }
+            }
+            out.push(Wish { company: k, recipe: i, replacement, expansion, export });
         }
     }
     out

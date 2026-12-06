@@ -340,6 +340,7 @@ pub(crate) fn finish_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mon
         if p.progress >= 1.0 - 1e-12 {
             match cons::finish(cfg, &mut st.construction, &p) {
                 cons::Finished::Plant { company, recipe, real, taluk } => {
+                    crate::xinv::note_finished(cfg, st, recipe, real);
                     firms::push_project_at(cfg, &mut st.finance.companies[company], recipe, real, 1, taluk);
                 }
                 cons::Finished::PublicPlant { recipe, real, taluk } => {

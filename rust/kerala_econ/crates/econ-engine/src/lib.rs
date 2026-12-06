@@ -23,6 +23,7 @@ mod plan;
 mod policy;
 mod shocks;
 mod works;
+mod xinv;
 
 /// Snapshot format tag; blobs of another layout are refused.
 const SNAPSHOT_TAG: &[u8; 4] = b"KE15";
@@ -347,7 +348,8 @@ impl Engine {
         let body = bincode::serialize(&(self.seed, &self.st)).map_err(|e| EconError::Snapshot(e.to_string()))?;
         let ext = bincode::serialize(&self.st.ext()).map_err(|e| EconError::Snapshot(e.to_string()))?;
         let ext2 = bincode::serialize(&self.st.book).map_err(|e| EconError::Snapshot(e.to_string()))?;
-        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2].concat())
+        let ext3 = bincode::serialize(&self.st.xinv).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3].concat())
     }
 
     /// Adds companies from `[[company]]` blueprints (an Act or a new project). Their opening money is paid in by
@@ -483,6 +485,10 @@ impl Engine {
             // A19: the second extension block (a snapshot of the 1963 builds before A19 has none: defaults).
             if let Ok(b) = bincode::deserialize_from::<_, econ_types::ExtState2>(&mut cur) {
                 st.book = b;
+                // D46: the third extension block (a snapshot before D46 has none: defaults).
+                if let Ok(x) = bincode::deserialize_from::<_, econ_types::ExtState3>(&mut cur) {
+                    st.xinv = x;
+                }
             }
         } else {
             st.world.retention_scale = 1.0;
@@ -779,6 +785,11 @@ impl Engine {
             })
             .collect();
         world::book_update(cfg, st, levers);
+        {
+            // D46 (D-231): the export margin, its pull, the access ceiling and the pioneer candidates, before the book prices its orders.
+            let (_, term_rate) = fin::lending_rates(cfg, levers, 0.0);
+            xinv::update(cfg, st, levers, &quote, &order_cost, term_rate - pi_year);
+        }
         let orders = world::export_orders(cfg, st, levers, &quote, &order_cost);
 
         // 2. Production, with export diversion between its stages.
@@ -1083,6 +1094,7 @@ impl Engine {
             .collect();
         let (mut import_cost, mut tariff_paid, mut export_value) = (0.0, 0.0, 0.0);
         let (mut export_duty, mut slide_duty, mut subsidy_paid) = (0.0, 0.0, 0.0);
+        let mut export_sub_paid = 0.0;
         let mut region_exports = vec![0.0; nw];
         let mut region_imports = vec![0.0; nw];
         let mut region_imports_real = vec![0.0; nw];
@@ -1119,6 +1131,22 @@ impl Engine {
                 continue;
             }
             export_value += fob_g;
+            // D46 (D-231): the Treasury pays `trade.export_subsidy.<good>` of the export price (gross of freight, at the rate the region
+            // pays) on the units shipped; it is in the price the export parity offered, paid to the firm like the grower subsidy.
+            let esub = levers[cfg.good_levers[g].export_subsidy].clamp(0.0, 0.5);
+            let sub_g = if esub > 0.0 {
+                let gross: f64 = (0..nw)
+                    .map(|r| {
+                        let reg = &cfg.world.regions[r];
+                        let wedge = if reg.id == "india" { 1.0 + levers[cfg.core.india_export_tariff].max(-0.9) } else { 1.0 };
+                        ex[g][r] * quote.fx_rate * reg.fx_rel_base * quote.region_fx[r] / wedge * quote.price[g]
+                    })
+                    .sum();
+                esub * gross
+            } else {
+                0.0
+            };
+            export_sub_paid += sub_g;
             let duty = fob_g * quote.export_duty[g];
             let slide = fob_g * quote.slide_rate[g].min(1.0 - quote.export_duty[g]);
             export_duty += duty;
@@ -1129,7 +1157,7 @@ impl Engine {
             let subsidy = (quote.stab_subsidy[g] * flows.exports[g]).min(st.world.stab_fund[g]);
             st.world.stab_fund[g] -= subsidy;
             subsidy_paid += subsidy;
-            abroad_value[g] = fob_g + subsidy;
+            abroad_value[g] = fob_g + subsidy + sub_g;
             abroad_tax[g] = duty + slide;
         }
         external_flow(st, Firm, export_value - import_cost);
@@ -1141,7 +1169,8 @@ impl Engine {
         st.world.clearing_bal += clearing_net;
         st.ledger.transfer(Firm, Gov, Dep, tariff_paid + export_duty + slide_duty);
         st.ledger.transfer(Gov, Firm, Dep, subsidy_paid);
-        st.firm_surplus = hr.market_net + gov_goods + procurement + export_value + subsidy_paid
+        st.ledger.transfer(Gov, Firm, Dep, export_sub_paid);
+        st.firm_surplus = hr.market_net + gov_goods + procurement + export_value + subsidy_paid + export_sub_paid
             - import_cost - tariff_paid - export_duty - slide_duty - p.wage_bill + india_settle;
 
         // Capital orders are paid for at what the market delivered; home suppliers' takings join the sector's.
@@ -1396,7 +1425,7 @@ impl Engine {
             fiscal_revenue: inc.tax + hr.sales_tax + hr.ration_paid + tariff_paid + export_duty + slide_duty
                 + m.corp_tax + m.soe_dividends + m.ext_grant + m.rbk_remit
                 + excise,
-            fiscal_expenditure: public + gov_goods + procurement + subsidy_paid + m.gov_interest + m.gov_grants
+            fiscal_expenditure: public + gov_goods + procurement + subsidy_paid + export_sub_paid + m.gov_interest + m.gov_grants
                 + nationalisation_comp
                 + w.gov_spend
                 + transfers
@@ -1489,7 +1518,10 @@ impl Engine {
         out.gov_procurement = procurement;
         out.gov_grants = m.gov_grants;
         out.gov_works = w.gov_spend;
-        out.gov_subsidies = subsidy_paid;
+        out.gov_subsidies = subsidy_paid + export_sub_paid;
+        out.export_subsidy_paid = export_sub_paid;
+        out.export_pioneers = st.xinv.pioneers_now;
+        out.export_pull_capex = st.xinv.pull_capex_now;
         out.rev_hh_tax = inc.tax;
         out.rev_sales_tax = hr.sales_tax;
         out.rev_ration = hr.ration_paid;

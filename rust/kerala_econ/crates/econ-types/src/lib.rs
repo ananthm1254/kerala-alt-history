@@ -186,6 +186,40 @@ impl Default for BookState {
 /// The second extension block of the snapshot (after `ExtState`); a snapshot without it restores `BookState` at its defaults.
 pub type ExtState2 = BookState;
 
+/// D46 (export-led investment; D-231): by recipe, `access` the market-access ceiling A[r] in export units a month (0 = not open),
+/// `last_pioneer` the month index of the last pioneer plant (-1 none), `fill` last month's orders over A (0 to 1), `low_months` the months
+/// in a row the fill was under 0.25, `kx` the capacity added under the export pull (the stock that exports at `export.chi_inc`),
+/// `xpipe` its cohorts in construction (recipe, month index due, units), `fdi_fail` the months in a row the FDI route could not fund
+/// the line's pioneer. The rest is recomputed each month (the export margin and its pull, the gap, the pioneer candidates).
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct ExportInv {
+    pub access: Vec<f64>,
+    pub last_pioneer: Vec<i32>,
+    pub fill: Vec<f64>,
+    pub low_months: Vec<u32>,
+    pub kx: Vec<f64>,
+    pub xpipe: Vec<(u32, i32, f64)>,
+    pub fdi_fail: Vec<u32>,
+    /// Construction in progress by recipe (real Rs lakh at cutover prices): `xv` all started through the investment funnel, `xw` the
+    /// export-pulled part. A finished plant takes `xw / xv` of itself into `kx` (projects carry no tag: they are in the snapshot body).
+    pub xw: Vec<f64>,
+    pub xv: Vec<f64>,
+    /// Month-by-month working values (a line is a candidate when open, unlocked and a book recipe).
+    pub cand: Vec<bool>,
+    pub pnet: Vec<f64>,
+    pub xmargin: Vec<f64>,
+    pub profit_x: Vec<f64>,
+    pub pull: Vec<f64>,
+    pub gap: Vec<f64>,
+    pub pioneer: Vec<bool>,
+    /// Counters for the month's output: pioneers started and export-pulled capital spent (Rs lakh).
+    pub pioneers_now: f64,
+    pub pull_capex_now: f64,
+}
+
+/// The third extension block of the snapshot (after `ExtState2`); a snapshot without it restores `ExportInv` at its defaults.
+pub type ExtState3 = ExportInv;
+
 impl Default for BopState {
     fn default() -> Self {
         Self { imf_start: -1, imf_end: -1, imf_tranches: 0, imf_drawn: 0.0, consortium_start: -1, consortium_drawn: 0.0, imf_active: false }
@@ -713,6 +747,9 @@ pub struct EconState {
     /// A19 (D-225..D-230): the export order book's baseline, the structural import baseline, short external debt, smoothed landed prices.
     #[serde(skip)]
     pub book: BookState,
+    /// D46 (D-231): the export-led investment state.
+    #[serde(skip)]
+    pub xinv: ExportInv,
     /// Share of last month's demand for each good that was not met.
     pub good_unmet: Vec<f64>,
     /// Food import bill of last month, held back from capital-goods imports.
@@ -1083,6 +1120,10 @@ pub struct MonthlyOutput {
     /// A19 (D-225, D-226): export orders the book offered this month (Rs lakh at home prices is not kept; units are), imports the structural
     /// rule asked for before licences, in units' base-price value, by class (food, intermediate, capital).
     pub export_book_orders: f64,
+    /// D46 (D-231): the Treasury's export subsidy paid this month (Rs lakh), pioneer plants started, and capital spent under the export pull.
+    pub export_subsidy_paid: f64,
+    pub export_pioneers: f64,
+    pub export_pull_capex: f64,
     pub import_struct_food: f64,
     pub import_struct_int: f64,
     pub import_struct_cap: f64,
