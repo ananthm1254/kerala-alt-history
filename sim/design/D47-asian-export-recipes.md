@@ -1,6 +1,6 @@
 # D47: The goods Malaysia, Korea and Taiwan exported, and the recipes Kerala lacks (1963-75)
 
-Status: **draft for the user's review** (2026-12-06). Written by Claude in the main session. It follows D46 (export-led investment), which
+Status: **approved for build** (user, 2026-12-06), **without oil palm** ("oil palm is not great for kerala so that can be skipped"): five new recipes. All are **locked by default** and opened only by a path lever at a Plan policy decision (halt). Written by Claude in the main session. It follows D46 (export-led investment), which
 can build only what the recipe catalogue has.
 
 ## 1. What the rivals exported (sources below; shares of merchandise exports)
@@ -98,3 +98,13 @@ The shares come from different tables and years, so treat them as guides.
 
 The build worker or the year research checks these; none affects the engine's figures. The founding dates matter only for the pages,
 and in the alternate Kingdom they are policy choices anyway.
+
+## 5. User's decisions (2026-12-06)
+
+- **Oil palm dropped** (row 2, the palm-oil good and its oils group): five recipes are built, `rubber_footwear`, `spice_oleoresin_oils`,
+  `wig_hair_goods`, `plastic_moulded_goods` and `fish_freezing_canning`.
+- **Off by default:** every new recipe stays locked (no capacity, not unlocked, no pioneer) until a path lever (`mfg.path.korea_1960s`,
+  `mfg.path.malaysia_1960s`) or `mfg.avail.<recipe>` opens it at a Plan halt. `malaysia_1960s` gains only oleoresin and frozen fish if they
+  are added to it; keep its existing 1963 lever value, so adding recipes to the path list must not open them before the halt: put the new
+  recipes in new paths (`korea_1960s` for footwear, wigs and plastics; `kerala_marine_spice_1960s` for oleoresin and frozen fish), each
+  default 0.
