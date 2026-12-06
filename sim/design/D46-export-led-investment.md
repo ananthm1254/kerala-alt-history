@@ -1,6 +1,6 @@
 # D46: Export-led investment (1963 builds, after A19)
 
-Status: **draft for the user's review** (2026-12-06). Written by Claude in the main session. It follows from the 6C look-ahead
+Status: **approved for build** (user, 2026-12-06: "Go with your recommendation"; Neon's review folded in, section 10; the build follows section 10 where it differs from 3-9). Written by Claude in the main session. It follows from the 6C look-ahead
 (`collab/core-v3/THIRD-PLAN-LOOKAHEAD-1963-72.md`) and Neon's review (`collab/core-v3/gemini/raw/structural_engine_review.md`, section 3).
 
 ## 1. The fault
@@ -165,3 +165,27 @@ Report each against the package as set, to show what policy adds once the channe
 - Tests X0-X4 in Rust and Python.
 - X5 and the section-7 probe in the look-ahead file (section 6D).
 - One Sonnet worker.
+
+## 10. Changes from Neon's review (2026-12-06, `collab/core-v3/gemini/raw/d46_review.md`): these override sections 3-8
+
+1. **Brownfield lines and chi.** The gap is measured on incremental capacity: `gap = K0 + A(t+build)/(u_t x chi_inc) - K - pipeline`. `A[r]` opens at
+   `chi_inc x pioneer_units x u0`, also for a 1962 line (K0 > 0) once its export margin clears the hurdle (no pioneer needed there).
+2. **Export-pulled plant orientation.** Capacity added under the export pull exports up to `chi_inc` = 0.85 (lever `export.chi_inc`), not the
+   recipe's base chi, so a low-chi line (tyres, light engineering) does not build four plants for one unit of export. The book's cap and the
+   underwriting weight use `chi_inc` for export-pulled capacity (tracked as its own stock per line in `ExtState`).
+3. **Live unit cost before production.** A line not yet producing costs its recipe at last month's input prices and the current wage index (the
+   `econ-prod` unit-cost formula), not 1962's base price.
+4. **Price-makers** (cashew, coir) bypass `A[r]`: expansion is `min(K x max_growth / 12, book x clamp(kappa x pull_x, 0, max_monthly_invest))`, with
+   `P_exp_net` read from the world block's own price, so X3 closes.
+5. **Smooth access growth.** `g_eff = access_growth x clamp((fill - 0.60) / 0.30, 0, 1)`; atrophy at `export.access_decay` 0.10 a year (floored at the
+   pioneer's size) after 6 months with fill under 0.25; `A(t+build)` is projected at `g_eff`, not at the full rate. The monthly expansion cap is
+   `max(K x max_growth / 12, pioneer_units / 12)` while `K < 2.5 x pioneer_units`.
+6. **Pioneers:** foreign investment first when `fdi.ftz > 0` and the pool has funds, otherwise the modern manufacturing pool.
+7. **Parity:** `profit_x` uses exactly the `capital_per_unit` and depreciation basis of the home profit in `firms::desired`, so `risk_x` is a pure
+   differential.
+8. **Export subsidy built now:** `trade.export_subsidy.<sector>` (share of the export price, default 0, range 0-0.20) enters `P_exp_net` and is paid
+   by the Treasury as `transfer(Gov, Firm, Dep)` on the units exported (an output `export_subsidy_paid`), never a free price wedge.
+9. **Tests added:** X1b (a book recipe with K0 > 0 and a positive export margin expands above K0 within 36 months); X2b (domestic wages and input
+   prices doubled with the world price fixed: no pioneer).
+10. **Probe:** `fx.crawl_ppp_weight` 0.80 and 1.0 both. Neon expected reserves to rise; note that its import-side items (the structural import rule,
+   the Plan's FX share, the Provident Fund as debt) are already built (A19), so report the reserve result as it comes, and do not tune D46 against it.
