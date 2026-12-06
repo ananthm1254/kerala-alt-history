@@ -66,7 +66,7 @@ directives:
   # ---- the user's new items at the June halt (2026-12-06; specifics Claude's, user: "decide on this"; collab/1963-halts.md section 7)
   - {id: lit-campaign, set_param: education.campaign, value: 0.04, from: "1963-10", reason: 'user 2026-12-06 June halt, new item 1: adult literacy programme, 4% of illiterate adults a year'}
   - {id: univ-seats, set_param: education.seat_growth, value: {arts: 0.10, med: 0.08, tech: 0.08}, from: "1963-08", reason: 'user 2026-12-06 June halt, new item 8: university and college expansion'}
-  # item 4-5: the clusters (Mangalore pharma and chemicals, Thrissur medical appliances, Kochi electronics); locations are canon text (no plant location in Rust: 1964 builds)
+  # item 4-5: the clusters (Mangalore pharma and chemicals, Thrissur medical appliances, Kochi electronics); locations are canon text this year (Rust has taluk plants; the steer cannot place them yet: 1964 builds A17)
   - {id: cl-pharma, set_param: mfg.avail.pharma_formulation, value: 1.0, from: "1964-01", reason: 'user 2026-12-06 June halt, new item 4: Mangalore, Kerala Drugs and Pharmaceuticals'}
   - {id: cl-chem, set_param: mfg.avail.fact_fertiliser_chem, value: 1.0, from: "1964-01", reason: 'user 2026-12-06 June halt, new item 4: Mangalore, Canara Chemicals'}
   - {id: cl-gloves, set_param: mfg.avail.latex_glove_line, value: 1.0, from: "1964-07", reason: 'user 2026-12-06 June halt, new item 4: Thrissur, Kerala Medical Appliances (latex goods)'}
