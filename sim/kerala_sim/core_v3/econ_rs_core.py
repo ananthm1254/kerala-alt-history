@@ -234,6 +234,27 @@ def shadow(sim) -> dict:
 
 
 
+FOOD_NEEDS = {"rice": (("staple_food",), ("paddy_rice", "wheat_grains", "tapioca_tubers")),
+              "other": (("protein_fresh_food", "processed_food_bev"), ("meat_poultry", "milk_dairy", "marine_fish_fresh", "veg_fruits", "processed_food_spices", "copra_coconut_oil"))}
+
+
+def _food_real(out: dict, cat: dict):
+    """V3-385: households' real spending on staple food and on other food (Rs lakh at the cutover's prices), or None when the Rust month lacks
+    the needs' spending shares. The staple is deflated by the mean price of rice, wheat and tapioca, the rest by the mean of its goods' prices."""
+    sh = out.get("need_spend_share")
+    if sh is None or not len(sh):
+        return None
+    needs, goods, gp = list(cat.get("needs", [])), list(cat.get("goods", [])), list(out.get("good_prices", []))
+    spent = float(np.sum(out["cell_consumption"]))
+    res = []
+    for key in ("rice", "other"):
+        ns, gs = FOOD_NEEDS[key]
+        val = spent * sum(float(sh[needs.index(n)]) for n in ns if n in needs)
+        px = [float(gp[goods.index(g)]) for g in gs if g in goods and goods.index(g) < len(gp)]
+        res.append(val / max(float(np.mean(px)) if px else 1.0, 1e-9))
+    return np.array(res)
+
+
 # ---------------------------------------------------------------- Milestone 9B: mode 2, the Rust engine as the single owner
 def _catalogue(sim, eng) -> dict:
     cache = sim._econ_rs_cache
@@ -402,6 +423,9 @@ def _write(sim, eng, out) -> None:
     m["out"] = np.array(sec.output, copy=True)
     # ASSUMPTION: real demand by sector (health's rice and food per head) moves with real output.
     m["D_real"] = np.array(m["q"], copy=True)
+    # V3-385 (health.food_rs): what households eat, for the health core's nutrition index: (rice, other food) in real terms from the needs'
+    # spending deflated by their goods' prices (the ration is read separately, through ration_frac).
+    m["food_real"] = _food_real(out, _catalogue(sim, eng))
     m["bop_dR"] = 0.0
     m["Pg"] = np.asarray(out["sector_price"], float)
     m["assess"] = {"total": float(out["fiscal_revenue"])}

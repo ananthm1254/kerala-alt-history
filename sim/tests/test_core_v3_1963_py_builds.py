@@ -239,3 +239,51 @@ def test_v3_384_a_static_set_lever_reaches_rust_when_it_differs_from_the_rust_de
     patches, _, _ = bridge.lever_mirror(sim, cat)
     got = {p["key"]: p["value"] for p in patches}
     assert abs(got.get("tax.resid_rate", 0.0) - 0.0129) < 1e-9
+
+
+@needs
+def test_v3_385_nutrition_reads_what_households_eat_not_output():
+    """V3-385 (1963 kickoff): under mode 2 the health core's calorie index read the food-crops sector's output (rice) and the plantation sector's
+    (other food), so the weak 1963 monsoon lifted infant mortality 90 to 97 though households ate as much. With health.food_rs it reads the
+    households' staple and other-food spending in real terms; switched off, the old stand-in remains."""
+    out = {}
+    for on in (1, 0):
+        sim, _ = Y.start_sim(1963, 1963, False)
+        if not on:
+            sim.levers.set("health.food_rs", 0, "1963-01")
+        for _ in range(12):
+            sim.step()
+        fr = sim.m.get("food_real")
+        assert fr is not None and len(fr) == 2 and min(fr) > 0.0
+        out[on] = float(sim.m["health"]["imr"])
+    assert out[1] < 92.0 < out[0]                                                   # on: no harvest-driven rise; off: the 1963 artefact
+
+
+@needs
+def test_v3_386_mortality_reset_puts_1963_on_the_real_path():
+    """V3-386: from 1963-01 the death rate starts near real Kerala's (about 12, not 16) and infant mortality near 84; off, the 1950s schedule."""
+    got = {}
+    for on in (1, 0):
+        sim, _ = Y.start_sim(1963, 1963, False)
+        if not on:
+            sim.levers.set("health.rebase_on", 0, "1963-01")
+        for _ in range(12):
+            sim.step()
+        got[on] = (float(sim.m["health"]["cdr"]), float(sim.m["health"]["imr"]))
+    assert 11.0 < got[1][0] < 13.0 and 80.0 < got[1][1] < 88.0
+    assert got[0][0] > 15.0
+
+
+@needs
+def test_v3_387_the_mortality_reset_is_not_read_as_less_sickness():
+    """V3-387: the bridge's work capacity divides the reset level out of the death rate, so the reset moves unemployment only through
+    population (1963: 8.47% against 8.42% off; 9.99% before the fix)."""
+    u = {}
+    for on in (1, 0):
+        sim, _ = Y.start_sim(1963, 1963, False)
+        if not on:
+            sim.levers.set("health.rebase_on", 0, "1963-01")
+        for _ in range(12):
+            r = sim.step()
+        u[on] = float(Y.indicators(sim, r)["labour_unemployment_pct"])
+    assert abs(u[1] - u[0]) < 0.5

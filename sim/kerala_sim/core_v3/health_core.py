@@ -208,6 +208,22 @@ class HealthCore:
         # ---- fertility
         g = L("health.fert")
         self.imr_d = self.imr0 * self.F["inf"] * epi_f
+        # V3-386 (health.rebase_on, from 1963-01; user 2026-12-06 "yes fix it now"): the base schedule is the World's 1951-60 life table scaled to
+        # 1961's approved deaths, so v3's death rate (16-17) sat far above real Kerala's (Census actuary 1961-70 mean 10.4, SRS 1971 9.0). A level
+        # reset by age (infants; ages 1 and over) and a yearly drift (the medical advances the core does not model: antibiotics, BCG, maternal and
+        # child care) bring the plain path onto the real one; the modelled drivers above still move it.
+        # Mode 2 only (econ_rs.mode 2, the year cycle from 1962): the mode-0 paths and their bit-identical tests keep the old schedule.
+        lv = 1.0
+        if "health.rebase_on" in sim.levers.t and float(L("health.rebase_on")) > 0.0 and float(L("econ_rs.mode")) >= 2.0:
+            t = float(getattr(self, "rebase_months", 0)) / 12.0
+            self.rebase_months = int(getattr(self, "rebase_months", 0)) + 1
+            r_inf = float(L("health.rebase_inf")) * math.exp(-float(L("health.drift_inf")) * t)
+            r_adu = float(L("health.rebase_adu")) * math.exp(-float(L("health.drift_adu")) * t)
+            self.mort_extra[:, 0] *= r_inf
+            self.mort_extra[:, 1:] *= r_adu
+            self.imr_d = self.imr_d * r_inf
+            lv = float(L("health.rebase_adu"))                                 # the level reset alone (no drift): readers of morbidity divide it out
+        self.level_ring = (list(getattr(self, "level_ring", [])) + [lv])[-12:]
         lam = float(g["lam_s"])
         self.S_bar = self.S_bar + lam * ((1.0 - self.imr_d / 1000.0) - self.S_bar)
         dY = yf - yf_ref
@@ -220,6 +236,13 @@ class HealthCore:
         if self.acting:
             m["health_mort"] = self.mort_extra
             m["health_fert"] = self.f_fert
+
+    def _level_mean(self) -> float:
+        """V3-387: the mortality reset's level averaged over the death ring's months (1.0 for months before it), so a reader can put the
+        12-month death rate back on the old schedule."""
+        n = len(self.deaths_ring)
+        ring = list(getattr(self, "level_ring", []))[-n:] if n else []
+        return float((sum(ring) + (n - len(ring)) * 1.0) / n) if n else 1.0
 
     def _pop_div(self, pop: np.ndarray) -> np.ndarray:
         return np.array([float(pop[self.dv == d].sum()) for d in range(4)])
@@ -313,7 +336,7 @@ class HealthCore:
         sup = float(L("health.support_per_bed")) * self.B_start
         self.pay_extra = float(((self.D_start - self.D0.sum() * g_ref) * self.w_unit[0] + (self.N_start - self.N0.sum() * g_ref) * self.w_unit[1]
                                 + (sup - self.support0 * g_ref) * self.w_unit[2])) * float(h.get("pay_idx", 1.0))
-        m["health"] = {"acting": self.acting, "imr": imr, "imr_d": [float(x) for x in self.imr_d], "cbr": cbr, "cdr": cdr, "e0_m": e0[1], "e0_f": e0[0],
+        m["health"] = {"acting": self.acting, "imr": imr, "imr_d": [float(x) for x in self.imr_d], "cbr": cbr, "cdr": cdr, "rebase_level": self._level_mean(), "e0_m": e0[1], "e0_f": e0[0],
                        "mmr": float(L("health.mmr0")) * float(np.average(self.F["mat"], weights=pw)), "tfr": self.tfr0 * float(np.average(self.f_fert, weights=pw)),
                        "beds": sum_hdr(self.B), "phc": sum_hdr(self.P), "doctors": sum_hdr(self.D), "nurses": sum_hdr(self.N),
                        "beds_per_100k": sum_hdr(self.B) / pop.sum() * 1e5, "water": float(np.average(self.water[self.ok], weights=pop[self.ok])),
@@ -336,8 +359,15 @@ class HealthCore:
         pop = float(s.cells.persons.sum())
         cpi = float(m["cpi"])
         self.i_y.push(float(m["C_total"]) / cpi / pop)
-        self.i_rice.push(float(m["D_real"][0]) / pop)
-        self.i_other.push(float(m["D_real"][1]) / pop)
+        fr = m.get("food_real")
+        if fr is not None and "health.food_rs" in sim.levers.t and float(sim.L("health.food_rs")) > 0.0:
+            if getattr(self, "food_basis", "D_real") != "food_real":         # V3-385: restart the indices on the households' food series
+                self.i_rice, self.i_other, self.food_basis = Idx12(), Idx12(), "food_real"
+            self.i_rice.push(float(fr[0]) / pop)
+            self.i_other.push(float(fr[1]) / pop)
+        else:
+            self.i_rice.push(float(m["D_real"][0]) / pop)
+            self.i_other.push(float(m["D_real"][1]) / pop)
         self.i_ration.push(float(m.get("ration_frac", 1.0)))
 
     def _e0(self, sim) -> tuple:

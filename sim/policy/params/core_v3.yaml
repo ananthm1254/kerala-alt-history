@@ -3689,6 +3689,42 @@ levers:
     tier: calibration
     unit: per 1000 births
     value: 93.0
+  health.food_rs:
+    note: "V3-385 (1963 kickoff, user 2026-12-06: 'yes fix it now'; ENGINE FAULT, econ_rs.mode 2): 1 = the health core's nutrition index reads what households eat from the Rust month: staple food spending deflated by the rice price (rice) and protein, fresh and processed food spending deflated by their goods' prices (other food), with the ration as before; 0 = the 9B stand-in (D_real = real output of the food-crops sector for rice and of the PLANTATION sector for other food, so a poor paddy harvest cut the calorie index though imports and the ration fill the gap). The index restarts on the new series (neutral until 12 months are seen). On from 1963-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  health.rebase_on:
+    note: "V3-386 (1963 kickoff, user 2026-12-06 'yes fix it now'; ENGINE FAULT, a calibration): 1 = the mortality factors are multiplied by health.rebase_inf (age 0) and health.rebase_adu (ages 1 and over), each falling by its health.drift_* a year from the first month on; 0 = the 1951-60 life table scaled to 1961 (v3's death rate 16-17 against real Kerala's about 12 in 1963). On from 1963-01; the approved years stay on the old schedule, restated on the pages"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  health.rebase_inf:
+    note: "V3-386: the infant mortality level reset at 1963-01 (CALIBRATION to the real path: Hydrogen 1A 98 in 1960 and 74 in 1965, interpolated 84 for 1963 [E]; SRS 1971 58 [S])"
+    tier: calibration
+    unit: factor
+    value: 0.96
+  health.rebase_adu:
+    note: "V3-386: the mortality level reset for ages 1 and over at 1963-01 (CALIBRATION: crude death rate about 12.1 in 1963 [E: Census actuary decade means 16.1 for 1951-60 and 10.4 for 1961-70, interpolated], 10.4 in 1966, 9.0 in 1971 [S SRS])"
+    tier: calibration
+    unit: factor
+    value: 0.72
+  health.drift_inf:
+    note: "V3-386: the yearly fall of infant mortality not carried by the modelled drivers (CALIBRATION to the 1963-71 real path)"
+    tier: calibration
+    unit: /yr
+    value: 0.0
+  health.drift_adu:
+    note: "V3-386: the yearly fall of mortality at ages 1 and over not carried by the modelled drivers (CALIBRATION to the 1963-71 real path)"
+    tier: calibration
+    unit: /yr
+    value: 0.015
   health.kcal0:
     note: 'V3-79: calorie intake per head at the cutover (GUESS, near Neon''s C* = 1850)'
     tier: calibration

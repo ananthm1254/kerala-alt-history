@@ -648,6 +648,8 @@ def labour_input(sim, eng, cat: dict) -> dict | None:
         h = m.get("health") or {}
         cdr = h.get("cdr")
         if cdr is not None:
+            # V3-387: the 1963 mortality reset (V3-386) is a correction of the base schedule, not less sickness: divide its level out.
+            cdr = float(cdr) / max(float(h.get("rebase_level", 1.0) or 1.0), 1e-9)
             cdr0 = float(_ref(sim, "cdr0", float(cdr)))
             # ASSUMPTION: work capacity moves with morbidity, proxied by the crude death rate against its first mode-2 month
             # (elasticity 0.1), inside the engine's [0.7, 1.1].

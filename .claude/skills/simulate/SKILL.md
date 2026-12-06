@@ -25,7 +25,7 @@ update this file and its constituent skills when you do. `sim/MONTHLY.md` keeps 
 - **Agents** (CLAUDE.md caps): `researcher` (real world), `writer` (pages from a brief), Haiku `scout` (mechanical) and
   `bill-drafter` (Act papers). Halts, the proposal, the review and the briefs are Claude's own work in the main session.
 - **Tests:** a fix that touches code runs the full suite before its commit (from `sim/`:
-  `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup`). A phase that touches no code needs none. If the user is
+  `../.venv/Scripts/python -m pytest tests -q -n 4 --dist loadgroup` (4 workers, never `-n auto`: user 2026-12-06)). A phase that touches no code needs none. If the user is
   profiling or running tests elsewhere, ask before running the suite.
 
 ## Commands (from `sim/`, prefix `PYTHONPATH=.`, Python `../.venv/Scripts/python`)
