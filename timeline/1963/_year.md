@@ -41,7 +41,7 @@ Answer by letter and option ("C1 (a)"), or **"approve as recommended"** for the 
   - the devaluation pass-through and the season-weighted rain;
   - credit under one ceiling and the residual tax heads;
   - the Food Security Corporation as a special-purpose company.
-- **Runs** (all after the V3-384 fix, G1):
+- **Runs** (all after the fixes V3-384 to V3-387, G1 and G4):
   - the kickoff ensemble `v3-kickoff-1963-s1963` (20 seeds, shocks on);
   - the proposal ensemble `v3-propose-1963-s1963`, with the draft steer;
   - the plain run `v3-lookahead-1963-to-12` (seed 1963, shocks off, real rain: the basis of the steering run).
@@ -53,10 +53,10 @@ Answer by letter and option ("C1 (a)"), or **"approve as recommended"** for the 
 ### A. What the runs show (not canon)
 | Figure | Dec 1962 | Jun | Dec 1963 | Ensemble band, Dec (p10-p90) |
 |---|---|---|---|---|
-| Government approval | 39.6% | 35.1% | 36.1% | 35.5-36.4% |
+| Government approval | 39.6% | 35.1% | 36.1% | 35.5-36.3% |
 | Vote intention KSC / CPK | 41.8 / 30.6 | 40.0 / 32.4 | 40.3 / 32.5 | |
-| Unemployment (Rust measure) | 7.8% | 8.0% | 8.0% | 7.9-8.1% |
-| Poverty | 39.8% | 46.8% (lean season) | 38.9% | 38.7-39.4% |
+| Unemployment (Rust measure) | 7.8% | 8.1% | 8.5% | 8.4-8.5% |
+| Poverty | 39.8% | 47.0% (lean season) | 39.2% | 39.1-39.7% |
 | Consumer prices (1939=100) | 415.7 | 427.0 | 432.3 (+4.0%) | 432.3-441.5 |
 | Reserve cover | 4.3 months | 3.6 | 3.3 | 3.25-3.47 |
 
@@ -79,8 +79,11 @@ Answer by letter and option ("C1 (a)"), or **"approve as recommended"** for the 
 - **The Food Security Corporation:** ration sales Rs 3,645 lakh at cost. Its cash falls from Rs 481 to 175 lakh, losing about
   Rs 25 lakh a month on handling (6% of rice issued, the new company's own cost). At this pace it borrows from mid-1964 (June halt, B3).
 - **Society:**
-  - population 23.48 M; literacy 64.9%;
-  - the death rate is 17.2 and infant mortality 97 (16.7 and 90 in 1962), up in a poor-harvest year (to check in the run review, G4).
+  - population 23.77 M in December (+2.1% in the year); literacy 64.9%;
+  - the death rate is **11.9** and infant mortality **84** (life expectancy 55.3 men, 53.7 women). From 1963 mortality is on the real
+    Kerala path (G4): the 1962 figures (16.7 and 90) are on the old 1950s schedule and are restated on the page as a change of basis;
+  - against the peers in 1963 (UN WPP 2024; death rate / infant mortality): Sri Lanka 9.5 / 63, Malaysia 9.5 / 59, Korea 12.0 / 68,
+    Thailand 13.9 / 88, Taiwan 6.3 / 27, India 18.7 / 149.
 - **The House** (plain run): 36 Acts, with no fall, no split and no by-election drawn. Of note:
   - the agent's **General Sales Tax Act** (1 March, C1);
   - the Appropriation and Finance Acts (August, at the rates in force);
@@ -235,10 +238,24 @@ bishops at the Council's second session); recognition of Kenya and Zanzibar (Dec
   C1 settles the year. Both go to the 1964 builds: trace the origin, and make transplant tax Acts relative to the law in force. The
   December 1962 month at 6% stands in the approved year (one month, immaterial).
 - **G3. Bank loans +35%** against the ceiling's intended +27% (A14). To check in the run review.
-- **G4. Death rate and infant mortality rise** (17.2 and 97, from 16.7 and 90). A poor harvest raises them, but the size is to be checked in
-  the run review.
+- **G4. Mortality** (three fixes, user 2026-12-06: "yes fix it now"):
+  - **V3-385 (fault):** under the Rust engine the nutrition index read the food-crops sector's output as rice and the plantations' as
+    other food, so the weak monsoon lifted infant mortality 90 to 97. It now reads what households eat (staple and other food spending,
+    real); imports and the ration kept that level in 1963. The index restarts on the new series, so 1963's nutrition term is neutral.
+  - **V3-386 (calibration):** the base schedule was the 1951-60 life table, so the death rate sat at 16-17 against real Kerala's
+    about 12 in 1963. A level reset (infants 0.96, ages 1 and over 0.72) and a 1.5% yearly fall for ages 1 and over put the plain path at
+    11.9, 10.3 and 8.8 in 1963, 1966 and 1971 (real about 12.1, 10.4 and 9.0 [S SRS 1971]), and infant mortality at 84, 74 and 61 (real
+    about 84, 74 and 58). The sources conflict on the 1961-70 decade (`research/real-mortality-peers-1955-1971.md`): the true 1963 figure
+    may be nearer 13. Life expectancy stays about 5 years low and women's below men's: 1964 builds.
+  - **V3-387 (bug):** the bridge read the reset as less sickness (3% more work capacity, unemployment 8% to 10%); it now divides the reset
+    level out.
+  - Effect on the year: population growth 2.1% (1.7% before), unemployment +0.05 points.
+  - Effect to 1972 (look-ahead, not canon): total real growth unchanged (size 1: 3.3% a year; package (a): 4.9%); population 1.8% a year
+    against 1.45%, so real income per head by 1972 is 3 points lower (package (a) 131 against 134, 1963 = 100), unemployment 0.7-1.5
+    points higher and poverty 2-4 points higher.
 - **G5. One test fails before this session:** `test_r4_unemployment_band_1962_71` (the lever-direction check on the old licence rule's path
-  in 1969). It fails with or without G1's fix, from the builds close-out. Queued for the 1964 builds. The suite: 924 passed, 1 failed.
+  in 1969). It fails with or without this session's fixes, from the builds close-out. Queued for the 1964 builds. The suite: 927 passed,
+  1 failed.
 - **G6. Reserves pile up under package (a)** (12 months by 1968; 1964 builds A2). The June card shows the cover path with the reserve-surplus
   card in view.
 
