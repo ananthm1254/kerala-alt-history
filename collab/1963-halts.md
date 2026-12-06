@@ -185,13 +185,14 @@ joint companies. Names and founders below are proposals for the batch.
   (caustic soda, acids, fertiliser intermediates), founded by Mangalore's Konkani, Bunt and Beary trading houses.
 - **Thrissur:** Trichur Surgical and Latex Works Ltd (latex gloves and catheters, syringes and needles, surgical instruments,
   sterilisers, hospital furniture), founded by Thrissur's bankers, rubber dealers and traders.
-- **Kochi (Kalamassery):** **KELTRON** (Kerala Electronics Ltd; name user 2026-12-06: "The electronics one can be KELTRON"; private, unlike the real
-  Keltron, a state corporation founded in 1973: a ◇ change) and smaller licensed firms (valve and transistor radios, resistors and
+- **Kochi (Kalamassery):** **KELTRON** (Kerala Electronics Ltd; name user 2026-12-06: "The electronics one can be KELTRON"; a fully state-owned company, user
+  2026-12-06: "A fully state owned company"; the real Keltron was a state corporation founded in 1973, so here it comes ten years early: ◇),
+  with private licensed firms assembling around it (valve and transistor radios, resistors and
   capacitors, telephone and radio equipment), founded by Kochi's merchant and shipping houses.
 - **Government support:** loans from the Kerala Industrial Development Bank (on easier terms than its export test, which the firms meet
   later); built sheds, roads, water and power in the three industrial estates (Rs 450 lakh); import licences for machinery and bulk drugs;
   a five-year tax holiday for new units; first call on the Health Department's and the Posts and Telegraphs' purchases; technical training
   from the Plan's programme.
-- **Engine:** unchanged, no rerun. The Rs 30 lakh a month (1964-68) goes to the modern-factories pool, which the engine already treats as
-  domestic private (ownership 1.0 private); it reads as the development bank's loans and the state's support. Builds 1964 A18 is revised
+- **Engine:** unchanged, no rerun. The Rs 30 lakh a month (1964-68) goes to the modern-factories pool, which the engine treats as
+  domestic private (ownership 1.0 private), KELTRON's state capital included until the 1964 build; it reads as the development bank's loans and the state's support. Builds 1964 A18 is revised
   to private firms, with the support carried as loans.
