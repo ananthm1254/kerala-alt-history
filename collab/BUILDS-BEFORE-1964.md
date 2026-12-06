@@ -21,6 +21,7 @@ Items carried from the 1963 builds (deferred by the user, 2026-12-07) come first
 | A13 | Mortality: life expectancy about 5 years low against the Census actuary's 1961-70 (60.6 m, 61.2 f) and women's below men's; the 1969-70 bump on the plain path; the 1961-70 death-rate source conflict (10.4 for the decade or for 1968 rural: recalibrate V3-386 if the latter) | vitals on every page | V3-386, `research/real-mortality-peers-1955-1971.md` |
 | A14 | Bank loans +35% in 1963 against the ceiling's intended +27% (D-255) | credit | 1963 proposal G3 |
 | A15 | `test_r4_unemployment_band_1962_71` fails since the 1963 builds close-out (the lever-direction check on the 9A licence path in 1969) | suite health | 1963 proposal G5 |
+| A16b | A steer `forbid` reaches only the agent's menu, not a bill already before the House: the transplant General Sales Tax bill (pending from 1962) passed as Act 2 of 1963 and cut the rate to 3% for March against C1 (b). Add a steer route to withdraw or block a pending bill | approved answers that do not take | 1963 June halt |
 
 ## B. Halt machinery
 

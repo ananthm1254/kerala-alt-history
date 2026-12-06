@@ -6,6 +6,7 @@ reach today: the free-trade zone, the tax holiday, a development bank and the Ma
 Each variant is one possible future with shocks off and normal rain; it writes nothing into the runs folder.
 """
 import json
+import os
 import pickle
 import sys
 import time
@@ -99,7 +100,7 @@ KEYS = ("nominal_gdp", "real_gdp", "export_value", "import_value", "fiscal_reven
 
 
 def main(variant, out, years=10):
-    pkl = Path("runs/v3-approved/1962-12/sim.pkl")
+    pkl = Path(os.environ.get("KSIM_LA_PKL", "runs/v3-approved/1962-12/sim.pkl"))   # a halt snapshot instead (2026-12-06, the 1963 June card)
     sim = pickle.loads(pkl.read_bytes())
     Y.sync_levers(sim)                                    # levers added to the yaml after the approved state was pickled (1963 builds)
     base, _, extra = variant.partition("+")      # "pkg_a+fx.crawl_cover_k=0.5,bop.consortium.on=0" adds levers to a variant (from 1963-08)
@@ -139,7 +140,7 @@ def main(variant, out, years=10):
             continue
         frm = froms.get(name) or "1963-08" if base.startswith("pkg_") or bool(extra) else "1964-01" if name.startswith("mfg.") else ("1963-08" if name.startswith(("plan.", "finance.pf", "tax.")) else "1963-01")
         if isinstance(v, str):
-            v = float(sim.L(name, "1962-12") or 0.0) + float(v)
+            v = float(sim.L(name, sim.state.label) or 0.0) + float(v)    # relative to the start state's month (1962-12 for the approved year)
         sim.levers.set(name, v, frm)
         if name in extra_keys:                    # an override from `frm` replaces the package's later dated steps of that lever
             sim.levers.t[name]["changes"] = [c for c in sim.levers.t[name]["changes"] if c["from"] <= frm]
