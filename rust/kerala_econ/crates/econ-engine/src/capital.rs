@@ -30,6 +30,9 @@ pub(crate) struct Order {
 pub(crate) struct Month {
     /// Milestone 9D: the ensemble's financial stress hazard this month, a share of company bank loans written off (0 off).
     pub hazard_wave: f64,
+    /// D-243: chitty lending this month and chitty debt service paid (Rs lakh).
+    pub chitty_lent: f64,
+    pub chitty_paid: f64,
     pub companies: Vec<CompanyOut>,
     pub banks: Vec<BankOut>,
     /// Interest, domestic-owner and bank dividends paid to households this month.
@@ -646,6 +649,26 @@ pub(crate) fn invest(
     let licence = st.world.licence[2].min(levers[cfg.core.capital_cap]);
     let nc = st.finance.companies.len();
     let price = st.cpi.max(TINY);
+    // D-241 (`finance.book_revalue`): lenders value plant at current prices (its cutover book times the CPI), not at 1961 prices
+    // against debts in today's rupees.
+    let bm = if levers[cfg.core.book_reval] > 0.5 { price } else { 1.0 };
+    // D-243: chitty debts are served first: interest at `credit.chitty_rate` and a 36th of the principal, out of the pool's deposits.
+    for k in 0..st.chitty.len().min(nc) {
+        let d = st.chitty[k];
+        if d <= 1e-9 {
+            continue;
+        }
+        let rate = levers[cfg.core.chitty_rate].max(0.0);
+        let (int, prin) = (d * rate / 12.0, d / 36.0);
+        let cash = st.finance.companies[k].deposits.max(0.0);
+        let pay_int = int.min(cash);
+        let pay_prin = prin.min(cash - pay_int);
+        st.ledger.transfer(Firm, Inf, Dep, pay_int + pay_prin);
+        st.ledger.issue(Inf, Firm, InfClaim, -pay_prin);
+        st.finance.companies[k].deposits -= pay_int + pay_prin;
+        st.chitty[k] -= pay_prin;
+        m.chitty_paid += pay_int + pay_prin;
+    }
     // Milestone 8: this month's development-bank refinance; what is not lent lapses after `dfi_carry_months`.
     let dfi = levers[cfg.core.dfi].max(0.0) / 12.0;
     st.finance.dfi_avail = (st.finance.dfi_avail + dfi).min(dfi * cfg.finance.dfi_carry_months.max(1.0));
@@ -658,9 +681,9 @@ pub(crate) fn invest(
         // D-240 (`construction.bridge_loan`): an ordered project is lent against the plant it will be (project finance), within the
         // company's leverage cap; the coverage test is waived for it, as the plant earns nothing until it stands.
         let (room, limit) = if levers[cfg.core.cons_bridge] > 0.5 {
-            (firms::leverage_room(cfg, &st.finance.companies[k]) + st.finance.companies[k].max_leverage * p.capex / (1.0 + st.finance.companies[k].max_leverage), f64::INFINITY)
+            (firms::leverage_room_at(cfg, &st.finance.companies[k], bm) + st.finance.companies[k].max_leverage * p.capex / (1.0 + st.finance.companies[k].max_leverage), f64::INFINITY)
         } else {
-            (firms::leverage_room(cfg, &st.finance.companies[k]), limit)
+            (firms::leverage_room_at(cfg, &st.finance.companies[k], bm), limit)
         };
         let loan = (p.capex - own).max(0.0).min(room).min(limit);
         draw_term(cfg, st, m, k, loan, gain, due, bank_new_term);
@@ -787,7 +810,7 @@ pub(crate) fn invest(
             .map(|&(_, r)| crate::xinv::pioneer_units(cfg, levers, r) * firms::capital_per_unit(cfg, r) * price)
             .sum::<f64>()
             * st.finance.companies[k].max_leverage;
-        let room_k = firms::leverage_room(cfg, &st.finance.companies[k]) + pioneer_collateral;
+        let room_k = firms::leverage_room_at(cfg, &st.finance.companies[k], bm) + pioneer_collateral;
         // D48 (D-234, `credit.export_lc`): the export-pulled part is lent against the order book, outside the leverage and coverage gates.
         let lc = levers[cfg.core.xi_lc].clamp(0.0, 1.0)
             * wishes.iter().filter(|w| w.company == k).map(|w| w.export).sum::<f64>()
@@ -914,6 +937,33 @@ pub(crate) fn invest(
     }
     if st.finance.dfi_outstanding.len() < nb {
         st.finance.dfi_outstanding.resize(nb, 0.0);
+    }
+    // D-243 (`credit.chitty_on`): the chitty channel lends the informal sector's idle deposits to small-firm pools the banks left short,
+    // the pool issuing an `InfClaim` the informal sector holds.
+    let mut own = own;
+    if levers[cfg.core.chitty_on] > 0.5 {
+        let mut avail = levers[cfg.core.chitty_draw].clamp(0.0, 1.0) * st.ledger.get(Inf, Dep).max(0.0);
+        if st.chitty.len() < nc {
+            st.chitty.resize(nc, 0.0);
+        }
+        for k in 0..nc {
+            let c = &st.finance.companies[k];
+            let short = request[k] - grant[k];
+            if c.kind != 3 || short <= 1e-9 || avail <= 1e-9 {
+                continue;
+            }
+            let cap = levers[cfg.core.chitty_lev].max(0.0) * firms::capital_value(cfg, c) * price - st.chitty[k];
+            let x = short.min(cap.max(0.0)).min(avail);
+            if x > 1e-9 {
+                st.ledger.issue(Inf, Firm, InfClaim, x);
+                st.ledger.transfer(Inf, Firm, Dep, x);
+                st.finance.companies[k].deposits += x;
+                st.chitty[k] += x;
+                own[k] += x;
+                avail -= x;
+                m.chitty_lent += x;
+            }
+        }
     }
     for k in 0..nc {
         // A Treasury grant is spent on the company's main project on top of what it wanted.

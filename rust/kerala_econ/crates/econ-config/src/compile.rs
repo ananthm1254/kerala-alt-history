@@ -319,6 +319,21 @@ pub struct CoreLevers {
     /// D-232: `construction.company_plant_fix`.
     pub cons_plant_fix: usize,
     pub cons_bridge: usize,
+    pub book_reval: usize,
+    pub pool_payout: usize,
+    pub chitty_on: usize,
+    pub svc_overtime: usize,
+    pub share_fade: usize,
+    pub share_u_hi: usize,
+    pub share_u_lo: usize,
+    pub women_on: usize,
+    pub women_rate: usize,
+    pub women_cap: usize,
+    pub women_u_hi: usize,
+    pub women_u_lo: usize,
+    pub chitty_draw: usize,
+    pub chitty_lev: usize,
+    pub chitty_rate: usize,
     /// D48 (D-233).
     pub xi_fund_gap: usize,
     pub xi_wide: usize,
@@ -420,7 +435,7 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 192] = [
+const ENGINE_LEVERS: [(&str, f64); 207] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -623,6 +638,38 @@ const ENGINE_LEVERS: [(&str, f64); 192] = [
     // D-240: a company short of a month's cost for a project under way draws a bridging term loan against the work done (engine fault fix:
     // a new company could not borrow at all and a project 99% done was scrapped). Off in the engine; the bridge turns it on from 1963-01.
     ("construction.bridge_loan", 0.0),
+    // D-241: lenders value a company's plant at current prices (cutover book x CPI) in the leverage cap, not at 1961 prices against debts
+    // in today's rupees (engine fault: inflation shrank every firm's borrowing room). Off in the engine; the bridge decides.
+    ("finance.book_revalue", 0.0),
+    // D-242 (Neon answer 2, section 2.2): the small-firm pools' payout share of profit (below 0 = each company's own, 0.75); when set, a
+    // pool's cash is not swept out (family firms ploughed 60-75% back; ESTIMATE 0.35).
+    ("firms.pool_payout", -1.0),
+    // D-243 (Neon 2.2 item 3): the chitty and kuri channel. The informal sector's idle deposits are lent to small-firm pools short of bank
+    // credit: at most `credit.chitty_draw` of its deposits a month, each pool up to `credit.chitty_lev` of its plant at current prices, at
+    // `credit.chitty_rate` a year over 36 months (ESTIMATES: 0.08, 0.55, 0.16; Kerala's informal credit share about 80%, AIRDIS 1961-62).
+    ("credit.chitty_on", 0.0),
+    // D-245 (Neon answer 2, section 4 item 5): overtime and second shifts in trade, transport, finance and business services: a factor on
+    // their recipes' top utilisation (`umax`, 1.1); 1.18 lifts it to 1.30 (ESTIMATE; Korean and Malaysian shops and lorries ran long hours).
+    ("prod.svc_overtime", 1.0),
+    // D-246 (engine fault): work-sharing (`labour.emp_elasticity` below 1) is a labour-surplus habit; it fades as the general pool's
+    // unemployment falls from `labour.share_u_hi` to `labour.share_u_lo`, where every productivity gain saves labour (Korea and Taiwan:
+    // employment grew 3-4% a year against output 9-10% once the surplus was absorbed). 0 = off.
+    ("labour.share_fade", 0.0),
+    ("labour.share_u_hi", 0.10),
+    ("labour.share_u_lo", 0.05),
+    // D-247 (user 2026-12-06: Kerala's schooling of girls, and less stigma on women's paid work among the lower castes): women join the
+    // labour force as a division's market tightens, at `labour.women_rate` points of the division's participation a year at full
+    // tightness (unemployment at `labour.women_u_lo` or below; none at `labour.women_u_hi`), times the division's openness
+    // (`econ_labour::WOMEN_OPEN`), up to `labour.women_cap` points. ESTIMATES: Korea's female participation rose about 3 points
+    // 1963-72 and Malaysia's about 7 points 1957-70 (women are about half the working age: a division's rate moves half as much).
+    ("labour.women_on", 0.0),
+    ("labour.women_rate", 0.006),
+    ("labour.women_cap", 0.04),
+    ("labour.women_u_hi", 0.10),
+    ("labour.women_u_lo", 0.05),
+    ("credit.chitty_draw", 0.08),
+    ("credit.chitty_lev", 0.55),
+    ("credit.chitty_rate", 0.16),
     // D48 (D-233): the export-led manufacturing road, off by default. `export.fund_gap` 1 = a line whose export pull is positive orders
     // its whole plant gap (already held to the growth cap and the small-base floor) instead of `invest_kappa x pull` of its existing
     // plant, so a small line can grow; `export.book_wide` 1 = the new-industry lines with no 1962 plant (gloves, consumer electronics, chip
@@ -1119,6 +1166,21 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         xi_on: lever("export.inv_on")?,
         cons_plant_fix: lever("construction.company_plant_fix")?,
         cons_bridge: lever("construction.bridge_loan")?,
+        book_reval: lever("finance.book_revalue")?,
+        pool_payout: lever("firms.pool_payout")?,
+        chitty_on: lever("credit.chitty_on")?,
+        svc_overtime: lever("prod.svc_overtime")?,
+        share_fade: lever("labour.share_fade")?,
+        share_u_hi: lever("labour.share_u_hi")?,
+        share_u_lo: lever("labour.share_u_lo")?,
+        women_on: lever("labour.women_on")?,
+        women_rate: lever("labour.women_rate")?,
+        women_cap: lever("labour.women_cap")?,
+        women_u_hi: lever("labour.women_u_hi")?,
+        women_u_lo: lever("labour.women_u_lo")?,
+        chitty_draw: lever("credit.chitty_draw")?,
+        chitty_lev: lever("credit.chitty_lev")?,
+        chitty_rate: lever("credit.chitty_rate")?,
         xi_fund_gap: lever("export.fund_gap")?,
         xi_wide: lever("export.book_wide")?,
         xi_kerala: lever("export.book_kerala")?,

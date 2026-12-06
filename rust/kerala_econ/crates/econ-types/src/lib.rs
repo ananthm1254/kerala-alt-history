@@ -266,6 +266,9 @@ pub struct LabourState {
     pub months: u32,
     /// Make-up of new entrants before the education drift: the cutover working-age population.
     pub entrant_share: Vec<f64>,
+    /// D-247: women's added participation by division (points of the division's rate); snapshot block 6.
+    #[serde(skip)]
+    pub women_add: Vec<f64>,
 }
 
 /// A construction project in progress.
@@ -753,6 +756,9 @@ pub struct EconState {
     /// D48 (D-235): cumulative output of each export (book) line since `tfp.learn_on` (real units), its learning-curve experience.
     #[serde(skip)]
     pub learn_q: Vec<f64>,
+    /// D-243: each company's chitty debt to the informal sector (Rs lakh); snapshot block 5.
+    #[serde(skip)]
+    pub chitty: Vec<f64>,
     /// Share of last month's demand for each good that was not met.
     pub good_unmet: Vec<f64>,
     /// Food import bill of last month, held back from capital-goods imports.

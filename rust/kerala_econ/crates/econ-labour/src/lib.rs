@@ -97,6 +97,7 @@ pub fn init(cfg: &CompiledConfig, rec_output: &[f64], persons: &[f64]) -> Labour
         pop,
         lf,
         hoard,
+        women_add: Vec::new(),
     }
 }
 
@@ -119,6 +120,40 @@ pub struct MonthInputs<'a> {
 
 /// The month's population, matching, informal absorption, mobility and wages. Called before production; it sets
 /// `skill_cap` and `rho`.
+/// D-247 (user 2026-12-06): who sends women to paid work, by community and kind of work. Communities as the household cells'
+/// (savarna, avarna, dalit, christian, muslim). Manual and factory work: dalit and avarna households (Pulaya, Ezhava and others), whose
+/// women already worked for wages in paddy, coir and cashew, are most open; Christian families close behind; savarna and Muslim
+/// households hold their women back. Office, school, hospital and professional work (the educated divisions): Christian women first
+/// (nurses and teachers, as in real Kerala), savarna women join as such jobs grow, avarna and dalit women as far as their schooling
+/// allows, Muslim women least. Retail and hospitality sit between. ESTIMATES (relative weights, 1 = most open).
+const OPEN_MANUAL: [f64; 5] = [0.2, 0.9, 1.0, 0.8, 0.15];
+const OPEN_OFFICE: [f64; 5] = [0.8, 0.6, 0.4, 1.0, 0.3];
+/// Kerala's people by community, 1961 (ESTIMATES from the census religion shares: Hindu 61%, Christian 21%, Muslim 18%; the Hindu split
+/// about 18% savarna, 33% avarna, 10% dalit and tribal).
+const COMMUNITY_POP: [f64; 5] = [0.18, 0.33, 0.10, 0.21, 0.18];
+/// How over- or under-represented each community is in manual and in office work (ESTIMATES: dalit and avarna households in field,
+/// headload and craft work; savarna and Christian households in clerical, teaching and professional posts).
+const TILT_MANUAL: [f64; 5] = [0.5, 1.2, 1.6, 0.9, 1.0];
+const TILT_OFFICE: [f64; 5] = [2.0, 0.7, 0.3, 1.4, 0.4];
+
+/// A division's openness to women's entry: its workers' communities (population times the tilt of its kind of work) weighted by
+/// each community's openness to that kind of work. Educated divisions are office work, retail and hospitality half of each.
+pub fn women_open(id: &str, educated: bool) -> f64 {
+    let side = |open: &[f64; 5], tilt: &[f64; 5]| {
+        let w: Vec<f64> = (0..5).map(|c| COMMUNITY_POP[c] * tilt[c]).collect();
+        let total: f64 = w.iter().sum();
+        (0..5).map(|c| w[c] * open[c]).sum::<f64>() / total.max(TINY)
+    };
+    let (manual, office) = (side(&OPEN_MANUAL, &TILT_MANUAL), side(&OPEN_OFFICE, &TILT_OFFICE));
+    if id.starts_with("retail") {
+        0.5 * (manual + office)
+    } else if educated {
+        office
+    } else {
+        manual
+    }
+}
+
 pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &MonthInputs) {
     let l = &cfg.labour;
     let c = &cfg.core;
@@ -170,10 +205,26 @@ pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &Mon
     }
     let health = ext.map_or(1.0, |x| x.health_work_cap).clamp(0.7, 1.1);
     let edu_gap = educated_share(cfg, &ls.lf) - ls.edu_idx0;
+    // D-247 (`labour.women_on`): women join as each market tightens (last month's unemployment: the general pool's, or the educated
+    // tier's), at the division's openness, up to the cap; what they gained stays when the market slackens.
+    if levers[c.women_on] > 0.5 {
+        if ls.women_add.len() != nk {
+            ls.women_add.resize(nk, 0.0);
+        }
+        let (_, u_gen, u_edu) = rates(cfg, ls);
+        let (hi, lo) = (levers[c.women_u_hi], levers[c.women_u_lo]);
+        let (rate, cap) = (levers[c.women_rate].max(0.0), levers[c.women_cap].max(0.0));
+        for (k, d) in l.divisions.iter().enumerate() {
+            let u = if d.educated { u_edu } else { u_gen };
+            let tight = if hi > lo { ((hi - u) / (hi - lo)).clamp(0.0, 1.0) } else { 0.0 };
+            ls.women_add[k] = (ls.women_add[k] + rate / 12.0 * tight * women_open(&d.id, d.educated)).min(cap);
+        }
+    }
     for (k, d) in l.divisions.iter().enumerate() {
         let real = (ls.wage[k] / m.cpi.max(TINY)).max(TINY).ln();
         let beta = if d.educated { l.p.lfpr_edu_beta } else { 0.0 };
-        ls.lfpr[k] = (d.lfpr0 + beta * edu_gap + l.p.lfpr_wage_gamma * real).clamp(0.25, 0.90);
+        let women = ls.women_add.get(k).copied().unwrap_or(0.0);
+        ls.lfpr[k] = (d.lfpr0 + beta * edu_gap + l.p.lfpr_wage_gamma * real + women).clamp(0.25, 0.90);
         ls.lf[k] = ls.pop[k] * ls.lfpr[k] * health;
     }
 
@@ -183,7 +234,13 @@ pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &Mon
     let agg = agglomeration(cfg, ls, m.persons);
     let eps = l.p.demand_wage_elast;
     // 1962 builds R4 (D-216): only this share (in the exponent) of a plant's productivity gain cuts the staff it needs.
-    let emp_e = levers[c.emp_elast].max(0.0);
+    let mut emp_e = levers[c.emp_elast].max(0.0);
+    // D-246 (`labour.share_fade`): work-sharing fades as the general pool's slack is absorbed.
+    if levers[c.share_fade] > 0.5 && emp_e < 1.0 {
+        let (hi, lo) = (levers[c.share_u_hi], levers[c.share_u_lo]);
+        let tight = if hi > lo { ((hi - rates(cfg, ls).1) / (hi - lo)).clamp(0.0, 1.0) } else { 0.0 };
+        emp_e += (1.0 - emp_e) * tight;
+    }
     if ls.tfp_ref.len() != nr {
         ls.tfp_ref = ls.tfp.clone();
     }

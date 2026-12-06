@@ -8256,6 +8256,89 @@ levers:
     changes:
     - from: 1963-01
       value: 1
+  finance.book_revalue:
+    note: "D-241 (engine fault fix candidate; econ_rs.mode 2): 1 = lenders value a company's plant at current prices (cutover book x CPI) in the leverage cap; 0 = at 1961 prices against debts in today's rupees, so inflation shrinks every firm's borrowing room. Off pending the test"
+    tier: calibration
+    unit: switch
+    value: 0
+  firms.pool_payout:
+    note: "D-242 (Neon answer 2 section 2.2; econ_rs.mode 2): the small-firm pools' payout share of profit; below 0 = each company's own (0.75, default); when set their cash is not swept out. Family firms ploughed back 60-75% (ESTIMATE 0.35)"
+    tier: policy
+    unit: share
+    value: -1.0
+  labour.share_fade:
+    note: "D-246 (engine fault found by the growth goal, 2026-12-06; econ_rs.mode 2): work-sharing (labour.emp_elasticity 0.5, calibrated on 1960s slack) fades as the general pool's unemployment falls from labour.share_u_hi to labour.share_u_lo, where a productivity gain saves labour in full. Without it a fast economy hires a worker for every half-unit of productivity gain, empties the labour pool by 1970 and turns growth into a wage spiral. Korea 1963-72: employment about 3.5% a year against output 9.5%"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  labour.share_u_hi:
+    note: "D-246: the general pool's unemployment at or above which work-sharing is full (ESTIMATE 0.10; the BES rate was 8.8-9.0% in the 1960s)"
+    tier: calibration
+    unit: rate
+    value: 0.10
+  labour.share_u_lo:
+    note: "D-246: the general pool's unemployment at or below which work-sharing has gone (ESTIMATE 0.05, near frictional)"
+    tier: calibration
+    unit: rate
+    value: 0.05
+  labour.women_on:
+    note: "D-247 (user 2026-12-06: girls' schooling in Kerala, and less stigma on women's paid work among the lower castes; econ_rs.mode 2): women join the labour force as each division's market tightens, weighted by the division's openness (econ_labour::women_open: its workers' communities times each community's openness to that kind of work. Manual and factory work: dalit 1.0, avarna 0.9, Christian 0.8, savarna 0.2, Muslim 0.15; office, school, hospital and professional work: Christian 1.0, savarna 0.8, avarna 0.6, dalit 0.4 (schooling), Muslim 0.3; retail half of each; user 2026-12-06; ESTIMATES), up to labour.women_cap. Off by default (state-driven, but its pace is a social assumption the user may set at a halt)"
+    tier: policy
+    unit: switch
+    value: 0
+  labour.women_rate:
+    note: "D-247: points of a division's participation women add a year at full tightness and openness 1 (ESTIMATE 0.006: Korea's female participation rose about 3 points 1963-72, Malaysia's about 7 points 1957-70; women are about half the working age)"
+    tier: calibration
+    unit: /yr
+    value: 0.006
+  labour.women_cap:
+    note: "D-247: the most women add to a division's participation (ESTIMATE 0.04 for 1963-72; Kerala's girls' schooling argues for a higher ceiling in later decades)"
+    tier: calibration
+    unit: share
+    value: 0.04
+  labour.women_u_hi:
+    note: "D-247: the division's market unemployment at or above which women do not join (ESTIMATE 0.10)"
+    tier: calibration
+    unit: rate
+    value: 0.10
+  labour.women_u_lo:
+    note: "D-247: the unemployment at or below which they join at the full rate (ESTIMATE 0.05)"
+    tier: calibration
+    unit: rate
+    value: 0.05
+  prod.svc_overtime:
+    note: "D-245 (Neon answer 2 section 4; econ_rs.mode 2; policy choice: shop hours and shift rules): a factor on the top utilisation of trade and transport, finance and business services recipes (umax 1.1); 1.18 = 1.30, long hours and second shifts as in Korea and Malaysia. Labour and wages follow output through the labour engine (no separate overtime premium). 1.0 default"
+    tier: policy
+    unit: x
+    value: 1.0
+  construction.res_scale:
+    note: "Housing finance (econ_rs.mode 2; policy choice; exposed 2026-12-06): scales households' house-building out of income (3% of income at 1.0, more when real rents rise). Cooperative housing societies and LIC or bank mortgages raise it (Korea's housing investment was about 4-5% of GDP); 1.0 default"
+    tier: policy
+    unit: x
+    value: 1.0
+  credit.chitty_on:
+    note: "D-243 (Neon 2.2 item 3; econ_rs.mode 2; policy choice): 1 = the chitty and kuri channel lends the informal sector's idle deposits to small-firm pools the banks left short (ledger: the pool issues an InfClaim the informal sector holds). Off by default"
+    tier: policy
+    unit: switch
+    value: 0
+  credit.chitty_draw:
+    note: "D-243: the share of the informal sector's deposits lent a month at most (ESTIMATE 0.08, range 0.04-0.15)"
+    tier: calibration
+    unit: share
+    value: 0.08
+  credit.chitty_lev:
+    note: "D-243: a pool's chitty debt cap as a multiple of its plant at current prices (ESTIMATE 0.55, range 0.30-0.80)"
+    tier: calibration
+    unit: x
+    value: 0.55
+  credit.chitty_rate:
+    note: "D-243: the chitty lending rate a year (ESTIMATE 0.16, range 0.14-0.22); repaid over 36 months"
+    tier: calibration
+    unit: /yr
+    value: 0.16
   export.fund_gap:
     note: "D48 (D-233; econ_rs.mode 2; the export-led manufacturing road, a Plan-halt policy choice): 1 = an open export line whose export pull is positive orders its whole plant gap (held to export.max_growth and the small-base floor), so a small or new line can grow; 0 = the D46 rule, investment of invest_kappa x pull of the line's existing plant, under which a line of a few units stays a few units. Off by default"
     tier: policy

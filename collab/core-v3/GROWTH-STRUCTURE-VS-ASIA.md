@@ -250,3 +250,36 @@ once (1) to (3) let the lines scale.
 - then M2;
 - each behind a lever, off by default;
 - rerun this table.
+
+## 8. The growth goal: what lifted growth to 6.5% (2026-12-06, after Neon answer 2)
+
+Runs: package (a) from the 1962 approved state, 1963-72, one seed (the economy does not vary by seed). Growth is the compound growth of
+annual real GDP 1963 to 1972 (earlier tables used a month-to-month figure; this one is on yearly totals).
+
+| Variant (each row adds to the one above) | Growth 1963-72 | 1967-72 | CPI 1972 | Unemployment 1972 | Reserves (months) |
+|---|---|---|---|---|---|
+| package (a), fixes D-232, D-240 | 4.96 | 5.2 | 1.54 | 5.3 | 11.4 |
+| + the D48/D49 export road (`O_x1`) | 5.23 | 5.5 | 1.68 | 5.1 | 12.9 |
+| + small-firm pools keep 65% of profit (`firms.pool_payout` 0.35, D-242) | 5.78 | 6.75 | 2.45 | 5.0 | 21.4 |
+| + wage pact (`labour.index_scale` 0.6), crawl at the config's pass-through | 6.01 | 6.6 | 2.15 | 4.2 | 20.3 |
+| + service overtime (`prod.svc_overtime` 1.18, D-245) | 5.85 | 6.3 | 2.13 | 4.4 | 20.1 |
+| + the work-sharing fade (`labour.share_fade`, D-246, engine fault, on from 1963-01) | **6.56** | 7.3 | 1.72 | 3.8 | 19.3 |
+| + women's entry to paid work (`labour.women_on`, D-247, default pace and ceiling) | **6.86** | 7.9 | 1.49 | 3.8 | 20.0 |
+| + the same at a faster pace and higher ceiling (rate 0.010, cap 0.06) | **6.99** | 8.2 | 1.37 | 3.9 | 20.4 |
+| package (a) with the fade only (the slow road) | 5.22 | 5.5 | 1.30 | 6.5 | 11.9 |
+
+Sector growth, best row: rice 3.9, plantations 6.7, coconut 3.8, cashew 11.5, fisheries 7.9, manufacturing 14.0, construction 7.4,
+trade and transport 8.1, finance and real estate 2.8, public administration 6.7. Inside Neon's fast band for farming, manufacturing and
+trade; below it for construction (11-14) and finance and real estate (5.5-7).
+
+**What did nothing or harm:** the chitty channel (D-243) and house-building (`construction.res_scale` 1.3-1.6) leave growth unchanged;
+book-value revaluation of leverage (D-241) has no effect (leverage never binds; the bank's room does); appreciation by the crawl's cover
+term (`fx.crawl_cover_k` 0.04-0.15) deflates the economy (growth 3.1-4.5%, reserves rise further); `rbk.sterilise_share` alone has no
+effect (its cover trigger is 0); credit growth 25-30% and a 10% Plan raise prices only.
+
+**The binding limit now is labour.** By 1972 every labour division is at 4-5% unemployment; wages then rise about 12% a year and 1972
+inflation reaches 25% with a growth dip. Beyond 6.5% the engine needs faster labour productivity (line learning is on; trade scale
+economies, M8, are not built) or more workers: women's entry (D-247, built on the user's steer) adds 0.3-0.4 points and cools the 1972 spiral (inflation 25% -> 19-22%).
+
+**Still open:** M2 (import absorption by shortage; reserves stay 19-21 months), Neon's primary K_eff accounting, trade scale TFP,
+construction capacity (7.4% against 11-14%), the 1972 wage spiral.

@@ -414,10 +414,13 @@ pub fn profit_payout(cfg: &CompiledConfig, c: &CompanyState, levers: &[f64], int
     let tax = pretax * (levers[cfg.core.corp_rate] * cfg.firms.corp_tax_by_kind[c.kind as usize]).clamp(0.0, 1.0);
     // Nothing is paid out of money the company does not hold.
     let free = (c.deposits - interest - amortisation - tax).max(0.0);
-    let mut dividend = if c.dividend_freeze > 0 { 0.0 } else { (c.payout * (pretax - tax)).clamp(0.0, free) };
+    // D-242 (`firms.pool_payout`): the small-firm pools' payout share, and no sweep of their cash.
+    let pool_set = c.kind == 3 && levers[cfg.core.pool_payout] >= 0.0;
+    let payout = if pool_set { levers[cfg.core.pool_payout].clamp(0.0, 1.0) } else { c.payout };
+    let mut dividend = if c.dividend_freeze > 0 { 0.0 } else { (payout * (pretax - tax)).clamp(0.0, free) };
     // D-98: cash beyond `cash_sweep_months` of running costs and what is committed to projects is paid out (a firm
     // does not hoard what it will not invest).
-    if let Some(months) = cfg.firms.cash_sweep_months.filter(|_| c.dividend_freeze == 0) {
+    if let Some(months) = cfg.firms.cash_sweep_months.filter(|_| c.dividend_freeze == 0 && !pool_set) {
         let excess = c.deposits - interest - amortisation - tax - c.committed - months * c.running_cost - dividend;
         if excess > 0.0 {
             dividend += cfg.firms.cash_sweep_rate * excess;
@@ -535,6 +538,11 @@ pub fn desired_x(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64],
 pub fn own_funds(cfg: &CompiledConfig, c: &CompanyState, rate: f64) -> f64 {
     let service = c.term_loan / cfg.firms.amort_months.max(1.0) + (c.wc_loan + c.term_loan) * rate / 12.0;
     (c.deposits - c.committed - cfg.firms.cash_buffer_months * (c.running_cost + service)).max(0.0)
+}
+
+/// D-241: `leverage_room` with the plant valued at `book_mult` times its cutover-price book (the CPI under `finance.book_revalue`).
+pub fn leverage_room_at(cfg: &CompiledConfig, c: &CompanyState, book_mult: f64) -> f64 {
+    (c.max_leverage * (capital_value(cfg, c) * book_mult.max(TINY)).max(1.0) - c.wc_loan - c.term_loan).max(0.0)
 }
 
 pub fn leverage_room(cfg: &CompiledConfig, c: &CompanyState) -> f64 {

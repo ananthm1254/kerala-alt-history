@@ -350,7 +350,9 @@ impl Engine {
         let ext2 = bincode::serialize(&self.st.book).map_err(|e| EconError::Snapshot(e.to_string()))?;
         let ext3 = bincode::serialize(&self.st.xinv).map_err(|e| EconError::Snapshot(e.to_string()))?;
         let ext4 = bincode::serialize(&self.st.learn_q).map_err(|e| EconError::Snapshot(e.to_string()))?;
-        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4].concat())
+        let ext5 = bincode::serialize(&self.st.chitty).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        let ext6 = bincode::serialize(&self.st.labour.women_add).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6].concat())
     }
 
     /// Adds companies from `[[company]]` blueprints (an Act or a new project). Their opening money is paid in by
@@ -492,6 +494,14 @@ impl Engine {
                     // D48: the fourth extension block (a snapshot before D48 has none: empty).
                     if let Ok(q) = bincode::deserialize_from::<_, Vec<f64>>(&mut cur) {
                         st.learn_q = q;
+                        // D-243: the fifth block (chitty debts).
+                        if let Ok(ch) = bincode::deserialize_from::<_, Vec<f64>>(&mut cur) {
+                            st.chitty = ch;
+                            // D-247: the sixth block (women's added participation).
+                            if let Ok(w) = bincode::deserialize_from::<_, Vec<f64>>(&mut cur) {
+                                st.labour.women_add = w;
+                            }
+                        }
                     }
                 }
             }
@@ -1375,7 +1385,14 @@ impl Engine {
             )));
         }
         // Rounding in the household sums grows with the money stock: the limit is `ledger_tol` up to 10,000 lakh.
-        if !(residual <= tol * (money / 1e4).max(1.0) && recon <= tol * (money / 1e4).max(1.0)) {
+        // D-244 (engine fault, a crash): the instrument residual is a row of the whole ledger, so its limit grows with the largest
+        // gross stock held (deposits, loans), not with household money: 1.4e-9 on a ledger near 1e6 lakh stopped a 1972 run.
+        let gross = INSTITUTIONS
+            .iter()
+            .flat_map(|&i| INSTRUMENTS.iter().map(move |&x| (i, x)))
+            .map(|(i, x)| st.ledger.get(i, x).abs())
+            .fold(0.0, f64::max);
+        if !(residual <= tol * (money.max(gross) / 1e4).max(1.0) && recon <= tol * (money / 1e4).max(1.0)) {
             return Err(EconError::LedgerInvariantViolation(format!(
                 "{year}-{month:02}: instrument residual {residual:e}, household reconciliation {recon:e}"
             )));

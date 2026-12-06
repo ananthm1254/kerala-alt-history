@@ -47,7 +47,16 @@ fn max_output(cfg: &CompiledConfig, r: &Recipe, st_cap: f64, cond: f64, levers: 
     } else {
         1.0
     };
-    st_cap * cond * levers[r.tfp_lever] * r.umax * env * (1.0 - lost.clamp(0.0, 0.8)) * grid
+    st_cap * cond * levers[r.tfp_lever] * r.umax * overtime(cfg, r, levers) * env * (1.0 - lost.clamp(0.0, 0.8)) * grid
+}
+
+/// D-245 (`prod.svc_overtime`): the factor on the top utilisation of trade and transport, finance and real estate, and business
+/// services (legacy sectors 9, 10 and 12).
+fn overtime(cfg: &CompiledConfig, r: &Recipe, levers: &[f64]) -> f64 {
+    match cfg.goods[r.output].sector.ix() {
+        9 | 10 | 12 => levers[cfg.core.svc_overtime].max(0.5),
+        _ => 1.0,
+    }
 }
 
 /// Milestone 9.5 (D-195 fix): the factor on each good's CES weight (empty = 1 everywhere). For the non-importable goods
@@ -67,7 +76,7 @@ pub fn ces_phase(cfg: &CompiledConfig, st: &EconState, levers: &[f64]) -> Vec<f6
             .enumerate()
             .filter(|(_, r)| r.output == g)
             .map(|(i, r)| {
-                st.rec_capacity[i].max(0.0) * st.rec_condition[i].max(0.0) * levers[r.tfp_lever].max(0.0) * r.umax
+                st.rec_capacity[i].max(0.0) * st.rec_condition[i].max(0.0) * levers[r.tfp_lever].max(0.0) * r.umax * overtime(cfg, r, levers)
             })
             .sum();
         // The groups' whole draw (`mass`) and the part the option would take at its full weight (`full`).
