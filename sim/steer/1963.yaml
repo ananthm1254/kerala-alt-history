@@ -1,0 +1,16 @@
+# 1963 steering file (skill simulate, the halt method; Core v3 with the Rust engine, econ_rs.mode 2). Draft for the kickoff and the proposal
+# ensembles: autonomous, no parliament block, no stops. Starts from the approved 1962 (runs/v3-approved/1962-12). The builds of
+# collab/BUILDS-BEFORE-1963.md are in (credit.cap_all, tax.resid_on, fsc.spv_on on from 1963-01). The Third Plan (from 1 August 1963) is
+# settled at the June halt (A12); the plan.next.* levers stay at their placeholders until then.
+year: 1963
+status: draft
+seeds: {canon: 1963, ensemble: 20}
+autonomy:
+  autonomous: true
+elections: {}
+cabinet: []
+plans: []
+budget: []
+credits: []
+directives: []
+shocks: []

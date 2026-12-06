@@ -517,7 +517,10 @@ def lever_mirror(sim, cat: dict) -> tuple[list, list, list]:
                 if x is not None and rs in rd and x != rd[rs]:
                     patches[rs] = x
                 break
-            if x is None or (rule != "set" and x == x0) or (rule == "set" and spec.get("value") is not None and x == x0):
+            # V3-384 (1963 kickoff): a static "set" lever that never moved is still mirrored when it differs from the Rust default
+            # (tax.resid_rate 0.0129 never reached Rust, whose default is 0, so A7 cut the company tax and levied nothing).
+            if x is None or (rule != "set" and x == x0) or (rule == "set" and spec.get("value") is not None and x == x0
+                                                           and (rs not in rd or x == rd[rs])):
                 break
             if rs not in rd:
                 unmapped.append((name, f"the Rust engine has no lever {rs}"))

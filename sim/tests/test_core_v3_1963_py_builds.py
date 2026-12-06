@@ -227,3 +227,15 @@ def test_a3_wage_index_and_ration_frac_follow_the_rust_month_when_the_lever_is_o
     assert off.state.hist["wi"] == 1.0 and "ration_frac" not in off.m                                          # off: the stale v3 values of the skipped cores
     # the feeds touch nothing else in the Rust month
     assert off.m["rs_out"]["nominal_gdp"] == pytest.approx(on.m["rs_out"]["nominal_gdp"])
+
+
+@needs
+def test_v3_384_a_static_set_lever_reaches_rust_when_it_differs_from_the_rust_default():
+    """V3-384 (1963 kickoff): tax.resid_rate (static 0.0129, Rust default 0) was never mirrored, so A7 levied nothing."""
+    from kerala_sim.core_v3 import econ_rs_bridge as bridge
+    sim, _ = Y.start_sim(1963, 1963, False)
+    sim.step()
+    cat = econ_rs_core._catalogue(sim, econ_rs_core._engine(sim))
+    patches, _, _ = bridge.lever_mirror(sim, cat)
+    got = {p["key"]: p["value"] for p in patches}
+    assert abs(got.get("tax.resid_rate", 0.0) - 0.0129) < 1e-9
