@@ -19,7 +19,7 @@ from . import econ_rs_core
 
 REV_HEADS = (("rev_tariff", "Customs (tariff)"), ("rev_corp_tax", "Corporation tax and residual heads (land revenue, stamps, other indirect)"),
              ("rev_sales_tax", "Sales tax"), ("rev_hh_tax", "Household direct taxes (income and agricultural income tax)"),
-             ("rev_excise", "Excise (abkari)"), ("rev_soe_dividends", "State companies' dividends"))
+             ("rev_excise", "Excise (abkari)"), ("rev_resid", "Stamps, vehicles, land revenue and other duties"), ("rev_soe_dividends", "State companies' dividends"))
 SPEND_HEADS = (("public_wage_bill", "Public wage bill (all cadres)"), ("gov_goods", "Goods and services"), ("gov_works", "Works"),
                ("gov_transfers", "Transfers to households"), ("gov_interest", "Interest"))
 FSC_KEYS = ("fsc_grant", "fsc_result", "fsc_interest", "fsc_borrowed", "fsc_repaid", "fsc_takeover")

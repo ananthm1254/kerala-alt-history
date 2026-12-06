@@ -249,3 +249,44 @@ fn the_food_corporation_runs_as_a_special_purpose_company() {
     f.restore_bytes(&blob).unwrap();
     assert!(f.state().finance.companies.iter().any(|c| c.id == "food_security_corp"));
 }
+
+fn book(e: &Engine) -> f64 {
+    e.state().finance.companies.iter().map(|c| c.wc_loan + c.term_loan).sum()
+}
+
+/// A14 (1963 builds): with every route under the growth ceiling the loan book grows no faster; off changes nothing.
+#[test]
+fn every_lending_route_keeps_to_the_credit_ceiling() {
+    let (a, ea) = run(24, &[]);
+    let (b, eb) = run(24, &[("credit.cap_all", 0.0), ("firms.pool_keep_dep", 0.0)]);
+    assert_eq!(gdp(&a), gdp(&b));
+    let (_, ec) = run(24, &[("credit.cap_all", 1.0)]);
+    assert!(book(&ec) <= book(&ea) + 1e-6, "capped {} uncapped {}", book(&ec), book(&ea));
+    let _ = eb;
+}
+
+/// A14: pools that strike profit after depreciation pay out less and keep more cash.
+#[test]
+fn pools_that_keep_depreciation_hold_more_cash() {
+    let (_, ea) = run(12, &[]);
+    let (_, eb) = run(12, &[("firms.pool_keep_dep", 1.0)]);
+    assert!(pool_cash(&eb) > pool_cash(&ea), "{} vs {}", pool_cash(&eb), pool_cash(&ea));
+}
+
+/// A7 (1963 builds): the residual heads on household spending: off changes nothing; on, they are collected and reported apart, and
+/// the profit tax falls by the cut.
+#[test]
+fn the_residual_heads_are_levied_on_household_spending() {
+    let (a, _) = run(6, &[]);
+    let (b, _) = run(6, &[("tax.resid_rate", 0.0129), ("tax.resid_corp_cut", 0.5)]);
+    assert_eq!(gdp(&a), gdp(&b));
+    let (c, _) = run(6, &[("tax.resid_on", 1.0), ("tax.resid_rate", 0.0129)]);
+    let resid: f64 = c.iter().map(|x| x.rev_resid).sum();
+    let ct_a: f64 = a.iter().map(|x| x.rev_corp_tax).sum();
+    let ct_c: f64 = c.iter().map(|x| x.rev_corp_tax).sum();
+    assert!(resid > 0.0 && a.iter().all(|x| x.rev_resid == 0.0));
+    assert!(ct_c < 0.6 * ct_a && ct_c > 0.4 * ct_a, "{ct_c} vs {ct_a}");
+    for x in &c {
+        assert!((x.fiscal_revenue - x.fiscal_balance - x.fiscal_expenditure).abs() < 1e-6);
+    }
+}

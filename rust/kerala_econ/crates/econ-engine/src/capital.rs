@@ -28,6 +28,8 @@ pub(crate) struct Order {
 
 #[derive(Default)]
 pub(crate) struct Month {
+    /// A14 (`credit.cap_all`): each bank's book at the start of the month (empty: the ceiling counts from the book as it stands).
+    pub book0: Vec<f64>,
     /// Milestone 9D: the ensemble's financial stress hazard this month, a share of company bank loans written off (0 off).
     pub hazard_wave: f64,
     /// D-243: chitty lending this month and chitty debt service paid (Rs lakh).
@@ -675,6 +677,12 @@ pub(crate) fn invest(
     let dfi = levers[cfg.core.dfi].max(0.0) / 12.0;
     st.finance.dfi_avail = (st.finance.dfi_avail + dfi).min(dfi * cfg.finance.dfi_carry_months.max(1.0));
 
+    // A14 (`credit.cap_all`): ordered projects borrow within their bank's capped room.
+    let mut pend_room = if levers[cfg.core.credit_cap_all] > 0.5 {
+        Some(fin::credit_room_book(cfg, &st.ledger, &st.finance, levers, Some(&m.repaid), false, Some(&m.book0)))
+    } else {
+        None
+    };
     for p in std::mem::take(&mut st.finance.pending) {
         let k = p.company;
         let own = firms::own_funds(cfg, &st.finance.companies[k], term_rate);
@@ -687,7 +695,12 @@ pub(crate) fn invest(
         } else {
             (firms::leverage_room_at(cfg, &st.finance.companies[k], bm), limit)
         };
-        let loan = (p.capex - own).max(0.0).min(room).min(limit);
+        let mut loan = (p.capex - own).max(0.0).min(room).min(limit);
+        if let Some(r) = pend_room.as_mut() {
+            let b = st.finance.companies[k].bank;
+            loan = loan.min(r[b].max(0.0));
+            r[b] -= loan;
+        }
         draw_term(cfg, st, m, k, loan, gain, due, bank_new_term);
         let spend =
             p.capex.min(own + loan) * firms::licence_scale(cfg.recipes[p.recipe].fx_capex_share, licence);
@@ -783,8 +796,13 @@ pub(crate) fn invest(
     // ceiling counts net expansion only (repayments roll over), and replacement credit may use the room up to the
     // capital and liquidity ceilings.
     let fp = &cfg.finance;
-    let room = fin::credit_room_with(cfg, &st.ledger, &st.finance, levers, Some(&m.repaid), false);
-    let hard_room = if fp.credit_cap_net_of_amort {
+    let room = if m.book0.is_empty() {
+        fin::credit_room_with(cfg, &st.ledger, &st.finance, levers, Some(&m.repaid), false)
+    } else {
+        fin::credit_room_book(cfg, &st.ledger, &st.finance, levers, Some(&m.repaid), false, Some(&m.book0))
+    };
+    // A14 (`credit.cap_all`): replacement credit shares the capped room.
+    let hard_room = if fp.credit_cap_net_of_amort && levers[cfg.core.credit_cap_all] <= 0.5 {
         fin::credit_room_with(cfg, &st.ledger, &st.finance, levers, Some(&m.repaid), true)
     } else {
         room.clone()

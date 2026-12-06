@@ -8577,6 +8577,37 @@ levers:
     tier: policy
     unit: /yr
     value: -1.0
+  credit.cap_all:
+    note: "A14 (1963 builds; engine fault): 1 = replacement credit, ordered projects and the project bridge loans (D-240) keep to the banks' credit-growth ceiling (credit.max_growth) like other new lending; 0 = they lent outside it and bank loans grew 40-48% a year from 1963 (peers' fastest single year in the 1960s: Ceylon +31% in 1968, Malaysia +27% in 1961; Hydrogen answer 2)"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  firms.pool_keep_dep:
+    note: "A14 (1963 builds; engine fault): 1 = the small-firm pools (artisans, traders, small farms and boats) strike profit after depreciation and keep it to replace their tools and stock, as other companies do; 0 = profit before depreciation (D-114), so all their replacement was borrowed from the banks and bank loans grew 40-48% a year from 1963"
+    tier: calibration
+    unit: switch
+    value: 0
+  tax.resid_on:
+    note: "A7 (1963 builds; engine fault): 1 = the residual heads the corporation tax head carried since D-171 (stamps and registration, motor vehicles, land revenue, other duties) are levied at tax.resid_rate on taxable household spending (inside the consumer price, reported as rev_resid), and the profit tax is cut by tax.resid_corp_cut. 0 = all on company profit after interest, so the head fell from 2.0% to 1.4% of GDP 1963-72 (buoyancy 0.43; peers: Ceylon about 0.74, Malaysia about 1.56; Hydrogen answer 2)"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
+  tax.resid_rate:
+    note: "A7: the residual heads' rate on taxable household spending (CALIBRATION: the head stays at 2.02% of GDP in 1963, as with the switch off)"
+    tier: calibration
+    unit: share
+    value: 0.0129
+  tax.resid_corp_cut:
+    note: "A7: the share of the corporation tax head that was residual heads (ESTIMATE: half; the other half is a true company tax at about 10% of profit)"
+    tier: calibration
+    unit: share
+    value: 0.5
   export.book_kerala:
     note: "D49 (D-238; econ_rs.mode 2; Plan-halt policy choice): 1 = Kerala's own export lines join the export book: rubberwood plywood, cotton textiles, aluminium on hydro power, ship hulls, precision tools, petrochemicals, hotels for foreign tourists. Off by default"
     tier: policy

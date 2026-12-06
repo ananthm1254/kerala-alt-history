@@ -70,6 +70,8 @@ pub(crate) struct Works {
     pub company_plant: bool,
     /// D-240: `construction.bridge_loan` is on this month.
     pub bridge: bool,
+    /// A14 (`credit.cap_all`): each bank's capped room for the bridge loans (empty = no limit).
+    pub bridge_room: Vec<f64>,
 }
 
 /// Persons the running projects' crews need at full speed.
@@ -196,9 +198,16 @@ pub(crate) fn start_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mont
         if w.bridge && p.owner == 0 && cash[p.company] < full {
             let c = &st.finance.companies[p.company];
             let room = c.max_leverage * (firms::capital_value(cfg, c) * st.cpi.max(TINY) + p.spent) - c.wc_loan - c.term_loan;
-            let need = (full - cash[p.company]).min(room.max(0.0));
+            let mut need = (full - cash[p.company]).min(room.max(0.0));
+            let b = c.bank;
+            if let Some(r) = w.bridge_room.get(b) {
+                need = need.min(r.max(0.0));
+            }
             if need > 1e-9 {
                 crate::capital::lend(st, p.company, need, true);
+                if let Some(r) = w.bridge_room.get_mut(b) {
+                    *r -= need;
+                }
                 cash[p.company] += need;
                 w.bridged += need;
             }

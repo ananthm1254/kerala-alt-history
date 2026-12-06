@@ -444,7 +444,7 @@ def _report(sim, eng, out) -> None:
     export duties), bank credit to firms, and the year-annual outputs the Rust month can own (trailing-12-month real growth (from month 24), between-cell Gini,
     rice tonnes, remittances, the current account). `m["annual_rs"]` holds the second group; a column with no owner is not written."""
     m, st, h = sim.m, sim.state, sim.state.hist
-    m["revenue_lines"] = {k[4:]: float(out[k]) for k in ("rev_hh_tax", "rev_sales_tax", "rev_ration", "rev_tariff", "rev_corp_tax", "rev_soe_dividends", "rev_excise")}
+    m["revenue_lines"] = {k[4:]: float(out[k]) for k in ("rev_hh_tax", "rev_sales_tax", "rev_ration", "rev_tariff", "rev_corp_tax", "rev_soe_dividends", "rev_excise", "rev_resid")}
     m["ration_sales"] = float(out["rev_ration"])
     m["ration_cost"] = float(out["ration_cost"])
     m["ration_subsidy"] = m["ration_cost"] - m["ration_sales"]
@@ -456,7 +456,7 @@ def _report(sim, eng, out) -> None:
     m["ration_stock_months"] = float(out["ration_stock"]) / ent if ent > 1e-12 else None
     if "fsc.on" in sim.levers.t and float(sim.L("fsc.on")) > 0.0:
         _fsc(sim, out)
-    m["tax_ind_cash"] = float(out["rev_sales_tax"] + out["rev_excise"] + out["rev_tariff"] + out["export_duty_revenue"] + out["slide_duty_revenue"])
+    m["tax_ind_cash"] = float(out["rev_sales_tax"] + out["rev_excise"] + out.get("rev_resid", 0.0) + out["rev_tariff"] + out["export_duty_revenue"] + out["slide_duty_revenue"])
     banks = out.get("banks") or []
     loans = float(sum(b.get("loans", 0.0) for b in banks))
     m["credit"] = {"loans": loans, "new_wc": float(sum(b.get("new_wc", 0.0) for b in banks)), "new_term": float(sum(b.get("new_term", 0.0) for b in banks)),

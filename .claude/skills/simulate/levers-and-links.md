@@ -160,4 +160,17 @@ and `land.links.politics` on the v3 cores; the World's own `land.links.*` do not
 | `econ_rs.tfp_drift_pa.agri/mfg/services` | baseline productivity trends | 0.007 / 0.012 / 0.008 |
 | `politics.byelection.months`, `leg.const.two_thirds_share`, `politics.reserved.until` | by-election lag, the amendment threshold, reserved seats' lapse | 6; two thirds of 160; 197109 |
 
+## Levers added by the 1963 builds (Rust, mode 2; `collab/BUILDS-BEFORE-1963.md`)
+| Lever | What | Default / in force |
+|---|---|---|
+| `ration.wheat_sub`, `_cover`; `ration.kero_sub`, `_cover` | wheat and kerosene on the ration card: the price cut and the share of buyers on the card (D-253); paid by the Food Security Corporation | 0, 0.6; 0, 0.5 (a halt choice) |
+| `fsc.spv_on`, `fsc.handling` | the Corporation as a special-purpose company with depots and a balance sheet (D-254); handling cost on rice issued | on from 1963-01; 0.06 |
+| `credit.max_growth` | the banks' credit-growth ceiling a year (below 0 = 0.18); financial deepening raises it | -1 |
+| `credit.cap_all` | every lending route keeps to that ceiling (D-255, a fault fix) | on from 1963-01 |
+| `tax.resid_on`, `tax.resid_rate`, `tax.resid_corp_cut` | stamps, vehicles, land revenue and other duties as a levy on household spending (D-256, a fault fix); `tax.resid_rate` is the Budget's rate for those heads, `tax.corp_rate` the company tax | on from 1963-01; 0.0129; 0.5 |
+| `firms.pool_payout`, `firms.pool_keep_dep` | the small-firm pools' payout share (forced saving, the fast road), and their keeping depreciation | -1 (as boot), 0 |
+| `labour.women_on`, `labour.index_scale`, `tfp.trade_scale` | women joining a tight labour market, wage indexation's strength, trade-scale productivity (fast-road package) | 0, 1, 0 |
+| `trade.margin_b2b_on`, `bank.fisim_on`, `svc.b2b_on`, `hh.engel_hosp` | the services builds (D-250 to D-252): margins by source, bank output from loans and deposits, business service purchases, the hospitality tilt | off (bank output: 1964 builds A10) |
+| `export.book_kerala`, `construction.bridge_loan`, `credit.chitty_on` | Kerala's own export lines, project finance, the chitty channel | policy choices (D-238, D-240, D-243) |
+
 Routes, the levers' weak spots and the card recipes are in [v3-rust-notes.md](v3-rust-notes.md).

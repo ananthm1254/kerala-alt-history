@@ -409,10 +409,13 @@ pub struct Payout {
 pub fn profit_payout(cfg: &CompiledConfig, c: &CompanyState, levers: &[f64], interest: f64, amortisation: f64) -> Payout {
     // D-96: profit is struck after depreciation (`firms.profit_after_depreciation`), so replacement is funded from
     // the cash it leaves in the company instead of being paid out.
-    let gross = cfg.firms.sme_pool_gross_profit && c.kind == 3;
+    // A14 (`firms.pool_keep_dep`): the pools keep depreciation for replacement, as other companies do.
+    let gross = cfg.firms.sme_pool_gross_profit && c.kind == 3 && levers[cfg.core.pool_keep_dep] <= 0.5;
     let dep = if cfg.firms.profit_after_depreciation && !gross { depreciation_charge(cfg, c) } else { 0.0 };
     let pretax = (c.op_cash - interest - dep).max(0.0);
-    let tax = pretax * (levers[cfg.core.corp_rate] * cfg.firms.corp_tax_by_kind.get(c.kind as usize).copied().unwrap_or(0.0)).clamp(0.0, 1.0);
+    // A7 (`tax.resid_on`): the residual heads leave the profit tax for household spending.
+    let cut = if levers[cfg.core.resid_on] > 0.5 { 1.0 - levers[cfg.core.resid_corp_cut].clamp(0.0, 1.0) } else { 1.0 };
+    let tax = pretax * cut * (levers[cfg.core.corp_rate] * cfg.firms.corp_tax_by_kind.get(c.kind as usize).copied().unwrap_or(0.0)).clamp(0.0, 1.0);
     // Nothing is paid out of money the company does not hold.
     let free = (c.deposits - interest - amortisation - tax).max(0.0);
     // D-242 (`firms.pool_payout`): the small-firm pools' payout share, and no sweep of their cash.

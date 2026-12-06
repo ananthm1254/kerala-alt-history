@@ -84,6 +84,28 @@ pub fn credit_room_with(
     repaid: Option<&[f64]>,
     uncapped: bool,
 ) -> Vec<f64> {
+    credit_room_book(cfg, ledger, fin, levers, repaid, uncapped, None)
+}
+
+/// Each bank's loan book under the ceilings (loans less what the development bank refinanced), for `credit_room_book`.
+pub fn bank_book(fin: &FinanceState) -> Vec<f64> {
+    (0..fin.banks.len())
+        .map(|b| (bank_loans(fin, b) - fin.dfi_outstanding.get(b).copied().unwrap_or(0.0).max(0.0)).max(0.0))
+        .collect()
+}
+
+/// `credit_room_with`, with the growth ceiling counted from `book0`, each bank's book at the start of the month (A14,
+/// `credit.cap_all`): every route of the month shares one month's growth instead of each taking a month's growth on the book
+/// as the routes before it left it.
+pub fn credit_room_book(
+    cfg: &CompiledConfig,
+    ledger: &LedgerMatrix,
+    fin: &FinanceState,
+    levers: &[f64],
+    repaid: Option<&[f64]>,
+    uncapped: bool,
+    book0: Option<&[f64]>,
+) -> Vec<f64> {
     let f = &cfg.finance;
     let (crr, slr) = (levers[cfg.core.crr].clamp(0.0, 1.0), levers[cfg.core.slr].clamp(0.0, 1.0));
     let total_dep = deposits(ledger);
@@ -112,7 +134,10 @@ pub fn credit_room_with(
                     } else {
                         0.0
                     };
-                    room.min((monthly * loans).max(f.credit_growth_floor * dep) + rollover)
+                    match book0.and_then(|v| v.get(b)) {
+                        Some(&b0) => room.min(((monthly * b0).max(f.credit_growth_floor * dep) + rollover + b0 - loans).max(0.0)),
+                        None => room.min((monthly * loans).max(f.credit_growth_floor * dep) + rollover),
+                    }
                 }
                 None => room,
             }

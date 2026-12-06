@@ -1091,6 +1091,9 @@ pub struct MonthlyOutput {
     pub rev_corp_tax: f64,
     pub rev_soe_dividends: f64,
     pub rev_excise: f64,
+    /// A7 (`tax.resid_on`): the residual heads (stamps, motor vehicles, land revenue, other duties) on household spending, Rs lakh.
+    #[serde(default)]
+    pub rev_resid: f64,
     pub gov_transfers: f64,
     /// Milestone 9C: the paid part of the ration's in-kind foodgrain (`ration.inkind_share`), Rs lakh.
     pub gov_inkind_paid: f64,

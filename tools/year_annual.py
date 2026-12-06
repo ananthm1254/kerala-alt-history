@@ -80,7 +80,7 @@ def rs_year(data: dict, year: int) -> dict | None:
     expo, impo, aid = ind("export_total_lakh"), o("import_value"), o("ext_aid_grant")
     ca = expo - (impo + o("construction_fx")) + remit + aid - o("ext_interest")      # as `annual_rs`: the turnkey machinery Plan projects pay abroad counts as imports (V3-291)
     return {"rev": o("fiscal_revenue"), "spend": o("fiscal_expenditure"), "bal": o("fiscal_balance"), "expo": expo, "impo": impo, "constr_fx": o("construction_fx"),
-            "remit": remit, "ca": ca, "taxes": sum(o(k) for k in ("rev_hh_tax", "rev_sales_tax", "rev_tariff", "rev_corp_tax", "rev_excise")),
+            "remit": remit, "ca": ca, "taxes": sum(o(k) for k in ("rev_hh_tax", "rev_sales_tax", "rev_tariff", "rev_corp_tax", "rev_excise", "rev_resid")),
             "public_debt": last["out"]["public_debt"], "ext_debt": last["out"]["ext_debt"], "reserves": last["out"]["fx_reserves"],
             "deposits": last["out"]["banks"].get("deposits"), "loans": last["out"]["banks"].get("loans"), "bank_equity": last["out"]["banks"].get("equity"),
             "real_gdp": o("real_gdp"), "cpi_rel_dec": last["out"]["cpi"], "gini": (last.get("annual_rs") or {}).get("gini_between_cells"),

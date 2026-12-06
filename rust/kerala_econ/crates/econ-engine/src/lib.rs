@@ -861,6 +861,10 @@ impl Engine {
         capital::foreign_investment(cfg, st, levers, &mut m, power, lost_days.iter().sum());
         // Construction projects: crew, machinery and design at the speed crew and money allow.
         let mut w = works::Works { seed: self.seed, company_plant: levers[cfg.core.cons_plant_fix] > 0.5, bridge: levers[cfg.core.cons_bridge] > 0.5, ..Default::default() };
+        if levers[cfg.core.credit_cap_all] > 0.5 {
+            m.book0 = fin::bank_book(&st.finance);
+            w.bridge_room = fin::credit_room_book(cfg, &st.ledger, &st.finance, levers, None, false, Some(&m.book0));
+        }
         if works_on {
             works::start_month(cfg, st, &mut m, &mut w);
         }
@@ -1123,7 +1127,7 @@ impl Engine {
 
         // 6. Goods settlement.
         st.ledger.transfer(Hh, Firm, Dep, hr.market_net);
-        st.ledger.transfer(Hh, Gov, Dep, hr.sales_tax);
+        st.ledger.transfer(Hh, Gov, Dep, hr.sales_tax + hr.resid_tax);
         // A1: the card's subsidy on wheat and kerosene is paid to the sellers (households paid the market price less it): by the Food
         // Security Corporation (a memo account in the Government row) when it is on, else by the Treasury.
         st.ledger.transfer(Gov, Hh, Dep, hr.ration_x);
@@ -1500,7 +1504,7 @@ impl Engine {
             month,
             cpi: st.cpi,
             cpi_yoy,
-            fiscal_revenue: inc.tax + hr.sales_tax + hr.ration_paid + tariff_paid + export_duty + slide_duty
+            fiscal_revenue: inc.tax + hr.sales_tax + hr.resid_tax + hr.ration_paid + tariff_paid + export_duty + slide_duty
                 + m.corp_tax + m.soe_dividends + m.ext_grant + m.rbk_remit
                 + excise,
             fiscal_expenditure: public + gov_goods + procurement + subsidy_paid + hr.ration_x + export_sub_paid + m.gov_interest + m.gov_grants
@@ -1608,6 +1612,7 @@ impl Engine {
         out.rev_corp_tax = m.corp_tax;
         out.rev_soe_dividends = m.soe_dividends;
         out.rev_excise = excise;
+        out.rev_resid = hr.resid_tax;
         out.gov_transfers = transfers;
         out.gov_inkind_paid = inkind_paid;
         out.ration_issued = d.ration_total;

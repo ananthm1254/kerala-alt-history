@@ -204,6 +204,14 @@ pub struct CoreLevers {
     pub fsc_takeover: usize,
     /// A1b (user 2026-12-07): the Food Security Corporation as a special-purpose company; its depots' handling share.
     pub fsc_spv: usize,
+    /// A14 (1963 builds): every term-lending route keeps to the banks' credit-growth ceiling.
+    pub credit_cap_all: usize,
+    /// A14 (1963 builds): the small-firm pools strike profit after depreciation.
+    pub pool_keep_dep: usize,
+    /// A7 (1963 builds): the residual heads on household spending (`tax.resid_on`, `_rate`, `_corp_cut`).
+    pub resid_on: usize,
+    pub resid_rate: usize,
+    pub resid_corp_cut: usize,
     pub fsc_handling: usize,
     pub cover_excl_settled: usize,
     pub default_wave: usize,
@@ -464,7 +472,7 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 245] = [
+const ENGINE_LEVERS: [(&str, f64); 250] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -752,6 +760,21 @@ const ENGINE_LEVERS: [(&str, f64); 245] = [
     // (Treasury-guaranteed) and depots and godowns (the warehousing line: staff, capacity, investment); the Treasury keeps the memo
     // account's bonds. Its depots handle `fsc.handling` of the value of the rice it issues (ESTIMATE 0.06: storage, transport to the
     // shops and the shops' commission). 0 = the memo account (as in 1962).
+    // A14 (1963 builds; engine fault): replacement credit, ordered projects and the project bridge loans (D-240) lent outside the banks'
+    // credit-growth ceiling (`credit.max_growth`, 18% a year net), so bank loans grew 40-48% a year from 1963 (peers' fastest single
+    // year in the 1960s: Ceylon +31% in 1968, Malaysia +27% in 1961). 1 = they share the capped room. 0 = as before.
+    ("credit.cap_all", 0.0),
+    // A14 (1963 builds; engine fault): the small-firm pools paid out profit before depreciation (D-114), so all their replacement
+    // was bank credit (about 300-390 a month in 1963 against repayments of about 60). 1 = they keep depreciation for replacement.
+    ("firms.pool_keep_dep", 0.0),
+    // A7 (1963 builds; engine fault): the corporation tax head also carries v3's residual heads (stamps and registration, motor
+    // vehicles, land revenue, other duties; D-171) but was levied on company profit after interest, so it fell from 2.0% to 1.4% of GDP
+    // 1963-72 as loan books grew (buoyancy 0.43; peers: Ceylon about 0.74, Malaysia about 1.56). 1 = the residual part is levied at
+    // `tax.resid_rate` on taxable household spending (like the sales tax, reported apart), and the profit tax is cut by
+    // `tax.resid_corp_cut`, the share of the head that was residual.
+    ("tax.resid_on", 0.0),
+    ("tax.resid_rate", 0.0),
+    ("tax.resid_corp_cut", 0.5),
     ("fsc.spv_on", 0.0),
     ("fsc.handling", 0.06),
     ("ration.wheat_sub", 0.0),
@@ -1154,6 +1177,11 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         fsc_grant: lever("fsc.grant_lakh")?,
         fsc_takeover: lever("fsc.debt_takeover_lakh")?,
         fsc_spv: lever("fsc.spv_on")?,
+        credit_cap_all: lever("credit.cap_all")?,
+        pool_keep_dep: lever("firms.pool_keep_dep")?,
+        resid_on: lever("tax.resid_on")?,
+        resid_rate: lever("tax.resid_rate")?,
+        resid_corp_cut: lever("tax.resid_corp_cut")?,
         fsc_handling: lever("fsc.handling")?,
         cover_excl_settled: lever("fx.cover_excl_settled")?,
         default_wave: lever("bank.default_wave")?,

@@ -81,7 +81,7 @@ pub fn income(
 
 /// Consumer price of each good: domestic price plus sales tax where it applies.
 pub fn consumer_prices(cfg: &CompiledConfig, price: &[f64], levers: &[f64]) -> Vec<f64> {
-    let rate = levers[cfg.core.sales_rate];
+    let rate = levers[cfg.core.sales_rate] + resid_rate(cfg, levers);
     cfg.goods
         .iter()
         .enumerate()
@@ -94,6 +94,11 @@ pub fn consumer_prices(cfg: &CompiledConfig, price: &[f64], levers: &[f64]) -> V
 const RATION_X: [&str; 2] = ["wheat_grains", "refined_fuels"];
 
 /// A1: the card's subsidy on good `g` as a share of its market price, averaged over a household's purchases (subsidy x cover).
+/// A7 (`tax.resid_on`): the residual heads' rate on taxable household spending (0 when off).
+pub fn resid_rate(cfg: &CompiledConfig, levers: &[f64]) -> f64 {
+    if levers[cfg.core.resid_on] > 0.5 { levers[cfg.core.resid_rate].max(0.0) } else { 0.0 }
+}
+
 pub fn ration_x_rate(cfg: &CompiledConfig, levers: &[f64], g: usize) -> f64 {
     RATION_X
         .iter()
@@ -413,6 +418,8 @@ pub struct Realised {
     pub ration_paid: f64,
     /// A1: the Treasury's subsidy on wheat and kerosene sold on the card.
     pub ration_x: f64,
+    /// A7: the residual heads collected on taxable spending (inside the consumer price, apart from the sales tax).
+    pub resid_tax: f64,
     pub need_spend: Vec<f64>,
 }
 
@@ -427,6 +434,7 @@ pub fn realise(
 ) -> Realised {
     let b = &cfg.buffer;
     let cons = consumer_prices(cfg, &st.good_price, levers);
+    let resid = resid_rate(cfg, levers);
     let p_floor = floor_price(cfg, &cons, levers);
     let issue_rel = levers[cfg.core.ration_price];
     let ration_need = cfg.needs.iter().position(|n| n.ration_good.is_some());
@@ -444,6 +452,7 @@ pub fn realise(
         sales_tax: 0.0,
         ration_paid: 0.0,
         ration_x: 0.0,
+        resid_tax: 0.0,
         need_spend: vec![0.0; cfg.needs.len()],
     };
     for i in 0..N_CELLS {
@@ -461,7 +470,9 @@ pub fn realise(
             r.market_net += net;
             let sub = units * st.good_price[g] * ration_x_rate(cfg, levers, g);
             r.ration_x += sub;
-            r.sales_tax += gross - net + sub;
+            let res = if cfg.goods[g].sales_taxable { net * resid } else { 0.0 };
+            r.resid_tax += res;
+            r.sales_tax += gross - net + sub - res;
             r.need_spend[n] += gross;
             spent += gross;
             weighted += gross * cons[g] / cfg.goods[g].base_price;
