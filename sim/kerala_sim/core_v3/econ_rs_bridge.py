@@ -123,6 +123,9 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     # D46 (V3-372, D-231): export-led investment
     ("export.inv_on", "export.inv_on", "switch"),
     ("construction.company_plant_fix", "construction.company_plant_fix", "switch"),
+    ("export.fund_gap", "export.fund_gap", "switch"),
+    ("export.book_wide", "export.book_wide", "switch"),
+    ("credit.export_rate", "credit.export_rate", "set"),
     ("export.alpha_x", "export.alpha_x", "switch"),
     ("export.risk_x", "export.risk_x", "switch"),
     ("export.access_growth_light", "export.access_growth_light", "switch"),

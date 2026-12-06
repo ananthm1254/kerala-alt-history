@@ -315,6 +315,10 @@ pub struct CoreLevers {
     pub xi_on: usize,
     /// D-232: `construction.company_plant_fix`.
     pub cons_plant_fix: usize,
+    /// D48 (D-233).
+    pub xi_fund_gap: usize,
+    pub xi_wide: usize,
+    pub xi_credit: usize,
     pub xi_alpha: usize,
     pub xi_risk: usize,
     pub xi_ag_light: usize,
@@ -407,7 +411,7 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 180] = [
+const ENGINE_LEVERS: [(&str, f64); 183] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -607,6 +611,16 @@ const ENGINE_LEVERS: [(&str, f64); 180] = [
     // D-232 (growth analysis F4): a company's project built under a civil or civic archetype (port, grid, water, hotels, shops, private
     // schools and hospitals) becomes the company's plant of its recipe when it finishes; 0 = the old rule, under which it added nothing.
     ("construction.company_plant_fix", 0.0),
+    // D48 (D-233): the export-led manufacturing road, off by default. `export.fund_gap` 1 = a line whose export pull is positive orders
+    // its whole plant gap (already held to the growth cap and the small-base floor) instead of `invest_kappa x pull` of its existing
+    // plant, so a small line can grow; `export.book_wide` 1 = the new-industry lines with no 1962 plant (gloves, consumer electronics, chip
+    // assembly, pharmaceuticals, auto components; `econ_world::BOOK_WIDE`) join the export book.
+    ("export.fund_gap", 0.0),
+    ("export.book_wide", 0.0),
+    // D48 (D-233, M3): the preferential export credit rate, a year (below 0: off). Export-pulled plant and pioneers are judged at this rate
+    // instead of the term lending rate, and the Treasury pays the banks the difference on the export-pulled plant's book value
+    // (`export_subsidy_paid`), as Korea's export loans at 6.5% when ordinary loans cost 26% (1965-72).
+    ("credit.export_rate", -1.0),
     // 1963 builds W2 (D-219): the Plan ledger. `plan.ledger_on` 1 states the Plan as `plan.target_gdp_share` of the month's GDP
     // (`plan.mode` 0) or as `plan.envelope_crore_5yr` Rs crore of 1962 over five years from month index `plan.start_idx`, phased by
     // `plan.phase_1..5` (1), times `plan.scale`; allocated over nine classes (`plan.alloc.<class>`); `plan.quality` / the class's
@@ -1067,6 +1081,9 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         dfi_crowd: lever("credit.dfi.crowd_in")?,
         xi_on: lever("export.inv_on")?,
         cons_plant_fix: lever("construction.company_plant_fix")?,
+        xi_fund_gap: lever("export.fund_gap")?,
+        xi_wide: lever("export.book_wide")?,
+        xi_credit: lever("credit.export_rate")?,
         xi_alpha: lever("export.alpha_x")?,
         xi_risk: lever("export.risk_x")?,
         xi_ag_light: lever("export.access_growth_light")?,

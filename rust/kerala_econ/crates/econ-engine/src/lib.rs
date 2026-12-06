@@ -788,7 +788,10 @@ impl Engine {
         {
             // D46 (D-231): the export margin, its pull, the access ceiling and the pioneer candidates, before the book prices its orders.
             let (_, term_rate) = fin::lending_rates(cfg, levers, 0.0);
-            xinv::update(cfg, st, levers, &quote, &order_cost, term_rate - pi_year);
+            // D48 (D-233): with `credit.export_rate` the export lines are judged at the preferential rate.
+            let xr = levers[cfg.core.xi_credit];
+            let gap_x = if xr >= 0.0 { (term_rate - xr).max(0.0) } else { 0.0 };
+            xinv::update(cfg, st, levers, &quote, &order_cost, term_rate - pi_year - gap_x);
         }
         let orders = world::export_orders(cfg, st, levers, &quote, &order_cost);
 
@@ -1169,6 +1172,16 @@ impl Engine {
         st.world.clearing_bal += clearing_net;
         st.ledger.transfer(Firm, Gov, Dep, tariff_paid + export_duty + slide_duty);
         st.ledger.transfer(Gov, Firm, Dep, subsidy_paid);
+        {
+            // D48 (D-233): the export credit's interest subsidy, paid to the firms (their banks' lower rate) on the export-pulled plant.
+            let xr = levers[cfg.core.xi_credit];
+            if xr >= 0.0 && st.xinv.kx.len() == cfg.recipes.len() {
+                let (_, term_rate) = fin::lending_rates(cfg, levers, 0.0);
+                let gap_x = (term_rate - xr).max(0.0);
+                let book: f64 = (0..cfg.recipes.len()).map(|r| st.xinv.kx[r] * firms::capital_per_unit(cfg, r)).sum();
+                export_sub_paid += gap_x * book * st.cpi / 12.0;
+            }
+        }
         st.ledger.transfer(Gov, Firm, Dep, export_sub_paid);
         st.firm_surplus = hr.market_net + gov_goods + procurement + export_value + subsidy_paid + export_sub_paid
             - import_cost - tariff_paid - export_duty - slide_duty - p.wage_bill + india_settle;
@@ -1555,7 +1568,7 @@ impl Engine {
         out.pf_withdrawn = m.pf_withdrawn;
         out.plan_fx_import = m.plan_fx_import;
         out.ext_short_debt = st.book.short_debt;
-        out.export_book_orders = (0..cfg.recipes.len()).filter(|&i| world::book_row(cfg, i).is_some()).map(|i| orders[i]).sum();
+        out.export_book_orders = (0..cfg.recipes.len()).filter(|&i| world::book_row(cfg, levers, i).is_some()).map(|i| orders[i]).sum();
         out.cover_surplus_run = st.book.surplus_run as f64;
         out.cover_surplus_flag = if levers[cfg.core.surplus_halt] > 0.0 && st.book.surplus_run >= 6 { 1.0 } else { 0.0 };
         out.ext_prepaid_short = m.ext_prepaid_short;

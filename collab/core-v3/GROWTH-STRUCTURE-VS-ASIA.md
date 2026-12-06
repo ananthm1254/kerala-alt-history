@@ -184,3 +184,69 @@ may be a bug, and either can cost growth on its own.
 - Accumulation and TFP: A. Young, "The Tyranny of Numbers", QJE 110(3), 1995; NBER w4680 (https://www.nber.org/papers/w4680). The
   Korean manufacturing TFP figure (3.0% a year, 1966-90) is from a secondary review; check the original table before citing it on a page.
 - Malaysia's export shares: `sim/design/D47-asian-export-recipes.md` section 1.
+
+## 7. Built and measured (2026-12-06, same session)
+
+The user's aim (2026-12-06): "make the engine behave to provide a possibility of these growth paths, not that it needs to in the year run".
+So every road is a lever that is off by default; only the bug fix is on.
+
+**F4 was a bug (D-232, V3-373, on from 1963-01).**
+- A company project built under a civil or civic archetype (port, grid lines, water, hotels, shops, private schools and hospitals) was
+  paid for and added no plant.
+- Package (a): growth 4.5% → 5.0%, unemployment in 1972 8.4% → 5.0%, ICOR 5.7 → 5.2, CPI 1.38 → 1.53. Port Trust plant 674 → 941 (was
+  falling to 515); power board 728 → 1,534.
+
+**F5 is minor (quirk, not fixed).** The input "bottlenecks" are a month-to-month restocking sawtooth (cement, textiles and the smelter
+swing 5-8% around their level). The 0.999 threshold counts every dip. The cost is about 0.1% of GDP.
+
+**The export pull was dormant because of a design limit, not policy.** With D46 alone a line's export investment was `invest_kappa` x pull
+x its *existing* plant. Garments, with 3 units of plant and a 43% export return, could add about 0.03 units a month.
+
+**D48 levers (D-233, V3-374), all off by default:**
+- `export.fund_gap`: a small line orders its whole gap.
+- `export.book_wide`: gloves, chip assembly, consumer electronics, pharmaceuticals and auto components join the export book.
+- `credit.export_rate`: preferential export credit, its interest subsidy paid by the Treasury.
+
+**Results, package (a) with the fix, 1963-72.** The light lines (garments, gloves, electronics, chip assembly, pharmaceuticals, auto
+parts) are opened from 1964.
+
+| Variant | Growth | ICOR | Exports % GDP | Manufactures % of exports | Garments / gloves / electronics, units a month in 1972 | CPI 1972 | Reserves (months) |
+|---|---|---|---|---|---|---|---|
+| package (a) | 5.0 | 5.2 | 20 | 12 | 20 / 0 / 0 | 1.53 | 11.5 |
+| + lines, FTZ, fund_gap, book_wide | 4.9 | 5.4 | 23 | 20 | 17 / 200 / 2 | 1.38 | 12.4 |
+| + export credit at 3% | 4.9 | 5.6 | 24 | 30 | 100 / 267 / 99 | 1.53 | 12.9 |
+| + crawl PPP 1.0, access and max growth 0.6 | 4.9 | 5.8 | 25 | 31 | 132 / 247 / 123 | 1.72 | 13.2 |
+| + learning from exports x2.5, mfg TFP cap 0.08 | 5.0 | 5.7 | 26 | 32 | 154 / 238 / 144 | 1.69 | 13.2 |
+| export credit mix + 15% devaluation | 4.8 | 7.2 | 25 | 28 | 141 / 166 / 104 | 2.30 | 17.6 |
+| strongest mix + 20% devaluation | 4.7 | 7.8 | 26 | 28 | 146 / 140 / 89 | 2.72 | 19.0 |
+
+**The road now opens:**
+- manufactures reach 30% of exports (Korea's were most of its exports);
+- first factories fire;
+- new industries start.
+
+**But growth does not rise yet.** The lines plateau at 100-270 units a month (about 2% of GDP; Korea's export manufactures were about 15%
+by 1972). Three causes, from month-by-month traces of each line's margin:
+
+1. **The wage-cost squeeze.** Unit cost rises about 17% by 1971 (wages outrun productivity) while the export price is flat, so the export
+   return falls under the hurdle. This holds even with the learning term raised (TFP growth 1.3% → 1.5%).
+   - Korea held unit labour cost down: productivity in export plants rose about 3% a year, and the won was devalued repeatedly.
+   - Missing: TFP that is specific to a line and rises with its cumulative exports (a learning curve), in place of the economy-wide
+     bounded rule.
+2. **Devaluation turns into inflation.** A 15-35% devaluation lifts CPI to 2.3-2.7 by 1972. With the crawl following prices, the real
+   rate gain is gone in about three years.
+   - Missing (or a policy): a wage and price pact, or a slower pass-through, as Korea's and Taiwan's tight money gave. The engine has
+     `labour.*` and the pass-through levers; test a tripartite pact at the halt.
+3. **Lenders' gates for small firms.** The gap is ordered, but the investor pool's own funds, leverage and coverage tests (on thin
+   margins) refuse much of it. Korea's export loans came with the letter of credit as collateral.
+   - Missing: export orders as collateral (`underwrite` counting a share of the order book's revenue).
+
+Not yet built: M2 (the absorption rule; reserves still 12-19 months) and M4 (interest-elastic saving), as the analysis says. These matter
+once (1) to (3) let the lines scale.
+
+**Next (proposed):**
+- (1) a learning curve by line;
+- (3) order-book collateral;
+- then M2;
+- each behind a lever, off by default;
+- rerun this table.

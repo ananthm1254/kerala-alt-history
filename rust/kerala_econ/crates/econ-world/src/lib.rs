@@ -424,7 +424,7 @@ pub fn export_orders(cfg: &CompiledConfig, st: &EconState, levers: &[f64], q: &Q
         if book && st.unlocked.contains(&i) {
             // Only lines a policy opened (a development path or `mfg.avail.*`) are the export drive; an ordinary 1961 plant expanding for the
             // home market is not (the book hurt size 1's growth by 0.55 points when it counted all added capacity).
-            if let Some(row) = book_row(cfg, i) {
+            if let Some(row) = book_row(cfg, levers, i) {
                 // A19 (D-225): the profit-gated order book on capacity added since the book opened.
                 out[i] = book_orders(cfg, st, levers, q, unit_cost, i, row, gate);
                 continue;
@@ -458,6 +458,16 @@ pub const BOOK: [(&str, f64, usize); 9] = [
     ("metal_fab_workshop", 0.25, 3),
     ("travancore_tio2_plant", 0.45, 3),
 ];
+/// D48 (D-233, `export.book_wide`): the new-industry lines that join the book, all light manufactures. chi is the export orientation of
+/// added plant (ESTIMATE: gloves and chip assembly sold almost all abroad, as in Malaysia's FTZs; consumer electronics, drugs and auto parts
+/// about half or less). Only lines with no 1962 plant, so no base exports move from the CET to the book.
+pub const BOOK_WIDE: [(&str, f64, usize); 5] = [
+    ("latex_glove_line", 0.85, 3),
+    ("penang_osat_pkg", 0.95, 3),
+    ("keltron_consumer_elec", 0.50, 3),
+    ("pharma_formulation", 0.40, 3),
+    ("auto_components_plant", 0.40, 3),
+];
 /// World-demand groups: (name, world demand growth a year [Neon's table; already the income elasticity times world growth, so the
 /// elasticity is not applied again], Kerala's competitive supply elasticity of orders to the margin abroad over unit cost).
 pub const BOOK_GROUPS: [(&str, f64, f64); 4] = [
@@ -473,9 +483,10 @@ pub const BOOK_GROUPS: [(&str, f64, f64); 4] = [
 ];
 
 /// The book row of a recipe, if it has one and its good can be sold abroad.
-pub fn book_row(cfg: &CompiledConfig, r: usize) -> Option<(f64, usize)> {
+pub fn book_row(cfg: &CompiledConfig, levers: &[f64], r: usize) -> Option<(f64, usize)> {
     let rec = &cfg.recipes[r];
-    let row = BOOK.iter().find(|x| x.0 == rec.id)?;
+    let wide = levers[cfg.core.xi_wide] > 0.5;
+    let row = BOOK.iter().chain(BOOK_WIDE.iter().filter(|_| wide)).find(|x| x.0 == rec.id)?;
     let g = &cfg.goods[rec.output];
     (rec.mode == econ_config::Mode::DemandLed && g.exportable && cfg.world.of_good[rec.output].is_some()).then_some((row.1, row.2))
 }
@@ -497,7 +508,7 @@ pub fn book_update(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64]) {
     }
     let now = st.month_idx as i32;
     for r in 0..nr {
-        if st.book.active_since[r] < 0 && book_row(cfg, r).is_some() && st.unlocked.contains(&r) && st.rec_capacity[r] > st.book.cap0[r] + TINY {
+        if st.book.active_since[r] < 0 && book_row(cfg, levers, r).is_some() && st.unlocked.contains(&r) && st.rec_capacity[r] > st.book.cap0[r] + TINY {
             st.book.active_since[r] = now;
         }
     }

@@ -519,7 +519,8 @@ pub fn desired_x(cfg: &CompiledConfig, companies: &[CompanyState], util: &[f64],
                     let cpu = capital_per_unit(cfg, i);
                     let wanted = gap * cap / total_cap[i] * cpu;
                     let by_pull = book * (f.invest_kappa * pull_x * levers[cfg.core.invest_scale]).clamp(0.0, f.max_monthly_invest);
-                    export = wanted.min(by_pull);
+                    // D48 (D-233, `export.fund_gap`): a line with a positive pull orders its whole gap (held to the growth cap upstream).
+                    export = if levers[cfg.core.xi_fund_gap] > 0.5 { wanted } else { wanted.min(by_pull) };
                     expansion += export;
                 }
             }

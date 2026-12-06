@@ -8248,6 +8248,21 @@ levers:
     changes:
     - from: 1963-01
       value: 1
+  export.fund_gap:
+    note: "D48 (D-233; econ_rs.mode 2; the export-led manufacturing road, a Plan-halt policy choice): 1 = an open export line whose export pull is positive orders its whole plant gap (held to export.max_growth and the small-base floor), so a small or new line can grow; 0 = the D46 rule, investment of invest_kappa x pull of the line's existing plant, under which a line of a few units stays a few units. Off by default"
+    tier: policy
+    unit: switch
+    value: 0
+  export.book_wide:
+    note: "D48 (D-233; econ_rs.mode 2): 1 = the new-industry lines with no 1962 plant (latex gloves, chip assembly, consumer electronics, pharmaceutical formulation, auto components) join the export order book, with its export pull and pioneers, once opened (mfg.avail.* or a path); 0 = they export only a fixed share of output. Off by default"
+    tier: policy
+    unit: switch
+    value: 0
+  credit.export_rate:
+    note: "D48 (D-233; econ_rs.mode 2; a Plan-halt policy choice): the preferential interest rate on export credit, a year; export lines and their pioneer plants are judged at it instead of the term lending rate, and the Treasury pays the difference on the export-pulled plant (in export_subsidy_paid and fiscal expenditure). Below 0 = off (default). Precedent: Korea's export loans at 6.5% while ordinary loans cost 26% (1966-72)"
+    tier: policy
+    unit: /yr
+    value: -1.0
   export.inv_on:
     note: "D46 (export-led investment, D-231, V3-372; econ_rs.mode 2): 1 = export margin pulls investment: for each open, unlocked book line the export profit (the net export price less live unit cost, on the home profit's basis) adds an expansion wish on incremental capacity up to the market-access ceiling (projected over the build time), price takers only; pioneer plants for open lines with no plant; lenders weigh the export margin; the FDI pool and the development bank (with the export test) favour export lines. Needs trade.eo_book_on. OFF before 1963-01"
     tier: policy

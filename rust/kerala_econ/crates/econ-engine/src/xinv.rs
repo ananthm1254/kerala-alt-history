@@ -95,7 +95,7 @@ pub fn update(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], q: &worl
     let hurdle = levers[l.xi_hurdle];
     let gate = world::book_gate(cfg, st, levers);
     for r in 0..nr {
-        let Some((chi, group)) = world::book_row(cfg, r) else { continue };
+        let Some((chi, group)) = world::book_row(cfg, levers, r) else { continue };
         if !st.unlocked.contains(&r) {
             continue;
         }
@@ -172,7 +172,7 @@ pub fn update(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], q: &worl
             continue;
         }
         let a = st.xinv.access[r];
-        let Some(row) = world::book_row(cfg, r) else { continue };
+        let Some(row) = world::book_row(cfg, levers, r) else { continue };
         if a <= 0.0 || st.book.active_since[r] < 0 {
             st.xinv.fill[r] = 0.0;
             continue;
