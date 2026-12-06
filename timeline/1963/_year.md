@@ -91,8 +91,9 @@ Answer by letter and option ("C1 (a)"), or **"approve as recommended"** for the 
 
   The CPK's Kudikidappukar Bill stays in select committee.
 - **What the Third Plan can do** (look-ahead, `collab/core-v3/THIRD-PLAN-LOOKAHEAD-1963-72.md` 6D, from the approved 1962, not canon):
-  - package (a) gives about 5.2% real growth a year to 1972 (engine real output index; build close-out, rechecked 2026-12-06), with real income per head up 30%, unemployment 8.2% and prices +42%;
-  - the fast road (D49, women's entry) gives about 6.6-7.0%, and the Second Plan's level about 2.0%;
+  - package (a) gives about 5.2% real growth a year to 1972 (engine real output index; build close-out, rechecked 2026-12-06), with real income per head up 31%, unemployment 7.6% and consumer prices +15% (December 1962 to December 1972; rerun with this
+    session's fixes);
+  - the fast road (package (a) with the D49 levers) gives about 7.1%, and the Second Plan's level about 3.9%;
   - under package (a) cover rises to 12 months: reserves pile up (an open fault, 1964 builds).
 
 ### Links and levers in force at 1 January 1963
