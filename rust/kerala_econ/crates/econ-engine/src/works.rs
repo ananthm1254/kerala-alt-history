@@ -64,6 +64,8 @@ pub(crate) struct Works {
     pub scrapped: usize,
     pub scrapped_value: f64,
     pub material_fill: f64,
+    /// D-232: `construction.company_plant_fix` is on this month.
+    pub company_plant: bool,
 }
 
 /// Persons the running projects' crews need at full speed.
@@ -356,6 +358,12 @@ pub(crate) fn finish_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mon
                     if let Some(k) = owner {
                         firms::push_project_at(cfg, &mut st.finance.companies[k], recipe, real, 1, taluk);
                     }
+                }
+                cons::Finished::Works if w.company_plant && p.owner == 0 && p.recipe.is_some() => {
+                    // D-232: a company's civil or civic project (port, grid, water, hotels, shops, private schools and hospitals) is its plant.
+                    let recipe = p.recipe.unwrap();
+                    crate::xinv::note_finished(cfg, st, recipe, p.real_spent);
+                    firms::push_project_at(cfg, &mut st.finance.companies[p.company], recipe, p.real_spent, 1, p.taluk);
                 }
                 cons::Finished::Dwellings | cons::Finished::Works => {}
             }

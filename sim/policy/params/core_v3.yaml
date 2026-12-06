@@ -8240,6 +8240,14 @@ levers:
     changes:
     - from: 1963-01
       value: 1
+  construction.company_plant_fix:
+    note: "D-232 (growth analysis F4, bug fix; econ_rs.mode 2): 1 = a company's project built under a civil or civic construction archetype (the port, grid lines, water supply, hotels, shops, private schools and hospitals) becomes the company's plant of its recipe when it finishes; 0 = the 1962 rule, under which such projects were paid for and added no plant (the Port Trust spent 33,500 lakh in 1963-72 and its plant fell from 655 to 515 units). OFF before 1963-01 so the approved 1962 replays exactly"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1963-01
+      value: 1
   export.inv_on:
     note: "D46 (export-led investment, D-231, V3-372; econ_rs.mode 2): 1 = export margin pulls investment: for each open, unlocked book line the export profit (the net export price less live unit cost, on the home profit's basis) adds an expansion wish on incremental capacity up to the market-access ceiling (projected over the build time), price takers only; pioneer plants for open lines with no plant; lenders weigh the export margin; the FDI pool and the development bank (with the export test) favour export lines. Needs trade.eo_book_on. OFF before 1963-01"
     tier: policy

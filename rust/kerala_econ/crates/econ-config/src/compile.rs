@@ -313,6 +313,8 @@ pub struct CoreLevers {
     pub dfi_crowd: usize,
     /// D46 (D-231): export-led investment.
     pub xi_on: usize,
+    /// D-232: `construction.company_plant_fix`.
+    pub cons_plant_fix: usize,
     pub xi_alpha: usize,
     pub xi_risk: usize,
     pub xi_ag_light: usize,
@@ -405,7 +407,7 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 179] = [
+const ENGINE_LEVERS: [(&str, f64); 180] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -602,6 +604,9 @@ const ENGINE_LEVERS: [(&str, f64); 179] = [
     ("export.dfi_first", 1.0),
     ("export.chi_inc", 0.85),
     ("export.small_base_floor", 1.0),
+    // D-232 (growth analysis F4): a company's project built under a civil or civic archetype (port, grid, water, hotels, shops, private
+    // schools and hospitals) becomes the company's plant of its recipe when it finishes; 0 = the old rule, under which it added nothing.
+    ("construction.company_plant_fix", 0.0),
     // 1963 builds W2 (D-219): the Plan ledger. `plan.ledger_on` 1 states the Plan as `plan.target_gdp_share` of the month's GDP
     // (`plan.mode` 0) or as `plan.envelope_crore_5yr` Rs crore of 1962 over five years from month index `plan.start_idx`, phased by
     // `plan.phase_1..5` (1), times `plan.scale`; allocated over nine classes (`plan.alloc.<class>`); `plan.quality` / the class's
@@ -1061,6 +1066,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         land_feed: lever("tfp.land_feed")?,
         dfi_crowd: lever("credit.dfi.crowd_in")?,
         xi_on: lever("export.inv_on")?,
+        cons_plant_fix: lever("construction.company_plant_fix")?,
         xi_alpha: lever("export.alpha_x")?,
         xi_risk: lever("export.risk_x")?,
         xi_ag_light: lever("export.access_growth_light")?,

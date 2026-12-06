@@ -833,7 +833,7 @@ impl Engine {
         });
         capital::foreign_investment(cfg, st, levers, &mut m, power, lost_days.iter().sum());
         // Construction projects: crew, machinery and design at the speed crew and money allow.
-        let mut w = works::Works { seed: self.seed, ..Default::default() };
+        let mut w = works::Works { seed: self.seed, company_plant: levers[cfg.core.cons_plant_fix] > 0.5, ..Default::default() };
         if works_on {
             works::start_month(cfg, st, &mut m, &mut w);
         }
