@@ -1122,7 +1122,7 @@ class Legislature:
         n = self.counters["act"].get(str(y), 0) + 1
         self.counters["act"][str(y)] = n
         b.status, b.stage = "act", "act"
-        b.act_title = (B.numbered_act_title(b.title, y, [a["title"] for a in self.acts if a["year"] == y])      # V3-401 (A28): numbered in the order of assent
+        b.act_title = (B.numbered_act_title(b.title, y, [a["title"] for a in self.acts if a["year"] == y])      # V3-410 (A28): numbered in the order of assent
                        if getattr(self, "v3_act_titles", False) else B.act_title(b.title, y))
         b.act_no = f"Act {n} of {y}"
         b.log(iso, "act", f"assented to ({b.act_no})")

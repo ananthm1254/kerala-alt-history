@@ -53,7 +53,7 @@ class StateCapCore:
     def _inputs(self, sim) -> dict:
         s, h, m, L = sim.state, sim.state.hist, sim.m, sim.L
         soc = getattr(sim, "society", None)
-        lit = adult_literacy(sim, float(L("labour.literacy_fallback")))                       # V3-402 (A26)
+        lit = adult_literacy(sim, float(L("labour.literacy_fallback")))                       # V3-411 (A26)
         p_open = float(h.get("p_dom", np.ones(13))[0]) if "p_dom" in h else 1.0
         wedge = p_open / max(float(L("ration.price")) / max(s.cal.get("ration_price0", float(L("ration.price"))), 1e-9), 1e-9)
         cul = getattr(sim, "culture", None)

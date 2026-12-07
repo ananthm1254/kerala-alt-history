@@ -106,7 +106,7 @@ _ORD = ("", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", 
 
 
 def numbered_act_title(title: str, year: int, prior: list) -> str:
-    """V3-401 (A28): the Act's title numbered in the order of assent within the year. `prior` is the titles of the Acts of the year already assented to. The first Act of a
+    """V3-410 (A28): the Act's title numbered in the order of assent within the year. `prior` is the titles of the Acts of the year already assented to. The first Act of a
     name keeps it; an amending Act then reads '(Second Amendment)', '(Third Amendment)' ...; any other repeat reads '(No. 2)', '(No. 3)' ... before 'Act' ('Kerala Finance
     (No. 2) Act 1963'). A draft ordinal in the Bill's own title is dropped first, so the order is the assent's, not the draft's."""
     import re

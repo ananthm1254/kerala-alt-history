@@ -113,7 +113,7 @@ class LabourCore:
 
     # ------------------------------------------------------------------ inputs
     def _lit(self, sim) -> float:
-        return adult_literacy(sim, float(sim.L("labour.literacy_fallback")))               # V3-402 (A26)
+        return adult_literacy(sim, float(sim.L("labour.literacy_fallback")))               # V3-411 (A26)
 
     def _gov_blocs(self, sim) -> np.ndarray:
         pol = getattr(sim, "politics", None)

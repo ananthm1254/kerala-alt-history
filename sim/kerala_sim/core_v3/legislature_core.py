@@ -345,7 +345,7 @@ class LegislatureCore:
                                  "consensus_max": float(sim.L("leg.consensus.max_controversy"))}
         else:
             self.leg.__dict__.pop("v3_rules", None)
-        self.leg.v3_act_titles = "leg.act_titles.on" in sim.levers.t and float(sim.L("leg.act_titles.on")) > 0.0        # V3-401 (A28)
+        self.leg.v3_act_titles = "leg.act_titles.on" in sim.levers.t and float(sim.L("leg.act_titles.on")) > 0.0        # V3-410 (A28)
         self.leg.v3_flag_pmb = "gov.flag_only" in sim.levers.t and float(sim.L("gov.flag_only")) > 0.0     # V3-395 (A27)
         self.leg.step((y, mo), sim.rng("legislature"), [])
         for pf in self.leg.__dict__.pop("pmb_flags", []):                         # the Government's adoption of a private member's bill is a flag, not an act

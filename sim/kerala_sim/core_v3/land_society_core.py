@@ -192,7 +192,7 @@ class SocietyCore:
         self.edu_owner = "society.lit.edu_owner" in sim.levers.t and float(sim.L("society.lit.edu_owner")) > 0.0
         edu = getattr(sim, "education", None)
         if self.edu_owner and edu is not None and getattr(edu, "acting", False):
-            # V3-402 (A26): one owner. The published adult literacy is the education core's 15+ stock plus a constant that carries the level the society year had at the switch
+            # V3-411 (A26): one owner. The published adult literacy is the education core's 15+ stock plus a constant that carries the level the society year had at the switch
             # (its own figure of the month before): the stock moves it, the society year's separate yearly drift no longer does. The campaign shows.
             if getattr(self, "lit_anchor", None) is None:
                 self.lit_anchor = float(prev_lit) - float(edu.adult15())

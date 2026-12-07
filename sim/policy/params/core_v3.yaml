@@ -8833,7 +8833,7 @@ levers:
     unit: "map parameter to the assumed real base"
     value: {"tax.sales.rate": 0.02}
   leg.act_titles.on:
-    note: "V3-401 (1964 builds A28): 1 = Acts are titled in the order of assent within the year: the first of a name keeps it, a repeat amending Act reads (Second Amendment), (Third Amendment), any other repeat (No. 2), (No. 3) (the engine's own budget Finance Act and a pinned Finance Bill no longer share a title). 0 = the title from the Bill (approved years replay). From 1964-01"
+    note: "V3-410 (1964 builds A28): 1 = Acts are titled in the order of assent within the year: the first of a name keeps it, a repeat amending Act reads (Second Amendment), (Third Amendment), any other repeat (No. 2), (No. 3) (the engine's own budget Finance Act and a pinned Finance Bill no longer share a title). 0 = the title from the Bill (approved years replay). From 1964-01"
     tier: policy
     unit: switch
     value: 0
@@ -8841,7 +8841,7 @@ levers:
     - from: 1964-01
       value: 1
   society.lit.edu_owner:
-    note: "V3-402 (1964 builds A26): 1 = adult literacy has one owner: the published figure (m['literacy'], the year page, the facades, sport) and the figure labour, statecap and culture read follow the education core's 15+ literacy stock (so a literacy campaign shows), carried at the level the society year had at the switch; the society year's separate yearly literacy no longer moves it. 0 = the society year's figure (times the education core's ratio for the consumers), as before; approved years replay. From 1964-01"
+    note: "V3-411 (1964 builds A26): 1 = adult literacy has one owner: the published figure (m['literacy'], the year page, the facades, sport) and the figure labour, statecap and culture read follow the education core's 15+ literacy stock (so a literacy campaign shows), carried at the level the society year had at the switch; the society year's separate yearly literacy no longer moves it. 0 = the society year's figure (times the education core's ratio for the consumers), as before; approved years replay. From 1964-01"
     tier: policy
     unit: switch
     value: 0
