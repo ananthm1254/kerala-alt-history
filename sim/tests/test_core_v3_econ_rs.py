@@ -218,6 +218,8 @@ RS_TOL = {"RS-ledger": 1e-9, "RS-HH-3": 1e-9, "RS-rounding": 1e-6, "RS-class": 1
 BUILDS_1962_SWITCHES = ("politics.byelection.on", "politics.rolls.on", "leg.vacancy.on", "leg.senate.renew.on", "leg.const.two_thirds",
                         "politics.reserved.lapse.on", "land.feed.on")
 
+BUILDS_1964_SWITCHES = ("gov.flag_only", "leg.tax.relative", "leg.act_titles.on", "society.lit.edu_owner")
+
 
 def _mode2(months=0, at="1962-01", **kw):
     lv = Levers.load()
@@ -243,6 +245,8 @@ def test_mode0_bit_identical_60m(monkeypatch, name, kw):
     lv = Levers.load()
     for k in BUILDS_1962_SWITCHES:                                    # the 1962 builds (V3-320 to V3-325) change mode 0 by design; each has its own off test
         lv.set(k, 0, "1962-01")
+    for k in BUILDS_1964_SWITCHES:                                    # the 1964 builds (V3-395, 397, 410, 411) are dated from 1964-01: off there
+        lv.set(k, 0, "1964-01")
     sim = build(levers=lv, politics=True, legislature=True, government=True, **kw)
     for i in range(60):
         r = sim.step()

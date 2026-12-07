@@ -58,6 +58,14 @@ Items carried from the 1963 builds (deferred by the user, 2026-12-07) come first
 | A17 | done 2026-12-07: steer items `spawn_company` and `set_location` (`cluster_firms.py`), Rust directives `FundCompany`, `SetLocation` (D-260, V3-401) |
 | A18 | partly done 2026-12-07: the route (`spawn_company`, `unlock_recipe` steer items; V3-402). Tax holiday, preferential purchases, A19 variants and A23 not built (see the worker report) |
 | A19, A23, A1 | not started (the worker reached its context limit) |
+| A27 | done, commit 3ed8326d, V3-395, tests test_a27_* (7) in tests/test_core_v3_1964_py_builds.py; lever gov.flag_only; steer cancel_scheduled / adopt_flag; gov_flags() in government_core |
+| A16b | done, commit 3ed8326d, V3-396, test_a16b_* (steer withdraw_bill) |
+| A12 | done, commit 29b53860, V3-397, test_a12_* (leg.tax.relative, leg.tax.base_map); trace: 6% = agent's family rate step, 7.5% = core_v3.yaml V3-47; neither reaches 1964 |
+| A15 | deferred (not a Python fault): the D-246 work-sharing fade (labour.share_fade 1 from 1963-01, Rust) makes emp_elasticity moot, so the lever-direction assert cannot hold; needs a user decision (see report) |
+| A28 | done, commit 0f732f23 (renumbered df5ca370), V3-410, test_a28_* (leg.act_titles.on) |
+| A26 | done, commit 7a1f3ce4 (renumbered df5ca370), V3-411, test_a26_* (society.lit.edu_owner) |
+| A25 | done, commit 93d1448f (year.py hunk landed in 19ccea16), V3-412, test_a25_* |
+| A31 | done, commit d952f4a0, V3-413, note collab/core-v3/A31-rice-1962-restated.md (tools/restate_1962_rice.py) |
 
 ## E. Gemini's answers before the 1964 builds (2026-12-07; `gemini-narrative/1964-pre-resp.md`)
 **Priority order (Gemini's; adopted by the user 2026-12-07: "Start the 1964 builds as recommended by gemini"):** (1) D2, A27, A16b, A12, A28, A15, A29, A24, A25, A26, A31; (2) A17-A19 with A23,
