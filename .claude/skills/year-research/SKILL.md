@@ -6,6 +6,11 @@ argument-hint: <year>
 
 # Real-world research for a year
 
+**From 1964 this skill is used only for data collection** (user, 2026-12-07: "Real world events can be done by gemini there is no need
+to run any separate one, run one only if needed for data collection"). Gemini's open and halt answers carry the year's real events,
+and the Gemini map takes them as given. Run a `researcher` only for a series, price or comparator the engines or pages need. Gemini's
+dates marked unsure are put back to Gemini in the next pack.
+
 The real world is the baseline the alternate history bends. A wrong real fact poisons every page that cites it, so
 this step is slow on purpose. Guides: `research/real/LOOKUP.md` (sources by domain and era), `research/real/_template.md`,
 and the approved examples `research/real/1952.md`, `1953.md` and `1959.md`. Unchanged by the 1959 halt method, except that a real

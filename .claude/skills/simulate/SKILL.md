@@ -75,7 +75,9 @@ Read it before the kickoff, at every halt card and before the run review.**
 1. Draft `sim/steer/YYYY.yaml` from last year's: `start_from` the previous `world_approved`, `status: draft`,
    **`autonomy: {autonomous: true}`**, and no parliament block or `stop_at` (otherwise every seed halts).
 2. Skeletons, kickoff ensemble, preview to the next general election.
-3. Real world: skill **year-research** → `research/real/YYYY.md`.
+3. Real world: up to 1963, skill **year-research** → `research/real/YYYY.md`. **From 1964 Gemini supplies the real-world events** in its
+   open and halt answers (user, 2026-12-07); a `researcher` runs only to collect data the engines or pages need (a series, a price, a
+   comparator).
 4. **From 1964:** `python tools/gemini_pack.py open YYYY`; give the user the pack's path and the attachments; wait for Gemini's answer
    (`gemini-narrative/YYYY-open-resp.md`) and map it (`collab/YYYY-gemini-map.md`, [gemini-narrative.md](gemini-narrative.md)).
 

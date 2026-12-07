@@ -42,8 +42,8 @@ Write `collab/YYYY-gemini-map.md`: one row per Gemini item.
 
 - Routes are the ones in [SKILL.md](SKILL.md) "How an answer reaches the engines" and [levers-and-links.md](levers-and-links.md); levers by
   `tools/v3_levers.py`.
-- **A real event** Gemini cites is checked against `research/real/YYYY.md` (skill year-research) before it goes in. A date Gemini marks
-  unsure is researched, never copied.
+- **A real event** Gemini cites is taken as given (user, 2026-12-07: Gemini does the real-world events; no separate research run). A
+  date Gemini marks unsure goes back to Gemini in the next pack. A `researcher` runs only to collect data.
 - **Contradictions with canon** (a dead person, an Act already passed, a decision the user took) are sent back to the user with the
   conflict; never silently fixed in either direction.
 - **What the engines cannot express** goes to `collab/BUILDS-BEFORE-<YYYY+1>.md`, and the item is taken on paper or with a later date (the

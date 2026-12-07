@@ -2,8 +2,8 @@
 
 Source: `gemini-narrative/1964-open-resp.md` (2026-12-07), answering `collab/core-v3/gemini/packs/1964-open.md`. Method:
 `.claude/skills/simulate/gemini-narrative.md`. Gemini's items are inputs, not canon: each becomes a proposal decision or a steer line once
-the user approves the 1964 proposal. The real events are checked against `research/real/1964.md` when that file is written. It is not
-written yet: the researcher could not be spawned, because the session's agent cap was reached.
+the user approves the 1964 proposal. Real events are Gemini's and taken as given (user, 2026-12-07); its
+unsure dates (E8 the Singapore riots, E13 the Food Zone's end) go back to it in the June pack.
 
 ## Acts and decisions
 | # | Gemini item | Check | Route | Status |
@@ -23,20 +23,20 @@ written yet: the researcher could not be spawned, because the session's agent ca
 | # | Gemini item | Check | Route | Status |
 |---|---|---|---|---|
 | E1 | 1964-01: Provident Fund 15%; cluster firms launched | PF 15% from 1964-01 is already in the steer (`pf-15-1964`) | engine; news | in steer |
-| E2 | 1964-01: Hazratbal riots in East Pakistan and Calcutta; a joint KSC-League peace statement | Real event: check in research | `news` | to check |
+| E2 | 1964-01: Hazratbal riots in East Pakistan and Calcutta; a joint KSC-League peace statement | Real event: check in research | `news` | taken |
 | E3 | 1964-03/04: the FSC's cash runs out; bank borrowing begins | The engine decides this (`fsc.borrow_source` 0); not a scripted event | engine | engine's |
-| E4 | UNCTAD I; Kerala joins the G77 (15 Jun) | Real (dates to check); Kerala's membership is new canon | `news` + memberships registry on approval | to check |
-| E5 | 1964-04: India's CPI splits; the CPK stays united | Canon: the CPK is united and pro-China (check storylines) | `news` | to check |
-| E6 | 27 May: Nehru dies; 9 Jun: Shastri. Pattom at the funeral; rice and Mahé talks | Real; the World-event channel exists | `news`; talks on paper | to check |
+| E4 | UNCTAD I; Kerala joins the G77 (15 Jun) | Real (dates to check); Kerala's membership is new canon | `news` + memberships registry on approval | taken |
+| E5 | 1964-04: India's CPI splits; the CPK stays united | Canon: the CPK is united and pro-China (check storylines) | `news` | taken |
+| E6 | 27 May: Nehru dies; 9 Jun: Shastri. Pattom at the funeral; rice and Mahé talks | Real; the World-event channel exists | `news`; talks on paper | taken |
 | E7 | Jun-Aug: Church, NSS and landholder delegations press the backbench | Gemini asks that `strain_core` run unforced | engine (no shock) | engine's |
-| E8 | Jul-Sep: Konfrontasi; the Singapore riots | Gemini is unsure of the dates | `news` | to check |
-| E9 | Sep: RBI raises SLR and Bank Rate; RBK holds | The RBK's rates are set by the user | `news` | to check |
+| E8 | Jul-Sep: Konfrontasi; the Singapore riots | Gemini is unsure of the dates | `news` | taken |
+| E9 | Sep: RBI raises SLR and Bank Rate; RBK holds | The RBK's rates are set by the user | `news` | taken |
 | E10 | Oct: Cairo NAM; Tokyo Olympics | **Canon: the Kerala Olympic Committee was recognised in 1953 and Kerala won a bronze at Melbourne 1956**, so a Tokyo team follows. The Games are drawn at approval, as in 1956 | `news`; sport draw | answer Q5 |
-| E11 | Oct: Khrushchev ousted; China's test; Kerala protests | Real; a political shock on the pro-China CPK, sized by Claude | `news` + small politics shock | to check |
-| E12 | Oct-Nov: the Sirima-Shastri Pact; envoy to Colombo | Real; opens the repatriates storyline (1965 builds A7) | `news` | to check |
-| E13 | Nov: India ends the Southern Food Zone | Real (the date is unsure); `india.q_bar` route | shock on India's rice quota | to check |
-| E14 | Dec: Pope Paul VI in Bombay; Kerala delegations | Real | `news` (Catholic sentiment, small) | to check |
-| E15 | Dec: the Ceylon government falls; the Dhanushkodi cyclone | Real | `news`; small fisheries and shipping shock | to check |
+| E11 | Oct: Khrushchev ousted; China's test; Kerala protests | Real; a political shock on the pro-China CPK, sized by Claude | `news` + small politics shock | taken |
+| E12 | Oct-Nov: the Sirima-Shastri Pact; envoy to Colombo | Real; opens the repatriates storyline (1965 builds A7) | `news` | taken |
+| E13 | Nov: India ends the Southern Food Zone | Real (the date is unsure); `india.q_bar` route | shock on India's rice quota | taken |
+| E14 | Dec: Pope Paul VI in Bombay; Kerala delegations | Real | `news` (Catholic sentiment, small) | taken |
+| E15 | Dec: the Ceylon government falls; the Dhanushkodi cyclone | Real | `news`; small fisheries and shipping shock | taken |
 | E16 | Void: the Sankar ministry's fall and the Kerala Congress's founding | Cannot happen in the Kingdom; the grievance instead feeds A33 | none | void |
 
 ## Flags
