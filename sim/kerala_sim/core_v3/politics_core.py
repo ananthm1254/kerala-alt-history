@@ -135,6 +135,8 @@ class PoliticsCore:
         if self.elections is not None:                                            # V3-74: the campaign window and the general election (steer only)
             self.elections.after_step(sim, pw)
             self.elections.maybe_run(sim, self)
+        from . import local_polls_v3                                             # V3-438 (A34): the five-yearly local polls (localpolls.on, from 1965-01)
+        local_polls_v3.step(sim, self)
         if float(sim.L("politics.rolls.on")) > 0:                                 # V3-321: the January roll revision (from 1962-01)
             from . import vacancy_v3
             vacancy_v3.january_roll(sim, self)

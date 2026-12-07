@@ -75,7 +75,7 @@ Items carried from the 1963 builds (deferred by the user, 2026-12-07) come first
 | A20 | v3 side done, commit 3b39a61e, V3-434, test_a20_* (4): `education_core._heads` posts the campaign, the Rs 120 lakh fee compensation, new college seats and the unaided teachers (from June 1966) via `acts_spend`; `hist['edu_agit']` feeds A33. NOT built: the unaided sector as Rust `private_schools_colleges`, compulsory schooling's enrolment effect, the curriculum-quality lever (Rust side or enrolment work) |
 | A21 | done, commit 52cea241, V3-435, test_a21_* (3): college intake by division, University of Calicut from 1965-06 (`education.calicut.*`) |
 | A13 | done, commit 3464642d, V3-436, test_a13_* (3): `health.recal_*` (m 0.74, f 0.64, 36-month ramp from 1964-01); schedule e0 f/m 62.2/60.8 by 1966-12; the death rate NOT measured (the Rust overlay was mid-edit): expect about 8-9, under the 10.4 decade mean |
-| A34 rest (local polls) | design note only (below, 'A34 local polls design'); not built |
+| A34 rest (local polls) | done, commit below, V3-438, test_a34_local_polls_* (4): `core_v3/local_polls_v3.py` (World shim over `politics_lb`; Nov 1965 poll; halt 3 months before; Kozhikode and Cochin corporations; `localpolls.*`). The design note below is now the record of how it works |
 
 ### A34 local polls design (for the next worker; not built)
 The legacy engine's local polls need a World-like object. Build `core_v3/local_polls_v3.py` with a `LocalPolls` driver run from `politics_core` like `ElectionDriver` (steer `elections`-style entry `local: {"1965": {month: "1965-11", cutoff}}`; campaign halt `year.halt.campaign_lead` months before, answered by steer `campaign: {"1965-local": {accepted: true, effort: {...}, stand_down: [...]}}` which `_lg_answer` already reads from `world.steer`).
@@ -103,3 +103,5 @@ elections) and D1.
 `ration.wheat_*`, `fdi.ftz`, `india.q_bar`, `credit.dfi.lakh_pa`) except `hh.save_ext_on` (A8). Its real-world dates are for the 1964
 year-research to verify (the Southern Food Zone's end in November it marks unsure itself). The Mahé question with India fits canon (the
 enclave passed to India in 1954).
+
+*A1 calibration (2026-12-07): own revenue and grants at 0.5% of GDP each are estimates; the Hydrogen prompt for real 1960s data is `collab/core-v3/gemini/prompts-2026-12-07-local-bodies.md`.*

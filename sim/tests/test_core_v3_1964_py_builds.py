@@ -648,3 +648,66 @@ def test_a13_the_kernel_takes_a_sex_specific_factor_and_the_work_reader_divides_
     assert sim.health.level_ring[-1] < float(sim.levers.at("health.rebase_adu", "1966-12")) - 0.05      # level includes the recalibration
     sim0, _ = _e0_at("1966-12", 0)
     assert "health_mort_sex" not in sim0.m
+
+
+# ---------------------------------------------------------------- A34 rest: the local polls (V3-438)
+def _lp_sim(label):
+    from kerala_sim.core_v3 import local_polls_v3 as LP
+    sim = load()
+    sim.state.hist.pop("local_polls", None)
+    sim.state.label = label
+    sim.m = {"posts": []}
+    return sim, LP
+
+
+@needs
+def test_a34_local_polls_run_once_in_november_1965_with_two_new_corporations(monkeypatch):
+    sim, LP = _lp_sim("1965-11")
+    monkeypatch.setattr(LP, "_steer", lambda y: {})
+    LP.step(sim, sim.politics)
+    r = sim.state.hist["local_polls"]["1965"]
+    assert r["held"] and r["bodies"] > 1300 and sum(r["councils"].values()) == r["bodies"] and 0.3 < r["turnout"] < 1.0
+    assert set(r["corporations"]) == {"Kozhikode", "Cochin"} and "corporation" in r["polled_kinds"] and "municipality" in r["polled_kinds"]
+    rows = r["corporation_rows"]
+    assert len(rows) == 3 and all(40 <= v["wards"] <= 75 for v in rows.values())          # Trivandrum, Kozhikode, Cochin
+    n = r["bodies"]
+    sim.m = {"posts": []}
+    LP.step(sim, sim.politics)
+    assert sim.state.hist["local_polls"]["1965"]["bodies"] == n                              # once only
+
+
+@needs
+def test_a34_local_polls_campaign_halt_three_months_before_unless_the_steer_answers(monkeypatch):
+    sim, LP = _lp_sim("1965-08")
+    monkeypatch.setattr(LP, "_steer", lambda y: {})
+    LP.step(sim, sim.politics)
+    assert [k for k, _ in sim.m["halts"]] == ["local_campaign"] and "local_polls" not in sim.state.hist or not sim.state.hist["local_polls"]
+    sim, LP = _lp_sim("1965-08")
+    monkeypatch.setattr(LP, "_steer", lambda y: {"campaign": {"1965-local": {"accepted": True, "effort": {}}}})
+    LP.step(sim, sim.politics)
+    assert not sim.m.get("halts")
+    sim, LP = _lp_sim("1965-07")
+    monkeypatch.setattr(LP, "_steer", lambda y: {})
+    LP.step(sim, sim.politics)
+    assert not sim.m.get("halts")
+
+
+@needs
+def test_a34_local_polls_off_before_1965_and_with_the_switch_off(monkeypatch):
+    for label, on in (("1960-11", 1), ("1965-11", 0)):
+        sim, LP = _lp_sim(label)
+        sim.levers.set("localpolls.on", on, "1965-01")
+        monkeypatch.setattr(LP, "_steer", lambda y: {})
+        LP.step(sim, sim.politics)
+        assert "local_polls" not in sim.m and not sim.state.hist.get("local_polls")
+
+
+@needs
+def test_a34_local_polls_replay_exactly_per_seed(monkeypatch):
+    out = []
+    for _ in range(2):
+        sim, LP = _lp_sim("1965-11")
+        monkeypatch.setattr(LP, "_steer", lambda y: {})
+        LP.step(sim, sim.politics)
+        out.append(sim.state.hist["local_polls"]["1965"]["councils"])
+    assert out[0] == out[1]

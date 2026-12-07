@@ -218,7 +218,7 @@ RS_TOL = {"RS-ledger": 1e-9, "RS-HH-3": 1e-9, "RS-rounding": 1e-6, "RS-class": 1
 BUILDS_1962_SWITCHES = ("politics.byelection.on", "politics.rolls.on", "leg.vacancy.on", "leg.senate.renew.on", "leg.const.two_thirds",
                         "politics.reserved.lapse.on", "land.feed.on")
 
-BUILDS_1965_OFF = {"land.hutment.on": 0, "leg.senate.census_split": {}}
+BUILDS_1965_OFF = {"land.hutment.on": 0, "leg.senate.census_split": {}, "localpolls.on": 0}
 BUILDS_1964_SWITCHES = ("gov.flag_only", "leg.tax.relative", "leg.act_titles.on", "society.lit.edu_owner", "strain.on", "food.on", "education.heads.on", "education.div_seats.on", "health.recal_on")
 
 

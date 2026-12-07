@@ -9356,7 +9356,7 @@ levers:
     unit: switch
     value: 1
   localpolls.on:
-    note: "V3-437 (1964 builds A34 rest): 1 = the five-yearly local-body elections run in core v3 through the legacy engine (politics_lb) behind a World shim: November 1965 on the legacy cycle (first_election 1960, period 5, month 11), with the campaign halt. 0 = no local polls"
+    note: "V3-438 (1964 builds A34 rest): 1 = the five-yearly local-body elections run in core v3 through the legacy engine (politics_lb) behind a World shim: November 1965 on the legacy cycle (first_election 1960, period 5, month 11), with the campaign halt. 0 = no local polls"
     tier: policy
     unit: switch
     value: 0
@@ -9364,7 +9364,7 @@ levers:
     - from: 1965-01
       value: 1
   localpolls.campaign_halt:
-    note: "V3-437: 1 = the run halts year.halt.campaign_lead months before the poll unless the year's steer carries campaign."<year>-local" accepted. The engine never answers for the user"
+    note: "V3-438: 1 = the run halts year.halt.campaign_lead months before the poll unless the year's steer carries campaign '<year>-local' accepted. The engine never answers for the user"
     tier: policy
     unit: switch
     value: 1
@@ -9372,7 +9372,7 @@ levers:
     - from: 1964-01
       value: 1
   localpolls.towns_year:
-    note: "V3-437: municipalities and corporations poll from this year (overrides localgov.election.towns_year, 9999 since 1960 when only panchayats voted). 1965 puts the towns in the November 1965 poll. ESTIMATE of the user's intent: Calicut and Cochin corporations vote"
+    note: "V3-438: municipalities and corporations poll from this year (overrides localgov.election.towns_year, 9999 since 1960 when only panchayats voted). 1965 puts the towns in the November 1965 poll. ESTIMATE of the user's intent: Calicut and Cochin corporations vote"
     tier: policy
     unit: year
     value: 1965
@@ -9380,10 +9380,18 @@ levers:
     - from: 1964-01
       value: 1965
   localpolls.corporations:
-    note: "V3-437: municipalities made corporations for the poll, on the 1961 census figures held in the repo (Kozhikode 148,705; Ernakulam 60,711 and Fort Cochin 39,566 merged as Cochin). Real history: Calicut Corporation 1962, Cochin 1967; canon brings both to the 1965 poll"
+    note: "V3-438: municipalities made corporations for the poll, on the 1961 census figures held in the repo (Kozhikode 148,705; Ernakulam 60,711 and Fort Cochin 39,566 merged as Cochin). Real history: Calicut Corporation 1962, Cochin 1967; canon brings both to the 1965 poll"
     tier: policy
     unit: map
     value: {}
     changes:
     - from: 1964-01
       value: {Kozhikode: [Kozhikode], Cochin: [Ernakulam, Fort Cochin]}
+  localpolls.campaign_lead:
+    note: "V3-438: months before the local poll that the campaign halt falls (the user's three months; the general elections use year.halt.campaign_lead 2)"
+    tier: policy
+    unit: months
+    value: 3
+    changes:
+    - from: 1964-01
+      value: 3
