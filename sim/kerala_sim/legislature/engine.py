@@ -1299,6 +1299,7 @@ class Legislature:
         h = a["h0"] * math.exp(-a["margin_k"] * self.house.margin())
         h *= 1 + a["approval_k"] * max(0.0, 0.5 - self.house.approval)
         h *= 1 + a["unrest_k"] * self.house.unrest
+        h *= 1 + a.get("risk_k", 0.0) * a.get("risk", 0.0)
         return float(1 - math.exp(-h))
 
     def _no_confidence(self, iso, rng) -> float:

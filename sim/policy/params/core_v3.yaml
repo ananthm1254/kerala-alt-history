@@ -8912,3 +8912,86 @@ levers:
     changes:
     - from: 1964-01
       value: {"1966": "1965-06"}
+  strain.on:
+    note: "V3-432 (1964 builds A33): 1 = coalition and backbench strain: named grievances (Acts 23 and 24 of 1963, the aided managements' agitation) raise the Government backbench's revolt chance on divisions, the no-confidence hazard, and a 'strain' halt. 0 = nothing read, the kernel untouched"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1964-01
+      value: 1
+  strain.acts:
+    note: "V3-432 (A33): grievance rows {id, body, from, w, peak, hl}: w the body's full grievance (0-1), 0.4 w at `from` rising to w at `peak` (the Act's deadline), then halving every `hl` months. Act 23 (Land Reforms (Amendment) 1963: the hutment purchase right from 1965-01; landholders; assent Aug-Sep 1963, peak the right's start); Act 24 (Education (Amendment) 1963, assent 2 Sep 1963: every unaided school takes aid or passes to the Government by June 1966; the Church and the NSS managements, peak 1966-06). ESTIMATES (w 0.50-0.65, half-life 24-36 months): the user may set them"
+    tier: policy
+    unit: list
+    value: []
+    changes:
+    - from: 1964-01
+      value:
+      - {id: act23_hutments, body: landholders, from: "1963-09", peak: "1965-01", w: 0.5, hl: 24}
+      - {id: act24_unaided, body: church, from: "1963-09", peak: "1966-06", w: 0.65, hl: 36}
+      - {id: act24_unaided, body: nss, from: "1963-09", peak: "1966-06", w: 0.55, hl: 36}
+  strain.reach:
+    note: "V3-432 (A33): the share of a community's Government backbenchers each body can move (body -> community -> reach, 0-1). ESTIMATES: landholders reach savarna (the Nair and other upper-caste landlords) 0.45, Christians 0.25, Muslims 0.20; the Church reaches Christians 0.8; the NSS reaches savarna (Nair) 0.6"
+    tier: policy
+    unit: map
+    value: {}
+    changes:
+    - from: 1964-01
+      value: {landholders: {savarna: 0.45, christian: 0.25, muslim: 0.2}, church: {christian: 0.8}, nss: {savarna: 0.6}}
+  strain.revolt_gain:
+    note: "V3-432 (A33): extra chance a Government backbencher of a community with strain S revolts on a division (votes against the whip or abstains) = revolt_gain x S. 0.25 means a community at strain 0.4 revolts one time in ten on top of the kernel's own rebel draw"
+    tier: policy
+    unit: ratio
+    value: 0.25
+    changes:
+    - from: 1964-01
+      value: 0.25
+  strain.nc_gain:
+    note: "V3-432 (A33): the no-confidence hazard is multiplied by (1 + nc_gain x risk), risk = expected backbench revolts / the Government's majority margin in seats"
+    tier: policy
+    unit: ratio
+    value: 2.0
+    changes:
+    - from: 1964-01
+      value: 2.0
+  strain.halt_risk:
+    note: "V3-432 (A33): the strain halt fires when risk reaches this (expected revolts a division as a share of the majority margin in seats); the user decides the response"
+    tier: policy
+    unit: ratio
+    value: 0.6
+    changes:
+    - from: 1964-01
+      value: 0.6
+  strain.halt_rearm:
+    note: "V3-432 (A33): the halt re-arms once risk falls below halt_risk x this"
+    tier: policy
+    unit: ratio
+    value: 0.7
+    changes:
+    - from: 1964-01
+      value: 0.7
+  strain.edu_read:
+    note: "V3-432 (A33): the education core's aided-management agitation index (hist edu_agit, 0-1) enters the grievance of the bodies in strain.edu_bodies with this weight (A20)"
+    tier: policy
+    unit: ratio
+    value: 0.5
+    changes:
+    - from: 1964-01
+      value: 0.5
+  strain.edu_bodies:
+    note: "V3-432 (A33): the bodies that run aided schools and read the education agitation index"
+    tier: policy
+    unit: list
+    value: []
+    changes:
+    - from: 1964-01
+      value: [church, nss]
+  strain.hutment_read:
+    note: "V3-432 (A33): grievance added to the landholders per Rs lakh the Treasury pays that month for hutment purchases (hist land_hutment_lakh): the purchases themselves keep the landholders' grievance up. ESTIMATE 0.002 a lakh"
+    tier: policy
+    unit: ratio
+    value: 0.002
+    changes:
+    - from: 1964-01
+      value: 0.002

@@ -377,3 +377,82 @@ def test_a34_the_1966_general_election_runs_on_the_160_seat_1961_census_map():
     late = _election_1966({"1966": "1966-06"})                                              # the report is not in: the old map
     assert late.state.hist["delimit_log"][-1]["map"].startswith("old")
     assert late.politics.pw.E.seats.groupby("division").size().to_dict() == {"canara": 14, "cochin": 19, "malabar": 54, "travancore": 73}
+
+
+# ---------------------------------------------------------------- A33 (V3-432)
+def _strain_sim(label="1965-06", **hist):
+    sim = load()
+    sim.state.label = label
+    sim.state.hist.update(hist)
+    sim.state.hist.pop("strain", None)
+    sim.m = {"posts": []}
+    return sim
+
+
+@needs
+def test_a33_strain_rises_to_the_unaided_schools_deadline_and_fades():
+    from kerala_sim.core_v3 import strain_core as S
+    sim = load()
+    leg = sim.legislature.leg
+    risk = {}
+    for lab in ("1964-01", "1965-06", "1966-06", "1969-06"):
+        sim.state.label = lab
+        risk[lab] = S.compute(sim, leg)["risk"]
+    assert risk["1964-01"] < risk["1965-06"] < risk["1966-06"] and risk["1969-06"] < risk["1964-01"]
+    sim.state.label = "1966-06"
+    g = S.compute(sim, leg)["g"]
+    assert g["church"] > g["landholders"] and g["nss"] > 0.4                  # the managements' grievance peaks with the June 1966 deadline
+
+
+@needs
+def test_a33_off_before_1964_and_with_the_switch_off():
+    from kerala_sim.core_v3 import strain_core as S
+    sim = _strain_sim("1963-12")
+    leg = sim.legislature.leg
+    S.apply(sim, leg)
+    assert not leg.P.get("rebel_strain") and "strain" not in sim.state.hist and not sim.m.get("halts")
+    sim = _strain_sim("1966-06", edu_agit=1.0)
+    sim.levers.set("strain.on", 0, "1964-01")
+    S.apply(sim, sim.legislature.leg)
+    assert not sim.m.get("halts") and not sim.legislature.leg.P.get("rebel_strain")
+
+
+@needs
+def test_a33_a_strain_spike_raises_a_halt_once_and_rearms():
+    from kerala_sim.core_v3 import strain_core as S
+    sim = _strain_sim("1966-05", edu_agit=1.0)                                    # the aided managements' agitation at its peak
+    leg = sim.legislature.leg
+    S.apply(sim, leg)
+    kinds = [k for k, _ in sim.m["halts"]]
+    assert kinds == ["strain"] and "the engine does not act" not in sim.m["halts"][0][1] and "choose the Government's response" in sim.m["halts"][0][1]
+    assert leg.P["rebel_strain"]["christian"] > 0.05 and leg.P["no_confidence"]["risk"] >= 0.6
+    sim.m = {"posts": []}
+    sim.state.label = "1966-06"
+    S.apply(sim, leg)
+    assert not sim.m.get("halts")                                                # not twice while above the line
+    sim.state.hist["edu_agit"] = 0.0
+    sim.state.label = "1969-06"
+    S.apply(sim, leg)
+    assert sim.state.hist["strain"]["armed"] is True
+
+
+@needs
+def test_a33_strain_makes_government_backbenchers_revolt_and_raises_the_no_confidence_hazard():
+    import numpy as np
+    from kerala_sim.legislature import bills as B, votes as V
+    sim = _strain_sim("1966-05", edu_agit=1.0)
+    leg = sim.legislature.leg
+    house = leg.house
+    base = leg._nc_probability()
+    bill = B.Bill(key="t", title="T Bill", kind="government", tags=["general"], shift={}, controversy=0.3)
+
+    def rebels():
+        n = 0
+        for s in range(60):
+            n += sum(1 for r in V.division(house, bill, leg.sq, leg.P, np.random.default_rng(s), "q", government_motion=True)["rebels"] if r["party"] in house.gov)
+        return n
+    r0 = rebels()
+    from kerala_sim.core_v3 import strain_core as S
+    S.apply(sim, leg)
+    assert leg._nc_probability() > base * 1.5
+    assert rebels() > r0 + 20

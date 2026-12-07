@@ -357,6 +357,8 @@ class LegislatureCore:
             self.leg.__dict__.pop("v3_rules", None)
         self.leg.v3_act_titles = "leg.act_titles.on" in sim.levers.t and float(sim.L("leg.act_titles.on")) > 0.0        # V3-410 (A28)
         self.leg.v3_flag_pmb = "gov.flag_only" in sim.levers.t and float(sim.L("gov.flag_only")) > 0.0     # V3-395 (A27)
+        from . import strain_core                                                  # V3-432 (A33): grievances, revolt and no-confidence risk, the strain halt (strain.on, from 1964-01)
+        strain_core.apply(sim, self.leg)
         self.leg.step((y, mo), sim.rng("legislature"), [])
         for pf in self.leg.__dict__.pop("pmb_flags", []):                         # the Government's adoption of a private member's bill is a flag, not an act
             h.setdefault("gov_flags", []).append({"id": pf["key"], "title": pf["title"], "month": s.label, "kind": "pmb", "status": "open", "salience": None,

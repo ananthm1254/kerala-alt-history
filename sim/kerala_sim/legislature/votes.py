@@ -60,6 +60,12 @@ def _rebel_p(d: float, P: dict) -> float:
     return r["r0"] / (1.0 + math.exp(-(d - r["theta"]) / r["scale"]))
 
 
+def _strain_p(house, m, P: dict) -> float:
+    """V3-432 (A33): the extra chance a Government backbencher revolts, by his community (`P['rebel_strain']`, set by core_v3.strain_core; absent or empty = 0)."""
+    rs = P.get("rebel_strain")
+    return float(rs.get(m.community, 0.0)) if rs and (house.parties.get(m.party) or {}).get("gov") else 0.0
+
+
 def division(house, bill: Bill, sq, P: dict, rng, question: str, major: bool = False, walkouts=(),
              line_override: dict | None = None, government_motion: bool | None = None, consensus: bool = False) -> dict:
     """One division of the Assembly. Returns counts, a by-party table, the named rebels and the result. `consensus` (V3-323, Core v3 from 1962): a consensus
@@ -89,7 +95,7 @@ def division(house, bill: Bill, sq, P: dict, rng, question: str, major: bool = F
             else:
                 v = line
                 d = (-u if line == "aye" else u) if line in ("aye", "no") else 0.0
-                if line in ("aye", "no") and not m.minister and rng.random() < _rebel_p(d, P):
+                if line in ("aye", "no") and not m.minister and rng.random() < min(1.0, _rebel_p(d, P) + _strain_p(house, m, P)):
                     v = ("no" if line == "aye" else "aye") if rng.random() < P["rebel"]["cross"] else "abstain"
                     rebels.append({"pid": m.pid, "name": m.name, "party": m.party, "seat": m.seat,
                                    "community": m.community, "vote": v, "line": line})
