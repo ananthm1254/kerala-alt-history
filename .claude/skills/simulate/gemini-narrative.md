@@ -27,6 +27,11 @@ passes 90-70") is turned into its cause (a lever, a shock, a pinned bill) and th
 **Options with recommendations:** after the build session Claude writes `collab/core-v3/gemini/options-YYYY.md` (the new levers and
 defaults, what each did in the look-ahead, and Claude's recommendation); the open pack includes it as section 7A (user, 2026-12-07).
 
+**Gemini's questions are answered in the next pack** (user, 2026-12-07): every question in Gemini's "Questions for the engines" gets an
+answer, with the engine's figures where available, in the next pack's options file (`options-YYYY-MM.md` for a halt, `options-YYYY.md`
+for the open pack), first under "Answers to Gemini's questions". A question the data cannot answer yet is said so, with when it will be.
+Halt packs include `options-YYYY-MM.md` (Claude's options and recommendation for the halt) as section 5.
+
 Each pack ends with the reply format (storyline; events table; Acts and decisions table; flags; questions). Tell the user the pack's
 path and which files to attach (as for `collab/core-v3/gemini/HANDOVER-1964.md`). Packs are regenerated, not edited.
 
