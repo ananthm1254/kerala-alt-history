@@ -191,6 +191,7 @@ pub(crate) fn cutover(cfg: &CompiledConfig, levers: &[f64]) -> (EconState, Vec<f
         learn_q: Vec::new(),
         chitty: Vec::new(),
         svc: Default::default(),
+        pov: Default::default(),
         good_unmet: vec![0.0; ng],
         food_import_bill: 0.0,
         firm_surplus: cfg.cells.opening_surplus / payout,

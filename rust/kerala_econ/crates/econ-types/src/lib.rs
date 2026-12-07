@@ -233,6 +233,19 @@ pub struct SvcState {
     pub sol0: Vec<f64>,
 }
 
+/// 1964 builds A11: trailing twelve-month rings of the poverty measure (`econ-households::poverty_v2`). Read-only on the economy.
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
+pub struct PovState {
+    /// Months pushed (real ones). 0 = empty: the first push fills every slot with that month.
+    pub months: u32,
+    /// Household means (consumption plus the ration subsidy at market value), Rs lakh, `[cell * RING + slot]`.
+    pub means: Vec<f64>,
+    /// The poverty line's cost for the cell's persons, Rs lakh, same layout.
+    pub cost: Vec<f64>,
+    /// The kingdom's open unemployment rate by slot.
+    pub urate: Vec<f64>,
+}
+
 impl Default for BopState {
     fn default() -> Self {
         Self { imf_start: -1, imf_end: -1, imf_tranches: 0, imf_drawn: 0.0, consortium_start: -1, consortium_drawn: 0.0, imf_active: false }
@@ -775,6 +788,10 @@ pub struct EconState {
     /// D-250 to D-252: services state; snapshot block 7.
     #[serde(skip)]
     pub svc: SvcState,
+    /// 1964 builds A11: the poverty measure's twelve-month rings; snapshot block 8 (a snapshot before A11 has none: the rings start at the
+    /// first month the engine ticks, filled with that month until the window is real).
+    #[serde(skip)]
+    pub pov: PovState,
     /// Share of last month's demand for each good that was not met.
     pub good_unmet: Vec<f64>,
     /// Food import bill of last month, held back from capital-goods imports.
@@ -965,6 +982,34 @@ pub struct MonthlyOutput {
     pub hh_property_income: f64,
     /// Household spending share by need, in compiled need order (sorted by id).
     pub need_spend_share: Vec<f64>,
+    /// 1964 builds A11: the poverty measure v2 (read-only). `poverty_headline` is the annual headcount once live (lever `pov.v2_live_from`),
+    /// else the legacy `poverty_headcount`, which stays the legacy month figure.
+    pub poverty_v2_live: f64,
+    pub poverty_headline: f64,
+    pub poverty_annual_hcr: f64,
+    pub poverty_annual_gap: f64,
+    pub poverty_monthly_unadj_hcr: f64,
+    /// Rs a head a month: rural, town, city, population-weighted mean.
+    pub poverty_line_rs: [f64; 4],
+    /// Poverty basket price index (1 at the goods' base prices), population-weighted mean over divisions.
+    pub poverty_basket_index: f64,
+    /// Real months in the trailing window (12 once full; fewer after a restore from a snapshot without the rings).
+    pub poverty_window_months: f64,
+    /// Annual (hcr, gap) pairs by division, community, settlement and class.
+    pub poverty_by_division: Vec<f64>,
+    pub poverty_by_community: Vec<f64>,
+    pub poverty_by_settlement: Vec<f64>,
+    pub poverty_by_class: Vec<f64>,
+    pub consumption_gini_rural: f64,
+    pub consumption_gini_urban: f64,
+    pub consumption_gini_total: f64,
+    /// Rural share below 0.70 of the rural line (Vaidyanathan's left tail).
+    pub poverty_rural_below_070: f64,
+    /// Per cell: trailing means over the line, and the within-cell spread used.
+    pub cell_pov_ratio_ann: Vec<f64>,
+    pub cell_pov_sigma: Vec<f64>,
+    /// Per cell: trailing 12-month mean consumption per head (Rs a month, ration subsidy included).
+    pub cell_pov_mean_head: Vec<f64>,
     pub fx_reserves: f64,
     pub ledger_max_row_err: f64,
     pub hh_reconciliation_err: f64,

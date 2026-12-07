@@ -22,6 +22,9 @@ from pathlib import Path
 import numpy as np
 
 CONFIG = Path(__file__).resolve().parents[3] / "rust" / "kerala_econ" / "config" / "kerala_full"
+POVERTY_V2_KEYS = ("poverty_v2_live", "poverty_annual_hcr", "poverty_annual_gap", "poverty_monthly_unadj_hcr", "poverty_line_rs", "poverty_basket_index",
+                   "poverty_window_months", "poverty_by_division", "poverty_by_community", "poverty_by_settlement", "poverty_by_class",
+                   "consumption_gini_rural", "consumption_gini_urban", "consumption_gini_total", "poverty_rural_below_070")
 HEADLINES = ("year", "month", "nominal_gdp", "real_gdp", "cpi", "cpi_yoy", "poverty_headcount", "mean_sol", "fiscal_balance", "saving_rate",
              "unemp_total", "unemp_ed", "reserve_cover_months", "fx_reserves", "export_value", "import_value", "investment")
 # Divisions: v3 (travancore, cochin, malabar, canara, islands) -> the engine's (Travancore, Cochin, South Malabar, North Malabar, South
@@ -354,7 +357,11 @@ def _write(sim, eng, out) -> None:
     m["unemp_ed"] = float(out["unemp_ed"])
     m["gdp"] = float(out["nominal_gdp"])
     h["rs_gdp_last"] = m["gdp"]
-    m["poverty"] = float(out["poverty_headcount"])
+    # 1964 builds A11 (V3-451): from `pov.v2_live_from` the published headline is the annual headcount of the poverty measure v2 (Rust); before it,
+    # and always for politics and justice (m["pov_cell"], the cells' own deprivation), the legacy figure.
+    m["poverty"] = float(out.get("poverty_headline", out["poverty_headcount"]))
+    m["poverty_legacy"] = float(out["poverty_headcount"])
+    m["poverty_v2"] = {k: out[k] for k in POVERTY_V2_KEYS if k in out}
     flags = out["halt_flags"]
     m["halt"] = "devaluation" if flags["fx_cover_crisis"] else None
     m["licence_squeeze"] = bool(flags.get("fx_licence_squeeze", False))

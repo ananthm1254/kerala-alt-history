@@ -8848,3 +8848,18 @@ levers:
     changes:
     - from: 1964-01
       value: 1
+  pov.v2_live_from:
+    note: "V3-451 (1964 builds A11; econ_rs.mode 2): the month (YYYYMM) from which the published poverty headline (hh_poverty_pct, poverty_headcount) is the Rust poverty measure v2, the trailing 12-month annual headcount per head against a line priced on the SoL-1.0 need basket (anchor cds_dev: 49.8% in 1962-63). Before it the legacy month figure (the cells' deprivation vs a rice-and-firewood line). 999912 = never (legacy throughout). The measure is read-only: nothing economic moves with it. Rust lever pov.v2_live_from"
+    tier: policy
+    unit: switch
+    value: 196401
+  pov.sigma_u_slope:
+    note: "V3-451 (A11): the poverty measure's within-cell spread widens with the trailing 12-month unemployment: sigma x (1 + slope x (u12 - 0.05) / unit); 0 = a fixed spread by class. With the unit at 1.0 (a fraction of the labour force) the effect is slight (config pov.sigma_u_unit 0.1 = per ten points). Rust lever pov.sigma_u_slope"
+    tier: policy
+    unit: slope
+    value: 0.25
+  pov.include_ration:
+    note: "V3-451 (A11): 1 = the ration subsidy (open-market price less the issue price, on the units bought) counts in household means for the poverty measure; 0 = cash consumption only (a ration price cut then shows only through spending). Rust lever pov.include_ration"
+    tier: policy
+    unit: switch
+    value: 1

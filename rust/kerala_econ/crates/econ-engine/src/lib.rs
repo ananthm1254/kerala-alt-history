@@ -354,7 +354,9 @@ impl Engine {
         let ext5 = bincode::serialize(&self.st.chitty).map_err(|e| EconError::Snapshot(e.to_string()))?;
         let ext6 = bincode::serialize(&self.st.labour.women_add).map_err(|e| EconError::Snapshot(e.to_string()))?;
         let ext7 = bincode::serialize(&self.st.svc).map_err(|e| EconError::Snapshot(e.to_string()))?;
-        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6, &ext7].concat())
+        // A11: the eighth block, the poverty measure's rings.
+        let ext8 = bincode::serialize(&self.st.pov).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6, &ext7, &ext8].concat())
     }
 
     /// Adds companies from `[[company]]` blueprints (an Act or a new project). Their opening money is paid in by
@@ -505,6 +507,10 @@ impl Engine {
                                 // D-250 to D-252: the seventh block (services state).
                                 if let Ok(s) = bincode::deserialize_from::<_, econ_types::SvcState>(&mut cur) {
                                     st.svc = s;
+                                    // A11: the eighth block (a snapshot before A11 has none: empty rings, filled at the first month).
+                                    if let Ok(pv) = bincode::deserialize_from::<_, econ_types::PovState>(&mut cur) {
+                                        st.pov = pv;
+                                    }
                                 }
                             }
                         }
@@ -1797,6 +1803,8 @@ impl Engine {
         out.hh_wage_income = inc.by_source[0];
         out.cum_hh_rounding_adj = st.cum_hh_rounding_adj;
         out.hh_property_income = inc.by_source[1];
+        // 1964 builds A11: the poverty measure v2 (read-only; its rings run from the first month and publish from `pov.v2_live_from`).
+        hh::poverty_v2(cfg, st, levers, &d, &hr, out.unemp_total, &mut out);
         let spent: f64 = hr.need_spend.iter().sum();
         out.need_spend_share = hr.need_spend.iter().map(|x| x / spent.max(TINY)).collect();
 

@@ -472,7 +472,7 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 250] = [
+const ENGINE_LEVERS: [(&str, f64); 253] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -536,6 +536,11 @@ const ENGINE_LEVERS: [(&str, f64); 250] = [
     // `india.settle_share`, V3-50), and the retail distribution margin on households' physical goods (D-161).
     ("india.rice_settle_share", 0.0),
     ("households.retail_margin_share", 0.0),
+    // 1964 builds A11: the poverty measure v2 goes live from this month (YYYYMM; 999912 = never; before it the legacy figure is the
+    // headline), the slope of the within-cell spread on the trailing 12-month unemployment, and 1 = the ration subsidy counts in means.
+    ("pov.v2_live_from", 196401.0),
+    ("pov.sigma_u_slope", 0.25),
+    ("pov.include_ration", 1.0),
     // Milestone 9A.5B (D-163): payments abroad with no goods-market counterpart, Rs lakh a year at cutover prices (v3's
     // households' direct imports and foreign services).
     ("ext.other_imports_lakh_pa", 0.0),

@@ -34,6 +34,9 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("ration.offtake", "ration.offtake", "set"),
     ("labour.emp_elasticity", "labour.emp_elasticity", "switch"),                 # 1962 builds R4 (V3-295)
     ("fsc.on", "fsc.on", "switch"),                                                # 1962 builds R1 (V3-292): the Food Security Corporation
+    ("pov.v2_live_from", "pov.v2_live_from", "switch"),                           # 1964 builds A11 (V3-451): the poverty measure v2
+    ("pov.sigma_u_slope", "pov.sigma_u_slope", "switch"),
+    ("pov.include_ration", "pov.include_ration", "switch"),
     ("fsc.borrow_source", "fsc.borrow_source", "switch"),
     ("fsc.opening_capital_lakh", "fsc.opening_capital_lakh", "switch"),
     ("fsc.grant_lakh", "fsc.grant_lakh", "switch"),
