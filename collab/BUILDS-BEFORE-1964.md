@@ -56,6 +56,8 @@ Items carried from the 1963 builds (deferred by the user, 2026-12-07) come first
 | A24 | done 2026-12-07: `econ_rs.rate_v3_base` (1 from 1964-01) reports the Bank Rate on v3's base, raw in `bank_rate_rs` (D-258, V3-399) |
 | A36 | done 2026-12-07: the Rust month carries output and plant jobs by taluk and division; `sim.m["rs_division_output"]`, `rs.by_place` in months.json (D-259, V3-400) |
 | A17 | done 2026-12-07: steer items `spawn_company` and `set_location` (`cluster_firms.py`), Rust directives `FundCompany`, `SetLocation` (D-260, V3-401) |
+| A18 | partly done 2026-12-07: the route (`spawn_company`, `unlock_recipe` steer items; V3-402). Tax holiday, preferential purchases, A19 variants and A23 not built (see the worker report) |
+| A19, A23, A1 | not started (the worker reached its context limit) |
 
 ## E. Gemini's answers before the 1964 builds (2026-12-07; `gemini-narrative/1964-pre-resp.md`)
 **Priority order (Gemini's; adopted by the user 2026-12-07: "Start the 1964 builds as recommended by gemini"):** (1) D2, A27, A16b, A12, A28, A15, A29, A24, A25, A26, A31; (2) A17-A19 with A23,

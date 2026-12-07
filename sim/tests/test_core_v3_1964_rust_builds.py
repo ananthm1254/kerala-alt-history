@@ -95,3 +95,12 @@ def test_a17_the_steer_route_spawns_the_company_in_its_taluk_in_its_month():
         econ_rs_core._write = orig
     assert "canara_pharma" not in seen[0] and "canara_pharma" in seen[1] and not sim.state.hist["rs_scheduled"]
     assert seen[1]["canara_pharma"]["deposits"] > 0.0
+
+
+def test_a18_unlock_recipe_steer_item_opens_the_line_in_its_month():
+    from kerala_sim.core_v3 import cluster_firms as F, year
+    sim = build(seed=1962, levers=_L2())
+    year.apply_steer(sim, {"year": 1962, "unlock_recipe": [{"id": "u1", "unlock_recipe": {"recipe": "latex_glove_line", "from": "1962-02"}}]}, "approved", 1962)
+    assert F.due(sim, "1962-01") == [] and F.due(sim, "1962-02")[0]["kind"] == "UnlockRecipe"
+    with pytest.raises(ValueError):
+        F.schedule_unlock(sim, {"recipe": "nope", "from": "1962-02"})

@@ -140,6 +140,16 @@ def schedule_location(sim, spec: dict) -> None:
                                                           "directive": directive("SetLocation", recipe_id=r, shares=[[k, float(v)] for k, v in sh.items()])})
 
 
+def schedule_unlock(sim, spec: dict) -> None:
+    """A steer item `unlock_recipe` {recipe, from}: opens a recipe whose era has not come (the cluster lines are tagged 1970s and 1980s in the catalogue)."""
+    from .econ_rs_core import directive
+    r = spec.get("recipe")
+    if r not in names()[0]:
+        raise ValueError(f"unlock_recipe: unknown recipe {r!r}")
+    sim.state.hist.setdefault("rs_scheduled", []).append({"from": _month(spec.get("from"), "unlock_recipe: from"), "tag": f"unlock:{r}",
+                                                          "directive": directive("UnlockRecipe", recipe_id=r)})
+
+
 def due(sim, label: str) -> list:
     """The scheduled directives whose month has come (removed from the schedule), in order."""
     q = sim.state.hist.get("rs_scheduled") or []

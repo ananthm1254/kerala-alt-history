@@ -143,7 +143,8 @@ def apply_steer(sim: Sim, steer: dict, path: str = "approved", year: int | None 
     if el:
         sub["elections"] = el; ids += [f"elections.{k}" for k in el]
     from . import cluster_firms
-    for k, fn, key in (("spawn_company", cluster_firms.schedule, "spawn_company"), ("set_location", cluster_firms.schedule_location, "set_location")):     # A17 (V3-401)
+    for k, fn, key in (("spawn_company", cluster_firms.schedule, "spawn_company"), ("set_location", cluster_firms.schedule_location, "set_location"),
+                         ("unlock_recipe", cluster_firms.schedule_unlock, "unlock_recipe")):     # A17 (V3-401)
         for x in steer.get(k) or []:
             if f"{k}:{x.get('id')}" not in done:
                 fn(sim, x[key]); ids.append(f"{k}:{x.get('id')}")
