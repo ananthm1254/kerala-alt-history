@@ -9353,6 +9353,14 @@ levers:
     tier: policy
     unit: switch
     value: 196401
+  pov.gini_every:
+    note: "V3-444 (A11, D-283): months between recomputations of the poverty measure's mixture Ginis (the 450-cell mixture costs about 4 ms a tick; the rest of the measure is cheap): they are refreshed when the month number is a multiple of this and otherwise re-reported, so the annual indicators (December) are exact. 1 = every month, as to 1963-12 and in the fit and tests. Rust lever pov.gini_every"
+    tier: calibration
+    unit: months
+    value: 1
+    changes:
+    - from: 1964-01
+      value: 12
   pov.warm_start:
     note: "V3-440 (A11): 1 = a run that first ticks the Rust engine from a snapshot without the poverty rings (the approved 1963-12 one) fills them by replaying the previous 12 months in memory from the approved run's monthly snapshots (core_v3/pov_warm.py; nothing is written to approved files), so the first annual figure carries a full window. If the snapshots are missing or the replay differs from them, the legacy figure is published until the window holds 12 real months. Python lever"
     tier: policy

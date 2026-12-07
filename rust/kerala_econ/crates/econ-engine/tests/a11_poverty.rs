@@ -102,7 +102,7 @@ fn test_pov_spending_elasticity() {
         let mut out = o.last().unwrap().clone();
         for _ in 0..12 {
             let m: Vec<f64> = base_means.iter().map(|x| x * k).collect();
-            econ_households::poverty_from_means(&cfg, &mut s, &basket, 196401.0, 0.0, &m, 0.05, &mut out);
+            econ_households::poverty_from_means(&cfg, &mut s, &basket, 196401.0, 0.0, 1, &m, 0.05, &mut out);
         }
         (out.poverty_annual_hcr, out.poverty_annual_gap)
     };

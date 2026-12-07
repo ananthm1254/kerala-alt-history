@@ -623,7 +623,8 @@ pub fn poverty_v2(
     let mean_now: Vec<f64> = (0..N_CELLS).map(|i| hr.consumption[i] + d.ration_units[i] * sub_unit).collect();
     let live_from = lv("pov.v2_live_from", 999912.0);
     let eta = lv("pov.sigma_u_slope", 0.25);
-    poverty_from_means(cfg, st, &basket, live_from, eta, &mean_now, unemp, out);
+    let every = lv("pov.gini_every", 12.0).max(1.0) as u32;
+    poverty_from_means(cfg, st, &basket, live_from, eta, every, &mean_now, unemp, out);
 }
 
 /// The measure on the month's means (Rs lakh a cell) and the poverty basket's price index by division: rings, lines, FGT, Ginis.
@@ -633,6 +634,7 @@ pub fn poverty_from_means(
     basket: &[f64; econ_types::N_DIV],
     live_from: f64,
     eta: f64,
+    gini_every: u32,
     mean_now: &[f64],
     unemp: f64,
     out: &mut econ_types::MonthlyOutput,
@@ -731,9 +733,13 @@ pub fn poverty_from_means(
     let rural: Vec<usize> = (0..N_CELLS).filter(|&i| w[i] > TINY && cell_dims(i).1 == 0).collect();
     let urban: Vec<usize> = (0..N_CELLS).filter(|&i| w[i] > TINY && cell_dims(i).1 > 0).collect();
     let both: Vec<usize> = (0..N_CELLS).filter(|&i| w[i] > TINY).collect();
-    out.consumption_gini_rural = mixture_gini(&rural, &mph, &sigma, &w);
-    out.consumption_gini_urban = mixture_gini(&urban, &mph, &sigma, &w);
-    out.consumption_gini_total = mixture_gini(&both, &mph, &sigma, &w);
+    if !st.pov.gini_ready || gini_every <= 1 || u32::from(st.month) % gini_every == 0 {
+        st.pov.gini = [mixture_gini(&rural, &mph, &sigma, &w), mixture_gini(&urban, &mph, &sigma, &w), mixture_gini(&both, &mph, &sigma, &w)];
+        st.pov.gini_ready = true;
+    }
+    out.consumption_gini_rural = st.pov.gini[0];
+    out.consumption_gini_urban = st.pov.gini[1];
+    out.consumption_gini_total = st.pov.gini[2];
     let tail: Vec<f64> = (0..N_CELLS).map(|i| fgt(ratio[i] / 0.70, sigma[i]).0).collect();
     out.poverty_rural_below_070 = agg(&tail, &|i| cell_dims(i).1 == 0);
     out.poverty_month_means = mean_now.to_vec();

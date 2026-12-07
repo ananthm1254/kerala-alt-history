@@ -37,6 +37,7 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("pov.v2_live_from", "pov.v2_live_from", "switch"),                           # 1964 builds A11 (V3-437): the poverty measure v2
     ("pov.sigma_u_slope", "pov.sigma_u_slope", "switch"),
     ("pov.include_ration", "pov.include_ration", "switch"),
+    ("pov.gini_every", "pov.gini_every", "switch"),                               # V3-444 (D-283): the mixture Ginis are recomputed this often (months)
     ("fsc.borrow_source", "fsc.borrow_source", "switch"),
     ("fsc.opening_capital_lakh", "fsc.opening_capital_lakh", "switch"),
     ("fsc.grant_lakh", "fsc.grant_lakh", "switch"),

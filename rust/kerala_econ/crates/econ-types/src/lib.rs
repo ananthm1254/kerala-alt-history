@@ -369,6 +369,10 @@ pub struct PovState {
     pub cost: Vec<f64>,
     /// The kingdom's open unemployment rate by slot.
     pub urate: Vec<f64>,
+    /// The last mixture Ginis (rural, urban, total) and whether they were ever computed: the 450-cell mixture is the measure's one costly part
+    /// (about 100k pair terms), so `pov.gini_every` months apart (V3-444, D-283) it is refreshed and otherwise re-reported.
+    pub gini: [f64; 3],
+    pub gini_ready: bool,
 }
 
 impl Default for BopState {
