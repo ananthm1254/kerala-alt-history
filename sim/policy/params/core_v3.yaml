@@ -7562,6 +7562,24 @@ levers:
     tier: calibration
     unit: ratio
     value: 0.67
+  econ_rs.hydro_storage_on:
+    note: "V3-388 (1963 run review R3, ENGINE FAULT, econ_rs.mode 2): 1 = the hydro stations generate from a reservoir that follows the rain with a memory of econ_rs.hydro_storage_months, instead of the month's rain (a dry November 1962, ratio 0.17, cut industrial power and idled half the modern factories in December). 0 = the month's rain (the approved 1962 to October). ON from 1962-11 (the December 1962 rerun, user 2026-12-07)"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1962-11
+      value: 1
+  econ_rs.hydro_storage_months:
+    note: "V3-388: the reservoir's memory in months (S moves 1/n of the way to the month's rain ratio). 6: the 1960s stations (Pallivasal, Sengulam, Panniar, Neriamangalam) carried monsoon water into the dry season but held no multi-year storage before Idukki (ASSUMPTION, not researched)"
+    tier: calibration
+    unit: months
+    value: 6
+  econ_rs.hydro_rain_elasticity:
+    note: "V3-388: must equal the Rust recipe hydro_dam_gen's rain_elasticity (rust/kerala_econ/config/kerala_full/recipes.toml), which the storage multiplier cancels"
+    tier: calibration
+    unit: elasticity
+    value: 0.45
   econ_rs.rain_weight_on:
     note: "V3-363 (1963 builds A8, ENGINE FAULT, econ_rs.mode 2): 1 = v3's monthly rain ratio reaches the Rust engine damped by the month's weight in the crop season (econ_rs.rain_season_weight). 0 = the unweighted ratio (the 1962 year, shocks off; with shocks on, a dry-month ratio of 0.04 cut a January's output by a third). ON from 1963-01"
     tier: policy

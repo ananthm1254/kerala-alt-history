@@ -721,6 +721,29 @@ def recipe_caps(sim) -> list:
     return [(r, float(max(x, 0.0))) for r, x in out]
 
 
+HYDRO = ("hydro_dam_gen",)
+
+
+def hydro_storage(sim, rain) -> list:
+    """V3-388 (1963 run review R3, ENGINE FAULT): the hydro stations generate from their reservoirs, not from the month's rain. The Rust
+    engine scales `hydro_dam_gen` by the month's rain ratio (rain_elasticity 0.45, clip engine.rain_clip), so one dry month (November
+    1962: ratio 0.17) cut industrial power and idled half the modern factories the next month. With econ_rs.hydro_storage_on 1 the
+    reservoir level S follows the rain with a memory of econ_rs.hydro_storage_months (S = S + (r - S) / n, from 1.0 at first use, kept
+    in state.sc), and a cap multiplier (S / r)^e replaces the month's rain term by the reservoir's. Exact with shocks off; with the
+    monsoon draw on, Rust's drawn factor still applies on top (ASSUMPTION)."""
+    if rain is None or "econ_rs.hydro_storage_on" not in sim.levers.t or float(sim.L("econ_rs.hydro_storage_on")) <= 0.0:
+        return []
+    lo, hi, e = 0.2, 4.0, float(sim.L("econ_rs.hydro_rain_elasticity"))
+    r = min(max(float(rain), lo), hi)
+    n = max(float(sim.L("econ_rs.hydro_storage_months")), 1.0)
+    sc = sim.state.sc
+    s = float(sc.get("hydro_S", 1.0))
+    s = s + (r - s) / n
+    sc["hydro_S"] = s
+    sim.m["hydro_reservoir"] = s
+    return [(name, float((s / r) ** e)) for name in HYDRO]
+
+
 def ext_tfp(sim) -> list:
     """diffusion_core's spread of new methods against its reference path (1.0 on it), by v3 sector, times the month's hazard damage
     (hazard_core's capacity loss share; ASSUMPTION: in the Rust engine the damage idles plant for the month, it does not destroy it)."""

@@ -319,6 +319,7 @@ def own(sim) -> None:
     if lab is not None:
         inp["labour"] = lab
     inp["recipe_cap_mult"] = bridge.recipe_caps(sim)
+    inp["recipe_cap_mult"] += bridge.hydro_storage(sim, inp.get("rain_ratio"))
     inp["ext_tfp_mult"] = bridge.ext_tfp(sim)
     inp["abkari_excise_lakh"] = bridge.abkari_excise(sim)
     inp["gov_extra_spend"], inp["gov_transfers"] = bridge.spending(sim)
