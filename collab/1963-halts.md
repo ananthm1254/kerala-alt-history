@@ -172,7 +172,7 @@ Recommended: 1 (a), 2 (a), 3 as stated, 4 (a), 5 (a).
   (19), Customs Tariff (Amendment) Act (20), Industrial Development Bank Act (21), Senate (Amendment) Act (22), Land Reforms (Amendment) Act
   (23), Education (Amendment) Act (24) and University of Calicut Act (26). The package's tax, tariff, Provident Fund and bank levers act
   from September, one month after the August assent, not August; the June look-ahead assumed August.
-- 43 Acts in the year. For the run review: two Acts titled "Kerala Finance Act 1963" (17, the engine's own, and 18); the CPK's
+- 43 Acts in the year. For the run review: two Acts titled "Kerala Finance Act 1963" (17, the engine's own, and 18); the
   Kudikidappukar (Protection from Eviction) Act (35) overlaps Act 23; the Buildings (Lease and Rent Control) (No. 2) title appears twice
   (Acts 1 and 32); there are two Weights and Measures Acts (37, 38).
 - December: approval 34.8%, KSC 39.9 / CPK 32.8, CPI 440.2, poverty 40.7%, unemployment 8.3%, cover 3.9 months, Corporation cash Rs 168
