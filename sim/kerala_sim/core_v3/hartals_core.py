@@ -59,6 +59,10 @@ class HartalsCore:
             if self.ev0 is None:
                 self.ev0 = max(ev, 1e-9)
             days = d0 * float(np.clip(1.0 + float(L("hartals.gain")) * (ev / self.ev0 - 1.0), 0.0, 6.0))
+        from .strain_core import food_level                                                       # V3-433 (A32): food agitation adds protest days (food.on, from 1964-01)
+        fl = food_level(sim)
+        if fl > 0.0:
+            days = days + d0 * float(L("food.hartal_gain")) * fl
         post = float(h["justice"]["posture"]) if float(L("justice.on")) > 0.0 else 1.0            # V3-261: last month police posture (1.0 when justice is off)
         if post != 1.0:
             days = days * max(0.0, 1.0 + float(L("hartals.posture_gain")) * (post - 1.0))

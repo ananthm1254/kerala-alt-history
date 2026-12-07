@@ -92,3 +92,39 @@ def apply(sim, leg) -> None:
         st["armed"] = True
     st["series"] = (st["series"] + [{"label": label, "risk": round(r["risk"], 4), "expected_revolts": round(r["expected_revolts"], 2), "g": {b: round(v, 3) for b, v in r["g"].items()}, "halted": halted}])[-60:]
     sim.m["strain"] = {"risk": r["risk"], "g": r["g"], "S": r["S"], "expected_revolts": r["expected_revolts"]}
+
+
+# ---------------------------------------------------------------- A32 (V3-433): food agitation
+def food_level(sim) -> float:
+    """V3-433 (A32, Long-range C, 1964-66): the month's food-agitation intensity, 0 when `food.on` is 0 (before 1964-01). Read by hartals_core.after (extra protest days, which
+    justice_core also sees) and published in `hist['food_agit']`. The open-market rice price p (the Rust paddy price, else v3's rice index) against its trailing 12-month mean: spike =
+    max(0, p / trail - 1); the ration cut = max(0, 1 - ration_frac) (issued over entitled). Target x = `food.price_k` x spike + `food.ration_k` x cut; level = max(x, `food.decay` x last level)
+    (agitation fades slowly after the price falls), cap 1.5. Above `food.halt_level` an emergency halt ('food') fires once and re-arms below 0.7 of it: the engine flags, the user decides
+    (a ration restoration or a price band, wheat allotment, buffer release, or take the risk)."""
+    h, m, L = sim.state.hist, sim.m, sim.L
+    if "food.on" not in sim.levers.t or float(L("food.on")) <= 0.0:
+        return 0.0
+    z = h.setdefault("food_agit", {"ring": [], "level": 0.0, "armed": True, "spike": 0.0, "cut": 0.0})
+    p = h.get("rs_ration_cost_rel")
+    if p is None and m.get("p") is not None:
+        p = float(m["p"][0])
+    ring = z["ring"]
+    spike = 0.0
+    if p is not None:
+        p = float(p)
+        if len(ring) >= int(L("food.min_months")):
+            trail = sum(ring[-12:]) / len(ring[-12:])
+            spike = max(0.0, p / max(trail, 1e-9) - 1.0)
+        z["ring"] = (ring + [p])[-12:]
+    cut = max(0.0, 1.0 - float(m.get("ration_frac", 1.0)))
+    x = float(L("food.price_k")) * spike + float(L("food.ration_k")) * cut
+    lvl = min(1.5, max(x, float(L("food.decay")) * z["level"]))
+    z.update(level=lvl, spike=spike, cut=cut)
+    thr = float(L("food.halt_level"))
+    if z["armed"] and lvl >= thr:
+        z["armed"] = False
+        m.setdefault("halts", []).append(("food", "food agitation: intensity %.2f (limit %.2f); the open-market rice price is %.1f%% over its 12-month mean and the ration issued is %.0f%% of the entitlement. "
+            "The engine does not act: choose the response in the steer (restore the ration, a wheat allotment, a procurement or buffer release, a price ceiling) or ride it out" % (lvl, thr, 100 * spike, 100 * (1 - cut))))
+    elif not z["armed"] and lvl < 0.7 * thr:
+        z["armed"] = True
+    return lvl

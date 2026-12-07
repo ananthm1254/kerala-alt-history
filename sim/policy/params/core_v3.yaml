@@ -8995,3 +8995,59 @@ levers:
     changes:
     - from: 1964-01
       value: 0.002
+  food.on:
+    note: "V3-433 (1964 builds A32): 1 = food agitation: an open-market rice price spike against its trailing 12-month mean, or a ration cut, raises agitation intensity, which adds protest days in the hartal core (and so the justice core's firings) and, above food.halt_level, an emergency halt (Long-range C, 1964-66). 0 = nothing read"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1964-01
+      value: 1
+  food.price_k:
+    note: "V3-433 (A32): agitation target per unit of rice price spike over the trailing mean (a 25% spike gives 0.5). ESTIMATE"
+    tier: policy
+    unit: ratio
+    value: 2.0
+    changes:
+    - from: 1964-01
+      value: 2.0
+  food.ration_k:
+    note: "V3-433 (A32): agitation target per unit of ration cut (issued short of entitled; a 25% cut gives 0.5). ESTIMATE"
+    tier: policy
+    unit: ratio
+    value: 2.0
+    changes:
+    - from: 1964-01
+      value: 2.0
+  food.decay:
+    note: "V3-433 (A32): the share of last month's agitation that carries on once the price or ration recovers (about a 4-month half-life). ESTIMATE"
+    tier: policy
+    unit: ratio
+    value: 0.85
+    changes:
+    - from: 1964-01
+      value: 0.85
+  food.min_months:
+    note: "V3-433 (A32): months of price history before a spike is measured (the ring warms from 1964-01)"
+    tier: policy
+    unit: count
+    value: 6
+    changes:
+    - from: 1964-01
+      value: 6
+  food.halt_level:
+    note: "V3-433 (A32): the emergency halt line on the agitation intensity (re-arms below 0.7 of it); the user decides the response"
+    tier: policy
+    unit: ratio
+    value: 0.6
+    changes:
+    - from: 1964-01
+      value: 0.6
+  food.hartal_gain:
+    note: "V3-433 (A32): extra protest days a month = days0/12 x hartal_gain x agitation intensity (level 0.6 doubles the month's days). ESTIMATE"
+    tier: policy
+    unit: ratio
+    value: 2.0
+    changes:
+    - from: 1964-01
+      value: 2.0

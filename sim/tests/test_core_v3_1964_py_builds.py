@@ -456,3 +456,65 @@ def test_a33_strain_makes_government_backbenchers_revolt_and_raises_the_no_confi
     S.apply(sim, leg)
     assert leg._nc_probability() > base * 1.5
     assert rebels() > r0 + 20
+
+
+# ---------------------------------------------------------------- A32 (V3-433)
+def _food_sim(label="1964-08"):
+    sim = load()
+    sim.state.label = label
+    sim.state.hist.pop("food_agit", None)
+    sim.m = {"posts": []}
+    return sim
+
+
+def _warm(sim, p=1.0, n=8):
+    from kerala_sim.core_v3.strain_core import food_level
+    for _ in range(n):
+        sim.state.hist["rs_ration_cost_rel"] = p
+        sim.m = {"posts": []}
+        assert food_level(sim) == 0.0
+
+
+@needs
+def test_a32_a_rice_spike_raises_agitation_and_an_emergency_halt_then_rearms():
+    from kerala_sim.core_v3.strain_core import food_level
+    sim = _food_sim()
+    _warm(sim)
+    sim.state.hist["rs_ration_cost_rel"] = 1.4
+    sim.m = {"posts": []}
+    lvl = food_level(sim)
+    assert lvl > 0.6 and [k for k, _ in sim.m["halts"]] == ["food"]
+    sim.state.hist["rs_ration_cost_rel"] = 1.4
+    sim.m = {"posts": []}
+    assert food_level(sim) > 0.5 and not sim.m.get("halts")                      # one halt per episode
+    for _ in range(14):
+        sim.state.hist["rs_ration_cost_rel"] = 1.0
+        sim.m = {"posts": []}
+        food_level(sim)
+    assert sim.state.hist["food_agit"]["armed"] is True and sim.state.hist["food_agit"]["level"] < 0.3
+
+
+@needs
+def test_a32_a_ration_cut_raises_agitation_and_the_hartal_core_adds_protest_days():
+    from kerala_sim.core_v3.strain_core import food_level
+    sim = _food_sim()
+    _warm(sim)
+    sim.m = {"posts": []}
+    base_days = None
+    sim.hartals.after(sim)
+    base_days = sim.m["hartals"]["emits"][0]["days"] if sim.m["hartals"].get("emits") else sim.state.hist["hartals"]["days"]
+    sim.state.hist["food_agit"]["level"] = 0.0
+    sim.m = {"posts": [], "ration_frac": 0.6}
+    sim.hartals.after(sim)
+    assert sim.state.hist["food_agit"]["level"] >= 0.7
+    cut_days = sim.m["hartals"]["emits"][0]["days"] if sim.m["hartals"].get("emits") else sim.state.hist["hartals"]["days"]
+    assert cut_days > base_days * 1.5
+
+
+@needs
+def test_a32_off_before_1964():
+    from kerala_sim.core_v3.strain_core import food_level
+    sim = _food_sim("1963-12")
+    sim.state.hist["rs_ration_cost_rel"] = 5.0
+    sim.m = {"posts": [], "ration_frac": 0.2}
+    assert food_level(sim) == 0.0 and "food_agit" not in sim.state.hist
