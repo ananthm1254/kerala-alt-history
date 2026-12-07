@@ -9345,8 +9345,16 @@ levers:
     tier: policy
     unit: switch
     value: 196401
+  pov.warm_start:
+    note: "V3-440 (A11): 1 = a run that first ticks the Rust engine from a snapshot without the poverty rings (the approved 1963-12 one) fills them by replaying the previous 12 months in memory from the approved run's monthly snapshots (core_v3/pov_warm.py; nothing is written to approved files), so the first annual figure carries a full window. If the snapshots are missing or the replay differs from them, the legacy figure is published until the window holds 12 real months. Python lever"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1964-01
+      value: 1
   pov.sigma_u_slope:
-    note: "V3-437 (A11): the poverty measure's within-cell spread widens with the trailing 12-month unemployment: sigma x (1 + slope x (u12 - 0.05) / unit); 0 = a fixed spread by class. With the unit at 1.0 (a fraction of the labour force) the effect is slight (config pov.sigma_u_unit 0.1 = per ten points). Rust lever pov.sigma_u_slope"
+    note: "V3-437 (A11): the poverty measure's within-cell spread widens with the trailing 12-month unemployment: sigma x (1 + slope x (u12 - 0.05) / unit); 0 = a fixed spread by class. The slope acts per ten points of unemployment (config pov.sigma_u_unit 0.1): 0.25 widens the spread by 2.5% for each point of trailing unemployment above 5%. Rust lever pov.sigma_u_slope"
     tier: policy
     unit: slope
     value: 0.25

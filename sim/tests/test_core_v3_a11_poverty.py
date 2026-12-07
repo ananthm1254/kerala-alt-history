@@ -60,18 +60,24 @@ def test_pov_calibration_and_cutover(replay):
 @need
 def test_pov_gini_and_left_tail_1962_63(replay):
     r = replay[0]["1963-06"]
-    assert 0.29 <= r["consumption_gini_rural"] <= 0.36
-    assert 0.35 <= r["consumption_gini_urban"] <= 0.41
-    assert r["consumption_gini_urban"] > r["consumption_gini_rural"]
+    assert 0.30 <= r["consumption_gini_rural"] <= 0.34                       # Datt: rural 0.30-0.34, urban 0.37-0.39
+    assert 0.37 <= r["consumption_gini_urban"] <= 0.39
+    assert 0.04 <= r["consumption_gini_urban"] - r["consumption_gini_rural"] <= 0.07
     assert 0.18 <= r["poverty_rural_below_070"] <= 0.32
     assert np.all(np.asarray(r["cell_pov_sigma"]) >= 0.25) and np.all(np.asarray(r["cell_pov_sigma"]) <= 0.75)
 
 
-@pytest.mark.skipif(not S1963_12.exists(), reason="approved 1963-12 snapshot not on this machine")
-def test_approved_1963_12_snapshot_restores_and_steps_1964_01():
-    """A snapshot taken before A11 has no poverty block: it restores, the rings start at the first month, the measure is live from 1964-01."""
+def _approved_1963_12():
     sim = pickle.loads(S1963_12.read_bytes())
     Y.sync_levers(sim)
+    return sim
+
+
+@pytest.mark.skipif(not S1963_12.exists(), reason="approved 1963-12 snapshot not on this machine")
+def test_approved_1963_12_snapshot_restores_cold_when_the_warm_start_is_off():
+    """A snapshot taken before A11 has no poverty block: it restores; with `pov.warm_start` off the rings start at the first month."""
+    sim = _approved_1963_12()
+    sim.levers.set("pov.warm_start", 0, "1964-01")
     sim.step()
     assert sim.state.label == "1964-01"
     v = sim.m["poverty_v2"]
@@ -79,8 +85,37 @@ def test_approved_1963_12_snapshot_restores_and_steps_1964_01():
     assert sim.m["poverty"] == pytest.approx(v["poverty_annual_hcr"]) and sim.m["poverty_legacy"] != sim.m["poverty"]
     assert 0.2 < sim.m["poverty"] < 0.8
     # The off path: never live = the legacy headline.
-    sim = pickle.loads(S1963_12.read_bytes())
-    Y.sync_levers(sim)
+    sim = _approved_1963_12()
     sim.levers.set("pov.v2_live_from", 999912, "1964-01")
     sim.step()
+    assert sim.m["poverty"] == sim.m["poverty_legacy"]
+
+
+@pytest.mark.skipif(not (S1963_12.exists() and S1963.exists()), reason="approved snapshots not on this machine")
+def test_warm_start_fills_the_window_from_the_replayed_1963():
+    """With `pov.warm_start` on (the default from 1964-01) January 1964 carries a window of 12 real months, replayed from the approved 1963
+    snapshots and checked month by month against them; the annual figure is near the 1963-06 anchor, not the cold start's single month."""
+    sim = _approved_1963_12()
+    sim.step()
+    v = sim.m["poverty_v2"]
+    assert sim.pov_warm == "seeded" and v["poverty_window_months"] == 12.0
+    cold = _approved_1963_12()
+    cold.levers.set("pov.warm_start", 0, "1964-01")
+    cold.step()
+    assert sim.m["gdp"] == cold.m["gdp"]                                             # read-only: the economy is the same either way
+    assert sim.m["poverty"] == pytest.approx(v["poverty_annual_hcr"])
+    assert abs(v["poverty_annual_hcr"] - 0.498) < 0.06, v["poverty_annual_hcr"]
+    assert v["poverty_annual_hcr"] != cold.m["poverty_v2"]["poverty_annual_hcr"]
+
+
+@pytest.mark.skipif(not S1963_12.exists(), reason="approved 1963-12 snapshot not on this machine")
+def test_warm_start_unavailable_publishes_legacy_until_the_window_is_full(monkeypatch):
+    import kerala_sim.core_v3.pov_warm as W
+
+    def missing(label):
+        raise FileNotFoundError(label)
+    monkeypatch.setattr(W, "snapshot_path", missing)
+    sim = _approved_1963_12()
+    sim.step()
+    assert sim.pov_warm.startswith("unavailable") and sim.m["poverty_v2"]["poverty_window_months"] == 1.0
     assert sim.m["poverty"] == sim.m["poverty_legacy"]

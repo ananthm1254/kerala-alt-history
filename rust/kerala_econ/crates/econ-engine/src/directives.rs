@@ -22,6 +22,26 @@ impl Engine {
                 }
                 Directive::FundCompany { company_id, equity_lakh, loan_lakh } => self.fund_company(company_id, *equity_lakh, *loan_lakh)?,
                 Directive::SetLocation { recipe_id, shares } => self.set_location(recipe_id, shares)?,
+                Directive::SeedPoverty { means, cost, urate } => {
+                    let n = urate.len().min(econ_types::RING);
+                    if self.st.pov.months == 0 && n > 0 && means.len() == n * econ_types::N_CELLS && cost.len() == means.len() {
+                        let p = &mut self.st.pov;
+                        p.means = vec![0.0; econ_types::N_CELLS * econ_types::RING];
+                        p.cost = vec![0.0; econ_types::N_CELLS * econ_types::RING];
+                        p.urate = vec![0.0; econ_types::RING];
+                        // Months fill slots 0..n in order, as the ring would have; the next push goes to slot n % RING. A short window
+                        // repeats its latest month in the free slots (as the first push of an empty ring does).
+                        for s in 0..econ_types::RING {
+                            let m = s.min(n - 1);
+                            for i in 0..econ_types::N_CELLS {
+                                p.means[i * econ_types::RING + s] = means[m * econ_types::N_CELLS + i];
+                                p.cost[i * econ_types::RING + s] = cost[m * econ_types::N_CELLS + i];
+                            }
+                            p.urate[s] = urate[m];
+                        }
+                        p.months = n as u32;
+                    }
+                }
                 Directive::SetRecipeVariant { recipe_id, variant } => {
                     let r = self.cfg.recipe_id(recipe_id).ok_or_else(|| bad(format!("unknown recipe {recipe_id}")))?;
                     let to = if variant.is_empty() {

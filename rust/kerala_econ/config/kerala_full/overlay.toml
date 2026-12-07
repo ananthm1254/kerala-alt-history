@@ -156,19 +156,21 @@ retail_margin_needs = ["staple_food", "protein_fresh_food", "processed_food_bev"
 
 # 1964 builds A11 (D-n): the poverty measure v2, a read-only observer (anchor preset cds_dev: Rs 15.80 a head a month at 1960-61 Kerala
 # prices; 1962-63 annual headcount 0.498 on the approved 1963-06 path). `zeta` and `sigma_scale` were fitted once offline
-# (tools/a11_fit_poverty.py: sigma_scale to the 1962-63 mixture's Ginis, rural 0.34 and urban 0.36; zeta by bisection to 0.498) and are frozen.
+# (tools/a11_fit_poverty.py: `sigma_scale` (rural cells) and `sigma_scale_urban` (town and city cells) to the 1962-63 mixture's Ginis, rural 0.33 and urban 0.385,
+# five and a half points above rural as Datt's 1960s consumption Ginis run (rural 0.30-0.34, urban 0.37-0.39); zeta by bisection to 0.498; the unemployment slope per ten points) and are frozen.
 [households.pov]
 cal_target_1962_63 = 0.498
 base_line_rs0 = 15.80
-zeta = 1.156
+zeta = 1.16453
 settlement_mult = [1.00, 1.12, 1.20]
 division_mult = [1.0, 1.0, 1.0, 1.0, 1.0]
 basket_sol_ref = 1.0
 sigma_class0 = [0.42, 0.38, 0.35, 0.40, 0.48, 0.60]
-sigma_scale = 1.28
+sigma_scale = 1.1261
+sigma_scale_urban = 1.3665
 sigma_bounds = [0.25, 0.75]
 sigma_u_ref = 0.05
-sigma_u_unit = 1.0
+sigma_u_unit = 0.1
 
 [fdi]
 # Milestone 7 (D-109, ESTIMATE): the regional pool of export FDI at the scale of a Rs 5,000-6,000 lakh a month economy,

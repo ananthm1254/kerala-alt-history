@@ -1,4 +1,4 @@
-"""A11 offline fit (V3-437): step 1 replays 1962-01..1963-06 and dumps the cells (section FIT-CELLS); step 2 fits sigma_scale to the Ginis and zeta by bisection (section FIT).
+"""A11 offline fit (V3-437, refit V3-440): step 1 replays 1962-01..1963-06 and dumps the cells (section FIT-CELLS; run it with the overlay set to zeta 1.0, sigma_scale 1.0, sigma_scale_urban 1.0, sigma_u_unit 0.1 so the dump is unscaled); step 2 fits sigma_scale (rural cells) and sigma_scale_urban (town and city) to the two Ginis and zeta by bisection to the 0.498 headcount (section FIT).
 Both were run once; the results are frozen in config/kerala_full/overlay.toml [households.pov]. Sections are separate scripts here, split at the markers."""
 # ===== FIT-CELLS (run from sim/, KV venv; writes cells npz) =====
 import pickle,sys,json
@@ -24,38 +24,26 @@ persons=np.maximum(to_engine_cells(a.state.cells.persons),1.0)
 np.savez(sys.argv[1],ratio=np.array(last['cell_pov_ratio_ann']),sigma=np.array(last['cell_pov_sigma']),mph=np.array(last['cell_pov_mean_head']),persons=persons)
 print('saved')
 
-# ===== FIT (numpy/scipy on the npz; the npz path is the scratchpad one) =====
-import numpy as np
+# ===== FIT (numpy/scipy on the npz; usage: fit.py cells.npz TARGET_RURAL_GINI TARGET_URBAN_GINI; 2026-12-07 refit: 0.33 0.385) =====
+import numpy as np, sys
 from scipy.stats import norm
-Z=np.load(r'C:\Users\anant\AppData\Local\Temp\claude\s\310818418988\scratchpad\a11\cells-1963-06.npz')
-ratio,sig0,mph,w=Z['ratio'],Z['sigma'],Z['mph'],Z['persons']
+from scipy.optimize import brentq
+Z=np.load(sys.argv[1]); ratio1,sig0,mph,w=Z['ratio'],Z['sigma'],Z['mph'],Z['persons']
+TR,TU,TH=float(sys.argv[2]),float(sys.argv[3]),0.498
 idx=np.arange(450); S=(idx//30)%3
+rur=idx[S==0]; urb=idx[S>0]
 def gini(cells,m,s):
     W=w[cells]/w[cells].sum(); m=m[cells]; s=s[cells]; mu=np.log(m)-s**2/2
     si=s[:,None];sj=s[None,:];sd=np.sqrt(si**2+sj**2)
     d1=(mu[:,None]-mu[None,:]+si**2)/sd; d2=(mu[:,None]-mu[None,:]-sj**2)/sd
     E=2*(m[:,None]*norm.cdf(d1)-m[None,:]*norm.cdf(d2))-m[:,None]+m[None,:]
     return (W[:,None]*W[None,:]*E).sum()/(2*(W*m).sum())
-rur=idx[S==0]; urb=idx[S>0]
-for sc in (1.24,1.26,1.28,1.30):
-    s=np.clip(sig0*sc,0.25,0.75)
-    print(sc,round(gini(rur,mph,s),4),round(gini(urb,mph,s),4),round(gini(idx,mph,s),4))
-# between-cell only
-s=np.full(450,0.01)
-print('between',gini(rur,mph,s),gini(urb,mph,s))
-for k in range(6):
-    sel=(idx%6==k)
-    print(k,'rural mean',np.average(mph[sel&(S==0)],weights=w[sel&(S==0)]),'urb',np.average(mph[sel&(S>0)],weights=w[sel&(S>0)]),'sig',sig0[sel][0], 'pop share',w[sel].sum()/w.sum())
-print('--- zeta fit')
-def hcr(z,sc):
-    s=np.clip(sig0*sc,0.25,0.75); r=ratio*1.15/z
-    d=(-np.log(r)+s**2/2)/s
-    p0=norm.cdf(d); p1=p0-r*norm.cdf(d-s)
-    return (w*p0).sum()/w.sum(),(w*p1).sum()/w.sum()
-for sc in (1.26,1.28,1.30):
-    lo,hi=0.5,2.5
-    for _ in range(60):
-        mid=(lo+hi)/2
-        if hcr(mid,sc)[0]<0.498: lo=mid
-        else: hi=mid
-    print(sc,'zeta',round(mid,5),hcr(mid,sc))
+def sg(sr,su): return np.clip(sig0*np.where(S==0,sr,su),0.25,0.75)
+sr=brentq(lambda x:gini(rur,mph,sg(x,1.0))-TR,0.5,3)
+su=brentq(lambda x:gini(urb,mph,sg(1.0,x))-TU,0.5,3)
+s=sg(sr,su)
+def hcr(z):
+    r=ratio1/z; d=(-np.log(r)+s**2/2)/s; return (w*norm.cdf(d)).sum()/w.sum()
+z=brentq(lambda z:hcr(z)-TH,0.5,3)
+print('sigma_scale',round(sr,4),'urban',round(su,4),'zeta',round(z,5))
+print('gini rural',gini(rur,mph,s),'urban',gini(urb,mph,s),'all',gini(idx,mph,s),'hcr',hcr(z))

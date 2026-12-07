@@ -683,12 +683,12 @@ pub fn poverty_from_means(
     let mut mph = vec![0.0; N_CELLS];
     let (mut a0, mut a1, mut m0) = (vec![0.0; N_CELLS], vec![0.0; N_CELLS], vec![0.0; N_CELLS]);
     for i in 0..N_CELLS {
-        let (_, _, _, k) = cell_dims(i);
+        let (_, st_i, _, k) = cell_dims(i);
         let ms: f64 = p.means[i * RING..(i + 1) * RING].iter().sum();
         let cs: f64 = p.cost[i * RING..(i + 1) * RING].iter().sum();
         ratio[i] = ms / cs.max(TINY);
         mph[i] = ms / RING as f64 * LAKH / w[i].max(TINY);
-        let s0 = pv.sigma_class0[k] * pv.sigma_scale * (1.0 + eta * (ubar - pv.sigma_u_ref) / pv.sigma_u_unit.max(TINY));
+        let s0 = pv.sigma_class0[k] * if st_i == 0 { pv.sigma_scale } else { pv.sigma_scale_urban } * (1.0 + eta * (ubar - pv.sigma_u_ref) / pv.sigma_u_unit.max(TINY));
         sigma[i] = s0.clamp(pv.sigma_bounds[0], pv.sigma_bounds[1]);
         let (h, g) = fgt(ratio[i], sigma[i]);
         a0[i] = h;
@@ -736,6 +736,9 @@ pub fn poverty_from_means(
     out.consumption_gini_total = mixture_gini(&both, &mph, &sigma, &w);
     let tail: Vec<f64> = (0..N_CELLS).map(|i| fgt(ratio[i] / 0.70, sigma[i]).0).collect();
     out.poverty_rural_below_070 = agg(&tail, &|i| cell_dims(i).1 == 0);
+    out.poverty_month_means = mean_now.to_vec();
+    out.poverty_month_cost = cost_now;
+    out.poverty_month_urate = unemp;
     out.cell_pov_ratio_ann = ratio;
     out.cell_pov_sigma = sigma;
     out.cell_pov_mean_head = mph;

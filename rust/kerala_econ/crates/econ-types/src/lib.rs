@@ -1029,6 +1029,10 @@ pub enum Directive {
     },
     /// A19 (1964 builds): puts a recipe on a named era variant (`[[variant]]` in the config), or back on the modern recipe (`variant` empty).
     SetRecipeVariant { recipe_id: String, #[serde(default)] variant: String },
+    /// A11 warm start: fills the poverty measure's twelve-month rings when they are empty (a restore from a snapshot made before the measure),
+    /// from the replayed months, oldest first. `means` and `cost` are `[month][cell]` flattened (450 cells a month, Rs lakh), `urate` by month.
+    /// Ignored when the rings already hold months.
+    SeedPoverty { means: Vec<f64>, cost: Vec<f64>, urate: Vec<f64> },
     /// A23: an industrial estate in a taluk: `tier` 0 small, 1 medium, 2 major (cost and months from the design's table).
     AddEstate { taluk_id: String, tier: u8 },
     /// A23: the cluster zone's development-bank rate cut on term loans to the lines (`recipes` empty = every manufacturing line).
@@ -1163,6 +1167,11 @@ pub struct MonthlyOutput {
     pub cell_pov_sigma: Vec<f64>,
     /// Per cell: trailing 12-month mean consumption per head (Rs a month, ration subsidy included).
     pub cell_pov_mean_head: Vec<f64>,
+    /// The month's own ring entries (household means incl. the ration subsidy, and the line's cost, Rs lakh a cell; the open unemployment rate):
+    /// what a warm start replays (`Directive::SeedPoverty`).
+    pub poverty_month_means: Vec<f64>,
+    pub poverty_month_cost: Vec<f64>,
+    pub poverty_month_urate: f64,
     pub fx_reserves: f64,
     pub ledger_max_row_err: f64,
     pub hh_reconciliation_err: f64,

@@ -127,3 +127,26 @@ fn test_pov_params_and_basket() {
     let b = econ_households::poverty_basket(e.config(), e.state(), &cons);
     assert!(b.iter().all(|x| (*x - 1.0).abs() < 1e-9), "base prices give an index of 1: {b:?}");
 }
+
+/// Warm start: `SeedPoverty` fills empty rings from replayed months (oldest first); the window then counts them; a second seed is ignored.
+#[test]
+fn test_pov_seed_directive_fills_the_window() {
+    let (_, a) = run(3, |_, _| {});
+    let means: Vec<f64> = a.iter().flat_map(|o| o.poverty_month_means.clone()).collect();
+    let cost: Vec<f64> = a.iter().flat_map(|o| o.poverty_month_cost.clone()).collect();
+    let urate: Vec<f64> = a.iter().map(|o| o.poverty_month_urate).collect();
+    assert_eq!(means.len(), 3 * N_CELLS);
+    let seed = || Directive::SeedPoverty { means: means.clone(), cost: cost.clone(), urate: urate.clone() };
+    let mut e = engine();
+    let mut x = e.opening_input();
+    x.directives.push(seed());
+    let o1 = e.tick_month(&x).unwrap();
+    assert_eq!(o1.poverty_window_months, 4.0, "three seeded months and this one");
+    let mut y = e.opening_input();
+    y.directives.push(seed());
+    let o2 = e.tick_month(&y).unwrap();
+    assert_eq!(o2.poverty_window_months, 5.0, "a second seed is ignored once the rings run");
+    let mut c = engine();
+    let c1 = c.tick_month(&c.opening_input()).unwrap();
+    assert_eq!(c1.poverty_window_months, 1.0);
+}

@@ -162,6 +162,7 @@ DIRECTIVE_FIELDS = {
     "FundCompany": ({"company_id"}, {"equity_lakh", "loan_lakh"}),                 # A17 (V3-401, D-260)
     "SetLocation": ({"recipe_id", "shares"}, set()),
     "SetRecipeVariant": ({"recipe_id"}, {"variant"}),                              # A19 (V3-420, D-271)
+    "SeedPoverty": ({"means", "cost", "urate"}, set()),                            # A11 warm start (V3-440, D-281)
     "AddEstate": ({"taluk_id", "tier"}, set()),                                    # A23 (V3-421, D-270)
     "DesignateCluster": ({"taluks"}, {"recipes"}),
     "SetSiteTaxHoliday": ({"taluks", "months"}, {"recipes"}),
@@ -204,6 +205,10 @@ def _inputs(sim, eng) -> dict:
         rain = 1.0 + w * (np.asarray(rain, float) - 1.0)
     from . import cluster_firms
     queued = list(getattr(sim, "econ_rs_directives", None) or []) + cluster_firms.due(sim, st.label)   # A17: the steer's dated companies
+    from . import pov_warm
+    seed = pov_warm.seed_directive(sim)                                           # A11 (V3-440): the poverty rings from a replay of the last 12 months
+    if seed is not None:
+        queued.append(seed)
     sim.econ_rs_directives = []
     return {
         "rain_ratio": None if rain is None else float(np.mean(rain)),
@@ -370,6 +375,8 @@ def _write(sim, eng, out) -> None:
     # and always for politics and justice (m["pov_cell"], the cells' own deprivation), the legacy figure.
     m["poverty"] = float(out.get("poverty_headline", out["poverty_headcount"]))
     m["poverty_legacy"] = float(out["poverty_headcount"])
+    if str(getattr(sim, "pov_warm", "")).startswith("unavailable") and float(out.get("poverty_window_months", 12)) < 12:
+        m["poverty"] = m["poverty_legacy"]                                         # V3-440: no warm start: the legacy figure until the window holds 12 real months
     m["poverty_v2"] = {k: out[k] for k in POVERTY_V2_KEYS if k in out}
     flags = out["halt_flags"]
     m["halt"] = "devaluation" if flags["fx_cover_crisis"] else None

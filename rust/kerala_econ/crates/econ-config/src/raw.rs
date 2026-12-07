@@ -448,6 +448,9 @@ pub struct PovParams {
     pub sigma_class0: [f64; 6],
     /// One scalar on `sigma_class0`, fitted once offline to the 1962-63 rural and urban Ginis.
     pub sigma_scale: f64,
+    /// The same scalar for town and city cells (settlement 1 and 2): urban within-cell inequality sits above rural (Datt: rural 0.30-0.34,
+    /// urban 0.37-0.39), fitted once offline with `sigma_scale` and frozen.
+    pub sigma_scale_urban: f64,
     pub sigma_bounds: [f64; 2],
     /// Unemployment (a fraction) at which the within-cell spread is unscaled, and the unit the slope acts on (1 = per fraction of the labour
     /// force, 0.1 = per ten points).
@@ -466,6 +469,7 @@ impl Default for PovParams {
             basket_sol_ref: 1.0,
             sigma_class0: [0.42, 0.38, 0.35, 0.40, 0.48, 0.60],
             sigma_scale: 1.28,
+            sigma_scale_urban: 1.28,
             sigma_bounds: [0.25, 0.75],
             sigma_u_ref: 0.05,
             sigma_u_unit: 1.0,
