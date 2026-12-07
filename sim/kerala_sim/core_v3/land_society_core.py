@@ -173,6 +173,7 @@ class SocietyCore:
     def step(self, sim) -> None:
         s, m = sim.state, sim.m
         y, mo = int(s.label[:4]), int(s.label[5:7])
+        prev_lit = self.lit                                                          # the society year's own figure before this January's
         if mo == 1:
             from .. import params, periodkit as pk
             from ..world.engines import demography as dm
@@ -188,4 +189,16 @@ class SocietyCore:
             self.lit = sum(r["lit_total"] * sum(g[r["division"]].values()) for r in rows) / pop
             self.rows, self.sev = rows, sev
         m["literacy"] = self.lit
+        self.edu_owner = "society.lit.edu_owner" in sim.levers.t and float(sim.L("society.lit.edu_owner")) > 0.0
+        edu = getattr(sim, "education", None)
+        if self.edu_owner and edu is not None and getattr(edu, "acting", False):
+            # V3-402 (A26): one owner. The published adult literacy is the education core's 15+ stock plus a constant that carries the level the society year had at the switch
+            # (its own figure of the month before): the stock moves it, the society year's separate yearly drift no longer does. The campaign shows.
+            if getattr(self, "lit_anchor", None) is None:
+                self.lit_anchor = float(prev_lit) - float(edu.adult15())
+            m["literacy_society"] = float(self.lit)
+            m["literacy"] = float(self.lit_anchor) + float(edu.adult15())
+        else:
+            self.edu_owner = False
+        self.pub = float(m["literacy"])
         m["agitations"] = list(self.sev)

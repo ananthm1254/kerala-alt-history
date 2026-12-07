@@ -29,7 +29,7 @@ import numpy as np
 from ..world.kits import bargain as bg
 from .state import SECTORS
 from .cuts import DEFAULT, cache
-from .education_core import lit_scale
+from .education_core import adult_literacy, lit_scale
 
 OUT = Path(__file__).resolve().parents[2] / "core_v3_out"
 CACHE = OUT / "labour_1961-12.pkl"
@@ -113,8 +113,7 @@ class LabourCore:
 
     # ------------------------------------------------------------------ inputs
     def _lit(self, sim) -> float:
-        soc = getattr(sim, "society", None)
-        return (float(soc.lit) if soc is not None and getattr(soc, "lit", None) is not None else float(sim.L("labour.literacy_fallback"))) * lit_scale(sim)
+        return adult_literacy(sim, float(sim.L("labour.literacy_fallback")))               # V3-402 (A26)
 
     def _gov_blocs(self, sim) -> np.ndarray:
         pol = getattr(sim, "politics", None)

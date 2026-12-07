@@ -8840,3 +8840,11 @@ levers:
     changes:
     - from: 1964-01
       value: 1
+  society.lit.edu_owner:
+    note: "V3-402 (1964 builds A26): 1 = adult literacy has one owner: the published figure (m['literacy'], the year page, the facades, sport) and the figure labour, statecap and culture read follow the education core's 15+ literacy stock (so a literacy campaign shows), carried at the level the society year had at the switch; the society year's separate yearly literacy no longer moves it. 0 = the society year's figure (times the education core's ratio for the consumers), as before; approved years replay. From 1964-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1964-01
+      value: 1

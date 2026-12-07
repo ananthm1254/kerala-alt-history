@@ -254,3 +254,34 @@ def _assent_two(on):
 def test_a28_two_finance_acts_never_share_a_title_and_the_off_path_is_the_old_title():
     assert _assent_two(1) == ["Kerala Finance Act 1964", "Kerala Finance (No. 2) Act 1964"]
     assert _assent_two(0) == ["Kerala Finance Act 1964", "Kerala Finance Act 1964"]
+
+
+# ---------------------------------------------------------------- A26
+def _lit_run(owner, campaign):
+    sim = load()
+    sim.levers.set("society.lit.edu_owner", owner, "1964-01")
+    sim.state.label = "1964-01"
+    sim.society.step(sim)                                                                  # January: the society year; the owner is anchored here
+    sim.jan_lit = sim.m["literacy"]
+    if campaign:                                                                           # a literacy campaign: the education core's stock above 15 gains 8 points of its level
+        e = sim.education
+        e.LIT[:, 3:] = e.LIT[:, 3:] + 0.08 * e.n_prev[:, 3:]
+        e.LIT = e.LIT.clip(max=e.n_prev)
+    sim.state.label = "1964-02"
+    sim.society.step(sim)
+    return sim
+
+
+@needs
+def test_a26_literacy_has_one_owner_from_1964():
+    off0, off1 = _lit_run(0, False), _lit_run(0, True)
+    on0, on1 = _lit_run(1, False), _lit_run(1, True)
+    assert off0.m["literacy"] == off1.m["literacy"]                                       # off: the campaign does not show in the published figure
+    assert on1.m["literacy"] > on0.m["literacy"] + 0.04                                    # on: it does
+    assert on1.m["literacy"] - on0.m["literacy"] == pytest.approx(on1.education.adult15() - on0.education.adult15())
+    prev = float(load().society.lit)
+    assert on0.jan_lit == pytest.approx(prev, abs=1e-9)                                    # continuous at the switch: January reads the 1963 published level
+    assert on1.society.pub == on1.m["literacy"] and on0.m["literacy_society"] == off0.m["literacy"]
+    from kerala_sim.core_v3.education_core import adult_literacy
+    assert adult_literacy(on1, 0.5) == on1.m["literacy"]                                   # the consumers read the same number
+    assert adult_literacy(off1, 0.5) == pytest.approx(float(off1.society.lit) * float(off1.education.lit_ratio))

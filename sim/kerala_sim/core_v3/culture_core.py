@@ -18,7 +18,7 @@ import math
 
 import numpy as np
 
-from .education_core import lit_scale
+from .education_core import adult_literacy, lit_scale
 
 
 def sig(x: float) -> float:
@@ -41,7 +41,7 @@ class CultureCore:
     def _inputs(self, sim) -> dict:
         s, m, L = sim.state, sim.m, sim.L
         soc = getattr(sim, "society", None)
-        lit = (float(soc.lit) if soc is not None and getattr(soc, "lit", None) is not None else float(L("labour.literacy_fallback"))) * lit_scale(sim)
+        lit = adult_literacy(sim, float(L("labour.literacy_fallback")))                       # V3-402 (A26)
         P = np.asarray(s.cells.persons, float)
         urb = float(P.sum(axis=tuple(i for i in range(P.ndim) if i != 1))[1:].sum() / max(P.sum(), 1e-9)) if P.ndim >= 2 and P.shape[1] == 3 else float(L("culture.urb_fallback"))
         cpi = float(m.get("cpi", s.hist["cpi_hist"][-1]))

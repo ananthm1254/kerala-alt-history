@@ -43,6 +43,15 @@ def lit_scale(sim) -> float:
     return 1.0 if e is None or not getattr(e, "acting", False) else float(e.lit_ratio)
 
 
+def adult_literacy(sim, fallback: float) -> float:
+    """V3-402 (A26): the adult literacy the other cores read. With the society core's `edu_owner` on (lever `society.lit.edu_owner`, from 1964-01) it is the published figure,
+    which follows the education core's stock; otherwise the society core's own figure times the education core's ratio, as before."""
+    soc = getattr(sim, "society", None)
+    if soc is not None and getattr(soc, "edu_owner", False) and getattr(soc, "pub", None) is not None:
+        return float(soc.pub)
+    return (float(soc.lit) if soc is not None and getattr(soc, "lit", None) is not None else float(fallback)) * lit_scale(sim)
+
+
 class Idx12:
     """A 12-month mean index: 1.0 until a full year is seen, then mean(last 12) over the mean of the first 12 (no seasonal drift)."""
 
@@ -209,6 +218,11 @@ class EducationCore:
         w = np.ones(N_BANDS)
         w[0], w[1] = 0.0, 0.6
         return float((X[self.ok] * w[None, :, None]).sum() / max((n2[self.ok] * w[None, :, None]).sum(), 1e-9))
+
+    def adult15(self) -> float:
+        """V3-402 (A26): literacy of persons aged 15+ (bands 3 and up) from the stock: what a literacy campaign and the schools move."""
+        n2 = self.n_prev
+        return float(self.LIT[self.ok][:, 3:].sum() / max(n2[self.ok][:, 3:].sum(), 1e-9))
 
     def _lpar(self, X: np.ndarray, n2: np.ndarray) -> np.ndarray:
         """Parents' literacy (ages 25-54: bands 5-10) by slot."""
