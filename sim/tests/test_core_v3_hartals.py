@@ -13,6 +13,11 @@ def lv(_at="1961-12", **kw):
     return v
 
 
+def _nofood(v):
+    v.set("food.on", 0, "1964-01")                                                       # V3-433: food agitation (from 1964-01) off, for tests that compare runs by prices
+    return v
+
+
 def run(n, levers=None, surge=0.0, seed=7):
     """surge: multiplies the facades' expected protest intensity from month 3 (a hartal wave injected through the core's own input)."""
     sim = build(levers=levers or Levers.load(), seed=seed)
@@ -86,10 +91,10 @@ def test_footloose_firms_exit_others_stay(wave):
 
 
 def test_ftz_curb_offsets_the_strike_reputation_not_the_risk():
-    _, a = run(30, lv("1962-02", fdi__ftz=1, fdi__ftz__ucurb=1.0), surge=60.0)
+    _, a = run(30, _nofood(lv("1962-02", fdi__ftz=1, fdi__ftz__ucurb=1.0)), surge=60.0)       # food.on (V3-433, 1964-01) off: the test isolates the zone's curb
     z = a[-1]["z"]
     assert z["mil_ftz"] < z["mil"] and z["mil_ftz"] >= 450.0
-    _, b = run(30, surge=60.0)
+    _, b = run(30, _nofood(lv("1962-02")), surge=60.0)
     assert z["risk"] == pytest.approx(b[-1]["z"]["risk"], rel=1e-9)                         # the zone's curb does not touch the hartal risk
 
 

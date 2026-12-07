@@ -9051,3 +9051,91 @@ levers:
     changes:
     - from: 1964-01
       value: 2.0
+  education.heads.on:
+    note: "V3-434 (1964 builds A20): 1 = the education core posts its budget heads to the Treasury from 1964-01 (the literacy campaign, the fee-abolition compensation grant, the college seats added since 1964-01, the unaided schools' teachers taken into aid or over from the deadline) through legislature_core.apply_due's Acts spending, and publishes the aided managements' agitation index (hist edu_agit, read by strain_core). 0 = held as before"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1964-01
+      value: 1
+  education.cost.campaign_rs:
+    note: "V3-434 (A20): Rs per new adult reader of the literacy campaign (teaching, primers, volunteers' honoraria). ESTIMATE (no 1960s source found); the user may set it"
+    tier: policy
+    unit: rupees
+    value: 40.0
+    changes:
+    - from: 1964-01
+      value: 40.0
+  education.comp_grant_lakh:
+    note: "V3-434 (A20): the compensation grant to aided managements for the abolished high-school fees, Rs lakh a year (the user's figure: about Rs 120 lakh)"
+    tier: policy
+    unit: lakh a year
+    value: 120.0
+    changes:
+    - from: 1964-01
+      value: 120.0
+  education.comp_due_lakh:
+    note: "V3-434 (A20): the compensation the managements regard as due (the lost fee income); a grant below it raises the managements' agitation by education.agit.fee_loss x the shortfall share. ESTIMATE = the grant"
+    tier: policy
+    unit: lakh a year
+    value: 120.0
+    changes:
+    - from: 1964-01
+      value: 120.0
+  education.cost.seat_rs:
+    note: "V3-434 (A20): running cost per college student-year in Rs, by stream (arts, technical, medical). ESTIMATES for the 1960s"
+    tier: policy
+    unit: map
+    value: {arts: 600, tech: 2000, med: 3500}
+    changes:
+    - from: 1964-01
+      value: {arts: 600, tech: 2000, med: 3500}
+  education.cost.course_years:
+    note: "V3-434 (A20): course length in years by stream: the extra seats' enrolled stock = extra intake x years"
+    tier: policy
+    unit: map
+    value: {arts: 3, tech: 4, med: 5}
+    changes:
+    - from: 1964-01
+      value: {arts: 3, tech: 4, med: 5}
+  education.unaided.deadline:
+    note: "V3-434 (A20): the Education (Amendment) Act 1963's date by which every unaided school takes aid or passes to the Government (June 1966)"
+    tier: policy
+    unit: month
+    value: "1966-06"
+    changes:
+    - from: 1964-01
+      value: "1966-06"
+  education.unaided.take_aid:
+    note: "V3-434 (A20): the share of the unaided teachers whose schools take aid at the deadline (the rest pass to the Government). ESTIMATE; both are paid by the Treasury from then"
+    tier: policy
+    unit: ratio
+    value: 0.7
+    changes:
+    - from: 1964-01
+      value: 0.7
+  education.agit.apol_k:
+    note: "V3-434 (A20): weight of the aided-politics index (apol_sum, appointment rules and maintenance grant) in the managements' agitation index"
+    tier: policy
+    unit: ratio
+    value: 1.0
+    changes:
+    - from: 1964-01
+      value: 1.0
+  education.agit.fee_loss:
+    note: "V3-434 (A20): agitation when the fee-compensation grant is zero (scaled by the shortfall share). ESTIMATE"
+    tier: policy
+    unit: ratio
+    value: 0.5
+    changes:
+    - from: 1964-01
+      value: 0.5
+  education.agit.deadline:
+    note: "V3-434 (A20): agitation added in the last 12 months before the unaided schools' deadline (linear). ESTIMATE; small, because strain.acts already ramps to the deadline"
+    tier: policy
+    unit: ratio
+    value: 0.2
+    changes:
+    - from: 1964-01
+      value: 0.2

@@ -438,6 +438,7 @@ class EducationCore:
         parity = 1.0 + self.aided_share * (float(L("education.pi_parity")) / float(L("education.pi_parity", sim.cut)) - 1.0)
         self.pay_extra = float(((self.T_start.sum(axis=1) * parity - ref).sum()) * self.w_unit) * float(s.hist.get("pay_idx", 1.0))
         self._publish(sim, n_new, el)
+        self._heads(sim)
 
     def money(self, sim) -> None:
         """After fiscal.plan: the pay bill above the reference path joins the public wage bill (education.on only)."""
@@ -460,6 +461,40 @@ class EducationCore:
             self.gdp_base = float(np.mean(self.gdp_ring))
         h["edu_gdp_idx"] = float(np.mean(self.gdp_ring)) / self.gdp_base if hasattr(self, "gdp_base") else 1.0
         self.lit_ratio = self.lit_ratio_new                                      # the literacy other cores read next month (lagged: month 1 is the cutover value)
+
+    def _heads(self, sim) -> None:
+        """V3-434 (A20, `education.heads.on`, from 1964-01): the budget heads the core used to hold are posted to the Treasury (hist `edu_heads_lakh`, read by legislature_core.apply_due next month with the Acts'
+        spending): the adult literacy campaign (new readers x `education.cost.campaign_rs`), the compensation grant to aided managements for the abolished high-school fees
+        (`education.comp_grant_lakh` a year; Education (Amendment) Act 1963), the running cost of the college seats added since 1964-01 (extra intake x course years x `education.cost.seat_rs`)
+        and, from the unaided schools' deadline (`education.unaided.deadline`, June 1966), the salaries of the unaided teachers taken into aid (`education.unaided.take_aid`) or over by the Government.
+        Also the aided managements' agitation index `hist['edu_agit']` (0-1; read by strain_core, A33): the aided-politics index (apol_sum) + the fee-compensation shortfall + the run-up to the
+        deadline."""
+        L, h, s = sim.L, sim.state.hist, sim.state
+        if not self.acting or "education.heads.on" not in sim.levers.t or float(L("education.heads.on")) <= 0.0:
+            h.pop("edu_heads_lakh", None)
+            return
+        camp = float(self.flow["campaign"]) * float(L("education.cost.campaign_rs")) / 1e5
+        comp = float(L("education.comp_grant_lakh")) / 12.0
+        if not hasattr(self, "seat_base"):
+            self.seat_base = {k: float(self.col[k]["intake_now"]) for k in self.streams}
+        sc, yrs = L("education.cost.seat_rs"), L("education.cost.course_years")
+        seats = sum(max(0.0, float(self.col[k]["intake_now"]) - self.seat_base[k]) * float(yrs[k]) * float(sc[k]) / 12.0 / 1e5 for k in self.streams)
+        dl = str(L("education.unaided.deadline"))
+        n_un = float(L("education.seed.teachers_mgmt")["unaided"]) * float(self.T.sum()) / max(float(self.T0.sum()), 1e-9)
+        conv = 0.0
+        if s.label[:7] >= dl:
+            if not h.get("edu_unaided"):
+                tk = float(L("education.unaided.take_aid"))
+                h["edu_unaided"] = {"month": s.label, "teachers": n_un, "aided": n_un * tk, "government": n_un * (1.0 - tk)}
+                self.aided_share = min(1.0, self.aided_share + n_un * tk / max(float(self.T.sum()), 1e-9))
+            conv = n_un * self.w_unit * float(h.get("pay_idx", 1.0))
+        heads = {"campaign": camp, "fee_compensation": comp, "college_seats": seats, "unaided_conversion": conv}
+        h["edu_heads_lakh"] = float(sum(heads.values()))
+        mm = int(dl[:4]) * 12 + int(dl[5:7]) - (int(s.label[:4]) * 12 + int(s.label[5:7]))
+        run_up = max(0.0, 1.0 - max(mm, 0) / 12.0) if mm >= 0 else 0.0
+        short = max(0.0, 1.0 - float(L("education.comp_grant_lakh")) / max(float(L("education.comp_due_lakh")), 1e-9))
+        h["edu_agit"] = float(min(1.0, max(0.0, float(L("education.agit.apol_k")) * self.apol_sum + float(L("education.agit.fee_loss")) * short + float(L("education.agit.deadline")) * run_up)))
+        sim.m["education"]["heads"] = {**heads, "total": h["edu_heads_lakh"], "agitation": h["edu_agit"]}
 
     def _publish(self, sim, n_new, el) -> None:
         L, m = sim.L, sim.m

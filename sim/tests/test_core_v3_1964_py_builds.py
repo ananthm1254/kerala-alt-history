@@ -518,3 +518,51 @@ def test_a32_off_before_1964():
     sim.state.hist["rs_ration_cost_rel"] = 5.0
     sim.m = {"posts": [], "ration_frac": 0.2}
     assert food_level(sim) == 0.0 and "food_agit" not in sim.state.hist
+
+
+# ---------------------------------------------------------------- A20 (V3-434)
+def _edu(label, comp=None):
+    sim = load()
+    if comp is not None:
+        sim.levers.set("education.comp_grant_lakh", comp, "1964-01")
+    sim.state.label = label
+    sim.m = {"posts": []}
+    sim.education.step(sim)
+    sim.education.after(sim)
+    return sim
+
+
+@needs
+def test_a20_education_heads_are_posted_to_the_treasury_with_the_acts_spending():
+    sim = _edu("1964-03")
+    heads = sim.m["education"]["heads"]
+    assert abs(heads["fee_compensation"] - 10.0) < 1e-9                                  # Rs 120 lakh a year
+    assert heads["campaign"] > 0.0 and abs(sim.state.hist["edu_heads_lakh"] - heads["total"]) < 1e-9
+    sim.legislature.apply_due(sim)
+    with_heads = sim.state.hist["acts_spend"]
+    sim.state.hist["edu_heads_lakh"] = 0.0
+    sim.legislature.apply_due(sim)
+    assert abs(with_heads - sim.state.hist["acts_spend"] - heads["total"]) < 1e-6        # the Treasury pays exactly the heads
+
+
+@needs
+def test_a20_off_before_1964_posts_nothing():
+    sim = _edu("1963-11")
+    assert "edu_heads_lakh" not in sim.state.hist and "heads" not in sim.m["education"]
+
+
+@needs
+def test_a20_unaided_schools_pass_into_aid_or_the_government_at_the_june_1966_deadline():
+    before, after = _edu("1966-05"), _edu("1966-07")
+    assert before.m["education"]["heads"]["unaided_conversion"] == 0.0 and not before.state.hist.get("edu_unaided")
+    u = after.state.hist["edu_unaided"]
+    assert after.m["education"]["heads"]["unaided_conversion"] > 0.0 and abs(u["aided"] + u["government"] - u["teachers"]) < 1e-6 and u["aided"] > u["government"]
+    assert after.education.aided_share > before.education.aided_share
+
+
+@needs
+def test_a20_a_cut_fee_compensation_raises_the_managements_agitation_which_feeds_the_strain_risk():
+    from kerala_sim.core_v3 import strain_core as S
+    paid, cut = _edu("1966-03"), _edu("1966-03", comp=0.0)
+    assert cut.state.hist["edu_agit"] > paid.state.hist["edu_agit"] + 0.4
+    assert S.compute(cut, cut.legislature.leg)["risk"] > S.compute(paid, paid.legislature.leg)["risk"]
