@@ -36,7 +36,7 @@ Items carried from the 1963 builds (deferred by the user, 2026-12-07) come first
 | A28 | Act titles: number "(No. 2)" and "Second/Third Amendment" at assent, in order; the engine's own budget Finance Act and a pinned Finance Bill should not share a title | the chronology | 1963 run review R8 |
 | A29 | Rust's strike intensity takes as reference the first month with any lost days (a tiny base), so it climbs 10-17x and cuts foreign investment's reputation with no strikes; use a calibrated reference | foreign investment | 1963 run review R11 |
 
-| A30 | Modern manufacturing collapses in December 1962 (Rust output 487 to 225, jobs 115,000 to 51,000 in one month) and recovers only to about 90% by mid-1963; find the cause (the undecided 6% sales tax of December 1962 is too small) and fix it | the industrial base the Third Plan builds on | 1963 run review R3 |
+| A30 | **Done 2026-12-07 (V3-388, commit a8ce8bf2): the cause was hydro following the month's rain (dry November 1962); a reservoir now buffers it; Nov-Dec 1962 re-stepped (r3), 1963 rerun (r2).** Modern manufacturing collapses in December 1962 (Rust output 487 to 225, jobs 115,000 to 51,000 in one month) and recovers only to about 90% by mid-1963; find the cause (the undecided 6% sales tax of December 1962 is too small) and fix it | the industrial base the Third Plan builds on | 1963 run review R3 |
 | A31 | The rice series breaks at January 1963 (season-weighted rain, 1963 builds A8): 1962's rice rode the raw monthly rain ratio (dry-season spikes); restate 1962 on the new basis (a replay) so growth is measured like for like | real growth on the pages | 1963 run review R3 |
 
 ## B. Halt machinery
