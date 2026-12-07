@@ -41,6 +41,7 @@ Items carried from the 1963 builds (deferred by the user, 2026-12-07) come first
 ## C. Smaller
 
 ## D. Method
+- **D2. The year cycle with Gemini as the narrative side** (user 2026-12-07: "From next year onwards, the narrative side of the simulation, include the auto generation and storylines will be handled by gemini, you will be the runner of the engines based on the storyline. And on each halt or year open/close I will feed the necessary engine data into the gemini chat to get the narrative flow or possible acts or inputs"). Before the 1964 run: (1) a tool that writes the engine data pack for a feed (year open: the approved December state, levers in force, open storylines and flags; halt: the halt card's figures and the agent's flags; year close: the year table, the run review's findings, the Acts); compact text for pasting into the chat; (2) rewrite skills `simulate`, `year-proposal` and `run-review` for the new split: Gemini's narrative and proposed Acts come back from the user, Claude maps them to steer items (`set_param`, pinned bills, shocks), runs, and reports what the engines did; canon approval stays with the user; (3) the agent's flags (A27) go into the pack, not onto the pages.
 - **D1. Division restructuring study** (user, 2026-12-06; carried from the 1963 file, for a future year). See `collab/BUILDS-BEFORE-1963.md` D1.
 
 ## Status

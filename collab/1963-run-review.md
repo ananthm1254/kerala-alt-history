@@ -32,7 +32,7 @@ year (1963 builds A13). Triage: **builds** (1964 file), **canon** (the user), **
 - **C2. The agent's executive measures (R7). Decided (user 2026-12-07):** none is canon. Policy decisions are the user's; the engine flags
   them for the halts or the next year's proposal (`state/decisions.md`). The cashew rise scheduled for January 1964 is cancelled before the
   1964 run; the three wage rises go to the 1964 proposal as options. Build: 1964 A27.
-- **C3. Act 35, the Kudikidappukar Act (R9; a KSC backbencher's 1961 bill adopted by the kernel).** (a) Keep it as the Act that adds to Act 23 the CPK's clauses the Government accepted:
+- **C3. Act 35, the Kudikidappukar Act (R9; a KSC backbencher's 1961 bill adopted by the kernel).** **Decided (user 2026-12-07): left out** (not canon, off the chronology, not carried to 1964). (a) Keep it as the Act that adds to Act 23 the CPK's clauses the Government accepted:
   a stay of all pending eviction suits and penalties for forcible eviction (paper, no engine effect). (b) Treat it as not passed (left off the
   chronology). **Recommended: (a).** A Government adopting an opposition bill fits 1962's Temple Entry precedent.
 

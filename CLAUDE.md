@@ -101,6 +101,10 @@ After the phase 5 notes (D39-D41, already with the design agent) Claude writes d
 `sim/design/D27-programme-plan.md` section 7.
 
 ## The year cycle (1952 onward)
+- **From 1964 Gemini writes the narrative** (user, 2026-12-07): storylines, events, possible Acts and inputs come from a Gemini chat
+  that the user feeds with engine data at each halt and at the year's open and close. Claude runs the engines on that storyline (steer,
+  levers, runs, review, figures) and prepares the engine data pack for each feed; the engine's own agent only flags decisions (1964 builds
+  A27, D2). The 1963 year is finished on the old method.
 - Skill `simulate` (`.claude/skills/simulate/`) runs a year end to end. Its constituent skills hold the judgement steps:
   `year-research`, `year-proposal`, `run-review`, `year-annual`, `year-approve`, `bill-paper`.
 - **No month pages from 1960** (user, 2026-11-21): the year's events go in a dated "Chronology" in `timeline/YYYY/_year.md`; skill
