@@ -78,4 +78,6 @@ with its month, so the halt card can use it.
 ## After
 - Claude reads the file and flags any fact that would change a decision.
 - The proposal (skill year-proposal) cites it by section.
+- **From 1964:** the real-world events and dates in Gemini's narrative (`gemini-narrative/YYYY-*-resp.md`) are checked against this
+  file; add any it cites that the file lacks (brief the researcher with Gemini's list), and mark those it gets wrong in the Gemini map.
 - Facts tagged `[?]` are written as uncertain on pages, or checked first if a page leans on them.

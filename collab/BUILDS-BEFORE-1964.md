@@ -6,7 +6,7 @@ Items carried from the 1963 builds (deferred by the user, 2026-12-07) come first
 ## A. Must be done before the 1964 run
 | Item | What | Why it matters | Source |
 |---|---|---|---|
-| A1 | Local-body finance as a Rust sub-treasury (design first; the design is with Gemini) | local bodies' revenue and spending | 1963 builds A2 (carried from 1962) |
+| A1 | Local-body finance as a Rust sub-treasury (the Neon design is in: `collab/core-v3/gemini/raw/neon-answers-7.md`, 2026-12-07: a Personal Deposit sub-treasury inside the `gov` row; built in this session after the cluster group, by the Rust worker) | local bodies' revenue and spending | 1963 builds A2 (carried from 1962) |
 | A2 | Reserves pile to 12-14 months of imports on the export road; nominal import share 16-18%; the export book does not raise growth (Neon's review of the 1963 build) | the balance of payments on any growth road | 1963 builds A19 |
 | A3 | The Asian export recipes become export-book rows | export lines on the growth road | 1963 builds A21 |
 | A4 | The growth analysis's open points: the wage-cost squeeze on export margins, small firms' lending gates, the absorption rule | the growth road | 1963 builds A22, `collab/core-v3/GROWTH-STRUCTURE-VS-ASIA.md` section 7 |
@@ -50,13 +50,14 @@ Items carried from the 1963 builds (deferred by the user, 2026-12-07) come first
 ## Status
 | Item | Status |
 |---|---|
+| D2 | done 2026-12-07 (Claude): `tools/gemini_pack.py open|halt|close` (state, trends, levers in force, the Treasury by head, the draft budget, output by sector, money and trade, Plan, society, storylines, flags, the reply format; output by division waits for A36); skill note `.claude/skills/simulate/gemini-narrative.md`; pointers in simulate, year-proposal, run-review, year-research; packs in `collab/core-v3/gemini/packs/` |
 
 ## E. Gemini's answers before the 1964 builds (2026-12-07; `gemini-narrative/1964-pre-resp.md`)
-**Priority order (Gemini's, to be confirmed by the user):** (1) D2, A27, A16b, A12, A28, A15, A29, A24, A25, A26, A31; (2) A17-A19 with A23,
+**Priority order (Gemini's; adopted by the user 2026-12-07: "Start the 1964 builds as recommended by gemini"):** (1) D2, A27, A16b, A12, A28, A15, A29, A24, A25, A26, A31; (2) A17-A19 with A23,
 A11, A8, A2, A10, A14, A9, A20; (3) A22 and A21 (deadline: before the 1965 run), A7, A13, A3-A6; (4) A1 (before the November 1965 local
 elections) and D1.
 
-**New items it proposes (for the user):**
+**New items it proposes (user 2026-12-07, as recommended: A32-A34 built in this session, A35 to the 1965 builds; both flags dropped: the +10% minimum wages go to a Minimum Wages Committee option in the 1964 proposal, the backbench Kudikidappukar Bill is not revived):**
 - **A32. Food agitation trigger:** an open-market rice spike or a ration cut turns into food agitations (hartals, justice) and an emergency
   halt (Long-range C, 1964-66).
 - **A33. Coalition and backbench strain:** defection risk that rises with specific Acts (Acts 23 and 24) and community grievances (the

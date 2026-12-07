@@ -54,6 +54,12 @@ historian would. Model: `collab/pilot/1959-run-review.md` (findings R1-R12 with 
 - **Bills the kernel passes that nobody asked for:** an old opposition bill resurfacing as a government Act. Settle its contents or drop
   it.
 
+### From 1964 (Gemini writes the narrative)
+- **Every mapped Gemini item took** (`collab/YYYY-gemini-map.md` status "took", with the month), or the review says why not.
+- **The government agent enacted nothing** (`gov.flag_only` 1): its measures are in `hist["gov_flags"]`, listed for the close pack and the
+  next proposal, never as canon choices.
+- The review stays Claude's (engine faults and figures). After it, write the close pack (`tools/gemini_pack.py close YYYY`) for the user.
+
 ## Triage each finding
 - **Breaking bug** (a crash, or a run that cannot go on; user 2026-11-21: only these are fixed mid-year): fix it; log an assumption in `sim/ENGINES.md`; add a test; run the full suite (ask first if the user is
   running tests elsewhere); archive the run (a move: `runs/_archive_world-YYYY-steer-sYYYY-rN`) and **rerun from January** on the same

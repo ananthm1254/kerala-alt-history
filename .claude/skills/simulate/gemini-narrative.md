@@ -1,0 +1,61 @@
+# Gemini as the narrative side (from 1964)
+
+User, 2026-12-07: "the narrative side of the simulation, including the auto generation and storylines, will be handled by Gemini; you
+will be the runner of the engines based on the storyline. On each halt or year open/close I will feed the necessary engine data into the
+Gemini chat to get the narrative flow or possible Acts or inputs." 1963 was the last year on the old method; 1964 builds D2.
+
+## Who does what
+| | Gemini (the user's chat) | Claude | The user |
+|---|---|---|---|
+| Storylines, the year's events, their causes | writes them | maps them to engine inputs; checks them against canon, the law in force and the real record | decides canon |
+| Possible Acts and decisions, with their contents | proposes them (with the quantities they move) | checks the law in force and the levers; writes the options and the recommendation; routes each | chooses |
+| Numbers (growth, prices, votes, harvests, budgets) | never sets them | runs the engines; reports the figures | — |
+| The engine's own draws and the government agent's flags (A27) | adopt / drop / alter, with a reason | lists them in the pack; never enacts one unasked | decides |
+| Faults, builds | may suggest builds | owns the review and the builds file | approves scope |
+| Pages (year page, chronology, Act papers) | — | writes them from the run and the approved narrative | approves |
+
+The engines own every outcome. Gemini sets causes and policies; a Gemini line that fixes an outcome ("growth reaches 6%", "the bill
+passes 90-70") is turned into its cause (a lever, a shock, a pinned bill) and the engine's result stands, whatever it is.
+
+## The feeds (`tools/gemini_pack.py`; packs in `collab/core-v3/gemini/packs/`)
+| When | Command | What the pack holds | What comes back |
+|---|---|---|---|
+| **Year open**, after the build session and before the kickoff | `python tools/gemini_pack.py open YYYY` | State at 1 January; four years' trends; the main levers in force; the year before in detail (the Treasury by head, the draft budget, output by sector, money, trade, Plan, society); open storylines; the engine's flags; the builds done; the kickoff ensemble if run | the year's storyline, events, Acts and decisions, flags answered, questions |
+| **Each halt** (June budget and Plan, a campaign, a major draw) | `python tools/gemini_pack.py halt YYYY --month YYYY-MM` | the halt card; the months so far; the flags; the year so far in detail | the coming months' storyline, the budget and bills' contents, the answer to the draw |
+| **Year close**, after the run review | `python tools/gemini_pack.py close YYYY` | the year against the years before; the annual table; the run review; the chronology; the flags; the year in detail | its reading of the year (for the year page's prose and the next year's storylines), the next year's openings |
+
+Each pack ends with the reply format (storyline; events table; Acts and decisions table; flags; questions). Tell the user the pack's
+path and which files to attach (as for `collab/core-v3/gemini/HANDOVER-1964.md`). Packs are regenerated, not edited.
+
+**The user saves Gemini's answers in `gemini-narrative/`**: `YYYY-pre-resp.md` (before the builds), `YYYY-open-resp.md`,
+`YYYY-halt-MM-resp.md`, `YYYY-close-resp.md`. Commit each answer as it comes in. Gemini's answers are inputs, not canon.
+
+## Mapping an answer to the engines (Claude)
+Write `collab/YYYY-gemini-map.md`: one row per Gemini item.
+
+| # | Gemini item | Check | Route | Status |
+|---|---|---|---|---|
+| G1 | an event, an Act, a decision, a flag answer | canon (`state/decisions.md`, storylines, earlier pages), the law in force, the real record (`research/real/YYYY.md`), the levers | `set_param` / `pinned_bill` (effects) / shock (politics event) / `news` / `force` / `forbid` / `declined` / budget pin / paper only / builds file | proposed / approved / in steer / took (month) / dropped (why) |
+
+- Routes are the ones in [SKILL.md](SKILL.md) "How an answer reaches the engines" and [levers-and-links.md](levers-and-links.md); levers by
+  `tools/v3_levers.py`.
+- **A real event** Gemini cites is checked against `research/real/YYYY.md` (skill year-research) before it goes in. A date Gemini marks
+  unsure is researched, never copied.
+- **Contradictions with canon** (a dead person, an Act already passed, a decision the user took) are sent back to the user with the
+  conflict; never silently fixed in either direction.
+- **What the engines cannot express** goes to `collab/BUILDS-BEFORE-<YYYY+1>.md`, and the item is taken on paper or with a later date (the
+  no-builds-during-the-year rule stands).
+- **Size:** Gemini's "effect wanted" gives a direction; Claude chooses the shock or lever size from the engine's own scale and says so.
+
+## Where it changes the cycle
+- **Phase 1 (kickoff):** after the builds, the open pack goes to the user; the kickoff ensemble runs on the draft steer. Gemini's open answer
+  comes back before the proposal.
+- **Phase 2 (proposal):** skill year-proposal builds its decisions from the Gemini map: each Gemini Act or decision becomes a lettered
+  decision (Gemini's option first, labelled "Gemini"; Claude's alternative if the data argue for one; the recommendation), with the route.
+  Gemini's storyline is summarised in "The shape of the year" and credited. Engine flags (A27) are decisions too.
+- **Phase 4 (halts):** at each halt Claude writes the card, then the halt pack; the user feeds Gemini and brings back its answer; Claude maps
+  it, writes the card's final options, and the user answers as before.
+- **Phase 4 end (review):** skill run-review is Claude's (engine faults and figures); then the close pack. Gemini's reading of the year
+  feeds the year page's prose and the next year's storylines; the run review's findings stay Claude's.
+- **Phase 7 (approval):** the storylines file takes Gemini's storyline lines for the year (as approved); the next year's open pack follows
+  the build session.

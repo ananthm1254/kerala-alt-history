@@ -60,6 +60,10 @@ other command lines (from `sim/`, `PYTHONPATH=".;../rust/kerala_econ/target/pymo
 | Approve | `-m kerala_sim.core_v3.year approve RUN` → `runs/v3-approved/YYYY-12/` (the next year's start; indicators appended there) |
 | Month digests, annual table, status | `tools/month_digest.py v3-...`, `tools/year_annual.py YYYY` (columns with no v3 owner show as a dash), `tools/year_status.py YYYY` all read the v3 run dir |
 
+**From 1964 Gemini writes the narrative** (storylines, events, possible Acts; user 2026-12-07): read [gemini-narrative.md](gemini-narrative.md)
+before the kickoff. The packs come from `tools/gemini_pack.py open|halt|close`; Gemini's answers come back in `gemini-narrative/` and are
+mapped to steer items in `collab/YYYY-gemini-map.md`. The engine's government agent only flags measures (`gov.flag_only`, builds A27).
+
 **Mode 2 (the Rust engine) mechanics, routes for halt answers, card recipes and known weak spots: [v3-rust-notes.md](v3-rust-notes.md).
 Read it before the kickoff, at every halt card and before the run review.**
 
@@ -72,6 +76,8 @@ Read it before the kickoff, at every halt card and before the run review.**
    **`autonomy: {autonomous: true}`**, and no parliament block or `stop_at` (otherwise every seed halts).
 2. Skeletons, kickoff ensemble, preview to the next general election.
 3. Real world: skill **year-research** → `research/real/YYYY.md`.
+4. **From 1964:** `python tools/gemini_pack.py open YYYY`; give the user the pack's path and the attachments; wait for Gemini's answer
+   (`gemini-narrative/YYYY-open-resp.md`) and map it (`collab/YYYY-gemini-map.md`, [gemini-narrative.md](gemini-narrative.md)).
 
 **Phase 2: Proposal** → skill **year-proposal**. Commit. **Stop for the user.**
 
@@ -84,7 +90,8 @@ Read it before the kickoff, at every halt card and before the run review.**
    stand, and a doubtful fact a decision rests on is checked by Claude on the spot.
 
 **Phase 4: The run with halts** (section below). Run, halt, card, answer, resume, until December. Commit after each halt.
-Then skill **run-review**.
+From 1964 each halt also gets a pack (`tools/gemini_pack.py halt YYYY --month YYYY-MM`) for the user's Gemini chat; Gemini's answer is
+mapped before the card's final options. Then skill **run-review**, then the close pack (`tools/gemini_pack.py close YYYY`).
 
 **Phase 5: The year page** → skill **year-annual**, then "## Chronology" in `_year.md`: the year's notable events by date (one line
 each, event markers and wikilinks), from the month digests, with the run review's wordings and the halts' outcomes. No month pages

@@ -22,6 +22,11 @@ at a halt is decided by an engine draw. Since 1959 the year has halts (skill sim
   `sim/policy/params/*.yaml` for any lever; the D-notes for decisions already taken (do not reopen one: 1959's delimitation).
 - Menus whose draws fall due (negotiations engine) and scheduled news.
 - `collab/BUILDS-BEFORE-YYYY.md`: what the build session finished, so the proposal can use it.
+- **From 1964: Gemini's answer to the open pack** (`gemini-narrative/YYYY-open-resp.md`) and Claude's map of it
+  (`collab/YYYY-gemini-map.md`; `../simulate/gemini-narrative.md`). Its storyline frames "The shape of the year" (credited to Gemini);
+  each of its Acts and decisions becomes a lettered decision, Gemini's option first and labelled, with Claude's alternative where the
+  data argue for one, the route and a recommendation. The engine's flags (A27) are decisions too. Claude writes no storyline of its own;
+  where Gemini is silent on something the year needs (a due election, a scheduled Act), say so and offer the engine default.
 
 ## Reading the ensembles
 - **From 1962 (v3 with Rust):** read the economy, the budget preview (from the Rust Treasury) and the trade path from the plain run
