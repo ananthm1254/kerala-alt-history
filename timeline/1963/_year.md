@@ -359,7 +359,7 @@ repaired December 1962). Run review:
 - 28 Feb (R): India's war budget for 1963-64 doubles the duty on imported rubber, which helps Kerala's rubber in India, and raises the
   kerosene excise. Rajendra Prasad dies, and Pattom sends the Kingdom's condolences.
 - 5 Mar (◆): assent to the Appropriation Act (Act 4).
-- 11 Mar (◆): assent to the [[Kerala General Sales Tax Act 1963]] (Act 8): a multi-point tax at the general rate of 4%, with a
+- 11 Mar (◆): assent to the [[Kerala General Sales Tax Act 1963]] (Act 8; [[The Kerala General Sales Tax Act, 1963 (text)|text]]): a multi-point tax at the general rate of 4%, with a
   single-point schedule of 5-12% on selected goods (motor cars, cigarettes, jewellery), in force on 1 April.
 - 5-20 Mar (◆): the spring session ends with 15 Acts, among them the Agriculturists' Debt Relief (No. 2) Act (Act 14) and the Industrial
   Disputes (Amendment) Act (Act 15).
@@ -382,20 +382,20 @@ repaired December 1962). Run review:
 - Aug (◆): the Reserve Bank raises its Bank Rate from 4.5% to 5.5%, requires banks to hold a quarter of their deposits in Government
   paper, and directs a quarter of bank credit to modern manufacturing.
 - 17-26 Aug (◆): assent to the Third Plan's bills:
-  - the [[Kerala Finance (No. 2) Act 1963]] (Act 18): the general sales tax from 4% to 5.5%, and income and agricultural income tax up a
+  - the [[Kerala Finance (No. 2) Act 1963]] (Act 18; [[The Kerala Finance (No. 2) Act, 1963 (text)|text]]): the general sales tax from 4% to 5.5%, and income and agricultural income tax up a
     fifth;
-  - the [[Kerala Employees' Provident Fund Act 1963]] (Act 19): contributions of 12% of wages, 15% from January 1964, lent to the
+  - the [[Kerala Employees' Provident Fund Act 1963]] (Act 19; [[The Kerala Employees' Provident Fund Act, 1963 (text)|text]]): contributions of 12% of wages, 15% from January 1964, lent to the
     Treasury;
   - the Customs Tariff (Amendment) Act (Act 20): a general tariff of 20%;
   - the [[Kerala Industrial Development Bank]] Act (Act 21): Rs 600 lakh a year for exporters;
   - the Senate (Amendment) Act (Act 22): Travancore 16, Cochin 4, Malabar 12 and Canara 3 senators by the 1961 census, from the March 1965
     renewal;
-  - the [[Kerala Land Reforms (Amendment) Act 1963]] (Act 23): hutment dwellers (kudikidappukar) protected from eviction, with a right
+  - the [[Kerala Land Reforms (Amendment) Act 1963]] (Act 23; [[The Kerala Land Reforms (Amendment) Act, 1963 (text)|text]]): hutment dwellers (kudikidappukar) protected from eviction, with a right
     to buy their homestead from 1 January 1965.
 
   The new taxes, tariff, Provident Fund and bank measures act from September.
 - Aug-Oct (R): the Kamaraj Plan in India.
-- 2 Sep (◆): assent to the [[Kerala Education (Amendment) Act 1963]] (Act 24): free and compulsory schooling to age 14 and no
+- 2 Sep (◆): assent to the [[Kerala Education (Amendment) Act 1963]] (Act 24; [[The Kerala Education (Amendment) Act, 1963 (text)|text]]): free and compulsory schooling to age 14 and no
   high-school fees from October, a School Curriculum Committee for one curriculum, and every unaided school to take aid or pass to the
   Government by June 1966.
 - 4 Sep (◆): assent to the [[University of Calicut]] Act (Act 26), for Malabar and Canara, from June 1965.
