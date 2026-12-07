@@ -409,6 +409,62 @@ impl Engine {
         Ok(())
     }
 
+    /// A17/A18: a tranche of equity and a term loan into a company that exists (see `Directive::FundCompany`).
+    pub fn fund_company(&mut self, company_id: &str, equity: f64, loan: f64) -> Result<(), EconError> {
+        use Institution::*;
+        use Instrument::*;
+        let bad = |m: String| EconError::BadInput(m);
+        if !(equity >= 0.0 && loan >= 0.0 && equity.is_finite() && loan.is_finite()) {
+            return Err(bad(format!("fund {company_id}: equity and loan must be non-negative")));
+        }
+        let k = self.st.finance.companies.iter().position(|c| c.id == company_id).ok_or_else(|| bad(format!("unknown company {company_id}")))?;
+        let mut next = self.st.clone();
+        let [state, dom, indian, foreign] = next.finance.companies[k].ownership;
+        let wealth: f64 = next.hh_wealth.iter().map(|w| w.max(0.0)).sum();
+        if equity * dom > wealth {
+            return Err(bad(format!("fund {company_id}: households cannot subscribe {}", equity * dom)));
+        }
+        next.ledger.transfer(Gov, Firm, Dep, equity * state);
+        next.ledger.transfer(Hh, Firm, Dep, equity * dom);
+        for w in &mut next.hh_wealth {
+            *w -= equity * dom * w.max(0.0) / wealth.max(TINY);
+        }
+        external_flow(&mut next, Firm, equity * (indian + foreign));
+        next.ledger.issue(Bank, Firm, TermLoan, loan);
+        next.ledger.issue(Firm, Bank, Dep, loan);
+        let c = &mut next.finance.companies[k];
+        c.deposits += equity + loan;
+        c.term_loan += loan;
+        fin::fund_deficit(&self.cfg, &mut next.ledger, &mut next.finance, &self.levers);
+        self.st = next;
+        Ok(())
+    }
+
+    /// A17: sets where a recipe's untargeted plant stands (taluk mode). Shares are normalised.
+    pub fn set_location(&mut self, recipe_id: &str, shares: &[(String, f64)]) -> Result<(), EconError> {
+        let bad = |m: String| EconError::BadInput(m);
+        if !self.cfg.spatial.on {
+            return Err(bad("set_location needs spatial_mode taluk".into()));
+        }
+        let r = self.cfg.recipe_id(recipe_id).ok_or_else(|| bad(format!("unknown recipe {recipe_id}")))?;
+        let mut row = vec![0.0; self.cfg.spatial.taluks.len()];
+        for (t, s) in shares {
+            let z = self.cfg.spatial.taluks.iter().position(|x| x.id == *t).ok_or_else(|| bad(format!("unknown taluk {t}")))?;
+            if !(*s >= 0.0 && s.is_finite()) {
+                return Err(bad(format!("location of {recipe_id}: share of {t}")));
+            }
+            row[z] += s;
+        }
+        let sum: f64 = row.iter().sum();
+        if sum <= 0.0 {
+            return Err(bad(format!("location of {recipe_id}: no share")));
+        }
+        row.iter_mut().for_each(|x| *x /= sum);
+        self.st.spatial.recipe_base_share[r] = row;
+        spatial::relocate(&self.cfg, &mut self.st.spatial, &self.st.finance.companies);
+        Ok(())
+    }
+
     /// Orders a new plant, or an extension, from outside the market's own investment plans. It is carried out in the
     /// next tick: paid from the company's free cash, then from term credit behind the lenders' gates, subject to
     /// machinery licences, and it comes on stream `build_months` later.
@@ -1683,6 +1739,30 @@ impl Engine {
             out.wage_dispersion = l.wage_dispersion;
             out.taluk_service_share = l.service_share;
             out.taluk_income_share = income_share;
+            // A36: the economy by place (reporting only; the plant shares are those of the month's output).
+            {
+                let nz = cfg.spatial.taluks.len();
+                let loc = spatial::location(cfg, &st.spatial);
+                let nk = st.labour.lf.len();
+                let (mut o_nom, mut jobs) = (vec![0.0; nz], vec![0.0; nz]);
+                for (i, r) in cfg.recipes.iter().enumerate() {
+                    let v = p.output[i] * st.good_price[r.output];
+                    let e: f64 = if nk > 0 && st.labour.hoard.len() >= (i + 1) * nk { st.labour.hoard[i * nk..(i + 1) * nk].iter().sum() } else { 0.0 };
+                    for z in 0..nz {
+                        o_nom[z] += v * loc[i][z];
+                        jobs[z] += e * loc[i][z];
+                    }
+                }
+                out.division_output_nom = vec![0.0; N_DIV];
+                out.division_employment = vec![0.0; N_DIV];
+                for (z, t) in cfg.spatial.taluks.iter().enumerate() {
+                    out.division_output_nom[t.division] += o_nom[z];
+                    out.division_employment[t.division] += jobs[z];
+                }
+                out.taluk_output_nom = o_nom;
+                out.taluk_employment = jobs;
+                out.division_names = ["travancore", "cochin", "south_malabar", "north_malabar", "south_canara"].iter().map(|s| s.to_string()).collect();
+            }
         }
         out.dfi_credit_disbursed = m.dfi_disbursed;
         out.auto_infra_starts = m.auto_infra_starts;

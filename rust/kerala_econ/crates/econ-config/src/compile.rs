@@ -212,6 +212,8 @@ pub struct CoreLevers {
     pub resid_on: usize,
     pub resid_rate: usize,
     pub resid_corp_cut: usize,
+    /// A29 (1964 builds): the calibrated reference of the strike reputation (`fdi.strike_ref`; 0 = the first month with lost days).
+    pub strike_ref: usize,
     pub fsc_handling: usize,
     pub cover_excl_settled: usize,
     pub default_wave: usize,
@@ -472,7 +474,7 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 250] = [
+const ENGINE_LEVERS: [(&str, f64); 251] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -775,6 +777,10 @@ const ENGINE_LEVERS: [(&str, f64); 250] = [
     ("tax.resid_on", 0.0),
     ("tax.resid_rate", 0.0),
     ("tax.resid_corp_cut", 0.5),
+    // A29 (1964 builds; engine fault): the strike reputation's intensity is the month's lost days over a reference. The reference was
+    // the first month with any lost days (a tiny base, so intensity ran 10-17x and cut foreign investment with no strikes). > 0 = this
+    // calibrated reference (the sum of the sectors' lost-day shares counted as the normal level); 0 = the first month (old).
+    ("fdi.strike_ref", 0.0),
     ("fsc.spv_on", 0.0),
     ("fsc.handling", 0.06),
     ("ration.wheat_sub", 0.0),
@@ -1182,6 +1188,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         resid_on: lever("tax.resid_on")?,
         resid_rate: lever("tax.resid_rate")?,
         resid_corp_cut: lever("tax.resid_corp_cut")?,
+        strike_ref: lever("fdi.strike_ref")?,
         fsc_handling: lever("fsc.handling")?,
         cover_excl_settled: lever("fx.cover_excl_settled")?,
         default_wave: lever("bank.default_wave")?,

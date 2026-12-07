@@ -168,6 +168,7 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("tax.resid_on", "tax.resid_on", "set"),
     ("tax.resid_rate", "tax.resid_rate", "set"),
     ("tax.resid_corp_cut", "tax.resid_corp_cut", "set"),
+    ("fdi.strike_ref", "fdi.strike_ref", "set"),
     ("fsc.handling", "fsc.handling", "set"),
     ("ration.wheat_sub", "ration.wheat_sub", "set"),
     ("ration.wheat_cover", "ration.wheat_cover", "set"),

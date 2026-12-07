@@ -872,6 +872,18 @@ pub enum Directive {
     UnlockRecipe { recipe_id: String },
     /// Opens every recipe of a development path (`[[path]]` in the config).
     UnlockPath { path_name: String },
+    /// A17/A18 (1964 builds): owners pay money into a company that exists (a tranche): equity in the owners' shares (the Treasury's
+    /// share from its deposits, households', abroad), and a term loan from the company's bank (a development-bank loan: interest and
+    /// repayment run on the loan book).
+    FundCompany {
+        company_id: String,
+        #[serde(default)]
+        equity_lakh: f64,
+        #[serde(default)]
+        loan_lakh: f64,
+    },
+    /// A17 (1964 builds): where a recipe's untargeted plant stands, as shares by taluk id (normalised; taluks left out get 0).
+    SetLocation { recipe_id: String, shares: Vec<(String, f64)> },
     /// Milestone 8: a consumer good becomes available to households (imported until a home recipe opens), its
     /// availability ramping along a smoothstep to `target_availability` over `ramp_months`.
     UnlockGood {
@@ -1196,6 +1208,18 @@ pub struct MonthlyOutput {
     pub taluk_income_share: Vec<f64>,
     #[serde(default)]
     pub taluk_service_share: Vec<f64>,
+    /// A36 (1964 builds), taluk mode: the economy by place, reporting only. Gross output at the month's prices (Rs lakh) and plant
+    /// jobs (persons) by taluk (the recipes' plant shares), and the same summed to the five divisions (`division_names`).
+    #[serde(default)]
+    pub taluk_output_nom: Vec<f64>,
+    #[serde(default)]
+    pub taluk_employment: Vec<f64>,
+    #[serde(default)]
+    pub division_output_nom: Vec<f64>,
+    #[serde(default)]
+    pub division_employment: Vec<f64>,
+    #[serde(default)]
+    pub division_names: Vec<String>,
     /// Population-weighted effective availability of each good to the cells (after the `min_sol` gate).
     #[serde(default)]
     pub good_adoption_mean: Vec<f64>,

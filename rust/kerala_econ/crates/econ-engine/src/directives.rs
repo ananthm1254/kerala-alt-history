@@ -20,6 +20,8 @@ impl Engine {
                 Directive::AddFacilityProject { company_id, recipe_id, capex_lakh, build_months, taluk_id } => {
                     self.add_facility_project_at(company_id, recipe_id, *capex_lakh, *build_months, taluk_id.as_deref())?
                 }
+                Directive::FundCompany { company_id, equity_lakh, loan_lakh } => self.fund_company(company_id, *equity_lakh, *loan_lakh)?,
+                Directive::SetLocation { recipe_id, shares } => self.set_location(recipe_id, shares)?,
                 Directive::UnlockGood { good_id, target_availability, ramp_months } => {
                     let g = self.cfg.good_id(good_id).ok_or_else(|| bad(format!("unknown good {good_id}")))?;
                     if !(0.0..=1.0).contains(target_availability) {

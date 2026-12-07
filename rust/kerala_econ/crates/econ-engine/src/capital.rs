@@ -1197,10 +1197,13 @@ pub(crate) fn foreign_investment(
     // Milestone 8.5 (D-138): the strike reputation moves whether or not investors are looking this month.
     if cfg.fdi.strike_rep_on {
         let f = &mut st.finance;
-        if f.strike_ref <= 0.0 && lost_days > 0.0 {
+        // A29 (`fdi.strike_ref` > 0): a calibrated reference replaces the first month with any lost days.
+        let given = levers[cfg.core.strike_ref];
+        if given <= 0.0 && f.strike_ref <= 0.0 && lost_days > 0.0 {
             f.strike_ref = lost_days;
         }
-        let intensity = if f.strike_ref > 0.0 { lost_days / f.strike_ref } else { 1.0 };
+        let reference = if given > 0.0 { given } else { f.strike_ref };
+        let intensity = if reference > 0.0 { lost_days / reference } else { 1.0 };
         let p = &cfg.fdi;
         f.strike_rep = firms::strike_rep_step(f.strike_rep, intensity, 1.0, p.strike_rep_up, p.strike_rep_dn, p.strike_rep_band);
         m.strike_intensity = intensity;

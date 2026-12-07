@@ -142,8 +142,14 @@ def apply_steer(sim: Sim, steer: dict, path: str = "approved", year: int | None 
     el = {k: v for k, v in (steer.get("elections") or {}).items() if f"elections.{k}" not in done}
     if el:
         sub["elections"] = el; ids += [f"elections.{k}" for k in el]
+    from . import cluster_firms
+    for k, fn, key in (("spawn_company", cluster_firms.schedule, "spawn_company"), ("set_location", cluster_firms.schedule_location, "set_location")):     # A17 (V3-401)
+        for x in steer.get(k) or []:
+            if f"{k}:{x.get('id')}" not in done:
+                fn(sim, x[key]); ids.append(f"{k}:{x.get('id')}")
+                rows.append({"id": x.get("id"), "kind": k, "status": "applied", "how": f"{k} scheduled from {x[key].get('from')}"})
     if len(sub) > 1:
-        rows = steer_v3.apply(sim, sub, path=path, budget=False)
+        rows += steer_v3.apply(sim, sub, path=path, budget=False)
     done.update(ids)
     sim.state.hist.setdefault("steer_rows", []).extend(rows)
     return rows
@@ -227,7 +233,8 @@ def month_json(sim: Sim, r: dict) -> dict:
            "halts": [list(x) for x in sim.m.get("halts", [])], "vitals": vitals_json(sim)}
     if sim.m.get("rs_out") is not None:                                           # V3-341 (A13): the Rust month, for tools/year_annual.py
         out["rs"] = {"out": sim.m["rs_out"], "annual_rs": sim.m.get("annual_rs"), "credit": sim.m.get("credit"), "fiscal": sim.m.get("econ_rs_fiscal"),
-                     "revenue_lines": sim.m.get("revenue_lines"), "fsc": sim.m.get("fsc"), "imports_total": sim.m.get("imports_total")}
+                     "revenue_lines": sim.m.get("revenue_lines"), "fsc": sim.m.get("fsc"), "imports_total": sim.m.get("imports_total"),
+                     "by_place": sim.m.get("rs_division_output"), "bank_rate_rs": sim.m.get("bank_rate_rs")}
     return out
 
 

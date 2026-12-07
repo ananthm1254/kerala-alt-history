@@ -156,6 +156,8 @@ DIRECTIVE_FIELDS = {
     "UnlockRecipe": ({"recipe_id"}, set()),
     "UnlockPath": ({"path_name"}, set()),
     "UnlockGood": ({"good_id", "target_availability"}, {"ramp_months"}),
+    "FundCompany": ({"company_id"}, {"equity_lakh", "loan_lakh"}),                 # A17 (V3-401, D-260)
+    "SetLocation": ({"recipe_id", "shares"}, set()),
 }
 
 
@@ -191,7 +193,8 @@ def _inputs(sim, eng) -> dict:
         # ratio_eff = 1 + w_month (ratio - 1), w from the IMD normals (econ_rs.rain_season_weight).
         w = float(np.asarray(sim.L("econ_rs.rain_season_weight"), float)[int(st.label[5:7]) - 1])
         rain = 1.0 + w * (np.asarray(rain, float) - 1.0)
-    queued = list(getattr(sim, "econ_rs_directives", None) or [])
+    from . import cluster_firms
+    queued = list(getattr(sim, "econ_rs_directives", None) or []) + cluster_firms.due(sim, st.label)   # A17: the steer's dated companies
     sim.econ_rs_directives = []
     return {
         "rain_ratio": None if rain is None else float(np.mean(rain)),
@@ -409,7 +412,14 @@ def _write(sim, eng, out) -> None:
     m["revenue"] = float(out["fiscal_revenue"])
     m["gov_need"] = max(0.0, -float(out["fiscal_balance"]))
     m["gov_deficit"] = -float(out["fiscal_balance"])
-    m["bank_rate"] = float(out["bank_rate"])
+    if out.get("division_output_nom"):                                             # A36 (D-259, V3-400): the economy by place, reporting only
+        m["rs_division_output"] = {"names": list(out["division_names"]), "output_nom": [float(x) for x in out["division_output_nom"]],
+                                   "employment": [float(x) for x in out["division_employment"]],
+                                   "taluk_output_nom": [float(x) for x in out["taluk_output_nom"]], "taluk_employment": [float(x) for x in out["taluk_employment"]]}
+    m["bank_rate_rs"] = float(out["bank_rate"])
+    m["bank_rate"] = m["bank_rate_rs"]
+    if "econ_rs.rate_v3_base" in sim.levers.t and float(sim.L("econ_rs.rate_v3_base")) > 0.0:     # A24 (D-258, V3-399): the decided figure, on v3's base
+        m["bank_rate"] -= float(_catalogue(sim, eng)["lever_defaults"]["rbk.bank_rate"]) - float(sim.levers.at("rbk.bank_rate", sim.cut))
     m["bank_capital"] = float(sum(b.get("equity", 0.0) for b in out.get("banks", [])))
     m["X_s"] = np.asarray(out["sector_output_nom"], float) * 0.0 + float(out["export_value"]) / 13.0
     rep = "econ_rs.report.on" in sim.levers.t and float(sim.L("econ_rs.report.on")) > 0.0     # V3-290: the 1962 reporting gaps filled
