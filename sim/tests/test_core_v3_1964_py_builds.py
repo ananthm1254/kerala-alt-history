@@ -305,3 +305,47 @@ def test_a25_year_annual_reads_the_whole_1962_rice_harvest():
     assert R["rice_t"] == pytest.approx(1.30e6, rel=0.01)                                # Rust paddy, as the approved 1962 page says (1.30 Mt)
     assert R["rice_milled_t"] == pytest.approx(0.87e6, rel=0.01)                         # x 0.67: about 0.87 Mt of rice, not the January alone (82,291 t)
     assert data["_backfill_check"]["max_gdp_rel_gap"] < 1e-9                             # the snapshots still replay the approved GDP exactly
+
+
+# ---------------------------------------------------------------- batch 2: A22
+@needs
+def test_a22_senate_follows_the_1961_census_split_from_the_march_1965_renewal():
+    sim = load()
+    assert sim.L("leg.senate.census_split", "1964-12") == {} and sim.L("leg.senate.census_split", "1965-03")["malabar"] == 12
+    sim.state.label = "1965-03"
+    sim.legislature._senate_renewal(sim)
+    ap = [x for x in sim.state.hist["senate_apportion"] if x.get("source") == "census_split"]
+    assert ap and ap[-1]["target"] == {"travancore": 16, "cochin": 4, "malabar": 12, "canara": 3}
+    seats = {}
+    for m in sim.legislature.leg.senate["members"]:
+        if m["division"] in ap[-1]["target"] and m["term_end"] > "1965-03":
+            seats[m["division"]] = seats.get(m["division"], 0) + 1
+    assert all(seats.get(d, 0) <= v for d, v in ap[-1]["target"].items())                 # nobody loses a sitting senator; the overhang waits
+    off = load()
+    off.levers.set("leg.senate.census_split", {}, "1965-01")
+    off.state.label = "1965-03"
+    off.legislature._senate_renewal(off)
+    assert not [x for x in off.state.hist.get("senate_apportion", []) if x.get("source") == "census_split"]
+
+
+def _hut(on):
+    sim = load()
+    sim.levers.set("land.hutment.on", on, "1965-01")
+    for mo in ("1965-01", "1965-02", "1965-03"):
+        sim.state.label = mo
+        sim.land.step(sim)
+    return sim
+
+
+@needs
+def test_a22_hutment_purchase_right_buys_plots_and_the_treasury_pays_its_half():
+    off, on = _hut(0), _hut(1)
+    assert off.state.hist.get("land_hutment_lakh", 0.0) == 0.0
+    assert on.state.hist["land_hutment_lakh"] > 0.0
+    k_off, k_on = off.land.st["kudi"][..., 0].sum(), on.land.st["kudi"][..., 0].sum()
+    assert k_on < k_off * 0.99                                                             # the dwellers' class shrinks as they buy
+    h = on.state.hist["land_hutment_lakh"]
+    sim = on
+    sim.state.label = "1965-04"
+    sim.legislature.apply_due(sim)
+    assert sim.state.hist["acts_spend"] >= h                                               # posted where the Acts' spending is

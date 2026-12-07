@@ -218,6 +218,7 @@ RS_TOL = {"RS-ledger": 1e-9, "RS-HH-3": 1e-9, "RS-rounding": 1e-6, "RS-class": 1
 BUILDS_1962_SWITCHES = ("politics.byelection.on", "politics.rolls.on", "leg.vacancy.on", "leg.senate.renew.on", "leg.const.two_thirds",
                         "politics.reserved.lapse.on", "land.feed.on")
 
+BUILDS_1965_OFF = {"land.hutment.on": 0, "leg.senate.census_split": {}}
 BUILDS_1964_SWITCHES = ("gov.flag_only", "leg.tax.relative", "leg.act_titles.on", "society.lit.edu_owner")
 
 
@@ -247,6 +248,8 @@ def test_mode0_bit_identical_60m(monkeypatch, name, kw):
         lv.set(k, 0, "1962-01")
     for k in BUILDS_1964_SWITCHES:                                    # the 1964 builds (V3-395, 397, 410, 411) are dated from 1964-01: off there
         lv.set(k, 0, "1964-01")
+    for k, v in BUILDS_1965_OFF.items():                              # the 1965 changes of the 1964 builds (A22 and later), dated 1965-01
+        lv.set(k, v, "1965-01")
     sim = build(levers=lv, politics=True, legislature=True, government=True, **kw)
     for i in range(60):
         r = sim.step()

@@ -138,7 +138,7 @@ class LegislatureCore:
                 continue
             share = min(1.0, (yrs + 1.0 / 12.0) / b["build_up_years"]) if b["type"] == "programme" else 1.0
             spend += b["annual_lakh"] * share / 12.0 + (b["setup_lakh"] / 12.0 if yrs < 1.0 else 0.0)
-        sim.state.hist["acts_spend"] = spend + self._oneoff(sim, label, False)
+        sim.state.hist["acts_spend"] = spend + self._oneoff(sim, label, False) + float(sim.state.hist.get("land_hutment_lakh", 0.0))      # V3-430 (A22): the Treasury's half of the hutment purchases (last month's)
         sim.state.hist["acts_transfers"] = self._oneoff(sim, label, True)
 
     @staticmethod
@@ -308,7 +308,17 @@ class LegislatureCore:
             return
         from ..legislature import senate as SEN
         over = None
-        if "leg.senate.reapportion" in sim.levers.t and float(sim.L("leg.senate.reapportion")) > 0.0:         # V3-344 (A16): the census split, at this renewal
+        split = (sim.L("leg.senate.census_split") if "leg.senate.census_split" in sim.levers.t else None) or {}
+        if split:                                                                    # V3-430 (A22): the 1961-census split named by the lever (Travancore 16, Cochin 4, Malabar 12, Canara 3)
+            from . import senate_apportion as SA
+            iso = label[:7]
+            kept = {d: sum(1 for x in sen["members"] if x["division"] == d and x["term_end"] > iso) for d in SA.DIVS}
+            retiring = sum(1 for x in sen["members"] if x["division"] in SA.DIVS and x["term_end"] <= iso)
+            target = {d: int(split[d]) for d in SA.DIVS}
+            over = SA.transition(target, kept, retiring)
+            sim.state.hist.setdefault("senate_apportion", []).append({"label": label, "pops": None, "target": target, "kept": kept, "elected": over, "source": "census_split"})
+            self.log.append(f"{label}: the Senate's elected seats follow the 1961-census split: {', '.join(f'{d.capitalize()} {target[d]}' for d in SA.DIVS)}")
+        elif "leg.senate.reapportion" in sim.levers.t and float(sim.L("leg.senate.reapportion")) > 0.0:         # V3-344 (A16): the census split, at this renewal
             from . import senate_apportion as SA
             iso = label[:7]
             kept = {d: sum(1 for x in sen["members"] if x["division"] == d and x["term_end"] > iso) for d in SA.DIVS}

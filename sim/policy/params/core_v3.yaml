@@ -8864,3 +8864,43 @@ levers:
     changes:
     - from: 1964-01
       value: 1
+  leg.senate.census_split:
+    note: "V3-430 (1964 builds A22): the Senate's elected seats by division from the March 1965 renewal on the 1961 census (Travancore 16, Cochin 4, Malabar 12, Canara 3 of 35; the 1953 split was 16, 4, 11, 4). Read by legislature_core._senate_renewal in place of the population split; a division cannot lose a sitting senator (senate_apportion.transition: an overhang waits). Empty = off (approved years replay). From 1965-01"
+    tier: policy
+    unit: map
+    value: {}
+    changes:
+    - from: 1965-01
+      value: {"travancore": 16, "cochin": 4, "malabar": 12, "canara": 3}
+  land.hutment.on:
+    note: "V3-430 (A22): 1 = the hutment purchase right (Land Reforms (Amendment) Act 1963) from 1965-01: dwellers (kudikidappukar) buy their plots through the land core (price land.hutment.share of market value, half paid by the dweller and land.hutment.state_share by the Treasury, take-up land.hutment.apply_rate a month); the Treasury's share is posted with the Acts' spending. 0 = the land core's hutment block stays off (purchase share 0)"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 1
+  land.hutment.share:
+    note: "V3-430 (A22): the purchase price as a share of the plot's market value (the Act: a quarter; research/real-1955-1975-kerala-india.md section 1)"
+    tier: policy
+    unit: ratio
+    value: 0.25
+    changes:
+    - from: 1965-01
+      value: 0.25
+  land.hutment.apply_rate:
+    note: "V3-430 (A22): the share of the remaining hutment dwellers (kudi, class 0) who buy in a month once the right is live. ESTIMATE 0.01 (about 11 percent a year; the legacy default 0.03 emptied the class in three years); the user may set it"
+    tier: policy
+    unit: rate
+    value: 0.01
+    changes:
+    - from: 1965-01
+      value: 0.01
+  land.hutment.state_share:
+    note: "V3-430 (A22): the Treasury's share of the purchase price (half paid by the state, half by the dweller)"
+    tier: policy
+    unit: ratio
+    value: 0.5
+    changes:
+    - from: 1965-01
+      value: 0.5

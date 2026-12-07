@@ -80,6 +80,9 @@ class LandCore:
         p = copy.deepcopy(self.L.base())
         label = sim.state.label
         p["price"]["k_saving"] = float(sim.L("land.k_saving"))      # V3-47: the price elasticity to income growth is a v3 lever (legacy 0.5)
+        if "land.hutment.on" in sim.levers.t and float(sim.L("land.hutment.on")) > 0.0:       # V3-430 (A22): the hutment purchase right (Land Reforms (Amendment) Act 1963, from 1965-01)
+            p["hutment"]["purchase_share_of_market_value"] = float(sim.L("land.hutment.share"))
+            p["hutment"]["apply_rate"] = float(sim.L("land.hutment.apply_rate"))
         for path, ch in (getattr(sim, "ext_params", {}) or {}).items():
             if not path.startswith("land."):
                 continue
@@ -114,6 +117,10 @@ class LandCore:
                                "tenant_surplus": gross_t * float(sim.L("land.tenant_surplus_share")), "saving_growth": sg, "price_rise_12m": rise,
                                "capacity": float(p["tribunals"]["capacity_cases_month"])}, divs)
         self.price_ring = (pr + [float(np.mean(st["price_index"]))])[-12:]
+        if "land.hutment.on" in sim.levers.t and float(sim.L("land.hutment.on")) > 0.0:
+            # V3-430 (A22): the landlord is paid `share` of the plot's market value, half by the dweller and `state_share` (0.5) by the Treasury; the legacy 'state pays the rest of
+            # the market value' (hutment_state_lakh) is not used. The Treasury's lakh is posted next month with the Acts' spending (legislature_core.apply_due).
+            sim.state.hist["land_hutment_lakh"] = float(f["hut_bought_hh"]) * float(p["hutment"]["plot_acres"]) * float(np.mean(st["rs_acre"])) * float(sim.L("land.hutment.share")) * float(sim.L("land.hutment.state_share")) / 1e5
         ten = st["ten_hh"]
         m["land"] = {"secure_share": float(core.secure_share(st)), "tenant_hh": float(ten.sum()), "owner_hh": float(st["own_hh"].sum()),
                      "at_will_share": float(ten[..., 1].sum() / max(ten.sum(), 1e-12)), "evicted_hh": float(f["evicted_hh"].sum()),
