@@ -96,7 +96,11 @@ KEYS = ("nominal_gdp", "real_gdp", "export_value", "import_value", "fiscal_reven
         "plan_hospital_beds_added", "plan_commissioned_real", "pf_fund", "monetised_this_month", "bop_imf_drawn", "bop_consortium_drawn",
         "fx_rate", "fx_reserves", "ext_aid_grant", "ext_aid_loan", "ext_debt_service", "sterilised", "bank_rate", "port_ratio",
         "export_book_orders", "import_struct_food", "import_struct_int", "import_struct_cap", "plan_fx_import", "ext_short_debt", "ext_prepaid",
-        "ext_prepaid_short", "ext_prepaid_conc", "pf_withdrawn", "cover_surplus_flag", "tfp_growth", "export_subsidy_paid", "export_pioneers", "export_pull_capex")
+        "ext_prepaid_short", "ext_prepaid_conc", "pf_withdrawn", "cover_surplus_flag", "tfp_growth", "export_subsidy_paid", "export_pioneers", "export_pull_capex",
+        # A11/A9 (2026-12-07): the poverty measure v2 and the household accounts for the growth-to-consumption audit
+        "cpi", "poverty_headcount", "poverty_headline", "poverty_annual_hcr", "poverty_annual_gap", "poverty_monthly_unadj_hcr",
+        "poverty_basket_index", "consumption_gini_total", "mean_sol", "saving_rate", "hh_wage_income", "hh_property_income", "rev_hh_tax",
+        "rev_sales_tax", "gov_inkind_paid")
 
 
 def main(variant, out, years=10):
@@ -149,7 +153,9 @@ def main(variant, out, years=10):
 
     def w(s, eng, o):
         cap.append({k: (float(o[k]) if k in o and o[k] is not None and not hasattr(o[k], "__len__") else None) for k in KEYS}
-                   | {"sector_real": [float(x) for x in o.get("sector_output_real", [])], "licence": [float(x) for x in o.get("fx_licence", [])]})
+                   | {"cons_sum": float(sum(o.get("cell_consumption", []))), "sav_sum": float(sum(o.get("cell_saving", []))),
+                      "poverty_line_rs": [float(x) for x in o.get("poverty_line_rs", [])],
+                      "sector_real": [float(x) for x in o.get("sector_output_real", [])], "licence": [float(x) for x in o.get("fx_licence", [])]})
         return orig(s, eng, o)
     E._write = w
     rows, t0 = [], time.time()
@@ -160,7 +166,9 @@ def main(variant, out, years=10):
         rows.append({"label": sim.state.label, "gdp": r.get("gdp"), "cpi": r.get("cpi"), "unemp": r.get("unemployment"),
                      "poverty": r.get("poverty"), "cover": r.get("cover"), "loans": r.get("loans"),
                      "pop": r.get("pop"), "approval": r.get("approval"), "real_gdp_idx": ex.get("real_gdp_index"),
-                     "gini": ex.get("gini_between_cells"), "ca": ex.get("current_account_lakh"), **cap[-1]})
+                     "gini": ex.get("gini_between_cells"), "ca": ex.get("current_account_lakh"), **cap[-1],
+                     "remit": float(m["income_sources"][3]) if m.get("income_sources") is not None else None,
+                     "w_pub": float((m.get("econ_rs_input") or {}).get("public_wage_bill") or 0.0)})
         if i % 12 == 11:
             print(variant, sim.state.label, f"{time.time() - t0:.0f}s", flush=True)
             Path(out).write_text(json.dumps(rows))

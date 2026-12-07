@@ -524,3 +524,219 @@ pub fn normal_cdf(x: f64) -> f64 {
         tail
     }
 }
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// 1964 builds A11 (D-n): the poverty measure v2. A read-only observer: it reads the month's spending, the ration units and prices, writes
+// only `st.pov` and its own output fields. Per head; the line is priced on the SoL-1.0 need basket at consumer prices (with the sales
+// tax) by division; means are trailing 12-month household consumption plus the ration subsidy at market value; a lognormal within
+// each of the 450 cells gives the FGT headcount and gap. Design: `collab/core-v3/gemini/raw/neon-answers-8-poverty.md`.
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+/// Need shares read straight on the tiers' own axis (no `need_sol_scale`): the poor basket at SoL `sol` of `sol_consumption.toml`.
+pub fn need_shares_axis(cfg: &CompiledConfig, sol: f64, out: &mut [f64]) {
+    let t = &cfg.sol_tiers;
+    let hi = t.partition_point(|x| x.sol <= sol);
+    let (a, b, u) = if hi == 0 {
+        (0, 0, 0.0)
+    } else if hi == t.len() {
+        (hi - 1, hi - 1, 0.0)
+    } else {
+        (hi - 1, hi, (sol - t[hi - 1].sol) / (t[hi].sol - t[hi - 1].sol))
+    };
+    for (n, w) in out.iter_mut().enumerate() {
+        *w = (1.0 - u) * t[a].shares[n] + u * t[b].shares[n];
+    }
+}
+
+/// The poverty basket's price index by division: sum over needs of the tier share times the need's weight-averaged price relative
+/// to the goods' base prices (consumer prices incl. the sales tax), times the division's price level.
+pub fn poverty_basket(cfg: &CompiledConfig, st: &EconState, cons: &[f64]) -> [f64; econ_types::N_DIV] {
+    let mut shares = vec![0.0; cfg.needs.len()];
+    need_shares_axis(cfg, cfg.households.pov.basket_sol_ref, &mut shares);
+    let total: f64 = shares.iter().sum::<f64>().max(TINY);
+    let mut idx = 0.0;
+    for (n, need) in cfg.needs.iter().enumerate() {
+        let w: f64 = need.goods.iter().map(|x| x.1).sum::<f64>().max(TINY);
+        let rel: f64 = need.goods.iter().map(|&(g, wt, _)| wt * cons[g] / cfg.goods[g].base_price).sum::<f64>() / w;
+        idx += shares[n] / total * rel;
+    }
+    let mut out = [idx; econ_types::N_DIV];
+    if st.spatial.div_price.len() == econ_types::N_DIV {
+        for (d, o) in out.iter_mut().enumerate() {
+            *o *= st.spatial.div_price[d];
+        }
+    }
+    out
+}
+
+/// FGT headcount and gap of a lognormal with mean/line ratio `r` and log spread `sigma`.
+fn fgt(r: f64, sigma: f64) -> (f64, f64) {
+    let r = r.max(1e-9);
+    let d = (-r.ln() + 0.5 * sigma * sigma) / sigma;
+    let p0 = normal_cdf(d);
+    (p0, (p0 - r * normal_cdf(d - sigma)).max(0.0))
+}
+
+/// Gini of the mixture of lognormals over the cells in `cells` (`m` mean per head, `s` log spread, `w` persons).
+fn mixture_gini(cells: &[usize], m: &[f64], s: &[f64], w: &[f64]) -> f64 {
+    let tot_w: f64 = cells.iter().map(|&i| w[i]).sum();
+    let mean: f64 = cells.iter().map(|&i| w[i] * m[i]).sum::<f64>() / tot_w.max(TINY);
+    if tot_w <= TINY || mean <= TINY {
+        return 0.0;
+    }
+    let mu: Vec<f64> = (0..m.len()).map(|i| m[i].max(TINY).ln() - 0.5 * s[i] * s[i]).collect();
+    let mut acc = 0.0;
+    for (a, &i) in cells.iter().enumerate() {
+        let wi = w[i] / tot_w;
+        acc += wi * wi * m[i] * (2.0 * normal_cdf(s[i] / std::f64::consts::SQRT_2) - 1.0) * 2.0;
+        for &j in &cells[a + 1..] {
+            let wj = w[j] / tot_w;
+            let sd = (s[i] * s[i] + s[j] * s[j]).sqrt();
+            let d1 = (mu[i] - mu[j] + s[i] * s[i]) / sd;
+            let d2 = (mu[i] - mu[j] - s[j] * s[j]) / sd;
+            let e = 2.0 * (m[i] * normal_cdf(d1) - m[j] * normal_cdf(d2)) - m[i] + m[j];
+            acc += 2.0 * wi * wj * e;
+        }
+    }
+    (acc / (2.0 * mean)).clamp(0.0, 1.0)
+}
+
+/// Runs the measure for the month just realised. `unemp` is the kingdom's open unemployment rate (0 when the labour module is off).
+pub fn poverty_v2(
+    cfg: &CompiledConfig,
+    st: &mut EconState,
+    levers: &[f64],
+    d: &Demand,
+    hr: &Realised,
+    unemp: f64,
+    out: &mut econ_types::MonthlyOutput,
+) {
+    let lv = |name: &str, default: f64| cfg.lever_id(name).map_or(default, |i| levers[i]);
+    let incl = lv("pov.include_ration", 1.0) > 0.5;
+    let cons = consumer_prices(cfg, &st.good_price, levers);
+    let basket = poverty_basket(cfg, st, &cons);
+    // The ration subsidy at the open-market price, in the means.
+    let sub_unit = match cfg.ration_good {
+        Some(rg) if incl => (cons[rg] - levers[cfg.core.ration_price] * cfg.goods[rg].base_price).max(0.0),
+        _ => 0.0,
+    };
+    let mean_now: Vec<f64> = (0..N_CELLS).map(|i| hr.consumption[i] + d.ration_units[i] * sub_unit).collect();
+    let live_from = lv("pov.v2_live_from", 999912.0);
+    let eta = lv("pov.sigma_u_slope", 0.25);
+    poverty_from_means(cfg, st, &basket, live_from, eta, &mean_now, unemp, out);
+}
+
+/// The measure on the month's means (Rs lakh a cell) and the poverty basket's price index by division: rings, lines, FGT, Ginis.
+pub fn poverty_from_means(
+    cfg: &CompiledConfig,
+    st: &mut EconState,
+    basket: &[f64; econ_types::N_DIV],
+    live_from: f64,
+    eta: f64,
+    mean_now: &[f64],
+    unemp: f64,
+    out: &mut econ_types::MonthlyOutput,
+) {
+    let pv = &cfg.households.pov;
+    let ym = f64::from(st.year) * 100.0 + f64::from(st.month);
+    let live = ym + 0.5 > live_from;
+    // Lines by (division, settlement), Rs a head a month.
+    let mut line = [[0.0; 3]; econ_types::N_DIV];
+    for (dv, row) in line.iter_mut().enumerate() {
+        for (s, z) in row.iter_mut().enumerate() {
+            *z = pv.zeta * pv.base_line_rs0 * pv.settlement_mult[s] * pv.division_mult[dv] * basket[dv];
+        }
+    }
+    let w: Vec<f64> = st.hh_persons.iter().map(|x| x.max(0.0)).collect();
+    let mut cost_now = vec![0.0; N_CELLS];
+    for i in 0..N_CELLS {
+        let (dv, s, _, _) = cell_dims(i);
+        cost_now[i] = line[dv][s] * w[i] / LAKH;
+    }
+    // Rings.
+    let p = &mut st.pov;
+    if p.means.len() != N_CELLS * RING {
+        p.means = vec![0.0; N_CELLS * RING];
+        p.cost = vec![0.0; N_CELLS * RING];
+        p.urate = vec![0.0; RING];
+        p.months = 0;
+    }
+    if p.months == 0 {
+        for i in 0..N_CELLS {
+            p.means[i * RING..(i + 1) * RING].fill(mean_now[i]);
+            p.cost[i * RING..(i + 1) * RING].fill(cost_now[i]);
+        }
+        p.urate.fill(unemp);
+    } else {
+        let slot = (p.months as usize) % RING;
+        for i in 0..N_CELLS {
+            p.means[i * RING + slot] = mean_now[i];
+            p.cost[i * RING + slot] = cost_now[i];
+        }
+        p.urate[slot] = unemp;
+    }
+    p.months = p.months.saturating_add(1);
+    let ubar = p.urate.iter().sum::<f64>() / RING as f64;
+    // Cell ratios, spreads and FGT measures.
+    let mut ratio = vec![0.0; N_CELLS];
+    let mut sigma = vec![0.0; N_CELLS];
+    let mut mph = vec![0.0; N_CELLS];
+    let (mut a0, mut a1, mut m0) = (vec![0.0; N_CELLS], vec![0.0; N_CELLS], vec![0.0; N_CELLS]);
+    for i in 0..N_CELLS {
+        let (_, _, _, k) = cell_dims(i);
+        let ms: f64 = p.means[i * RING..(i + 1) * RING].iter().sum();
+        let cs: f64 = p.cost[i * RING..(i + 1) * RING].iter().sum();
+        ratio[i] = ms / cs.max(TINY);
+        mph[i] = ms / RING as f64 * LAKH / w[i].max(TINY);
+        let s0 = pv.sigma_class0[k] * pv.sigma_scale * (1.0 + eta * (ubar - pv.sigma_u_ref) / pv.sigma_u_unit.max(TINY));
+        sigma[i] = s0.clamp(pv.sigma_bounds[0], pv.sigma_bounds[1]);
+        let (h, g) = fgt(ratio[i], sigma[i]);
+        a0[i] = h;
+        a1[i] = g;
+        // The month's unadjusted ratio (same spread).
+        m0[i] = fgt(mean_now[i] / cost_now[i].max(TINY), sigma[i]).0;
+    }
+    let agg = |v: &[f64], f: &dyn Fn(usize) -> bool| -> f64 {
+        let (mut n, mut t) = (0.0, 0.0);
+        for i in 0..N_CELLS {
+            if f(i) {
+                n += w[i] * v[i];
+                t += w[i];
+            }
+        }
+        if t > TINY { n / t } else { 0.0 }
+    };
+    let all = |_: usize| true;
+    out.poverty_v2_live = if live { 1.0 } else { 0.0 };
+    out.poverty_annual_hcr = agg(&a0, &all);
+    out.poverty_annual_gap = agg(&a1, &all);
+    out.poverty_monthly_unadj_hcr = agg(&m0, &all);
+    out.poverty_headline = if live { out.poverty_annual_hcr } else { out.poverty_headcount };
+    out.poverty_window_months = f64::from(st.pov.months.min(RING as u32));
+    let pair = |n: usize, key: &dyn Fn(usize) -> usize| -> Vec<f64> {
+        (0..n).flat_map(|g| [agg(&a0, &|i| key(i) == g), agg(&a1, &|i| key(i) == g)]).collect()
+    };
+    out.poverty_by_division = pair(econ_types::N_DIV, &|i| cell_dims(i).0);
+    out.poverty_by_community = pair(econ_types::N_COM, &|i| cell_dims(i).2);
+    out.poverty_by_settlement = pair(3, &|i| cell_dims(i).1);
+    out.poverty_by_class = pair(6, &|i| cell_dims(i).3);
+    // Lines: rural, town, city, mean (by persons).
+    let pw = |f: &dyn Fn(usize) -> f64| agg(&(0..N_CELLS).map(f).collect::<Vec<_>>(), &all);
+    for s in 0..3 {
+        out.poverty_line_rs[s] = agg(&(0..N_CELLS).map(|i| line[cell_dims(i).0][s]).collect::<Vec<_>>(), &|i| cell_dims(i).1 == s);
+    }
+    out.poverty_line_rs[3] = pw(&|i| line[cell_dims(i).0][cell_dims(i).1]);
+    out.poverty_basket_index = pw(&|i| basket[cell_dims(i).0]);
+    // Ginis of the 450-cell lognormal mixture (per-head trailing means), and the left tail.
+    let rural: Vec<usize> = (0..N_CELLS).filter(|&i| w[i] > TINY && cell_dims(i).1 == 0).collect();
+    let urban: Vec<usize> = (0..N_CELLS).filter(|&i| w[i] > TINY && cell_dims(i).1 > 0).collect();
+    let both: Vec<usize> = (0..N_CELLS).filter(|&i| w[i] > TINY).collect();
+    out.consumption_gini_rural = mixture_gini(&rural, &mph, &sigma, &w);
+    out.consumption_gini_urban = mixture_gini(&urban, &mph, &sigma, &w);
+    out.consumption_gini_total = mixture_gini(&both, &mph, &sigma, &w);
+    let tail: Vec<f64> = (0..N_CELLS).map(|i| fgt(ratio[i] / 0.70, sigma[i]).0).collect();
+    out.poverty_rural_below_070 = agg(&tail, &|i| cell_dims(i).1 == 0);
+    out.cell_pov_ratio_ann = ratio;
+    out.cell_pov_sigma = sigma;
+    out.cell_pov_mean_head = mph;
+}

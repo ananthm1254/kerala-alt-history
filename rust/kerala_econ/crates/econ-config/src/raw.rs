@@ -425,6 +425,52 @@ pub struct HouseholdParams {
     pub retail_good: String,
     #[serde(default)]
     pub retail_margin_needs: Vec<String>,
+    /// 1964 builds A11 (D-n): the read-only poverty measure (`[households.pov]`).
+    #[serde(default)]
+    pub pov: PovParams,
+}
+
+/// 1964 builds A11: parameters of the poverty measure (v2). It reads the households and writes only its own state and outputs. Levers
+/// `pov.v2_live_from` (YYYYMM), `pov.sigma_u_slope` and `pov.include_ration` are on the lever table; the rest is here.
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields, default)]
+pub struct PovParams {
+    /// Target 1962-63 annual headcount the offline fit hit (anchor preset cds_dev); informational (the fit is offline).
+    pub cal_target_1962_63: f64,
+    /// Rs a head a month at 1960-61 Kerala prices (Rs 15 all-India x Kerala price level).
+    pub base_line_rs0: f64,
+    /// The NAS-to-NSS bridge scalar, fitted once offline (bisection) and frozen.
+    pub zeta: f64,
+    pub settlement_mult: [f64; 3],
+    pub division_mult: [f64; 5],
+    /// The need basket is read on the tiers' axis at this SoL (1.0).
+    pub basket_sol_ref: f64,
+    pub sigma_class0: [f64; 6],
+    /// One scalar on `sigma_class0`, fitted once offline to the 1962-63 rural and urban Ginis.
+    pub sigma_scale: f64,
+    pub sigma_bounds: [f64; 2],
+    /// Unemployment (a fraction) at which the within-cell spread is unscaled, and the unit the slope acts on (1 = per fraction of the labour
+    /// force, 0.1 = per ten points).
+    pub sigma_u_ref: f64,
+    pub sigma_u_unit: f64,
+}
+
+impl Default for PovParams {
+    fn default() -> Self {
+        Self {
+            cal_target_1962_63: 0.498,
+            base_line_rs0: 15.80,
+            zeta: 1.156,
+            settlement_mult: [1.00, 1.12, 1.20],
+            division_mult: [1.0; 5],
+            basket_sol_ref: 1.0,
+            sigma_class0: [0.42, 0.38, 0.35, 0.40, 0.48, 0.60],
+            sigma_scale: 1.28,
+            sigma_bounds: [0.25, 0.75],
+            sigma_u_ref: 0.05,
+            sigma_u_unit: 1.0,
+        }
+    }
 }
 
 #[derive(Clone, Debug, Deserialize, serde::Serialize)]

@@ -236,7 +236,8 @@ def month_json(sim: Sim, r: dict) -> dict:
     if sim.m.get("rs_out") is not None:                                           # V3-341 (A13): the Rust month, for tools/year_annual.py
         out["rs"] = {"out": sim.m["rs_out"], "annual_rs": sim.m.get("annual_rs"), "credit": sim.m.get("credit"), "fiscal": sim.m.get("econ_rs_fiscal"),
                      "revenue_lines": sim.m.get("revenue_lines"), "fsc": sim.m.get("fsc"), "imports_total": sim.m.get("imports_total"),
-                     "by_place": sim.m.get("rs_division_output"), "bank_rate_rs": sim.m.get("bank_rate_rs")}
+                     "by_place": sim.m.get("rs_division_output"), "bank_rate_rs": sim.m.get("bank_rate_rs"),
+                     "poverty_v2": sim.m.get("poverty_v2"), "poverty_legacy": sim.m.get("poverty_legacy")}
     return out
 
 

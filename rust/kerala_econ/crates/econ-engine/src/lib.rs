@@ -358,7 +358,9 @@ impl Engine {
         let ext7 = bincode::serialize(&self.st.svc).map_err(|e| EconError::Snapshot(e.to_string()))?;
         // A23 and A19 (D-270, D-271): the eighth block, agglomeration state and the variants in force.
         let ext8 = bincode::serialize(&self.st.cluster).map_err(|e| EconError::Snapshot(e.to_string()))?;
-        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6, &ext7, &ext8].concat())
+        // A11: the ninth block, the poverty measure's rings (optional on restore).
+        let ext9 = bincode::serialize(&self.st.pov).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6, &ext7, &ext8, &ext9].concat())
     }
 
     /// Adds companies from `[[company]]` blueprints (an Act or a new project). Their opening money is paid in by
@@ -581,6 +583,10 @@ impl Engine {
                                     // A23, A19: the eighth block (a snapshot before the 1964 builds has none: inert defaults).
                                     if let Ok(c) = bincode::deserialize_from::<_, econ_types::ClusterState>(&mut cur) {
                                         st.cluster = c;
+                                        // A11: the ninth block (a snapshot before A11 has none: empty rings, filled at the first month).
+                                        if let Ok(pv) = bincode::deserialize_from::<_, econ_types::PovState>(&mut cur) {
+                                            st.pov = pv;
+                                        }
                                     }
                                 }
                             }
@@ -1915,6 +1921,8 @@ impl Engine {
         out.hh_wage_income = inc.by_source[0];
         out.cum_hh_rounding_adj = st.cum_hh_rounding_adj;
         out.hh_property_income = inc.by_source[1];
+        // 1964 builds A11: the poverty measure v2 (read-only; its rings run from the first month and publish from `pov.v2_live_from`).
+        hh::poverty_v2(cfg, st, levers, &d, &hr, out.unemp_total, &mut out);
         let spent: f64 = hr.need_spend.iter().sum();
         out.need_spend_share = hr.need_spend.iter().map(|x| x / spent.max(TINY)).collect();
 
