@@ -1,0 +1,69 @@
+# 1964 steering file (skill simulate; Core v3 with the Rust engine, econ_rs.mode 2). Starts from the approved 1963 (runs/v3-approved/1963-12).
+# DRAFT for the kickoff ensemble (autonomous, no halts). Its directives are Gemini's open answer as mapped in collab/1964-gemini-map.md
+# (G1-G3, G9) and Claude's recommendations (collab/core-v3/gemini/options-1964.md). None is approved until the user approves the 1964 proposal.
+year: 1964
+status: draft
+seeds: {canon: 1964, ensemble: 20}
+autonomy:
+  autonomous: true
+elections: {}
+cabinet: []
+plans: []
+budget: []
+credits: []
+directives:
+  # G1: financial deepening (options 7A: Provident Fund lending, bank output fix, surplus-reserve absorption; saving response and brake off)
+  - {id: g1-pf-dfi, set_param: credit.dfi.pf_share, value: 0.35, from: "1964-01", reason: "draft: Gemini G1, Claude 7A"}
+  - {id: g1-slr-slice, set_param: credit.dfi.slr_slice, value: 0.08, from: "1964-01", reason: "draft: Gemini G1, Claude 7A"}
+  - {id: g1-fisim-on, set_param: bank.fisim_on, value: 1, from: "1964-01", reason: "draft: Gemini G1, Claude 7A"}
+  - {id: g1-fisim-cost, set_param: bank.fisim_cost_share, value: 0.30, from: "1964-01", reason: "draft: Gemini G1, Claude 7A"}
+  - {id: g1-absorb, set_param: fx.absorb_on, value: 1, from: "1964-01", reason: "draft: Gemini G1, Claude 7A"}
+  # G2: clusters; the 1963 steer's pool injection (cl-capital, Rs 30 lakh a month from 1964-01) is replaced by the named firms
+  - {id: g2-cluster-on, set_param: cluster.on, value: 1, from: "1964-01", reason: "draft: Gemini G2, Claude 7A"}
+  - {id: g2-pool-off, set_param: soe.capex_inject.modern_mfg_pool, value: 0.0, from: "1964-01", reason: "draft: Gemini G2; the firms replace the pool"}
+  # G3: women's entry to paid work from July (no payout cut, no indexation curb)
+  - {id: g3-women, set_param: labour.women_on, value: 1, from: "1964-07", reason: "draft: Gemini G3 (a)"}
+  # Local-body finance before the November 1965 polls (options 7A C); G5
+  - {id: lb-on, set_param: lb.on, value: 1, from: "1965-04", reason: "draft: Claude 7A C, Gemini G5"}
+  # G8: the Cochin FTZ (already live 1966-01 from the 1963 June halt) with a 60-month tax holiday; the Authority Bill is a pinned bill once approved
+  - {id: g8-ftz-holiday, set_param: fdi.hol.months, value: 60, from: "1966-01", reason: "draft: Gemini G8"}
+  # G9: the Minimum Wages Committee instead of the +10% floors; the scheduled cashew rise cancelled
+  - {id: g9-cashew-cancel, cancel_scheduled: family.wage_floor_step.labour.min_wage.cashew.raise, reason: "draft: Gemini G9, flag F1"}
+spawn_company:
+  # G2: the four firms (Gemini's split; capex sized to equity plus loan). KELTRON is state-owned and takes Rs 120 lakh a year to 1968.
+  - id: cl-keltron
+    spawn_company: {company_id: keltron, name: Kerala Electronics Ltd, recipe: keltron_consumer_elec, taluk: aluva, from: "1964-01", kind: soe,
+      ownership: {state: 1.0}, bank: travancore_bank, equity_lakh: 120, loan_lakh: 0, capex_lakh: 110, build_months: 18, dividend_payout: 0.0, max_leverage: 2.0,
+      tranches: [{from: "1965-01", equity_lakh: 120, loan_lakh: 0, capex_lakh: 110}, {from: "1966-01", equity_lakh: 120, loan_lakh: 0, capex_lakh: 110},
+                 {from: "1967-01", equity_lakh: 120, loan_lakh: 0, capex_lakh: 110}, {from: "1968-01", equity_lakh: 120, loan_lakh: 0, capex_lakh: 110}]}
+  - id: cl-canara-pharma
+    spawn_company: {company_id: canara_pharma, name: Canara Pharmaceuticals Ltd, recipe: pharma_formulation, taluk: mangalore, from: "1964-01",
+      kind: private_dom, ownership: {dom_priv: 1.0}, bank: other_banks, equity_lakh: 30, loan_lakh: 50, capex_lakh: 70, build_months: 18, dividend_payout: 0.3, max_leverage: 3.0}
+  - id: cl-mc-chem
+    spawn_company: {company_id: malabar_canara_chem, name: Malabar-Canara Chemicals Ltd, recipe: fact_fertiliser_chem, taluk: mangalore, from: "1964-01",
+      kind: private_dom, ownership: {dom_priv: 1.0}, bank: other_banks, equity_lakh: 35, loan_lakh: 55, capex_lakh: 80, build_months: 24, dividend_payout: 0.3, max_leverage: 3.0}
+  - id: cl-trichur-surgical
+    spawn_company: {company_id: trichur_surgical, name: Trichur Surgical and Latex Works Ltd, recipe: latex_glove_line, taluk: thrissur, from: "1964-01",
+      kind: private_dom, ownership: {dom_priv: 1.0}, bank: south_indian_bank, equity_lakh: 25, loan_lakh: 45, capex_lakh: 60, build_months: 15, dividend_payout: 0.3, max_leverage: 3.0}
+unlock_recipe:
+  - {id: g2-unlock-keltron, unlock_recipe: {recipe: keltron_consumer_elec, from: "1964-01"}}
+recipe_variant:
+  - {id: g2-var-keltron, recipe_variant: {recipe: keltron_consumer_elec, variant: keltron_1960s, from: "1964-01"}}
+  - {id: g2-var-pharma, recipe_variant: {recipe: pharma_formulation, variant: pharma_1960s, from: "1964-01"}}
+cluster_estate:
+  - {id: g2-est-aluva, cluster_estate: {taluk: aluva, tier: major, from: "1964-01"}}
+  - {id: g2-est-thrissur, cluster_estate: {taluk: thrissur, tier: major, from: "1964-01"}}
+  - {id: g2-est-mangalore, cluster_estate: {taluk: mangalore, tier: major, from: "1964-01"}}
+cluster_designate:
+  - {id: g2-des-kochi, cluster_designate: {taluks: [aluva, kanayannur, paravur], from: "1964-01"}}
+  - {id: g2-des-thrissur, cluster_designate: {taluks: [thrissur, mukundapuram], from: "1964-01"}}
+  - {id: g2-des-mangalore, cluster_designate: {taluks: [mangalore], from: "1964-01"}}
+cluster_tax_holiday:
+  - {id: g2-hol, cluster_tax_holiday: {taluks: [aluva, kanayannur, thrissur, mangalore], recipes: [pharma_formulation, fact_fertiliser_chem, latex_glove_line, keltron_consumer_elec], months: 60, from: "1964-01"}}
+cluster_supplier:
+  - {id: g2-sup-aluva, cluster_supplier: {taluk: aluva, from: "1964-01"}}
+cluster_anchor:
+  - {id: g2-anchor-keltron, cluster_anchor: {recipe: keltron_consumer_elec, taluk: aluva, mandate: true, pref_lakh: 2, pref_months: 60, from: "1964-01"}}
+  - {id: g2-anchor-pharma, cluster_anchor: {recipe: pharma_formulation, taluk: mangalore, mandate: false, pref_lakh: 1, pref_months: 60, from: "1964-01"}}
+shocks: []
+spend: []
