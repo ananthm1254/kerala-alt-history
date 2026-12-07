@@ -1249,9 +1249,15 @@ class Legislature:
             b = cand[int(rng.integers(len(cand)))]
             r = rng.random()
             if r < P["pmb_pass"] * 20 and V.party_line(self.house, self.house.gov[0], b, self.sq, P, False) == "aye":
-                b.kind = "government"           # the government adopts it; it proceeds as a government bill
-                b.notes = "private member's bill adopted by the government"
-                txt += f"; the government accepts the {b.title}, which proceeds with its support"
+                if getattr(self, "v3_flag_pmb", False):      # V3-395 (A27): the engine flags, the user decides: the bill stays introduced until adopted
+                    if b.key not in self.__dict__.setdefault("pmb_flagged", set()):
+                        self.pmb_flagged.add(b.key)
+                        self.__dict__.setdefault("pmb_flags", []).append({"key": b.key, "title": b.title, "sponsor": b.sponsor, "party": getattr(b, "party", None), "iso": iso})
+                    txt += f"; the government would take up the {b.title}, which waits for the user's decision"
+                else:
+                    b.kind = "government"           # the government adopts it; it proceeds as a government bill
+                    b.notes = "private member's bill adopted by the government"
+                    txt += f"; the government accepts the {b.title}, which proceeds with its support"
             elif r < 0.6:
                 b.status = "withdrawn"
                 txt += f"; the {b.title} is debated and withdrawn on the minister's assurance"

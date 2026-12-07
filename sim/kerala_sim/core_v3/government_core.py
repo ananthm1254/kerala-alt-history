@@ -121,17 +121,125 @@ class GovernmentCore:
         if tick.month in g.cfg["passes"]["legislative_months"]:
             g._legislative(w, tick, rng, res, choices, forks)
         leg = getattr(sim, "legislature", None)
+        flag_only = "gov.flag_only" in sim.levers.t and float(sim.L("gov.flag_only")) > 0.0     # V3-395 (A27): the engine flags, the user decides
+        month_flags: list[dict] = []
         for f in res.bus:
             k = f.get("kind")
             if leg is None or not f.get("policy"):
                 continue
+            if flag_only and k in ("bill_introduced", "policy_adopted"):
+                fl = self._flag(tick, f, k, choices)
+                if fl is not None:
+                    month_flags.append(fl)
+                    continue
             if k == "bill_introduced":
-                spec = {"catalogue": f["policy"], "title": f.get("title"), "introduce": tick.label, "earliest": f.get("earliest"),
-                        "controversy": f.get("controversy", 0.2), "urgency": f.get("urgency", 0.5), "priority": f.get("priority", 2),
-                        "shift": f.get("shift") or {}, "clauses": (f.get("size") or {}).get("clauses", 12)}
-                leg.introduce(spec)
-                self.proposed.append({"label": tick.label, "id": f["policy"], "kind": "bill"})
+                self._introduce_bill(leg, tick, f)
             elif k == "policy_adopted":
                 leg.enact_catalogue(sim, f["policy"])
                 self.adopted.append({"label": tick.label, "id": f["policy"], "kind": "executive"})
+        if month_flags:
+            sim.state.hist.setdefault("gov_flags", []).extend(net_flags(month_flags))
         sim.state.hist["gov_proposals"] = len(self.proposed)
+
+    def _introduce_bill(self, leg, tick, f: dict) -> None:
+        spec = {"catalogue": f["policy"], "title": f.get("title"), "introduce": tick.label, "earliest": f.get("earliest"),
+                "controversy": f.get("controversy", 0.2), "urgency": f.get("urgency", 0.5), "priority": f.get("priority", 2),
+                "shift": f.get("shift") or {}, "clauses": (f.get("size") or {}).get("clauses", 12)}
+        leg.introduce(spec)
+        self.proposed.append({"label": tick.label, "id": f["policy"], "kind": "bill"})
+
+    def _flag(self, tick, f: dict, k: str, choices: list) -> dict | None:
+        """V3-395 (A27): a bill or an executive adoption whose catalogue entry has effects is queued, not enacted. None = a routine paper item (no effects): it goes on as before."""
+        from ..world.catalogue import Catalogue
+        from ..world import acts_contract as ac
+        e = Catalogue.load().by_id.get(f["policy"])
+        if e is None:
+            return None
+        effs = ac.effects_of(e)
+        if not effs:
+            return None
+        iss = e.get("issue") or e.get("domain")
+        sal = self.gov.salience.get(iss) if iss else None
+        rec = next((c for c in reversed(choices) if c.get("id") == f["policy"]), None)
+        why = (f"the agent chose it (score {rec['score']:.2f}, probability {rec['prob']:.2f})" if rec and rec.get("score") is not None
+               else "the agent's executive measure came due after its lead months")
+        return {"id": f["policy"], "title": e.get("title") or f.get("title"), "month": tick.label, "kind": "bill" if k == "bill_introduced" else "executive",
+                "reason": f"{why}; domain {e.get('domain')}, issue {iss}", "salience": None if sal is None else round(float(sal), 4), "status": "open",
+                "effects": [{x: v for x, v in fx.items() if x in ("type", "param", "value", "delta", "relative", "at")} for fx in effs],
+                "spec": {"earliest": f.get("earliest"), "controversy": f.get("controversy", 0.2), "urgency": f.get("urgency", 0.5), "priority": f.get("priority", 2),
+                         "shift": f.get("shift") or {}, "clauses": (f.get("size") or {}).get("clauses", 12), "title": f.get("title")}}
+
+
+def _delta_map(fl: dict):
+    """The flag's effects as {(param, relative): [deltas]}, or None if any effect is not a plain set_param step."""
+    out: dict = {}
+    for fx in fl.get("effects") or []:
+        if fx.get("type") != "set_param" or "delta" not in fx:
+            return None
+        out.setdefault((fx["param"], bool(fx.get("relative"))), []).append(float(fx["delta"]))
+    return out
+
+
+def net_flags(flags: list) -> list:
+    """V3-395 (A27): a step and its reversal in the same month cancel and never reach the list: two flags whose effects are set_param deltas on the same
+    parameters that sum to nothing (additive: a + b = 0; relative: (1 + a)(1 + b) = 1)."""
+    keep = list(flags)
+    for i, a in enumerate(flags):
+        ma = _delta_map(a)
+        if a not in keep or ma is None:
+            continue
+        for b in flags[i + 1:]:
+            if b not in keep:
+                continue
+            mb = _delta_map(b)
+            if mb is None or set(ma) != set(mb):
+                continue
+            ok = True
+            for key in ma:
+                net, add = 1.0, 0.0
+                for d in ma[key] + mb[key]:
+                    net *= 1.0 + d
+                    add += d
+                ok = ok and (abs(net - 1.0) < 1e-6 if key[1] else abs(add) < 1e-9)
+            if ok:
+                keep.remove(a)
+                keep.remove(b)
+                break
+    return keep
+
+
+def gov_flags(sim_or_hist, month: str | None = None, year: int | str | None = None, status: str | None = None) -> list:
+    """V3-395 (A27): the flags for a halt card or data pack: all, or those of one month (YYYY-MM) or one year, optionally by status ('open', 'adopted')."""
+    h = sim_or_hist.state.hist if hasattr(sim_or_hist, "state") else sim_or_hist
+    out = list(h.get("gov_flags") or [])
+    if month:
+        out = [x for x in out if x["month"] == month]
+    if year is not None:
+        out = [x for x in out if str(x["month"])[:4] == str(year)]
+    if status:
+        out = [x for x in out if x.get("status") == status]
+    return out
+
+
+def adopt_flag(sim, flag_id: str) -> str:
+    """V3-395 (A27): the user adopts a flag (steer `adopt_flag`): a bill is introduced from the catalogue, an executive measure enacted, a private member's bill
+    taken up by the Government. Returns a note; raises KeyError if no open flag has the id."""
+    h = sim.state.hist
+    fl = next((x for x in (h.get("gov_flags") or []) if x["id"] == flag_id and x.get("status") == "open"), None)
+    if fl is None:
+        raise KeyError(f"no open flag {flag_id!r}")
+    leg = sim.legislature
+    if fl["kind"] == "executive":
+        leg.enact_catalogue(sim, flag_id)
+    elif fl["kind"] == "bill":
+        spec = {"catalogue": flag_id, "introduce": sim.state.label, **{k: v for k, v in (fl.get("spec") or {}).items() if v is not None}}
+        leg.introduce(spec)
+    else:
+        b = leg.leg.bills.get(flag_id)
+        if b is None or b.status != "open":
+            raise KeyError(f"private member's bill {flag_id!r} is no longer open")
+        b.kind = "government"
+        b.notes = "private member's bill adopted by the government (the user, from a flag)"
+    fl["status"] = "adopted"
+    fl["adopted"] = sim.state.label
+    return f"{fl['kind']} {flag_id} adopted in {sim.state.label}"

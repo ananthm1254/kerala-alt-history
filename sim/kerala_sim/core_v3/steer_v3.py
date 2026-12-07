@@ -53,6 +53,58 @@ def validate_spend(it: dict) -> str | None:
     return None
 
 
+def _bill_matches(sim, ref: str) -> tuple[list, list]:
+    """V3-396 (A16b): the kernel's open bills and the legislature core's not-yet-introduced specs that `ref` names: the bill key (or `v3-<id>`), the catalogue or pinned id,
+    or, failing an exact one, a case-insensitive piece of the title. Returns (kernel bills, pending specs)."""
+    leg = getattr(sim, "legislature", None)
+    if leg is None:
+        return [], []
+    r = ref.strip().lower()
+    bills = [b for b in leg.leg.bills.values() if b.status == "open"]
+    specs = list(leg.pending)
+    sid = lambda sp: str(sp.get("id") or sp.get("catalogue") or "").lower()
+    exact_b = [b for b in bills if r in (b.key.lower(), f"v3-{r}", b.key.lower().removeprefix("v3-"), (b.title or "").lower())]
+    exact_s = [sp for sp in specs if r in (sid(sp), str(sp.get("title") or "").lower())]
+    if exact_b or exact_s:
+        return exact_b, exact_s
+    return [b for b in bills if r in (b.title or "").lower()], [sp for sp in specs if r in str(sp.get("title") or "").lower() or r in sid(sp)]
+
+
+def withdraw_bill(sim, ref: str, frm: str, did: str = "") -> tuple[bool, str]:
+    """V3-396 (A16b): withdraw a bill that is already before the House (any stage short of assent) or waiting to be introduced; it can never pass, and its effects are never
+    registered. Used when the user's answer is against a bill the agent or a pin has already put forward (a steer `forbid` reaches only the agent's menu). Needs a unique match."""
+    if not ref.strip():
+        return False, "withdraw_bill needs a bill id, key or a piece of its title"
+    bills, specs = _bill_matches(sim, ref)
+    if len(bills) + len(specs) == 0:
+        return False, f"no open or pending bill matches {ref!r}"
+    if len(bills) + len(specs) > 1:
+        names = [b.key for b in bills] + [str(sp.get("id") or sp.get("catalogue")) for sp in specs]
+        return False, f"{ref!r} matches {len(names)} bills ({', '.join(names[:5])}): name one exactly"
+    if specs:
+        sim.legislature.pending.remove(specs[0])
+        return True, f"the bill {ref!r} (not yet introduced) is withdrawn by the steer {did}"
+    b = bills[0]
+    b.status = "withdrawn"
+    b.log(sim.state.label + "-28", "withdrawn", f"withdrawn on the Government's decision (steer {did})")
+    return True, f"the bill {b.key!r} ({b.title}, stage {b.stage}) is withdrawn from {sim.state.label}: it cannot pass"
+
+
+def cancel_scheduled(sim, ref: str, did: str = "") -> tuple[bool, str]:
+    """V3-395 (A27): cancel the effects of an Act or executive measure that are scheduled but not yet carried out (the user dropped it): `ref` is the register id
+    (the Act or `family.wage_floor_step...`) or a parameter name the scheduled effect sets."""
+    leg = getattr(sim, "legislature", None)
+    if leg is None:
+        return False, "the legislature core is off"
+    n = 0
+    for rec in leg.register:
+        for f in rec["effects"]:
+            if f.get("state") == "scheduled" and (rec["id"] == ref or f.get("param") == ref):
+                f["state"] = f"cancelled: steer {did}"
+                n += 1
+    return (True, f"{n} scheduled effect(s) of {ref!r} cancelled") if n else (False, f"nothing scheduled matches {ref!r}")
+
+
 def apply(sim, steer: dict, path: str = "recommended", budget: bool = True) -> list[dict]:
     rows: list[dict] = []
     drop = DROP.get(path, {})
@@ -85,6 +137,18 @@ def apply(sim, steer: dict, path: str = "recommended", budget: bool = True) -> l
                 row(did, "directive", "applied", f"the government agent's menu omits {d['forbid']}* until {d.get('until')} (legacy B2)")
             else:
                 row(did, "directive", "not supported", "the government core is off")
+        elif "withdraw_bill" in d:                                               # V3-396 (A16b)
+            ok, how = withdraw_bill(sim, str(d["withdraw_bill"]), str(d.get("from") or sim.state.label), did)
+            row(did, "directive", "applied" if ok else "not supported", how)
+        elif "cancel_scheduled" in d:                                            # V3-395 (A27)
+            ok, how = cancel_scheduled(sim, str(d["cancel_scheduled"]), did)
+            row(did, "directive", "applied" if ok else "not supported", how)
+        elif "adopt_flag" in d:                                                  # V3-395 (A27)
+            from .government_core import adopt_flag
+            try:
+                row(did, "directive", "applied", adopt_flag(sim, str(d["adopt_flag"])))
+            except KeyError as ex:
+                row(did, "directive", "not supported", str(ex.args[0]))
         else:
             row(did, "directive", "not supported", f"directive kind {sorted(d)}")
     if ration:

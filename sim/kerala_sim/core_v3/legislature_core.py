@@ -333,7 +333,12 @@ class LegislatureCore:
                                  "consensus_max": float(sim.L("leg.consensus.max_controversy"))}
         else:
             self.leg.__dict__.pop("v3_rules", None)
+        self.leg.v3_flag_pmb = "gov.flag_only" in sim.levers.t and float(sim.L("gov.flag_only")) > 0.0     # V3-395 (A27)
         self.leg.step((y, mo), sim.rng("legislature"), [])
+        for pf in self.leg.__dict__.pop("pmb_flags", []):                         # the Government's adoption of a private member's bill is a flag, not an act
+            h.setdefault("gov_flags", []).append({"id": pf["key"], "title": pf["title"], "month": s.label, "kind": "pmb", "status": "open", "salience": None,
+                "reason": f"the Government's line on the private member's bill ({pf['sponsor']}, {pf.get('party')}) is aye and the adoption draw came up; it stays introduced until adopted",
+                "effects": [], "spec": {}})
         for a in self.leg.acts:
             if a.get("v3_posted"):
                 continue

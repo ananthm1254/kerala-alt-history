@@ -8811,3 +8811,11 @@ levers:
     changes:
     - from: 1963-01
       value: 0.01576
+  gov.flag_only:
+    note: "V3-395 (1964 builds A27): 1 = the engine flags, the user decides: an executive adoption or an agent bill whose catalogue entry has effects is queued in hist['gov_flags'] (id, title, month, reason, salience) instead of enacted, and the Government's adoption of a private member's bill (kernel _private_members) is a flag too (the bill stays introduced); routine no-effect bills still pass; a step and its reversal in one month never reach the list. 0 = the old auto path (approved years replay). From 1964-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1964-01
+      value: 1

@@ -1,0 +1,171 @@
+"""1964 builds, Python track (V3-395 and after): A27 the engine flags and the user decides, A16b withdraw a pending bill, A12 sales tax, A15, A28 Act titles,
+A26 literacy owner, A25 year_annual rice, A31 rice restated. Needs the approved 1963 pickle (`runs/v3-approved/1963-12/sim.pkl`, not committed)."""
+import pickle
+from pathlib import Path
+
+import pytest
+
+import kerala_sim.core_v3.year as Y
+from kerala_sim.core_v3 import government_core as gc
+from kerala_sim.core_v3 import steer_v3
+from kerala_sim.world.events import make_event
+
+APPROVED = Path(__file__).resolve().parents[1] / "runs" / "v3-approved" / "1963-12" / "sim.pkl"
+needs = pytest.mark.skipif(not APPROVED.is_file(), reason="approved 1963 pickle not present")
+CASHEW = "family.wage_floor_step.labour.min_wage.cashew.raise"
+pytestmark = pytest.mark.xdist_group("econ_rs")
+
+
+def load():
+    sim = pickle.loads(APPROVED.read_bytes())
+    Y.sync_levers(sim)
+    return sim
+
+
+def _tick(sim):
+    from kerala_sim.world.contract import Tick
+    return Tick(int(sim.state.label[:4]), int(sim.state.label[5:7]))
+
+
+# ---------------------------------------------------------------- A27
+def test_a27_lever_dated_off_before_1964():
+    sim = load()
+    assert float(sim.levers.at("gov.flag_only", "1963-12")) == 0.0 and float(sim.levers.at("gov.flag_only", "1964-01")) == 1.0
+
+
+def _feed(sim, events, month="1964-02"):
+    """Run the government core's step with the agent's executive pass replaced by `events` (policy_adopted / bill_introduced bus items)."""
+    core = sim.government
+    sim.state.label = month
+
+    def fake_exec(w, tick, rng, res, choices, forks):
+        for kind, pid in events:
+            res.bus.append(make_event(kind, "government", tick, size={"clauses": 3, "budget_lakh": 0.0}, policy=pid, title=pid, controversy=0.2, urgency=0.5, priority=2,
+                                      shift={}, earliest=month))
+    core.gov._executive = fake_exec
+    core.gov._legislative = lambda *a, **k: None
+    core.step(sim)
+
+
+@needs
+def test_a27_flag_only_on_queues_effects_and_passes_routine_items():
+    sim = load()
+    n_reg, n_pend = len(sim.legislature.register), len(sim.legislature.pending)
+    _feed(sim, [("policy_adopted", "family.wage_floor_step.labour.min_wage.coir.raise"), ("bill_introduced", "tax.general_sales_tax_act_1963"),
+                ("policy_adopted", "constitution.citizenship_at_independence")])
+    fl = gc.gov_flags(sim)
+    assert {f["id"] for f in fl} == {"family.wage_floor_step.labour.min_wage.coir.raise", "tax.general_sales_tax_act_1963"}
+    assert all(f["status"] == "open" and f["month"] == "1964-02" and f["reason"] for f in fl)
+    assert {f["kind"] for f in fl} == {"executive", "bill"}
+    assert len(sim.legislature.pending) == n_pend                                       # the flagged bill was not introduced
+    assert [r["id"] for r in sim.legislature.register[n_reg:]] == ["constitution.citizenship_at_independence"]   # the routine paper item still passes
+    assert gc.gov_flags(sim, month="1964-02") == fl and gc.gov_flags(sim, month="1964-03") == [] and gc.gov_flags(sim, year=1964, status="open") == fl
+
+
+@needs
+def test_a27_flag_only_off_keeps_the_old_auto_path():
+    sim = load()
+    sim.levers.set("gov.flag_only", 0, "1964-01")
+    n_reg, n_pend = len(sim.legislature.register), len(sim.legislature.pending)
+    _feed(sim, [("policy_adopted", "family.wage_floor_step.labour.min_wage.coir.raise"), ("bill_introduced", "tax.general_sales_tax_act_1963")])
+    assert gc.gov_flags(sim) == []
+    assert len(sim.legislature.pending) == n_pend + 1 and len(sim.legislature.register) == n_reg + 1
+
+
+@needs
+def test_a27_a_step_and_its_reversal_in_one_month_never_reach_the_list():
+    sim = load()
+    _feed(sim, [("policy_adopted", "family.tax_rate_step.tax.sales.rate.raise"), ("policy_adopted", "family.tax_rate_step.tax.sales.rate.cut"),
+                ("policy_adopted", "family.wage_floor_step.labour.min_wage.coir.raise")])
+    assert [f["id"] for f in gc.gov_flags(sim)] == ["family.wage_floor_step.labour.min_wage.coir.raise"]
+
+
+@needs
+def test_a27_adopt_flag_enacts_it_and_a_second_adoption_fails():
+    sim = load()
+    _feed(sim, [("policy_adopted", "family.wage_floor_step.labour.min_wage.coir.raise"), ("bill_introduced", "tax.general_sales_tax_act_1963")])
+    n_reg, n_pend = len(sim.legislature.register), len(sim.legislature.pending)
+    rows = steer_v3.apply(sim, {"directives": [{"id": "A1", "adopt_flag": "family.wage_floor_step.labour.min_wage.coir.raise"},
+                                               {"id": "A2", "adopt_flag": "tax.general_sales_tax_act_1963"}, {"id": "A3", "adopt_flag": "nonesuch"}]})
+    assert [r["status"] for r in rows] == ["applied", "applied", "not supported"]
+    assert len(sim.legislature.register) == n_reg + 1 and len(sim.legislature.pending) == n_pend + 1
+    assert {f["status"] for f in gc.gov_flags(sim)} == {"adopted"}
+
+
+@needs
+@pytest.mark.parametrize("flag", [True, False])
+def test_a27_pmb_adoption_is_a_flag_and_the_bill_stays_introduced(flag, monkeypatch):
+    import numpy as np
+    from kerala_sim.legislature import engine as E
+    monkeypatch.setattr(E.V, "party_line", lambda *a, **k: "aye")                        # the Government's line is aye, so the adoption draw decides
+    sim = load()
+    k = sim.legislature.leg
+    k.P["pmb_pass"] = 0.05                                                                # r < 1: the draw always comes up
+    k.v3_flag_pmb = flag
+    before = {b.key for b in k.bills.values() if b.notes.startswith("private member's bill adopted")}
+    rng = np.random.default_rng(5)
+    for i in range(40):
+        k._private_members(f"1964-02-{i % 27 + 1:02d}", 1964, rng)
+    flags = k.__dict__.get("pmb_flags", [])
+    taken = [b for b in k.bills.values() if b.notes.startswith("private member's bill adopted") and b.key not in before]
+    if flag:
+        assert flags and not taken
+        assert all(k.bills[f["key"]].kind == "private" for f in flags)
+        assert len({f["key"] for f in flags}) == len(flags)                               # each bill is flagged once
+    else:
+        assert taken and not flags
+
+
+@needs
+def test_a27_cancel_scheduled_cashew_rise_does_not_apply_in_1964():
+    base, cut = load(), load()
+    assert any(r["id"] == CASHEW and f["state"] == "scheduled" for r in base.legislature.register for f in r["effects"])     # the approved pickle holds it
+    rows = steer_v3.apply(cut, {"directives": [{"id": "cashew-wage-dropped", "cancel_scheduled": CASHEW}]})
+    assert rows[0]["status"] == "applied" and "cancelled" in rows[0]["how"]
+    bad = steer_v3.apply(cut, {"directives": [{"id": "x", "cancel_scheduled": "nothing.here"}]})
+    assert bad[0]["status"] == "not supported"
+    for x in (base, cut):                                                                 # 1964-01 start of month: the due effect is carried out in the base, not in the cut
+        x.state.label = "1964-01"
+        x.legislature.apply_due(x)
+    name = "labour.min_wage.cashew"
+    eff = lambda x: [f["state"] for r in x.legislature.register if r["id"] == CASHEW for f in r["effects"]]
+    assert all(st.startswith("cancelled") for st in eff(cut)) and not any(st == "scheduled" for st in eff(base))   # base: carried out or held (no Rust owner yet)
+    if name in base.levers.t:                                                              # once a Rust owner exists the base rises 10% and the cut does not
+        assert float(base.levers.at(name, "1964-01")) == pytest.approx(float(base.levers.at(name, "1963-12")) * 1.1)
+    assert name not in cut.levers.t or float(cut.levers.at(name, "1964-01")) == pytest.approx(float(cut.levers.at(name, "1963-12")))
+
+
+# ---------------------------------------------------------------- A16b
+def _pending_gst(withdraw: bool):
+    sim = load()
+    sim.legislature.introduce({"id": "t-gst", "title": "General Sales Tax Transplant", "introduce": "1963-12", "pass_by": "1964-02", "commence": "1964-03",
+                               "effects": [{"type": "set_param", "param": "tax.sales.rate", "value": 0.03}], "tags": ["tax"]})
+    sim.legislature.apply_due(sim)                                                        # into the kernel
+    assert "v3-t-gst" in sim.legislature.leg.bills
+    rows = []
+    if withdraw:
+        rows = steer_v3.apply(sim, {"directives": [{"id": "w1", "withdraw_bill": "sales tax transplant"}, {"id": "w2", "withdraw_bill": "no such bill"},
+                                                   {"id": "w3", "withdraw_bill": ""}]})
+    for mo in ("1964-01", "1964-02", "1964-03", "1964-04"):                                # the legislature core's own month (the Rust engine is not needed)
+        sim.state.label = mo
+        sim.legislature.apply_due(sim)
+        sim.legislature.step(sim)
+    return sim, rows
+
+
+@needs
+def test_a16b_withdraw_bill_blocks_a_pending_bill_and_validates():
+    ctl, _ = _pending_gst(False)                                                          # the control: left alone, the pinned bill becomes an Act
+    assert ctl.legislature.leg.bills["v3-t-gst"].status == "act" and any(r["id"] == "t-gst" for r in ctl.legislature.register)
+    sim, rows = _pending_gst(True)
+    assert [r["status"] for r in rows] == ["applied", "not supported", "not supported"]
+    assert sim.legislature.leg.bills["v3-t-gst"].status == "withdrawn"
+    assert not any(a["bill"] == "v3-t-gst" for a in sim.legislature.leg.acts) and not any(r["id"] == "t-gst" for r in sim.legislature.register)
+
+
+@needs
+def test_a16b_withdraw_a_bill_not_yet_introduced():
+    sim = load()
+    sim.legislature.introduce({"id": "later-bill", "title": "Later Bill", "introduce": "1964-06", "tags": ["general"]})
+    rows = steer_v3.apply(sim, {"directives": [{"id": "w", "withdraw_bill": "later-bill"}]})
+    assert rows[0]["status"] == "applied" and not [s for s in sim.legislature.pending if s.get("id") == "later-bill"]
