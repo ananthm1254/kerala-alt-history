@@ -2,7 +2,8 @@
 # APPROVED 2026-12-07 (user: "approve Gemini's recommendation"): Gemini's open answer (gemini-narrative/1964-open-resp.md) as mapped in
 # collab/1964-gemini-map.md, G1-G10 on Gemini's recommended options; sizes for the engines are Claude's (noted on each line).
 # Halts: June (the budget session's opening; parliament.halt_sessions), every major draw, and the engine's own halts (coalition strain,
-# food emergency). May 1964: the strain halt fired (answered (a), Gemini 1964-halt-05). Run to June, then `resume --stop-at 1964-11` for the November check on India's Food Zone closure (G7 (a): wheat on the
+# food emergency). May 1964: the strain halt fired (answered (a), Gemini 1964-halt-05). June 1964: the budget halt answered
+# on Gemini's recommendations (1964-halt-06): a steady budget (no new taxes; the agent's sales-tax and excise flags dropped), the reshuffle. Run to June, then `resume --stop-at 1964-11` for the November check on India's Food Zone closure (G7 (a): wheat on the
 # ration card if open-market rice spikes), then to December.
 year: 1964
 status: approved   # 2026-12-07, Gemini's recommendations
@@ -14,7 +15,12 @@ parliament:
   halt_sessions: [budget]
   sessions: {}
 elections: {}
-cabinet: []
+cabinet:
+  # June halt (2026-12-07, Gemini 1964-halt-06 item 2 (a), as recommended): a central-Travancore Christian KSC member brought in to steady
+  # the backbench over Acts 23 and 24. Candidate Claude's, from the House roster: V. T. Joseph Joseph (Pala). He takes a new Local
+  # Administration portfolio, which also carries the Municipal Corporations Bill. In the engine a minister cannot rebel; the reshuffle's
+  # wider calming effect on the Church is not modelled (1965 builds)
+  - {id: reshuffle-1964-07, from: "1964-07", portfolio: "Local Administration", name: "V. T. Joseph Joseph", replace: false, note: "June 1964 halt: Gemini 2 (a)"}
 plans: []
 budget: []
 credits: []
