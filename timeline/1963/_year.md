@@ -279,7 +279,8 @@ bishops at the Council's second session); recognition of Kenya and Zanzibar (Dec
    December with `resume --stop-at 1963-12`.
 
 ## The 1963 batch (for approval)
-*Written by Claude (Opus 5.5), 2026-12-07. Run `v3-1963-01_1963-12-steer-s1963` (seed 1963, real 1963 rain, shocks off). Run review:
+*Written by Claude (Opus 5.5), 2026-12-07. Run `v3-1963-01_1963-12-steer-s1963` (seed 1963, real 1963 rain, shocks off; rerun 2026-12-07 after the V3-388 hydro fix, from the
+repaired December 1962). Run review:
 `collab/1963-run-review.md` (R1-R18; C1-C3 decided by the user). Halts: `collab/1963-halts.md`. No wiki pages this year (user, 2026-12-07).*
 
 ### What changed after the proposal
@@ -289,6 +290,9 @@ bishops at the Council's second session); recognition of Kenya and Zanzibar (Dec
   industrial estates at Mangalore, Thrissur and Kalamassery, and the University of Calicut.
 - **After the halt (user):** the cluster firms are private, founded by local business houses with Government support, except **KELTRON**,
   a fully state-owned company at Kalamassery (◇: the real Keltron dates from 1973).
+- **The hydro fix (user, 2026-12-07: "Do the fix and rerun"):** the hydro stations now draw on their reservoirs instead of each month's
+  rain. A dry November 1962 had idled half the modern factories in December 1962; November-December 1962 were re-stepped (the approved
+  1962 GDP is Rs 761.9 crore, not 758.9) and 1963 was rerun. The Acts, politics and halt answers are unchanged.
 - **Run review:** the death rate is a revised series from 1963 (C1); the engine's own minimum-wage and ration-price steps are not canon (C2);
   Act 35 is left out (C3), so the pages count 42 Acts and renumber the December Acts.
 
@@ -301,13 +305,15 @@ bishops at the Council's second session); recognition of Kenya and Zanzibar (Dec
 - **The Third Plan:** adopted in June and begun on 1 August: Rs 42,566 lakh over five years, about 8% of GDP, with a Provident Fund,
   higher taxes and tariffs, Western project credit, an aid consortium and a crawling peg. Its levers acted from September.
 - **Economy:** a bad year before the Plan's money arrived.
-  - GDP Rs 754.2 crore at current prices (Rs 758.9 crore in 1962). Real output fell **2.3%** and real income per head **4.1%**, with the
-    weak monsoon (rice down 14%) the main cause; output recovered in the second half.
-  - Consumer prices rose 5.9% (December to December). Unemployment 8.1% (year mean), poverty 41.8% (year mean, as in 1962).
+  - GDP Rs 760.7 crore at current prices (Rs 761.9 crore in 1962). On the engine's measure real output fell **1.8%** and real income
+    per head **3.6%**. Most of the fall is a change in how the rice crop is measured (the 1962 base counted dry-season rain spikes the
+    engine no longer passes on; 1964 builds A31): on a like basis output was **about level** (estimate). Output rose 3.3% from the
+    first half to the second.
+  - Consumer prices rose 5.9% (December to December). Unemployment 7.8% (year mean), poverty 41.0% (year mean; 41.8% in 1962).
 - **Money:**
-  - Taxes rose to 8.7% of GDP (6.8% in 1962), and the Treasury's balance held at -3.5% of GDP.
-  - Exports rose 32% and imports 30%; the current account was -5.0% of GDP. Western credit and the consortium lifted reserves to
-    Rs 59.8 crore, and cover ended at 3.9 months.
+  - Taxes rose to 8.7% of GDP (6.8% in 1962), and the Treasury's balance held at -3.4% of GDP.
+  - Exports rose 31% and imports 29%; the current account was -5.0% of GDP. Western credit and the consortium lifted reserves to
+    Rs 61.7 crore, and cover ended at 4.1 months.
   - Bank credit grew by about a third.
 - **Society:** the death rate is 11.9 per 1,000 on the revised series and infant mortality 84. Free and compulsory schooling to 14 from
   October; the adult literacy programme reached about 58,000 new readers by December.
@@ -359,7 +365,7 @@ bishops at the Council's second session); recognition of Kenya and Zanzibar (Dec
   Disputes (Amendment) Act (Act 15).
 - 12 Apr (R): the first Indonesian raid into Sarawak.
 - May-Sep (R/S): a weak monsoon: a late pre-monsoon (157 mm in May, against 472 in 1962) and 1,849 mm in June-September. The rice harvest
-  falls about 14%, and real output falls through the first half of the year.
+  is about 0.75 Mt. The hydro reservoirs carry the power stations through the dry months.
 - 21 Jun (R): Paul VI is elected Pope. The Kingdom sends its greetings, and its bishops attend the Council's second session.
 - Jul (◆): the budget for ME 1139, with the [[Third Five-Year Plan (Kerala)]]: revenue about Rs 9,034 lakh, spending about Rs 11,452 lakh
   and a deficit of 3.1% of GDP, financed by Western project credit, the aid consortium and the new Provident Fund, with almost no
@@ -419,44 +425,45 @@ Source: run `v3-1963-01_1963-12-steer-s1963` (`tools/year_annual.py 1963`). The 
 | Birth rate / death rate, per 1,000 | 33.4 / 16.7 | **33.1 / 11.9** | revised series from 1963 (C1): 1962 restated about 12 (estimate) |
 | Infant mortality, per 1,000 | 90 | **84** | life expectancy 55.3 (men), 53.7 (women); revised series |
 | Adult literacy | 64.8% | **64.9%** | ages 7 and over: 55.6% (women 45.7%, men 65.4%) |
-| Urban share | 15.4% | **15.9%** | |
-| GDP, current prices (Rs crore) | 758.9 | **754.2** | |
-| Real growth | about +2.4% | **-2.3%** | Rust, chained |
-| Income per head, current prices (Rs) | 329 | **320** | GDP over the mean population |
-| Real income per head | about +0.6% | **-4.1%** | population +1.9% |
-| Poverty (year mean) | 41.8% | **41.8%** | December 40.7%; lean-season peak 47.4% (June) |
-| Unemployment (year mean, the engines' measure) | 8.7% | **8.1%** | December 8.3% |
+| Urban share | 15.4% | **15.8%** | |
+| GDP, current prices (Rs crore) | 761.9 (restated, V3-388) | **760.7** | |
+| Real growth | about +2.4% | **-1.8%** | Rust, chained; about level on a like basis for rice (estimate, A31) |
+| Income per head, current prices (Rs) | 330 | **323** | GDP over the mean population |
+| Real income per head | about +0.6% | **-3.6%** | population +1.9% |
+| Poverty (year mean) | 41.8% | **41.0%** | December 40.2% |
+| Unemployment (year mean, the engines' measure) | 8.7% | **7.8%** | December 8.0% |
 | Taxes / GDP | 6.8% | **8.7%** | the Third Plan's taxes and tariff from September |
-| Treasury balance / GDP | -3.5% | **-3.5%** | revenue Rs 7,602 lakh, spending Rs 10,248 lakh |
-| Public debt (Rs lakh) | 16,862 | **21,288** | 28.2% of GDP; external Rs 3,320 lakh; Provident Fund Rs 1,671 lakh |
-| Exports / imports, % of GDP | 17.0 / 22.2 | **22.6 / 29.0** | current account -5.0% of GDP |
-| Reserve cover, December | 4.3 months | **3.9 months** | RBK reserves Rs 59.8 crore |
-| Bank loans, December (Rs lakh) | 6,788 | **9,149** | +35% |
+| Treasury balance / GDP | -3.5% | **-3.4%** | revenue Rs 7,654 lakh, spending Rs 10,267 lakh |
+| Public debt (Rs lakh) | 16,862 | **21,187** | 27.9% of GDP; external Rs 3,218 lakh; Provident Fund Rs 1,679 lakh |
+| Exports / imports, % of GDP | 17.0 / 22.2 | **22.2 / 28.6** | current account -5.0% of GDP |
+| Reserve cover, December | 4.3 months | **4.1 months** | RBK reserves Rs 61.7 crore |
+| Bank loans, December (Rs lakh) | 6,788 | **9,166** | +35% |
 | Rice harvest | about 0.87 Mt (Rust basis) | **0.75 Mt** | Rust paddy x 0.67; -14%, the weak monsoon |
-| Teachers / hospital beds | 138,516 / 20,671 | **142,474 / 21,709** | |
-| Food Security Corporation, December | Rs 481 lakh cash, no debt | **Rs 168 lakh cash, no debt** | borrows from spring 1964 |
+| Teachers / hospital beds | 138,516 / 20,671 | **142,557 / 21,709** | |
+| Food Security Corporation, December | Rs 481 lakh cash, no debt | **Rs 169 lakh cash, no debt** | borrows from spring 1964 |
 
 ## Progress against neighbours
 | Indicator | Kerala (sim) | India | Ceylon | Source |
 |---|---|---|---|---|
-| Income per head, 1963 (current Rs) | 320 (Kerala rupees; Rs 278 Indian at the peg) | 393.5 (1963-64 NNP per head) | not found | S; Economic Survey 1999-2000, App. Table 1.1 |
-| Kerala / India, income per head | 1962 **0.94**, 1963 **0.81** (0.71 at the peg) | | | |
-| Real income per head, 1963 | **-4.1%** | **+2.7%** (1963-64) | **-0.8%** (real GNP +1.8%) | S; Central Bank of Ceylon 1963 [?] |
+| Income per head, 1963 (current Rs) | 323 (Kerala rupees; Rs 281 Indian at the peg) | 393.5 (1963-64 NNP per head) | not found | S; Economic Survey 1999-2000, App. Table 1.1 |
+| Kerala / India, income per head | 1962 **0.94**, 1963 **0.82** (0.71 at the peg) | | | |
+| Real income per head, 1963 | **-3.6%** | **+2.7%** (1963-64) | **-0.8%** (real GNP +1.8%) | S; Central Bank of Ceylon 1963 [?] |
 | Death rate / infant mortality | 11.9 / 84 | 18.7 / 149 (UN WPP) | 9.5 / 63 (UN WPP) | UN WPP 2024 |
 
-*Why the ratio falls from 0.94 to 0.81.*
-- **Volumes:** Kerala's real income per head fell 4.1% in the bad harvest year, while India's rose 2.7%: about 7 points of the 13.
+*Why the ratio falls from 0.94 to 0.82.*
+- **Volumes:** Kerala's real income per head fell 3.6% on the engine's measure (mostly the rice measuring change), while India's
+  rose 2.7%: about 6 points of the 12.
 - **Prices:** India's current income per head rose 12%, with its war-time inflation; Kerala's deflator rose under 2%.
 - **Currency:** since the devaluation of September 1962 the two are in different rupees; at the peg (1.15) the ratio is 0.71.
 
 ### Against the Asian comparators
 GDP per head in 2011 PPP dollars (Maddison Project 2023, `research/real/1963.md`). Kerala is an **estimate**, chained from 1962 by its
-real income per head (-4.1%). The 1962 page used India's figure times the current-price ratio; that mixes two currencies after the
+real income per head (-3.6%). The 1962 page used India's figure times the current-price ratio; that mixes two currencies after the
 devaluation, so from 1963 Kerala is chained in real terms (method change).
 
 | Country | 1962 | 1963 | Per head 1963 | Real GDP growth, 1963 |
 |---|---:|---:|---:|---:|
-| Kerala (est.) | 1,136 | **1,089** | -4.1% | -2.3% |
+| Kerala (est.) | 1,136 | **1,095** | -3.6% | -1.8% |
 | India | 1,208 | 1,242 | +2.8% | +5.1% |
 | Ceylon | 2,067 | 2,058 | -0.4% | +2.1% |
 | Malaysia | 2,609 | 2,660 | +2.0% | +4.7% |
@@ -464,6 +471,6 @@ devaluation, so from 1963 Kerala is chained in real terms (method change).
 | Taiwan | 2,326 | 2,463 | +5.9% | +9.4% |
 | Thailand | 1,831 | 1,921 | +4.9% | +8.2% |
 
-Kerala stands at about 41% of Malaysia's income per head (44% in 1962), 63% of Korea's and 44% of Taiwan's, and now below India's on
+Kerala stands at about 41% of Malaysia's income per head (44% in 1962), 64% of Korea's and 44% of Taiwan's, and now below India's on
 this estimate (0.88). 1963 is the year the Third Plan was adopted from: the engines' look-ahead puts package (a) at about 5% real growth
 a year to 1973, against Malaysia's 4.7% and Korea's 9.4% this year.
