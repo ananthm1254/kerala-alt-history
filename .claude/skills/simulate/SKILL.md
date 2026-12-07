@@ -24,9 +24,15 @@ update this file and its constituent skills when you do. `sim/MONTHLY.md` keeps 
   the end of each phase and after each halt, staging exact files only (the main checkout holds the user's own edits).
 - **Agents** (CLAUDE.md caps): `researcher` (real world), `writer` (pages from a brief), Haiku `scout` (mechanical) and
   `bill-drafter` (Act papers). Halts, the proposal, the review and the briefs are Claude's own work in the main session.
-- **Tests:** a fix that touches code runs the full suite before its commit (from `sim/`:
-  `../.venv/Scripts/python -m pytest tests -q -n 4 --dist loadgroup` (4 workers, never `-n auto`: user 2026-12-06)). A phase that touches no code needs none. If the user is
-  profiling or running tests elsewhere, ask before running the suite.
+- **Tests are light** (user, 2026-12-07: "a hobby project"). A breaking fix gets one quick test of its effect plus the tests of the file
+  it touches (`-n 6` at most, never `-n auto`; `cargo test` only on the crate touched). A phase that touches no code needs none. Never
+  start tests beside a heavy run.
+- **No automatic Kingdom decisions** (user, 2026-12-07: "RBK lever change and significant decisions shouldn't be automatic but should go
+  by the user"). The lever table carries real-record dates for some of the Kingdom's own choices: India's RBI rates and ceilings, the real
+  ration prices and cuts, the family-planning outlay, the bund and the reservoirs. In 1964 they cut the RBK's decided 5.5% and stepped up
+  family planning unasked, and the year was rerun twice. At the proposal and at every halt, run `python tools/kingdom_decisions.py YYYY`
+  (or `--to` a later month): each OPEN row becomes a decision with a recommendation, and the steer either confirms it or holds it with a
+  `set_param` at the same date. External levers (India, aid, foreign investors, the crop record) stay automatic.
 
 ## Commands (from `sim/`, prefix `PYTHONPATH=.`, Python `../.venv/Scripts/python`)
 | Step | Command |
@@ -246,6 +252,25 @@ pause, so a rerun from January is the fallback.
   (`land.agrarian_relations_act_1960`, `land_reforms_act_1963`, `..._amendment_1969`) give sourced values. Evasion of a ceiling grows with
   the months between the bill and its force (A-LD-25).
 
+- **v3 year runs (1964):**
+  - `resume` without `--stop-at` runs past a planned stop that is not an engine halt (the November Food Zone stop): give
+    `--stop-at YYYY-MM` every time.
+  - **A rerun from January** (after a steer change that reaches back): move the run to `runs/_archive_<run>-rN-<why>`, then `run YYYY`
+    and `resume` through each halt again. The halts fire again, but their answers are in the steer, so each resume passes them. Check that
+    every outcome held (by-elections, the reshuffle, the Acts).
+  - **Reading a month's state:** `snapshots/YYYY-MM/sim.pkl` holds the pickled Sim (a tuple: take `[0]`); read levers with
+    `sim.levers.at(name, "YYYY-MM")`, not `sim.cut` (the 1961-12 cutover). Strain: `sim.m["strain"]`; food agitation:
+    `sim.state.hist["food_agit"]`; the House: `sim.legislature.leg.house.members` (Member objects; `vars(m)`: name, party, community,
+    division, seat, minister).
+  - **A reshuffle** goes in the steer's `cabinet` list `{id, from, portfolio, name, replace, note}`. When Gemini leaves the name open,
+    Claude picks a sitting backbencher from the House roster who fits the brief and says so. In the engine a minister only stops rebelling
+    (builds 1965 B2).
+  - **Two poverty series:** `poverty_headline` (A11, the annual NSS-anchored measure, from 1964) and the cells' old series
+    (`year_annual.py`, `poverty_headcount`). Packs and pages quote the headline; give the old series beside it while 1963 has no headline.
+  - **Rates:** Rust's internal Bank Rate runs one point above the decided rate. Packs and pages give the decided rate.
+  - **Seasonal urban share:** the urban core swings about 0.7 points across the year (lowest in June). Compare December with December.
+  - Run folders are git-ignored until approval; commit the steer, the packs, the review and the pages.
+
 ## Things that went wrong before
 - 1950-58: annual engine output never reached the year page; a dead member named as a bill mover; a real party head killed by the life
   table; a data gap that made the high ranges Malayalam-speaking; an India comparison on the wrong series; an indicator whose name did
@@ -253,6 +278,12 @@ pause, so a rerun from January is the fallback.
 - 1962 (first year on v3 with Rust): the steer was read from another checkout and the June answers silently did not apply (V3-328, rerun);
   the run's events listed no Acts (V3-327); the adapter's June card showed a budget of 0 (Rust owns the Treasury); the kickoff ensemble's
   output was biased low by unweighted dry-season rain (A8); a look-ahead showed money alone cannot make the growth the user wants (A10, A12).
+- 1964 (first year with Gemini writing the narrative):
+  - The Provident Fund's 15% fell on all wages (8% of GDP), found at the kickoff (V3-456).
+  - India's RBI dates cut the Kingdom's Bank Rate in September, and the real family-planning step cut the birth rate 3 points in January.
+    Both were automatic decisions, and the year was rerun twice (`tools/kingdom_decisions.py` now lists them).
+  - The pack showed the old poverty series under a "December" label, and Rust's Bank Rate base. Gemini's questions caught both, so read
+    its questions as a review.
 - 1959: a proposal reopened a decision the user had taken; a halt proposal duplicated an Act in force; writers put void "Indian state of
   Kerala" lines and meta "open points" into page bodies; a project "stalled" one month and "finished" the next (C5); the engine seated one
   person in both Senate halves (C6).

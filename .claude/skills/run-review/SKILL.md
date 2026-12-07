@@ -29,16 +29,20 @@ historian would. Model: `collab/pilot/1959-run-review.md` (findings R1-R12 with 
    (`leg_acts`) and titles; budget speech against the accounts (the speech leaves out the year's tax measures until A7; budgets book to
    the next ledger year).
 4. **Numbers.** December-to-January jumps (most are by design: the ration margin reset, the January stock import, the yearly investment
-   decision, the family-planning schedule); bands against the kickoff; signs (prices against wages, the reserves, the Fund); a ratio or
+   decision); bands against the kickoff; signs (prices against wages, the reserves, the Fund); a ratio or
    index that may not mean what its name says (read the code that writes it); annual-rate indicators summed by mistake; two owners for
    one number (C2).
 5. **Projects.** A project that stalls and "finishes" the next month without a resumption (C5); money short in a Development Fund account.
 6. **Against reality.** Kerala against India and Ceylon on one consistent series; a gap that grows or shrinks fast needs a cause.
-7. **Data gaps.** Sudden fallbacks: a 0.98 default, a constant across years, an empty column.
-8. **Draws.** Every alternate event recorded with its p and plausible for its place; nothing major that should have halted and did not.
-9. **Menus and facts.** Every negotiation draw with effects has its fact; no two engines decide the same thing; nothing drawn twice.
-10. **Hidden items** never reach a digest or page unless exposed.
-11. **Continuity** with approved canon: the previous "State at 1 January", earlier pages, the Constitution, decisions already taken.
+7. **Automatic Kingdom decisions** (user, 2026-12-07): `python tools/kingdom_decisions.py YYYY` lists the Kingdom's choices dated
+   in the lever table from the real record. Any OPEN row the run applied is a finding: hold it in the steer and rerun from January
+   (1964: the RBK's Bank Rate in September and the family-planning step in January). Also look for January steps in the vitals and
+   other series that come from such a date or from a build's level reset (1964: deaths -28% from the A13 recalibration, a decided reset).
+8. **Data gaps.** Sudden fallbacks: a 0.98 default, a constant across years, an empty column.
+9. **Draws.** Every alternate event recorded with its p and plausible for its place; nothing major that should have halted and did not.
+10. **Menus and facts.** Every negotiation draw with effects has its fact; no two engines decide the same thing; nothing drawn twice.
+11. **Hidden items** never reach a digest or page unless exposed.
+12. **Continuity** with approved canon: the previous "State at 1 January", earlier pages, the Constitution, decisions already taken.
 
 ### From 1962 (v3 with the Rust engine), also hunt (see `../simulate/v3-rust-notes.md`)
 - **Every halt answer took:** the lever's `changes` in the December pickle and `hist['steer_done']` (1962: the June answers had not, V3-328).
@@ -61,8 +65,8 @@ historian would. Model: `collab/pilot/1959-run-review.md` (findings R1-R12 with 
 - The review stays Claude's (engine faults and figures). After it, write the close pack (`tools/gemini_pack.py close YYYY`) for the user.
 
 ## Triage each finding
-- **Breaking bug** (a crash, or a run that cannot go on; user 2026-11-21: only these are fixed mid-year): fix it; log an assumption in `sim/ENGINES.md`; add a test; run the full suite (ask first if the user is
-  running tests elsewhere); archive the run (a move: `runs/_archive_world-YYYY-steer-sYYYY-rN`) and **rerun from January** on the same
+- **Breaking bug** (a crash, or a run that cannot go on; user 2026-11-21: only these are fixed mid-year): fix it; log an assumption in `sim/ENGINES.md`; add one quick test and run the touched file's tests
+  (`-n 6` at most; light testing, user 2026-12-07); archive the run (a move: `runs/_archive_world-YYYY-steer-sYYYY-rN`) and **rerun from January** on the same
   seed. The halts' answers are in the steer as `accepted`, so the rerun passes them; check that each earlier outcome held and take any that
   moved back to the user. Regenerate the digests. Add a `LOG.md` row. A fix that would reshuffle the year is put to the user first
   (rerun, or defer and write the canon around it: 1959 R1).

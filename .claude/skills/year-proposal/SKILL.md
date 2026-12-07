@@ -54,6 +54,9 @@ at a halt is decided by an engine draw. Since 1959 the year has halts (skill sim
    session's programme, a report due mid-year). Group by domain: plan and economy, food and money, the House, language and the border,
    foreign menus, sport and culture.
 8. **Premises and open points** carried from earlier years.
+   **Dated Kingdom decisions:** the OPEN rows of `python tools/kingdom_decisions.py YYYY` (the RBK's rates, the ration price and size,
+   outlays, works the lever table dates from the real record). Each one is a lettered decision: take the real step, hold it, or change it.
+   The steer settles every row (user, 2026-12-07: none is automatic).
 9. **G. Faults found while preparing it** (method, not canon): fixed (assumption ids) or queued (the next builds file).
 10. **H. Scheduled events that need no decision.**
 11. **I. After approval:** the steer (non-autonomous, parliament block, `stop_at`), the run.

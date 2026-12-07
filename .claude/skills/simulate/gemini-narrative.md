@@ -30,7 +30,17 @@ defaults, what each did in the look-ahead, and Claude's recommendation); the ope
 **Gemini's questions are answered in the next pack** (user, 2026-12-07): every question in Gemini's "Questions for the engines" gets an
 answer, with the engine's figures where available, in the next pack's options file (`options-YYYY-MM.md` for a halt, `options-YYYY.md`
 for the open pack), first under "Answers to Gemini's questions". A question the data cannot answer yet is said so, with when it will be.
-Halt packs include `options-YYYY-MM.md` (Claude's options and recommendation for the halt) as section 5.
+Halt packs include `options-YYYY-MM.md` (Claude's options and recommendation for the halt) as section 5. The close pack includes
+`options-YYYY-12.md` as section 6A: the answers to the last halt's questions, any decision the review raised, and the openings for the
+next year. A planned stop that is not an engine halt (1964: the November Food Zone check) gets a halt pack too.
+
+**Gemini's numbers are never engine numbers** (user, 2026-12-07: "wire the real wages and jobs into this instead of inventing numbers
+out of the air"). A figure in Gemini's design (a share of households under a threshold, a yield) is replaced by the engine's own count,
+and a build that needs one takes it from the engine's wages, jobs and incomes, calibrated on collected data.
+
+**Gemini's questions are a review.** In 1964 they found two pack labelling faults and the automatic Bank Rate cut. Trace each question
+to its cause before answering it; a fault found that way goes to the review or the builds file. Classify each one (bug, engine fault, or
+policy decision with its lever).
 
 Each pack ends with the reply format (storyline; events table; Acts and decisions table; flags; questions). Tell the user the pack's
 path and which files to attach (as for `collab/core-v3/gemini/HANDOVER-1964.md`). Packs are regenerated, not edited.
@@ -61,7 +71,8 @@ Write `collab/YYYY-gemini-map.md`: one row per Gemini item.
 - **Phase 2 (proposal):** skill year-proposal builds its decisions from the Gemini map: each Gemini Act or decision becomes a lettered
   decision (Gemini's option first, labelled "Gemini"; Claude's alternative if the data argue for one; the recommendation), with the route.
   Gemini's storyline is summarised in "The shape of the year" and credited. Engine flags (A27) are decisions too.
-- **Phase 4 (halts):** at each halt Claude writes the card, then the halt pack; the user feeds Gemini and brings back its answer; Claude maps
+- **Phase 4 (halts):** at each halt Claude runs `tools/kingdom_decisions.py` for the coming months (any OPEN row goes into the options
+  file), writes the card, then the halt pack; the user feeds Gemini and brings back its answer; Claude maps
   it, writes the card's final options, and the user answers as before.
 - **Phase 4 end (review):** skill run-review is Claude's (engine faults and figures); then the close pack. Gemini's reading of the year
   feeds the year page's prose and the next year's storylines; the run review's findings stay Claude's.

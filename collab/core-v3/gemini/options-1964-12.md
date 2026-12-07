@@ -22,3 +22,11 @@
 **The year's other decisions taken at the November stop:** the agent's tax flags were all dropped (sales tax, excise, agricultural income
 tax, plantation tax), and so was the duplicate Kudikidappukar private member's bill. The Cochin FTZ Authority Act passed (Act 36 of 1964,
 assent 11 December). The Devikulam inquiry report is published with Tamil administrative safeguards (G10, from November).
+
+**A second automatic decision found in the review:** the family-planning budget stepped up in January 1964 on its real-record date and cut
+the birth rate from 33.1 to 29.9 in one year. It is held at the 1962 level and the year was rerun (r3): the birth rate is **32.7**, and
+nothing else moved. Any rise in the family-planning outlay is a decision for the 1965 opening. Also for 1965: the ration price rise and
+ration cut written in for January 1966, the Thanneermukkom bund (June 1965) and the reservoirs. None of these happen unless chosen.
+
+**Open for the 1965 opening:** the income tax reform (Option B) at the July 1965 session; the Kongad by-election; Act 23's hutment
+purchases from January; the Senate's renewal in March; the local polls in November 1965 and the general election in February 1966.

@@ -76,6 +76,9 @@ directives:
   - {id: rbk-hold-1965-02, set_param: rbk.bank_rate, value: 0.055, from: "1965-02", reason: "user: no automatic RBK moves; India's RBI date"}
   - {id: rbk-ceiling-hold-1964-09, set_param: credit.rate_ceiling, value: 0.0, from: "1964-09", reason: "user: no automatic RBK moves; India's RBI ceiling"}
   - {id: rbk-ceiling-hold-1965-02, set_param: credit.rate_ceiling, value: 0.0, from: "1965-02", reason: "user: no automatic RBK moves; India's RBI ceiling"}
+  # Run review C1 (user's ruling of 2026-12-07 applied): the family-planning outlay's real-record step (2.0 to 3.5 from 1964-01) was the
+  # Kingdom's decision taken automatically; held at the 1962 level, the rise goes to the 1965 proposal
+  - {id: fp-hold-1964-01, set_param: health.fp_index, value: 2.0, from: "1964-01", reason: "user: no automatic Kingdom decisions (run review C1)"}
   # November stop (Gemini 1964-halt-11 item 1 (a), as recommended): subsidised wheat on the ration card from December; no debt takeover
   - {id: nov-wheat-sub, set_param: ration.wheat_sub, value: 0.10, from: "1964-12", reason: "Nov 1964 stop (a): Food Zone closure"}
   - {id: nov-wheat-cover, set_param: ration.wheat_cover, value: 0.60, from: "1964-12", reason: "Nov 1964 stop (a): Food Zone closure"}
