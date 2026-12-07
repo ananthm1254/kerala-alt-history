@@ -447,6 +447,9 @@ def pack_open(year: int) -> str:
         year_detail(prev_run(year - 1), prev_run(year - 2), str(year - 1)) if prev_run(year - 1) else "_(no run)_\n",
         f"## 7. Builds done before {year}\n", builds_status(year) or "_(see the builds file)_\n",
     ]
+    opts = ROOT / "collab" / "core-v3" / "gemini" / f"options-{year}.md"
+    if opts.exists():
+        parts += [f"## 7A. Options for {year}, with Claude's recommendations\n", opts.read_text(encoding="utf-8") + "\n"]
     if kick.exists():
         parts += [f"## 8. The kickoff ensemble ({kick.parent.name})\n", kick.read_text(encoding="utf-8")[:4000] + "\n"]
     parts.append(REPLY_FORMAT.replace("the period's", f"{year}'s"))

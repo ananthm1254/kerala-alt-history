@@ -24,6 +24,9 @@ passes 90-70") is turned into its cause (a lever, a shock, a pinned bill) and th
 | **Each halt** (June budget and Plan, a campaign, a major draw) | `python tools/gemini_pack.py halt YYYY --month YYYY-MM` | the halt card; the months so far; the flags; the year so far in detail | the coming months' storyline, the budget and bills' contents, the answer to the draw |
 | **Year close**, after the run review | `python tools/gemini_pack.py close YYYY` | the year against the years before; the annual table; the run review; the chronology; the flags; the year in detail | its reading of the year (for the year page's prose and the next year's storylines), the next year's openings |
 
+**Options with recommendations:** after the build session Claude writes `collab/core-v3/gemini/options-YYYY.md` (the new levers and
+defaults, what each did in the look-ahead, and Claude's recommendation); the open pack includes it as section 7A (user, 2026-12-07).
+
 Each pack ends with the reply format (storyline; events table; Acts and decisions table; flags; questions). Tell the user the pack's
 path and which files to attach (as for `collab/core-v3/gemini/HANDOVER-1964.md`). Packs are regenerated, not edited.
 
