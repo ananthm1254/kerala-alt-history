@@ -1,0 +1,33 @@
+# Builds and fixes before the 1965 year
+
+The fixes and builds found while running 1964 go in this list, for the build session (skill year-builds) before the 1965 year starts.
+The items the 1964 build session did not finish come first (closed by the user, 2026-12-07: "close it and move the ones pending to next
+year"). Their history and sources are in `collab/BUILDS-BEFORE-1964.md` (same item numbers there, given in brackets).
+
+## A. Must be done before the 1965 run
+| # | What | Why | Source |
+|---|---|---|---|
+| A1 | **The growth ceiling: the open points of the growth analysis.** These are the wage-cost squeeze on export margins, small firms' lending gates and the absorption rule (1964 A4). Then the growth goal's open points: import absorption (M2), primary capital in use (K_eff) and construction capacity (1964 A5; Neon answer 3 section 5). | The 1964 look-ahead grows only 3-4% a head a year, even with every 1964 lever on, so poverty falls only 53% to about 47% by 1972. Korea-style growth needs these. | 1964 A4, A5; A11 and A9 audits |
+| A2 | **The Asian export recipes become export-book rows** (1964 A3). | Export lines on the growth road. | 1964 A3 |
+| A3 | **Reserves and the export book:** the import share target, and why the export book does not raise growth (1964 A2 rest; `fx.absorb_on` is built). | Reserves pile to 12-13 months of imports. | 1964 A2 |
+| A4 | **The anti-overheating package, parts B and C:** the wage-productivity pact, managed appreciation, the export working-capital carve-out and `plan.overheat_cut` (1964 A6 rest; part A, the Bank Rate rule, is built). | Inflation late in a boom. | 1964 A6; Neon answer 5 section 2 |
+| A5 | **Bank loans overshoot the credit ceiling:** +30% and +31% in the look-ahead's first two years against the intended 27%. Not yet diagnosed (1964 A14). | Credit. | 1964 A14 |
+| A6 | **The Food Security Corporation as a company:** its own stock and working capital, depots by taluk, the shops' commission and procurement (1964 A7). | The ration's books. | 1964 A7 |
+| A7 | **Repatriates:** small returnee flows (Ceylon 1964 and 1974) into taluk population, and rehabilitation spending (1964 A35, Gemini's Long-range E). | Ceylon's 1964 agreement. | 1964 E A35 |
+| A8 | **`test_r4_unemployment_band_1962_71_and_the_lever` fails again** after the growth builds (febeffd3). It passed after A15's fix (991016cf). Check which A8-A10 lever moved it. | Suite health. | 1964 A15 |
+| A9 | **Local-body finance, the rest** (1964 A1). Calibrate own revenue and grants (each 0.5% of GDP, estimates) from Hydrogen's answer to `collab/core-v3/gemini/prompts-2026-12-07-local-bodies.md` when the user brings it. Not built from the design: the five revenue heads, the 1961 cutover carve-out, statutory attachment, the squeeze throttle, bank borrowing, the census upgrade, local payroll. | Local bodies' accounts before the November 1965 polls. | 1964 A1 |
+| A10 | **Education, the rest** (1964 A20): the unaided sector as the Rust `private_schools_colleges` line, compulsory schooling's effect on enrolment, a curriculum-quality lever. | The school reform's economics. | 1964 A20 |
+
+## B. Halt machinery
+- **B1.** The local poll results (1965, `sim.m['local_polls']`) go into the Gemini halt and close packs (`tools/gemini_pack.py`).
+
+## C. Smaller
+- **C1. The 1966 general election:** the 1965 or 1966 steer needs `elections: "1966": {month, system, cutoff}`, or no poll is held. It is a steer
+  item, not a build: check it at the 1965 kickoff.
+
+## D. Method
+- **D1. Division restructuring study** (user, 2026-12-06; carried). See `collab/BUILDS-BEFORE-1963.md` D1.
+
+## Status
+| # | Status |
+|---|---|

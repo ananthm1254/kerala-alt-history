@@ -105,3 +105,5 @@ year-research to verify (the Southern Food Zone's end in November it marks unsur
 enclave passed to India in 1954).
 
 *A1 calibration (2026-12-07): own revenue and grants at 0.5% of GDP each are estimates; the Hydrogen prompt for real 1960s data is `collab/core-v3/gemini/prompts-2026-12-07-local-bodies.md`.*
+
+**Closed 2026-12-07** (user: "close it and move the ones pending to next year"). Worked: A1, A8-A13, A15-A34 in whole or in part, D2. Moved to `collab/BUILDS-BEFORE-1965.md`: A2 rest, A3-A5, A6 B and C, A7, A14, A35, the A1 and A20 rests, and the r4 test. Testing was light (user: a hobby project). Next: the 1964 kickoff.
