@@ -1,11 +1,18 @@
 # 1964 steering file (skill simulate; Core v3 with the Rust engine, econ_rs.mode 2). Starts from the approved 1963 (runs/v3-approved/1963-12).
-# DRAFT for the kickoff ensemble (autonomous, no halts). Its directives are Gemini's open answer as mapped in collab/1964-gemini-map.md
-# (G1-G3, G9) and Claude's recommendations (collab/core-v3/gemini/options-1964.md). None is approved until the user approves the 1964 proposal.
+# APPROVED 2026-12-07 (user: "approve Gemini's recommendation"): Gemini's open answer (gemini-narrative/1964-open-resp.md) as mapped in
+# collab/1964-gemini-map.md, G1-G10 on Gemini's recommended options; sizes for the engines are Claude's (noted on each line).
+# Halts: June (the budget session's opening; parliament.halt_sessions), every major draw, and the engine's own halts (coalition strain,
+# food emergency). Run to June, then `resume --stop-at 1964-11` for the November check on India's Food Zone closure (G7 (a): wheat on the
+# ration card if open-market rice spikes), then to December.
 year: 1964
-status: draft
+status: approved   # 2026-12-07, Gemini's recommendations
 seeds: {canon: 1964, ensemble: 20}
 autonomy:
-  autonomous: true
+  autonomous: false
+parliament:
+  role: {as: leader_of_house, from: "1963-01"}
+  halt_sessions: [budget]
+  sessions: {}
 elections: {}
 cabinet: []
 plans: []
@@ -13,22 +20,42 @@ budget: []
 credits: []
 directives:
   # G1: financial deepening (options 7A: Provident Fund lending, bank output fix, surplus-reserve absorption; saving response and brake off)
-  - {id: g1-pf-dfi, set_param: credit.dfi.pf_share, value: 0.35, from: "1964-01", reason: "draft: Gemini G1, Claude 7A"}
-  - {id: g1-slr-slice, set_param: credit.dfi.slr_slice, value: 0.08, from: "1964-01", reason: "draft: Gemini G1, Claude 7A"}
-  - {id: g1-fisim-on, set_param: bank.fisim_on, value: 1, from: "1964-01", reason: "draft: Gemini G1, Claude 7A"}
-  - {id: g1-fisim-cost, set_param: bank.fisim_cost_share, value: 0.30, from: "1964-01", reason: "draft: Gemini G1, Claude 7A"}
-  - {id: g1-absorb, set_param: fx.absorb_on, value: 1, from: "1964-01", reason: "draft: Gemini G1, Claude 7A"}
+  - {id: g1-pf-dfi, set_param: credit.dfi.pf_share, value: 0.35, from: "1964-01", reason: "approved 2026-12-07 (Gemini): Gemini G1, Claude 7A"}
+  - {id: g1-slr-slice, set_param: credit.dfi.slr_slice, value: 0.08, from: "1964-01", reason: "approved 2026-12-07 (Gemini): Gemini G1, Claude 7A"}
+  - {id: g1-fisim-on, set_param: bank.fisim_on, value: 1, from: "1964-01", reason: "approved 2026-12-07 (Gemini): Gemini G1, Claude 7A"}
+  - {id: g1-fisim-cost, set_param: bank.fisim_cost_share, value: 0.30, from: "1964-01", reason: "approved 2026-12-07 (Gemini): Gemini G1, Claude 7A"}
+  - {id: g1-absorb, set_param: fx.absorb_on, value: 1, from: "1964-01", reason: "approved 2026-12-07 (Gemini): Gemini G1, Claude 7A"}
   # G2: clusters; the 1963 steer's pool injection (cl-capital, Rs 30 lakh a month from 1964-01) is replaced by the named firms
-  - {id: g2-cluster-on, set_param: cluster.on, value: 1, from: "1964-01", reason: "draft: Gemini G2, Claude 7A"}
-  - {id: g2-pool-off, set_param: soe.capex_inject.modern_mfg_pool, value: 0.0, from: "1964-01", reason: "draft: Gemini G2; the firms replace the pool"}
+  - {id: g2-cluster-on, set_param: cluster.on, value: 1, from: "1964-01", reason: "approved 2026-12-07 (Gemini): Gemini G2, Claude 7A"}
+  - {id: g2-pool-off, set_param: soe.capex_inject.modern_mfg_pool, value: 0.0, from: "1964-01", reason: "approved 2026-12-07 (Gemini): Gemini G2; the firms replace the pool"}
   # G3: women's entry to paid work from July (no payout cut, no indexation curb)
-  - {id: g3-women, set_param: labour.women_on, value: 1, from: "1964-07", reason: "draft: Gemini G3 (a)"}
+  - {id: g3-women, set_param: labour.women_on, value: 1, from: "1964-07", reason: "approved 2026-12-07 (Gemini): Gemini G3 (a)"}
   # Local-body finance before the November 1965 polls (options 7A C); G5
-  - {id: lb-on, set_param: lb.on, value: 1, from: "1965-04", reason: "draft: Claude 7A C, Gemini G5"}
+  - {id: lb-on, set_param: lb.on, value: 1, from: "1965-04", reason: "approved 2026-12-07 (Gemini): Claude 7A C, Gemini G5"}
   # G8: the Cochin FTZ (already live 1966-01 from the 1963 June halt) with a 60-month tax holiday; the Authority Bill is a pinned bill once approved
-  - {id: g8-ftz-holiday, set_param: fdi.hol.months, value: 60, from: "1966-01", reason: "draft: Gemini G8"}
+  - {id: g8-ftz-holiday, set_param: fdi.hol.months, value: 60, from: "1966-01", reason: "approved 2026-12-07 (Gemini): Gemini G8"}
+  # G7 (a): the Food Security Corporation, buffer and grant: the issue price held at the 1963 level through 1965 (the lever table carried
+  # real Kerala's rises from 1964-11 and 1965-01), a Treasury grant of Rs 300 lakh a year from July, the rice import trigger from 1.5 to 2.5 months
+  - {id: g7-fsc-grant, set_param: fsc.grant_lakh, value: 25.0, from: "1964-07", reason: "approved 2026-12-07 (Gemini G7 (a)): Rs 300 lakh a year"}
+  - {id: g7-buffer, set_param: rice.cover_min, value: 2.5, from: "1964-07", reason: "approved 2026-12-07 (Gemini G7 (a))"}
+  - {id: g7-price-hold-1964-11, set_param: ration.price, value: 22.14, from: "1964-11", reason: "approved 2026-12-07 (Gemini G7 (a)): issue price held"}
+  - {id: g7-price-hold-1965-01, set_param: ration.price, value: 22.14, from: "1965-01", reason: "approved 2026-12-07 (Gemini G7 (a)): issue price held through 1965"}
+  # G6 (a): conciliatory rules on Acts 23 and 24 (minority-management safeguards for conversion; Land Tribunals funded so hutment
+  # compensation pays on time): the bodies' full grievance lowered about a fifth from July (Claude's size on the strain scale)
+  - id: g6-strain-concession
+    set_param: strain.acts
+    from: "1964-07"
+    reason: "approved 2026-12-07 (Gemini G6 (a)); weights Claude's: landholders 0.5 to 0.42, Church 0.65 to 0.52, NSS 0.55 to 0.44"
+    value:
+      - {id: act23_hutments, body: landholders, from: "1963-09", peak: "1965-01", w: 0.42, hl: 24}
+      - {id: act24_unaided, body: church, from: "1963-09", peak: "1966-06", w: 0.52, hl: 36}
+      - {id: act24_unaided, body: nss, from: "1963-09", peak: "1966-06", w: 0.44, hl: 36}
+  # No double payment: the 1963 June halt's spend items already pay the fee compensation (Rs 120 lakh a year) and the literacy campaign
+  # (Rs 150 lakh over five years) to 1968; the education core's own heads for both (A20, V3-434) are set to zero
+  - {id: no-double-fee-comp, set_param: education.comp_grant_lakh, value: 0, from: "1964-01", reason: "paid by the 1963 spend item hs-fee-compensation"}
+  - {id: no-double-campaign, set_param: education.cost.campaign_rs, value: 0, from: "1964-01", reason: "paid by the 1963 spend item lit-campaign-cost"}
   # G9: the Minimum Wages Committee instead of the +10% floors; the scheduled cashew rise cancelled
-  - {id: g9-cashew-cancel, cancel_scheduled: family.wage_floor_step.labour.min_wage.cashew.raise, reason: "draft: Gemini G9, flag F1"}
+  - {id: g9-cashew-cancel, cancel_scheduled: family.wage_floor_step.labour.min_wage.cashew.raise, reason: "approved 2026-12-07 (Gemini): Gemini G9, flag F1"}
 spawn_company:
   # G2: the four firms (Gemini's split; capex sized to equity plus loan). KELTRON is state-owned and takes Rs 120 lakh a year to 1968.
   - id: cl-keltron
@@ -65,5 +92,43 @@ cluster_supplier:
 cluster_anchor:
   - {id: g2-anchor-keltron, cluster_anchor: {recipe: keltron_consumer_elec, taluk: aluva, mandate: true, pref_lakh: 2, pref_months: 60, from: "1964-01"}}
   - {id: g2-anchor-pharma, cluster_anchor: {recipe: pharma_formulation, taluk: mangalore, mandate: false, pref_lakh: 1, pref_months: 60, from: "1964-01"}}
-shocks: []
-spend: []
+shocks:
+  # G5: the Delimitation Commission (appointed by notification; reports by June 1965, politics.delimit.report) and the Corporations Bill
+  - id: municipal-corporations-1964
+    value:
+      type: pinned_bill
+      title: "Kerala Municipal Corporations Bill"
+      introduce: "1964-07"
+      pass_by: "1964-08"
+      commence: "1965-01"
+      portfolio: "Local Administration"
+      tags: [local]
+      controversy: 0.2
+      clauses: 60
+      # Kozhikode and Cochin (Ernakulam, Fort Cochin and Mattancherry merged) become municipal corporations from 1 January 1965, before the
+      # November 1965 local elections (localpolls.corporations, built). Paper: no lever effect
+      effects: []
+  # G8: the Cochin Free-Trade Zone Authority Bill (winter session): the Authority, its site and sheds within the Plan's ports and factories
+  # heads (Rs 150 lakh in 1965-66); the zone opens 1966-01 (fdi.ftz, 1963 June halt) with a 60-month tax holiday (directive g8-ftz-holiday)
+  - id: cochin-ftz-authority-1964
+    value:
+      type: pinned_bill
+      title: "Cochin Free-Trade Zone Authority Bill"
+      introduce: "1964-11"
+      pass_by: "1964-12"
+      commence: "1965-01"
+      portfolio: "Industries"
+      tags: [industry, trade]
+      controversy: 0.25
+      clauses: 35
+      effects: []
+  # G10 (a): the Devikulam inquiry report published with modest Tamil-language administrative safeguards in Devikulam and Peermade
+  - {id: g10-devikulam, engine: politics, value: {type: event, label: "1964-11", months: 6, target: {language: [other]}, grievance: {language: -0.01}, what: "the Devikulam inquiry report is published with Tamil-language safeguards (Gemini G10 (a))"}}
+  # Gemini's events with an opinion effect (sizes Claude's, small): the joint peace appeal after the Calcutta riots; Kerala at UNCTAD and
+  # in the Group of 77; the formal protest at China's test, which puts the pro-China CPK on the defensive
+  - {id: e2-peace-appeal, engine: politics, value: {type: event, label: "1964-01", months: 3, approval: 0.003, what: "joint KSC-League appeal for communal harmony after the Hazratbal and Calcutta riots (Gemini E2)"}}
+  - {id: e4-g77, engine: politics, value: {type: event, label: "1964-06", months: 3, approval: 0.002, what: "Kerala at UNCTAD I and a founder of the Group of 77 (Gemini E4)"}}
+  - {id: e11-china-test, engine: politics, value: {type: event, label: "1964-10", months: 6, approval: 0.005, what: "the Kingdom protests China's nuclear test; the pro-China CPK on the defensive (Gemini E11)"}}
+spend:
+  # G6 (a): Land Tribunals and the land registry, Rs 50 lakh a year from July 1964 to the end of 1966
+  - {id: g6-land-tribunals, head: other, lakh: 125, from: "1964-07", months: 30}
