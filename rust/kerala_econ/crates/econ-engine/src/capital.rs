@@ -691,7 +691,8 @@ pub(crate) fn invest(
         m.chitty_paid += pay_int + pay_prin;
     }
     // Milestone 8: this month's development-bank refinance; what is not lent lapses after `dfi_carry_months`.
-    let dfi = levers[cfg.core.dfi].max(0.0) / 12.0;
+    // A8 (D-290, `credit.dfi.pf_share`): last month's Provident Fund contributions on-lent through the refinance add to the month's.
+    let dfi = levers[cfg.core.dfi].max(0.0) / 12.0 + st.b64.pf_dfi;
     st.finance.dfi_avail = (st.finance.dfi_avail + dfi).min(dfi * cfg.finance.dfi_carry_months.max(1.0));
 
     // A14 (`credit.cap_all`): ordered projects borrow within their bank's capped room.

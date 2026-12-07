@@ -494,6 +494,88 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
     ("world.demand_trend.", 0.0),
 ];
 
+/// 1964 builds levers (A8 onward), read by index through `CompiledConfig::b64` (`bl::NAME`): one table keeps the lever count of
+/// `CoreLevers` (a `Copy` struct) from growing with every build. Every default is neutral (the behaviour is off).
+pub mod bl {
+    pub const SAVE_ON: usize = 0;
+    pub const SAVE_ETA_R: usize = 1;
+    pub const SAVE_PSI_R: usize = 2;
+    pub const SAVE_ETA_B: usize = 3;
+    pub const SAVE_BRANCH_G: usize = 4;
+    pub const HAB_THETA: usize = 5;
+    pub const HAB_GAMMA: usize = 6;
+    pub const PF_CROWD: usize = 7;
+    pub const DI_COVERAGE: usize = 8;
+    pub const PORT_LAMBDA: usize = 9;
+    pub const DFI_PF_SHARE: usize = 10;
+    pub const DFI_SLR_SLICE: usize = 11;
+    pub const DISTRUST: usize = 12;
+    pub const FISIM_COST: usize = 13;
+    pub const RBK_RULE_ON: usize = 14;
+    pub const RBK_PHI_PI: usize = 15;
+    pub const RBK_PHI_U: usize = 16;
+    pub const RBK_PI_STAR: usize = 17;
+    pub const RBK_U_STAR: usize = 18;
+    pub const CAP_PI_SLOPE: usize = 19;
+    pub const CAP_U_SLOPE: usize = 20;
+    pub const ABSORB_ON: usize = 21;
+    pub const ABSORB_COVER: usize = 22;
+    pub const ABSORB_TARIFF: usize = 23;
+    pub const ABSORB_STERIL: usize = 24;
+    pub const CAP_PI_PIVOT: usize = 25;
+    pub const CAP_U_PIVOT: usize = 26;
+    pub const CAP_U_TRIGGER: usize = 27;
+}
+pub const B64_LEVERS: [(&str, f64); 28] = [
+    // A8 (D-290): the household saving channel. `hh.save_ext_on` 1 = saving responds to the real deposit rate and branch density, the
+    // habit stock lags consumption behind income, and part of the employee Provident Fund replaces voluntary saving.
+    ("hh.save_ext_on", 0.0),
+    ("hh.save_eta_r", 2.5),
+    ("hh.save_psi_r", 0.35),
+    ("hh.save_eta_b", 0.25),
+    ("hh.save_branch_g", 0.118),
+    ("hh.hab_theta", 0.04),
+    ("hh.hab_gamma", 0.45),
+    ("pf.crowd_out", 0.35),
+    // Deposit insurance lifts the households' trust in banks to trust + coverage x (1 - trust); `bank.port.lambda` is the portfolio's
+    // monthly adjustment speed (below 0 = the config's).
+    ("bank.di_coverage", 0.0),
+    ("bank.port.lambda", -1.0),
+    // Share of the month's Provident Fund contributions on-lent through the development bank's refinance (`credit.dfi`); development-bank
+    // paper counts toward the statutory liquidity ratio up to this share of deposits.
+    ("credit.dfi.pf_share", 0.0),
+    ("credit.dfi.slr_slice", 0.0),
+    // Distrust of the banks left by a failure (the 1960 Palai Central Bank: Neon's trust 0.50): trust is cut by this much, and insurance
+    // then closes `bank.di_coverage` of the gap that is left. The engine's own trust is 1 with no bad loans, so this is the lever that
+    // lets insurance matter; 0 = none.
+    ("bank.distrust", 0.0),
+    // A10 (D-291): the share of the imputed banking service (`bank.fisim_on`) that the banks actually pay out of their margin (staff and
+    // running costs); the rest is output already earned in the margin and is only measured. 1 = all of it (D-251 as built).
+    ("bank.fisim_cost_share", 1.0),
+    // A6 (D-292; Neon answer 5 part 2, A): `rbk.overheat_rule_on` 1 = the Bank Rate follows `r0 + phi_pi (inflation - pi*)+ + phi_u (u* - u)+`
+    // (r0 the rate in force when the rule is first on), smoothed 0.25 a month and held in 4-18%; while 12-month inflation is above 10% or
+    // general unemployment below 4.5% the credit-growth ceiling is `0.28 - cap_pi_slope (pi - 0.10)+ - cap_u_slope (0.05 - u)+` (10-35%,
+    // never above the ceiling otherwise in force) and the CRR is raised by `0.35 (pi - 0.10)+` up to 6 points.
+    ("rbk.overheat_rule_on", 0.0),
+    ("rbk.phi_pi", 0.70),
+    ("rbk.phi_u", 1.20),
+    ("rbk.pi_star", 0.06),
+    ("rbk.u_star", 0.055),
+    ("credit.cap_pi_slope", 1.10),
+    ("credit.cap_u_slope", 2.0),
+    // A2 (D-293): `fx.absorb_on` 1 = with cover (months of imports) above `fx.absorb_cover`, the import tariff is cut by up to
+    // `fx.absorb_tariff_cut` of itself (full at 3 months above) and the share of the surplus sterilised falls to `fx.absorb_steril`.
+    ("fx.absorb_on", 0.0),
+    ("fx.absorb_cover", 4.5),
+    ("fx.absorb_tariff_cut", 0.5),
+    ("fx.absorb_steril", 0.25),
+    // A6: the ceiling's pivots: it bites when inflation is above `credit.cap_pi_pivot` (0.10) or unemployment below `credit.cap_u_trigger`
+    // (0.045), and its unemployment term starts at `credit.cap_u_pivot` (0.05).
+    ("credit.cap_pi_pivot", 0.10),
+    ("credit.cap_u_pivot", 0.05),
+    ("credit.cap_u_trigger", 0.045),
+];
+
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
 const ENGINE_LEVERS: [(&str, f64); 277] = [
@@ -971,6 +1053,9 @@ pub struct CompiledConfig {
     #[serde(default)]
     pub cluster: crate::cluster::ClusterTables,
     pub core: CoreLevers,
+    /// 1964 builds: indices of `B64_LEVERS` in the lever table (`bl::NAME`).
+    #[serde(default)]
+    pub b64: Vec<usize>,
     pub cells: Cells,
     pub opening: Opening,
     pub cutover: CutoverTargets,
@@ -1157,7 +1242,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     let labour = compile_labour(&raw.labour_division, &raw.mobility_edge, raw.labour.clone())?;
     let labour_groups: Vec<String> = labour.divisions.iter().map(|d| d.id.clone()).collect();
     require(labour_groups.len() <= u8::MAX as usize, "too many labour groups")?;
-    for (name, default) in ENGINE_LEVERS {
+    for (name, default) in ENGINE_LEVERS.iter().chain(B64_LEVERS.iter()).copied() {
         declared.entry(name.to_string()).or_insert(RawLever { default, changes: Vec::new() });
     }
     for s in &sectors {
@@ -1984,7 +2069,9 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             require(raw.need.iter().any(|x| &x.id == n), format!("households.retail_margin_needs: {n}"))?;
         }
     }
+    let b64 = B64_LEVERS.iter().map(|(n, _)| lever(n)).collect::<Result<Vec<_>, ConfigError>>()?;
     Ok(CompiledConfig {
+        b64,
         households: raw.households.clone(),
         auto_infra,
         labour,

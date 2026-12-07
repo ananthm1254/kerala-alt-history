@@ -300,19 +300,36 @@ pub fn demand(
         let (ye, v) = (st.hh_ye[i], st.hh_wealth[i]);
         let (yd, remit) = (inc.disposable[i], inc.remittance[i]);
         let floor = st.hh_adult_equiv[i] * subsistence_rs(cfg, i) * p_floor / LAKH;
-        let (a1, a2, lambda) = (b.by_class.alpha1[k], b.by_class.alpha2[k], b.by_class.lambda[k]);
+        let (mut a1, a2, mut lambda) = (b.by_class.alpha1[k], b.by_class.alpha2[k], b.by_class.lambda[k]);
+        // 1964 builds A8 (D-290): the saving channel. The real deposit rate and branch density move the target wealth and the first
+        // propensity (set for the month by `econ-engine::b64`); the employee Provident Fund cuts spending by (1 - crowd-out) of it (V3-284 reading).
+        let ext = st.b64.lam_mult > 0.0;
+        let mut pf_cut = 0.0;
+        let mut habit = None;
+        if ext {
+            lambda *= st.b64.lam_mult;
+            a1 = (a1 - st.b64.a1_shift).clamp(a1.min(0.65), a1.max(0.98));
+            pf_cut = (1.0 - st.b64.crowd).max(0.0) * st.b64.pf_cell.get(i).copied().unwrap_or(0.0);
+            if st.b64.hab.len() == N_CELLS && st.b64.peff_last.len() == N_CELLS {
+                habit = Some(st.b64.peff_last[i] * st.b64.hab[i]);
+            }
+        }
         let onam = if st.month == cfg.engine.onam_month {
             b.onam_pulse * (v - 6.0 * lambda * ye).max(0.0)
         } else {
             0.0
         };
         let seasf = 1.0 + b.cons_seasonality * (inc.season[i] - 1.0);
-        let raw = (floor
+        let mut buf = floor
             + a1 * (ye - floor).max(0.0)
             + a2 * (v - 12.0 * lambda * ye)
             + (1.0 - b.remit_save) * remit
-            + onam)
-            * seasf;
+            + onam
+            - pf_cut;
+        if let Some(h) = habit {
+            buf = (1.0 - st.b64.hab_gamma) * buf + st.b64.hab_gamma * h;
+        }
+        let raw = buf * seasf;
         let cap = yd + remit + b.draw_psi * v;
         let low = floor.min(cap);
         let spend = raw.clamp(low, cap.max(low)).max(0.0);
@@ -455,6 +472,12 @@ pub fn realise(
         resid_tax: 0.0,
         need_spend: vec![0.0; cfg.needs.len()],
     };
+    // A8: the first month the saving channel is on, the habit stock starts at that month's real consumption.
+    let fresh = st.b64.lam_mult > 0.0 && st.b64.hab.len() != N_CELLS;
+    if fresh {
+        st.b64.hab = vec![0.0; N_CELLS];
+        st.b64.peff_last = vec![1.0; N_CELLS];
+    }
     for i in 0..N_CELLS {
         let k = cell_dims(i).3;
         let mut spent = d.ration_spend[i] + d.abroad[i];
@@ -499,6 +522,13 @@ pub fn realise(
 
         r.consumption[i] = spent;
         r.saving[i] = saving;
+        // A8: the habit stock follows real consumption (spending over the price level of the purchases).
+        if st.b64.hab.len() == N_CELLS && st.b64.peff_last.len() == N_CELLS {
+            let th = st.b64.hab_theta.clamp(0.0, 1.0);
+            let real = spent / p_eff.max(TINY);
+            st.b64.hab[i] = if fresh { real } else { st.b64.hab[i] + th * (real - st.b64.hab[i]) };
+            st.b64.peff_last[i] = p_eff;
+        }
         r.sol[i] = sol;
         r.p_eff[i] = p_eff;
     }

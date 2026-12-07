@@ -202,9 +202,18 @@ pub(crate) fn provident_fund(cfg: &CompiledConfig, st: &mut EconState, levers: &
     let total: f64 = inc.disposable.iter().sum();
     let x = (rate * inc.by_source[0].max(0.0)).min(0.5 * total.max(0.0));
     let as_debt = levers[l.pf_is_debt] > 0.5;
+    st.b64.pf_dfi = 0.0;
     if x > 0.0 && total > TINY {
-        for d in inc.disposable.iter_mut() {
-            *d -= x * *d / total;
+        let record = levers[cfg.b64[econ_config::bl::SAVE_ON]] > 0.5;
+        if record {
+            st.b64.pf_cell = vec![0.0; inc.disposable.len()];
+        }
+        for (i, d) in inc.disposable.iter_mut().enumerate() {
+            let cut = x * *d / total;
+            if record {
+                st.b64.pf_cell[i] = cut;
+            }
+            *d -= cut;
         }
         if as_debt {
             // A19 (D-227): a borrowing from households, not revenue: the cash moves to the Treasury here, outside `inc.tax`.
@@ -213,6 +222,9 @@ pub(crate) fn provident_fund(cfg: &CompiledConfig, st: &mut EconState, levers: &
             inc.tax += x;
         }
         st.plan.pf_fund += x;
+        // A8 (D-290, `credit.dfi.pf_share`): that share of the month's contributions is on-lent through the development bank's refinance.
+        let share = levers[cfg.b64[econ_config::bl::DFI_PF_SHARE]].clamp(0.0, 1.0);
+        st.b64.pf_dfi = share * x;
     }
     // A19 (D-227): members' withdrawals (retirement, housing, medical advances) repay part of the debt, to households' deposits by wealth.
     let w = levers[l.pf_withdraw].clamp(0.0, 1.0) / 12.0 * st.plan.pf_fund;

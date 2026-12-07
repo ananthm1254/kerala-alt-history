@@ -68,10 +68,13 @@ pub(crate) fn fisim_units(cfg: &CompiledConfig, st: &mut EconState, levers: &[f6
 
 /// D-251: the banks pay `value` for the service out of their interest margin, by deposit share; the merchant pool, which absorbed
 /// the office's sale, is made whole. Returns the value and its real units at base prices.
-pub(crate) fn charge_fisim(cfg: &CompiledConfig, st: &mut EconState, g: usize, value: f64) -> (f64, f64) {
+pub(crate) fn charge_fisim(cfg: &CompiledConfig, st: &mut EconState, g: usize, value: f64, cost_share: f64) -> (f64, f64) {
     if value <= TINY {
         return (0.0, 0.0);
     }
+    // A10 (D-291): only `cost_share` of the measured service is paid out of the banks' margin; the rest is output already earned in it.
+    let measured = value;
+    let value = value * cost_share.clamp(0.0, 1.0);
     let total: f64 = st.finance.banks.iter().map(|b| b.deposit_share.max(0.0)).sum();
     let nb = st.finance.banks.len().max(1) as f64;
     for b in st.finance.banks.iter_mut() {
@@ -85,7 +88,7 @@ pub(crate) fn charge_fisim(cfg: &CompiledConfig, st: &mut EconState, g: usize, v
     p.deposits += value;
     p.op_cash += value;
     p.merchant_cash += value;
-    (value, value / st.good_price[g].max(TINY) * cfg.goods[g].base_price)
+    (measured, measured / st.good_price[g].max(TINY) * cfg.goods[g].base_price)
 }
 
 /// D-252: non-farm real output last month (Rs lakh at base prices).

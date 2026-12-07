@@ -9419,3 +9419,131 @@ levers:
     changes:
     - from: 1964-01
       value: 3
+  hh.save_ext_on:
+    note: "A8 (V3-450, D-290; Neon answer 5 part 1): 1 = the household saving channel in the Rust cells: target wealth and the first propensity respond to the real deposit rate (change from the first month on) and branch density, a consumption-habit stock lags spending behind income, and the employee Provident Fund cuts spending by (alpha1 - pf.crowd_out) of it. Zero jump at switch-on. Default 0 (off); a policy decision for the user. Rust lever hh.save_ext_on"
+    tier: policy
+    unit: switch
+    value: 0
+  hh.save_eta_r:
+    note: "A8: target-wealth elasticity to the real deposit rate (Neon 2.5, range 1.5-4.0, an estimate). Rust lever"
+    tier: calibration
+    unit: elasticity
+    value: 2.5
+  hh.save_psi_r:
+    note: "A8: fall in the first marginal propensity to spend per unit rise in the real deposit rate (Neon 0.35, range 0.2-0.6, an estimate). Rust lever"
+    tier: calibration
+    unit: slope
+    value: 0.35
+  hh.save_eta_b:
+    note: "A8: target-wealth elasticity to bank and postal branch density (Neon 0.25, range 0.15-0.40, an estimate). Rust lever"
+    tier: calibration
+    unit: elasticity
+    value: 0.25
+  hh.save_branch_g:
+    note: "A8: growth of branch density from the switch-on month (Kerala 1961-69: 305 to 745 offices, 11.8 percent a year; Neon). Rust lever"
+    tier: calibration
+    unit: per year
+    value: 0.118
+  hh.hab_theta:
+    note: "A8: speed of the consumption-habit stock toward last month's real consumption (Neon 0.04, half-life about 17 months, range 0.025-0.06, an estimate). Rust lever"
+    tier: calibration
+    unit: per month
+    value: 0.04
+  hh.hab_gamma:
+    note: "A8: weight of the habit in spending (Neon 0.45, range 0.30-0.65, Carroll-Overland-Weil; an estimate). Rust lever"
+    tier: calibration
+    unit: share
+    value: 0.45
+  credit.dfi.pf_share:
+    note: "A8: share of each month's Provident Fund contributions on-lent through the development bank's refinance (Neon 0.35, range 0.20-0.50): adds to the month's credit.dfi supply, with a month's lag. Default 0. Rust lever"
+    tier: policy
+    unit: share
+    value: 0
+  credit.dfi.slr_slice:
+    note: "A8: development-bank paper (the banks' refinance) counts toward the SLR up to this share of deposits (Neon 0.08, range 0-0.12). Default 0. Rust lever"
+    tier: policy
+    unit: share
+    value: 0
+  bank.distrust:
+    note: "A8: distrust of the banks left by a failure (the 1960 Palai Central Bank: Neon's trust 0.50 is distrust 0.5): trust is cut by this much; bank.di_coverage then closes its share of the gap. The Rust engine's own trust is 1 with no bad loans, so this is what lets insurance matter. Default 0. Rust lever bank.distrust"
+    tier: policy
+    unit: share
+    value: 0
+  bank.fisim_cost_share:
+    note: "A10 (V3-453, D-291): the share of the imputed banking service (bank.fisim_on) that the banks pay out of their interest margin as running costs (staff, premises); the rest is output already earned in the margin and is only measured. 1 = all of it, as D-251 was built (it took the banks' capital: the capital ceiling bound and growth fell). From 1964-01 0.30 (a calibration, V3-452: the look-ahead from 1963-06, package (a), with bank.fisim_on 1: all paid, real GDP per head ends 1972/73 at +26.9% against +32.5% without the service; 0.65 +27.6%; 0.30 +33.5%; 0.0 +33.7%. Indian scheduled banks' real operating costs were 60-70 percent of their gross margin (RBI Statistical Tables) but the engine's banks earn a smaller margin than the imputed spreads, so 0.30 is what leaves their capital growing with the book). bank.fisim_on itself stays 0: a dated change in this file does not reach an existing pickle's lever table (sync_levers adds only new levers), so the switch-on is a steer set_param from 1964-01. Rust lever bank.fisim_cost_share"
+    tier: calibration
+    unit: share
+    value: 1.0
+    changes:
+    - from: 1964-01
+      value: 0.3
+  rbk.overheat_rule_on:
+    note: "A6 (V3-454, D-292; Neon answer 5 part 2 A): 1 = the Bank Rate follows r0 + phi_pi (12-month inflation - pi*)+ + phi_u (u* - general unemployment)+, smoothed 0.25 a month, held within 4-18 percent (r0 = the rate in force when the rule is first on); while inflation is above credit.cap_pi_pivot or general unemployment below credit.cap_u_trigger the credit-growth ceiling is 0.28 - credit.cap_pi_slope (inflation - pivot)+ - credit.cap_u_slope (credit.cap_u_pivot - u)+ (10-35 percent, only ever tightening the ceiling in force) and the CRR rises by 0.35 (inflation - pivot)+ up to 6 points. Not built: the export working-capital carve-out and plan.overheat_cut (a Plan-start pause). Default 0; a policy decision. Rust lever rbk.overheat_rule_on"
+    tier: policy
+    unit: switch
+    value: 0
+  rbk.phi_pi:
+    note: "A6: Bank Rate response to inflation above pi* (Neon 0.70, range 0.5-1.0, an estimate). Rust lever"
+    tier: calibration
+    unit: x
+    value: 0.7
+  rbk.phi_u:
+    note: "A6: Bank Rate response to general unemployment below u* (Neon 1.20, range 0.5-2.0, an estimate). Rust lever"
+    tier: calibration
+    unit: x
+    value: 1.2
+  rbk.pi_star:
+    note: "A6: inflation the rule tolerates (Neon 6 percent). Rust lever"
+    tier: policy
+    unit: rate
+    value: 0.06
+  rbk.u_star:
+    note: "A6: general unemployment below which the rule adds to the rate (Neon 5.5 percent). Rust lever"
+    tier: policy
+    unit: rate
+    value: 0.055
+  credit.cap_pi_slope:
+    note: "A6: credit-ceiling slope on inflation above the pivot (Neon 1.10, range 0.5-2.0, an estimate). Rust lever"
+    tier: calibration
+    unit: x
+    value: 1.1
+  credit.cap_u_slope:
+    note: "A6: credit-ceiling slope on general unemployment below the u pivot (Neon 2.0, range 1.0-3.5, an estimate). Rust lever"
+    tier: calibration
+    unit: x
+    value: 2.0
+  credit.cap_pi_pivot:
+    note: "A6: inflation above which the credit ceiling and the CRR surcharge bite (Neon 10 percent). Rust lever"
+    tier: policy
+    unit: rate
+    value: 0.1
+  credit.cap_u_pivot:
+    note: "A6: the general unemployment rate under which the ceiling's unemployment term starts (Neon 5 percent). Rust lever"
+    tier: policy
+    unit: rate
+    value: 0.05
+  credit.cap_u_trigger:
+    note: "A6: general unemployment below which the credit ceiling bites whatever inflation is (Neon 4.5 percent). Rust lever"
+    tier: policy
+    unit: rate
+    value: 0.045
+  fx.absorb_on:
+    note: "A2 (V3-455, D-293): 1 = with reserve cover above fx.absorb_cover months the import tariff is cut by up to fx.absorb_tariff_cut of itself (full at 3 months above) and the share of the surplus sterilised falls to fx.absorb_steril, so that idle reserves are spent on imports (Neon answer 5 section 1.4 item 4; the 1963 build's review: cover piles to 12-14 months). Default 0; a policy decision. Rust lever fx.absorb_on"
+    tier: policy
+    unit: switch
+    value: 0
+  fx.absorb_cover:
+    note: "A2: cover above which reserves are absorbed (Neon 4.5). Rust lever"
+    tier: policy
+    unit: months
+    value: 4.5
+  fx.absorb_tariff_cut:
+    note: "A2: the share of the import tariff cut at full ramp (an estimate). Rust lever"
+    tier: policy
+    unit: share
+    value: 0.5
+  fx.absorb_steril:
+    note: "A2: the sterilised share of the surplus at full ramp (Neon 0.25). Rust lever"
+    tier: policy
+    unit: share
+    value: 0.25

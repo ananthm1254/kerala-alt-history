@@ -27,6 +27,7 @@ mod shocks;
 mod works;
 mod svc;
 mod xinv;
+mod b64;
 
 /// Snapshot format tag; blobs of another layout are refused.
 const SNAPSHOT_TAG: &[u8; 4] = b"KE15";
@@ -360,7 +361,9 @@ impl Engine {
         let ext8 = bincode::serialize(&self.st.cluster).map_err(|e| EconError::Snapshot(e.to_string()))?;
         // A11: the ninth block, the poverty measure's rings (optional on restore).
         let ext9 = bincode::serialize(&self.st.pov).map_err(|e| EconError::Snapshot(e.to_string()))?;
-        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6, &ext7, &ext8, &ext9].concat())
+        // 1964 builds A8: the tenth block, the saving channel's habit stock and the stabilisation rules (optional on restore).
+        let ext10 = bincode::serialize(&self.st.b64).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6, &ext7, &ext8, &ext9, &ext10].concat())
     }
 
     /// Adds companies from `[[company]]` blueprints (an Act or a new project). Their opening money is paid in by
@@ -586,6 +589,10 @@ impl Engine {
                                         // A11: the ninth block (a snapshot before A11 has none: empty rings, filled at the first month).
                                         if let Ok(pv) = bincode::deserialize_from::<_, econ_types::PovState>(&mut cur) {
                                             st.pov = pv;
+                                            // 1964 builds A8: the tenth block (a snapshot before it: defaults, the levers off).
+                                            if let Ok(b) = bincode::deserialize_from::<_, econ_types::BuildsState>(&mut cur) {
+                                                st.b64 = b;
+                                            }
                                         }
                                     }
                                 }
@@ -722,6 +729,7 @@ impl Engine {
             .map_err(|e| EconError::BadInput(e.to_string()))?;
         policy::debt_rule(cfg, st, &mut self.levers);
         policy::bop_conditions(cfg, st, &mut self.levers);
+        b64::rules(cfg, st, &mut self.levers);
         directives::step_availability(st);
         let levers = &self.levers;
         cluster::step(cfg, st, levers, year, month);
@@ -1052,6 +1060,7 @@ impl Engine {
         if levers[cfg.core.engel_hosp] > 0.0 && st.svc.sol0.len() != st.hh_sol_ema.len() {
             st.svc.sol0 = st.hh_sol_ema.clone();
         }
+        b64::pre_demand(cfg, st, levers, rates.deposit, pi_year);
         let d = hh::demand(cfg, st, levers, &inc, ration_open, hh_abroad);
         let hh_abroad: f64 = d.abroad.iter().sum();
         external_flow(st, Hh, -hh_abroad);
@@ -1218,6 +1227,7 @@ impl Engine {
             st.good_ration_stock[rg] = (ration_open - d.ration_total).max(0.0) + c.priority_filled[rg];
         }
         let hr = hh::realise(cfg, st, levers, &inc, &d, &c.ratio);
+        st.b64.pf_cell.clear();
 
         // 6. Goods settlement.
         st.ledger.transfer(Hh, Firm, Dep, hr.market_net);
@@ -1388,7 +1398,7 @@ impl Engine {
         // D-251: the banks pay for the service; the companies' share of it is intermediate use. D-252: businesses' purchases are.
         let fisim_paid = match fisim {
             Some((g, units, firm_share)) => {
-                let (v, r) = svc::charge_fisim(cfg, st, g, units * c.ratio[g] * st.good_price[g]);
+                let (v, r) = svc::charge_fisim(cfg, st, g, units * c.ratio[g] * st.good_price[g], b64::lv(cfg, levers, econ_config::bl::FISIM_COST));
                 (v * firm_share, r * firm_share)
             }
             None => (0.0, 0.0),
@@ -1427,6 +1437,8 @@ impl Engine {
         } else {
             (1.0 - cfg.finance.bank_trust_npl_weight * bad / (all_loans + bad).max(TINY)).max(0.0)
         };
+        // A8 (D-290): deposit insurance closes `bank.di_coverage` of the gap to full trust.
+        let trust = b64::insured_trust(cfg, levers, trust);
         let by_class = class_wealth(&st.hh_wealth);
         let (target, class_portfolio) = fin::target_shares(cfg, &st.finance, &rates, pi_year, trust, &by_class);
         let gold_price = st.world.fx_rate
@@ -1437,7 +1449,7 @@ impl Engine {
         let small_before = st.ledger.get(Hh, SmallSav);
         let held_before = fin::holdings(&st.ledger, 0.0);
         let folio =
-            fin::rebalance(cfg, &mut st.ledger, &mut st.finance, target, gold_price, gold_licence, gold_limit);
+            fin::rebalance_at(cfg, &mut st.ledger, &mut st.finance, target, gold_price, gold_licence, gold_limit, b64::port_speed(cfg, levers));
         let held_after = fin::holdings(&st.ledger, 0.0);
         st.fiscal.small_savings_inflow = st.ledger.get(Hh, SmallSav) - small_before;
         // Gold bought leaves the cells' financial wealth, most from the classes that favour it.

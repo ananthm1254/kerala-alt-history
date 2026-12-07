@@ -358,6 +358,34 @@ pub struct ClusterState {
     pub lv: Vec<f64>,
 }
 
+/// 1964 builds A8 (and later items): state of the household saving channel and the stabilisation rules; snapshot block 10 (optional on
+/// restore: a snapshot before it starts every field at its default, and the levers are off then anyway).
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
+pub struct BuildsState {
+    /// A8: each cell's real consumption-habit stock (Rs lakh a month at base prices); empty until the saving channel is first on.
+    pub hab: Vec<f64>,
+    /// A8: last month's price level of each cell's purchases (`p_eff`), which prices the habit.
+    pub peff_last: Vec<f64>,
+    /// A8: months since the channel was first on (branch growth runs from it).
+    pub save_months: f64,
+    /// A8: the real deposit rate (deposit rate less 12-month inflation) at the first month on; the channel's zero point.
+    pub rr0: f64,
+    pub rr0_set: bool,
+    /// A8, read by `econ-households::demand` this month: the target-wealth multiplier, the shift in the first marginal propensity,
+    /// the habit weight, and each cell's employee Provident Fund contribution.
+    pub lam_mult: f64,
+    pub a1_shift: f64,
+    pub hab_gamma: f64,
+    pub hab_theta: f64,
+    pub crowd: f64,
+    pub pf_cell: Vec<f64>,
+    /// A8: last month's Provident Fund contributions on-lent through the development bank's refinance (`credit.dfi.pf_share`).
+    pub pf_dfi: f64,
+    /// A6: the Bank Rate the rule has reached, and the rate in force when it was first on (0 = not started).
+    pub rbk_rule: f64,
+    pub rbk0: f64,
+}
+
 /// 1964 builds A11: trailing twelve-month rings of the poverty measure (`econ-households::poverty_v2`). Read-only on the economy.
 #[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
 pub struct PovState {
@@ -924,6 +952,9 @@ pub struct EconState {
     /// first month the engine ticks, filled with that month until the window is real).
     #[serde(skip)]
     pub pov: PovState,
+    /// 1964 builds A8 and later: saving channel and stabilisation state; snapshot block 10.
+    #[serde(skip)]
+    pub b64: BuildsState,
     /// Share of last month's demand for each good that was not met.
     pub good_unmet: Vec<f64>,
     /// Food import bill of last month, held back from capital-goods imports.

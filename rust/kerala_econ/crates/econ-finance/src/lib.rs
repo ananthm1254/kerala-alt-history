@@ -119,6 +119,10 @@ pub fn credit_room_book(
             let npl = npl_ratio(fin, b);
             let car_cap = bank.equity.max(0.0) / f.car * (1.0 - f.phi_npl * npl).max(0.0);
             let dep = bank.deposit_share * total_dep;
+            // A8 (D-290, `credit.dfi.slr_slice`): development-bank paper the bank holds (its refinance) counts toward the statutory liquidity ratio,
+            // up to this share of its deposits.
+            let slice = levers[cfg.b64[econ_config::bl::DFI_SLR_SLICE]].clamp(0.0, 0.5);
+            let slr = if slice > 0.0 { (slr - (refinanced / dep.max(TINY)).min(slice)).max(0.0) } else { slr };
             let excess_bonds = (bank.deposit_share * bonds - slr * dep).max(0.0)
                 * (1.0 - f.bond_liquidity_share.clamp(0.0, 1.0));
             let refinance = bank.deposit_share * f.dfi_lakh_pa / 12.0;
@@ -300,9 +304,24 @@ pub fn rebalance(
     // The most that may be spent on imported gold this month (the reserve headroom).
     gold_limit: f64,
 ) -> Rebalance {
+    rebalance_at(cfg, ledger, fin, target, gold_price, gold_licence, gold_limit, cfg.portfolio.adj_speed)
+}
+
+/// `rebalance` at a given monthly adjustment speed (A8, `bank.port.lambda`).
+#[allow(clippy::too_many_arguments)]
+pub fn rebalance_at(
+    cfg: &CompiledConfig,
+    ledger: &mut LedgerMatrix,
+    fin: &mut FinanceState,
+    target: [f64; N_ASSETS],
+    gold_price: f64,
+    gold_licence: f64,
+    gold_limit: f64,
+    speed: f64,
+) -> Rebalance {
+    let _ = cfg;
     let now = holdings(ledger, fin.gold_qty * gold_price);
     let total: f64 = now.iter().sum();
-    let speed = cfg.portfolio.adj_speed;
     let mut change = [0.0; N_ASSETS];
     for a in [0, 2, 3, 4] {
         change[a] = speed * (target[a] * total - now[a]);
