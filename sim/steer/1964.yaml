@@ -2,7 +2,7 @@
 # APPROVED 2026-12-07 (user: "approve Gemini's recommendation"): Gemini's open answer (gemini-narrative/1964-open-resp.md) as mapped in
 # collab/1964-gemini-map.md, G1-G10 on Gemini's recommended options; sizes for the engines are Claude's (noted on each line).
 # Halts: June (the budget session's opening; parliament.halt_sessions), every major draw, and the engine's own halts (coalition strain,
-# food emergency). Run to June, then `resume --stop-at 1964-11` for the November check on India's Food Zone closure (G7 (a): wheat on the
+# food emergency). May 1964: the strain halt fired (answered (a), Gemini 1964-halt-05). Run to June, then `resume --stop-at 1964-11` for the November check on India's Food Zone closure (G7 (a): wheat on the
 # ration card if open-market rice spikes), then to December.
 year: 1964
 status: approved   # 2026-12-07, Gemini's recommendations
@@ -54,6 +54,15 @@ directives:
   # (Rs 150 lakh over five years) to 1968; the education core's own heads for both (A20, V3-434) are set to zero
   - {id: no-double-fee-comp, set_param: education.comp_grant_lakh, value: 0, from: "1964-01", reason: "paid by the 1963 spend item hs-fee-compensation"}
   - {id: no-double-campaign, set_param: education.cost.campaign_rs, value: 0, from: "1964-01", reason: "paid by the 1963 spend item lit-campaign-cost"}
+  # May strain halt (2026-12-07, Gemini 1964-halt-05 (a), user's choice): the conciliatory package from June instead of July
+  - id: may-strain-concession-june
+    set_param: strain.acts
+    from: "1964-06"
+    reason: "May halt (a): G6 (a) brought forward a month"
+    value:
+      - {id: act23_hutments, body: landholders, from: "1963-09", peak: "1965-01", w: 0.42, hl: 24}
+      - {id: act24_unaided, body: church, from: "1963-09", peak: "1966-06", w: 0.52, hl: 36}
+      - {id: act24_unaided, body: nss, from: "1963-09", peak: "1966-06", w: 0.44, hl: 36}
   # G9: the Minimum Wages Committee instead of the +10% floors; the scheduled cashew rise cancelled
   - {id: g9-cashew-cancel, cancel_scheduled: family.wage_floor_step.labour.min_wage.cashew.raise, reason: "approved 2026-12-07 (Gemini): Gemini G9, flag F1"}
 spawn_company:
@@ -130,5 +139,6 @@ shocks:
   - {id: e4-g77, engine: politics, value: {type: event, label: "1964-06", months: 3, approval: 0.002, what: "Kerala at UNCTAD I and a founder of the Group of 77 (Gemini E4)"}}
   - {id: e11-china-test, engine: politics, value: {type: event, label: "1964-10", months: 6, approval: 0.005, what: "the Kingdom protests China's nuclear test; the pro-China CPK on the defensive (Gemini E11)"}}
 spend:
+  - {id: may-tribunals-june, head: other, lakh: 4.2, from: "1964-06", months: 1}   # May halt (a): the Land Tribunals' June month, a month early
   # G6 (a): Land Tribunals and the land registry, Rs 50 lakh a year from July 1964 to the end of 1966
   - {id: g6-land-tribunals, head: other, lakh: 125, from: "1964-07", months: 30}

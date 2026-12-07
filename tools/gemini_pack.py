@@ -382,7 +382,7 @@ def year_detail(run_dir: Path, prev_dir: Path | None, label: str, upto: str = "9
             f"| Reserves | {fmt(o('fx_reserves'))} |", f"| Reserve cover (months) | {fmt(o('reserve_cover_months'))} |",
             f"| Kerala rupees per Indian rupee | {fmt(o('fx_rate'))} |",
             f"| Unemployment %: total / educated / general | {fmt(100 * (o('unemp_total') or 0))} / {fmt(100 * (o('unemp_ed') or 0))} / {fmt(100 * (o('unemp_gen') or 0))} |",
-            f"| Poverty headcount % (December; the year mean is in the trends) | {fmt(100 * (o('poverty_headcount') or 0))} |",
+            f"| Poverty headcount %, annual measure (A11) at the last month | {fmt(100 * (o('poverty_headline') or o('poverty_headcount') or 0))} |",
             f"| Plan projects active / stalled / mothballed | {fmt(o('projects_active'))} / {fmt(o('projects_stalled'))} / {fmt(o('projects_mothballed'))} |",
             f"| Plan additions (sum): MW / road km / school seats / hospital beds / irrigated ha | {fmt(rs_sum(M, 'plan_mw_added'))} / "
             f"{fmt(rs_sum(M, 'plan_road_km_added'))} / {fmt(rs_sum(M, 'plan_school_seats_added'))} / {fmt(rs_sum(M, 'plan_hospital_beds_added'))} / "
