@@ -54,3 +54,21 @@ unsure dates (E8 the Singapore riots, E13 the Food Zone's end) go back to it in 
 | Q3 | Strain's sensitivity to the conciliatory package; whether there is a concession lever | `strain.acts` weights (yes, a lever); a kickoff variant |
 | Q4 | Division and taluk output and jobs for the cluster zones at the June halt and close | The halt and close packs already carry `by_division`; add the cluster taluks to `tools/gemini_pack.py` |
 | Q5 | Is there an established Kerala Olympic team? | Yes (above, E10) |
+
+## Kickoff results (2026-12-07)
+- **Kickoff ensemble** (`runs/v3-kickoff-1964-s1964`, 20 seeds, draft steer): little spread. Real GDP in 1964 is +6.3-6.8% on 1963.
+- **Engine fault found and fixed (V3-456, D-295):** the Provident Fund's 15% fell on all wages, 8% of GDP. It now covers organised wages
+  only, half paid by employers, from 1964-01. 1964 contributions are Rs 2,016 lakh (Rs 6,923 lakh before).
+- **Q2 (the FSC):** in the single-seed 1964 run on the draft steer (before the fix) its cash runs out in **November 1964**, not in spring.
+  Debt is Rs 51 lakh by December, without the Rs 300 lakh grant. No food halt fires in 1964.
+- **Q3 (strain):** no strain halt in 1964. The risk rises to about 0.54 by 1965-01; concessions act through the `strain.acts` weights.
+- **Q1 (household spending, 1964-70, package (a) with the 1964 options), after the fix:**
+
+  | Variant | Real GDP/head 1970 | Real spending/head 1970 | Poverty 1964 → 1970 | Growth a year | Unemployment 1970 |
+  |---|---|---|---|---|---|
+  | (i) the package | +22.1% | +18.1% | 52.1% → 41.4% | 5.5% | 7.7% |
+  | (ii) + women's work | +22.4% | +18.4% | 52.1% → 41.1% | 5.6% | 7.9% |
+  | (iii) + women, PF 12% | +22.2% | +18.6% | 52.1% → 41.0% | 5.5% | 8.0% |
+
+  Before the fix: (ii) +29.9% GDP/head, +13.3% spending, poverty 53.5% → 44.8%, growth 6.6% a year. With the fix the Provident Fund's
+  rate barely matters (12% against 15%).

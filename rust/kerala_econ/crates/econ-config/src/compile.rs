@@ -333,6 +333,8 @@ pub struct CoreLevers {
     pub imp_floor_mach: usize,
     pub plan_fx_import: usize,
     pub pf_is_debt: usize,
+    /// Fix (2026-12-07, D-295): 1 = the Provident Fund covers organised wages only, half paid by firms.
+    pub pf_formal: usize,
     pub pf_withdraw: usize,
     pub prepay_tiered: usize,
     pub prepay_short_cover: usize,
@@ -578,7 +580,7 @@ pub const B64_LEVERS: [(&str, f64); 28] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 277] = [
+const ENGINE_LEVERS: [(&str, f64); 278] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -746,6 +748,7 @@ const ENGINE_LEVERS: [(&str, f64); 277] = [
     ("import.is_floor_mach", 0.55),
     ("plan.fx_import_on", 0.0),
     ("finance.pf_is_debt", 0.0),
+    ("finance.pf_formal", 0.0),
     ("finance.pf_withdraw", 0.0),
     ("rbk.prepay_tiered_on", 0.0),
     ("rbk.prepay_short_cover", 6.0),
@@ -1448,6 +1451,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         imp_floor_mach: lever("import.is_floor_mach")?,
         plan_fx_import: lever("plan.fx_import_on")?,
         pf_is_debt: lever("finance.pf_is_debt")?,
+        pf_formal: lever("finance.pf_formal")?,
         pf_withdraw: lever("finance.pf_withdraw")?,
         prepay_tiered: lever("rbk.prepay_tiered_on")?,
         prepay_short_cover: lever("rbk.prepay_short_cover")?,

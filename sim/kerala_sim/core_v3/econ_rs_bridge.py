@@ -139,6 +139,7 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("import.is_floor_mach", "import.is_floor_mach", "switch"),
     ("plan.fx_import_on", "plan.fx_import_on", "switch"),
     ("finance.pf_is_debt", "finance.pf_is_debt", "switch"),
+    ("finance.pf_formal", "finance.pf_formal", "switch"),                   # D-295 (V3-456): organised wages only, half from firms
     ("finance.pf_withdraw", "finance.pf_withdraw", "switch"),
     ("rbk.prepay_tiered_on", "rbk.prepay_tiered_on", "switch"),
     ("rbk.prepay_short_cover", "rbk.prepay_short_cover", "switch"),

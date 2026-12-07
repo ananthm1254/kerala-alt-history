@@ -14,6 +14,8 @@ pub struct Income {
     pub disposable: Vec<f64>,
     pub remittance: Vec<f64>,
     pub tax: f64,
+    /// Gross wage income of each cell (D-295: the Provident Fund's employee share falls on wages).
+    pub wage: Vec<f64>,
     /// Calendar-month seasonal index of each cell.
     pub season: Vec<f64>,
 }
@@ -37,6 +39,7 @@ pub fn income(
         disposable: vec![0.0; N_CELLS],
         remittance: vec![0.0; N_CELLS],
         tax: 0.0,
+        wage: vec![0.0; N_CELLS],
         season: vec![1.0; N_CELLS],
     };
     // Mean monthly inflation over the CPI ring: slot m holds t-12, the slot before it t-1.
@@ -73,6 +76,7 @@ pub fn income(
         ring[m] = yd;
         inc.disposable[i] = yd;
         inc.remittance[i] = remit;
+        inc.wage[i] = parts[0];
         inc.season[i] = season;
         inc.tax += tax;
     }

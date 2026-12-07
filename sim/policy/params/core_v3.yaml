@@ -8101,6 +8101,14 @@ levers:
     changes:
     - from: 1963-01
       value: 1
+  finance.pf_formal:
+    note: "V3-456 (D-295; Rust engine fault found at the 1964 kickoff, 2026-12-07): the Provident Fund covers organised wages only (factories, plantations and notified establishments, as Act 19 of 1963 says): 1 = the rate falls on the organised share of plant wages (divisions outside econ_labour::informal_work), half from households by their wages, half from the companies; 0 = the whole rate on every household's wages (as run in 1963)"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1964-01
+      value: 1
   finance.pf_withdraw:
     note: "A19 (Neon's review of the 1963 build, econ_rs.mode 2): V3-368: members' withdrawals a year as a share of the Fund (EPF/CPF-type retirement, housing and medical advances; ESTIMATE 3%)"
     tier: policy

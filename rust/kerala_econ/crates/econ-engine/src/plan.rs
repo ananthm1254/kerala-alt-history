@@ -200,9 +200,48 @@ pub(crate) fn provident_fund(cfg: &CompiledConfig, st: &mut EconState, levers: &
     let l = &cfg.core;
     let rate = levers[l.pf_rate].clamp(0.0, 0.5);
     let total: f64 = inc.disposable.iter().sum();
-    let x = (rate * inc.by_source[0].max(0.0)).min(0.5 * total.max(0.0));
     let as_debt = levers[l.pf_is_debt] > 0.5;
     st.b64.pf_dfi = 0.0;
+    let mut contrib = 0.0;
+    // D-295 (2026-12-07): the Act covers factories and notified establishments, half paid by the employer. The contribution is levied on
+    // the organised share of plant wages (divisions outside `econ_labour::informal_work`), the employee half from households' wages by cell,
+    // the employer half from the companies' deposits. Before, the whole rate fell on every household's wages.
+    if levers[l.pf_formal] > 0.5 && as_debt {
+        let ls = &st.labour;
+        let (mut org, mut all) = (0.0, 0.0);
+        for (k, d) in cfg.labour.divisions.iter().enumerate() {
+            let w = ls.emp_formal.get(k).copied().unwrap_or(0.0).max(0.0) * ls.wage.get(k).copied().unwrap_or(1.0) * d.wage_rel;
+            all += w;
+            if !econ_labour::informal_work(&d.id) {
+                org += w;
+            }
+        }
+        let covered = if all > TINY { (org / all).clamp(0.0, 1.0) } else { 0.0 };
+        let base = covered * inc.by_source[0].max(0.0);
+        let wages: f64 = inc.wage.iter().sum();
+        let ee = (0.5 * rate * base).min(0.5 * total.max(0.0));
+        let dep: f64 = st.finance.companies.iter().map(|c| c.deposits.max(0.0)).sum();
+        let er = (0.5 * rate * base).min(0.5 * dep);
+        if ee > 0.0 && wages > TINY {
+            for (d, w) in inc.disposable.iter_mut().zip(&inc.wage) {
+                *d -= ee * w / wages;
+            }
+            st.ledger.transfer(Institution::Hh, Institution::Gov, Instrument::Dep, ee);
+        }
+        if er > 0.0 && dep > TINY {
+            for c in st.finance.companies.iter_mut() {
+                c.deposits -= er * c.deposits.max(0.0) / dep;
+            }
+            st.ledger.transfer(Institution::Firm, Institution::Gov, Instrument::Dep, er);
+        }
+        let x = ee.max(0.0) + er.max(0.0);
+        st.plan.pf_fund += x;
+        let share = levers[cfg.b64[econ_config::bl::DFI_PF_SHARE]].clamp(0.0, 1.0);
+        st.b64.pf_dfi = share * x;
+        contrib = x;
+    } else {
+    let x = (rate * inc.by_source[0].max(0.0)).min(0.5 * total.max(0.0));
+    contrib = x;
     if x > 0.0 && total > TINY {
         let record = levers[cfg.b64[econ_config::bl::SAVE_ON]] > 0.5;
         if record {
@@ -225,6 +264,7 @@ pub(crate) fn provident_fund(cfg: &CompiledConfig, st: &mut EconState, levers: &
         // A8 (D-290, `credit.dfi.pf_share`): that share of the month's contributions is on-lent through the development bank's refinance.
         let share = levers[cfg.b64[econ_config::bl::DFI_PF_SHARE]].clamp(0.0, 1.0);
         st.b64.pf_dfi = share * x;
+    }
     }
     // A19 (D-227): members' withdrawals (retirement, housing, medical advances) repay part of the debt, to households' deposits by wealth.
     let w = levers[l.pf_withdraw].clamp(0.0, 1.0) / 12.0 * st.plan.pf_fund;
@@ -252,7 +292,7 @@ pub(crate) fn provident_fund(cfg: &CompiledConfig, st: &mut EconState, levers: &
         }
         m.gov_interest += interest;
     }
-    m.pf_contrib = x;
+    m.pf_contrib = contrib;
 }
 
 /// 1963 builds W4 (D-221): the level gain in productivity from the Plan's commissioned infrastructure (design 2.2 channel 5): power,
