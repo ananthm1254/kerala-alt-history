@@ -66,6 +66,9 @@ Items carried from the 1963 builds (deferred by the user, 2026-12-07) come first
 | A26 | done, commit 7a1f3ce4 (renumbered df5ca370), V3-411, test_a26_* (society.lit.edu_owner) |
 | A25 | done, commit 93d1448f (year.py hunk landed in 19ccea16), V3-412, test_a25_* |
 | A31 | done, commit d952f4a0, V3-413, note collab/core-v3/A31-rice-1962-restated.md (tools/restate_1962_rice.py) |
+| A22 | done, commit 61b4dc79, V3-430, test_a22_* (leg.senate.census_split; land.hutment.on/share/apply_rate/state_share) |
+| A34 | part done, commit e0506ca5, V3-431, test_a34_* (1961-census 160-seat map, politics.delimit.report); local polls Nov 1965 NOT built (v3 has no local-election driver); 1966 election needs a steer elections entry |
+| A33, A32, A20, A21, A13 | not started (batch 2-3 worker stopped at its context limit) |
 
 ## E. Gemini's answers before the 1964 builds (2026-12-07; `gemini-narrative/1964-pre-resp.md`)
 **Priority order (Gemini's; adopted by the user 2026-12-07: "Start the 1964 builds as recommended by gemini"):** (1) D2, A27, A16b, A12, A28, A15, A29, A24, A25, A26, A31; (2) A17-A19 with A23,
