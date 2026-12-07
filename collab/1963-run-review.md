@@ -29,9 +29,9 @@ year (1963 builds A13). Triage: **builds** (1964 file), **canon** (the user), **
 - **C1. The death rate's break (R5).** (a) The 1963 page gives 11.9 per 1,000 and says the series is revised from 1963 (a new life table),
   with 1962 restated at about 12 (estimate); the approved 1962 page keeps 16.7 with a note pointing to the revision. (b) Present it as a real
   fall. **Recommended: (a).** A five-point fall in a year would need a cause the world does not have.
-- **C2. The agent's executive measures (R7).** (a) Keep the minimum-wage rises for coir, plantations and cashew (+10%, November-December)
-  as canon (a KSC Government with strong unions before a lean year); drop the ration price rise-and-cut (no effect, no sense). The coir and
-  plantation rises are paper until builds A27. (b) Drop all of them (cashew's lever reversed by a steer item in 1964). **Recommended: (a).**
+- **C2. The agent's executive measures (R7). Decided (user 2026-12-07):** none is canon. Policy decisions are the user's; the engine flags
+  them for the halts or the next year's proposal (`state/decisions.md`). The cashew rise scheduled for January 1964 is cancelled before the
+  1964 run; the three wage rises go to the 1964 proposal as options. Build: 1964 A27.
 - **C3. Act 35, the CPK's Kudikidappukar Act (R9).** (a) Keep it as the Act that adds to Act 23 the CPK's clauses the Government accepted:
   a stay of all pending eviction suits and penalties for forcible eviction (paper, no engine effect). (b) Treat it as not passed (left off the
   chronology). **Recommended: (a).** A Government adopting an opposition bill fits 1962's Temple Entry precedent.
