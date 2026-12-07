@@ -121,6 +121,11 @@ def main(variant, out, years=10):
         if at:
             froms[k] = at
     extra_keys = {kv.partition("=")[0].partition("@")[0] for kv in filter(None, extra.split(",")) if "=" in kv}
+    if "gov.flag_only" not in spec and "gov.flag_only" not in extra_keys:
+        # V3-395 (A27) makes the Government's adoptions flags from 1964-01 (the user decides). A look-ahead has no user at the halts, so it stands in for one who
+        # accepts what the Government proposes (tax steps, wage floors, ration steps), as the old auto path did: otherwise the tax steps that financed package
+        # (a)'s prepayments never happen (T7: debt at 90% of its peak by 1970, not 77%). Pass `+gov.flag_only=1` to see the flags-only path.
+        sim.levers.set("gov.flag_only", 0, "1964-01")
     if sub > 0:
         vec = [0.0] * 13
         vec[4] = vec[7] = sub                     # fisheries, modern_mfg (the 13 v3 sectors)

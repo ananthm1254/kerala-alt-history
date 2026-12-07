@@ -89,6 +89,10 @@ def test_mode0_is_bit_identical_to_the_pre_change_engine(monkeypatch, name, kw):
     ref = json.loads(REF.read_text())[name]
     lv = Levers.load()
     assert lv.at("econ_rs.mode", "1962-01") == 0
+    for k in BUILDS_1964_SWITCHES:                                    # V3-433 (food.on reads v3's rice index in mode 0): the 1964 builds are dated from 1964-01, off here
+        lv.set(k, 0, "1964-01")
+    for k, v in BUILDS_1965_OFF.items():
+        lv.set(k, v, "1965-01")
     sim = build(levers=lv, **kw)
     for i in range(60):
         r = sim.step()
