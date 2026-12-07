@@ -8819,3 +8819,16 @@ levers:
     changes:
     - from: 1964-01
       value: 1
+  leg.tax.relative:
+    note: "V3-397 (1964 builds A12): 1 = a catalogue transplant tax Act (the General Sales Tax Act 1963 states the real law's 3 percent, from a 2 percent base) is carried relative to the law in force: the model rate at the due month times value / base, the base from leg.tax.base_map; a steer's pinned bill keeps its own number. 0 = the absolute value (approved years replay). From 1964-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1964-01
+      value: 1
+  leg.tax.base_map:
+    note: "V3-397 (A12): the real-law base each catalogue transplant tax figure assumed, by parameter: tax.sales.rate 0.02 (the Kerala General Sales Tax Act 1963 raised the general rate from 2 to 3 percent, V3-47). Other transplant tax Acts (plantation tax Rs 8 an acre, agricultural income tax schedule 1.0, excise schedule 3.2) have no recorded base and stay absolute"
+    tier: calibration
+    unit: "map parameter to the assumed real base"
+    value: {"tax.sales.rate": 0.02}

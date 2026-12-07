@@ -169,3 +169,49 @@ def test_a16b_withdraw_a_bill_not_yet_introduced():
     sim.legislature.introduce({"id": "later-bill", "title": "Later Bill", "introduce": "1964-06", "tags": ["general"]})
     rows = steer_v3.apply(sim, {"directives": [{"id": "w", "withdraw_bill": "later-bill"}]})
     assert rows[0]["status"] == "applied" and not [s for s in sim.legislature.pending if s.get("id") == "later-bill"]
+
+
+# ---------------------------------------------------------------- A12
+@needs
+def test_a12_the_undecided_sales_tax_rises_do_not_reach_1964():
+    sim = load()
+    t = sim.levers.t["tax.sales.rate"]
+    assert float(sim.levers.at("tax.sales.rate", "1964-01")) == pytest.approx(0.065)       # the Finance Act 1963's rate, the last decided change
+    assert not [c for c in t["changes"] if c["from"] >= "1964-01"]                         # nothing waits in the table: the 6% (1962-12, the agent's executive rate step) and
+    assert [c["value"] for c in t["changes"] if c["from"] in ("1962-12", "1963-04")] == [pytest.approx(0.06), 0.05]   # the yaml's 7.5% (1963-04, V3-47) were overwritten in 1963
+
+
+def _gst(on):
+    sim = load()
+    sim.levers.set("leg.tax.relative", on, "1964-01")
+    sim.state.label = "1964-02"
+    sim.legislature.enact_catalogue(sim, "tax.general_sales_tax_act_1963")
+    sim.state.label = "1964-03"
+    sim.legislature.apply_due(sim)
+    return sim
+
+
+@needs
+def test_a12_transplant_tax_act_is_relative_to_the_law_in_force():
+    on, off = _gst(1), _gst(0)
+    cur = float(on.levers.at("tax.sales.rate", "1963-12"))
+    assert cur == pytest.approx(0.065)
+    assert float(on.levers.at("tax.sales.rate", "1964-03")) == pytest.approx(cur * 0.03 / 0.02)     # 2% -> 3% of the real law is x1.5 on the model's rate
+    assert float(off.levers.at("tax.sales.rate", "1964-03")) == pytest.approx(0.03)                  # the old absolute transplant
+    eff = on.legislature.register[-1]["effects"][0]
+    assert eff["rel_base"] == 0.02 and eff["state"] == "applied" and "rel_base" not in off.legislature.register[-1]["effects"][0]
+
+
+@needs
+def test_a12_a_pinned_bill_keeps_its_own_number_with_the_switch_on():
+    sim = load()
+    sim.levers.set("leg.tax.relative", 1, "1964-01")
+    sim.legislature.introduce({"id": "pin-gst", "title": "Pinned Sales Tax", "introduce": "1963-12", "pass_by": "1964-01", "commence": "1964-02",
+                               "effects": [{"type": "set_param", "param": "tax.sales.rate", "value": 0.05}], "tags": ["tax"]})
+    for mo in ("1964-01", "1964-02", "1964-03"):
+        sim.state.label = mo
+        sim.legislature.apply_due(sim)
+        sim.legislature.step(sim)
+    sim.state.label = "1964-04"
+    sim.legislature.apply_due(sim)
+    assert float(sim.levers.at("tax.sales.rate", "1964-04")) == pytest.approx(0.05)

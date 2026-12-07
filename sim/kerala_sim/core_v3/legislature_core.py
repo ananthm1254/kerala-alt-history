@@ -89,7 +89,7 @@ class LegislatureCore:
              "notes": ("pinned:" if pinned else "v3:") + bid}
         if pinned:
             d["canon_session"] = spec["pass_by"]
-        self.inline[d["key"]] = {"id": bid, "effects": list(effects or []), "commence": commence, "title": d["title"]}
+        self.inline[d["key"]] = {"id": bid, "effects": list(effects or []), "commence": commence, "title": d["title"], **({"catalogue": True} if spec.get("catalogue") else {})}
         self.leg.add_agenda([d])
 
     def enact_catalogue(self, sim, entry_id: str) -> None:
@@ -97,8 +97,18 @@ class LegislatureCore:
         from ..world.catalogue import Catalogue
         e = Catalogue.load().by_id[entry_id]
         label = sim.state.label
-        effs = [{**f, "due": ac.effect_label(label, e.get("commence"), f.get("at")), "state": "scheduled"} for f in ac.effects_of(e)]
+        effs = [{**f, **self._rel_base(sim, f, label), "due": ac.effect_label(label, e.get("commence"), f.get("at")), "state": "scheduled"} for f in ac.effects_of(e)]
         self.register.append({"id": entry_id, "title": e.get("title"), "handled": label, "effects": effs, "cost": dict(e.get("cost") or {}), "by": f"policy:{entry_id}"})
+
+    @staticmethod
+    def _rel_base(sim, f: dict, label: str) -> dict:
+        """V3-397 (A12): a catalogue transplant tax Act states the real law's rate (the General Sales Tax Act's 3%, from a 2% base). With lever `leg.tax.relative` the effect is
+        carried relative to the law in force: the model rate at the due month times value / base (`leg.tax.base_map` names the base the figure assumed). Only effects that come from
+        the catalogue get the base; a steer's pinned bill states its own number in the model's units."""
+        if "leg.tax.relative" not in sim.levers.t or float(sim.levers.at("leg.tax.relative", label)) <= 0.0 or f.get("type") != "set_param" or "value" not in f:
+            return {}
+        base = (sim.levers.at("leg.tax.base_map", label) or {}).get(f.get("param"))
+        return {"rel_base": float(base)} if base else {}
 
     # ------------------------------------------------------------------ the month
     def apply_due(self, sim) -> None:
@@ -162,6 +172,8 @@ class LegislatureCore:
             cur = sim.levers.at(name, label)
             if "value" in f:
                 v = f["value"]
+                if f.get("rel_base") and isinstance(cur, (int, float)) and not isinstance(cur, bool):
+                    v = cur * float(v) / float(f["rel_base"])                          # V3-397 (A12): relative to the law in force
             elif isinstance(cur, (int, float)) and not isinstance(cur, bool):
                 v = cur * (1.0 + float(f["delta"])) if f.get("relative") else cur + float(f["delta"])
             else:
@@ -350,6 +362,6 @@ class LegislatureCore:
             effs = []
             for f in inl["effects"]:
                 due = ac.effect_label(s.label, inl["commence"], f.get("at"))
-                effs.append({**f, "due": due, "state": "scheduled"})
+                effs.append({**f, **(self._rel_base(sim, f, s.label) if inl.get("catalogue") else {}), "due": due, "state": "scheduled"})
             self.register.append({"id": inl["id"], "title": inl["title"], "handled": s.label, "effects": effs, "cost": {}, "by": f"act:{inl['id']}"})
         h["leg_status"] = {k: self.leg.bills[k].status for k in self.inline if k in self.leg.bills}
