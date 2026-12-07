@@ -168,7 +168,12 @@ class ElectionDriver:
         old_seats = pw.E.seats.copy()
         gs = sim.state.cal["Gsol"]
         pw.G = np.clip(pw.G - gs[..., None], 0.0, 1.0)                     # take the v3 living-standard tilt out while the map moves
-        draws = eng._delimit_for_election(shim, tick, y)
+        rep = (sim.L("politics.delimit.report") if "politics.delimit.report" in sim.levers.t else None) or {}
+        if str(y) in rep and label < str(rep[str(y)]):                      # V3-431 (A34): the Commission has not reported yet: this election runs on the old map
+            draws = []
+            sim.state.hist.setdefault("delimit_log", []).append({"label": label, "year": y, "report": str(rep[str(y)]), "map": "old (report not in)"})
+        else:
+            draws = eng._delimit_for_election(shim, tick, y)
         if len(pw.E.seats) != len(old_seats) or list(pw.E.seats.name) != list(old_seats.name):
             W = redelimit_weights(old_seats, pw.E.seats)
             gs = np.tensordot(W, gs, axes=(1, 0))

@@ -8904,3 +8904,11 @@ levers:
     changes:
     - from: 1965-01
       value: 0.5
+  politics.delimit.report:
+    note: "V3-431 (1964 builds A34): the month the Delimitation Commission's report on the 1961 census is in, by general-election year; an election before it runs on the old map. {} = no gate (the adapter map applies at the election). 1966: 1965-06 (ESTIMATE: the report in before the early-1966 poll)"
+    tier: policy
+    unit: map
+    value: {}
+    changes:
+    - from: 1964-01
+      value: {"1966": "1965-06"}

@@ -32,6 +32,11 @@ politics:
       cut_on: 1951
       reserved: {travancore: 7, malabar: 4, cochin: 2, canara: 1}
       source: "the 1951 census"
+    "1966":                       # V3-431 (1964 builds A34): the Commission's map on the 1961 census, 160 seats (tools/make_seats_1961.py); gated by lever politics.delimit.report
+      seats_csv: seats_1961_census.csv
+      cut_on: 1961
+      reserved: {travancore: 7, malabar: 4, cochin: 2, canara: 1}     # the 1961 split carried over (ESTIMATE: no new canon on reserved seats)
+      source: "the 1961 census"
   # D19 local bodies (T-0127; user 2026-11-15: 1958-59 amendment of the Kerala Panchayats Act 1953, first local elections 1960, five-year cycle a year before each
   # general election). Everything below acts only from `from`; a run before it is unchanged. A-LBD-* in ENGINES.md.
   local_bodies:

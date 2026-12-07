@@ -349,3 +349,31 @@ def test_a22_hutment_purchase_right_buys_plots_and_the_treasury_pays_its_half():
     sim.state.label = "1965-04"
     sim.legislature.apply_due(sim)
     assert sim.state.hist["acts_spend"] >= h                                               # posted where the Acts' spending is
+
+
+# ---------------------------------------------------------------- A34
+def _election_1966(report):
+    from kerala_sim.core_v3.elections_v3 import ElectionDriver
+    sim = load()
+    if report is not None:
+        sim.levers.set("politics.delimit.report", report, "1964-01")
+    sim.politics.set_elections({"1966": {"month": "1966-02", "system": "fptp", "cutoff": "1965-12"}})
+    sim.state.label = "1966-02"
+    sim.politics.elections.maybe_run(sim, sim.politics)
+    return sim
+
+
+@needs
+def test_a34_the_1966_general_election_runs_on_the_160_seat_1961_census_map():
+    import pandas as pd
+    csv = Path(__file__).resolve().parents[1] / "data" / "politics" / "geography" / "seats_1961_census.csv"
+    t = pd.read_csv(csv, dtype={"taluks": str}, keep_default_na=False)
+    assert len(t) == 160 and t.groupby("division").size().to_dict() == {"canara": 14, "cochin": 19, "malabar": 53, "travancore": 74}
+    sim = load()
+    assert sim.L("politics.delimit.report", "1964-06") == {"1966": "1965-06"} and len(sim.politics.pw.E.seats) == 160
+    sim = _election_1966(None)                                                              # the report is in (1965-06): the new map takes effect at the election
+    assert len(sim.politics.pw.E.seats) == 160 and sim.politics.pw.E.seats.groupby("division").size().to_dict() == {"canara": 14, "cochin": 19, "malabar": 53, "travancore": 74}
+    assert sim.politics.elections.results
+    late = _election_1966({"1966": "1966-06"})                                              # the report is not in: the old map
+    assert late.state.hist["delimit_log"][-1]["map"].startswith("old")
+    assert late.politics.pw.E.seats.groupby("division").size().to_dict() == {"canara": 14, "cochin": 19, "malabar": 54, "travancore": 73}
