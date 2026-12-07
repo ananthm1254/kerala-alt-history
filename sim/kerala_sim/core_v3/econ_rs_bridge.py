@@ -137,6 +137,7 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("labour.share_u_lo", "labour.share_u_lo", "set"),
     ("labour.share_inf_lo", "labour.share_inf_lo", "set"),
     ("labour.share_inf_band", "labour.share_inf_band", "set"),
+    ("labour.share_inf_def", "labour.share_inf_def", "set"),                # A15 (V3-442, D-282)
     ("labour.share_w_elast", "labour.share_w_elast", "set"),
     ("trade.input_margin", "trade.input_margin", "set"),
     ("trade.margin_b2b_on", "trade.margin_b2b_on", "set"),

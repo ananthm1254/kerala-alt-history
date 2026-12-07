@@ -156,6 +156,12 @@ pub fn work_kind(id: &str, educated: bool) -> usize {
     }
 }
 
+/// A15 (D-282): a division whose work is informal in Kerala's 1961 economy (own-account and casual: farm and fishing labour, headload, artisans,
+/// petty shops and building labour). Organised work is public posts and the industrial and plant divisions.
+pub fn informal_work(id: &str) -> bool {
+    id.starts_with("agri") || id.starts_with("elementary") || id.starts_with("traditional") || id.starts_with("construction") || id.starts_with("retail")
+}
+
 /// A division's openness to women's entry: its workers' communities (population times the tilt of its kind of work) weighted by each
 /// community's openness to that kind of work.
 pub fn women_open(id: &str, educated: bool) -> f64 {
@@ -260,8 +266,9 @@ pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &Mon
         let (hi, lo) = (levers[c.share_u_hi], levers[c.share_u_lo]);
         let u_part = if hi > lo { ((rates(cfg, ls).1 - lo) / (hi - lo)).clamp(0.0, 1.0) } else { 1.0 };
         let (mut inf, mut glf, mut rw, mut n) = (0.0_f64, 0.0_f64, 0.0_f64, 0.0_f64);
-        for (k, _) in l.divisions.iter().enumerate().filter(|x| !x.1.educated) {
-            inf += ls.informal[k] + ls.unemployed[k];
+        let by_work = levers[c.share_inf_def] > 0.5;
+        for (k, d) in l.divisions.iter().enumerate().filter(|x| !x.1.educated) {
+            inf += if by_work && informal_work(&d.id) { (ls.lf[k] - ls.emp_public[k]).max(0.0) } else { ls.informal[k] + ls.unemployed[k] };
             glf += ls.lf[k];
             rw += ls.wage[k] / m.cpi.max(TINY);
             n += 1.0;

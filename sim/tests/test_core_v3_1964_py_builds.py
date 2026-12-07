@@ -625,19 +625,29 @@ def _e0_at(label, on=1):
 
 
 @needs
-def test_a13_1963_is_unchanged_and_life_expectancy_reaches_the_census_actuary_by_1966_with_women_above_men():
+def test_a13_1963_is_unchanged_and_life_expectancy_is_the_census_actuarys_in_full_from_1964_01_with_women_above_men():
+    """V3-441 (user, 2026-12-07): the recalibration is a revised series, in full from 1964-01 (health.recal_ramp 1), not a phase-in to 1966."""
     assert _e0_at("1963-12", 1)[1] == _e0_at("1963-12", 0)[1]
     _, (f0, m0) = _e0_at("1964-01", 0)
-    _, (f1, m1) = _e0_at("1966-12", 1)
-    assert 59.0 <= m1 <= 63.0 and 59.0 <= f1 <= 63.0                       # the Census actuary's 1961-70: 60.6 men, 61.2 women
-    assert f1 > m1 and abs(m1 - 60.6) < 1.5 and abs(f1 - 61.2) < 1.5
-    assert m1 > m0 + 4.0
+    for lab in ("1964-01", "1964-06", "1966-12"):
+        _, (f1, m1) = _e0_at(lab, 1)
+        assert 59.0 <= m1 <= 63.0 and 59.0 <= f1 <= 63.0                  # the Census actuary's 1961-70: 60.6 men, 61.2 women
+        assert f1 > m1 and abs(m1 - 60.6) < 1.5 and abs(f1 - 61.2) < 1.5, lab
+        assert m1 > m0 + 4.0, lab
 
 
 @needs
-def test_a13_the_fall_is_ramped_not_a_step():
-    e = [_e0_at(lab, 1)[1][1] for lab in ("1964-01", "1964-12", "1965-12", "1966-12")]
-    assert e[0] < e[1] < e[2] < e[3] and e[1] - e[0] < 3.0
+def test_a13_the_ramp_lever_still_phases_the_fall_in_when_set_above_one():
+    def e0(label, ramp):
+        sim = load()
+        sim.levers.set("health.recal_on", 1, "1964-01")
+        sim.levers.set("health.recal_ramp", ramp, "1964-01")
+        sim.state.label = label
+        sim.m = {"posts": []}
+        sim.health.rates(sim)
+        return sim.health._e0(sim)[1]
+    e = [e0(lab, 36.0) for lab in ("1964-01", "1964-12", "1966-12")]
+    assert e[0] < e[1] < e[2] and e[1] - e[0] < 3.0 and abs(e[2] - e0("1966-12", 1.0)) < 0.05
 
 
 @needs

@@ -290,3 +290,30 @@ fn the_residual_heads_are_levied_on_household_spending() {
         assert!((x.fiscal_revenue - x.fiscal_balance - x.fiscal_expenditure).abs() < 1e-6);
     }
 }
+
+/// A15 (D-282): the fade's informal share counted only the unplaced and unemployed (about a tenth of the general pool), so with the fade on
+/// the sharing was dead and `emp_elasticity` 0.5 acted as 1.0. `labour.share_inf_def` 1 counts the informal-type divisions' workers as informal.
+#[test]
+fn a15_the_work_sharing_fade_sees_the_informal_divisions() {
+    let base = [("labour.on", 1.0), ("labour.share_fade", 1.0)];
+    let with = |extra: &[(&str, f64)]| {
+        let mut p = base.to_vec();
+        p.extend_from_slice(extra);
+        run(24, &p)
+    };
+    let (dead, _) = with(&[("labour.emp_elasticity", 0.5)]);
+    let (full, _) = run(24, &[("labour.on", 1.0), ("labour.emp_elasticity", 1.0)]);
+    assert_eq!(gdp(&dead), gdp(&full), "the old measure kills the fade: 0.5 acts as 1.0");
+    let (alive, e) = with(&[("labour.emp_elasticity", 0.5), ("labour.share_inf_def", 1.0)]);
+    assert_ne!(gdp(&alive), gdp(&full), "the informal-type divisions keep sharing alive");
+    // The pool measured by the new rule is most of the general pool.
+    let st = e.state();
+    let cfg = e.config();
+    let (mut inf, mut lf) = (0.0, 0.0);
+    for (k, d) in cfg.labour.divisions.iter().enumerate().filter(|x| !x.1.educated) {
+        lf += st.labour.lf[k];
+        inf += if econ_labour::informal_work(&d.id) { (st.labour.lf[k] - st.labour.emp_public[k]).max(0.0) } else { st.labour.informal[k] + st.labour.unemployed[k] };
+    }
+    println!("informal share {:.3}", inf / lf);
+    assert!(inf / lf > 0.8 && inf / lf <= 1.0 + 1e-9, "{}", inf / lf);   // 1.0 here: the bare engine has no public posts; v3 feeds them (about 0.91)
+}

@@ -8482,6 +8482,14 @@ levers:
     tier: calibration
     unit: share
     value: 0.20
+  labour.share_inf_def:
+    note: "V3-442 (A15, D-282; Rust engine fault): what the informal share counts. 0 = the unplaced and unemployed of the general pool only (about 11% of it, because the engine's farms, sheds and shops are all plant employment, so the work-sharing fade died in January 1963); 1 = every worker of the informal-type divisions (farm and fishing labour, headload, artisans, petty shops, building labour; Neon: farms, coir sheds and petty shops share work) outside public posts, plus the unplaced and unemployed of the others (about 91% at 1964-01, falling as organised work grows). 1 from 1964-01; 1963 and earlier unchanged"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1964-01
+      value: 1
   labour.share_w_elast:
     note: "D-246: work-sharing fades as real wages in the general pool rise from their opening level, (real wage / opening) to minus this power (ESTIMATE 1.2: +20% real wages cut sharing by a fifth)"
     tier: calibration
@@ -9317,15 +9325,15 @@ levers:
     - from: 1964-01
       value: "1964-01"
   health.recal_ramp:
-    note: "V3-436: months over which the factors are phased in (linear in the exponent): a 1964-01 step would put a jump of years into life expectancy, so the fall is spread to 1966-12. CALIBRATION"
+    note: "V3-436, V3-441: months over which the factors are phased in (linear in the exponent). 1 = in full from health.recal_from: life expectancy reaches the census actuary's level as a revised series at 1964-01 (user, 2026-12-07, A13 (a)); the build's 36 spread the rise to 1966-12. Set it above 1 to phase in. CALIBRATION"
     tier: calibration
     unit: months
-    value: 36.0
+    value: 1.0
     changes:
     - from: 1964-01
-      value: 36.0
+      value: 1.0
   health.recal_m:
-    note: "V3-436: the end factor on men's mortality at ages 1 and over (CALIBRATION: with recal_ramp it puts men's life expectancy at about 60.6 by 1966, the Census actuary's 1961-70 mean)"
+    note: "V3-436: the end factor on men's mortality at ages 1 and over (CALIBRATION: with recal_ramp 1 it puts men's life expectancy at about 60.6 from 1964-01, the Census actuary's 1961-70 mean)"
     tier: calibration
     unit: factor
     value: 0.74

@@ -362,6 +362,7 @@ pub struct CoreLevers {
     pub share_u_lo: usize,
     pub share_inf_lo: usize,
     pub share_inf_band: usize,
+    pub share_inf_def: usize,
     pub share_w_elast: usize,
     pub women_on: usize,
     pub trade_scale: usize,
@@ -495,7 +496,7 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 275] = [
+const ENGINE_LEVERS: [(&str, f64); 276] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -725,6 +726,10 @@ const ENGINE_LEVERS: [(&str, f64); 275] = [
     // Neon answer 3, section 4.2: the informal-share and real-wage parts of the trigger (ESTIMATES 0.55, 0.20, 1.2).
     ("labour.share_inf_lo", 0.55),
     ("labour.share_inf_band", 0.20),
+    // A15 (V3-442, D-282): what the informal share counts. 0 = the unplaced and unemployed of the general pool only (a tenth of it: farms, sheds and
+    // shops were all "formal" plant here, so the fade died in 1963); 1 = every worker of the informal-type divisions (farm, headload, artisan, shop,
+    // construction work) outside public posts, plus the unplaced and unemployed of the others.
+    ("labour.share_inf_def", 0.0),
     ("labour.share_w_elast", 1.2),
     // D-247 (user 2026-12-06: Kerala's schooling of girls, and less stigma on women's paid work among the lower castes): women join the
     // labour force as a division's market tightens, at `labour.women_rate` points of the division's participation a year at full
@@ -1383,6 +1388,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         share_u_lo: lever("labour.share_u_lo")?,
         share_inf_lo: lever("labour.share_inf_lo")?,
         share_inf_band: lever("labour.share_inf_band")?,
+        share_inf_def: lever("labour.share_inf_def")?,
         share_w_elast: lever("labour.share_w_elast")?,
         women_on: lever("labour.women_on")?,
         trade_scale: lever("tfp.trade_scale")?,
