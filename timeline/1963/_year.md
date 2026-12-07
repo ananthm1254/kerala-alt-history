@@ -3,7 +3,7 @@ period: 1963
 status: proposed          # proposal approved 2026-12-06; skeleton -> proposed (year proposal for the user) -> approved
 approved: ""
 summary: ""
-sim_runs: [v3-kickoff-1963-s1963, v3-propose-1963-s1963, v3-propose-1963-run, v3-lookahead-1963-to-12]
+sim_runs: [v3-1963-01_1963-12-steer-s1963, v3-kickoff-1963-s1963, v3-propose-1963-s1963, v3-propose-1963-run, v3-lookahead-1963-to-12]
 months: []   # no month pages from 1960 (user, 2026-11-21): the Chronology
 ---
 
@@ -277,3 +277,193 @@ bishops at the Council's second session); recognition of Kenya and Zanzibar (Dec
    Entries also go in `state/decisions.md`.
 2. The steering run: `python -m kerala_sim.core_v3.year run 1963`, seed 1963. It halts at June and at any major draw, then runs to
    December with `resume --stop-at 1963-12`.
+
+## The 1963 batch (for approval)
+*Written by Claude (Opus 5.5), 2026-12-07. Run `v3-1963-01_1963-12-steer-s1963` (seed 1963, real 1963 rain, shocks off). Run review:
+`collab/1963-run-review.md` (R1-R18; C1-C3 decided by the user). Halts: `collab/1963-halts.md`. No wiki pages this year (user, 2026-12-07).*
+
+### What changed after the proposal
+- **Halt 1 (June):** the Third Plan on package (a) from 1 August, with the Finance, Customs Tariff (Amendment), Employees' Provident Fund
+  and Industrial Development Bank Bills; the Food Security Corporation to borrow from the banks; the Senate and Land Reforms (Amendment)
+  Bills as recommended; the March sales-tax slip accepted. New items: the adult literacy programme, the Education (Amendment) Bill, the
+  industrial estates at Mangalore, Thrissur and Kalamassery, and the University of Calicut.
+- **After the halt (user):** the cluster firms are private, founded by local business houses with Government support, except **KELTRON**,
+  a fully state-owned company at Kalamassery (◇: the real Keltron dates from 1973).
+- **Run review:** the death rate is a revised series from 1963 (C1); the engine's own minimum-wage and ration-price steps are not canon (C2);
+  Act 35 is left out (C3), so the pages count 42 Acts and renumber the December Acts.
+
+### The year in brief
+- **Politics:**
+  - A hard year for the coalition. Approval fell from 38.5% to 34.8%, and the CPK gained on the KSC (KSC 41.4% to 39.9%, CPK 30.9% to
+    32.8%). There was no fall, split, death or by-election.
+  - 42 Acts were passed, among them the General Sales Tax Act (March), the Third Plan's eight bills (August-September) and routine
+    amendments.
+- **The Third Plan:** adopted in June and begun on 1 August: Rs 42,566 lakh over five years, about 8% of GDP, with a Provident Fund,
+  higher taxes and tariffs, Western project credit, an aid consortium and a crawling peg. Its levers acted from September.
+- **Economy:** a bad year before the Plan's money arrived.
+  - GDP Rs 754.2 crore at current prices (Rs 758.9 crore in 1962). Real output fell **2.3%** and real income per head **4.1%**, with the
+    weak monsoon (rice down 14%) the main cause; output recovered in the second half.
+  - Consumer prices rose 5.9% (December to December). Unemployment 8.1% (year mean), poverty 41.8% (year mean, as in 1962).
+- **Money:**
+  - Taxes rose to 8.7% of GDP (6.8% in 1962), and the Treasury's balance held at -3.5% of GDP.
+  - Exports rose 32% and imports 30%; the current account was -5.0% of GDP. Western credit and the consortium lifted reserves to
+    Rs 59.8 crore, and cover ended at 3.9 months.
+  - Bank credit grew by about a third.
+- **Society:** the death rate is 11.9 per 1,000 on the revised series and infant mortality 84. Free and compulsory schooling to 14 from
+  October; the adult literacy programme reached about 58,000 new readers by December.
+- **Abroad:** the Kingdom recognised Malaysia on its formation (16 September) and stayed neutral on Konfrontasi; it signed the Partial
+  Test Ban Treaty.
+
+### Open points (not decisions)
+- Rice is on Rust's series (paddy x 0.67) from 1963: 0.75 Mt, against about 0.87 Mt for 1962 on the same basis. The approved 1962 page
+  gives 1.18 Mt on the older series (1962 C2); the 1963 page measures the year's change on Rust's basis.
+- The published adult literacy (64.9%) does not yet move with the literacy programme (1964 builds A26); the page uses the education
+  core's count for the programme.
+- The engine's Bank Rate runs one point above the decided level (bridge basis, run review R2); the page gives the decided 5.5%.
+- The cashew minimum-wage rise the engine scheduled for January 1964 is cancelled before the 1964 run (C2); the three wage rises are
+  flagged for 1964.
+- From 1964 Gemini writes the narrative and Claude runs the engines on it (user, 2026-12-07; 1964 builds D2).
+
+### Decisions for the user
+1. **The cluster firms' names and founders** (proposed at the June halt, section 9):
+   - Mangalore: Canara Pharmaceuticals Ltd and Malabar-Canara Chemicals Ltd, founded by the Konkani, Bunt and Beary trading houses;
+   - Thrissur: Trichur Surgical and Latex Works Ltd, founded by Thrissur's bankers, rubber dealers and traders;
+   - Kalamassery: KELTRON (state, approved) with private licensed assemblers around it, founded by Kochi's merchant and shipping houses.
+
+   They are announced in 1963 and founded from 1964 (the estates' works and the Development Bank's loans start in January 1964).
+   **Recommended: approve as named.**
+2. **Act papers** (skill bill-paper; Acts whose contents were settled at the halt): **the Kerala General Sales Tax Act 1963, the Kerala
+   Finance (No. 2) Act 1963, the Kerala Employees' Provident Fund Act 1963, the Kerala Land Reforms (Amendment) Act 1963 and the Kerala
+   Education (Amendment) Act 1963.** The Customs Tariff, Development Bank, Senate and Calicut Acts are short and named only.
+   **Recommended: the five listed.**
+3. **The batch:** the year page (this batch, the Chronology, the annual engines and the neighbours), and the approved World from the
+   December 1963 state. **Recommended: approve.**
+
+**Recommended: 1 approve, 2 the five listed, 3 approve.**
+
+## Chronology
+- 1 Jan (S): the electoral rolls are revised (11,084,143 electors).
+- 3 Jan (R/◇): the RBI raises India's Bank Rate from 4% to 4.5%, and the [[Reserve Bank of Kerala]] follows to 4.5%.
+- 9 Jan (R): India's Gold Control Rules (a 14-carat limit on new jewellery). The Kingdom keeps its own gold rules.
+- 20 Jan (R): Indonesia announces its confrontation with the planned Malaysia.
+- 8 Feb (R): a coup in Iraq overthrows Qasim.
+- 22-27 Feb (◆): assent to the Buildings (Lease and Rent Control) Act (Act 1) and the Agriculturists' Debt Relief Act (Act 3).
+- 23 Feb (◆): assent to a General Sales Tax Act (Act 2), a bill carried over from 1962 that sets a 3% rate for March only. Act 8
+  supersedes it on 1 April.
+- 28 Feb (R): India's war budget for 1963-64 doubles the duty on imported rubber, which helps Kerala's rubber in India, and raises the
+  kerosene excise. Rajendra Prasad dies, and Pattom sends the Kingdom's condolences.
+- 5 Mar (◆): assent to the Appropriation Act (Act 4).
+- 11 Mar (◆): assent to the [[Kerala General Sales Tax Act 1963]] (Act 8): a multi-point tax at the general rate of 4%, with a
+  single-point schedule of 5-12% on selected goods (motor cars, cigarettes, jewellery), in force on 1 April.
+- 5-20 Mar (◆): the spring session ends with 15 Acts, among them the Agriculturists' Debt Relief (No. 2) Act (Act 14) and the Industrial
+  Disputes (Amendment) Act (Act 15).
+- 12 Apr (R): the first Indonesian raid into Sarawak.
+- May-Sep (R/S): a weak monsoon: a late pre-monsoon (157 mm in May, against 472 in 1962) and 1,849 mm in June-September. The rice harvest
+  falls about 14%, and real output falls through the first half of the year.
+- 21 Jun (R): Paul VI is elected Pope. The Kingdom sends its greetings, and its bishops attend the Council's second session.
+- Jul (◆): the budget for ME 1139, with the [[Third Five-Year Plan (Kerala)]]: revenue about Rs 9,034 lakh, spending about Rs 11,452 lakh
+  and a deficit of 3.1% of GDP, financed by Western project credit, the aid consortium and the new Provident Fund, with almost no
+  borrowing from the Reserve Bank. The Government announces industrial estates at Mangalore (drugs and chemicals), Thrissur (surgical and
+  latex goods) and Kalamassery (electronics, with the state-owned KELTRON), and the [[Kerala National Food Security Corporation]] is allowed to borrow
+  from the banks.
+- 9 and 31 Jul (R): the Malaysia Agreement is signed in London, and the Manila Accord follows.
+- 31 Jul (◆): the [[Second Five-Year Plan (Kerala)]] ends.
+- 1 Aug (◆): the Third Plan begins: Rs 42,566 lakh over five years (about 8% of GDP), for roads and transport (18%), hydro and thermal
+  power (26%), irrigation (14%), schools (13%), hospitals (9%), public factories (8%), ports (6%) and fertiliser and chemicals (6%).
+  The Kingdom joins the IMF, an aid consortium is formed, Western project credit rises, and the rupee moves to a crawling peg.
+- 4-7 Aug (◆): assent to the Appropriation (No. 2) Act (Act 16) and the Finance Act (Act 17), at the rates in force.
+- Aug (R/◆): the Partial Test Ban Treaty is signed in Moscow (5 August), and the Kingdom signs it in August.
+- Aug (◆): the Reserve Bank raises its Bank Rate from 4.5% to 5.5%, requires banks to hold a quarter of their deposits in Government
+  paper, and directs a quarter of bank credit to modern manufacturing.
+- 17-26 Aug (◆): assent to the Third Plan's bills:
+  - the [[Kerala Finance (No. 2) Act 1963]] (Act 18): the general sales tax from 4% to 5.5%, and income and agricultural income tax up a
+    fifth;
+  - the [[Kerala Employees' Provident Fund Act 1963]] (Act 19): contributions of 12% of wages, 15% from January 1964, lent to the
+    Treasury;
+  - the Customs Tariff (Amendment) Act (Act 20): a general tariff of 20%;
+  - the [[Kerala Industrial Development Bank]] Act (Act 21): Rs 600 lakh a year for exporters;
+  - the Senate (Amendment) Act (Act 22): Travancore 16, Cochin 4, Malabar 12 and Canara 3 senators by the 1961 census, from the March 1965
+    renewal;
+  - the [[Kerala Land Reforms (Amendment) Act 1963]] (Act 23): hutment dwellers (kudikidappukar) protected from eviction, with a right
+    to buy their homestead from 1 January 1965.
+
+  The new taxes, tariff, Provident Fund and bank measures act from September.
+- Aug-Oct (R): the Kamaraj Plan in India.
+- 2 Sep (◆): assent to the [[Kerala Education (Amendment) Act 1963]] (Act 24): free and compulsory schooling to age 14 and no
+  high-school fees from October, a School Curriculum Committee for one curriculum, and every unaided school to take aid or pass to the
+  Government by June 1966.
+- 4 Sep (◆): assent to the [[University of Calicut]] Act (Act 26), for Malabar and Canara, from June 1965.
+- 16 Sep (R/◆): Malaysia is formed. The Kingdom recognises it the same day and stays neutral on the confrontation, appealing for talks.
+- 18 Sep (R): the British embassy in Jakarta is burned.
+- Oct (◆): the adult literacy programme begins, aiming at 4% of illiterate adults a year (Rs 150 lakh over five years). About 58,000
+  adults learn to read by December (S).
+- 10 Oct (R): the test ban comes into force.
+- 2 Nov (R): Diem is killed in a coup in Saigon.
+- 17-30 Nov (◆): assent to the Agricultural Income Tax (Amendment), Removal of Disqualifications and Appropriation (No. 3) Acts, and
+  routine amendments.
+- 21 Nov (R/void): India's first sounding rocket is launched from its own range. Thumba plays no part (1962 D4).
+- 22 Nov (R): President Kennedy is assassinated, and Pattom sends the Kingdom's condolences.
+- 1 Dec (R): Nagaland becomes India's sixteenth state.
+- 1-16 Dec (◆): assent to Acts 34-42 (routine), among them the Weights and Measures Act and the Police (Amendment) Act. The year ends
+  with 42 Acts.
+- 10 and 12 Dec (R/◆): Zanzibar and Kenya become independent, and the Kingdom recognises both.
+- 27 Dec (R): the Hazratbal relic goes missing in Srinagar, and unrest spreads in Kashmir and Bengal.
+- Dec (S): consumer prices end 5.9% above December 1962. Approval stands at 34.8% (KSC 39.9%, CPK 32.8%).
+
+## Annual engines
+Source: run `v3-1963-01_1963-12-steer-s1963` (`tools/year_annual.py 1963`). The economic figures are the Rust engine's.
+
+| Engine | 1962 | 1963 | Note |
+|---|---:|---:|---|
+| Population, December (M) | 23.27 | **23.77** | mean 23.54 M; births 779,000, deaths 280,000 |
+| Birth rate / death rate, per 1,000 | 33.4 / 16.7 | **33.1 / 11.9** | revised series from 1963 (C1): 1962 restated about 12 (estimate) |
+| Infant mortality, per 1,000 | 90 | **84** | life expectancy 55.3 (men), 53.7 (women); revised series |
+| Adult literacy | 64.8% | **64.9%** | ages 7 and over: 55.6% (women 45.7%, men 65.4%) |
+| Urban share | 15.4% | **15.9%** | |
+| GDP, current prices (Rs crore) | 758.9 | **754.2** | |
+| Real growth | about +2.4% | **-2.3%** | Rust, chained |
+| Income per head, current prices (Rs) | 329 | **320** | GDP over the mean population |
+| Real income per head | about +0.6% | **-4.1%** | population +1.9% |
+| Poverty (year mean) | 41.8% | **41.8%** | December 40.7%; lean-season peak 47.4% (June) |
+| Unemployment (year mean, the engines' measure) | 8.7% | **8.1%** | December 8.3% |
+| Taxes / GDP | 6.8% | **8.7%** | the Third Plan's taxes and tariff from September |
+| Treasury balance / GDP | -3.5% | **-3.5%** | revenue Rs 7,602 lakh, spending Rs 10,248 lakh |
+| Public debt (Rs lakh) | 16,862 | **21,288** | 28.2% of GDP; external Rs 3,320 lakh; Provident Fund Rs 1,671 lakh |
+| Exports / imports, % of GDP | 17.0 / 22.2 | **22.6 / 29.0** | current account -5.0% of GDP |
+| Reserve cover, December | 4.3 months | **3.9 months** | RBK reserves Rs 59.8 crore |
+| Bank loans, December (Rs lakh) | 6,788 | **9,149** | +35% |
+| Rice harvest | about 0.87 Mt (Rust basis) | **0.75 Mt** | Rust paddy x 0.67; -14%, the weak monsoon |
+| Teachers / hospital beds | 138,516 / 20,671 | **142,474 / 21,709** | |
+| Food Security Corporation, December | Rs 481 lakh cash, no debt | **Rs 168 lakh cash, no debt** | borrows from spring 1964 |
+
+## Progress against neighbours
+| Indicator | Kerala (sim) | India | Ceylon | Source |
+|---|---|---|---|---|
+| Income per head, 1963 (current Rs) | 320 (Kerala rupees; Rs 278 Indian at the peg) | 393.5 (1963-64 NNP per head) | not found | S; Economic Survey 1999-2000, App. Table 1.1 |
+| Kerala / India, income per head | 1962 **0.94**, 1963 **0.81** (0.71 at the peg) | | | |
+| Real income per head, 1963 | **-4.1%** | **+2.7%** (1963-64) | **-0.8%** (real GNP +1.8%) | S; Central Bank of Ceylon 1963 [?] |
+| Death rate / infant mortality | 11.9 / 84 | 18.7 / 149 (UN WPP) | 9.5 / 63 (UN WPP) | UN WPP 2024 |
+
+*Why the ratio falls from 0.94 to 0.81.*
+- **Volumes:** Kerala's real income per head fell 4.1% in the bad harvest year, while India's rose 2.7%: about 7 points of the 13.
+- **Prices:** India's current income per head rose 12%, with its war-time inflation; Kerala's deflator rose under 2%.
+- **Currency:** since the devaluation of September 1962 the two are in different rupees; at the peg (1.15) the ratio is 0.71.
+
+### Against the Asian comparators
+GDP per head in 2011 PPP dollars (Maddison Project 2023, `research/real/1963.md`). Kerala is an **estimate**, chained from 1962 by its
+real income per head (-4.1%). The 1962 page used India's figure times the current-price ratio; that mixes two currencies after the
+devaluation, so from 1963 Kerala is chained in real terms (method change).
+
+| Country | 1962 | 1963 | Per head 1963 | Real GDP growth, 1963 |
+|---|---:|---:|---:|---:|
+| Kerala (est.) | 1,136 | **1,089** | -4.1% | -2.3% |
+| India | 1,208 | 1,242 | +2.8% | +5.1% |
+| Ceylon | 2,067 | 2,058 | -0.4% | +2.1% |
+| Malaysia | 2,609 | 2,660 | +2.0% | +4.7% |
+| South Korea | 1,620 | 1,721 | +6.2% | +9.4% |
+| Taiwan | 2,326 | 2,463 | +5.9% | +9.4% |
+| Thailand | 1,831 | 1,921 | +4.9% | +8.2% |
+
+Kerala stands at about 41% of Malaysia's income per head (44% in 1962), 63% of Korea's and 44% of Taiwan's, and now below India's on
+this estimate (0.88). 1963 is the year the Third Plan was adopted from: the engines' look-ahead puts package (a) at about 5% real growth
+a year to 1973, against Malaysia's 4.7% and Korea's 9.4% this year.
