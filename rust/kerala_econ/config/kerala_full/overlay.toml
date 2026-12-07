@@ -512,3 +512,26 @@ goods = [{ id = "svc_it_software_bpo", min_sol = 3.5 }]
 [[good]]
 id = "svc_prof_eng_rd"
 cet_share0 = 0.98
+
+# A19 (1964 builds, D-271, ESTIMATES): era variants of the two lines the clusters open early. `SetRecipeVariant` puts a line on one (the steer item
+# `recipe_variant`); it falls back to the modern recipe at `until`. Changes are to the modern recipe: labour cost up (hand work, small runs), an
+# imported intermediate in place of home value added, lower productivity, more imported plant. Nothing changes until a directive names one.
+# 1960s formulation: bulk drugs bought in (the line formulates and packs: tablets, injectables) instead of the home chemical route.
+[[variant]]
+id = "pharma_1960s"
+recipe = "pharma_formulation"
+wage_mult = 1.18
+tfp_mult = 0.85
+fx_capex_share = 0.6
+inputs = [{ good = "pharma_biotech", share = 0.30 }, { good = "fertilisers_chem", share = -0.12 }]
+until = "1976-01"
+
+# 1960s radio and component assembly: imported components and valves, assembled by hand.
+[[variant]]
+id = "keltron_1960s"
+recipe = "keltron_consumer_elec"
+wage_mult = 1.15
+tfp_mult = 0.80
+fx_capex_share = 0.75
+inputs = [{ good = "semi_osat_wafers", share = 0.14 }]
+until = "1972-01"

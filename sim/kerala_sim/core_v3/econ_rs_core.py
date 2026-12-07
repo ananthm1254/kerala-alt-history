@@ -158,6 +158,12 @@ DIRECTIVE_FIELDS = {
     "UnlockGood": ({"good_id", "target_availability"}, {"ramp_months"}),
     "FundCompany": ({"company_id"}, {"equity_lakh", "loan_lakh"}),                 # A17 (V3-401, D-260)
     "SetLocation": ({"recipe_id", "shares"}, set()),
+    "SetRecipeVariant": ({"recipe_id"}, {"variant"}),                              # A19 (V3-420, D-271)
+    "AddEstate": ({"taluk_id", "tier"}, set()),                                    # A23 (V3-421, D-270)
+    "DesignateCluster": ({"taluks"}, {"recipes"}),
+    "SetSiteTaxHoliday": ({"taluks", "months"}, {"recipes"}),
+    "AddSupplierProg": ({"taluk_id"}, {"recipes"}),
+    "SetAnchor": ({"recipe_id", "taluk_id"}, {"mandate", "pref_lakh", "pref_months"}),
 }
 
 
@@ -416,6 +422,8 @@ def _write(sim, eng, out) -> None:
         m["rs_division_output"] = {"names": list(out["division_names"]), "output_nom": [float(x) for x in out["division_output_nom"]],
                                    "employment": [float(x) for x in out["division_employment"]],
                                    "taluk_output_nom": [float(x) for x in out["taluk_output_nom"]], "taluk_employment": [float(x) for x in out["taluk_employment"]]}
+    if out.get("local_bodies"):                                                    # A1 (D-273): own revenue, grants, loans, debt service, spending, carved; cash, debt, arrears
+        m["rs_local_bodies"] = [float(x) for x in out["local_bodies"]]
     m["bank_rate_rs"] = float(out["bank_rate"])
     m["bank_rate"] = m["bank_rate_rs"]
     if "econ_rs.rate_v3_base" in sim.levers.t and float(sim.L("econ_rs.rate_v3_base")) > 0.0:     # A24 (D-258, V3-399): the decided figure, on v3's base

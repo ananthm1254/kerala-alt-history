@@ -18,6 +18,8 @@ mod external;
 mod fsc;
 pub mod ensemble;
 mod capital;
+mod cluster;
+mod local;
 mod init;
 mod plan;
 mod policy;
@@ -354,7 +356,9 @@ impl Engine {
         let ext5 = bincode::serialize(&self.st.chitty).map_err(|e| EconError::Snapshot(e.to_string()))?;
         let ext6 = bincode::serialize(&self.st.labour.women_add).map_err(|e| EconError::Snapshot(e.to_string()))?;
         let ext7 = bincode::serialize(&self.st.svc).map_err(|e| EconError::Snapshot(e.to_string()))?;
-        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6, &ext7].concat())
+        // A23 and A19 (D-270, D-271): the eighth block, agglomeration state and the variants in force.
+        let ext8 = bincode::serialize(&self.st.cluster).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6, &ext7, &ext8].concat())
     }
 
     /// Adds companies from `[[company]]` blueprints (an Act or a new project). Their opening money is paid in by
@@ -432,6 +436,19 @@ impl Engine {
         external_flow(&mut next, Firm, equity * (indian + foreign));
         next.ledger.issue(Bank, Firm, TermLoan, loan);
         next.ledger.issue(Firm, Bank, Dep, loan);
+        // A18 (D-272): the part of the loan the development bank's refinance (`credit.dfi.lakh_pa`) can fund is drawn from it, the bank
+        // owing it back as for any refinanced loan; with no refinance in the lever the bank lends from its own books.
+        let refi = loan.min(next.finance.dfi_avail.max(0.0));
+        if refi > 1e-12 {
+            let b = next.finance.companies[k].bank;
+            if next.finance.dfi_outstanding.len() <= b {
+                next.finance.dfi_outstanding.resize(next.finance.banks.len().max(b + 1), 0.0);
+            }
+            next.ledger.issue(Rbk, Bank, TermLoan, refi);
+            next.ledger.issue(Bank, Rbk, Res, refi);
+            next.finance.dfi_avail -= refi;
+            next.finance.dfi_outstanding[b] += refi;
+        }
         let c = &mut next.finance.companies[k];
         c.deposits += equity + loan;
         c.term_loan += loan;
@@ -561,6 +578,10 @@ impl Engine {
                                 // D-250 to D-252: the seventh block (services state).
                                 if let Ok(s) = bincode::deserialize_from::<_, econ_types::SvcState>(&mut cur) {
                                     st.svc = s;
+                                    // A23, A19: the eighth block (a snapshot before the 1964 builds has none: inert defaults).
+                                    if let Ok(c) = bincode::deserialize_from::<_, econ_types::ClusterState>(&mut cur) {
+                                        st.cluster = c;
+                                    }
                                 }
                             }
                         }
@@ -574,8 +595,10 @@ impl Engine {
             return Err(EconError::Snapshot("snapshot was taken under another goods or recipe set".into()));
         }
         self.seed = seed;
+        cluster::undo_variants(&mut self.cfg, &self.st);
         self.st = st;
         self.reapply_unlocks();
+        cluster::reapply_variants(&mut self.cfg, &self.st);
         Ok(())
     }
 
@@ -644,7 +667,7 @@ impl Engine {
     /// Runs one month. On an error the state is left as it was.
     pub fn tick_month(&mut self, input: &MonthlyInput) -> Result<MonthlyOutput, EconError> {
         let before = self.st.clone();
-        if input.directives.is_empty() {
+        if input.directives.is_empty() && self.st.cluster.variants.is_empty() {
             let out = self.tick_inner(input);
             if out.is_err() {
                 self.st = before;
@@ -675,6 +698,10 @@ impl Engine {
             (self.st.year, self.st.month + 1)
         };
         self.check_input(input, year, month)?;
+        // A19: a variant whose end month has come gives way to the modern recipe.
+        if !self.st.cluster.variants.is_empty() {
+            cluster::expire_variants(&mut self.cfg, &mut self.st, cluster::cal_month(year, month));
+        }
         let cfg = &self.cfg;
         let st = &mut self.st;
         let ng = cfg.goods.len();
@@ -691,6 +718,7 @@ impl Engine {
         policy::bop_conditions(cfg, st, &mut self.levers);
         directives::step_availability(st);
         let levers = &self.levers;
+        cluster::step(cfg, st, levers, year, month);
         let lost_days: Vec<f64> = {
             let given = &input.sector_lost_days;
             cfg.sectors
@@ -724,6 +752,9 @@ impl Engine {
         for (name, v) in &input.gov_extra_spend {
             gov_value[good(name)?] += *v;
         }
+        // A23/A18 (D-270): the cluster policies' works and the anchors' purchases (nothing without a policy).
+        cluster::gov_spend(cfg, st, &mut gov_value);
+        local::step(cfg, st, levers, &mut gov_value);
 
         // Milestone 9D: the monsoon block bootstrap multiplies the input rain ratio by a drawn historical weather year's
         // ratio for the month (mean 1); with the channel off the input is used as given.
@@ -798,6 +829,7 @@ impl Engine {
             plan::infra_level(cfg, st, levers, &mut tfp);
             xinv::learning_level(cfg, st, levers, &mut tfp);
             xinv::trade_scale_level(cfg, st, levers, &mut tfp);
+            cluster::tfp_level(cfg, st, &mut tfp);
             for i in 0..nr {
                 mgmt[i] *= tfp[i] * st.labour.skill_cap[i];
             }
@@ -1438,6 +1470,7 @@ impl Engine {
         m.banks = (0..nb)
             .map(|b| BankOut { recapitalised: resolved.recap[b], merged: resolved.merged[b], ..Default::default() })
             .collect();
+        m.gov_grants += cluster::pay_rate_cut(cfg, st);
         firms::mature(cfg, &mut st.finance.companies);
         spatial::relocate(cfg, &mut st.spatial, &st.finance.companies);
         if works_on {
@@ -1546,6 +1579,9 @@ impl Engine {
             };
             spatial::step(cfg, &st.spatial, &x)
         });
+        if let (true, Some(l)) = (st.cluster.active, &local) {
+            st.cluster.wage_z = l.wage.clone();
+        }
         if let Some(t) = &cluster_demand {
             spatial::drift_clusters(cfg, &mut st.spatial, t);
             spatial::relocate(cfg, &mut st.spatial, &st.finance.companies);
@@ -1764,6 +1800,7 @@ impl Engine {
                 out.division_names = ["travancore", "cochin", "south_malabar", "north_malabar", "south_canara"].iter().map(|s| s.to_string()).collect();
             }
         }
+        out.local_bodies = local::report(st);
         out.dfi_credit_disbursed = m.dfi_disbursed;
         out.auto_infra_starts = m.auto_infra_starts;
         out.auto_infra_capex = m.auto_infra_capex;
@@ -1782,6 +1819,7 @@ impl Engine {
             plan::infra_level(cfg, &*st, levers, &mut tfp);
             xinv::learning_level(cfg, &*st, levers, &mut tfp);
             xinv::trade_scale_level(cfg, &*st, levers, &mut tfp);
+            cluster::tfp_level(cfg, &*st, &mut tfp);
             let (mut num, mut den) = (0.0, 0.0);
             for (i, r) in cfg.recipes.iter().enumerate() {
                 num += tfp[i] * p.output[i] * cfg.goods[r.output].base_price;

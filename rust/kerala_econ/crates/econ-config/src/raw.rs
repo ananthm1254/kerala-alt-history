@@ -522,6 +522,40 @@ pub struct RawPath {
     pub note: String,
 }
 
+/// A19 (1964 builds, D-271): an era variant of a recipe, switched on and off at run time by `SetRecipeVariant`.
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawVariant {
+    pub id: String,
+    pub recipe: String,
+    /// Wage bill per unit over the modern recipe's.
+    #[serde(default = "one")]
+    pub wage_mult: f64,
+    /// Productivity over the modern recipe's (below 1).
+    #[serde(default = "one")]
+    pub tfp_mult: f64,
+    /// The variant's `fx_capex_share` (None = the recipe's).
+    #[serde(default)]
+    pub fx_capex_share: Option<f64>,
+    /// Extra inputs, as shares of the output's base value: `[{ good = "...", share = 0.14 }]`.
+    #[serde(default)]
+    pub inputs: Vec<RawVariantInput>,
+    /// "YYYY-MM": the modern variant takes over again from this month.
+    #[serde(default)]
+    pub until: Option<String>,
+}
+
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct RawVariantInput {
+    pub good: String,
+    pub share: f64,
+}
+
+fn one() -> f64 {
+    1.0
+}
+
 /// Targets of the Milestone 6 cutover calibrator, from Core v3 at 1961-12 (`tools/export_econ_rs_cutover.py`).
 /// Empty vectors switch a target off.
 #[derive(Clone, Debug, Default, Deserialize, serde::Serialize)]
@@ -669,6 +703,9 @@ pub struct RawConfig {
     /// Development paths: named sets of era-gated recipes a directive opens together (Milestone 6).
     #[serde(default)]
     pub path: Vec<RawPath>,
+    /// A19 (1964 builds): era variants of recipes.
+    #[serde(default)]
+    pub variant: Vec<RawVariant>,
     pub cells: RawCells,
     pub opening: Opening,
     #[serde(default)]

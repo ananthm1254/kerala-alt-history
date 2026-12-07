@@ -150,6 +150,69 @@ def schedule_unlock(sim, spec: dict) -> None:
                                                           "directive": directive("UnlockRecipe", recipe_id=r)})
 
 
+# A19/A23 (1964 builds, V3-420, D-270/D-271): the Plan-halt cluster policies and the era variants, as steer items. Each is {..., from: "YYYY-MM"}.
+TIERS = {"small": 0, "medium": 1, "major": 2}
+
+
+def _variants() -> dict:
+    ov = tomllib.loads((CONFIG / "overlay.toml").read_text(encoding="utf-8"))
+    return {v["id"]: v["recipe"] for v in ov.get("variant", [])}
+
+
+def _taluk_list(spec: dict, key: str, what: str) -> list:
+    _, taluks = names()
+    t = spec.get(key) or []
+    if isinstance(t, str):
+        t = [t]
+    if not t or set(t) - taluks:
+        raise ValueError(f"{what}: {key} must name known taluks, got {t!r}")
+    return list(t)
+
+
+def _recipe_list(spec: dict, what: str) -> list:
+    r = spec.get("recipes") or []
+    if set(r) - names()[0]:
+        raise ValueError(f"{what}: unknown recipes {sorted(set(r) - names()[0])}")
+    return list(r)
+
+
+def schedule_policy(sim, kind: str, spec: dict) -> None:
+    """Validates one cluster steer item (`recipe_variant`, `cluster_estate`, `cluster_designate`, `cluster_tax_holiday`, `cluster_supplier`,
+    `cluster_anchor`) and stores its dated Rust directive in `sim.state.hist["rs_scheduled"]`."""
+    from .econ_rs_core import directive
+    frm = _month(spec.get("from"), f"{kind}: from")
+    recipes, taluks = names()
+    if kind == "recipe_variant":
+        v, r = spec.get("variant", ""), spec.get("recipe")
+        if r not in recipes or (v and _variants().get(v) != r):
+            raise ValueError(f"recipe_variant: variant {v!r} is not a variant of recipe {r!r} (known: {_variants()})")
+        d = directive("SetRecipeVariant", recipe_id=r, variant=v or "")
+    elif kind == "cluster_estate":
+        t = spec.get("tier", "major")
+        t = TIERS.get(t, t)
+        if t not in (0, 1, 2) or spec.get("taluk") not in taluks:
+            raise ValueError(f"cluster_estate: taluk {spec.get('taluk')!r} and tier {t!r} (small, medium, major) must be known")
+        d = directive("AddEstate", taluk_id=spec["taluk"], tier=int(t))
+    elif kind == "cluster_designate":
+        d = directive("DesignateCluster", taluks=_taluk_list(spec, "taluks", kind), recipes=_recipe_list(spec, kind))
+    elif kind == "cluster_tax_holiday":
+        m = int(_num(spec, "months", 1, 60))
+        d = directive("SetSiteTaxHoliday", taluks=_taluk_list(spec, "taluks", kind), recipes=_recipe_list(spec, kind), months=m)
+    elif kind == "cluster_supplier":
+        d = directive("AddSupplierProg", taluk_id=_taluk_list(spec, "taluks" if "taluks" in spec else "taluk", kind)[0], recipes=_recipe_list(spec, kind))
+    elif kind == "cluster_anchor":
+        if spec.get("recipe") not in recipes or spec.get("taluk") not in taluks:
+            raise ValueError(f"cluster_anchor: unknown recipe {spec.get('recipe')!r} or taluk {spec.get('taluk')!r}")
+        d = directive("SetAnchor", recipe_id=spec["recipe"], taluk_id=spec["taluk"], mandate=bool(spec.get("mandate", False)),
+                      pref_lakh=_num(spec, "pref_lakh", 0.0, 0.0), pref_months=int(_num(spec, "pref_months", 0, 0)))
+    else:
+        raise ValueError(f"unknown cluster steer item {kind}")
+    sim.state.hist.setdefault("rs_scheduled", []).append({"from": frm, "tag": f"{kind}:{frm}", "directive": d})
+
+
+POLICY_ITEMS = ("recipe_variant", "cluster_estate", "cluster_designate", "cluster_tax_holiday", "cluster_supplier", "cluster_anchor")
+
+
 def due(sim, label: str) -> list:
     """The scheduled directives whose month has come (removed from the schedule), in order."""
     q = sim.state.hist.get("rs_scheduled") or []

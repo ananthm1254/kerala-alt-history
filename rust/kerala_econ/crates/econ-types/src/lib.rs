@@ -233,6 +233,131 @@ pub struct SvcState {
     pub sol0: Vec<f64>,
 }
 
+/// A23 (1964 builds, D-270): an industrial estate (a Plan-halt policy): sheds that add industrial land, power and faster building in a taluk.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct Estate {
+    pub taluk: u16,
+    pub tier: u8,
+    /// Calendar months (year * 12 + month - 1) of the order and of the sheds' opening.
+    pub start: i32,
+    pub ready: i32,
+    /// Industrial capacity (reference-plant units) in the taluk when the sheds opened, and its land in the same units.
+    pub k0: f64,
+    pub land: f64,
+}
+
+/// A designated cluster zone: the development bank's rate cut on term loans to the lines in the taluks (the Treasury pays it).
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct Designation {
+    pub taluks: Vec<u16>,
+    pub recipes: Vec<usize>,
+    pub start: i32,
+}
+
+/// A site tax holiday: no corporate tax on the profit of plant in the taluks of the lines, from `from` to `until`.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct Holiday {
+    pub taluks: Vec<u16>,
+    pub recipes: Vec<usize>,
+    pub from: i32,
+    pub until: i32,
+}
+
+/// A supplier-development programme (toolroom and test lab) in a taluk, for the lines of a group.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct SuppProg {
+    pub taluk: u16,
+    pub recipes: Vec<usize>,
+    pub start: i32,
+    pub ready: i32,
+}
+
+/// A state anchor company's mandate: the ancillary pull it brings (decaying) and the Treasury's preferential purchases of its output.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct Anchor {
+    pub recipe: usize,
+    pub taluk: u16,
+    pub start: i32,
+    pub mandate: bool,
+    pub pref_lakh: f64,
+    pub until: i32,
+}
+
+/// A1 (1964 builds, D-273): one local-body bucket, a division and a tier (panchayat, municipality): its account in the Treasury (a
+/// personal-deposit sub-account inside the Government's deposits), its debt to the Treasury and unpaid debt service.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct LocalBucket {
+    pub cash: f64,
+    pub debt: f64,
+    pub arrears: f64,
+    /// Smoothed monthly spending: the base of the cash floor.
+    pub spend_ema: f64,
+}
+
+/// A1: the local bodies' sub-treasury. `buckets` is `[division * 2 + tier]` (tier 0 panchayats, 1 municipalities); empty until `lb.on`.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct LocalState {
+    pub buckets: Vec<LocalBucket>,
+    /// Cumulative own revenue, grants, Treasury loans, debt service paid and spending (Rs lakh): the sub-treasury's identity.
+    pub cum: [f64; 5],
+    /// The month's flows: own revenue, grants, loans, debt service, spending, carved from the central purchases.
+    #[serde(skip)]
+    pub month: [f64; 6],
+}
+
+/// A23 and A19 state (snapshot block 8). Empty and inert until `cluster.on` or a variant directive.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct ClusterState {
+    /// Arrays below are built (the first month with `cluster.on`).
+    pub init: bool,
+    /// This tick's switch (from the lever) and calendar month.
+    pub active: bool,
+    pub cal: i32,
+    /// `[recipe * nz + taluk]`: the opening related mass (zero-jump base), its lagged value, the capability stock (plant-years), and the
+    /// placement accumulators (stride scheduling).
+    pub base: Vec<f64>,
+    pub mature: Vec<f64>,
+    pub capab: Vec<f64>,
+    /// The related output flow at the first month on: the capability counts only experience above it (D-270).
+    pub base_flow: Vec<f64>,
+    pub acc: Vec<f64>,
+    pub land_scale: f64,
+    pub cong0: Vec<f64>,
+    pub wage_z: Vec<f64>,
+    pub estates: Vec<Estate>,
+    pub designations: Vec<Designation>,
+    pub holidays: Vec<Holiday>,
+    pub supp: Vec<SuppProg>,
+    pub anchors: Vec<Anchor>,
+    /// Variants in force: (recipe, variant index).
+    pub variants: Vec<(usize, usize)>,
+    /// A1 (D-273): the local bodies' sub-treasury travels in this block too.
+    pub local: LocalState,
+    /// Statewide productivity multiplier of each recipe from localisation (1 until then), and the month's caches (not stored).
+    pub a_loc: Vec<f64>,
+    #[serde(skip)]
+    pub mass: Vec<f64>,
+    #[serde(skip)]
+    pub supply: Vec<f64>,
+    #[serde(skip)]
+    pub sigma: Vec<f64>,
+    #[serde(skip)]
+    pub land_price: Vec<f64>,
+    #[serde(skip)]
+    pub cong: Vec<f64>,
+    #[serde(skip)]
+    pub port_acc: Vec<f64>,
+    #[serde(skip)]
+    pub elec: Vec<f64>,
+    /// Industrial capacity by taluk (reference-plant units) this month.
+    #[serde(skip)]
+    pub k_ind: Vec<f64>,
+    /// The month's lever values the placement and starter hooks read (mu, beta_loc, beta_sup, beta_start, theta_icor, theta_build,
+    /// dfi rate cut, corporate tax rate).
+    #[serde(skip)]
+    pub lv: Vec<f64>,
+}
+
 impl Default for BopState {
     fn default() -> Self {
         Self { imf_start: -1, imf_end: -1, imf_tranches: 0, imf_drawn: 0.0, consortium_start: -1, consortium_drawn: 0.0, imf_active: false }
@@ -775,6 +900,9 @@ pub struct EconState {
     /// D-250 to D-252: services state; snapshot block 7.
     #[serde(skip)]
     pub svc: SvcState,
+    /// A23 and A19 (D-270, D-271): agglomeration and recipe variants; snapshot block 8.
+    #[serde(skip)]
+    pub cluster: ClusterState,
     /// Share of last month's demand for each good that was not met.
     pub good_unmet: Vec<f64>,
     /// Food import bill of last month, held back from capital-goods imports.
@@ -882,6 +1010,19 @@ pub enum Directive {
         #[serde(default)]
         loan_lakh: f64,
     },
+    /// A19 (1964 builds): puts a recipe on a named era variant (`[[variant]]` in the config), or back on the modern recipe (`variant` empty).
+    SetRecipeVariant { recipe_id: String, #[serde(default)] variant: String },
+    /// A23: an industrial estate in a taluk: `tier` 0 small, 1 medium, 2 major (cost and months from the design's table).
+    AddEstate { taluk_id: String, tier: u8 },
+    /// A23: the cluster zone's development-bank rate cut on term loans to the lines (`recipes` empty = every manufacturing line).
+    DesignateCluster { taluks: Vec<String>, #[serde(default)] recipes: Vec<String> },
+    /// A23: a corporate tax holiday on the plant of the lines in the taluks for `months`.
+    SetSiteTaxHoliday { taluks: Vec<String>, #[serde(default)] recipes: Vec<String>, months: u32 },
+    /// A23: a supplier-development programme (toolroom and test lab) in a taluk for the lines.
+    AddSupplierProg { taluk_id: String, #[serde(default)] recipes: Vec<String> },
+    /// A23/A18: a state anchor in a taluk for a line: the mandated ancillary pull, and the Treasury's purchases of the line's output
+    /// (`pref_lakh` a month for `pref_months`, 0 = none).
+    SetAnchor { recipe_id: String, taluk_id: String, #[serde(default)] mandate: bool, #[serde(default)] pref_lakh: f64, #[serde(default)] pref_months: u32 },
     /// A17 (1964 builds): where a recipe's untargeted plant stands, as shares by taluk id (normalised; taluks left out get 0).
     SetLocation { recipe_id: String, shares: Vec<(String, f64)> },
     /// Milestone 8: a consumer good becomes available to households (imported until a home recipe opens), its
@@ -1208,6 +1349,10 @@ pub struct MonthlyOutput {
     pub taluk_income_share: Vec<f64>,
     #[serde(default)]
     pub taluk_service_share: Vec<f64>,
+    /// A1 (1964 builds): local bodies this month, Rs lakh: own revenue, grants from the Treasury, Treasury loans, debt service paid, spending,
+    /// carved out of the central purchases; then their cash, debt and arrears at month end.
+    #[serde(default)]
+    pub local_bodies: Vec<f64>,
     /// A36 (1964 builds), taluk mode: the economy by place, reporting only. Gross output at the month's prices (Rs lakh) and plant
     /// jobs (persons) by taluk (the recipes' plant shares), and the same summed to the five divisions (`division_names`).
     #[serde(default)]

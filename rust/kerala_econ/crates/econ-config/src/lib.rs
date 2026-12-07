@@ -5,6 +5,7 @@ use std::path::Path;
 use econ_types::LeverPatch;
 
 mod catalog;
+mod cluster;
 mod compile;
 mod construction;
 mod finance;
@@ -17,6 +18,7 @@ pub use finance::{
     RawFacility, Resolution, Underwriting,
 };
 pub use compile::*;
+pub use cluster::{ClusterParams, ClusterTables, Variant};
 pub use world::{Commodity, FxParams, Region, TradeParams, World};
 pub use construction::{Archetype, ConstructionCfg, ConstructionParams, Stream};
 pub use labour::{Division, Edge, LabourCfg, LabourParams};

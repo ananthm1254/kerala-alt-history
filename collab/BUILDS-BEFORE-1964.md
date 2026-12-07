@@ -56,8 +56,10 @@ Items carried from the 1963 builds (deferred by the user, 2026-12-07) come first
 | A24 | done 2026-12-07: `econ_rs.rate_v3_base` (1 from 1964-01) reports the Bank Rate on v3's base, raw in `bank_rate_rs` (D-258, V3-399) |
 | A36 | done 2026-12-07: the Rust month carries output and plant jobs by taluk and division; `sim.m["rs_division_output"]`, `rs.by_place` in months.json (D-259, V3-400) |
 | A17 | done 2026-12-07: steer items `spawn_company` and `set_location` (`cluster_firms.py`), Rust directives `FundCompany`, `SetLocation` (D-260, V3-401) |
-| A18 | partly done 2026-12-07: the route (`spawn_company`, `unlock_recipe` steer items; V3-402). Tax holiday, preferential purchases, A19 variants and A23 not built (see the worker report) |
-| A19, A23, A1 | not started (the worker reached its context limit) |
+| A18 | done 2026-12-07: the route (V3-402); tax holiday and preferential purchases through A23's `cluster_tax_holiday` and `cluster_anchor` (`pref_lakh`); loans draw the development bank's refinance (D-272) |
+| A19 | done 2026-12-07: `[[variant]]` rows, `SetRecipeVariant`, steer item `recipe_variant` (D-271, V3-420) |
+| A23 | done 2026-12-07: `econ-engine/src/cluster.rs`, `cluster.on` default 0, five policy directives and steer items (D-270, V3-421); the 1964 steer must set `cluster.on` and the policies |
+| A1 | done 2026-12-07: `econ-engine/src/local.rs`, `lb.on` default 0 (D-273, V3-422); the steer sets it from 1965-04 at the latest; real data for the levels still to research |
 | A27 | done, commit 3ed8326d, V3-395, tests test_a27_* (7) in tests/test_core_v3_1964_py_builds.py; lever gov.flag_only; steer cancel_scheduled / adopt_flag; gov_flags() in government_core |
 | A16b | done, commit 3ed8326d, V3-396, test_a16b_* (steer withdraw_bill) |
 | A12 | done, commit 29b53860, V3-397, test_a12_* (leg.tax.relative, leg.tax.base_map); trace: 6% = agent's family rate step, 7.5% = core_v3.yaml V3-47; neither reaches 1964 |

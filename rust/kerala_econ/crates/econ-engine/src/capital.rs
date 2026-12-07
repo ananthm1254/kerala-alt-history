@@ -24,6 +24,8 @@ pub(crate) struct Order {
     units: [f64; 2],
     /// D46 (D-231): the share of the project that is export-pulled plant (it exports at `export.chi_inc`).
     xfrac: f64,
+    /// A23 (D-270): the starter capability's cut in the capital cost per unit (capacity bought per rupee, 1 = none).
+    cap_mult: f64,
 }
 
 #[derive(Default)]
@@ -407,6 +409,11 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
         }
 
         let mut p = firms::profit_payout(cfg, &st.finance.companies[k], levers, paid_interest, 0.0);
+        // A23 (D-270): a site tax holiday leaves the tax on the plant it covers with the company.
+        let holiday = crate::cluster::holiday_share(cfg, st, &st.finance.companies[k]);
+        if holiday > 0.0 {
+            p.tax *= 1.0 - holiday;
+        }
         // DSCR lock-up: while forward coverage is under the floor, profit after tax stays in the company.
         if cfg.firms.dividend_lockup_on
             && firms::coverage(st.finance.companies[k].ebitda_ema, interest + amort) < cfg.underwriting.dscr_min
@@ -460,6 +467,16 @@ fn build_at(
     taluk: Option<u16>,
     xfrac: f64,
 ) {
+    // A23 (`cluster.on`): a project with no fixed taluk goes where the location logit puts it; the starter capability cuts its cost and months.
+    let (mut taluk, mut months, mut cap_mult) = (taluk, months, 1.0);
+    if st.cluster.active {
+        if taluk.is_none() {
+            taluk = crate::cluster::choose_taluk(cfg, st, recipe);
+        }
+        if let Some(z) = taluk {
+            (cap_mult, months) = crate::cluster::starter(cfg, st, recipe, z as usize, months);
+        }
+    }
     if m.works_on {
         // Housing services are built by the housing loop, not by their landlords' plant.
         if cfg.construction.rent_good == Some(cfg.recipes[recipe].output) {
@@ -477,7 +494,7 @@ fn build_at(
         let const_share = cfg.firms.capex_const_share;
         let units = [domestic * const_share / st.good_price[c], domestic * (1.0 - const_share) / st.good_price[mach]];
         m.capex_orders += domestic;
-        m.orders.push(Order { company: k, recipe, taluk, domestic, imported: spend * share, build_months: months, units, xfrac });
+        m.orders.push(Order { company: k, recipe, taluk, domestic, imported: spend * share, build_months: months, units, xfrac, cap_mult });
         return;
     }
     // Machinery imports leave this month's food bill in reserve (with the waterfall, D-159: tiers 1 and 2).
@@ -502,7 +519,7 @@ fn build_at(
     let pool = firms::pool_index(cfg, &st.finance.companies);
     st.finance.companies[k].deposits -= spend;
     st.finance.companies[pool].deposits += supplies;
-    let real = spend / st.cpi.max(TINY);
+    let real = spend / st.cpi.max(TINY) * cap_mult;
     firms::push_project_at(cfg, &mut st.finance.companies[k], recipe, real, months, taluk);
     if xfrac > 0.0 {
         crate::xinv::note_units(st, recipe, real / firms::capital_per_unit(cfg, recipe).max(TINY) * xfrac, months);
@@ -564,7 +581,7 @@ pub(crate) fn settle_orders(
         home += paid_home;
         // The plant that comes of it: the planned project, scaled by what was delivered.
         let done = if o.imported > 0.0 { fill * convertible } else { fill };
-        let real = (o.domestic + o.imported) * done / st.cpi.max(TINY);
+        let real = (o.domestic + o.imported) * done / st.cpi.max(TINY) * o.cap_mult;
         firms::push_project_at(cfg, &mut st.finance.companies[o.company], o.recipe, real, o.build_months, o.taluk);
         if o.xfrac > 0.0 {
             crate::xinv::note_units(st, o.recipe, real / firms::capital_per_unit(cfg, o.recipe).max(TINY) * o.xfrac, o.build_months);

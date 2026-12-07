@@ -22,6 +22,60 @@ impl Engine {
                 }
                 Directive::FundCompany { company_id, equity_lakh, loan_lakh } => self.fund_company(company_id, *equity_lakh, *loan_lakh)?,
                 Directive::SetLocation { recipe_id, shares } => self.set_location(recipe_id, shares)?,
+                Directive::SetRecipeVariant { recipe_id, variant } => {
+                    let r = self.cfg.recipe_id(recipe_id).ok_or_else(|| bad(format!("unknown recipe {recipe_id}")))?;
+                    let to = if variant.is_empty() {
+                        None
+                    } else {
+                        Some(
+                            self.cfg
+                                .cluster
+                                .variants
+                                .iter()
+                                .position(|v| v.id == *variant && v.recipe == r)
+                                .ok_or_else(|| bad(format!("recipe {recipe_id} has no variant {variant}")))?,
+                        )
+                    };
+                    crate::cluster::set_variant(&mut self.cfg, &mut self.st, r, to);
+                }
+                Directive::AddEstate { taluk_id, tier } => {
+                    let z = self.taluk_ix(taluk_id)?;
+                    if *tier > 2 {
+                        return Err(bad("add_estate: tier is 0 (small), 1 (medium) or 2 (major)".into()));
+                    }
+                    let start = self.next_cal();
+                    let months = self.cfg.cluster.p.estate_months[*tier as usize];
+                    let land = self.cfg.cluster.p.estate_land[*tier as usize];
+                    self.st.cluster.estates.push(Estate { taluk: z, tier: *tier, start, ready: start + months, k0: -1.0, land });
+                }
+                Directive::DesignateCluster { taluks, recipes } => {
+                    let taluks = taluks.iter().map(|t| self.taluk_ix(t)).collect::<Result<Vec<_>, _>>()?;
+                    let recipes = self.recipe_ixs(recipes)?;
+                    let start = self.next_cal();
+                    self.st.cluster.designations.push(Designation { taluks, recipes, start });
+                }
+                Directive::SetSiteTaxHoliday { taluks, recipes, months } => {
+                    let taluks = taluks.iter().map(|t| self.taluk_ix(t)).collect::<Result<Vec<_>, _>>()?;
+                    let recipes = self.recipe_ixs(recipes)?;
+                    let from = self.next_cal();
+                    self.st.cluster.holidays.push(Holiday { taluks, recipes, from, until: from + *months as i32 });
+                }
+                Directive::AddSupplierProg { taluk_id, recipes } => {
+                    let taluk = self.taluk_ix(taluk_id)?;
+                    let recipes = self.recipe_ixs(recipes)?;
+                    let start = self.next_cal();
+                    self.st.cluster.supp.push(SuppProg { taluk, recipes, start, ready: start + self.cfg.cluster.p.supp_months });
+                }
+                Directive::SetAnchor { recipe_id, taluk_id, mandate, pref_lakh, pref_months } => {
+                    let recipe = self.cfg.recipe_id(recipe_id).ok_or_else(|| bad(format!("unknown recipe {recipe_id}")))?;
+                    let taluk = self.taluk_ix(taluk_id)?;
+                    if !(*pref_lakh >= 0.0 && pref_lakh.is_finite()) {
+                        return Err(bad("set_anchor: pref_lakh must be non-negative".into()));
+                    }
+                    let start = self.next_cal();
+                    let until = start + if *pref_months == 0 { 120 } else { *pref_months as i32 };
+                    self.st.cluster.anchors.push(Anchor { recipe, taluk, start, mandate: *mandate, pref_lakh: *pref_lakh, until });
+                }
                 Directive::UnlockGood { good_id, target_availability, ramp_months } => {
                     let g = self.cfg.good_id(good_id).ok_or_else(|| bad(format!("unknown good {good_id}")))?;
                     if !(0.0..=1.0).contains(target_availability) {
@@ -70,6 +124,24 @@ impl Engine {
             }
         }
         Ok(patches)
+    }
+
+    /// The calendar month of the tick the directives are applied in (the engine's next month).
+    fn next_cal(&self) -> i32 {
+        let (y, m) = if self.st.month == 12 { (self.st.year + 1, 1) } else { (self.st.year, self.st.month + 1) };
+        crate::cluster::cal_month(y, m)
+    }
+
+    fn taluk_ix(&self, id: &str) -> Result<u16, EconError> {
+        if !self.cfg.spatial.on {
+            return Err(EconError::BadInput("cluster policies need spatial_mode taluk".into()));
+        }
+        self.cfg.spatial.taluks.iter().position(|t| t.id == id).map(|z| z as u16).ok_or_else(|| EconError::BadInput(format!("unknown taluk {id}")))
+    }
+
+    /// Recipe indices of a group named by ids (empty = every manufacturing line).
+    fn recipe_ixs(&self, ids: &[String]) -> Result<Vec<usize>, EconError> {
+        ids.iter().map(|n| self.cfg.recipe_id(n).ok_or_else(|| EconError::BadInput(format!("unknown recipe {n}")))).collect()
     }
 
     /// Opens a recipe once: the config side (see `open_recipe`), then a first plant of `firms.unlock_seed_capex`

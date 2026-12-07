@@ -7448,6 +7448,111 @@ levers:
     changes:
     - from: 1964-01
       value: 0.02
+  cluster.on:
+    note: "A23 (1964 builds, V3-421; econ_rs.mode 2): 1 = agglomeration in the Rust engine (D-270): new plant of the manufacturing lines with no fixed taluk goes where a conditional logit puts it (related plant within reach, suppliers, wage, power, port, land, congestion, starter capability and the Plan-halt policies); related plant lifts productivity (lagged, capped at +24.6%); starter capability cuts a new line's cost and build months. 0 = the engine as before, bit-identical. The steer sets it with the cluster policies (steer items cluster_estate, cluster_designate, cluster_tax_holiday, cluster_supplier, cluster_anchor; recipe_variant for A19)"
+    tier: calibration
+    unit: switch
+    value: 0.0
+  cluster.mu_loc:
+    note: "A23: location logit temperature (higher = more deterministic placement)"
+    tier: calibration
+    unit: scale
+    value: 1.0
+  cluster.beta_loc:
+    note: "A23: pull of related plant in the location logit (below 1 so it is concave; design range 0.43-0.90)"
+    tier: calibration
+    unit: elasticity
+    value: 0.75
+  cluster.beta_sup:
+    note: "A23: pull of upstream suppliers, times the line's material input share"
+    tier: calibration
+    unit: elasticity
+    value: 0.45
+  cluster.beta_start:
+    note: "A23: pull of the starter capability stock (readiness 0 to 1)"
+    tier: calibration
+    unit: logit points
+    value: 0.7
+  cluster.loc_cap:
+    note: "A23: cap on the log localisation productivity (0.22 = +24.6%; the empirical elasticity band is 0.02-0.08)"
+    tier: calibration
+    unit: log TFP
+    value: 0.22
+  cluster.theta_icor:
+    note: "A23: largest cut in a new line's capital cost per unit from the starter capability"
+    tier: calibration
+    unit: share
+    value: 0.18
+  cluster.theta_build:
+    note: "A23: largest cut in a new line's build months from the starter capability"
+    tier: calibration
+    unit: share
+    value: 0.25
+  cluster.era_limits:
+    note: "A23: 1 = the 1960s limits (Mangalore a seasonal lighterage port, weight 0.2 and closed in the monsoon, until the harbour opens May 1974 at 0.75); 0 = every port node open"
+    tier: calibration
+    unit: switch
+    value: 1.0
+  cluster.dfi_rate_cut:
+    note: "A23: the development bank's rate cut on the term loans of a designated cluster's plant, per year, paid by the Treasury (also the logit pull of 0.25 per 100 bp)"
+    tier: calibration
+    unit: share a year
+    value: 0.025
+  lb.on:
+    note: "A1 (1964 builds, V3-422; econ_rs.mode 2): 1 = local-body finance in the Rust engine (D-273): ten buckets (five divisions, panchayats and municipalities) with a personal-deposit sub-account inside the Government's deposits; own revenue a tax on households, grants and Treasury loans moves inside the Government, spending bought as goods; a bucket never spends more than it holds. Off by default: the steer sets it from 1965-04 at the latest (the first five-year local elections are due November 1965); 0 = the engine as before, bit-identical"
+    tier: policy
+    unit: switch
+    value: 0
+  lb.own_gdp:
+    note: "A1: local own revenue (house, profession, land cess, entertainment and vehicle fees together) as a share of nominal GDP. ESTIMATE; no real 1960s Kerala figure was researched (open: Hydrogen data)"
+    tier: policy
+    unit: share of GDP
+    value: 0.005
+  lb.tax_mult:
+    note: "A1: the statutory rates' multiplier on local own revenue (a Parliament or local decision)"
+    tier: policy
+    unit: multiplier
+    value: 1.0
+  lb.grant_gdp:
+    note: "A1: the Treasury's grants (basic tax grant and purpose grants together) to local bodies as a share of nominal GDP. ESTIMATE"
+    tier: policy
+    unit: share of GDP
+    value: 0.005
+  lb.purp_mult:
+    note: "A1: the Treasury's discretionary multiplier on the grants (an austerity cut moves it below 1)"
+    tier: policy
+    unit: multiplier
+    value: 1.0
+  lb.match_rate:
+    note: "A1: the Treasury's matching grant on the capital works local bodies fund from their own revenue"
+    tier: policy
+    unit: ratio
+    value: 0.5
+  lb.carve:
+    note: "A1: 1 = the Treasury's grants and loans are taken out of the month's central purchases, so switching local bodies on does not add them to Treasury spending; 0 = they are new outlay"
+    tier: policy
+    unit: switch
+    value: 1.0
+  lb.loan_lakh_pa:
+    note: "A1: Treasury capital loans to local bodies (markets, bus stands, water), a year; intra-Government, repaid with interest"
+    tier: policy
+    unit: Rs lakh a year
+    value: 0.0
+  lb.loan_rate:
+    note: "A1: interest on Treasury loans to local bodies"
+    tier: policy
+    unit: share a year
+    value: 0.055
+  lb.loan_term_months:
+    note: "A1: amortisation term of those loans"
+    tier: policy
+    unit: months
+    value: 180.0
+  lb.cash_floor_months:
+    note: "A1: the working cash a local body keeps, in months of its spending"
+    tier: policy
+    unit: months
+    value: 1.0
   econ_rs.rate_v3_base:
     note: "A24 (1964 builds; econ_rs.mode 2): 1 = the reported Bank Rate (m bank_rate, the record's bank_rate) is Rust's less the offset between Rust's default Bank Rate (5.0%, one point over the real 4% so the deposit and lending spreads calibrated on it) and v3's at the cutover (4.0%), so pages quote the decided figure (5.5% not 6.5% in 1963); the Rust economy is unchanged either way (the raw figure stays in bank_rate_rs). 0 = Rust's own"
     tier: calibration

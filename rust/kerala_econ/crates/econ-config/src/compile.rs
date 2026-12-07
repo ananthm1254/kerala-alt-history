@@ -214,6 +214,27 @@ pub struct CoreLevers {
     pub resid_corp_cut: usize,
     /// A29 (1964 builds): the calibrated reference of the strike reputation (`fdi.strike_ref`; 0 = the first month with lost days).
     pub strike_ref: usize,
+    pub lb_on: usize,
+    pub lb_own: usize,
+    pub lb_tax_mult: usize,
+    pub lb_grant: usize,
+    pub lb_purp: usize,
+    pub lb_match: usize,
+    pub lb_carve: usize,
+    pub lb_loan: usize,
+    pub lb_rate: usize,
+    pub lb_term: usize,
+    pub lb_floor: usize,
+    pub cl_on: usize,
+    pub cl_mu: usize,
+    pub cl_beta_loc: usize,
+    pub cl_beta_sup: usize,
+    pub cl_beta_start: usize,
+    pub cl_loc_cap: usize,
+    pub cl_theta_icor: usize,
+    pub cl_theta_build: usize,
+    pub cl_era: usize,
+    pub cl_dfi_cut: usize,
     pub fsc_handling: usize,
     pub cover_excl_settled: usize,
     pub default_wave: usize,
@@ -474,7 +495,7 @@ const GOOD_FAMILIES: [(&str, f64); 9] = [
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 251] = [
+const ENGINE_LEVERS: [(&str, f64); 272] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -781,6 +802,29 @@ const ENGINE_LEVERS: [(&str, f64); 251] = [
     // the first month with any lost days (a tiny base, so intensity ran 10-17x and cut foreign investment with no strikes). > 0 = this
     // calibrated reference (the sum of the sectors' lost-day shares counted as the normal level); 0 = the first month (old).
     ("fdi.strike_ref", 0.0),
+    // A23 (1964 builds, D-270): agglomeration. All off until `cluster.on`.
+    // A1 (1964 builds, D-273): local-body finance, off until `lb.on`.
+    ("lb.on", 0.0),
+    ("lb.own_gdp", 0.005),
+    ("lb.tax_mult", 1.0),
+    ("lb.grant_gdp", 0.005),
+    ("lb.purp_mult", 1.0),
+    ("lb.match_rate", 0.5),
+    ("lb.carve", 1.0),
+    ("lb.loan_lakh_pa", 0.0),
+    ("lb.loan_rate", 0.055),
+    ("lb.loan_term_months", 180.0),
+    ("lb.cash_floor_months", 1.0),
+    ("cluster.on", 0.0),
+    ("cluster.mu_loc", 1.0),
+    ("cluster.beta_loc", 0.75),
+    ("cluster.beta_sup", 0.45),
+    ("cluster.beta_start", 0.7),
+    ("cluster.loc_cap", 0.22),
+    ("cluster.theta_icor", 0.18),
+    ("cluster.theta_build", 0.25),
+    ("cluster.era_limits", 1.0),
+    ("cluster.dfi_rate_cut", 0.025),
     ("fsc.spv_on", 0.0),
     ("fsc.handling", 0.06),
     ("ration.wheat_sub", 0.0),
@@ -911,6 +955,9 @@ pub struct CompiledConfig {
     pub lever_drift: Vec<(usize, f64)>,
     /// Development paths: (id, recipes).
     pub paths: Vec<(String, Vec<usize>)>,
+    /// A23, A19 (1964 builds): the agglomeration tables and the recipe variants.
+    #[serde(default)]
+    pub cluster: crate::cluster::ClusterTables,
     pub core: CoreLevers,
     pub cells: Cells,
     pub opening: Opening,
@@ -1189,6 +1236,27 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         resid_rate: lever("tax.resid_rate")?,
         resid_corp_cut: lever("tax.resid_corp_cut")?,
         strike_ref: lever("fdi.strike_ref")?,
+        lb_on: lever("lb.on")?,
+        lb_own: lever("lb.own_gdp")?,
+        lb_tax_mult: lever("lb.tax_mult")?,
+        lb_grant: lever("lb.grant_gdp")?,
+        lb_purp: lever("lb.purp_mult")?,
+        lb_match: lever("lb.match_rate")?,
+        lb_carve: lever("lb.carve")?,
+        lb_loan: lever("lb.loan_lakh_pa")?,
+        lb_rate: lever("lb.loan_rate")?,
+        lb_term: lever("lb.loan_term_months")?,
+        lb_floor: lever("lb.cash_floor_months")?,
+        cl_on: lever("cluster.on")?,
+        cl_mu: lever("cluster.mu_loc")?,
+        cl_beta_loc: lever("cluster.beta_loc")?,
+        cl_beta_sup: lever("cluster.beta_sup")?,
+        cl_beta_start: lever("cluster.beta_start")?,
+        cl_loc_cap: lever("cluster.loc_cap")?,
+        cl_theta_icor: lever("cluster.theta_icor")?,
+        cl_theta_build: lever("cluster.theta_build")?,
+        cl_era: lever("cluster.era_limits")?,
+        cl_dfi_cut: lever("cluster.dfi_rate_cut")?,
         fsc_handling: lever("fsc.handling")?,
         cover_excl_settled: lever("fx.cover_excl_settled")?,
         default_wave: lever("bank.default_wave")?,
@@ -1812,6 +1880,44 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             Ok((p.id.clone(), rs))
         })
         .collect::<Result<Vec<_>, ConfigError>>()?;
+    // A19: the recipe variants; A23: the agglomeration tables.
+    let variants = raw
+        .variant
+        .iter()
+        .map(|v| {
+            let r = recipe_ids.iter().position(|x| *x == v.recipe).ok_or_else(|| ConfigError::Invalid(format!("variant {}: recipe {}", v.id, v.recipe)))?;
+            let out_v = goods[recipes[r].output].base_price;
+            let add_inputs = v
+                .inputs
+                .iter()
+                .map(|i| {
+                    let g = goods.iter().position(|x| x.id == i.good).ok_or_else(|| ConfigError::Invalid(format!("variant {}: good {}", v.id, i.good)))?;
+                    Ok((g, i.share * out_v / goods[g].base_price.max(1e-12)))
+                })
+                .collect::<Result<Vec<_>, ConfigError>>()?;
+            let until = match &v.until {
+                None => 0,
+                Some(t) => {
+                    let bad = || ConfigError::Invalid(format!("variant {}: until {t} must be YYYY-MM", v.id));
+                    let (y, m) = t.split_once('-').ok_or_else(bad)?;
+                    let (y, m): (i32, i32) = (y.parse().map_err(|_| bad())?, m.parse().map_err(|_| bad())?);
+                    require((1..=12).contains(&m), format!("variant {}: until month", v.id))?;
+                    y * 12 + m - 1
+                }
+            };
+            require(v.wage_mult > 0.0 && v.tfp_mult > 0.0, format!("variant {}: multipliers must be positive", v.id))?;
+            Ok(crate::cluster::Variant {
+                id: v.id.clone(),
+                recipe: r,
+                wage_mult: v.wage_mult,
+                tfp_mult: v.tfp_mult,
+                fx_add: v.fx_capex_share.map_or(0.0, |x| x - recipes[r].fx_capex_share),
+                add_inputs,
+                until,
+            })
+        })
+        .collect::<Result<Vec<_>, ConfigError>>()?;
+    let cluster = crate::cluster::build(&recipes, &goods, &needs, &sectors, labour_groups.len(), labour_groups.iter().position(|g| g == "engineers_scientists_it"), variants);
     // Legacy sector of each recipe's output, and the opening import share of each good (construction FX, D-88).
     let recipe_legacy: Vec<String> =
         recipes.iter().map(|r| e0.sector_names[sectors[goods[r.output].sector.0 as usize].legacy].clone()).collect();
@@ -1903,6 +2009,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
         levers,
         lever_drift,
         paths,
+        cluster,
         core,
         cells,
         opening: raw.opening,
