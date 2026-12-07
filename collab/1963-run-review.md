@@ -26,7 +26,7 @@ year (1963 builds A13). Triage: **builds** (1964 file), **canon** (the user), **
 | R18 | **Against India** (for year-annual): income per head Rs 320 (current) against 1962's Rs 329; with India's current NNP per head rising, the ratio falls again | accept | year-annual to source India's 1963-64 figure and explain (Kerala's real fall plus India's inflation) |
 
 ## Canon choices
-- **C1. The death rate's break (R5).** (a) The 1963 page gives 11.9 per 1,000 and says the series is revised from 1963 (a new life table),
+- **C1. The death rate's break (R5). Decided (user 2026-12-07): (a).** (a) The 1963 page gives 11.9 per 1,000 and says the series is revised from 1963 (a new life table),
   with 1962 restated at about 12 (estimate); the approved 1962 page keeps 16.7 with a note pointing to the revision. (b) Present it as a real
   fall. **Recommended: (a).** A five-point fall in a year would need a cause the world does not have.
 - **C2. The agent's executive measures (R7). Decided (user 2026-12-07):** none is canon. Policy decisions are the user's; the engine flags
