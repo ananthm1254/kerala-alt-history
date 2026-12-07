@@ -1,10 +1,10 @@
 # World State
 
-*As of: **1 January 1963** (approved 2026-12-06; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
+*As of: **1 January 1964** (approved 2026-12-07; the newest 'State at' section below is current) (1757–1947 simulated and approved; see `timeline/1757.md`–`1947.md`). Sections below are the Jan 1757 baseline unless a later section says otherwise; **'State at independence (1947)' overrides everything below it.** The next period is monthly from August 1947 (premise). Population and revenue figures are calibration
 outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts are real history.*
 
 ## Project tooling (not canon)
-- **1963 cycle (2026-12-06), paused at usage limit (user: "continue tomorrow"):** proposal approved; mortality fixes V3-385 to V3-387; June halt answered (package (a), education reform, literacy, clusters, Calicut; `collab/1963-halts.md`); steering run `v3-1963-01_1963-12-steer-s1963` complete to December. Run review done (`collab/1963-run-review.md`; C1-C3 decided). Batch written (year page: batch, Chronology, annual engines, neighbours; no wiki pages, user). **Next:** the user's approval (year-approve), then a year-end data pack for Gemini (user 2026-12-07). Old next: the year page and chronology, wiki, batch. 1964 builds file has A11-A22 (poverty via a Gemini design).
+- **1963 cycle (2026-12-07), approved (user: "approve as recommended"):** run `v3-1963-01_1963-12-steer-s1963` (the rerun after V3-388) approved (`runs/v3-approved/1963-12`, backed up in `C:/Users/anant/kerala-video/v3-approved/1963-12`; December 1962 re-stepped and re-approved, the old state in `runs/v3-approved/_archive/1962-12-r2`); indicators appended; "State at 1 January 1964" below; Act papers for Acts 8, 18, 19, 23 and 24. Run review `collab/1963-run-review.md`. **Next:** the Gemini handover pack (user), then the build session on `collab/BUILDS-BEFORE-1964.md` (D2 first: from 1964 Gemini writes the narrative), then the 1964 kickoff.
 - **1963 build session (2026-12-06, overnight), mostly done:** `collab/BUILDS-BEFORE-1963.md`. Done: the Neon structural design W1-W5 (FX priority waterfall and crisis levers; Plan project ledger, financing and Provident Fund; 1960s path and era gates; bounded policy TFP; tests T1-T10; package presets), the reserve and crawl fixes, A3-A6, A8-A11, A13, A15, A16, A18. Left: A1 (every rationed good), A7 (corporation tax needs a pricing change), A14 (no verified 1962 loan book), A2 (Gemini design pending); the full suite (stopped by low memory). Look-ahead 1963-72: size 1 2.4% a year, package (a) 4.2%, (b) 4.0%, (c) 3.8%; reserves pile up to 12-25 months under the packages (a halt question). **Next:** the full suite, then the 1963 kickoff.
 - **1962 cycle (2026-12-06), approved (user: "approve as recommended"):** run `v3-1962-01_1962-12-steer-s1962` approved (`runs/v3-approved/1962-12`, backed up in `C:/Users/anant/kerala-video/v3-approved/1962-12`); indicators appended; "State at 1 January 1963" below; Act papers for the Land Reforms and Finance Acts. **Next:** the 1963 build session on `collab/BUILDS-BEFORE-1963.md` (A12 the Third Plan's structural package first), then the 1963 kickoff.
 - **1961 cycle (2026-11-22), approved (user: "Ok continue, approve as recommended"):** run `world-1961-01_1961-12-steer-s1961` approved (`world_approved`); indicators appended; "State at 1 January 1962" below; Act papers for Acts 20 and 23. **Next:** the build session on `collab/BUILDS-BEFORE-1962.md` (A1-A9, C1-C22, D1, M1-M6; skill year-builds), then the 1962 kickoff from `world-1961-01_1961-12-steer-s1961/world_approved`, with the Land Reforms Bill's shock copied into `sim/steer/1962.yaml`.
@@ -155,6 +155,46 @@ outputs from run `init-1757-s1757` (see `state/initial-1757.yaml`); other facts 
 - **Monsoon 1757:** -11.1%, rice index 0.93, no famine mortality.
 - **Population, Jan 1758:** Travancore 1.036 M, Cochin 0.251 M, Malabar 1.029 M, Canara(S) 0.264 M.
 - The Zamorin is weakened but holds Calicut and Malabar; Hyder remains the larger threat from 1763-66.
+
+## State at 1 January 1964 (approved 2026-12-07; batch 1963, run v3-1963-01_1963-12-steer-s1963, Core v3 with the Rust engine; the year page's Chronology)
+*Figures are the Rust engine's. The run is the rerun after V3-388 (the hydro reservoir); November-December 1962 were re-stepped and approved with it (1962 GDP Rs 761.9 crore).*
+- **Government:** Maharaja Chithira Thirunal; PM Pattom A. Thanu Pillai (KSC), at the head of the KSC-League coalition, **88 of 160**. No fall, split, death or by-election in 1963; the Cabinet is unchanged.
+  - **Opinion:** approval **34.8%** (Dec; 38.5% in January); vote intention **KSC 39.9%, CPK 32.8%**.
+  - **Legislation:** **42 Acts** in 1963 (Act 35, a backbencher's Kudikidappukar Bill adopted by the engine, is not canon: C3). The Acts with effects:
+    - the [[Kerala General Sales Tax Act 1963]] (Act 8; in force 1 April: multi-point at 4%, single-point 5-12% on selected goods); Act 2 (3% for March only) superseded;
+    - the [[Kerala Finance (No. 2) Act 1963]] (Act 18): the general sales tax 4% to 5.5%, income and agricultural income tax up a fifth, from September;
+    - the [[Kerala Employees' Provident Fund Act 1963]] (Act 19): 12% of wages, **15% from January 1964**, lent to the Treasury;
+    - the Customs Tariff (Amendment) Act (Act 20): a general tariff of 20%;
+    - the Kerala Industrial Development Bank Act (Act 21): Rs 600 lakh a year to exporters;
+    - the [[Kerala Senate (Amendment) Act 1963]] (Act 22): Travancore 16, Cochin 4, Malabar 12, Canara 3 from the March 1965 renewal;
+    - the [[Kerala Land Reforms (Amendment) Act 1963]] (Act 23): hutment dwellers protected from eviction; a right to buy the homestead from 1 January 1965;
+    - the [[Kerala Education (Amendment) Act 1963]] (Act 24): free and compulsory schooling to 14, no high-school fees (October 1963), one curriculum, unaided schools to take aid or pass to the Government by June 1966;
+    - the University of Calicut Act (Act 26): from June 1965.
+- **Senate of Kerala:** unchanged in 1963 (KSC 34, CPK 9, IND 3, TMK 2, KML 2). The next half renewal, in March 1965, is the first on the 1961 census split.
+- **Constitution and what is due:** amendments need two thirds of the House; the reserved seats lapse on 25 September 1971; the delimitation on the 1961 census for the 1966 general election.
+- **Food:** the [[Kerala National Food Security Corporation]] had **Rs 169 lakh** in cash and no debt in December, losing about Rs 25 lakh a month on handling. It borrows from the banks when the cash runs out (spring 1964; a halt at Rs 1,200 lakh of debt).
+- **Planning:** the [[Second Five-Year Plan (Kerala)]] ended on 31 July 1963. The [[Third Five-Year Plan (Kerala)]] runs from 1 August 1963 to July 1968: **Rs 42,566 lakh** (about 8% of GDP); roads and transport 18%, hydro 14%, thermal 12%, irrigation 14%, schools 13%, hospitals 9%, public factories 8%, ports 6%, fertiliser and chemicals 6%. No Third Plan asset was finished in 1963.
+  - **Financing and levers:** the Provident Fund; Western project credit x1.8; an aid consortium (up to 1.5% of GDP; Rs 363 lakh drawn by December); a crawling peg; Bank Rate **5.5%** (from 4.5% in August); banks' Government-paper ratio 25%; a quarter of bank credit directed to modern manufacturing; Reserve Bank lending capped at 1.2% of GDP; technology licensing open; training x1.8. To come: TELK transformers, metal fabrication and tyre lines (January 1964), a free-trade zone (1966), the electronics and garments path (1972).
+  - **Industrial estates** (from January 1964; Rs 450 lakh over three years; the Development Bank's loans, tax holidays, import licences, first call on the Health Department's and the Posts and Telegraphs' purchases): Mangalore (Canara Pharmaceuticals Ltd; Malabar-Canara Chemicals Ltd), Thrissur (Trichur Surgical and Latex Works Ltd), Kalamassery (**KELTRON**, fully state-owned, with private licensed assemblers).
+  - **Education:** the adult literacy programme from October 1963 (4% of illiterate adults a year; about 58,000 new readers by December); college seats growing faster (arts 10%, medicine and technology 8% a year).
+- **Money and budget:**
+  - **Budget ME 1139** (July 1963-June 1964, draft): revenue about Rs 9,034 lakh, spending about Rs 11,452 lakh, deficit 3.1% of GDP.
+  - **Calendar 1963 (Rust Treasury):** revenue Rs 7,654 lakh, spending Rs 10,267 lakh, balance **-3.4% of GDP**; taxes 8.7% of GDP. Public debt Rs 21,187 lakh (27.9% of GDP; external Rs 3,218 lakh; Provident Fund Rs 1,679 lakh).
+  - **The RBK:** reserves **Rs 61.7 crore**, cover **4.1 months** (Dec). The rupee crawls from Rs 1.15 to about Rs 1.163 to the Indian rupee (about Rs 5.54 to the US dollar). Current account -5.0% of GDP. Bank loans +35% in the year.
+- **Economy:** GDP **Rs 760.7 crore** at current prices, Rs 323 a head, **0.82 times India's** (0.71 at the peg).
+  - **Growth:** real **-1.8%** on the engine's measure, about level on a like basis for rice (estimate; 1964 builds A31); real income per head -3.6%. Output rose 3.3% from the first half to the second.
+  - **Prices:** consumer index **440.1** (Dec), +5.9% on the year.
+  - **Poverty and jobs:** poverty **41.0%** (year mean; 40.2% in December); unemployment **7.8%** (year mean; 8.0% in December).
+  - **Rice:** about **0.75 Mt** (Rust paddy x 0.67), in a weak monsoon (1,849 mm June-September).
+  - **Trade:** exports +31%, imports +29% (22.2% and 28.6% of GDP).
+  - **Against the comparators** (2011 PPP, Kerala estimated, chained in real terms from 1963): Kerala about $1,095 a head, against Malaysia $2,660, Korea $1,721, Taiwan $2,463 and India $1,242.
+- **Society:**
+  - Population **23.77 M**; birth rate 33.1, death rate **11.9** per 1,000 on the revised series (C1; 1962 about 12 on the new basis); infant mortality 84; life expectancy 55.3 (men), 53.7 (women).
+  - Literacy 64.9% (adults); ages 7 and over 55.6% (women 45.7%, men 65.4%).
+  - Sport: no major Games in 1963.
+- **Foreign:** Malaysia recognised on its formation (16 Sep), neutral on Konfrontasi with an appeal for talks; the Partial Test Ban Treaty signed (August); Kenya and Zanzibar recognised; condolences on Rajendra Prasad and Kennedy; greetings to Paul VI. India's Gold Control Rules not copied. India's first rocket rose from its own range (Thumba plays no part).
+- **Not canon (flags for 1964):** the engine's minimum-wage rises for coir, plantations and cashew (+10%, Nov-Dec 1963; the cashew one cancelled before the 1964 run) and its ration-price steps (C2).
+- **Gaps:** the 1964 builds (`collab/BUILDS-BEFORE-1964.md`, A1-A31, D1-D2): the engine's own policy steps become flags (A27); Gemini as the narrative side (D2); the rice series break (A31); poverty's measure (A11); the clusters by place (A17-A19); the Senate split and the hutment purchase right in the engines (A22).
 
 ## State at 1 January 1963 (approved 2026-12-06; batch 1962, run v3-1962-01_1962-12-steer-s1962, Core v3 with the Rust engine; the year page's Chronology)
 *From 1962 the economic figures are the Rust engine's (user, 2026-12-05). Several series change basis at the change of engine (1962 run review R5).*

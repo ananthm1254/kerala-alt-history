@@ -1,7 +1,7 @@
 ---
 period: 1963
-status: proposed          # proposal approved 2026-12-06; skeleton -> proposed (year proposal for the user) -> approved
-approved: ""
+status: approved          # proposal approved 2026-12-06; batch approved 2026-12-07 (user: "approve as recommended")
+approved: "2026-12-07"
 summary: ""
 sim_runs: [v3-1963-01_1963-12-steer-s1963, v3-kickoff-1963-s1963, v3-propose-1963-s1963, v3-propose-1963-run, v3-lookahead-1963-to-12]
 months: []   # no month pages from 1960 (user, 2026-11-21): the Chronology
@@ -278,10 +278,10 @@ bishops at the Council's second session); recognition of Kenya and Zanzibar (Dec
 2. The steering run: `python -m kerala_sim.core_v3.year run 1963`, seed 1963. It halts at June and at any major draw, then runs to
    December with `resume --stop-at 1963-12`.
 
-## The 1963 batch (for approval)
+## The 1963 batch (approved)
 *Written by Claude (Opus 5.5), 2026-12-07. Run `v3-1963-01_1963-12-steer-s1963` (seed 1963, real 1963 rain, shocks off; rerun 2026-12-07 after the V3-388 hydro fix, from the
 repaired December 1962). Run review:
-`collab/1963-run-review.md` (R1-R18; C1-C3 decided by the user). Halts: `collab/1963-halts.md`. No wiki pages this year (user, 2026-12-07).*
+`collab/1963-run-review.md` (R1-R18; C1-C3 decided by the user). Halts: `collab/1963-halts.md`. No wiki pages this year (user, 2026-12-07). The batch approved 2026-12-07 (user: "approve as recommended").*
 
 ### What changed after the proposal
 - **Halt 1 (June):** the Third Plan on package (a) from 1 August, with the Finance, Customs Tariff (Amendment), Employees' Provident Fund
@@ -330,20 +330,20 @@ repaired December 1962). Run review:
   flagged for 1964.
 - From 1964 Gemini writes the narrative and Claude runs the engines on it (user, 2026-12-07; 1964 builds D2).
 
-### Decisions for the user
+### Decisions for the user (all approved as recommended, 2026-12-07; user: "approve as recommended")
 1. **The cluster firms' names and founders** (proposed at the June halt, section 9):
    - Mangalore: Canara Pharmaceuticals Ltd and Malabar-Canara Chemicals Ltd, founded by the Konkani, Bunt and Beary trading houses;
    - Thrissur: Trichur Surgical and Latex Works Ltd, founded by Thrissur's bankers, rubber dealers and traders;
    - Kalamassery: KELTRON (state, approved) with private licensed assemblers around it, founded by Kochi's merchant and shipping houses.
 
    They are announced in 1963 and founded from 1964 (the estates' works and the Development Bank's loans start in January 1964).
-   **Recommended: approve as named.**
+   **Recommended: approve as named.** *Approved: the names are canon; the firms are founded from January 1964.*
 2. **Act papers** (skill bill-paper; Acts whose contents were settled at the halt): **the Kerala General Sales Tax Act 1963, the Kerala
    Finance (No. 2) Act 1963, the Kerala Employees' Provident Fund Act 1963, the Kerala Land Reforms (Amendment) Act 1963 and the Kerala
    Education (Amendment) Act 1963.** The Customs Tariff, Development Bank, Senate and Calicut Acts are short and named only.
-   **Recommended: the five listed.**
+   **Recommended: the five listed.** *Approved: the five Act papers are written (skill bill-paper).*
 3. **The batch:** the year page (this batch, the Chronology, the annual engines and the neighbours), and the approved World from the
-   December 1963 state. **Recommended: approve.**
+   December 1963 state. **Recommended: approve.** *Approved: run approved to `runs/v3-approved/1963-12`, indicators appended, State at 1 January 1964 written.*
 
 **Recommended: 1 approve, 2 the five listed, 3 approve.**
 
@@ -376,7 +376,7 @@ repaired December 1962). Run review:
 - 31 Jul (◆): the [[Second Five-Year Plan (Kerala)]] ends.
 - 1 Aug (◆): the Third Plan begins: Rs 42,566 lakh over five years (about 8% of GDP), for roads and transport (18%), hydro and thermal
   power (26%), irrigation (14%), schools (13%), hospitals (9%), public factories (8%), ports (6%) and fertiliser and chemicals (6%).
-  The Kingdom joins the IMF, an aid consortium is formed, Western project credit rises, and the rupee moves to a crawling peg.
+  An aid consortium is formed under the IMF and the World Bank, Western project credit rises, and the rupee moves to a crawling peg.
 - 4-7 Aug (◆): assent to the Appropriation (No. 2) Act (Act 16) and the Finance Act (Act 17), at the rates in force.
 - Aug (R/◆): the Partial Test Ban Treaty is signed in Moscow (5 August), and the Kingdom signs it in August.
 - Aug (◆): the Reserve Bank raises its Bank Rate from 4.5% to 5.5%, requires banks to hold a quarter of their deposits in Government

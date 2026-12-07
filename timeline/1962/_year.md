@@ -383,6 +383,12 @@ halt gives them a voice before the outline.
 Source: run `v3-1962-01_1962-12-steer-s1962`, replayed for the year's totals (run review). The economic figures are the Rust engine's.
 1961 is on the World engine's basis; see the notes.
 
+*Revised 2026-12-07 (user-approved; `state/decisions.md`):* (1) November-December 1962 were re-stepped after the hydro fix (V3-388: the
+power stations draw on their reservoirs; a dry November had idled half the modern factories in December). GDP for 1962 is **Rs 761.9
+crore** (758.9 below), income per head Rs 330, December reserves Rs 56.1 crore and approval 39.9%; the other figures move by less than
+the rounding. (2) The death rate below is on the 1950s schedule; from 1963 the series is revised to the real Kerala path, and 1962 on
+the new basis is about 12 per 1,000 (estimate; 1963 run review C1).
+
 | Engine | 1961 | 1962 | Note |
 |---|---:|---:|---|
 | Population, December (M) | 22.89 | **23.27** | births 771,000, deaths 386,000 |
