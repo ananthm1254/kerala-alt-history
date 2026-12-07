@@ -50,6 +50,7 @@ Items carried from the 1963 builds (deferred by the user, 2026-12-07) come first
 ## Status
 | Item | Status |
 |---|---|
+| A11 | waiting for the Gemini design: prompts (Hydrogen data, then Neon design) in `collab/core-v3/gemini/prompts-2026-12-07-poverty.md`, for the user to send |
 | D2 | done 2026-12-07 (Claude): `tools/gemini_pack.py open|halt|close` (state, trends, levers in force, the Treasury by head, the draft budget, output by sector, money and trade, Plan, society, storylines, flags, the reply format; output by division waits for A36); skill note `.claude/skills/simulate/gemini-narrative.md`; pointers in simulate, year-proposal, run-review, year-research; packs in `collab/core-v3/gemini/packs/` |
 
 ## E. Gemini's answers before the 1964 builds (2026-12-07; `gemini-narrative/1964-pre-resp.md`)
