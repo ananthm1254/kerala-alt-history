@@ -102,6 +102,27 @@ def act_title(title: str, year: int) -> str:
     return f"{base} {year}"
 
 
+_ORD = ("", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth", "Eleventh", "Twelfth")
+
+
+def numbered_act_title(title: str, year: int, prior: list) -> str:
+    """V3-401 (A28): the Act's title numbered in the order of assent within the year. `prior` is the titles of the Acts of the year already assented to. The first Act of a
+    name keeps it; an amending Act then reads '(Second Amendment)', '(Third Amendment)' ...; any other repeat reads '(No. 2)', '(No. 3)' ... before 'Act' ('Kerala Finance
+    (No. 2) Act 1963'). A draft ordinal in the Bill's own title is dropped first, so the order is the assent's, not the draft's."""
+    import re
+    def plain(t: str) -> str:
+        t = re.sub(r" \((?:" + "|".join(o for o in _ORD if o) + r") Amendment\)", " (Amendment)", t)
+        return re.sub(r" \(No\. \d+\)", "", t)
+    base = plain(act_title(title, year))
+    n = sum(1 for t in prior if plain(t) == base)
+    if n == 0:
+        return base
+    if "(Amendment)" in base:
+        return base.replace("(Amendment)", f"({_ORD[n] if n < len(_ORD) else str(n + 1) + 'th'} Amendment)")
+    stem, _, yr = base.rpartition(" Act ")
+    return f"{stem} (No. {n + 1}) Act {yr}" if stem else base
+
+
 def weights(bill: Bill, P: dict) -> np.ndarray:
     """Axis weights for the vote: the issue tags' weights plus the axes the bill actually moves."""
     aw = P["axis_weights"]

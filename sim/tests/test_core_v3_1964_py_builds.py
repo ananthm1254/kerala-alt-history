@@ -215,3 +215,42 @@ def test_a12_a_pinned_bill_keeps_its_own_number_with_the_switch_on():
     sim.state.label = "1964-04"
     sim.legislature.apply_due(sim)
     assert float(sim.levers.at("tax.sales.rate", "1964-04")) == pytest.approx(0.05)
+
+
+# ---------------------------------------------------------------- A28
+def test_a28_numbered_act_title_in_order_of_assent():
+    from kerala_sim.legislature.bills import numbered_act_title as nat
+    assert nat("Kerala Irrigation (Amendment) Bill, 1964", 1964, []) == "Kerala Irrigation (Amendment) Act 1964"
+    assert nat("Kerala Irrigation (Third Amendment) Bill, 1964", 1964, []) == "Kerala Irrigation (Amendment) Act 1964"      # the draft ordinal is dropped: assent order rules
+    prior = ["Kerala Irrigation (Amendment) Act 1964"]
+    assert nat("Kerala Irrigation (Amendment) Bill, 1964", 1964, prior) == "Kerala Irrigation (Second Amendment) Act 1964"
+    prior += ["Kerala Irrigation (Second Amendment) Act 1964"]
+    assert nat("Kerala Irrigation (Second Amendment) Bill, 1964", 1964, prior) == "Kerala Irrigation (Third Amendment) Act 1964"
+    assert nat("Kerala Finance Bill, 1964", 1964, ["Kerala Finance Act 1964"]) == "Kerala Finance (No. 2) Act 1964"
+    assert nat("Kerala Finance Bill, 1964", 1964, ["Kerala Finance Act 1964", "Kerala Finance (No. 2) Act 1964"]) == "Kerala Finance (No. 3) Act 1964"
+    assert nat("Kerala Buildings (Lease and Rent Control) (No. 2) Bill, 1964", 1964, []) == "Kerala Buildings (Lease and Rent Control) Act 1964"
+    assert nat("Kerala Finance Bill, 1965", 1965, ["Kerala Finance Act 1964"]) == "Kerala Finance Act 1965"                  # another year: no number
+
+
+def _assent_two(on):
+    """The kernel's own budget Finance Bill and a pinned Finance Bill of the same year, both assented to."""
+    sim = load()
+    sim.state.label = "1964-02"
+    sim.levers.set("leg.act_titles.on", on, "1964-01")
+    sim.legislature.leg.v3_act_titles = bool(on)
+    k = sim.legislature.leg
+    import numpy as np
+    from kerala_sim.legislature import bills as B
+    for key in ("fin-a", "fin-b"):
+        b = B.Bill(key=key, title="Kerala Finance Bill, 1964", kind="finance", tags=["tax"], priority=1, urgency=0.5, controversy=0.1, clauses=3)
+        b.status, b.stage = "open", "assent"
+        k.bills[key] = b
+        k.order.append(key)
+        k._assent(b, "1964-03-10", np.random.default_rng(1))
+    return [k.bills[x].act_title for x in ("fin-a", "fin-b")]
+
+
+@needs
+def test_a28_two_finance_acts_never_share_a_title_and_the_off_path_is_the_old_title():
+    assert _assent_two(1) == ["Kerala Finance Act 1964", "Kerala Finance (No. 2) Act 1964"]
+    assert _assent_two(0) == ["Kerala Finance Act 1964", "Kerala Finance Act 1964"]

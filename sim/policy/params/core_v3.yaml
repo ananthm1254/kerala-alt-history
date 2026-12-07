@@ -8832,3 +8832,11 @@ levers:
     tier: calibration
     unit: "map parameter to the assumed real base"
     value: {"tax.sales.rate": 0.02}
+  leg.act_titles.on:
+    note: "V3-401 (1964 builds A28): 1 = Acts are titled in the order of assent within the year: the first of a name keeps it, a repeat amending Act reads (Second Amendment), (Third Amendment), any other repeat (No. 2), (No. 3) (the engine's own budget Finance Act and a pinned Finance Bill no longer share a title). 0 = the title from the Bill (approved years replay). From 1964-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1964-01
+      value: 1
