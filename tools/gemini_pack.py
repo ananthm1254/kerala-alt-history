@@ -272,6 +272,30 @@ def sector_output(run_dir: Path, months: list[str]) -> dict | None:
     return dict(zip(SECTORS, tot)) if tot else None
 
 
+def by_division(M: dict, ms: list[str]) -> str:
+    """Output (sum) and plant jobs (last month) by the engine's five divisions, with the two Malabars merged as v3's Malabar (A36)."""
+    names, tot, jobs = None, None, None
+    for m in ms:
+        bp = (M[m].get("rs") or {}).get("by_place") or {}
+        if not bp.get("output_nom"):
+            continue
+        names = bp["names"]
+        o = [float(x) for x in bp["output_nom"]]
+        tot = o if tot is None else [a + b for a, b in zip(tot, o)]
+        jobs = [float(x) for x in bp.get("employment") or []]
+    if not tot:
+        return "Output by division: not in this run's output (from 1964, builds A36); population by division is below.\n"
+    s = sum(tot) or 1.0
+    rows = ["| Division | Gross output (sum) | Share | Plant jobs (last month) |", "|---|---:|---:|---:|"]
+    for i, n in enumerate(names):
+        rows.append(f"| {str(n).replace('_', ' ').title()} | {fmt(tot[i])} | {100 * tot[i] / s:.1f}% | {fmt(jobs[i] if i < len(jobs) else None)} |")
+    mal = [i for i, n in enumerate(names) if "malabar" in str(n)]
+    if len(mal) > 1:
+        rows.append(f"| (Malabar, both parts) | {fmt(sum(tot[i] for i in mal))} | {100 * sum(tot[i] for i in mal) / s:.1f}% | "
+                    f"{fmt(sum(jobs[i] for i in mal if i < len(jobs)))} |")
+    return "Output by division (gross output at the month's prices, by plant location; jobs are plant jobs, not public posts):\n\n" + "\n".join(rows) + "\n"
+
+
 def rs_sum(M: dict, key: str) -> float | None:
     v = [num((M[m].get("rs") or {}).get("out", {}).get(key)) for m in M]
     v = [x for x in v if x is not None]
@@ -342,7 +366,7 @@ def year_detail(run_dir: Path, prev_dir: Path | None, label: str, upto: str = "9
         out += [f"| {SECTOR_LABELS.get(k, k)} | {fmt(v)} | {100 * v / tot:.1f}% | {pct(v, (s0 or {}).get(k)) if len(ms) == 12 else '-'} |"
                 for k, v in s.items()]
         out.append("")
-    out.append("Output by division: not yet in the engine's output (1964 builds A36); population by division is below.\n")
+    out.append(by_division(M, ms))
     # Other economic figures
     o = lambda k: num(rs_last(M, k))
     out += ["**Money, prices, trade, investment (end of period unless a sum)**\n",
