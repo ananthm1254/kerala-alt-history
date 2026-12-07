@@ -12,7 +12,7 @@ months: []   # no month pages from 1960 (user, 2026-11-21): the Chronology
 *Written by Claude (Opus 5.5), 2026-12-07. The first year with Gemini writing the narrative (user, 2026-12-07): the storyline, the real
 events and the Acts came from Gemini's answers (`gemini-narrative/1964-*-resp.md`, mapped in `collab/1964-gemini-map.md`), and the
 engines ran on them. Run `v3-1964-01_1964-12-steer-s1964` (seed 1964, rerun r3 after the review). Run review: `collab/1964-run-review.md`
-(R1-R14, C1-C2).*
+(R1-R14, C1-C2). Gemini's reading of the year: `gemini-narrative/1964-close-resp.md`.*
 
 ### What changed after the proposal
 - **The Provident Fund fix (kickoff, V3-456):** the 15% contribution fell on all wages in the engine. It now covers organised wages only,
@@ -33,7 +33,7 @@ engines ran on them. Run `v3-1964-01_1964-12-steer-s1964` (seed 1964, rerun r3 a
 ### The year in brief
 - **Politics:**
   - The coalition was under strain in the spring and recovered in the second half. Approval rose from 35.1% in January (34.4% at its
-    June low) to 39.0% in December. By November the KSC led the CPK 40.7% to 32.5%.
+    June low) to 39.0% in December. By December the KSC led the CPK 40.9% to 32.4%.
   - The Speaker, P. T. Madhavi, died in January, and K. A. Kunhan was elected Speaker. G. Jacob Chacko (KSC) held Neyyattinkara at the
     July by-election.
   - 36 Acts were passed, among them the Finance Act, the Municipal Corporations Act (Kozhikode and Cochin corporations) and the Cochin
@@ -65,7 +65,8 @@ engines ran on them. Run `v3-1964-01_1964-12-steer-s1964` (seed 1964, rerun r3 a
 - The Kongad by-election falls in 1965. The Tokyo Olympics team (canon: Kerala has its own Olympic committee) is drawn at approval.
 
 ### Decisions for the user
-1. **The death rate (C2):** keep 8.4 with a note that the series is recalibrated from 1964, as decided in A13 (a). **Recommended: keep.**
+1. **The death rate (C2):** keep 8.4 with a note that the series is recalibrated from 1964, as decided in A13 (a); ease it towards 10-11
+   from 1965 (builds E1). **Recommended: keep** (Gemini agrees).
 2. **Act papers** (skill bill-paper) for the Acts whose contents were settled at a halt: **the Kerala Municipal Corporations Act 1964 and
    the Cochin Free-Trade Zone Authority Act 1964.** The Finance Act changed no rates and is named only. **Recommended: the two listed.**
 3. **The batch:** this page, and the approved World from the December 1964 state. **Recommended: approve.**

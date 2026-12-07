@@ -34,3 +34,24 @@ year"). Their history and sources are in `collab/BUILDS-BEFORE-1964.md` (same it
 ## Status
 | # | Status |
 |---|---|
+
+## E. From Gemini's 1964 close (`gemini-narrative/1964-close-resp.md`; user 2026-12-07: "we can take those up for next year")
+Its 1965 storyline, events (Act 23 from January, the Senate renewal, Calicut, the local polls, the Indian drought, the war, Singapore) and
+decisions are inputs for the 1965 open, mapped in `collab/1965-gemini-map.md` after the open pack. Its decisions 1-7 (the RBK's reply to the
+RBI's February rise, the family-planning ramp, the bund and reservoirs, the income tax Bill, local-body finance and the polls, the
+Minimum Wages Committee and food, diplomacy) go to the 1965 proposal. The builds it asks for:
+- **E1. The death rate (run review C2; Gemini: adopt for 1964, ease in 1965):** ease `health.recal_m`/`recal_f` so the crude death
+  rate sits nearer 10-11 without pulling life expectancy far below 61. Policy-free calibration; a dated change from 1965-01.
+- **E2. The 1965 war and aid (Gemini Q2):** check what the World-event channel does to `aid.scale` and Western credit in September 1965
+  (the lever table already dates `aid.scale` 0.8 from 1965-09). For a neutral Kingdom: keep the consortium's credit, pass India's trade
+  and food disruption through. A canon choice for the proposal with Claude's recommendation.
+- **E3. Income tax look-ahead (Gemini Q3):** after A11, a 1965-68 look-ahead with agricultural income tax (i) on its own estate
+  schedule and (ii) merged into the five slabs: household tax revenue, deficit, A11 poverty. Into `options-1965.md`.
+- **E4. Strain after B2 (Gemini Q4):** with B2 built, the risk at January 1965 and through the March Senate renewal; into
+  `options-1965.md`.
+- **E5. Completions in 1965 (Gemini Q5):** list the Third Plan power, road, hospital and cluster assets the Plan ledger commissions in
+  1965, so the chronology can name them (a pack section).
+- **E6. Pack figures that disagree (Gemini Q1):** section 1 of the close pack gave imports Rs 24,680 lakh and loans Rs 11,972 lakh;
+  sections 2 and 6 gave Rs 24,022 lakh and Rs 13,343 lakh. Imports: 24,680 adds the turnkey machinery that construction projects pay
+  abroad (V3-291); Rust's trade figure is 24,022. Loans: section 1 is v3's record (`r["loans"]`), and the annual table is Rust's
+  banks' total. Rust's figures win; make section 1 read Rust's and label the machinery.
