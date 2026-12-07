@@ -373,7 +373,7 @@ def year_detail(run_dir: Path, prev_dir: Path | None, label: str, upto: str = "9
             "| Figure | Value |", "|---|---:|",
             f"| Consumer prices, 12-month change | {fmt(100 * o('cpi_yoy')) + '%' if o('cpi_yoy') is not None else '-'} |",
             f"| Wage index | {fmt(o('wage_index'))} |",
-            f"| Bank Rate (Rust's base; v3's decided level is one point lower until A24) | {fmt(100 * o('bank_rate')) + '%' if o('bank_rate') is not None and o('bank_rate') < 1 else fmt(o('bank_rate'))} |",
+            f"| Bank Rate (the RBK's decided rate; Rust's internal base is one point higher) | {fmt(100 * (o('bank_rate') - 0.01)) + '%' if o('bank_rate') is not None and o('bank_rate') < 1 else fmt(o('bank_rate'))} |",
             f"| Deposit rate | {fmt(100 * o('deposit_rate')) + '%' if o('deposit_rate') is not None and o('deposit_rate') < 1 else fmt(o('deposit_rate'))} |",
             f"| Household saving rate, December | {fmt(100 * o('saving_rate')) + '%' if o('saving_rate') is not None and o('saving_rate') < 1 else fmt(o('saving_rate'))} |",
             f"| Investment (sum) | {fmt(rs_sum(M, 'investment'))} |",
@@ -502,6 +502,7 @@ def pack_close(year: int, run_dir: Path) -> str:
         "## 4. The chronology\n", section(page_txt, "Chronology") or "_(not written yet)_\n",
         "## 5. The engine's flags this year\n", engine_flags(run_dir / "snapshots" / f"{year}-12" / "sim.pkl", year),
         "## 6. The economy and society in detail\n", year_detail(run_dir, prev_run(year - 1), str(year)),
+        *([f"## 6A. Answers to Gemini's last questions, and Claude's options\n", opts.read_text(encoding="utf-8") + "\n"] if (opts := ROOT / "collab" / "core-v3" / "gemini" / f"options-{year}-12.md").exists() else []),
         REPLY_FORMAT.replace("the period's", f"the close of {year} and the opening of {year + 1}'s"),
     ])
 
