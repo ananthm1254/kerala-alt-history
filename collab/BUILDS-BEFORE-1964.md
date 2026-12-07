@@ -28,7 +28,7 @@ Items carried from the 1963 builds (deferred by the user, 2026-12-07) come first
 | A20 | **Education's money and the school reform**: the education core's budget heads are held, not posted, so the literacy campaign, the fee abolition and college seats cost the Treasury nothing except the steer's `spend` items (posted by hand at the June halt). Post them. Also: an unaided-school sector (Rust `private_schools_colleges`) that the Education (Amendment) Act 1963 closes (conversion to aided by June 1966); compulsory schooling to 14 raising enrolment; a curriculum-quality lever for the School Curriculum Committee's common curriculum (from 1966-67); the aided managements' agitation index reading the Act | schools, budget, politics | items 1-3 |
 | A21 | **Universities**: the University of Calicut (from June 1965) and college seats by division; the Plan's `schools` head is school places only, college seats grow with the Plan index and `education.seat_growth` (raised at the June halt) | higher education | item 8 |
 | A22 | The Senate's seat split (the Senate (Amendment) Act, March 1965 renewal) and the hutment purchase right (`land.hutment.*`, from 1965) read by the engines | the Senate, land | 1963 proposal C2, C3 |
-| A23 | **Industrial agglomeration** (user 2026-12-06: "clusters should attract some set of these factories to a region which has more of these we can have gemini design the structure before 1964"): new plant of related lines is drawn to taluks that already have more of them (location choice by relatedness, suppliers, skills, power, ports, industrial estates; a capped localisation productivity effect; the electronics starter effect, A19). Today a new plant goes "with the recipe's other plant" and only consumer services cluster. **Route:** a Neon design first (prompt `collab/core-v3/gemini/NEON-CLUSTERS.md`, not yet sent), then the build, with A17 and A18 | the clusters grow by themselves | user |
+| A23 | **Industrial agglomeration** (user 2026-12-06: "clusters should attract some set of these factories to a region which has more of these we can have gemini design the structure before 1964"): new plant of related lines is drawn to taluks that already have more of them (location choice by relatedness, suppliers, skills, power, ports, industrial estates; a capped localisation productivity effect; the electronics starter effect, A19). Today a new plant goes "with the recipe's other plant" and only consumer services cluster. **Route:** the Neon design is in (`collab/core-v3/gemini/raw/neon-answers-6.md`, 2026-12-07): an `econ-cluster` module, off by default (`cluster.on`), between econ-spatial, econ-firms and econ-prod; a relatedness matrix built from the recipes (I-O, labour, inputs, buyers); a conditional-logit plant location over taluks on the existing travel-time matrix `ss.tau`; lagged localisation TFP (elasticity 0.025-0.065, capped +24.6%); five Plan-halt policies (estate, designation, site tax holiday, anchor company, supplier programme); the starter-capability stock for the 1970s lines; era limits (Mangalore a seasonal lighterage port until 1974, the Malabar grid). Its test table is cut off after six tests. Build it with A17 and A18; it must replace or sit with the present `drift_clusters` (services) in econ-spatial | the clusters grow by themselves | user |
 | A24 | Rust's Bank Rate is the v3 lever as a delta on Rust's own default, so it reads one point above v3's level (6.5% against the decided 5.5% in 1963); report Rust's rates on v3's base (or rebase the default) so pages and halt cards quote one figure | rates on the pages | 1963 run review R2 |
 | A25 | `year_annual.py` gives 1962's rice as 82,291 t: the 1962 months file has no `annual_rs` (replayed in memory); read the approved 1962 figure (about 0.87 Mt) or rebuild the months file | the year table | 1963 run review R4 |
 | A26 | Literacy has two owners: the society core's yearly adult literacy (published, the approved series) does not read the education core's stock, which the literacy campaign moves; give it one owner | the literacy campaign shows on the pages | 1963 run review R6 |
@@ -50,3 +50,22 @@ Items carried from the 1963 builds (deferred by the user, 2026-12-07) come first
 ## Status
 | Item | Status |
 |---|---|
+
+## E. Gemini's answers before the 1964 builds (2026-12-07; `gemini-narrative/1964-pre-resp.md`)
+**Priority order (Gemini's, to be confirmed by the user):** (1) D2, A27, A16b, A12, A28, A15, A29, A24, A25, A26, A31; (2) A17-A19 with A23,
+A11, A8, A2, A10, A14, A9, A20; (3) A22 and A21 (deadline: before the 1965 run), A7, A13, A3-A6; (4) A1 (before the November 1965 local
+elections) and D1.
+
+**New items it proposes (for the user):**
+- **A32. Food agitation trigger:** an open-market rice spike or a ration cut turns into food agitations (hartals, justice) and an emergency
+  halt (Long-range C, 1964-66).
+- **A33. Coalition and backbench strain:** defection risk that rises with specific Acts (Acts 23 and 24) and community grievances (the
+  Church, the NSS), wired to floor revolts and no-confidence, in place of rare binary split draws.
+- **A34. The 1965 local elections and the 1966 delimitation:** five-year local polls due November 1965 (Calicut and Cochin corporations on
+  the 1961 census) and the 160-seat House map on the 1961 census for the 1966 election.
+- **A35. Repatriates:** small returnee flows (Ceylon 1964 and 1974) into taluk population and rehabilitation spending (Long-range E).
+
+**Checked by Claude:** its levers for the 1964 Acts exist (`bank.di_coverage`, `bank.ss_rate`, `bank.branch_growth`, `fsc.grant_lakh`,
+`ration.wheat_*`, `fdi.ftz`, `india.q_bar`, `credit.dfi.lakh_pa`) except `hh.save_ext_on` (A8). Its real-world dates are for the 1964
+year-research to verify (the Southern Food Zone's end in November it marks unsure itself). The Mahé question with India fits canon (the
+enclave passed to India in 1954).
