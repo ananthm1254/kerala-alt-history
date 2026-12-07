@@ -1,6 +1,6 @@
 ---
 name: year-builds
-description: The build session between two years — work down collab/BUILDS-BEFORE-YYYY.md (the fixes and builds the last year's run, halts and review found): for each item a short design if needed, the build, its levers as dated parameters, a logged assumption, a test and a status mark; then the full test suite, a short backtest of the effects, and a commit, so the next year (skill simulate) starts on finished engines. Use when the user asks to start the builds, "/year-builds 1960", or "work the builds file".
+description: The build session between two years — work down collab/BUILDS-BEFORE-YYYY.md (the fixes and builds the last year's run, halts and review found): for each item a short design if needed, the build, its levers as dated parameters, a logged assumption, a test and a status mark; then a short test check, a short backtest of the effects, and a commit, so the next year (skill simulate) starts on finished engines. Use when the user asks to start the builds, "/year-builds 1960", or "work the builds file".
 argument-hint: <the year the builds are for, e.g. 1960>
 ---
 
@@ -59,8 +59,8 @@ session. Model: `collab/BUILDS-BEFORE-1960.md` (sections A must-do, B halt machi
   `collab/core-v3/gemini/prompts-*.md`.
 
 ## At the end
-- The **full test suite** once (from `sim/`: `../.venv/Scripts/python -m pytest tests -q -n auto --dist loadgroup`; ask first if the user
-  is running tests elsewhere). Never loosen a test to pass.
+- **A short check**, not the full suite (user, 2026-12-07: "a hobby project", light testing): from `sim/`, the mode-0 test and the year's build test files with `-n 6` (never -n auto). Each item has one quick effects test, and `cargo test` covers only the crates touched. Don't bisect old failures: note them.
+  Never loosen a test to pass.
   Legacy World-engine tests (the World no longer runs years) are skipped by default: `sim/tests/legacy_tests.txt`, read by `conftest.py`;
   `KSIM_LEGACY_TESTS=1` runs them (user, 2026-12-06). A new test of a World-only module goes on that list.
 - A **short backtest** of the effects from the last approved World (e.g. `sim/tools/pilot_run.py`, or an in-memory loop of `runner.run`
