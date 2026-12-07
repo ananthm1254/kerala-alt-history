@@ -566,3 +566,49 @@ def test_a20_a_cut_fee_compensation_raises_the_managements_agitation_which_feeds
     paid, cut = _edu("1966-03"), _edu("1966-03", comp=0.0)
     assert cut.state.hist["edu_agit"] > paid.state.hist["edu_agit"] + 0.4
     assert S.compute(cut, cut.legislature.leg)["risk"] > S.compute(paid, paid.legislature.leg)["risk"]
+
+
+# ---------------------------------------------------------------- A21 (V3-435)
+def _college(calicut, months=14, start=(1965, 4)):
+    sim = load()
+    sim.levers.set("education.calicut.on", calicut, "1965-06")
+    y, mo = start
+    for _ in range(months):
+        sim.state.label = f"{y}-{mo:02d}"
+        sim.m = {"posts": []}
+        sim.education.step(sim)
+        sim.education.after(sim)
+        mo += 1
+        if mo > 12:
+            y, mo = y + 1, 1
+    return sim
+
+
+@needs
+def test_a21_calicut_university_lifts_malabar_and_canara_college_seats_from_june_1965():
+    on, off = _college(1), _college(0)
+    d_on, d_off = on.m["education"]["college_div"], off.m["education"]["college_div"]
+    for k in ("arts", "tech", "med"):
+        assert d_on[k]["malabar"] > d_off[k]["malabar"] * 1.02 and d_on[k]["canara"] >= d_off[k]["canara"]
+        assert abs(d_on[k]["travancore"] - d_off[k]["travancore"]) < 1e-9 * max(d_off[k]["travancore"], 1.0)
+    assert on.education.col["arts"]["seats"] > off.education.col["arts"]["seats"]       # the aggregate follows the divisions
+    assert abs(sum(d_off["arts"].values()) - off.education.col["arts"]["intake"] * off.education.col["arts"]["seats"]) < 1e-6
+
+
+@needs
+def test_a21_the_university_costs_the_treasury_from_june_1965_only():
+    before = _college(1, months=2)                                                       # 1965-04, 05
+    after = _college(1, months=3)                                                        # ... 06
+    assert before.m["education"]["heads"]["university"] == 0.0
+    assert abs(after.m["education"]["heads"]["university"] - (40.0 + 30.0) / 12.0) < 1e-9
+    assert after.state.hist["edu_university"]["calicut"]["divisions"] == ["malabar", "canara"]
+
+
+@needs
+def test_a21_off_path_keeps_the_single_aggregate_index():
+    sim = load()
+    sim.levers.set("education.div_seats.on", 0, "1964-01")
+    sim.state.label = "1965-07"
+    sim.m = {"posts": []}
+    sim.education.step(sim)
+    assert "div" not in sim.education.col["arts"]

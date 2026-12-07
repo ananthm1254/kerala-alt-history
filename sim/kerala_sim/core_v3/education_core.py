@@ -287,7 +287,10 @@ class EducationCore:
         for k in self.streams:
             c = self.col[k]
             c["ring_seat"].append(self.plan_idx)
+            seats_old = c["seats"]
             c["seats"] *= 1.0 + float(gcol[k]) / 12.0 * c["ring_seat"].pop(0)
+            if "education.div_seats.on" in sim.levers.t and float(L("education.div_seats.on")) > 0.0:       # V3-435 (A21): college seats by division; the University of Calicut from June 1965
+                self._div_seats(sim, k, c, seats_old)
             c["intake_now"] = c["intake"] * c["seats"]
             c["ring_in"].append(c["intake_now"] / 12.0)
             c["grad"] = c["ring_in"].pop(0) * (c["out"] / c["intake"])       # outturn = intake x the 1961 pass ratio, lag later
@@ -462,6 +465,21 @@ class EducationCore:
         h["edu_gdp_idx"] = float(np.mean(self.gdp_ring)) / self.gdp_base if hasattr(self, "gdp_base") else 1.0
         self.lit_ratio = self.lit_ratio_new                                      # the literacy other cores read next month (lagged: month 1 is the cutover value)
 
+    def _div_seats(self, sim, k: str, c: dict, seats_old: float) -> None:
+        """V3-435 (A21, `education.div_seats.on`, from 1964-01): the stream's college intake by division (travancore, cochin, malabar, canara; shares `education.div_seats.share`, ESTIMATES): each grows at the
+        stream's growth this month (the factor the aggregate just grew by) plus, from the University of Calicut's start (`education.calicut.from`, June 1965; Act 26 of 1963), `education.calicut.boost` a year
+        in Malabar and Canara (colleges affiliated to the new University and new ones opened). The aggregate seats index is then the sum of the divisions, so the boost raises outturn and the heads' seat cost."""
+        L = sim.L
+        if "div" not in c:
+            sh = np.asarray(L("education.div_seats.share")[k], float)
+            c["div"] = sh / sh.sum() * c["intake"] * c["seats"] / (c["seats"] / seats_old)             # the intake the month began with, split by the shares
+        gr = c["seats"] / seats_old - 1.0
+        extra = np.zeros(4)
+        if "education.calicut.on" in sim.levers.t and float(L("education.calicut.on")) > 0.0 and sim.state.label[:7] >= str(L("education.calicut.from")):
+            extra[2:4] = float(L("education.calicut.boost")) / 12.0
+        c["div"] = c["div"] * (1.0 + gr + extra)
+        c["seats"] = float(c["div"].sum() / c["intake"])
+
     def _heads(self, sim) -> None:
         """V3-434 (A20, `education.heads.on`, from 1964-01): the budget heads the core used to hold are posted to the Treasury (hist `edu_heads_lakh`, read by legislature_core.apply_due next month with the Acts'
         spending): the adult literacy campaign (new readers x `education.cost.campaign_rs`), the compensation grant to aided managements for the abolished high-school fees
@@ -488,13 +506,21 @@ class EducationCore:
                 h["edu_unaided"] = {"month": s.label, "teachers": n_un, "aided": n_un * tk, "government": n_un * (1.0 - tk)}
                 self.aided_share = min(1.0, self.aided_share + n_un * tk / max(float(self.T.sum()), 1e-9))
             conv = n_un * self.w_unit * float(h.get("pay_idx", 1.0))
-        heads = {"campaign": camp, "fee_compensation": comp, "college_seats": seats, "unaided_conversion": conv}
+        uni = 0.0
+        if "education.calicut.on" in sim.levers.t and float(L("education.calicut.on")) > 0.0 and s.label[:7] >= str(L("education.calicut.from")):
+            y0 = str(L("education.calicut.from"))
+            first = (int(s.label[:4]) * 12 + int(s.label[5:7])) - (int(y0[:4]) * 12 + int(y0[5:7])) < 12
+            uni = float(L("education.calicut.annual_lakh")) / 12.0 + (float(L("education.calicut.setup_lakh")) / 12.0 if first else 0.0)
+            h["edu_university"] = {"calicut": {"from": y0, "divisions": ["malabar", "canara"], "cost_lakh_month": uni}}
+        heads = {"campaign": camp, "fee_compensation": comp, "college_seats": seats, "unaided_conversion": conv, "university": uni}
         h["edu_heads_lakh"] = float(sum(heads.values()))
         mm = int(dl[:4]) * 12 + int(dl[5:7]) - (int(s.label[:4]) * 12 + int(s.label[5:7]))
         run_up = max(0.0, 1.0 - max(mm, 0) / 12.0) if mm >= 0 else 0.0
         short = max(0.0, 1.0 - float(L("education.comp_grant_lakh")) / max(float(L("education.comp_due_lakh")), 1e-9))
         h["edu_agit"] = float(min(1.0, max(0.0, float(L("education.agit.apol_k")) * self.apol_sum + float(L("education.agit.fee_loss")) * short + float(L("education.agit.deadline")) * run_up)))
         sim.m["education"]["heads"] = {**heads, "total": h["edu_heads_lakh"], "agitation": h["edu_agit"]}
+        if all("div" in self.col[k] for k in self.streams):
+            sim.m["education"]["college_div"] = {k: {d: float(v) for d, v in zip(("travancore", "cochin", "malabar", "canara"), self.col[k]["div"])} for k in self.streams}
 
     def _publish(self, sim, n_new, el) -> None:
         L, m = sim.L, sim.m

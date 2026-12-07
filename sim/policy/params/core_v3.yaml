@@ -9139,3 +9139,59 @@ levers:
     changes:
     - from: 1964-01
       value: 0.2
+  education.div_seats.on:
+    note: "V3-435 (1964 builds A21): 1 = college seats by division (Travancore, Cochin, Malabar, Canara) from 1964-01, so the University of Calicut's effect can fall on the Malabar and Canara colleges; the aggregate seats index is then the sum of the divisions. 0 = the single aggregate index as before"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1964-01
+      value: 1
+  education.div_seats.share:
+    note: "V3-435 (A21): each division's share of the 1964 college intake by stream, order Travancore, Cochin, Malabar, Canara. ESTIMATES (no college-by-division data found): Travancore (the University of Kerala's seat) and Cochin lead; Malabar's colleges had been affiliated far away; the user may set them"
+    tier: policy
+    unit: map
+    value: {arts: [0.46, 0.21, 0.28, 0.05], tech: [0.55, 0.25, 0.15, 0.05], med: [0.45, 0.20, 0.35, 0.0]}
+    changes:
+    - from: 1964-01
+      value: {arts: [0.46, 0.21, 0.28, 0.05], tech: [0.55, 0.25, 0.15, 0.05], med: [0.45, 0.20, 0.35, 0.0]}
+  education.calicut.on:
+    note: "V3-435 (A21): 1 = the University of Calicut (Act 26 of 1963, for Malabar and Canara) from education.calicut.from: extra seat growth in those divisions and the University's cost posted with the education heads (needs education.div_seats.on)"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1965-06
+      value: 1
+  education.calicut.from:
+    note: "V3-435 (A21): the month the University of Calicut starts (June 1965, Act 26 of 1963)"
+    tier: policy
+    unit: month
+    value: "1965-06"
+    changes:
+    - from: 1964-01
+      value: "1965-06"
+  education.calicut.boost:
+    note: "V3-435 (A21): extra yearly growth of college seats in Malabar and Canara from the University's start (colleges affiliated, new colleges opened). ESTIMATE; the user may set it"
+    tier: policy
+    unit: rate
+    value: 0.04
+    changes:
+    - from: 1964-01
+      value: 0.04
+  education.calicut.setup_lakh:
+    note: "V3-435 (A21): the University's set-up cost, Rs lakh, spread over its first 12 months. ESTIMATE"
+    tier: policy
+    unit: lakh
+    value: 30.0
+    changes:
+    - from: 1964-01
+      value: 30.0
+  education.calicut.annual_lakh:
+    note: "V3-435 (A21): the University's running cost, Rs lakh a year (staff, examination and affiliation). ESTIMATE"
+    tier: policy
+    unit: lakh a year
+    value: 40.0
+    changes:
+    - from: 1964-01
+      value: 40.0

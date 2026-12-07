@@ -219,7 +219,7 @@ BUILDS_1962_SWITCHES = ("politics.byelection.on", "politics.rolls.on", "leg.vaca
                         "politics.reserved.lapse.on", "land.feed.on")
 
 BUILDS_1965_OFF = {"land.hutment.on": 0, "leg.senate.census_split": {}}
-BUILDS_1964_SWITCHES = ("gov.flag_only", "leg.tax.relative", "leg.act_titles.on", "society.lit.edu_owner", "strain.on", "food.on", "education.heads.on")
+BUILDS_1964_SWITCHES = ("gov.flag_only", "leg.tax.relative", "leg.act_titles.on", "society.lit.edu_owner", "strain.on", "food.on", "education.heads.on", "education.div_seats.on")
 
 
 def _mode2(months=0, at="1962-01", **kw):
