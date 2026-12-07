@@ -285,3 +285,23 @@ def test_a26_literacy_has_one_owner_from_1964():
     from kerala_sim.core_v3.education_core import adult_literacy
     assert adult_literacy(on1, 0.5) == on1.m["literacy"]                                   # the consumers read the same number
     assert adult_literacy(off1, 0.5) == pytest.approx(float(off1.society.lit) * float(off1.education.lit_ratio))
+
+
+# ---------------------------------------------------------------- A25
+RUN_1962 = Path(__file__).resolve().parents[1] / "runs" / "v3-1962-01_1962-12-steer-s1962"
+
+
+@pytest.mark.skipif(not (RUN_1962 / "snapshots").is_dir(), reason="the approved 1962 run's snapshots are not present")
+def test_a25_year_annual_reads_the_whole_1962_rice_harvest():
+    import sys
+    tools = str(Path(__file__).resolve().parents[2] / "tools")
+    sys.path.insert(0, tools)
+    try:
+        import year_annual as ya
+    finally:
+        sys.path.remove(tools)
+    data = ya.v3_months(RUN_1962, 1962)
+    R = ya.rs_year(data, 1962)
+    assert R["rice_t"] == pytest.approx(1.30e6, rel=0.01)                                # Rust paddy, as the approved 1962 page says (1.30 Mt)
+    assert R["rice_milled_t"] == pytest.approx(0.87e6, rel=0.01)                         # x 0.67: about 0.87 Mt of rice, not the January alone (82,291 t)
+    assert data["_backfill_check"]["max_gdp_rel_gap"] < 1e-9                             # the snapshots still replay the approved GDP exactly
