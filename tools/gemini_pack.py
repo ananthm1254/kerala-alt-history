@@ -475,6 +475,7 @@ def pack_halt(year: int, month: str, run_dir: Path) -> str:
         f"## 2. Month by month since January {year}\n", months_table(ind),
         "## 3. The engine's flags this year\n", engine_flags(snap if snap.exists() else pause, year),
         f"## 4. The year so far in detail\n", year_detail(run_dir, prev_run(year - 1), f"{year} to the halt", upto=month),
+        *([f"## 5. Options for this halt, with Claude's recommendation\n", opts.read_text(encoding="utf-8") + "\n"] if (opts := ROOT / "collab" / "core-v3" / "gemini" / f"options-{month}.md").exists() else []),
         REPLY_FORMAT.replace("the period's", "the coming months'"),
     ])
 
