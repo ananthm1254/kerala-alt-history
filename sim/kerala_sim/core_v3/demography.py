@@ -48,6 +48,8 @@ class Demography:
         if hf is not None:
             from ..world.engines.demography import Offsets
             off = Offsets(self.off.mort, self.off.fert * np.asarray(hf, float)[:, None], self.off.scope)
+        if mx is not None and m.get("health_mort_sex") is not None:           # V3-436 (A13): the sex-specific recalibration (health.recal_on): (4, 101) x (101, 2)
+            mx = np.asarray(mx, float)[:, :, None] * np.asarray(m["health_mort_sex"], float)[None, :, :]
         out = self.core.step_full(off, mort_extra=mx)
         births, deaths = self.core.births_deaths(out)
         births, deaths = float(np.sum(births)), float(np.sum(deaths))

@@ -9195,3 +9195,43 @@ levers:
     changes:
     - from: 1964-01
       value: 40.0
+  health.recal_on:
+    note: "V3-436 (1964 builds A13): 1 = the adult mortality recalibration by sex from health.recal_from, ramped in over health.recal_ramp months (mode 2 only, with health.rebase_on): life expectancy was about 5 years low against the Census actuary's 1961-70 (60.6 men, 61.2 women) and women's below men's. 1963 is unchanged. It is a calibration: the work-capacity reader divides it out (V3-387)"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1964-01
+      value: 1
+  health.recal_from:
+    note: "V3-436: the month the recalibration's ramp starts"
+    tier: calibration
+    unit: month
+    value: "1964-01"
+    changes:
+    - from: 1964-01
+      value: "1964-01"
+  health.recal_ramp:
+    note: "V3-436: months over which the factors are phased in (linear in the exponent): a 1964-01 step would put a jump of years into life expectancy, so the fall is spread to 1966-12. CALIBRATION"
+    tier: calibration
+    unit: months
+    value: 36.0
+    changes:
+    - from: 1964-01
+      value: 36.0
+  health.recal_m:
+    note: "V3-436: the end factor on men's mortality at ages 1 and over (CALIBRATION: with recal_ramp it puts men's life expectancy at about 60.6 by 1966, the Census actuary's 1961-70 mean)"
+    tier: calibration
+    unit: factor
+    value: 0.74
+    changes:
+    - from: 1964-01
+      value: 0.74
+  health.recal_f:
+    note: "V3-436: the end factor on women's mortality at ages 1 and over (CALIBRATION: women's life expectancy at about 61.2 and above men's by 1966; the kernel's 1951-60 table has women below men)"
+    tier: calibration
+    unit: factor
+    value: 0.64
+    changes:
+    - from: 1964-01
+      value: 0.64

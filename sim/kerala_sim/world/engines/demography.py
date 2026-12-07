@@ -363,7 +363,8 @@ class DemographyCore:
         c = Cohort(flat)
         mort = off.mort[np.maximum(self.unit_div, 0)][:, None, None, None]
         if mort_extra is not None:
-            mort = mort * np.asarray(mort_extra, float)[np.maximum(self.unit_div, 0)][:, :, None, None]
+            me = np.asarray(mort_extra, float)[np.maximum(self.unit_div, 0)]
+            mort = mort * (me[:, :, :, None] if me.ndim == 3 else me[:, :, None, None])        # V3-436 (A13): (4, A, 2) = by sex too (the factor the health core's recalibration sets)
         fert = self._fert_c(off.fert)[np.maximum(self.unit_div, 0)]
         out = c.step_month(self.rates_full, mort_mult=mort, fert_mult=fert, inn=inn)
         self.N = c.N.reshape(N_SLOTS, N_CLASS, A, 2, 5)

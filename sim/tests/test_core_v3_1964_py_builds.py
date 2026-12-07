@@ -612,3 +612,39 @@ def test_a21_off_path_keeps_the_single_aggregate_index():
     sim.m = {"posts": []}
     sim.education.step(sim)
     assert "div" not in sim.education.col["arts"]
+
+
+# ---------------------------------------------------------------- A13 (V3-436)
+def _e0_at(label, on=1):
+    sim = load()
+    sim.levers.set("health.recal_on", on, "1964-01")
+    sim.state.label = label
+    sim.m = {"posts": []}
+    sim.health.rates(sim)
+    return sim, sim.health._e0(sim)
+
+
+@needs
+def test_a13_1963_is_unchanged_and_life_expectancy_reaches_the_census_actuary_by_1966_with_women_above_men():
+    assert _e0_at("1963-12", 1)[1] == _e0_at("1963-12", 0)[1]
+    _, (f0, m0) = _e0_at("1964-01", 0)
+    _, (f1, m1) = _e0_at("1966-12", 1)
+    assert 59.0 <= m1 <= 63.0 and 59.0 <= f1 <= 63.0                       # the Census actuary's 1961-70: 60.6 men, 61.2 women
+    assert f1 > m1 and abs(m1 - 60.6) < 1.5 and abs(f1 - 61.2) < 1.5
+    assert m1 > m0 + 4.0
+
+
+@needs
+def test_a13_the_fall_is_ramped_not_a_step():
+    e = [_e0_at(lab, 1)[1][1] for lab in ("1964-01", "1964-12", "1965-12", "1966-12")]
+    assert e[0] < e[1] < e[2] < e[3] and e[1] - e[0] < 3.0
+
+
+@needs
+def test_a13_the_kernel_takes_a_sex_specific_factor_and_the_work_reader_divides_it_out():
+    sim, _ = _e0_at("1966-12", 1)
+    sf = sim.m["health_mort_sex"]
+    assert sf.shape == (101, 2) and sf[0, 0] == 1.0 and sf[5, 0] < sf[5, 1] < 1.0       # infants untouched; women's factor lower than men's
+    assert sim.health.level_ring[-1] < float(sim.levers.at("health.rebase_adu", "1966-12")) - 0.05      # level includes the recalibration
+    sim0, _ = _e0_at("1966-12", 0)
+    assert "health_mort_sex" not in sim0.m

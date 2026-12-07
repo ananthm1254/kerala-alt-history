@@ -223,6 +223,14 @@ class HealthCore:
             self.mort_extra[:, 1:] *= r_adu
             self.imr_d = self.imr_d * r_inf
             lv = float(L("health.rebase_adu"))                                 # the level reset alone (no drift): readers of morbidity divide it out
+            self.sex_f = None
+            if "health.recal_on" in sim.levers.t and float(L("health.recal_on")) > 0.0:       # V3-436 (A13): the 1964 recalibration of adult mortality by sex, ramped in
+                y0 = str(L("health.recal_from"))
+                r = min(1.0, max(0.0, ((int(sim.state.label[:4]) * 12 + int(sim.state.label[5:7])) - (int(y0[:4]) * 12 + int(y0[5:7])) + 1.0) / max(float(L("health.recal_ramp")), 1.0)))
+                fm, ff = float(L("health.recal_m")) ** r, float(L("health.recal_f")) ** r
+                self.sex_f = np.ones((101, 2))
+                self.sex_f[1:, 0], self.sex_f[1:, 1] = ff, fm                     # sex 0 = women, 1 = men (the kernel's order)
+                lv *= math.sqrt(fm * ff)                                         # a calibration, not less sickness: the work-capacity reader divides it out (V3-387)
         self.level_ring = (list(getattr(self, "level_ring", [])) + [lv])[-12:]
         lam = float(g["lam_s"])
         self.S_bar = self.S_bar + lam * ((1.0 - self.imr_d / 1000.0) - self.S_bar)
@@ -235,6 +243,8 @@ class HealthCore:
         self.drug_fx = float(L("health.drug_cost0")) * self.scale * (pop.sum() / self.pop0.sum()) / 12.0 * float(L("health.drug_fx_share")) * float(m.get("E", 1.0)) * float(m.get("import_world", 1.0))
         if self.acting:
             m["health_mort"] = self.mort_extra
+            if getattr(self, "sex_f", None) is not None:
+                m["health_mort_sex"] = self.sex_f
             m["health_fert"] = self.f_fert
 
     def _level_mean(self) -> float:
@@ -378,4 +388,5 @@ class HealthCore:
         off = float(np.mean(sim.demography.off.mort))
         pw = self._pop_div(np.asarray(sim.state.pop.n, float).sum(axis=(1, 2, 3, 4)))
         f = (self.mort_extra * pw[:, None]).sum(axis=0) / pw.sum() if self.acting else np.ones(101)
-        return tuple(life_expectancy(mx[:, sx, 0] * off * f) for sx in range(2))
+        sf = getattr(self, "sex_f", None)
+        return tuple(life_expectancy(mx[:, sx, 0] * off * f * (sf[:, sx] if sf is not None else 1.0)) for sx in range(2))
