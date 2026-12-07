@@ -85,12 +85,15 @@ cabinet:                    # ministers (D10, user 2026-10-20); dates ISO
   - {office: Public Works, name: C. K. Ibrahim Saheb, from: "1961-02-01", seat: Manjeshwaram, party: muslim_league, marker: ◆, note: "the League's minister in the coalition; halt 1 (user, 2026-11-21)"}
   # At 1 Jan 1962: Pattom (PM, Foreign, Defence), Varghese (Finance), C. Kesavan (Home), John Varkey (Industries and Labour), Saraswathi Amma
   # (Education), A. Kumaran (Health), Itty Kurian (Food and Supply), Ibrahim Saheb (Public Works), Sankaran (Revenue and Land). Speaker P. T. Madhavi.
+  - {office: Local Administration, name: V. T. Joseph Joseph, from: "1964-07", seat: Pala, party: kerala_state_congress, marker: ◆, note: "a new portfolio; the June 1964 halt's reshuffle (Gemini 1964-halt-06 item 2 (a); Claude named him from the House roster; approved 2026-12-07). Carried the Municipal Corporations Act 1964"}
+  # At 1 Jan 1965: the nine of 1962 plus V. T. Joseph Joseph (Local Administration). Speaker K. A. Kunhan (from January 1964).
 
 speaker:
   title: Speaker of the Assembly
   holders:
   - {name: V. Itty Kurian, party: kerala_state_congress, from: "1949-02", seat: Nemom, note: "elected by the House; engine draw (C3, approved 2026-10-22; leg-1949-s1949). Speaker in the approved 1953 roster. TODO: his election by the 1951 House is not recorded in the month pages (the 1951 year file left it to the engine)"}
-  - {name: P. T. Madhavi, party: kerala_state_congress, from: "1957-02-11", seat: Neyyattinkara, marker: ◆, note: "elected by the House when it met (A-LG-D4 draw, approved 2026-11-15; timeline/1957/02.md); who chaired between March 1956 and February 1957 is not in canon"}
+  - {name: P. T. Madhavi, party: kerala_state_congress, from: "1957-02-11", seat: Neyyattinkara, marker: ◆, note: "elected by the House when it met (A-LG-D4 draw, approved 2026-11-15; timeline/1957/02.md); who chaired between March 1956 and February 1957 is not in canon", to: "1964-01", end: "died in office, January 1964 (run v3-1964-01_1964-12-steer-s1964)"}
+  - {name: K. A. Kunhan, party: kerala_state_congress, from: "1964-01", seat: Adoor, marker: ◆, note: "elected by the House on P. T. Madhavi's death (engine draw among the Government back-benchers; approved 2026-12-07, run v3-1964-01_1964-12-steer-s1964)"}
 deputy_speaker: {holders: [], note: "TODO: not named in canon"}
 
 senate_presiding_officers:

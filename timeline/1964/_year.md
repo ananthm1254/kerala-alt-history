@@ -1,6 +1,7 @@
 ---
 period: 1964
-status: draft             # proposal approved 2026-12-07 on Gemini's G1-G10 (user: "approve Gemini's recommendation"); batch for the user
+status: approved          # proposal approved 2026-12-07 on Gemini's G1-G10 (user: "approve Gemini's recommendation"); batch approved 2026-12-07 (user: "yes approved")
+approved: "2026-12-07"
 summary: ""
 sim_runs: [v3-1964-01_1964-12-steer-s1964, v3-kickoff-1964-s1964, v3-lookahead-1964-to-12]
 months: []   # no month pages from 1960 (user, 2026-11-21): the Chronology
@@ -8,11 +9,11 @@ months: []   # no month pages from 1960 (user, 2026-11-21): the Chronology
 
 # 1964
 
-## The 1964 batch (draft, for the user)
+## The 1964 batch (approved)
 *Written by Claude (Opus 5.5), 2026-12-07. The first year with Gemini writing the narrative (user, 2026-12-07): the storyline, the real
 events and the Acts came from Gemini's answers (`gemini-narrative/1964-*-resp.md`, mapped in `collab/1964-gemini-map.md`), and the
 engines ran on them. Run `v3-1964-01_1964-12-steer-s1964` (seed 1964, rerun r3 after the review). Run review: `collab/1964-run-review.md`
-(R1-R14, C1-C2). Gemini's reading of the year: `gemini-narrative/1964-close-resp.md`.*
+(R1-R14, C1-C2). Gemini's reading of the year: `gemini-narrative/1964-close-resp.md`. The batch approved 2026-12-07 (user: "yes approved").*
 
 ### What changed after the proposal
 - **The Provident Fund fix (kickoff, V3-456):** the 15% contribution fell on all wages in the engine. It now covers organised wages only,
@@ -64,12 +65,12 @@ engines ran on them. Run `v3-1964-01_1964-12-steer-s1964` (seed 1964, rerun r3 a
 - The urban share swings with the seasons; the page gives December figures.
 - The Kongad by-election falls in 1965. The Tokyo Olympics team (canon: Kerala has its own Olympic committee) is drawn at approval.
 
-### Decisions for the user
+### Decisions for the user (all approved as recommended, 2026-12-07; user: "yes approved")
 1. **The death rate (C2):** keep 8.4 with a note that the series is recalibrated from 1964, as decided in A13 (a); ease it towards 10-11
-   from 1965 (builds E1). **Recommended: keep** (Gemini agrees).
+   from 1965 (builds E1). **Recommended: keep** (Gemini agrees). *Approved.*
 2. **Act papers** (skill bill-paper) for the Acts whose contents were settled at a halt: **the Kerala Municipal Corporations Act 1964 and
-   the Cochin Free-Trade Zone Authority Act 1964.** The Finance Act changed no rates and is named only. **Recommended: the two listed.**
-3. **The batch:** this page, and the approved World from the December 1964 state. **Recommended: approve.**
+   the Cochin Free-Trade Zone Authority Act 1964.** The Finance Act changed no rates and is named only. **Recommended: the two listed.** *Approved; the papers are skipped for now (user, 2026-12-07) and remain to be written.*
+3. **The batch:** this page, and the approved World from the December 1964 state. **Recommended: approve.** *Approved: run approved to `runs/v3-approved/1964-12`, indicators appended, State at 1 January 1965 written.*
 
 ## Chronology
 - 1 Jan (◆): the Employees' Provident Fund rises to 15% of organised wages. The cluster firms are founded: [[KELTRON]] (state) at

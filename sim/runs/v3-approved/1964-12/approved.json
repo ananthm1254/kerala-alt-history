@@ -1,0 +1,12 @@
+{
+ "run": "v3-1964-01_1964-12-steer-s1964",
+ "year": 1964,
+ "seed": 1964,
+ "approved": "2026-12-07",
+ "december": {
+  "econ_m_output_value_lakh": 7195.503250324659,
+  "cpi_1939_100": 454.45654272259475,
+  "rbk_cover_months": 4.581880309111028,
+  "ledger_rbk_reserves_lakh": 8195.769997396957
+ }
+}

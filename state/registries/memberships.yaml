@@ -11,7 +11,8 @@
 
 un:            {name: United Nations, exists_from: 1945, status: member, since: "1948-11-22", note: "Applied Dec 1947 with India's sponsorship; Security Council Aug 1948; admitted by the General Assembly in Paris (D2 draw; month-1947-1948-s1948)"}
 commonwealth:  {name: Commonwealth of Nations, exists_from: 1931, status: member, since: "1949-10", note: "Applied May 1949 after the London Declaration (F5); Assembly endorsed Aug 1949 (132-16); admitted Oct 1949 keeping its own Maharaja (draw p 0.45; month-1949-s1949). Full participant at the Colombo conference of foreign ministers, Jan 1950 (timeline/1950/01.md); recognised Elizabeth II as Head of the Commonwealth, Feb 1952 (F2 a, timeline/1952/02.md); the Maharaja at the coronation and Pattom at the Prime Ministers' conference, Jun 1953 (E2 a, timeline/1953/06.md)"}
-nam:           {name: Non-Aligned Movement, exists_from: 1961, status: undecided, note: "Fits armed neutrality"}
+nam:           {name: Non-Aligned Movement, exists_from: 1961, status: undecided, note: "Fits armed neutrality. Attended Belgrade (1961) and the Cairo summit (5-10 Oct 1964)"}
+g77:           {name: Group of 77, exists_from: 1964, status: member, since: "1964-06-15", note: "A founding member at UNCTAD I, Geneva (Gemini 1964 open E4; approved 2026-12-07)"}
 ptbt:          {name: Partial Test Ban Treaty, exists_from: 1963, status: member, since: "1963-08", note: "Signed in August 1963 in line with Belgrade (1963 D3, approved 2026-12-06)"}
 saarc:         {name: South Asian Association for Regional Cooperation, exists_from: 1985, status: undecided}
 iaea:          {name: International Atomic Energy Agency, exists_from: 1957, status: undecided, note: "Monazite and thorium"}
