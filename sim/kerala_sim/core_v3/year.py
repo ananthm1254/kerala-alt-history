@@ -416,6 +416,7 @@ def backfill_months(run: Path) -> dict:
             sim, _ = start_sim(year, seed, False)
         else:
             sim = pickle.loads((run / "snapshots" / prev / "sim.pkl").read_bytes())
+            sync_levers(sim)                                                      # V3-412 (A25): a snapshot predates later reporting levers (econ_rs.milling_ratio, A6): month 1 had it, months 2-12 did not
         apply_steer(sim, steer, path, year)
         sim.m.pop("halts", None)
         with rs_capture():
