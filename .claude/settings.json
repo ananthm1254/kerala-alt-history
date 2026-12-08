@@ -4,11 +4,16 @@
     "KERALA_MAX_HAIKU_SUBAGENTS": "20",
     "KERALA_MAX_CONCURRENT_SUBAGENTS": "4",
     "KERALA_MAX_CONCURRENT_HAIKU": "5",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
+    "BASH_MAX_OUTPUT_LENGTH": "20000"
   },
   "permissions": {
     "allow": [
       "Bash(opencode run *)"
+    ],
+    "deny": [
+      "Read(sim/runs/**/sim.pkl)",
+      "Read(rust/kerala_econ/target/**)"
     ]
   },
   "hooks": {
