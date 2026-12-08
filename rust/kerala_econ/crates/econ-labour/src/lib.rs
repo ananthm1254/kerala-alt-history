@@ -347,6 +347,14 @@ pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &Mon
         ls.edge_ratio0.push(expected(e.to) - expected(e.from));
     }
 
+    // A1 (D-304, `construction.mason_flow`): while construction wages lead elementary wages by the trigger ratio, the routes into the
+    // construction trades may carry up to the lever's share a month (on-site helper-to-mason upgrading).
+    let mason = levers[cfg.b64[econ_config::bl::CONS_MASON_FLOW]];
+    let div = |id: &str| l.divisions.iter().position(|d| d.id == id);
+    let mason_to = match (div("construction_trades"), div("elementary_headload")) {
+        (Some(c), Some(e)) if mason > 0.0 && ls.wage[c] > levers[cfg.b64[econ_config::bl::CONS_MASON_TRIG]] * ls.wage[e] => Some(c),
+        _ => None,
+    };
     let mut leaving = vec![0.0; nk];
     let mut moves = vec![0.0; l.edges.len()];
     for (e, edge) in l.edges.iter().enumerate() {
@@ -359,7 +367,8 @@ pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &Mon
         } else {
             1.0
         };
-        moves[e] = edge.max_flow * pull.clamp(0.0, 1.0) * scale;
+        let max_flow = if mason_to == Some(edge.to) { edge.max_flow.max(mason) } else { edge.max_flow };
+        moves[e] = max_flow * pull.clamp(0.0, 1.0) * scale;
         leaving[edge.from] += moves[e];
     }
     for (e, edge) in l.edges.iter().enumerate() {

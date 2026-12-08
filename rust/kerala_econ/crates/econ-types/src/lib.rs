@@ -358,6 +358,13 @@ pub struct ClusterState {
     pub lv: Vec<f64>,
 }
 
+/// 1965 builds wave 4 (A1, D-304): snapshot block 11 (optional on restore: a snapshot before it starts at the defaults).
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
+pub struct Builds65State {
+    /// Mobilisation advances the contractors (the pool company) hold and have yet to work off, Rs lakh.
+    pub cons_advance: f64,
+}
+
 /// 1964 builds A8 (and later items): state of the household saving channel and the stabilisation rules; snapshot block 10 (optional on
 /// restore: a snapshot before it starts every field at its default, and the levers are off then anyway).
 #[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
@@ -955,6 +962,9 @@ pub struct EconState {
     /// 1964 builds A8 and later: saving channel and stabilisation state; snapshot block 10.
     #[serde(skip)]
     pub b64: BuildsState,
+    /// 1965 builds wave 4: snapshot block 11.
+    #[serde(skip)]
+    pub b65: Builds65State,
     /// Share of last month's demand for each good that was not met.
     pub good_unmet: Vec<f64>,
     /// Food import bill of last month, held back from capital-goods imports.

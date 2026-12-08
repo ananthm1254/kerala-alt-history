@@ -1,5 +1,6 @@
 //! The 1965 builds, wave 3: A5 (D-300) the strict credit ceiling, A2 (D-301) the D47 export-book rows on appended recipes, A3 (D-302)
-//! the import-absorption target, A1 (D-303) the growth-ceiling guards. Every lever is off at its default.
+//! the import-absorption target, A1 (D-303) the growth-ceiling guards; wave 4, A1 (D-304) the construction core. Every lever is off at
+//! its default.
 use std::path::PathBuf;
 
 use econ_engine::Engine;
@@ -23,7 +24,12 @@ fn run(months: usize, p: &[(&str, f64)]) -> Vec<MonthlyOutput> {
     out
 }
 
-const ZEROS: [(&str, f64); 9] = [
+const ZEROS: [(&str, f64); 14] = [
+    ("construction.mason_flow", 0.0),
+    ("construction.mob_advance", 0.0),
+    ("construction.overtime_markup", 0.0),
+    ("construction.trade_build_months", 0.0),
+    ("construction.trade_icor", 0.0),
     ("construction.util_ceiling", 0.0),
     ("credit.cap_dfi_in", 0.0),
     ("credit.cap_strict", 0.0),
@@ -95,4 +101,40 @@ fn a1_a3_guards_on_run_clean() {
         ],
     );
     assert!(o.iter().all(|x| x.real_gdp.is_finite() && x.real_gdp > 0.0 && x.wage_index.is_finite()));
+}
+
+/// D-304: the construction core on. The advances are paid and worked off inside the Firm sector's books (companies' deposits still sum to
+/// the ledger's), the outstanding stock survives a snapshot, and the building trade's plant takes the lever ICOR.
+#[test]
+fn a1_construction_core_runs_and_keeps_the_books() {
+    let p = [
+        ("construction.mason_flow", 0.025),
+        ("construction.mob_advance", 0.2),
+        ("construction.overtime_markup", 0.3),
+        ("construction.trade_build_months", 4.0),
+        ("construction.trade_icor", 0.85),
+        ("construction.util_ceiling", 1.35),
+    ];
+    let mut e = engine();
+    let mut stock = Vec::new();
+    for _ in 0..24 {
+        let mut x = e.opening_input();
+        x.lever_patches = p.iter().map(|(k, v)| LeverPatch { key: k.to_string(), value: *v }).collect();
+        let o = e.tick_month(&x).unwrap();
+        assert!(o.real_gdp.is_finite() && o.real_gdp > 0.0);
+        let st = e.state();
+        let firm: f64 = st.finance.companies.iter().map(|c| c.deposits).sum();
+        let led = st.ledger.get(Institution::Firm, Instrument::Dep);
+        assert!((firm - led).abs() <= 1e-6 * led.abs().max(1.0), "companies {firm} ledger {led}");
+        stock.push(st.b65.cons_advance);
+    }
+    println!("advances outstanding {:?}", stock.iter().step_by(3).map(|x| x.round()).collect::<Vec<_>>());
+    assert!(stock.iter().any(|x| *x > 0.0), "advances paid");
+    let cfg = e.config();
+    let tr = cfg.recipe_id("const_civil_heavy").unwrap();
+    assert_eq!((cfg.recipes[tr].icor, cfg.recipes[tr].build_months), (0.85, 4));
+    let snap = e.snapshot_bytes().unwrap();
+    let mut f = engine();
+    f.restore_bytes(&snap).unwrap();
+    assert_eq!(f.state().b65.cons_advance, e.state().b65.cons_advance);
 }

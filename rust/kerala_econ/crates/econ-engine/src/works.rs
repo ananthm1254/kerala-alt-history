@@ -72,6 +72,10 @@ pub(crate) struct Works {
     pub bridge: bool,
     /// A14 (`credit.cap_all`): each bank's capped room for the bridge loans (empty = no limit).
     pub bridge_room: Vec<f64>,
+    /// A1 (D-304, `construction.mob_advance`): the advance share on new projects; and advances paid and worked off this month.
+    pub mob_adv: f64,
+    pub adv_paid: f64,
+    pub adv_recouped: f64,
 }
 
 /// Persons the running projects' crews need at full speed.
@@ -240,27 +244,76 @@ pub(crate) fn start_month(cfg: &CompiledConfig, st: &mut EconState, m: &mut Mont
         let (crew, design, fx) = (parts.crew * v, parts.design * v, parts.fx * v);
         headroom -= fx;
         w.fx += fx;
+        // A1 (D-304, `construction.mob_advance`): at a project's first month of work its owner pays the contractors (the pool company)
+        // the advance share of its value, as far as its money allows after the month's bill (the Treasury always can). The contractors
+        // then pay a share of each month's bill out of the advances they hold (the advance share of the whole bill, materials included,
+        // drawn on the crew, design and machinery part) until the advances are worked off; with the lever off, the rest at once.
+        let bill = crew + design + fx;
+        let own = p.owner == 0 && p.company == pool;
+        if w.mob_adv > 0.0 && !own && p.spent <= TINY && p.progress <= TINY {
+            let left = match p.owner {
+                0 => (cash[p.company] - bill - parts.materials * v).max(0.0),
+                2 => (hh_cash - bill - parts.materials * v).max(0.0),
+                _ => f64::INFINITY,
+            };
+            let adv = (w.mob_adv * p.value).min(left);
+            if adv > TINY {
+                match p.owner {
+                    0 => {
+                        st.finance.companies[p.company].deposits -= adv;
+                        cash[p.company] -= adv;
+                    }
+                    1 => {
+                        post.gov_firm += adv;
+                        w.gov_spend += adv;
+                    }
+                    _ => {
+                        post.hh_firm += adv;
+                        post.hh_paid += adv;
+                        hh_cash -= adv;
+                    }
+                }
+                st.finance.companies[pool].deposits += adv;
+                st.b65.cons_advance += adv;
+                w.adv_paid += adv;
+            }
+        }
+        let f = if st.b65.cons_advance > TINY && bill > TINY && !own {
+            let rate = if w.mob_adv > 0.0 { w.mob_adv } else { 1.0 };
+            let s = (rate * parts.total() * v).min(bill).min(st.b65.cons_advance);
+            st.b65.cons_advance -= s;
+            w.adv_recouped += s;
+            st.finance.companies[pool].deposits -= s;
+            s / bill
+        } else {
+            0.0
+        };
+        let g = 1.0 - f;
         // Design fees go to the pool company (professional services); machinery is paid abroad.
         match p.owner {
             0 => {
                 let c = &mut st.finance.companies[p.company];
-                c.deposits -= crew + design + fx;
-                cash[p.company] -= crew + design + fx + parts.materials * v;
+                c.deposits -= bill * g;
+                cash[p.company] -= bill * g + parts.materials * v;
                 post.firm_hh += crew;
                 post.abroad_firm += fx;
-                m.companies[p.company].capex += crew + design + fx;
+                m.companies[p.company].capex += bill;
             }
             1 => {
-                post.gov_hh += crew;
-                post.gov_firm += design;
-                post.abroad_gov += fx;
-                w.gov_spend += crew + design + fx;
+                post.gov_hh += crew * g;
+                post.gov_firm += design * g;
+                post.abroad_gov += fx * g;
+                post.firm_hh += crew * f;
+                post.abroad_firm += fx * f;
+                w.gov_spend += bill * g;
             }
             _ => {
-                post.hh_firm += design;
-                post.abroad_hh += fx;
-                post.hh_paid += crew + design + fx;
-                hh_cash -= crew + design + fx + parts.materials * v;
+                post.hh_firm += design * g;
+                post.abroad_hh += fx * g;
+                post.hh_paid += bill * g;
+                post.firm_hh += crew * f;
+                post.abroad_firm += fx * f;
+                hh_cash -= bill * g + parts.materials * v;
             }
         }
         // Within the Firm sector the fee moves no ledger money; from outside it was transferred above.

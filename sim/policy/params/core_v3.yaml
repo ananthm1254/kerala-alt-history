@@ -9636,3 +9636,42 @@ levers:
     tier: calibration
     unit: share/yr
     value: 0.0
+  construction.trade_icor:
+    note: "A1 1965 builds wave 4 (V3-474, D-304; Neon answer 3 s5.2): ICOR of the building trade's own plant (ISIC F recipes: mixers, lorries, scaffolding) in place of the recipe file's structure ICORs 1.8-3.0; 0 = the file."
+    tier: calibration
+    unit: x
+    value: 0.0
+    changes:
+    - from: 1965-01
+      value: 0.85
+  construction.trade_build_months:
+    note: "A1 1965 builds wave 4 (V3-474, D-304): gestation of the building trade's own plant, months (file 3-12); 0 = the file."
+    tier: calibration
+    unit: months
+    value: 0.0
+    changes:
+    - from: 1965-01
+      value: 4.0
+  construction.mob_advance:
+    note: "A1 1965 builds wave 4 (V3-474, D-304): owners pay contractors this share of a works project's value at its start, worked off from its bills. Policy lever (contracting reform); growth road 0.20."
+    tier: calibration
+    unit: share
+    value: 0.0
+  construction.mason_flow:
+    note: "A1 1965 builds wave 4 (V3-474, D-304): monthly cap of the farm and headload routes into the construction trades while construction wages lead elementary wages by the trigger (file 0.008-0.010); 0 = the file. Policy lever (trade training); growth road 0.025."
+    tier: calibration
+    unit: share/mo
+    value: 0.0
+  construction.mason_trigger:
+    note: "A1 1965 builds wave 4 (V3-474, D-304): construction over elementary wage ratio that opens the mason flow."
+    tier: calibration
+    unit: x
+    value: 1.2
+  construction.overtime_markup:
+    note: "A1 1965 builds wave 4 (V3-474, D-304): building trade unit wage cost x (1 + this x max(0, utilisation - 1)), the overtime premium of construction.util_ceiling; 0 = none."
+    tier: calibration
+    unit: share
+    value: 0.0
+    changes:
+    - from: 1965-01
+      value: 0.3

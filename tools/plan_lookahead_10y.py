@@ -75,7 +75,7 @@ VARIANTS = {
         "tfp.learn_on": 1.0, "labour.index_scale": 0.6, "tfp.trade_scale": 0.2, "labour.factory_entry": 1.0,
         "credit.max_growth": 0.22, "hh.save_ext_on": 1.0, "mfg.path.korea_1960s": 1.0, "mfg.path.kerala_marine_spice_1960s": 1.0,
         "fx.absorb_on": 1.0, "fx.import_target_share": 0.28, "fx.absorb_credit": 0.08, "credit.mutual_guar": 0.3,
-        "labour.wage_guard": 0.02}.items()},
+        "labour.wage_guard": 0.02, "construction.mob_advance": 0.2, "construction.mason_flow": 0.025}.items()},
     "size1": {"plan.next.size": 1.0},
     "size1.5": {"plan.next.size": 1.5},
     "size2": {"plan.next.size": 2.0},

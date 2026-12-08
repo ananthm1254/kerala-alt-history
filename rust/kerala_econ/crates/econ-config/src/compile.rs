@@ -538,8 +538,14 @@ pub mod bl {
     pub const CONS_UTIL_CEIL: usize = 34;
     pub const MUTUAL_GUAR: usize = 35;
     pub const WAGE_GUARD: usize = 36;
+    pub const CONS_TRADE_ICOR: usize = 37;
+    pub const CONS_TRADE_BUILD: usize = 38;
+    pub const CONS_MOB_ADV: usize = 39;
+    pub const CONS_MASON_FLOW: usize = 40;
+    pub const CONS_MASON_TRIG: usize = 41;
+    pub const CONS_OT_MARKUP: usize = 42;
 }
-pub const B64_LEVERS: [(&str, f64); 37] = [
+pub const B64_LEVERS: [(&str, f64); 43] = [
     // A8 (D-290): the household saving channel. `hh.save_ext_on` 1 = saving responds to the real deposit rate and branch density, the
     // habit stock lags consumption behind income, and part of the employee Provident Fund replaces voluntary saving.
     ("hh.save_ext_on", 0.0),
@@ -609,8 +615,8 @@ pub const B64_LEVERS: [(&str, f64); 37] = [
     // `prod.keff_primary`: a supply-led (primary) line's utilisation is read against its capital in use, capacity x max(1, supply
     // factor), and capped at this value (1.08 in Neon's note), so a good harvest or a high price is not read as a plant short of capital.
     ("prod.keff_primary", 0.0),
-    // `construction.util_ceiling`: the top utilisation of the building trade (the capex construction good's makers), 1.35 in Neon's
-    // note (overtime and double shifts on site); at 0 the ordinary `umax`.
+    // `construction.util_ceiling`: the top utilisation of the building trade (`building_good`: the capex construction good's makers, or
+    // the recipes of ISIC section F goods), 1.35 in Neon's note (overtime and double shifts on site); at 0 the ordinary `umax`.
     ("construction.util_ceiling", 0.0),
     // `credit.mutual_guar`: a mutual guarantee fund covers this share of a small-firm pool's request outside its leverage room
     // (0.30 in Neon's note); the coverage test still applies.
@@ -618,7 +624,28 @@ pub const B64_LEVERS: [(&str, f64); 37] = [
     // `labour.wage_guard`: wage growth a year is held to inflation plus productivity growth plus this margin (the 1972 wage-spiral
     // and export-margin guard; 0.02 in the growth road); at 0 no cap.
     ("labour.wage_guard", 0.0),
+    // A1, the construction core (1965 builds wave 4, D-304; Neon answer 3, section 5.2), all off at 0.
+    // `construction.trade_icor` / `construction.trade_build_months`: the building trade's own plant (mixers, lorries, scaffolding) takes
+    // this ICOR and gestation (0.85 and 4 months in Neon's note) in place of the recipe file's 1.8-3.0 and 3-12, which are the ICORs of
+    // the structures it builds.
+    ("construction.trade_icor", 0.0),
+    ("construction.trade_build_months", 0.0),
+    // `construction.mob_advance`: owners pay the contractors this share of a new works project's value at its start (0.20 in Neon's
+    // note), recouped from the project's monthly bills (the contractors pay that share of each bill until the advance is used).
+    ("construction.mob_advance", 0.0),
+    // `construction.mason_flow` / `construction.mason_trigger`: while construction wages exceed elementary wages by the trigger ratio
+    // (1.2), the farm and headload routes into the construction trades may carry up to this share a month (0.025; the file's 0.008-0.010).
+    ("construction.mason_flow", 0.0),
+    ("construction.mason_trigger", 1.2),
+    // `construction.overtime_markup`: the building trade's unit wage cost rises by this share of its utilisation above 1 (0.30 in
+    // Neon's note: w (1 + 0.30 max(0, u - 1))), the overtime and gang premium of `construction.util_ceiling`.
+    ("construction.overtime_markup", 0.0),
 ];
+
+/// A1 (D-303, D-304): a good of the building trade: the capex construction good, or a good of an ISIC section F sector.
+pub fn building_good(cfg: &CompiledConfig, g: usize) -> bool {
+    cfg.capex_goods.is_some_and(|(c, _)| c == g) || cfg.sectors[cfg.goods[g].sector.ix()].id.starts_with('F')
+}
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.

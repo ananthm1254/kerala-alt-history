@@ -55,7 +55,9 @@ fn max_output(cfg: &CompiledConfig, r: &Recipe, st_cap: f64, cond: f64, levers: 
 fn overtime(cfg: &CompiledConfig, r: &Recipe, levers: &[f64]) -> f64 {
     // A1 (D-303, `construction.util_ceiling`): overtime and double shifts on the building sites.
     let ceil = levers[cfg.b64[econ_config::bl::CONS_UTIL_CEIL]];
-    if ceil > 0.0 && cfg.capex_goods.is_some_and(|(c, _)| c == r.output) {
+    // D-304: the building trade's recipes (`building_good`); before it only the capex construction good's makers, which the full
+    // catalogue does not have (its sites are the works module's), so the lever did nothing there.
+    if ceil > 0.0 && econ_config::building_good(cfg, r.output) {
         return ceil / r.umax.max(TINY);
     }
     // The legacy 13-sector index (the registry index `ix` is not it).

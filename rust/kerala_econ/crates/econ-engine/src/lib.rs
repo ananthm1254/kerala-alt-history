@@ -47,6 +47,8 @@ pub struct Engine {
     cpi_weights: Vec<f64>,
     /// Raw index of that basket at the cutover.
     cpi_base: f64,
+    /// A1 (D-304): the building trade's recipes with their file ICOR and gestation (`construction.trade_*` replace them while on).
+    trade_base: Vec<(usize, f64, usize)>,
 }
 
 impl Engine {
@@ -318,7 +320,14 @@ impl Engine {
         }
         let cons = hh::consumer_prices(&cfg, &st.good_price, &levers);
         let cpi_base = raw_cpi(&cfg, &cons, &levers, &cpi_weights);
-        Engine { cfg, st, seed, levers, cpi_weights, cpi_base }
+        let trade_base = cfg
+            .recipes
+            .iter()
+            .enumerate()
+            .filter(|(_, r)| econ_config::building_good(&cfg, r.output))
+            .map(|(i, r)| (i, r.icor, r.build_months))
+            .collect();
+        Engine { cfg, st, seed, levers, cpi_weights, cpi_base, trade_base }
     }
 
     /// The cutover month's outside flows: the opening public payroll and remittances (spread by the cells' shares).
@@ -363,7 +372,9 @@ impl Engine {
         let ext9 = bincode::serialize(&self.st.pov).map_err(|e| EconError::Snapshot(e.to_string()))?;
         // 1964 builds A8: the tenth block, the saving channel's habit stock and the stabilisation rules (optional on restore).
         let ext10 = bincode::serialize(&self.st.b64).map_err(|e| EconError::Snapshot(e.to_string()))?;
-        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6, &ext7, &ext8, &ext9, &ext10].concat())
+        // 1965 builds wave 4 (D-304): the eleventh block, contractors' mobilisation advances (optional on restore).
+        let ext11 = bincode::serialize(&self.st.b65).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6, &ext7, &ext8, &ext9, &ext10, &ext11].concat())
     }
 
     /// Adds companies from `[[company]]` blueprints (an Act or a new project). Their opening money is paid in by
@@ -592,6 +603,10 @@ impl Engine {
                                             // 1964 builds A8: the tenth block (a snapshot before it: defaults, the levers off).
                                             if let Ok(b) = bincode::deserialize_from::<_, econ_types::BuildsState>(&mut cur) {
                                                 st.b64 = b;
+                                                // 1965 builds wave 4: the eleventh block (before it: no advances outstanding).
+                                                if let Ok(b) = bincode::deserialize_from::<_, econ_types::Builds65State>(&mut cur) {
+                                                    st.b65 = b;
+                                                }
                                             }
                                         }
                                     }
@@ -720,21 +735,29 @@ impl Engine {
         if !self.st.cluster.variants.is_empty() {
             cluster::expire_variants(&mut self.cfg, &mut self.st, cluster::cal_month(year, month));
         }
+        // 1. Resolve.
+        {
+            let (cfg, st) = (&self.cfg, &mut self.st);
+            st.month_idx += 1;
+            st.year = year;
+            st.month = month;
+            let patches = apply_company_patches(cfg, st, &input.lever_patches)?;
+            cfg.resolve_levers(st.month_idx as i32, &patches, &mut self.levers)
+                .map_err(|e| EconError::BadInput(e.to_string()))?;
+            policy::debt_rule(cfg, st, &mut self.levers);
+            policy::bop_conditions(cfg, st, &mut self.levers);
+            b64::rules(cfg, st, &mut self.levers);
+        }
+        // A1 (D-304, `construction.trade_icor`, `construction.trade_build_months`): the building trade's own plant.
+        let (ti, tb) = (self.levers[self.cfg.b64[econ_config::bl::CONS_TRADE_ICOR]], self.levers[self.cfg.b64[econ_config::bl::CONS_TRADE_BUILD]]);
+        for &(r, icor, bm) in &self.trade_base {
+            self.cfg.recipes[r].icor = if ti > 0.0 { ti } else { icor };
+            self.cfg.recipes[r].build_months = if tb >= 1.0 { tb.round() as usize } else { bm };
+        }
         let cfg = &self.cfg;
         let st = &mut self.st;
         let ng = cfg.goods.len();
         let good = |name: &str| cfg.good_id(name).ok_or_else(|| EconError::BadInput(format!("unknown good {name}")));
-
-        // 1. Resolve.
-        st.month_idx += 1;
-        st.year = year;
-        st.month = month;
-        let patches = apply_company_patches(cfg, st, &input.lever_patches)?;
-        cfg.resolve_levers(st.month_idx as i32, &patches, &mut self.levers)
-            .map_err(|e| EconError::BadInput(e.to_string()))?;
-        policy::debt_rule(cfg, st, &mut self.levers);
-        policy::bop_conditions(cfg, st, &mut self.levers);
-        b64::rules(cfg, st, &mut self.levers);
         directives::step_availability(st);
         let levers = &self.levers;
         cluster::step(cfg, st, levers, year, month);
@@ -852,7 +875,17 @@ impl Engine {
             for i in 0..nr {
                 mgmt[i] *= tfp[i] * st.labour.skill_cap[i];
             }
-            let (u, s) = lab::unit_wages(cfg, &st.labour, &tfp);
+            let (mut u, s) = lab::unit_wages(cfg, &st.labour, &tfp);
+            // A1 (D-304, `construction.overtime_markup`): the building trade pays an overtime and gang premium on last month's
+            // utilisation above 1.
+            let ot = levers[cfg.b64[econ_config::bl::CONS_OT_MARKUP]];
+            if ot > 0.0 {
+                for (i, r) in cfg.recipes.iter().enumerate() {
+                    if econ_config::building_good(cfg, r.output) {
+                        u[i] *= 1.0 + ot * (st.rec_util[i] - 1.0).max(0.0);
+                    }
+                }
+            }
             (u, Some(s))
         } else {
             (cfg.recipes.iter().map(|r| r.wage_per_unit * st.wage_index).collect(), None)
@@ -983,7 +1016,7 @@ impl Engine {
         });
         capital::foreign_investment(cfg, st, levers, &mut m, power, lost_days.iter().sum());
         // Construction projects: crew, machinery and design at the speed crew and money allow.
-        let mut w = works::Works { seed: self.seed, company_plant: levers[cfg.core.cons_plant_fix] > 0.5, bridge: levers[cfg.core.cons_bridge] > 0.5, ..Default::default() };
+        let mut w = works::Works { seed: self.seed, company_plant: levers[cfg.core.cons_plant_fix] > 0.5, bridge: levers[cfg.core.cons_bridge] > 0.5, mob_adv: levers[cfg.b64[econ_config::bl::CONS_MOB_ADV]].clamp(0.0, 0.5), ..Default::default() };
         cr[3] = book_tot(st) - cr_mark;
         cr_mark += cr[3];
         if strict {
