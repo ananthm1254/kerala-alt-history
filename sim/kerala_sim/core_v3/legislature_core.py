@@ -239,6 +239,8 @@ class LegislatureCore:
                 from .elections_v3 import formation_at
                 if formation_at(sim.state.label)["new_ministry"] and old_gov and set(house.gov) and not (old_gov & set(house.gov)):
                     self._change_ministry(sim, pw, pm, before)
+                    if pw.gov.get("type") == "front":                            # 1965 builds F6
+                        self._share_portfolios(sim, before)
         if getattr(self, "cabinet", None):                                       # V3-74: the steer's named appointments (legacy A-PO-F1 replace rule)
             self._appoint(sim)
 
@@ -271,6 +273,31 @@ class LegislatureCore:
                     mb.minister = ""
             pick.minister, house.pm = pm_port, pick.name
             self.log.append(f"{sim.state.label}: {old_pm or 'the Prime Minister'}'s ministry resigns; {pick.name} ({lead}, {pick.seat}) is Prime Minister")
+
+    def _share_portfolios(self, sim, before: dict) -> None:
+        """1965 builds F6 (V3-466): a front's ministry shares the outgoing cabinet's portfolios among its partners by seats (largest remainder, at least one each);
+        the lead party's leader is already Prime Minister. Each partner's ministers are its members in House order."""
+        from ..politics import systems
+        house = self.leg.house
+        ports = sorted({p for p in before.values() if p and not p.startswith("Prime Minister")})
+        pool = {k: [m for m in house.sitting() if m.party == k and not m.minister and not m.speaker] for k in house.gov}
+        pool = {k: v for k, v in pool.items() if v}
+        if not pool or not ports:
+            return
+        seats = {k: sum(1 for m in house.sitting() if m.party == k) for k in pool}
+        quota = systems.largest_remainder({k: float(v) for k, v in seats.items()}, len(ports))
+        for k in sorted(pool, key=lambda k: seats[k]):
+            if quota.get(k, 0) == 0:
+                big = max(quota, key=quota.get)
+                if quota[big] > 1:
+                    quota[big], quota[k] = quota[big] - 1, 1
+        order = [k for k in sorted(pool, key=lambda k: -seats[k]) for _ in range(quota.get(k, 0))]
+        for port, k in zip(ports, order):
+            if not pool[k]:
+                continue
+            mb = pool[k].pop(0)
+            mb.minister = port
+            self.log.append(f"{sim.state.label}: {mb.name} ({mb.party}, {mb.seat}) takes office as minister for {port} in the front ministry")
 
     def _appoint(self, sim) -> None:
         """The steer's `cabinet` entries ({name, portfolio, from}), with the legacy replace rule in their month: the member must sit and belong to

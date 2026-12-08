@@ -29,7 +29,7 @@ Data: levers `sim/policy/params/core_v3*.yaml`, steers `sim/steer/YYYY.yaml`, ru
 - `crop_core`: crop_core: the crop and commodity layer (collab/core-v3/CROP-LAYER.md; V3-62 to V3-65) [crop., hyv., rice.]
 - `culture_core`: culture_core (round 3, V3-71; design collab/core-v3/ROUND3-ENGINES.md section 4, Neon round... [culture., labour., statecap.]
 - `cuts`: The cutover date of core v3 as a parameter (V3-73)
-- `demography`: demography_core (slice): choice V3-20: the population grid is stepped by crude vital rates... [demog., labour., hazard.]
+- `demography`: demography_core (slice): choice V3-20: the population grid is stepped by crude vital rates... [demog., demo., labour.]
 - `diffusion_core`: diffusion_core (round 3, V3-70; design collab/core-v3/ROUND3-ENGINES.md section 3, Neon... [diffusion., rbk., labour.]
 - `econ_rs_bridge`: Milestone 9B: the declarative bridge from Core v3 to the Rust engine `kerala_econ` in... [india., econ_rs., food.]
 - `econ_rs_core`: The switch for the Rust engine `kerala_econ` (V3-285, V3-287; rust/kerala_econ/README.md) [econ_rs., hh., pub.]
@@ -66,8 +66,9 @@ Data: levers `sim/policy/params/core_v3*.yaml`, steers `sim/steer/YYYY.yaml`, ru
 - `mode2_links`: Links that v3's cores read and that the Rust engine owns under econ_rs.mode 2 (V3-347; 1963... [infra.]
 - `news_v3`: news_v3 (V3-78): political news into v3 politics, as the legacy World politics engine... [politics.]
 - `ownership`: ownership (V3-239 to V3-243): who owns the surplus of each of the 13 sectors, and what a... [own.]
+- `parties_v3`: parties_v3 (1965 builds F4, V3-464): parties the steer founds (`found_party: [{id, name,... [politics.]
 - `payroll_core`: payroll_core (V3-254, round 12; Neon section 4, review points 2, 6, 7; Hydrogen round 12... [payroll., infra., pub.]
-- `politics_core`: politics_core (stage 3): wraps the existing kerala_sim.politics.PoliticalWorld (sentiment,... [politics., land.]
+- `politics_core`: politics_core (stage 3): wraps the existing kerala_sim.politics.PoliticalWorld (sentiment,... [politics., land., localpolls.]
 - `portfolio`: portfolio_core (V3-233 on, banking stage F1; collab/core-v3/BANKING-F1.md): the households'... [bank., inf.]
 - `pov_warm`: A11 warm start (V3-440): the poverty measure's twelve-month rings, filled from a replay of... [pov.]
 - `prod_core`: prod_core (growth step): wraps the legacy production kernel (kerala_sim.prod.kernel, the... [prod.]
@@ -111,8 +112,9 @@ Data: levers `sim/policy/params/core_v3*.yaml`, steers `sim/steer/YYYY.yaml`, ru
 
 ## Tests
 Python: `sim/tests/test_core_v3_<name>.py`; workflow tools: `sim/tests/test_workflow_tools.py`.
-- build batches: 1962_builds, 1962_rust_builds, 1963_py_builds, 1963_rust_builds, 1964_py_builds, 1964_rust_builds, a11_poverty, a19
--   (cont.): d46, fixes, growth, growth2, growth3, growth_levers, r12cores
+- build batches: 1962_builds, 1962_rust_builds, 1963_py_builds, 1963_rust_builds, 1964_py_builds, 1964_rust_builds, 1965_wave1, 1965_wave2
+-   (cont.): a11_poverty, a19, d46, fixes, growth, growth2, growth3, growth_levers
+-   (cont.): r12cores
 - money, trade, prices: aid_extra, bank, covsmooth, credit_term, cut, export, exportsupport, fdi
 -   (cont.): goldguard, india, open_dl, pf, portfolio, prices, rer, rerun
 -   (cont.): slide

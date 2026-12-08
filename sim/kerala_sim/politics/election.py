@@ -158,7 +158,48 @@ def prepare(st, year: int, rng, system: str = "fptp") -> dict:
     st.cand_comm = cc
     U0 = vote.utilities(st, st.parties, stand, None, candidate=True)
     Ul0 = vote.utilities(st, st.parties, np.ones_like(stand), None, candidate=False) if system == "mmp" else None
-    return {"stand": stand, "cc": cc, "local": local, "inc": inc, "U0": U0, "Ul0": Ul0}
+    return {"stand": stand, "cc": cc, "local": local, "inc": inc, "U0": U0, "Ul0": Ul0, **pact_moves(st, stand)}
+
+
+def pact_moves(st, stand: np.ndarray) -> dict:
+    """1965 builds F5: seat-sharing. ``st.pacts`` = {stand_down: [{party, division, to}], alliances: [[...]], transfer}: in each seat of the division the party stands down for
+    ``to`` (else the alliance partner expected to poll best there). Returns {} without a pact, else {moves: [(seat, from, to)], stand_eff}."""
+    pacts = getattr(st, "pacts", None)
+    if not pacts or not pacts.get("stand_down"):
+        return {}
+    keys = _keys(st)
+    down = [(d["party"], d["division"], d.get("to")) for d in pacts["stand_down"]]
+    out_of = {(k, d) for k, d, _ in down}
+    sh, _ = vote.softmax(vote.utilities(st, st.parties, stand, None, candidate=True))
+    expv = (st.E.W[..., None] * sh).sum((1, 2, 3))
+    moves, eff = [], stand.copy()
+    for k, d, to in down:
+        if k not in keys or d not in DIVS:
+            raise ValueError(f"stand_down: unknown party or division {k!r}, {d!r}")
+        j = keys.index(k)
+        partners = [to] if to else [m for a in pacts.get("alliances") or [] if k in a for m in a if m != k]
+        partners = [keys.index(m) for m in partners if m in keys and (m, d) not in out_of]
+        if not partners:
+            raise ValueError(f"stand_down: {k} in {d} has no standing partner (give `to` or an alliance)")
+        for s in np.flatnonzero(st.E.div == DIVS.index(d)):
+            here = [i for i in partners if stand[s, i]]
+            if stand[s, j] and here:
+                moves.append((int(s), j, max(here, key=lambda i: expv[s, i])))
+                eff[s, j] = False
+    return {"moves": moves, "stand_eff": eff, "transfer": float(pacts.get("transfer", 0.75))}
+
+
+def transfer_votes(prep: dict, out: dict) -> None:
+    """``transfer`` of the standing-down party's votes go to its partner; the rest stay at home."""
+    const, t = out["const"], prep["transfer"]
+    lost = np.zeros(const.shape[0])
+    cast = const.sum(1).copy()
+    for s, j, i in prep["moves"]:
+        v = const[s, j]
+        const[s, j] = 0.0
+        const[s, i] += t * v
+        lost[s] += (1.0 - t) * v
+    out["turnout"] = out["turnout"] * (1.0 - lost / np.maximum(cast, 1e-9))
 
 
 def one_draw(st, prep: dict, err: dict, system="fptp", rule=None, partner=None, threshold=0.05):
@@ -166,6 +207,8 @@ def one_draw(st, prep: dict, err: dict, system="fptp", rule=None, partner=None, 
     err["local"] = prep["local"] + err.get("local", 0.0)
     out = vote.seat_votes(st, st.parties, prep["stand"], err, system=system, partner=partner, U0=prep["U0"],
                           Ul0=prep["Ul0"])
+    if prep.get("moves"):
+        transfer_votes(prep, out)
     seats, win, extra = _seats_from(system, st, out, prep["stand"], rule, threshold)
     return out, seats, win, extra
 
@@ -221,13 +264,13 @@ def tabulate(st, year, rng, system, prep, out, seats, win, extra, err, seats_mc=
     """Result dict and seat table for one (canon) draw."""
     S = len(st.E.seats)
     keys = _keys(st)
-    stand, cc, inc = prep["stand"], prep["cc"], prep["inc"]
+    stand, cc, inc = prep.get("stand_eff", prep["stand"]), prep["cc"], prep["inc"]
     mc = seats_mc is not None
     const = out["const"]
     tot = const.sum()
     W = st.E.W
     electorate = float(W.sum())
-    voters = float(out["voters"].sum())
+    voters = float((out["turnout"] * W.sum((1, 2, 3))).sum()) if prep.get("moves") else float(out["voters"].sum())
     res_house = int(sum(seats.values()))
     res = {"year": year, "system": system, "house": int(sum(seats.values())), "electorate": electorate,
            "voters": voters, "turnout": voters / electorate, "parties": {}, "fronts": st.fronts}

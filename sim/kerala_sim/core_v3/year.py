@@ -175,6 +175,16 @@ def apply_steer(sim: Sim, steer: dict, path: str = "approved", year: int | None 
     el = {k: v for k, v in (steer.get("elections") or {}).items() if f"elections.{k}" not in done}
     if el:
         sub["elections"] = el; ids += [f"elections.{k}" for k in el]
+    driver = getattr(getattr(sim, "politics", None), "elections", None)            # 1965 builds F5: a halt's pacts added to an election already read
+    for k, e in (steer.get("elections") or {}).items():
+        if driver is not None and f"elections.{k}" in done and str(k) in driver.entries:
+            driver.entries[str(k)].update({x: e[x] for x in ("stand_down", "alliances", "fronts") if x in e})
+    for x in steer.get("found_party") or []:                                       # 1965 builds F4
+        if f"found_party:{x.get('id')}" not in done:
+            from . import parties_v3
+            parties_v3.schedule(sim, x)
+            ids.append(f"found_party:{x.get('id')}")
+            rows.append({"id": x.get("id"), "kind": "found_party", "status": "applied", "how": f"{x.get('name')} founded from {x.get('from')}"})
     from . import cluster_firms
     for k, fn, key in (("spawn_company", cluster_firms.schedule, "spawn_company"), ("set_location", cluster_firms.schedule_location, "set_location"),
                          ("unlock_recipe", cluster_firms.schedule_unlock, "unlock_recipe"),

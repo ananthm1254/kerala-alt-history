@@ -429,7 +429,7 @@ def test_a33_a_strain_spike_raises_a_halt_once_and_rearms():
     sim.m = {"posts": []}
     sim.state.label = "1966-06"
     S.apply(sim, leg)
-    assert not sim.m.get("halts")                                                # not twice while above the line
+    assert not [h for h in sim.m.get("halts", []) if h[0] == "strain"]             # not twice while above the line (split_risk is its own halt)
     sim.state.hist["edu_agit"] = 0.0
     sim.state.label = "1969-06"
     S.apply(sim, leg)

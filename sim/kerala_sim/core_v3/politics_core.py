@@ -29,6 +29,52 @@ def load_pw(cut: str = DEFAULT):
     return pickle.loads(path.read_bytes())
 
 
+def _lever(sim, key: str) -> float:
+    return float(sim.L(key)) if key in sim.levers.t else 0.0
+
+
+def event_tilt(sim, pw, a: float) -> float:
+    """1965 builds F1 and F2 (V3-461, V3-462): the month's approval tilt (share, uniform over the electorate) from food distress, a local-poll swing and plain-run unrest.
+    It is a separate term, taken out of pw.G before the kernel steps and put back after, so it fades when its cause does. Every part is 0 before 1965-01; with all off
+    nothing is written."""
+    h = sim.state.hist
+    w_food, w_poll, unrest = _lever(sim, "politics.food_distress_w"), _lever(sim, "localpolls.signal_weight"), _lever(sim, "politics.unrest_plain_on")
+    if w_food <= 0.0 and w_poll <= 0.0 and unrest <= 0.0:
+        h.pop("pol_tilt", None)
+        return 0.0
+    z = h.setdefault("pol_tilt", {"food": 0.0, "poll": 0.0, "unrest": 0.0, "total": 0.0, "ring": []})
+    # F1: food distress over the floor (last month's agitation level, strain_core.food_level)
+    x = max(0.0, float(h.get("food_agit", {}).get("level", 0.0)) - float(sim.L("politics.food_distress_floor"))) if w_food > 0.0 else 0.0
+    z["food"] += float(sim.L("politics.food_distress_adj")) * (-w_food * x - z["food"])
+    if x > 0.0:
+        pw.griev["prices"] = np.clip(pw.griev["prices"] + a * float(sim.L("politics.food_distress_griev")) * x, 0.0, 2.0)
+    # F2: the last local poll's swing for or against the Government, fading over localpolls.signal_months
+    z["poll"] = 0.0
+    last = h.get("local_poll_signal")
+    if w_poll > 0.0 and last:
+        age = (int(sim.state.label[:4]) - int(last["label"][:4])) * 12 + int(sim.state.label[5:7]) - int(last["label"][5:7])
+        span = float(sim.L("localpolls.signal_months"))
+        if 0 < age <= span:
+            z["poll"] = w_poll * float(last["swing"]) * (1.0 - (age - 1) / span)
+    # F2: police firings and political killings over their own trailing mean, and hartal days far over the normal month
+    z["unrest"] *= 0.5 ** (1.0 / float(sim.L("politics.unrest.halflife")))
+    if unrest > 0.0:
+        hit = h.get("justice", {}).get("approval_hit")
+        if hit is not None:
+            ring = z["ring"]
+            if ring:
+                z["unrest"] -= float(sim.L("politics.unrest.justice_w")) * max(0.0, float(hit) - sum(ring) / len(ring))
+            z["ring"] = (ring + [float(hit)])[-12:]
+        days = h.get("hartals", {}).get("days")
+        if days is not None:
+            free = float(sim.L("politics.unrest.hartal_free")) * float(sim.L("hartals.days0")) / 12.0
+            z["unrest"] -= float(sim.L("politics.unrest.hartal_w")) * max(0.0, float(days) - free)
+    else:
+        z["unrest"] = 0.0
+    z["total"] = z["food"] + z["poll"] + z["unrest"]
+    return z["total"]
+
+
 class PoliticsCore:
     name = "politics_core"
 
@@ -125,6 +171,10 @@ class PoliticsCore:
         # ---- one month: take the old living-standard tilt out, step the kernel, add the grievances, put the new tilt back
         gold = cal["Gsol"][..., None] * np.ones(self.shape)
         pw.G = np.clip(pw.G - gold, 0.0, 1.0)
+        tilt_old = h.get("pol_tilt", {}).get("total", 0.0)                       # 1965 builds F1, F2: last month's event tilt comes out too
+        if tilt_old:
+            pw.G = np.clip(pw.G - tilt_old, 0.0, 1.0)
+        n_hist = len(pw.history)
         rng = sim.rng("politics")
         pw.step(1.0 / 12.0, inp, rng, auto=True, legitimacy=pw.legitimacy())
         a = 1.0 - np.exp(-pw.P["griev_decay"] / 12.0)
@@ -132,9 +182,16 @@ class PoliticsCore:
         pw.griev["wages"] = np.clip(pw.griev["wages"] + a * self._to_seats(h_wages, P), 0.0, 2.0)
         cal["Gsol"] = delta * cal["Gsol"] + gain_seat
         pw.G = np.clip(pw.G + cal["Gsol"][..., None] * np.ones(self.shape), 0.02, 0.98)
+        tilt = event_tilt(sim, pw, a)
+        if tilt:
+            pw.G = np.clip(pw.G + tilt, 0.02, 0.98)
+        from . import parties_v3                                                 # 1965 builds F4: parties the steer founds
+        parties_v3.step(sim, self)
         if self.elections is not None:                                            # V3-74: the campaign window and the general election (steer only)
             self.elections.after_step(sim, pw)
             self.elections.maybe_run(sim, self)
+        if any(x.get("kind") == "change_of_government" for x in pw.history[n_hist:]):
+            h.pop("pol_tilt", None)                                              # the honeymoon reset replaced the approval stock: the old ministry's tilt goes with it
         from . import local_polls_v3                                             # V3-438 (A34): the five-yearly local polls (localpolls.on, from 1965-01)
         local_polls_v3.step(sim, self)
         if float(sim.L("politics.rolls.on")) > 0:                                 # V3-321: the January roll revision (from 1962-01)

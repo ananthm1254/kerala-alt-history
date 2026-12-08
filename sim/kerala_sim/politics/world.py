@@ -671,7 +671,7 @@ class PoliticalWorld:
         self.seat_err = {k: res["_err"]["seat"][:, j].copy() for j, k in enumerate(self.keys())}
         seats = {k: v["seats"] for k, v in res["parties"].items()}
         if form_government:
-            g = government.form(seats, [p for p in self.parties if p.active], self.fronts, res["house"],
+            g = government.form(seats, [p for p in self.parties if p.active], list(self.fronts) + list(getattr(self, "declared_fronts", None) or []), res["house"],
                                 vetoes=self.P.get("coalition_vetoes") if int(year) >= int(self.P.get("coalition_vetoes_from", 9999)) else None,
                                 exclude_independents=year >= FOUND_REGIONAL_FROM)       # T-0111 (A-PO-D3): independents are no coalition bloc, from 1956
             self._set_government(g, year)

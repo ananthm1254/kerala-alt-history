@@ -136,6 +136,7 @@ def step(sim, core) -> None:
     applied = make_corporations(bodies, sim.L("localpolls.corporations") or {})
     if hasattr(core, "lp_last") and core.lp_last is not None:
         eng._lb_last = core.lp_last
+    expected = core.pw.intention()                                                # 1965 builds F2: what the parties stood at as the polls were held
     eng._lb_hold(shim, tick)
     res = eng._lb_results.get(y)
     if res is None:
@@ -150,4 +151,20 @@ def step(sim, core) -> None:
                      "turnout": float((res.turnout * res.electorate).sum() / res.electorate.sum()), "no_majority": int(summ["no_majority"]),
                      "polled_kinds": seats.get("polled_kinds"), "corporations": applied, "campaign_answer": seats.get("campaign_answer"),
                      "corporation_rows": {str(r.name): {"wards": int(r.wards), "electorate": int(r.electorate)} for r in res[res.kind == "corporation"].itertuples()} if "name" in res.columns else {}}
+    if "localpolls.signal_weight" in sim.levers.t and float(sim.L("localpolls.signal_weight")) > 0.0:
+        swing = gov_swing(core.pw, res, expected)
+        h["local_poll_signal"] = {"label": label, "swing": swing}
+        polls[str(y)]["gov_swing"] = round(swing, 4)
     sim.m["local_polls"] = polls[str(y)]
+
+
+def gov_swing(pw, res, expected: dict) -> float:
+    """The governing parties' share of the local party vote less their share of the expected party vote (independents left out of both)."""
+    parties = [p.key for p in pw.parties if p.pos is not None and p.active]
+    gov = set(pw.gov.get("parties", []))
+    w = res.electorate.to_numpy(float)
+    local = {k: float((res[f"v_{k}"].fillna(0.0).to_numpy() * w).sum()) for k in parties if f"v_{k}" in res.columns}
+    tot_l, tot_e = sum(local.values()), sum(expected.get(k, 0.0) for k in parties)
+    if tot_l <= 0.0 or tot_e <= 0.0:
+        return 0.0
+    return sum(local.get(k, 0.0) for k in gov) / tot_l - sum(expected.get(k, 0.0) for k in gov) / tot_e

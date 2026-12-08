@@ -14,6 +14,7 @@ Published: `hist['strain']` {label, g, S, risk, expected_revolts, margin_seats, 
 from __future__ import annotations
 
 import math
+import re
 
 
 def _g_row(row: dict, label: str) -> float:
@@ -47,6 +48,10 @@ def compute(sim, leg) -> dict:
         g["landholders"] = g.get("landholders", 0.0) + hut
     g = {b: min(1.0, v) for b, v in g.items()}
     reach = L("strain.reach") or {}
+    calm = reshuffle_calm(sim, leg, reach)
+    for b, c in calm.items():
+        if b in g:
+            g[b] *= 1.0 - c
     S: dict = {}
     for c in {c for r in reach.values() for c in r}:
         q = 1.0
@@ -63,7 +68,55 @@ def compute(sim, leg) -> dict:
     gov, need = house.gov_seats(), house.size() // 2 + 1
     margin = max(gov - need + 1, 1)                  # seats the Government can lose before it loses the House
     risk = min(1.5, exp / margin)
-    return {"g": g, "S": S, "extra": extra, "expected_revolts": exp, "margin_seats": margin, "risk": risk}
+    return {"g": g, "S": S, "extra": extra, "expected_revolts": exp, "margin_seats": margin, "risk": risk, **({"calm": calm} if calm else {})}
+
+
+_SWORN = re.compile(r"^(\d{4})-(\d{2}): (.+?) \([^()]*, [^()]*\) is sworn in as minister for (.+)$")
+
+
+def reshuffle_calm(sim, leg, reach: dict) -> dict:
+    """1965 builds B2 (V3-460): the share by which each body's grievance is lowered by ministers of its community newly brought into the cabinet
+    (`strain.reshuffle_calm` a minister, 0 before 1965-01). A minister counts when the legislature core's record shows them sworn in by appointment (the steer's
+    `cabinet`), they still hold office, and the body reaches their community by `strain.calm_min_reach` or more; the effect halves every `strain.calm_hl` months
+    from the swearing in, and is capped at `strain.calm_cap` a body. `strain.calm_portfolios` [] = any portfolio."""
+    if "strain.reshuffle_calm" not in sim.levers.t or float(sim.L("strain.reshuffle_calm")) <= 0.0:
+        return {}
+    per, label = float(sim.L("strain.reshuffle_calm")), sim.state.label
+    now = int(label[:4]) * 12 + int(label[5:7])
+    ports = sim.L("strain.calm_portfolios") or []
+    sitting = {m.name: m for m in leg.house.voting() if m.minister and (leg.house.parties.get(m.party) or {}).get("gov")}
+    sworn: dict = {}
+    for line in getattr(getattr(sim, "legislature", None), "log", []):
+        z = _SWORN.match(line)
+        if z:
+            sworn[z.group(3)] = int(z.group(1)) * 12 + int(z.group(2))
+    out: dict = {}
+    for name, t0 in sworn.items():
+        m = sitting.get(name)
+        if m is None or t0 > now or (ports and m.minister not in ports):
+            continue
+        d = per * 0.5 ** ((now - t0) / float(sim.L("strain.calm_hl")))
+        for b, r in reach.items():
+            if float(r.get(m.community, 0.0)) >= float(sim.L("strain.calm_min_reach")):
+                out[b] = out.get(b, 0.0) + d
+    cap = float(sim.L("strain.calm_cap"))
+    return {b: min(cap, v) for b, v in out.items()}
+
+
+def split_risk(sim, st: dict, risk: float) -> None:
+    """1965 builds F3 (V3-463): strain at or above `strain.split_thresh` for two months running flags a party split (once; re-arms when strain falls below)."""
+    if "strain.split_halt_on" not in sim.levers.t or float(sim.L("strain.split_halt_on")) <= 0.0:
+        return
+    thr = float(sim.L("strain.split_thresh"))
+    if risk < thr:
+        st["split_n"], st["split_done"] = 0, False
+        return
+    st["split_n"] = st.get("split_n", 0) + 1
+    if st["split_n"] >= 2 and not st.get("split_done"):
+        st["split_done"] = True
+        sim.m.setdefault("halts", []).append(("split_risk", "KSC split risk: strain %.2f has held at or above %.2f for %d months. Choose in the steer: (a) concede (a concession lever, or a bill held or withdrawn); "
+            "(b) reshuffle (`cabinet`); or (c) accept a central-Travancore dissident slate at the next general election: `found_party: [{id: ksc_dissidents, name: ..., from: %s, divisions: [travancore, cochin], "
+            "base_share: 0.08, parent: kerala_state_congress}]`" % (risk, thr, st["split_n"], sim.state.label)))
 
 
 def apply(sim, leg) -> None:
@@ -92,6 +145,7 @@ def apply(sim, leg) -> None:
         st["armed"] = True
     st["series"] = (st["series"] + [{"label": label, "risk": round(r["risk"], 4), "expected_revolts": round(r["expected_revolts"], 2), "g": {b: round(v, 3) for b, v in r["g"].items()}, "halted": halted}])[-60:]
     sim.m["strain"] = {"risk": r["risk"], "g": r["g"], "S": r["S"], "expected_revolts": r["expected_revolts"]}
+    split_risk(sim, st, r["risk"])
 
 
 # ---------------------------------------------------------------- A32 (V3-433): food agitation

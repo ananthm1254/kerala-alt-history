@@ -171,6 +171,8 @@ class JusticeCore:
                         "excise_cases_yr": float(ex_cases.sum() * 12.0), "police": dr["pol"], "police_per_lakh": float(dr["pol"] / (N.sum() / 1e5)), "prot": dr["prot"], "posture": post, "rev_mult": z["rev"],
                         "capex_lakh": z["capex"], "approval_hit": 0.02 * float(np.sum(fire)) + 0.05 * float(np.sum(cust)) + 0.01 * float(np.sum(kill)), "rule_of_law": cl_rate / (1.0 + float(self.B.sum() / max(D.sum(), 1e-9)) / 24.0),
                         "ytd": dict(yt)}
+        if "politics.unrest_plain_on" in sim.levers.t and float(L("politics.unrest_plain_on")) > 0.0:      # 1965 builds F2: kept for politics_core next month
+            z["approval_hit"] = m["justice"]["approval_hit"]
         if sim.state.label[5:7] == "12":
             z["ytd"] = {}
 

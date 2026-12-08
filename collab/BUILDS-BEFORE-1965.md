@@ -42,6 +42,13 @@ year"). Their history and sources are in `collab/BUILDS-BEFORE-1964.md` (same it
 | E5 | Done: "Third Plan & Cluster Completions" in open (the year before), halt and close packs. |
 | E6 | Done: confirmed, section 1 reads Rust's imports (24,022) and loans (13,343); turnkey machinery on its own row. |
 | A7 | Done (V3-459), off: `demo.repatriates.annual` 0, `.division_w`, `.taluk_w`, `fiscal.repat_grant_rs` 0. Flows and grant are a 1965 decision. |
+| B2 | Done (wave 2, V3-460). `strain.reshuffle_calm` 0.15 from 1965-01. |
+| F1 | Done (V3-461): `politics.food_distress_w` 0.16; sustained 0.45 costs 3-5 points in 3 months. |
+| F2 | Done (V3-462): `localpolls.signal_weight` 0.4, `politics.unrest_plain_on` 1. Plain 1965 trial: KSC local swing +3.3 points; no unrest penalty fired. |
+| F3 | Done (V3-463): `split_risk` halt. Plain 1965 trial fires it in 1965-11. |
+| F4 | Done (V3-464): steer `found_party: [{id, name, from, divisions, base_share, absorb, parent}]`. |
+| F5 | Done (V3-465): steer `elections.<year>.stand_down: [{party, division, to}]`, `alliances: [[...]]`; `politics.alliance.transfer` 0.75. |
+| F6 | Done (V3-466): steer `elections.<year>.fronts` or lever `politics.formation.fronts`. Party ids: communist_party, kerala_socialist_party, ttnc. |
 
 ## E. From Gemini's 1964 close (`gemini-narrative/1964-close-resp.md`; user 2026-12-07: "we can take those up for next year")
 Its 1965 storyline, events (Act 23 from January, the Senate renewal, Calicut, the local polls, the Indian drought, the war, Singapore) and

@@ -61,3 +61,134 @@ levers_py:
     changes:
     - from: 1963-01
       value: 1
+  strain.reshuffle_calm:
+    note: "1965 builds B2: share by which each newly appointed minister of a body's community lowers that body's grievance. 0 before 1965-01. ESTIMATE 0.15"
+    tier: policy
+    unit: share
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 0.15
+  strain.calm_cap:
+    note: "B2: the most the reshuffle can lower one body's grievance"
+    tier: policy
+    unit: share
+    value: 0.25
+  strain.calm_hl:
+    note: "B2: half-life of the calming, months from the swearing in"
+    tier: policy
+    unit: months
+    value: 24
+  strain.calm_min_reach:
+    note: "B2: a body counts a minister when strain.reach to their community is at least this"
+    tier: policy
+    unit: share
+    value: 0.5
+  strain.calm_portfolios:
+    note: "B2: portfolios that count; [] = any"
+    tier: policy
+    unit: list
+    value: []
+  strain.split_halt_on:
+    note: "F3: 1 = two months of strain at or above strain.split_thresh raises the 'split_risk' halt"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 1
+  strain.split_thresh:
+    note: "F3: the strain level of the split-risk halt"
+    tier: policy
+    unit: ratio
+    value: 0.65
+  politics.food_distress_w:
+    note: "F1: approval share lost per unit of food agitation over the floor (0.16: a sustained 0.45 costs 4 points). 0 before 1965-01. ESTIMATE"
+    tier: policy
+    unit: ratio
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 0.16
+  politics.food_distress_floor:
+    note: "F1: food agitation below this costs nothing"
+    tier: policy
+    unit: level
+    value: 0.2
+  politics.food_distress_adj:
+    note: "F1: the share of the gap to the target tilt closed each month"
+    tier: policy
+    unit: share
+    value: 0.6
+  politics.food_distress_griev:
+    note: "F1: price grievance fed per unit of agitation over the floor. ESTIMATE"
+    tier: policy
+    unit: ratio
+    value: 0.1
+  localpolls.signal_weight:
+    note: "F2: approval share per unit of the Government's local-poll swing (0.4: 5 points of swing = 2 of approval). 0 before 1965-01. ESTIMATE"
+    tier: policy
+    unit: ratio
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 0.4
+  localpolls.signal_months:
+    note: "F2: months over which the local-poll signal fades"
+    tier: policy
+    unit: months
+    value: 6
+  politics.unrest_plain_on:
+    note: "F2: 1 = police firings, killings and hartal spikes lower approval directly, in plain runs too"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 1
+  politics.unrest.justice_w:
+    note: "F2: weight of the justice core's approval_hit over its trailing 12-month mean"
+    tier: policy
+    unit: ratio
+    value: 1.0
+  politics.unrest.hartal_w:
+    note: "F2: approval share lost per hartal day over the free level. ESTIMATE"
+    tier: policy
+    unit: ratio
+    value: 0.02
+  politics.unrest.hartal_free:
+    note: "F2: hartal days a month, as a multiple of the normal month, that cost nothing"
+    tier: policy
+    unit: ratio
+    value: 2.0
+  politics.unrest.halflife:
+    note: "F2: half-life of the unrest penalty"
+    tier: policy
+    unit: months
+    value: 3
+  politics.found_party.on:
+    note: "F4: 1 = the steer's found_party entries are carried out"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 1
+  politics.alliance.on:
+    note: "F5, F6: 1 = general elections read stand_down, alliances and fronts"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 1
+  politics.alliance.transfer:
+    note: "F5: share of a standing-down partner's vote that moves to the alliance candidate; the rest abstain"
+    tier: policy
+    unit: share
+    value: 0.75
+  politics.formation.fronts:
+    note: "F6: pre-poll fronts [[party, ...]] for government formation when the election's steer entry names none"
+    tier: policy
+    unit: list
+    value: []

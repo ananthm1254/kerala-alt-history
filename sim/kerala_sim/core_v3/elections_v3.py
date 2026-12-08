@@ -105,6 +105,21 @@ def reserved_lapse(sim, pw) -> bool:
     return in_force
 
 
+def set_pacts(sim, pw, e: dict) -> None:
+    """1965 builds F5, F6: the election's `stand_down`, `alliances` and `fronts` (the steer's entry; fronts else the lever politics.formation.fronts) on the political world."""
+    if "politics.alliance.on" not in sim.levers.t or float(sim.L("politics.alliance.on")) <= 0.0:
+        return
+    if e.get("stand_down"):
+        pw.pacts = {"stand_down": list(e["stand_down"]), "alliances": [list(a) for a in e.get("alliances") or []], "transfer": float(sim.L("politics.alliance.transfer"))}
+    fronts = e.get("fronts") or sim.L("politics.formation.fronts") or []
+    if fronts:
+        keys = set(pw.keys())
+        bad = [m for f in fronts for m in f if m not in keys]
+        if bad:
+            raise ValueError(f"fronts: unknown parties {bad}")
+        pw.declared_fronts = [{"name": f"front {i + 1}" if len(fronts) > 1 else "Opposition Front", "members": list(f)} for i, f in enumerate(fronts)]
+
+
 class ElectionDriver:
     def __init__(self, entries: dict):
         self.entries = {str(k): dict(v) for k, v in (entries or {}).items() if isinstance(v, dict) and v.get("month")}
@@ -188,7 +203,10 @@ class ElectionDriver:
         seats_before = next((dict(h_.get("seats", {})) for h_ in reversed(pw.history) if h_.get("kind") == "election"), {})
         gov_before = list(pw.gov.get("parties", []))
         rng = sim.rng("election")
+        set_pacts(sim, pw, e)
         res = pw.run_election(y, rng, system=system, rule=e.get("mmp_rule"))
+        pw.__dict__.pop("pacts", None)
+        pw.__dict__.pop("declared_fronts", None)
         self.done.add(y)
         seats = {k: int(v["seats"]) for k, v in res["parties"].items()}
         shares = {k: round(float(v["share"]), 4) for k, v in res["parties"].items()}
