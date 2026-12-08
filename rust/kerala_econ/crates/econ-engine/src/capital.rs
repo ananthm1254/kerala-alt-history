@@ -32,6 +32,11 @@ pub(crate) struct Order {
 pub(crate) struct Month {
     /// A14 (`credit.cap_all`): each bank's book at the start of the month (empty: the ceiling counts from the book as it stands).
     pub book0: Vec<f64>,
+    /// A5 (`credit.cap_strict`): `book0` was taken at the start of the month and working capital shares its room.
+    pub strict: bool,
+    /// A5: the month's change in the banks' loan books by step (settle, sovereign to auto-infrastructure, invest, foreign investment,
+    /// projects to the books' close, the overdraft bridge, the rest), then term repayments, refinance outstanding and the book.
+    pub credit_routes: Vec<f64>,
     /// Milestone 9D: the ensemble's financial stress hazard this month, a share of company bank loans written off (0 off).
     pub hazard_wave: f64,
     /// D-243: chitty lending this month and chitty debt service paid (Rs lakh).
@@ -334,7 +339,11 @@ pub(crate) fn settle(cfg: &CompiledConfig, st: &mut EconState, levers: &[f64], m
         earn(st, b, share * (bond_interest - hh_deposit_interest));
     }
 
-    let mut room = fin::credit_room(cfg, &st.ledger, &st.finance, levers);
+    let mut room = if m.strict {
+        fin::credit_room_book(cfg, &st.ledger, &st.finance, levers, None, false, Some(&m.book0))
+    } else {
+        fin::credit_room(cfg, &st.ledger, &st.finance, levers)
+    };
     for k in 0..st.finance.companies.len() {
         let b = st.finance.companies[k].bank;
         let own_interest = r.deposit / 12.0 * st.finance.companies[k].deposits.max(0.0);
@@ -735,7 +744,7 @@ pub(crate) fn invest(
         Vec::new()
     };
     let mut wishes =
-        firms::desired_x(cfg, &st.finance.companies, &st.finance.util_ema, &margin, levers, term_rate - pi_e, &xd);
+        firms::desired_x(cfg, &st.finance.companies, &keff_util(cfg, st, levers), &margin, levers, term_rate - pi_e, &xd);
     let mut pioneers: Vec<(usize, usize)> = Vec::new();
     if xon {
         // Foreign investment first when a free-trade zone is open and the pool has funds (`foreign_investment` builds those pioneers; the
@@ -819,6 +828,19 @@ pub(crate) fn invest(
     } else {
         fin::credit_room_book(cfg, &st.ledger, &st.finance, levers, Some(&m.repaid), false, Some(&m.book0))
     };
+    // A5 (`credit.cap_dfi_in` under `credit.cap_strict`): the month's development-bank refinance is reserved inside the ceiling's room
+    // (the banks' own term credit shares what is left), so the refinance directs credit but does not add to it.
+    let dfi_in = m.strict && levers[cfg.b64[econ_config::bl::CREDIT_CAP_DFI_IN]] > 0.5;
+    let mut dfi_reserved = f64::INFINITY;
+    let room = if dfi_in {
+        let tot: f64 = room.iter().map(|x| x.max(0.0)).sum();
+        let res = st.finance.dfi_avail.max(0.0).min(tot);
+        dfi_reserved = res;
+        let f = if tot > TINY { 1.0 - res / tot } else { 1.0 };
+        room.iter().map(|x| x * f).collect()
+    } else {
+        room
+    };
     // A14 (`credit.cap_all`): replacement credit shares the capped room.
     let hard_room = if fp.credit_cap_net_of_amort && levers[cfg.core.credit_cap_all] <= 0.5 {
         fin::credit_room_with(cfg, &st.ledger, &st.finance, levers, Some(&m.repaid), true)
@@ -848,7 +870,11 @@ pub(crate) fn invest(
             .map(|&(_, r)| crate::xinv::pioneer_units(cfg, levers, r) * firms::capital_per_unit(cfg, r) * price)
             .sum::<f64>()
             * st.finance.companies[k].max_leverage;
-        let room_k = firms::leverage_room_at(cfg, &st.finance.companies[k], bm) + pioneer_collateral;
+        let mut room_k = firms::leverage_room_at(cfg, &st.finance.companies[k], bm) + pioneer_collateral;
+        // A1 (D-303, `credit.mutual_guar`): a mutual guarantee fund stands behind this share of a small-firm pool's request.
+        if st.finance.companies[k].kind == 3 {
+            room_k += levers[cfg.b64[econ_config::bl::MUTUAL_GUAR]].clamp(0.0, 1.0) * (wanted[k] - own[k]).max(0.0);
+        }
         // D48 (D-234, `credit.export_lc`): the export-pulled part is lent against the order book, outside the leverage and coverage gates.
         let lc = levers[cfg.core.xi_lc].clamp(0.0, 1.0)
             * wishes.iter().filter(|w| w.company == k).map(|w| w.export).sum::<f64>()
@@ -944,7 +970,7 @@ pub(crate) fn invest(
             .collect();
         // D46 (D-231): with the development bank's export test, projects pulled by export go first (`export.dfi_first`): each company's
         // export part of its request is refinanced before the rest of the shortfall.
-        let mut avail = st.finance.dfi_avail;
+        let mut avail = st.finance.dfi_avail.min(dfi_reserved);
         let mut short = short;
         if xon && levers[cfg.core.xi_dfi_first] > 0.5 && levers[cfg.core.dfi_test] >= 0.5 {
             let first: Vec<f64> = (0..nc)
@@ -1509,4 +1535,26 @@ mod tests {
         st.finance.companies[b].ebitda_ema = -100.0;
         assert!(!auction_loan_covered(cfg, &st, &levers, b, 1.0, 1e-3, r));
     }
+}
+
+/// A1 (D-303, `prod.keff_primary`): the utilisation the investment plan reads. A supply-led (primary) line is read against its capital
+/// in use, capacity x max(1, supply factor), capped at the lever, so a good season or a high price is not read as a plant short of
+/// capital. The labour plan keeps the plain utilisation (its crews work the output).
+fn keff_util(cfg: &CompiledConfig, st: &EconState, levers: &[f64]) -> Vec<f64> {
+    let keff = levers[cfg.b64[econ_config::bl::KEFF_PRIMARY]];
+    if keff <= 0.0 {
+        return st.finance.util_ema.clone();
+    }
+    st.finance
+        .util_ema
+        .iter()
+        .enumerate()
+        .map(|(i, &u)| {
+            if cfg.recipes[i].mode == econ_config::Mode::SupplyLed {
+                (u / st.rec_supply_factor[i].max(1.0)).min(keff)
+            } else {
+                u
+            }
+        })
+        .collect()
 }

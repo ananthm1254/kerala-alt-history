@@ -1460,6 +1460,11 @@ pub struct MonthlyOutput {
     /// Term credit lent under development-bank refinance this month, and the infrastructure projects queued.
     #[serde(default)]
     pub dfi_credit_disbursed: f64,
+    /// 1965 builds A5: the month's change in the banks' loan books by step: [settle, sovereign..auto-infrastructure, invest, foreign
+    /// investment, projects to the books' close, the overdraft bridge, the rest (the Food Security Corporation)], then term
+    /// repayments, refinance outstanding and the book at the month's end (Rs lakh).
+    #[serde(default)]
+    pub credit_routes: Vec<f64>,
     #[serde(default)]
     pub auto_infra_starts: f64,
     /// Capital spending those projects were queued for, Rs lakh.

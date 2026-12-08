@@ -94,6 +94,15 @@ pub fn bank_book(fin: &FinanceState) -> Vec<f64> {
         .collect()
 }
 
+/// A5 (`credit.cap_strict`): the book the growth ceiling counts: gross of refinance under `credit.cap_dfi_in`, else `bank_book`.
+pub fn bank_book_strict(cfg: &CompiledConfig, fin: &FinanceState, levers: &[f64]) -> Vec<f64> {
+    if levers[cfg.b64[econ_config::bl::CREDIT_CAP_DFI_IN]] > 0.5 {
+        (0..fin.banks.len()).map(|b| bank_loans(fin, b).max(0.0)).collect()
+    } else {
+        bank_book(fin)
+    }
+}
+
 /// `credit_room_with`, with the growth ceiling counted from `book0`, each bank's book at the start of the month (A14,
 /// `credit.cap_all`): every route of the month shares one month's growth instead of each taking a month's growth on the book
 /// as the routes before it left it.
@@ -128,12 +137,18 @@ pub fn credit_room_book(
             let refinance = bank.deposit_share * f.dfi_lakh_pa / 12.0;
             let liq_cap = (1.0 - crr - slr).max(0.0) * dep + refinance + bank.equity - excess_bonds;
             let room = (car_cap.min(liq_cap) - loans).max(0.0);
+            // A5 (`credit.cap_dfi_in` under `credit.cap_strict`): the growth term compares the gross book with the gross start book.
+            let gross_ok = levers[cfg.b64[econ_config::bl::CREDIT_CAP_STRICT]] > 0.5;
+            let gross = gross_ok && levers[cfg.b64[econ_config::bl::CREDIT_CAP_DFI_IN]] > 0.5 && book0.is_some_and(|v| !v.is_empty());
+            let loans = if gross { loans + refinanced } else { loans };
             let cap_g = if levers[cfg.core.credit_maxg] >= 0.0 { Some(levers[cfg.core.credit_maxg]) } else { f.max_credit_growth_annual };
         match cap_g {
                 Some(_) if uncapped => room,
                 Some(g) => {
                     let monthly = (1.0 + g.max(0.0)).powf(1.0 / 12.0) - 1.0;
-                    let rollover = if f.credit_cap_net_of_amort {
+                    // A5 (`credit.cap_strict`): counted from the start book, the month's repayments are already in `b0 - loans`; adding
+                    // them again as rollover lent them twice.
+                    let rollover = if f.credit_cap_net_of_amort && !(gross_ok && book0.is_some_and(|v| !v.is_empty())) {
                         repaid.and_then(|r| r.get(b)).copied().unwrap_or(0.0)
                     } else {
                         0.0

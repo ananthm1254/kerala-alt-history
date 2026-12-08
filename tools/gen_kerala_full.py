@@ -190,6 +190,59 @@ def main():
         icor=1.5, build_months=12, depreciation_annual=0.04, fx_capex_share=0.15, markup_base=0.25,
         rain_elasticity=0.0, shed_rank=2, era_unlock="1970s", tfp_lever="prod.tfp.services",
         mat_eff_lever="prod.eff.default", en_eff_lever="prod.eff.default")))
+    # D47 (1965 builds A2, D-301): the five Asian export recipes, parameters by analogy (ESTIMATE), era 1970s (no plant at the cutover),
+    # locked until mfg.path.korea_1960s / mfg.path.kerala_marine_spice_1960s or mfg.avail.<id>; appended keeps the cluster tables of the
+    # 1961 recipes unchanged.
+    D47 = [
+        dict(id="rubber_footwear", output_good="rubber_tyres_goods", by_products=[], mode="demand_led",
+             leontief_inputs=[{"good": "raw_rubber", "share": 0.25}, {"good": "cotton_synth_textiles", "share": 0.12},
+                              {"good": "petrochem_plastics", "share": 0.06}, {"good": "electricity_ind", "share": 0.04},
+                              {"good": "freight_logistics", "share": 0.04}, {"good": "port_handling", "share": 0.03}],
+             ces_groups=[], labour_cost_share=0.30,
+             labour_mix={"industrial_craft_mech": 0.55, "plant_operators_drivers": 0.25, "elementary_headload": 0.1,
+                         "clerical_admin_support": 0.05, "managers_finance_prof": 0.05},
+             icor=2.0, build_months=9, depreciation_annual=0.07, fx_capex_share=0.35, markup_base=0.16),
+        dict(id="spice_oleoresin_oils", output_good="processed_food_spices", by_products=[], mode="demand_led",
+             leontief_inputs=[{"good": "black_pepper", "share": 0.30}, {"good": "veg_fruits", "share": 0.08},
+                              {"good": "petrochem_plastics", "share": 0.06}, {"good": "electricity_ind", "share": 0.04},
+                              {"good": "freight_logistics", "share": 0.04}, {"good": "port_handling", "share": 0.02}],
+             ces_groups=[], labour_cost_share=0.18,
+             labour_mix={"industrial_craft_mech": 0.3, "plant_operators_drivers": 0.3, "engineers_scientists_it": 0.15,
+                         "elementary_headload": 0.15, "managers_finance_prof": 0.1},
+             icor=2.4, build_months=12, depreciation_annual=0.06, fx_capex_share=0.35, markup_base=0.28),
+        dict(id="wig_hair_goods", output_good="apparel_garments", by_products=[], mode="demand_led",
+             leontief_inputs=[{"good": "traditional_craft_misc", "share": 0.20}, {"good": "cotton_synth_textiles", "share": 0.05},
+                              {"good": "petrochem_plastics", "share": 0.05}, {"good": "electricity_ind", "share": 0.02},
+                              {"good": "freight_logistics", "share": 0.03}, {"good": "port_handling", "share": 0.03}],
+             ces_groups=[], labour_cost_share=0.45,
+             labour_mix={"industrial_craft_mech": 0.75, "plant_operators_drivers": 0.1, "clerical_admin_support": 0.08,
+                         "managers_finance_prof": 0.07},
+             icor=1.5, build_months=6, depreciation_annual=0.08, fx_capex_share=0.30, markup_base=0.17),
+        dict(id="plastic_moulded_goods", output_good="traditional_craft_misc", by_products=[], mode="demand_led",
+             leontief_inputs=[{"good": "petrochem_plastics", "share": 0.38}, {"good": "electricity_ind", "share": 0.06},
+                              {"good": "freight_logistics", "share": 0.04}, {"good": "port_handling", "share": 0.03}],
+             ces_groups=[], labour_cost_share=0.30,
+             labour_mix={"plant_operators_drivers": 0.45, "industrial_craft_mech": 0.35, "clerical_admin_support": 0.1,
+                         "managers_finance_prof": 0.1},
+             icor=2.0, build_months=9, depreciation_annual=0.08, fx_capex_share=0.40, markup_base=0.19),
+        dict(id="fish_freezing_canning", output_good="prawns_crustaceans", by_products=[], mode="demand_led",
+             leontief_inputs=[{"good": "marine_fish_fresh", "share": 0.40}, {"good": "cold_chain_storage", "share": 0.10},
+                              {"good": "fabricated_metals", "share": 0.05}, {"good": "electricity_ind", "share": 0.05},
+                              {"good": "port_handling", "share": 0.04}, {"good": "freight_logistics", "share": 0.03}],
+             ces_groups=[], labour_cost_share=0.15,
+             labour_mix={"elementary_headload": 0.35, "industrial_craft_mech": 0.3, "plant_operators_drivers": 0.25,
+                         "managers_finance_prof": 0.1},
+             icor=2.6, build_months=12, depreciation_annual=0.07, fx_capex_share=0.40, markup_base=0.18),
+    ]
+    for r in D47:
+        tot = sum(i["share"] for i in r["leontief_inputs"]) + r["labour_cost_share"] + r["markup_base"]
+        assert abs(tot - 1.0) < 1e-9, (r["id"], tot)
+        assert abs(sum(r["labour_mix"].values()) - 1.0) < 1e-9, r["id"]
+        r.update(rain_elasticity=0.0, shed_rank=3, era_unlock="1970s",
+                 tfp_lever="prod.tfp.agri" if r["id"] == "fish_freezing_canning" else "prod.tfp.mfg",
+                 mat_eff_lever="prod.eff.default", en_eff_lever="prod.eff.default", appended=True)
+    for r in D47:
+        blocks.append(table("[[recipe]]", r))
     write("recipes.toml", "Research section 2. Shares of output value at base prices; "
           "inputs + CES + labour + markup = 1.", blocks)
 

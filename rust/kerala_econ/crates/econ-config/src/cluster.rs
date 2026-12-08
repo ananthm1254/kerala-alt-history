@@ -240,7 +240,7 @@ pub fn build(recipes: &[Recipe], goods: &[Good], needs: &[Need], sectors: &[Sect
     for r in 0..nr {
         let g = recipes[r].output;
         for k in 0..nr {
-            buyer[r][k] = a_spec[k][g];
+            buyer[r][k] = if recipes[k].appended { 0.0 } else { a_spec[k][g] };
         }
         for (n, need) in needs.iter().enumerate() {
             buyer[r][nr + n] = need.goods.iter().filter(|x| x.0 == g).map(|x| x.1).sum();
@@ -258,7 +258,7 @@ pub fn build(recipes: &[Recipe], goods: &[Good], needs: &[Need], sectors: &[Sect
     let sector_c = |g: usize| -> bool {
         sectors.get(goods[g].sector.ix()).map_or(false, |s| s.id.starts_with('C'))
     };
-    let eligible: Vec<bool> = (0..nr).map(|r| sector_c(recipes[r].output)).collect();
+    let eligible: Vec<bool> = (0..nr).map(|r| sector_c(recipes[r].output) && !recipes[r].appended).collect();
     let mut rel = vec![Vec::new(); nr];
     for r in 0..nr {
         rel[r].push((r, 1.0));

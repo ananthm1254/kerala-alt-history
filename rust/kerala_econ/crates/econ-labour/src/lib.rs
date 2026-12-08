@@ -391,6 +391,9 @@ pub fn clear(cfg: &CompiledConfig, ls: &mut LabourState, levers: &[f64], m: &Mon
         let g = (p.phi_pi * levers[c.index_scale].max(0.0) * damp * m.pi_year + p.g_surp0 + tight + p.phi_tfp * ls.tfp_growth
             + p.phi_union * militancy * d.union_baseline)
             / 12.0;
+        // A1 (D-303, `labour.wage_guard`): wage growth held to inflation plus productivity plus the margin.
+        let guard = levers[cfg.b64[econ_config::bl::WAGE_GUARD]];
+        let g = if guard > 0.0 { g.min((m.pi_year.max(0.0) + ls.tfp_growth.max(0.0) + guard) / 12.0) } else { g };
         ls.wage[k] = (ls.wage[k] * (1.0 + g)).max(levers[c.min_wage_rel] * m.cpi);
     }
 }

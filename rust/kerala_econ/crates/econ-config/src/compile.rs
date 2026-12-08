@@ -97,6 +97,8 @@ pub struct Recipe {
     pub build_months: usize,
     pub dep_annual: f64,
     pub fx_capex_share: f64,
+    /// A2 (D-301): kept out of the cluster tables.
+    pub appended: bool,
     pub season: [f64; 12],
     /// Shares of the wage bill by labour group, summing to 1.
     pub labour_mix: Vec<(LabourId, f64)>,
@@ -527,8 +529,17 @@ pub mod bl {
     pub const CAP_PI_PIVOT: usize = 25;
     pub const CAP_U_PIVOT: usize = 26;
     pub const CAP_U_TRIGGER: usize = 27;
+    pub const CREDIT_CAP_STRICT: usize = 28;
+    pub const CREDIT_CAP_DFI_IN: usize = 29;
+    pub const BOOK_D47: usize = 30;
+    pub const IMPORT_TARGET: usize = 31;
+    pub const ABSORB_CREDIT: usize = 32;
+    pub const KEFF_PRIMARY: usize = 33;
+    pub const CONS_UTIL_CEIL: usize = 34;
+    pub const MUTUAL_GUAR: usize = 35;
+    pub const WAGE_GUARD: usize = 36;
 }
-pub const B64_LEVERS: [(&str, f64); 28] = [
+pub const B64_LEVERS: [(&str, f64); 37] = [
     // A8 (D-290): the household saving channel. `hh.save_ext_on` 1 = saving responds to the real deposit rate and branch density, the
     // habit stock lags consumption behind income, and part of the employee Provident Fund replaces voluntary saving.
     ("hh.save_ext_on", 0.0),
@@ -576,6 +587,37 @@ pub const B64_LEVERS: [(&str, f64); 28] = [
     ("credit.cap_pi_pivot", 0.10),
     ("credit.cap_u_pivot", 0.05),
     ("credit.cap_u_trigger", 0.045),
+    // 1965 builds A5 (D-300): the shared ceiling of `credit.cap_all` was counted from a book taken after the month's investment (`book0`
+    // was set after `invest`), so working capital, ordered projects, new and replacement term credit and the project bridge loans each
+    // took a month's growth of their own. `credit.cap_strict` 1 = the book is taken at the start of the month and every capped route
+    // (working capital included) shares one month's growth on it. `credit.cap_dfi_in` 1 = loans the development bank refinanced stay
+    // in the book the growth ceiling counts (refinance freed the room it used, so the gross book grew by the refinance on top); they
+    // stay outside the capital and liquidity ceilings either way. Both 0 = as before.
+    ("credit.cap_strict", 0.0),
+    ("credit.cap_dfi_in", 0.0),
+    // 1965 builds A2 (D-301): the D47 Asian export recipes (`econ_world::BOOK_D47`) are export-book rows. 0 = not in the book.
+    ("export.book_d47", 0.0),
+    // 1965 builds A3 (D-302, M2 rest): why the export book piles reserves instead of growth. Export earnings are sterilised and the
+    // credit ceiling, not foreign exchange, holds investment (and so machinery imports) down, so the surplus sits as reserves.
+    // `fx.import_target_share` (> 0): the absorption ramp of `fx.absorb_on` is scaled by (target - imports/GDP) / 0.03, clipped to
+    // 0-1, so it stops once the import bill reaches the target share of GDP (0 = no target, the ramp as before).
+    // `fx.absorb_credit`: the credit-growth ceiling is raised by this much a year at full ramp (foreign-exchange-backed credit for
+    // investment, whose machinery and inputs are imported; 0 = off).
+    ("fx.import_target_share", 0.0),
+    ("fx.absorb_credit", 0.0),
+    // A1 (1965 builds wave 3, D-303; Neon answer 3, section 5): the growth-ceiling guards, all off at 0.
+    // `prod.keff_primary`: a supply-led (primary) line's utilisation is read against its capital in use, capacity x max(1, supply
+    // factor), and capped at this value (1.08 in Neon's note), so a good harvest or a high price is not read as a plant short of capital.
+    ("prod.keff_primary", 0.0),
+    // `construction.util_ceiling`: the top utilisation of the building trade (the capex construction good's makers), 1.35 in Neon's
+    // note (overtime and double shifts on site); at 0 the ordinary `umax`.
+    ("construction.util_ceiling", 0.0),
+    // `credit.mutual_guar`: a mutual guarantee fund covers this share of a small-firm pool's request outside its leverage room
+    // (0.30 in Neon's note); the coverage test still applies.
+    ("credit.mutual_guar", 0.0),
+    // `labour.wage_guard`: wage growth a year is held to inflation plus productivity growth plus this margin (the 1972 wage-spiral
+    // and export-margin guard; 0.02 in the growth road); at 0 no cap.
+    ("labour.wage_guard", 0.0),
 ];
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
@@ -1151,7 +1193,8 @@ fn parse_month(s: &str) -> Result<i32, ConfigError> {
 /// (a cycle) is drawn from opening stock instead.
 fn graph_stages(recipes: &[Recipe], n_goods: usize) -> Vec<usize> {
     let mut producers = vec![Vec::new(); n_goods];
-    for (r, rec) in recipes.iter().enumerate() {
+    // A2 (D-301): an appended recipe does not deepen the stages of the catalogue's recipes (their order of clearing is kept).
+    for (r, rec) in recipes.iter().enumerate().filter(|(_, rec)| !rec.appended) {
         producers[rec.output].push(r);
         for b in &rec.byproducts {
             producers[b.good].push(r);
@@ -1610,7 +1653,14 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     let good_sectors = raw_goods.iter().map(&sector_of).collect::<Result<Vec<_>, _>>()?;
 
     // Recipes.
-    let raw_recipes = sorted_unique(raw.recipe.clone(), |r| &r.id, "recipe")?;
+    // 1965 builds A2 (D-301): recipes flagged `appended` (added after the approved snapshots were taken) are indexed after the sorted
+    // catalogue, so the existing recipes keep their indices and an older snapshot extends (`extend_recipes`).
+    let raw_recipes = {
+        let all = sorted_unique(raw.recipe.clone(), |r| &r.id, "recipe")?;
+        let (late, mut base): (Vec<_>, Vec<_>) = all.into_iter().partition(|r| r.appended);
+        base.extend(late);
+        base
+    };
     let inputs = |v: &[RawInput]| -> Result<Vec<Input>, ConfigError> {
         v.iter().map(|i| Ok(Input { good: good(&i.good)?, qty: i.qty })).collect()
     };
@@ -1684,6 +1734,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             build_months: r.build_months,
             dep_annual: r.dep_annual,
             fx_capex_share: r.fx_capex_share,
+            appended: r.appended,
             season: r.season.unwrap_or([1.0; 12]),
             labour_mix: if r.labour_mix.is_empty() {
                 vec![(LabourId(0), 1.0)]
@@ -1714,7 +1765,8 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
             let inputs = r.essential.iter().map(|i| i.good).chain(r.ces.iter().flat_map(|g| g.items.iter().map(|x| x.0)));
             inputs
                 .filter(|&g| {
-                    !raw_goods[g].storable && recipes.iter().any(|p| p.output == g && p.stage >= r.stage)
+                    // A2 (D-301): an appended recipe does not make the catalogue's inputs lagged.
+                    !raw_goods[g].storable && recipes.iter().any(|p| p.output == g && p.stage >= r.stage && (r.appended || !p.appended))
                 })
                 .collect()
         })

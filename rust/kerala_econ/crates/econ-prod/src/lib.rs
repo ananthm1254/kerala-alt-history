@@ -53,6 +53,11 @@ fn max_output(cfg: &CompiledConfig, r: &Recipe, st_cap: f64, cond: f64, levers: 
 /// D-245 (`prod.svc_overtime`): the factor on the top utilisation of trade and transport, finance and real estate, and business
 /// services (legacy sectors 9, 10 and 12).
 fn overtime(cfg: &CompiledConfig, r: &Recipe, levers: &[f64]) -> f64 {
+    // A1 (D-303, `construction.util_ceiling`): overtime and double shifts on the building sites.
+    let ceil = levers[cfg.b64[econ_config::bl::CONS_UTIL_CEIL]];
+    if ceil > 0.0 && cfg.capex_goods.is_some_and(|(c, _)| c == r.output) {
+        return ceil / r.umax.max(TINY);
+    }
     // The legacy 13-sector index (the registry index `ix` is not it).
     match cfg.sectors[cfg.goods[r.output].sector.ix()].legacy {
         9 | 10 | 12 => levers[cfg.core.svc_overtime].max(0.5),
@@ -355,7 +360,8 @@ pub fn produce(
         .map(|g| {
             cfg.recipes
                 .iter()
-                .filter(|r| r.output == g || r.byproducts.iter().any(|b| b.good == g))
+                // 1965 builds A2 (D-301): an appended recipe's stage does not move the catalogue goods' export point.
+                .filter(|r| !r.appended && (r.output == g || r.byproducts.iter().any(|b| b.good == g)))
                 .map(|r| r.stage)
                 .max()
         })

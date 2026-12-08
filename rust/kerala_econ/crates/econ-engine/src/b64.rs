@@ -3,6 +3,8 @@
 use econ_config::{bl, CompiledConfig};
 use econ_types::EconState;
 
+const TINY: f64 = 1e-12;
+
 /// The lever `i` of the 1964 builds table.
 pub(crate) fn lv(cfg: &CompiledConfig, levers: &[f64], i: usize) -> f64 {
     levers[cfg.b64[i]]
@@ -84,7 +86,19 @@ pub(crate) fn rules(cfg: &CompiledConfig, st: &mut EconState, levers: &mut [f64]
     if lv(cfg, levers, bl::ABSORB_ON) > 0.5 {
         let over = st.world.cover_last - lv(cfg, levers, bl::ABSORB_COVER);
         if over > 0.0 {
-            let ramp = (over / 3.0).clamp(0.0, 1.0);
+            let mut ramp = (over / 3.0).clamp(0.0, 1.0);
+            // A3 (D-302, `fx.import_target_share`): absorb only while the import bill is below the target share of GDP.
+            let target = lv(cfg, levers, bl::IMPORT_TARGET);
+            if target > 0.0 {
+                let share = if st.fiscal.nominal_gdp > TINY { st.world.cif_ema.max(0.0) / st.fiscal.nominal_gdp } else { target };
+                ramp *= ((target - share) / 0.03).clamp(0.0, 1.0);
+            }
+            // A3 (`fx.absorb_credit`): the credit ceiling rises with the surplus (foreign-exchange-backed investment credit).
+            let add = lv(cfg, levers, bl::ABSORB_CREDIT).max(0.0) * ramp;
+            if add > 0.0 {
+                let now = if levers[l.credit_maxg] >= 0.0 { levers[l.credit_maxg] } else { cfg.finance.max_credit_growth_annual.unwrap_or(1.0) };
+                levers[l.credit_maxg] = now + add;
+            }
             levers[l.tariff] *= 1.0 - lv(cfg, levers, bl::ABSORB_TARIFF).clamp(0.0, 1.0) * ramp;
             let s = levers[l.sterilise];
             levers[l.sterilise] = s + ramp * (lv(cfg, levers, bl::ABSORB_STERIL) - s).min(0.0);

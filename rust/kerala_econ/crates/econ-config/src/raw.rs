@@ -337,6 +337,10 @@ pub struct RawRecipe {
     /// Share of capital spending that is imported machinery.
     #[serde(default)]
     pub fx_capex_share: f64,
+    /// 1965 builds A2 (D-301): a recipe added after the cluster tables were calibrated (the D47 export lines) stays out of them: not
+    /// eligible for localisation and not counted in other recipes' buyer, supplier or relatedness profiles.
+    #[serde(default)]
+    pub appended: bool,
     /// Share of the wage bill by labour group (default: all in the first group).
     #[serde(default)]
     pub labour_mix: BTreeMap<String, f64>,

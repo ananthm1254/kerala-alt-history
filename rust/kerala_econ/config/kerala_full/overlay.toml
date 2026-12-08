@@ -324,6 +324,17 @@ note = "1960s resource processing for export: steam-drum cashew and CNSL, powere
 id = "garment_ftz_export"
 icor = 2.2
 
+# 1965 builds A2 (D-301; D47 section 5): the Asian export recipes' paths, both closed (lever 0) until a Plan halt opens them.
+[[path]]
+id = "korea_1960s"
+recipes = ["rubber_footwear", "wig_hair_goods", "plastic_moulded_goods"]
+note = "Korea's 1960s light export lines: rubber and canvas footwear, wigs and hair goods, moulded plastics (D47)"
+
+[[path]]
+id = "kerala_marine_spice_1960s"
+recipes = ["spice_oleoresin_oils", "fish_freezing_canning"]
+note = "Kerala's own processed exports on the Taiwan and Korea model: spice oleoresins and essential oils, frozen and canned fish (D47)"
+
 [[path]]
 id = "korea_hci"
 recipes = ["petrochem_cracker", "cochin_shipyard_hull", "auto_components_plant", "hmt_precision_tools", "thermal_gas_solar_gen"]

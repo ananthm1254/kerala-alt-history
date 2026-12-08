@@ -9566,3 +9566,73 @@ levers:
     tier: policy
     unit: share
     value: 0.25
+  credit.cap_strict:
+    note: "1965 builds A5 (V3-470, D-300; engine fault): 1 = the shared credit ceiling of credit.cap_all counts from each bank's book at the start of the month and working capital, ordered projects, new and replacement term credit and the project bridge loans share one month's growth on it. 0 = the start book was taken after investment, so each route took a month's growth of its own (1963 +35%, 1964 +46% against the ceiling). Rust lever"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 1
+  credit.cap_dfi_in:
+    note: "1965 builds A5 (V3-470, D-300; engine fault): 1 = loans the development bank refinanced stay in the book the growth ceiling counts (refinance freed the room it used, so the gross book grew by the refinance on top of the ceiling); they stay outside the capital and liquidity ceilings. Needs credit.cap_strict. Rust lever"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 1
+  mfg.path.korea_1960s:
+    note: "1965 builds A2 (V3-471, D-301; D47): opens Korea's 1960s light export lines (rubber_footwear, wig_hair_goods, plastic_moulded_goods; export-book rows chi 0.80/0.95/0.60, light group). Default 0; a Plan-halt policy decision (UnlockPath)"
+    tier: policy
+    unit: switch
+    value: 0
+  mfg.path.kerala_marine_spice_1960s:
+    note: "1965 builds A2 (V3-471, D-301; D47): opens spice oleoresins and essential oils (spice_oleoresin_oils, book chi 0.85, spices group 3%/yr) and frozen and canned fish (fish_freezing_canning, chi 0.80, prawns group). Default 0; a Plan-halt policy decision (UnlockPath)"
+    tier: policy
+    unit: switch
+    value: 0
+  export.book_d47:
+    note: "1965 builds A2 (V3-471, D-301; D47): 1 = the five Asian export recipes are export-book rows (footwear 0.80, oleoresins 0.85 in a spices group at 3%/yr, wigs 0.95, plastics 0.60, frozen fish 0.80). Inert while the recipes are locked (mfg.path.korea_1960s, mfg.path.kerala_marine_spice_1960s, mfg.avail.*); from switch-on the plastics row puts traditional_craft_misc in the book (its base exports move from the CET to the book). Rust lever"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 1
+  fx.import_target_share:
+    note: "A3 1965 builds wave 3 (V3-472, D-302): the absorb rule ramps credit while imports (CIF, 12-month mean) are below this share of GDP; 0 = no target. Policy lever (RBK), set by the year proposal; growth road 0.28."
+    tier: calibration
+    unit: share
+    value: 0.0
+  fx.absorb_credit:
+    note: "A3 1965 builds wave 3 (V3-472, D-302): the credit-growth ceiling is raised by this much a year at full absorb ramp (FX-backed credit for machinery and inputs). Policy lever (RBK); growth road 0.08."
+    tier: calibration
+    unit: share/yr
+    value: 0.0
+  prod.keff_primary:
+    note: "A1 1965 builds wave 3 (V3-473, D-303; Neon answer 3 s5): supply-led lines read utilisation against capital in use, cap x max(1, supply factor), capped at this value; 0 = off."
+    tier: calibration
+    unit: x
+    value: 0.0
+    changes:
+    - from: 1965-01
+      value: 1.08
+  construction.util_ceiling:
+    note: "A1 1965 builds wave 3 (V3-473, D-303; Neon answer 3 s5): top utilisation of the building trade (overtime, double shifts); 0 = ordinary umax."
+    tier: calibration
+    unit: x
+    value: 0.0
+    changes:
+    - from: 1965-01
+      value: 1.35
+  credit.mutual_guar:
+    note: "A1 1965 builds wave 3 (V3-473, D-303): a mutual guarantee fund covers this share of a small-firm pool's request outside leverage room; coverage test still applies. Policy lever; growth road 0.30."
+    tier: calibration
+    unit: share
+    value: 0.0
+  labour.wage_guard:
+    note: "A1 1965 builds wave 3 (V3-473, D-303): wage growth a year held to inflation + productivity + this margin (1972 wage-spiral and export-margin guard); 0 = no cap. Policy lever (incomes policy); growth road 0.02."
+    tier: calibration
+    unit: share/yr
+    value: 0.0

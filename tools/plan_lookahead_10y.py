@@ -62,6 +62,20 @@ PKGS = {
 
 VARIANTS = {
     **PKGS,
+    "base": {},                                   # no change: the start state's own levers (1965 builds wave 3)
+    # 1965 builds wave 3: the pro-growth road from the approved 1964-12 state (section 7-8 of GROWTH-STRUCTURE-VS-ASIA, dated 1965-01; not canon).
+    "fast65": {k: [("1965-01", v)] for k, v in {
+        "export.fund_gap": 1.0, "export.book_wide": 1.0, "export.book_kerala": 1.0, "credit.export_rate": 0.03, "credit.export_lc": 0.5,
+        "tfp.learn_on": 1.0, "firms.pool_payout": 0.35, "labour.index_scale": 0.6, "tfp.trade_scale": 0.2, "labour.factory_entry": 1.0,
+        "credit.max_growth": 0.27, "hh.save_ext_on": 1.0, "mfg.path.korea_1960s": 1.0, "mfg.path.kerala_marine_spice_1960s": 1.0}.items()},
+    # 1965 builds wave 3: the growth road = fast65 at the default pool payout, with import absorption (A3), the mutual guarantee and the
+    # wage guard (A1). Policy levers, for the year proposal; not canon.
+    "road65": {k: [("1965-01", v)] for k, v in {
+        "export.fund_gap": 1.0, "export.book_wide": 1.0, "export.book_kerala": 1.0, "credit.export_rate": 0.03, "credit.export_lc": 0.5,
+        "tfp.learn_on": 1.0, "labour.index_scale": 0.6, "tfp.trade_scale": 0.2, "labour.factory_entry": 1.0,
+        "credit.max_growth": 0.22, "hh.save_ext_on": 1.0, "mfg.path.korea_1960s": 1.0, "mfg.path.kerala_marine_spice_1960s": 1.0,
+        "fx.absorb_on": 1.0, "fx.import_target_share": 0.28, "fx.absorb_credit": 0.08, "credit.mutual_guar": 0.3,
+        "labour.wage_guard": 0.02}.items()},
     "size1": {"plan.next.size": 1.0},
     "size1.5": {"plan.next.size": 1.5},
     "size2": {"plan.next.size": 2.0},
@@ -160,7 +174,7 @@ def main(variant, out, years=10):
         cap.append({k: (float(o[k]) if k in o and o[k] is not None and not hasattr(o[k], "__len__") else None) for k in KEYS}
                    | {"cons_sum": float(sum(o.get("cell_consumption", []))), "sav_sum": float(sum(o.get("cell_saving", []))),
                       "poverty_line_rs": [float(x) for x in o.get("poverty_line_rs", [])],
-                      "sector_real": [float(x) for x in o.get("sector_output_real", [])], "licence": [float(x) for x in o.get("fx_licence", [])]})
+                      "sector_real": [float(x) for x in o.get("sector_output_real", [])], "credit_routes": [float(x) for x in o.get("credit_routes", [])], "licence": [float(x) for x in o.get("fx_licence", [])]})
         return orig(s, eng, o)
     E._write = w
     rows, t0 = [], time.time()

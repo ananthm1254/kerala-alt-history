@@ -470,7 +470,7 @@ pub const BOOK_WIDE: [(&str, f64, usize); 5] = [
 ];
 /// World-demand groups: (name, world demand growth a year [Neon's table; already the income elasticity times world growth, so the
 /// elasticity is not applied again], Kerala's competitive supply elasticity of orders to the margin abroad over unit cost).
-pub const BOOK_GROUPS: [(&str, f64, f64); 4] = [
+pub const BOOK_GROUPS: [(&str, f64, f64); 5] = [
     // D46 calibration to world volume growth 1963-72 (research/data/world_trade_kerala_goods_1961_1980.md): cashew kernels 0.064 [SOURCED:
     // FAOSTAT import volume; was Neon's 0.045], coir 0.02 [SOURCED: FAOSTAT raw coir 1.7-2.3%; was 0.015], prawns 0.09 [ESTIMATE: US and
     // Japanese frozen-shrimp imports, no FAOSTAT series; was 0.095], light manufactures 0.11 [ESTIMATE: world clothing and textile trade 8-12%,
@@ -480,6 +480,20 @@ pub const BOOK_GROUPS: [(&str, f64, f64); 4] = [
     ("coir", 0.020, 1.20),
     ("prawns", 0.090, 2.00),
     ("light", 0.110, 2.20),
+    // 1965 builds A2 (D-301; D47 section 3.4): spice oleoresins and essential oils, world demand about 3% a year [ESTIMATE], supply
+    // elasticity as coir's (a small, specialised trade).
+    ("spices", 0.030, 1.20),
+];
+/// 1965 builds A2 (D-301; D47, user 2026-12-06 without oil palm): the Asian export recipes as book rows under `export.book_d47` (inert while
+/// the recipe is locked: no plant, not a candidate; the lever exists because the plastics row puts `traditional_craft_misc`, a good with
+/// 1962 plant, in the book, moving its base exports from the CET to the book). chi from D47 section 3.4 [ESTIMATE]. They open through `mfg.path.korea_1960s` (footwear,
+/// wigs, plastics), `mfg.path.kerala_marine_spice_1960s` (oleoresins, frozen fish) or `mfg.avail.<id>`.
+pub const BOOK_D47: [(&str, f64, usize); 5] = [
+    ("rubber_footwear", 0.80, 3),
+    ("spice_oleoresin_oils", 0.85, 4),
+    ("wig_hair_goods", 0.95, 3),
+    ("plastic_moulded_goods", 0.60, 3),
+    ("fish_freezing_canning", 0.80, 2),
 ];
 
 /// The book row of a recipe, if it has one and its good can be sold abroad.
@@ -500,7 +514,12 @@ pub fn book_row(cfg: &CompiledConfig, levers: &[f64], r: usize) -> Option<(f64, 
     let rec = &cfg.recipes[r];
     let wide = levers[cfg.core.xi_wide] > 0.5;
     let kerala = levers[cfg.core.xi_kerala] > 0.5;
-    let row = BOOK.iter().chain(BOOK_WIDE.iter().filter(|_| wide)).chain(BOOK_KERALA.iter().filter(|_| kerala)).find(|x| x.0 == rec.id)?;
+    let row = BOOK
+        .iter()
+        .chain(BOOK_D47.iter().filter(|_| levers[cfg.b64[econ_config::bl::BOOK_D47]] > 0.5))
+        .chain(BOOK_WIDE.iter().filter(|_| wide))
+        .chain(BOOK_KERALA.iter().filter(|_| kerala))
+        .find(|x| x.0 == rec.id)?;
     let g = &cfg.goods[rec.output];
     (rec.mode == econ_config::Mode::DemandLed && g.exportable && cfg.world.of_good[rec.output].is_some()).then_some((row.1, row.2))
 }

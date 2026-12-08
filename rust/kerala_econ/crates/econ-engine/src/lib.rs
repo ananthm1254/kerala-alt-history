@@ -604,6 +604,11 @@ impl Engine {
         } else {
             st.world.retention_scale = 1.0;
         }
+        // 1965 builds A2 (D-301): a snapshot from before recipes were appended to the catalogue (the D47 export lines) takes them with
+        // no plant and default state; the existing recipes keep their indices.
+        if st.good_price.len() == self.cfg.goods.len() && st.rec_capacity.len() < self.cfg.recipes.len() {
+            extend_recipes(&self.cfg, &mut st);
+        }
         if st.good_price.len() != self.cfg.goods.len() || st.rec_capacity.len() != self.cfg.recipes.len() {
             return Err(EconError::Snapshot("snapshot was taken under another goods or recipe set".into()));
         }
@@ -951,11 +956,27 @@ impl Engine {
         }
         // Maintenance is spent on the plant that has just worked; it is paid when the month's books close.
         firms::maintain(cfg, &mut st.finance.companies, st.cpi, levers[cfg.core.maint_scale]);
+        // 1965 builds A5: the month's change in the banks' loan books by step (diagnostic, `credit_routes`).
+        let book_tot = |st: &EconState| -> f64 { (0..st.finance.banks.len()).map(|b| fin::bank_loans(&st.finance, b)).sum() };
+        let mut cr_mark = book_tot(st);
+        let mut cr = [0.0f64; 10];
+        // A5 (`credit.cap_strict`): the shared ceiling counts from the book at the start of the month, before working capital.
+        let strict = levers[cfg.b64[econ_config::bl::CREDIT_CAP_STRICT]] > 0.5 && levers[cfg.core.credit_cap_all] > 0.5;
+        if strict {
+            m.book0 = fin::bank_book_strict(cfg, &st.finance, levers);
+            m.strict = true;
+        }
         capital::settle(cfg, st, levers, &mut m, &mut new_wc);
+        cr[0] = book_tot(st) - cr_mark;
+        cr_mark += cr[0];
         external::sovereign(cfg, st, levers, &mut m);
         capital::auctions(cfg, st, levers, &mut m);
         capital::auto_infra(cfg, st, levers, &mut m);
+        cr[1] = book_tot(st) - cr_mark;
+        cr_mark += cr[1];
         capital::invest(cfg, st, levers, &mut m, pi_year, &mut new_term);
+        cr[2] = book_tot(st) - cr_mark;
+        cr_mark += cr[2];
         let power = cfg.good_id(&cfg.engine.dom_priority_good).map_or(1.0, |g| {
             let wanted = p.input_planned[g];
             if wanted > TINY { (p.produced[g] / wanted).min(1.0) } else { 1.0 }
@@ -963,7 +984,11 @@ impl Engine {
         capital::foreign_investment(cfg, st, levers, &mut m, power, lost_days.iter().sum());
         // Construction projects: crew, machinery and design at the speed crew and money allow.
         let mut w = works::Works { seed: self.seed, company_plant: levers[cfg.core.cons_plant_fix] > 0.5, bridge: levers[cfg.core.cons_bridge] > 0.5, ..Default::default() };
-        if levers[cfg.core.credit_cap_all] > 0.5 {
+        cr[3] = book_tot(st) - cr_mark;
+        cr_mark += cr[3];
+        if strict {
+            w.bridge_room = fin::credit_room_book(cfg, &st.ledger, &st.finance, levers, Some(&m.repaid), false, Some(&m.book0));
+        } else if levers[cfg.core.credit_cap_all] > 0.5 {
             m.book0 = fin::bank_book(&st.finance);
             w.bridge_room = fin::credit_room_book(cfg, &st.ledger, &st.finance, levers, None, false, Some(&m.book0));
         }
@@ -1420,7 +1445,11 @@ impl Engine {
                 if home > TINY { ((home - p.produced[g]) / home).clamp(0.0, 1.0) } else { 0.0 }
             })
             .collect();
+        cr[4] = book_tot(st) - cr_mark;
+        cr_mark += cr[4];
         capital::bridge(cfg, st, &mut new_wc);
+        cr[5] = book_tot(st) - cr_mark;
+        cr_mark += cr[5];
         for i in 0..cfg.recipes.len() {
             let u = st.finance.util_ema[i];
             st.finance.util_ema[i] = u + cfg.firms.util_ema_alpha * (st.rec_util[i] - u);
@@ -1499,6 +1528,11 @@ impl Engine {
             let starts = cons::residential_starts(cfg, levers, resources, real_rent);
             works::open_mix(cfg, st, &cfg.construction.res_mix, 2, starts);
         }
+        cr[6] = book_tot(st) - cr_mark;
+        cr[7] = m.repaid.iter().sum();
+        cr[8] = st.finance.dfi_outstanding.iter().map(|x| x.max(0.0)).sum();
+        cr[9] = book_tot(st);
+        m.credit_routes = cr.to_vec();
         capital::report(cfg, st, levers, &mut m, &revenue, &new_wc, &new_term);
         if labour_on {
             st.wage_index = lab::mean_wage(&st.labour);
@@ -1820,6 +1854,7 @@ impl Engine {
         }
         out.local_bodies = local::report(st);
         out.dfi_credit_disbursed = m.dfi_disbursed;
+        out.credit_routes = m.credit_routes.clone();
         out.auto_infra_starts = m.auto_infra_starts;
         out.auto_infra_capex = m.auto_infra_capex;
         out.good_adoption_mean = d.adoption.clone();
@@ -2038,4 +2073,59 @@ fn carry_wealth_with_persons(wealth: &mut [f64], old: &[f64], new: &[f64]) {
             left -= w;
         }
     }
+}
+
+/// 1965 builds A2 (D-301): grows every per-recipe vector of a snapshot taken under a shorter recipe list (recipes are only ever appended),
+/// keeping the old entries: by-recipe vectors take the boot value of a recipe with no plant, `[recipe * n + j]` blocks take zero rows.
+fn extend_recipes(cfg: &CompiledConfig, st: &mut EconState) {
+    let (old, nr) = (st.rec_capacity.len(), cfg.recipes.len());
+    fn grow<T: Clone>(v: &mut Vec<T>, old: usize, nr: usize, fill: T) {
+        if old > 0 && v.len() == old {
+            v.resize(nr, fill);
+        } else if old > 0 && !v.is_empty() && v.len() % old == 0 {
+            let stride = v.len() / old;
+            v.resize(nr * stride, fill);
+        }
+    }
+    let u0 = cfg.engine.init_utilisation;
+    grow(&mut st.rec_capacity, old, nr, 0.0);
+    grow(&mut st.rec_output, old, nr, 0.0);
+    grow(&mut st.rec_util, old, nr, u0);
+    grow(&mut st.rec_unit_cost, old, nr, 0.0);
+    grow(&mut st.rec_condition, old, nr, 1.0);
+    grow(&mut st.rec_supply_factor, old, nr, 1.0);
+    grow(&mut st.learn_q, old, nr, 0.0);
+    let f = &mut st.finance;
+    grow(&mut f.util_ema, old, nr, u0);
+    grow(&mut f.infra_util_ema, old, nr, 0.0);
+    grow(&mut f.infra_fill_ema, old, nr, 0.0);
+    grow(&mut f.fdi_util_ema, old, nr, 0.0);
+    grow(&mut st.book.cap0, old, nr, 0.0);
+    grow(&mut st.book.active_since, old, nr, -1);
+    let x = &mut st.xinv;
+    for v in [&mut x.access, &mut x.fill, &mut x.kx, &mut x.xw, &mut x.xv, &mut x.pnet, &mut x.xmargin, &mut x.profit_x, &mut x.pull, &mut x.gap] {
+        grow(v, old, nr, 0.0);
+    }
+    grow(&mut x.last_pioneer, old, nr, -1);
+    grow(&mut x.low_months, old, nr, 0);
+    grow(&mut x.fdi_fail, old, nr, 0);
+    grow(&mut x.cand, old, nr, false);
+    grow(&mut x.pioneer, old, nr, false);
+    let l = &mut st.labour;
+    grow(&mut l.hoard, old, nr, 0.0);
+    grow(&mut l.tfp, old, nr, 1.0);
+    grow(&mut l.tfp_ref, old, nr, 1.0);
+    grow(&mut l.skill_cap, old, nr, 1.0);
+    for (ss, src) in [(&mut st.spatial.recipe_base_share, &cfg.spatial.location), (&mut st.spatial.recipe_taluk_share, &cfg.spatial.location)] {
+        if ss.len() == old {
+            for r in old..nr {
+                ss.push(src.get(r).cloned().unwrap_or_default());
+            }
+        }
+    }
+    let c = &mut st.cluster;
+    for v in [&mut c.base, &mut c.mature, &mut c.capab, &mut c.base_flow, &mut c.acc] {
+        grow(v, old, nr, 0.0);
+    }
+    grow(&mut c.a_loc, old, nr, 1.0);
 }

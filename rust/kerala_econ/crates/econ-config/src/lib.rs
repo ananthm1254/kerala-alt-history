@@ -105,7 +105,12 @@ impl CompiledConfig {
         self.goods.binary_search_by(|g| g.id.as_str().cmp(name)).ok()
     }
     pub fn recipe_id(&self, name: &str) -> Option<usize> {
-        self.recipes.binary_search_by(|r| r.id.as_str().cmp(name)).ok()
+        // 1965 builds A2 (D-301): the catalogue is sorted by id; appended recipes follow it (looked up one by one).
+        let n = self.recipes.iter().position(|r| r.appended).unwrap_or(self.recipes.len());
+        self.recipes[..n]
+            .binary_search_by(|r| r.id.as_str().cmp(name))
+            .ok()
+            .or_else(|| self.recipes[n..].iter().position(|r| r.id == name).map(|i| n + i))
     }
     pub fn need_id(&self, name: &str) -> Option<usize> {
         self.needs.binary_search_by(|n| n.id.as_str().cmp(name)).ok()
