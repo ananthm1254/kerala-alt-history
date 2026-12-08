@@ -68,6 +68,11 @@ LEVER_MAP: list[tuple[str, str, str]] = [
     ("export.book_d47", "export.book_d47", "switch"),
     ("credit.cap_dfi_in", "credit.cap_dfi_in", "switch"),
     ("credit.cap_strict", "credit.cap_strict", "switch"),
+    # 1965 builds wave 4b: A11 (V3-475) the five-slab income tax, A9 (V3-477) local bodies v2.
+    *[(f"tax.pit.{k}", f"tax.pit.{k}", "switch") for k in (
+        "slab_on", "t1", "t2", "t3", "t4", "t5", "r1", "r2", "r3", "r4", "r5", "pf_deduct_share", "pf_cap_share", "pf_cap_rs",
+        "compliance", "calib_ym", "merge_ait", "hh_persons", "legacy_share", "eta_max", "sigma_mult")],
+    *[(k, k, "switch") for k in ("lb.v2_on", "lb.carve_own", "lb.bank_borrow_on", "lb.corp.kozhikode_from", "lb.corp.cochin_from")],
     ("bank.distrust", "bank.distrust", "switch"),
     ("hh.save_ext_on", "hh.save_ext_on", "switch"),
     ("hh.save_eta_r", "hh.save_eta_r", "switch"),
@@ -474,6 +479,7 @@ def composites(sim, cat: dict, rd: dict) -> dict:
             elif "world.row_rice_cap_mult_max" in rd:
                 out["world.row_rice_cap_mult_max"] = 1.0
     out.update(tfp_feeds(sim, rd))
+    out.update(edu_feeds(sim, rd))
     s = float(_v(sim, "plan.scale", 1.0))
     if (_v(sim, "plan.next.on", 0.0) or 0.0) > 0.0 and "plan.next.start" in sim.levers.t and lab >= str(sim.L("plan.next.start")):
         # ASSUMPTION: the Rust envelope already follows nominal output, so plan.next.elast is not applied again.
@@ -503,7 +509,9 @@ def tfp_feeds(sim, rd: dict) -> dict:
             ring = h.setdefault("rs_edu_my", [])
             ring.append(my)
             del ring[:-13]
-            out["tfp.edu_feed"] = float(np.clip(_rate12(ring), 0.0, 0.5))
+            # 1965 builds A10 (V3-476): years of schooling count at the curriculum's quality (School Curriculum Committee, 1966-67).
+            q = float(_v(sim, "education.curriculum_quality", 1.0) or 1.0)
+            out["tfp.edu_feed"] = float(np.clip(_rate12(ring) * q, 0.0, 0.5))
     if "tfp.land_feed" in rd and (_v(sim, "tfp.land_feed_on", 0.0) or 0.0) > 0.0:
         land = sim.m.get("land")
         if land is not None and "secure_share" in land:
@@ -511,6 +519,19 @@ def tfp_feeds(sim, rd: dict) -> dict:
             ring.append(float(land["secure_share"]))
             del ring[:-13]
             out["tfp.land_feed"] = float(np.clip(_rate12(ring), 0.0, 0.2))
+    return out
+
+
+def edu_feeds(sim, rd: dict) -> dict:
+    """1965 builds A10 (V3-476, D-306; `education.unaided.rs_on`): once the unaided schools are converted (Act 24; the education core's
+    hist `edu_unaided`), the households' education need loses the fees they paid there: Rust `edu.fee_relief` = the unaided teachers' share
+    of all teachers x `education.unaided.fee_k` (fees in proportion to teachers, ESTIMATE)."""
+    out: dict = {}
+    if "edu.fee_relief" not in rd or (_v(sim, "education.unaided.rs_on", 0.0) or 0.0) <= 0.0:
+        return out
+    u = sim.state.hist.get("edu_unaided")
+    if isinstance(u, dict) and "share" in u:
+        out["edu.fee_relief"] = float(np.clip(float(u["share"]) * float(_v(sim, "education.unaided.fee_k", 1.0)), 0.0, 1.0))
     return out
 
 
@@ -884,9 +905,19 @@ def spending(sim) -> tuple[list, float]:
     cat_good = sim.state.sc.get("rs_plan_good", "svc_public_admin")
     buy = float(h.get("acts_spend", 0.0)) + float(m.get("G_purch", 0.0))
     tr = float(m.get("transfers", 0.0))
+    # 1965 builds A10 (V3-476): the unaided schools' conversion salaries (in acts_spend through the education heads) buy the schools' real
+    # output: the aided part from the private schools line (aided schools stay privately managed, paid by the Government), the Government
+    # part as public administration (the Government's own schools).
+    edu = []
+    conv = float(h.get("acts_edu_conv", 0.0))
+    if conv > 0.0 and (_v(sim, "education.unaided.rs_on", 0.0) or 0.0) > 0.0:
+        conv = min(conv, buy)
+        buy -= conv
+        tk = float(np.clip(float(sim.L("education.unaided.take_aid")), 0.0, 1.0))
+        edu = [(g, x) for g, x in (("svc_edu_private", conv * tk), ("svc_public_admin", conv * (1.0 - tk))) if x > 0.0]
     if (_v(sim, "econ_rs.spend_split.on", 0.0) or 0.0) > 0.0:
         # V3-331 (A10): the one-off and Act purchases went to the plan good (public administration), whose capacity filled 3 of 400 lakh a
         # month; they are works and buildings, so they are split over the construction goods, and the one-off household heads are paid.
         tr += float(h.get("acts_transfers", 0.0))
-        return ([(g, buy * s) for g, s in SPEND_SPLIT] if buy > 0.0 else []), max(0.0, tr)
-    return ([(cat_good, buy)] if buy > 0.0 else []), max(0.0, tr)
+        return ([(g, buy * s) for g, s in SPEND_SPLIT] if buy > 0.0 else []) + edu, max(0.0, tr)
+    return ([(cat_good, buy)] if buy > 0.0 else []) + edu, max(0.0, tr)

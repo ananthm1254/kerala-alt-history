@@ -317,12 +317,16 @@ class EducationCore:
         self.rexp = float(np.clip((1.0 - float(L("education.psi_u")) * float(np.mean([self.ubar[q] for q in ("q1", "q2")]))) / (1.0 - float(L("education.psi_u")) * float(np.mean([self.u_ref[q] for q in ("q1", "q2")]))), 0.5, 1.5))
         gam = L("education.gamma")
         adj = float(L("education.adjust"))
+        # 1965 builds A10 (V3-476, D-306): compulsory schooling to age 14 (`education.compulsory.on` from its date): a logit lift of
+        # `education.compulsory.lift` (enforcement, ESTIMATE) on the stages it covers: LP 6-9 and UP 10-12 whole, HS 13-15 two years of three.
+        comp = float(L("education.compulsory.lift")) if "education.compulsory.on" in sim.levers.t and float(L("education.compulsory.on")) > 0.0 else 0.0
+        cover = {"lp": 1.0, "up": 1.0, "hs": 2.0 / 3.0}
         for i, st in enumerate(STAGES):
             f_rel = (float(fee[st]) - float(L("education.fee", sim.cut)[st])) / (inc0 * max(y, 1e-9))
             lp = logit(self.p0[i]) - float(phi["fee"]) * f_rel \
                 - float(phi["child"][st]) * (wage / max(y, 1e-9) - 1.0) \
                 + float(phi["par"]) * (lpar - self.lpar0)[:, None] * (1.0 if st != "lp" else 0.5) \
-                + float(phi["ret"]) * (self.rexp - 1.0) + float(gam[st]) * yrs
+                + float(phi["ret"]) * (self.rexp - 1.0) + float(gam[st]) * yrs + comp * cover.get(st, 0.0)
             self.p_des[i] = np.where(self.ok[:, None], sig(lp), self.p0[i])
             self.p[i] = np.clip(self.p[i] + adj * (self.p_des[i] - self.p[i]), 0.01, 0.995)
 
@@ -382,10 +386,19 @@ class EducationCore:
         lam = float(L("education.lam_r"))
         grads = {"q2": self.col["arts"]["grad"], "q3": self.col["tech"]["grad"], "q4": self.col["med"]["grad"]}
         grads["q1"] = float(self.enr[2].sum()) / 3.0 / 12.0 * float(L("education.q1_pass"))
+        # 1965 builds A10 (R7, V3-476): under the Rust engine (mode 2) the matriculate and graduate queues (q1, q2) follow the engine's own
+        # educated unemployment (hist `rs_unemp_ed`, last month), against its first value read, so the June decision's expected return sees
+        # the labour market the engine clears (`education.u_from_rs`; before it the core's own skill model only).
+        rs_u = h.get("rs_unemp_ed")
+        link = rs_u is not None and "education.u_from_rs" in sim.levers.t and float(L("education.u_from_rs")) > 0.0
+        if link and not hasattr(self, "rs_u_ref"):
+            self.rs_u_ref = max(float(rs_u), 1e-6)
         for q in self.skill:
             self.skill[q] = self.skill[q] * (1.0 - ret / 12.0 - em) + grads[q]
             self.emp[q] = self.emp0[q] * gdp_idx ** el
             self.u[q] = float(np.clip(1.0 - self.emp[q] / max(self.skill[q], 1e-9), 0.0, 0.95))
+            if link and q in ("q1", "q2"):
+                self.u[q] = float(np.clip(float(self.u_ref[q]) * float(rs_u) / self.rs_u_ref, 0.0, 0.95))
             self.ubar[q] += lam * (self.u[q] - self.ubar[q])
         self.grads = grads
 
@@ -490,6 +503,7 @@ class EducationCore:
         L, h, s = sim.L, sim.state.hist, sim.state
         if not self.acting or "education.heads.on" not in sim.levers.t or float(L("education.heads.on")) <= 0.0:
             h.pop("edu_heads_lakh", None)
+            h.pop("edu_unaided_conv_lakh", None)
             return
         camp = float(self.flow["campaign"]) * float(L("education.cost.campaign_rs")) / 1e5
         comp = float(L("education.comp_grant_lakh")) / 12.0
@@ -505,6 +519,7 @@ class EducationCore:
                 tk = float(L("education.unaided.take_aid"))
                 h["edu_unaided"] = {"month": s.label, "teachers": n_un, "aided": n_un * tk, "government": n_un * (1.0 - tk)}
                 self.aided_share = min(1.0, self.aided_share + n_un * tk / max(float(self.T.sum()), 1e-9))
+            h["edu_unaided"].setdefault("share", n_un / max(float(self.T.sum()), 1e-9))     # A10 (V3-476): unaided teachers' share, for the fee relief
             conv = n_un * self.w_unit * float(h.get("pay_idx", 1.0))
         uni = 0.0
         if "education.calicut.on" in sim.levers.t and float(L("education.calicut.on")) > 0.0 and s.label[:7] >= str(L("education.calicut.from")):
@@ -513,6 +528,7 @@ class EducationCore:
             uni = float(L("education.calicut.annual_lakh")) / 12.0 + (float(L("education.calicut.setup_lakh")) / 12.0 if first else 0.0)
             h["edu_university"] = {"calicut": {"from": y0, "divisions": ["malabar", "canara"], "cost_lakh_month": uni}}
         heads = {"campaign": camp, "fee_compensation": comp, "college_seats": seats, "unaided_conversion": conv, "university": uni}
+        h["edu_unaided_conv_lakh"] = float(conv)
         h["edu_heads_lakh"] = float(sum(heads.values()))
         mm = int(dl[:4]) * 12 + int(dl[5:7]) - (int(s.label[:4]) * 12 + int(s.label[5:7]))
         run_up = max(0.0, 1.0 - max(mm, 0) / 12.0) if mm >= 0 else 0.0

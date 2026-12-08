@@ -649,7 +649,7 @@ pub fn building_good(cfg: &CompiledConfig, g: usize) -> bool {
 
 /// Levers the engine declares itself, with their defaults; a config file may set any of them.
 /// `fiscal.debt_gdp_target` below 0 means the file's `[fiscal]` value.
-const ENGINE_LEVERS: [(&str, f64); 278] = [
+const ENGINE_LEVERS: [(&str, f64); 305] = [
     // Milestone 5. `labour.pop_growth_annual` and `construction.plan_capital_share` below 0 mean the file's value.
     ("labour.on", 0.0),
     ("labour.min_wage_rel", 0.0),
@@ -720,6 +720,43 @@ const ENGINE_LEVERS: [(&str, f64); 278] = [
     ("pov.include_ration", 1.0),
     // D-283: the mixture Ginis are recomputed every this many months (month number a multiple of it) and otherwise re-reported; 1 = every month.
     ("pov.gini_every", 12.0),
+    // 1965 builds A11 (V3-475, D-305): the five-slab income tax (econ-engine `pit.rs`). Off by default. Thresholds Rs a year and marginal
+    // rates (Option B, the Kerala Income Tax (Reform) Act, 1965); the employee Provident Fund deduction (share, cap as a share of income,
+    // cap Rs a year); compliance (0 = calibrated at the first month from `tax.pit.calib_ym`, YYYYMM); 1 = the landowners' surplus is
+    // merged into the slabs (0 = it stays on its agricultural income tax schedule); persons a household for surplus income (ESTIMATE).
+    ("tax.pit.slab_on", 0.0),
+    ("tax.pit.t1", 4000.0),
+    ("tax.pit.t2", 10000.0),
+    ("tax.pit.t3", 20000.0),
+    ("tax.pit.t4", 40000.0),
+    ("tax.pit.t5", 75000.0),
+    ("tax.pit.r1", 0.06),
+    ("tax.pit.r2", 0.15),
+    ("tax.pit.r3", 0.25),
+    ("tax.pit.r4", 0.35),
+    ("tax.pit.r5", 0.45),
+    ("tax.pit.pf_deduct_share", 1.0),
+    ("tax.pit.pf_cap_share", 0.15),
+    ("tax.pit.pf_cap_rs", 4500.0),
+    ("tax.pit.compliance", 0.0),
+    ("tax.pit.calib_ym", 196412.0),
+    ("tax.pit.merge_ait", 0.0),
+    ("tax.pit.hh_persons", 5.6),
+    ("tax.pit.legacy_share", 1.0),
+    ("tax.pit.eta_max", 1.0),
+    ("tax.pit.sigma_mult", 1.0),
+    // 1965 builds A10 (V3-476, D-306): the share of households' education need the state provides free (unaided schools converted by
+    // Act 24; set by the bridge from the education core); 0 = none.
+    ("edu.fee_relief", 0.0),
+    // 1965 builds A9 (V3-477, D-307): local-body finance v2 (with `lb.on`): the five own-revenue heads, three grant streams with the
+    // squeeze, the statutory attachment, borrowing caps, municipal bank borrowing (`lb.bank_borrow_on`), local payroll, the carve-out of
+    // the households' own-revenue heads from the Treasury's household tax (`lb.carve_own`), and corporation upgrades from these months
+    // (YYYYMM; 999912 = never; real record: Kozhikode 1962, Cochin 1967, ESTIMATE of the user's choice).
+    ("lb.v2_on", 0.0),
+    ("lb.carve_own", 1.0),
+    ("lb.bank_borrow_on", 0.0),
+    ("lb.corp.kozhikode_from", 999912.0),
+    ("lb.corp.cochin_from", 999912.0),
     // Milestone 9A.5B (D-163): payments abroad with no goods-market counterpart, Rs lakh a year at cutover prices (v3's
     // households' direct imports and foreign services).
     ("ext.other_imports_lakh_pa", 0.0),
@@ -1176,6 +1213,7 @@ pub struct CompiledConfig {
     pub world: World,
     /// Milestone 8: household adoption rules, and the recipes `soe.auto_infra_on` reviews.
     pub households: crate::raw::HouseholdParams,
+    pub local_bodies: crate::raw::LocalBodiesParams,
     pub auto_infra: Vec<usize>,
 }
 
@@ -2156,6 +2194,7 @@ pub(crate) fn compile(raw: RawConfig) -> Result<CompiledConfig, ConfigError> {
     Ok(CompiledConfig {
         b64,
         households: raw.households.clone(),
+        local_bodies: raw.local_bodies.clone(),
         auto_infra,
         labour,
         construction,

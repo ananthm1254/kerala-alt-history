@@ -20,7 +20,29 @@ pub struct Income {
     pub season: Vec<f64>,
 }
 
-/// Step 1: splits the month's income over the cells and updates expected income.
+/// Each cell's month of earned income by source (Rs lakh): wage, surplus, public pay. Taluk wage premia rolled up to divisions move
+/// wage income between cells; the state bill is unchanged.
+pub fn cell_parts(cfg: &CompiledConfig, st: &EconState, wages: f64, dividends: f64, public: f64) -> Vec<[f64; 3]> {
+    let prem = &st.spatial.div_wage;
+    let wage_w: Vec<f64> = (0..N_CELLS)
+        .map(|i| if prem.len() == econ_types::N_DIV { prem[cell_dims(i).0] } else { 1.0 })
+        .collect();
+    let norm: f64 = {
+        let s: f64 = (0..N_CELLS).map(|i| cfg.cells.income_shares[i][0]).sum();
+        let w: f64 = (0..N_CELLS).map(|i| cfg.cells.income_shares[i][0] * wage_w[i]).sum();
+        if w > TINY { s / w } else { 1.0 }
+    };
+    (0..N_CELLS)
+        .map(|i| {
+            let share = &cfg.cells.income_shares[i];
+            [share[0] * wages * wage_w[i] * norm, share[1] * dividends, share[2] * public]
+        })
+        .collect()
+}
+
+/// Step 1: splits the month's income over the cells and updates expected income. `tax_cell`, when given (1965 builds A11, the slab
+/// income tax), is each cell's direct tax this month in place of the flat class rate (capped at the cell's earned income).
+#[allow(clippy::too_many_arguments)]
 pub fn income(
     cfg: &CompiledConfig,
     st: &mut EconState,
@@ -31,6 +53,7 @@ pub fn income(
     remittances: &[f64],
     // Untaxed informal and chitty returns by cell, or none.
     chitty: &[f64],
+    tax_cell: Option<&[f64]>,
 ) -> Income {
     let b = &cfg.buffer;
     let m = (st.month - 1) as usize;
@@ -46,20 +69,10 @@ pub fn income(
     let last = st.cpi_ring[(m + RING - 1) % RING];
     let pi_e = (last / st.cpi_ring[m]).ln() / (RING - 1) as f64;
     let [lo, hi] = cfg.engine.season_index_clip;
-    // Taluk wage premia rolled up to divisions move wage income between cells; the state bill is unchanged.
-    let prem = &st.spatial.div_wage;
-    let wage_w: Vec<f64> = (0..N_CELLS)
-        .map(|i| if prem.len() == econ_types::N_DIV { prem[cell_dims(i).0] } else { 1.0 })
-        .collect();
-    let norm: f64 = {
-        let s: f64 = (0..N_CELLS).map(|i| cfg.cells.income_shares[i][0]).sum();
-        let w: f64 = (0..N_CELLS).map(|i| cfg.cells.income_shares[i][0] * wage_w[i]).sum();
-        if w > TINY { s / w } else { 1.0 }
-    };
+    let all_parts = cell_parts(cfg, st, wages, dividends, public);
     for i in 0..N_CELLS {
         let k = cell_dims(i).3;
-        let share = &cfg.cells.income_shares[i];
-        let parts = [share[0] * wages * wage_w[i] * norm, share[1] * dividends, share[2] * public];
+        let parts = all_parts[i];
         let remit = remittances.get(i).copied().unwrap_or(0.0);
         for src in 0..3 {
             inc.by_source[src] += parts[src];
@@ -67,7 +80,10 @@ pub fn income(
         inc.by_source[3] += remit;
         let earned: f64 = parts.iter().sum();
         // Remittances are untaxed and kept outside disposable income.
-        let tax = earned * (b.by_class.pit_rate[k] * levers[cfg.core.pit_scale]).clamp(0.0, 1.0);
+        let tax = match tax_cell {
+            Some(t) => t[i].clamp(0.0, earned.max(0.0)),
+            None => earned * (b.by_class.pit_rate[k] * levers[cfg.core.pit_scale]).clamp(0.0, 1.0),
+        };
         let yd = earned - tax + chitty.get(i).copied().unwrap_or(0.0);
         let ring = &mut st.hh_inc_ring[i * RING..(i + 1) * RING];
         let mean = ring.iter().sum::<f64>() / RING as f64;
@@ -340,6 +356,8 @@ pub fn demand(
         d.season_factor[i] = seasf;
         d.planned[i] = spend;
         need_shares(cfg, st.hh_sol_ema[i], &mut shares);
+        let fee_relief = cfg.lever_id("edu.fee_relief").map_or(0.0, |j| levers[j]).clamp(0.0, 1.0);
+        let edu_need = cfg.need_id("education");
         // D-252 (`hh.engel_hosp`): extra Engel slope of eating out, cinema and personal services since switch-on, from staple food.
         let tilt = levers[cfg.core.engel_hosp];
         if tilt > 0.0 && st.svc.sol0.len() == N_CELLS {
@@ -347,6 +365,22 @@ pub fn demand(
                 let x = (tilt * (st.hh_sol_ema[i].max(TINY) / st.svc.sol0[i].max(TINY)).ln()).clamp(-shares[h], shares[f]);
                 shares[h] += x;
                 shares[f] -= x;
+            }
+        }
+        // 1965 builds A10 (D-306, `edu.fee_relief`): the share of the education need the state now provides free (the unaided schools
+        // taken into aid or over by the Government, Act 24): the fees saved go to the other needs pro rata.
+        if fee_relief > 0.0 {
+            if let Some(e) = edu_need {
+                let x = (fee_relief * shares[e]).min(shares[e]);
+                let rest: f64 = 1.0 - shares[e];
+                if rest > TINY {
+                    for (n, w) in shares.iter_mut().enumerate() {
+                        if n != e {
+                            *w += x * *w / rest;
+                        }
+                    }
+                    shares[e] -= x;
+                }
             }
         }
         for (n, w) in shares.iter().enumerate() {

@@ -118,7 +118,7 @@ impl CompiledConfig {
 }
 
 /// Files read when present: the registries and blueprints of the full catalogue.
-pub const OPTIONAL_FILES: [&str; 4] = ["sectors.toml", "labour_groups.toml", "construction.toml", "taluks.toml"];
+pub const OPTIONAL_FILES: [&str; 5] = ["sectors.toml", "labour_groups.toml", "construction.toml", "taluks.toml", "local_bodies.toml"];
 /// A hand-written file deep-merged over the others (after the catalogue schema is mapped): the engine-side
 /// settings of a generated catalogue, kept out of its generated files.
 pub const DIR_OVERLAY: &str = "overlay.toml";

@@ -369,6 +369,7 @@ def _write(sim, eng, out) -> None:
     m["cover12"] = float(np.mean(ring))
     m["unemp_rate"] = float(out["unemp_total"])
     m["unemp_ed"] = float(out["unemp_ed"])
+    h["rs_unemp_ed"] = m["unemp_ed"]                                               # 1965 builds A10 (R7): read by education_core next month
     m["gdp"] = float(out["nominal_gdp"])
     h["rs_gdp_last"] = m["gdp"]
     # 1964 builds A11 (V3-437): from `pov.v2_live_from` the published headline is the annual headcount of the poverty measure v2 (Rust); before it,

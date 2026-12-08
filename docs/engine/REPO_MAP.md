@@ -7,7 +7,7 @@ Data: levers `sim/policy/params/core_v3*.yaml`, steers `sim/steer/YYYY.yaml`, ru
 ## Rust crates (`rust/kerala_econ/crates/`)
 - `econ-config`: TOML schemas, the config compiler (strings are interned to dense indices once, at boot) and dated levers. `lib.rs` + catalog, cluster, compile, construction, finance, labour, raw, spatial, world
 - `econ-construction`: Construction (Milestone 5): projects built from `[[archetype]]` blueprints in four streams, each month.... `lib.rs`
-- `econ-engine`: The monthly tick: resolve levers, produce, pay incomes, form demand, clear, settle, fund, assert. `lib.rs` + b64, calibrate, capital, cluster, directives, ensemble, external, fsc, init, local, plan, policy, shocks, svc, works, xinv
+- `econ-engine`: The monthly tick: resolve levers, produce, pay incomes, form demand, clear, settle, fund, assert. `lib.rs` + b64, calibrate, capital, cluster, directives, ensemble, external, fsc, init, local, pit, plan, policy, shocks, svc, works, xinv
 - `econ-finance`: Banks (rates, capital and liquidity ceilings), public-debt funding limits and the household asset portfolio. `lib.rs`
 - `econ-firms`: Companies as sub-ledgers of the Firm sector, each a set of plants with their own accounts: plant.... `lib.rs`
 - `econ-households`: The 450 household cells: income and tax, buffer-stock spending, SoL-tiered need budgets, ration-first and.... `lib.rs`
@@ -113,8 +113,8 @@ Data: levers `sim/policy/params/core_v3*.yaml`, steers `sim/steer/YYYY.yaml`, ru
 ## Tests
 Python: `sim/tests/test_core_v3_<name>.py`; workflow tools: `sim/tests/test_workflow_tools.py`.
 - build batches: 1962_builds, 1962_rust_builds, 1963_py_builds, 1963_rust_builds, 1964_py_builds, 1964_rust_builds, 1965_wave1, 1965_wave2
--   (cont.): a11_poverty, a19, d46, fixes, growth, growth2, growth3, growth_levers
--   (cont.): r12cores
+-   (cont.): 1965_wave4, a11_poverty, a19, d46, fixes, growth, growth2, growth3
+-   (cont.): growth_levers, r12cores
 - money, trade, prices: aid_extra, bank, covsmooth, credit_term, cut, export, exportsupport, fdi
 -   (cont.): goldguard, india, open_dl, pf, portfolio, prices, rer, rerun
 -   (cont.): slide
@@ -127,7 +127,7 @@ Python: `sim/tests/test_core_v3_<name>.py`; workflow tools: `sim/tests/test_work
 - engine core: econ, econ_rs, facades, fail_pulse, gate, gate_skill, parity, year
 Rust: `cargo test -p <crate> -- --quiet`; engine tests in `crates/econ-engine/tests/` (`--test <name>`):
 - engine: a11_poverty, builds_1963, builds_1963_a19, builds_1963_d46, builds_1963_fixes, builds_1964, builds_1964_b, builds_1964_cluster, builds_1964_local
--   (cont.): builds_d48, builds_growth_d49, diagnostic_table, dummy_clusters_ports, fsc_1962, full_catalog, growth_fixes, integration_phase1, integration_phase2
--   (cont.): integration_phase3, integration_phase4, integration_phase4_5, integration_phase5, milestone5_5, milestone6, milestone7, milestone7_trace, milestone8
--   (cont.): milestone8_5, milestone9_5, milestone9a, milestone9a5b, milestone9a_trace, milestone9b, milestone9c_stress, milestone9d_ensemble, milestone9d_incidence
--   (cont.): milestone9d_soak, phase4_5_extras, phase5_diag, spec_fixes
+-   (cont.): builds_1965_w3, builds_1965_w4b, builds_d48, builds_growth_d49, diagnostic_table, dummy_clusters_ports, fsc_1962, full_catalog, growth_fixes
+-   (cont.): integration_phase1, integration_phase2, integration_phase3, integration_phase4, integration_phase4_5, integration_phase5, milestone5_5, milestone6, milestone7
+-   (cont.): milestone7_trace, milestone8, milestone8_5, milestone9_5, milestone9a, milestone9a5b, milestone9a_trace, milestone9b, milestone9c_stress
+-   (cont.): milestone9d_ensemble, milestone9d_incidence, milestone9d_soak, phase4_5_extras, phase5_diag, spec_fixes

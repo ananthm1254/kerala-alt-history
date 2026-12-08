@@ -139,6 +139,7 @@ class LegislatureCore:
             share = min(1.0, (yrs + 1.0 / 12.0) / b["build_up_years"]) if b["type"] == "programme" else 1.0
             spend += b["annual_lakh"] * share / 12.0 + (b["setup_lakh"] / 12.0 if yrs < 1.0 else 0.0)
         sim.state.hist["acts_spend"] = spend + self._oneoff(sim, label, False) + float(sim.state.hist.get("land_hutment_lakh", 0.0)) + float(sim.state.hist.get("edu_heads_lakh", 0.0)) + float(sim.state.hist.get("repat_lakh", 0.0))      # A7: repatriates' grants (last month's); V3-434 (A20): the education core's heads; V3-430 (A22): the Treasury's half of the hutment purchases (last month's)
+        sim.state.hist["acts_edu_conv"] = float(sim.state.hist.get("edu_unaided_conv_lakh", 0.0))      # 1965 builds A10 (V3-476): the unaided conversion inside those heads, read by econ_rs_bridge.spending
         sim.state.hist["acts_transfers"] = self._oneoff(sim, label, True)
 
     @staticmethod

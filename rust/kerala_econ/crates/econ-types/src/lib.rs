@@ -365,6 +365,28 @@ pub struct Builds65State {
     pub cons_advance: f64,
 }
 
+/// 1965 builds wave 4b (A11, A9): snapshot block 12 (optional on restore: a snapshot before it starts at the defaults).
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
+pub struct Builds65bState {
+    /// A11: the slab income tax's compliance scalar, calibrated at the first month from `tax.pit.calib_ym` (legacy yield over the raw
+    /// slab yield); 0 until then.
+    pub pit_eta: f64,
+    /// A11: the residue of other direct taxes, as a share of the legacy flat class rates (outside the agricultural schedule); and 1 once
+    /// calibrated.
+    pub pit_resid: f64,
+    pub pit_cal: f64,
+    /// A9 (local bodies v2): the own-revenue heads' scale (calibrated at the first v2 month), each bucket's twelve-month rings of own revenue
+    /// plus statutory grant and of own revenue alone, the rings' month count, and each municipality's bank debt (Rs lakh).
+    pub lb_kappa: f64,
+    pub lb_ring: Vec<f64>,
+    pub lb_own_ring: Vec<f64>,
+    pub lb_ring_n: u32,
+    pub lb_bank_debt: Vec<f64>,
+    /// The month's v2 report (not stored): see `MonthlyOutput::local_bodies_v2`.
+    #[serde(skip)]
+    pub lb_out: Vec<f64>,
+}
+
 /// 1964 builds A8 (and later items): state of the household saving channel and the stabilisation rules; snapshot block 10 (optional on
 /// restore: a snapshot before it starts every field at its default, and the levers are off then anyway).
 #[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
@@ -965,6 +987,9 @@ pub struct EconState {
     /// 1965 builds wave 4: snapshot block 11.
     #[serde(skip)]
     pub b65: Builds65State,
+    /// 1965 builds wave 4b: snapshot block 12.
+    #[serde(skip)]
+    pub b65b: Builds65bState,
     /// Share of last month's demand for each good that was not met.
     pub good_unmet: Vec<f64>,
     /// Food import bill of last month, held back from capital-goods imports.
@@ -1452,6 +1477,11 @@ pub struct MonthlyOutput {
     /// carved out of the central purchases; then their cash, debt and arrears at month end.
     #[serde(default)]
     pub local_bodies: Vec<f64>,
+    /// 1965 builds A9 (local bodies v2), Rs lakh this month: own revenue by head (house tax, profession tax, land cess, entertainment tax,
+    /// vehicle fees), the motor vehicle tax compensation, grants attached for overdue debt service, the squeeze (0-1), buckets with new
+    /// borrowing blocked by the caps, new bank borrowing, bank debt, local payroll, the households' tax credit, the heads' scale.
+    #[serde(default)]
+    pub local_bodies_v2: Vec<f64>,
     /// A36 (1964 builds), taluk mode: the economy by place, reporting only. Gross output at the month's prices (Rs lakh) and plant
     /// jobs (persons) by taluk (the recipes' plant shares), and the same summed to the five divisions (`division_names`).
     #[serde(default)]
@@ -1480,4 +1510,37 @@ pub struct MonthlyOutput {
     /// Capital spending those projects were queued for, Rs lakh.
     #[serde(default)]
     pub auto_infra_capex: f64,
+    /// 1965 builds A11: the slab income tax. 1 when it sets the households' tax; the compliance scalar in use; its yield (equal to
+    /// `rev_hh_tax` when on), the legacy flat-rate yield it replaces and the agricultural income tax kept on its own schedule (Rs lakh a
+    /// month); taxpayers above the exemption (units: earners, posts and households); taxpayers and tax by group (private earners,
+    /// public posts, surplus households); taxpayers whose top slab is each of the five, and tax by slab; tax over earned income by class.
+    /// Zero before `tax.pit.calib_ym` while off.
+    #[serde(default)]
+    pub pit_on: f64,
+    #[serde(default)]
+    pub pit_eta: f64,
+    #[serde(default)]
+    pub pit_yield: f64,
+    #[serde(default)]
+    pub pit_legacy_yield: f64,
+    /// The residue of other direct taxes on the old flat rates, and the households' whole direct tax the schedule sets (slabs +
+    /// agricultural + residue; `rev_hh_tax` when on).
+    #[serde(default)]
+    pub pit_other_direct: f64,
+    #[serde(default)]
+    pub pit_hh_tax: f64,
+    #[serde(default)]
+    pub pit_ait: f64,
+    #[serde(default)]
+    pub pit_taxpayers: f64,
+    #[serde(default)]
+    pub pit_taxpayers_by_group: Vec<f64>,
+    #[serde(default)]
+    pub pit_tax_by_group: Vec<f64>,
+    #[serde(default)]
+    pub pit_slab_units: Vec<f64>,
+    #[serde(default)]
+    pub pit_slab_tax: Vec<f64>,
+    #[serde(default)]
+    pub pit_eff_rate_by_class: Vec<f64>,
 }

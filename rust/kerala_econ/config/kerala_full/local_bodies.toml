@@ -1,0 +1,65 @@
+# 1965 builds A9 (V3-477, D-307): local-body finance v2, read with levers `lb.on` and `lb.v2_on`. Hand-written. Every number is a design
+# ESTIMATE from Neon's answer (collab/core-v3/gemini/raw/neon-answers-7.md, sections 1-4) until Hydrogen's data answer to
+# collab/core-v3/gemini/prompts-2026-12-07-local-bodies.md calibrates it. Divisions: Travancore, Cochin, South Malabar, North Malabar,
+# South Canara. Tiers: [panchayat, municipality]. The heads' level is scaled once, at the first v2 month, to `lb.own_gdp` of GDP (the
+# 1964 design's 0.5%); after that each head moves with its own base and rate.
+[local_bodies]
+muni_pop_share = [0.16, 0.21, 0.13, 0.13, 0.17]
+# 1. House tax on annual rental value (T-C Panchayats Act 1950: 4-10%, default 6%; Madras DM Act 1920: 10-25% with cesses, default 15%).
+house_rate = [0.06, 0.15]
+muni_rent_ratio = 2.5
+# 2. Profession tax, effective rate on the non-farm classes' income (capped at Rs 250 a year in law).
+prof_rate = [0.004, 0.008]
+# 3. Land cess: 0.10 x the land revenue, itself about 1% of farm output value (panchayats only).
+land_cess_rate = 0.10
+land_rev_share = 0.01
+# 4. Entertainment tax 20% (Kerala LAET Act 1961) on the cinema share of the entertainment goods; towns weigh 3x.
+ent_rate = 0.20
+ent_base_share = 0.25
+ent_muni_weight = 3.0
+# 5. Vehicles: local fees on non-motor transport; motor vehicle tax compensation 20% of the Kingdom's MVT (intra-Government), 60% to towns.
+veh_fee_rate = 0.01
+mvt_rate = 0.03
+mvtc_share = 0.20
+mvtc_muni = 0.60
+coll_eff = [0.75, 0.85]
+rent_goods = ["svc_housing_rent"]
+farm_goods = ["paddy_rice", "tapioca_tubers", "veg_fruits", "coconuts_raw", "raw_rubber", "tea_made", "coffee_beans", "black_pepper", "cardamom", "raw_cashew_nuts"]
+ent_goods = ["svc_hospitality_tour", "svc_media_broadcast"]
+transport_goods = ["svc_passenger_trans"]
+vehicle_goods = ["vehicles_auto_parts"]
+# Grants: the statutory basic-tax grant (protected) is this share of the envelope; the rest purpose grants; matching on top.
+btg_share = 0.35
+# The squeeze: central cash under this many months of central purchases cuts matching grants first (up to half), then purpose grants.
+central_cash_floor_months = 1.0
+squeeze_cut_max = 0.5
+# Borrowing: new loans stop while annual debt service exceeds 15% of 12 months' own revenue and statutory grants, or debt 1.5x annual own
+# revenue. Municipalities may fund this share of capital works from banks (lever lb.bank_borrow_on).
+ds_cap_share = 0.15
+debt_rev_cap = 1.5
+bank_capex_share = 0.10
+# Functions: roads, water, schools, sanitation, markets.
+func_share = [[0.40, 0.18, 0.18, 0.12, 0.12], [0.25, 0.22, 0.12, 0.28, 0.13]]
+func_wage = [0.30, 0.25, 0.65, 0.70, 0.35]
+func_goods = [
+    [["civil_infra_works", 0.6], ["bricks_tiles_glass", 0.2], ["timber_bamboo", 0.2]],
+    [["civil_infra_works", 0.5], ["electricity_dom", 0.2], ["bricks_tiles_glass", 0.3]],
+    [["plywood_paper_furn", 0.35], ["svc_personal_repair", 0.65]],
+    [["electricity_dom", 0.3], ["svc_personal_repair", 0.7]],
+    [["civil_infra_works", 0.5], ["svc_trade_retail", 0.5]],
+]
+
+# Census-review upgrades to corporations; dates are levers (999912 = never) for the user to set.
+[[local_bodies.corporation]]
+name = "Kozhikode"
+division = 2
+from_lever = "lb.corp.kozhikode_from"
+add_muni_share = 0.02
+rate_mult = 1.25
+
+[[local_bodies.corporation]]
+name = "Cochin"
+division = 1
+from_lever = "lb.corp.cochin_from"
+add_muni_share = 0.03
+rate_mult = 1.25

@@ -28,6 +28,7 @@ mod works;
 mod svc;
 mod xinv;
 mod b64;
+mod pit;
 
 /// Snapshot format tag; blobs of another layout are refused.
 const SNAPSHOT_TAG: &[u8; 4] = b"KE15";
@@ -374,7 +375,9 @@ impl Engine {
         let ext10 = bincode::serialize(&self.st.b64).map_err(|e| EconError::Snapshot(e.to_string()))?;
         // 1965 builds wave 4 (D-304): the eleventh block, contractors' mobilisation advances (optional on restore).
         let ext11 = bincode::serialize(&self.st.b65).map_err(|e| EconError::Snapshot(e.to_string()))?;
-        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6, &ext7, &ext8, &ext9, &ext10, &ext11].concat())
+        // 1965 builds wave 4b (A11, A9): the twelfth block, the slab tax's compliance scalar (optional on restore).
+        let ext12 = bincode::serialize(&self.st.b65b).map_err(|e| EconError::Snapshot(e.to_string()))?;
+        Ok([SNAPSHOT_TAG.as_slice(), &body, &ext, &ext2, &ext3, &ext4, &ext5, &ext6, &ext7, &ext8, &ext9, &ext10, &ext11, &ext12].concat())
     }
 
     /// Adds companies from `[[company]]` blueprints (an Act or a new project). Their opening money is paid in by
@@ -606,6 +609,10 @@ impl Engine {
                                                 // 1965 builds wave 4: the eleventh block (before it: no advances outstanding).
                                                 if let Ok(b) = bincode::deserialize_from::<_, econ_types::Builds65State>(&mut cur) {
                                                     st.b65 = b;
+                                                    // 1965 builds wave 4b: the twelfth block (before it: uncalibrated).
+                                                    if let Ok(b) = bincode::deserialize_from::<_, econ_types::Builds65bState>(&mut cur) {
+                                                        st.b65b = b;
+                                                    }
                                                 }
                                             }
                                         }
@@ -796,7 +803,7 @@ impl Engine {
         }
         // A23/A18 (D-270): the cluster policies' works and the anchors' purchases (nothing without a policy).
         cluster::gov_spend(cfg, st, &mut gov_value);
-        local::step(cfg, st, levers, &mut gov_value);
+        let lb_month = local::step(cfg, st, levers, &mut gov_value);
 
         // Milestone 9D: the monsoon block bootstrap multiplies the input rain ratio by a drawn historical weather year's
         // ratio for the month (mean 1); with the channel off the input is used as given.
@@ -820,7 +827,8 @@ impl Engine {
         let (floor, price_cap, limit) = firms::mandates(cfg, &st.finance.companies, levers);
         let pi_override = levers[cfg.core.pi_override];
         let pi_year = if pi_override >= 0.0 { pi_override } else { st.cpi_ring[last_slot] / year_ago - 1.0 };
-        let public_bill = policy::pay_bill(cfg, st, levers, input.public_wage_bill, pi_year);
+        // 1965 builds A9 (local bodies v2): the local payroll is paid with the public bill.
+        let public_bill = policy::pay_bill(cfg, st, levers, input.public_wage_bill, pi_year) + lb_month.wages;
 
         // Labour market and productivity, before production: they cap and price what plant can do.
         let labour_on = levers[cfg.core.labour_on] > 0.5;
@@ -1069,9 +1077,26 @@ impl Engine {
             st.ledger.transfer(Gov, Hh, Dep, transfers);
             st.ledger.transfer(Hh, Gov, Dep, excise);
         }
+        // 1965 builds A11: the slab income tax on the engine's own wages, posts and surplus (`tax.pit.slab_on`; telemetry from
+        // `tax.pit.calib_ym`).
+        let mut pit_out = MonthlyOutput::default();
+        let pit_cells = {
+            let parts = hh::cell_parts(cfg, st, p.wage_bill + m.construction_wages, m.property_income, public_bill);
+            let cells = pit::step(cfg, st, levers, &parts, labour_on, &mut pit_out);
+            // 1965 builds A9: the households' own-revenue heads are credited against their Treasury tax (the 1961 consolidated budget held
+            // them already), pro rata to each cell's tax.
+            if lb_month.hh_credit > 0.0 {
+                let base = cells.unwrap_or_else(|| pit::legacy_cells(cfg, levers, &parts));
+                let tot: f64 = base.iter().sum();
+                let f = if tot > 1e-12 { (1.0 - lb_month.hh_credit / tot).max(0.0) } else { 0.0 };
+                Some(base.iter().map(|x| x * f).collect::<Vec<f64>>())
+            } else {
+                cells
+            }
+        };
         let mut inc = hh::income(
             cfg, st, levers, p.wage_bill + m.construction_wages, m.property_income, public_bill,
-            &input.cell_remittances, &chitty,
+            &input.cell_remittances, &chitty, pit_cells.as_deref(),
         );
         if levers[cfg.core.plan_ledger] > 0.5 {
             plan::provident_fund(cfg, st, levers, &mut inc, &mut m);
@@ -1782,6 +1807,19 @@ impl Engine {
         out.export_pioneers = st.xinv.pioneers_now;
         out.export_pull_capex = st.xinv.pull_capex_now;
         out.rev_hh_tax = inc.tax;
+        out.pit_on = pit_out.pit_on;
+        out.pit_eta = pit_out.pit_eta;
+        out.pit_yield = pit_out.pit_yield;
+        out.pit_legacy_yield = pit_out.pit_legacy_yield;
+        out.pit_other_direct = pit_out.pit_other_direct;
+        out.pit_hh_tax = pit_out.pit_hh_tax;
+        out.pit_ait = pit_out.pit_ait;
+        out.pit_taxpayers = pit_out.pit_taxpayers;
+        out.pit_taxpayers_by_group = pit_out.pit_taxpayers_by_group;
+        out.pit_tax_by_group = pit_out.pit_tax_by_group;
+        out.pit_slab_units = pit_out.pit_slab_units;
+        out.pit_slab_tax = pit_out.pit_slab_tax;
+        out.pit_eff_rate_by_class = pit_out.pit_eff_rate_by_class;
         out.rev_sales_tax = hr.sales_tax;
         out.rev_ration = hr.ration_paid;
         out.ration_x_subsidy = hr.ration_x;
@@ -1886,6 +1924,7 @@ impl Engine {
             }
         }
         out.local_bodies = local::report(st);
+        out.local_bodies_v2 = st.b65b.lb_out.clone();
         out.dfi_credit_disbursed = m.dfi_disbursed;
         out.credit_routes = m.credit_routes.clone();
         out.auto_infra_starts = m.auto_infra_starts;

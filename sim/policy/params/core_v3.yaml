@@ -9675,3 +9675,172 @@ levers:
     changes:
     - from: 1965-01
       value: 0.3
+  tax.pit.slab_on:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): 1 = the households' direct tax follows the five-slab schedule of the Kerala Income Tax (Reform) Act, 1965 (Option B), computed on the Rust engine's own earners (labour divisions' jobs x wage), public posts and surplus households; 0 = the flat class rates, bit-identical. Commencement is the user's decision (Gemini: 1 September 1965 or 1 April 1966)"
+    tier: policy
+    unit: switch
+    value: 0
+  tax.pit.t1:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): slab 1 starts above this income (Kerala Rs a year; nominal, so incomes creep into the slabs)"
+    tier: policy
+    unit: Rs/yr
+    value: 4000.0
+  tax.pit.r1:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): marginal rate of slab 1 (Option B; Option A 0.08/0.18/0.30/0.40/0.50)"
+    tier: policy
+    unit: share
+    value: 0.06
+  tax.pit.t2:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): slab 2 starts above this income (Kerala Rs a year; nominal, so incomes creep into the slabs)"
+    tier: policy
+    unit: Rs/yr
+    value: 10000.0
+  tax.pit.r2:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): marginal rate of slab 2 (Option B; Option A 0.08/0.18/0.30/0.40/0.50)"
+    tier: policy
+    unit: share
+    value: 0.15
+  tax.pit.t3:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): slab 3 starts above this income (Kerala Rs a year; nominal, so incomes creep into the slabs)"
+    tier: policy
+    unit: Rs/yr
+    value: 20000.0
+  tax.pit.r3:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): marginal rate of slab 3 (Option B; Option A 0.08/0.18/0.30/0.40/0.50)"
+    tier: policy
+    unit: share
+    value: 0.25
+  tax.pit.t4:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): slab 4 starts above this income (Kerala Rs a year; nominal, so incomes creep into the slabs)"
+    tier: policy
+    unit: Rs/yr
+    value: 40000.0
+  tax.pit.r4:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): marginal rate of slab 4 (Option B; Option A 0.08/0.18/0.30/0.40/0.50)"
+    tier: policy
+    unit: share
+    value: 0.35
+  tax.pit.t5:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): slab 5 starts above this income (Kerala Rs a year; nominal, so incomes creep into the slabs)"
+    tier: policy
+    unit: Rs/yr
+    value: 75000.0
+  tax.pit.r5:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): marginal rate of slab 5 (Option B; Option A 0.08/0.18/0.30/0.40/0.50)"
+    tier: policy
+    unit: share
+    value: 0.45
+  tax.pit.pf_deduct_share:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): share of the employee Provident Fund contribution deductible (organised divisions, where the engine levies it)"
+    tier: policy
+    unit: share
+    value: 1.0
+  tax.pit.pf_cap_share:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): the PF deduction cap as a share of income"
+    tier: policy
+    unit: share
+    value: 0.15
+  tax.pit.pf_cap_rs:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): the PF deduction cap, Rs a year"
+    tier: policy
+    unit: Rs/yr
+    value: 4500.0
+  tax.pit.compliance:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): collection efficiency of the slabs; 0 = calibrated at the first month from tax.pit.calib_ym (the slabs take tax.pit.legacy_share of the flat yield, no higher than tax.pit.eta_max)"
+    tier: calibration
+    unit: share
+    value: 0.0
+  tax.pit.calib_ym:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): month (YYYYMM) the compliance and the residue of other direct taxes are calibrated (telemetry runs from it)"
+    tier: calibration
+    unit: YYYYMM
+    value: 196412.0
+  tax.pit.merge_ait:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): 1 = the landowners' surplus is merged into the slabs; 0 = it stays on its own agricultural income tax schedule (the legacy class rate; recommended)"
+    tier: policy
+    unit: switch
+    value: 0
+  tax.pit.hh_persons:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): persons a household, for surplus income a household. ESTIMATE"
+    tier: calibration
+    unit: persons
+    value: 5.6
+  tax.pit.legacy_share:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): share of the legacy flat yield (outside the agricultural schedule) the slabs are calibrated to carry; the rest, and what the slabs cannot carry at full compliance, stays as other direct taxes on the flat rates"
+    tier: calibration
+    unit: share
+    value: 1.0
+  tax.pit.eta_max:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): ceiling on the calibrated compliance (1 = full)"
+    tier: calibration
+    unit: share
+    value: 1.0
+  tax.pit.sigma_mult:
+    note: "A11 1965 builds wave 4b (V3-475, D-305): the within-group income spread over the A11 consumption spreads (income is more unequal than consumption). 1 = the A11 spreads; a decision for the user (1.5 doubles taxpayers)"
+    tier: calibration
+    unit: x
+    value: 1.0
+  education.unaided.rs_on:
+    note: "A10 1965 builds wave 4b (V3-476, D-306): 1 = from the unaided schools' conversion (Act 24, education.unaided.deadline) the Rust engine sees it: the conversion salaries buy the private schools line (aided share) and public administration (Government share), and the households' education need loses the fees (edu.fee_relief); 0 = paper spend through the Acts split"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 1
+  education.unaided.fee_k:
+    note: "A10 1965 builds wave 4b (V3-476, D-306): unaided fees as a share of households' education spending per unit of the unaided teachers' share of all teachers. ESTIMATE"
+    tier: calibration
+    unit: x
+    value: 1.0
+  education.compulsory.on:
+    note: "A10 1965 builds wave 4b (V3-476, D-306): 1 = compulsory schooling to age 14 lifts the June enrolment decision (LP and UP whole, HS two years of three). A decision for the user (Act and date)"
+    tier: policy
+    unit: switch
+    value: 0
+  education.compulsory.lift:
+    note: "A10 1965 builds wave 4b (V3-476, D-306): the logit lift of compulsory schooling (enforcement). ESTIMATE"
+    tier: calibration
+    unit: logit
+    value: 0.5
+  education.curriculum_quality:
+    note: "A10 1965 builds wave 4b (V3-476, D-306): quality of the curriculum multiplying the schooling years fed to TFP (tfp.edu_feed); 1 = as before. The School Curriculum Committee's 1966-67 common curriculum is the user's to set"
+    tier: policy
+    unit: x
+    value: 1.0
+  education.u_from_rs:
+    note: "A10 1965 builds wave 4b (V3-476, D-306) (R7): 1 = the education core's matriculate and graduate queues follow the Rust engine's educated unemployment (against its first value), so school decisions see the market the engine clears; 0 = the core's own skill model"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 1
+  lb.v2_on:
+    note: "A9 1965 builds wave 4b (V3-477, D-307): 1 = local bodies v2 with lb.on: five own-revenue heads on the engine's bases (rust/kerala_econ/config/kerala_full/local_bodies.toml, design ESTIMATES until Hydrogen's data), three grant streams with the squeeze and the statutory attachment, borrowing caps, local payroll, corporation upgrades and the carve-out; 0 = the 1964 design"
+    tier: calibration
+    unit: switch
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 1
+  lb.carve_own:
+    note: "A9 1965 builds wave 4b (V3-477, D-307): 1 = the households' own-revenue heads are credited against their Treasury tax and carved from the central purchases (the 1961 consolidated budget held them); 0 = an extra tax"
+    tier: calibration
+    unit: switch
+    value: 1
+  lb.bank_borrow_on:
+    note: "A9 1965 builds wave 4b (V3-477, D-307): 1 = municipalities may borrow from banks (Government-sanctioned debentures) for capital works within the caps"
+    tier: policy
+    unit: switch
+    value: 0
+  lb.corp.kozhikode_from:
+    note: "A9 1965 builds wave 4b (V3-477, D-307): month (YYYYMM) Kozhikode municipality becomes a corporation (999912 = never; real record 1962). A decision for the user"
+    tier: policy
+    unit: YYYYMM
+    value: 999912.0
+  lb.corp.cochin_from:
+    note: "A9 1965 builds wave 4b (V3-477, D-307): month (YYYYMM) Cochin becomes a corporation (999912 = never; real record 1967). A decision for the user"
+    tier: policy
+    unit: YYYYMM
+    value: 999912.0

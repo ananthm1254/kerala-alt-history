@@ -404,6 +404,117 @@ fn d_sol_steep() -> f64 {
     2.5
 }
 
+/// 1965 builds A9 (V3-477, D-307): local-body finance v2 (`local_bodies.toml`, read with `lb.v2_on`). Every number is a design ESTIMATE
+/// from Neon's answer (`collab/core-v3/gemini/raw/neon-answers-7.md`) until Hydrogen's data answer
+/// (`collab/core-v3/gemini/prompts-2026-12-07-local-bodies.md`) calibrates it. Order of the five divisions as everywhere; tiers
+/// (panchayat, municipality).
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields, default)]
+pub struct LocalBodiesParams {
+    /// Municipal population share by division (1961 census review anchor).
+    pub muni_pop_share: [f64; 5],
+    /// House tax on annual rental value (panchayat, municipality), and the municipal rent per head over the panchayat's.
+    pub house_rate: [f64; 2],
+    pub muni_rent_ratio: f64,
+    /// Profession tax on the non-farm classes' income (worker, middle, business), effective rate by tier.
+    pub prof_rate: [f64; 2],
+    /// Land cess: a share of the land revenue, itself a share of the farm goods' output value (panchayats only).
+    pub land_cess_rate: f64,
+    pub land_rev_share: f64,
+    /// Entertainment tax: the rate on the cinema share of the entertainment goods' output; urban weight of the base.
+    pub ent_rate: f64,
+    pub ent_base_share: f64,
+    pub ent_muni_weight: f64,
+    /// Non-motor vehicle fees on passenger transport output; the motor vehicle tax compensation (a share of the Kingdom's motor vehicle
+    /// tax, itself a rate on the vehicle and passenger transport output; intra-Government), municipal share of it.
+    pub veh_fee_rate: f64,
+    pub mvt_rate: f64,
+    pub mvtc_share: f64,
+    pub mvtc_muni: f64,
+    /// Collection efficiency (panchayat, municipality).
+    pub coll_eff: [f64; 2],
+    pub rent_goods: Vec<String>,
+    pub farm_goods: Vec<String>,
+    pub ent_goods: Vec<String>,
+    pub transport_goods: Vec<String>,
+    pub vehicle_goods: Vec<String>,
+    /// Grants: the statutory basic-tax grant's share of the Kingdom's grant envelope (protected from the squeeze); the rest is purpose
+    /// grants. The squeeze: central cash below this many months of central purchases cuts matching grants first (up to the max cut), then
+    /// purpose grants.
+    pub btg_share: f64,
+    pub central_cash_floor_months: f64,
+    pub squeeze_cut_max: f64,
+    /// Borrowing caps: annual debt service over 12 months' own revenue and statutory grants; debt over annual own revenue; the share of a
+    /// municipality's capital works it may fund from banks (`lb.bank_borrow_on`).
+    pub ds_cap_share: f64,
+    pub debt_rev_cap: f64,
+    pub bank_capex_share: f64,
+    /// Functions (roads, water, schools, sanitation, markets): spending shares by tier, the wage share of each, and the goods each buys.
+    pub func_share: [[f64; 5]; 2],
+    pub func_wage: [f64; 5],
+    pub func_goods: Vec<Vec<(String, f64)>>,
+    /// Corporations: a municipality upgraded (census review) from the month its lever names: extra municipal population share and a
+    /// higher municipal rate.
+    pub corporation: Vec<LbCorporation>,
+}
+
+#[derive(Clone, Debug, Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct LbCorporation {
+    pub name: String,
+    pub division: usize,
+    pub from_lever: String,
+    pub add_muni_share: f64,
+    pub rate_mult: f64,
+}
+
+impl Default for LocalBodiesParams {
+    fn default() -> Self {
+        let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+        let g = |v: &[(&str, f64)]| v.iter().map(|(a, b)| (a.to_string(), *b)).collect::<Vec<_>>();
+        LocalBodiesParams {
+            muni_pop_share: [0.16, 0.21, 0.13, 0.13, 0.17],
+            house_rate: [0.06, 0.15],
+            muni_rent_ratio: 2.5,
+            prof_rate: [0.004, 0.008],
+            land_cess_rate: 0.10,
+            land_rev_share: 0.01,
+            ent_rate: 0.20,
+            ent_base_share: 0.25,
+            ent_muni_weight: 3.0,
+            veh_fee_rate: 0.01,
+            mvt_rate: 0.03,
+            mvtc_share: 0.20,
+            mvtc_muni: 0.60,
+            coll_eff: [0.75, 0.85],
+            rent_goods: s(&["svc_housing_rent"]),
+            farm_goods: s(&["paddy_rice", "tapioca_tubers", "veg_fruits", "coconuts_raw", "raw_rubber", "tea_made", "coffee_beans", "black_pepper", "cardamom", "raw_cashew_nuts"]),
+            ent_goods: s(&["svc_hospitality_tour", "svc_media_broadcast"]),
+            transport_goods: s(&["svc_passenger_trans"]),
+            vehicle_goods: s(&["vehicles_auto_parts"]),
+            btg_share: 0.35,
+            central_cash_floor_months: 1.0,
+            squeeze_cut_max: 0.5,
+            ds_cap_share: 0.15,
+            debt_rev_cap: 1.5,
+            bank_capex_share: 0.10,
+            func_share: [[0.40, 0.18, 0.18, 0.12, 0.12], [0.25, 0.22, 0.12, 0.28, 0.13]],
+            func_wage: [0.30, 0.25, 0.65, 0.70, 0.35],
+            func_goods: vec![
+                g(&[("civil_infra_works", 0.6), ("bricks_tiles_glass", 0.2), ("timber_bamboo", 0.2)]),
+                g(&[("civil_infra_works", 0.5), ("electricity_dom", 0.2), ("bricks_tiles_glass", 0.3)]),
+                g(&[("plywood_paper_furn", 0.35), ("svc_personal_repair", 0.65)]),
+                g(&[("electricity_dom", 0.3), ("svc_personal_repair", 0.7)]),
+                g(&[("civil_infra_works", 0.5), ("svc_trade_retail", 0.5)]),
+            ],
+            corporation: vec![
+                LbCorporation { name: "Kozhikode".into(), division: 2, from_lever: "lb.corp.kozhikode_from".into(), add_muni_share: 0.02, rate_mult: 1.25 },
+                LbCorporation { name: "Cochin".into(), division: 1, from_lever: "lb.corp.cochin_from".into(), add_muni_share: 0.03, rate_mult: 1.25 },
+            ],
+        }
+    }
+}
+
 /// Milestone 8: household adoption of goods.
 #[derive(Clone, Debug, Default, Deserialize, serde::Serialize)]
 #[serde(deny_unknown_fields)]
@@ -744,6 +855,9 @@ pub struct RawConfig {
     pub fiscal: Fiscal,
     #[serde(default)]
     pub households: HouseholdParams,
+    /// 1965 builds A9: local-body finance v2 (`local_bodies.toml`).
+    #[serde(default)]
+    pub local_bodies: LocalBodiesParams,
     pub good: Vec<RawGood>,
     pub recipe: Vec<RawRecipe>,
     pub buffer_stock: BufferStock,
