@@ -117,11 +117,14 @@ def audit_year_levers(year: int, run_dir: Path | None = None, use_pickle: bool =
         prev = v.get("value")
         for c in sorted(v.get("changes") or [], key=lambda c: str(c["from"])):
             m, new = str(c["from"])[:7], c["value"]
+            held = bool(c.get("held"))
             if lo <= m <= hi:
                 bucket = classify(k, tier)
                 st = settled.get((k, m))
                 if st:
                     new, status = st[1] if st[1] is not None else new, f"set in steer {st[0]}"
+                elif held:
+                    status = "OPEN"
                 elif new == prev:
                     status = "no change"
                 elif "will not fire" in source:
@@ -130,7 +133,8 @@ def audit_year_levers(year: int, run_dir: Path | None = None, use_pickle: bool =
                     status = "OPEN" if bucket == "kingdom" else "fires"
                 rows.append({"month": m, "lever": k, "old": prev, "new": new, "bucket": bucket, "status": status, "source": source,
                              "note": str(v.get("note", ""))})
-            prev = new
+            if not held:
+                prev = new
     return sorted(rows, key=lambda r: (r["month"], r["bucket"] != "kingdom", r["lever"]))
 
 

@@ -93,6 +93,29 @@ def carry_open_bills(sim: Sim, prev_steer: dict) -> list:
     return out
 
 
+SYNC_CHANGES = ("health.recal_m", "health.recal_f")                              # E1: calibration changes dated after an approval that must reach its pickle
+
+
+def settled_before(year: int) -> set:
+    """(lever, 'YYYY-MM') of every set_param in the steers before `year`: decisions already taken, so B3 does not hold them."""
+    out: set = set()
+    for p in sorted(steer_v3.STEER_DIR.glob("[0-9][0-9][0-9][0-9].yaml")):
+        if int(p.stem) >= year:
+            continue
+        for d in (steer_v3.load(int(p.stem)) or {}).get("directives") or []:
+            if d.get("set_param") and d.get("from"):
+                out.add((d["set_param"], str(d["from"])[:7]))
+    return out
+
+
+def held_warnings(sim: Sim, steer: dict, year: int) -> list:
+    """B3: the held decisions dated in `year` that the year's steer does not confirm."""
+    ok = {(d.get("set_param"), str(d.get("from"))[:7]) for d in steer.get("directives") or []}
+    return [f"WARNING held (decision: user, not confirmed in steer {year}): {name} {m}: stays {now}, scheduled {new}"
+            for m, name, now, new in sim.levers.hold_unconfirmed(settled_before(year))
+            if m[:4] == str(year) and (name, m) not in ok]
+
+
 def sync_levers(sim: Sim) -> list:
     """V3-340: an approved pickle carries the lever table of its day, so a lever added to core_v3.yaml later (a new build's switch) is missing from it and
     `sim.L(name)` fails. Add every lever the yaml has that the table lacks, with the yaml's value and dated changes; existing levers keep the pickle's values
@@ -102,6 +125,15 @@ def sync_levers(sim: Sim) -> list:
     added = [k for k in fresh.t if k not in sim.levers.t]
     for k in added:
         sim.levers.t[k] = {**fresh.t[k], "changes": [dict(c) for c in fresh.t[k]["changes"]]}
+    for k, v in fresh.t.items():
+        if v.get("decision"):                                                      # B3: the tag reaches levers the pickle already had
+            sim.levers.t[k]["decision"] = v["decision"]
+    for k in SYNC_CHANGES:
+        if k in sim.levers.t and k in fresh.t:
+            t = sim.levers.t[k]
+            have = {str(c["from"]) for c in t["changes"]}
+            t["changes"] = sorted(t["changes"] + [dict(c) for c in fresh.t[k]["changes"] if str(c["from"]) not in have and str(c["from"]) > sim.state.label],
+                                  key=lambda c: c["from"])
     if added:
         sim.levers._cache.clear()
     return added
@@ -114,7 +146,8 @@ def start_sim(year: int, seed: int | None = None, shocks: bool = False) -> tuple
     if p.is_file():
         sim = build(seed=seed, shocks=shocks, cut=f"v3:{year - 1}-12")          # the cut kind v3:YYYY-12 (cuts.py): the approved Sim
         added = sync_levers(sim)                                                # V3-340: levers added to core_v3.yaml since the approval
-        return sim, [f"approved v3 state {year - 1}-12 ({p})"] + ([f"{len(added)} levers added to the pickled table since the approval"] if added else [])
+        warn = held_warnings(sim, load_steer(year) if (steer_v3.STEER_DIR / f"{year}.yaml").is_file() else {}, year)   # B3
+        return sim, [f"approved v3 state {year - 1}-12 ({p})"] + ([f"{len(added)} levers added to the pickled table since the approval"] if added else []) + warn
     if year != FIRST_WORLD_YEAR:
         raise SystemExit(f"no approved v3 state for {year - 1}-12 ({p}); approve {year - 1} first")
     sim = build(seed=seed, shocks=shocks, **FLAGS)
@@ -477,6 +510,9 @@ def cmd_run(year: int, stop_at: str | None, seed: int | None, path: str, force: 
     sim, start = start_sim(year, seed, shocks)
     steer = load_steer(year)
     rows = apply_steer(sim, steer, path, year)
+    for w in start:
+        if w.startswith("WARNING"):
+            print(w)
     meta = {"year": year, "seed": seed, "path": path, "start": start, "stop_at": stop_at, "halted": None}
     months: dict = {}
     advance(run, sim, months, meta, steer, stop_at, halts_on)
@@ -600,6 +636,9 @@ def ensemble(year: int, n: int, steer: dict | None = None, to: str | None = None
 
 
 def cmd_kickoff(year: int, n: int, name: str = "kickoff", steer: dict | None = None, to: str | None = None) -> Path:
+    for w in start_sim(year, 7000, True)[1]:
+        if w.startswith("WARNING"):
+            print(w)
     e = ensemble(year, n, steer, to)
     d = RUNS / f"v3-{name}-{year}-s{year}"
     d.mkdir(parents=True, exist_ok=True)

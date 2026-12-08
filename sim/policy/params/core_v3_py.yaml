@@ -1,4 +1,37 @@
 levers_py:
+  levers.hold_unconfirmed_user_decisions:
+    note: "1965 builds B3 (user, 2026-12-07: no automatic Kingdom decisions): 1 = a dated change of a lever tagged `decision: user` whose month has this on, and that no steer has set (set_param at the same lever and month), is held at the value in force; the year's kickoff and run warn. Off before 1965-01"
+    tier: policy
+    unit: switch
+    value: 0
+    changes:
+    - from: 1965-01
+      value: 1
+  demo.repatriates.annual:
+    note: "1965 builds A7 (Ceylon 1964 and 1974 agreements): returnees arriving a year, persons (a twelfth each month). 0 = none. The size is the year's decision"
+    tier: policy
+    unit: persons a year
+    value: 0
+  demo.repatriates.division_w:
+    note: "A7: split of the returnees over the five divisions (engine order); [] = in proportion to population"
+    tier: policy
+    unit: weights
+    value: []
+  demo.repatriates.taluk_w:
+    note: "A7: split by taluk name {taluk: weight}; when not empty it replaces division_w. Within a taluk the arrivals take its settlement, age, sex and community mix (GUESS)"
+    tier: policy
+    unit: weights
+    value: {}
+  demo.repatriates.family_size:
+    note: "A7: persons a returnee family, for the rehabilitation grant (GUESS)"
+    tier: calibration
+    unit: persons
+    value: 4.5
+  fiscal.repat_grant_rs:
+    note: "A7: rehabilitation grant a returnee family, paid in the month it arrives (joins hist acts_spend the next month). 0 = none"
+    tier: policy
+    unit: Rs a family
+    value: 0
   spend.steer.on:
     note: "V3-342 (1963 builds A11): 1 = the steer's `spend` items {id, head, lakh, from, months} (one-off Government spending: relief, a defence alert, a programme) are paid from their month; heads relief and transfers go to households (hist acts_transfers), the others are purchases (hist acts_spend, which the Rust bridge sends to the Treasury as purchases of the plan good). 0 = held. Off before 1963-01"
     tier: policy

@@ -526,6 +526,108 @@ def dated_levers(year: int) -> str:
     return "\n".join(out) + "\n"
 
 
+def month_add(month: str, n: int) -> str:
+    k = int(month[:4]) * 12 + int(month[5:7]) - 1 + n
+    return f"{k // 12}-{k % 12 + 1:02d}"
+
+
+def decisions_due(pkl: Path, start: str) -> str:
+    """B3: every dated change of a `decision: user` lever in the 12 months from `start`, on the pickled table."""
+    try:
+        sim = load_sim(pkl)
+        from kerala_sim.core_v3 import year as Y
+        sys.path.insert(0, str(ROOT / "tools"))
+        import audit_year_levers as audit
+        Y.sync_levers(sim)
+        sim.levers.hold_unconfirmed(Y.settled_before(int(start[:4])))
+        settled, lv, end = audit.steer_settled(), sim.levers, month_add(start, 11)
+        rows = []
+        for name, v in lv.t.items():
+            if v.get("decision") != "user":
+                continue
+            for c in v["changes"]:
+                m = str(c["from"])[:7]
+                if not start <= m <= end:
+                    continue
+                before = lv.at(name, month_add(m, -1))
+                if (name, m) in settled:
+                    new, status = settled[(name, m)][1], f"confirmed in steer {settled[(name, m)][0]}"
+                elif c["value"] == before:
+                    continue
+                else:
+                    new, status = c["value"], "OPEN: held until the steer sets it" if c.get("held") else "OPEN: fires unless the steer holds it"
+                rows.append((m, name, audit.change_text(before, new), status))
+    except Exception as e:
+        return f"_(could not read the decisions: {type(e).__name__}: {str(e)[:160]})_\n"
+    if not rows:
+        return "_(none due)_\n"
+    out = ["| Month | Lever | In force -> scheduled | Status |", "|---|---|---|---|"]
+    out += [f"| {m} | `{n}` | {t} | {s} |" for m, n, t, s in sorted(rows)]
+    return "\n".join(out) + "\n"
+
+
+def local_polls(pkl: Path, year: int) -> str:
+    """B1: the year's local-body poll (hist['local_polls']); empty when there is none."""
+    try:
+        p = (load_sim(pkl).state.hist.get("local_polls") or {}).get(str(year))
+    except Exception as e:
+        return f"_(could not read the local polls: {type(e).__name__}: {str(e)[:160]})_\n"
+    if not p:
+        return ""
+    if not p.get("held"):
+        return f"Local-body poll of {p.get('label')}: not held.\n"
+    councils = ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in sorted((p.get("councils") or {}).items(), key=lambda kv: -kv[1]))
+    return (f"Local-body poll of {p.get('label')}: {p.get('bodies')} bodies, {p.get('wards')} wards, turnout {100 * p.get('turnout', 0):.1f}%; "
+            f"councils by party: {councils}; without a majority {p.get('no_majority')}."
+            + (f"\n\n{p['text']}" if p.get("text") else "") + "\n")
+
+
+def company_capacity(pkl: Path) -> dict:
+    """{company id: (capacity, work in progress)} in the month after a snapshot (one Rust tick on a throwaway copy)."""
+    sim = load_sim(pkl)
+    from kerala_sim.core_v3 import econ_rs_core
+    got: dict = {}
+    orig = econ_rs_core._write
+
+    def wrapped(s, eng, out):
+        orig(s, eng, out)
+        got.update({c["id"]: (float(c["capacity"]), float(c["wip"])) for c in out.get("companies") or []})
+    econ_rs_core._write = wrapped
+    try:
+        sim.step()
+    finally:
+        econ_rs_core._write = orig
+    return got
+
+
+def completions(run_dir: Path, year: int, upto: str = "9999-12") -> str:
+    """E5: what the Plan ledger commissioned in the year (to `upto`) and the companies whose installed capacity rose."""
+    M = {m: x for m, x in months_of(run_dir).items() if (x.get("rs") or {}).get("out") and m.startswith(f"{year}-") and m <= upto}
+    if not M:
+        return "_(no months)_\n"
+    ms = sorted(M)
+    rows = ["| Plan asset commissioned, " + f"{ms[0]} to {ms[-1]}" + " | Amount |", "|---|---:|"]
+    for k, label in (("plan_mw_added", "Power (MW)"), ("plan_road_km_added", "Roads (km)"), ("plan_school_seats_added", "School seats"),
+                     ("plan_hospital_beds_added", "Hospital beds"), ("plan_irrigated_ha_added", "Irrigated land (ha)"),
+                     ("plan_port_kt_added", "Port capacity (kt a year)"), ("plan_commissioned_real", "Capital commissioned (Rs lakh, cutover prices)")):
+        rows.append(f"| {label} | {fmt(rs_sum(M, k))} |")
+    out = "\n".join(rows) + "\n"
+    snaps = run_dir / "snapshots"
+    first, last = snaps / ms[0] / "sim.pkl", snaps / month_add(ms[-1], -1) / "sim.pkl"
+    try:
+        if not (first.exists() and last.exists()):
+            return out + "\n_(company plant: snapshots missing)_\n"
+        a, b = company_capacity(first), company_capacity(last)
+    except Exception as e:
+        return out + f"\n_(company plant: {type(e).__name__}: {str(e)[:160]})_\n"
+    new = [(c, a.get(c, (0.0, 0.0))[0], v[0], v[1]) for c, v in sorted(b.items()) if v[0] > a.get(c, (0.0, 0.0))[0] * 1.005]
+    if not new:
+        return out + "\n_(no company's installed capacity rose)_\n"
+    out += ("\nCompany plant commissioned (Rust ledger; installed capacity in each company's own units, from the second month of the span):\n\n"
+            "| Company | Capacity at the start | At the end | Still in work |\n|---|---:|---:|---:|\n")
+    return out + "".join(f"| {c} | {fmt(x)} | {fmt(y)} | {fmt(w)} |\n" for c, x, y, w in new)
+
+
 def pack_open(year: int) -> str:
     run, pkl = last_approved(year)
     ws = (ROOT / "state" / "world-state.md").read_text(encoding="utf-8")
@@ -543,6 +645,8 @@ def pack_open(year: int) -> str:
         f"## 4. Open storylines (latest entry; touched since {year - 6}, long-range, or opened since 1945)\n", open_storylines(year),
         "## 5. The engine's flags waiting for a decision\n", engine_flags(pkl),
         f"## 5A. Scheduled Dated Levers in {year} (from audit_year_levers.py)\n", dated_levers(year),
+        f"## 5B. Kingdom decisions due in the 12 months from {year}-01 (decision: user)\n", decisions_due(pkl, f"{year}-01"),
+        *([f"## 5C. Third Plan & Cluster Completions, {year - 1}\n", completions(prev_run(year - 1), year - 1)] if prev_run(year - 1) else []),
         f"## 6. The economy and society in {year - 1} in detail\n",
         year_detail(prev_run(year - 1), prev_run(year - 2), str(year - 1)) if prev_run(year - 1) else "_(no run)_\n",
         f"## 7. Builds done before {year}\n", builds_status(year) or "_(see the builds file)_\n",
@@ -610,6 +714,9 @@ def pack_halt(year: int, month: str, run_dir: Path) -> str:
         f"## 2. Month by month since January {year}\n", months_table(ind),
         f"## 3. The engine's flags this year" + (f" (new since the {since} halt are marked)" if since else "") + "\n",
         engine_flags(pkl, year, since),
+        "## 3A. Kingdom decisions due in the next 12 months (decision: user)\n", decisions_due(pkl, month_add(month, 1)),
+        *([f"## 3B. Local-body polls\n", lp] if (lp := local_polls(pkl, year)) else []),
+        "## 3C. Third Plan & Cluster Completions\n", completions(run_dir, year, month),
         f"## 4. The year so far in detail\n", year_detail(run_dir, prev_run(year - 1), f"{year} to the halt", upto=month),
         *([f"## 5. Options for this halt, with Claude's recommendation\n", opts.read_text(encoding="utf-8") + "\n"] if (opts := ROOT / "collab" / "core-v3" / "gemini" / f"options-{month}.md").exists() else []),
         HALT_FORMAT,
@@ -636,6 +743,8 @@ def pack_close(year: int, run_dir: Path) -> str:
         "## 3. The run review\n", review.read_text(encoding="utf-8")[:12000] + "\n" if review.exists() else "_(not written yet)_\n",
         "## 4. The chronology\n", section(page_txt, "Chronology") or "_(not written yet)_\n",
         "## 5. The engine's flags this year\n", engine_flags(run_dir / "snapshots" / f"{year}-12" / "sim.pkl", year),
+        *([f"## 5A. Local-body polls\n", lp] if (lp := local_polls(run_dir / "snapshots" / f"{year}-12" / "sim.pkl", year)) else []),
+        "## 5B. Third Plan & Cluster Completions\n", completions(run_dir, year),
         "## 6. The economy and society in detail\n", year_detail(run_dir, prev_run(year - 1), str(year)),
         *([f"## 6A. Answers to Gemini's last questions, and Claude's options\n", opts.read_text(encoding="utf-8") + "\n"] if (opts := ROOT / "collab" / "core-v3" / "gemini" / f"options-{year}-12.md").exists() else []),
         CLOSE_FORMAT.format(year=year, next=year + 1),

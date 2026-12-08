@@ -1346,6 +1346,7 @@ levers:
       value: 6.0
     note: 'V3-50: the January 1966 cut to 4-4.5 oz (midpoint 4.25) holds to H2 1966, 170 g (6 oz) back from July (Hydrogen round 2); V3-48: rice ration per covered adult (the 1 November 1964 universal ration was 6 oz of rice a day, Hydrogen); the model''s cutover offtake is taken as the 6 oz level'
     tier: policy
+    decision: user
     unit: oz a day
     value: 6.0
   ration.price:
@@ -1363,6 +1364,7 @@ levers:
     note: ration issue price (government.budget.ration.issue_price at 1961-07); V3-46 dated from Hydrogen ration prices 54.0 (est.), 54.5, 56.0, 62.0, 66.0, 73.0 Rs a quintal for 1961-66, scaled to the
       model cutover price
     tier: policy
+    decision: user
     unit: Rs a maund
     value: 21.3475
   ration.proc_elast:
@@ -1859,6 +1861,7 @@ levers:
       value: 0.06
     note: 'V3-52: the dated Bank Rate as a fraction (Hydrogen round 2: 4.0% from 1957; 4.5% from 3 Jan 1963; 5.0% from 26 Sep 1964; 6.0% from 17 Feb 1965 to 2 Mar 1968). The legacy mark stored 0.03 (below the real 4%): the deposit, bond and lending spreads are now solved against 0.04 so the cutover rates are unchanged. The cover rule''s add (h bank_rate_add) and rbk.bank_rate_add stay separate and are added to it'
     tier: policy
+    decision: user
     unit: rate
     value: 0.04
   credit.rate_ceiling:
@@ -1869,6 +1872,7 @@ levers:
       value: 0.10
     note: 'V3-52: RBI ceiling on bank advance rates (Hydrogen round 2: banks charged 6.5-9.5 percent, a ceiling of 9% from Sept 1964 and 10% from Feb 1965); the lending rate = Bank Rate + spread, capped at it; 0 = no ceiling'
     tier: policy
+    decision: user
     unit: rate
     value: 0.0
   credit.tight_knee:
@@ -3682,6 +3686,7 @@ levers:
       value: 10.0
     note: 'V3-79: dated outlay index (1 = 1961). Hydrogen 1C acceptors rose from 21.5k (1960) to 118.6k (1970) and 242.8k (1975); a dated path from that is the backtest''s real-drivers run, not the default'
     tier: policy
+    decision: user
     unit: real family-planning outlay per head against 1961
     value: 1.0
   health.imr0:
@@ -6972,6 +6977,7 @@ levers:
   env.reservoir_ha_yr:
     note: "V3-260: DATED POLICY LEVER, forest submerged a year by reservoirs, by district. Hydrogen: 340 km2 lost to reservoirs 1955-75 (Idukki 60, Sabarigiri, Idamalayar, Malampuzha, Peechi); the timing and the district split are GUESSES shaped on those projects (Quilon 1962-66, Palghat 1962-64, Idukki and Idamalayar 1968-72, Wayanad 1968-73, Trichur throughout; 244 km2 in all)"
     tier: policy
+    decision: user
     unit: "ha a year"
     value: [0, 1000, 0, 0, 0, 400, 600, 0, 0]
     changes:
@@ -6988,6 +6994,7 @@ levers:
   env.bund:
     note: "V3-260: DATED POLICY LEVER, Thanneermukkom bund completion, 0 to 1 (real record: Phase 1 in 1965, closure in 1975; Neon 0, 0.5, 1.0); a bund built earlier or later than the record moves the puncha yield and the prawn nursery"
     tier: policy
+    decision: user
     unit: "share"
     value: 0.0
     changes:
@@ -9348,6 +9355,8 @@ levers:
     changes:
     - from: 1964-01
       value: 0.74
+    - from: 1965-01
+      value: 0.94
   health.recal_f:
     note: "V3-436: the end factor on women's mortality at ages 1 and over (CALIBRATION: women's life expectancy at about 61.2 and above men's by 1966; the kernel's 1951-60 table has women below men)"
     tier: calibration
@@ -9356,6 +9365,8 @@ levers:
     changes:
     - from: 1964-01
       value: 0.64
+    - from: 1965-01
+      value: 0.82
   pov.v2_live_from:
     note: "V3-437 (1964 builds A11; econ_rs.mode 2): the month (YYYYMM) from which the published poverty headline (hh_poverty_pct, poverty_headcount) is the Rust poverty measure v2, the trailing 12-month annual headcount per head against a line priced on the SoL-1.0 need basket (anchor cds_dev: 49.8% in 1962-63). Before it the legacy month figure (the cells' deprivation vs a rice-and-firewood line). 999912 = never (legacy throughout). The measure is read-only: nothing economic moves with it. Rust lever pov.v2_live_from"
     tier: policy

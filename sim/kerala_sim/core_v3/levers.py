@@ -33,7 +33,7 @@ class Levers:
         v = self.t[name]
         val = v["value"]
         for c in v["changes"]:
-            if c["from"] <= label:
+            if c["from"] <= label and not c.get("held"):                              # B3: an unconfirmed Kingdom decision holds the prior value
                 val = c["value"]
         return val
 
@@ -45,6 +45,26 @@ class Levers:
         v = self.t[name]
         v["changes"] = [c for c in v["changes"] if c["from"] != from_label] + [{"from": from_label, "value": value}]
         v["changes"].sort(key=lambda c: c["from"])
+
+    def hold_unconfirmed(self, settled: set, gate: str = "levers.hold_unconfirmed_user_decisions") -> list:
+        """B3: mark `held` every dated change of a `decision: user` lever whose month has the gate on and that no earlier steer settled
+        (`settled`: (lever, 'YYYY-MM')). `set` replaces a change at the same month, so a steer's set_param confirms it. Returns the
+        newly and already held (month, lever, value in force, held value), by month."""
+        out: list = []
+        if gate not in self.t:
+            return out
+        for name, v in self.t.items():
+            if v.get("decision") != "user":
+                continue
+            val = v["value"]                                                          # the value in force just before each change
+            for c in v["changes"]:
+                m = str(c["from"])[:7]
+                if (name, m) not in settled and float(self.at(gate, m)) > 0.0 and (c.get("held") or c["value"] != val):
+                    c["held"] = True
+                    out.append((m, name, val, c["value"]))
+                else:
+                    val = c["value"]
+        return sorted(out, key=lambda r: r[:2])
 
     def snapshot(self, label: str) -> dict:
         return {k: self.at(k, label) for k in self.t}

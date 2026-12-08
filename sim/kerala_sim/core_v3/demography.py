@@ -140,9 +140,57 @@ class Demography:
                 a -= rel
                 a += rel.sum() * gain / gs
 
+    def repatriates(self, sim) -> float:
+        """1965 builds A7: a twelfth of demo.repatriates.annual joins the population (by taluk or division weights; within a taluk its own
+        settlement, age, sex and community mix) and the families' grant goes to hist repat_lakh (read into acts_spend). Returns persons."""
+        L, s, h = sim.levers, sim.state, sim.state.hist
+        if "demo.repatriates.annual" not in L.t:
+            return 0.0
+        add = float(sim.L("demo.repatriates.annual")) / 12.0
+        if add <= 0.0:
+            if h.get("repat_lakh"):
+                h["repat_lakh"] = 0.0
+            return 0.0
+        N = np.asarray(self.core.N, float) if getattr(self, "cohort", False) else s.pop.n
+        slot = N.sum(axis=(1, 2, 3, 4))
+        tw, dw = sim.L("demo.repatriates.taluk_w") or {}, sim.L("demo.repatriates.division_w") or []
+        if tw:
+            from .urban_data import UrbanGeo
+            by = {k.lower(): i for k, i in UrbanGeo().by_name.items()}
+            w = np.zeros(len(slot))
+            for name, x in tw.items():
+                if name.lower() not in by or slot[by[name.lower()]] <= 0.0:
+                    raise ValueError(f"demo.repatriates.taluk_w: unknown or empty taluk {name!r}")
+                w[by[name.lower()]] = float(x)
+        elif len(dw):
+            w = np.zeros(len(slot))
+            for d in range(5):
+                sl = s.pop.div_of_slot == d
+                w[sl] = float(dw[d]) * slot[sl] / max(float(slot[sl].sum()), 1e-9)
+        else:
+            w = slot.copy()
+        if w.sum() <= 0.0:
+            raise ValueError("demo.repatriates weights sum to nothing")
+        dN = N * (add * w / w.sum() / np.maximum(slot, 1e-9)).reshape((-1,) + (1,) * (N.ndim - 1))
+        if getattr(self, "cohort", False):
+            self.add_array(sim, dN)                                          # they bring no deposits
+        else:
+            s.pop.n = s.pop.n + dN
+            n_slot = s.pop.n.sum(axis=(2, 3))
+            n3 = np.zeros(s.cells.persons.shape[:3])
+            for d in range(5):
+                n3[d] = n_slot[s.pop.div_of_slot == d].sum(axis=0)
+            s.cells.persons = n3[..., None] * s.cells.cs
+        h["repat_lakh"] = add / float(sim.L("demo.repatriates.family_size")) * float(sim.L("fiscal.repat_grant_rs")) / 1e5
+        h["repat_persons"] = h.get("repat_persons", 0.0) + add
+        sim.m["repatriates"] = add
+        return add
+
     def step(self, sim) -> None:
         if getattr(self, "cohort", False):
-            return self.step_cohort(sim)
+            self.step_cohort(sim)
+            self.repatriates(sim)
+            return
         s, cal, m = sim.state, sim.state.cal, sim.m
         n = sim.n_month()
         n_arr = s.pop.n
@@ -173,3 +221,4 @@ class Demography:
             n3[d] = n_slot[s.pop.div_of_slot == d].sum(axis=0)
         s.cells.persons = n3[..., None] * s.cells.cs
         m["births"], m["deaths"] = births, deaths
+        self.repatriates(sim)

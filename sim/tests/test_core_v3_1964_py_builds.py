@@ -615,8 +615,15 @@ def test_a21_off_path_keeps_the_single_aggregate_index():
 
 
 # ---------------------------------------------------------------- A13 (V3-436)
+def _as_1964(sim):
+    """These tests read the 1964 factors at later months: undo the 1965 builds' E1 ease (health.recal_m/f from 1965-01)."""
+    for k in ("health.recal_m", "health.recal_f"):
+        sim.levers.set(k, sim.levers.at(k, "1964-12"), "1965-01")
+    return sim
+
+
 def _e0_at(label, on=1):
-    sim = load()
+    sim = _as_1964(load())
     sim.levers.set("health.recal_on", on, "1964-01")
     sim.state.label = label
     sim.m = {"posts": []}
@@ -639,7 +646,7 @@ def test_a13_1963_is_unchanged_and_life_expectancy_is_the_census_actuarys_in_ful
 @needs
 def test_a13_the_ramp_lever_still_phases_the_fall_in_when_set_above_one():
     def e0(label, ramp):
-        sim = load()
+        sim = _as_1964(load())
         sim.levers.set("health.recal_on", 1, "1964-01")
         sim.levers.set("health.recal_ramp", ramp, "1964-01")
         sim.state.label = label
