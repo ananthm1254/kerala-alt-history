@@ -20,9 +20,9 @@ passes 90-70") is turned into its cause (a lever, a shock, a pinned bill) and th
 ## The feeds (`tools/gemini_pack.py`; packs in `collab/core-v3/gemini/packs/`)
 | When | Command | What the pack holds | What comes back |
 |---|---|---|---|
-| **Year open**, after the build session and before the kickoff | `python tools/gemini_pack.py open YYYY` | State at 1 January; four years' trends; the main levers in force; the year before in detail (the Treasury by head, the draft budget, output by sector, money, trade, Plan, society); open storylines; the engine's flags; the builds done; the kickoff ensemble if run | the year's storyline, events, Acts and decisions, flags answered, questions |
-| **Each halt** (June budget and Plan, a campaign, a major draw) | `python tools/gemini_pack.py halt YYYY --month YYYY-MM` | the halt card; the months so far; the flags; the year so far in detail | the coming months' storyline, the budget and bills' contents, the answer to the draw |
-| **Year close**, after the run review | `python tools/gemini_pack.py close YYYY` | the year against the years before; the annual table; the run review; the chronology; the flags; the year in detail | its reading of the year (for the year page's prose and the next year's storylines), the next year's openings |
+| **Year open**, after the build session and before the kickoff | `python tools/gemini_pack.py open YYYY` | the dated Kingdom levers due (audit); State at 1 January; four years' trends; the main levers in force; the year before in detail (the Treasury by head, the draft budget, output by sector, money, trade, Plan, society); open storylines; the engine's flags; the builds done; the kickoff ensemble if run | the year's storyline, events, Acts and decisions, flags answered, questions |
+| **Each halt** (June budget and Plan, a campaign, a major draw) | `python tools/gemini_pack.py halt YYYY --month YYYY-MM` | the halt summary (why, strain, food, Food Corporation, open bills) and card; the months so far; the flags, new ones marked; the year so far | delta only: situation, new or altered events, decisions due, new flags, questions, a `steer-delta` YAML block |
+| **Year close**, after the run review | `python tools/gemini_pack.py close YYYY` | the year against the years before; the annual table; the run review; the chronology; the flags; the year in detail | polish notes and canon choices (C1, C2) on this year; anomalies for the builds file. No next-year storyline |
 
 **Options with recommendations:** after the build session Claude writes `collab/core-v3/gemini/options-YYYY.md` (the new levers and
 defaults, what each did in the look-ahead, and Claude's recommendation); the open pack includes it as section 7A (user, 2026-12-07).
@@ -31,8 +31,8 @@ defaults, what each did in the look-ahead, and Claude's recommendation); the ope
 answer, with the engine's figures where available, in the next pack's options file (`options-YYYY-MM.md` for a halt, `options-YYYY.md`
 for the open pack), first under "Answers to Gemini's questions". A question the data cannot answer yet is said so, with when it will be.
 Halt packs include `options-YYYY-MM.md` (Claude's options and recommendation for the halt) as section 5. The close pack includes
-`options-YYYY-12.md` as section 6A: the answers to the last halt's questions, any decision the review raised, and the openings for the
-next year. A planned stop that is not an engine halt (1964: the November Food Zone check) gets a halt pack too.
+`options-YYYY-12.md` as section 6A: the answers to the last halt's questions, and any decision the review raised (next-year
+openings wait for the open pack). A planned stop that is not an engine halt (1964: the November Food Zone check) gets a halt pack too.
 
 **Gemini's numbers are never engine numbers** (user, 2026-12-07: "wire the real wages and jobs into this instead of inventing numbers
 out of the air"). A figure in Gemini's design (a share of households under a threshold, a yield) is replaced by the engine's own count,
@@ -42,7 +42,8 @@ and a build that needs one takes it from the engine's wages, jobs and incomes, c
 to its cause before answering it; a fault found that way goes to the review or the builds file. Classify each one (bug, engine fault, or
 policy decision with its lever).
 
-Each pack ends with the reply format (storyline; events table; Acts and decisions table; flags; questions). Tell the user the pack's
+Each pack ends with its reply format (open: storyline, events, Acts and decisions, flags, questions; halt: delta only; close: canon and
+polish only). A halt answer's `steer-delta` block maps straight onto `adopt_flag`, `set_param`, `pinned_bill` and `news` steer items. Tell the user the pack's
 path and which files to attach (as for `collab/core-v3/gemini/HANDOVER-1964.md`). Packs are regenerated, not edited.
 
 **The user saves Gemini's answers in `gemini-narrative/`**: `YYYY-pre-resp.md` (before the builds), `YYYY-open-resp.md`,
@@ -71,7 +72,7 @@ Write `collab/YYYY-gemini-map.md`: one row per Gemini item.
 - **Phase 2 (proposal):** skill year-proposal builds its decisions from the Gemini map: each Gemini Act or decision becomes a lettered
   decision (Gemini's option first, labelled "Gemini"; Claude's alternative if the data argue for one; the recommendation), with the route.
   Gemini's storyline is summarised in "The shape of the year" and credited. Engine flags (A27) are decisions too.
-- **Phase 4 (halts):** at each halt Claude runs `tools/kingdom_decisions.py` for the coming months (any OPEN row goes into the options
+- **Phase 4 (halts):** at each halt Claude runs `tools/audit_year_levers.py YYYY --run RUN` for the coming months (any OPEN row goes into the options
   file), writes the card, then the halt pack; the user feeds Gemini and brings back its answer; Claude maps
   it, writes the card's final options, and the user answers as before.
 - **Phase 4 end (review):** skill run-review is Claude's (engine faults and figures); then the close pack. Gemini's reading of the year

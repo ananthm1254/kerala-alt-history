@@ -9,6 +9,11 @@ The engines are good at consistency and bad at plausibility. A run is not canon 
 historian would. Model: `collab/pilot/1959-run-review.md` (findings R1-R12 with triage). The 1952-58 version is in
 `collab/archive/skills-pre-1960/`.
 
+## Start here
+`python tools/run_review_prep.py RUN` (from the repo root; writes `RUN/review_prep.md`): steer against December, month jumps, fired dated
+levers, Acts and flags, table parity. Investigate what it lists; do not rewrite its scans over `months.json`. The checklist below covers what
+a script cannot judge (people, institutions, plausibility).
+
 ## Read
 - `summary.md`, the halts file and `proposals.json`.
 - `python -m kerala_sim.world check RUN` (from `sim/`; from 1962 on Core v3: `-m kerala_sim.core_v3.year check RUN`, which writes `check.md` only, no `review.md`) first: it writes `review.md` beside `check.md` with the mechanical items (the dead
@@ -34,7 +39,7 @@ historian would. Model: `collab/pilot/1959-run-review.md` (findings R1-R12 with 
    one number (C2).
 5. **Projects.** A project that stalls and "finishes" the next month without a resumption (C5); money short in a Development Fund account.
 6. **Against reality.** Kerala against India and Ceylon on one consistent series; a gap that grows or shrinks fast needs a cause.
-7. **Automatic Kingdom decisions** (user, 2026-12-07): `python tools/kingdom_decisions.py YYYY` lists the Kingdom's choices dated
+7. **Automatic Kingdom decisions** (user, 2026-12-07): `python tools/audit_year_levers.py YYYY --run RUN` lists the Kingdom's choices dated
    in the lever table from the real record. Any OPEN row the run applied is a finding: hold it in the steer and rerun from January
    (1964: the RBK's Bank Rate in September and the family-planning step in January). Also look for January steps in the vitals and
    other series that come from such a date or from a build's level reset (1964: deaths -28% from the A13 recalibration, a decided reset).

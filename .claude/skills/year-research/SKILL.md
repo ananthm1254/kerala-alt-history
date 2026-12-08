@@ -10,6 +10,9 @@ argument-hint: <year>
 to run any separate one, run one only if needed for data collection"). Gemini's open and halt answers carry the year's real events,
 and the Gemini map takes them as given. Run a `researcher` only for a series, price or comparator the engines or pages need. Gemini's
 dates marked unsure are put back to Gemini in the next pack.
+**Claude's own part is the numeric comparator rows only:** India's NNP per head, Maddison PPP GDP per head, IMD rainfall, UN WPP vital rates
+(and the same series for the other comparators). Do not repeat Gemini's research of events and diplomacy. The month-by-month and correlation
+sections below apply to years up to 1963.
 
 The real world is the baseline the alternate history bends. A wrong real fact poisons every page that cites it, so
 this step is slow on purpose. Guides: `research/real/LOOKUP.md` (sources by domain and era), `research/real/_template.md`,
@@ -83,6 +86,4 @@ with its month, so the halt card can use it.
 ## After
 - Claude reads the file and flags any fact that would change a decision.
 - The proposal (skill year-proposal) cites it by section.
-- **From 1964:** the real-world events and dates in Gemini's narrative (`gemini-narrative/YYYY-*-resp.md`) are checked against this
-  file; add any it cites that the file lacks (brief the researcher with Gemini's list), and mark those it gets wrong in the Gemini map.
 - Facts tagged `[?]` are written as uncertain on pages, or checked first if a page leans on them.

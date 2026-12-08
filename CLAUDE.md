@@ -100,6 +100,17 @@ D27 phases 3-5 are built in order without stopping for approval between phases. 
 After the phase 5 notes (D39-D41, already with the design agent) Claude writes design notes itself in the main session, with no separate design agent (user, 2026-11-19). Live dates remain proposals for the user. Progress:
 `sim/design/D27-programme-plan.md` section 7.
 
+## Token and session hygiene
+- **Orient from `docs/engine/REPO_MAP.md`** (regenerate: `python tools/gen_repo_map.py`), then targeted Grep and line-range Reads.
+- **Never read these whole:** `sim/policy/params/core_v3.yaml`, `state/world-state.md`, `months.json`, `indicators.csv`, run logs. Query with
+  `tools/v3_levers.py`, `tools/audit_year_levers.py`, `tools/run_review_prep.py` or a short Python one-liner.
+- **Model tier:** year-cycle steps (kickoff, propose, run, resume, packs, review prep, approve) and mechanical Python, tool and test builds run
+  on Sonnet; ask the user to switch to Opus only for coupled Rust macro debugging, calibration or multi-core architecture.
+- **Session seams:** pause and ask the user to `/clear` once work is on disk: after the year proposal, after the June halt, before the run
+  review and approval, and after every one or two committed build items.
+- **Quiet, targeted tests while iterating:** `cargo test -p <crate> -- --quiet`, `pytest -q --tb=short tests/<file>.py`. The full suite
+  (`pytest -q -n 12 tests -k core_v3 -p no:cacheprovider`) and the throwaway-worktree bit-identity check run once, at the end of a build batch.
+
 ## The year cycle (1952 onward)
 - **From 1964 Gemini writes the narrative** (user, 2026-12-07): storylines, events, possible Acts and inputs come from a Gemini chat
   that the user feeds with engine data at each halt and at the year's open and close. Claude runs the engines on that storyline (steer,

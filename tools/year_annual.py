@@ -92,7 +92,7 @@ def rs_year(data: dict, year: int) -> dict | None:
 
 def rs_accounts(R: dict, b: dict | None, gdp_lakh: float | None) -> dict:
     """The national-accounts table's shape (`accounts_table`) filled from the Rust year; entries the Rust engine has no figure for stay absent."""
-    return {"external": {"exports": R["expo"], "imports": R["impo"], "trade_balance": R["expo"] - R["impo"], "remittances": R["remit"], "current_account": R["ca"]},
+    return {"external": {"exports": R["expo"], "imports": R["impo"], "imports_incl_machinery": R["impo"] + R["constr_fx"], "trade_balance": R["expo"] - R["impo"], "remittances": R["remit"], "current_account": R["ca"]},
             "government": {"revenue_total": R["rev"], "spending_total": R["spend"], "net_lending": R["bal"]},
             "stocks": {"reserves_lakh": R["reserves"], "debt_domestic": R["public_debt"] - R["ext_debt"], "debt_external": R["ext_debt"], "bank_deposits": R["deposits"], "bank_loans": R["loans"]},
             "welfare": {"december": {"gini": R["gini"], "poverty_pct": R["poverty_dec"]}, "mean": {"unemployment_pct": R["unemp_mean"]}, "annual": {"poverty_pct": R["poverty_mean"]}}}
@@ -252,6 +252,7 @@ def accounts_table(y: int, a: dict, b: dict | None) -> str:
              f"| Account | {y - 1} | {y} | Note |", "|---|---:|---:|---|",
              row("Exports", ("external", "exports"), note=pct(g(A, "external", "exports"))),
              row("Imports", ("external", "imports"), note=pct(g(A, "external", "imports"))),
+             row("Imports incl. Plan turnkey machinery", ("external", "imports_incl_machinery"), note="the current account's figure"),
              row("Trade balance", ("external", "trade_balance")),
              row("Remittances", ("external", "remittances")),
              row("Current account", ("external", "current_account"), note=f"owner: accounts; econ's planned figure {f(ea.get('ca_gdp_pct'), '{:.2f}')}% of GDP; realised {pct(g(A, 'external', 'current_account'))}"),
@@ -264,7 +265,7 @@ def accounts_table(y: int, a: dict, b: dict | None) -> str:
              row("RBK reserves, December", ("stocks", "reserves_lakh"), note=f"owner: ledger; econ's own (synced each January from 1958): {f(ea.get('reserves') * 100 if ea.get('reserves') is not None else None, '{:,.0f}')}"),
              row("Public debt, domestic", ("stocks", "debt_domestic")),
              row("Public debt, external", ("stocks", "debt_external"), note=(f"total {pct(debt)}; econ: {f(ea.get('debt_gdp_pct'))}% of GDP" if debt else "")),
-             row("Bank deposits / loans", ("stocks", "bank_deposits"), note=f"loans {f(g(A, 'stocks', 'bank_loans'), '{:,.0f}')}"),
+             row("Bank deposits / loans", ("stocks", "bank_deposits"), note=f"loans to firms, gross {f(g(A, 'stocks', 'bank_loans'), '{:,.0f}')}"),
              (row("Poverty, cells (12-month mean, %)", ("welfare", "annual", "poverty_pct"), "{:.1f}", f"December {f(g(A, 'welfare', 'december', 'poverty_pct'))}; series break from 1955 (the year page uses the mean); econ: {f(ea.get('poverty_pct'))}")
               if g(A, "welfare", "annual", "poverty_pct") is not None else
               row("Poverty, cells (December, %)", ("welfare", "december", "poverty_pct"), "{:.1f}", f"year mean {f(g(A, 'welfare', 'mean', 'poverty_pct'))}; econ: {f(ea.get('poverty_pct'))}")),

@@ -35,10 +35,12 @@ COLS = [
     ("ledger_rbk_reserves_lakh", "Reserves (Rs lakh)", "last"),
     ("rbk_cover_months", "Reserve cover (months)", "last"),
     ("export_total_lakh", "Exports (Rs lakh)", "sum"),
-    ("imports_total_lakh", "Imports (Rs lakh)", "sum"),
+    ("imports_goods_lakh", "Imports (Rs lakh)", "sum"),
+    ("imports_total_lakh", "Imports incl. Plan turnkey machinery (Rs lakh)", "sum"),
     ("revenue_total_lakh", "Revenue (Rs lakh)", "sum"),
     ("gov_deficit_lakh", "Deficit (Rs lakh)", "sum"),
-    ("bank_loans_lakh", "Bank loans (Rs lakh)", "last"),
+    ("bank_loans_gross_lakh", "Bank loans to firms, gross (Rs lakh)", "last"),
+    ("bank_refi_lakh", "of which funded by Reserve Bank development-credit refinance (Rs lakh)", "last"),
     ("fsc_cash", "Food Corporation cash (Rs lakh)", "last"),
     ("fsc_debt", "Food Corporation debt (Rs lakh)", "last"),
     ("govt_approval_pct", "Government approval %", "last"),
@@ -69,6 +71,36 @@ state a real-world fact you cannot source.
 
 The engines own every number: do not set an outcome (a vote, a growth rate, a price); set the policy and the cause, and the engines give
 the result. Canon is the user's decision.
+"""
+
+
+HALT_FORMAT = """## How to answer (delta only: no full-year recap)
+1. **Situation update**: 4-6 lines.
+2. **New or altered events only**: `| date | event | marker (R, ◇, ◆) | cause in the data | effect wanted |`. Leave out events already
+   scheduled unless their timing or details changed.
+3. **Decisions due at this halt only**, with options (a)/(b) where the choice is the user's.
+4. **New engine flags since the last halt**: adopt / drop / alter, with a reason.
+5. **Questions for the engines**: 2-3 sharp ones.
+6. **steer-delta**: one fenced block with exactly this shape (empty lists allowed), mapped straight into `sim/steer/YYYY.yaml`:
+
+```yaml
+# steer-delta
+adopt: []        # engine flag ids
+drop: []         # engine flag ids
+set_param: []    # {param: x.y, value: 1.0, from: "YYYY-MM", why: ""}
+pinned_bill: []  # {title: "", introduce: "YYYY-MM", pass_by: "YYYY-MM", commence: "YYYY-MM", effects: []}
+news_add: []     # {date: "YYYY-MM", text: "", marker: ""}
+```
+
+The engines own every number: set the policy and the cause, never the outcome. Canon is the user's decision.
+"""
+
+CLOSE_FORMAT = """## How to answer (the close of {year} only)
+1. **Narrative polish notes** on {year} for the year page, and the canon choices (C1, C2, ...) with options.
+2. **Anomalies** you see in the figures, to queue in `BUILDS-BEFORE-{next}.md`.
+3. **Do not write {next}'s opening storyline.** It follows in the `{next}-open` pack, after the builds.
+
+The engines own every number. Canon is the user's decision.
 """
 
 
@@ -126,6 +158,53 @@ def months_table(rows: list[dict]) -> str:
     for r in rows:
         out.append(f"| {r.get('period')} | " + " | ".join(fmt(num(r.get(c))) for c, _ in cols) + " |")
     return "\n".join(out) + "\n"
+
+
+def rs_money(x: dict) -> dict:
+    """The one source for imports and bank loans in every table: a month of months.json (`rs`), with indicators.csv's net loan figure.
+    indicators.csv `imports_total_lakh` includes the Plan's turnkey machinery and `bank_loans_lakh` is net of the Reserve Bank refinance."""
+    o = (x.get("rs") or {}).get("out") or {}
+    gross = num((o.get("banks") or {}).get("loans"))
+    net = num((x.get("indicators") or {}).get("bank_loans_lakh"))
+    goods = num(o.get("import_value"))
+    return {"imports_goods_lakh": goods,
+            "imports_total_lakh": None if goods is None else goods + (num(o.get("construction_fx")) or 0.0),
+            "bank_loans_gross_lakh": gross,
+            "bank_refi_lakh": None if gross is None or net is None else gross - net}
+
+
+def with_rs(rows: list[dict], run_dirs: list) -> list[dict]:
+    """Rows with the imports and loan columns taken from the runs' Rust months; a row with no Rust month keeps its own figure."""
+    src: dict = {}
+    for d in run_dirs:
+        if d and (d / "months.json").exists():
+            for m, x in year_months(d).items():
+                if (x.get("rs") or {}).get("out"):
+                    src[m] = rs_money(x)
+    out = []
+    for r in rows:
+        r = dict(r)
+        if r.get("period") in src:
+            r.update(src[r["period"]])
+        else:
+            r.setdefault("imports_goods_lakh", r.get("imports_total_lakh"))
+            r.setdefault("bank_loans_gross_lakh", r.get("bank_loans_lakh"))
+        out.append(r)
+    return out
+
+
+def year_months(run_dir: Path) -> dict:
+    """months.json with the Rust blocks (a 1962 run is stepped again from its snapshots, as tools/year_annual.py does)."""
+    M = months_of(run_dir)
+    y = re.match(r"v3-(\d{4})-", run_dir.name)
+    if y and M and not all("rs" in x for x in M.values()):
+        try:
+            sys.path.insert(0, str(ROOT / "tools"))
+            from year_annual import v3_months
+            M = v3_months(run_dir, int(y.group(1)))
+        except Exception:
+            pass
+    return M
 
 
 def section(text: str, heading_rx: str) -> str:
@@ -189,7 +268,7 @@ def lever_values(pkl: Path, month: str) -> str:
         return f"_(could not read levers: {type(e).__name__}: {str(e)[:160]})_\n"
 
 
-def engine_flags(pkl: Path, year: int | None = None) -> str:
+def engine_flags(pkl: Path, year: int | None = None, since: str | None = None) -> str:
     """The government agent's flags (1964 builds A27: hist['gov_flags']) from a pickled sim, if any."""
     if not pkl.exists():
         return "_(no pickle)_\n"
@@ -205,7 +284,8 @@ def engine_flags(pkl: Path, year: int | None = None) -> str:
         return "_(none)_\n"
     out = ["| Month | Flag | Reason | Salience |", "|---|---|---|---:|"]
     for f in flags:
-        out.append(f"| {f.get('month', '')} | {f.get('title', f.get('id', ''))} | {str(f.get('reason', ''))[:160]} | "
+        new = "**new** " if since and str(f.get("month", "")) > since else ""
+        out.append(f"| {f.get('month', '')} | {new}{f.get('title', f.get('id', ''))} | {str(f.get('reason', ''))[:160]} | "
                    f"{fmt(num(f.get('salience')))} |")
     return "\n".join(out) + "\n"
 
@@ -228,7 +308,7 @@ def trend_rows(years: list[int]) -> list[dict]:
             for r in rows:
                 if r.get("period") in by:
                     r.update({k: v for k, v in by[r["period"]].items() if v not in ("", None)})
-    return rows
+    return with_rs(rows, [prev_run(y) for y in years])
 
 
 SECTOR_LABELS = {
@@ -378,6 +458,9 @@ def year_detail(run_dir: Path, prev_dir: Path | None, label: str, upto: str = "9
             f"| Household saving rate, December | {fmt(100 * o('saving_rate')) + '%' if o('saving_rate') is not None and o('saving_rate') < 1 else fmt(o('saving_rate'))} |",
             f"| Investment (sum) | {fmt(rs_sum(M, 'investment'))} |",
             f"| Exports (sum) | {fmt(rs_sum(M, 'export_value'))} |", f"| Imports (sum) | {fmt(rs_sum(M, 'import_value'))} |",
+            f"| Imports incl. Plan turnkey machinery (sum) | {fmt((rs_sum(M, 'import_value') or 0) + (rs_sum(M, 'construction_fx') or 0))} |",
+            f"| Bank loans to firms, gross | {fmt(rs_money(M[ms[-1]])['bank_loans_gross_lakh'])} |",
+            f"| of which funded by Reserve Bank development-credit refinance | {fmt(rs_money(M[ms[-1]])['bank_refi_lakh'])} |",
             f"| Foreign investment disbursed (sum) | {fmt(rs_sum(M, 'fdi_disbursed'))} |",
             f"| Reserves | {fmt(o('fx_reserves'))} |", f"| Reserve cover (months) | {fmt(o('reserve_cover_months'))} |",
             f"| Kerala rupees per Indian rupee | {fmt(o('fx_rate'))} |",
@@ -427,6 +510,22 @@ def last_approved(year: int) -> tuple[str | None, Path]:
     return run, d / "sim.pkl"
 
 
+def dated_levers(year: int) -> str:
+    """Every Kingdom policy change the lever table dates in the year or next January, for the user to settle at Year Open."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        import audit_year_levers as audit
+        rows = [r for r in audit.audit_year_levers(year) if r["bucket"] == "kingdom" and r["status"] != "no change"]
+    except Exception as e:
+        return f"_(audit failed: {type(e).__name__}: {str(e)[:160]})_\n"
+    if not rows:
+        return "_(none)_\n"
+    out = ["These are the Kingdom's own decisions dated in advance. None is canon until the user confirms or holds it (OPEN = undecided).", "",
+           "| Month | Lever | Old -> new | Status |", "|---|---|---|---|"]
+    out += [f"| {r['month']} | `{r['lever']}` | {audit.change_text(r['old'], r['new'])} | {r['status']} |" for r in rows]
+    return "\n".join(out) + "\n"
+
+
 def pack_open(year: int) -> str:
     run, pkl = last_approved(year)
     ws = (ROOT / "state" / "world-state.md").read_text(encoding="utf-8")
@@ -443,6 +542,7 @@ def pack_open(year: int) -> str:
         f"## 3. Main levers in force, {year}-01\n", lever_values(pkl, f"{year}-01"),
         f"## 4. Open storylines (latest entry; touched since {year - 6}, long-range, or opened since 1945)\n", open_storylines(year),
         "## 5. The engine's flags waiting for a decision\n", engine_flags(pkl),
+        f"## 5A. Scheduled Dated Levers in {year} (from audit_year_levers.py)\n", dated_levers(year),
         f"## 6. The economy and society in {year - 1} in detail\n",
         year_detail(prev_run(year - 1), prev_run(year - 2), str(year - 1)) if prev_run(year - 1) else "_(no run)_\n",
         f"## 7. Builds done before {year}\n", builds_status(year) or "_(see the builds file)_\n",
@@ -463,26 +563,61 @@ def find_run(year: int) -> Path:
     return cands[-1]
 
 
-def pack_halt(year: int, month: str, run_dir: Path) -> str:
+def halt_summary(year: int, month: str, run_dir: Path, ind: list[dict], pkl: Path) -> str:
+    """Section 1 of every halt pack, engine halt or planned stop: why, strain, food, the Food Corporation, open bills."""
     card = run_dir / "halts" / f"{month}.md"
-    ind = [r for r in read_csv(run_dir / "indicators.csv") if str(r.get("period", "")) <= month]
+    fired = section(card.read_text(encoding="utf-8"), "What fired") if card.exists() else ""
+    why = [l for l in fired.splitlines() if l.startswith("- ")] or [f"- **planned stop** at {month}: no engine halt fired this month"]
+    out = ["**Why the run stopped**", *why, ""]
+    try:
+        sim = load_sim(pkl)
+        hist = sim.state.hist
+        series = [x for x in (hist.get("strain") or {}).get("series", []) if x["label"] <= month]
+        if series:
+            s = series[-1]
+            top = sorted(s["g"].items(), key=lambda kv: -kv[1])[:3]
+            out.append(f"- Coalition strain risk {s['risk']:.2f} ({s['label']}; about {s['expected_revolts']:.1f} backbench revolts a division); "
+                       "top grievances: " + ", ".join(f"{k} {v:.2f}" for k, v in top))
+        else:
+            out.append("- Coalition strain: not computed")
+        food = hist.get("food_agit")
+        out.append(f"- Food agitation level {food['level']:.2f}" if food else "- Food agitation level: not computed")
+        from kerala_sim.core_v3.year import open_bills
+        bills = [f"{t} ({kind}, {stage})" for _, t, kind, stage, _ in open_bills(sim)]
+    except Exception as e:
+        out.append(f"- _(could not read the sim: {type(e).__name__}: {str(e)[:120]})_")
+        bills = None
+    last = ind[-1] if ind else {}
+    out.append(f"- Food Security Corporation: cash Rs {fmt(num(last.get('fsc_cash')))} lakh, debt Rs {fmt(num(last.get('fsc_debt')))} lakh")
+    if bills is not None:
+        out.append("- Open bills: " + ("; ".join(bills) or "none"))
+    text = "\n".join(out) + "\n"
+    if card.exists():
+        text += "\n### The halt card\n\n" + re.sub(r"^#", "###", card.read_text(encoding="utf-8"), flags=re.M)
+    return text
+
+
+def pack_halt(year: int, month: str, run_dir: Path) -> str:
+    ind = with_rs([r for r in read_csv(run_dir / "indicators.csv") if str(r.get("period", "")) <= month], [run_dir])
     snap = run_dir / "snapshots" / month / "sim.pkl"
-    pause = run_dir / "pause.pkl"
+    pkl = snap if snap.exists() else run_dir / "pause.pkl"
+    earlier = [p.stem for p in (run_dir / "halts").glob("*.md") if p.stem < month]
+    since = max(earlier) if earlier else None
     return "\n".join([
         f"# Engine data pack: the halt of {month}\n",
         f"*Run `{run_dir.name}`, halted at {month}. Figures are the engines'; nothing here is canon until the user answers.*\n",
-        "## 1. The halt card\n", card.read_text(encoding="utf-8") if card.exists() else "_(no card file)_\n",
+        "## 1. The halt\n", halt_summary(year, month, run_dir, ind, pkl),
         f"## 2. Month by month since January {year}\n", months_table(ind),
-        "## 3. The engine's flags this year\n", engine_flags(snap if snap.exists() else pause, year),
+        f"## 3. The engine's flags this year" + (f" (new since the {since} halt are marked)" if since else "") + "\n",
+        engine_flags(pkl, year, since),
         f"## 4. The year so far in detail\n", year_detail(run_dir, prev_run(year - 1), f"{year} to the halt", upto=month),
         *([f"## 5. Options for this halt, with Claude's recommendation\n", opts.read_text(encoding="utf-8") + "\n"] if (opts := ROOT / "collab" / "core-v3" / "gemini" / f"options-{month}.md").exists() else []),
-        REPLY_FORMAT.replace("the period's", "the coming months'"),
+        HALT_FORMAT,
     ])
 
 
 def pack_close(year: int, run_dir: Path) -> str:
-    ind_all = read_csv(ROOT / "state" / "indicators.csv")
-    run_ind = read_csv(run_dir / "indicators.csv")
+    run_ind = with_rs(read_csv(run_dir / "indicators.csv"), [run_dir])
     try:
         ann = subprocess.run([sys.executable, str(ROOT / "tools" / "year_annual.py"), str(year)], capture_output=True, text=True,
                              encoding="utf-8", cwd=ROOT, env={**os.environ, "PYTHONIOENCODING": "utf-8"}, timeout=600).stdout
@@ -491,19 +626,19 @@ def pack_close(year: int, run_dir: Path) -> str:
     review = ROOT / "collab" / f"{year}-run-review.md"
     page = ROOT / "timeline" / str(year) / "_year.md"
     page_txt = page.read_text(encoding="utf-8") if page.exists() else ""
-    rows = ind_all if any(r.get("period", "").startswith(f"{year}-") for r in ind_all) else run_ind
+    # state/indicators.csv for the earlier years, the year's own run rows for the year (each period once)
+    rows = [r for r in trend_rows(list(range(year - 3, year))) if not r.get("period", "").startswith(f"{year}-")] + run_ind
     return "\n".join([
         f"# Engine data pack: the close of {year}\n",
         f"*Run `{run_dir.name}`. Figures are the engines'; the year is canon once the user approves it.*\n",
-        f"## 1. The year against the years before\n", years_table(rows + ([] if rows is run_ind else run_ind),
-                                                               list(range(year - 3, year + 1))),
+        f"## 1. The year against the years before\n", years_table(rows, list(range(year - 3, year + 1))),
         "## 2. The year's annual table (tools/year_annual.py)\n", "```\n" + (ann or "")[:9000] + "\n```\n",
         "## 3. The run review\n", review.read_text(encoding="utf-8")[:12000] + "\n" if review.exists() else "_(not written yet)_\n",
         "## 4. The chronology\n", section(page_txt, "Chronology") or "_(not written yet)_\n",
         "## 5. The engine's flags this year\n", engine_flags(run_dir / "snapshots" / f"{year}-12" / "sim.pkl", year),
         "## 6. The economy and society in detail\n", year_detail(run_dir, prev_run(year - 1), str(year)),
         *([f"## 6A. Answers to Gemini's last questions, and Claude's options\n", opts.read_text(encoding="utf-8") + "\n"] if (opts := ROOT / "collab" / "core-v3" / "gemini" / f"options-{year}-12.md").exists() else []),
-        REPLY_FORMAT.replace("the period's", f"the close of {year} and the opening of {year + 1}'s"),
+        CLOSE_FORMAT.format(year=year, next=year + 1),
     ])
 
 

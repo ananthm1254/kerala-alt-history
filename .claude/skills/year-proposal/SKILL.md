@@ -11,6 +11,7 @@ at a halt is decided by an engine draw. Since 1959 the year has halts (skill sim
 `timeline/1958/_year.md`. House style: `canon/style-guide.md`. The 1952-58 version is in `collab/archive/skills-pre-1960/`.
 
 ## Inputs
+- **First:** `python tools/audit_year_levers.py YYYY` (from the repo root): every pre-dated change in the year and next January.
 - The kickoff ensemble (`sim/runs/kickoff-YYYY-sYYYY`): indicator bands.
 - The preview (`sim/runs/_pYYYY_preview`): the government agent's choices and frequencies, the senate, the next election, and, from
   `digest_seeds.json`, the **budget path, the deficits, the financing mix and the Reserve Bank** (`deficits`, `financing_mix`, `rbk`)
@@ -54,7 +55,7 @@ at a halt is decided by an engine draw. Since 1959 the year has halts (skill sim
    session's programme, a report due mid-year). Group by domain: plan and economy, food and money, the House, language and the border,
    foreign menus, sport and culture.
 8. **Premises and open points** carried from earlier years.
-   **Dated Kingdom decisions:** the OPEN rows of `python tools/kingdom_decisions.py YYYY` (the RBK's rates, the ration price and size,
+   **Dated Kingdom decisions:** the OPEN rows of `python tools/audit_year_levers.py YYYY` (the RBK's rates, the ration price and size,
    outlays, works the lever table dates from the real record). Each one is a lettered decision: take the real step, hold it, or change it.
    The steer settles every row (user, 2026-12-07: none is automatic).
 9. **G. Faults found while preparing it** (method, not canon): fixed (assumption ids) or queued (the next builds file).

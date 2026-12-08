@@ -30,8 +30,8 @@ update this file and its constituent skills when you do. `sim/MONTHLY.md` keeps 
 - **No automatic Kingdom decisions** (user, 2026-12-07: "RBK lever change and significant decisions shouldn't be automatic but should go
   by the user"). The lever table carries real-record dates for some of the Kingdom's own choices: India's RBI rates and ceilings, the real
   ration prices and cuts, the family-planning outlay, the bund and the reservoirs. In 1964 they cut the RBK's decided 5.5% and stepped up
-  family planning unasked, and the year was rerun twice. At the proposal and at every halt, run `python tools/kingdom_decisions.py YYYY`
-  (or `--to` a later month): each OPEN row becomes a decision with a recommendation, and the steer either confirms it or holds it with a
+  family planning unasked, and the year was rerun twice. At the proposal and at every halt, run `python tools/audit_year_levers.py YYYY`
+  (`--run RUN` mid-year; it also covers next January): each OPEN row becomes a decision with a recommendation, and the steer either confirms it or holds it with a
   `set_param` at the same date. External levers (India, aid, foreign investors, the crop record) stay automatic.
 
 ## Commands (from `sim/`, prefix `PYTHONPATH=.`, Python `../.venv/Scripts/python`)
@@ -80,7 +80,7 @@ Read it before the kickoff, at every halt card and before the run review.**
 **Phase 1: Kickoff**
 1. Draft `sim/steer/YYYY.yaml` from last year's: `start_from` the previous `world_approved`, `status: draft`,
    **`autonomy: {autonomous: true}`**, and no parliament block or `stop_at` (otherwise every seed halts).
-2. Skeletons, kickoff ensemble, preview to the next general election.
+2. `python tools/audit_year_levers.py YYYY` first; then skeletons, kickoff ensemble, preview to the next general election.
 3. Real world: up to 1963, skill **year-research** → `research/real/YYYY.md`. **From 1964 Gemini supplies the real-world events** in its
    open and halt answers (user, 2026-12-07); a `researcher` runs only to collect data the engines or pages need (a series, a price, a
    comparator).
@@ -99,7 +99,9 @@ Read it before the kickoff, at every halt card and before the run review.**
 
 **Phase 4: The run with halts** (section below). Run, halt, card, answer, resume, until December. Commit after each halt.
 From 1964 each halt also gets a pack (`tools/gemini_pack.py halt YYYY --month YYYY-MM`) for the user's Gemini chat; Gemini's answer is
-mapped before the card's final options. Then skill **run-review**, then the close pack (`tools/gemini_pack.py close YYYY`).
+mapped before the card's final options. Take Gemini's fenced `steer-delta` YAML block directly into `sim/steer/YYYY.yaml` (after the user's
+answer; check each lever exists and each item against canon). Then skill **run-review**, then the close pack
+(`tools/gemini_pack.py close YYYY`), which settles canon and polish only: the `YYYY+1` open pack is made after the builds.
 
 **Phase 5: The year page** → skill **year-annual**, then "## Chronology" in `_year.md`: the year's notable events by date (one line
 each, event markers and wikilinks), from the month digests, with the run review's wordings and the halts' outcomes. No month pages
@@ -281,7 +283,7 @@ pause, so a rerun from January is the fallback.
 - 1964 (first year with Gemini writing the narrative):
   - The Provident Fund's 15% fell on all wages (8% of GDP), found at the kickoff (V3-456).
   - India's RBI dates cut the Kingdom's Bank Rate in September, and the real family-planning step cut the birth rate 3 points in January.
-    Both were automatic decisions, and the year was rerun twice (`tools/kingdom_decisions.py` now lists them).
+    Both were automatic decisions, and the year was rerun twice (`tools/audit_year_levers.py` now lists them).
   - The pack showed the old poverty series under a "December" label, and Rust's Bank Rate base. Gemini's questions caught both, so read
     its questions as a review.
 - 1959: a proposal reopened a decision the user had taken; a halt proposal duplicated an Act in force; writers put void "Indian state of
