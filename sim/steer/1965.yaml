@@ -1,0 +1,32 @@
+# 1965 steering file (skill simulate; Core v3 with the Rust engine, econ_rs.mode 2). Starts from the approved 1964 (runs/v3-approved/1964-12).
+# DRAFT TEMPLATE (1965 builds wave 5, 2026-12-11): no decisions yet. Gemini's 1965 open answer, mapped in collab/1965-gemini-map.md, and
+# the user's choices at the proposal fill it; options and look-aheads in collab/core-v3/gemini/options-1965.md.
+# Kingdom decisions held by B3 until set here (decision: user): env.reservoir_ha_yr 1965-01, env.bund 1965-06 (and ration.price,
+# ration.oz_day, health.fp_index 1966-01). Halts: June (budget), every major draw, the engine's own (strain, food, split_risk), and the local
+# campaign halt in August unless `campaign: {"1965-local": ...}` is answered here.
+year: 1965
+status: draft
+seeds: {canon: 1965, ensemble: 20}
+autonomy:
+  autonomous: false
+parliament:
+  role: {as: leader_of_house, from: "1963-01"}
+  halt_sessions: [budget]
+  sessions: {}
+# C1 (1965 builds): the third general election is due in February 1966 (five years after February 1961). Without this entry no poll is
+# held. Month, system and cutoff are Claude's draft (as for 1961: the law in force at the December cutoff); the user confirms at the 1965
+# proposal. Fronts, stand-downs and alliances (F5, F6) go here when the storyline settles them.
+elections:
+  "1966": {month: "1966-02", system: constitution, cutoff: "1965-12", mmp_rule: null}
+# The November 1965 local elections (panchayats, municipalities; Trivandrum, Kozhikode and Cochin corporations). Reminder entry: the engine
+# takes the month from the legacy config (world_adapters.yaml politics.local_bodies: first 1960, period 5, month 11), not from this key.
+local:
+  "1965": {month: "1965-11"}
+campaign: {}
+cabinet: []
+plans: []
+budget: []
+credits: []
+directives: []
+shocks: []
+spend: []

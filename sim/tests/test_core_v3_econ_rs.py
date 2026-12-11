@@ -222,7 +222,15 @@ RS_TOL = {"RS-ledger": 1e-9, "RS-HH-3": 1e-9, "RS-rounding": 1e-6, "RS-class": 1
 BUILDS_1962_SWITCHES = ("politics.byelection.on", "politics.rolls.on", "leg.vacancy.on", "leg.senate.renew.on", "leg.const.two_thirds",
                         "politics.reserved.lapse.on", "land.feed.on")
 
-BUILDS_1965_OFF = {"land.hutment.on": 0, "leg.senate.census_split": {}, "localpolls.on": 0}
+BUILDS_1965_OFF = {"land.hutment.on": 0, "leg.senate.census_split": {}, "localpolls.on": 0,
+                   # the 1965 builds (waves 1-4, V3-457 to V3-477), dated from 1965-01: B3 hold, E1 mortality, B2/F1-F6 politics, A1/A2/A3/A5
+                   # growth and credit, A9 local bodies, A10 education
+                   "levers.hold_unconfirmed_user_decisions": 0, "health.recal_m": 0.74, "health.recal_f": 0.64,
+                   "strain.reshuffle_calm": 0, "strain.split_halt_on": 0, "politics.food_distress_w": 0, "localpolls.signal_weight": 0,
+                   "politics.unrest_plain_on": 0, "politics.found_party.on": 0, "politics.alliance.on": 0,
+                   "credit.cap_strict": 0, "credit.cap_dfi_in": 0, "export.book_d47": 0, "prod.keff_primary": 0.0, "construction.util_ceiling": 0.0,
+                   "construction.trade_icor": 0.0, "construction.trade_build_months": 0.0, "construction.overtime_markup": 0.0,
+                   "education.unaided.rs_on": 0, "education.u_from_rs": 0, "lb.v2_on": 0}
 BUILDS_1964_SWITCHES = ("gov.flag_only", "leg.tax.relative", "leg.act_titles.on", "society.lit.edu_owner", "strain.on", "food.on", "education.heads.on", "education.div_seats.on", "health.recal_on", "bank.fisim_on", "bank.fisim_cost_share", "hh.save_ext_on", "rbk.overheat_rule_on", "fx.absorb_on", "finance.pf_formal")
 
 
